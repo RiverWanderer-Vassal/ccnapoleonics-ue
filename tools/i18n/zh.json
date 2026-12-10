@@ -94,7 +94,7 @@
  "ov.unordered": "{0}不再受命",
  "ov.fresh": "{0}本回合可再次移动和战斗",
  "opt.WL_GUARD_LANCERS": "近卫枪骑兵的支援",
- "opt.WL_GUARD_LANCERS.tip": "Community（Mark Benson 的战役笔记）：官方剧本中没有近卫枪骑兵单位，因此由法国近卫重骑兵承担其支援。在其首次接触（首次掷出的白刃战骰：进攻、反击或 Charge if Charged）时，重掷至多2个旗帜，每场战役一次。",
+ "opt.WL_GUARD_LANCERS.tip": "Community(Mark Benson 的战斗笔记):官方场景没有近卫枪骑兵单位,因此由法军近卫重骑兵承担其支援,标记为 GLNCR。与枪骑兵一样,在进攻、First Strike 或 Charge if Charged 时(Battle Back 时绝不可,对胸甲骑兵也不可),每场战斗一次最多重掷2面旗。",
  "log.guardLancers": "{0} 在近卫枪骑兵的支援下重掷 {1} 个旗帜：{2} → {3}。",
  "log.guardLancers.none": "{0} 首次接触时没有旗帜：近卫枪骑兵的支援已用尽。",
  "log.noDraw": "{0}本回合不抽指挥卡（剧本规则）。",
@@ -4398,5 +4398,7 @@
  "ui.joinLegacy.loading": "正在读取服务器的房间列表…",
  "ui.joinLegacy.unreachable": "无法读取服务器的房间列表：请在下方输入房间名称。",
  "ui.joinLegacy.none": "服务器上目前没有开放的 v4 对局。",
- "ui.joinLegacy.other": "或按名称指定房间："
+ "ui.joinLegacy.other": "或按名称指定房间：",
+ "ui.aid.guardLancers": "GLNCR:近卫枪骑兵的支援。每场战斗一次,在进攻、First Strike 或 Charge if Charged 时,最多重掷2面旗(Battle Back 时不可,对胸甲骑兵也不可)。",
+ "ui.aid.guardLancersSpent": "GLNCR:近卫枪骑兵的支援在本场战斗中已用完。"
 }

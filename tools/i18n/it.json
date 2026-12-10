@@ -94,7 +94,7 @@
  "ov.unordered": "{0}: attivazione annullata",
  "ov.fresh": "{0} può muovere e combattere di nuovo in questo turno",
  "opt.WL_GUARD_LANCERS": "Supporto dei Lancieri della Guardia",
- "opt.WL_GUARD_LANCERS.tip": "Community (note di battaglia di Mark Benson): lo scenario ufficiale non ha un'unità di Lancieri della Guardia, quindi la Cavalleria Pesante della Guardia francese ne porta il supporto. Al suo primo contatto (i primi dadi di mischia che tira: in attacco, nel contrattacco o in un Charge if Charged) ritira fino a 2 bandiere, una volta per battaglia.",
+ "opt.WL_GUARD_LANCERS.tip": "Community (note di battaglia di Mark Benson): lo scenario ufficiale non ha Lancieri della Guardia, quindi la cavalleria pesante della Guardia francese ne porta il sostegno, segnato GLNCR. Come i lancieri, quando attacca, con First Strike o in una Charge if Charged (mai in un Battle Back, né contro i corazzieri) ritira fino a 2 bandiere, una volta per battaglia.",
  "log.guardLancers": "{0}, supportata dai Lancieri della Guardia, ritira {1} bandiera/e: {2} → {3}.",
  "log.guardLancers.none": "{0} ha il primo contatto senza bandiere: il supporto dei Lancieri della Guardia è esaurito.",
  "log.noDraw": "{0} non pesca carte Comando in questo turno (regola dello scenario).",
@@ -4398,5 +4398,7 @@
  "ui.joinLegacy.loading": "Leggo l'elenco delle stanze del server…",
  "ui.joinLegacy.unreachable": "Impossibile leggere l'elenco delle stanze del server: scrivi qui sotto il nome della stanza.",
  "ui.joinLegacy.none": "Al momento nessuna partita v4 aperta sul server.",
- "ui.joinLegacy.other": "Oppure una stanza per nome:"
+ "ui.joinLegacy.other": "Oppure una stanza per nome:",
+ "ui.aid.guardLancers": "GLNCR: sostegno dei Lancieri della Guardia. Una volta per battaglia, si ritirano fino a 2 bandiere quando attacca, con First Strike o in una Charge if Charged (non in un Battle Back, non contro i corazzieri).",
+ "ui.aid.guardLancersSpent": "GLNCR: sostegno dei Lancieri della Guardia esaurito in questa battaglia."
 }

@@ -94,7 +94,7 @@
  "ov.unordered": "{0}: cofnięto rozkaz",
  "ov.fresh": "{0} może w tej turze ponownie się przesunąć i walczyć",
  "opt.WL_GUARD_LANCERS": "Wsparcie Ułanów Gwardii",
- "opt.WL_GUARD_LANCERS.tip": "Community (notatki bitewne Marka Bensona): oficjalny scenariusz nie ma jednostki Ułanów Gwardii, więc wsparcie zapewnia francuska Ciężka Kawaleria Gwardii. Przy pierwszym kontakcie (pierwsze kości walki wręcz, którymi rzuca: atak, odpowiedź lub Charge if Charged) przerzuca do 2 flag, raz na bitwę.",
+ "opt.WL_GUARD_LANCERS.tip": "Community (notatki bitewne Marka Bensona): oficjalny scenariusz nie ma lansjerów Gwardii, więc wsparcie niesie francuska ciężka kawaleria Gwardii, oznaczona GLNCR. Tak jak lansjerzy, przy ataku, przy First Strike lub w Charge if Charged (nigdy przy Battle Back i nie przeciw kirasjerom) raz w bitwie przerzuca do 2 chorągiewek.",
  "log.guardLancers": "{0}, wspierana przez Ułanów Gwardii, przerzuca flagi ({1}): {2} → {3}.",
  "log.guardLancers.none": "{0} nawiązuje pierwszy kontakt bez flagi: wsparcie Ułanów Gwardii zostało zużyte.",
  "log.noDraw": "{0} nie dobiera karty rozkazu w tej turze (zasada scenariusza).",
@@ -4398,5 +4398,7 @@
  "ui.joinLegacy.loading": "Odczytuję listę pokoi serwera…",
  "ui.joinLegacy.unreachable": "Nie udało się odczytać listy pokoi serwera: wpisz poniżej nazwę pokoju.",
  "ui.joinLegacy.none": "Obecnie brak otwartych gier v4 na serwerze.",
- "ui.joinLegacy.other": "Lub pokój według nazwy:"
+ "ui.joinLegacy.other": "Lub pokój według nazwy:",
+ "ui.aid.guardLancers": "GLNCR: wsparcie lansjerów Gwardii. Raz w bitwie można przerzucić do 2 chorągiewek przy ataku, przy First Strike lub w Charge if Charged (nie przy Battle Back i nie przeciw kirasjerom).",
+ "ui.aid.guardLancersSpent": "GLNCR: wsparcie lansjerów Gwardii zostało zużyte w tej bitwie."
 }

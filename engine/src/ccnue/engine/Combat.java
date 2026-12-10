@@ -2195,11 +2195,14 @@ public final class Combat {
         for (Face x : f) nf.add(x == Face.FLAG ? g.rollDie() : x);
         g.log("log.lancers", Msg.dice(f), Msg.dice(nf));
         lz = split(f, nf); first = f; f = nf;
+      } else if (!square && Community.guardLancers(g, def, a)) {   // Guard Lancers' support, on First Strike
+        List<Face> nf = Community.guardLancersReroll(g, def, a, f);
+        if (nf != f) { lz = Community.guardLancersSplit(f, nf); first = f; f = nf; }
       }
       int hits = countHits(f, SpecialRules.hitArm(g, a), true, def.type.sabreHits());
       int flags = count(f, Face.FLAG);
       g.attackFrom = def.hex; Roll r = new Roll(def.side, Msg.of(square ? "roll.squareFirst" : "roll.strikesFirst", Msg.p(def)), f, a.id); r.hitFaces = hitFaces(SpecialRules.hitArm(g, a), true, def.type.sabreHits()); addRoll(g, r);
-      if (lz != null) { r.kept = lz[0]; r.reroll = lz[1]; r.thrown = thrown(first, f); }
+      if (lz != null) { r.kept = lz[0]; r.reroll = lz[1]; r.thrown = SpecialRules.lancer(g, def) ? thrown(first, f) : Community.guardLancersThrown(first, lz[1]); }
       r.result = Msg.of("res.hitsFlags", hits, flags);
       // First Strike: its dice itemised, as an attack's are (Mark, P406 Halle, 4 Dec 2026 [t4.4.153]: "PR line do not get +1
       // for standing with First Strike" - it had: 3 blocks, +1 Prussian Line Infantry, but the line said only "4 dice")
@@ -2225,8 +2228,8 @@ public final class Combat {
         g.log("log.lancers", Msg.dice(f), Msg.dice(nf));
         lz = split(f, nf);
         first = f; f = nf;
-      } else if (Community.guardLancers(g, a)) {   // Guard Lancers' support (WL_GUARD_LANCERS): the French Guard Heavy Cavalry
-        List<Face> nf = Community.guardLancersReroll(g, a, f);
+      } else if (Community.guardLancers(g, a, du)) {   // Guard Lancers' support (WL_GUARD_LANCERS): the French Guard Heavy Cavalry, attacking
+        List<Face> nf = Community.guardLancersReroll(g, a, du, f);
         if (nf != f) { lz = Community.guardLancersSplit(f, nf); first = f; f = nf; }
       }
       int hits = countHits(f, SpecialRules.hitArm(g, du), true, a.type.sabreHits());
@@ -2269,7 +2272,7 @@ public final class Combat {
       return new List[] { kept, again };
     }
     static List<Face> lancerReroll(Game g, Piece who, Piece vs, List<Face> f) {
-      if (Community.guardLancers(g, who)) return Community.guardLancersReroll(g, who, f);
+      if (Community.guardLancers(g, who, vs)) return Community.guardLancersReroll(g, who, vs, f);   // a Charge if Charged
       if (!SpecialRules.lancer(g, who) || vs.type.is(Trait.CUIRASSIER) || count(f, Face.FLAG) == 0) return f;
       List<Face> nf = new ArrayList<>(); for (Face x : f) nf.add(x == Face.FLAG ? g.rollDie() : x);
       g.log("log.lancers", Msg.dice(f), Msg.dice(nf));
@@ -2281,11 +2284,10 @@ public final class Combat {
       if (bbSmoke && n > 2) n = 2;   // Battlefield Smoke (FIX_1111)
       n = agreed(g, du, n);
       if (n <= 0) { g.log("log.noDice", Msg.p(du)); return; }
-      List<Face> f0 = g.rollDice(n), f = Community.guardLancersReroll(g, du, f0);
+      List<Face> f = g.rollDice(n);   // a Battle Back never re-rolls: not the Lancers rule
       int hits = countHits(f, SpecialRules.hitArm(g, a), true, du.type.sabreHits());
       int flags = count(f, Face.FLAG);
       g.attackFrom = du.hex; Roll r = new Roll(du.side, Msg.of("roll.battlesBack", Msg.p(du)), f, a.id); r.hitFaces = hitFaces(SpecialRules.hitArm(g, a), true, du.type.sabreHits()); addRoll(g, r);
-      if (f != f0) { List<Face>[] z = Community.guardLancersSplit(f0, f); r.kept = z[0]; r.reroll = z[1]; r.thrown = Community.guardLancersThrown(f0, z[1]); }
       r.result = Msg.of("res.hitsFlags", hits, flags);
       g.log("log.battlesBack", Msg.p(du), n, Msg.dice(f), hits, flags);
       if (du.tac == Tactician.BATTLE_BACK_BONUS || du.tac == Tactician.CAVALRY_LEADER) du.tacSpent = true;   // used (read only with CARDS_2611)
