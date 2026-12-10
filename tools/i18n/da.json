@@ -94,7 +94,7 @@
  "ov.unordered": "{0} har ikke længere ordre",
  "ov.fresh": "{0} må flytte og kæmpe igen denne tur",
  "opt.WL_GUARD_LANCERS": "Gardelansenérernes støtte",
- "opt.WL_GUARD_LANCERS.tip": "Community (Mark Bensons slagnoter): det officielle scenarie har ingen enhed af Gardelansenérer, så den franske Garde Tunge Kavaleri bærer deres støtte. Ved sin første kontakt (de første nærkampsterninger den slår: angreb, modangreb eller Charge if Charged) slår den op til 2 flag om, én gang per slag.",
+ "opt.WL_GUARD_LANCERS.tip": "Community (Mark Bensons slagnoter): det officielle scenarie har ingen gardelansere, så det franske Garde-tunge kavaleri bærer deres støtte, markeret GLNCR. Som lansere omkaster det op til 2 flag, én gang i et slag, når det angriber, ved First Strike eller i en Charge if Charged (aldrig ved Battle Back og ikke mod kyrasserer).",
  "log.guardLancers": "{0}, støttet af Gardelansenérerne, slår {1} flag om: {2} → {3}.",
  "log.guardLancers.none": "{0} får første kontakt uden et flag: Gardelansenérernes støtte er brugt.",
  "log.noDraw": "{0} trækker intet kommandokort denne tur (scenarieregel).",
@@ -4398,5 +4398,7 @@
  "ui.joinLegacy.loading": "Læser serverens rumliste…",
  "ui.joinLegacy.unreachable": "Serverens rumliste kunne ikke læses: skriv rummets navn nedenfor.",
  "ui.joinLegacy.none": "Ingen åbne v4-spil på serveren lige nu.",
- "ui.joinLegacy.other": "Eller et rum efter navn:"
+ "ui.joinLegacy.other": "Eller et rum efter navn:",
+ "ui.aid.guardLancers": "GLNCR: Gardelansernes støtte. Én gang i et slag omkastes op til 2 flag ved angreb, ved First Strike eller i en Charge if Charged (ikke ved Battle Back, ikke mod kyrasserer).",
+ "ui.aid.guardLancersSpent": "GLNCR: Gardelansernes støtte er brugt i dette slag."
 }

@@ -94,7 +94,7 @@
  "ov.unordered": "{0} heeft geen bevel meer",
  "ov.fresh": "{0} mag deze beurt opnieuw bewegen en vechten",
  "opt.WL_GUARD_LANCERS": "Steun van de Gardelansiers",
- "opt.WL_GUARD_LANCERS.tip": "Community (slagnotities van Mark Benson): het officiële scenario heeft geen eenheid Gardelansiers, dus de Franse Zware Gardecavalerie draagt hun steun. Bij haar eerste contact (de eerste melee-dobbelstenen die ze gooit: aanval, terugslag of een Charge if Charged) gooit ze tot 2 vlaggen opnieuw, één keer per slag.",
+ "opt.WL_GUARD_LANCERS.tip": "Community (Mark Bensons slagnotities): het officiële scenario heeft geen Garde-lanciers, dus de Franse zware Garde-cavalerie draagt hun steun, gemarkeerd GLNCR. Zoals lanciers gooit ze bij een aanval, bij First Strike of in een Charge if Charged (nooit bij een Battle Back en niet tegen kurassiers) één keer per slag maximaal 2 vlaggen opnieuw.",
  "log.guardLancers": "{0}, gesteund door de Gardelansiers, gooit {1} vlag(gen) opnieuw: {2} → {3}.",
  "log.guardLancers.none": "{0} maakt eerste contact zonder vlag: de steun van de Gardelansiers is verbruikt.",
  "log.noDraw": "{0} trekt deze beurt geen bevelskaart (scenarioregel).",
@@ -4398,5 +4398,7 @@
  "ui.joinLegacy.loading": "De kamerlijst van de server wordt gelezen…",
  "ui.joinLegacy.unreachable": "De kamerlijst van de server kon niet worden gelezen: typ hieronder de naam van de kamer.",
  "ui.joinLegacy.none": "Op dit moment geen open v4-spellen op de server.",
- "ui.joinLegacy.other": "Of een kamer op naam:"
+ "ui.joinLegacy.other": "Of een kamer op naam:",
+ "ui.aid.guardLancers": "GLNCR: steun van de Garde-lanciers. Eén keer per slag worden maximaal 2 vlaggen opnieuw gegooid bij een aanval, bij First Strike of in een Charge if Charged (niet bij een Battle Back, niet tegen kurassiers).",
+ "ui.aid.guardLancersSpent": "GLNCR: steun van de Garde-lanciers is in dit slag gebruikt."
 }

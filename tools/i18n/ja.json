@@ -94,7 +94,7 @@
  "ov.unordered": "{0}の命令を取り消し",
  "ov.fresh": "{0}はこのターン再び移動・戦闘できる",
  "opt.WL_GUARD_LANCERS": "近衛槍騎兵の支援",
- "opt.WL_GUARD_LANCERS.tip": "Community（Mark Benson の戦闘ノート）：公式シナリオには近衛槍騎兵ユニットがないため、フランス近衛重騎兵がその支援を担う。最初の接触（攻撃・反撃・Charge if Charged のいずれかで最初に振る白兵戦のダイス）で、旗の目を最大2個振り直す（1戦闘に1回）。",
+ "opt.WL_GUARD_LANCERS.tip": "Community(Mark Benson の戦闘ノート):公式シナリオには近衛槍騎兵のユニットがないため、フランス近衛重騎兵がその支援を担い、GLNCR で示されます。槍騎兵と同様に、攻撃時、First Strike 時、または Charge if Charged で(Battle Back では不可、胸甲騎兵に対しても不可)、1戦闘に1回、最大2個の旗を振り直します。",
  "log.guardLancers": "{0} は近衛槍騎兵の支援で旗の目 {1} 個を振り直した：{2} → {3}。",
  "log.guardLancers.none": "{0} は旗の目なしで最初の接触を行った：近衛槍騎兵の支援は使用済み。",
  "log.noDraw": "{0}はこのターン指揮カードを引かない（シナリオルール）。",
@@ -4398,5 +4398,7 @@
  "ui.joinLegacy.loading": "サーバーの部屋一覧を読み込み中…",
  "ui.joinLegacy.unreachable": "サーバーの部屋一覧を読み込めませんでした。下に部屋の名前を入力してください。",
  "ui.joinLegacy.none": "現在、サーバーに開いている v4 のゲームはありません。",
- "ui.joinLegacy.other": "または部屋の名前で："
+ "ui.joinLegacy.other": "または部屋の名前で：",
+ "ui.aid.guardLancers": "GLNCR: 近衛槍騎兵の支援。1戦闘に1回、攻撃時、First Strike 時、または Charge if Charged で、最大2個の旗を振り直せる(Battle Back では不可、胸甲騎兵に対しても不可)。",
+ "ui.aid.guardLancersSpent": "GLNCR: 近衛槍騎兵の支援は、この戦闘で使用済み。"
 }
