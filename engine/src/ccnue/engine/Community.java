@@ -36,7 +36,7 @@ public final class Community {
    *  hexes a flag (unit flag retreat2=ALLIED_RETREAT2); La Garde Recule! as the notes give it for Waterloo. */
   /** GX01: Mother Russia superseded by Paper Strength upgrades (each Corps Commander, then Kutuzov). */
   static final String PAPER = "RUSSIAN_PAPER";
-  static final String IMPETUOUS = "WL_IMPETUOUS", ALLIED_RETREAT2 = "ALLIED_RETREAT2", GARDE_WL = "WL_GARDE";
+  static final String IMPETUOUS = "WL_IMPETUOUS", ALLIED_RETREAT2 = "ALLIED_RETREAT2", GARDE_WL = "WL_GARDE", GUARD_LANCERS = "WL_GUARD_LANCERS";
   /** GX02 Waterloo (Mark, 11 Nov 2026; a Community option, off by default): Blücher, commanding the Prussians, is an
    *  Iconic Commander ("No Quarter", with the Iron Will counters the Prussians gain) beside Wellington. */
   static final String BLUCHER_WL = "WL_BLUCHER";
@@ -46,7 +46,7 @@ public final class Community {
   public static final String CORPS_HAND = GrandBattle.CORPS_HAND;
 
   /** Scenario options that are Community rules (offered with the Community options, not with the scenario's own). */
-  public static final Set<String> SCENARIO_OPTIONS = Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(UNWELL, WARSAW, LAST_RESERVE, NIGHT, PAPER, IMPETUOUS, ALLIED_RETREAT2, GARDE_WL, BLUCHER_WL)));
+  public static final Set<String> SCENARIO_OPTIONS = Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(UNWELL, WARSAW, LAST_RESERVE, NIGHT, PAPER, IMPETUOUS, ALLIED_RETREAT2, GARDE_WL, GUARD_LANCERS, BLUCHER_WL)));
   /** Whether the option can apply to this scenario (The Grumblers: French Old Guard in the order of battle). */
   public static boolean applies(Scenario s, String o) {
     if ("SQUARE_ADJ".equals(o)) return true;
@@ -128,6 +128,34 @@ public final class Community {
 
   /** Impetuous British Cavalry: British (not Allied) cavalry must take ground after regular or bonus combat, and the extra
    *  hex after regular combat when one is free, towards the nearest enemy (the Allied player's choice if equidistant). */
+  /**
+   * Guard Lancers (Mark, 6 Nov 2026, WL_GUARD_LANCERS): the official GX02 has no Guard Lancers unit, so the French Guard
+   * Heavy Cavalry carry their support: on its first contact (the first melee dice it rolls, attacking, battling back or
+   * in a Charge if Charged) it re-rolls up to 2 of its flags, once a battle. The first contact spends it, flags or not.
+   */
+  static boolean guardLancers(Game g, Piece p) {
+    return g.option(GUARD_LANCERS) && p.nation == Nation.FRENCH && p.type != null && "GHC".equals(p.type.code) && !g.marks.containsKey("GLANCERS:" + p.id);
+  }
+  /** The faces after the Guard Lancers' re-roll (the same list when nothing was re-rolled); spends the ability. */
+  static List<Face> guardLancersReroll(Game g, Piece who, List<Face> f) {
+    if (!guardLancers(g, who)) return f;
+    g.marks.put("GLANCERS:" + who.id, 1);
+    int n = Math.min(2, Combat.count(f, Face.FLAG));
+    if (n == 0) { g.log("log.guardLancers.none", Msg.p(who)); return f; }
+    List<Face> nf = new ArrayList<>(); int left = n;
+    for (Face x : f) if (x == Face.FLAG && left > 0) { nf.add(g.rollDie()); left--; } else nf.add(x);
+    g.log("log.guardLancers", Msg.p(who), n, Msg.dice(f), Msg.dice(nf));
+    return nf;
+  }
+  /** For the dice tray: the dice that stood and the up to 2 re-rolled ones. */
+  @SuppressWarnings("unchecked")
+  static List<Face>[] guardLancersSplit(List<Face> before, List<Face> after) {
+    List<Face> kept = new ArrayList<>(), again = new ArrayList<>(); int left = 2;
+    for (int i = 0; i < before.size(); i++) if (before.get(i) == Face.FLAG && left > 0) { again.add(after.get(i)); left--; } else kept.add(after.get(i));
+    return new List[] { kept, again };
+  }
+  /** Every die thrown: the first throw, then the re-rolled dice. */
+  static List<Face> guardLancersThrown(List<Face> first, List<Face> again) { List<Face> t = new ArrayList<>(first); t.addAll(again); return t; }
   static boolean impetuousBritish(Game g, Piece a) { return g.option(IMPETUOUS) && a.arm() == Arm.CAVALRY && a.nation == Nation.BRITISH; }
   /** Of these hexes, those nearest an enemy unit (all of them when there is none). */
   static List<Hex> towardsEnemy(Game g, Piece a, List<Hex> hexes) {
