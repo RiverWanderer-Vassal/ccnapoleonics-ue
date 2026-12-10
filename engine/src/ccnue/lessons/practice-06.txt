@@ -1,0 +1,12 @@
+# Practice exercises (Mark, 30 Nov 2026: "give them practice exercises"): a goal, hints on request, a score. Our own words.
+lesson: practice-06
+course: practice
+title: Keep and share a game
+rules: Practice
+where: module
+
+try:
+say: From the Start Screen: open <b>Report a game</b>, and look at <b>Open a file</b>, where your games are kept.
+goal: seen report.open and seen click:key:ui.intro.open
+hint: Both are on the Start Screen; Learn › Tutorial brings you back here.
+success: Every game you play is logged, ready to replay, report or share.

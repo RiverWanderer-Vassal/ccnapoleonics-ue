@@ -1,0 +1,353 @@
+package ccnue.engine;
+
+import ccnue.lessons.Lesson;
+import ccue.engine.Side;
+import java.util.*;
+
+/**
+ * A lesson being played (the interactive tutorial, Mark, 12 Nov 2026): its own battlefield and hands, the player's
+ * actions checked against the step, the other side answered by a fixed policy (scripted, never a computer player: Guest
+ * Module rules), and the Try it yourself's goal. The game is rebuilt from the lesson and the actions so far for Restart
+ * and Try again; with the lesson's seed the dice of the steps come out the same every time. The Try it yourself rolls
+ * fresh dice each time it is begun (Mark, 13 Nov 2026: "yes, fresh dice"), the same ones again only when the game is
+ * rebuilt within that try (an action refused).
+ */
+public final class LessonGame {
+  public enum Result { REFUSED, ACCEPTED, STEP_DONE, TRY_SUCCESS, TRY_OVER }
+
+  public final Lesson lesson;
+  public final Side player;
+  public Game game;
+  /** Every action applied after the lesson's set-up (the player's, the lesson's own and the other side's answers). */
+  public final List<Action> applied = new ArrayList<>();
+  /** The step on show (steps.size(): the try), the line of it reached and how many times that line has been made. */
+  public int step, line, made;
+  /** The step's actions are all made: its "done" text and Next are showing. */
+  public boolean stepDone;
+  /** The try: under way, and where it began (applied.size()). */
+  public boolean trying; int tryFrom; boolean tryFixed;
+  /** Pieces by the hex they start on ("x,y" -> id; leaders under "L x,y"). */
+  final Map<String, Integer> startIds = new HashMap<>();
+  /** Where each step began (applied.size()). */
+  final List<Integer> stepFrom = new ArrayList<>();
+  public String hint = "";
+  /** The module course: how a wait pattern's "key:..." parts become words (the UI resolves them through its strings). */
+  public java.util.function.UnaryOperator<String> resolveWait = x -> x;
+  /** The step's wait lines seen so far (by index), and every signal seen during the try. */
+  public final Set<Integer> waitsSeen = new HashSet<>();
+  public final List<String> trySeen = new ArrayList<>();
+  /** Exercises: how many times the try was begun, and how many hints were shown. */
+  public int tries, hintsShown;
+  /** The try's turns still to come, this one included. */
+  public int turnsLeft = 1;
+
+  /** The lessons in the module (ccnue/lessons/index.txt, in order), by course; none if the files are missing. */
+  public static List<Lesson> library() {
+    List<Lesson> l = new ArrayList<>();
+    String idx = Scenario.resource("ccnue/lessons/index.txt");
+    for (String id : idx == null ? new String[0] : idx.split("\\s+")) {
+      if (id.isEmpty() || id.startsWith("#")) continue;
+      String t = Scenario.resource("ccnue/lessons/" + id + ".txt"); if (t != null) l.add(Lesson.parse(t));
+    }
+    return l;
+  }
+  public LessonGame(Lesson l) {
+    lesson = l; player = Side.valueOf(l.player);
+    game = fresh();
+    if (game != null) for (Piece p : game.pieces()) if (p.hex != null) startIds.put((p.isLeader() ? "L " : "") + p.hex, p.id);
+    if (game != null) for (String a : l.pre) game.apply(Action.decode(resolve(a)));   // part of the set-up: not undone by Restart
+    stepFrom.add(0);
+    if (inTry()) startTry(); else enterStep();   // an exercise has no steps: straight to its try
+  }
+
+  /** The dice: the lesson's seed, then from the try's start a seed of the try's own (core's LessonDice, v0.8.0). */
+  ccue.engine.LessonDice dice;
+  /** The seed of the try begun last (a new one each time it is begun). */
+  long trySeed;
+  /** The battlefield as the lesson sets it: the game started with the lesson's options, the hands dealt as written. */
+  Game fresh() {
+    if (lesson.inModule()) return null;   // the module course: no battlefield of the lesson's own
+    dice = new ccue.engine.LessonDice(lesson.seed);
+    Game g = new Game(Scenario.parse(lesson.scenario), dice);
+    g.noRestore = true;
+    g.start(new TreeSet<>(lesson.options));
+    for (Map.Entry<String, List<String>> e : lesson.hands.entrySet()) {
+      List<Card> h = g.hands.get(Side.valueOf(e.getKey())); h.clear();
+      for (String c : e.getValue()) h.add(Card.valueOf(c));
+    }
+    if (g.decision() != null && g.decision().kind == Decision.Kind.PLAY_CARD) g.cardDecision();   // the hand offered is the lesson's
+    return g;
+  }
+  /** Rebuild the game with the first n applied actions (Restart, Try again, the step's own restart). */
+  public void rebuild(int n) {
+    List<Action> keep = new ArrayList<>(applied.subList(0, Math.min(n, applied.size())));
+    applied.clear(); game = fresh();
+    if (game == null) return;
+    for (String a : lesson.pre) game.apply(Action.decode(resolve(a)));
+    for (Action a : keep) {
+      if (inTry() && applied.size() == tryFrom) dice.switchTo(trySeed);
+      game.apply(Action.decode(a.core())); applied.add(a);
+    }
+    if (inTry() && applied.size() <= tryFrom) dice.switchTo(trySeed);
+  }
+  /** "@x,y" (the unit that starts on x,y) and "@L x,y"-style "@Lx,y" (the Leader) as piece numbers. */
+  public String resolve(String pattern) {
+    StringBuilder b = new StringBuilder();
+    for (String f : pattern.split("\\|", -1)) {
+      if (b.length() > 0) b.append('|');
+      if (f.startsWith("@L")) { Integer id = startIds.get("L " + f.substring(2)); b.append(id == null ? f : String.valueOf(id)); }
+      else if (f.startsWith("@")) { Integer id = startIds.get(f.substring(1)); b.append(id == null ? f : String.valueOf(id)); }
+      else b.append(f);
+    }
+    return b.toString();
+  }
+  public Piece startPiece(String at) { Integer id = startIds.get(at.startsWith("@L") ? "L " + at.substring(2) : at.substring(1)); return id == null ? null : game.piece(id); }
+
+  // ---------------------------------------------------------------- steps
+
+  public boolean inTry() { return step >= lesson.steps.size(); }
+  public Lesson.Step current() { return inTry() ? null : lesson.steps.get(step); }
+  /** The lesson's own actions at the start of a line ("auto"), and the other side's answers, until the player is asked. */
+  void enterStep() { stepDone = false; line = 0; made = 0; waitsSeen.clear(); advanceAutos(); }
+  /** Every wait line of the step seen. */
+  boolean waitsMet() { Lesson.Step st = current(); return st == null || waitsSeen.size() >= st.waits.size(); }
+  /**
+   * A signal from the module (a button pressed, a window opened, the battlefield zoomed...): a wait line it fits is seen,
+   * and the step is done once its actions are made and every wait line seen. In the try it is kept for "seen" goals.
+   * REFUSED when it means nothing here.
+   */
+  public Result signal(String sig) {
+    if (inTry()) {
+      if (!trying) return Result.REFUSED;
+      trySeen.add(sig);
+      if (goalMet()) { trying = false; return Result.TRY_SUCCESS; }
+      return Result.ACCEPTED;
+    }
+    Lesson.Step st = current(); if (st == null || stepDone) return Result.REFUSED;
+    boolean hit = false;
+    for (int i = 0; i < st.waits.size(); i++) {
+      if (waitsSeen.contains(i)) continue;
+      for (String p : st.waits.get(i)) if (Lesson.signalMatches(sig, resolveWait.apply(p))) { waitsSeen.add(i); hit = true; break; }
+      if (hit) break;
+    }
+    if (!hit) return Result.REFUSED;
+    if (line >= st.lines.size() && waitsMet()) { stepDone = true; return Result.STEP_DONE; }
+    return Result.ACCEPTED;
+  }
+  /** A hint of the try's, the next one (null when there are no more). */
+  public String nextHint() {
+    Lesson.Try t = lesson.tryIt; if (t == null || hintsShown >= t.hints.size()) return null;
+    return t.hints.get(hintsShown++);
+  }
+  void advanceAutos() {
+    Lesson.Step st = current(); if (st == null) return;
+    // the lesson's own actions first (they may play the other side's turn, a British attack say), then the other side's
+    // remaining decisions answered by the fixed policy; before an action of the lesson's, the other side's pending
+    // answers (a retreat, a battle back) are made, but not its card, orders, moves or attacks, which the lesson plays
+    answerOthers(autoNext(st));
+    while (line < st.lines.size() && st.lines.get(line).auto) {
+      Lesson.Line ln = st.lines.get(line);
+      for (int i = 0; i < ln.count; i++) apply(Action.decode(resolve(ln.alternatives.get(0))));
+      line++;
+      answerOthers(autoNext(st));
+    }
+    if (line >= st.lines.size() && waitsMet()) stepDone = true;
+  }
+  /** An action applied; one the engine refuses leaves the lesson as it was (rebuilt), and the refusal is passed on. */
+  void apply(Action a) {
+    try { game.apply(a); }
+    catch (RuntimeException e) { rebuild(applied.size()); throw e instanceof IllegalArgumentException ? (IllegalArgumentException) e : new IllegalArgumentException(e.toString(), e); }
+    applied.add(a);
+  }
+
+  /** The player's action: checked against the step (refused with the step's text as the hint), or free in the try. */
+  public Result act(Action a) {
+    if (game == null || game.decision() == null || game.decision().side != player) { hint = ""; return Result.REFUSED; }
+    if (inTry()) {
+      if (!trying) { hint = ""; return Result.REFUSED; }
+      apply(a); answerOthers();
+      if (goalMet()) { trying = false; return Result.TRY_SUCCESS; }
+      if (tryOver()) { trying = false; return Result.TRY_OVER; }
+      return Result.ACCEPTED;
+    }
+    Lesson.Step st = current();
+    if (stepDone || st.isRead()) { hint = "next"; return Result.REFUSED; }
+    if (line >= st.lines.size()) { hint = st.say; return Result.REFUSED; }   // its actions made: it waits for something in the module
+    Lesson.Line ln = st.lines.get(line);
+    String core = a.core(); boolean ok = false;
+    for (String p : ln.alternatives) if (Lesson.matches(core, resolve(p))) ok = true;
+    if (!ok) { hint = st.say; return Result.REFUSED; }
+    apply(a);
+    if (++made >= ln.count) { line++; made = 0; }
+    advanceAutos();
+    return stepDone ? Result.STEP_DONE : Result.ACCEPTED;
+  }
+  /** Next: on to the next step (or the try). */
+  public void next() {
+    if (inTry()) return;
+    step++; stepFrom.add(applied.size());
+    if (inTry()) startTry(); else enterStep();
+  }
+  /** A read-only step, or one whose actions are made: Next is offered. */
+  public boolean canNext() { Lesson.Step st = current(); return st != null && (st.isRead() || stepDone); }
+  /** Start (or start again) the try: from the start, the set-up, or where the steps left the battlefield. */
+  /** Where each try's seed comes from; tests may set it to repeat a try. */
+  public static Random TRY_SEEDS = new Random();
+  public void startTry() {
+    Lesson.Try t = lesson.tryIt;
+    if (t == null) { trying = false; return; }
+    if (!tryFixed) { tryFrom = "start".equals(t.from) || "pre".equals(t.from) ? 0 : applied.size(); tryFixed = true; }
+    trySeed = TRY_SEEDS.nextLong();   // fresh dice each time the try is begun
+    tries++; trySeen.clear(); turnsLeft = t.turns;
+    rebuild(tryFrom); answerOthers();
+    trying = !"none".equals(t.goal);
+  }
+  public void restartStep() { if (inTry()) { startTry(); return; } int from = stepFrom.get(step); rebuild(from); enterStep(); }
+  public void restartLesson() { applied.clear(); step = 0; stepFrom.clear(); stepFrom.add(0); tryFrom = 0; tryFixed = false; trying = false; rebuild(0); if (inTry()) startTry(); else enterStep(); }
+
+  // ---------------------------------------------------------------- the other side
+
+  /** The other side's decisions answered by a fixed, simple policy (no computer player): pass, decline, the first choice. */
+  void answerOthers() { answerOthers(false); }
+  /** The next line to come is the lesson's own action: this step's next line, or the next step's first once this one's
+   *  lines are made (the other side's card, orders, moves and attacks are then left for it). */
+  boolean autoNext(Lesson.Step st) {
+    if (line < st.lines.size()) return st.lines.get(line).auto;
+    if (step + 1 < lesson.steps.size()) { Lesson.Step nx = lesson.steps.get(step + 1); return !nx.lines.isEmpty() && nx.lines.get(0).auto; }
+    return false;
+  }
+  /** The lesson's next own action is a reply (RESPOND): the other side's reply is left for it. */
+  boolean respondNext() {
+    Lesson.Step st = current(); if (st == null) return false;
+    Lesson.Line ln = line < st.lines.size() ? st.lines.get(line) : null;
+    if (ln == null && step + 1 < lesson.steps.size() && !lesson.steps.get(step + 1).lines.isEmpty()) ln = lesson.steps.get(step + 1).lines.get(0);
+    return ln != null && ln.auto && ln.alternatives.get(0).startsWith("RESPOND|");
+  }
+  /** keepPhase: stop at the other side's card, order, move or combat decision (a lesson action follows). */
+  void answerOthers(boolean keepPhase) {
+    for (int guard = 0; guard < 200 && game != null; guard++) {
+      Decision d = game.decision();
+      if (d == null || d.side == null || d.side == player || game.phase() == Game.Phase.OVER) return;
+      if (keepPhase && (d.kind == Decision.Kind.PLAY_CARD || d.kind == Decision.Kind.ORDER || d.kind == Decision.Kind.MOVE || d.kind == Decision.Kind.COMBAT)) return;
+      if (keepPhase && d.kind == Decision.Kind.RESPOND && respondNext()) return;   // the lesson plays the other side's reply (First Strike, say)
+      if (inTry() && d.kind == Decision.Kind.PLAY_CARD) { if (turnsLeft <= 1) return; turnsLeft--; }   // the other side's turn: the try's turn is over, unless it lasts more turns
+      apply(answer(game));
+    }
+  }
+  static Action answer(Game g) {
+    Decision d = g.decision();
+    switch (d.kind) {
+      case PLAY_CARD: return new Action(Action.Type.PLAY_CARD, d.cards.get(0).name());
+      case ORDER: return new Action(Action.Type.ORDERS_DONE);
+      case ORDER_SECTION: return new Action(Action.Type.ORDER_SECTION, d.options.get(0));
+      case MOVE: return new Action(Action.Type.MOVES_DONE);
+      case COMBAT: return new Action(Action.Type.COMBAT_DONE);
+      case RESPOND: case BATTLE_BACK: {
+        for (String o : new String[] { "NONE", "PASS", "NO" }) if (d.options.contains(o)) return new Action(Action.Type.RESPOND, o);
+        return new Action(Action.Type.RESPOND, d.options.get(0));
+      }
+      case LEADER_CHECK: return new Action(Action.Type.RESPOND, "LEADER_CHECK");
+      case IGNORE_FLAGS: {
+        int free = 0; for (String o : d.options) if (o.startsWith("NORMAL:")) free = Integer.parseInt(o.substring(7));
+        return new Action(Action.Type.IGNORE_FLAGS, String.valueOf(d.options.contains("SQUARE") ? free : 0));
+      }
+      case RETREAT: return new Action(Action.Type.RETREAT, d.hexes.get(0).toString());
+      case LEADER_RETREAT: return new Action(Action.Type.LEADER_RETREAT, d.hexes.isEmpty() ? d.options.get(0) : d.hexes.get(0).toString());
+      case ADVANCE: return d.canDecline ? new Action(Action.Type.DECLINE) : new Action(Action.Type.ADVANCE, d.hexes.get(0).toString());
+      case BONUS_ATTACK: return new Action(Action.Type.DECLINE);
+      case CHOOSE_CARD: return new Action(Action.Type.CHOOSE_CARD, d.cards.get(0).name());
+      case ASSIGN: return new Action(Action.Type.ASSIGN, d.options.get(0));
+      case SELECT_PIECE: return d.canDecline || d.pieces.isEmpty() ? new Action(Action.Type.DECLINE) : new Action(Action.Type.SELECT_PIECE, String.valueOf(d.pieces.get(0)));
+      case SELECT_HEX: return new Action(Action.Type.SELECT_HEX, d.hexes.get(0).toString());
+      default: throw new IllegalStateException("No answer for " + d);
+    }
+  }
+
+  // ---------------------------------------------------------------- goals and checks
+
+  /** The try is over: its turn has passed to the other side, or the game ended without the goal. */
+  boolean tryOver() {
+    if (game == null) return false;   // the module course: a try ends only when its goal is met
+    Decision d = game.decision();
+    if (game.phase() == Game.Phase.OVER || d == null || d.side != player || game.active() != player) return true;
+    // in combat with nothing left to fire at (Mark, 20 Nov 2026, Lesson 5: a flag took the target out of range, and the try
+    // could neither be met nor end): over, so Try again is offered
+    if (d.kind == Decision.Kind.COMBAT) { for (int id : d.pieces) if (!Combat.targets(game, game.piece(id)).isEmpty()) return false; return true; }
+    return false;
+  }
+  public boolean goalMet() { return lesson.tryIt != null && holds(lesson.tryIt.goal); }
+  /**
+   * A goal or check: "none"; "played CARD [CARD...]" (the card in play is one of them); "ordered @x,y [@x,y...]" (all
+   * ordered); "eliminated @x,y"; "lost @x,y N" (the piece has lost N blocks or more, or is gone); "occupy x,y" (a unit of
+   * the player's); "inrange N" (N of the player's ordered units have an enemy unit within their reach to battle);
+   * "banners N" (the player's); "orders N" (pieces ordered); "at @x,y HEX" (the piece is on HEX); "moved @x,y" (it left
+   * its starting hex, or is gone); "square @x,y" (in square); "intact @x,y" (no block lost); "turn" (the player's turn is
+   * over); "enemylost N" (the other side's blocks lost, all told); conditions joined with " and ".
+   */
+  public boolean holds(String cond) {
+    for (String c : cond.split("\\s+and\\s+")) if (!holds1(c.trim())) return false;
+    return true;
+  }
+  boolean holds1(String c) {
+    String[] w = c.split("\\s+");
+    switch (w[0]) {
+      case "none": return true;
+      case "seen": { String p = resolveWait.apply(w[1]); for (String s : trySeen) if (Lesson.signalMatches(s, p)) return true; return false; }   // the module gave that signal during the try
+      default: if (game == null) return false;
+    }
+    switch (w[0]) {
+      case "played": { Card p = game.played; if (p == null) return false; for (int i = 1; i < w.length; i++) if (p.name().equals(w[i])) return true; return false; }
+      case "ordered": { for (int i = 1; i < w.length; i++) { Piece p = startPiece(w[i]); if (p == null || !p.ordered) return false; } return true; }
+      case "eliminated": { Piece p = startPiece(w[1]); return p != null && (p.gone || p.hex == null); }
+      case "lost": { Piece p = startPiece(w[1]); if (p == null) return false; return p.gone || p.hex == null || p.type.blocks - p.blocks >= Integer.parseInt(w[2]); }
+      case "occupy": { Piece u = game.unitAt(Board.parse(w[1])); return u != null && u.side == player; }
+      case "inrange": {
+        int n = 0;
+        for (Piece p : game.pieces()) if (p.side == player && !p.gone && p.hex != null && !p.isLeader() && p.ordered && reachesEnemy(p)) n++;
+        return n >= Integer.parseInt(w[1]);
+      }
+      case "banners": return game.banners(player) >= Integer.parseInt(w[1]);
+      case "at": { Piece p = startPiece(w[1]); return p != null && !p.gone && p.hex != null && p.hex.equals(Board.parse(w[2])); }   // at @x,y HEX
+      case "moved": { Piece p = startPiece(w[1]); return p != null && (p.gone || p.hex == null || !p.hex.equals(Board.parse(w[1].replace("@L", "").replace("@", "")))); }   // left its starting hex
+      case "square": { Piece p = startPiece(w[1]); return p != null && !p.gone && p.inSquare(); }
+      case "intact": { Piece p = startPiece(w[1]); return p != null && !p.gone && p.hex != null && p.blocks >= p.type.blocks; }   // no block lost
+      case "turn": return game.active() != player;   // the player's turn is over
+      case "enemylost": { int n = 0; for (Piece p : game.pieces()) if (p.side != player && !p.isLeader() && p.type != null) n += p.gone || p.hex == null ? p.type.blocks : Math.max(0, p.type.blocks - p.blocks); return n >= Integer.parseInt(w[1]); }   // the other side's blocks lost
+      case "orders": { int n = 0; for (Piece p : game.pieces()) if (p.side == player && !p.gone && p.ordered) n++; return n >= Integer.parseInt(w[1]); }
+      default: throw new IllegalArgumentException("unknown condition: " + c);
+    }
+  }
+  /** It could battle an enemy now: as the game itself decides (range, line of sight, a move that stops it battling;
+   *  Mark, 18 Nov 2026: Lesson 4's try asked the Foot Artillery to fire through its own infantry). */
+  boolean reachesEnemy(Piece p) { return !Combat.targets(game, p).isEmpty(); }
+
+  // ---------------------------------------------------------------- tests: playing a lesson through
+
+  /** The player's possible actions now (for the tests, which play each step through with the first that fits). */
+  public List<Action> candidates() {
+    List<Action> l = new ArrayList<>(); Decision d = game.decision(); if (d == null) return l;
+    switch (d.kind) {
+      case PLAY_CARD: for (Card c : d.cards) l.add(new Action(Action.Type.PLAY_CARD, c.name())); break;
+      case ORDER: for (int id : d.pieces) l.add(new Action(game.piece(id).ordered ? Action.Type.UNORDER : Action.Type.ORDER, String.valueOf(id))); l.add(new Action(Action.Type.ORDERS_DONE)); break;
+      case MOVE: for (int id : d.pieces) for (Board.Hex h : game.reachable(game.piece(id)).keySet()) l.add(new Action(Action.Type.MOVE, String.valueOf(id), h.toString())); l.add(new Action(Action.Type.MOVES_DONE)); break;
+      case COMBAT:
+        for (int id : d.pieces) for (Board.Hex h : Combat.targets(game, game.piece(id))) {
+          l.add(new Action(Action.Type.ATTACK, String.valueOf(id), h.toString()));
+          List<Integer> cac = Board.distance(game.piece(id).hex, h) == 1 ? Combat.combinedArmsCandidates(game, game.piece(id), h) : Collections.emptyList();
+          for (int c : cac) l.add(new Action(Action.Type.ATTACK, String.valueOf(id), h.toString(), String.valueOf(c)));   // Combined Arms
+        }
+        l.add(new Action(Action.Type.COMBAT_DONE)); break;
+      case RESPOND: case BATTLE_BACK: for (String o : d.options) l.add(new Action(Action.Type.RESPOND, o)); break;
+      case IGNORE_FLAGS: for (int i = 0; i <= d.max; i++) l.add(new Action(Action.Type.IGNORE_FLAGS, String.valueOf(i))); for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.RETREAT, h.toString())); break;
+      case RETREAT: for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.RETREAT, h.toString())); break;
+      case ADVANCE: for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.ADVANCE, h.toString())); if (d.canDecline) l.add(new Action(Action.Type.DECLINE)); break;
+      case BONUS_ATTACK: for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.BONUS_ATTACK, h.toString())); l.add(new Action(Action.Type.DECLINE)); break;
+      case CHOOSE_CARD: for (Card c : d.cards) l.add(new Action(Action.Type.CHOOSE_CARD, c.name())); break;
+      case SELECT_PIECE: for (int id : d.pieces) l.add(new Action(Action.Type.SELECT_PIECE, String.valueOf(id))); if (d.canDecline) l.add(new Action(Action.Type.DECLINE)); break;
+      case SELECT_HEX: for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.SELECT_HEX, h.toString())); break;
+      case ORDER_SECTION: for (String o : d.options) l.add(new Action(Action.Type.ORDER_SECTION, o)); break;
+      default: l.add(answer(game));
+    }
+    return l;
+  }
+}

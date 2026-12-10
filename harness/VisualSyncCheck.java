@@ -1,0 +1,126 @@
+package ccnue.ui;
+
+import ccue.engine.Side;
+import ccnue.engine.*;
+import ccnue.engine.Action;
+import java.util.*;
+import javax.swing.*;
+
+/**
+ * The board never runs ahead of the game (core standard, Mark 25 Nov 2026: "a unit highlight going grey before the combat has
+ * completely finished - including animations"; "hits applied before dice rolling"). Random games, dice thrown on the
+ * battlefield, animation on, in real time; after every step that rolled:
+ * - a block lost to a roll is still drawn in its unit, and does not fall, until that roll's dice have settled;
+ * - the attack keeps its outlines (attacker, target) while the battle is being shown;
+ * - a choice that follows the dice (flags, a retreat, a leader check, battle back) waits, and its prompt does not tell the
+ *   result meanwhile;
+ * - a banner won or lost is counted on the bars only once its cause has been shown;
+ * - the battle log shows none of the step's lines until its dice have landed, then all of them;
+ * - a unit's hover card tells the strength the board draws, not the strength the dice have not yet taken.
+ * Then once the board has shown everything it must match the game exactly.
+ *   bash tools/dev_build.sh; javac -cp "build/mod:$V/*" -d /tmp/h harness/VisualSyncCheck.java
+ *   xvfb-run -a java -Dccnue.art=art -cp "/tmp/h:build/mod:$V/*" ccnue.ui.VisualSyncCheck [rolled steps, default 40]
+ */
+public final class VisualSyncCheck {
+  static int rolled, held, outlines, prompts, banners, settled, logHeld, cards;
+  public static void main(String[] a) throws Exception {
+    Standalone.setArt(System.getProperty("ccnue.art", "art"));
+    ViewOptions.setQuiet(ViewOptions.Opt.SOUND, false);
+    ViewOptions.setQuiet(ViewOptions.Opt.ANIMATION, true);
+    ViewOptions.setQuiet(ViewOptions.Opt.MOVE_ANIM, true);
+    ViewOptions.setQuiet(ViewOptions.Opt.DICE_ON_BOARD, true);
+    int want = a.length > 0 ? Integer.parseInt(a[0]) : 40;
+    long seed = 3;
+    while (rolled < want && seed < 40) run(seed++, want);
+    System.out.println("VISUAL SYNC: " + rolled + " steps that rolled, " + held + " hits held until their dice landed, " + outlines + " attacks kept their outlines, "
+        + prompts + " choices waited, " + banners + " banner changes waited, " + logHeld + " battle log steps waited, " + cards + " hover cards told the strength drawn, " + settled + " steps caught up exactly");
+    if (rolled == 0 || held == 0 || logHeld == 0 || cards == 0 || outlines == 0 || settled == 0) { System.out.println("FAIL too few cases"); System.exit(1); }
+    System.out.println("VISUAL SYNC OK");
+    System.exit(0);
+  }
+
+  static void run(long seed, int want) throws Exception {
+    Object[] h = new Object[2];
+    SwingUtilities.invokeAndWait(() -> {
+      Game g = new Game(Scenario.parse(Scenario.ROLICA), new Random(seed));
+      Standalone s = new Standalone(g); GamePanel p = s.panel = new GamePanel(s);
+      p.setSize(1440, 875); Standalone.layout(p); g.start(); p.refresh();
+      h[0] = g; h[1] = p;
+    });
+    Game g = (Game) h[0]; GamePanel p = (GamePanel) h[1]; BoardCanvas b = p.board();
+    Random r = new Random(seed * 7);
+    for (int step = 0; step < 3000 && g.phase() != Game.Phase.OVER && rolled < want; step++) {
+      waitIdle(b);
+      boolean[] rolledNow = new boolean[1];
+      SwingUtilities.invokeAndWait(() -> {
+        Action ra; try { ra = RandomPlayer.choose(g, r); } catch (RuntimeException e) { return; }
+        if (ra == null) return;
+        Map<Integer, Integer> before = new HashMap<>();
+        for (Piece q : g.pieces()) if (!q.isLeader()) before.put(q.id, q.gone ? 0 : b.shownBlocks(q));
+        int r0 = g.rolls.size(), hs0 = g.historySize();
+        int[] vb = { g.banners(Side.TOP), g.banners(Side.BOTTOM) };
+        try { g.apply(ra); } catch (RuntimeException e) { return; }
+        p.refresh();
+        if (g.rolls.size() == r0 || g.historySize() - hs0 > 1 || b.trayStart <= 0) return;
+        rolledNow[0] = true; rolled++;
+        long now = System.currentTimeMillis();
+        for (Piece q : g.pieces()) {
+          if (q.isLeader() || q.gone || !before.containsKey(q.id)) continue;
+          int was = before.get(q.id);
+          if (q.blocks >= was) continue;
+          boolean byRoll = false; long settle = Long.MAX_VALUE;
+          for (int i = r0; i < g.rolls.size(); i++) if (g.rolls.get(i).targetId == q.id) { byRoll = true; settle = Math.min(settle, b.trayStart + (long) (i - b.trayFrom) * b.rollStepMs() + BoardCanvas.settleMs(g.rolls.get(i))); }
+          if (!byRoll || settle <= now + 50) continue;
+          check(b.shownBlocks(q) > q.blocks, "step " + g.historySize() + ": " + q + " drawn with its hits off while its dice are still landing (" + b.shownBlocks(q) + " shown, had " + was + ")");
+          long[] falls = b.held.get(q.id);
+          if (falls != null) for (long f : falls) check(f >= settle - 1, "step " + g.historySize() + ": a block of " + q + " falls " + (settle - f) + " ms before its dice have settled");
+          held++;
+          String card = b.hoverHtml(q.hex), shownCard = MiniAid.unit(g, b.shown(q), true), realCard = MiniAid.unit(g, q, true);
+          check(card != null && card.contains(shownCard), "step " + g.historySize() + ": the hover card of " + q + " does not tell the strength drawn");
+          check(shownCard.equals(realCard) || !card.contains(realCard), "step " + g.historySize() + ": the hover card of " + q + " tells the hits before its dice have landed");
+          check(b.hoverSig(g, q.hex).contains(":" + b.shownBlocks(q)), "step " + g.historySize() + ": the hover card's strength is not the board's");
+          cards++;
+        }
+        if (b.busy()) {
+          int first = -1; java.util.List<ccue.engine.Msg> l = g.logMsgs();
+          for (int i = 0; i < l.size(); i++) if (g.logStep(i) >= hs0) { first = i; break; }
+          if (first >= 0) { check(p.logShown <= first, "step " + g.historySize() + ": the battle log tells the step's result before its dice have landed (" + p.logShown + " lines shown, the step's start at " + first + ")"); logHeld++; }
+        }
+        if (CombatAnim.of(g, g.rolls.get(r0), b::centre) != null) { check(b.combatHeld(g) != null, "step " + g.historySize() + ": the attack's outlines were dropped at once"); outlines++; }
+        Decision d = g.decision();
+        if (d != null && BoardCanvas.HOLD_KINDS.contains(d.kind) && b.busy()) {
+          check(b.holdPrompt(d), "step " + g.historySize() + ": " + d.kind + " offered before the dice landed");
+          String shown = p.promptText.getText(), result = d.msg == null ? "" : I18n.r(g, d.msg);
+          check(result.isEmpty() || !shown.contains(result), "step " + g.historySize() + ": the prompt tells the result before the dice landed: " + shown);
+          prompts++;
+        }
+        for (Side sd : Side.values()) {
+          int now2 = g.banners(sd), was2 = vb[sd == Side.TOP ? 0 : 1];
+          if (now2 != was2 && b.busy()) { check(p.heldBanners(sd) == now2 - was2, "step " + g.historySize() + ": a banner change shown on the bar before its cause (" + p.heldBanners(sd) + ")"); banners++; }
+        }
+      });
+      if (!rolledNow[0]) continue;
+      waitIdle(b);
+      Thread.sleep(400);   // the banner flash's own timer
+      SwingUtilities.invokeAndWait(() -> {
+        for (Piece q : g.pieces()) if (!q.isLeader() && !q.gone) check(b.shownBlocks(q) == q.blocks, q + " drawn with " + b.shownBlocks(q) + " blocks after the dice were shown, has " + q.blocks);
+        check(b.combatHeld(g) == null, "the attack's outlines still held after it was shown");
+        for (Side sd : Side.values()) check(p.heldBanners(sd) == 0, "a banner change still waiting after its cause was shown");
+        Decision d2 = g.decision(); check(d2 == null || !b.holdPrompt(d2), "a choice still held after the dice were shown");
+        check(p.logShown == g.logMsgs().size(), "the battle log still holds " + (g.logMsgs().size() - p.logShown) + " lines after the dice were shown");
+        settled++;
+      });
+    }
+  }
+  static void waitIdle(BoardCanvas b) throws Exception {
+    long t0 = System.currentTimeMillis();
+    while (System.currentTimeMillis() - t0 < 15000) {
+      boolean[] busy = new boolean[1];
+      SwingUtilities.invokeAndWait(() -> busy[0] = b.busy());
+      if (!busy[0]) return;
+      Thread.sleep(60);
+    }
+    check(false, "the board still busy 15 s on");
+  }
+  static void check(boolean ok, String what) { if (!ok) { System.out.println("FAIL " + what); System.exit(1); } }
+}

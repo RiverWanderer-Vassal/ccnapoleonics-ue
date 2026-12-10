@@ -1,0 +1,48 @@
+# Practice exercises (Mark, 30 Nov 2026: "give them practice exercises"): a goal, hints on request, a score. Our own words.
+lesson: practice-02
+course: practice
+title: Everyone into battle
+rules: Practice
+seed: 12
+player: BOTTOM
+hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+scenario:
+name: Exercise 2 — Everyone into battle
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 8,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+leader: BOTTOM FRENCH Delaborde 6,8
+leader: TOP BRITISH Wellesley 11,2
+end
+
+try:
+from: pre
+say: <b>Attack Center</b> is played. Order 3 units and move them so that <b>all 3</b> can battle a British unit this turn.
+goal: inrange 3
+hint: Your Foot Artillery reaches 5 hexes: it may not need to move at all.
+hint: Infantry fires up to 2 hexes; cavalry must end next to its target.
+hint: Watch the line of sight: a unit of your own between your artillery and its target blocks the shot.
+solve: ORDER|@5,8
+solve: ORDER|@9,8
+solve: ORDER|@7,9
+solve: ORDERS_DONE
+solve: MOVE|@5,8|5,7
+solve: MOVE|@9,8|10,5
+success: Three units in reach: every order counts.

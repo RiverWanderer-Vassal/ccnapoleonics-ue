@@ -1,0 +1,63 @@
+lesson: base-04
+course: base
+title: Movement
+rules: Rule book (6th printing), page 7
+seed: 4
+player: BOTTOM
+hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: ORDER|@5,8
+pre: ORDER|@9,8
+pre: ORDER|@7,9
+pre: ORDERS_DONE
+scenario:
+name: Lesson 4 — Moving
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 8,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+end
+
+step:
+light: 5,8 9,8 7,9
+say: Your 3 ordered units may now move, one at a time. Each may move up to its movement allowance, or stay where it is.
+
+step:
+say: <b>Line Infantry</b> may move 1 hex and battle. Click your ordered Line Infantry unit, then click a green hex 1 hex in front of it.
+do: MOVE|@5,8|5,7 or MOVE|@5,8|6,7
+done: Line Infantry moves 1 hex and may still battle this turn. Light Infantry may instead move 2 hexes, but then may not battle.
+
+step:
+say: <b>Light Cavalry</b> may move up to 3 hexes and battle. Click it: the hexes it may move to are shown in green. Click one towards the British Heavy Cavalry.
+do: MOVE|@9,8|*
+done: A unit may not move through a hex occupied by another unit, friendly or enemy.
+
+step:
+light: TERRAIN:FOREST,TOWN
+say: <b>Terrain</b>: a unit that enters a Forest or Town hex must stop and may move no further that turn. Hover over a terrain hex to see its effects.
+
+step:
+say: <b>Foot Artillery</b> may move 1 hex or battle, not both, so do not move it. Press <b>Finish movement</b>, or double-click the unit that will make the first combat.
+do: MOVES_DONE
+done: Movement is finished: combat is next.
+
+try:
+from: pre
+say: Move so that all 3 ordered units can battle a British unit this turn: within range for ranged combat, or adjacent to it for melee.
+goal: inrange 3
+success: All 3 units can battle. The Foot Artillery was already within range without moving.

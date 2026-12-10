@@ -1,0 +1,295 @@
+package ccnue.legacy;
+
+import ccnue.engine.Board;
+import ccnue.engine.Board.Hex;
+import ccnue.engine.Types.Face;
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * A classic CCN log (v4.2.9 to v4.2.11, the module v4 players use) read step by step, for the turn reader of the live v4
+ * bridge (Mark, 6 Dec 2026: "UE able to bridge to v4"; phase 1, read offline first). What the v4 player did is read from
+ * what the module logged: the chat lines it writes for each act (a card played, an attack and its target, a roll, flags
+ * ignored, hits applied, the turn ended), where each unit stands and how strong it is after every step, the Attacker and
+ * Target counters as they are put down, and every card that leaves a deck or comes to a hand. {@link V4Replay} plays
+ * this as a UE game, judging end results only.
+ * <p>Nothing here plays the game: it is the log's record, in order. (Possibly core: the step-by-step reading is the same
+ * for every C&amp;C v4 module; cc-ue-core docs/seeding.md.)
+ */
+public final class V4Turns {
+  public static final String MAIN = "Main Map";
+
+  /** A unit or Leader of the log: its v4 id, side ("French"/"Allies"), type code, and where it was after each step. */
+  public static final class Unit {
+    public final String id, side, code, army, name; public final boolean leader;
+    /** [step, hex c (0 off the battlefield), hex r, strength, square (0/1)], a row each time any of them changed. */
+    public final List<int[]> track = new ArrayList<>();
+    Unit(String id, CcnLegacy.Old o) { this.id = id; side = o.side; code = o.code; army = o.army; name = o.name; leader = o.leader; }
+    /** Where it was once step s had been played ({c, r, strength, square}; c = 0 off the battlefield). */
+    public int[] at(int s) { int[] r = null; for (int[] t : track) { if (t[0] > s) break; r = t; } return r == null ? null : new int[] { r[1], r[2], r[3], r[4] }; }
+    public Hex hexAt(int s) { int[] a = at(s); return a == null || a[0] == 0 ? null : Board.hex(a[0], a[1]); }
+    /** The first hex it stood on, by step s (null if it was never on the battlefield by then). */
+    public Hex firstHex(int s) { for (int[] t : track) { if (t[0] > s) break; if (t[1] != 0) return Board.hex(t[1], t[2]); } return null; }
+    public int strengthAt(int s) { int[] a = at(s); return a == null ? 0 : a[2]; }
+    /** Its square marker's number once step s had been played (0: not in square). */
+    public int squareAt(int s) { int[] a = at(s); return a == null ? 0 : a[3]; }
+    @Override public String toString() { return army + " " + (leader ? "Leader" + (name == null ? "" : " " + name) : code) + "#" + id; }
+  }
+
+  public enum Kind { TURN, PLAY, PLAY_COUNTER, ATTACK, TARGET, ADD_CA, ROLL, IGNORE, HITS, LEADER_CHECK, END, DISCARD, SQUARE, RETIRE, CARD_ROLL, CHAT }
+  /** One logged act, read from the module's chat line. */
+  public static final class Ev {
+    public final Kind kind; public final int step; public final String text;
+    public String side, player, what; public int n, strength; public boolean bonus;
+    public final List<Face> faces = new ArrayList<>();
+    /** ATTACK / TARGET: the hex the counter was put on in the same step (null if none). */
+    public Hex hex;
+    /** For an attack: where the Target counter stood (a second attack on the same unit has no "targets" line). */
+    public Hex targetHex;
+    /** ATTACK / TARGET: its counter was put on the battlefield in the same step (else hex is where it was last put). */
+    public boolean marked;
+    Ev(Kind k, int step, String text) { kind = k; this.step = step; this.text = text; }
+    @Override public String toString() { return step + " " + kind + (side == null ? "" : " " + side) + (what == null ? "" : " " + what) + (n != 0 ? " n" + n : "") + (faces.isEmpty() ? "" : " " + faces) + (hex == null ? "" : " @" + hex); }
+  }
+  /** A card that moved: where it came from and went (a draw leaves a deck, a play leaves a hand). */
+  public static final class CardMove {
+    public final int step; public final String name, cardType, fromMap, fromDeck, toMap, toDeck;
+    CardMove(int step, String name, String type, String fm, String fd, String tm, String td) { this.step = step; this.name = name; cardType = type; fromMap = fm; fromDeck = fd; toMap = tm; toDeck = td; }
+    public boolean fromDrawDeck() { return fromDeck != null && !fromDeck.contains("Discard") && (fromDeck.contains("Deck") || fromDeck.contains("Draw")); }
+    public boolean toHand() { return toMap.endsWith(" Hand"); }
+    @Override public String toString() { return step + " " + cardType + " " + name + ": " + fromMap + (fromDeck == null ? "" : "[" + fromDeck + "]") + " -> " + toMap + (toDeck == null ? "" : "[" + toDeck + "]"); }
+  }
+
+  public final VassalSave save;
+  public final int steps;
+  public final Map<String, Unit> units = new LinkedHashMap<>();
+  public final List<Ev> events = new ArrayList<>();
+  public final List<CardMove> cards = new ArrayList<>();
+  /** The hands after each step that changed one: side "French"/"Allies" -> [step -> Command and Tactician card names]. */
+  final Map<String, TreeMap<Integer, List<String>>> hands = new HashMap<>();
+  /** Player name -> side, as the chat names them. */
+  public final Map<String, String> players = new LinkedHashMap<>();
+
+  private V4Turns(VassalSave s) { save = s; steps = s.stepCount(); }
+
+  public static V4Turns read(File f) throws IOException {
+    VassalSave s = VassalSave.read(f);
+    V4Turns t = new V4Turns(s); t.walk(); return t;
+  }
+  /** The scenario identified from the log's opening position (before any step). */
+  public static VassalSave opening(File f) throws IOException { return VassalSave.read(f); }
+
+  static final int COLS = 13, ROWS = 9;
+
+  /** Where the counters stand (a counter left where it was, for the same hex again, makes no move). */
+  private Hex lastTarget, lastAttacker;
+  /** Where the Attacker counter was put, by step. */
+  public final TreeMap<Integer, Hex> attackerPut = new TreeMap<>();
+  /** Where the Target counter was put, by step. */
+  public final TreeMap<Integer, Hex> targetPut = new TreeMap<>();
+  /** The hex the Attacker counter was last put on in steps from..to (null if it was not moved then). */
+  public Hex attackerPutBetween(int from, int to) { Map.Entry<Integer, Hex> e = attackerPut.floorEntry(to); return e == null || e.getKey() < from ? null : e.getValue(); }
+  private void walk() {
+    Map<String, String> cardAt = new HashMap<>();   // id -> map|deck
+    Map<String, int[]> marker = new HashMap<>();     // Attacker/Target id -> [c, r]
+    Map<String, Hex> placed = new HashMap<>();       // "Attacker"/"Target" -> hex put on in this step
+    for (int i = 0; i <= steps; i++) {
+      if (i > 0) save.playTo(i);
+      placed.clear();
+      for (VassalSave.Piece p : save.pieces.values()) {
+        String bn = p.basicName();
+        if ((bn.equals("Attacker") || bn.equals("Target")) && MAIN.equals(p.map)) {
+          Hex h = CcnLegacy.hexAt(p.x, p.y, COLS, ROWS); int[] now = h == null ? new int[] { 0, 0 } : new int[] { h.c, h.r };
+          int[] was = marker.put(p.id, now);
+          if (h != null && (was == null || was[0] != now[0] || was[1] != now[1])) { placed.put(bn, h); if (bn.equals("Target")) { lastTarget = h; targetPut.put(i, h); } else { lastAttacker = h; attackerPut.put(i, h); } }
+          continue;
+        }
+        String ct = p.prop("Cardtype");
+        if (ct.equals("Command") || ct.equals("Tactician")) {
+          String w = p.map + "|" + (p.deck == null ? "" : p.deck), o = cardAt.put(p.id, w);
+          if (o == null || !o.equals(w)) cardTrack.computeIfAbsent(p.id, k -> new ArrayList<>()).add(new Object[] { i, w, ct.charAt(0) + ":" + bn });
+          if (i > 0 && o != null && !o.equals(w)) {
+            String[] a = o.split("\\|", -1), b = w.split("\\|", -1);
+            cards.add(new CardMove(i, bn, ct, a[0], a[1].isEmpty() ? null : a[1], b[0], b[1].isEmpty() ? null : b[1]));
+          }
+          continue;
+        }
+        Unit u = units.get(p.id);
+        if (u == null) { CcnLegacy.Old o = CcnLegacy.unit(p); if (o == null) continue; u = new Unit(p.id, o); units.put(p.id, u); }
+        Hex h = MAIN.equals(p.map) ? CcnLegacy.hexAt(p.x, p.y, COLS, ROWS) : null;
+        int str = u.leader ? 1 : CcnLegacy.strength(p), sq = p.prop("SqMarker").matches("[1-9]\\d*") ? 1 : 0;
+        int[] row = { i, h == null ? 0 : h.c, h == null ? 0 : h.r, str, sq };
+        int[] last = u.track.isEmpty() ? null : u.track.get(u.track.size() - 1);
+        if (last == null || last[1] != row[1] || last[2] != row[2] || last[3] != row[3] || last[4] != row[4]) u.track.add(row);
+      }
+      for (String id : new ArrayList<>(units.keySet())) if (!save.pieces.containsKey(id)) {   // deleted (a unit taken off)
+        Unit u = units.get(id); int[] last = u.track.isEmpty() ? null : u.track.get(u.track.size() - 1);
+        if (last != null && (last[1] != 0 || last[3] != 0)) u.track.add(new int[] { i, 0, 0, 0, 0 });
+      }
+      banners(i);
+      if (i > 0) for (String c : save.chats(i - 1)) chat(i, clean(c), placed);
+      if (i == 0 || !cards.isEmpty() && cards.get(cards.size() - 1).step == i) snapshotHands(i);
+    }
+    // a card put down loose on the map from a hand and taken back into that hand (shown, or moved by mistake) never left it
+    // (not a card put on the square track: the chat says so)
+    Set<Integer> squares = new HashSet<>(); for (Ev e : events) if (e.kind == Kind.SQUARE) { squares.add(e.step - 1); squares.add(e.step); squares.add(e.step + 1); }
+    for (List<Object[]> tr : cardTrack.values()) for (int k = 0; k + 2 < tr.size(); k++) {
+      if (squares.contains((Integer) tr.get(k + 1)[0])) continue;
+      String a = (String) tr.get(k)[1], b = (String) tr.get(k + 1)[1], c = (String) tr.get(k + 2)[1];
+      if (a.endsWith(" Hand|") && a.equals(c) && b.equals(MAIN + "|")) {
+        String side = a.substring(0, a.length() - " Hand|".length());
+        aside.add(new Object[] { side, tr.get(k + 2)[2], tr.get(k + 1)[0], tr.get(k + 2)[0] });
+      }
+    }
+  }
+  /** Cards each put down loose on the map and taken back into the same hand: {side, "C:name", from step, back step}. */
+  private final List<Object[]> aside = new ArrayList<>();
+  private final Map<String, List<Object[]>> cardTrack = new HashMap<>();
+  /** Each side's Victory Banners as the log's tracks show them, from the step they changed: "French"/"Allies" -> count. */
+  public final Map<String, TreeMap<Integer, Integer>> banners = new HashMap<>();
+  private void banners(int i) {
+    List<int[]> slots = new ArrayList<>(); List<String> side = new ArrayList<>();
+    for (VassalSave.Piece p : save.pieces.values()) { String bn = p.basicName(); if (MAIN.equals(p.map) && bn.endsWith(" VB Slot")) { slots.add(new int[] { p.x, p.y }); side.add(bn.startsWith("French") ? "French" : "Allies"); } }
+    if (slots.isEmpty()) return;
+    Map<String, Integer> n = new HashMap<>(); n.put("French", 0); n.put("Allies", 0);
+    for (VassalSave.Piece p : save.pieces.values()) {
+      if (!MAIN.equals(p.map)) continue;
+      String bn = p.basicName(); if (bn.endsWith(" VB Slot")) continue;
+      CcnLegacy.Old o = bn.endsWith(" VP") ? null : CcnLegacy.unit(p);
+      if (!bn.endsWith(" VP") && o == null) continue;
+      for (int k = 0; k < slots.size(); k++) if (Math.abs(slots.get(k)[0] - p.x) < 44 && Math.abs(slots.get(k)[1] - p.y) < 30) {
+        if (o != null && o.leader && side.get(k).equals(o.side)) break;   // a Leader off the battlefield on his own side's track: no banner
+        n.merge(side.get(k), 1, Integer::sum); break;
+      }
+    }
+    for (Map.Entry<String, Integer> e : n.entrySet()) {
+      TreeMap<Integer, Integer> m = banners.computeIfAbsent(e.getKey(), k -> new TreeMap<>());
+      Map.Entry<Integer, Integer> last = m.lastEntry();
+      if (last == null || !last.getValue().equals(e.getValue())) m.put(i, e.getValue());
+    }
+  }
+  public int bannersAt(String side, int s) { TreeMap<Integer, Integer> m = banners.get(side); if (m == null) return -1; Map.Entry<Integer, Integer> e = m.floorEntry(s); return e == null ? -1 : e.getValue(); }
+  private void snapshotHands(int i) {
+    Map<String, List<String>> h = new HashMap<>(); h.put("French", new ArrayList<>()); h.put("Allies", new ArrayList<>());
+    for (VassalSave.Piece p : save.pieces.values()) {
+      String ct = p.prop("Cardtype"); if (!ct.equals("Command") && !ct.equals("Tactician")) continue;
+      if (p.map.equals("French Hand")) h.get("French").add(ct.charAt(0) + ":" + p.basicName());
+      else if (p.map.equals("Allies Hand")) h.get("Allies").add(ct.charAt(0) + ":" + p.basicName());
+    }
+    for (Map.Entry<String, List<String>> e : h.entrySet()) {
+      Collections.sort(e.getValue());
+      TreeMap<Integer, List<String>> m = hands.computeIfAbsent(e.getKey(), k -> new TreeMap<>());
+      Map.Entry<Integer, List<String>> last = m.lastEntry();
+      if (last == null || !last.getValue().equals(e.getValue())) m.put(i, e.getValue());
+    }
+  }
+  /** A side's hand once step s had been played: "C:Card name" and "T:Tactician name", sorted. */
+  public List<String> handAt(String side, int s) {
+    TreeMap<Integer, List<String>> m = hands.get(side); if (m == null) return Collections.emptyList();
+    Map.Entry<Integer, List<String>> e = m.floorEntry(s); List<String> h = e == null ? Collections.emptyList() : e.getValue();
+    List<String> more = null;
+    for (Object[] x : aside) if (x[0].equals(side) && (Integer) x[2] <= s && s < (Integer) x[3]) { if (more == null) more = new ArrayList<>(h); more.add((String) x[1]); }
+    if (more == null) return h;
+    Collections.sort(more); return more;
+  }
+
+  // ------------------------------------------------------------------ the chat lines
+
+  static final String SIDE = "\\((French|Allies|Solitaire)\\)";   // Solitaire: v4's seat for one player taking a side (or both) by himself
+  static final Pattern TURN = Pattern.compile("^\\*\\*\\* (French|Allies) Turn (\\d+) \\*\\*\\*$");
+  static final Pattern PLAY = Pattern.compile("^(.+?) plays (.+?) from (French|Allies) Hand$");
+  static final Pattern PLAY_COUNTER = Pattern.compile("^(.+?) plays (.+?) counter from (French|Allies) side$");
+  static final Pattern ATTACK = Pattern.compile("^(.+?) " + SIDE + " attacks (in Bonus Combat )?from (.+?) \\[(\\d+)\\]");
+  static final Pattern TARGET = Pattern.compile("^(.+?) " + SIDE + " targets (.+?)(?: \\[(\\d+)\\].*)?$");   // (a lone Leader: his name, no strength)
+  static final Pattern ADD_CA = Pattern.compile("^(.+?) " + SIDE + " adds (.+?) \\[(\\d+)\\] to (?:Combined Arms|Grand Battery) attack");
+  static final Pattern ROLL = Pattern.compile("^\\[ (.+?) " + SIDE + " rolls (\\d+) dic?e?: (.+?) \\]$");
+  static final Pattern IGNORE = Pattern.compile("^(.+?) " + SIDE + " ignore (\\d+) flags?");
+  static final Pattern HITS = Pattern.compile("^(.+?) " + SIDE + " applies (\\d+) hits?(?:,| to) (eliminating )?(.+?) \\[(\\d+)\\]");
+  static final Pattern CHECK = Pattern.compile("^(.+?) performs Leader Casualty Check \\((\\d)d\\)");
+  static final Pattern END = Pattern.compile("^(.+?) " + SIDE + " ends turn");
+  static final Pattern DISCARD = Pattern.compile("^(.+?) discards (.+?)$");
+  static final Pattern CARD_ROLL = Pattern.compile("\\*\\*\\* Rolling (\\d+)d for (.+?) \\*\\*\\*");
+  static final Pattern RETIRE = Pattern.compile("^(.+?) " + SIDE + ": (.+?) \\[(\\d+)\\] will Retire & Reform");
+  static final Pattern SQUARES = Pattern.compile("^(.+?) " + SIDE + " Squares ");
+  static final Pattern SQUARE = Pattern.compile("^(.+?) presents a random Command Card from (French|Allies) Hand to form square");
+
+  /** The players' own chat lines ("<name (side)> - words"), in order: not acts, so not in events. */
+  public final List<Ev> talk = new ArrayList<>();
+  private void chat(int step, String t, Map<String, Hex> placed) {
+    if (t.startsWith("<") && t.contains("> - ")) { talk.add(new Ev(Kind.CHAT, step, t)); return; }   // a player's own words (kept apart)
+    if (t.isEmpty() || t.startsWith("<") || t.startsWith("\"") || t.startsWith("-") || t.startsWith("~") || t.startsWith("Tip:")) return;
+    Matcher m; Ev e;
+    if (t.startsWith("UNDO:")) {   // Vassal's Undo: the step's chat comes back as "UNDO: <line>", and cancels that line's event
+      String was = clean(t.substring(5));
+      for (int k = events.size() - 1; k >= 0; k--) if (clean(events.get(k).text).equals(was)) { events.remove(k); break; }
+      return;
+    }
+    if ((m = TURN.matcher(t)).matches()) { e = ev(Kind.TURN, step, t); e.side = m.group(1); onTurn = e.side; e.n = Integer.parseInt(m.group(2)); return; }
+    if ((m = PLAY_COUNTER.matcher(t)).matches()) { e = ev(Kind.PLAY_COUNTER, step, t); e.player = m.group(1); e.what = m.group(2); e.side = m.group(3); return; }
+    if ((m = PLAY.matcher(t)).matches()) { e = ev(Kind.PLAY, step, t); e.player = m.group(1); e.what = m.group(2); e.side = m.group(3); players.putIfAbsent(e.player, e.side); onTurn = e.side; soloSides.computeIfAbsent(e.player, k -> new HashSet<>()).add(e.side); return; }
+    if ((m = ATTACK.matcher(t)).find()) { e = ev(Kind.ATTACK, step, t); who(e, m); e.bonus = m.group(3) != null; e.what = m.group(4); e.strength = Integer.parseInt(m.group(5)); e.marked = placed.containsKey("Attacker"); e.hex = e.marked ? placed.get("Attacker") : lastAttacker; e.targetHex = lastTarget; return; }
+    if ((m = TARGET.matcher(t)).find()) { e = ev(Kind.TARGET, step, t); who(e, m); e.what = m.group(3); e.strength = m.group(4) == null ? 0 : Integer.parseInt(m.group(4)); e.marked = placed.containsKey("Target"); e.hex = e.marked ? placed.get("Target") : lastTarget; return; }
+    if ((m = ADD_CA.matcher(t)).find()) { e = ev(Kind.ADD_CA, step, t); who(e, m); e.what = m.group(3); e.strength = Integer.parseInt(m.group(4)); return; }
+    if ((m = ROLL.matcher(t)).matches()) {
+      e = ev(Kind.ROLL, step, t); who(e, m); e.n = Integer.parseInt(m.group(3));
+      for (String f : m.group(4).trim().split("\\s+")) { String[] q = f.split("x"); Face fc = face(q[0]); int k = q.length > 1 ? num(q[1]) : 1; for (int j = 0; j < k && fc != null; j++) e.faces.add(fc); }
+      return;
+    }
+    if ((m = IGNORE.matcher(t)).find()) { e = ev(Kind.IGNORE, step, t); who(e, m); e.n = Integer.parseInt(m.group(3)); return; }
+    if ((m = HITS.matcher(t)).find()) { e = ev(Kind.HITS, step, t); who(e, m); e.n = Integer.parseInt(m.group(3)); e.bonus = m.group(4) != null; e.what = m.group(5); e.strength = Integer.parseInt(m.group(6)); return; }
+    if ((m = CHECK.matcher(t)).find()) { e = ev(Kind.LEADER_CHECK, step, t); e.player = m.group(1); e.n = Integer.parseInt(m.group(2)); return; }
+    if ((m = END.matcher(t)).find()) { e = ev(Kind.END, step, t); who(e, m); return; }
+    if ((m = SQUARE.matcher(t)).find()) { e = ev(Kind.SQUARE, step, t); e.player = m.group(1); e.side = m.group(2); return; }
+    if ((m = CARD_ROLL.matcher(t)).find()) { e = ev(Kind.CARD_ROLL, step, t); e.what = m.group(2); e.n = Integer.parseInt(m.group(1)); return; }   // a card's own roll (Leader Unit Reform's)
+    if ((m = RETIRE.matcher(t)).find()) { e = ev(Kind.RETIRE, step, t); e.player = m.group(1); e.side = solo(m.group(1), m.group(2)); e.what = m.group(3); return; }
+    if ((m = SQUARES.matcher(t)).find()) { e = ev(Kind.SQUARE, step, t); e.player = m.group(1); e.side = solo(m.group(1), m.group(2)); return; }   // (Battalion Mass: no card)
+    if ((m = DISCARD.matcher(t)).matches()) { e = ev(Kind.DISCARD, step, t); e.player = m.group(1); e.what = m.group(2).replaceAll(" from (French|Allies) Hand.*$", ""); return; }
+    e = ev(Kind.CHAT, step, t);
+  }
+  private void who(Ev e, Matcher m) { e.player = m.group(1); e.side = solo(m.group(1), m.group(2)); players.putIfAbsent(e.player, e.side); }
+  /** The side on turn (the last turn line or card played). */
+  private String onTurn;
+  /** The sides each player has played cards from ("Mark (Solitaire)" plays from the Allies hand). */
+  private final Map<String, Set<String>> soloSides = new HashMap<>();
+  /** A "(Solitaire)" act as its side (Mark's live test, 9 Dec 2026: he played the French, the Solitaire seat the
+   *  Austrians, and none of the Austrian fire was read): the side that Solitaire player plays cards for, when it is one
+   *  side; else (one player taking both sides) the side on turn. Any other side as written. */
+  private String solo(String player, String side) {
+    if (!"Solitaire".equals(side)) return side;
+    Set<String> ss = soloSides.get(player + " (Solitaire)");
+    if (ss != null && ss.size() == 1) return ss.iterator().next();
+    return onTurn != null ? onTurn : side;
+  }
+  private Ev ev(Kind k, int step, String t) { Ev e = new Ev(k, step, t); events.add(e); return e; }
+  static int num(String s) { try { return Integer.parseInt(s.trim()); } catch (NumberFormatException e) { return 0; } }
+  static Face face(String code) {
+    switch (code) {
+      case "INF": return Face.INFANTRY; case "CAV": return Face.CAVALRY; case "ART": return Face.ARTILLERY;
+      case "FLG": return Face.FLAG; case "XSW": return Face.SABRE; default: return null;
+    }
+  }
+  /** A chat line as text: tags gone, entities read, spaces collapsed, the module's "*" marks gone. */
+  public static String clean(String s) {
+    s = s.replaceAll("(?i)<br\\s*/?>", " ").replaceAll("<[^>]*>", "");
+    s = s.replace("&nbsp;", " ").replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&").replaceAll("&#x?[0-9a-fA-F]+;", "");
+    s = s.replace("\\", "").replaceAll("\\s+", " ").trim();
+    while (s.startsWith("*")) s = s.substring(1).trim();
+    while (s.endsWith(" *")) s = s.substring(0, s.length() - 2).trim();
+    return s.trim();
+  }
+
+  /** Dump: the units' moves and the events, for working out a log. */
+  public static void main(String[] a) throws Exception {
+    V4Turns t = read(new File(a[0]));
+    System.out.println(t.save.moduleName + " " + t.save.moduleVersion + ", " + t.steps + " steps, " + t.units.size() + " units, players " + t.players);
+    List<String> lines = new ArrayList<>();
+    for (Ev e : t.events) if (e.kind != Kind.CHAT) lines.add(String.format("%05d E %s", e.step, e));
+    for (Unit u : t.units.values()) for (int[] r : u.track) lines.add(String.format("%05d U %s -> %s str %d%s", r[0], u, r[1] == 0 ? "off" : r[1] + "," + r[2], r[3], r[4] == 1 ? " SQ" : ""));
+    for (CardMove c : t.cards) lines.add(String.format("%05d C %s", c.step, c));
+    Collections.sort(lines);
+    for (String l : lines) System.out.println(l);
+  }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<VASSAL.build.GameModule ModuleOther1="" aboutImage="ue_tile.png" ModuleOther2="" VassalVersion="3.8.0" description="Ultimate Edition - taking Napoleonics fun to another level!" name="Commands &amp; Colors: Napoleonics Ultimate Edition" nextPieceSlotId="1" version="@VERSION@">
+  <VASSAL.build.module.BasicCommandEncoder/>
+  <VASSAL.build.module.Documentation>
+    <VASSAL.build.module.documentation.AboutScreen fileName="ue_tile.png" title="About Commands &amp; Colors: Napoleonics Ultimate Edition"/>
+  </VASSAL.build.module.Documentation>
+  <VASSAL.build.module.PlayerRoster buttonKeyStroke="" buttonText="Retire" buttonToolTip="Switch sides, become observer, or release faction" sides="French,Allies,Solo,French Corps Commander,Allies Corps Commander,French Left Corps Commander,French Centre Corps Commander,French Right Corps Commander,Allies Left Corps Commander,Allies Centre Corps Commander,Allies Right Corps Commander,Allies Prussian Commander"/>
+  <VASSAL.build.module.GlobalOptions autoReport="Always" centerOnMove="Use Preferences Setting" chatterHTMLSupport="Always" hotKeysOnClosedWindows="Never" inventoryForAll="Always" nonOwnerUnmaskable="Use Preferences Setting" playerIdFormat="$PlayerName$" promptString="Opponents can unmask pieces" sendToLocationMoveTrails="Never" storeLeadingZeroIntegersAsStrings="false"/>
+  <VASSAL.build.module.Chatter/>
+  <ccnue.vassal.CCNUEModule/>
+</VASSAL.build.GameModule>

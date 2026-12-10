@@ -1,0 +1,54 @@
+lesson: base-10
+course: base
+title: Leaders on their own
+rules: Rule book (6th printing), pages 7–8
+seed: 10
+player: BOTTOM
+hand: BOTTOM PROBE_CENTER ATTACK_CENTER SCOUT_LEFT PROBE_RIGHT ASSAULT_LEFT
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+scenario:
+name: Lesson 10 — Leaders on their own
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 8,8
+unit: BOTTOM FRENCH LC 9,7
+unit: BOTTOM FRENCH LN 2,8
+unit: TOP BRITISH LN 6,3
+unit: TOP BRITISH LN 9,2
+leader: BOTTOM FRENCH Delaborde 6,8
+end
+
+step:
+light: 6,8
+say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.
+
+step:
+say: Play <b>Probe Center</b>.
+do: PLAY_CARD|PROBE_CENTER
+
+step:
+say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
+do: ORDER|@L6,8
+done: Only the Leader is ordered: the unit stays where it is.
+
+step:
+say: Press <b>Done ordering</b>.
+do: ORDERS_DONE
+
+step:
+light: 8,8
+say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
+do: MOVE|@L6,8|8,8
+done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
+
+step:
+say: A Leader on his own does not battle, so with nothing else to move or battle, your turn is over.
+
+try:
+from: start
+say: Order Delaborde on his own again and attach him to the Light Cavalry.
+goal: at @L6,8 9,7
+success: The Light Cavalry now has a Leader: it may ignore 1 flag.

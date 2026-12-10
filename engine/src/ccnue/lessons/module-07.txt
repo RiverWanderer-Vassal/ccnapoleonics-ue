@@ -1,0 +1,27 @@
+# Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
+lesson: module-07
+course: module
+title: Rules and player aids
+rules: Using the module
+where: module
+
+step:
+say: Everything you might look up at the table is in the module. The <b>Help</b> menu, at the top of the screen (on a Mac, in the menu bar), holds the <b>Rules</b>: GMT's rule books, the EPIC and Grand Battles rules, and more.
+say: Open <b>Help › Rules</b> and choose any rule book.
+wait: rules.open
+done: The rule books open beside the game, so you can keep playing while you read.
+
+step:
+say: The <b>Player Aids</b> (also in the Help menu) are the reference cards: each army's units, the Terrain Effects chart and the Combat Tables. Open them.
+wait: aids.open
+done: In a game, the hover cards on the battlefield show the same facts for the unit or hex under the pointer.
+
+step:
+say: In a game, the <b>Scenario tour</b> button repeats the battle's tour (objectives, special rules, the units and terrain on the battlefield), and <b>More… › Player Aids</b> opens the aids as well.
+say: A scenario's own special rules are also in the hover card of each objective and in the tour.
+
+try:
+say: Open a rule book and the player aids once more, then press <b>Finish</b>.
+goal: seen rules.open and seen aids.open
+hint: Both are in the <b>Help</b> menu at the top of the screen.
+success: Help is never more than a menu away.

@@ -1,0 +1,79 @@
+lesson: base-08
+course: base
+title: Take Ground and Breakthrough
+rules: Rule book (6th printing), pages 15–16
+seed: 8
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
+hand: TOP PROBE_LEFT PROBE_RIGHT FIRST_STRIKE ATTACK_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: MOVES_DONE
+scenario:
+name: Lesson 8 — Take Ground and Breakthrough
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: FOREST 3,4
+unit: BOTTOM FRENCH LN 6,6
+unit: BOTTOM FRENCH HC 8,6
+unit: BOTTOM FRENCH LN 3,8
+unit: BOTTOM FRENCH FA 7,8
+unit: TOP BRITISH LN 6,5 blocks=1
+unit: TOP BRITISH LT 8,5 blocks=1
+unit: TOP BRITISH FA 8,3
+unit: TOP BRITISH LN 11,2
+end
+
+step:
+light: 6,5 8,5
+say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+
+step:
+say: Attack the British Line Infantry with your Line Infantry.
+do: ATTACK|@6,6|6,5
+check: moved @6,5
+done: The hex is empty.
+
+step:
+light: 6,5
+say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+do: ADVANCE|6,5
+done: Infantry that takes ground may not battle again this turn.
+
+step:
+say: Now attack the British Light Infantry with your Heavy Cavalry.
+do: ATTACK|@8,6|8,5
+check: moved @8,5
+done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+
+step:
+light: 8,5
+say: Advance your Heavy Cavalry into the empty hex.
+do: ADVANCE|8,5
+done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+
+step:
+light: 8,4
+say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+do: ADVANCE|8,4
+done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+
+step:
+light: 8,3
+say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+do: BONUS_ATTACK|8,3
+auto: RESPOND|FIRST_STRIKE
+check: moved @8,6
+done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+
+step:
+say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+do: RETREAT|*
+done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+
+try:
+from: pre
+say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+goal: moved @8,6 and lost @8,3 1
+success: Breakthrough and bonus melee: the strength of cavalry.

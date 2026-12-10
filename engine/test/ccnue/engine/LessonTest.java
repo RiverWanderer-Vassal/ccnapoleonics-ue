@@ -1,0 +1,121 @@
+package ccnue.engine;
+
+import ccnue.lessons.Lesson;
+import java.nio.file.*;
+import java.util.*;
+
+/**
+ * The tutorial lessons (engine/src/ccnue/lessons): each one played through its steps with the first action that fits
+ * each "do", its checks held (that is how the seed is chosen), its Try it yourself shown to be achievable, and its
+ * battlefield shown not to be one of the library's scenarios (Guest Module rules: lessons are never full scenarios).
+ *   java -cp <classes> ccnue.engine.LessonTest [lessons dir] [--seeds N]   (--seeds: find seeds whose checks hold)
+ */
+public final class LessonTest {
+  static final EnumSet<Decision.Kind> MID = EnumSet.of(Decision.Kind.RETREAT, Decision.Kind.LEADER_RETREAT, Decision.Kind.ADVANCE, Decision.Kind.BONUS_ATTACK, Decision.Kind.IGNORE_FLAGS, Decision.Kind.BATTLE_BACK, Decision.Kind.RESPOND, Decision.Kind.LEADER_CHECK, Decision.Kind.SELECT_HEX, Decision.Kind.SELECT_PIECE, Decision.Kind.CHOOSE_CARD);
+  static int fails;
+  static void check(boolean ok, String what) { if (!ok) fails++; System.out.println((ok ? "ok   " : "FAIL ") + what); }
+  public static void main(String[] a) throws Exception {
+    // an attack with Combined Arms artillery added still fits the step's attack (Mark, 13 Nov 2026)
+    check(Lesson.matches("BONUS_ATTACK|8,3|5", "BONUS_ATTACK|8,3") && Lesson.matches("ATTACK|2|6,5|5|7", "ATTACK|2|*") && !Lesson.matches("ATTACK|2|6,4|5", "ATTACK|2|6,5") && !Lesson.matches("ADVANCE|8,4|x", "ADVANCE|8,4"), "matching: Combined Arms artillery may join a step's attack");
+    Path dir = Paths.get(a.length > 0 && !a[0].startsWith("--") ? a[0] : "engine/src/ccnue/lessons");
+    int seeds = 0; for (int i = 0; i < a.length; i++) if (a[i].equals("--seeds")) seeds = Integer.parseInt(a[i + 1]);
+    Set<String> library = new HashSet<>(); for (String t : Scenario.builtIn()) library.add(units(Scenario.parse(t)));
+    List<String> ids = new ArrayList<>(); for (String l : Files.readAllLines(dir.resolve("index.txt"))) if (!l.trim().isEmpty() && !l.startsWith("#")) ids.add(l.trim());
+    // the module course's words: every "key:" a lesson points at or waits for is one of the module's strings
+    Properties en = new Properties();
+    Path props = dir.resolve("../i18n/ccnue_en.properties");
+    if (Files.exists(props)) try (java.io.Reader rd = Files.newBufferedReader(props, java.nio.charset.StandardCharsets.UTF_8)) { en.load(rd); }
+    check(Lesson.signalMatches("click:Display…", "click:display") && Lesson.signalMatches("click:Done ordering (2 ordered)", "click:Done ordering (*") && !Lesson.signalMatches("click:More…", "click:Display"), "signals: matched by their words");
+    for (String id : ids) {
+      Lesson l = Lesson.parse(new String(Files.readAllBytes(dir.resolve(id + ".txt")), "UTF-8"));
+      check(l.id.equals(id), id + ": its id");
+      if (!l.inModule()) check(!library.contains(units(Scenario.parse(l.scenario))), id + ": not a library scenario");
+      if (!en.isEmpty()) {
+        StringBuilder refs = new StringBuilder();
+        for (Lesson.Step st : l.steps) { refs.append(' ').append(st.point); for (List<String> w : st.waits) for (String p : w) refs.append(' ').append(p); }
+        if (l.tryIt != null) refs.append(' ').append(l.tryIt.point).append(' ').append(l.tryIt.goal);
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("key:((?:ui|start|setup)\\.[A-Za-z0-9_.]+)").matcher(refs);
+        List<String> missing = new ArrayList<>(); while (m.find()) if (!en.containsKey(m.group(1))) missing.add(m.group(1));
+        check(missing.isEmpty(), id + ": its anchors and signals name the module's strings" + (missing.isEmpty() ? "" : " — missing " + missing));
+      }
+      if (seeds > 0) {
+        List<Long> good = new ArrayList<>(); long keep = l.seed;
+        for (long s = 1; s <= seeds && good.size() < 8; s++) { l.seed = s; try { if (play(l, false) == null) good.add(s); } catch (RuntimeException e) { } }
+        l.seed = keep; System.out.println("     " + id + ": seeds whose checks hold: " + good);
+      }
+      String why = play(l, true);
+      check(why == null, id + ": steps played through" + (why == null ? "" : " — " + why));
+    }
+    System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
+    if (fails > 0) System.exit(1);
+  }
+  static String units(Scenario s) { List<String> u = new ArrayList<>(); for (String[] x : s.units) u.add(String.join(" ", x)); Collections.sort(u); return s.cols + "x" + s.rows + u; }
+  /** null when the lesson plays through, else what went wrong. */
+  static String play(Lesson l, boolean tryToo) {
+    LessonGame lg = new LessonGame(l);
+    for (int si = 0; si < l.steps.size(); si++) {
+      Lesson.Step st = l.steps.get(si);
+      int guard = 0;
+      while (!lg.canNext()) {
+        if (++guard > 50) return "step " + (si + 1) + " never done (decision " + (lg.game == null ? "none" : lg.game.decision()) + ")";
+        if (lg.line >= st.lines.size()) {   // its actions made: the module's signals it waits for, as the UI would give them
+          boolean any = false;
+          for (int i = 0; i < st.waits.size(); i++) if (!lg.waitsSeen.contains(i)) { String p = st.waits.get(i).get(0); if (lg.signal(p.endsWith("*") ? p.substring(0, p.length() - 1) + "x" : p) != LessonGame.Result.REFUSED) any = true; }
+          if (!any) return "step " + (si + 1) + ": its waits are never seen";
+          continue;
+        }
+        Lesson.Line ln = st.lines.get(lg.line);
+        Action pick = null;
+        for (Action c : lg.candidates()) { for (String p : ln.alternatives) if (Lesson.matches(c.core(), lg.resolve(p))) { pick = c; break; } if (pick != null) break; }
+        if (pick == null) return "step " + (si + 1) + ": no action fits " + ln.alternatives + " (decision " + lg.game.decision() + ")";
+        LessonGame.Result r = lg.act(pick);
+        if (r == LessonGame.Result.REFUSED) return "step " + (si + 1) + ": refused " + pick.core();
+      }
+      for (String c : st.checks) if (!lg.holds(c)) return "step " + (si + 1) + ": check failed: " + c;
+      if (lg.game == null) { lg.next(); continue; }
+      // a step ending mid-action (a retreat or advance to click, say) must be followed by a step that asks for it, or
+      // the player is stuck: his click is refused (Mark, 13 Nov 2026: Retire and Reform's retreat in lesson 13)
+      Decision d = lg.game.decision();
+      if (d != null && d.side == lg.player && MID.contains(d.kind)) {
+        Lesson.Step nx = si + 1 < l.steps.size() ? l.steps.get(si + 1) : null;
+        boolean asked = false;
+        if (nx != null && !nx.lines.isEmpty() && !nx.lines.get(0).auto)
+          for (Action c : lg.candidates()) for (String p : nx.lines.get(0).alternatives) if (Lesson.matches(c.core(), lg.resolve(p))) asked = true;
+        if (!asked) return "step " + (si + 1) + " ends with the player's " + d.kind + " to make, and no step asks for it";
+      }
+      lg.next();
+    }
+    if (!tryToo || l.tryIt == null || l.tryIt.goal.equals("none")) return null;
+    if (lg.game == null) {   // the module course: its goal is signals seen
+      lg.startTry(); if (lg.goalMet()) return "the try's goal holds before anything is done";
+      LessonGame.Result res = LessonGame.Result.REFUSED;
+      for (String c : l.tryIt.goal.split("\\s+and\\s+")) { String[] w = c.trim().split("\\s+"); if (!w[0].equals("seen")) return "a module try's goal may only be signals seen: " + c; res = lg.signal(w[1].endsWith("*") ? w[1].substring(0, w[1].length() - 1) + "x" : w[1]); }
+      return res == LessonGame.Result.TRY_SUCCESS ? null : "its signals do not meet the goal";
+    }
+    if (!l.tryIt.solve.isEmpty()) {   // a way to the goal written in the lesson ("solve:" lines): played as written
+      LessonGame.TRY_SEEDS = new Random(1); lg.startTry();
+      LessonGame.Result res = null;
+      for (String sv : l.tryIt.solve) { try { res = lg.act(Action.decode(lg.resolve(sv))); } catch (IllegalArgumentException e) { return "its solve line is refused: " + sv + " (" + e.getMessage() + ")"; } if (res == LessonGame.Result.REFUSED) return "its solve line is refused: " + sv; }
+      return res == LessonGame.Result.TRY_SUCCESS ? null : "its solve lines do not meet the goal";
+    }
+    Random r = new Random(1);
+    LessonGame.TRY_SEEDS = new Random(1);   // each try rolls fresh dice: the same fresh dice on every run of the test
+    for (int attempt = 0; attempt < 400; attempt++) {
+      lg.startTry();
+      if (lg.goalMet()) return "the try's goal holds before anything is done";
+      for (int k = 0; k < 80; k++) {
+        List<Action> cs = lg.candidates(); if (cs.isEmpty()) break;
+        // prefer doing something over ending a phase
+        List<Action> doing = new ArrayList<>(); for (Action c : cs) if (!c.core().endsWith("_DONE")) doing.add(c);
+        List<Action> attacks = new ArrayList<>(); for (Action c : cs) if (c.type == Action.Type.ATTACK || c.type == Action.Type.BONUS_ATTACK) attacks.add(c);
+        Action pick = !attacks.isEmpty() && r.nextInt(3) > 0 ? attacks.get(r.nextInt(attacks.size()))   // a battle on offer is usually taken
+          : !doing.isEmpty() && r.nextInt(6) > 0 ? doing.get(r.nextInt(doing.size())) : cs.get(r.nextInt(cs.size()));
+        LessonGame.Result res;
+        try { res = lg.act(pick); } catch (IllegalArgumentException e) { continue; }
+        if (res == LessonGame.Result.TRY_SUCCESS) { System.out.println("     " + l.id + ": try achieved on attempt " + (attempt + 1)); return null; }
+        if (res == LessonGame.Result.TRY_OVER) break;
+      }
+    }
+    return "the try's goal was never reached in 400 random attempts";
+  }
+}

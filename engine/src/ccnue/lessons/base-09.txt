@@ -1,0 +1,52 @@
+lesson: base-09
+course: base
+title: Leaders in combat
+rules: Rule book (6th printing), pages 12–14
+seed: 9
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: MOVES_DONE
+scenario:
+name: Lesson 9 — Leaders in combat
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+unit: BOTTOM FRENCH LN 6,6
+unit: BOTTOM FRENCH FA 7,8
+unit: BOTTOM FRENCH LN 3,8
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH HC 10,3
+leader: TOP BRITISH Wellesley 6,5
+end
+
+step:
+light: 6,5
+say: Wellesley is attached to the British Line Infantry. The unit may ignore 1 flag while he is with it. A Leader is also a target himself: when his unit is hit, he may fall.
+
+step:
+say: Attack the British Line Infantry in melee with your Line Infantry.
+do: ATTACK|@6,6|6,5
+check: lost @6,5 1
+done: The unit lost at least 1 block, so its Leader must take a <b>Leader casualty check</b>.
+
+step:
+say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
+do: RESPOND|LEADER_CHECK
+done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
+
+step:
+light: 6,5
+say: The hex in front of your infantry is now empty, so it may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>.
+do: ADVANCE|6,5 or DECLINE
+
+step:
+say: A Leader on his own in a hex may be attacked too. Units roll only their sabres against him, so a lone Leader is hard to hit, but he must retreat if he is attacked.
+
+try:
+from: pre
+say: Attack Wellesley's unit with both of your ordered units. Remove at least 1 block from it.
+goal: lost @6,5 1
+success: Every hit on his unit puts the Leader at risk.

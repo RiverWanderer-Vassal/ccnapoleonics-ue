@@ -1,0 +1,52 @@
+# Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
+lesson: module-02
+course: module
+title: Choosing a scenario
+rules: Using the module
+where: module
+
+step:
+open: browser
+point: name:coach.browser.list
+say: This is the <b>scenario browser</b>. The list on the left holds every battle, grouped by box: the base game, each expansion, then the Community scenarios.
+say: Click a scenario in the list.
+wait: browser.select
+done: Its battlefield is shown in the preview, with the armies, the Victory Banners needed and the special rules beside it.
+
+step:
+point: name:coach.browser.search
+say: To find a battle quickly, type part of its name, its code, a year or a commander in the <b>Search</b> box: try <i>Rolica</i>.
+wait: browser.search
+done: The list now shows only the battles that match. Clear the box to see them all again.
+
+step:
+point: name:coach.browser.format name:coach.browser.length
+say: The <b>Format</b> and <b>Length</b> filters narrow the list: standard battles, EPIC or Grand Battles, and how long a battle usually lasts. Choose a length.
+wait: browser.filter
+done: Filters and search work together. Set them back to <i>All</i> when you are done.
+
+step:
+point: key:ui.browser.tour
+say: <b>Battlefield tour</b> lights the battle's objectives and special rules on the preview, one at a time. It is a good habit before any new battle. Press it now.
+wait: click:key:ui.browser.tour
+done: The same tour is offered when a game starts, and later from the <b>Scenario tour</b> button.
+
+step:
+point: key:ui.browser.playAs key:ui.browser.opponent
+say: <b>Play as</b> chooses your side: one army, or both (playing solo). When you play one side alone, <b>Opponent</b> chooses who plays the other: the computer, or another person.
+
+step:
+point: key:ui.browser.manualStart
+say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
+
+step:
+point: key:ui.browser.start
+say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
+
+try:
+say: Find the battle of <b>Vimeiro</b> (search for it) and take its battlefield tour. Then press <b>Finish</b>.
+point: name:coach.browser.search key:ui.browser.tour
+goal: seen browser.search and seen click:key:ui.browser.tour
+hint: Type <i>Vim</i> in the Search box, then click the battle in the list.
+hint: The <b>Battlefield tour</b> button is under the preview.
+success: You can find any battle and see what makes it special before you play it.

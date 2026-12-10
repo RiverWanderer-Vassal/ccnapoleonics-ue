@@ -1,0 +1,83 @@
+lesson: base-06
+course: base
+title: Melee
+rules: Rule book (6th printing), pages 11–12
+seed: 314
+options: CONFIRM_ROLLS FIX_1111
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: MOVES_DONE
+scenario:
+name: Lesson 6 — Melee
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: FOREST 3,4
+terrain: HILL 10,3
+unit: BOTTOM FRENCH LN 6,6
+unit: BOTTOM FRENCH LC 8,6
+unit: BOTTOM FRENCH LN 3,8
+unit: BOTTOM FRENCH FA 7,8
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 8,5
+unit: TOP BRITISH HC 11,3
+unit: TOP BRITISH FA 4,2
+end
+
+step:
+light: 6,6 8,6 6,5 8,5
+say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+
+step:
+light: 7,8 8,5
+say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+do: ATTACK|@7,8|8,5
+do: RESPOND|READY
+done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+
+step:
+say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+do: ATTACK|@6,6|6,5
+done: The attack is set up: the die on the British unit shows how many dice you will roll.
+
+step:
+say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+do: RESPOND|READY
+check: at @6,5 6,5 and at @6,6 6,6
+done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+
+step:
+say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+do: RESPOND|NONE|**
+done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+
+step:
+say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+do: ATTACK|@8,6|8,5
+do: RESPOND|READY
+check: at @8,5 8,5
+done: The British unit held its hex, so it battles back.
+
+step:
+say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+do: RESPOND|NONE|**
+done: It rolled a flag.
+
+step:
+light: 8,7 9,7
+say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+do: RETREAT|*
+done: Flags and retreats are the next lesson.
+
+step:
+say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+
+try:
+from: pre
+say: Attack again with both units, and remove at least 1 block from each British unit.
+goal: lost @6,5 1 and lost @8,5 1
+success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.

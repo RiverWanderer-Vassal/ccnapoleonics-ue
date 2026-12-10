@@ -1,0 +1,81 @@
+# Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
+lesson: module-04
+course: module
+title: The game window
+rules: Using the module
+seed: 1
+player: BOTTOM
+hand: BOTTOM PROBE_CENTER ATTACK_CENTER SCOUT_LEFT PROBE_RIGHT ASSAULT_LEFT
+scenario:
+name: Module lesson 4 — The game window
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 7,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+leader: BOTTOM FRENCH Delaborde 6,8
+leader: TOP BRITISH Wellesley 11,2
+end
+
+step:
+point: region:map.board
+say: This is a game window, with a small practice battlefield. You command the <b>French</b> at the bottom; the British are at the top. The battlefield is the large area in the middle.
+say: The line above the battlefield always says what to do next.
+
+step:
+point: name:coach.hand
+say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its card shows how it moves and battles.
+wait: hover
+done: Hovering works on units, Leaders, terrain, cards and objectives. How much it shows is a Display choice.
+
+step:
+point: region:map.zoomIn
+say: The buttons down the right edge of the battlefield are the <b>map buttons</b>. Zoom in with <b>+</b> (or Ctrl/Cmd + scroll wheel; drag the battlefield to move it).
+wait: map.zoomIn
+done: Zoomed in.
+
+step:
+point: region:map.fit
+say: The third button shows the <b>whole battlefield</b> again.
+wait: map.fit
+done: The one below it puts the battlefield in a window of its own, for a second screen.
+
+step:
+point: region:map.los
+say: The eye is the <b>line of sight</b> tool: click it, then drag from one hex to another. The line is blue where the view is clear and red where it is blocked. Try it.
+wait: map.los
+done: Click the eye again to put it away.
+
+step:
+point: key:ui.panel.display
+say: <b>Display…</b> holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, hover cards, animations, sounds. Open it and have a look.
+wait: click:key:ui.panel.display
+done: A choice made here is for this game; the defaults for new games are in Preferences.
+
+step:
+point: key:ui.panel.more
+say: <b>More…</b> holds the rest: the player aids, the game's options, the battlefield in its own window, and more.
+wait: click:key:ui.panel.more
+
+step:
+point: name:coach.undo name:coach.redo name:coach.rulesOff
+say: The arrows take back a step and put it back (Undo also with Ctrl/Cmd + Z). Online, a step that showed new information, such as a dice roll or a card drawn, can't be taken back.
+say: <b>Turn rules off…</b> is Manual: for fixing something by hand, as at the table.
+
+try:
+say: Look around as long as you like: hover over the units and terrain, zoom, open the menus. Then press <b>Finish</b>.
+success: Next: playing a turn.

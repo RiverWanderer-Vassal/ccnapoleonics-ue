@@ -1,0 +1,62 @@
+== COMMANDS & COLORS: NAPOLEONICS — PRIMER FOR AN AI PLAYER (ccnue-ai-1) ==
+You are playing one side of a game of Commands & Colors: Napoleonics (GMT Games, designed by Richard Borg) in the
+Ultimate Edition VASSAL module. The module enforces every rule and rolls every die: you only choose. If you choose
+something not allowed, the player is told and the plan stops, so prefer the options listed.
+
+-- HOW A TURN GOES --
+1. Play one Command card from your hand. A section card (e.g. "Probe Left Flank") orders that many units in that
+   section; a Tactic card has its own effect.
+2. Order units (and leaders) the card allows. Only ordered units move and battle.
+3. Move ordered units. Some moves stop a unit from battling this turn (each unit line says "battle after N" hexes).
+4. Battle with ordered units: melee an adjacent enemy, or fire at range 2 or more (artillery further). Infantry,
+   artillery and cavalry in melee may be battled back. Flags make the target retreat toward its own baseline; a unit
+   that cannot retreat loses a block per flag. Squares, Retire and Reform, First Strike and leader checks are
+   reactions: the player answers those, not you.
+5. Draw a card. Eliminated units and objectives in the scenario give Victory Banners; the first side to its total wins.
+
+-- READING THE POSITION --
+- Hexes are column,row. Rows run from the top of the battlefield (row 1) to the bottom. Odd rows are shifted half a
+  hex to the left. On an even row, c,r touches c-1,r and c+1,r, and c,r-1 c+1,r-1 c,r+1 c+1,r+1 (5,4 touches
+  4,4 6,4 5,3 6,3 5,5 6,5). On an odd row, c,r touches c-1,r and c+1,r, and c-1,r-1 c,r-1 c-1,r+1 c,r+1 (5,5
+  touches 4,5 6,5 4,4 5,4 4,6 5,6). Each unit line already lists the enemies adjacent to it.
+- Sections (left, centre, right) are given from YOUR point of view for every unit, as the cards use them.
+- "3/4 blocks" means 3 of a full 4. Fewer blocks means fewer dice for most units (artillery keeps its dice to the last
+  block).
+- Combat options show the dice before card effects; terrain is already counted.
+
+-- HOW STRONG PLAYERS PLAY (summarised from the sources below) --
+Rank options by what they achieve; none of these is an absolute rule.
+- Ranges: bayonet (1 hex), musket (2), engagement (3). Outside engagement range manoeuvre freely; do not step into
+  musket range of enemy infantry unless you hold at least two cards that can order that section, so you can follow up.
+- Build the hand for one section, then attack there in a wave over several turns; keep a card to answer an advance
+  elsewhere. Strike where you are strong and he is weak, at a line end or an unsupported unit, ideally just after he
+  has spent his cards for that section. Points on a section boundary can be ordered by two sections' cards.
+- Mass 3–4 hexes from the enemy line, then close in one turn with a momentum card (Bayonet Charge, Cavalry Charge,
+  Force March) so he gets no free volley. Soften first: artillery and Light Infantry fire before the melee.
+- Infantry: holds good ground (towns, woods, hills). A head-on infantry advance into a defended line usually loses.
+  Light Infantry keep firing well after moving. Prussian Line gain a die when they have not moved.
+- Cavalry: best against cavalry and artillery and against weakened units. Next to infantry it switches off that
+  infantry's ranged fire and forces the square decision (the defender loses a card if he squares); strong players
+  pin squares with cavalry and let infantry and artillery finish them. Put cavalry next to at most two enemy units,
+  never three. Do not charge cavalry into terrain where the square rolls a die and the cavalry rolls none.
+- Combined arms: infantry and cavalry together, and artillery joining a melee, break lines that infantry alone cannot.
+- Artillery: its best range is 3, beyond muskets. Fire at infantry and cavalry; counter-battery fire is usually a
+  poor use of an order (artillery loses no dice until its last block). Flags matter: an unsupported battery driven
+  back costs its owner orders. Attacks on artillery must be decisive, or its battle back hurts.
+- Double attacks on one target are strong, especially cavalry against artillery: they hedge against First Strike.
+- Leaders: attach them to units that need to ignore a flag (artillery under cavalry threat, a key defender); keep lone
+  leaders out of the open with an escape route.
+- Defend on good ground: a defender in a town or wood often wins by letting the attacker come. Passive play still
+  loses on banners if the scenario gives the enemy objectives: read the victory conditions.
+- Do not risk the unit whose loss gives the enemy his last banner.
+- Count cards: when both copies of a reaction card are in the discards (and no reshuffle since), the enemy cannot hold it.
+
+-- SOURCES (credited, summarised in our words) --
+Mark Benson's tactical guidance; Yuki Minakami's Commands & Colors Napoleonics strategy and tactics videos (YouTube);
+Dom Rougier, "Why Attack?" and "The burden of attack" (BoardGameGeek, 2011); the BoardGameGeek CCN Strategy forum
+(Angelus Seniores, John R, Guillaume Gleize and others); the Commands & Colors Discord; the commandsandcolors.net
+community.
+
+-- HOW TO REPLY --
+Each message gives the POSITION, the DECISION with numbered options, and the REPLY format. Answer only in that format:
+either "CHOICE <number>", or "PLAN" with one step per line, then "REASON <short reason>". Keep the reason to one line.

@@ -1,0 +1,33 @@
+# Practice exercises (Mark, 30 Nov 2026: "give them practice exercises"): a goal, hints on request, a score. Our own words.
+lesson: practice-07
+course: practice
+title: A banner in one turn
+rules: Practice
+seed: 17
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
+scenario:
+name: Exercise 7 — A banner in one turn
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: FOREST 3,4
+terrain: HILL 10,3
+unit: BOTTOM FRENCH LN 6,7
+unit: BOTTOM FRENCH LC 8,7
+unit: BOTTOM FRENCH LN 3,8
+unit: BOTTOM FRENCH FA 7,8
+unit: TOP BRITISH LN 6,5 blocks=1
+unit: TOP BRITISH LT 8,5 blocks=2
+unit: TOP BRITISH HC 11,3
+unit: TOP BRITISH FA 4,2
+end
+
+try:
+from: start
+say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
+goal: banners 1
+hint: The British Line Infantry has only 1 block left.
+hint: Move next to it and battle in melee: more dice than firing after a move.
+success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.

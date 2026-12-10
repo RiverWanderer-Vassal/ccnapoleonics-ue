@@ -1,0 +1,40 @@
+# Practice exercises (Mark, 30 Nov 2026: "give them practice exercises"): a goal, hints on request, a score. Our own words.
+lesson: practice-01
+course: practice
+title: The best card
+rules: Practice
+seed: 11
+player: BOTTOM
+hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT
+scenario:
+name: Exercise 1 — The best card
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 7,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+leader: BOTTOM FRENCH Delaborde 6,8
+leader: TOP BRITISH Wellesley 11,2
+end
+
+try:
+from: start
+say: Play the card that orders the <b>most units</b> in this position, and order as many units as it allows.
+goal: played ATTACK_CENTER and orders 3
+hint: Count your units in each section. A unit on a section line counts for both sections.
+hint: Assault Left orders one unit for each card in your hand, but only in the Left section.
+success: Attack Center: 3 orders, and 3 good units in the Center to use them.

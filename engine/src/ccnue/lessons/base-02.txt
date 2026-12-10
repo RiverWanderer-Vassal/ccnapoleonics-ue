@@ -1,0 +1,54 @@
+lesson: base-02
+course: base
+title: Playing a Command card
+rules: Rule book (6th printing), page 6
+seed: 2
+player: BOTTOM
+hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT
+scenario:
+name: Lesson 2 — Playing a Command card
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 7,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+end
+
+step:
+say: Your hand of <b>Command cards</b> is at the bottom left of the screen. Each turn begins with playing one Command card.
+say: Hover over a card to read it.
+
+step:
+light: SECTIONS
+say: Most Command cards are <b>Section cards</b>: each orders units or Leaders in one section. <b>Scout</b> orders 1, <b>Probe</b> 2, <b>Attack</b> 3,
+say: and <b>Assault</b> one for each card in your hand, the Assault card included.
+
+step:
+light: 9,8
+say: A unit in a hex crossed by a section line, like your Light Cavalry here, is in both sections: a card for either section may order it.
+
+step:
+light: 5,8 6,8 7,8 7,9 9,8
+say: Play <b>Probe Center</b>: click the card in your hand, or drag it onto the battlefield.
+do: PLAY_CARD|PROBE_CENTER
+done: Probe Center is played: it orders up to 2 of your units in the Center section. The next lesson covers ordering units.
+
+try:
+from: start
+say: Which card in your hand orders the most units in this position? Count your units in each section, then play that card.
+goal: played ATTACK_CENTER
+success: Correct: Attack Center orders 3 of your 5 units in the Center section. Each of the other cards orders only 1 or 2 units in this position.

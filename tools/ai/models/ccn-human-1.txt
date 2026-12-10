@@ -1,0 +1,13 @@
+# CCN look-ahead position score fitted to players' games (fit_eval_human.py --residual --l2 100): 271 won games, C&C.net tournaments and the CACCN league, v4/v5 logs, 15 Nov 2026.
+(intercept) = 0.000290
+banner = 0.076598
+close = 0.453694
+block = 0.123432
+fragile = -0.062550
+threat = 0.174020
+chance = 0.173962
+dist = 0.048201
+support = -0.038272
+cover = 0.027829
+obj_held = 0.087257
+obj_near = -0.039058

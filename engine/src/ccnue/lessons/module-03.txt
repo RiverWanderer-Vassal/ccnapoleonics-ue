@@ -1,0 +1,28 @@
+# Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
+lesson: module-03
+course: module
+title: How much the module does for you
+rules: Using the module
+where: module
+
+step:
+open: front
+say: The module knows the rules, so it can do as much or as little of the work as you like. You choose a <b>play level</b>:
+say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
+say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
+
+step:
+point: key:setup.aboutButton
+say: The <b>Quick setup</b> asks how you like to play and sets the module up to suit you: your name, how much the module does, how the battlefield looks and sounds. Open it now.
+wait: click:key:setup.aboutButton
+done: Walk through its pages, choosing what suits you. Each answer marked with a star is the usual choice. It ends on the About page.
+
+step:
+say: You can change everything later. In a game, <b>Display…</b> holds every look option for that game, and <b>More…</b> the rest. The defaults for new games are in Vassal's <b>Preferences</b>.
+say: <b>Turn rules off…</b>, in a game, switches to Manual for a moment (to fix something by hand, say) and back again. Online, your opponent is asked first.
+
+try:
+say: Run the <b>Quick setup</b> through to the end, then press <b>Finish</b>.
+point: key:setup.aboutButton
+goal: seen click:key:setup.aboutButton
+success: The module is now set up the way you like to play.

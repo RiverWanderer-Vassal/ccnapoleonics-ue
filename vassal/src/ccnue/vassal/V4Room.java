@@ -1,0 +1,118 @@
+package ccnue.vassal;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+
+import VASSAL.build.GameModule;
+import VASSAL.chat.ChatServerConnection;
+import VASSAL.chat.Room;
+import ccue.engine.Side;
+
+/**
+ * The hidden v4 player in a v4 room (live UE to v4 bridge, phase 2 room spike). Run in its own Java by V4Launch: opens
+ * the certified v4 module out of sight, connects to the Vassal server under the v4 module's own name, joins the named
+ * room, takes the game the room sends, and keeps everything the room forwards in v4's own log (V4Live). Whenever the game
+ * moves on it writes the log so far, for UE's turn reader. It stops when the stop file appears or UE goes away.
+ *
+ * The side it takes in the room's game is -Dv4room.side (v4's own name: "French" or "Allies").
+ *
+ * Lines it prints for UE: "V4ROOM connected", "V4ROOM rooms <names>", "V4ROOM joined <room>", "V4ROOM synched",
+ * "V4ROOM log <steps>", "V4ROOM FAILED <why>".
+ */
+public final class V4Room {
+  public static void main(String[] a) throws Exception {
+    if (a.length < 5) { System.out.println("usage: V4Room <v4 .vmod> <player name> <room> <out .vlog> <stop file>"); System.exit(64); }
+    int code = 0;
+    try { new V4Room().run(Paths.get(a[0]), a[1], a[2], Paths.get(a[3]), Paths.get(a[4])); }
+    catch (Throwable t) { System.out.println("V4ROOM FAILED " + t); t.printStackTrace(System.out); code = 1; }
+    System.out.flush();
+    Runtime.getRuntime().halt(code);
+  }
+
+  void run(Path v4mod, String name, String roomName, Path out, Path stop) throws Exception {
+    V4Play p = new V4Play(null, v4mod, out, System.out);
+    p.playerName.put(Side.BOTTOM, name); p.playerName.put(Side.TOP, name);
+    // the player's own Vassal password (Mark, 8 Dec 2026: the legacy settings), so v4 knows them as the side they hold;
+    // handed over in a private file that is read once and deleted, never on the command line or in any output
+    String sf = System.getProperty("v4room.secretFile");
+    if (sf != null) {
+      Path f = Paths.get(sf);
+      try { String pw = new String(Files.readAllBytes(f), StandardCharsets.UTF_8).trim(); if (!pw.isEmpty()) p.secret = pw; }
+      finally { Files.deleteIfExists(f); }
+    }
+    p.wizardSide = System.getProperty("v4room.side", "Allies");   // the v4 side UE's player takes when the room's game arrives
+    p.wizardFallback = "<observer>";
+    p.startVassal();
+    GameModule gm = p.gm;
+    p.onEdt(() -> { gm.getPrefs().setValue(GameModule.REAL_NAME, name); gm.getPrefs().setValue(GameModule.SECRET_NAME, p.secret); return null; });   // the name the room shows
+    ChatServerConnection server = (ChatServerConnection) gm.getServer();
+    String alt = System.getProperty("v4room.server");   // a private server ("host:port"; tests use a local one)
+    if (alt != null && server instanceof VASSAL.chat.HybridClient) {
+      Properties sp = new Properties(); sp.setProperty("type", "private");
+      sp.setProperty("nodeHost", alt.substring(0, alt.lastIndexOf(':'))); sp.setProperty("nodePort", alt.substring(alt.lastIndexOf(':') + 1));
+      p.onEdt(() -> { ((VASSAL.chat.HybridClient) server).setDelegate(VASSAL.chat.ChatServerFactory.build(sp)); return null; });
+    }
+    // (Vassal's own client rebuilds its server from the address book when connecting: a private one is connected direct)
+    p.onEdt(() -> { if (alt != null && server instanceof VASSAL.chat.HybridClient) ((VASSAL.chat.HybridClient) server).getDelegate().setConnected(true); else server.setConnected(true); return null; });
+    for (int i = 0; i < 150 && !server.isConnected(); i++) Thread.sleep(200);
+    if (!server.isConnected()) throw new IOException("could not connect to the Vassal server");
+    say("connected");
+    Room room = null;
+    for (int i = 0; i < 300 && room == null; i++) {   // up to a minute for the room list (and for the room to be opened)
+      Thread.sleep(200);
+      Room[] rs = server.getAvailableRooms();
+      if (rs != null) for (Room r : rs) if (r.getName().trim().equalsIgnoreCase(roomName.trim())) room = r;
+      if (i % 25 == 0 && rs != null) { StringBuilder b = new StringBuilder(); for (Room r : rs) b.append(r.getName()).append(" | "); say("rooms " + b); }
+    }
+    if (room == null) throw new IOException("no room named \"" + roomName + "\" in " + gm.getGameName());
+    final Room join = room;
+    p.onEdt(() -> { server.setRoom(join); return null; });
+    say("joined " + join.getName());
+    final int[] heard = { 0 }; final long[] arriving = { 0 };
+    java.beans.PropertyChangeListener hear = e -> {
+      heard[0]++;
+      String m = String.valueOf(e.getNewValue());
+      if (m.startsWith("begin_save")) { arriving[0] = System.currentTimeMillis(); say("loading"); }   // the owner's game, on its way in
+      if (Boolean.getBoolean("v4room.trace")) say("heard " + m.length() + " " + m.replace('\n', ' ').replace('\t', ' ').substring(0, Math.min(90, m.length())));
+    };
+    server.addPropertyChangeListener(ChatServerConnection.INCOMING_MSG, hear);
+    // The room's owner sends the game (Vassal asks on joining); it has arrived once the game is started and the board has
+    // been still a while. A big game takes minutes to set up on an older Mac: while one is arriving it is never asked for
+    // again (each answer starts the set-up over). Up to 10 minutes in all.
+    long t0 = System.currentTimeMillis(), lastAsk = t0;
+    for (int quiet = 0, last = -1; quiet < 15 && System.currentTimeMillis() - t0 < 600_000; ) {
+      Thread.sleep(200);
+      boolean started = (Boolean) p.onEdt(() -> gm.getGameState().isGameStarted());
+      long now = System.currentTimeMillis();
+      if (!started && arriving[0] == 0 && now - lastAsk > 20_000 && join instanceof VASSAL.chat.node.NodeRoom) {
+        lastAsk = now;
+        VASSAL.chat.Player owner = ((VASSAL.chat.node.NodeRoom) join).getOwningPlayer();
+        Room cur = server.getRoom();
+        if (cur instanceof VASSAL.chat.node.NodeRoom && ((VASSAL.chat.node.NodeRoom) cur).getOwningPlayer() != null) owner = ((VASSAL.chat.node.NodeRoom) cur).getOwningPlayer();
+        say("asking " + owner + " for the game");
+        if (owner != null) { final VASSAL.chat.Player o = owner; p.onEdt(() -> { new VASSAL.chat.ui.SynchAction(o, server).actionPerformed(null); return null; }); }
+      }
+      if (!started && arriving[0] != 0 && now - arriving[0] > 240_000) arriving[0] = 0;   // nothing came of it after 4 minutes: ask again
+      int n = started ? (Integer) p.onEdt(() -> V4Play.pieces(V4Play.map(V4Play.MAIN)).size()) : -1;
+      quiet = started && n > 0 && n == last ? quiet + 1 : 0; last = n;
+    }
+    if (!(Boolean) p.onEdt(() -> gm.getGameState().isGameStarted()))
+      throw new IOException(arriving[0] != 0 ? "the room's game did not finish loading in 10 minutes" : "the room's owner sent no game (heard " + heard[0] + " messages)");
+    say("synched");
+    V4Live live = new V4Live(gm, out);
+    live.begin();
+    if (!Boolean.getBoolean("v4room.noRestore")) new V4Restore(gm, live).begin();   // an undone card draw or dice roll is put back
+    live.snapshot(); say("log 0");
+    int seen = 0;
+    while (!Files.exists(stop)) {
+      Thread.sleep(1000);
+      if (live.incoming != seen) { seen = live.incoming; live.snapshot(); say("log " + seen); }
+      if (!server.isConnected()) { say("disconnected"); break; }
+    }
+    live.end();
+    p.onEdt(() -> { server.setConnected(false); return null; });   // leaves the room cleanly: never two of one player
+  }
+  static void say(String s) { System.out.println("V4ROOM " + s); System.out.flush(); }
+}

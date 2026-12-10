@@ -1,0 +1,71 @@
+# Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
+lesson: module-05
+course: module
+title: Cards, orders and moves
+rules: Using the module
+seed: 4
+player: BOTTOM
+hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT
+scenario:
+name: Module lesson 5 — Cards, orders and moves
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 8,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+leader: BOTTOM FRENCH Delaborde 6,8
+leader: TOP BRITISH Wellesley 11,2
+end
+
+step:
+point: name:coach.hand
+say: A turn begins with a Command card. Play <b>Attack Center</b>: drag it from your hand onto the battlefield, or click it. (The rules course explains each card: this course is about the module's controls.)
+do: PLAY_CARD|ATTACK_CENTER
+done: The card is played. The units it may order are lit.
+
+step:
+say: Click units to <b>order</b> them: order the 2 Line Infantry units in the Center, either side of the Leader, and the Light Cavalry on the section line. A second click takes an order back.
+do: ORDER|@5,8 or ORDER|@6,8 or ORDER|@9,8 x3
+done: Every order is given.
+
+step:
+say: Now the <b>click-through</b>: with every order given, simply click one of your ordered units. Ordering ends and that unit is picked up, ready to move. (Pressing <b>Done ordering</b>, or double-clicking an ordered unit, does the same.)
+say: Clicking an unordered unit instead swaps an order onto it.
+do: ORDERS_DONE
+done: Movement has begun.
+
+step:
+say: The hexes your unit may move to are lit. Click one, or drag the unit there. Move a Line Infantry unit 1 hex forward.
+do: MOVE|@5,8|* or MOVE|@6,8|*
+done: Moved. A wrong move? The Undo arrow, top left, takes it back.
+
+step:
+say: Move the Light Cavalry: it may move up to 3 hexes, and the lit hexes show exactly where.
+do: MOVE|@9,8|*
+
+step:
+point: key:ui.panel.finishMovement
+say: Press <b>Finish movement</b>. <b>F5</b> also goes on to the next step, all through the game (Shift+F5 with the Classic Vassal keys).
+do: MOVES_DONE
+done: Combat is next: the next lesson.
+
+try:
+from: start
+say: Your turn again: play a card, order 3 units and move all 3 of them.
+goal: orders 3 and moved @5,8 and moved @6,8 and moved @9,8
+hint: Attack Center orders 3 units in the Center, the Light Cavalry on the section line included.
+success: That is the module's way of ordering and moving: click, click, click.

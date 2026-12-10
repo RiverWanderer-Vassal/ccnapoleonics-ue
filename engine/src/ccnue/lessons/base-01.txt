@@ -1,0 +1,78 @@
+# Course 1, the base game. Our own words; page numbers from the 2026 rule book (6th printing).
+lesson: base-01
+course: base
+title: The battlefield
+rules: Rule book (6th printing), pages 2–6
+seed: 1
+player: BOTTOM
+hand: BOTTOM PROBE_CENTER ATTACK_CENTER SCOUT_LEFT PROBE_RIGHT ASSAULT_LEFT
+scenario:
+name: Lesson 1 — The battlefield
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 7,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+leader: BOTTOM FRENCH Delaborde 6,8
+leader: TOP BRITISH Wellesley 11,2
+end
+
+step:
+say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.
+say: This first lesson is a tour of the battlefield: press <b>Next</b> to continue.
+
+step:
+light: SECTIONS
+say: The dotted section lines divide the battlefield into three <b>sections</b>: Left Flank, Center and Right Flank, from <i>your</i> side of the battlefield.
+say: Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
+
+step:
+light: UNITS:BOTTOM
+say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
+say: Hover over any unit to see its card: its movement and the battle dice it rolls.
+
+step:
+light: UNITS:TOP
+say: These are the British units you face.
+
+step:
+light: TYPE:FRENCH:LN TYPE:FRENCH:LT
+say: <b>Line Infantry</b> (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
+
+step:
+light: TYPE:FRENCH:LC
+say: <b>Light Cavalry</b> (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
+
+step:
+light: TYPE:FRENCH:FA
+say: <b>Foot Artillery</b> (3 blocks) has the longest range: up to 5 hexes, with fewer battle dice at longer range.
+
+step:
+light: LEADERS
+say: These are the <b>Leaders</b>. A Leader in the same hex as a unit is attached to it, and that unit may ignore 1 flag.
+
+step:
+light: TERRAIN:HILL,FOREST,TOWN
+say: <b>Terrain</b> affects movement and combat: here a Hill, two Forest hexes and a Town. Hover over a terrain hex to see its effects.
+
+step:
+say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
+say: The <b>Player Aids</b> button at the bottom right opens the full reference charts.
+
+try:
+say: Hover over the units, the Leaders and the terrain hexes to see their details. Press <b>Finish</b> when you are ready.
+goal: none

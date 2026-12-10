@@ -1,0 +1,36 @@
+# Practice exercises (Mark, 30 Nov 2026: "give them practice exercises"): a goal, hints on request, a score. Our own words.
+lesson: practice-04
+course: practice
+title: Take the hill
+rules: Practice
+seed: 14
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: MOVES_DONE
+scenario:
+name: Exercise 4 — Take the hill
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 6,5
+terrain: FOREST 3,4
+unit: BOTTOM FRENCH LN 6,6
+unit: BOTTOM FRENCH HC 8,6
+unit: BOTTOM FRENCH LN 3,8
+unit: BOTTOM FRENCH FA 7,8
+unit: TOP BRITISH LN 6,5 blocks=1
+unit: TOP BRITISH LT 8,5 blocks=1
+unit: TOP BRITISH HC 11,3
+unit: TOP BRITISH FA 8,3
+end
+
+try:
+from: pre
+say: Your units are ordered. Drive the British off the <b>hill</b> and <b>take it</b> with one of your units.
+goal: occupy 6,5
+hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
+hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
+success: The hill is yours.

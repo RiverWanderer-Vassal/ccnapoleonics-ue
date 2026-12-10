@@ -1,0 +1,30 @@
+# B001 Rolica (French First Position): British / Allies (TOP). Sections are from the British view:
+# LEFT = columns 10-13 (the British wing: 2 Line, Heavy Cavalry, Horse Artillery; the open east end and hill 12,9),
+# CENTER = columns 5-9 (3 Line, 2 Foot Artillery, the Light Infantry; faces the ridge), RIGHT = columns 1-4 (the Portuguese).
+# Idea: do not storm the ridge. Shoot from the centre, keep the Portuguese out of the French cavalry's reach,
+# and turn the east end of the ridge with the British wing, heading for the baseline hill (12,9).
+
+phase Opening until myturn>=5 or contact
+  LEFT advance
+  CENTER advance
+  RIGHT hold
+  objective 12,9
+
+# The strike: the left wing goes in; the centre is left to the bot (staging, artillery, the musket gate).
+phase Strike until mybanners>=3 or myturn>=13
+  LEFT attack
+  RIGHT hold
+  objective 12,9
+
+# The French are thin by now: everything goes forward, and the Portuguese go for the second hill.
+phase Finish
+  LEFT attack
+  CENTER attack
+  RIGHT advance
+  objective 12,9
+  objective 3,9
+
+# Losing the infantry fight: stop feeding the Portuguese in; the left and the objective hill carry on.
+switch if behind>=2: RIGHT refuse
+# One banner short: take it wherever it is.
+switch if mybanners>=4: LEFT attack, CENTER attack

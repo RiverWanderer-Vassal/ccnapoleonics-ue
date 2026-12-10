@@ -1,0 +1,52 @@
+lesson: base-13
+course: base
+title: Squares, Retire and Reform
+rules: Rule book (6th printing), pages 16–19
+seed: 13
+player: BOTTOM
+hand: BOTTOM ATTACK_RIGHT PROBE_LEFT SCOUT_CENTER PROBE_RIGHT ASSAULT_LEFT
+hand: TOP ATTACK_CENTER PROBE_RIGHT SCOUT_LEFT ATTACK_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: MOVES_DONE
+pre: ATTACK|@6,5|6,6
+scenario:
+name: Lesson 13 — Squares, Retire and Reform
+board: 13 9
+side: TOP British BRITISH cards=4 first
+side: BOTTOM French FRENCH cards=5
+banners: 4
+unit: BOTTOM FRENCH LN 6,6
+unit: BOTTOM FRENCH LC 8,6
+unit: BOTTOM FRENCH LN 3,8
+unit: BOTTOM FRENCH FA 6,8
+unit: TOP BRITISH HC 6,5
+unit: TOP BRITISH LN 8,5
+end
+
+step:
+light: 6,5 6,6
+say: It is the British turn: their Heavy Cavalry attacks your Line Infantry in melee. Infantry attacked by cavalry may <b>form square</b>.
+say: In square it battles first, before the cavalry rolls; but it rolls fewer dice, ignores a flag only with an attached Leader, and 1 random card of your hand goes under the square marker until the square is broken.
+
+step:
+say: Press <b>Form square</b>.
+do: RESPOND|SQUARE
+check: square @6,6
+done: Your infantry is in square. A unit in square may not move until it leaves square, and is ordered to do so.
+
+step:
+light: 8,5 8,6
+auto: ATTACK|@8,5|8,6
+say: Now the British Line Infantry attacks your Light Cavalry. Cavalry attacked by infantry may <b>Retire and Reform</b>: the infantry still rolls, but only the cavalry symbols score hits, and then your cavalry retires. Press <b>Retire and Reform</b>.
+do: RESPOND|RETIRE
+done: The infantry rolled: only its cavalry symbols could hit your cavalry.
+
+step:
+say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
+do: RETREAT|*
+done: Your cavalry is back out of the infantry's reach, ready to return to the fight.
+
+try:
+from: here
+say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
+goal: none

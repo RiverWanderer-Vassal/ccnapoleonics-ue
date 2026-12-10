@@ -1,0 +1,13 @@
+Commands & Colors: Napoleonics - UE: credits (licence terms: LICENSE.txt)
+- Licence: see LICENSE.txt. Commands & Colors: Napoleonics is designed by Richard Borg and published by GMT Games, LLC; game material (c) GMT Games, LLC, used under GMT's terms for electronic versions. Unofficial: not a GMT product and not endorsed by GMT Games or Richard Borg. Module (c) 2026 Mark Benson, all rights reserved.
+- Ultimate Edition play-testing: Lars-Peder Jensen, Nick Parry.
+- Derived from the rules logic and UI design of the CCN Vassal module version 5, whose credits still apply:
+  - Module design & development: Mark Benson. commandsandcolors.net integration & v5 game piece graphics: Alessandro Crespi. Scenario Browser: Bart de Groot.
+  - Module play-testing & creative input: Marianne Benson, Alessandro Crespi, Paul Evans, Jim Fardette, Jarib Flores, Guillaume Gleize, Marc Gliddon, Vince Hughes, Lars-Peder Jensen, Josh Kelso, Thomas Kenny, Richard Levell, Grant Linneberg, Torbjörn Lundberg, Dorian M, Mark McGilchrist, Minakami Yuki, Nick Parry, Robin Reeves, Bill Simoni, Stephen Thompson, Paul Tomlinson, Renaud Verlaque; and everyone who has used the beta modules and earlier versions.
+  - Version 3 module design & development: Michel Dippel. The Vassal development team, for the engine.
+- Unit stickers, board, tiles and cards: GMT Games art (Pascal Da Silva, Mark Simonitch, Rodger B. MacGowan, Donal Hegarty) from Mark Benson's CCN module sources.
+- Illustrated leader portraits: Source Files/Leaders (CCN module art).
+- Historical portraits (optional), public domain via Wikimedia Commons:
+  - BernaBot's avatar (the computer opponent): François Kinson, Jean-Baptiste Jules Bernadotte, Prince de Ponte-Corvo, roi de Suède, Maréchal de France (1818), with a cog added for the automaton. https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Jules_Bernadotte,_Prince_de_Ponte-Corvo,_roi_de_Su%C3%A8de,_Mar%C3%A9chal_de_France_(1763-1844).jpg
+  - Wellington: Francisco Goya, Portrait of the Duke of Wellington (1812-1814). https://commons.wikimedia.org/wiki/File:Francisco_Goya_-_Portrait_of_the_Duke_of_Wellington.jpg
+  - Delaborde: Jean-Antoine Pinchon, Le general Henri-Francois Delaborde (1812). https://commons.wikimedia.org/wiki/File:Le_g%C3%A9n%C3%A9ral_Henri-Fran%C3%A7ois_Delaborde.jpg

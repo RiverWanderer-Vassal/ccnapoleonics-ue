@@ -1,0 +1,20 @@
+# B001 Rolica (French First Position): French (BOTTOM), v2. Sections are from the French view:
+# LEFT = columns 1-4 (Light Infantry on the ridge end 4,6, Light Cavalry 3,8; faces the Portuguese; baseline hill 3,9),
+# CENTER = columns 5-9 (the ridge), RIGHT = columns 10-13 (empty at the start: town 10,7, wood 11,6, baseline hill 12,9).
+# v2: no "hold" anywhere. On a ridge facing a bigger army every good firing hex is within enemy reach, so hold
+# made the bot timid. The ridge is left to the bot's own judgement; the plan only says where the danger is
+# (the east end and hill 12,9, where the British wing comes round) and where to be active (the left).
+
+# The left leans on the Portuguese (half weight: threaten and pin, not charge into wood and hill).
+# The objective draws a unit or two towards the town (10,7) and the hill before the British wing arrives.
+phase Fight until theirbanners>=3 or myturn>=12
+  LEFT advance
+  objective 12,9
+
+# Late, or the British close to winning: a baseline hill decides it. Cover both; postures are the bot's own.
+phase Guard
+  objective 12,9
+  objective 3,9
+
+# One banner short: go and take it.
+switch if mybanners>=4: CENTER attack, LEFT attack

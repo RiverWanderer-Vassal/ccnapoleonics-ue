@@ -1,0 +1,30 @@
+# Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
+lesson: module-08
+course: module
+title: Saving, logs and reports
+rules: Using the module
+where: module
+
+step:
+open: front
+say: You never need to save by hand. Every game is <b>logged as it goes</b>, in your Documents folder under <i>C&amp;C Ultimate Edition for Vassal › Napoleonics</i>, one folder for each battle and game: the log, the chat, the battle report and pictures.
+say: In a game, <b>Save and exit…</b> saves the game, a picture of the battlefield and a battle report beside the log, then closes it.
+
+step:
+point: key:ui.intro.open
+say: <b>Open a file</b> opens any saved game or log. A log can be played through step by step, to see how a battle went. Games saved with the older Vassal modules (v4 and v5.1) can be converted from the File menu.
+
+step:
+point: key:start.report
+say: <b>Report a game</b> turns a finished game into a battle report: the result, the story of the battle and pictures. Open it now.
+wait: report.open
+done: Choose a finished game to report, or close it for now.
+
+step:
+say: Found something wrong, or have an idea? <b>Help › Report an issue</b> sends it to the module's developers with the details they need. In a game, the speech bubble among the map buttons comments on the last action, and the comment is kept with the game's log.
+
+try:
+say: Open <b>Report a game</b> once more, then press <b>Finish</b>.
+point: key:start.report
+goal: seen report.open
+success: Your games are kept, and easy to share.

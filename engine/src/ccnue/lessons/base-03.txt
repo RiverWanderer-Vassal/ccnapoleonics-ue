@@ -1,0 +1,71 @@
+lesson: base-03
+course: base
+title: Ordering units
+rules: Rule book (6th printing), page 6
+seed: 3
+player: BOTTOM
+hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+scenario:
+name: Lesson 3 — Ordering units
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 7,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+leader: BOTTOM FRENCH Delaborde 6,8
+end
+
+step:
+light: 5,8 6,8 7,8 7,9 9,8
+say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
+
+step:
+say: Click the leftmost Line Infantry unit in the Center section to <b>order</b> it.
+do: ORDER|@5,8
+done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
+
+step:
+say: To cancel an order, click the ordered unit again.
+do: UNORDER|@5,8
+done: The order is cancelled: the card again has 3 orders to give.
+
+step:
+say: Now order that Line Infantry unit again, then the Light Infantry unit beside the Leader's unit.
+do: ORDER|@5,8
+do: ORDER|@7,8
+done: 2 units ordered: 1 order remains.
+
+step:
+light: 6,8
+say: An attached <b>Leader</b> is ordered with his unit and does not use an order of his own. Clicking the Leader himself orders him alone, to detach: that uses 1 order.
+
+step:
+say: Give the last order to the Light Cavalry unit in the hex crossed by the section line: a Center card may order it.
+do: ORDER|@9,8
+done: 3 units ordered: the most Attack Center allows. You may always order fewer.
+
+step:
+say: Press <b>Done ordering</b>, or double-click one of your ordered units, to end ordering and begin movement.
+do: ORDERS_DONE
+done: Ordering is finished for this turn: movement is next.
+
+try:
+from: pre
+say: Order 3 units with Attack Center again, one of them the Light Cavalry unit in the hex crossed by the section line.
+goal: ordered @9,8 and orders 3
+success: Well done: 3 units ordered, the Light Cavalry among them.

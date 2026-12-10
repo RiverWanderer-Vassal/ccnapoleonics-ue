@@ -1,0 +1,49 @@
+# CCN look-ahead position score, fitted 12 Nov 2026 (cc-ue-core v0.6.6 ccue.ai.Fit over ccnue.engine.EvalFeatures).
+# 450 self-play games of HeuristicBot on both sides, 30 per Core Game scenario; 119 games held out:
+# log loss 0.478 (hand-tuned score 0.670, a coin 0.693), 76% of positions called right (hand-tuned 54%).
+# "fixed <scenario> <side>" terms centre each battle; scenarios without one use the intercept. Use: -Dai.la.model=<this file>.
+# FitEval 30 --out /tmp/fit3.txt
+(intercept) = -0.100318
+banner = 0.209239
+close = 0.207061
+block = 0.056337
+fragile = 0.154005
+threat = 0.137816
+chance = 0.138253
+leader = 0.310953
+dist = -0.016598
+support = 0.072662
+cover = 0.055035
+obj_held = 0.187023
+obj_near = 0.255137
+hand = 0.088400
+fixed B001 TOP = -2.077105
+fixed B001 BOTTOM = 2.110804
+fixed B002 TOP = -2.403472
+fixed B002 BOTTOM = 2.383637
+fixed B003 TOP = -0.706389
+fixed B003 BOTTOM = 0.686906
+fixed B004 TOP = 1.423300
+fixed B004 BOTTOM = -1.407802
+fixed B005 TOP = 2.504028
+fixed B005 BOTTOM = -2.562854
+fixed B006 TOP = 2.169982
+fixed B006 BOTTOM = -2.111148
+fixed B007 TOP = 1.880782
+fixed B007 BOTTOM = -1.873831
+fixed B008 TOP = 2.076810
+fixed B008 BOTTOM = -2.067967
+fixed B009 TOP = -1.806140
+fixed B009 BOTTOM = 1.810631
+fixed B010 TOP = -1.407141
+fixed B010 BOTTOM = 1.409601
+fixed B011 TOP = -2.843455
+fixed B011 BOTTOM = 2.857446
+fixed B012 TOP = -1.055328
+fixed B012 BOTTOM = 1.076185
+fixed B013 TOP = -2.473772
+fixed B013 BOTTOM = 2.483081
+fixed B014 TOP = -1.495790
+fixed B014 BOTTOM = 1.449496
+fixed B015 TOP = 0.118724
+fixed B015 BOTTOM = -0.189355

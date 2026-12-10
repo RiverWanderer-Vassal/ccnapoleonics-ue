@@ -1,0 +1,47 @@
+build/
+art/
+shots*/
+hout/
+hout.console
+*.class
+# GMT art is not stored in the repo; build_art.py builds it from the HQ / Source Files folders.
+art_extra/ldr_*
+art_src/boxes/
+docs/ref/
+art_src/cards/
+hout_*/
+hrun*/
+shots_*/
+# Art built from local sources, kept out of git (copy in Dropbox CCN/_v6src/ccnue-art_src.zip)
+art_src/hq/
+art_src/hq2/
+art_src/small/
+tools/i18n/ref_cards_*.pdf
+
+# >>> cc-ue-core common (synced by cc-ue-core tools/align-repo.sh; edit in core, not here)
+build/
+art/
+*.class
+__pycache__/
+*.pyc
+*.vmod
+.DS_Store
+hout*/
+hrun*/
+shots*/
+# <<< cc-ue-core common
+art_replaced/
+ai-logs/
+.claude/
+art_src/arc/
+art_src/arc_art/
+
+# GMT and community scenario text and the rule books come from the private art repo (tools/get-scenarios.sh)
+/engine/src/ccnue/scenarios/
+/engine/src/ccnue/rules/
+/docs/rules/
+# GMT card/scenario wording (private art repo) and the language files generated from it (tools/i18n/build_all.sh)
+/tools/i18n/gmt/
+/engine/src/ccnue/i18n/ccnue_??.properties
+/art_extra/
+/art_src/

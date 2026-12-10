@@ -1,0 +1,71 @@
+Commands & Colors: Napoleonics - UE: licence
+
+This module combines three kinds of material, each under its own terms.
+
+
+1. THE GAME: GMT GAMES' TERMS
+
+Commands & Colors: Napoleonics is designed by Richard Borg and published by
+GMT Games, LLC (P.O. Box 1308, Hanford, CA 93232, www.GMTGames.com).
+
+The game's rules, card text (including translations of it), the scenario
+set-ups from GMT's publications, and all GMT Games artwork in this module
+(board, terrain tiles, unit and leader labels, cards, player aids, box and
+banner art, and images made from them, such as the figures cut from the unit
+labels) are (c) GMT Games, LLC. All rights, copyrights and trademarks in them
+remain vested in GMT Games, LLC and/or the original game artists.
+
+They are used under GMT Games' terms for electronic versions of its games
+(see "What are the requirements for using/playing electronic versions of GMT
+Games?" at https://www.gmtgames.com/t-faq.aspx):
+  - To use this module to play a game legally, at least one of the players
+    must own a copy of Commands & Colors: Napoleonics (and of any expansion
+    whose content is played).
+  - Use is personal and non-commercial only. Any other use of GMT Games'
+    material requires express permission from GMT Games, LLC.
+
+Sections 2 and 3 do not cover this material.
+
+"Commands & Colors" and "Commands & Colors: Napoleonics" are trademarks of
+their owners and are used only to identify the game. This module is
+unofficial: it is not a GMT Games product and is not endorsed by GMT Games
+or Richard Borg.
+
+Community scenarios are (c) their designers, who are credited with each
+scenario. They are published on commandsandcolors.net, where the community
+practice is that a published scenario may be used, adapted and included in
+Vassal modules by anyone, with credit to its designer. Adapted versions and
+alternative special rules are marked as such. A designer who wants a
+scenario changed or removed can ask, and it will be.
+
+
+2. THE PROGRAM CODE AND MARK BENSON'S OWN MATERIAL: GNU LGPL 2.1
+
+The rules engine, the Vassal integration and the build tools (the compiled
+ccnue/ classes and the shared core's ccue/ classes, and the source code),
+together with Mark Benson's own interface text and its translations,
+icons and documentation, are Copyright (C) 2026 Mark Benson and are licensed
+under the GNU Lesser General Public License, version 2.1 (the LICENSE file of
+the source repository; the same licence as Vassal itself,
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html).
+
+This licence covers the code only. It does not cover section 1 (GMT Games'
+rules, scenarios, card text and art) or section 3 (art, sounds and other
+material from other sources). That material is not in the public source
+repository and is not licensed by it.
+
+The built module file (the .vmod) carries GMT Games' material under section 1,
+so it is published only on its page in the Vassal Game Library at
+vassalengine.org: do not publish or share copies of it anywhere else, and point
+other players to that page. Owning a copy of the game is required to play
+(section 1).
+
+Vassal is separate software, licensed under the GNU LGPL 2.1 by its
+developers (https://vassalengine.org).
+
+
+3. OTHER MATERIAL
+
+  - Sounds: as listed in SOUND_CREDITS.txt, each under its own terms.
+  - Historical portraits: public domain, via Wikimedia Commons (see
+    CREDITS.txt).

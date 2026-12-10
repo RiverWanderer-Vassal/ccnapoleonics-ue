@@ -1,0 +1,13 @@
+# Practice exercises (Mark, 30 Nov 2026: "give them practice exercises"): a goal, hints on request, a score. Our own words.
+lesson: practice-05
+course: practice
+title: Find it in the module
+rules: Practice
+where: module
+
+try:
+say: Without help from the coach: open a <b>rule book</b>, the <b>player aids</b>, and the <b>scenario browser</b>.
+goal: seen rules.open and seen aids.open and seen click:key:ui.intro.newGame
+hint: Rule books and player aids are in the Help menu at the top of the screen.
+hint: The scenario browser is <b>Browse scenarios</b> on the Start Screen.
+success: You know where everything is.

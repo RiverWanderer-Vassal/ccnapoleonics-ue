@@ -1,0 +1,47 @@
+lesson: base-11
+course: base
+title: Terrain and line of sight
+rules: Rule book (6th printing), pages 8–10 and 21–24
+seed: 11
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: MOVES_DONE
+scenario:
+name: Lesson 11 — Terrain and line of sight
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: FOREST 6,5
+terrain: TOWN 8,5
+terrain: HILL 10,3
+unit: BOTTOM FRENCH LN 6,7
+unit: BOTTOM FRENCH LN 8,7
+unit: BOTTOM FRENCH LN 3,8
+unit: TOP BRITISH LN 6,4
+unit: TOP BRITISH LN 8,5
+unit: TOP BRITISH HC 2,3
+end
+
+step:
+light: 6,5 8,5
+say: Terrain affects combat as well as movement. A Forest, a Town or a Hill blocks <b>line of sight</b>: a unit may not fire at a target if one of these lies in a hex between them.
+
+step:
+light: 6,4
+say: Your Line Infantry on the left has a British unit 2 hexes away, but the Forest between them blocks the line of sight, so it is not a target.
+
+step:
+light: 8,5
+say: The British Line Infantry on the right stands in a Town. Battle dice are reduced against a unit in a Town: fire at it with your Line Infantry on the right, and see the number of dice on the target.
+do: ATTACK|@8,7|8,5
+done: Hover over a terrain hex to see how much it reduces the battle dice of each arm, into the hex and out of it.
+
+
+try:
+from: pre
+say: Remove at least 1 block from the British Line Infantry in the Town.
+goal: lost @8,5 1
+success: Terrain protects a unit, but it can still be beaten.

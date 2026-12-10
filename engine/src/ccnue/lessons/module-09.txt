@@ -1,0 +1,23 @@
+# Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
+lesson: module-09
+course: module
+title: Chat and playing online
+rules: Using the module
+where: module
+
+step:
+say: In a game, the <b>chat</b> sits beside the battlefield (you can choose where, or give it its own window). Type a line and press Enter to send it to everyone at the table. <b>F4</b> goes straight to the line to type in.
+say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
+
+step:
+open: front
+point: key:ui.intro.join
+say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
+
+step:
+say: You can also play <b>by email</b>: open the file your opponent sent (Open a file), play your turn, and send the saved file back. The module may answer some of the absent player's choices for them, such as a retreat with only one way to go.
+
+try:
+say: That is the module. Try the <b>Practice exercises</b> next, or the rules course if you are new to the game. Press <b>Finish</b>.
+success: Enjoy your battles!

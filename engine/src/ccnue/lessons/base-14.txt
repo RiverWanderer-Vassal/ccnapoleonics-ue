@@ -1,0 +1,48 @@
+lesson: base-14
+course: base
+title: Victory and the end of the turn
+rules: Rule book (6th printing), page 16
+seed: 14
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: MOVES_DONE
+scenario:
+name: Lesson 14 — Victory and the end of the turn
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 2
+unit: BOTTOM FRENCH LN 6,6
+unit: BOTTOM FRENCH LC 8,6
+unit: BOTTOM FRENCH LN 3,8
+unit: TOP BRITISH LN 6,5 blocks=1
+unit: TOP BRITISH LT 8,5 blocks=1
+unit: TOP BRITISH HC 11,2
+end
+
+step:
+light: 6,5 8,5
+say: You gain 1 <b>Victory Banner</b> for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.
+
+step:
+say: Attack the British Line Infantry with your Line Infantry.
+do: ATTACK|@6,6|6,5
+check: eliminated @6,5
+done: Eliminated: its last block is now a Victory Banner on your side of the score.
+
+step:
+say: Decline to take ground this time: press <b>Stay</b>.
+do: DECLINE
+
+step:
+say: Press <b>Finish combat</b>. At the end of your turn you draw a new Command card, so your hand is back to its size.
+do: COMBAT_DONE
+done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
+
+try:
+from: pre
+say: Win the battle this turn: eliminate both British units.
+goal: banners 2
+success: Victory! The first side to gain the Victory Banners the scenario sets wins at once.

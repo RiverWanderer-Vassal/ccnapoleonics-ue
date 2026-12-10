@@ -1,0 +1,13 @@
+Commands & Colors: Napoleonics - UE: sound credits
+- Gallop (cavalry and leaders) and the guns' team (artillery moves, the gallop slowed: tools/make_guns_move.sh): horse strides "grass" and "ground" from "Horse gallop on different surfaces" by congusbongus, OpenGameArt.org, derived from Freesound recordings by StephenSaldanha (SRS_Foley_Horse_Galloping.wav, CC0) and D4XX (Single Horse Galopp, CC0); arranged for several horses.
+- Card, dice, bell and footstep sounds (the marching feet of infantry moves): from the CCN v5 Vassal module.
+- Musket volleys, cannon, canister, Grand Battery and the cavalry melees: built from real recordings (tools/sounds_period.py), all CC0 from OpenGameArt.org:
+  "Gunshots" by kurt (Black Powder.wav: black-powder shots, layered into a battalion's volley by ranks);
+  "Cannon fire" by Thimras (cannon_fire_0.ogg);
+  "Medieval Sound Effects: Weapon impacts" by Still North Media, posted by MedicineStorm (sabre on blade, blade and haft strikes);
+  with the gallop above for the hooves.
+- Infantry melee: the synthesised clashes (tools/sounds_melee_2026-11-03.py) with the lines' fire from the black-powder shots above.
+- Bugle and collapse: synthesised (tools/sounds.py).
+- Victory Banner calls (a bugle flourish for a banner won, "wah . wah . waaah" for a banner lost): synthesised (tools/make_banner_sounds.py).
+- Rocket candidates (Rocket Battery): synthesised (tools/sounds_rockets.py); candidate D's burst is the cannon above, thinned.
+- Musketry by unit size (file fire by blocks, ragged light infantry fire): built from the black-powder shots above (tools/sounds_musket_candidates.py).

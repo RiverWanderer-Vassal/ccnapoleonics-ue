@@ -1,0 +1,80 @@
+# Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
+lesson: module-06
+course: module
+title: Battles, dice and retreats
+rules: Using the module
+seed: 314
+options: CONFIRM_ROLLS FIX_1111
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: MOVES_DONE
+scenario:
+name: Module lesson 6 — Battles, dice and retreats
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: FOREST 3,4
+terrain: HILL 10,3
+unit: BOTTOM FRENCH LN 6,6
+unit: BOTTOM FRENCH LC 8,6
+unit: BOTTOM FRENCH LN 3,8
+unit: BOTTOM FRENCH FA 7,8
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 8,5
+unit: TOP BRITISH HC 11,3
+unit: TOP BRITISH FA 4,2
+end
+
+step:
+light: 7,8 8,5
+say: Your units are ordered and have moved: it is time to battle. Click your <b>Foot Artillery</b>. Every enemy unit it may battle shows a die with the number of dice it would roll. Click the British Line Infantry in front of your cavalry to set up the attack.
+say: Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
+do: ATTACK|@7,8|8,5
+do: RESPOND|READY
+done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
+
+step:
+say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
+do: ATTACK|@6,6|6,5
+done: The attack is set up but not rolled: until then you may cancel it and choose again.
+
+step:
+say: Roll it.
+do: RESPOND|READY
+check: at @6,5 6,5 and at @6,6 6,6
+done: The British unit held its hex, so it may battle back.
+
+step:
+say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
+do: RESPOND|NONE|**
+done: Every roll is in the battle log, the record of the game kept beside the battlefield.
+
+step:
+say: Attack with your Light Cavalry and roll.
+do: ATTACK|@8,6|8,5
+do: RESPOND|READY
+check: at @8,5 8,5
+
+step:
+say: Press <b>Continue</b> for the battle back.
+do: RESPOND|NONE|**
+
+step:
+light: 8,7 9,7
+say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
+do: RETREAT|*
+done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
+
+step:
+point: key:ui.panel.finishCombat
+say: When nothing is left to battle, combat ends by itself and so does your turn; otherwise press <b>Finish combat</b>.
+
+try:
+from: pre
+say: Battle again with all three units, and remove at least 2 British blocks in all.
+goal: enemylost 2
+hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
+success: Click the unit, click the target, roll: every battle in the module works this way.

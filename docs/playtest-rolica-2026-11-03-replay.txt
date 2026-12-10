@@ -1,0 +1,618 @@
+--- PLAYER v022bu2t Mark B Solo\
+--- PLAYER lemming100 Lemming100 Solo
+--- PLAYER v022bu2t Mark B Solo\
+--- PLAYER lemming100 Lemming100 Solo
+=== STATE (0 actions)
+--- PYREMOVE v022bu2t
+--- PYREMOVE lemming100
+=== STATE (1 actions, was 0)
+> TOP PLAY_CARD|BOMBARD
+   British plays Bombard.
+   British (Bombard): no choice to make — all 3 eligible pieces are ordered automatically.
+   British orders: British Foot Artillery unit, British Foot Artillery unit, British Horse Artillery unit.
+> TOP MOVE|12|11,2
+   British Horse Artillery unit moves 1 hex to open ground, French Right.
+> TOP MOVES_DONE
+> TOP ATTACK|9|8,6 [P]
+   British Foot Artillery unit fires at French Light Infantry unit on a hill, French Center with 3 dice (1 base, +2 card): Inf, Art, Inf — 2 hits, 0 flags.
+   French Light Infantry unit loses 2 blocks (2 left).
+> TOP ATTACK|8|8,6 [P]
+   British Foot Artillery unit fires at French Light Infantry unit on a hill, French Center with 3 dice (1 base, +2 card): Flag, Inf, Flag — 1 hit, 2 flags.
+   French Light Infantry unit loses 1 block (1 left).
+> BOTTOM IGNORE_FLAGS|1 [P]
+   French Light Infantry unit ignores 1 flag.
+   French Light Infantry unit retreats to open ground, French Center.
+   British: no unit can battle — the turn ends.
+   — French turn 1 ?
+> BOTTOM PLAY_CARD|FORWARD
+   French plays Forward.
+> BOTTOM ORDER|22
+> BOTTOM ORDER|15
+> BOTTOM ORDER|23
+> BOTTOM ORDER|16
+> BOTTOM ORDER|18
+> BOTTOM UNORDER|15
+> BOTTOM ORDER|15
+> BOTTOM ORDERS_DONE
+   French orders: French Light Infantry unit, French Line Infantry unit, French Foot Artillery unit, French Light Cavalry unit, French Light Cavalry unit.
+> BOTTOM MOVE|15|4,5
+   French Light Infantry unit moves 1 hex to open ground, French Left.
+> BOTTOM MOVE|16|5,5
+   French Line Infantry unit moves 1 hex to open ground, French Center.
+> BOTTOM MOVE|22|4,6
+   French Light Cavalry unit moves 2 hexes to a hill, French Left/Center.
+> BOTTOM MOVE|23|10,6
+   French Light Cavalry unit moves 3 hexes to open ground, French Right.
+> BOTTOM MOVES_DONE
+> BOTTOM ATTACK|15|4,3 [P]
+   French Light Infantry unit fires at Portuguese Light Infantry unit on a forest, French Left with 2 dice (3 base, -1 terrain): Inf, Inf — 2 hits, 0 flags.
+   Portuguese Light Infantry unit loses 2 blocks (1 left).
+> BOTTOM ATTACK|16|4,3 [P]
+   French Line Infantry unit fires at Portuguese Light Infantry unit on a forest, French Left with 1 die (2 base, -1 terrain): Flag — 0 hits, 1 flag.
+> TOP RETREAT|4,2
+   Portuguese Light Infantry unit retreats to open ground, French Left/Center.
+> BOTTOM ATTACK|18|5,2 [P]
+   French Foot Artillery unit fires at British Line Infantry unit on open ground, French Center with 1 die (1 base): Flag — 0 hits, 1 flag.
+> TOP RETREAT|5,1 [P]
+   British Line Infantry unit retreats to a fordable river, French Center.
+   French: no unit can battle — the turn ends.
+   — British turn 2 ?
+> TOP PLAY_CARD|PROBE_LEFT
+   British plays Probe Left Flank.
+> TOP ORDER|10
+> TOP ORDER|13
+> TOP ORDERS_DONE
+   British orders: British Light Infantry unit, British Line Infantry unit.
+> TOP MOVE|13|11,4
+   British Line Infantry unit moves 1 hex to a fordable river, French Right.
+> TOP MOVE|10|10,4
+   British Light Infantry unit moves 2 hexes to a forest, French Right.
+> TOP COMBAT_DONE [P]
+   — French turn 2 ?
+> BOTTOM OVERRIDE|TOP|CATCHUP|stupidity
+   OVERRIDE #1 (British): British catches up on its last turn (Probe Left Flank) — stupidity
+   Catch-up: British completes its last turn under Probe Left Flank; the start-of-turn banners are checked again on Resume.
+> TOP ATTACK|13|10,6 [P]
+   British Line Infantry unit fires at French Light Cavalry unit on open ground, French Right with 1 die (2 base, -1 terrain): Inf — 0 hits, 0 flags.
+   British: no unit can battle — the turn ends.
+   British: catch-up ended; play resumes.
+> BOTTOM PLAY_CARD|ASSAULT_RIGHT
+   French plays Assault Right Flank.
+   French (Assault Right Flank): no choice to make — the only eligible piece is ordered automatically.
+   French orders: French Light Cavalry unit.
+> BOTTOM MOVE|23|11,5
+   French Light Cavalry unit moves 1 hex to open ground, French Right.
+> BOTTOM ATTACK|23|11,4
+   French Light Cavalry unit attacks British Line Infantry unit on a fordable river, French Right in melee.
+> TOP RESPOND|SQUARE [P]
+   British Line Infantry unit forms square (marker 1); a random Command card goes to the square track.
+   British Line Infantry unit in square battles first with 0 dice:  — 0 hits, 0 flags.
+   French Light Cavalry unit rolls 0 dice (4 base, square max 1, -1 terrain):  — 0 hits, 0 flags.
+   French: no unit can battle — the turn ends.
+   — British turn 3 ?
+> TOP PLAY_CARD|COUNTER_ATTACK
+   British plays Counter-attack.
+   Counter-attack becomes Assault Left Flank.
+> TOP ORDER|10
+> TOP ORDER|14
+> TOP ORDER|13
+> TOP ORDER|12
+> TOP ORDER|11
+> TOP ORDERS_DONE
+   British orders: British Light Infantry unit, British Heavy Cavalry unit, British Horse Artillery unit, British Line Infantry unit, British Line Infantry unit.
+> TOP MOVE|14|12,4
+   British Line Infantry unit moves 1 hex to a hill, French Right.
+--- CHAT&lt;Mark B&gt; - don't allow leaving square if cavalry adjacent
+> TOP MOVE|12|11,3
+   British Horse Artillery unit (with Fergusson) moves 1 hex to a fordable river, French Right.
+> TOP MOVE|11|10,2
+   British Heavy Cavalry unit moves 2 hexes to a fordable river, French Right.
+--- CHAT&lt;Mark B&gt; - don't do battle effects if zero dice are rolled. 
+> TOP MOVES_DONE
+> TOP ATTACK|14|11,5 [P]
+   British Line Infantry unit fires at French Light Cavalry unit on open ground, French Right with 2 dice (2 base): Inf, Inf — 0 hits, 0 flags.
+--- CHAT&lt;Mark B&gt; - animation should take legal routes - and optimise the route to avoid "stop" effects if possible
+--- CHAT&lt;Mark B&gt; - Combat Window - needs to be movable and closeable.  Dice results in log should show the die face result icons
+> TOP ATTACK|10|11,5
+   British Light Infantry unit attacks French Light Cavalry unit on open ground, French Right in melee.
+> BOTTOM RESPOND|RETIRE [P]
+   French Light Cavalry unit will Retire and Reform. British Light Infantry unit rolls 5 dice: Sabre, Cav, Sabre, Inf, Inf — 1 hit.
+   French Light Cavalry unit loses 1 block (3 left).
+> BOTTOM RETREAT|10,7
+   French Light Cavalry unit retires and reforms to Rolica, French Right.
+> TOP DECLINE [P]
+   British: no unit can battle — the turn ends.
+   — French turn 3 ?
+--- CHAT&lt;Mark B&gt; - in  melee- the attacking unit should be shown (marked)_ as attacking, and not closed off until after the combat and any furtherdecisions are closed off (e.g. MA)
+> BOTTOM PLAY_CARD|BAYONET_CHARGE
+   French plays Bayonet Charge.
+> BOTTOM ORDER|15
+> BOTTOM ORDER|16
+> BOTTOM ORDER|20
+> BOTTOM ORDER|21
+> BOTTOM UNORDER|21
+> BOTTOM ORDER|21
+> BOTTOM ORDERS_DONE
+   French orders: French Light Infantry unit, French Line Infantry unit, French Line Infantry unit, French Line Infantry unit.
+> BOTTOM MOVE|21|10,5
+   French Line Infantry unit (with French Leader) moves 2 hexes to open ground, French Right.
+> BOTTOM MOVE|15|4,3
+   French Light Infantry unit moves 2 hexes to a forest, French Left.
+> BOTTOM MOVE|20|3,6
+   French Line Infantry unit moves 2 hexes to open ground, French Left.
+> BOTTOM MOVE|16|4,5
+   French Line Infantry unit moves 1 hex to open ground, French Left.
+> BOTTOM ATTACK|21|10,4
+   French Line Infantry unit attacks British Light Infantry unit on a forest, French Right in melee.
+> TOP RESPOND|FIRST_STRIKE [P]
+   British plays First Strike.
+   British Light Infantry unit battles first with 5 dice: Flag, Sabre, Inf, Inf, Art — 3 hits, 1 flag.
+   French Line Infantry unit loses 3 blocks (1 left).
+   French Leader survives the Leader casualty check (Sabre, Inf).
+> BOTTOM IGNORE_FLAGS|1 [P]
+   French Line Infantry unit ignores 1 flag.
+   French Line Infantry unit rolls 1 die (2 base, -1 terrain): Art — 0 hits, 0 flags.
+> BOTTOM ATTACK|15|4,2 [P]
+   French Light Infantry unit attacks Portuguese Light Infantry unit on open ground, French Left/Center in melee.
+   French Light Infantry unit rolls 4 dice (4 base): Flag, Inf, Art, Inf — 2 hits, 1 flag.
+   Portuguese Light Infantry unit loses 1 block.
+   French gains a Victory Banner (1/5): Portuguese Light Infantry unit is eliminated.
+> BOTTOM DECLINE [P]
+   French: no unit can battle — the turn ends.
+   British draws a replacement for First Strike.
+   — British turn 4 ?
+> TOP PLAY_CARD|PROBE_LEFT
+   British plays Probe Left Flank.
+> TOP ORDER|11
+> TOP ORDER|13|unsquare
+   British Line Infantry unit is ordered out of square; the Command card returns to the hand.
+> TOP ORDERS_DONE
+   British orders: British Heavy Cavalry unit, British Line Infantry unit.
+> TOP MOVE|13|11,5
+   British Line Infantry unit moves 1 hex to open ground, French Right.
+> TOP MOVE|11|9,4
+   British Heavy Cavalry unit moves 2 hexes to open ground, French Center/Right.
+> TOP ATTACK|13|10,5 [P]
+   British Line Infantry unit attacks French Line Infantry unit on open ground, French Right in melee.
+   British Line Infantry unit rolls 4 dice (4 base): Flag, Inf, Inf, Inf — 3 hits, 1 flag.
+   French Line Infantry unit loses 1 block.
+   British gains a Victory Banner (1/5): French Line Infantry unit is eliminated.
+   French Leader survives the Leader casualty check (Art).
+> BOTTOM LEADER_RETREAT|10,7
+   French Leader retreats to Rolica, French Right and joins French Light Cavalry unit.
+> TOP DECLINE [P]
+   British: no unit can battle — the turn ends.
+   — French turn 4 ?
+--- CHAT&lt;Mark B&gt; - First Strike - response - pause is needed on all melees, unless all FS are in the discard pile.  There will need to be optional features to not pause unles FS is available and also for PBEM the opton for a player to assume a response and for that to be overriden when the log file reaches the key point (before hidden info is revealed) same for other reaction points.
+> BOTTOM PLAY_CARD|LEADERSHIP
+   French plays Leadership.
+   Leadership orders 2 Leaders and the units they are attached to.
+=== STATE (81 actions, was 82 -> UNDO)
+> BOTTOM PLAY_CARD|LEADERSHIP
+   French plays Leadership.
+   Leadership orders 2 Leaders and the units they are attached to.
+=== STATE (81 actions, was 82 -> UNDO)
+> BOTTOM PLAY_CARD|LEADERSHIP
+   French plays Leadership.
+   Leadership orders 2 Leaders and the units they are attached to.
+> BOTTOM MOVE|27|3,6
+   Delaborde moves 3 hexes to open ground, French Left.
+> BOTTOM MOVE|23|10,5
+   French Light Cavalry unit (with French Leader) moves 2 hexes to open ground, French Right.
+> BOTTOM ATTACK|23|9,4 [P]
+   French Light Cavalry unit attacks British Heavy Cavalry unit on open ground, French Center/Right in melee.
+   French Light Cavalry unit rolls 4 dice (3 base, +1 card): Flag, Cav, Inf, Cav — 2 hits, 1 flag.
+   British Heavy Cavalry unit loses 2 blocks (1 left).
+> TOP RETREAT|9,3
+   British Heavy Cavalry unit retreats to a forest, French Center.
+> BOTTOM ADVANCE|9,4
+   French Light Cavalry unit makes a Cavalry Breakthrough onto open ground, French Center/Right.
+> BOTTOM ADVANCE|8,4
+   French Light Cavalry unit moves on to open ground, French Center.
+> BOTTOM BONUS_ATTACK|9,3 [P]
+   French Light Cavalry unit makes a Bonus Attack on British Heavy Cavalry unit on a forest, French Center in melee.
+   French Light Cavalry unit rolls 2 dice (3 base, +1 card, -2 terrain): Flag, Inf — 0 hits, 1 flag.
+   British Heavy Cavalry unit retreats to a fordable river, French Center/Right.
+> BOTTOM ADVANCE|9,3 [P]
+   French Light Cavalry unit takes ground on a forest, French Center.
+   French: no unit can battle — the turn ends.
+   — British turn 5 ?
+> TOP PLAY_CARD|BOMBARD
+   British plays Bombard.
+   British (Bombard): no choice to make — all 3 eligible pieces are ordered automatically.
+   British orders: British Foot Artillery unit, British Foot Artillery unit, British Horse Artillery unit.
+> TOP MOVES_DONE
+> TOP ATTACK|12|9,3 [P]
+   British Horse Artillery unit fires at French Light Cavalry unit on a forest, French Center with 2 dice (2 base, +2 card, -2 terrain): Art, Art — 0 hits, 0 flags.
+> TOP ATTACK|9|9,3 [P]
+   British Foot Artillery unit attacks French Light Cavalry unit on a forest, French Center in melee.
+   British Foot Artillery unit rolls 5 dice (4 base, +2 card, -1 terrain): Inf, Sabre, Inf, Inf, Art — 1 hit, 0 flags.
+   French Light Cavalry unit loses 1 block (2 left).
+   French Leader survives the Leader casualty check (Inf, Cav).
+   French Light Cavalry unit battles back with 0 dice:  — 0 hits, 0 flags.
+> TOP ATTACK|8|9,3 [P]
+   British Foot Artillery unit fires at French Light Cavalry unit on a forest, French Center with 4 dice (3 base, +2 card, -1 terrain): Art, Flag, Inf, Sabre — 0 hits, 1 flag.
+> BOTTOM RETREAT|9,4 [P]
+   French Light Cavalry unit retreats to open ground, French Center/Right.
+   British: no unit can battle — the turn ends.
+   — French turn 5 ?
+--- CHAT&lt;Mark B&gt; - Leadership - seemed difficult to order the attached unit - intial attempts were ordering/moving the unnamed leader insted of the  attached cav 
+> BOTTOM PLAY_CARD|ASSAULT_LEFT
+   French plays Assault Left Flank.
+   French (Assault Left Flank): all 4 eligible units are ordered for you (an attached Leader goes with its unit). Confirm the orders, or change them.
+> BOTTOM UNORDER|20
+> BOTTOM UNORDER|16
+> BOTTOM UNORDER|15
+> BOTTOM UNORDER|22
+=== STATE (100 actions, was 101 -> UNDO)
+=== STATE (99 actions, was 100 -> UNDO)
+=== STATE (98 actions, was 99 -> UNDO)
+=== STATE (97 actions, was 98 -> UNDO)
+=== STATE (96 actions, was 97 -> UNDO)
+> BOTTOM PLAY_CARD|ASSAULT_LEFT
+   French plays Assault Left Flank.
+   French (Assault Left Flank): all 4 eligible units are ordered for you (an attached Leader goes with its unit). Confirm the orders, or change them.
+> BOTTOM UNORDER|16
+> BOTTOM ORDER|16
+> BOTTOM UNORDER|16
+> BOTTOM ORDER|16
+> BOTTOM ORDERS_DONE
+   French orders: French Light Infantry unit, French Line Infantry unit, French Line Infantry unit, French Light Cavalry unit.
+> BOTTOM MOVE|16|3,4
+   French Line Infantry unit moves 1 hex to open ground, French Left.
+> BOTTOM MOVE|20|3,5
+   French Line Infantry unit (with Delaborde) moves 1 hex to open ground, French Left.
+> BOTTOM MOVE|22|3,6
+   French Light Cavalry unit moves 1 hex to open ground, French Left.
+> BOTTOM MOVES_DONE
+> BOTTOM ATTACK|20|2,3 [P]
+   French Line Infantry unit fires at Portuguese Line Infantry unit on a hill, French Left with 1 die (2 base, -1 terrain): Flag — 0 hits, 1 flag.
+   Portuguese Line Infantry unit retreats to a forest, French Left.
+> BOTTOM ATTACK|16|2,2 [P]
+   French Line Infantry unit fires at Portuguese Line Infantry unit on a forest, French Left with 1 die (2 base, -1 terrain): Cav — 0 hits, 0 flags.
+> BOTTOM ATTACK|15|5,1 [P]
+   French Light Infantry unit fires at British Line Infantry unit on a fordable river, French Center with 5 dice (5 base): Art, Flag, Sabre, Inf, Flag — 1 hit, 2 flags.
+   British Line Infantry unit loses 1 block (3 left).
+   British Line Infantry unit cannot complete its retreat.
+   British Line Infantry unit loses 2 blocks (1 left).
+   French: no unit can battle — the turn ends.
+   — British turn 6 ?
+> TOP PLAY_CARD|FIRE_AND_HOLD
+   British plays Fire and Hold.
+> TOP ORDER|3
+> TOP ORDER|13
+> TOP ORDER|12
+> TOP ORDER|6
+> TOP UNORDER|12
+> TOP ORDER|12
+> TOP ORDERS_DONE
+   British orders: Portuguese Line Infantry unit, British Line Infantry unit, British Horse Artillery unit, British Line Infantry unit.
+> TOP ATTACK|12|9,4 [P]
+   British Horse Artillery unit fires at French Light Cavalry unit on open ground, French Center/Right with 2 dice (2 base, +1 card, -1 terrain): Flag, Cav — 1 hit, 1 flag.
+   French Light Cavalry unit loses 1 block (1 left).
+   French Leader survives the Leader casualty check (Inf, Cav).
+> BOTTOM RETREAT|10,5
+   French Light Cavalry unit retreats to open ground, French Right.
+> TOP ATTACK|3|3,4 [P]
+   Portuguese Line Infantry unit fires at French Line Infantry unit on open ground, French Left with 5 dice (4 base, +1 card): Art, Art, Inf, Art, Sabre — 1 hit, 0 flags.
+   French Line Infantry unit loses 1 block (3 left).
+> TOP ATTACK|6|4,3 [P]
+   British Line Infantry unit fires at French Light Infantry unit on a forest, French Left with 1 die (2 base, +1 card, -2 terrain): Sabre — 0 hits, 0 flags.
+   British: no unit can battle — the turn ends.
+   — French turn 6 ?
+> BOTTOM PLAY_CARD|ASSAULT_LEFT
+   French plays Assault Left Flank.
+   French (Assault Left Flank): all 4 eligible units are ordered for you (an attached Leader goes with its unit). Confirm the orders, or change them.
+> BOTTOM UNORDER|16
+> BOTTOM ORDER|16
+> BOTTOM UNORDER|16
+> BOTTOM ORDER|16
+> BOTTOM ORDERS_DONE
+   French orders: French Light Infantry unit, French Line Infantry unit, French Line Infantry unit, French Light Cavalry unit.
+> BOTTOM MOVE|16|3,3
+   French Line Infantry unit moves 1 hex to open ground, French Left.
+> BOTTOM MOVE|20|3,4
+   French Line Infantry unit (with Delaborde) moves 1 hex to open ground, French Left.
+> BOTTOM MOVE|22|2,3
+   French Light Cavalry unit moves 3 hexes to a hill, French Left.
+> BOTTOM MOVES_DONE
+> BOTTOM ATTACK|16|2,2 [P]
+   French Line Infantry unit attacks Portuguese Line Infantry unit on a forest, French Left in melee.
+   French Line Infantry unit rolls 3 dice (4 base, -1 terrain): Art, Inf, Cav — 1 hit, 0 flags.
+   Portuguese Line Infantry unit loses 1 block (3 left).
+   Portuguese Line Infantry unit battles back with 3 dice: Flag, Cav, Sabre — 1 hit, 1 flag.
+   French Line Infantry unit loses 1 block (2 left).
+> BOTTOM IGNORE_FLAGS|1
+   French Line Infantry unit ignores 1 flag.
+> BOTTOM ATTACK|15|2,2 [P]
+   French Light Infantry unit fires at Portuguese Line Infantry unit on a forest, French Left with 4 dice (5 base, -1 terrain): Flag, Art, Sabre, Sabre — 0 hits, 1 flag.
+> TOP RETREAT|2,1
+   Portuguese Line Infantry unit retreats to open ground, French Left.
+> BOTTOM ATTACK|22|1,2 [P]
+   French Light Cavalry unit attacks Portuguese Light Cavalry unit on open ground, French Left in melee.
+   French Light Cavalry unit rolls 3 dice (4 base, -1 terrain): Art, Inf, Flag — 0 hits, 1 flag.
+--- CHAT&lt;Mark B&gt; - auto ignore flags where possible when the alternative is to lose a block
+> TOP IGNORE_FLAGS|1 [P]
+   Portuguese Light Cavalry unit ignores 1 flag.
+   Portuguese Light Cavalry unit battles back with 2 dice: Sabre, Cav — 2 hits, 0 flags.
+   French Light Cavalry unit loses 2 blocks (2 left).
+   French: no unit can battle — the turn ends.
+   — British turn 7 ?
+> TOP PLAY_CARD|FORCE_MARCH
+   British plays Force March.
+> TOP ORDER_SECTION|LEFT
+   Force March orders all 3 infantry units in the Left section.
+> TOP MOVE|13|10,7
+   British Line Infantry unit moves 2 hexes to Rolica, French Right.
+> TOP MOVE|14|12,6
+   British Line Infantry unit moves 2 hexes to a fordable river, French Right.
+> TOP MOVE|10|11,6
+   British Light Infantry unit moves 2 hexes to a forest, French Right.
+> TOP ATTACK|10|10,5 [P]
+   British Light Infantry unit fires at French Light Cavalry unit on open ground, French Right with 4 dice (4 base): Inf, Inf, Sabre, Inf — 0 hits, 0 flags.
+   British: no unit can battle — the turn ends.
+   — French turn 7 ?
+--- CHAT&lt;Mark B&gt; - mouseover - player aid (mini) option for just nationality, unit type and strght
+> BOTTOM PLAY_CARD|CAVALRY_CHARGE
+   French plays Cavalry Charge.
+   French (Cavalry Charge): no choice to make — all 2 eligible pieces are ordered automatically.
+   French orders: French Light Cavalry unit, French Light Cavalry unit.
+> BOTTOM MOVE|22|1,3
+   French Light Cavalry unit moves 1 hex to open ground, French Left.
+> BOTTOM MOVE|23|10,3
+   French Light Cavalry unit (with French Leader) moves 2 hexes to open ground, French Right.
+> BOTTOM ATTACK|22|1,2 [P]
+   French Light Cavalry unit attacks Portuguese Light Cavalry unit on open ground, French Left in melee.
+   French Light Cavalry unit rolls 3 dice (2 base, +1 card): Inf, Art, Cav — 1 hit, 0 flags.
+   Portuguese Light Cavalry unit loses 1 block (2 left).
+   Trant survives the Leader casualty check (Flag, Inf).
+   Portuguese Light Cavalry unit battles back with 2 dice: Cav, Inf — 1 hit, 0 flags.
+   French Light Cavalry unit loses 1 block (1 left).
+> BOTTOM ATTACK|23|9,2 [P]
+   French Light Cavalry unit attacks British Heavy Cavalry unit on a fordable river, French Center/Right in melee.
+   French Light Cavalry unit rolls 1 die (1 base, +1 card, -1 terrain): Flag — 0 hits, 1 flag.
+> TOP RETREAT|9,1
+   British Heavy Cavalry unit retreats to a fordable river, French Center.
+> BOTTOM ADVANCE|9,2
+   French Light Cavalry unit makes a Cavalry Breakthrough onto a fordable river, French Center/Right.
+=== STATE (149 actions, was 150 -> UNDO)
+> BOTTOM ADVANCE|9,2
+   French Light Cavalry unit makes a Cavalry Breakthrough onto a fordable river, French Center/Right.
+> BOTTOM BONUS_ATTACK|8,2 [P]
+   French Light Cavalry unit makes a Bonus Attack on British Foot Artillery unit on open ground, French Center in melee.
+   French Light Cavalry unit rolls 1 die (1 base, +1 card, -1 terrain): Sabre — 1 hit, 0 flags.
+   British Foot Artillery unit loses 1 block (2 left).
+   British Foot Artillery unit battles back with 3 dice: Inf, Art, Art — 0 hits, 0 flags.
+   French: no unit can battle — the turn ends.
+   — British turn 8 ?
+> TOP PLAY_CARD|ATTACK_LEFT
+   British plays Attack Left Flank.
+> TOP ORDER|14
+> TOP ORDER|13
+> TOP ORDER|12
+> TOP ORDERS_DONE
+   British orders: British Horse Artillery unit, British Line Infantry unit, British Line Infantry unit.
+> TOP MOVE|14|12,7
+   British Line Infantry unit moves 1 hex to open ground, French Right.
+> TOP MOVES_DONE
+> TOP ATTACK|13|8,7 [P]
+   British Line Infantry unit fires at French Light Infantry unit on open ground, French Center with 5 dice (5 base): Sabre, Sabre, Art, Sabre, Flag — 0 hits, 1 flag.
+> BOTTOM RETREAT|7,8
+   French Light Infantry unit retreats to open ground, French Center.
+--- CHAT&lt;Mark B&gt; - battle back is optional!!!   again  option for assuming and auto — overriddable before opponent's action /assumption is known
+> TOP ATTACK|12|9,2 [P]
+   British Horse Artillery unit fires at French Light Cavalry unit on a fordable river, French Center/Right with 1 die (2 base, -1 terrain): Art — 0 hits, 0 flags.
+   British: no unit can battle — the turn ends.
+   — French turn 8 ?
+> BOTTOM PLAY_CARD|ATTACK_RIGHT
+   French plays Attack Right Flank.
+   French (Attack Right Flank): the eligible unit is ordered for you (an attached Leader goes with its unit). Confirm the orders, or change them.
+=== STATE (161 actions, was 162 -> UNDO)
+> BOTTOM PLAY_CARD|PROBE_LEFT
+   French plays Probe Left Flank.
+> BOTTOM ORDER|16
+> BOTTOM ORDER|15
+> BOTTOM UNORDER|16
+> BOTTOM ORDER|16
+> BOTTOM UNORDER|16
+> BOTTOM ORDER|16
+> BOTTOM ORDERS_DONE
+   French orders: French Light Infantry unit, French Line Infantry unit.
+> BOTTOM MOVE|16|2,3
+   French Line Infantry unit moves 1 hex to a hill, French Left.
+> BOTTOM MOVES_DONE
+> BOTTOM ATTACK|15|5,1 [P]
+   French Light Infantry unit fires at British Line Infantry unit on a fordable river, French Center with 5 dice (5 base): Inf, Cav, Cav, Flag, Flag — 1 hit, 2 flags.
+   British Line Infantry unit loses 1 block.
+   French gains a Victory Banner (2/5): British Line Infantry unit is eliminated.
+> BOTTOM ATTACK|16|1,2 [P]
+   French Line Infantry unit attacks Portuguese Light Cavalry unit on open ground, French Left in melee.
+   French Line Infantry unit rolls 2 dice (2 base): Cav, Flag — 1 hit, 1 flag.
+   Portuguese Light Cavalry unit loses 1 block (1 left).
+   Trant survives the Leader casualty check (Sabre, Inf).
+> TOP IGNORE_FLAGS|1 [P]
+   Portuguese Light Cavalry unit ignores 1 flag.
+   Portuguese Light Cavalry unit battles back with 0 dice:  — 0 hits, 0 flags.
+   French: no unit can battle — the turn ends.
+   — British turn 9 ?
+> TOP PLAY_CARD|GIVE_THEM_COLD_STEEL
+   British plays Give Them the Cold Steel.
+   Give Them the Cold Steel orders 3 units adjacent to the enemy.
+> TOP ATTACK|9|9,2 [P]
+   British Foot Artillery unit attacks French Light Cavalry unit on a fordable river, French Center/Right in melee.
+   British Foot Artillery unit rolls 4 dice (4 base, +1 card, -1 terrain): Flag, Inf, Flag, Sabre — 1 hit, 2 flags.
+   French Light Cavalry unit loses 1 block.
+   British gains a Victory Banner (2/5): French Light Cavalry unit is eliminated.
+   French Leader survives the Leader casualty check (Inf).
+> BOTTOM LEADER_RETREAT|8,5
+   French Leader retreats to open ground, French Center.
+> TOP ATTACK|2|1,3 [P]
+   Portuguese Light Cavalry unit attacks French Light Cavalry unit on open ground, French Left in melee.
+   Portuguese Light Cavalry unit rolls 2 dice (1 base, +1 card): Cav, Inf — 1 hit, 0 flags.
+   French Light Cavalry unit loses 1 block.
+   British gains a Victory Banner (3/5): French Light Cavalry unit is eliminated.
+> TOP ADVANCE|1,3
+   Portuguese Light Cavalry unit makes a Cavalry Breakthrough onto open ground, French Left.
+> TOP ADVANCE|1,4
+   Portuguese Light Cavalry unit moves on to a hill, French Left.
+> TOP BONUS_ATTACK|2,3
+   Portuguese Light Cavalry unit makes a Bonus Attack on French Line Infantry unit on a hill, French Left in melee.
+> BOTTOM RESPOND|NONE [P]
+   Portuguese Light Cavalry unit rolls 2 dice (1 base, +1 card): Art, Sabre — 1 hit, 0 flags.
+   French Line Infantry unit loses 1 block (1 left).
+   French Line Infantry unit battles back with 1 die: Flag — 0 hits, 1 flag.
+> TOP IGNORE_FLAGS|0 [P]
+   Portuguese Light Cavalry unit retreats to open ground, French Left.
+   British: no unit can battle — the turn ends.
+   — French turn 9 ?
+> BOTTOM OVERRIDE|TOP|CATCHUP|fiwbfiw
+   OVERRIDE #2 (British): British catches up on its last turn (Give Them the Cold Steel) — fiwbfiw
+   Catch-up: British completes its last turn under Give Them the Cold Steel; the start-of-turn banners are checked again on Resume.
+   British: no unit can battle — the turn ends.
+   British: catch-up ended; play resumes.
+> BOTTOM OVERRIDE|TOP|PLACE|2|1,3|\sdvs\dgv
+   OVERRIDE #3 (British): Portuguese Light Cavalry unit placed on open ground, French Left — \sdvs\dgv
+> BOTTOM OVERRIDE|BOTTOM|PLACE|2|1,3|test
+   OVERRIDE #4 (French): Portuguese Light Cavalry unit placed on open ground, French Left — test
+=== STATE (185 actions, was 186 -> UNDO)
+=== STATE (184 actions, was 185 -> UNDO)
+=== STATE (183 actions, was 184 -> UNDO)
+> BOTTOM PLAY_CARD|SCOUT_LEFT
+   French plays Scout Left Flank.
+> BOTTOM ORDER|16
+> BOTTOM UNORDER|16
+> BOTTOM ORDER|16
+> BOTTOM ORDERS_DONE
+   French orders: French Line Infantry unit.
+> BOTTOM MOVE|16|1,4
+   French Line Infantry unit moves 1 hex to a hill, French Left.
+> BOTTOM ATTACK|16|1,3 [P]
+   French Line Infantry unit attacks Portuguese Light Cavalry unit on open ground, French Left in melee.
+   French Line Infantry unit rolls 1 die (1 base): Sabre — 1 hit, 0 flags.
+   Portuguese Light Cavalry unit loses 1 block.
+   French gains a Victory Banner (3/5): Portuguese Light Cavalry unit is eliminated.
+   Trant is hit (Sabre).
+   French gains a Victory Banner (4/5): Trant is a casualty.
+> BOTTOM DECLINE [P]
+   French: no unit can battle — the turn ends.
+> BOTTOM CHOOSE_CARD|COUNTER_ATTACK
+   French keeps one of the two Scout cards and discards the other.
+   — British turn 10 ?
+> TOP PLAY_CARD|FLANK_ATTACK
+   British plays Flank Attack.
+> TOP ORDER|14
+> TOP ORDER|13
+> TOP ORDER|1
+> TOP ORDER|3
+> TOP ORDERS_DONE
+   British orders: Portuguese Line Infantry unit, Portuguese Line Infantry unit, British Line Infantry unit, British Line Infantry unit.
+> TOP MOVE|1|1,2
+   Portuguese Line Infantry unit moves 1 hex to open ground, French Left.
+> TOP MOVE|14|12,8
+   British Line Infantry unit moves 1 hex to a hill, French Right.
+> TOP MOVE|13|9,8
+   British Line Infantry unit moves 1 hex to open ground, French Center/Right.
+> TOP MOVES_DONE
+> TOP ATTACK|13|7,8 [P]
+   British Line Infantry unit fires at French Light Infantry unit on open ground, French Center with 2 dice (2 base): Inf, Sabre — 1 hit, 0 flags.
+   French Light Infantry unit loses 1 block.
+   British gains a Victory Banner (4/5): French Light Infantry unit is eliminated.
+> TOP ATTACK|1|1,4 [P]
+   Portuguese Line Infantry unit fires at French Line Infantry unit on a hill, French Left with 1 die (2 base, -1 terrain): Art — 0 hits, 0 flags.
+   British: no unit can battle — the turn ends.
+   — French turn 10 ?
+> BOTTOM PLAY_CARD|COUNTER_ATTACK
+   French plays Counter-attack.
+   Counter-attack becomes Flank Attack.
+> BOTTOM ORDER|15
+> BOTTOM ORDER|16
+> BOTTOM UNORDER|16
+> BOTTOM ORDER|16
+> BOTTOM ORDERS_DONE
+   French orders: French Light Infantry unit, French Line Infantry unit.
+> BOTTOM MOVE|16|1,5
+   French Line Infantry unit moves 1 hex to open ground, French Left.
+> BOTTOM MOVE|15|3,2
+   French Light Infantry unit moves 1 hex to open ground, French Left.
+> BOTTOM ATTACK|15|2,1 [P]
+   French Light Infantry unit fires at Portuguese Line Infantry unit on open ground, French Left with 3 dice (3 base): Flag, Cav, Inf — 1 hit, 1 flag.
+   Portuguese Line Infantry unit loses 1 block (2 left).
+   Portuguese Line Infantry unit cannot complete its retreat.
+   Portuguese Line Infantry unit loses 1 block (1 left).
+   French: no unit can battle — the turn ends.
+   — British turn 11 ?
+> TOP PLAY_CARD|ASSAULT_CENTER
+   British plays Assault Center.
+   British (Assault Center): all 6 eligible units are ordered for you (an attached Leader goes with its unit). Confirm the orders, or change them.
+> TOP UNORDER|5
+> TOP ORDER|5
+> TOP ORDERS_DONE
+   British orders: British Line Infantry unit, British Line Infantry unit, British Foot Artillery unit, British Foot Artillery unit, British Heavy Cavalry unit, British Line Infantry unit.
+> TOP MOVE|5|5,1
+   British Line Infantry unit (with Wellesley) moves 1 hex to a fordable river, French Center.
+> TOP MOVE|7|5,2
+   British Line Infantry unit moves 1 hex to open ground, French Center.
+> TOP MOVE|11|9,2
+   British Heavy Cavalry unit moves 1 hex to a fordable river, French Center/Right.
+> TOP MOVES_DONE
+> TOP ATTACK|9|8,5 [P]
+   British Foot Artillery unit fires at French Leader with 2 dice (2 base): Art, Sabre.
+> BOTTOM LEADER_RETREAT|7,6
+   French Leader retreats to a hill, French Center and joins French Foot Artillery unit.
+=== STATE (222 actions, was 223 -> UNDO)
+> BOTTOM LEADER_RETREAT|7,7
+   French Leader retreats to open ground, French Center.
+> TOP ATTACK|7|3,2 [P]
+   British Line Infantry unit fires at French Light Infantry unit on open ground, French Left with 2 dice (2 base): Cav, Flag — 0 hits, 1 flag.
+> BOTTOM RETREAT|3,3
+   French Light Infantry unit retreats to open ground, French Left.
+> TOP COMBAT_DONE [P]
+   — French turn 11 ?
+> BOTTOM PLAY_CARD|ATTACK_CENTER
+   French plays Attack Center.
+   French (Attack Center): no choice to make — all 3 eligible pieces are ordered automatically.
+   French orders: French Line Infantry unit, French Foot Artillery unit, French Leader.
+> BOTTOM MOVE|17|7,7
+   French Line Infantry unit moves 1 hex to open ground, French Center.
+> BOTTOM MOVES_DONE
+> BOTTOM ATTACK|18|9,8 [P]
+   French Foot Artillery unit fires at British Line Infantry unit on open ground, French Center/Right with 2 dice (2 base): Sabre, Inf — 1 hit, 0 flags.
+   British Line Infantry unit loses 1 block (3 left).
+   French: no unit can battle — the turn ends.
+   — British turn 12 ?
+> TOP PLAY_CARD|SCOUT_CENTER
+   British plays Scout Center.
+> TOP ORDER|7
+> TOP ORDERS_DONE
+   British orders: British Line Infantry unit.
+> TOP MOVE|7|5,3 [P]
+   British Line Infantry unit moves 1 hex to a forest, French Center.
+   British: no unit can battle — the turn ends.
+> TOP CHOOSE_CARD|ATTACK_LEFT
+   British keeps one of the two Scout cards and discards the other.
+   — French turn 12 ?
+> BOTTOM PLAY_CARD|ATTACK_LEFT
+   French plays Attack Left Flank.
+   French (Attack Left Flank): all 3 eligible units are ordered for you (an attached Leader goes with its unit). Confirm the orders, or change them.
+> BOTTOM UNORDER|15
+> BOTTOM ORDER|15
+> BOTTOM UNORDER|15
+> BOTTOM ORDER|15
+> BOTTOM UNORDER|15
+> BOTTOM ORDER|15
+> BOTTOM ORDERS_DONE
+   French orders: French Light Infantry unit, French Line Infantry unit, French Line Infantry unit.
+> BOTTOM MOVE|15|2,2
+   French Light Infantry unit moves 1 hex to a forest, French Left.
+> BOTTOM MOVE|20|4,4
+   French Line Infantry unit (with Delaborde) moves 1 hex to open ground, French Left/Center.
+> BOTTOM MOVE|16|1,6
+   French Line Infantry unit moves 1 hex to a hill, French Left.
+> BOTTOM ATTACK|15|2,1 [P]
+   French Light Infantry unit attacks Portuguese Line Infantry unit on open ground, French Left in melee.
+   French Light Infantry unit rolls 4 dice (4 base): Flag, Cav, Cav, Cav — 0 hits, 1 flag.
+   Portuguese Line Infantry unit cannot complete its retreat.
+   Portuguese Line Infantry unit loses 1 block.
+   French gains a Victory Banner (5/5): Portuguese Line Infantry unit is eliminated.
+   French wins with 5 Victory Banners!
+END decision: GAME_OVER (null): French wins

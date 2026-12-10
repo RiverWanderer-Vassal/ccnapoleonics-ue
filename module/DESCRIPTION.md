@@ -1,0 +1,7 @@
+# Commands & Colors: Napoleonics Ultimate Edition
+
+A fully rules-enforced Vassal module for Richard Borg's Commands & Colors: Napoleonics (GMT Games), "CCN UE": the first of the Ultimate Edition modules, and the one whose architecture the others share through the core (`ccue`). The module plays the rules for the players: it offers only legal orders, moves and battles, rolls and resolves combat, retreats, squares, national rules and Tactician cards, and keeps the game record.
+
+**For players:** standard, Epic and Grand Battles games on the Vassal server, by email, hot seat or against the computer players (OrangeBot and BernaBot); the scenarios of the base game and the expansions with Community scenarios from commandsandcolors.net, in a scenario browser; three looks (v4, v5 and the new style) with blocks or figures; eleven interface languages; a tutorial; the rule books under Help; dice rolled on a secure server; and logs that the v5 module can also read. Editions: the full module, a public build without the computer player (also preset "for v4 players" and "for v5 players"), and a Guest build that joins and opens games.
+
+**For developers:** the whole game is a scenario plus a log of actions that carry their own dice, so saves, logs, online play, undo and the computer player are all replay. The rules engine is plain Java with no Vassal dependency, tested by forced-dice rule checks and random-game soaks. Unofficial: not a GMT product and not endorsed by GMT Games or Richard Borg.

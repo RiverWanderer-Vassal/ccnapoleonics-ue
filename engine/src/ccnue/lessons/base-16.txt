@@ -1,0 +1,49 @@
+lesson: base-16
+course: base
+title: Tactic cards: command
+rules: Rule book (6th printing), pages 25–27
+seed: 16
+player: BOTTOM
+hand: BOTTOM COUNTER_ATTACK LEADERSHIP FORCE_MARCH ELAN RALLY
+hand: TOP PROBE_CENTER PROBE_RIGHT SCOUT_LEFT ATTACK_LEFT
+pre: PLAY_CARD|PROBE_CENTER
+scenario:
+name: Lesson 16 — Tactic cards: command
+board: 13 9
+side: TOP British BRITISH cards=4 first
+side: BOTTOM French FRENCH cards=5
+banners: 4
+unit: BOTTOM FRENCH LN 5,7
+unit: BOTTOM FRENCH LN 7,7
+unit: BOTTOM FRENCH LT 6,8
+unit: BOTTOM FRENCH LC 9,7
+unit: TOP BRITISH LN 5,4
+unit: TOP BRITISH LN 7,4
+unit: TOP BRITISH HC 10,3
+leader: BOTTOM FRENCH Delaborde 6,8
+end
+
+step:
+say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.
+
+step:
+say: <b>Counter-attack</b> plays as the card your opponent played last turn, here Probe Center. Play it.
+do: PLAY_CARD|COUNTER_ATTACK
+done: Counter-attack became Probe Center: it orders up to 2 units in your Center section.
+
+step:
+say: Order your two Line Infantry units in the Center, then press <b>Done ordering</b>.
+do: ORDER|@5,7
+do: ORDER|@7,7
+do: ORDERS_DONE
+
+step:
+say: This lesson is about the cards, so press <b>Finish movement</b>: with no target in reach, your turn then ends.
+do: MOVES_DONE
+done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
+
+try:
+from: start
+say: Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
+goal: played LEADERSHIP and ordered @L6,8
+success: Leadership puts your Leaders to work.

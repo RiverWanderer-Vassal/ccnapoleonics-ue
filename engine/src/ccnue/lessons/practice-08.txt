@@ -1,0 +1,40 @@
+# Practice exercises (Mark, 30 Nov 2026: "give them practice exercises"): a goal, hints on request, a score. Our own words.
+lesson: practice-08
+course: practice
+title: Skirmish
+rules: Practice
+seed: 18
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT ATTACK_RIGHT PROBE_CENTER ASSAULT_RIGHT
+scenario:
+name: Exercise 8 — Skirmish
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 3
+terrain: HILL 7,4
+terrain: FOREST 3,5
+terrain: TOWN 10,4
+unit: BOTTOM FRENCH LN 4,7
+unit: BOTTOM FRENCH LN 6,7
+unit: BOTTOM FRENCH LT 7,7
+unit: BOTTOM FRENCH FA 6,8
+unit: BOTTOM FRENCH LC 9,7
+unit: BOTTOM FRENCH HC 10,8
+unit: TOP BRITISH LN 5,5 blocks=2
+unit: TOP BRITISH LN 7,5 blocks=2
+unit: TOP BRITISH LT 9,5 blocks=1
+unit: TOP BRITISH LC 11,4 blocks=2
+unit: TOP BRITISH FA 7,3
+leader: BOTTOM FRENCH Delaborde 6,7
+end
+
+try:
+from: start
+turns: 6
+say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
+goal: banners 3
+hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
+hint: Cavalry that wins a melee may Breakthrough and attack again.
+hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
+success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.

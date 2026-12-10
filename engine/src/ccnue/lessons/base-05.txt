@@ -1,0 +1,63 @@
+lesson: base-05
+course: base
+title: Ranged combat
+rules: Rule book (6th printing), pages 8–10
+seed: 5
+player: BOTTOM
+hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: ORDER|@5,8
+pre: ORDER|@7,8
+pre: ORDER|@7,9
+pre: ORDERS_DONE
+pre: MOVE|@5,8|5,7
+pre: MOVE|@7,8|7,7
+pre: MOVES_DONE
+scenario:
+name: Lesson 5 — Ranged combat
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 7,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+end
+
+step:
+light: 6,5
+say: In <b>ranged combat</b> an ordered unit fires at an enemy unit within its <b>range</b>: infantry up to 2 hexes, Foot Artillery up to 5.
+say: The target must also be in <b>line of sight</b>: a unit or blocking terrain in a hex between the two units blocks it (page 9).
+
+step:
+say: Click your Line Infantry unit: each target it may fire at is outlined in red, with the number of battle dice shown on it. Click the British Line Infantry unit to fire. Infantry rolls 1 die for each block, but only half (rounded up) after moving, as here.
+do: ATTACK|@5,8|*
+done: Each die showing the target's unit symbol (infantry here) scores 1 hit, and each hit removes 1 block. Each flag forces the target to retreat 1 hex.
+
+step:
+say: Now the Foot Artillery. Your own units block its line of sight to the British Line Infantry, but the British Heavy Cavalry is in range and in sight: fire at it. Artillery rolls fewer battle dice at longer range.
+do: ATTACK|@7,9|*
+done: Hover over a unit at any time: its card shows the battle dice it rolls.
+
+step:
+say: Last, the Light Infantry: it moved too, so it rolls for half its blocks, but Light Infantry adds 1 die in ranged combat, as its army's reference card shows. The number on the target counts it.
+do: ATTACK|@7,8|*
+done: That is ranged combat. Melee, against an adjacent enemy unit, is the next lesson.
+
+try:
+from: pre
+say: Score at least 2 hits on the British Line Infantry unit with the ranged combat of your 2 infantry units. A flag makes it retreat, maybe out of range: then press <b>Try again</b>.
+goal: lost @6,5 2
+success: 2 blocks removed. Eliminate its last block and you gain a Victory Banner.

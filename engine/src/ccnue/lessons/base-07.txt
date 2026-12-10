@@ -1,0 +1,56 @@
+lesson: base-07
+course: base
+title: Flags and retreats
+rules: Rule book (6th printing), pages 13–14
+seed: 7
+player: BOTTOM
+hand: BOTTOM ATTACK_RIGHT PROBE_LEFT SCOUT_CENTER PROBE_RIGHT ASSAULT_LEFT
+hand: TOP PROBE_CENTER PROBE_RIGHT SCOUT_LEFT ATTACK_LEFT
+pre: PLAY_CARD|PROBE_CENTER
+pre: MOVES_DONE
+pre: ATTACK|@6,5|6,6
+pre: RESPOND|NONE
+scenario:
+name: Lesson 7 — Flags and retreats
+board: 13 9
+side: TOP British BRITISH cards=4 first
+side: BOTTOM French FRENCH cards=5
+banners: 4
+terrain: FOREST 3,5
+terrain: HILL 11,4
+unit: BOTTOM FRENCH LN 6,6
+unit: BOTTOM FRENCH LN 5,6
+unit: BOTTOM FRENCH LT 7,6
+unit: BOTTOM FRENCH FA 6,8
+unit: BOTTOM FRENCH LC 10,2
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LT 10,1
+unit: TOP BRITISH HC 2,3
+leader: BOTTOM FRENCH Delaborde 6,6
+end
+
+step:
+light: 6,6
+say: It is the British turn: their Line Infantry has attacked your Line Infantry in melee. Look at the dice: each <b>flag</b> forces the unit to retreat 1 hex towards its own side of the battlefield.
+say: The attack scored a hit with a Leader in the hex, so the British also rolled a <b>Leader casualty check</b> for Delaborde (the 2 dice below it): he survives.
+
+step:
+say: Your unit may ignore 1 flag because a <b>Leader</b> is attached to it, and 1 more because it is <b>supported</b>: 2 friendly units are adjacent to it. Press <b>Ignore 1 flag</b>.
+do: IGNORE_FLAGS|1
+done: A flag that is ignored has no effect. A flag that is not ignored is a retreat: 1 hex for each flag.
+
+step:
+say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
+do: RESPOND|BB:YES
+done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
+
+step:
+light: 10,1 10,2
+say: A unit retreats towards its own baseline. If it cannot retreat, because of the battlefield edge, impassable terrain or other units in the way, it loses 1 block for each hex it cannot retreat.
+say: The British Light Infantry stands on its own baseline, with nowhere to retreat to.
+
+try:
+from: here
+say: In your turn, attack the British Light Infantry on the edge with your Light Cavalry: every flag you roll costs it a block. Remove at least 1 block from it.
+goal: lost @10,1 1
+success: It could not retreat, so the flag cost it a block too.

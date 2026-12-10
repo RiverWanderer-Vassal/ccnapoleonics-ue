@@ -1,0 +1,43 @@
+lesson: base-12
+course: base
+title: Combined Arms
+rules: Rule book (6th printing), pages 19–20
+seed: 12
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: MOVES_DONE
+scenario:
+name: Lesson 12 — Combined Arms
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+unit: BOTTOM FRENCH LN 6,6
+unit: BOTTOM FRENCH FA 7,5
+unit: BOTTOM FRENCH LN 3,8
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH HC 10,3
+end
+
+step:
+light: 6,6 7,5 6,5
+say: Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: <b>Combined Arms</b>.
+
+step:
+say: Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press <b>Battle!</b>
+do: ATTACK|@6,6|6,5|@7,5
+done: The artillery's dice were rolled with the infantry's, as one attack. Both units have now battled.
+
+step:
+light: 6,5
+say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
+do: ADVANCE|6,5 or DECLINE
+
+
+try:
+from: pre
+say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
+goal: lost @6,5 2
+success: More dice in one attack: that is what Combined Arms is for.

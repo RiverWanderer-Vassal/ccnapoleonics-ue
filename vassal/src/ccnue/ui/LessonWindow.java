@@ -1,0 +1,254 @@
+package ccnue.ui;
+
+import ccnue.engine.*;
+import ccnue.engine.Action;
+import ccnue.lessons.Lesson;
+import ccue.engine.Side;
+import java.awt.*;
+import java.util.*;
+import java.util.List;
+import java.util.function.Consumer;
+import javax.swing.*;
+import javax.swing.border.*;
+
+/**
+ * A lesson of the tutorial in its own window (Mark, 12 Nov 2026): the battlefield as in a game, with the coach beside it.
+ * The coach gives each step; the player's actions are checked against it (anything else is refused with the step's
+ * text); the other side answers by a fixed policy. Then "Try it yourself" with a goal. Nothing is logged or saved, and
+ * the lesson ends with its try: there is no going on with it as a game (Guest Module rules, ccancients-ue #20).
+ */
+public final class LessonWindow implements Controller {
+  final LessonGame lg; final Consumer<String> onFinished;
+  /** The lesson's battlefield (null in the module course: the coach stands beside the module's own windows). */
+  final JDialog win; final GamePanel panel;
+  final JButton hintBtn = button(I18n.t("ui.coach.hint"));
+  /** The hints shown in this try. */
+  final List<String> hintsShown = new ArrayList<>();
+  /** What the module shows when a step asks for it ("open: start", "browser", "setup"...): set by the module. */
+  public static Consumer<String> opener;
+  /** Stops listening to the module's signals (the window closed). */
+  Runnable unlisten;
+  /** A key's words for the coach: its text, with any "{0}" and what follows matched as "anything". */
+  static String words(String key) {
+    String t = I18n.t(key); int b = t.indexOf('{');
+    return b < 0 ? t : t.substring(0, b).trim() + "*";
+  }
+  /** A wait pattern's words: "click:key:ui.x" -> "click:" + the words of ui.x; "key:F5" (a key) is left as it is. */
+  static String waitWords(String p) {
+    int k = p.indexOf("key:ui."); if (k < 0) k = p.indexOf("key:start."); if (k < 0) k = p.indexOf("key:setup.");
+    if (k < 0) return p;
+    return p.substring(0, k) + words(p.substring(k + 4));
+  }
+  final JLabel head = new JLabel(), stepNo = new JLabel();
+  final JEditorPane text = new JEditorPane("text/html", "");
+  final JButton next = button(I18n.t("ui.lessons.next")), restartStep = button(I18n.t("ui.lessons.restartStep")), restartLesson = button(I18n.t("ui.lessons.restartLesson")),
+    tryAgain = button(I18n.t("ui.lessons.tryAgain")), finish = button(I18n.t("ui.lessons.finish")), close = button(I18n.t("ui.lessons.close"));
+  /** The try's outcome on show: 0 under way, 1 the goal met, 2 the turn over without it. */
+  int outcome;
+
+  static JButton button(String t) { JButton b = new ccue.ui.ReadableButton(t); b.setFocusable(true); return b; }
+
+  public LessonWindow(Window owner, Lesson l, Consumer<String> onFinished) {
+    this.lg = new LessonGame(l); this.onFinished = onFinished;
+    lg.resolveWait = LessonWindow::waitWords;
+    win = new JDialog(owner, I18n.t("ui.lessons.title") + " — " + l.title, Dialog.ModalityType.MODELESS);
+    panel = l.inModule() ? null : new GamePanel(this);
+    JPanel coach = new JPanel(new BorderLayout(0, 8));
+    coach.setBackground(new Color(0xfbf6e8)); coach.setBorder(new CompoundBorder(new MatteBorder(0, 2, 0, 0, new Color(0xc9a640)), new EmptyBorder(12, 14, 12, 14)));
+    coach.setPreferredSize(new Dimension(340, 600));
+    head.setText("<html><b style='font-size:15px'>" + l.title + "</b><br><span style='color:#6b5a37'>" + l.rules + "</span></html>");
+    JPanel top = new JPanel(new BorderLayout(0, 6)); top.setOpaque(false); top.add(head, BorderLayout.NORTH); top.add(stepNo, BorderLayout.SOUTH);
+    stepNo.setForeground(new Color(0x6b5a37));
+    text.setEditable(false); text.setOpaque(false); text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
+    text.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 14));
+    JScrollPane sp = new JScrollPane(text); sp.setBorder(null); sp.setOpaque(false); sp.getViewport().setOpaque(false);
+    JPanel buttons = new JPanel(); buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS)); buttons.setOpaque(false);   // hidden buttons take no room
+    // Feedback… (cc-ue-core Feedback; Mark, 23 Nov 2026: "in tutorials ... have the comment button for feedback - via github issues")
+    JButton feedback = ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, this::where);
+    for (JButton b : new JButton[] { next, hintBtn, tryAgain, finish, restartStep, restartLesson, close, feedback }) {
+      b.setAlignmentX(Component.LEFT_ALIGNMENT); b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30)); buttons.add(b); buttons.add(Box.createVerticalStrut(6));
+    }
+    coach.add(top, BorderLayout.NORTH); coach.add(sp, BorderLayout.CENTER); coach.add(buttons, BorderLayout.SOUTH);
+    next.addActionListener(e -> { lg.next(); outcome = 0; refresh(); });
+    restartStep.addActionListener(e -> { lg.restartStep(); outcome = 0; refresh(); });
+    restartLesson.addActionListener(e -> { lg.restartLesson(); outcome = 0; refresh(); });
+    tryAgain.addActionListener(e -> { lg.startTry(); outcome = 0; refresh(); });
+    finish.addActionListener(e -> { if (onFinished != null) onFinished.accept(l.id); win.dispose(); });
+    close.addActionListener(e -> win.dispose());
+    hintBtn.addActionListener(e -> { String h = lg.nextHint(); if (h != null) hintsShown.add(h); refresh(); });
+    // the module's own windows: what the player does there comes back as signals (Coach), lit anchors follow the steps
+    unlisten = Coach.listen(s -> {
+      if (!win.isDisplayable()) return;
+      LessonGame.Result r = lg.signal(s);
+      if (r == LessonGame.Result.TRY_SUCCESS) outcome = 1;
+      if (r != LessonGame.Result.REFUSED) refresh();
+    });
+    win.addWindowListener(new java.awt.event.WindowAdapter() {
+      @Override public void windowClosed(java.awt.event.WindowEvent e) { if (unlisten != null) unlisten.run(); unlisten = null; Coach.clear(); }
+    });
+    JPanel root = new JPanel(new BorderLayout()); if (panel != null) root.add(panel, BorderLayout.CENTER); root.add(coach, BorderLayout.EAST);
+    win.setContentPane(root);
+    Rectangle scr = owner != null ? owner.getGraphicsConfiguration().getBounds() : new Rectangle(0, 0, 1440, 875);
+    if (panel == null) {
+      // the module course: a narrow coach at the screen's right edge, kept in front, the module's windows beside it
+      coach.setPreferredSize(new Dimension(330, 560));
+      win.setAlwaysOnTop(true); win.setFocusableWindowState(true);
+      win.setSize(340, Math.min(620, scr.height - 80));
+      win.setLocation(scr.x + scr.width - win.getWidth() - 12, scr.y + 60);
+    } else {
+      win.setSize(Math.min(1440, scr.width - 40), Math.min(875, scr.height - 60)); win.setLocationRelativeTo(owner);
+    }
+    refresh();
+  }
+  public void show() { ccue.ui.OneWindow.track("ccn.lesson", win); win.setVisible(true); }
+
+  /** Where the player is, for feedback: "L2 Infantry: step 4 of 9", or "…: try it yourself". */
+  public String where() {
+    String at = lg.inTry() ? "try it yourself" : "step " + (lg.step + 1) + " of " + lg.lesson.steps.size();
+    return lg.lesson.id + " " + lg.lesson.title + ": " + at;
+  }
+
+  /** The step whose "open:" was last done (each step opens its window once, as it begins). */
+  int openedFor = -1;
+  void refresh() {
+    Lesson.Step st = lg.current();
+    boolean tryShown = lg.inTry();
+    if (st != null && openedFor != lg.step) { openedFor = lg.step; if (!st.open.isEmpty() && opener != null) { String o = st.open; SwingUtilities.invokeLater(() -> opener.accept(o)); } }
+    if (tryShown && openedFor != -2) { openedFor = -2; hintsShown.clear(); }
+    String point = tryShown ? (lg.lesson.tryIt == null || outcome == 1 ? "" : lg.lesson.tryIt.point) : st.point;
+    Coach.light(point, LessonWindow::words);
+    StringBuilder b = new StringBuilder("<html><body style='font-family:sans-serif;font-size:13px'>");
+    if (!tryShown) {
+      stepNo.setText(I18n.t("ui.lessons.step", lg.step + 1, lg.lesson.steps.size()));
+      b.append(st.say);
+      if (lg.stepDone && !st.done.isEmpty()) b.append("<p style='color:#2e6b2e'><b>").append(st.done).append("</b></p>");
+      if (!st.waits.isEmpty() && !lg.stepDone) b.append("<p style='color:#6b5a37'><i>").append(I18n.t("ui.coach.waiting")).append("</i></p>");
+      if (panel != null) panel.lessonSpec = st.light;
+    } else {
+      Lesson.Try t = lg.lesson.tryIt;
+      stepNo.setText(I18n.t("ui.lessons.try"));
+      if (t != null) b.append(t.say);
+      for (String h : hintsShown) b.append("<p style='color:#1f4e8c'>").append(I18n.t("ui.coach.hintText", h)).append("</p>");
+      if (outcome == 1 && t != null && !t.success.isEmpty()) b.append("<p style='color:#2e6b2e'><b>").append(t.success).append("</b></p>");
+      if (outcome == 1 && t != null && !t.hints.isEmpty()) b.append("<p style='color:#2e6b2e'>").append(score()).append("</p>");
+      if (outcome == 2) b.append("<p style='color:#9a3412'><b>").append(I18n.t("ui.lessons.notThisTime")).append("</b></p>");
+      if (panel != null) panel.lessonSpec = null;
+    }
+    text.setText(b.append("</body></html>").toString()); text.setCaretPosition(0);
+    boolean noGoal = tryShown && (lg.lesson.tryIt == null || "none".equals(lg.lesson.tryIt.goal));
+    next.setVisible(!tryShown); ccue.ui.FrontDoor.available(next, lg.canNext(), null);
+    restartStep.setVisible(!tryShown);
+    tryAgain.setVisible(tryShown && !noGoal); ccue.ui.FrontDoor.available(tryAgain, outcome != 0 || lg.trying, null);
+    finish.setVisible(tryShown); ccue.ui.FrontDoor.available(finish, noGoal || outcome != 0, null);
+    if (lg.game == null) { restartStep.setVisible(false); tryAgain.setVisible(false); ccue.ui.FrontDoor.available(finish, noGoal || outcome == 1, null); }   // the module course: nothing to set back
+    hintBtn.setVisible(tryShown && outcome != 1 && lg.lesson.tryIt != null && lg.hintsShown < lg.lesson.tryIt.hints.size());
+    if (panel != null) panel.refresh();
+    SwingUtilities.invokeLater(() -> { if (next.isVisible() && !ccue.ui.FrontDoor.suppressed(next)) next.requestFocusInWindow(); else if (finish.isVisible() && !ccue.ui.FrontDoor.suppressed(finish)) finish.requestFocusInWindow(); });
+  }
+
+  // ---------------------------------------------------------------- Controller
+  @Override public Game game() { return lg.game; }
+  @Override public boolean canAct(Side s) { return s == lg.player; }
+  @Override public Side viewSide() { return lg.player; }
+  @Override public Side playerSide() { return lg.player; }
+  @Override public boolean isHotSeat() { return false; }
+  @Override public boolean soloScreen() { return true; }
+  @Override public boolean tourWanted() { return false; }
+  @Override public boolean tentativeMoves() { return false; }
+  javax.swing.Timer refusedLater;
+  @Override public void act(Action a) {
+    LessonGame.Result r = lg.act(a);
+    switch (r) {
+      case REFUSED: {
+        // said a moment later, and not if an action is taken meanwhile: the first click of a double-click (which ends the
+        // orders, as Done ordering does) is refused on its own (Mark, 20 Nov 2026, Lesson 3: "press done or double click
+        // on an ordered piece")
+        String say = "next".equals(lg.hint) ? I18n.t("ui.lessons.pressNext") : I18n.t("ui.lessons.notNow", plain(lg.hint));
+        int at = lg.game.historySize();
+        if (refusedLater != null) refusedLater.stop();
+        boolean blank = !"next".equals(lg.hint) && plain(lg.hint).isEmpty();   // a try met or over: nothing to say ("In this lesson:" alone)
+        refusedLater = new javax.swing.Timer(BoardCanvas.DOUBLE_CLICK_MS + 150, e -> { if (lg.game.historySize() == at && !blank && panel != null) panel.flash(say); });
+        refusedLater.setRepeats(false); refusedLater.start();
+        break;
+      }
+      case TRY_SUCCESS: outcome = 1; break;
+      case TRY_OVER: outcome = 2; break;
+      default:
+    }
+    refresh();
+  }
+  static String plain(String html) { return html == null ? "" : html.replaceAll("<[^>]+>", "").replaceAll("\\s+", " ").trim(); }
+  /** An exercise's result: at the first try with no hints, three stars; a star less for each further try or hint. */
+  String score() {
+    int stars = Math.max(1, 3 - Math.max(0, lg.tries - 1) - lg.hintsShown);
+    String s = "\u2605\u2605\u2605".substring(0, stars) + "\u2606\u2606\u2606".substring(stars);
+    return I18n.t("ui.coach.score", s, lg.tries, lg.hintsShown);
+  }
+  /** Undo: the step (or the try) starts again. */
+  @Override public void requestUndo() { lg.restartStep(); outcome = 0; refresh(); }
+  @Override public void requestOverride(Action a) { }
+
+  // ---------------------------------------------------------------- the course list
+
+  /**
+   * The Tutorial (the intro screen's button): the courses and their lessons, each ticked once finished. Only the base
+   * game's course has lessons so far; the others are listed as coming (Mark, 12 Nov 2026: base game, each army
+   * expansion, Generals Marshals & Tacticians, EPIC 2nd edition, Grand Battles 1st and 2nd editions).
+   */
+  public static void showCourses(Window owner, Set<String> done, Consumer<String> markDone) {
+    if (ccue.ui.OneWindow.front("ccn.lessons")) return;   // one window of each kind (core standards)
+    List<Lesson> all = LessonGame.library();
+    JDialog d = new JDialog(owner, I18n.t("ui.lessons.title"), Dialog.ModalityType.MODELESS);
+    DefaultListModel<Object> m = new DefaultListModel<>();
+    // Using the module first (Mark, 30 Nov 2026: "walk a newbie through how to use the module"), then the rules, then
+    // the practice exercises
+    String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" } };
+    Set<String> heads = new HashSet<>();
+    for (String[] c : courses) {
+      boolean any = false; for (Lesson l : all) if (l.course.equals(c[0])) any = true;
+      if (!any) continue;
+      m.addElement(I18n.t(c[1])); heads.add(I18n.t(c[1]));
+      for (Lesson l : all) if (l.course.equals(c[0])) m.addElement(l);
+    }
+    for (String c : new String[] { "ui.lessons.courseArmies", "ui.lessons.courseGmt", "ui.lessons.courseEpic", "ui.lessons.courseGb1", "ui.lessons.courseGb2" }) m.addElement(I18n.t("ui.lessons.courseSoon", I18n.t(c)));
+    JList<Object> list = new JList<>(m);
+    int[] n = { 0 };
+    list.setCellRenderer(new DefaultListCellRenderer() {
+      @Override public Component getListCellRendererComponent(JList<?> li, Object v, int i, boolean sel, boolean f) {
+        if (v instanceof Lesson) {
+          Lesson l = (Lesson) v; int k = 0; for (int j = 0; j <= i; j++) k = li.getModel().getElementAt(j) instanceof Lesson ? k + 1 : 0;   // numbered within its course
+          JLabel c = (JLabel) super.getListCellRendererComponent(li, (done.contains(l.id) ? "✓  " : "     ") + k + ".  " + l.title, i, sel, f);
+          c.setBorder(new EmptyBorder(4, 18, 4, 8)); return c;
+        }
+        JLabel c = (JLabel) super.getListCellRendererComponent(li, v, i, false, false);
+        c.setFont(c.getFont().deriveFont(Font.BOLD)); c.setForeground(heads.contains(v.toString()) ? new Color(0x2b2418) : Color.GRAY);
+        c.setBorder(new EmptyBorder(8, 6, 2, 6)); return c;
+      }
+    });
+    list.setSelectionModel(new DefaultListSelectionModel() {
+      @Override public void setSelectionInterval(int a, int b) { if (m.getElementAt(b) instanceof Lesson) super.setSelectionInterval(a, b); }
+    });
+    for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && !done.contains(((Lesson) m.get(i)).id)) { list.setSelectedIndex(i); break; }
+    if (list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson) { list.setSelectedIndex(i); break; }
+    JButton start = new ccue.ui.ReadableButton(I18n.t("ui.lessons.start")), close = new ccue.ui.ReadableButton(I18n.t("ui.lessons.close"));
+    Runnable go = () -> {
+      Object v = list.getSelectedValue(); if (!(v instanceof Lesson)) return;
+      if (ccue.ui.OneWindow.front("ccn.lesson")) return;   // one lesson at a time: the open one comes to the front
+      new LessonWindow(owner, (Lesson) v, id -> {
+        done.add(id); if (markDone != null) markDone.accept(id);
+        // finished: the list moves on to the next lesson (Mark, 13 Nov 2026: "bump the lesson number on")
+        int at = -1; for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && ((Lesson) m.get(i)).id.equals(id)) at = i;
+        for (int i = at + 1; at >= 0 && i < m.size(); i++) if (m.get(i) instanceof Lesson) { list.setSelectedIndex(i); list.ensureIndexIsVisible(i); break; }
+        list.repaint(); d.toFront(); start.requestFocusInWindow();
+      }).show();
+    };
+    start.addActionListener(e -> go.run()); close.addActionListener(e -> d.dispose());
+    list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) go.run(); } });
+    ccue.ui.FrontDoor.available(start, !all.isEmpty(), null);
+    JPanel bs = new JPanel(new FlowLayout(FlowLayout.RIGHT)); bs.add(ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, () -> "the list of lessons")); bs.add(start); bs.add(close);
+    JPanel p = new JPanel(new BorderLayout(0, 8)); p.setBorder(new EmptyBorder(10, 10, 10, 10));
+    p.add(new JScrollPane(list), BorderLayout.CENTER); p.add(bs, BorderLayout.SOUTH);
+    d.setContentPane(p); d.setSize(460, 520); d.setLocationRelativeTo(owner); ccue.ui.OneWindow.track("ccn.lessons", d); d.setVisible(true);
+    SwingUtilities.invokeLater(start::requestFocusInWindow);
+  }
+}

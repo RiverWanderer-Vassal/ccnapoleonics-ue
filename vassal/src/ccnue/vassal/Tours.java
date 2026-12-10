@@ -1,0 +1,70 @@
+package ccnue.vassal;
+
+import VASSAL.build.GameModule;
+import VASSAL.configure.StringConfigurer;
+import VASSAL.configure.StringEnumConfigurer;
+import ccnue.ui.I18n;
+import java.util.*;
+
+/**
+ * When the scenario tour is shown before a game (Preferences › CCN Ultimate Edition): always, the first time a scenario
+ * is played, or when it has not been played in the last month. The date each scenario was last started is kept in the
+ * player's VASSAL preferences.
+ */
+final class Tours {
+  private Tours() {}
+  static final String[] MODES = { "ALWAYS", "FIRST", "MONTH", "OFF" };   // OFF: the tour card's "Don't show these in future games" (Mark, 24 Nov 2026)
+  static final long MONTH = 30L * 24 * 3600 * 1000;
+  private static StringEnumConfigurer mode;
+  private static StringConfigurer played;
+
+  static void register(GameModule gm) {
+    String[] labels = new String[MODES.length];
+    for (int i = 0; i < MODES.length; i++) labels[i] = I18n.t("ui.tour.mode." + MODES[i]);
+    mode = new StringEnumConfigurer("ccnue.TOUR_MODE", I18n.t("ui.tour.mode"), labels);
+    mode.setValue(labels[2]);   // default: not played in the last month
+    gm.getPrefs().addOption(CCNUEModule.PREFS_TAB, mode);
+    played = new StringConfigurer("ccnue.TOUR_PLAYED", "", "");
+    gm.getPrefs().addOption(null, played);   // hidden: when each scenario was last started
+  }
+  static StringEnumConfigurer mode() { return mode; }
+  static boolean off() { return "OFF".equals(modeKey()); }
+  /** The tick: off from the next game; ticked off again, back to the default (not played in the last month). */
+  static void setOff(boolean off) {
+    if (mode == null) return;
+    mode.setValue(I18n.t("ui.tour.mode." + (off ? "OFF" : "MONTH")));
+    try { GameModule.getGameModule().getPrefs().save(); } catch (Exception ignored) { }
+  }
+  static String defaultLabel() { return I18n.t("ui.tour.mode." + MODES[2]); }
+  static String modeKey() {
+    if (mode == null) return "MONTH";
+    String v = mode.getValueString();
+    for (int i = 0; i < MODES.length; i++) if (I18n.t("ui.tour.mode." + MODES[i]).equals(v) || MODES[i].equals(v)) return MODES[i];
+    return "MONTH";
+  }
+  static Map<String, Long> playedMap() {
+    Map<String, Long> m = new LinkedHashMap<>();
+    String s = played == null ? "" : played.getValueString();
+    if (s != null) for (String e : s.split("\n")) { int i = e.lastIndexOf('\t'); if (i > 0) try { m.put(e.substring(0, i), Long.parseLong(e.substring(i + 1))); } catch (NumberFormatException ignored) { } }
+    return m;
+  }
+  /** Should the tour be shown before this scenario? */
+  static boolean wanted(String scen) {
+    Long last = playedMap().get(scen);
+    switch (modeKey()) {
+      case "ALWAYS": return true;
+      case "FIRST": return last == null;
+      case "OFF": return false;
+      default: return last == null || System.currentTimeMillis() - last > MONTH;
+    }
+  }
+  /** A game of this scenario starts now. */
+  static void played(String scen) {
+    if (played == null || scen == null) return;
+    Map<String, Long> m = playedMap(); m.remove(scen); m.put(scen, System.currentTimeMillis());
+    StringBuilder sb = new StringBuilder();
+    for (Map.Entry<String, Long> e : m.entrySet()) sb.append(e.getKey().replace('\t', ' ').replace('\n', ' ')).append('\t').append(e.getValue()).append('\n');
+    played.setValue(sb.toString());
+    try { GameModule.getGameModule().getPrefs().save(); } catch (Exception ignored) { }
+  }
+}

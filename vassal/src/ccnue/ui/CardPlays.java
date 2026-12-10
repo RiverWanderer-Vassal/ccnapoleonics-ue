@@ -1,0 +1,492 @@
+package ccnue.ui;
+
+import ccue.engine.Msg;
+import ccue.engine.Side;
+import ccnue.engine.At;
+import ccnue.engine.Board.Flank;
+import ccnue.engine.Board.Hex;
+import ccnue.engine.Card;
+import ccnue.engine.Game;
+import ccnue.engine.Piece;
+import ccnue.engine.Tactician;
+import ccnue.ui.ViewOptions.Opt;
+import java.awt.*;
+import java.awt.geom.*;
+import java.awt.image.BufferedImage;
+import java.util.*;
+import java.util.List;
+
+/**
+ * Cards played, on the battlefield (#157, #177; Mark, 9 and 10 Nov 2026).
+ * <ul>
+ * <li>A Command card played comes in from its player's edge and lands, large, over the section it orders (the middle of
+ *     the battlefield for a card that orders more than one section or none); clicked, it moves off toward its player's edge
+ *     (the bottom, or the top when the board is seen from the other side) and goes to the In Play area. A new turn sends it
+ *     off too. Counter-attack lands overprinted with the card it became, over that card's section. It waits there for its
+ *     viewer to acknowledge it: a click, or a drag onto the decks window (the card table), puts it on the played pile; a
+ *     drag elsewhere moves it aside, off the units being ordered, and it stays where it is dropped. A card this screen's
+ *     player plays from the hand's own window is not landed on his battlefield ({@link #ownWindow}).</li>
+ * <li>A Tactician card played comes in the same way, is held a moment, then shrinks onto the unit or Leader it was played
+ *     on (in the combat phase) or goes off again. The piece's hover says, for the rest of the turn, which card it has had.</li>
+ * </ul>
+ * Only what the rules make public is shown: the cards come from the log lines that name them as they are played (Command
+ * cards played, Tactician cards played face up). A card in a hand, a Tactician card paid face down or a Dispatch is never
+ * named there, so never shown. With the Animation view option off nothing moves: a Command card is simply shown where it
+ * landed until clicked, and Tactician cards are not shown. The timer runs only while something moves.
+ */
+final class CardPlays {
+  static final int FLY_MS = 480, HOLD_MS = 1100, SHRINK_MS = 520, OFF_MS = 620, STAGGER_MS = 700;
+  /** Headless renders: the time painted at (0: the clock). */
+  static long clock;
+  static long now() { return clock > 0 ? clock : Clock.now(); }
+
+  /** One card on its way, landed, or leaving. */
+  static final class Play {
+    final BufferedImage im; final Side side; final boolean command; final Card card; final Tactician tac;
+    /** The section it lands over (null: the middle), and the card that decides it (Counter-attack: the card it became). */
+    Flank flank; Card sectionCard;
+    /** The piece a Tactician card shrinks onto (-1: none), and whether it does (combat). */
+    int pieceId = -1; boolean shrink;
+    /** Where it comes from (null: its player's edge), when it set off, and when it was sent off (0: not yet). */
+    Point2D from; long t0, offAt;
+    /** Solo with Auto discard (Mark, 11 Nov 2026): it goes off by itself, without a click; and when (0: not yet known,
+     *  the turn's cards are still being played). */
+    boolean auto; long autoOffAt;
+    /** A Tactician card set on a unit on this screen (Mark, 14 Nov 2026: "a played tactician card (marking a unit) should
+     *  not also appear in the hand - it should animate a move from hand, display itself on the screen and then shrink into
+     *  position on the unit, and stay until the dice are rolled"): its option while it waits on the unit; and, once it is
+     *  played (or played by the other side, in combat), the number of rolls then: it stays on the unit until the next roll. */
+    String localOpt; int rollsAt = -1;
+    /** Its dice were rolled in the same step as it was played (no pause before the roll): it goes once it has landed. */
+    boolean rolled;
+    /** How long it is held in view once landed (a card whose dice roll at once: until the dice have been shown; Mark, 16 Nov
+     *  2026, Friedland [t6.4.35]: "card should show on board (away from combat) until dice roll completes"). */
+    long hold = HOLD_MS;
+    /** The other player's card at a table of two screens: it waits in view until this player clicks it (Mark, 16 Nov
+     *  2026, Friedland [t6.4.56]: "these type of cards need to play to the screen - then pause to the player to
+     *  acknowledge the card"). */
+    boolean ack;
+    /** Where its viewer dragged it to (its centre, board coordinates; null: over its section). It stays there. */
+    Point2D placed;
+    BufferedImage shown;
+    Play(BufferedImage im, Side side, boolean command, Card card, Tactician tac) { this.im = im; shown = im; this.side = side; this.command = command; this.card = card; this.tac = tac; }
+    boolean done(long now) { return done(now, null); }
+    boolean done(long now, Game g) {
+      if (offAt > 0) return now - offAt > OFF_MS;
+      if (command) return false;
+      if (ack) return false;   // waiting for its viewer's click
+      if (rollsAt >= 0) return (rolled || g != null && g.rolls.size() != rollsAt) && now > t0 + FLY_MS + hold + SHRINK_MS;   // until the dice are rolled
+      if (localOpt != null) return false;   // waiting on its unit: until it is played or taken back
+      long end = t0 + FLY_MS + hold + (shrink ? SHRINK_MS : OFF_MS);
+      return now > end;
+    }
+    /** Moving now (the timer is needed). */
+    boolean moving(long now) { return offAt > 0 || autoOffAt > 0 || now < t0 + FLY_MS || (!command && !ack && (kept() ? now < t0 + FLY_MS + hold + SHRINK_MS : true)); }
+    /** It stays on its unit once it has shrunk there. */
+    boolean kept() { return localOpt != null || rollsAt >= 0; }
+  }
+
+  final BoardCanvas bc;
+  final List<Play> plays = new ArrayList<>();
+  final javax.swing.Timer timer;
+  /** Auto discard: an initiative roll is on show until then (the cards wait for it). */
+  long rollShownUntil;
+  /** The game and log lines already seen. */
+  Game seenGame; int seenLog = -1, seenHist = -1;
+  /** The landed card's caption area and the cards' rectangles as last painted (board coordinates), for clicks. */
+  final Map<Play, Rectangle2D> rects = new IdentityHashMap<>();
+
+  CardPlays(BoardCanvas bc) {
+    this.bc = bc;
+    timer = new javax.swing.Timer(25, e -> tick());
+  }
+  void tick() {
+    long now = now();
+    for (Play p : plays) if (p.autoOffAt > 0 && p.offAt == 0 && now >= p.autoOffAt) sendOff(p);
+    Game g = bc.g();
+    plays.removeIf(p -> p.done(now, g));
+    boolean any = false; for (Play p : plays) if (p.moving(now)) any = true;
+    if (!any) timer.stop();
+    bc.repaint();
+  }
+  void startTimer() { if (ViewOptions.on(Opt.ANIMATION) && !timer.isRunning()) timer.start(); }
+
+  // ---------------------------------------------------------------- following the log
+
+  /** Called on refresh: the cards named as played in the log lines since the last call. Nothing is shown for lines
+   *  already there when a game is opened, stepped through as a log, or jumped (an undo, a long catch-up of moves). */
+  void update(Game g, boolean replaying) {
+    if (g == null) return;
+    List<Msg> lm = g.logMsgs(); int n = lm.size(), h = g.historySize();
+    boolean jump = seenLog < 0 || replaying || n < seenLog || h < seenHist || h - seenHist > 3 || (g != seenGame && n < seenLog);
+    if (jump) { if (n < seenLog || h < seenHist || replaying) { plays.removeIf(p -> p.localOpt == null || replaying); rects.clear(); } seenGame = g; seenLog = n; seenHist = h; return; }
+    boolean anim = ViewOptions.on(Opt.ANIMATION);
+    long now = now(), tacAt = now;
+    for (Play p : plays) if (!p.command && p.offAt == 0) tacAt = Math.max(tacAt, p.t0 + STAGGER_MS);
+    Map<Play, Integer> playedAt = new IdentityHashMap<>();
+    for (int i = seenLog; i < n; i++) {
+      Msg m = lm.get(i); Object[] a = m.args;
+      switch (m.key) {
+        case "log.turn": case "log.catchUpStart": case "log.catchUpEnd": sendOffAll(); break;
+        case "log.initRoll": rollShownUntil = Math.max(rollShownUntil, now + BoardCanvas.rollStepMs()); break;   // the cards wait for it
+        case "log.plays": case "log.rackTakes": case "log.mcgSubPlays":
+          if (a.length > 1 && a[0] instanceof Side && a[1] instanceof Card) command(g, (Side) a[0], (Card) a[1], now, anim); break;
+        case "log.gbOwnPlays":
+          if (a.length > 2 && a[0] instanceof Side && a[2] instanceof Card) command(g, (Side) a[0], (Card) a[2], now, anim); break;
+        case "log.epicSection":   // a card that names no section: it goes over the one chosen for it
+          if (a.length > 2 && a[1] instanceof Card && a[2] instanceof Flank) { Play p = last((Card) a[1]); if (p != null) retarget(p, (Flank) a[2], null, now, anim); } break;
+        case "log.counterBecomes":   // overprinted with the card it became, over that card's section (#158)
+          if (a.length > 0 && a[0] instanceof Card) {
+            Play p = last(Card.COUNTER_ATTACK);
+            if (p != null) { p.shown = CardFaces.layered(p.im, java.util.Collections.singletonList((Card) a[0]), null, true); retarget(p, sectionOf((Card) a[0]), (Card) a[0], now, anim); }
+          }
+          break;
+        case "log.tacPlayed": case "log.tacDefault": case "log.tacPlayedAlone":
+          if (a.length < 2 || !(a[0] instanceof Side) || !(a[1] instanceof Tactician)) break;
+          int pid = a.length > 2 && a[2] instanceof At ? ((At) a[2]).id : -1;
+          if (!anim) { Play here0 = localOn(pid, (Tactician) a[1]); if (here0 != null) { here0.localOpt = null; here0.rollsAt = g.rolls.size(); playedAt.put(here0, i); } break; }
+          Play here = localOn(pid, (Tactician) a[1]);
+          if (here != null) { here.localOpt = null; here.rollsAt = g.rolls.size(); playedAt.put(here, i); break; }   // set on its unit here already: it stays until the roll
+          Play p = new Play(CardFaces.tactician((Tactician) a[1]), (Side) a[0], false, null, (Tactician) a[1]);
+          if (p.im == null) break;
+          p.pieceId = pid; p.shrink = pid >= 0 && m.key.equals("log.tacPlayed") && g.phase() == Game.Phase.COMBAT;
+          p.ack = theirs((Side) a[0]);
+          if (p.shrink) { p.rollsAt = g.rolls.size(); playedAt.put(p, i); }   // on the unit until the dice are rolled
+          p.t0 = tacAt; tacAt += STAGGER_MS;
+          plays.add(p);
+          break;
+        default:
+      }
+    }
+    // a card whose dice were thrown in the same step (no pause before the roll): rolled already
+    for (Map.Entry<Play, Integer> e : playedAt.entrySet()) for (int j = e.getValue() + 1; j < n; j++) if (GamePanel.hasDice(lm.get(j))) { e.getKey().rolled = true; e.getKey().hold = HOLD_MS + BoardCanvas.rollStepMs(); break; }
+    seenGame = g; seenLog = n; seenHist = h;
+    if (!g.cardsBeingPlayed()) release(now);   // the turn's cards are all on the table: they go, in turn
+    // a card kept on its unit until its dice: gone once they are rolled, even when nothing else is moving (the timer had
+    // stopped, so it stayed until something else started it)
+    plays.removeIf(p -> !p.command && p.rollsAt >= 0 && p.done(now, g));
+    startTimer();
+  }
+  /** The card set on a unit here (waiting or played and kept), or null. */
+  Play localOn(int pid, Tactician t) {
+    for (Play p : plays) if (!p.command && p.kept() && p.pieceId == pid && p.tac == t && (p.localOpt != null || p.rollsAt >= 0)) return p;
+    return null;
+  }
+  /**
+   * The cards set on units on this screen (GamePanel's armed map, piece id -> option), as Plays: one set now flies in
+   * from where it was in the hand (from, board coordinates; null: its player's edge), is shown, and shrinks onto its unit,
+   * where it stays; one taken back, or reset by a change of combat, goes back to the hand (removed); one the window has
+   * just played (justPlayed) is kept, waiting for its log line. With the Animation option off it is simply on its unit.
+   */
+  void syncLocal(Game g, Map<Integer, String> armed, Set<String> justPlayed, Point2D from) {
+    if (g == null) return;
+    long now = now(); boolean anim = ViewOptions.on(Opt.ANIMATION);
+    plays.removeIf(p -> p.localOpt != null && p.rollsAt < 0 && !p.localOpt.equals(armed.get(p.pieceId)) && !justPlayed.contains(p.localOpt));
+    for (Map.Entry<Integer, String> e : armed.entrySet()) {
+      boolean have = false; for (Play p : plays) if (e.getValue().equals(p.localOpt) && p.pieceId == e.getKey()) have = true;
+      if (have) continue;
+      Piece pc = g.piece(e.getKey()); if (pc == null) continue;
+      Tactician t; try { t = Tactician.valueOf(GamePanel.bare(e.getValue()).split(":")[1]); } catch (RuntimeException ex) { continue; }
+      Play p = new Play(CardFaces.tactician(t), pc.side, false, null, t);   // (without its picture it is still kept: nothing is drawn)
+      p.pieceId = e.getKey(); p.shrink = true; p.localOpt = e.getValue(); p.from = from;
+      p.t0 = anim && from != null ? now : now - FLY_MS - HOLD_MS - SHRINK_MS - 1;
+      plays.add(p);
+    }
+    startTimer();
+  }
+  void command(Game g, Side s, Card c, long now, boolean anim) {
+    // the other side's card has had its turn; the opponent's waits for this viewer's click, or goes when this viewer plays his
+    // own (Mark, 16 Nov 2026, Corunna [t2.5.85]: "then show the current Command card(s), then stop after your own are played")
+    for (Play p : plays) if (p.command && p.offAt == 0 && p.side != s && !p.auto && (!theirs(p.side) || mineOnline(s))) sendOff(p);
+    if (plays.stream().anyMatch(p -> p.auto && p.side != s)) release(now);
+    if (ownWindow(s)) return;   // played from the hand's own window on this screen: straight to the In Play area
+    boolean auto = autoDiscard() || mineOnline(s);   // this player's own card, online: it goes by itself (Mark, 16 Nov 2026, Corunna [t1.2.23])
+    if (auto && !anim) return;   // nothing moves: straight to the In Play area
+    BufferedImage im = CardFaces.image(c); if (im == null) return;
+    Play p = new Play(im, s, true, c, null);
+    p.flank = sectionOf(c); p.sectionCard = c;
+    p.t0 = anim ? now : now - FLY_MS;
+    p.auto = auto;   // it waits for the turn's other cards (EPIC, Grand Battles) and any initiative roll: release()
+    plays.add(p);
+  }
+  void retarget(Play p, Flank f, Card sc, long now, boolean anim) {
+    if (Objects.equals(p.flank, f)) { if (sc != null) p.sectionCard = sc; return; }
+    Rectangle2D r = rects.get(p);
+    p.from = anim && r != null ? new Point2D.Double(r.getCenterX(), r.getCenterY()) : null;
+    p.flank = f; if (sc != null) p.sectionCard = sc;
+    if (anim && p.from != null) p.t0 = now; else p.t0 = now - FLY_MS;
+  }
+  Play last(Card c) { for (int i = plays.size() - 1; i >= 0; i--) { Play p = plays.get(i); if (p.command && p.card == c && p.offAt == 0) return p; } return null; }
+  /** The section a card orders (its player's view), or null for several or none: Take Command's own, a section card's one. */
+  static Flank sectionOf(Card c) {
+    if (c == null) return null;
+    if (c.isTakeCommand()) return c.takeCommandFlank();
+    if (!c.section) return null;
+    Flank only = null; int k = 0;
+    for (Flank f : Flank.values()) if (c.orders(f) != 0) { only = f; k++; }
+    return k == 1 ? only : null;
+  }
+  void sendOff(Play p) { if (p.offAt > 0) return; if (ViewOptions.on(Opt.ANIMATION)) { p.offAt = now(); startTimer(); } else p.offAt = now() - OFF_MS - 1; }
+  void sendOffAll() {
+    release(now()); for (Play p : plays) if (p.command && !p.auto && !theirs(p.side)) sendOff(p);   // the opponent's stays until this viewer clicks it
+    // a Tactician card played on a unit goes with its turn, rolled or not (Mark, 15 Nov 2026: one stayed on its unit across
+    // the turn's end until an undo)
+    plays.removeIf(p -> !p.command && p.rollsAt >= 0 && !p.ack);
+    if (!ViewOptions.on(Opt.ANIMATION)) plays.removeIf(p -> p.done(now()));
+  }
+  /**
+   * Auto discard (Mark, 11 Nov 2026: "card appears (then 2nd or 3rd ones in Epic/GB, initiative roll completed if any),
+   * then cards leave table in the order that they arrived in"): the cards waiting are given their time to go, in the order
+   * they landed, one after another: each is held at least HOLD_MS once landed, none goes before an initiative roll has
+   * been shown, and each goes when the one before it has gone.
+   */
+  void release(long now) {
+    long next = Math.max(now, rollShownUntil);
+    for (Play p : plays) if (p.auto && p.autoOffAt > 0) next = Math.max(next, (p.offAt > 0 ? p.offAt : p.autoOffAt) + OFF_MS);
+    boolean any = false;
+    for (Play p : plays) if (p.command && p.auto && p.autoOffAt == 0 && p.offAt == 0) {
+      p.autoOffAt = Math.max(next, p.t0 + FLY_MS + HOLD_MS); next = p.autoOffAt + OFF_MS; any = true;
+    }
+    if (any) startTimer();
+  }
+
+  /**
+   * Mark, 10 Nov 2026 (#157): "the card is waiting to be acknowledged... Click or drag to the decks window to place on
+   * played pile. This appearance on centre of board doesn't need to happen for the player who has the detached card play
+   * window active/open." The detached card window is the hand's own window (GamePanel.handWin), from which this screen's
+   * player plays his cards: a card he plays from it is not landed on his battlefield. Every other screen (the opponent,
+   * observers), and his own when the hand is docked, shows it landed until acknowledged.
+   */
+  /** Solo and against the computer, with the Auto discard option (Mark, 11 Nov 2026, on by default): a Command card
+   *  played lands, is held a moment, and goes to the In Play area by itself ({@link #release}); nobody else needs to see
+   *  it acknowledged. Never with another person in the game ({@link Controller#soloScreen}). */
+  boolean autoDiscard() { return ViewOptions.on(Opt.SOLO_AUTO_DISCARD) && bc.panel != null && bc.panel.c.soloScreen(); }
+  /**
+   * Who dismisses a Command card (Mark, 16 Nov 2026, Corunna [t1.2.23]: "dismiss of card by opponent is the key thing -
+   * active player's card can disappear on its own"): at a table of two screens, the card the other player played stays
+   * on this battlefield until this player clicks it (a new turn does not send it off), and this player's own goes by
+   * itself once it has been seen. Solo and hot-seat are as before.
+   */
+  boolean theirs(Side s) { return bc.panel != null && !bc.panel.c.soloScreen() && bc.panel.c.playerSide() != null && !bc.panel.c.canAct(s); }
+  boolean mineOnline(Side s) { return bc.panel != null && !bc.panel.c.soloScreen() && bc.panel.c.playerSide() != null && bc.panel.c.canAct(s); }
+  boolean ownWindow(Side s) { return bc.panel != null && bc.panel.handWin.isOpen() && bc.panel.c.canAct(s); }
+
+  // ---------------------------------------------------------------- acknowledging: a click, or a drag (#157)
+
+  /** The landed card being pressed or dragged, the pointer's offset from its centre, and where the press was (screen). */
+  Play held; double grabDx, grabDy; Point pressScreen; boolean moved;
+  /** The card is over the decks window (the card table): dropped there, it goes onto the played pile. */
+  boolean overTable;
+  static final int DRAG_PX = 6;
+
+  /** A press (board coordinates; the canvas point for the click threshold) on a landed Command card picks it up.
+   *  True when one was hit: nothing under it reacts. */
+  boolean grab(double x, double y, Point at) {
+    for (int i = plays.size() - 1; i >= 0; i--) {
+      Play p = plays.get(i); Rectangle2D r = rects.get(p);
+      if (!p.command && p.ack && now() >= p.t0 + FLY_MS && bc.hitsUpright(r, at.x, at.y)) {   // the other player's Tactician card: seen
+        p.ack = false; p.t0 = now() - FLY_MS - p.hold; startTimer(); bc.repaint(); return true;
+      }
+      if (p.command && p.offAt == 0 && !p.auto && now() >= p.t0 + FLY_MS && bc.hitsUpright(r, at.x, at.y)) {
+        held = p; grabDx = x - r.getCenterX(); grabDy = y - r.getCenterY(); pressScreen = at; moved = false; overTable = false;
+        return true;
+      }
+    }
+    return false;
+  }
+  /** The unit whose waiting card (set here, not yet played) is at this board point, or -1. */
+  int localCardAt(Point at) {   // screen point: the card as drawn (standing up when the battlefield is tilted)
+    for (Play p : plays) if (p.localOpt != null && p.rollsAt < 0) { Rectangle2D r = rects.get(p); if (bc.hitsUpright(r, at.x, at.y)) return p.pieceId; }
+    return -1;
+  }
+  boolean holding() { return held != null; }
+  /** Dragged: the card follows the pointer anywhere (it may be moved off the units being ordered). */
+  void drag(double x, double y, Point at) {
+    if (held == null) return;
+    if (!moved && pressScreen != null && pressScreen.distance(at) < DRAG_PX) return;
+    moved = true;
+    held.placed = new Point2D.Double(x - grabDx, y - grabDy);
+    boolean ot = onTable(at);
+    if (ot != overTable) { overTable = ot; if (bc.panel != null) bc.panel.table.repaint(); }
+    bc.setCursor(Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR));
+    bc.repaint();
+  }
+  /** Released: a click (no drag) or a drop on the decks window puts it on the played pile; a drop elsewhere leaves it there. */
+  void release(Point at) {
+    Play p = held; held = null; bc.setCursor(Cursor.getDefaultCursor());
+    if (p == null) return;
+    boolean toPile = !moved || onTable(at);
+    if (overTable) { overTable = false; if (bc.panel != null) bc.panel.table.repaint(); }
+    if (toPile) {
+      if (moved || !ViewOptions.on(Opt.ANIMATION)) { plays.remove(p); rects.remove(p); }   // dropped on the pile: it is there already
+      else sendOff(p);
+    }
+    bc.repaint();
+  }
+  /** Is this point (on the board canvas) over the decks window (the card table with the played pile)? */
+  boolean onTable(Point at) {
+    if (bc.panel == null || !bc.panel.table.isVisible() || bc.panel.table.getParent() == null) return false;
+    Point q = javax.swing.SwingUtilities.convertPoint(bc, at, bc.panel.table);
+    return bc.panel.table.contains(q);
+  }
+  /** The decks window while a landed card is dragged over it: a gold edge, and the card shown where it will go (the In
+   *  Play place), since the battlefield cannot draw it beyond its own edge. */
+  void paintDropHint(Graphics2D g, Component table, Rectangle play) {
+    g.setColor(new Color(240, 200, 60)); g.setStroke(new BasicStroke(4f)); g.drawRoundRect(4, 4, table.getWidth() - 8, table.getHeight() - 8, 14, 14);
+    Play p = held; if (p == null || p.im == null) return;
+    Graphics2D t = (Graphics2D) g.create();
+    t.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.75f));
+    t.drawImage(p.im, play.x, play.y, play.width, play.height, null);
+    t.setComposite(AlphaComposite.SrcOver); t.setColor(new Color(240, 200, 60)); t.setStroke(new BasicStroke(3f));
+    t.drawRoundRect(play.x - 2, play.y - 2, play.width + 4, play.height + 4, 10, 10);
+    t.dispose();
+  }
+
+  // ---------------------------------------------------------------- painting (board coordinates)
+
+  /** The x of a section's middle on this screen, seen by side s (null: the battlefield's middle). */
+  double sectionX(Game g, Side s, Flank f) {
+    if (f == null) return bc.boardW() / 2;
+    double sum = 0; int n = 0;
+    for (Hex h : g.board.allHexes()) { EnumSet<Flank> fl = g.board.flanks(h, s); if (fl.size() == 1 && fl.contains(f)) { sum += bc.centre(h).getX(); n++; } }
+    return n == 0 ? bc.boardW() / 2 : sum / n;
+  }
+  /** A card played, on the battlefield: a third larger since 15 Nov 2026 (Mark: "increase the size of cards as they are played
+   *  to the board"; the hands and the In Play area keep their size). */
+  double cardH() { return Math.min(BoardCanvas.R * 3.6, bc.boardH() * 0.48); }
+  /** Its player's edge on this screen: down (true) for the side seen at the bottom. */
+  boolean down(Side s) { return (s == Side.BOTTOM) != bc.flipped; }
+  static double ease(double t) { t = Math.max(0, Math.min(1, t)); return 1 - (1 - t) * (1 - t) * (1 - t); }
+
+  void paint(Graphics2D g0) {
+    Game g = bc.g(); if (g == null || plays.isEmpty()) return;
+    long now = now();
+    rects.clear();
+    double ch = cardH(), gap = BoardCanvas.R * 0.25;
+    // landed Command cards over the same section stand side by side
+    Map<String, List<Play>> groups = new LinkedHashMap<>();
+    for (Play p : plays) if (p.command && p.placed == null) groups.computeIfAbsent(p.side + ":" + Math.round(sectionX(g, p.side, p.flank)), k -> new ArrayList<>()).add(p);
+    for (List<Play> grp : groups.values()) {
+      double tw = 0; for (Play p : grp) tw += ch * p.im.getWidth() / p.im.getHeight(); tw += gap * (grp.size() - 1);
+      double cx0 = sectionX(g, grp.get(0).side, grp.get(0).flank), x = cx0 - tw / 2;
+      x = Math.max(gap, Math.min(bc.boardW() - tw - gap, x));
+      for (Play p : grp) {
+        double cw = ch * p.im.getWidth() / p.im.getHeight();
+        paintCommand(g0, p, new Rectangle2D.Double(x, (bc.boardH() - ch) / 2, cw, ch), now);
+        x += cw + gap;
+      }
+    }
+    for (Play p : plays) if (p.command && p.placed != null) {   // moved by its viewer: where he dropped it
+      double cw = ch * p.im.getWidth() / p.im.getHeight();
+      paintCommand(g0, p, new Rectangle2D.Double(p.placed.getX() - cw / 2, p.placed.getY() - ch / 2, cw, ch), now);
+    }
+    for (Play p : plays) if (!p.command) paintTactician(g0, g, p, now);
+  }
+  Point2D edgePoint(Side s, double x, double h) { return new Point2D.Double(x, down(s) ? bc.boardH() + h * 0.7 : -h * 0.7); }
+
+  void paintCommand(Graphics2D g0, Play p, Rectangle2D land, long now) {
+    double t = (now - p.t0) / (double) FLY_MS;
+    Point2D to = new Point2D.Double(land.getCenterX(), land.getCenterY());
+    Point2D from = p.from != null ? p.from : edgePoint(p.side, to.getX(), land.getHeight());
+    double e = ease(t), sc = p.from != null ? 1 : 0.55 + 0.45 * e, alpha = 1;
+    double cx = from.getX() + (to.getX() - from.getX()) * e, cy = from.getY() + (to.getY() - from.getY()) * e;
+    if (t >= 1) { cx = to.getX(); cy = to.getY(); p.from = null; }
+    if (p.offAt > 0) {   // toward its player's edge, then to the In Play area
+      double u = Math.min(1, (now - p.offAt) / (double) OFF_MS), k = u * u;
+      Point2D edge = edgePoint(p.side, to.getX(), land.getHeight());
+      cy = to.getY() + (edge.getY() - to.getY()) * k; sc = 1 - 0.45 * k; alpha = 1 - 0.7 * u;
+    }
+    double w = land.getWidth() * sc, h = land.getHeight() * sc;
+    boolean layered = p.shown != p.im && p.shown != null && p.im != null;   // Counter-Attack with the card it became laid over it (#158)
+    if (layered) { w *= p.shown.getWidth() / (double) p.im.getWidth(); h *= p.shown.getHeight() / (double) p.im.getHeight(); }
+    Rectangle2D r = new Rectangle2D.Double(cx - w / 2, cy - h / 2, w, h);
+    if (p.offAt == 0) rects.put(p, r);
+    drawCard(g0, p.shown, r, layered ? null : bc.sideColor(p.side), (float) alpha, 4f);
+    if (p == held && moved) {   // in the hand: outlined; gold over the decks window, where it goes onto the played pile
+      Graphics2D g = BoardCanvas.anchored(g0, r.getCenterX(), r.getCenterY());
+      g.setColor(overTable ? new Color(240, 200, 60, 230) : new Color(255, 255, 255, 150)); g.setStroke(new BasicStroke(5f));
+      g.draw(new RoundRectangle2D.Double(r.getX() - 4, r.getY() - 4, r.getWidth() + 8, r.getHeight() + 8, 14, 14));
+      g.dispose();
+    }
+    if (t >= 1 && p.offAt == 0 && !p.auto && !(p == held && moved) && ViewOptions.on(ViewOptions.Opt.CARD_HINTS)) {   // how to put it away
+      String cap = I18n.t("ui.cardplay.acknowledge");
+      Graphics2D g = (Graphics2D) g0.create();
+      g.setFont(new Font("SansSerif", Font.BOLD, 19)); FontMetrics fm = g.getFontMetrics();
+      double cw = fm.stringWidth(cap) + 16, chh = fm.getHeight() + 6, x = r.getCenterX() - cw / 2, y = down(p.side) ? r.getMaxY() + 6 : r.getY() - chh - 6;
+      { Graphics2D ga = BoardCanvas.anchored(g, x + cw / 2, y + chh / 2); g.dispose(); g = ga; }   // the caption on its background, as one
+      g.setColor(new Color(20, 24, 18, 200)); g.fill(new RoundRectangle2D.Double(x, y, cw, chh, 10, 10));
+      g.setColor(new Color(240, 225, 180)); g.drawString(cap, (float) (x + 8), (float) (y + 3 + fm.getAscent()));
+      g.dispose();
+    }
+  }
+
+  void paintTactician(Graphics2D g0, Game g, Play p, long now) {
+    long el = now - p.t0; if (el < 0 || p.im == null) return;
+    double ch = cardH() * 0.85, cw = ch * p.im.getWidth() / p.im.getHeight();
+    Piece pc = p.pieceId >= 0 ? g.piece(p.pieceId) : null;
+    Point2D unit = pc != null && !pc.gone && pc.hex != null ? bc.centre(pc.hex) : null;
+    // held where both players see it: beside the piece (on the board's side of it), else the battlefield's middle
+    double hx = unit != null ? Math.max(cw / 2 + 8, Math.min(bc.boardW() - cw / 2 - 8, unit.getX() + (unit.getX() < bc.boardW() / 2 ? 1 : -1) * (BoardCanvas.R + cw / 2))) : bc.boardW() / 2;
+    double hy = unit != null ? Math.max(ch / 2 + 8, Math.min(bc.boardH() - ch / 2 - 8, unit.getY())) : bc.boardH() / 2;
+    Point2D from = p.from != null ? p.from : edgePoint(p.side, hx, ch);
+    double cx, cy, w = cw, h = ch; float alpha = 1;
+    long hold = p.hold;
+    if (p.ack) el = Math.min(el, FLY_MS + hold - 1);   // held in view until its viewer clicks it
+    if (p.kept() && unit != null && el >= FLY_MS + hold + SHRINK_MS) {   // on its unit: the small card, until the roll
+      Rectangle2D mini = miniRect(unit);
+      drawCard(g0, p.shown, mini, new Color(240, 200, 60), 1f, 2f);
+      rects.put(p, mini);
+      return;
+    }
+    if (el < FLY_MS) { double e = ease(el / (double) FLY_MS); cx = from.getX() + (hx - from.getX()) * e; cy = from.getY() + (hy - from.getY()) * e; w *= 0.55 + 0.45 * e; h *= 0.55 + 0.45 * e; }
+    else if (el < FLY_MS + hold) { cx = hx; cy = hy; }
+    else if (p.shrink && unit != null) {   // onto the piece: the small copy it keeps for the turn
+      double u = ease((el - FLY_MS - hold) / (double) SHRINK_MS);
+      Rectangle2D mini = miniRect(unit);
+      cx = hx + (mini.getCenterX() - hx) * u; cy = hy + (mini.getCenterY() - hy) * u;
+      w = cw + (mini.getWidth() - cw) * u; h = ch + (mini.getHeight() - ch) * u;
+      double fade = (el - FLY_MS - hold) / (double) SHRINK_MS; alpha = p.kept() ? 1f : (float) (fade < 0.7 ? 1 : Math.max(0, 1 - (fade - 0.7) / 0.3));
+    } else {
+      double u = Math.min(1, (el - FLY_MS - hold) / (double) OFF_MS), k = u * u;
+      cx = hx; cy = hy + (from.getY() - hy) * k; alpha = (float) (1 - 0.8 * u); w *= 1 - 0.4 * k; h *= 1 - 0.4 * k;
+    }
+    drawCard(g0, p.shown, new Rectangle2D.Double(cx - w / 2, cy - h / 2, w, h), bc.sideColor(p.side), alpha, w > BoardCanvas.R ? 4f : 2f);
+    if (p.ack && el >= FLY_MS) {   // waiting: where it is, and how to put it away
+      Rectangle2D rr = new Rectangle2D.Double(cx - w / 2, cy - h / 2, w, h); rects.put(p, rr);
+      String cap = I18n.t("ui.cardplay.acknowledge");
+      if (ViewOptions.on(ViewOptions.Opt.CARD_HINTS)) {
+      Graphics2D gc = (Graphics2D) g0.create();
+      gc.setFont(new Font("SansSerif", Font.BOLD, 17)); FontMetrics fm = gc.getFontMetrics();
+      double capW = fm.stringWidth(cap) + 16, capH = fm.getHeight() + 6, x = rr.getCenterX() - capW / 2, y = rr.getMaxY() + 6;
+      { Graphics2D ga = BoardCanvas.anchored(gc, x + capW / 2, y + capH / 2); gc.dispose(); gc = ga; }   // the caption on its background, as one
+      gc.setColor(new Color(20, 24, 18, 200)); gc.fill(new RoundRectangle2D.Double(x, y, capW, capH, 10, 10));
+      gc.setColor(new Color(240, 225, 180)); gc.drawString(cap, (float) (x + 8), (float) (y + 3 + fm.getAscent()));
+      gc.dispose();
+      }
+    }
+    if (unit != null && el >= FLY_MS && el < FLY_MS + hold) {   // a line to the piece it is played on
+      Graphics2D gl = (Graphics2D) g0.create();
+      gl.setColor(new Color(240, 200, 60, 200)); gl.setStroke(new BasicStroke(4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1f, new float[] { 10, 8 }, 0));
+      double ex = cx + (unit.getX() < cx ? -w / 2 : w / 2);
+      gl.draw(new Line2D.Double(ex, cy, unit.getX(), unit.getY()));
+      gl.draw(bc.hexPath(unit, BoardCanvas.R * 0.92));
+      gl.dispose();
+    }
+  }
+  static void drawCard(Graphics2D g0, BufferedImage im, Rectangle2D r, Color edge, float alpha, float stroke) {
+    if (im == null || alpha <= 0) return;
+    Graphics2D g = BoardCanvas.anchored(g0, r.getCenterX(), r.getCenterY());   // tilted, the card, its shadow and frame stand as one
+    g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, Math.max(0f, Math.min(1f, alpha))));
+    double arc = Math.max(4, r.getWidth() / 14);
+    if (edge != null) { g.setColor(new Color(0, 0, 0, 110)); g.fill(new RoundRectangle2D.Double(r.getX() + 5, r.getY() + 7, r.getWidth(), r.getHeight(), arc, arc)); }   // (a layered picture has its own shadows)
+    g.drawImage(im, (int) Math.round(r.getX()), (int) Math.round(r.getY()), (int) Math.round(r.getWidth()), (int) Math.round(r.getHeight()), null);
+    if (edge != null) { g.setColor(edge); g.setStroke(new BasicStroke(stroke)); g.draw(new RoundRectangle2D.Double(r.getX(), r.getY(), r.getWidth(), r.getHeight(), arc, arc)); }
+    g.dispose();
+  }
+
+  /** Where a Tactician card shrinks to on the piece it was played on: a small card at the hex's upper left. */
+  static Rectangle2D miniRect(Point2D c) {
+    double w = BoardCanvas.R * 0.36, h = w * 87 / 62;
+    return new Rectangle2D.Double(c.getX() - BoardCanvas.R * 0.80, c.getY() - BoardCanvas.R * 0.66, w, h);
+  }
+}

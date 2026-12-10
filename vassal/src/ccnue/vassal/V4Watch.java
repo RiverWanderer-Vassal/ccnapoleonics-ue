@@ -1,0 +1,185 @@
+package ccnue.vassal;
+
+import java.awt.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.text.SimpleDateFormat;
+import java.util.*;
+import java.util.List;
+import javax.swing.*;
+
+import VASSAL.build.GameModule;
+import ccnue.legacy.V4Replay;
+import ccnue.ui.I18n;
+
+/**
+ * Tools › "Watch a v4 room (test)…" (live UE to v4 bridge, phase 2, first test): UE's hidden v4 player (V4Room, its own
+ * Java, out of sight like V4Play) joins a room of the certified v4 module on the Vassal server and keeps what the room
+ * plays in v4's own log; each time the game moves on, the turn reader (V4Replay, the same reader as for finished logs)
+ * reads it, and this window shows the turns read and their Rules notes. Stop (or closing the window) takes the hidden
+ * player out of the room and saves the room's game as a v4 log in the module's log folder.
+ */
+final class V4Watch {
+  private V4Watch() { }
+
+  static void choose(CCNUEModule m, Component owner) {
+    File v4 = AutoLog.legacyModule(AutoLog.v4Chosen, ccnue.legacy.V5Export.Target.V4);
+    if (v4 == null) { V4Launch.message(owner, I18n.t("ui.v4log.noModule"), true); return; }
+    JTextField room = new JTextField(24);
+    JComboBox<String> side = new JComboBox<>(new String[] { "Allies", "French" });
+    JPanel p = new JPanel(new GridLayout(0, 1, 0, 4));
+    p.add(new JLabel(I18n.t("ui.v4room.ask"))); p.add(room); p.add(new JLabel(I18n.t("ui.v4room.side"))); p.add(side);
+    if (JOptionPane.showConfirmDialog(owner, p, I18n.t("ui.v4room.title"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) return;
+    String name = room.getText().trim();
+    if (name.isEmpty()) return;
+    new V4Watch.Run(owner, v4, name, String.valueOf(side.getSelectedItem())).start();
+  }
+
+  /** One watch: the hidden player's process, its window, and the reader. */
+  static final class Run {
+    final Component owner; final File v4; final String room, side;
+    final JDialog win; final JTextArea status = area(2), notes = area(14);
+    Path home, out, stop; Process proc; volatile boolean done;
+    volatile int seenLog = -1;
+
+    Run(Component owner, File v4, String room, String side) {
+      this.owner = owner; this.v4 = v4; this.room = room; this.side = side;
+      Window w = owner instanceof Window ? (Window) owner : owner == null ? null : SwingUtilities.getWindowAncestor(owner);
+      win = new JDialog(w, I18n.t("ui.v4room.title") + " — " + room, Dialog.ModalityType.MODELESS);
+      ccue.ui.ReadableButton halt = new ccue.ui.ReadableButton(I18n.t("ui.v4room.stop"));
+      halt.addActionListener(e -> stop());
+      JPanel c = new JPanel(new BorderLayout(0, 8)); c.setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
+      c.add(status, BorderLayout.NORTH);
+      JScrollPane sp = new JScrollPane(notes); sp.setPreferredSize(new Dimension(560, 300)); c.add(sp, BorderLayout.CENTER);
+      ccue.ui.ReadableButton logs = new ccue.ui.ReadableButton(I18n.t("ui.v4room.showlog"));
+      logs.addActionListener(e -> {   // the folder the watched games are saved in (Mark, 9 Dec 2026: "a long and obscure path")
+        File dir = new File(AutoLog.defaultBase(), "v4 rooms"); dir.mkdirs();
+        try { java.awt.Desktop.getDesktop().open(dir); } catch (Exception x) { show(dir.toString()); }
+      });
+      JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0)); south.add(logs); south.add(halt); c.add(south, BorderLayout.SOUTH);
+      win.setContentPane(c); win.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+      win.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosing(java.awt.event.WindowEvent e) { stop(); } });
+      win.pack(); win.setLocationRelativeTo(w);
+      status.setText(I18n.t("ui.v4room.connecting"));
+    }
+
+    static JTextArea area(int rows) {
+      JTextArea a = new JTextArea(rows, 50); a.setLineWrap(true); a.setWrapStyleWord(true); a.setEditable(false);
+      return a;
+    }
+
+    void start() {
+      win.setVisible(true);
+      Thread t = new Thread(this::run, "ccnue-v4-room"); t.setDaemon(true); t.start();
+    }
+
+    void run() {
+      String fail = null;
+      try {
+        home = Files.createTempDirectory("ccnue-v4room-");
+        out = home.resolve("room.vlog"); stop = home.resolve("stop");
+        String ue = GameModule.getGameModule().getDataArchive().getName();
+        Object me = GameModule.getGameModule().getPrefs().getValue(GameModule.REAL_NAME);
+        // the player's own name and password from UE's Personal preferences (Vassal's), as v4 knows them (Mark, 8 Dec 2026)
+        String player = me == null || String.valueOf(me).trim().isEmpty() ? "UE player" : String.valueOf(me).trim();
+        List<String> props = new ArrayList<>(Collections.singletonList("-Dv4room.side=" + side));
+        Object pw = GameModule.getGameModule().getPrefs().getValue(GameModule.SECRET_NAME);
+        if (pw != null && !String.valueOf(pw).isEmpty()) {
+          Path sf = home.resolve("secret");
+          Files.write(sf, String.valueOf(pw).getBytes(StandardCharsets.UTF_8));
+          try { Files.setPosixFilePermissions(sf, java.nio.file.attribute.PosixFilePermissions.fromString("rw-------")); } catch (UnsupportedOperationException | IOException ignored) { }
+          props.add("-Dv4room.secretFile=" + sf);
+        }
+        String alt = System.getProperty("ccnue.v4room.server");   // a private server ("host:port"), for tests
+        if (alt != null) props.add("-Dv4room.server=" + alt);
+        List<String> cmd = V4Launch.child(home, ue, "ccnue.vassal.V4Room", props, v4.toString(), player, room, out.toString(), stop.toString());
+        ProcessBuilder pb = new ProcessBuilder(cmd).redirectErrorStream(true);
+        pb.environment().put("APPDATA", home.resolve("AppData").toString());
+        proc = pb.start();
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> { if (proc.isAlive()) proc.destroy(); }));
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
+          for (String l; (l = in.readLine()) != null; ) {
+            if (l.startsWith("V4ROOM joined ")) show(I18n.t("ui.v4room.joined", room));
+            else if (l.startsWith("V4ROOM FAILED ")) fail = l.substring(14);
+            else if (l.startsWith("V4ROOM loading")) show(I18n.t("ui.v4room.loading", room));
+            else if (l.startsWith("V4ROOM synched")) show(I18n.t("ui.v4room.waiting", room));
+            else if (l.startsWith("V4ROOM log ")) read();
+          }
+        }
+        proc.waitFor();
+      } catch (Exception e) { fail = String.valueOf(e.getMessage()); }
+      finish(fail);
+    }
+
+    /** The log so far, read by the turn reader; the turns and their Rules notes shown. */
+    void read() {
+      try {
+        if (!Files.isRegularFile(out)) return;   // nothing played since joining: Vassal writes no log until the first move
+        Path copy = home.resolve("read.vlog");
+        Files.copy(out, copy, StandardCopyOption.REPLACE_EXISTING);
+        V4Replay.Result r = V4Replay.run(copy.toFile());
+        StringBuilder b = new StringBuilder();
+        for (String n : r.notes) { String s = note(r, n); if (s != null) b.append(s).append('\n'); }
+        String head = I18n.t("ui.v4room.watching", room, r.turns, r.clean);
+        String body = b.length() == 0 ? I18n.t("ui.v4room.none") : b.toString();
+        SwingUtilities.invokeLater(() -> { status.setText(head); notes.setText(body); notes.setCaretPosition(0); });
+      } catch (Exception | LinkageError e) { show(I18n.t("ui.v4room.failed", String.valueOf(e.getMessage()))); }
+    }
+
+    /** "T3 TOP: Rules note: … (#2 unit @12,6 …)" as the player reads it: turn, side's name, the rule; the reader's bracketed detail (units, hexes, hands) left out. */
+    static String note(V4Replay.Result r, String n) {
+      java.util.regex.Matcher m = java.util.regex.Pattern.compile("^T(\\d+) (TOP|BOTTOM): (Rules note: .*)$").matcher(n);
+      if (!m.matches()) return null;
+      String text = m.group(3), detail = "";
+      java.util.regex.Matcher dm = java.util.regex.Pattern.compile("\\s*\\(([^()]*)\\)\\s*$").matcher(text);
+      if (dm.find()) { detail = units(dm.group(1)); text = text.substring(0, dm.start()).trim(); }
+      if (!detail.isEmpty()) text = text + " (" + detail + ")";
+      String sideName = m.group(2);
+      try { if (r.game != null && r.game.scenario != null) sideName = r.game.scenario.sideName.get(ccue.engine.Side.valueOf(m.group(2))); }
+      catch (RuntimeException ignored) { }
+      return I18n.t("ui.v4room.turn", m.group(1), sideName, text);
+    }
+
+    /** The units a reader's detail names ("#12 French Heavy Cavalry unit @7,4 at 8,3"), without numbers or hexes
+     *  (Mark, 9 Dec 2026: a note must say which unit); a card a hand took or lost, by name. */
+    static String units(String d) {
+      java.util.LinkedHashSet<String> out = new java.util.LinkedHashSet<>();
+      java.util.regex.Matcher u = java.util.regex.Pattern.compile("#\\d+ ([A-Za-zÀ-ÿ'\\- ]+?)(?: unit)?\\s*@").matcher(d);
+      while (u.find()) out.add(u.group(1).trim());
+      java.util.regex.Matcher c = java.util.regex.Pattern.compile("hand (?:TOP|BOTTOM): (took|discarded) ([^,;]+)").matcher(d);
+      while (c.find()) out.add(c.group(2).trim());
+      return String.join(", ", out);
+    }
+
+    void show(String s) { SwingUtilities.invokeLater(() -> status.setText(s)); }
+
+    void stop() {
+      if (done) { win.dispose(); return; }
+      try { if (stop != null) Files.write(stop, new byte[0]); } catch (IOException ignored) { }
+      if (proc == null) { done = true; win.dispose(); }
+    }
+
+    void finish(String fail) {
+      done = true;
+      String saved = null;
+      try {
+        if (out != null && Files.isRegularFile(out)) {
+          File dir = new File(AutoLog.defaultBase(), "v4 rooms"); dir.mkdirs();
+          String stamp = new SimpleDateFormat("yyyy-MM-dd HH-mm").format(new Date());
+          File f = new File(dir, room.replaceAll("[\\\\/:*?\"<>|]", "_") + " " + stamp + ".vlog");
+          Files.copy(out, f.toPath(), StandardCopyOption.REPLACE_EXISTING);
+          saved = f.toString();
+        }
+      } catch (IOException e) { if (fail == null) fail = String.valueOf(e.getMessage()); }
+      if (home != null) V4Launch.deleteTree(home.toFile());
+      final String why = fail, where = saved;
+      SwingUtilities.invokeLater(() -> {
+        if (why != null) status.setText(I18n.t("ui.v4room.failed", why));
+        else if (where != null) status.setText(I18n.t("ui.v4room.saved", where));
+        if (!win.isVisible()) return;
+        win.toFront();
+      });
+    }
+  }
+}

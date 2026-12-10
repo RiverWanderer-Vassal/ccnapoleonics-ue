@@ -1,0 +1,78 @@
+package ccnue.vassal;
+
+import ccnue.engine.Game;
+import ccnue.engine.Scenario;
+import ccnue.ui.I18n;
+import ccue.vassal.DiceService;
+import java.util.Set;
+import java.util.TreeSet;
+import javax.swing.SwingUtilities;
+
+/**
+ * Setting out and starting a battle (the full module only). The Guest Module is built without this class (Mark, 22 Nov
+ * 2026: "can CCN have a guest like Ancients (lite version)?"; CCA's Setup, ccancients-ue #20): it has no code to set out
+ * or start a game, so it cannot be turned into a full module by changing a file; the module finds this class by name
+ * and, without it, is the Guest Module (CCNUEModule.GUEST).
+ */
+final class Setup implements CCNUEModule.SetupHook {
+  private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(Setup.class);
+  private final CCNUEModule m;
+  Setup(CCNUEModule m) { this.m = m; }
+
+  @Override public void startNew(String scen, Set<String> options) {
+    if (scen == null) return;
+    Game g = new Game(Scenario.parse(CCNUEModule.scenarios().get(scen)));
+    m.scenarioName = scen; m.game = g; m.refreshRulesMenu(); m.clearRedo(); m.seatClash = null; m.seatNames.clear();
+    m.carried.remove(scen); m.madeWith = CCNUEModule.VERSION;   // a new game from this module's library (#360)
+    // every scenario (Mark, 3 Nov 2026): set out on the battlefield, with its tour if wanted, and nothing dealt or
+    // rolled until "Start game"
+    m.pendingOptions = new TreeSet<>(options);
+    Set<String> shown = new TreeSet<>(options); shown.removeIf(z -> z.startsWith("AI:"));   // the opponent is recorded at the start
+    g.preview(shown);   // the chosen decks and variants, shown as set out
+    m.showGame();
+  }
+
+  /**
+   * Secure dice are automatic (Mark, 3 Nov 2026: no option): a game with sides is registered with the dice service, so
+   * the opening deal and any roll made while the opponent isn't connected (email, offline) come from the service; with
+   * both players connected the two clients secure each roll between them. Solo games roll here.
+   */
+  @Override public void beginGame(Game g, Set<String> options, boolean tryService) {
+    boolean sides = m.mySide() != null;
+    // against the computer (chooser: Opponent): recorded at the start as "AI:<its side>:<level>:<module version>"; its
+    // dice are rolled here (Mark, 6 Nov 2026: no Fair Play service for a game against the computer)
+    String lvl = null; for (String o : options) if (o.equals("AI:STANDARD") || o.equals("AI:STRONGER")) lvl = o.substring(3);
+    if (lvl != null) {
+      options = new TreeSet<>(options); options.removeIf(z -> z.startsWith("AI:"));
+      if (sides) { options.add("AI:" + m.mySide().other().name() + ":" + lvl + ":" + CCNUEModule.VERSION); tryService = false; }
+    }
+    // a game started solo stays solo (Mark, 4 Nov 2026): recorded at the start, logged, and no side can be taken later
+    if (!sides && !m.observer() && !options.contains("SOLO")) { options = new TreeSet<>(options); options.add("SOLO"); }
+    if (tryService && (sides || options.contains("SECURE_DICE"))) {   // register the game, then the opening deal comes from the service too
+      Set<String> o = new TreeSet<>(options); o.remove("SECURE_DICE");
+      m.serviceBusy = true; m.panelFlash(I18n.t("ui.module.serviceWaiting"));
+      // the scenario only, never the player's name (privacy notice, cc-ue-core docs/privacy.md, #488)
+      String label = m.scenarioName == null ? "CCN UE" : m.scenarioName;
+      CCNUEModule.fairPlayStarted();
+      new Thread(() -> {
+        String gid = null; Exception err = null;
+        try { gid = DiceService.newGame(label); } catch (Exception e) { err = e; }
+        final String id = gid; final Exception fail = err;
+        SwingUtilities.invokeLater(() -> {
+          m.serviceBusy = false;
+          LOG.info("CCNue: dice service for the new game: " + (id != null ? "registered" : "not used (" + fail + ")"));
+          if (id == null) {   // no service: the game starts anyway; rolls are secured between the clients when both are online
+            m.panelFlash(I18n.t("ui.module.serviceNotUsed", fail == null ? "" : fail.getMessage()));
+            beginGame(g, o, false);
+            return;
+          }
+          o.add("DICE:" + id); m.serviceHigh = 0;
+          m.serviceRoll(Game.startAction(o), o);
+        });
+      }, "ccnue-dice").start();
+      return;
+    }
+    g.start(options);
+    m.afterStart();
+  }
+}

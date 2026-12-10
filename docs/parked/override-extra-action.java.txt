@@ -1,0 +1,154 @@
+package ccnue.engine;
+
+import ccnue.engine.Board.Hex;
+import ccnue.engine.Types.Arm;
+import ccnue.engine.Types.Side;
+import java.util.*;
+
+/**
+ * Umpire overrides: deliberate, logged departures from the enforced rules (errata, house rules, engine faults).
+ * Encoded as OVERRIDE|side|op|args...|reason. The network layer handles the opponent's agreement before
+ * an override is sent; the engine only applies it, logs it prominently and counts it.
+ */
+final class Overrides {
+  private Overrides() {}
+
+  static final List<String> OPS = Arrays.asList("PLACE", "BLOCKS", "REMOVE", "RESTORE", "BANNER", "ORDERED", "FRESH", "SQUARE", "PHASE", "CARD");
+
+  static void apply(Game g, Action a) {
+    Side by = Side.valueOf(a.arg(0));
+    String op = a.arg(1);
+    String reason = a.arg(a.args.size() - 1);
+    if (reason == null || reason.trim().isEmpty()) throw g.err("err.overrideReason");
+    Msg what;
+    switch (op) {
+      case "PLACE": { // id hex
+        Piece p = g.piece(Integer.parseInt(a.arg(2))); Hex h = Board.parse(a.arg(3));
+        if (!g.board.onBoard(h)) throw g.err("err.offBattlefield");
+        if (!p.isLeader() && g.unitAt(h) != null && g.unitAt(h) != p) throw g.err("err.hexHasUnit");
+        if (p.isLeader() && g.leaderAt(h) != null && g.leaderAt(h) != p) throw g.err("err.hexHasLeader");
+        Piece rider = p.isLeader() ? null : g.leaderAt(p.hex);
+        p.hex = h; if (rider != null && rider.side == p.side) rider.hex = h;
+        what = Msg.of("ov.placed", Msg.p(p), h); break;
+      }
+      case "BLOCKS": {
+        Piece p = g.piece(Integer.parseInt(a.arg(2))); int n = Integer.parseInt(a.arg(3));
+        if (p.isLeader() || n < 1 || n > p.type.blocks) throw g.err("err.blocksRange");
+        what = Msg.of("ov.blocks", Msg.p(p), n, p.blocks); p.blocks = n; break;
+      }
+      case "REMOVE": {
+        Piece p = g.piece(Integer.parseInt(a.arg(2)));
+        if (p.inSquare()) g.returnSquareCard(p);
+        p.gone = true; p.hex = null; what = Msg.of("ov.removed", Msg.p(p)); break;
+      }
+      case "RESTORE": {
+        Piece p = g.piece(Integer.parseInt(a.arg(2))); Hex h = Board.parse(a.arg(3));
+        if (!p.gone) throw g.err("err.onBattlefield");
+        if ((!p.isLeader() && g.unitAt(h) != null) || (p.isLeader() && g.leaderAt(h) != null)) throw g.err("err.hexOccupied");
+        p.gone = false; p.hex = h; if (!p.isLeader()) p.blocks = Math.max(1, Math.min(p.type.blocks, Integer.parseInt(a.arg(4))));
+        what = Msg.of("ov.restored", Msg.p(p), h); break;
+      }
+      case "BANNER": {
+        Side s = Side.valueOf(a.arg(2)); int d = Integer.parseInt(a.arg(3));
+        g.banners.put(s, Math.max(0, g.banners.get(s) + d));
+        what = Msg.of("ov.banners", s, (d >= 0 ? "+" : "") + d); break;
+      }
+      case "ORDERED": {
+        Piece p = g.piece(Integer.parseInt(a.arg(2))); p.ordered = "1".equals(a.arg(3));
+        what = Msg.of(p.ordered ? "ov.ordered" : "ov.unordered", Msg.p(p)); break;
+      }
+      case "FRESH": {
+        Piece p = g.piece(Integer.parseInt(a.arg(2)));
+        if (p.gone) throw g.err("err.notLegalNow");
+        p.moveDone = false; p.battled = false; p.noBattle = false; p.moved = 0; p.stopped = false;
+        if (p.side == g.active && (g.phase == Game.Phase.MOVE || g.phase == Game.Phase.COMBAT)) p.ordered = true;   // its own turn: it is simply ordered again
+        else g.push(new ExtraAction(p.id));   // otherwise it acts now, out of turn, then play resumes where it was
+        what = Msg.of("ov.fresh", Msg.p(p)); break;
+      }
+      case "SQUARE": {
+        Piece p = g.piece(Integer.parseInt(a.arg(2)));
+        if ("0".equals(a.arg(3))) { if (!p.inSquare()) throw g.err("err.notInSquare"); g.returnSquareCard(p); what = Msg.of("ov.outOfSquare", Msg.p(p)); }
+        else {
+          List<Card> hand = g.hands.get(p.side); Card[] tr = g.squareTrack.get(p.side);
+          int slot = -1; for (int i = 0; i < tr.length; i++) if (tr[i] == null) { slot = i; break; }
+          if (p.isLeader() || p.arm() != Arm.INFANTRY) throw g.err("err.onlyInfantrySquare");
+          if (slot < 0 || hand.isEmpty() || p.inSquare()) throw g.err("err.cannotSquare");
+          tr[slot] = hand.remove(g.rand(hand.size())); p.squareSlot = slot + 1; what = Msg.of("ov.inSquare", Msg.p(p));
+        }
+        break;
+      }
+      case "PHASE": {
+        String ph = a.arg(2); g.procs.clear();
+        if ("MOVE".equals(ph)) { g.phase = Game.Phase.MOVE; g.moveDecision(); }
+        else if ("COMBAT".equals(ph)) { g.phase = Game.Phase.COMBAT; g.combatDecision(); }
+        else if ("ENDTURN".equals(ph)) { g.endTurn(); }
+        else throw g.err("err.notLegalNow");
+        what = Msg.of("ov.phase." + ph); break;
+      }
+      case "CARD": { // side card : return a discarded card to a hand
+        Side s = Side.valueOf(a.arg(2)); Card c = Card.valueOf(a.arg(3));
+        if (!g.discard.remove(c)) throw g.err("err.cardNotDiscarded");
+        g.hands.get(s).add(c); what = Msg.of("ov.card", c, s); break;
+      }
+      default: throw g.err("err.notLegalNow");
+    }
+    g.overrides++;
+    g.log("log.override", g.overrides, by, what, reason.trim());
+    g.refreshObjectives();
+    if (g.procs.isEmpty() && !"PHASE".equals(op)) g.phaseDecision();
+  }
+
+  /**
+   * "Allow it to move and battle again" for a unit that cannot act now (the other side's turn, or before its own
+   * movement): the unit moves and battles at once, out of turn, as an ordered unit without any Command card bonus; then
+   * the game resumes exactly where it was (same side, same phase, same choice pending).
+   */
+  static final class ExtraAction implements Game.Proc {
+    final int pid; int stage = -1; Side savedActive; Game.Phase savedPhase; Decision savedDecision;
+    ExtraAction(int pid) { this.pid = pid; }
+    @Override public Decision run(Game g) {
+      Piece p = g.piece(pid);
+      if (stage < 0) {
+        savedActive = g.active; savedPhase = g.phase; savedDecision = g.decision;
+        g.active = p.side; g.phase = Game.Phase.MOVE; p.ordered = true; p.extraOrder = true; stage = 0;
+      }
+      if (stage == 0) {
+        if (!p.gone && g.canStillMove(p)) {
+          Decision d = g.dec(Decision.Kind.MOVE, p.side, "prompt.extraMove", Msg.p(p)); d.pieces.add(pid); return d;
+        }
+        stage = 1;
+      }
+      if (stage == 1) {
+        g.phase = Game.Phase.COMBAT;
+        if (!p.gone && !p.battled && !p.noBattle && !p.isLeader() && !Combat.targets(g, p).isEmpty()) {
+          Decision d = g.dec(Decision.Kind.COMBAT, p.side, "prompt.extraCombat", Msg.p(p)); d.pieces.add(pid); return d;
+        }
+      }
+      // back to where the game was
+      p.ordered = false; p.extraOrder = false; p.moveDone = true;
+      g.active = savedActive; g.phase = savedPhase; g.decision = savedDecision;
+      g.log("log.extraDone", Msg.p(p));
+      stage = 2;
+      return null;
+    }
+    @Override public boolean accept(Game g, Action a) {
+      Piece p = g.piece(pid);
+      if (stage == 0) {
+        if (a.type == Action.Type.MOVES_DONE) { stage = 1; return true; }
+        if (a.type != Action.Type.MOVE || a.intArg(0) != pid) return false;
+        g.move(p, Board.parse(a.arg(1))); return true;
+      }
+      if (stage == 1) {
+        if (a.type == Action.Type.COMBAT_DONE) { stage = 3; return true; }
+        if (a.type != Action.Type.ATTACK || a.intArg(0) != pid) return false;
+        List<Integer> cac = new ArrayList<>();
+        for (int i = 2; i < a.args.size(); i++) cac.add(Integer.parseInt(a.args.get(i)));
+        Combat.declare(g, p, Board.parse(a.arg(1)), cac); return true;
+      }
+      return false;
+    }
+    @Override public Game.Proc rebind(Game g) {
+      ExtraAction c = new ExtraAction(pid); c.stage = stage; c.savedActive = savedActive; c.savedPhase = savedPhase; c.savedDecision = savedDecision; return c;
+    }
+  }
+}

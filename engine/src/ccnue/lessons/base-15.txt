@@ -1,0 +1,43 @@
+lesson: base-15
+course: base
+title: Tactic cards: combat
+rules: Rule book (6th printing), pages 25–27
+seed: 1
+player: BOTTOM
+hand: BOTTOM FIRE_AND_HOLD CAVALRY_CHARGE BAYONET_CHARGE BOMBARD GIVE_THEM_COLD_STEEL
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+scenario:
+name: Lesson 15 — Tactic cards: combat
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+unit: BOTTOM FRENCH LN 4,7
+unit: BOTTOM FRENCH LN 6,7
+unit: BOTTOM FRENCH LC 9,6
+unit: BOTTOM FRENCH FA 7,8
+unit: TOP BRITISH LN 4,5
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 9,5
+unit: TOP BRITISH FA 7,2
+end
+
+step:
+say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
+
+step:
+say: <b>Fire and Hold</b> orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
+do: PLAY_CARD|FIRE_AND_HOLD
+done: You have only 3 infantry and artillery units, so all of them were ordered at once. There is no movement under Fire and Hold: combat comes straight away.
+
+step:
+say: Fire with both units at the British infantry in front of them.
+do: ATTACK|@4,7|*
+do: ATTACK|@6,7|*
+done: Each rolled 1 more die than usual. The other combat cards: <b>Cavalry Charge</b> (cavalry battle with 1 more die all turn), <b>Bayonet Charge</b> (infantry may move 2 hexes and still melee, but may not fire), <b>Bombard</b> (artillery move up to 3 hexes, or stay and battle with 2 more dice) and <b>Give Them the Cold Steel</b> (every unit adjacent to the enemy melees with 1 more die, without moving first).
+
+try:
+from: start
+say: Play Cavalry Charge and attack a British unit with your Light Cavalry. Remove at least 1 block.
+goal: played CAVALRY_CHARGE and enemylost 1
+success: Cavalry Charge gives your cavalry the extra die in melee.

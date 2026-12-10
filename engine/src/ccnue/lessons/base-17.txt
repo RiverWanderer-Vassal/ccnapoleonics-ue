@@ -1,0 +1,41 @@
+lesson: base-17
+course: base
+title: A whole turn
+rules: Rule book (6th printing), pages 6–16
+seed: 17
+player: BOTTOM
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER CAVALRY_CHARGE
+hand: TOP PROBE_LEFT PROBE_RIGHT SCOUT_CENTER ATTACK_LEFT
+scenario:
+name: Lesson 17 — A whole turn
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 1
+terrain: FOREST 4,4
+terrain: HILL 8,3
+terrain: TOWN 10,5
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 7,8
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH FA 6,9
+unit: BOTTOM FRENCH LN 2,8
+unit: TOP BRITISH LN 7,6 blocks=1
+unit: TOP BRITISH LN 9,4
+unit: TOP BRITISH FA 7,2
+leader: BOTTOM FRENCH Delaborde 7,8
+end
+
+step:
+say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.
+say: In this last lesson you play a whole turn on your own.
+
+step:
+light: 7,6
+say: The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.
+
+try:
+from: start
+say: Play a card, order, move and battle as you choose. Eliminate the weakened British Line Infantry.
+goal: banners 1
+success: Victory! You have finished the base game course. The other courses, for the army expansions and the other rules, are coming.

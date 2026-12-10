@@ -1,0 +1,114 @@
+Commands & Colors: Napoleonics 5.2: change log
+The rules-enforced engine with the look of the v5.1 module. Alpha test builds: 5.2.0aNN.
+5.2.0a29 (23 Nov 2026)
+- For v4 players (Stage 1 of the v4 audit, fixes 1 to 7):
+- A profile: the first game asks "Came from v4, Came from v5, or New to the module". Came from v4 sets Legacy v4 counters, the v4 dice ribbon with no counts, v4's keys and light confirmations. Preferences, Game Options, Profile changes the whole bundle later; each setting can still be changed on its own. The Dice choice is now on that tab too.
+- v4's keys, acting within the rules on the unit under the pointer: Ctrl+O order, Ctrl+A attacker, Ctrl+T target, Alt+A add artillery, Ctrl+V or F6 cancel the attack being set up, Alt+H square, Ctrl+U leave square, Ctrl+G garrison, Alt+L Leader check, Ctrl+P play the card clicked in the hand, Alt+Ctrl+P Default Action (Cmd for Ctrl on a Mac). Keys with no meaning under the rules (hits, rally, discard) say that the module does it.
+- No key clashes in the v4 profile: F3 the dice record, F6 cancel the attack, F9 the hover aid (full, name and strength, off), F10 the blocks and Leaders lost, F5 and F8 say where their jobs went. 5.2's own F3, F5, F6 and F8 move to Shift. Alt+9 and Alt+Shift+0 to 6 roll 9 to 16 dice, as in v4.
+- Quick override: four one-click reasons (scenario special rule, correction, agreed between us, other), more detail optional; no question when one player has both sides. Every override is still logged.
+- Combat in three actions: with Confirmed rolls, light confirmations (the v4 profile) ask the defender only when he has something to decide; the attacker's dice count on the ribbon is the Ready.
+- Standing instructions (Game Options, Standing instructions…): square always, never or ask; Retire and Reform always, never or ask; reaction cards never or ask. The engine answers for an absent player as told, and the log shows each instruction and each use.
+- A "Coming from v4" tab in Player Aids (keys, where each v4 feature went, how to override, email games), opened at a v4 player's first game; the first three refusals carry the override hint on the prompt strip.
+5.2.0a28 (23 Nov 2026)
+- Brought up to CCN UE 0.1.231: Rally and Élan are rolled before Leader Unit Reform is offered; the Wertingen playtest display fixes; and the computer player's fixes from the Wertingen game (squares, taking ground, Leader risk, match point; the computer player stays off in 5.2).
+5.2.0a27 (22 Nov 2026)
+- Dice modes named as Mark framed them: "v4: dice ribbon, no dice counts shown" (the default) and "v5: one Roll button, dice counts shown".
+- v4 shows no dice count before the dice are thrown: not in the prompts, the dice on the targets (a "?"), the hover over a target, the Grand Battery buttons or the defender's notice. Once thrown, the dice are shown as before.
+- The first game a player starts asks which they prefer, v4 or v5; Preferences, Game Display, Dice changes it later.
+5.2.0a26 (22 Nov 2026)
+- Dice, each player's own choice (Preferences, Game Display, Dice): the Dice ribbon (v4/v5), the default, or One Roll button.
+- The Dice ribbon gives no hint of the right count: every count is live, and a Leader casualty check offers 1 and 2 (Cmd/Ctrl lights the rest). F5 does not roll while the ribbon is chosen.
+- The rules' count makes the roll the step waits on. Another count is asked of the opponent before any die is thrown; if turned down, the roller is told the rules' count. With no opponent connected (solo, game by email) the roller confirms it, and it is made at once, logged as an override.
+- One Roll button: a die and "Roll n", live only when it is your roll.
+- Pressed when no roll is yours: says so, without naming a count. Cmd/Ctrl + a count is still a roll outside the rules.
+5.2.0a25 (22 Nov 2026)
+- Player aids, Special Rules page 2: the Grand Battery picture is the updated one from the CCN Epic v4 module (two Foot Artillery blocks with the Attack and Add Artillery markers). Nothing else changes.
+5.2.0a24 (22 Nov 2026)
+- From the Rolica playtest of 22 Nov 2026.
+- Up to date with UE 0.1.229: the two side bars share the width half each, and the other UE changes since 0.1.218.
+- A square battling first: the square's die is shown on the cavalry it battles, seen by both sides, and the cavalry's side clicks it (or Continue, or the lit die on the ribbon) to let the square roll. No "Seen" button.
+- Dragging a piece: a move the rules allow now is simply made, with or without Cmd/Ctrl, and no reason is asked. A unit not yet ordered that the card may order is ordered and moved where it may go.
+- An override drop that is cancelled clears its red hex at once, with no fade.
+- The French and Allied hand buttons each open their own side's hand; pressed again for the hand shown, the window closes.
+- Hand counts on the side bars: the hover shows a small card back (the GMT back in a GMT-deck game) with the words beside it: the side's Command size, and its Tactician cards in hand.
+- Side bars: no "Victory Banners" or "Squares" headings; the square track and the banner count take the bar's full height, and your own square cards are face up to you.
+- Toolbar: Display is under Game Options; the Scenario Notes button is gone, as the Player Aids window has the Battle Notes and Statistics (its hover: Battle Notes, Statistics and Player Aids F1). Shift+F1 still opens the notes on their own.
+- Player aids: the same art as UE 0.1.229.
+5.2.0a23 (21 Nov 2026)
+- Windows (core v0.31.0): no window stays on top of others. The pointer is drawn inside the window it points into, each player sees their own and a plain click puts it away; a note on the game strip says who is pointing, and a click on it brings that window forward. Hover cards stay inside their window.
+5.2.0a22 (21 Nov 2026)
+- One player per seat: a seat is checked again as it is taken, and if two players at the table ever hold the same seat, one gives it up and is offered the free seats.
+5.2.0a21 (21 Nov 2026)
+- Tours (the tutorial, units, Leaders and terrain tours, in the game and the scenario browser): a step outlines what it is about in the ordered units' blue with a dark keyline, round the blocks for units and Leaders, round the hex for terrain, with no fill; one with no outlined neighbour pulses slowly (steady with animation off). Objectives keep gold, watercourses their two phases, lessons are unchanged.
+- About screen: only the box art and the buttons or links respond to a click; the background no longer opens a page (core v0.30.5).
+5.2.0a20 (20 Nov 2026)
+- Line of sight thread: a blocked line has a red x in each blocking hex as well as the shading; when the hex it starts from has Field Works facing the far hex, the line is dashed red. Shift no longer tests anything.
+5.2.0a19 (20 Nov 2026)
+- Line of sight thread: the toolbar's spyglass (or the map's own button) turns on the tool; drag from hex to hex. Light blue is a clear line, red a blocked one with the blocking hexes shaded. Hold Cmd (Mac) or Ctrl to show it to your opponent, Shift to test the far hex's Field Works; Esc to finish.
+- New scenario: the scenario browser's New scenario… button opens the scenario editor (blank, from a scenario, or a copy).
+5.2.0a18 (20 Nov 2026)
+- Labels (the v4 counters) now match the v4 module's sizes at Rolica: each counter is 0.65 of a hex wide (artillery 1.2 times as wide), the picture fills its window, and the strength disc is a quarter of the counter's width, centred just inside the lower right corner.
+- A Leader is a smaller counter in front of his unit at its lower left, with his name in grey italics under it; a Leader on his own is shown the same way, his name under him.
+5.2.0a17 (20 Nov 2026)
+- Save scenario: in the Manual menu before the first Command card is played, saves the battle as it stands (with any changes made in Manual) as a scenario of your own, without players. It is listed in the scenario browser under My scenarios.
+- The red RULES OFF strip: a click on it offers to turn the rules back on.
+5.2.0a16 (20 Nov 2026)
+- Group objectives (Talavera Epic): where one side scores a group of hexes (a banner if the other side holds none of them) and the other scores hex by hex, the group now has one marker of its own, drawn at a border between two of its hexes away from the pieces, lit while that side holds it. The hexes keep only the hex-by-hex markers.
+- "Held" is shown only where it scores: the hex hover and the side aid no longer call a hex held by a side whose holding there gives no banner.
+- Banners a side holds from the start (Talavera's British) are counted before the game starts: 2 of 15, markers lit, and no pending "+2".
+- Victory Banner placeholders on the board edge are drawn only at the places the banner pieces will stand.
+5.2.0a15 (20 Nov 2026)
+- Command hand size: the count beside each side shows the cards in hand plus the Command card played this turn, so it no longer drops by one when a card is played. A card discarded by a correction or a special rule is not counted.
+5.2.0a14 (20 Nov 2026)
+- Override drop (Cmd/Ctrl): the hex stays red, with a red trail from where the piece was, until the reason is typed; then it fades.
+5.2.0a13 (20 Nov 2026)
+- Find a copy: the eight GMT box covers are back (they were missing from the 5.2 builds).
+5.2.0a12 (20 Nov 2026)
+- Units keep their blue after moving until they attack (no amber "may battle" colour).
+- The function keys work the same from every window of the module.
+5.2.0a11 (20 Nov 2026)
+- About and Find a copy: a click that moves the mouse slightly is no longer lost.
+- Find a copy: a box whose cover is missing shows as a frame.
+5.2.0a10 (20 Nov 2026)
+- Scenario links: the Battle notes link and Help › the scenario's page open the scenario's own page on commandsandcolors.net (named by its number, in its campaign's folder), as the scenario browser's button does.
+5.2.0a09 (20 Nov 2026)
+- Hand window: when nothing is left to do in your turn (no unit could battle, and every ordered unit that cannot battle has moved or cannot move), Draw & End Turn and End Turn Only end the whole turn at once, whatever step you are in, and the cards are drawn as the rules say. If a card choice comes up at the end of the turn, it is offered as usual. With something still to do, Draw & End Turn finishes only the step you are in, as before, and End Turn Only offers to end the turn outside the rules.
+5.2.0a08 (20 Nov 2026)
+- Mac: Help › About shows this module's About page again, on VASSAL versions that keep one About entry of their own.
+5.2.0a07 (20 Nov 2026)
+- Drag and drop works: a hidden setting turned it off again at the start of every game. It is now always on, beside the clicks: press on a piece that may move (or retreat, or advance) now and drag it to its hex; a press anywhere else still moves the map. Mouse-Click Battlefield Actions is no longer a choice. Hold Cmd (Ctrl on Windows) as you drop to place a piece outside the rules; impassable terrain is never entered.
+- Unit codes: one fixed size on every block, the infantry label's, no longer growing with cavalry and artillery blocks.
+- Strength: the number and the icons at one size on every block, the cavalry block's; the icons centred on the block's right-hand side, 2 to 4 at the same size, 5 and 6 smaller to fit. The block's shadow now runs under its right-hand side too.
+- Victory Banner track: the grey places at a banner's own size; a banner added or taken off by hand (Rules OFF) shows on the track as well as in the count.
+- About: VASSAL's logo and version at the right of the footer, on the same line as "Don't display again"; a click opens that VASSAL version's release page on GitHub.
+- About: Browse, Join and Open stay readable while a game is in progress (dimmed, with the reason on hover) instead of grey on grey.
+- The Stop and No Battle signs on reachable hexes are drawn as shapes, sharp at every zoom.
+- The credits always roll to the end; the wheel or trackpad moves them and the roll carries on.
+5.2.0a06 (20 Nov 2026)
+- About: the About VASSAL button is gone (its window could not be closed); the VASSAL logo and version sit discreetly in a corner of the module's About page.
+- Find a copy: eBay searches in plain words; each GMT box link opens its page.
+- Flags to answer: the roll that brought them stays on the battlefield, with any Leader check after it, until the flags are answered (Flags and retreats lesson: the dice had gone when the Leader check rolled).
+5.2.0a05 (20 Nov 2026)
+- What's new lists this version first, then every earlier one, newest first.
+- eBay and BoardGamePrices open your own country's site (Find a copy), and each box in the About picture opens its own page at GMT.
+- A card dragged from the hand onto the battlefield now follows the pointer, so you can see the drag (Lesson 2).
+- Lessons: a double-click on an ordered unit ends the orders as Done ordering does, with no "not now" message on its first click; Lesson 3 says so.
+- Movement lesson: Line Infantry moves 1 hex and may battle, Light Infantry may move 2 without battling; Finish movement, or a double-click on the unit making the first combat, ends movement.
+- Ranged combat lesson: when a flag takes the target out of reach of every unit, the try ends so Try again is offered, and the text says so. No more empty "In this lesson:" message after a try is met.
+- The fire effect goes to the hex the target stood in when the dice were thrown, not the hex a retreat took it to.
+- Melee lesson: step by step, as in play. Each attack is rolled by its own step and the battle back is its own step (Continue). The Foot Artillery fires first, so Combined Arms does not come into the cavalry's melee.
+5.2.0a04 (20 Nov 2026)
+- Draw & End Turn does just that: the end-of-turn card check is skipped and the cards are drawn at once. F12 does the same.
+- Flip Cards removed from the hand window.
+- About sits where the system puts it: the application menu on a Mac (with an About VASSAL button on the module's About page), the end of the Help menu elsewhere.
+- Combat step by step by default in every game on one computer against a person, as online: the attacker sets up and is Ready, the defender confirms, and the roll is pressed.
+- The dice toolbar lights only the number of dice the step needs, and pressing it rolls; hold Cmd (Ctrl on Windows) to light every number, for a roll outside the rules. F5 goes to the next step, up to and including the roll.
+- Default Action: a Tactician card clicked before the end of the turn says when its Default Action can be played; the Default Action button uses the selected card, or a menu of the cards that may be used now.
+- Turning the rules back on is one OK or Cancel.
+5.2.0a03 (19 Nov 2026)
+- Grey Victory Banners show the places still to fill; no flank letters; the unit code on the block's top edge, the strength number smaller and clear of the sticker.
+- v5.1's Game Options preferences, hand toolbar, line of sight and zoom tools; GMT, Legacy v4 and Legacy v5 piece layouts, also in the scenario browser.
+5.2.0a02 (18 Nov 2026)
+- v5's main and hand window toolbars, block scale, Leader stacking, strength icons and name labels; v4 drag and drop within the rules, with Ctrl (Cmd on a Mac) to override.
+5.2.0a01 (17 Nov 2026)
+- First test build: the rules-enforced engine with v5's counters.
