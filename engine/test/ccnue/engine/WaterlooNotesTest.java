@@ -49,38 +49,30 @@ public class WaterlooNotesTest {
       List<Hex> pick = Community.towardsEnemy(g, br, Arrays.asList(far, near));
       check(pick.size() == 1 && pick.get(0).equals(near), "the extra hex towards the nearest enemy (" + pick + ")");
     }
-    { // Guard Lancers' support: the French Guard Heavy Cavalry re-roll up to 2 flags on attack, First Strike or Charge if Charged, once; never on Battle Back
+    { // Guard Lancers' support: the French Guard Heavy Cavalry re-roll up to 2 flags on first contact, once
       Game g = game(Community.GUARD_LANCERS);
       Piece fr = null, br = null; for (Piece p : g.pieces) if (p.type != null && "GHC".equals(p.type.code)) { if (p.nation == Nation.FRENCH) fr = p; else br = p; }
-      Piece inf = null; for (Piece p : g.pieces) if (p.type != null && p.nation == Nation.BRITISH && "LN".equals(p.type.code)) inf = p;
-      Piece cuir = new Piece(0, Side.TOP, Nation.FRENCH, Types.type(Nation.FRENCH, "CU"), null, fr.hex);
-      check(fr != null && Community.guardLancersCarrier(g, fr) && Community.guardLancersReady(g, fr), "the French Guard Heavy Cavalry carry the Guard Lancers' support");
-      check(br == null || !Community.guardLancersCarrier(g, br), "the British Guard Heavy Cavalry do not");
-      check(!Community.guardLancersCarrier(game(), fr), "without the option: no support");
+      check(fr != null && Community.guardLancers(g, fr), "the French Guard Heavy Cavalry carry the Guard Lancers' support");
+      check(br == null || !Community.guardLancers(g, br), "the British Guard Heavy Cavalry do not");
+      check(!Community.guardLancers(game(), fr), "without the option: no support");
       List<Face> f = Arrays.asList(Face.FLAG, Face.FLAG, Face.FLAG, Face.INFANTRY);
-      check(Community.guardLancersReroll(g, fr, cuir, f) == f && Community.guardLancersReady(g, fr), "against Cuirassiers: no re-roll, and not spent");
-      List<Face> nf = Community.guardLancersReroll(g, fr, inf, f);
+      List<Face> nf = Community.guardLancersReroll(g, fr, f);
       check(nf != f && nf.get(2) == Face.FLAG && nf.get(3) == Face.INFANTRY, "2 flags re-rolled at most, the rest stand (" + nf + ")");
       check(Community.guardLancersSplit(f, nf)[1].size() == 2, "2 dice shown as re-rolled");
-      check(Community.guardLancersReroll(g, fr, inf, f) == f && !Community.guardLancersReady(g, fr) && Community.guardLancersCarrier(g, fr), "once a battle (the marker stays, spent)");
+      check(Community.guardLancersReroll(g, fr, f) == f && !Community.guardLancers(g, fr), "once a battle");
       Game g2 = game(Community.GUARD_LANCERS); Piece fr2 = null; for (Piece p : g2.pieces) if (p.type != null && "GHC".equals(p.type.code) && p.nation == Nation.FRENCH) fr2 = p;
       List<Face> none = Arrays.asList(Face.INFANTRY, Face.SABRE);
-      check(Community.guardLancersReroll(g2, fr2, inf, none) == none && !Community.guardLancersReady(g2, fr2), "first contact without a flag spends it");
-      // in play: random games with the option, the French Guard Heavy Cavalry re-roll at most once, and never on a Battle Back
-      int used = 0, bb = 0;
+      check(Community.guardLancersReroll(g2, fr2, none) == none && !Community.guardLancers(g2, fr2), "first contact without a flag spends it");
+      // in play: random games with the option, the French Guard Heavy Cavalry re-roll at most once
+      int used = 0;
       for (long s = 1; s <= 12; s++) {
         Game x = new Game(scen(), new Random(s)); x.start(new HashSet<>(Arrays.asList("DECK:GMT90", Community.GUARD_LANCERS)));
         Random r = new Random(s); for (int i = 0; i < 20000 && x.phase() != Game.Phase.OVER; i++) RandomPlayer.step(x, r);
-        int n = 0; List<String> lg = x.log();
-        for (int i = 0; i < lg.size(); i++) {
-          String l = lg.get(i);
-          if (l.contains("supported by the Guard Lancers") || l.contains("the Guard Lancers' support is spent")) { n++; if (i + 1 < lg.size() && lg.get(i + 1).contains("battles back")) bb++; }
-        }
+        int n = 0; for (String l : x.log()) if (l.contains("supported by the Guard Lancers") || l.contains("the Guard Lancers' support is spent")) n++;
         check(n <= 1, "seed " + s + ": the support used " + n + " times");
         used += n;
         check(Game.replay(scen(), x.encodedHistory()).log().equals(x.log()), "seed " + s + ": replays");
       }
-      check(bb == 0, "the support never fires on a Battle Back (" + bb + ")");
       System.out.println("Guard Lancers' support used in " + used + " of 12 random games");
     }
     { // La Garde Recule! (Waterloo)

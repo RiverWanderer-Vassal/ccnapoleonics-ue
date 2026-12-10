@@ -94,7 +94,7 @@
  "ov.unordered": "{0} no longer ordered",
  "ov.fresh": "{0} may move and battle again this turn",
  "opt.WL_GUARD_LANCERS": "Guard Lancers' support",
- "opt.WL_GUARD_LANCERS.tip": "Community (Mark Benson's battle notes): the official scenario has no Guard Lancers unit, so the French Guard Heavy Cavalry carry their support, marked GLNCR. As with Lancers, when it attacks, on First Strike or in a Charge if Charged (never on a Battle Back, and not against Cuirassiers) it re-rolls up to 2 flags, once a battle.",
+ "opt.WL_GUARD_LANCERS.tip": "Community (Mark Benson's battle notes): the official scenario has no Guard Lancers unit, so the French Guard Heavy Cavalry carry their support. On its first contact (the first melee dice it rolls: attacking, battling back or in a Charge if Charged) it re-rolls up to 2 flags, once a battle.",
  "log.guardLancers": "{0}, supported by the Guard Lancers, re-rolls {1} flag(s): {2} → {3}.",
  "log.guardLancers.none": "{0} makes first contact without a flag: the Guard Lancers' support is spent.",
  "log.noDraw": "{0} draws no Command card this turn (scenario rule).",
@@ -4398,7 +4398,5 @@
  "ui.joinLegacy.loading": "Reading the server's room list…",
  "ui.joinLegacy.unreachable": "The server's room list could not be read: type the room's name below.",
  "ui.joinLegacy.none": "No open v4 games on the server right now.",
- "ui.joinLegacy.other": "Or a room by name:",
- "ui.aid.guardLancers": "GLNCR: Guard Lancers' support. Once a battle, re-roll up to 2 flags when attacking, on First Strike or in a Charge if Charged (not on a Battle Back, not against Cuirassiers).",
- "ui.aid.guardLancersSpent": "GLNCR: Guard Lancers' support, spent this battle."
+ "ui.joinLegacy.other": "Or a room by name:"
 }

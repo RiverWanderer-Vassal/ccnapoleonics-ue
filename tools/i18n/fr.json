@@ -94,7 +94,7 @@
  "ov.unordered": "{0} : ordre retiré",
  "ov.fresh": "{0} peut de nouveau se déplacer et combattre ce tour-ci",
  "opt.WL_GUARD_LANCERS": "Soutien des Lanciers de la Garde",
- "opt.WL_GUARD_LANCERS.tip": "Community (notes de bataille de Mark Benson) : le scénario officiel n'a pas de Lanciers de la Garde, la cavalerie lourde de la Garde française porte donc leur soutien, marqué GLNCR. Comme les lanciers, quand elle attaque, en First Strike ou dans une Charge if Charged (jamais en Battle Back, ni contre des cuirassiers), elle relance jusqu'à 2 drapeaux, une fois par bataille.",
+ "opt.WL_GUARD_LANCERS.tip": "Community (notes de bataille de Mark Benson) : le scénario officiel n'a pas d'unité de Lanciers de la Garde ; la Cavalerie lourde de la Garde française porte donc leur soutien. Lors de son premier contact (les premiers dés de corps à corps qu'elle lance : en attaque, en riposte ou lors d'un Charge if Charged), elle relance jusqu'à 2 drapeaux, une fois par bataille.",
  "log.guardLancers": "{0}, soutenue par les Lanciers de la Garde, relance {1} drapeau(x) : {2} → {3}.",
  "log.guardLancers.none": "{0} établit le premier contact sans drapeau : le soutien des Lanciers de la Garde est épuisé.",
  "log.noDraw": "{0} ne pioche pas de carte de Commandement ce tour-ci (règle du scénario).",
@@ -4398,7 +4398,5 @@
  "ui.joinLegacy.loading": "Lecture de la liste des salles du serveur…",
  "ui.joinLegacy.unreachable": "Impossible de lire la liste des salles du serveur : saisissez le nom de la salle ci-dessous.",
  "ui.joinLegacy.none": "Aucune partie v4 ouverte sur le serveur pour l'instant.",
- "ui.joinLegacy.other": "Ou une salle par son nom :",
- "ui.aid.guardLancers": "GLNCR : soutien des Lanciers de la Garde. Une fois par bataille, relancez jusqu'à 2 drapeaux en attaquant, en First Strike ou dans une Charge if Charged (pas en Battle Back, pas contre des cuirassiers).",
- "ui.aid.guardLancersSpent": "GLNCR : soutien des Lanciers de la Garde utilisé dans cette bataille."
+ "ui.joinLegacy.other": "Ou une salle par son nom :"
 }

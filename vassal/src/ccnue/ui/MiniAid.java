@@ -119,7 +119,6 @@ public final class MiniAid {
     }
     if (t.is(Trait.LIGHT_INF)) notes.add(I18n.t("ui.aid.lightForest"));
     if (u.elanBonus) notes.add(I18n.t("ui.board.aid.elan"));
-    if (Community.guardLancersCarrier(gm, u)) notes.add(I18n.t(Community.guardLancersReady(gm, u) ? "ui.aid.guardLancers" : "ui.aid.guardLancersSpent"));   // GX02 Guard Lancers (GLNCR)
     }
     if (u.tac != null) notes.add(ICON + AidIcons.die() + ICON + I18n.t("ui.aid.tacOn", I18n.t("tac." + u.tac.name())));   // the card played on it this turn (Mark, 10 Nov 2026: shown in the popup; no other this turn)
     Piece l = gm.leaderAt(u.hex);

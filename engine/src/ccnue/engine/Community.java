@@ -129,23 +129,16 @@ public final class Community {
   /** Impetuous British Cavalry: British (not Allied) cavalry must take ground after regular or bonus combat, and the extra
    *  hex after regular combat when one is free, towards the nearest enemy (the Allied player's choice if equidistant). */
   /**
-   * Guard Lancers (Mark, 6 Nov 2026, WL_GUARD_LANCERS; the rule corrected by Mark, 10 Dec 2026): the official GX02 has no
-   * Guard Lancers unit, so the French Guard Heavy Cavalry carry their support, shown on the unit as "GLNCR". As the Lancers
-   * rule has it, it applies when the unit attacks, on First Strike, or on a Charge if Charged, never on a Battle Back, and not
-   * against Cuirassiers: it re-rolls up to 2 of its flags, once a battle. The first such contact spends it, flags or not.
+   * Guard Lancers (Mark, 6 Nov 2026, WL_GUARD_LANCERS): the official GX02 has no Guard Lancers unit, so the French Guard
+   * Heavy Cavalry carry their support: on its first contact (the first melee dice it rolls, attacking, battling back or
+   * in a Charge if Charged) it re-rolls up to 2 of its flags, once a battle. The first contact spends it, flags or not.
    */
-  public static boolean guardLancersCarrier(Game g, Piece p) {
-    return g.option(GUARD_LANCERS) && p != null && p.nation == Nation.FRENCH && p.type != null && "GHC".equals(p.type.code) && !p.gone;
-  }
-  /** Whether the support is still unspent. */
-  public static boolean guardLancersReady(Game g, Piece p) { return guardLancersCarrier(g, p) && !g.marks.containsKey("GLANCERS:" + p.id); }
-  /** Whether this unit's support applies to a roll against {@code vs} (null: not known, e.g. a test). */
-  static boolean guardLancers(Game g, Piece p, Piece vs) {
-    return guardLancersReady(g, p) && (vs == null || vs.type == null || !vs.type.is(Trait.CUIRASSIER));
+  static boolean guardLancers(Game g, Piece p) {
+    return g.option(GUARD_LANCERS) && p.nation == Nation.FRENCH && p.type != null && "GHC".equals(p.type.code) && !g.marks.containsKey("GLANCERS:" + p.id);
   }
   /** The faces after the Guard Lancers' re-roll (the same list when nothing was re-rolled); spends the ability. */
-  static List<Face> guardLancersReroll(Game g, Piece who, Piece vs, List<Face> f) {
-    if (!guardLancers(g, who, vs)) return f;
+  static List<Face> guardLancersReroll(Game g, Piece who, List<Face> f) {
+    if (!guardLancers(g, who)) return f;
     g.marks.put("GLANCERS:" + who.id, 1);
     int n = Math.min(2, Combat.count(f, Face.FLAG));
     if (n == 0) { g.log("log.guardLancers.none", Msg.p(who)); return f; }
