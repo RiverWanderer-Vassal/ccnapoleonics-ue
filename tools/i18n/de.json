@@ -93,10 +93,6 @@
  "ov.ordered": "{0}: Befehl erteilt",
  "ov.unordered": "{0}: Befehl aufgehoben",
  "ov.fresh": "{0} darf sich in diesem Zug erneut bewegen und kämpfen",
- "opt.WL_GUARD_LANCERS": "Unterstützung der Garde-Lanciers",
- "opt.WL_GUARD_LANCERS.tip": "Community (Mark Bensons Schlachtnotizen): das offizielle Szenario hat keine Garde-Lanzenreiter, daher trägt die französische schwere Gardekavallerie ihre Unterstützung, markiert GLNCR. Wie Lanzenreiter würfelt sie beim Angriff, bei First Strike oder bei einer Charge if Charged (nie beim Battle Back und nicht gegen Kürassiere) einmal pro Schlacht bis zu 2 Flaggen neu.",
- "log.guardLancers": "{0}, unterstützt von den Garde-Lanciers, würfelt {1} Flagge(n) neu: {2} → {3}.",
- "log.guardLancers.none": "{0} hat ersten Kontakt ohne Flagge: die Unterstützung der Garde-Lanciers ist verbraucht.",
  "log.noDraw": "{0} zieht in diesem Zug keine Befehlskarte (Szenarioregel).",
  "log.elimWin": "{0} gewinnt einen Sofortsieg: {1} der {2} nötigen.",
  "opt.DISPATCHES": "Depeschen",
@@ -4398,7 +4394,5 @@
  "ui.joinLegacy.loading": "Lese die Raumliste des Servers…",
  "ui.joinLegacy.unreachable": "Die Raumliste des Servers konnte nicht gelesen werden: Gib unten den Namen des Raums ein.",
  "ui.joinLegacy.none": "Gerade keine offenen v4-Spiele auf dem Server.",
- "ui.joinLegacy.other": "Oder ein Raum nach Namen:",
- "ui.aid.guardLancers": "GLNCR: Unterstützung der Garde-Lanzenreiter. Einmal pro Schlacht werden bis zu 2 Flaggen neu gewürfelt: beim Angriff, bei First Strike oder bei einer Charge if Charged (nicht beim Battle Back, nicht gegen Kürassiere).",
- "ui.aid.guardLancersSpent": "GLNCR: Unterstützung der Garde-Lanzenreiter in dieser Schlacht verbraucht."
+ "ui.joinLegacy.other": "Oder ein Raum nach Namen:"
 }

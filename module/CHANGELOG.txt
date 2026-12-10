@@ -1,6 +1,3 @@
-Next version
-- GX02 Waterloo, Community option "Guard Lancers' support" (Mark's battle notes, 6 Nov 2026; rule corrected by Mark, 10 Dec 2026): the official scenario has no Guard Lancers unit, so the French Guard Heavy Cavalry carry their support, and the unit is marked GLNCR on the board in every view (greyed once spent) and on its hover card. As with Lancers, when it attacks, on First Strike or in a Charge if Charged (never on a Battle Back, and not against Cuirassiers) it re-rolls up to 2 flags, once a battle; a first such contact without a flag spends it.
-
 0.1.363 (9 Dec 2026) - Watching a v4 room: Mark's live test fixes
 - A v4 player taking a side from v4's "Solitaire" seat is now read: in Mark's Günzburg test the Austrians played from
   that seat, so none of their fire was seen and every hit they caused came up as a wrong strength (Mark, 9 Dec 2026).

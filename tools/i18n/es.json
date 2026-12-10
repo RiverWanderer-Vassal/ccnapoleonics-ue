@@ -93,10 +93,6 @@
  "ov.ordered": "{0} recibe una orden",
  "ov.unordered": "{0} ya no tiene orden",
  "ov.fresh": "{0} puede volver a moverse y combatir este turno",
- "opt.WL_GUARD_LANCERS": "Apoyo de los Lanceros de la Guardia",
- "opt.WL_GUARD_LANCERS.tip": "Community (notas de batalla de Mark Benson): el escenario oficial no tiene lanceros de la Guardia, así que la caballería pesada de la Guardia francesa lleva su apoyo, marcado GLNCR. Como los lanceros, cuando ataca, en First Strike o en una Charge if Charged (nunca en un Battle Back, ni contra coraceros) repite hasta 2 banderas, una vez por batalla.",
- "log.guardLancers": "{0}, apoyada por los Lanceros de la Guardia, vuelve a tirar {1} bandera(s): {2} → {3}.",
- "log.guardLancers.none": "{0} hace el primer contacto sin bandera: el apoyo de los Lanceros de la Guardia se ha gastado.",
  "log.noDraw": "{0} no roba carta de Mando este turno (regla del escenario).",
  "log.elimWin": "{0} gana una victoria por muerte súbita: {1} de los {2} necesarios.",
  "opt.DISPATCHES": "Despachos",
@@ -4398,7 +4394,5 @@
  "ui.joinLegacy.loading": "Leyendo la lista de salas del servidor…",
  "ui.joinLegacy.unreachable": "No se pudo leer la lista de salas del servidor: escribe abajo el nombre de la sala.",
  "ui.joinLegacy.none": "Ahora mismo no hay partidas de v4 abiertas en el servidor.",
- "ui.joinLegacy.other": "O una sala por su nombre:",
- "ui.aid.guardLancers": "GLNCR: apoyo de los Lanceros de la Guardia. Una vez por batalla, se repiten hasta 2 banderas al atacar, en First Strike o en una Charge if Charged (no en un Battle Back, ni contra coraceros).",
- "ui.aid.guardLancersSpent": "GLNCR: apoyo de los Lanceros de la Guardia gastado en esta batalla."
+ "ui.joinLegacy.other": "O una sala por su nombre:"
 }

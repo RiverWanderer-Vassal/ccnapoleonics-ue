@@ -93,10 +93,6 @@
  "ov.ordered": "{0} 명령받음",
  "ov.unordered": "{0} 명령 해제",
  "ov.fresh": "{0}은(는) 이번 턴에 다시 이동하고 전투할 수 있음",
- "opt.WL_GUARD_LANCERS": "근위 창기병의 지원",
- "opt.WL_GUARD_LANCERS.tip": "Community(Mark Benson의 전투 노트): 공식 시나리오에는 근위 창기병 유닛이 없어 프랑스 근위 중기병이 그 지원을 맡으며 GLNCR로 표시됩니다. 창기병처럼 공격할 때, First Strike 때, 또는 Charge if Charged 때(Battle Back에서는 안 되고 흉갑기병 상대로도 안 됨) 한 전투에 한 번 깃발 최대 2개를 다시 굴립니다.",
- "log.guardLancers": "{0}이(가) 근위 창기병의 지원으로 깃발 {1}개를 다시 굴립니다: {2} → {3}.",
- "log.guardLancers.none": "{0}이(가) 깃발 없이 첫 접촉을 했습니다: 근위 창기병의 지원이 소진되었습니다.",
  "log.noDraw": "{0}은(는) 이번 턴에 명령 카드를 뽑지 않습니다 (시나리오 규칙).",
  "log.elimWin": "{0}이(가) 서든 데스 승리: 필요한 {2} 중 {1}.",
  "opt.DISPATCHES": "전령",
@@ -4398,7 +4394,5 @@
  "ui.joinLegacy.loading": "서버의 방 목록을 읽는 중…",
  "ui.joinLegacy.unreachable": "서버의 방 목록을 읽을 수 없습니다. 아래에 방 이름을 입력하세요.",
  "ui.joinLegacy.none": "지금 서버에 열린 v4 게임이 없습니다.",
- "ui.joinLegacy.other": "또는 방 이름으로:",
- "ui.aid.guardLancers": "GLNCR: 근위 창기병의 지원. 한 전투에 한 번, 공격할 때, First Strike 때, 또는 Charge if Charged 때 깃발 최대 2개를 다시 굴립니다(Battle Back에서는 안 되고, 흉갑기병 상대로도 안 됩니다).",
- "ui.aid.guardLancersSpent": "GLNCR: 근위 창기병의 지원이 이번 전투에서 사용되었습니다."
+ "ui.joinLegacy.other": "또는 방 이름으로:"
 }

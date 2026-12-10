@@ -3789,14 +3789,6 @@ public final class BoardCanvas extends JComponent {
       g.setColor(new Color(40, 120, 60)); g.draw(new Ellipse2D.Double(mx - 12, my - 12, 24, 24));
       g.setFont(new Font("SansSerif", Font.BOLD, 12)); g.setColor(Color.WHITE); drawCentred(g, "+1", mx, my + 4, 0);
     }
-    if (g() != null && Community.guardLancersCarrier(g(), u)) {   // GX02 Guard Lancers' support (Mark, 10 Dec 2026): the unit is marked GLNCR, greyed once the support is spent
-      boolean ready = Community.guardLancersReady(g(), u);
-      int w = 48, h = 17, bx = (int) (p.getX() + R * 0.72 - w / 2.0), by = (int) (p.getY() - R * 0.62 - h / 2.0);
-      g.setColor(new Color(0, 0, 0, 90)); g.fillRoundRect(bx + 2, by + 2, w, h, 6, 6);
-      g.setColor(ready ? new Color(0xd9b44a) : new Color(0xb8b4a8)); g.fillRoundRect(bx, by, w, h, 6, 6);
-      g.setColor(ready ? new Color(0x1d2e6b) : new Color(0x6a665c)); g.setStroke(new BasicStroke(1.5f)); g.drawRoundRect(bx, by, w, h, 6, 6);
-      g.setFont(new Font("SansSerif", Font.BOLD, 11)); drawCentred(g, "GLNCR", bx + w / 2.0, by + h - 4, 0);
-    }
     if (u.paperMarker) {   // Russian Suvorov variant: the Paper Strength marker (+1 die: Line in melee, Light in ranged combat)
       double mx = p.getX() + R * 0.72, my = p.getY() - R * 0.62;
       g.setColor(new Color(0, 0, 0, 90)); g.fillRoundRect((int) mx - 12 + 2, (int) my - 10 + 2, 24, 20, 5, 5);
