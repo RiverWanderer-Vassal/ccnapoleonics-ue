@@ -1,3 +1,6 @@
+Next version
+- GX02 Waterloo, Community option "Guard Lancers' support" (Mark's battle notes, 6 Nov 2026; rebuilt on the public repository's engine from the old pull request #59): the official scenario has no Guard Lancers unit, so the French Guard Heavy Cavalry carry their support. On its first contact (the first melee dice it rolls: attacking, battling back or in a Charge if Charged) it re-rolls up to 2 flags, once a battle; a first contact without a flag spends it.
+
 0.1.363 (9 Dec 2026) - Watching a v4 room: Mark's live test fixes
 - A v4 player taking a side from v4's "Solitaire" seat is now read: in Mark's Günzburg test the Austrians played from
   that seat, so none of their fire was seen and every hit they caused came up as a wrong strength (Mark, 9 Dec 2026).
