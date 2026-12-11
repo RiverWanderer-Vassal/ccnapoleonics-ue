@@ -1593,7 +1593,7 @@ public final class BoardCanvas extends JComponent {
   // ---------------------------------------------------------------- zoom buttons (top right of the battlefield)
 
   /** On-screen zoom controls: zoom in, zoom out, whole battlefield. */
-  Rectangle zoomButton(int i) { return new Rectangle(getWidth() - 40, 10 + i * 36, 30, 30); }
+  Rectangle zoomButton(int i) { if (i >= 3 && !BattlefieldWindow.allowed()) i--; return new Rectangle(getWidth() - 40, 10 + i * 36, 30, 30); }   // no battlefield-window button in v4's look: the ones below move up
   /** The battlefields made (the module tutorial points at the one showing, the front one first). */
   static final Map<BoardCanvas, Boolean> SHOWN = new WeakHashMap<>();
   static {
@@ -1616,7 +1616,7 @@ public final class BoardCanvas extends JComponent {
   void paintZoomButtons(Graphics2D g) {
     // the fourth: the battlefield in its own window, or back (#385)
     String[] t = { "+", "−", "⤢", panel != null && panel.battleWin.isOpen() ? "⧈" : "⧉" };
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < (BattlefieldWindow.allowed() ? 4 : 3); i++) {
       Rectangle r = zoomButton(i);
       g.setColor(new Color(255, 250, 235, 215)); g.fillRoundRect(r.x, r.y, r.width, r.height, 8, 8);
       g.setColor(new Color(0x8c7a52)); g.setStroke(new BasicStroke(1.5f)); g.drawRoundRect(r.x, r.y, r.width, r.height, 8, 8);
@@ -1659,7 +1659,7 @@ public final class BoardCanvas extends JComponent {
   /** A click on a zoom button (true if handled). Zooms about the centre of the view. */
   boolean zoomClick(Point pt) {
     for (int i = 0; i < 3; i++) if (zoomButton(i).contains(pt)) closeUpCancel();
-    if (panel != null && zoomButton(3).contains(pt)) { Magnifier.hide(); panel.battleWin.toggle(); return true; }
+    if (panel != null && BattlefieldWindow.allowed() && zoomButton(3).contains(pt)) { Magnifier.hide(); panel.battleWin.toggle(); return true; }
     if (panel != null && zoomButton(LOS_BUTTON).contains(pt)) { Magnifier.hide(); setLosMode(!losMode); if (losMode) Coach.signal("map.los"); return true; }
     if (commentButton() && zoomButton(COMMENT_BUTTON).contains(pt)) { Magnifier.hide(); SwingUtilities.invokeLater(GamePanel.comment); return true; }
     for (int i = 0; i < 3; i++) if (zoomButton(i).contains(pt)) {

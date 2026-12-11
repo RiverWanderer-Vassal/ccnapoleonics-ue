@@ -1510,6 +1510,7 @@ public final class ScenarioBrowser extends JPanel {
     mapButtons.repaint();
   }
   void toggleBattlefield() {
+    if (!BattlefieldWindow.allowed()) return;
     if (BattlefieldWindow.isOpen()) BattlefieldWindow.close(true);
     else { BattlefieldWindow.setWanted(true); battleWindow(); }
     buttonsRepaint();
@@ -1570,7 +1571,7 @@ public final class ScenarioBrowser extends JPanel {
     MapButtons(boolean detached) {
       this.detached = detached;
       int[] all = detached ? new int[] { 3, 0, 6, 1, 5 } : new int[] { 3, 0, 6, 1, 2, 4, 5 };
-      FN = ViewOptions.locked(ViewOptions.Opt.TILT) ? java.util.Arrays.stream(all).filter(f -> f != 6).toArray() : all;
+      FN = java.util.Arrays.stream(all).filter(f -> f != 6 || !ViewOptions.locked(ViewOptions.Opt.TILT)).filter(f -> f != 5 || BattlefieldWindow.allowed()).toArray();   // no battlefield window in v4's look
       N = FN.length;
       setOpaque(false); ToolTipManager.sharedInstance().registerComponent(this); setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       addMouseListener(new java.awt.event.MouseAdapter() {

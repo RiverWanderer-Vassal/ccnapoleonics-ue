@@ -1,3 +1,19 @@
+0.1.366 (11 Dec 2026) - Rolica test report: a steady battlefield in every step, no battlefield window in v4's look
+- The battlefield no longer moves up and down through a game (Mark, 11 Dec 2026, Rolica v BernaBot test report:
+  "auto-sizing of screen is causing it to pop in and out constantly. Not playable"). Each attack's sentence ran to three
+  lines and the turn's other prompts to two, so the battlefield moved at every attack and every answer (42 times in
+  that game, in the Classic look; 47 px a time in the Updated look, where the buttons go under a long sentence). The
+  prompt bar now keeps the tallest height it has needed in the game: it may grow once, the first time a longer
+  sentence comes, and never gives the room back. Replaying that game step by step, the battlefield now changes size
+  once, at the first attack, in both looks.
+- Classic Vassal (v4's look) has no detach buttons (Mark: "in v4 mode, the double-window widget button causes a
+  transient (too quick to read) window to appear and disappear. This button - and indeed the entire alternative hand
+  window feature should not be active in v4 mode"). The hand's two-windows button opened the first side's v4 hand
+  window, which shut again at the next refresh when that hand was not the player's. It is gone with v4's hand windows
+  and in v4's look, where the hands open from the commanders' buttons as in v4. The battlefield's own window goes too
+  in v4's look (its button on the battlefield, the More… menu item, Shift+F6 and the scenario browser's button). The
+  Updated and v5 looks keep both.
+
 0.1.365 (11 Dec 2026) - The battlefield stays put
 - Raising a card no longer shrinks the battlefield: the card's face ahead of the prompt is fitted to the prompt bar's
   two lines, so the bar keeps its height while a card is raised and played (Mark, 11 Dec 2026, Classic Vassal look:

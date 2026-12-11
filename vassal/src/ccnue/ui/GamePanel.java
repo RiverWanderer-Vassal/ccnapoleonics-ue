@@ -40,10 +40,20 @@ public final class GamePanel extends JPanel {
   final JPanel prompt = new JPanel(new BorderLayout(8, 0)) {
     @Override public Dimension getPreferredSize() {
       Dimension d = super.getPreferredSize();
-      int two = promptTwoLines() + (botBar != null ? botBar.getPreferredSize().height : 0);
-      return new Dimension(d.width, Math.max(d.height, two));
+      int h = Math.max(d.height, promptTwoLines() + (botBar != null ? botBar.getPreferredSize().height : 0));
+      // never shorter again in this game (Mark, 11 Dec 2026, Rolica test report: "auto-sizing of screen is causing it to
+      // pop in and out constantly. Not playable"): an attack's sentence ran to three lines and the step bar's turn had
+      // two, so the battlefield moved 5 px at every attack and every answer. The bar keeps the tallest height it has
+      // needed, for this game at this width; the tour's own texts don't count
+      Game g = c == null ? null : c.game(); String key = (g == null || g.scenario == null ? "" : g.scenario.code) + "@" + getWidth();
+      if (tourStep >= 0 || g == null) return new Dimension(d.width, h);
+      if (!key.equals(promptKeptFor)) { promptKeptFor = key; promptKept = 0; }
+      promptKept = Math.max(promptKept, h);
+      return new Dimension(d.width, promptKept);
     }
   };
+  /** The prompt bar's tallest height so far, and the game and width it was for. */
+  int promptKept; String promptKeptFor;
   /** The prompt bar's least height: two lines of the prompt, with its edges. */
   int promptTwoLines() { return prompt.getFontMetrics(promptText.getFont()).getHeight() * 2 + 14; }
   /** The height of a card's face ahead of the prompt's sentence: the two lines' room inside the bar's edges, so a card
@@ -106,6 +116,12 @@ public final class GamePanel extends JPanel {
    *  v4's painting, with v4's hand toolbar. The default in the Came from v4 style, a choice in Came from v5 (in v5.1's
    *  look only). The first side's window is {@link #handWin} (its hand fixed to that side), the second's this one. */
   final CardWindow handWin2 = new CardWindow(5, "hand2");
+  /** The hand's detach button (two windows, on the hand's heading or band): not with v4's hand windows or in Classic
+   *  Vassal's v4 look (Mark, 11 Dec 2026, Rolica test report: "in v4 mode, the double-window widget button causes a
+   *  transient (too quick to read) window to appear and disappear. This button - and indeed the entire alternative hand
+   *  window feature should not be active in v4 mode"). There it opened the first side's v4 hand window, which shut at
+   *  the next refresh when that hand was not the player's. v4's own hand windows open from the commanders' buttons. */
+  static boolean handDetach() { return !v4HandsOn() && BattlefieldWindow.allowed(); }
   /** v4's hand windows chosen (the module sets it from the player's preference). */
   public static boolean v4Hands;
   static boolean v4HandsOn() { return v4Hands && !extras; }
@@ -533,7 +549,7 @@ public final class GamePanel extends JPanel {
       if (extras) { JMenuItem rv = new JMenuItem(I18n.t("ui.review.open")); rv.setToolTipText(Tip.wrap(I18n.t("ui.review.openTip"))); rv.addActionListener(ev -> c.openReview()); m.add(rv); }   // #464
       // (Victory Banners by hand: More… › Manual, #282)
       for (JButton b : extras ? new JButton[] { flip, tour, sideButton } : new JButton[] { flip, sideButton }) { JMenuItem it = new JMenuItem(b.getText()); it.setEnabled(b.isEnabled()); it.setToolTipText(b.getToolTipText()); it.addActionListener(ev -> b.doClick()); m.add(it); }
-      { JCheckBoxMenuItem bw = new JCheckBoxMenuItem(I18n.t("ui.battleWin.menu"), battleWin.isOpen());   // #385
+      if (BattlefieldWindow.allowed()) { JCheckBoxMenuItem bw = new JCheckBoxMenuItem(I18n.t("ui.battleWin.menu"), battleWin.isOpen());   // #385 (not in v4's look)
         bw.setAccelerator(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F6, v4Keys() ? InputEvent.SHIFT_DOWN_MASK : 0)); bw.setToolTipText(Tip.wrap(I18n.t("ui.battleWin.menuTip")));
         bw.addActionListener(ev -> battleWin.toggle()); m.add(bw); }
       if (ccue.ui.ChatPlace.installed()) m.add(ccue.ui.ChatPlace.submenu());   // where the chat sits (core v0.46.0; was Chat in its own window, Corunna, 16 Nov 2026, Nick)
@@ -1385,7 +1401,7 @@ public final class GamePanel extends JPanel {
       if (v4Keys() && mods == InputEvent.SHIFT_DOWN_MASK) {   // 5.2's own function-key jobs, moved to Shift in the v4 profile
         if (k == KeyEvent.VK_F3) { resetWindowsKey(); return true; }
         if (k == KeyEvent.VK_F5) { stepKey(); return true; }
-        if (k == KeyEvent.VK_F6) { battlefieldKey(); return true; }
+        if (k == KeyEvent.VK_F6) { if (BattlefieldWindow.allowed()) battlefieldKey(); return true; }
       }
       if (v4Keys() && v4Key(k, (mods & menu) != 0 && (mods & ~menu & ~InputEvent.ALT_DOWN_MASK) == 0, (mods & InputEvent.ALT_DOWN_MASK) != 0, (mods & InputEvent.SHIFT_DOWN_MASK) != 0)) return true;
     }
@@ -1476,7 +1492,7 @@ public final class GamePanel extends JPanel {
       placeHands(); band.revalidate(); band.repaint(); return;
     }
     if (handWin.isOpen()) { handWin.prefs().putBoolean(handWin.key + ".detached", false); handWin.close(); }
-    else handWin.open();
+    else if (handDetach()) handWin.open();   // (not in v4's look: Rolica test report, 11 Dec 2026)
     placeHands(); band.revalidate(); band.repaint();
   }
   /**
@@ -2588,7 +2604,7 @@ public final class GamePanel extends JPanel {
   }
   static String overrideKeyName() { return I18n.t(GamePanel.menuMask() == InputEvent.META_DOWN_MASK ? "ui.v5tb.keyCmd" : "ui.v5tb.keyCtrl"); }
   /** F6 (Shift+F6 in the v4 profile): the battlefield in its own window, or the other window to the front. */
-  void battlefieldKey() { Window w = SwingUtilities.getWindowAncestor(this); if (BattlefieldWindow.isOpen()) BattlefieldWindow.swap(w); else battleWin.toggle(); }
+  void battlefieldKey() { if (!BattlefieldWindow.allowed()) return; Window w = SwingUtilities.getWindowAncestor(this); if (BattlefieldWindow.isOpen()) BattlefieldWindow.swap(w); else battleWin.toggle(); }
   /** F9 in the v4 profile (v4's in-game player aid scope): the hover aid full, then name and strength only, then off. */
   void hoverAidKey() {
     boolean full = ViewOptions.on(ViewOptions.Opt.TOOLTIPS) && !ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL), min = ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL);
@@ -2968,7 +2984,7 @@ public final class GamePanel extends JPanel {
     Window main() { Window w = SwingUtilities.getWindowAncestor(GamePanel.this); if (w != null) mainWin = w; return mainWin; }
     boolean isOpen() { return BattlefieldWindow.holds(centre); }
     String title() { Game g = c.game(); String n = g == null ? "" : I18n.text().scenarioPart(g.scenario, "name"); return I18n.t("ui.battleWin.title", n); }
-    void toggle() { if (isOpen()) close(true); else { BattlefieldWindow.setWanted(true); open(); } }
+    void toggle() { if (isOpen()) close(true); else if (BattlefieldWindow.allowed()) { BattlefieldWindow.setWanted(true); open(); } }
     void open() {
       if (isOpen()) { BattlefieldWindow.toFront(); return; }
       Window m = main();
@@ -3017,7 +3033,7 @@ public final class GamePanel extends JPanel {
     void sync(boolean game) {
       BattlefieldWindow.swapKey(GamePanel.this.getRootPane(), main());
       if (!isOpen() && right.getLeftComponent() != centre) dock();   // the window was closed, or taken by the chooser's preview
-      if (!game) { if (isOpen()) close(false); return; }
+      if (!game || !BattlefieldWindow.allowed()) { if (isOpen()) close(false); return; }
       if (!isOpen() && GamePanel.this.isShowing() && BattlefieldWindow.wanted()) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing() && c.game() != null) open(); });
       if (isOpen()) BattlefieldWindow.show(main(), centre, title(), this::dock);
     }
@@ -4257,7 +4273,7 @@ public final class GamePanel extends JPanel {
       addMouseListener(new MouseAdapter() {
         @Override public void mousePressed(MouseEvent e) {
           Magnifier.hide();
-          if (detachRect != null && detachRect.contains(e.getPoint())) { (role == 4 ? rackWin : handWin).open(); placeHands(); return; }
+          if (detachRect != null && detachRect.contains(e.getPoint()) && (role == 4 || handDetach())) { (role == 4 ? rackWin : handWin).open(); placeHands(); return; }
           Game g = c.game(); if (g == null) return; Decision d = g.decision();
           int sb = secAt(e.getPoint());
           if (sb >= 0 && selectedCard != null && d != null && (d.kind == Kind.PLAY_CARD || d.kind == Kind.CHOOSE_CARD) && c.canAct(d.side)) {   // a section button: played there
@@ -4523,11 +4539,12 @@ public final class GamePanel extends JPanel {
     void paintBar(Graphics2D gr, Game g) {
       if (role != 0) {
         paintRow(gr, g);
-        if (role == 3 || role == 4) {   // the detach button, at the band's outer corner of this part
+        if (role == 3 && !handDetach()) detachRect = null;
+        else if (role == 3 || role == 4) {   // the detach button, at the band's outer corner of this part
           int bs = 22; detachRect = new Rectangle(role == 3 ? 6 : getWidth() - bs - 4, 7, bs, bs);   // the hand's at its left, before the cards
           if (role == 4) detachRect.x = getWidth() - bs - 4;
           paintDetach(gr);
-        } else if ((role == 1 || role == 2) && rowShowsHand() && c.canAct(handSide())) {   // a row's hand: the button on its heading
+        } else if ((role == 1 || role == 2) && rowShowsHand() && c.canAct(handSide()) && handDetach()) {   // a row's hand: the button on its heading
           detachRect = new Rectangle(8 + 74 - 22, 7 + 4, 18, 18); paintDetach(gr);
         } else detachRect = null;
         gr.dispose(); return;
@@ -4552,7 +4569,7 @@ public final class GamePanel extends JPanel {
       drawFit(gr, I18n.side(g, s), headY + 15);
       gr.setFont(new Font("SansSerif", Font.PLAIN, 10));
       drawFit(gr, cdgHeading(g, s, count), headY + 29);
-      if (!away && c.canAct(s)) { detachRect = new Rectangle(W - 21, headY + 3, 14, 14); paintDetach(gr); } else detachRect = null;   // the heading's corner
+      if (!away && c.canAct(s) && handDetach()) { detachRect = new Rectangle(W - 21, headY + 3, 14, 14); paintDetach(gr); } else detachRect = null;   // the heading's corner
       y += 42;
       int rackStep = (int) (34 * k1);
       int slots = Math.max(g.rackSlots(), rack.size());
