@@ -11,6 +11,12 @@ import java.util.*;
  * offset, gives a weight per term; the correction is those weights over the offset's own weight, so it reads in blocks
  * like the score it corrects. Fitting a whole score to who won predicted well but played worse twice (docs/ai-tactics.md),
  * so this keeps the hand score and learns only what it misses, regularised towards no change.
+ *
+ * <p>Results (11 Dec 2026, 3,000 Standard self-play games, tools/ai/fit_learned_score.py): the corrections predict the
+ * winner a little better (held-out log loss 0.659 against 0.664) but inside {@link Ismcts} they lost 5-15 to the same search
+ * without them, a third time that a score fitted to who won played worse. Fitted instead to Stronger's own score a turn
+ * later (tools/ai/fit_td_score.py, TD(0)), the corrections are tiny (R2 0.008): the hand score is already consistent one turn
+ * ahead. Next, if any: tune the corrections by play (SPSA), which gave Stronger +2.8% (TUNED_DELTA).
  */
 public final class LearnedScore {
   /** The extra terms, after EvalFeatures.NAMES. */

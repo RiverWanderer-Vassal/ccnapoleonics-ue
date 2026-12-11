@@ -24,13 +24,14 @@ public final class NoPeekTest {
           Game base = GameCopy.copy(g, new Random(1)), other = GameCopy.copy(g, new Random(1));
           swapHidden(other, d.side, new Random(steps));
           if (!sameHidden(base, other, d.side)) {
-            for (int b = 0; b < 2; b++) {   // the choice and its reason: the look-ahead's reason carries its scores, which move with anything it saw
+            for (int b = 0; b < 3; b++) {   // the choice and its reason: the look-ahead's reason carries its scores, which move with anything it saw
               HeuristicBot hx = new HeuristicBot(), hy = new HeuristicBot(); LookaheadBot lx = new LookaheadBot(), ly = new LookaheadBot();
-              Action x = b == 0 ? hx.choose(base, new Random(99)) : lx.choose(base, new Random(99));
-              Action y = b == 0 ? hy.choose(other, new Random(99)) : ly.choose(other, new Random(99));
-              String wx = b == 0 ? hx.reason() : lx.reason(), wy = b == 0 ? hy.reason() : ly.reason();
+              Ismcts mx = new Ismcts(), my = new Ismcts(); mx.iters = my.iters = 60;   // the tree search (bot thread, 11 Dec 2026)
+              Action x = b == 0 ? hx.choose(base, new Random(99)) : b == 1 ? lx.choose(base, new Random(99)) : mx.choose(base, new Random(99));
+              Action y = b == 0 ? hy.choose(other, new Random(99)) : b == 1 ? ly.choose(other, new Random(99)) : my.choose(other, new Random(99));
+              String wx = b == 0 ? hx.reason() : b == 1 ? lx.reason() : mx.reason(), wy = b == 0 ? hy.reason() : b == 1 ? ly.reason() : my.reason();
               checked++;
-              if (!x.core().equals(y.core()) || !wx.equals(wy)) { fails++; System.out.println("FAIL  " + code + " step " + steps + " " + (b == 0 ? "HeuristicBot" : "LookaheadBot") + ": " + x.core() + " (" + wx + ") vs " + y.core() + " (" + wy + ") at " + d.kind); }
+              if (!x.core().equals(y.core()) || !wx.equals(wy)) { fails++; System.out.println("FAIL  " + code + " step " + steps + " " + (b == 0 ? "HeuristicBot" : b == 1 ? "LookaheadBot" : "Ismcts") + ": " + x.core() + " (" + wx + ") vs " + y.core() + " (" + wy + ") at " + d.kind); }
             }
             // the all-seeing development bot does use the other hand: its scores move with it (shows the test can fail)
             LookaheadBot ax = LookaheadBot.allSeeing(0, null), ay = LookaheadBot.allSeeing(0, null);

@@ -20,7 +20,10 @@ import java.util.concurrent.*;
  * follow-up's, so busy cards and orders are not undervalued; the answer is the best-valued choice at the root.
  *
  * <p>Measured 10-11 Dec 2026 (MctsMatch, paired against Stronger): searching through the enemy's reply (horizon 2) and
- * minimising over its card was passive (43%, many stalled games), as the other thread's worst-reply card search was (41.7%).
+ * minimising over its card was passive (43% of 45, many stalled games), as the other thread's worst-reply card search was
+ * (41.7%); its own turn with plain mean values 48% of 49 (240 iterations) and 59% of 33 with 9 stalled (600); with the mixed
+ * values, closing with the enemy and exits, 56.6% of 234 (124-93-17), 0.75-0.95 s a choice. With the learned corrections
+ * ({@link LearnedScore}, fitted to who won) it lost 5-15 to itself without them, so they stay off.
  *
  * <p>The budget is a number of iterations, not a time, so the same Random gives the same answer and games replay.
  * Decisions outside the searched kinds, and Epic, Grand Battle and 3+ player games, are Stronger's own.
