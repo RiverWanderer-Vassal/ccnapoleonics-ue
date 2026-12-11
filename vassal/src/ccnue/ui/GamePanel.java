@@ -44,8 +44,13 @@ public final class GamePanel extends JPanel {
       return new Dimension(d.width, Math.max(d.height, two));
     }
   };
-  /** The prompt bar's least height: two lines of the prompt, with its edges. */
-  int promptTwoLines() { return prompt.getFontMetrics(promptText.getFont()).getHeight() * 2 + 14; }
+  /** The prompt bar's least height: two lines of the prompt, with its edges, or 6% of the game window's height where that
+   *  is more (up to 90), so on a large screen a card's face ahead of the sentence is a good size (Mark, 11 Dec 2026: "Not
+   *  sure that this is the best way for larger screens though"). Set by the window's size only: never changes in play. */
+  int promptTwoLines() {
+    int two = prompt.getFontMetrics(promptText.getFont()).getHeight() * 2 + 14;
+    return Math.max(two, Math.min(90, getHeight() * 6 / 100));
+  }
   /** The height of a card's face ahead of the prompt's sentence: the two lines' room inside the bar's edges, so a card
    *  raised never makes the bar taller (it moved the battlefield; Mark, 11 Dec 2026). */
   int aheadH() { Insets in = prompt.getInsets(); return Math.max(24, promptTwoLines() - in.top - in.bottom); }
