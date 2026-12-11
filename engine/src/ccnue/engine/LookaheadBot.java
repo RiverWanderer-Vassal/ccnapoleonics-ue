@@ -265,7 +265,9 @@ public final class LookaheadBot {
             continue;
           }
           double v = generator.unitPotential(g, p);
-          if (spareReal && !generator.worthSpare(g, p)) continue;   // spareReal: nothing it would do with the order (MD15, 3 Dec 2026)
+          // spareReal: nothing it would do with the order (MD15, 3 Dec 2026); with hunt, a unit out of contact is still offered
+          // (Ismcts at Bussaco, 10 Dec 2026: one banner short, it sat 100 turns with its units out of reach never ordered)
+          if (spareReal && !generator.worthSpare(g, p) && !(hunt && HeuristicBot.distEnemy(g, p.hex, s) > 2)) continue;
           Action a = p.inSquare() && !g.adjacentEnemyCavalry(p.hex, s) ? new Action(Action.Type.ORDER, String.valueOf(id), "unsquare") : new Action(Action.Type.ORDER, String.valueOf(id));
           units.add(new Cand(a, "orders " + p.label() + " at " + p.hex, v));
         }
@@ -370,6 +372,8 @@ public final class LookaheadBot {
 
   /** Exit moves among the move candidates ({@link Ismcts}; off in Stronger until measured). */
   public boolean exitAim;
+  /** Units out of contact stay among the order candidates even when the heuristic would not move them ({@link Ismcts}). */
+  public boolean hunt;
   /** Rows from a hex to the nearest baseline this unit may leave by for banners (99: none). Plain baseline exits only. */
   static int exitRows(Game g, Piece p, Hex h) {
     int best = 99;

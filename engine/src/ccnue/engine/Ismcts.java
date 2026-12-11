@@ -6,33 +6,37 @@ import java.util.concurrent.*;
 
 /**
  * Bernabot's tree search (bot thread, 10 Dec 2026), a development level built on the Stronger level ({@link LookaheadBot#stronger()}):
- * Information-Set Monte Carlo Tree Search (single observer, open loop).
+ * Information-Set Monte Carlo Tree Search (single observer, open loop). Not offered to players yet; never in Guest or Public.
  *
  * <p>Each iteration deals the cards this side cannot see afresh ({@link GameCopy#redeal}: the other side's hands, the decks,
  * the other side's Square Track) on a private copy, so the search never reads what its seat may not see. It then walks a
- * tree of decisions from the one in hand: its own Command card, order, move and combat choices this turn (the candidates are
- * Stronger's, {@link LookaheadBot#candidates}), the other side's Command card in its reply, and its own card next turn.
- * Dice are chance: the copy rolls its own, and since the tree is keyed by the choices made and not by the positions reached,
- * each choice's value is the average over the dice met below it (open loop). Every other decision in an iteration (reactions,
- * retreats, the enemy's orders and moves, and everything once the iteration has added its one new node) is played by
- * Standard. At the horizon (by default the end of the enemy's reply) the position is scored with Stronger's position score,
- * squashed to a win chance. Choices are made by UCB over how often each was available (ISMCTS), the enemy's to minimise our
- * score; the answer is the most-visited choice at the root.
+ * tree of its own decisions from the one in hand to the end of its turn: Command card, orders, moves and combats (the
+ * candidates are Stronger's, {@link LookaheadBot#candidates}, plus exit moves and units out of contact). Dice are chance:
+ * the copy rolls its own, and since the tree is keyed by the choices made and not by the positions reached, each choice's
+ * value averages the dice met below it (open loop). Everything else in an iteration (reactions, retreats, and the rest of
+ * the turn once the iteration has added its one new node) is played by Standard. The position at the horizon is scored
+ * with Stronger's score plus exits and closing with the enemy (and, optionally, learned corrections), squashed to (0, 1).
+ * Choices are made by UCB over how often each was available (ISMCTS); a choice's value mixes its mean with its best
+ * follow-up's, so busy cards and orders are not undervalued; the answer is the best-valued choice at the root.
+ *
+ * <p>Measured 10-11 Dec 2026 (MctsMatch, paired against Stronger): searching through the enemy's reply (horizon 2) and
+ * minimising over its card was passive (43%, many stalled games), as the other thread's worst-reply card search was (41.7%).
  *
  * <p>The budget is a number of iterations, not a time, so the same Random gives the same answer and games replay.
  * Decisions outside the searched kinds, and Epic, Grand Battle and 3+ player games, are Stronger's own.
  *
- * <p>Settings (system properties, for tests): {@code ai.mc.iters} (240), {@code ai.mc.horizon} active-side changes before
- * scoring (2: through the enemy's reply), {@code ai.mc.c} exploration (0.7), {@code ai.mc.scale} blocks per unit of the
- * squashed score (6), {@code ai.mc.opp} tree over the enemy's card (1), {@code ai.mc.next} tree over our next card (1),
- * {@code ai.mc.kinds} the decisions searched (PLAY_CARD,ORDER,MOVE,COMBAT), {@code ai.mc.threads} (1; root-parallel
- * trees, for live play).
+ * <p>Settings (system properties, for tests): {@code ai.mc.iters} (600, about 0.75 s a choice on one core), {@code ai.mc.horizon}
+ * active-side changes before scoring (1: the end of its turn), {@code ai.mc.c} exploration (0.1), {@code ai.mc.scale}
+ * blocks per unit of the squashed score (6), {@code ai.mc.opp} tree over the enemy's card when the horizon reaches it (0),
+ * {@code ai.mc.next} tree over our next card (1), {@code ai.mc.kinds} the decisions searched (PLAY_CARD,ORDER,MOVE,COMBAT),
+ * {@code ai.mc.max}, {@code ai.mc.mix}, {@code ai.mc.exit}, {@code ai.mc.hunt}, {@code ai.mc.learned} (below),
+ * {@code ai.mc.threads} (1; root-parallel trees, for live play).
  */
 public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   static String sp(String k, String d) { return System.getProperty("ai.mc." + k, d); }
-  public int iters = Integer.parseInt(sp("iters", "240")), horizon = Integer.parseInt(sp("horizon", "2")), threads = Integer.parseInt(sp("threads", "1"));
-  public double cx = Double.parseDouble(sp("c", "0.7")), scale = Double.parseDouble(sp("scale", "6"));
-  public boolean oppTree = !"0".equals(sp("opp", "1")), nextTree = !"0".equals(sp("next", "1"));
+  public int iters = Integer.parseInt(sp("iters", "600")), horizon = Integer.parseInt(sp("horizon", "1")), threads = Integer.parseInt(sp("threads", "1"));
+  public double cx = Double.parseDouble(sp("c", "0.1")), scale = Double.parseDouble(sp("scale", "6"));
+  public boolean oppTree = !"0".equals(sp("opp", "0")), nextTree = !"0".equals(sp("next", "1"));
   public final EnumSet<Decision.Kind> kinds = EnumSet.noneOf(Decision.Kind.class);
   { for (String k : sp("kinds", "PLAY_CARD,ORDER,MOVE,COMBAT").split(",")) if (!k.isEmpty()) kinds.add(Decision.Kind.valueOf(k.trim())); }
   /** A learned position score in place of Stronger's (null: Stronger's own), on the same block scale. */
@@ -48,14 +52,16 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   /** Scenario aims: exit moves among the candidates and units near a paying baseline in the score ({@code ai.mc.exit}, blocks for a unit on it: 2; 0 off). */
   public double exitWeight = Double.parseDouble(sp("exit", "2"));
   private final LookaheadBot base = aimed(LookaheadBot.stronger());
-  private LookaheadBot aimed(LookaheadBot b) { b.exitAim = exitWeight > 0; return b; }
+  /** Closing with the enemy ({@code ai.mc.hunt}, blocks per hex beyond 2 between each unit and the nearest enemy, up to 6; 0 off). */
+  public double huntWeight = Double.parseDouble(sp("hunt", "0.15"));
+  private LookaheadBot aimed(LookaheadBot b) { b.exitAim = exitWeight > 0; b.hunt = huntWeight > 0; return b; }
   private final List<LookaheadBot> helpers = new ArrayList<>();
   private String reason = "", last; private int lastHist = -1;
   public long searched, iterations, abandoned, nanos;
   public String reason() { return reason; }
 
   static final class Edge { final Action a; final String why; final double prior; int n, avail; double w; Node next; Edge(Action a, String why, double prior) { this.a = a; this.why = why; this.prior = prior; } }
-  static final class Node { final Map<String, Edge> edges = new LinkedHashMap<>(); }
+  static final class Node { final Map<String, Edge> edges = new LinkedHashMap<>(); boolean mine = true; }
 
   public Action choose(Game g, Random r) {
     Decision d = g.decision();
@@ -73,7 +79,9 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
       if (threads <= 1) { tree = new Node(); for (int i = 0; i < iters; i++) iterate(base, tree, g, me, v0, seed + 7919L * i); }
       else tree = parallel(g, me, v0, seed);
       Edge best = null;
-      for (Edge e : tree.edges.values()) if (best == null || e.n > best.n || (e.n == best.n && e.w / Math.max(1, e.n) > best.w / Math.max(1, best.n))) best = e;
+      if (maxBackup) { int most = 0; for (Edge e : tree.edges.values()) most = Math.max(most, e.n);
+        for (Edge e : tree.edges.values()) if (e.n >= Math.max(MIN_N, most / 4) && (best == null || q(e, true) > q(best, true))) best = e; }
+      else for (Edge e : tree.edges.values()) if (best == null || e.n > best.n || (e.n == best.n && e.w / Math.max(1, e.n) > best.w / Math.max(1, best.n))) best = e;
       if (best == null) { Action a = base.choose(g, r); reason = base.reason(); return a; }
       reason = best.why + String.format(Locale.ROOT, " [tree search: %d of %d visits, win chance %.0f%%]", best.n, iters, 100 * best.w / Math.max(1, best.n));
       return best.a.fresh();
@@ -96,11 +104,29 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
     return sum;
   }
 
+  /**
+   * A choice's value: with {@code ai.mc.max} (1), its mean mixed with the value of the best follow-up choice found below it
+   * when that has been tried often enough ({@code MIN_N}). A plain mean lets the many exploratory follow-ups of a busy
+   * card or order drag it below a quiet one (passivity: the tree ordered fewer units than Stronger).
+   */
+  public boolean maxBackup = !"0".equals(sp("max", "1"));
+  static final int MIN_N = 4;
+  double q(Edge e, boolean ours) {
+    double m = e.w / Math.max(1, e.n);
+    if (!maxBackup || e.next == null || e.next.edges.isEmpty()) return m;
+    double best = Double.NaN; boolean mineBelow = e.next.mine;
+    for (Edge c : e.next.edges.values()) if (c.n >= MIN_N) { double v = q(c, mineBelow); if (Double.isNaN(best) || (mineBelow ? v > best : v < best)) best = v; }
+    return Double.isNaN(best) ? m : (1 - MIX) * m + MIX * best;
+  }
+  /** The share of the best follow-up in a choice's value ({@code ai.mc.mix}, 0.5): the mean alone is too shy of busy choices, the best alone too fond of them (noise). */
+  static final double MIX = Double.parseDouble(sp("mix", "0.5"));
+
   /** The position, squashed to (0, 1) around the root's score. */
   private double value(LookaheadBot lb, Game c, Side me) {
     if (c.phase() == Game.Phase.OVER) return c.winner() == me ? 1000 : c.winner() == null ? 0 : -1000;
     double v = score != null ? score.applyAsDouble(c, me) : lb.adapter().eval(c, me);
     if (learned != null) v += learned.correction(c, me);
+    if (huntWeight > 0) for (Piece p : c.own(me)) if (!p.isLeader() && !p.gone && p.hex != null) v -= huntWeight * Math.min(6, Math.max(0, HeuristicBot.distEnemy(c, p.hex, me) - 2));
     if (exitWeight > 0 && !c.scenario.exits.isEmpty()) v += exitWeight * (LearnedScore.exitNear(c, me) - LearnedScore.exitNear(c, me.other()));
     return v;
   }
@@ -126,9 +152,10 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
           if (pick != null) inTree = false;   // expansion: the one new node of this iteration
           else {
             double bv = -1e18;
-            for (Edge e : av) { double q = e.w / e.n; if (!ours) q = 1 - q; double u = q + cx * Math.sqrt(Math.log(Math.max(1, e.avail)) / e.n); if (u > bv) { bv = u; pick = e; } }
+            for (Edge e : av) { double q = q(e, ours); if (!ours) q = 1 - q; double u = q + cx * Math.sqrt(Math.log(Math.max(1, e.avail)) / e.n); if (u > bv) { bv = u; pick = e; } }
           }
           for (Edge e : av) e.avail++;
+          node.mine = ours;
           path.add(pick); mine.add(ours);
           if (inTree) { if (pick.next == null) pick.next = new Node(); node = pick.next; }
           a = pick.a.fresh();

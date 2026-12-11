@@ -26,6 +26,11 @@ public final class MctsMatch {
       for (int i = 0; i < n; i++) { long seed = 7000L * (i + 1 + base) + sc0.code.hashCode(); for (Side s : Side.values()) jobs.add(new Object[] { text, s, seed }); }
     }
     Collections.shuffle(jobs, new Random(42 + base));
+    // -Dmatch.skip=<log>: games already played in an earlier run of the same seeds (a run cut short) are left out
+    String skip = System.getProperty("match.skip");
+    if (skip != null) { Set<String> done = new HashSet<>();
+      for (String line : java.nio.file.Files.readAllLines(java.nio.file.Paths.get(skip))) { String[] w = line.split(" "); if (w.length > 3 && w[0].matches("\\d+")) done.add(w[1] + " " + w[2]); }
+      jobs.removeIf(j -> done.contains(Scenario.parse((String) j[0]).code + " " + j[1])); System.out.println("skipping " + done.size() + " games already played"); }
     AtomicInteger games = new AtomicInteger(), wins = new AtomicInteger(), losses = new AtomicInteger(), other = new AtomicInteger();
     long[] st = new long[10]; double[] time = new double[2];
     ExecutorService ex = Executors.newFixedThreadPool(threads); long t0 = System.currentTimeMillis();
