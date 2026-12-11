@@ -89,6 +89,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    *  sounds (figures, battle close-up, combat and move animation, dice on the battlefield). The full build (Mark and
    *  named testers) has everything, and says so on About. */
   static final boolean PUBLIC = !GUEST && !present("ccnue.engine.HeuristicBot");
+  /** Settings: BernaBot searches one tree per spare core (up to 8) instead of the standard 3 (Mark, 11 Dec 2026). */
+  static volatile boolean botDeeper;
   /** The player's style, chosen when the module is first opened (Preferences changes it from the next opening):
    *  0 came from v4, 1 came from v5 (v5.1's look, toolbar and Game Options), 2 the new look (this module's own). */
   static int STYLE = 2;
@@ -462,6 +464,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       ScenarioBrowser.computerOpponent = !PUBLIC;   // the public build has no computer opponent (Mark, 23 Nov 2026)
       opt(gm, PREFS_TAB, ds, sideLabels[0]); opt(gm, PREFS_TAB, sm, modes[0]); if (ScenarioBrowser.computerOpponent) opt(gm, PREFS_TAB, dop, opps[0]); opt(gm, PREFS_TAB, dw, whereLabels[0]);
       if (ScenarioBrowser.computerOpponent) subOf(dop, ds, () -> !sideLabels[0].equals(ds.getValueString()));   // a computer opponent plays the other side
+      if (ScenarioBrowser.computerOpponent) {   // BernaBot as on a 4-core machine unless the player asks for more (Mark, 11 Dec 2026)
+        VASSAL.configure.BooleanConfigurer deep = new VASSAL.configure.BooleanConfigurer("ccnue.BOT_DEEPER", I18n.t("ui.prefs.botDeeper"), false);
+        opt(gm, PREFS_TAB, deep, Boolean.FALSE); subOf(deep, dop, () -> !opps[0].equals(dop.getValueString()));
+        Runnable ap = () -> botDeeper = Boolean.TRUE.equals(deep.booleanValue()); ap.run(); prefsApply.add(ap);
+      }
       java.util.function.BooleanSupplier person = () -> !sideLabels[0].equals(ds.getValueString()) && (!ScenarioBrowser.computerOpponent || opps[0].equals(dop.getValueString()));
       subOf(dw, ds, person); subOf(dw, dop, person);   // a person: either may change it
       subOf(sm, ds, () -> sideLabels[0].equals(ds.getValueString()));   // solo play: both sides
@@ -3878,7 +3885,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     });
   }
   // ---------------------------------------------------------------- the computer opponent (AI)
-  /** The START option "AI:<side>:<level>:<version>" of a game against the computer, split, or null. */
+  /** The START option "AI:<side>:<level>:<version>[:<seat player>:<trees>]" of a game against the computer, split, or null. */
   String[] aiOption() {
     if (game == null) return null;
     for (String o : game.options()) if (o.startsWith("AI:")) { String[] f = o.split(":"); if (f.length >= 3) return f; }
@@ -3939,9 +3946,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (aiBot == null) {
       // one Bernabot, whatever level the game was set up with (Mark, 11 Dec 2026): the strongest player; Epic, Grand Battle and
       // 3+ player games are Standard's inside it. Rollout threads: one per spare core, 2 to 4 (the display keeps going on the rest)
-      int threads = Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() - 1));
-      if (System.getProperty("ai.la.threads") == null) System.setProperty("ai.la.threads", String.valueOf(threads));
-      aiBot = AiRecord.bernabot(threads);
+      // trees as recorded when the game was set up (more cores, deeper search; Mark, 11 Dec 2026), so it replays the same anywhere
+      int cores = Runtime.getRuntime().availableProcessors(), trees = AiRecord.treesOf(aiOption()), threads = AiRecord.threadsFor(cores, trees);
+      if (System.getProperty("ai.la.threads") == null) System.setProperty("ai.la.threads", String.valueOf(Math.max(2, Math.min(4, cores - 1))));
+      aiBot = AiRecord.bernabot(threads, trees);
     }
     aiThinking = true; final int gen = ++aiGen; final Game live = game; final List<String> hist = live.encodedHistory(); final Object bot = aiBot;
     if (panel != null) panel.refresh();

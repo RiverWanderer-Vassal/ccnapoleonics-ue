@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "Modulo CCN v4 per i registri _v4 (vuoto: il più recente nella libreria moduli di Vassal)",
  "ui.prefs.epic4Module": "Modulo CCN Epic v4 per i registri _v4 (vuoto: il più recente nella libreria moduli di Vassal)",
  "ui.prefs.dockName": "Mostra il nome del modulo nel Dock del Mac (riavvia il modulo una volta all'apertura)",
+ "ui.prefs.botDeeper": "BernaBot: ricerca più profonda su un computer con più di 4 core (gioca più forte)",
  "ui.opt.V5": "Pedine come nel modulo v5",
  "ui.opt.DRAG_MOVE": "Trascina e rilascia i pezzi, entro le regole (come in v4); tieni premuto Ctrl (Cmd su Mac) per forzare",
  "ui.opt.TABLE_PACE": "Al ritmo del gioco da tavolo: calcoli ogni tiro e premi il suo numero (nessun numero di dadi mostrato prima dei dadi); le nuove partite iniziano con i Tiri confermati",

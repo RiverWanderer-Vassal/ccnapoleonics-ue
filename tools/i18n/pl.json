@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "Moduł CCN v4 dla dzienników _v4 (puste: najnowszy w bibliotece modułów Vassal)",
  "ui.prefs.epic4Module": "Moduł CCN Epic v4 dla dzienników _v4 (puste: najnowszy w bibliotece modułów Vassal)",
  "ui.prefs.dockName": "Pokaż nazwę modułu w Docku Maca (moduł uruchamia się ponownie raz przy otwarciu)",
+ "ui.prefs.botDeeper": "BernaBot: głębsze wyszukiwanie na komputerze z więcej niż 4 rdzeniami (gra silniej)",
  "ui.opt.V5": "Żetony jak w module v5",
  "ui.opt.DRAG_MOVE": "Przeciągaj i upuszczaj elementy, zgodnie z zasadami (jak w v4); przytrzymaj Ctrl (Cmd na Macu), aby je obejść",
  "ui.opt.TABLE_PACE": "W tempie gry planszowej: sam obliczasz każdy rzut i naciskasz jego liczbę (bez liczby kości przed rzutem); nowe gry zaczynają się z Potwierdzanymi rzutami",

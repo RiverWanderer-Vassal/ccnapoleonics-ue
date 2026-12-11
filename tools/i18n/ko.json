@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "_v4 기록용 CCN v4 모듈 (비우면: Vassal 모듈 라이브러리의 최신 모듈)",
  "ui.prefs.epic4Module": "_v4 기록용 CCN Epic v4 모듈 (비우면: Vassal 모듈 라이브러리의 최신 모듈)",
  "ui.prefs.dockName": "Mac Dock에 모듈 이름 표시 (열 때 모듈을 한 번 다시 시작함)",
+ "ui.prefs.botDeeper": "BernaBot: 4코어를 넘는 컴퓨터에서 더 깊이 탐색 (더 강하게 둡니다)",
  "ui.opt.V5": "v5 모듈과 같은 말",
  "ui.opt.DRAG_MOVE": "말을 끌어서 놓기 (규칙 안에서, v4처럼); 규칙을 무시하려면 Ctrl(Mac은 Cmd)을 누른 채로",
  "ui.opt.TABLE_PACE": "보드게임의 속도로: 각 굴림을 직접 계산해 그 개수를 누릅니다(주사위 전에 개수 표시 없음). 새 게임은 확인 굴림으로 시작합니다",

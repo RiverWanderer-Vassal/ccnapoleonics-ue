@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "CCN-v4-Modul für _v4-Protokolle (leer: das neueste in Vassals Modulbibliothek)",
  "ui.prefs.epic4Module": "CCN-Epic-v4-Modul für _v4-Protokolle (leer: das neueste in Vassals Modulbibliothek)",
  "ui.prefs.dockName": "Den Namen des Moduls im Mac-Dock zeigen (startet das Modul beim Öffnen einmal neu)",
+ "ui.prefs.botDeeper": "BernaBot: tiefere Suche auf einem Rechner mit mehr als 4 Kernen (spielt stärker)",
  "ui.opt.V5": "Spielsteine wie im v5-Modul",
  "ui.opt.DRAG_MOVE": "Spielsteine ziehen und ablegen, im Rahmen der Regeln (wie in v4); Strg (auf dem Mac Cmd) halten, um sich darüber hinwegzusetzen",
  "ui.opt.TABLE_PACE": "Im Tempo des Brettspiels: Sie ermitteln jeden Wurf und drücken seine Anzahl (keine Würfelzahlen vor dem Wurf); neue Spiele beginnen mit Bestätigten Würfen",

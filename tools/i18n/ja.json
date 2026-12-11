@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "_v4 ログ用の CCN v4 モジュール（空欄：Vassal のモジュールライブラリで最新のもの）",
  "ui.prefs.epic4Module": "_v4 ログ用の CCN Epic v4 モジュール（空欄：Vassal のモジュールライブラリで最新のもの）",
  "ui.prefs.dockName": "Mac の Dock にモジュール名を表示する（開くときにモジュールを一度再起動します）",
+ "ui.prefs.botDeeper": "BernaBot：4 コアを超えるコンピューターでより深く探索する（より強くなります）",
  "ui.opt.V5": "v5モジュールと同じ駒",
  "ui.opt.DRAG_MOVE": "駒をドラッグ＆ドロップ（ルールの範囲内、v4と同じ）。Ctrl（MacはCmd）を押しながらでルールを無視",
  "ui.opt.TABLE_PACE": "ボードゲームのペースで：各ロールを自分で算出し、その個数を押します（ダイスを振る前に個数は表示されません）。新しいゲームは「確認付きロール」で始まります",

@@ -47,6 +47,10 @@ public final class TrainingDataTest {
       check(n != null && n.index == idx && n.by.equals("computer") && n.kind.startsWith("PLAY_CARD") && n.note.text.contains("à la carte"), spec[0] + ": the comment lands on the computer's card: " + (n == null ? "none" : n.toJson()));
       check(rows.stream().allMatch(r -> !r.by.equals("computer") || !r.reason.isEmpty() || r.botChoice.isEmpty() || true), spec[0] + ": " + TrainingData.summary(rows));
     }
+    // BernaBot's trees come from the game's AI option (Settings' deeper search, 11 Dec 2026); older games have 3
+    check(AiRecord.treesOf("AI:TOP:BERNABOT:0.1.370::6".split(":")) == 6, "BernaBot's recorded tree count is read back");
+    check(AiRecord.treesOf("AI:TOP:BERNABOT:0.1.370".split(":")) == AiRecord.TREES, "a game without a tree count gets the standard 3");
+    check(AiRecord.treesFor(4) == 3 && AiRecord.treesFor(8) == 7 && AiRecord.treesFor(32) == AiRecord.MAX_TREES && AiRecord.treesFor(2) == 3, "deeper search: one tree per spare core, 3 to 8");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
