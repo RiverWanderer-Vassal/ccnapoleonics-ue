@@ -1,3 +1,10 @@
+0.1.367 (11 Dec 2026) - The card in the instruction bar grows with the window
+- The bar above the battlefield, and the card's face shown in it when a card is raised, now scale with the window: 6% of
+  its height (up to 90 pixels), never less than two lines. On the 13" laptop it stays as in 0.1.365 (card 40 pixels); at
+  1920x1080 the card is about 52 pixels, at 2560x1440 about 74 (Mark, 11 Dec 2026: "Not sure that this is the best way
+  for larger screens though", then chose "Scale with the window"). It changes only when the window is resized, never
+  during play; the bar still keeps its tallest height for the game (0.1.366).
+
 0.1.366 (11 Dec 2026) - Rolica test report: a steady battlefield in every step, no battlefield window in v4's look
 - The battlefield no longer moves up and down through a game (Mark, 11 Dec 2026, Rolica v BernaBot test report:
   "auto-sizing of screen is causing it to pop in and out constantly. Not playable"). Each attack's sentence ran to three
