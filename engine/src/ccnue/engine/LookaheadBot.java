@@ -265,7 +265,9 @@ public final class LookaheadBot {
             continue;
           }
           double v = generator.unitPotential(g, p);
-          if (spareReal && !generator.worthSpare(g, p)) continue;   // spareReal: nothing it would do with the order (MD15, 3 Dec 2026)
+          // spareReal: nothing it would do with the order (MD15, 3 Dec 2026); with hunt, a unit out of contact is still offered
+          // (Ismcts at Bussaco, 10 Dec 2026: one banner short, it sat 100 turns with its units out of reach never ordered)
+          if (spareReal && !generator.worthSpare(g, p) && !(hunt && HeuristicBot.distEnemy(g, p.hex, s) > 2)) continue;
           Action a = p.inSquare() && !g.adjacentEnemyCavalry(p.hex, s) ? new Action(Action.Type.ORDER, String.valueOf(id), "unsquare") : new Action(Action.Type.ORDER, String.valueOf(id));
           units.add(new Cand(a, "orders " + p.label() + " at " + p.hex, v));
         }
@@ -324,6 +326,13 @@ public final class LookaheadBot {
             forward.add(new Cand(new Action(Action.Type.MOVE, String.valueOf(id), h.toString()), why, -(dObj > 0 ? Math.min(dObj, HeuristicBot.distEnemy(g, h, s)) : HeuristicBot.distEnemy(g, h, s)) + 0.1 * HeuristicBot.terrainCover(g, h)));
           }
           Set<String> seen = new HashSet<>();
+          if (exitAim) {   // scenario aims (bot thread, 10 Dec 2026: no level knew of exit banners, P401 a fighting retreat for exits): leaving
+            // the battlefield where the scenario pays banners for it, or the hex nearest such a baseline
+            Hex off = null, near = null; int best = exitRows(g, p, p.hex);
+            for (Hex h : g.reachable(p).keySet()) { if (!g.board.onBoard(h)) { off = h; break; } int dx = exitRows(g, p, h); if (dx < best) { best = dx; near = h; } }
+            if (off != null) { moves.add(new Cand(new Action(Action.Type.MOVE, String.valueOf(id), off.toString()), "exits " + p.label() + " for banners", 1)); seen.add(off.toString()); }
+            else if (near != null && best <= 4) { moves.add(new Cand(new Action(Action.Type.MOVE, String.valueOf(id), near.toString()), "moves " + p.label() + " toward the exit", 0.5)); seen.add(near.toString()); }
+          }
           for (List<Cand> src : Arrays.asList(safe, strike, forward)) {
             src.sort((x, y) -> Double.compare(y.prior, x.prior));
             if (DIVERSE == 0 && src != safe) break;
@@ -359,6 +368,23 @@ public final class LookaheadBot {
       default:
     }
     return l;
+  }
+
+  /** Exit moves among the move candidates ({@link Ismcts}; off in Stronger until measured). */
+  public boolean exitAim;
+  /** Units out of contact stay among the order candidates even when the heuristic would not move them ({@link Ismcts}). */
+  public boolean hunt;
+  /** Rows from a hex to the nearest baseline this unit may leave by for banners (99: none). Plain baseline exits only. */
+  static int exitRows(Game g, Piece p, Hex h) {
+    int best = 99;
+    for (Scenario.Exit e : g.scenario.exits) {
+      if (e.side != p.side || e.edge || e.group() || (e.arm != null && p.arm() != e.arm)) continue;
+      if (e.reduced && p.blocks >= p.full()) continue;
+      if (e.flank != null && !g.board.flanks(h, p.side).contains(e.flank)) continue;
+      int row = (p.side == Side.TOP) != e.enemy ? 1 : g.board.rows;
+      best = Math.min(best, Math.abs(h.r - row));
+    }
+    return best;
   }
 
   // ================================================================ the position score

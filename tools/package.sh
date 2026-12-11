@@ -55,17 +55,17 @@ PKGS=$(cd $ROOT/build/mod && ls -d */ | tr -d /)
 for p in $PKGS; do cp -r $ROOT/build/mod/$p $ROOT/build/vmod/; done
 # the Guest: what it leaves out (the set-up code, the library, the computer players and their plans); core's seat
 # interfaces (Bot, Coaching, Rules) stay so the seat code links
-GUEST_GONE='^ccnue/vassal/Setup[.$]|^ccnue/scenarios/|^ccnue/plans/|^ccnue/engine/(HeuristicBot|LookaheadBot|TurnPlanner|RandomPlayer|SeatBots|BattlePlan|EvalFeatures)[.$]|^ccue/ai/(Lookahead|Fit|Features|Match|Cases|Record|Candidate|Guard|Search|TrainingData|AiReply|RulesSoak)[.$]|^src/|^art/box_|^art/cdg_rules_'
+GUEST_GONE='^ccnue/vassal/Setup[.$]|^ccnue/scenarios/|^ccnue/plans/|^ccnue/engine/(HeuristicBot|LookaheadBot|TurnPlanner|Ismcts|LearnedScore|RandomPlayer|SeatBots|BattlePlan|EvalFeatures)[.$]|^ccue/ai/(Lookahead|Fit|Features|Match|Cases|Record|Candidate|Guard|Search|TrainingData|AiReply|RulesSoak)[.$]|^src/|^art/box_|^art/cdg_rules_'
 if [ -n "$GUEST" ]; then
   rm -rf $ROOT/build/vmod/ccnue/scenarios $ROOT/build/vmod/ccnue/plans $ROOT/build/vmod/ccnue/vassal/Setup*.class
-  for c in HeuristicBot LookaheadBot TurnPlanner RandomPlayer SeatBots BattlePlan EvalFeatures; do rm -f $ROOT/build/vmod/ccnue/engine/$c.class $ROOT/build/vmod/ccnue/engine/$c\$*.class; done
+  for c in HeuristicBot LookaheadBot TurnPlanner Ismcts LearnedScore RandomPlayer SeatBots BattlePlan EvalFeatures; do rm -f $ROOT/build/vmod/ccnue/engine/$c.class $ROOT/build/vmod/ccnue/engine/$c\$*.class; done
   for c in Lookahead Fit Features Match Cases Record Candidate Guard Search TrainingData AiReply RulesSoak; do rm -f $ROOT/build/vmod/ccue/ai/$c.class $ROOT/build/vmod/ccue/ai/$c\$*.class; done
 fi
 # the public build: what it leaves out (the computer players, their plans, the figures and the computer players' avatars, the source)
-PUB_GONE='^ccnue/plans/|^ccnue/engine/(HeuristicBot|LookaheadBot|TurnPlanner|RandomPlayer|SeatBots|BattlePlan|EvalFeatures)[.$]|^ccue/ai/(Lookahead|Fit|Features|Match|Cases|Record|Candidate|Guard|Search|TrainingData|AiReply|RulesSoak)[.$]|^src/|^art/fig_|^art/avatar_|^art/cdg_rules_'
+PUB_GONE='^ccnue/plans/|^ccnue/engine/(HeuristicBot|LookaheadBot|TurnPlanner|Ismcts|LearnedScore|RandomPlayer|SeatBots|BattlePlan|EvalFeatures)[.$]|^ccue/ai/(Lookahead|Fit|Features|Match|Cases|Record|Candidate|Guard|Search|TrainingData|AiReply|RulesSoak)[.$]|^src/|^art/fig_|^art/avatar_|^art/cdg_rules_'
 if [ -n "$PUB" ]; then
   rm -rf $ROOT/build/vmod/ccnue/plans
-  for c in HeuristicBot LookaheadBot TurnPlanner RandomPlayer SeatBots BattlePlan EvalFeatures; do rm -f $ROOT/build/vmod/ccnue/engine/$c.class $ROOT/build/vmod/ccnue/engine/$c\$*.class; done
+  for c in HeuristicBot LookaheadBot TurnPlanner Ismcts LearnedScore RandomPlayer SeatBots BattlePlan EvalFeatures; do rm -f $ROOT/build/vmod/ccnue/engine/$c.class $ROOT/build/vmod/ccnue/engine/$c\$*.class; done
   for c in Lookahead Fit Features Match Cases Record Candidate Guard Search TrainingData AiReply RulesSoak; do rm -f $ROOT/build/vmod/ccue/ai/$c.class $ROOT/build/vmod/ccue/ai/$c\$*.class; done
 fi
 # the art in art/ and the sounds in sounds/, not images/ (core standards, "Art outside images/"; Mark, 25 Nov 2026):
