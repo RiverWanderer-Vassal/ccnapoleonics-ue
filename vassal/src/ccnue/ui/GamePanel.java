@@ -45,7 +45,7 @@ public final class GamePanel extends JPanel {
       // pop in and out constantly. Not playable"): an attack's sentence ran to three lines and the step bar's turn had
       // two, so the battlefield moved 5 px at every attack and every answer. The bar keeps the tallest height it has
       // needed, for this game at this width; the tour's own texts don't count
-      Game g = c == null ? null : c.game(); String key = (g == null || g.scenario == null ? "" : g.scenario.code) + "@" + getWidth();
+      Game g = c == null ? null : c.game(); String key = (g == null || g.scenario == null ? "" : g.scenario.code) + "@" + getWidth() + "x" + GamePanel.this.getHeight();   // the reserved room follows the window's height too
       if (tourStep >= 0 || g == null) return new Dimension(d.width, h);
       if (!key.equals(promptKeptFor)) { promptKeptFor = key; promptKept = 0; }
       promptKept = Math.max(promptKept, h);
@@ -54,8 +54,13 @@ public final class GamePanel extends JPanel {
   };
   /** The prompt bar's tallest height so far, and the game and width it was for. */
   int promptKept; String promptKeptFor;
-  /** The prompt bar's least height: two lines of the prompt, with its edges. */
-  int promptTwoLines() { return prompt.getFontMetrics(promptText.getFont()).getHeight() * 2 + 14; }
+  /** The prompt bar's least height: two lines of the prompt, with its edges, or 6% of the game window's height where that
+   *  is more (up to 90), so on a large screen a card's face ahead of the sentence is a good size (Mark, 11 Dec 2026: "Not
+   *  sure that this is the best way for larger screens though"). Set by the window's size only: never changes in play. */
+  int promptTwoLines() {
+    int two = prompt.getFontMetrics(promptText.getFont()).getHeight() * 2 + 14;
+    return Math.max(two, Math.min(90, getHeight() * 6 / 100));
+  }
   /** The height of a card's face ahead of the prompt's sentence: the two lines' room inside the bar's edges, so a card
    *  raised never makes the bar taller (it moved the battlefield; Mark, 11 Dec 2026). */
   int aheadH() { Insets in = prompt.getInsets(); return Math.max(24, promptTwoLines() - in.top - in.bottom); }
