@@ -23,7 +23,11 @@ public final class BattlefieldWindow {
   static java.util.prefs.Preferences prefs() { return java.util.prefs.Preferences.userRoot().node("ccnue/battleWindow"); }
   /** Whether the player wants the battlefield in its own window, this session (detached and not closed). */
   private static boolean wanted;
-  public static boolean wanted() { return wanted; }
+  public static boolean wanted() { return wanted && allowed(); }
+  /** Not in Classic Vassal's v4 look (Mark, 11 Dec 2026, Rolica test report: "in v4 mode, the double-window widget
+   *  button causes a transient (too quick to read) window to appear and disappear ... should not be active in v4
+   *  mode"): v4 had no such window, so its button, menu item and key are gone there and the window never opens. */
+  public static boolean allowed() { return !(GamePanel.v4Profile && GamePanel.classicLook); }
   public static boolean isOpen() { return win != null && win.isDisplayable(); }
   static JFrame frame() { return win; }
   public static boolean holds(Component c) { return isOpen() && content == c; }
@@ -32,6 +36,7 @@ public final class BattlefieldWindow {
 
   /** Shows c in the window (opening it if need be, over main's screen or the one it was last on). */
   public static void show(Window main, Component c, String title, Runnable closed) {
+    if (!allowed()) return;
     onClose = closed;
     if (!isOpen()) create(main);
     if (content != c) { content = c; win.setContentPane(c instanceof Container ? (Container) c : wrap(c)); }
