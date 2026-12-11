@@ -58,7 +58,13 @@ public final class AiRecord implements ccue.ai.Record<Game, Action> {
    * Bernabot, the one computer opponent (Mark, 11 Dec 2026): the tree search ({@link Ismcts}) on the Stronger level, as
    * {@code trees} root-parallel trees run on {@code threads} threads (the same answer on any number of threads, so records replay).
    */
-  public static Bot<Game, Action> bernabot(int threads, int trees) { Ismcts b = new Ismcts(); b.trees = Math.max(1, trees); b.threads = Math.max(1, threads); return b; }
+  public static Bot<Game, Action> bernabot(int threads, int trees) {
+    Ismcts b = new Ismcts(); b.trees = Math.max(1, trees); b.threads = Math.max(1, threads);
+    // the iterations are shared out among the trees, so each tree gets the same: more trees, more search in the same time
+    b.iters = ITERS_PER_TREE * b.trees; b.epicIters = EPIC_ITERS_PER_TREE * b.trees; return b;
+  }
+  /** Each tree's iterations: 3 trees make the measured 600 (Epic 300). */
+  public static final int ITERS_PER_TREE = 200, EPIC_ITERS_PER_TREE = 100;
   /** Trees for games recorded without a count. */
   public static final int TREES = 3;
   /** At most this many trees. */

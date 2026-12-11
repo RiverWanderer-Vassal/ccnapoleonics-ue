@@ -45,6 +45,9 @@ public final class MctsMatch {
         mc.trees = Integer.getInteger("match.trees", 1);   // -Dmatch.trees=N: N root-parallel trees
         Ismcts om = null; if ("mc".equals(System.getProperty("match.vs"))) { om = new Ismcts(); om.learned = null; }   // the same search without the learned score
         if (Integer.getInteger("match.vstrees") != null) { om = new Ismcts(); om.trees = Integer.getInteger("match.vstrees"); }   // -Dmatch.vstrees=M: against M trees
+        if (Boolean.getBoolean("match.pertree")) {   // -Dmatch.pertree=true: iterations per tree as BernaBot has them (AiRecord), not shared
+          mc.iters = AiRecord.ITERS_PER_TREE * mc.trees; mc.epicIters = AiRecord.EPIC_ITERS_PER_TREE * mc.trees;
+          if (om != null) { om.iters = AiRecord.ITERS_PER_TREE * om.trees; om.epicIters = AiRecord.EPIC_ITERS_PER_TREE * om.trees; } }
         Random rb = new Random(seed * 7919 + 13), ro = new Random(seed * 104729 + 3);
         int steps = 0, rej = 0; long[] cnt = new long[6];   // me: orders, attacks, attacks on damaged units; then the other side
         while (g.phase() != Game.Phase.OVER && steps < 60000 && g.turn() < (ep ? 400 : 150)) {
