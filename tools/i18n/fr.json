@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "Joueur humain",
  "ui.browser.opponent.STANDARD": "Ordinateur : OrangeBot (standard)",
  "ui.browser.opponent.STRONGER": "Ordinateur : BernaBot (plus fort)",
+ "ui.browser.opponent.BERNABOT": "Ordinateur : BernaBot",
  "ui.browser.opponentTip": "Jouer contre l'ordinateur : choisissez ci-dessus les Français ou les Alliés pour vous. Standard répond aussitôt ; Plus fort anticipe et prend quelques secondes pour sa carte, ses ordres, ses mouvements et ses combats. Les dés sont lancés sur cet ordinateur (sans serveur de dés sécurisé). Parties à deux joueurs seulement (Grand Battles compris, à 2 joueurs).",
  "ui.module.aiThinking": "{0} réfléchit…",
  "ui.module.aiWhy": "{0} : {1}",

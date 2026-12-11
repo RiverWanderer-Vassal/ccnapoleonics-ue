@@ -32,15 +32,23 @@ public final class AiRecord implements ccue.ai.Record<Game, Action> {
     for (String o : Action.decode(history.get(0)).args) if (o.startsWith("AI:")) { String[] f = o.split(":"); if (f.length >= 3) return f; }
     return null;
   }
-  /** STANDARD or STRONGER ("" when there is no computer opponent). */
+  /** STANDARD, STRONGER (games set up before 11 Dec 2026) or BERNABOT ("" when there is no computer opponent). */
   public String level() { return level; }
 
   /** The computer opponent of a level, as a core bot. */
   public static Bot<Game, Action> bot(String level) {
+    if ("BERNABOT".equals(level)) return bernabot(1);
     if ("STRONGER".equals(level)) { LookaheadBot b = LookaheadBot.stronger(); return   // as the module plays it (15 Nov 2026)
       new Bot<Game, Action>() { public Action choose(Game g, Random r) { return b.choose(g, r); } public String reason() { return b.reason(); } }; }
     TurnPlanner b = new TurnPlanner(); return new Bot<Game, Action>() { public Action choose(Game g, Random r) { return b.choose(g, r); } public String reason() { return b.reason(); } };
   }
+
+  /**
+   * Bernabot, the one computer opponent (Mark, 11 Dec 2026): the tree search ({@link Ismcts}) on the Stronger level, as
+   * {@link #TREES} root-parallel trees run on {@code threads} threads (the same answer on any number of threads, so records replay).
+   */
+  public static Bot<Game, Action> bernabot(int threads) { Ismcts b = new Ismcts(); b.trees = TREES; b.threads = Math.max(1, threads); return b; }
+  static final int TREES = 3;
 
   @Override public Game fresh() { return new Game(scenario, new Random(0)); }
   /** Decoded afresh on every call: a replay consumes an action's recorded randomness. */

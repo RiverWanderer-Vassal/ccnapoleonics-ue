@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "Jugador humano",
  "ui.browser.opponent.STANDARD": "Ordenador: OrangeBot (estándar)",
  "ui.browser.opponent.STRONGER": "Ordenador: BernaBot (más fuerte)",
+ "ui.browser.opponent.BERNABOT": "Ordenador: BernaBot",
  "ui.browser.opponentTip": "Juega contra el ordenador: elige arriba los franceses o los aliados para ti. Estándar responde al instante; Más fuerte mira hacia adelante y tarda unos segundos en su carta, órdenes, movimientos y combates. Los dados se tiran en este ordenador (sin servidor de dados seguro). Solo partidas de dos jugadores (también Grand Battles con 2 jugadores).",
  "ui.module.aiThinking": "{0} está pensando…",
  "ui.module.aiWhy": "{0}: {1}",

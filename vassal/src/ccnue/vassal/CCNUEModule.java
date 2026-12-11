@@ -450,7 +450,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       String[] sides = { ScenarioBrowser.SOLO, ScenarioBrowser.FRENCH, ScenarioBrowser.ALLIES, ScenarioBrowser.RANDOM };
       String[] sideLabels = new String[sides.length]; for (int i = 0; i < sides.length; i++) sideLabels[i] = ScenarioBrowser.sideText(sides[i]);
       String[] modes = { I18n.t("ui.prefs.soloMode.STANDARD"), I18n.t("ui.prefs.soloMode.PO3"), I18n.t("ui.prefs.soloMode.CDG") };
-      String[] opps = { I18n.t("ui.browser.opponent.HUMAN"), I18n.t("ui.browser.opponent.STANDARD"), I18n.t("ui.browser.opponent.STRONGER") };
+      String[] opps = { I18n.t("ui.browser.opponent.HUMAN"), I18n.t("ui.browser.opponent.BERNABOT") };   // one Bernabot (Mark, 11 Dec 2026)
       VASSAL.configure.StringEnumConfigurer ds = new VASSAL.configure.StringEnumConfigurer("ccnue.DEFAULT_SIDE", I18n.t("ui.prefs.defaultSide"), sideLabels);
       VASSAL.configure.StringEnumConfigurer sm = new VASSAL.configure.StringEnumConfigurer("ccnue.DEFAULT_SOLO_MODE", I18n.t("ui.prefs.soloMode"), modes);
       VASSAL.configure.StringEnumConfigurer dop = new VASSAL.configure.StringEnumConfigurer("ccnue.DEFAULT_OPPONENT", I18n.t("ui.prefs.defaultOpponent"), opps);
@@ -467,7 +467,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       subOf(sm, ds, () -> sideLabels[0].equals(ds.getValueString()));   // solo play: both sides
       Runnable apply = () -> {
         int i = Arrays.asList(sideLabels).indexOf(ds.getValueString()); ScenarioBrowser.defaultSide = sides[Math.max(0, i)];
-        ScenarioBrowser.defaultOpponent = i <= 0 || !ScenarioBrowser.computerOpponent ? 0 : Math.max(0, Arrays.asList(opps).indexOf(dop.getValueString()));
+        ScenarioBrowser.defaultOpponent = i <= 0 || !ScenarioBrowser.computerOpponent ? 0 : opponentIndex(opps, dop.getValueString());
         ScenarioBrowser.defaultSoloMode = Math.max(0, Arrays.asList(modes).indexOf(sm.getValueString()));
         ScenarioBrowser.defaultWhere = wheres[Math.max(0, Arrays.asList(whereLabels).indexOf(dw.getValueString()))];
       };
@@ -3889,7 +3889,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     String[] f = aiOption(); try { return f == null ? null : Side.valueOf(f[1]); } catch (RuntimeException e) { return null; } }
   /** The computer player's name (Mark, 14 Nov 2026: "the OrangeBot (weakest) and BernaBot (stronger) - use these as
    *  the player name"): on the side bar, in the log, in its messages and in the game's results. Names, not translated. */
-  static String botName(String level) { return "STRONGER".equals(level) ? "BernaBot" : "OrangeBot"; }
+  static String botName(String level) { return "BernaBot"; }   // one computer opponent from 11 Dec 2026 (Mark): games set up against OrangeBot carry on with BernaBot
+  /** The Players preference's opponent: Human or Bernabot; a computer level saved before 11 Dec 2026 (OrangeBot, BernaBot (Stronger)) is Bernabot. */
+  static int opponentIndex(String[] opps, String v) {
+    int i = Arrays.asList(opps).indexOf(v); if (i >= 0) return i;
+    return v != null && (v.equals(I18n.t("ui.browser.opponent.STANDARD")) || v.equals(I18n.t("ui.browser.opponent.STRONGER"))) ? 1 : 0;
+  }
   String aiName() { return botName(aiLevel()); }
   /** STANDARD (the heuristic player) or STRONGER (the look-ahead player). */
   String aiLevel() { String[] f = aiOption(); return f == null ? "STANDARD" : f[2]; }
@@ -3932,14 +3937,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     int h = game.historySize();
     if (h != aiAfterOwn && h != aiWaitedAt && !go) { aiWaitedAt = h; aiNext = System.currentTimeMillis() + aiPaceMs + extraRollsMs(); return; }   // the player has just acted: let it be seen first
     if (aiBot == null) {
-      if ("STRONGER".equals(aiLevel())) {
-        // rollout threads: one per spare core, 2 to 4 (the display keeps going on the rest)
-        if (System.getProperty("ai.la.threads") == null) System.setProperty("ai.la.threads", String.valueOf(Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() - 1))));
-        // three times the rollouts (bot thread, 15 Nov 2026): 0.657 over 67 games against the single search, 95% lower bound 0.542
-        // with the scenario's battle plan where one ships (Roliça: 0.59 over 120 games against the Stronger without it, 15 Nov 2026)
-        aiBot = LookaheadBot.stronger();
-      } else aiBot = new TurnPlanner();   // the Standard level: Standard's heuristics with the card and the turn's style played out
-      // three turns ahead (bot thread, 10 Dec 2026, from CCA's planner: 800 paired games against HeuristicBot.standard() 63.7%)
+      // one Bernabot, whatever level the game was set up with (Mark, 11 Dec 2026): the strongest player; Epic, Grand Battle and
+      // 3+ player games are Standard's inside it. Rollout threads: one per spare core, 2 to 4 (the display keeps going on the rest)
+      int threads = Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() - 1));
+      if (System.getProperty("ai.la.threads") == null) System.setProperty("ai.la.threads", String.valueOf(threads));
+      aiBot = AiRecord.bernabot(threads);
     }
     aiThinking = true; final int gen = ++aiGen; final Game live = game; final List<String> hist = live.encodedHistory(); final Object bot = aiBot;
     if (panel != null) panel.refresh();
@@ -3950,7 +3952,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         // the computer's Random comes from the game and the point reached (cc-ue-core docs/training-mode.md), so the record
         // replays its choice and reason exactly: training data and players' comments (ccnue.engine.AiRecord)
         Random rnd = ccue.ai.Coaching.botRandom(AiRecord.gameKey(hist), hist.size());
-        if (bot instanceof LookaheadBot) { a = ((LookaheadBot) bot).choose(copy, rnd); why = ((LookaheadBot) bot).reason(); }
+        if (bot instanceof ccue.ai.Bot) { @SuppressWarnings("unchecked") ccue.ai.Bot<Game, Action> b = (ccue.ai.Bot<Game, Action>) bot; a = b.choose(copy, rnd); why = b.reason(); }
+        else if (bot instanceof LookaheadBot) { a = ((LookaheadBot) bot).choose(copy, rnd); why = ((LookaheadBot) bot).reason(); }
         else if (bot instanceof TurnPlanner) { a = ((TurnPlanner) bot).choose(copy, rnd); why = ((TurnPlanner) bot).reason(); }
         else { a = ((HeuristicBot) bot).choose(copy, rnd); why = ((HeuristicBot) bot).reason(); }
       } catch (Throwable x) { err = x; }

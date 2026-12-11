@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "Menselijke speler",
  "ui.browser.opponent.STANDARD": "Computer: OrangeBot (standaard)",
  "ui.browser.opponent.STRONGER": "Computer: BernaBot (sterker)",
+ "ui.browser.opponent.BERNABOT": "Computer: BernaBot",
  "ui.browser.opponentTip": "Speel tegen de computer: kies hierboven zelf de Fransen of de Geallieerden. Standaard antwoordt meteen; Sterker kijkt vooruit en neemt enkele seconden voor zijn kaart, bevelen, bewegingen en gevechten. De dobbelstenen worden op deze computer gegooid (geen beveiligde dobbelsteenserver). Alleen spellen voor twee spelers (ook Grand Battles met 2 spelers).",
  "ui.module.aiThinking": "{0} denkt na…",
  "ui.module.aiWhy": "{0}: {1}",

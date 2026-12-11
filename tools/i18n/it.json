@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "Giocatore umano",
  "ui.browser.opponent.STANDARD": "Computer: OrangeBot (standard)",
  "ui.browser.opponent.STRONGER": "Computer: BernaBot (più forte)",
+ "ui.browser.opponent.BERNABOT": "Computer: BernaBot",
  "ui.browser.opponentTip": "Gioca contro il computer: scegli sopra i Francesi o gli Alleati per te. Standard risponde subito; Più forte guarda avanti e impiega qualche secondo per carta, ordini, movimenti e combattimenti. I dadi si tirano su questo computer (niente server dei dadi sicuro). Solo partite a due giocatori (anche Grand Battles a 2 giocatori).",
  "ui.module.aiThinking": "{0} sta pensando…",
  "ui.module.aiWhy": "{0}: {1}",

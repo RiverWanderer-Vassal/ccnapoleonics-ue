@@ -21,7 +21,8 @@ public final class MctsMatch {
     List<Object[]> jobs = new ArrayList<>();
     for (String text : Scenario.builtIn()) {
       Scenario sc0 = Scenario.parse(text);
-      if (sc0.code.startsWith("EPIC") || sc0.code.startsWith("GB") || sc0.code.startsWith("GG") || sc0.code.startsWith("GX")) continue;
+      boolean ep = Boolean.getBoolean("match.epic");   // -Dmatch.epic=true: the two-player Epic scenarios instead
+      if (ep ? !sc0.code.startsWith("EPIC") : (sc0.code.startsWith("EPIC") || sc0.code.startsWith("GB") || sc0.code.startsWith("GG") || sc0.code.startsWith("GX"))) continue;
       if (only != null && !sc0.code.matches(only)) continue;
       for (int i = 0; i < n; i++) { long seed = 7000L * (i + 1 + base) + sc0.code.hashCode(); for (Side s : Side.values()) jobs.add(new Object[] { text, s, seed }); }
     }
@@ -37,13 +38,14 @@ public final class MctsMatch {
     for (Object[] j : jobs) ex.submit(() -> {
       String text = (String) j[0]; Side me = (Side) j[1]; long seed = (Long) j[2];
       try {
-        Game g = new Game(Scenario.parse(text), new Random(seed)); g.start(new LinkedHashSet<>());
-        if (Epic.on(g) || g.players() != 2 || g.board.isGrand()) return;
+        boolean ep = Boolean.getBoolean("match.epic");
+        Game g = new Game(Scenario.parse(text), new Random(seed)); g.start(new LinkedHashSet<>(ep ? Arrays.asList("PLAYERS:2") : Collections.<String>emptyList()));
+        if (Epic.on(g) != ep || g.players() != 2 || g.board.isGrand()) return;
         Ismcts mc = new Ismcts(); LookaheadBot ls = LookaheadBot.stronger();
         Ismcts om = null; if ("mc".equals(System.getProperty("match.vs"))) { om = new Ismcts(); om.learned = null; }   // the same search without the learned score
         Random rb = new Random(seed * 7919 + 13), ro = new Random(seed * 104729 + 3);
         int steps = 0, rej = 0; long[] cnt = new long[6];   // me: orders, attacks, attacks on damaged units; then the other side
-        while (g.phase() != Game.Phase.OVER && steps < 60000 && g.turn() < 150) {
+        while (g.phase() != Game.Phase.OVER && steps < 60000 && g.turn() < (ep ? 400 : 150)) {
           Decision d = g.decision(); boolean mine = d.side == me;
           Action act = mine ? mc.choose(g, rb) : om != null ? om.choose(g, ro) : ls.choose(g, ro);
           int off = mine ? 0 : 3;

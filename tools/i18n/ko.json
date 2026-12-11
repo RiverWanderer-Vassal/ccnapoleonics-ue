@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "사람 플레이어",
  "ui.browser.opponent.STANDARD": "컴퓨터: OrangeBot (표준)",
  "ui.browser.opponent.STRONGER": "컴퓨터: BernaBot (강함)",
+ "ui.browser.opponent.BERNABOT": "컴퓨터: BernaBot",
  "ui.browser.opponentTip": "컴퓨터와 대전: 위에서 자신의 진영(프랑스군 또는 연합군)을 고르십시오. 표준은 바로 응답하고, 강함은 앞을 내다보며 카드, 명령, 이동, 전투에 몇 초씩 씁니다. 주사위는 이 컴퓨터에서 굴립니다(보안 주사위 서버 없음). 2인 게임만 가능합니다(Grand Battles도 2인이면 가능).",
  "ui.module.aiThinking": "{0}이(가) 생각 중입니다…",
  "ui.module.aiWhy": "{0}: {1}",

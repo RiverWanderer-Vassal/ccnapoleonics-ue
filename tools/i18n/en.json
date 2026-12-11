@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "Human player",
  "ui.browser.opponent.STANDARD": "Computer: OrangeBot (Standard)",
  "ui.browser.opponent.STRONGER": "Computer: BernaBot (Stronger)",
+ "ui.browser.opponent.BERNABOT": "Computer: BernaBot",
  "ui.browser.opponentTip": "Play against the computer: choose French or Allies for yourself above. Standard answers at once; Stronger looks ahead and takes a few seconds over its card, orders, moves and battles. Dice are rolled on this computer (no secure dice server). Two-player games only (Grand Battles too, with 2 players).",
  "ui.module.aiThinking": "{0} is thinking…",
  "ui.module.aiWhy": "{0}: {1}",

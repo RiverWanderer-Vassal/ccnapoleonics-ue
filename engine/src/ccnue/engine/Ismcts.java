@@ -33,11 +33,11 @@ import java.util.concurrent.*;
  * blocks per unit of the squashed score (6), {@code ai.mc.opp} tree over the enemy's card when the horizon reaches it (0),
  * {@code ai.mc.next} tree over our next card (1), {@code ai.mc.kinds} the decisions searched (PLAY_CARD,ORDER,MOVE,COMBAT),
  * {@code ai.mc.max}, {@code ai.mc.mix}, {@code ai.mc.exit}, {@code ai.mc.hunt}, {@code ai.mc.learned} (below),
- * {@code ai.mc.threads} (1; root-parallel trees, for live play).
+ * {@code ai.mc.trees} (1; root-parallel trees, the same answer on any number of threads), {@code ai.mc.threads} (1: threads to run them).
  */
 public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   static String sp(String k, String d) { return System.getProperty("ai.mc." + k, d); }
-  public int iters = Integer.parseInt(sp("iters", "600")), horizon = Integer.parseInt(sp("horizon", "1")), threads = Integer.parseInt(sp("threads", "1"));
+  public int iters = Integer.parseInt(sp("iters", "600")), horizon = Integer.parseInt(sp("horizon", "1")), threads = Integer.parseInt(sp("threads", "1")), trees = Integer.parseInt(sp("trees", "1"));
   public double cx = Double.parseDouble(sp("c", "0.1")), scale = Double.parseDouble(sp("scale", "6"));
   public boolean oppTree = !"0".equals(sp("opp", "0")), nextTree = !"0".equals(sp("next", "1"));
   public final EnumSet<Decision.Kind> kinds = EnumSet.noneOf(Decision.Kind.class);
@@ -70,7 +70,7 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
     Decision d = g.decision();
     String key = String.valueOf(d); int h = g.historySize();
     boolean again = key.equals(last) && h == lastHist; last = key; lastHist = h;
-    if (again || d == null || !kinds.contains(d.kind) || !LookaheadBot.searchable(g, d)) { Action a = base.choose(g, r); reason = base.reason(); return a; }
+    if (again || d == null || !kinds.contains(d.kind) || !searchable(g, d)) { Action a = base.choose(g, r); reason = base.reason(); return a; }
     long t0 = System.nanoTime(), seed = r.nextLong();
     try {
       List<LookaheadBot.Cand> root = base.candidates(g, d);
@@ -79,31 +79,39 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
       searched++;
       Side me = d.side; double v0 = value(base, g, me);
       Node tree;
-      if (threads <= 1) { tree = new Node(); for (int i = 0; i < iters; i++) iterate(base, tree, g, me, v0, seed + 7919L * i); }
-      else tree = parallel(g, me, v0, seed);
+      int n = Epic.on(g) ? epicIters : iters;
+      if (trees <= 1) { tree = new Node(); for (int i = 0; i < n; i++) iterate(base, tree, g, me, v0, seed + 7919L * i); }
+      else tree = parallel(g, me, v0, seed, n);
       Edge best = null;
       if (maxBackup) { int most = 0; for (Edge e : tree.edges.values()) most = Math.max(most, e.n);
         for (Edge e : tree.edges.values()) if (e.n >= Math.max(MIN_N, most / 4) && (best == null || q(e, true) > q(best, true))) best = e; }
       else for (Edge e : tree.edges.values()) if (best == null || e.n > best.n || (e.n == best.n && e.w / Math.max(1, e.n) > best.w / Math.max(1, best.n))) best = e;
       if (best == null) { Action a = base.choose(g, r); reason = base.reason(); return a; }
-      reason = best.why + String.format(Locale.ROOT, " [tree search: %d of %d visits, win chance %.0f%%]", best.n, iters, 100 * best.w / Math.max(1, best.n));
+      reason = best.why + String.format(Locale.ROOT, " [tree search: %d of %d visits, win chance %.0f%%]", best.n, n, 100 * best.w / Math.max(1, best.n));
       return best.a.fresh();
     } catch (RuntimeException e) {
       Action a = base.choose(g, r); reason = base.reason(); return a;
     } finally { nanos += System.nanoTime() - t0; }
   }
 
-  /** Root-parallel: one tree per thread, each with its own share of the iterations and its own Stronger for candidates; root counts summed. */
-  private Node parallel(Game g, Side me, double v0, long seed) {
-    while (helpers.size() < threads) helpers.add(aimed(LookaheadBot.stronger()));
-    List<Future<Node>> fs = new ArrayList<>();
-    for (int t = 0; t < threads; t++) { final int tt = t; final LookaheadBot lb = helpers.get(t);
-      fs.add(pool(threads).submit(() -> { Node n = new Node(); for (int i = tt; i < iters; i += threads) iterate(lb, n, g, me, v0, seed + 7919L * i); return n; })); }
+  /**
+   * Root-parallel: {@code trees} trees, each with its own share of the iterations (by iteration number, so the answer does not
+   * depend on how many threads run them) and its own Stronger for candidates; run on up to {@code threads} threads. A root
+   * choice's value is its trees' values weighed by their visits, so the mixed values survive the merge.
+   */
+  private Node parallel(Game g, Side me, double v0, long seed, int iters) {
+    while (helpers.size() < trees) helpers.add(aimed(LookaheadBot.stronger()));
+    List<java.util.concurrent.Callable<Node>> jobs = new ArrayList<>();
+    for (int t = 0; t < trees; t++) { final int tt = t; final LookaheadBot lb = helpers.get(t);
+      jobs.add(() -> { Node n = new Node(); for (int i = tt; i < iters; i += trees) iterate(lb, n, g, me, v0, seed + 7919L * i); return n; }); }
+    List<Node> done = new ArrayList<>();
+    try {
+      if (threads <= 1) for (java.util.concurrent.Callable<Node> j : jobs) done.add(j.call());
+      else for (Future<Node> f : pool(Math.min(threads, trees)).invokeAll(jobs)) done.add(f.get());
+    } catch (Exception e) { throw new RuntimeException(e); }
     Node sum = new Node();
-    for (Future<Node> f : fs) {
-      Node n; try { n = f.get(); } catch (Exception e) { throw new RuntimeException(e); }
-      for (Map.Entry<String, Edge> e : n.edges.entrySet()) { Edge s = sum.edges.computeIfAbsent(e.getKey(), k -> new Edge(e.getValue().a, e.getValue().why, e.getValue().prior)); s.n += e.getValue().n; s.w += e.getValue().w; s.avail += e.getValue().avail; }
-    }
+    for (Node n : done)
+      for (Map.Entry<String, Edge> e : n.edges.entrySet()) { Edge x = e.getValue(); Edge s = sum.edges.computeIfAbsent(e.getKey(), k -> new Edge(x.a, x.why, x.prior)); s.n += x.n; s.w += q(x, true) * x.n; s.avail += x.avail; }
     return sum;
   }
 
@@ -175,9 +183,27 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
     for (Edge e : path) { e.n++; e.w += q; }
   }
 
+  /**
+   * Two-player Epic games are searched too ({@code ai.mc.epic}, 1; Mark, 11 Dec 2026: "search in epic too?"), with the same
+   * candidates; Stronger never searched them. Grand Battles and games of 3 or more players are still Standard's.
+   */
+  public boolean epic = !"0".equals(sp("epic", "1"));
+  /** Iterations for an Epic choice ({@code ai.mc.epicIters}, 300): the boards and turns are bigger (600 took 1-6.5 s a choice on one core). */
+  public int epicIters = Integer.parseInt(sp("epicIters", "300"));
+  boolean searchable(Game g, Decision d) {
+    if (!epic || !Epic.on(g)) return LookaheadBot.searchable(g, d);
+    if (d == null || !GameCopy.copyable(g) || g.players() != 2 || g.board.isGrand()) return false;
+    switch (d.kind) {
+      case PLAY_CARD: return d.cards.size() > 1;
+      case ORDER: return !g.takeCommandLeaderPending();
+      case MOVE: case COMBAT: return true;
+      default: return false;
+    }
+  }
+
   /** The decisions in the tree: ours this turn (the searched kinds), the enemy's Command card in its reply, our own next card. */
   private boolean treeDecision(Game c, Decision d, Side me, int changes) {
-    if (!LookaheadBot.searchable(c, d)) return false;
+    if (!searchable(c, d)) return false;
     if (d.side == me) return changes == 0 ? kinds.contains(d.kind) : nextTree && d.kind == Decision.Kind.PLAY_CARD;
     return oppTree && d.kind == Decision.Kind.PLAY_CARD;
   }

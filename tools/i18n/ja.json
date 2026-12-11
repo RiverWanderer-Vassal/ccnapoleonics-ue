@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "人間のプレイヤー",
  "ui.browser.opponent.STANDARD": "コンピューター：OrangeBot（標準）",
  "ui.browser.opponent.STRONGER": "コンピューター：BernaBot（強い）",
+ "ui.browser.opponent.BERNABOT": "コンピューター：BernaBot",
  "ui.browser.opponentTip": "コンピューターと対戦: 上で自分の陣営（フランス軍または連合軍）を選んでください。標準はすぐに応答し、強いは先読みしてカード、命令、移動、戦闘に数秒かけます。ダイスはこのコンピューターで振ります（安全なダイスサーバーなし）。2人用ゲームのみ（Grand Battlesも2人用なら可）。",
  "ui.module.aiThinking": "{0}が考えています…",
  "ui.module.aiWhy": "{0}: {1}",
