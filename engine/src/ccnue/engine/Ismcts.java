@@ -79,14 +79,15 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
       searched++;
       Side me = d.side; double v0 = value(base, g, me);
       Node tree;
-      if (trees <= 1) { tree = new Node(); for (int i = 0; i < iters; i++) iterate(base, tree, g, me, v0, seed + 7919L * i); }
-      else tree = parallel(g, me, v0, seed);
+      int n = Epic.on(g) ? epicIters : iters;
+      if (trees <= 1) { tree = new Node(); for (int i = 0; i < n; i++) iterate(base, tree, g, me, v0, seed + 7919L * i); }
+      else tree = parallel(g, me, v0, seed, n);
       Edge best = null;
       if (maxBackup) { int most = 0; for (Edge e : tree.edges.values()) most = Math.max(most, e.n);
         for (Edge e : tree.edges.values()) if (e.n >= Math.max(MIN_N, most / 4) && (best == null || q(e, true) > q(best, true))) best = e; }
       else for (Edge e : tree.edges.values()) if (best == null || e.n > best.n || (e.n == best.n && e.w / Math.max(1, e.n) > best.w / Math.max(1, best.n))) best = e;
       if (best == null) { Action a = base.choose(g, r); reason = base.reason(); return a; }
-      reason = best.why + String.format(Locale.ROOT, " [tree search: %d of %d visits, win chance %.0f%%]", best.n, iters, 100 * best.w / Math.max(1, best.n));
+      reason = best.why + String.format(Locale.ROOT, " [tree search: %d of %d visits, win chance %.0f%%]", best.n, n, 100 * best.w / Math.max(1, best.n));
       return best.a.fresh();
     } catch (RuntimeException e) {
       Action a = base.choose(g, r); reason = base.reason(); return a;
@@ -98,7 +99,7 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
    * depend on how many threads run them) and its own Stronger for candidates; run on up to {@code threads} threads. A root
    * choice's value is its trees' values weighed by their visits, so the mixed values survive the merge.
    */
-  private Node parallel(Game g, Side me, double v0, long seed) {
+  private Node parallel(Game g, Side me, double v0, long seed, int iters) {
     while (helpers.size() < trees) helpers.add(aimed(LookaheadBot.stronger()));
     List<java.util.concurrent.Callable<Node>> jobs = new ArrayList<>();
     for (int t = 0; t < trees; t++) { final int tt = t; final LookaheadBot lb = helpers.get(t);
@@ -187,6 +188,8 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
    * candidates; Stronger never searched them. Grand Battles and games of 3 or more players are still Standard's.
    */
   public boolean epic = !"0".equals(sp("epic", "1"));
+  /** Iterations for an Epic choice ({@code ai.mc.epicIters}, 300): the boards and turns are bigger (600 took 1-6.5 s a choice on one core). */
+  public int epicIters = Integer.parseInt(sp("epicIters", "300"));
   boolean searchable(Game g, Decision d) {
     if (!epic || !Epic.on(g)) return LookaheadBot.searchable(g, d);
     if (d == null || !GameCopy.copyable(g) || g.players() != 2 || g.board.isGrand()) return false;
