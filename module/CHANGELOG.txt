@@ -1,3 +1,12 @@
+0.1.364 (11 Dec 2026) - One computer opponent, BernaBot, with a tree search
+- One computer opponent, BernaBot, now plays a tree search (Epic too). The opponent is Human or BernaBot, with no
+  levels to choose (Mark, 11 Dec 2026): BernaBot weighs each choice by playing it out many times over, three searches
+  side by side, and two-player Epic battles are searched too. Games set up against an earlier level carry on with
+  BernaBot. In paired games it beat the old Stronger level 63% of the time.
+- Bernabot Standard plans each turn: the turn planner (card and stance chosen by playing the turn out; Mark, 10 Dec
+  2026) came in just before the single opponent, so in play it is now part of BernaBot's history rather than a level.
+- Not in the Guest or Public builds (no computer opponent there).
+
 0.1.363 (9 Dec 2026) - Watching a v4 room: Mark's live test fixes
 - A v4 player taking a side from v4's "Solitaire" seat is now read: in Mark's Günzburg test the Austrians played from
   that seat, so none of their fire was seen and every hit they caused came up as a wrong strength (Mark, 9 Dec 2026).
