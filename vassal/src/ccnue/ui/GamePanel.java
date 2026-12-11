@@ -33,14 +33,22 @@ public final class GamePanel extends JPanel {
   final LeaderColumn leaders = new LeaderColumn();
   { bottomBar.mirror = true; }   // the right-hand bar mirrors the left: commander at the outer edge, markers towards the middle
   /** The prompt bar keeps room for two lines, so a longer or shorter prompt doesn't move or rescale the battlefield
-   *  (Mark, 3 Nov 2026: stepping through a log, the screen jerked about). Longer texts (the tour) may still grow it. */
+   *  (Mark, 3 Nov 2026: stepping through a log, the screen jerked about). Longer texts (the tour) may still grow it.
+   *  In a game against the computer it keeps the step bar's room too, shown or not, and a card's face ahead of the
+   *  sentence is fitted to the two lines (Mark, 11 Dec 2026: "when a card is selected the screen shrinks and then
+   *  enlarges again when it is played ... very distracting", "even worse when I mouse over the new auto etc buttons"). */
   final JPanel prompt = new JPanel(new BorderLayout(8, 0)) {
     @Override public Dimension getPreferredSize() {
       Dimension d = super.getPreferredSize();
-      int two = getFontMetrics(promptText.getFont()).getHeight() * 2 + 14;
+      int two = promptTwoLines() + (botBar != null ? botBar.getPreferredSize().height : 0);
       return new Dimension(d.width, Math.max(d.height, two));
     }
   };
+  /** The prompt bar's least height: two lines of the prompt, with its edges. */
+  int promptTwoLines() { return prompt.getFontMetrics(promptText.getFont()).getHeight() * 2 + 14; }
+  /** The height of a card's face ahead of the prompt's sentence: the two lines' room inside the bar's edges, so a card
+   *  raised never makes the bar taller (it moved the battlefield; Mark, 11 Dec 2026). */
+  int aheadH() { Insets in = prompt.getInsets(); return Math.max(24, promptTwoLines() - in.top - in.bottom); }
   /** The prompt; a two-phase tour step's second part slides in ({@link TourPhases}). */
   final TourPhases.RevealLabel promptText = new TourPhases.RevealLabel();
   final JPanel promptButtons = new JPanel(new FlowLayout(FlowLayout.LEFT, ccue.ui.PromptKit.GAP, 2));
@@ -2336,6 +2344,8 @@ public final class GamePanel extends JPanel {
       Tactician t; try { t = Tactician.valueOf(name); } catch (IllegalArgumentException ex) { continue; }
       BufferedImage im = CardFaces.tactician(t); if (im == null) continue;
       JButton b = new ccue.ui.ReadableButton(icon(im, 54));
+      int over = b.getPreferredSize().height + 4 - aheadH();   // fitted to the bar's two lines with the row's gaps: the battlefield never moves for it (Mark, 11 Dec 2026)
+      if (over > 0) b.setIcon(icon(im, Math.max(20, 54 - over)));
       // hover: the card itself, zoomed to a readable size (not a long tooltip line)
       b.getAccessibleContext().setAccessibleName(I18n.text().tactician(t));
       b.addMouseListener(new MouseAdapter() {
@@ -5565,12 +5575,12 @@ public final class GamePanel extends JPanel {
   /** A Command card's face, small, ahead of the prompt's text. */
   void cardAhead(Card cd) {
     BufferedImage im = cd == null ? null : CardFaces.image(cd);
-    if (im != null) { promptText.setIcon(icon(im, 54)); promptText.setIconTextGap(8); }
+    if (im != null) { promptText.setIcon(icon(im, aheadH())); promptText.setIconTextGap(8); }
   }
   /** The card's face, small, ahead of the prompt's text. */
   void cardAhead(Tactician t) {
     BufferedImage im = t == null ? null : CardFaces.tactician(t);
-    if (im != null) { promptText.setIcon(icon(im, 54)); promptText.setIconTextGap(8); }
+    if (im != null) { promptText.setIcon(icon(im, aheadH())); promptText.setIconTextGap(8); }
   }
   /**
    * A card chosen for its Default Action: its Leader next, or with only one Leader it may move, that Leader at once (Mark,
