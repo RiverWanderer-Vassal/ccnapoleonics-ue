@@ -94,6 +94,9 @@ public final class ClassicSteadyCheck {
     if (classic != (none && off)) { fails++; System.out.println("FAIL battlefield window in the " + look + " look: allowed " + !off + ", opened " + !none); }
     else System.out.println("ok   battlefield window in the " + look + " look: " + (classic ? "none" : "offered"));
     if (BattlefieldWindow.isOpen()) p.battleWin.toggle();
+    checks++;   // nor the hand's detach button (two windows) that opened a window and shut it at once
+    if (classic == GamePanel.handDetach()) { fails++; System.out.println("FAIL hand detach button in the " + look + " look: " + GamePanel.handDetach()); }
+    else System.out.println("ok   hand detach button in the " + look + " look: " + (classic ? "none" : "offered"));
     f.dispose();
   }
 }

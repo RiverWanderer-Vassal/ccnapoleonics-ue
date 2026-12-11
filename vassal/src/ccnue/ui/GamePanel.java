@@ -116,6 +116,12 @@ public final class GamePanel extends JPanel {
    *  v4's painting, with v4's hand toolbar. The default in the Came from v4 style, a choice in Came from v5 (in v5.1's
    *  look only). The first side's window is {@link #handWin} (its hand fixed to that side), the second's this one. */
   final CardWindow handWin2 = new CardWindow(5, "hand2");
+  /** The hand's detach button (two windows, on the hand's heading or band): not with v4's hand windows or in Classic
+   *  Vassal's v4 look (Mark, 11 Dec 2026, Rolica test report: "in v4 mode, the double-window widget button causes a
+   *  transient (too quick to read) window to appear and disappear. This button - and indeed the entire alternative hand
+   *  window feature should not be active in v4 mode"). There it opened the first side's v4 hand window, which shut at
+   *  the next refresh when that hand was not the player's. v4's own hand windows open from the commanders' buttons. */
+  static boolean handDetach() { return !v4HandsOn() && BattlefieldWindow.allowed(); }
   /** v4's hand windows chosen (the module sets it from the player's preference). */
   public static boolean v4Hands;
   static boolean v4HandsOn() { return v4Hands && !extras; }
@@ -1486,7 +1492,7 @@ public final class GamePanel extends JPanel {
       placeHands(); band.revalidate(); band.repaint(); return;
     }
     if (handWin.isOpen()) { handWin.prefs().putBoolean(handWin.key + ".detached", false); handWin.close(); }
-    else handWin.open();
+    else if (handDetach()) handWin.open();   // (not in v4's look: Rolica test report, 11 Dec 2026)
     placeHands(); band.revalidate(); band.repaint();
   }
   /**
@@ -4267,7 +4273,7 @@ public final class GamePanel extends JPanel {
       addMouseListener(new MouseAdapter() {
         @Override public void mousePressed(MouseEvent e) {
           Magnifier.hide();
-          if (detachRect != null && detachRect.contains(e.getPoint())) { (role == 4 ? rackWin : handWin).open(); placeHands(); return; }
+          if (detachRect != null && detachRect.contains(e.getPoint()) && (role == 4 || handDetach())) { (role == 4 ? rackWin : handWin).open(); placeHands(); return; }
           Game g = c.game(); if (g == null) return; Decision d = g.decision();
           int sb = secAt(e.getPoint());
           if (sb >= 0 && selectedCard != null && d != null && (d.kind == Kind.PLAY_CARD || d.kind == Kind.CHOOSE_CARD) && c.canAct(d.side)) {   // a section button: played there
@@ -4533,11 +4539,12 @@ public final class GamePanel extends JPanel {
     void paintBar(Graphics2D gr, Game g) {
       if (role != 0) {
         paintRow(gr, g);
-        if (role == 3 || role == 4) {   // the detach button, at the band's outer corner of this part
+        if (role == 3 && !handDetach()) detachRect = null;
+        else if (role == 3 || role == 4) {   // the detach button, at the band's outer corner of this part
           int bs = 22; detachRect = new Rectangle(role == 3 ? 6 : getWidth() - bs - 4, 7, bs, bs);   // the hand's at its left, before the cards
           if (role == 4) detachRect.x = getWidth() - bs - 4;
           paintDetach(gr);
-        } else if ((role == 1 || role == 2) && rowShowsHand() && c.canAct(handSide())) {   // a row's hand: the button on its heading
+        } else if ((role == 1 || role == 2) && rowShowsHand() && c.canAct(handSide()) && handDetach()) {   // a row's hand: the button on its heading
           detachRect = new Rectangle(8 + 74 - 22, 7 + 4, 18, 18); paintDetach(gr);
         } else detachRect = null;
         gr.dispose(); return;
@@ -4562,7 +4569,7 @@ public final class GamePanel extends JPanel {
       drawFit(gr, I18n.side(g, s), headY + 15);
       gr.setFont(new Font("SansSerif", Font.PLAIN, 10));
       drawFit(gr, cdgHeading(g, s, count), headY + 29);
-      if (!away && c.canAct(s)) { detachRect = new Rectangle(W - 21, headY + 3, 14, 14); paintDetach(gr); } else detachRect = null;   // the heading's corner
+      if (!away && c.canAct(s) && handDetach()) { detachRect = new Rectangle(W - 21, headY + 3, 14, 14); paintDetach(gr); } else detachRect = null;   // the heading's corner
       y += 42;
       int rackStep = (int) (34 * k1);
       int slots = Math.max(g.rackSlots(), rack.size());
