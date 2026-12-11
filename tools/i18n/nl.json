@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "CCN v4-module voor _v4-logs (leeg: de nieuwste in Vassals modulebibliotheek)",
  "ui.prefs.epic4Module": "CCN Epic v4-module voor _v4-logs (leeg: de nieuwste in Vassals modulebibliotheek)",
  "ui.prefs.dockName": "De naam van de module in het Mac-Dock tonen (start de module bij het openen één keer opnieuw)",
+ "ui.prefs.botDeeper": "BernaBot: dieper zoeken op een computer met meer dan 4 kernen (speelt sterker)",
  "ui.opt.V5": "Speelstukken zoals in de v5-module",
  "ui.opt.DRAG_MOVE": "Stukken slepen en neerzetten, binnen de regels (zoals in v4); houd Ctrl (Cmd op de Mac) ingedrukt om te overrulen",
  "ui.opt.TABLE_PACE": "In het tempo van het bordspel: je rekent elke worp uit en drukt op het aantal (geen aantallen dobbelstenen vóór de worp); nieuwe spellen beginnen met Bevestigde worpen",

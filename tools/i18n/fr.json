@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "Module CCN v4 pour les journaux _v4 (vide : le plus récent de la bibliothèque de modules de Vassal)",
  "ui.prefs.epic4Module": "Module CCN Epic v4 pour les journaux _v4 (vide : le plus récent de la bibliothèque de modules de Vassal)",
  "ui.prefs.dockName": "Afficher le nom du module dans le Dock du Mac (redémarre le module une fois à l'ouverture)",
+ "ui.prefs.botDeeper": "BernaBot : recherche plus profonde sur un ordinateur de plus de 4 cœurs (joue plus fort)",
  "ui.opt.V5": "Pions comme dans le module v5",
  "ui.opt.DRAG_MOVE": "Glisser-déposer les pièces, dans le respect des règles (comme en v4) ; maintenez Ctrl (Cmd sur Mac) pour passer outre",
  "ui.opt.TABLE_PACE": "Au rythme du jeu de plateau : vous calculez chaque lancer et appuyez sur son nombre (aucun nombre de dés affiché avant les dés) ; les nouvelles parties commencent avec les Lancers confirmés",

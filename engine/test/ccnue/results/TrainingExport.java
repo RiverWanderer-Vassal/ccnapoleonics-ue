@@ -33,7 +33,7 @@ public final class TrainingExport {
       AiRecord rec = new AiRecord(sc, log.history);
       final String level = rec.level().isEmpty() ? "STANDARD" : rec.level();
       List<TrainingData.Row> r;
-      try { r = TrainingData.rows(rec, s -> AiRecord.bot(level), ask); } catch (RuntimeException e) { System.err.println("skip " + f + ": " + e); continue; }
+      try { r = TrainingData.rows(rec, s -> AiRecord.bot(level, rec.trees()), ask); } catch (RuntimeException e) { System.err.println("skip " + f + ": " + e); continue; }
       String game = f.getFileName().toString().replace("\\", "\\\\").replace("\"", "\\\"");
       for (TrainingData.Row x : r) o.println("{\"game\":\"" + game + "\",\"scenario\":\"" + sc.code + "\"," + x.toJson().substring(1));
       games++; rows += r.size();

@@ -39,12 +39,13 @@ final class Setup implements CCNUEModule.SetupHook {
    */
   @Override public void beginGame(Game g, Set<String> options, boolean tryService) {
     boolean sides = m.mySide() != null;
-    // against the computer (chooser: Opponent): recorded at the start as "AI:<its side>:<level>:<module version>"; its
+    // against the computer (chooser: Opponent): recorded at the start as "AI:<its side>:<level>:<module version>::<trees>" (the empty field is core's
+    // seat player; trees: BernaBot's search, 3 or with Settings' deeper search one per spare core, recorded so the game replays the same anywhere); its
     // dice are rolled here (Mark, 6 Nov 2026: no Fair Play service for a game against the computer)
     String lvl = null; for (String o : options) if (o.equals("AI:STANDARD") || o.equals("AI:STRONGER") || o.equals("AI:BERNABOT")) lvl = o.substring(3);
     if (lvl != null) {
       options = new TreeSet<>(options); options.removeIf(z -> z.startsWith("AI:"));
-      if (sides) { options.add("AI:" + m.mySide().other().name() + ":" + lvl + ":" + CCNUEModule.VERSION); tryService = false; }
+      if (sides) { options.add("AI:" + m.mySide().other().name() + ":" + lvl + ":" + CCNUEModule.VERSION + "::" + (CCNUEModule.botDeeper ? ccnue.engine.AiRecord.treesFor(Runtime.getRuntime().availableProcessors()) : ccnue.engine.AiRecord.TREES)); tryService = false; }
     }
     // a game started solo stays solo (Mark, 4 Nov 2026): recorded at the start, logged, and no side can be taken later
     if (!sides && !m.observer() && !options.contains("SOLO")) { options = new TreeSet<>(options); options.add("SOLO"); }

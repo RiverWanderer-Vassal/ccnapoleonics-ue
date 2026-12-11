@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "用于 _v4 日志的 CCN v4 模组（留空：Vassal 模组库中最新的）",
  "ui.prefs.epic4Module": "用于 _v4 日志的 CCN Epic v4 模组（留空：Vassal 模组库中最新的）",
  "ui.prefs.dockName": "在 Mac 程序坞中显示模块名称（打开时模块会重新启动一次）",
+ "ui.prefs.botDeeper": "BernaBot：在超过 4 核的电脑上进行更深入的搜索（棋力更强）",
  "ui.opt.V5": "与 v5 模组相同的棋子",
  "ui.opt.DRAG_MOVE": "拖放棋子（遵守规则，同 v4）；按住 Ctrl（Mac 上为 Cmd）可越过规则",
  "ui.opt.TABLE_PACE": "按桌面游戏的节奏：您自己算出每次掷骰并按下骰数（掷骰前不显示骰数）；新游戏以“确认掷骰”开始",

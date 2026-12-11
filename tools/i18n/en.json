@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "CCN v4 module for _v4 logs (empty: the newest in Vassal's module library)",
  "ui.prefs.epic4Module": "CCN Epic v4 module for _v4 logs (empty: the newest in Vassal's module library)",
  "ui.prefs.dockName": "Show the module's name in the Mac Dock (restarts the module once as it opens)",
+ "ui.prefs.botDeeper": "BernaBot: deeper search on a computer with more than 4 cores (it plays stronger)",
  "ui.opt.V5": "Counters as in the v5 module",
  "ui.opt.DRAG_MOVE": "Drag and drop pieces, within the rules (as in v4); hold Ctrl (Cmd on the Mac) to override",
  "ui.opt.TABLE_PACE": "At the board game's pace: you work out each roll and press its count (no dice counts shown before the dice); new games start with Confirmed rolls",

@@ -3281,6 +3281,7 @@
  "ui.prefs.v4Module": "CCN v4-modul til _v4-logfiler (tom: det nyeste i Vassals modulbibliotek)",
  "ui.prefs.epic4Module": "CCN Epic v4-modul til _v4-logfiler (tom: det nyeste i Vassals modulbibliotek)",
  "ui.prefs.dockName": "Vis modulets navn i Mac-docken (genstarter modulet én gang, når det åbnes)",
+ "ui.prefs.botDeeper": "BernaBot: dybere søgning på en computer med mere end 4 kerner (spiller stærkere)",
  "ui.opt.V5": "Brikker som i v5-modulet",
  "ui.opt.DRAG_MOVE": "Træk og slip brikker inden for reglerne (som i v4); hold Ctrl (Cmd på Mac) nede for at tilsidesætte",
  "ui.opt.TABLE_PACE": "I brætspillets tempo: du regner hvert slag ud og trykker på antallet (intet terningantal vist før terningerne); nye spil starter med Bekræftede slag",
