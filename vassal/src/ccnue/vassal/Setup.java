@@ -41,7 +41,7 @@ final class Setup implements CCNUEModule.SetupHook {
     boolean sides = m.mySide() != null;
     // against the computer (chooser: Opponent): recorded at the start as "AI:<its side>:<level>:<module version>"; its
     // dice are rolled here (Mark, 6 Nov 2026: no Fair Play service for a game against the computer)
-    String lvl = null; for (String o : options) if (o.equals("AI:STANDARD") || o.equals("AI:STRONGER")) lvl = o.substring(3);
+    String lvl = null; for (String o : options) if (o.equals("AI:STANDARD") || o.equals("AI:STRONGER") || o.equals("AI:BERNABOT")) lvl = o.substring(3);
     if (lvl != null) {
       options = new TreeSet<>(options); options.removeIf(z -> z.startsWith("AI:"));
       if (sides) { options.add("AI:" + m.mySide().other().name() + ":" + lvl + ":" + CCNUEModule.VERSION); tryService = false; }

@@ -40,7 +40,7 @@ final class QuickSetupCcn implements QuickSetupGame {
   static final int DICE_TRAY = 0, DICE_TABLE = 1;
   static final int DBL_NONE = 0, DBL_ALWAYS = 1, DBL_UNDOABLE = 2;
   static final int SOLO_STANDARD = 0, SOLO_PO3 = 1, SOLO_CDG = 2;
-  static final int SIDE_SOLO = 0, SIDE_RANDOM = 3, OPP_HUMAN = 0, OPP_STANDARD = 1, OPP_STRONGER = 2, WHERE_ONLINE = 0, WHERE_EMAIL = 2;
+  static final int SIDE_SOLO = 0, SIDE_RANDOM = 3, OPP_HUMAN = 0, OPP_BERNABOT = 1, WHERE_ONLINE = 0, WHERE_EMAIL = 2;
 
   @Override public Profile current() {
     Profile p = m.quickSetup == null ? new Profile() : m.quickSetup.stored();
@@ -130,7 +130,7 @@ final class QuickSetupCcn implements QuickSetupGame {
     if (p.units != was.units || style >= 0) choosePieces(p.units, style >= 0 ? style : CCNUEModule.storedStyle());
     if (p.opponent != was.opponent && !CCNUEModule.guest()) switch (p.opponent) {
       case SOLO: choose("ccnue.DEFAULT_SIDE", SIDE_SOLO); break;
-      case COMPUTER: choose("ccnue.DEFAULT_SIDE", SIDE_RANDOM); choose("ccnue.DEFAULT_OPPONENT", OPP_STRONGER); break;   // CCN's computer player is BernaBot (Mark, 24 Nov 2026)
+      case COMPUTER: choose("ccnue.DEFAULT_SIDE", SIDE_RANDOM); choose("ccnue.DEFAULT_OPPONENT", OPP_BERNABOT); break;   // CCN's computer player is BernaBot (Mark, 24 Nov 2026)
       case ONLINE: case EMAIL: choose("ccnue.DEFAULT_SIDE", SIDE_RANDOM); choose("ccnue.DEFAULT_OPPONENT", OPP_HUMAN);
         choose("ccnue.DEFAULT_WHERE", p.opponent == Profile.Opponent.EMAIL ? WHERE_EMAIL : WHERE_ONLINE); break;
     }

@@ -543,7 +543,7 @@ public final class ScenarioBrowser extends JPanel {
     if (confirmRolls.isSelected() && defaultConfirmLight && GamePanel.v4Keys()) o.add("CONFIRM_LIGHT");   // the v4 profile: the defender asked only with a choice (audit fix 5)
     if (soloAllowed() && soloMode.getSelectedIndex() == 1 && po3Allowed()) o.add("SOLO:PO3");   // Power of Three
     if (soloAllowed() && soloMode.getSelectedIndex() == 2) o.add("SOLO:CDG");   // GMT's CDG Solo System
-    if (opponentAllowed() && sideChosen() && opponent.getSelectedIndex() > 0) o.add(opponent.getSelectedIndex() == 1 ? "AI:STANDARD" : "AI:STRONGER");
+    if (opponentAllowed() && sideChosen() && opponent.getSelectedIndex() > 0) o.add("AI:BERNABOT");   // one computer opponent, Bernabot (Mark, 11 Dec 2026)
     if (epicSelected && marchSquare.isSelected()) o.add("MARCH_SQUARE");
     if (historical.isVisible() && historical.isSelected()) o.add("HISTORICAL_COMMAND");
     if (gbRow != null && gbRow.isVisible() && ed1()) { o.add("GB1"); if (ed1Dice.isSelected()) o.add("ED1_DICE"); }
@@ -1259,7 +1259,7 @@ public final class ScenarioBrowser extends JPanel {
   }
   /** Against the computer (6 Nov 2026): Human player, Computer (Standard) or Computer (Stronger). Two-player games (Grand
    *  Battles too, from 11 Nov 2026), with French or Allies chosen for yourself. */
-  final JComboBox<String> opponent = new JComboBox<>(new String[] { I18n.t("ui.browser.opponent.HUMAN"), I18n.t("ui.browser.opponent.STANDARD"), I18n.t("ui.browser.opponent.STRONGER") });
+  final JComboBox<String> opponent = new JComboBox<>(new String[] { I18n.t("ui.browser.opponent.HUMAN"), I18n.t("ui.browser.opponent.BERNABOT") });   // one Bernabot (Mark, 11 Dec 2026)
   final JLabel opponentLabel = new JLabel(I18n.t("ui.browser.opponent"));
   JPanel opponentRow;
   /** Where (#352, Mark 14 Nov 2026): Here (solo, hot-seat or against the computer), Online (the game opened on the server

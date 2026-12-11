@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "Menneskelig spiller",
  "ui.browser.opponent.STANDARD": "Computer: OrangeBot (standard)",
  "ui.browser.opponent.STRONGER": "Computer: BernaBot (stærkere)",
+ "ui.browser.opponent.BERNABOT": "Computer: BernaBot",
  "ui.browser.opponentTip": "Spil mod computeren: vælg selv franskmændene eller de allierede ovenfor. Standard svarer straks; Stærkere ser fremad og bruger et par sekunder på kort, ordrer, bevægelser og kampe. Terningerne slås på denne computer (ingen sikker terningserver). Kun spil for to spillere (også Grand Battles med 2 spillere).",
  "ui.module.aiThinking": "{0} tænker…",
  "ui.module.aiWhy": "{0}: {1}",

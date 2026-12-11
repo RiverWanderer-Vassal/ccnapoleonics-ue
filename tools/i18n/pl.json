@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "Gracz",
  "ui.browser.opponent.STANDARD": "Komputer: OrangeBot (standardowy)",
  "ui.browser.opponent.STRONGER": "Komputer: BernaBot (silniejszy)",
+ "ui.browser.opponent.BERNABOT": "Komputer: BernaBot",
  "ui.browser.opponentTip": "Graj z komputerem: wybierz powyżej Francuzów lub Sprzymierzonych dla siebie. Standardowy odpowiada od razu; Silniejszy przewiduje i poświęca kilka sekund na kartę, rozkazy, ruchy i walki. Kośćmi rzuca się na tym komputerze (bez bezpiecznego serwera kości). Tylko gry dla dwóch graczy (także Grand Battles dla 2 graczy).",
  "ui.module.aiThinking": "{0} myśli…",
  "ui.module.aiWhy": "{0}: {1}",

@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "Menschlicher Spieler",
  "ui.browser.opponent.STANDARD": "Computer: OrangeBot (Standard)",
  "ui.browser.opponent.STRONGER": "Computer: BernaBot (stärker)",
+ "ui.browser.opponent.BERNABOT": "Computer: BernaBot",
  "ui.browser.opponentTip": "Gegen den Computer spielen: oben selbst Franzosen oder Alliierte wählen. Standard antwortet sofort; Stärker rechnet voraus und braucht für Karte, Befehle, Bewegungen und Kämpfe einige Sekunden. Gewürfelt wird auf diesem Rechner (kein sicherer Würfelserver). Nur Spiele für zwei Spieler (auch Grand Battles mit 2 Spielern).",
  "ui.module.aiThinking": "{0} denkt nach…",
  "ui.module.aiWhy": "{0}: {1}",

@@ -273,6 +273,7 @@
  "ui.browser.opponent.HUMAN": "人类玩家",
  "ui.browser.opponent.STANDARD": "电脑：OrangeBot（标准）",
  "ui.browser.opponent.STRONGER": "电脑：BernaBot（较强）",
+ "ui.browser.opponent.BERNABOT": "电脑：BernaBot",
  "ui.browser.opponentTip": "与电脑对战：在上方为自己选择法军或联军。标准会立即应答；较强会向前推演，在卡牌、命令、移动和战斗上各花几秒钟。骰子在本机投掷（不使用安全掷骰服务器）。仅限双人游戏（含双人Grand Battles）。",
  "ui.module.aiThinking": "{0}正在思考…",
  "ui.module.aiWhy": "{0}：{1}",
