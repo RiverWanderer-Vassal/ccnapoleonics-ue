@@ -88,13 +88,15 @@ public final class PreGameBarCheck {
   }
   /** Off the battlefield: no game part shows, every pre-game part does; on it, the reverse (some game parts by their own rule). */
   static void bar(GameModule gm, String where, boolean off) throws Exception {
-    int[] g = new int[2], p = new int[2];
+    int[] g = new int[2], p = new int[2], v = new int[2]; boolean[] chat = new boolean[1];
     SwingUtilities.invokeAndWait(() -> {
       for (Component c : PreGameBar.game) { if (!(c instanceof JToolBar.Separator)) { g[1]++; if (c.isShowing()) g[0]++; } }
       for (Component c : PreGameBar.pre) { if (!(c instanceof JToolBar.Separator)) { p[1]++; if (c.isShowing()) p[0]++; } }
+      for (Component c : gm.getToolBar().getComponents()) if (!PreGameBar.game.contains(c) && !PreGameBar.pre.contains(c) && !(c instanceof JToolBar.Separator)) { v[1]++; if (c.isShowing()) v[0]++; }
+      for (Window w : Window.getWindows()) { Component b = PreGameBar.named(w, "ccue.chatBox"); if (b != null && b.isShowing()) chat[0] = true; }
     });
-    log.println(where + ": game parts showing " + g[0] + "/" + g[1] + ", pre-game parts showing " + p[0] + "/" + p[1]);
-    if (off) check(g[0] == 0 && p[0] == p[1] && p[1] > 0, where + ": the pre-game bar only");
-    else check((g[1] == 0 || g[0] > 0) && p[0] == 0, where + ": the game toolbar only");
+    log.println(where + ": game parts showing " + g[0] + "/" + g[1] + ", pre-game parts showing " + p[0] + "/" + p[1] + ", Vassal's buttons showing " + v[0] + "/" + v[1] + ", chat showing " + chat[0]);
+    if (off) check(g[0] == 0 && p[0] == p[1] && p[1] > 0 && v[0] == 0 && !chat[0], where + ": the pre-game bar only, no Vassal buttons, no chat");
+    else check((g[1] == 0 || g[0] > 0) && p[0] == 0 && v[0] > 0 && chat[0], where + ": the game toolbar, Vassal's buttons and the chat");
   }
 }

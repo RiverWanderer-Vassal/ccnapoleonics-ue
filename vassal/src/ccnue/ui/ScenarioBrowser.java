@@ -618,13 +618,10 @@ public final class ScenarioBrowser extends JPanel {
     formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); }); lengthFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); });
     search.setName("coach.browser.search"); tree.setName("coach.browser.list"); formatFilter.setName("coach.browser.format"); lengthFilter.setName("coach.browser.length");   // the module tutorial's anchors
     // the format as four segments (All / Standard / Epic / Grand), kept in step with the list's filter
-    // each segment as wide as its word (not all as wide as the widest), so the list's column is no wider than it needs and
-    // the battle map has the room (Mark, 12 Dec 2026)
-    JPanel fseg = new JPanel(new GridBagLayout()); fseg.setOpaque(false); ButtonGroup fg = new ButtonGroup();
+    JPanel fseg = new JPanel(new GridLayout(1, 0, 0, 0)); fseg.setOpaque(false); ButtonGroup fg = new ButtonGroup();
     for (int i = 0; i < formatFilter.getItemCount(); i++) {
       final int k = i; Segment b = new Segment(String.valueOf(formatFilter.getItemAt(i)), i == 0, i == formatFilter.getItemCount() - 1, INK);
-      GridBagConstraints sc = new GridBagConstraints(); sc.gridx = i; sc.weightx = 1; sc.fill = GridBagConstraints.BOTH;
-      b.setToolTipText(formatFilter.getToolTipText()); fg.add(b); fseg.add(b, sc); if (i == 0) b.setSelected(true);
+      b.setToolTipText(formatFilter.getToolTipText()); fg.add(b); fseg.add(b); if (i == 0) b.setSelected(true);
       b.addActionListener(e -> formatFilter.setSelectedIndex(k));
     }
     // Scenario view (Mark, 10 Nov 2026): the painted battlefield (VASSAL) or GMT's printed setup sheet (GMT), Terrain only,
