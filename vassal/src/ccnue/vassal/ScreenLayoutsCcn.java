@@ -53,6 +53,7 @@ final class ScreenLayoutsCcn {
       ScreenLayouts.start("ccnue");
       lastSig = ScreenLayouts.signature();
       m.layoutsStarted = true;
+      PreGameBar.apply();   // the kept chat place may have just opened the chat: none on the Start Screen
       if (m.shownCard != null) m.fitWindow(m.shownCard);   // the launch size: the page shown, within the screen
     });
     t.start();
