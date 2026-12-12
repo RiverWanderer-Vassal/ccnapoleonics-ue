@@ -1,3 +1,12 @@
+0.1.368 (12 Dec 2026) - Start Screen and browser: a bare toolbar, no chat, the battle map first
+- On the Start Screen and in the scenario browser the toolbar shows only Display…: Vassal's own Undo, Step and server
+  buttons are hidden there too, and so is the Player Aids button (it is under Help). The chat is hidden there, docked or
+  in its own window. On the battlefield everything is back as it was (Mark, 12 Dec 2026).
+- The scenario browser gives the battle map the room: the map is as tall as the column's width allows, leaving the two
+  army cards and a few lines of the battle's details below it (they scroll), and the list's column is no wider than it
+  needs (each of All, Standard, EPIC and Grand Battles as wide as its word) (Mark, 12 Dec 2026: "The battle map is the
+  priority, for space, leaving enough for the army set up and buttons").
+
 0.1.367 (11 Dec 2026) - The card in the instruction bar grows with the window
 - The bar above the battlefield, and the card's face shown in it when a card is raised, now scale with the window: 6% of
   its height (up to 90 pixels), never less than two lines. On the 13" laptop it stays as in 0.1.365 (card 40 pixels); at

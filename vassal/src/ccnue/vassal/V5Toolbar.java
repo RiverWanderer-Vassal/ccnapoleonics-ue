@@ -160,16 +160,14 @@ final class V5Toolbar {
     finish(m, tb, from);
   }
 
-  /** The game toolbar is laid out: mark it as the game's, add the pre-game bar after it (Mark, 9 Dec 2026), and show
+  /** The game toolbar is laid out: mark it as the game's, add the pre-game bar after it (Mark, 9 Dec 2026; Display only from 12 Dec), and show
    *  whichever fits the card showing now. */
   static void finish(CCNUEModule m, JToolBar tb, int from) {
     PreGameBar.markGame(tb, from);
     PreGameBar.wanted = V5Toolbar::wanted;
     int pre = tb.getComponentCount();
     tb.addSeparator();
-    JButton aids = button(classic ? "v4tb_aids.png" : "v5_tb_aids.png", null, I18n.t(classic ? "ui.v4tb.aidsTip" : "ui.v5tb.aidsAllTip"));
-    aids.addActionListener(e -> PlayerAids.toggle(VASSAL.build.GameModule.getGameModule().getPlayerWindow()));
-    tb.add(aids);
+    // (no Player Aids here: it is under Help; Mark, 12 Dec 2026)
     tb.add(m.preGameDisplayButton(classic ? html2(I18n.t("ui.panel.display")) : I18n.t("ui.panel.display"), icon(classic ? "v4tb_options.png" : "v5_tb_options.png")));
     PreGameBar.markPre(tb, pre);
     update(m);

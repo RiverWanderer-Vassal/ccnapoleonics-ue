@@ -618,10 +618,13 @@ public final class ScenarioBrowser extends JPanel {
     formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); }); lengthFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); });
     search.setName("coach.browser.search"); tree.setName("coach.browser.list"); formatFilter.setName("coach.browser.format"); lengthFilter.setName("coach.browser.length");   // the module tutorial's anchors
     // the format as four segments (All / Standard / Epic / Grand), kept in step with the list's filter
-    JPanel fseg = new JPanel(new GridLayout(1, 0, 0, 0)); fseg.setOpaque(false); ButtonGroup fg = new ButtonGroup();
+    // each segment as wide as its word (not all as wide as the widest), so the list's column is no wider than it needs and
+    // the battle map has the room (Mark, 12 Dec 2026)
+    JPanel fseg = new JPanel(new GridBagLayout()); fseg.setOpaque(false); ButtonGroup fg = new ButtonGroup();
     for (int i = 0; i < formatFilter.getItemCount(); i++) {
       final int k = i; Segment b = new Segment(String.valueOf(formatFilter.getItemAt(i)), i == 0, i == formatFilter.getItemCount() - 1, INK);
-      b.setToolTipText(formatFilter.getToolTipText()); fg.add(b); fseg.add(b); if (i == 0) b.setSelected(true);
+      GridBagConstraints sc = new GridBagConstraints(); sc.gridx = i; sc.weightx = 1; sc.fill = GridBagConstraints.BOTH;
+      b.setToolTipText(formatFilter.getToolTipText()); fg.add(b); fseg.add(b, sc); if (i == 0) b.setSelected(true);
       b.addActionListener(e -> formatFilter.setSelectedIndex(k));
     }
     // Scenario view (Mark, 10 Nov 2026): the painted battlefield (VASSAL) or GMT's printed setup sheet (GMT), Terrain only,
@@ -685,7 +688,11 @@ public final class ScenarioBrowser extends JPanel {
     JPanel lower = new JPanel(new BorderLayout(0, 8)); lower.setOpaque(false);
     lower.add(sideCards, BorderLayout.NORTH); lower.add(ds, BorderLayout.CENTER);
     JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, ps, lower);
-    split.setResizeWeight(0.65); split.setOneTouchExpandable(true); split.setBorder(null); split.setOpaque(false); split.setDividerSize(8);
+    // the battle map first (Mark, 12 Dec 2026: "The battle map is the priority, for space, leaving enough for the army
+    // set up and buttons"): the divider gives the map the height its width can use, the armies and details the rest
+    mapSplit = split; mapArea = ps; mapLower = lower;
+    split.addComponentListener(new java.awt.event.ComponentAdapter() { @Override public void componentResized(java.awt.event.ComponentEvent e) { fitMapSplit(); } });
+    split.setResizeWeight(1.0); split.setOneTouchExpandable(true); split.setBorder(null); split.setOpaque(false); split.setDividerSize(8);
     right.add(split, BorderLayout.CENTER);
     heading.setVerticalAlignment(SwingConstants.TOP); right.add(heading, BorderLayout.NORTH);
     online.addActionListener(e -> { String[] c = selected == null ? null : selected.catalogue(); if (c != null && !c[2].isEmpty()) try { java.awt.Desktop.getDesktop().browse(new java.net.URI(c[2])); } catch (Exception ex) { } });
@@ -1159,6 +1166,20 @@ public final class ScenarioBrowser extends JPanel {
   /** The battle's heading above the battlefield, and its two sides as cards under it. */
   final JLabel heading = TextFit.wrapLabel("");   // a long name or collection wraps (core "Wrap, never truncate")
   final JPanel sideCards = new JPanel(new GridLayout(1, 2, 10, 0));
+  JSplitPane mapSplit; JComponent mapArea, mapLower;
+  /** The map's share of the middle column: as tall as the picture at the column's width needs, but never so tall that
+   *  the two army cards and three lines of the battle's details lose their room (Mark, 12 Dec 2026). */
+  void fitMapSplit() {
+    JSplitPane sp = mapSplit; if (sp == null || sp.getHeight() <= 0 || mapArea.getWidth() <= 0) return;
+    int avail = sp.getHeight() - sp.getDividerSize();
+    int lineH = details.getFontMetrics(details.getFont()).getHeight();
+    int lowerMin = sideCards.getPreferredSize().height + 8 + 3 * lineH + 6;
+    int want = avail;   // no picture yet: as much as can be spared
+    BufferedImage im = preview.im;
+    if (im != null && im.getWidth() > 0) want = (int) Math.ceil((mapArea.getWidth() - MapButtons.W - 12) * (double) im.getHeight() / im.getWidth()) + 6;
+    int at = Math.max(160, Math.min(want, avail - lowerMin));
+    if (Math.abs(sp.getDividerLocation() - at) > 2) sp.setDividerLocation(at);
+  }
   /** A panel that takes any width but only the height it needs (in a vertical box). */
   static class Tight extends JPanel { Tight(LayoutManager l) { super(l); } @Override public Dimension getMaximumSize() { return new Dimension(Integer.MAX_VALUE, getPreferredSize().height); } }
   /** The width of the "your game" column on the right. */
@@ -2048,7 +2069,7 @@ public final class ScenarioBrowser extends JPanel {
     for (JCheckBox v : new JCheckBox[] { lateWar, suvorov }) { if (!v.isEnabled()) v.setSelected(false); if (v.isEnabled()) communityList.add(v); }
     corpsHandBox();
     communityButton.setVisible(communityList.getComponentCount() > 0); communityLabel();
-    preview.setImage(previewImage(s)); battleWindow(); pieces.show(previewGame); ((CardLayout) previewCards.getLayout()).show(previewCards, listOn ? "pieces" : "map"); seatView();
+    preview.setImage(previewImage(s)); SwingUtilities.invokeLater(this::fitMapSplit); battleWindow(); pieces.show(previewGame); ((CardLayout) previewCards.getLayout()).show(previewCards, listOn ? "pieces" : "map"); seatView();
     leadersTour.setVisible(tourStep < 0 && hasLeaders());   // a battlefield with no Leaders has no Leaders tour
     heading.setText("<html><span style='font-size:17pt'><b>" + name(s) + "</b></span>" + (s.date.isEmpty() ? "" : " &nbsp;" + date(s))
         + "<br><span style='color:#5a4c33'>" + s.collection + (s.campaign.isEmpty() ? "" : " · " + s.campaign) + (s.designer.isEmpty() ? "" : " · " + s.designer)

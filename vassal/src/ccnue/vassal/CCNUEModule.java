@@ -105,7 +105,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.367";
+  public static final String VERSION = "0.1.368";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -703,8 +703,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     AutoLog.seat = this::timelineSeat;
     aids.addActionListener(e -> PlayerAids.toggle(gm.getPlayerWindow()));
     if (v5Look()) V5Toolbar.install(this, gm.getToolBar());   // the v4 and v5 styles: v5's toolbar (its Player Aids among it)
-    else {   // the new look: Player Aids works anywhere; Display before a game (the side panel has its own in a game)
-      JToolBar tb = gm.getToolBar(); tb.add(aids);
+    else {   // the new look: Player Aids on the battlefield (off it, Help has it: Mark, 12 Dec 2026); Display before a game
+      // (the side panel has its own in a game)
+      JToolBar tb = gm.getToolBar(); tb.add(aids); PreGameBar.game.add(aids);
       int pre = tb.getComponentCount(); tb.add(preGameDisplayButton(I18n.t("ui.panel.display"), null)); PreGameBar.markPre(tb, pre); PreGameBar.apply();
     }
     // no Play online or Resync on the toolbar (#361, Mark 14 Nov 2026): hosting and joining go through Browse scenarios ›
