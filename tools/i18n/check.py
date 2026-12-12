@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Check a translation JSON against en.json: same keys, same {n} placeholders, valid plural blocks, HTML tags kept.
 Usage: python3 check.py <lang>   (reads tools/i18n/<lang>.json). Prints problems; exit 1 if any."""
 import json, re, sys, os

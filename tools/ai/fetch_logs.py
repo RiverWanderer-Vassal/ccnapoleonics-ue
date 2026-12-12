@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 import subprocess, hashlib, os, json, sys
 sys.path.insert(0,'tools/ai')
 import extract

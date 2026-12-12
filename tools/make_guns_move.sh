@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 # The guns' movement sound (Mark, 5 Dec 2026: "please cut the wibbly-wobbly from artillery movement"): the team's
 # hooves only, no wheel rumble or creak (tools/sounds_real.py's limbers had a rumble swelling 2.4 times a second).
 # Made from the gallop (snd_gallop.wav, CC0 strides: tools/sounds_real.py) slowed to a heavier team's pace, a little

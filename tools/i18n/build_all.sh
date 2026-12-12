@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 # Writes engine/src/ccnue/i18n/ccnue_<lang>.properties for the 11 languages from tools/i18n/<lang>.json plus GMT's wording
 # (tools/i18n/gmt, fetched by tools/get-scenarios.sh). The .properties files are generated and git-ignored.
 set -euo pipefail

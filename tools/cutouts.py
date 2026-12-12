@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Cut the figure pictograms out of the HQ unit stickers: drop the sky/ground background,
 the coloured bottom label strip and the small class icons, keeping only the figures."""
 import sys, os, glob

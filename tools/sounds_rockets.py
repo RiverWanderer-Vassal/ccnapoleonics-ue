@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Congreve rocket candidates for the British Rocket Battery (Mark, 20 Nov 2026: "Rockets will need their own sound
 effect. auditions open."). Synthesised (no recordings, so nothing to credit); the burst of D borrows the module's own
 cannon (art/snd_cannon.wav, from the CC0 "Cannon fire" by Thimras), shortened and thinned.

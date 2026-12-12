@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The Classic Vassal toolbar's icons and the Courier Rack (Mark, 28 Nov 2026: v4 players get "the model Epic v4 toolbar
 layout"), copied from the Epic v4 module's images folder (public repo RiverWanderer-Vassal/ccnapoleonicsEpic, dist/images;
 a copy is kept in iCloud CCUE/CCN/src/v4-toolbar-art and /mnt/project-files/ccn-ue-art/v4-toolbar) into art/ (git-ignored:

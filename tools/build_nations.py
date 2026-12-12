@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Unit art from the sticker sources, for every army (the base game's included): mini blocks (tools/blocks.py), labels
 and figure cut-outs.
 python3 build_nations.py [--minis-only] <dir>:arc26|hq|arc ... <out dir>

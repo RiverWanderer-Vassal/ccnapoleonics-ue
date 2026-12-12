@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The unit and Leader block pictures (art/mini_<nation>_<CODE>.png), drawn true to the rule book (Mark, 11 Nov 2026).
 
 Sizes (2026 rule book): infantry 18 x 18 x 8 mm, cavalry 22 x 22 x 8, artillery 28 wide x 22 high x 8, Leaders 22 wide

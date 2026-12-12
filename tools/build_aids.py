@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Player aids from the stand-alone 2026 cards (Mark, 4 Nov 2026: 300 dpi, exact).
 
 Usage: python3 tools/build_aids.py <folder with the 2026 PDFs> <art folder> [dpi]

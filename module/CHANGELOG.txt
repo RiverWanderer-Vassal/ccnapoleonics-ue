@@ -1,3 +1,22 @@
+0.1.369 (12 Dec 2026) - GMT Games' Fan Creation Policy: notice, rule books as links, licences
+- GMT notice, as GMT's Fan Creation Policy asks, in Help › About (wrapped), the licence and the README: "Vassal module
+  produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx)." "All original game content for
+  Commands & Colors: Napoleonics is copyright and TM GMT Games, LLC, and may be used only under that policy." "An unofficial
+  community project; not an official GMT Games release." (Mark, 12 Dec 2026)
+- The module no longer carries GMT rules text: the rules pages for each format (EPIC, Grand Battles and their 2 and 4
+  player variants, Power of Three, the CDG Solo System) and the CDG Solo System PDFs are gone. Help › Rules and More… ›
+  Rules for this game open GMT's own published copies on gmtgames.com in the browser: the Rules of Play, Generals,
+  Marshals & Tacticians (new in the menu), EPIC, Grand Battles, Power of Three and the CDG Solo System Pack 2 rules and
+  playsheets. The box and component art, and the reference cards in Player Aids, stay.
+- Reusing this module: the licence, the repository's LICENSE and README now say that anyone reusing material from the
+  module may reuse GMT Games' content in it only under GMT's Fan Creation Policy, whatever licence covers the code
+  (Mark, 12 Dec 2026).
+- Licences: the game's own code (rules engine, computer opponents, interface, help, tools) is now under the Fan Module
+  Source Licence 1.0: play Commands & Colors: Napoleonics in Vassal or CyberBoard only, within GMT's policy, free of charge;
+  no ports to other platforms and no commercial use. The shared UE core stays LGPL 2.1. Both texts are in the module
+  (LICENSE-FAN-MODULE.md, LICENSE-LGPL-2.1.txt) and Help › About › Licence says which covers what. Nothing in play
+  changes.
+
 0.1.368 (12 Dec 2026) - Start Screen and browser: a bare toolbar, no chat, the battle map first
 - On the Start Screen and in the scenario browser the toolbar shows only Display…: Vassal's own Undo, Step and server
   buttons are hidden there too, and so is the Player Aids button (it is under Help). The chat is hidden there, docked or

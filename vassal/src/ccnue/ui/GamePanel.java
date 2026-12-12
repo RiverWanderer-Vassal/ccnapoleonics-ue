@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.ui;
 import ccue.engine.Side;
 import ccue.engine.Msg;
@@ -565,9 +566,9 @@ public final class GamePanel extends JPanel {
       opts.setToolTipText(Tip.wrap(I18n.t("ui.panel.optsSession")));
       for (ViewOptions.Opt o : ViewOptions.GAME) { if (o == ViewOptions.Opt.QUICK_START || ViewOptions.locked(o)) continue; JCheckBoxMenuItem it = new JCheckBoxMenuItem(o.text(), o == ViewOptions.Opt.LOG_POINTERS && !ViewOptions.chosen(o) ? !c.otherPlayerConnected() : ViewOptions.on(o)); /* log pointers until chosen: on for a game by email (Mark, 22 Nov 2026) */ it.addActionListener(ev -> ViewOptions.setQuiet(o, it.isSelected())); opts.add(it); }
       m.add(opts);
-      // the rule book for this game's format (EPIC, Grand Battles and their variants)
-      if (c.game() != null && RuleBook.html(c.game()) != null) { JMenuItem rb = new JMenuItem(I18n.t("ui.rules.title")); rb.setToolTipText(Tip.wrap(I18n.t("ui.rules.tip"))); rb.addActionListener(ev -> RuleBook.show(this, c.game())); m.add(rb); }
-      if (c.game() != null && RuleBook.html(c.game().soloRulesKey()) != null) { JMenuItem rb = new JMenuItem(RuleBook.title(c.game().soloRulesKey())); rb.addActionListener(ev -> RuleBook.show(this, c.game().soloRulesKey())); m.add(rb); }   // Power of Three
+      // GMT's rule book for this game's format (EPIC, Grand Battles), on GMT's website (Fan Creation Policy, 12 Dec 2026)
+      if (c.game() != null && RuleBook.urls(c.game()) != null) { JMenuItem rb = new JMenuItem(I18n.t("ui.rules.title")); rb.setToolTipText(Tip.wrap(I18n.t("ui.rules.tip"))); rb.addActionListener(ev -> RuleBook.show(this, c.game())); m.add(rb); }
+      if (c.game() != null && RuleBook.urls(c.game().soloRulesKey()) != null) { JMenuItem rb = new JMenuItem(RuleBook.title(c.game().soloRulesKey())); rb.addActionListener(ev -> RuleBook.show(this, c.game().soloRulesKey())); m.add(rb); }   // Power of Three
       // multiplayer: swap seats (a special: set your hand aside and play an empty seat on your side, then go back)
       Game gm = c.game();
       if (gm != null && Dispatches.on(gm)) { JMenuItem di = new JMenuItem(I18n.t("ui.dsp.menu")); di.setToolTipText(Tip.wrap(I18n.t("ui.dsp.menuTip"))); di.addActionListener(ev -> DispatchWindow.show(this)); m.add(di); }

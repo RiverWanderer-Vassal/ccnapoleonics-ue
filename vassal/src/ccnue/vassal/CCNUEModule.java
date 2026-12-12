@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.vassal;
 import ccue.vassal.ChatLog;
 import ccue.vassal.DiceService;   // core's dice client (core v0.6.5, #146)
@@ -105,7 +106,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.368";
+  public static final String VERSION = "0.1.369";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -873,11 +874,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     @Override public void actionPerformed(java.awt.event.ActionEvent e) { ccnue.ui.RuleBook.show(GameModule.getGameModule().getPlayerWindow(), key); }
   }
   final List<RulesItem> rulesItems = new ArrayList<>();
-  /** Help › Rules › Solo Rules (CDG) (Mark, 29 Nov 2026: "include a link to the solo rules and relevant player sheet
-   *  (combined)"; core standards, "Rules in Help"): GMT's CDG Rules Summary with this game's playsheet, one PDF for
-   *  standard battles and one for EPIC and Grand Battles (art/cdg_rules_ccn*.pdf, built by tools/make_cdg_rules.py). Only
-   *  the full builds carry them (GMT sells the CDG packs); without one the item opens GMT's page for the pack. In a game, only
-   *  the format's own is live, and only with the CDG Solo System. */
+  /** Help › Rules › Solo Rules (CDG) (Mark, 29 Nov 2026: "include a link to the solo rules and relevant player sheet"):
+   *  GMT's published CDG Solo System Pack 2 Rules Summary and playsheets (which hold the CCN and EPIC Napoleonics ones),
+   *  in the browser; the module carries no copy (GMT's Fan Creation Policy; Mark, 12 Dec 2026). In a game, only the
+   *  format's own is live, and only with the CDG Solo System. */
   static final class PdfItem extends AbstractAction {
     final String file; final boolean epic;
     PdfItem(String label, String file, boolean epic) { super(label); this.file = file; this.epic = epic; }
@@ -891,19 +891,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/CDG_Solo_Pack2/CDG_Solo_System_Pack2_Playsheets.pdf" };
     @Override public void actionPerformed(java.awt.event.ActionEvent e) {
       Coach.signal("rules.open");   // the module tutorial
-      if (!present(file)) { for (String u : GMT_CDG_URLS) VASSAL.tools.BrowserSupport.openURL(u); return; }
-      java.awt.Window w = GameModule.getGameModule().getPlayerWindow();
-      Thread t = new Thread(() -> {   // nothing slow on the UI thread (core standards)
-        try (InputStream in = GameModule.getGameModule().getDataArchive().getInputStream("art/" + file)) {
-          java.io.File dir = new java.io.File(System.getProperty("java.io.tmpdir"), "ccnue-rules"); dir.mkdirs();
-          java.io.File f = new java.io.File(dir, file);
-          java.nio.file.Files.copy(in, f.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-          java.awt.Desktop.getDesktop().open(f);
-        } catch (Exception | LinkageError ex) {
-          SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(w, I18n.t("ui.rules.cdgPdfFailed", String.valueOf(ex.getMessage())), String.valueOf(getValue(NAME)), JOptionPane.WARNING_MESSAGE));
-        }
-      }, "ccnue-open-pdf");
-      t.setDaemon(true); t.start();
+      // GMT's published copies, never a copy in the module (GMT's Fan Creation Policy; Mark, 12 Dec 2026)
+      for (String u : GMT_CDG_URLS) VASSAL.tools.BrowserSupport.openURL(u);
     }
   }
   final List<PdfItem> pdfItems = new ArrayList<>();
@@ -917,11 +906,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       rulesMenu.add(new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.rules.rulesOfPlay")) {
         @Override public void actionPerformed(java.awt.event.ActionEvent e) { Coach.signal("rules.open"); VASSAL.tools.BrowserSupport.openURL(RULES_URL); }
       }));
+      rulesMenu.add(new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.rules.tacticians")) {   // Expansion 5 (12 Dec 2026)
+        @Override public void actionPerformed(java.awt.event.ActionEvent e) { Coach.signal("rules.open"); VASSAL.tools.BrowserSupport.openURL(ccnue.ui.RuleBook.TACTICIANS); }
+      }));
       rulesItems.add(new RulesItem(I18n.t("ui.rules.epic"), "epic", "epic2"));
       rulesItems.add(new RulesItem(I18n.t("ui.rules.grand"), "gb", "gb8"));
       rulesItems.add(new RulesItem(I18n.t("ui.rules.soloPo3"), "solo-po3", "solo-po3"));
-      rulesItems.add(new RulesItem(I18n.t("ui.rules.soloCdg"), "solo-cdg", "solo-cdg"));   // GMT's CDG Solo System (Mark, 29 Nov 2026)
-      for (RulesItem it : rulesItems) if (ccnue.ui.RuleBook.html(it.key) != null) rulesMenu.add(new VASSAL.tools.menu.MenuItemProxy(it));
+      for (RulesItem it : rulesItems) if (ccnue.ui.RuleBook.urls(it.key) != null) rulesMenu.add(new VASSAL.tools.menu.MenuItemProxy(it));
       for (PdfItem it : new PdfItem[] { new PdfItem(I18n.t("ui.rules.cdgPdf"), "cdg_rules_ccn.pdf", false), new PdfItem(I18n.t("ui.rules.cdgPdfEpic"), "cdg_rules_ccn_epic.pdf", true) })
         { pdfItems.add(it); rulesMenu.add(new VASSAL.tools.menu.MenuItemProxy(it)); }
     }
@@ -931,7 +922,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     for (RulesItem it : rulesItems) {
       String k = it.prefix.startsWith("solo-") ? (it.prefix.equals(solo) ? solo : null) : own != null && own.startsWith(it.prefix) ? own : null;
       if (game == null) { it.key = it.prefix.equals("epic") ? "epic2" : it.prefix.equals("gb") ? "gb8" : it.prefix; it.setEnabled(true); }
-      else { if (k != null && ccnue.ui.RuleBook.html(k) != null) it.key = k; it.setEnabled(k != null && ccnue.ui.RuleBook.html(k) != null); }
+      else { if (k != null && ccnue.ui.RuleBook.urls(k) != null) it.key = k; it.setEnabled(k != null && ccnue.ui.RuleBook.urls(k) != null); }
     }
   }
   /** Tools: the module's utilities below Vassal's dividing line (Start Screen, Convert a v4 or v5.1 game… in the full
@@ -1066,8 +1057,20 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** Help › About's name: the Guest Module's own ("About the CCN UE Guest Module"), else the module's. */
   static String aboutTitle() { return guest() ? I18n.t("ui.guest.aboutTitle") : I18n.t("ui.about.menu", MODULE_NAME); }
-  /** The copyright notice (GMT's terms; Mark Benson's own work all rights reserved): one line in the chat at start-up. */
-  static final String NOTICE = "Commands & Colors: Napoleonics is designed by Richard Borg and published by GMT Games, LLC; game material \u00a9 GMT Games, LLC, used under GMT's terms for electronic versions. Unofficial: not a GMT product and not endorsed by GMT Games or Richard Borg. Module \u00a9 2026 Mark Benson, all rights reserved. See Help \u203a About \u203a Licence.";
+  /** GMT Games' Fan Creation Policy notice (Mark, 12 Dec 2026): these three lines, in Help › About (wrapped, never cut
+   *  off), LICENSE.txt and the README. */
+  public static final String[] GMT_NOTICE = {
+      "Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).",
+      "All original game content for Commands & Colors: Napoleonics is copyright and TM GMT Games, LLC, and may be used only under that policy.",
+      "An unofficial community project; not an official GMT Games release." };
+  /** The notice for an HTML label (About's line, which wraps). */
+  static String gmtNoticeHtml() {
+    StringBuilder b = new StringBuilder();
+    for (String l : GMT_NOTICE) { if (b.length() > 0) b.append("<br>"); b.append(l.replace("&", "&amp;").replace("<", "&lt;")); }
+    return b.toString();
+  }
+  /** The notice in the chat at start-up: GMT's three lines, then where the licence is. */
+  static final String NOTICE = String.join(" ", GMT_NOTICE) + " See Help \u203a About \u203a Licence.";
   /** Help > Licence: LICENSE.txt from the module, in English (the legal text is not translated). */
   void showLicence() {
     String text;
@@ -1112,7 +1115,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    *  off, and not offered. Dice go to the dice tray, as in v5. */
   static final Set<ViewOptions.Opt> OFF_PUBLIC = EnumSet.of(ViewOptions.Opt.BATTLE_CLOSEUP, ViewOptions.Opt.CLOSEUP_FIGURES, ViewOptions.Opt.ANIMATION, ViewOptions.Opt.FIGURES,
       ViewOptions.Opt.FIGURE_BASES, ViewOptions.Opt.DICE_ON_BOARD, ViewOptions.Opt.MOVE_ANIM, ViewOptions.Opt.AI_WHY);
-  static final String RULES_URL = "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/ccn/CCN-Rules_4thEd_2023.pdf";
+  static final String RULES_URL = ccnue.ui.RuleBook.RULES;
   /** Help > About (Mark, 9 Nov 2026): the About picture with buttons straight to the rules, the player aids and the game
    *  at GMT (VASSAL's own About screen shows only the picture). */
   void showAbout() { showAboutPage(); }
@@ -1221,7 +1224,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     a.picture = aboutPicture(); a.pictureAreas = ccnue.ui.GmtBoxes.aboutAreas();   // each box opens its own GMT page
     // the Guest moniker (core "The Guest Module"), the full build's label for the testers, else the version
     a.versionLine = guest() ? I18n.t("ui.guest.title", VERSION) : !PUBLIC ? I18n.t("ui.about.fullBuild", VERSION) : "Ultimate Edition for Vassal \u00b7 v" + VERSION;
-    a.line = st("about.line");
+    a.line = st("about.line") + "<br><br>" + gmtNoticeHtml();   // GMT's Fan Creation Policy notice, wrapped (Mark, 12 Dec 2026)
     a.buttons.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.about.credits"), null, () -> showCredits(owner)));
     if (!guest()) a.buttons.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.box.find"), null, () -> ccnue.ui.GmtBoxes.show(owner)));   // the Guest carries no box covers
     a.buttons.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.module.menuLicence"), null, this::showLicence));

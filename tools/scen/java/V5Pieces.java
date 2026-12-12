@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 import VASSAL.tools.SequenceEncoder;
 import java.nio.file.*; import java.util.*;
 /** Dump the pieces of a decoded v5 save as JSON lines: map, x, y, and each trait's (type, state), outermost first. */

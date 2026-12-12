@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 # Build CCNapoleonicsUltimate.vmod: engine + UI + VASSAL classes, art, buildFile, moduledata.
 #   tools/package.sh <ver>          the full module and the source bundle (commit first: the bundle holds the history)
 #   tools/package.sh <ver> --guest  the Guest Module, build/CCNapoleonicsUltimate-Guest.vmod (Mark, 22 Nov 2026: "can CCN
@@ -44,7 +45,8 @@ for c in $ROOT/build/hush/VASSAL/tools/*.class; do cp "$c" $ROOT/build/mod/ccnue
 compgen -G "$ROOT/engine/src/ccnue/scenarios/*.txt" >/dev/null && compgen -G "$ROOT/docs/rules/*-src.txt" >/dev/null && [ -f "$ROOT/art_extra/ccnnet_logo.png" ] || bash $ROOT/tools/get-scenarios.sh
 bash $ROOT/tools/i18n/build_all.sh
 mkdir -p $ROOT/build/mod/ccnue/i18n && cp $ROOT/engine/src/ccnue/i18n/*.properties $ROOT/build/mod/ccnue/i18n/
-python3 $ROOT/tools/rules/build.py >/dev/null && mkdir -p $ROOT/build/mod/ccnue/rules && cp $ROOT/engine/src/ccnue/rules/*.html $ROOT/build/mod/ccnue/rules/   # the rule book for each game format
+# no rules pages: GMT's rule books are linked, never carried (GMT's Fan Creation Policy; Mark, 12 Dec 2026)
+rm -rf $ROOT/build/mod/ccnue/rules
 mkdir -p $ROOT/build/mod/ccnue/scenarios && cp $ROOT/engine/src/ccnue/scenarios/*.txt $ROOT/engine/src/ccnue/scenarios/*.tsv $ROOT/build/mod/ccnue/scenarios/
 mkdir -p $ROOT/build/mod/ccnue/plans && cp $ROOT/engine/src/ccnue/plans/*.plan $ROOT/build/mod/ccnue/plans/   # battle plans for the Stronger (bot thread, 15 Nov 2026)
 mkdir -p $ROOT/build/mod/ccnue/lessons && cp $ROOT/engine/src/ccnue/lessons/*.txt $ROOT/build/mod/ccnue/lessons/   # the tutorial's lessons
@@ -71,16 +73,15 @@ fi
 # the art in art/ and the sounds in sounds/, not images/ (core standards, "Art outside images/"; Mark, 25 Nov 2026):
 # Vassal slices every picture in images/ into tiles on a new version's first opening, and none of ours is drawn from
 # them. images/ keeps only what Vassal itself shows: the About picture and the module's icon (buildFile aboutImage)
-# the full builds carry GMT's CDG Solo System PDFs (Help › Rules › Solo Rules): made by tools/make_cdg_rules.py
-[ -n "$GUEST" ] || [ -n "$PUB" ] || [ -f "$ROOT/art/cdg_rules_ccn.pdf" ] && [ -f "$ROOT/art/cdg_rules_ccn_epic.pdf" ] || [ -n "$GUEST" ] || [ -n "$PUB" ] || { echo "art/cdg_rules_ccn*.pdf missing: run tools/make_cdg_rules.py <cdg-solo-pack2 folder> art"; exit 1; }
 rm -rf $ROOT/build/vmod/images $ROOT/build/vmod/art $ROOT/build/vmod/sounds; mkdir -p $ROOT/build/vmod/images $ROOT/build/vmod/art $ROOT/build/vmod/sounds
 cp $ROOT/art/* $ROOT/build/vmod/art/
 cp $ROOT/art_extra/* $ROOT/build/vmod/art/ 2>/dev/null || true
 for x in wav mp3 ogg; do mv $ROOT/build/vmod/art/*.$x $ROOT/build/vmod/sounds/ 2>/dev/null || true; done
 [ -n "$PUB" ] && rm -f $ROOT/build/vmod/art/fig_* $ROOT/build/vmod/art/avatar_*
 [ -n "$GUEST" ] && rm -f $ROOT/build/vmod/art/box_*   # no box covers in the Guest (data only: GmtBoxes stays)
-# GMT's CDG Solo System PDFs (Help › Rules › Solo Rules, tools/make_cdg_rules.py): full builds only, GMT sells the packs
-{ [ -n "$GUEST" ] || [ -n "$PUB" ]; } && rm -f $ROOT/build/vmod/art/cdg_rules_*
+# no GMT rule book, playbook or CDG Solo System PDF in any build (GMT's Fan Creation Policy; Mark, 12 Dec 2026): Help ›
+# Rules opens GMT's published copies
+find $ROOT/build/vmod -iname '*.pdf' -print -delete | sed 's|^|left out: |'
 python3 $ROOT/tools/about_version.py $ROOT/art/about.png $ROOT/build/vmod/images/about.png $VER   # the About screen shows this version (Mark, 5 Nov 2026)
 rm -f $ROOT/build/vmod/art/about.png; mv $ROOT/build/vmod/art/ue_tile.png $ROOT/build/vmod/images/
 python3 -c "import mozjpeg_lossless_optimization, oxipng" 2>/dev/null || pip install -q --break-system-packages mozjpeg-lossless-optimization pyoxipng
@@ -108,7 +109,8 @@ else
   SRC=src
 fi
 rm -f $ROOT/build/$OUT
-(cd $ROOT/build/vmod && cp $ROOT/module/CHANGELOG.txt $ROOT/module/CREDITS.txt $ROOT/module/SOUND_CREDITS.txt $ROOT/module/LICENSE.txt . && zip -qr -X ../$OUT buildFile.xml moduledata images art sounds $PKGS $SRC CHANGELOG.txt CREDITS.txt SOUND_CREDITS.txt LICENSE.txt)
+# the full licence texts travel with every copy of the module (LICENSE-FAN-MODULE.md, section 1.4; Mark, 12 Dec 2026)
+(cd $ROOT/build/vmod && cp $ROOT/module/CHANGELOG.txt $ROOT/module/CREDITS.txt $ROOT/module/SOUND_CREDITS.txt $ROOT/module/LICENSE.txt $ROOT/LICENSE-FAN-MODULE.md $ROOT/LICENSE-LGPL-2.1.txt . && zip -qr -X ../$OUT buildFile.xml moduledata images art sounds $PKGS $SRC CHANGELOG.txt CREDITS.txt SOUND_CREDITS.txt LICENSE.txt LICENSE-FAN-MODULE.md LICENSE-LGPL-2.1.txt)
 # every class compiled must be in the module (a missing one stops the module loading in VASSAL); the Guest's left-out ones excepted
 MISSING=$(comm -23 <(cd $ROOT/build/mod && find . -name '*.class' | sed 's|^\./||' | sort) <(unzip -Z1 $ROOT/build/$OUT | grep '\.class$' | sort) | { if [ -n "$GUEST" ]; then grep -Ev "$GUEST_GONE" || true; elif [ -n "$PUB" ]; then grep -Ev "$PUB_GONE" || true; else cat; fi; } | head -5)
 if [ -n "$MISSING" ]; then echo "PACKAGE INCOMPLETE: classes missing from the .vmod:"; echo "$MISSING"; exit 1; fi

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Write a language's entries (JSON dict) as a UTF-8 .properties bundle: python3 write_props.py <lang> <in.json>"""
 import json, sys, os
 lang, src = sys.argv[1], sys.argv[2]

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """List pieces on the Main Map of a decoded v5 save, with hex (col,row): python3 extract.py decoded.txt"""
 import sys, re, json
 s = open(sys.argv[1]).read()

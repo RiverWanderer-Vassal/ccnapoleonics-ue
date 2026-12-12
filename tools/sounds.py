@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Synthesise the battlefield sound effects (no samples needed): python3 sounds.py <art dir>
 Musket volley (crackle of shots + rolling echo), cannon (low boom + whistle-free rumble), cavalry gallop
 (irregular hoof thuds, non-musical), marching infantry (soft tramp), artillery limbers (wheel rumble),

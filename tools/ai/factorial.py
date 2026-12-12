@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Reads ccnue.results.Factorial's CSV: main effects, two-way interactions and the mixes (bot thread).
 
    python3 tools/ai/factorial.py factorial.csv [--stalls half|loss|drop]

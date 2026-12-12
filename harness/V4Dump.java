@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 /**
  * Epic v4 import, step 1 (9 Nov 2026, Friedland): load a v4 save in the v4 module headless and dump every piece (map,
  * x,y, location, BasicName, name, the listed properties, markers and dynamic properties) for tools/legacy/v4_to_ue.py.

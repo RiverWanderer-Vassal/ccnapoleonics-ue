@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Scenario source audit (Nov 2026): compare every module scenario, as a new game sets it up, with its
 commandsandcolors.net battle-notes page (tools/scen/ccnnet/pages/<code>.html).
 

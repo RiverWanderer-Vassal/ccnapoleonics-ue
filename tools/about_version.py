@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Stamp the module version on the About screen (Mark, 5 Nov 2026: the About version follows every release).
 
 python3 tools/about_version.py <about.png in> <about.png out> <version>

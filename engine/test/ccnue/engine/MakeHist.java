@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.engine;
 /** Epic v4 import, step 2: a UE history from the scenario, the options and the CONVERT payload (tools/legacy/v4_to_ue.py).
  *  MakeHist SCEN OPTS payload.txt "source" "reason" history.txt */

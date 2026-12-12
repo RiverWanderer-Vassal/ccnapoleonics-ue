@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Merge commandsandcolors.net's scenario data (catalogue.json from fetch_pages.py) with the v5 module's scenario list
 (v5_scenarios.xml: set, period, date, type, historical winner) into engine/src/ccnue/scenarios/catalogue.tsv.
 Columns: code, title, url, games, top%, bottom%, avgVpTop, avgVpBottom, author, box, category, armies(;), tags(;),

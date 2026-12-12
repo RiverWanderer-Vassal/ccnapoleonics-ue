@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Build the CCN v6 module art from Mark's HQ source graphics.
 
 Minis: each unit sticker becomes a wooden block (front face with the sticker, top and side), true to the rule book's

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Fit LearnedScore's corrections (bot thread, 10 Dec 2026) from LearnData's self-play positions.
 
 logit P(side to move wins) = b + a * score + sum_i w_i * f_i, with Stronger's score as the main term and an L2 penalty

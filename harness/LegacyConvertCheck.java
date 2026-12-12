@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 /**
  * CCN 5.2 converter check (Mark, 23 Nov 2026): every v4.2.11 / v5.1.0-beta17 file given (saves, logs, or folders of them)
  * read, its scenario found and converted; the CONVERT applied to the scenario's game, replayed, and the position compared

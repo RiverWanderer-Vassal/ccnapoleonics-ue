@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Make blank card faces for translated rendering.
 For each card scan in <art>, find the printed title and text with tesseract, erase them (inpainting the
 parchment), and write card_<NAME>_blank.png plus card_layout.json with the title and text boxes.

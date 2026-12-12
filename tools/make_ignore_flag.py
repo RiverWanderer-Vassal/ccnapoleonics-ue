@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The official "May Ignore" flag (Mark, 1 Dec 2026: "use the official GMT ignore flag icon please"), cut from GMT's
 2026 French Army Reference Card (the Grenadier row's May Ignore column), on a transparent background.
 

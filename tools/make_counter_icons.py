@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The Iron Will, Guerrilla Action and Battalion Mass counters, for the side bars' counts (Mark, 19 Nov 2026: "iron will -
 use the games counter image for an icon (same applies to Battalion Mass and Guerrilla action token)"), large enough to
 show on mouseover ("there's better art in GMT HQ": Mark's `~/Documents/C&C Napoleonics/CCN HQ` on his iMac).

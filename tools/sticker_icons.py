@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The 2026 sticker icons (Light Infantry bugle, Grenadier grenade, Heavy Cavalry helmet, Horse Artillery horse head):
 found on a sticker and painted out, so the figure cut-outs (fig_*) are made from a sticker without its icon (Mark,
 11 Nov 2026: the figures kept a faint ring where the old clean-up removed the bugle).

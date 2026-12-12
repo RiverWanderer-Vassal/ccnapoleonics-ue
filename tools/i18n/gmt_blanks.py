@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Blank faces for the green GMT-deck Command cards (gmt_<NAME>.jpg) and the Tactician cards (tac_<NAME>.jpg,
 tac_<NAME>_classic.jpg), so that CardFaces can draw them in the module's other languages, as card_blanks.py does for
 the base deck.

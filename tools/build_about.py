@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The About screen (art/about.png): the base game box at the top with the seven expansion boxes fanned out behind it,
 the Commands & Colors: Napoleonics logotype (as on the 2026 combat tables player aid) and the credits.
 python3 build_about.py <boxes dir> <out.png> <version>

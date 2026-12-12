@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Fit the Stronger's position score (EvalFeatures terms) to who won the players' games.
 
 python3 fit_eval_human.py positions.csv [--selfplay tools/ai/models/ccn-core-selfplay-1.txt] [--out model.txt] [--l2 1.0]

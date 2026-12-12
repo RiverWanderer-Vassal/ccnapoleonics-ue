@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.engine;
 import ccue.engine.GameError;
 import ccue.engine.Fair;
@@ -743,7 +744,7 @@ public final class Game {
   }
   // ---------------------------------------------------------------- multiplayer seats (Grand Battles rule book 2025, section 4)
   /** Players in the game: 2 (default), or 4 for EPIC with a Commander in Chief and a sub-commander on each side. */
-  /** The in-game rule book for this game's format (ccnue/rules/<key>.html), or null for a standard game. */
+  /** The key of GMT's rule book for this game's format (ccnue.ui.RuleBook), or null for a standard game. */
   public String rulesKey() {
     int p = players();
     if (board.isGrand()) {

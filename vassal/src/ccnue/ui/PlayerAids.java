@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.ui;
 
 import java.awt.*;
@@ -94,8 +95,7 @@ public final class PlayerAids {
     // Austria, Prussia, Special rules — two-page cards as sub-tabs
     ccnue.engine.Game g = game.get();
     if (g != null) { JScrollPane sp = new JScrollPane(BattleNotes.pane(g)); sp.getVerticalScrollBar().setUnitIncrement(20); tabs.addTab(I18n.t("ui.panel.battleNotes"), sp); }
-    String rules = RuleBook.html(g); if (rules != null) tabs.addTab(I18n.t("ui.rules.title"), RuleBook.pane(rules));   // the rules for this game's format
-    String solo = g == null ? null : RuleBook.html(g.soloRulesKey()); if (solo != null) tabs.addTab(RuleBook.title(g.soloRulesKey()), RuleBook.pane(solo));   // Power of Three
+    // (no rules pages: GMT's rule books are linked from Help › Rules and More…, GMT's Fan Creation Policy, 12 Dec 2026)
     // the game's statistics, live (Mark, 11 Nov 2026: "the full page of improved stats (based on CCN v5) as a player aid tab")
     if (g != null) tabs.addTab(I18n.t("ui.aids.tabStats"), new GameStats(game));
     tabs.addTab(I18n.t("ui.colours.title"), BoardColours.pane());   // what the hex outlines mean (Help › Highlighting Key until 0.1.288; Mark, 1 Dec 2026)

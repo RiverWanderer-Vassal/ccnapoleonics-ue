@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """RETIRED (11 Nov 2026): build_nations.py now paints each sticker's icon out before cutting the figures
 (tools/sticker_icons.py), so the cut-outs carry no icon and no ring; these fixes were for the old cut-outs' positions and
 must not be run on the new ones. Kept for the record.

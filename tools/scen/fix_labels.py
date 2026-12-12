@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Re-place place-name labels in converted scenarios (Mark, 4 Nov 2026: labels sat a row too low or too high).
 The v5 saves put a name between hexes, above or below its town, so the label goes to the nearest building hex
 (town, windmill, farm, garden, church, orchard, sand quarry) within about one hex of the text, else the nearest hex.

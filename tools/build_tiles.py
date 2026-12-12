@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Terrain tiles from GMT's printed tile sheets and Alessandro Crespi's tile art (Mark, 10 Nov 2026). Writes into art/
 (git-ignored, GMT art): several pictures per terrain, tile_Hill.png, tile_Hill_2.png ..., which BoardCanvas cycles
 through on each battlefield; the river pieces from the clean tile art.

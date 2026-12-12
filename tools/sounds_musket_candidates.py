@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Musketry candidates for Mark to audition (20 Nov 2026: "I want to review the musketry sound - there's youtube 'live
 map' of the waterloo campaign that has some good ideas"). Ideas only from such videos, never their audio: everything is
 built from the same CC0 black-powder shots as the module's volleys (kurt's "Gunshots", Black Powder.wav;

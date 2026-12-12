@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 /**
  * The display settings in groups and What I've changed (Mark, 26 Nov 2026), in VASSAL: loads the packaged .vmod as
  * LoadCheck does, changes three display settings, then saves pictures of Preferences' display tab (top and scrolled) and

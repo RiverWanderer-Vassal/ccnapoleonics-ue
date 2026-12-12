@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Battle notes from GMT's scenario books (text PDFs), for tools/scen/audit_sources.py.
 
 python3 tools/scen/book_notes.py <book.pdf> <PREFIX> <first number> > book.jsonl   (needs pdfplumber)

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Epic v4 save -> CCN UE converted position (Overrides CONVERT payload).
 
 Input: the piece dump of a v4 save (harness/V4Dump.java: map, x,y, location, BasicName, name, properties, markers),

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 /**
  * Release check (6 Nov 2026, after 0.1.72 could not start): loads the packaged .vmod in VASSAL on its own (nothing but
  * VASSAL on the classpath, as a player loads it), dismisses the first-run name dialog and saves a screenshot. Then look

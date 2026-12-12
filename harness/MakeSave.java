@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 /**
  * Epic v4 import, step 3: load a UE history (start + the CONVERT override) in the packaged UE module, put each player on
  * his side (id|name|side, the ids from the old save's roster) and save it.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 import re, sys, os
 OUT = '/home/claude/ccnue/engine/src/ccnue/scenarios'
 D = '/home/claude/v5c/out'
