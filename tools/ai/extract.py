@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Extract a CCN v4/v5 VASSAL log's chat into events (one JSON per log): turns, cards, attacks, rolls, hits, squares,
 flags, Short Supply targets. Undone lines (UNDO: * <line>) remove the matching earlier event.
 python3 -I extract.py <vlog> <out.json>"""

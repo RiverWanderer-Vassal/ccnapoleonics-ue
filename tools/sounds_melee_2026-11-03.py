@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 # The two infantry melee sounds Mark chose on 3 Nov 2026 (art/snd_melee_small.wav = sample A, art/snd_melee_large.wav = sample B)
 # were rendered by this script (melee2, melee3) and are kept as rendered; re-running it needs the output directory as cwd.
 import sys, os

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Make the two Victory Banner calls (Mark, 5 Nov 2026), synthesised here so they carry no rights at all:
 
   snd_banner_gain.wav  a short natural-bugle flourish (no valves: the harmonic series of a C bugle, as the period's

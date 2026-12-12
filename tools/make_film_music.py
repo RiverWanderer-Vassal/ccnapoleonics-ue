@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The battle films' opening music and ending sound for the Napoleonic wars, played on real recorded instruments: the VS
 Chamber Orchestra Community Edition (VSCO-2 CE, by Sam Gossner and Simon Dalzell, released CC0 1.0: no rights reserved,
 so a film can go on YouTube). Fifes (piccolo), oboes, clarinets, bassoons, natural trumpets, horns, trombones and serpent

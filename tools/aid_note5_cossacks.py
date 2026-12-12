@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Combat Tables aid, Note 5: add Cossacks (Mark, 18 Nov 2026: "cossacks are a kind of militia but this is a miss";
 a 5th-printing fix, put in the module now).
 

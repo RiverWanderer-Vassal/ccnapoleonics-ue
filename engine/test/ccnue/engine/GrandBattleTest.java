@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.engine;
 import java.nio.file.*; import java.util.*;
 /** Grand Battles with eight players (2025 rules and the first edition): random GB01 games run, replay identically, and every card orders only in its holder's section. */

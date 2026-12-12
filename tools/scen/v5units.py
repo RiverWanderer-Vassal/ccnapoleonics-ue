@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Resolve unit properties (marker traits through prototypes) from the v5 module buildFile: python3 v5units.py buildFile.xml [name...]"""
 import re, html, sys, json
 s = open(sys.argv[1], encoding='utf-8', errors='ignore').read()

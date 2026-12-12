@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The Infantry in Square Track's slots from the CCN rule book (Mark, 6 Dec 2026: "please use the games square track art
 from the base, epic or grand battles rule book - colour adjusted for lead army on each side").
 

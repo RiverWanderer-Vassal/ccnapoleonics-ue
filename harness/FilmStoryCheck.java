@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 // Films: which turns a highlights film shows of the MD15 fixtures, and whether any First Strike-type event falls in a
 // skipped stretch (expect none SKIPPED); also lists Short Supply placements by turn. Compile with -cp "build/mod:$V/*".
 // Run: java -cp "<out>:build/mod:$V/*" FilmStoryCheck harness/fixtures/MD15-*.hist

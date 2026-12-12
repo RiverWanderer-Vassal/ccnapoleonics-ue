@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Convert a v5 scenario (pieces dumped by java/V5Pieces + the save's battle notes) into a v6 scenario text draft.
 python3 v5_to_v6.py <pieces.jsonl> <notes.txt> <code> <collection>  > scenario.txt
 Objectives, exits and national-rule lines are added by hand afterwards (see the generated '# TODO' lines)."""

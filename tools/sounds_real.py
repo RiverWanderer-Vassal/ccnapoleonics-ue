@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Movement sounds from CC0 recordings (OpenGameArt): infantry drums, cavalry gallop, artillery limbers.
 python3 sounds_real.py <dir with snare.wav best_snare_0.wav grass.wav ground.wav> <art dir>
 Sources (CC0): snare.ogg / best_snare_0.mp3 (Spring Spring, OpenGameArt CC0 audio); grass / ground horse gallop strides

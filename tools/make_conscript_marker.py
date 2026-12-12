@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The French Conscript counter (Mark, 11 Nov 2026: "The conscript units should be shown"), cut from GMT's 2026 French
 Army Reference Card: the round counter printed beside its Conscripts note (page 1, under the Infantry & Artillery
 table), a blue disc with a dotted white ring, "FRENCH CONSCRIPTS" and two figures. It is the largest clean print of the

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Every unit's sticker, cut from GMT's 2026 Army Reference Cards (Mark, 11 Nov 2026: the Light Infantry bugle blurred or
 missing on the minis).
 

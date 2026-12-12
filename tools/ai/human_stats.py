@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Human tendencies from extracted logs (ev/*.json): what the bot can be compared against.
 python3 -I human_stats.py <dir of event json> > report"""
 import sys, json, glob, collections

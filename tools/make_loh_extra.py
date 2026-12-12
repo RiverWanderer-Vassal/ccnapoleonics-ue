@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Leaders of Honor portraits that are not in the Inspired Tacticians set (Mark, 2 Dec 2026: "you'll have to try
 wikimedia or somesuch"): Macdonald, Wrede, Nansouty, Thielmann and Schwarzenberg from public-domain works on Wikimedia
 Commons, and Gudin from Mark's own Leaders of Honor collection. Written as loh_<Name>.png, 84 x 106 like

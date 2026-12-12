@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Where a v5 place-name label belongs on the v6 board (Mark, 10 Nov 2026: Vimeiro's name sat a row below its town).
 v5 draws a name between hexes, above or below what it names, so the hex nearest the text is often the wrong one. A name
 goes to the nearest hex of the terrain it names (a river name to a river hex, a hill name to a hill, a wood to a forest,

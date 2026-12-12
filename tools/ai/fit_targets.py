@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Conditional logit over the targets of each human attack: which features explain the players' choices.
 python3 fit_targets.py ha-opts.csv"""
 import sys, csv, numpy as np

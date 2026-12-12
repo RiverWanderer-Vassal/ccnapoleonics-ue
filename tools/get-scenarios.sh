@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 # The scenario set-ups and notes, and the rule-book sources and pages, are GMT Games' and the community designers' material,
 # so they are not in this public repository: they live in the private art repo (RiverWanderer-Vassal/art-gmt,
 # cc-napoleonics/scenarios, rules-src, rules-html, assets (art_extra images and art_src sounds), i18n: the GMT card, Tactician and Army Reference Card wording and scenario names). This fetches them (a shallow, sparse clone into

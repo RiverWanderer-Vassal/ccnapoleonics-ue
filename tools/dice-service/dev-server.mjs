@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 // Local copy of the live dice service for module tests (no Cloudflare): runs the real worker from the service's own
 // repository (RiverWanderer-Vassal/commandsandcolors-dice) with Node's built-in SQLite in memory and a fresh test key.
 //   node dev-server.mjs [port] [path to the service repository]     (default: ../../../commandsandcolors-dice)

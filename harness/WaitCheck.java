@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.vassal;
 import java.awt.*; import javax.swing.*; import VASSAL.build.GameModule; import java.util.*;
 /** The Dock count survives a check that cannot reach the service (8 Dec 2026). */

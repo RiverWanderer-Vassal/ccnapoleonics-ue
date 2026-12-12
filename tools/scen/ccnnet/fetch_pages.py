@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Fetch every scenario page listed on commandsandcolors.net's statistics page and extract its catalogue data.
 python3 fetch_pages.py  -> pages/<code>.html and catalogue.json"""
 import json, re, html, os, time, subprocess

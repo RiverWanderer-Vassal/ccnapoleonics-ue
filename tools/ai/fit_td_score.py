@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """TD(0)-style corrections for LearnedScore (bot thread, 11 Dec 2026): instead of who won (noisy; fitted win scores
 played worse, docs/ai-tactics.md), fit what Stronger's own score will read at the side's next turn start:
   score_next - score = sum_i w_i * f_i  (+ intercept), ridge-regularised, held out by game.

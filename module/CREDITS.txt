@@ -1,5 +1,5 @@
 Commands & Colors: Napoleonics - UE: credits (licence terms: LICENSE.txt)
-- Licence: see LICENSE.txt. Commands & Colors: Napoleonics is designed by Richard Borg and published by GMT Games, LLC; game material (c) GMT Games, LLC, used under GMT's terms for electronic versions. Unofficial: not a GMT product and not endorsed by GMT Games or Richard Borg. Module (c) 2026 Mark Benson, all rights reserved.
+- Licence: see LICENSE.txt. Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx). All original game content for Commands & Colors: Napoleonics is copyright and TM GMT Games, LLC, and may be used only under that policy. An unofficial community project; not an official GMT Games release. Commands & Colors: Napoleonics is designed by Richard Borg and published by GMT Games, LLC. Module (c) 2026 Mark Benson: the game's own code under the Fan Module Source Licence 1.0, the shared UE core under the GNU LGPL 2.1.
 - Ultimate Edition play-testing: Lars-Peder Jensen, Nick Parry.
 - Derived from the rules logic and UI design of the CCN Vassal module version 5, whose credits still apply:
   - Module design & development: Mark Benson. commandsandcolors.net integration & v5 game piece graphics: Alessandro Crespi. Scenario Browser: Bart de Groot.

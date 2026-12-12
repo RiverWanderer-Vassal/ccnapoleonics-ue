@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Automatic checks of the figure cut-outs (fig_*) made from the 2026 card stickers (Mark, 11 Nov 2026: background left
 in the crook of an arm, a lower leg lost, cream trousers eaten). For each sticker, at the sticker's own resolution:
   pocket   background-coloured pixels (exact sky or sand) left inside the figure in a patch of 6 px or more

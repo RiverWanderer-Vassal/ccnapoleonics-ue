@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 /**
  * A layout for each set of screens (core v0.49.0 ScreenLayouts; Mark, 26 Nov 2026), in Vassal: loads the packaged .vmod
  * as LoadCheck does, then plays a monitor plugged in and unplugged by telling ScreenLayouts the screens changed (Xvfb

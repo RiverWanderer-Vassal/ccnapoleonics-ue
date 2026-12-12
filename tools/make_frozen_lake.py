@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The Frozen Lake tile, made from the Lake tile so it needs no art of its own (Mark, 6 Nov 2026: "create a frozen
 looking version of the lake tile"; Eylau playtest, 11 Nov 2026: "Frozen Lake graphic? Please."). The standard lake tile
 in ice colours, with a light crackle texture:

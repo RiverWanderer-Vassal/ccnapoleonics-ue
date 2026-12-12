@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The v4-style hand windows' and Special Window's art (Mark, 23 Nov 2026: "support the UI/UX for hand windows and the
 special window" of v4.2.11), copied from the v4.2.11 module's images folder (tag v4.2.11 of
 RiverWanderer-Vassal/ccnapoleonics, dist/images; a copy is kept in iCloud CCUE/CCN/src/v4-hand-art) into art/ (git-ignored:

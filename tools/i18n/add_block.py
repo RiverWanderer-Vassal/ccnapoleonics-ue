@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Add a feature's block of new keys to every language (cc-ue-core docs/ownership.md, "Adding strings").
 
 python3 add_block.py <block.json>

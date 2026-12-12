@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Batch draft of v6 scenarios from v5.1 saves (Mark, 3 Nov 2026: the v5.1 saves are the definitive copies).
 python3 batch_v5.py <collection> <campaign> <out dir> <save.vsav>...
 For each save: decode, dump the pieces (java V5Pieces), pull the NOTES text (title, history, battle notes), run

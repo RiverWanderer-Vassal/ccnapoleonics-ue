@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The Castle tile, from GMT's 2026 Terrain Tile Effects Chart (Mark, 12 Nov 2026, Q105: "Castle tile from Terrain
 chart"). The chart's second page shows each tile beside its row; this takes the picture on the Castle row, converts it
 from CMYK, fits it to the hex and writes art/tile_Castle.png at the size of the other tiles (325 x 375, cut with the

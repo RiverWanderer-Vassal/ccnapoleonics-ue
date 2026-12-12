@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.vassal;
 import java.nio.file.*; import java.util.*;
 /** The export rule for seats (Mark, 2 Dec 2026). args: ueVmod ueLog v4vmod out [live]: plays the UE log again in v4 and checks the export rule's seats. */

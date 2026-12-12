@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The GMT box covers for Buy the game (Help > About; core `Boxes`, Mark 20 Nov 2026: "use the same Buy game pop as CCA
 ... link the box images each to its GMT games page").
 

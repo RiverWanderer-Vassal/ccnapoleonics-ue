@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Card images for the GMT deck: the green Generals, Marshals & Tacticians Command cards (gmt_<CARD>.jpg, gmt_BACK.jpg)
 and the Tactician cards (tac_<CARD>.jpg, tac_BACK.jpg), from the Classic scans in art_src/cards/classic and the
 redrawn faces in art_src/cards/updated (Updated Design: tac_<CARD>.jpg; Classic alternative kept as tac_<CARD>_classic.jpg

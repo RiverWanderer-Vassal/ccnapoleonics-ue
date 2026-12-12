@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Period sounds from real CC0 recordings, in place of the synthesised musket, cannon and melee (Mark, 17 Nov 2026:
 "improve our sounds ... try and find more period appropriate sounds").
 

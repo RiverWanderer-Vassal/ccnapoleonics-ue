@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Leaders of Honor portraits (Mark, 6 Nov 2026): the Personality card portraits of the Inspired Tacticians repo
 (art/portraits: crops of public-domain paintings; Sharpe AI-generated, directed by Mark), as loh_<Name>.png in the
 module's art folder, 84 x 106 like the historical commander portraits. The module shows them on the Leaders of Honor

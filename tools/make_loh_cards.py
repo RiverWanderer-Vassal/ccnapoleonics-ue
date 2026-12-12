@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Leaders of Honor Personality cards (Mark, 6 Nov 2026): each card's two sides, Front and Fatigued, rendered from the
 Inspired Tacticians v6 card sources (cards/v6/*_L.dc.html, the same renderer as its print deck) as
 pc_<Name>_F.png and pc_<Name>_B.png in the module's art folder (600 x 400). The module shows them in the Personality card

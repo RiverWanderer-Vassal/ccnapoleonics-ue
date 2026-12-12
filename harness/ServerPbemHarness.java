@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 import VASSAL.build.GameModule;
 import ccnue.engine.*;
 import ccnue.engine.Action;

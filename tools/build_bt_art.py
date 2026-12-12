@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Board art for the Breakthrough maps, made from the EPIC board (art/board_epic.jpg, 20 x 11, no printed lines):
 art/board_bt_wide.jpg (17 x 13: MD18 Waterloo, MM07 Hohenlinden) and art/board_bt_deep.jpg (13 x 17: MD02 Vimeiro,
 MD04 Corunna, MD05 Talavera). Whole hex columns are taken out of the middle of the board (the grid repeats every hex

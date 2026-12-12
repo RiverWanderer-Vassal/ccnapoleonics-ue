@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Collect the .vlog (and zipped log) attachment links from the C&C.net Napoleonics forums.
 
 Forums: General (4, where the tournament round reports and their logs are posted:

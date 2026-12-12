@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Helper: apply exact replacements to a Java file and record English bundle entries (en.json)."""
 import json, os, sys
 EN = os.path.join(os.path.dirname(__file__), 'en.json')

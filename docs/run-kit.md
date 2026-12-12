@@ -11,7 +11,7 @@ cd /home/claude/ccnapoleonics-ue
 O=/tmp/ccnrk; rm -rf $O; mkdir -p $O
 javac -Xlint:-options --release 11 -d $O $(find engine/src core engine/test/ccnue/results -name '*.java') engine/test/ccnue/engine/QuatreBrasPolicy.java engine/test/ccnue/engine/FoyChoiceTest.java
 mkdir -p $O/ccnue/i18n $O/ccnue/scenarios $O/ccnue/rules
-cp engine/src/ccnue/i18n/*.properties $O/ccnue/i18n/; cp engine/src/ccnue/scenarios/* $O/ccnue/scenarios/; cp engine/src/ccnue/rules/*.html $O/ccnue/rules/
+cp engine/src/ccnue/i18n/*.properties $O/ccnue/i18n/; cp engine/src/ccnue/scenarios/* $O/ccnue/scenarios/
 ```
 
 ## 2. Play games

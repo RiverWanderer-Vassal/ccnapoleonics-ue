@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """The full-width artillery stickers (28 x 22 mm blocks, a 26 x 20 mm sticker), stitched (Mark, 11 Nov 2026: "take the
 HQ (player aid) label, stitch in the best available alternative and then refine the stitched in part to make it seamless
 with the player aid art").

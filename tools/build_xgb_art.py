@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 """Board art for the Grand Battle maps, cut from the Epic v4 module's maps (Source Files/Boards):
 art/board_grand.jpg (26 x 11) from map_gb.jpg, art/board_xgb_borodino.jpg and art/board_xgb_waterloo.jpg (28 x 11)
 from xGBB.jpg and map_xgbR2, all cut at (27, 73).
