@@ -244,7 +244,7 @@ final class TestReports {
     java.util.Arrays.sort(in);
     long total = 0;
     for (File f : in) {
-      if (!f.isFile() || !f.getName().startsWith(r.base) || f.getName().endsWith(" test report.zip")) continue;
+      if (!f.isFile() || !f.getName().startsWith(r.base) || !ccue.vassal.TestReport.zipType(f.getName())) continue;   // only game file types (core v0.93.0): not its film, Report.html, pictures or a kept report zip
       if (total + f.length() > ZIP_LIMIT) continue;
       try { byte[] b = Files.readAllBytes(f.toPath()); r.files.put(f.getName(), b); total += b.length; } catch (Exception ignored) { }
     }
@@ -274,7 +274,7 @@ final class TestReports {
           : I18n.t("ui.test.sent", "#" + res.issue, res.url == null ? BugReports.REPO + "/issues/" + res.issue : res.url);
     } catch (ccue.vassal.ReportRelay.Failed f) {
       String kept = keep(r, zip);
-      line = I18n.t("ui.test.failed", f.status == 0 ? f.getMessage() : f.status + ": " + f.getMessage(), kept == null ? "-" : kept, I18n.t("ui.panel.reportIssue").replace("…", ""));
+      line = I18n.t("ui.test.failed", f.status == 0 ? f.getMessage() : f.status + ": " + f.getMessage(), kept == null ? "-" : kept);
     }
     String l = line;
     SwingUtilities.invokeLater(() -> { GameModule gm = GameModule.getGameModule(); if (gm != null) gm.warn(l); });

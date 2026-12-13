@@ -1017,13 +1017,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         @Override public void actionPerformed(java.awt.event.ActionEvent e) { VASSAL.tools.BrowserSupport.openURL(l[1]); }
       }));
     mm.addToSection("Documentation.Module", community);
-    // Submit (GitHub): a scenario, a variation or a feature request, each its own form on the shared tracker (pilot, 13 Nov 2026)
+    // Submit: a scenario, a variation or a feature request, sent from the module as a request (pilot 13 Nov 2026; relay only 13 Dec 2026)
     VASSAL.tools.menu.MenuProxy submit = new VASSAL.tools.menu.MenuProxy(I18n.t("ui.submit.menu"));
     for (String kind : BugReports.SUBMIT_FORMS) submit.add(new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.submit." + kind)) {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) {
-        String hint = kind.equals("scenario") ? I18n.t("ui.submit.scenarioFiles") : null;
-        BugReports.submit(kind, hint);
-      }
+      @Override public void actionPerformed(java.awt.event.ActionEvent e) { BugReports.submit(kind); }
     }));
     mm.addToSection("Documentation.Module", submit);
     // the results service is parked (Mark, 16 Nov 2026): Help › Game results… and its uploads only with -Dccnue.results=on

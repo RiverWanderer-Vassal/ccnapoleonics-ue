@@ -117,11 +117,10 @@ final class BugReports implements BugHandler {
   }
 
   /**
-   * Help › Report an issue (GitHub)… and More… › Report an issue (Mark, 5 Nov 2026), and the sync-difference report:
-   * core's report dialog (cc-ue-core v0.12.0, Mark 19 Nov 2026: "move it to core then"). The player picks a problem or
-   * a request and the files; the dialog puts them in a report folder and opens the tracker's form pre-filled, with the
-   * debug details (the module and computer, the decision in hand, the last log lines and every action, from which the
-   * game replays exactly) on the clipboard and in the form's Debug details box when they fit in the address.
+   * Help › Report an issue… and More… › Report an issue (Mark, 5 Nov 2026), and the sync-difference report: core's
+   * report window (cc-ue-core v0.12.0; relay only since v0.93.0, Mark 13 Dec 2026). The player picks a problem or a
+   * request, writes what happened and ticks the module's own files (this game's log, a saved game, the debug details,
+   * a screenshot); Send report sends them through the report service. No GitHub form, no other files.
    */
   static void reportIssue(String debug) { open(debug, null, null); }
   /** The debug details for the dialog now open (null with no game). */
@@ -149,6 +148,7 @@ final class BugReports implements BugHandler {
     @Override public String text(String key, Object... args) { return I18n.t(key, args); }
     @Override public java.awt.Window window() { GameModule gm = GameModule.getGameModule(); return gm == null ? null : gm.getPlayerWindow(); }
     @Override public String debugDetails() { return debugNow; }
+    @Override public String relayModule() { return TestReports.RELAY_MODULE; }   // reports go only through the relay (core v0.93.0)
   };
   /** Feedback from the tutorial and the scenario browser (cc-ue-core v0.41.0 Feedback): through the report relay. */
   static void installFeedback() {
@@ -162,20 +162,15 @@ final class BugReports implements BugHandler {
     });
   }
   /**
-   * Help › Submit (GitHub) (Mark, 13 Nov 2026: "an option to submit a scenario, a variation or a feature request - could be a
-   * different github request type. This one will go to core if we succeed in a pilot"): the shared tracker's own form for
-   * each (scenario.yml, variation.yml, feature.yml), with the module, the computer and, for a scenario, where the
-   * player's scenario files are, filled in. A cc-ue-core candidate with the issue reporter (docs/reporting.md).
+   * Help › Submit (Mark, 13 Nov 2026: "an option to submit a scenario, a variation or a feature request"): core's report
+   * window with Request chosen and the title begun. It once opened the tracker's GitHub forms; since 13 Dec 2026 reports
+   * go only from the module, with only the module's own files (Mark: no attachments from outside the module).
    */
   static final String[] SUBMIT_FORMS = { "scenario", "variation", "feature" };
-  static void submit(String kind, String filesHint) {
+  static void submit(String kind) {
     String title = kind.equals("scenario") ? "[Scenario] " : kind.equals("variation") ? "[Variation] " : "[Feature] ";
-    String url = ISSUES + "?template=" + enc(kind + ".yml")
-      + "&title=" + enc(title)
-      + "&module=" + enc(CCNUEModule.MODULE_NAME + " " + CCNUEModule.VERSION)
-      + "&environment=" + enc(environment())
-      + (filesHint == null ? "" : "&files=" + enc(filesHint));
-    BrowserSupport.openURL(url);
+    debugNow = gameDebug();
+    try { ccue.vassal.IssueReporter.openRequest(HOST, title); } finally { debugNow = null; }
   }
   static String details(Throwable thrown, String context) {
     return "[" + MODULE + " " + CCNUEModule.VERSION + "]\n" + environment() + "\n\nScenario: " + scenario()

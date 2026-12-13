@@ -1,3 +1,18 @@
+0.1.372 (13 Dec 2026) - Reports only from the module, with only its own files
+- Help › Report an issue… (no longer "(GitHub)") sends through the module's report service: CCN's Help menu still
+  opened the GitHub form, because the module never told core where to send (Mark, 13 Dec 2026: "I don't want to
+  entertain the possibility of malicious attachements"). No GitHub account is needed, and only the module's own files go
+  with a report: this game's log, a saved game of it now and the debug details (one zip), and a screenshot, each with a
+  tick box. No "Open on GitHub instead", no "Other files / Add…". If the service can't be reached, Try again sends it.
+- Help › Submit (no longer "(GitHub)"): a scenario, a variation or a feature request opens the same report window as a
+  request, its title begun ([Scenario], [Variation], [Feature]); for a scenario, open it set up as a game first so its
+  saved game goes with it. The error window's button reads "Report an issue…" (was "Report on GitHub…").
+- Feedback from the tutorial and the scenario browser: Try again instead of the GitHub form.
+- Test reports send only game file types (log, saved game, timeline, seats, chat and battle text), not the game's film,
+  Report.html or pictures, which the report service would refuse.
+- Core v0.93.0 (from v0.90.0): also the one door to Vassal's internals (VassalHooks, v0.91.0) and the steady battlefield
+  while the computer steps (v0.92.0).
+
 0.1.369 (12 Dec 2026) - GMT Games' Fan Creation Policy: notice, rule books as links, licences
 - GMT notice, as GMT's Fan Creation Policy asks, in Help › About (wrapped), the licence and the README: "Vassal module
   produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx)." "All original game content for
