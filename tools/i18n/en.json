@@ -3812,7 +3812,7 @@
  "ui.chat.place.LEFT": "On the left",
  "ui.chat.place.WINDOW": "In its own window",
  "ui.chat.place.LINE": "Typing line only",
- "about.line": "A Vassal module for Commands & Colors: Napoleonics, the GMT Games board game by Richard Borg.",
+ "about.line": "A Vassal module for Richard Borg's Commands & Colors: Napoleonics.",
  "start.title": "Start Screen",
  "start.back": "‹ Start Screen",
  "start.backTip": "Back to the Start Screen: browse, join or open a game, report a game, learn",
