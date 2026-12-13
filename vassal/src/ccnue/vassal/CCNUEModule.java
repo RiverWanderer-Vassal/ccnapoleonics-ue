@@ -1290,6 +1290,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     s.onDontShow = v -> { if (showIntroPref != null) showIntroPref.setValue(!v); };
     if (frontCard != null) holder.remove(frontCard);
     frontCard = ccue.ui.FrontDoor.card(s, null);
+    if (s.picture != null) ccnue.ui.AboutLinks.liftBoxes(frontCard, s.pictureAreas, ccnue.ui.GmtBoxes.aboutLifts(), s.picture.getWidth());   // the box under the pointer comes to the front, as on About
     holder.add(frontCard, "front");
     show("front");
     JButton def = ccue.ui.FrontDoor.defaultButton(frontCard);
