@@ -2655,6 +2655,9 @@
  "ui.browser.tours.step": "<b>{0} {1}/{2} :</b> {3}",
  "ui.browser.rules": "Règles spéciales :",
  "ui.browser.rulesTip": "N'afficher que les scénarios ayant un type de règle spéciale : choisissez une catégorie, ou un type de règle dans celle-ci.",
+ "ui.browser.bal": "Équilibre :",
+ "ui.browser.balTip": "N'afficher que les scénarios aussi proches d'une partie équilibrée, d'après les parties jouées sur commandsandcolors.net. Élevé : chaque camp en gagne 40 à 60 %. Moyen : 20 à 80 %. Faible : un camp en gagne plus de 80 %. Indéterminé : moins de {0} parties jouées là-bas, trop peu pour juger.",
+ "ui.browser.balLine": "Équilibre : {0}.",
  "ui.browser.rules.any": "Toutes (aucun filtre)",
  "ui.browser.rules.anyOf": "Toute règle : {0}",
  "ui.browser.rules.types": "Types de règles spéciales : {0}",
@@ -4380,5 +4383,10 @@
  "ui.joinLegacy.loading": "Lecture de la liste des salles du serveur…",
  "ui.joinLegacy.unreachable": "Impossible de lire la liste des salles du serveur : saisissez le nom de la salle ci-dessous.",
  "ui.joinLegacy.none": "Aucune partie v4 ouverte sur le serveur pour l'instant.",
- "ui.joinLegacy.other": "Ou une salle par son nom :"
+ "ui.joinLegacy.other": "Ou une salle par son nom :",
+ "ui.browser.bal.all": "Tous",
+ "ui.browser.bal.high": "Élevé (40 à 60 %)",
+ "ui.browser.bal.medium": "Moyen (20 à 80 %)",
+ "ui.browser.bal.low": "Faible (un camp à plus de 80 %)",
+ "ui.browser.bal.unknown": "Indéterminé (moins de {0} parties)"
 }

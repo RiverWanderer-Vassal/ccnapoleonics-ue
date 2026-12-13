@@ -2655,6 +2655,9 @@
  "ui.browser.tours.step": "<b>{0} {1}/{2}:</b> {3}",
  "ui.browser.rules": "Special rules:",
  "ui.browser.rulesTip": "Show only scenarios with a kind of special rule: choose a category, or one rule type in it.",
+ "ui.browser.bal": "Balance:",
+ "ui.browser.balTip": "Show only scenarios this close to an even game, judged by the games played on commandsandcolors.net. High: each side wins 40–60% of them. Medium: 20–80%. Low: one side wins more than 80%. Indeterminate: fewer than {0} games played there, too few to judge.",
+ "ui.browser.balLine": "Balance: {0}.",
  "ui.browser.rules.any": "Any (no filter)",
  "ui.browser.rules.anyOf": "Any rule: {0}",
  "ui.browser.rules.types": "Special rule types: {0}",
@@ -4380,5 +4383,10 @@
  "ui.joinLegacy.loading": "Reading the server's room list…",
  "ui.joinLegacy.unreachable": "The server's room list could not be read: type the room's name below.",
  "ui.joinLegacy.none": "No open v4 games on the server right now.",
- "ui.joinLegacy.other": "Or a room by name:"
+ "ui.joinLegacy.other": "Or a room by name:",
+ "ui.browser.bal.all": "Any",
+ "ui.browser.bal.high": "High (40–60%)",
+ "ui.browser.bal.medium": "Medium (20–80%)",
+ "ui.browser.bal.low": "Low (one side over 80%)",
+ "ui.browser.bal.unknown": "Indeterminate (under {0} games)"
 }

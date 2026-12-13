@@ -2655,6 +2655,9 @@
  "ui.browser.tours.step": "<b>{0} {1}/{2}：</b> {3}",
  "ui.browser.rules": "特別ルール:",
  "ui.browser.rulesTip": "特定の種類の特別ルールがあるシナリオだけを表示します。カテゴリか、その中のルールの種類を選んでください。",
+ "ui.browser.bal": "バランス：",
+ "ui.browser.balTip": "commandsandcolors.net で遊ばれた対戦をもとに、この程度に互角なシナリオのみ表示。高：各陣営の勝率 40～60%。中：20～80%。低：一方の勝率が 80% 超。判定不能：同サイトでの対戦が {0} 回未満で、判断するには少なすぎる。",
+ "ui.browser.balLine": "バランス：{0}。",
  "ui.browser.rules.any": "すべて（絞り込みなし）",
  "ui.browser.rules.anyOf": "すべてのルール: {0}",
  "ui.browser.rules.types": "特別ルールの種類: {0}",
@@ -4380,5 +4383,10 @@
  "ui.joinLegacy.loading": "サーバーの部屋一覧を読み込み中…",
  "ui.joinLegacy.unreachable": "サーバーの部屋一覧を読み込めませんでした。下に部屋の名前を入力してください。",
  "ui.joinLegacy.none": "現在、サーバーに開いている v4 のゲームはありません。",
- "ui.joinLegacy.other": "または部屋の名前で："
+ "ui.joinLegacy.other": "または部屋の名前で：",
+ "ui.browser.bal.all": "すべて",
+ "ui.browser.bal.high": "高（40～60%）",
+ "ui.browser.bal.medium": "中（20～80%）",
+ "ui.browser.bal.low": "低（一方が 80% 超）",
+ "ui.browser.bal.unknown": "判定不能（{0} 戦未満）"
 }

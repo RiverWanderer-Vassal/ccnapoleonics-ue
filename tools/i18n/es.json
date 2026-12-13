@@ -2655,6 +2655,9 @@
  "ui.browser.tours.step": "<b>{0} {1}/{2}:</b> {3}",
  "ui.browser.rules": "Reglas especiales:",
  "ui.browser.rulesTip": "Mostrar solo escenarios con un tipo de regla especial: elige una categoría o un tipo de regla dentro de ella.",
+ "ui.browser.bal": "Equilibrio:",
+ "ui.browser.balTip": "Muestra solo los escenarios así de cerca de una partida igualada, según las partidas jugadas en commandsandcolors.net. Alto: cada bando gana entre el 40 y el 60 %. Medio: entre el 20 y el 80 %. Bajo: un bando gana más del 80 %. Indeterminado: menos de {0} partidas jugadas allí, demasiado pocas para juzgar.",
+ "ui.browser.balLine": "Equilibrio: {0}.",
  "ui.browser.rules.any": "Cualquiera (sin filtro)",
  "ui.browser.rules.anyOf": "Cualquier regla: {0}",
  "ui.browser.rules.types": "Tipos de reglas especiales: {0}",
@@ -4380,5 +4383,10 @@
  "ui.joinLegacy.loading": "Leyendo la lista de salas del servidor…",
  "ui.joinLegacy.unreachable": "No se pudo leer la lista de salas del servidor: escribe abajo el nombre de la sala.",
  "ui.joinLegacy.none": "Ahora mismo no hay partidas de v4 abiertas en el servidor.",
- "ui.joinLegacy.other": "O una sala por su nombre:"
+ "ui.joinLegacy.other": "O una sala por su nombre:",
+ "ui.browser.bal.all": "Cualquiera",
+ "ui.browser.bal.high": "Alto (40–60 %)",
+ "ui.browser.bal.medium": "Medio (20–80 %)",
+ "ui.browser.bal.low": "Bajo (un bando más del 80 %)",
+ "ui.browser.bal.unknown": "Indeterminado (menos de {0} partidas)"
 }

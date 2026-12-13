@@ -2655,6 +2655,9 @@
  "ui.browser.tours.step": "<b>{0} {1}/{2}:</b> {3}",
  "ui.browser.rules": "Sonderregeln:",
  "ui.browser.rulesTip": "Nur Szenarien mit einer Art von Sonderregel zeigen: eine Kategorie wählen oder eine Regelart darin.",
+ "ui.browser.bal": "Balance:",
+ "ui.browser.balTip": "Nur Szenarien zeigen, die so nah an einem ausgeglichenen Spiel liegen, gemessen an den auf commandsandcolors.net gespielten Partien. Hoch: jede Seite gewinnt 40–60 % davon. Mittel: 20–80 %. Niedrig: eine Seite gewinnt über 80 %. Unbestimmt: weniger als {0} Partien dort gespielt, zu wenige für ein Urteil.",
+ "ui.browser.balLine": "Balance: {0}.",
  "ui.browser.rules.any": "Alle (kein Filter)",
  "ui.browser.rules.anyOf": "Jede Regel: {0}",
  "ui.browser.rules.types": "Arten von Sonderregeln: {0}",
@@ -4380,5 +4383,10 @@
  "ui.joinLegacy.loading": "Lese die Raumliste des Servers…",
  "ui.joinLegacy.unreachable": "Die Raumliste des Servers konnte nicht gelesen werden: Gib unten den Namen des Raums ein.",
  "ui.joinLegacy.none": "Gerade keine offenen v4-Spiele auf dem Server.",
- "ui.joinLegacy.other": "Oder ein Raum nach Namen:"
+ "ui.joinLegacy.other": "Oder ein Raum nach Namen:",
+ "ui.browser.bal.all": "Alle",
+ "ui.browser.bal.high": "Hoch (40–60 %)",
+ "ui.browser.bal.medium": "Mittel (20–80 %)",
+ "ui.browser.bal.low": "Niedrig (eine Seite über 80 %)",
+ "ui.browser.bal.unknown": "Unbestimmt (unter {0} Partien)"
 }

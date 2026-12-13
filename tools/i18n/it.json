@@ -2655,6 +2655,9 @@
  "ui.browser.tours.step": "<b>{0} {1}/{2}:</b> {3}",
  "ui.browser.rules": "Regole speciali:",
  "ui.browser.rulesTip": "Mostra solo gli scenari con un tipo di regola speciale: scegli una categoria o un tipo di regola al suo interno.",
+ "ui.browser.bal": "Equilibrio:",
+ "ui.browser.balTip": "Mostra solo gli scenari così vicini a una partita equilibrata, secondo le partite giocate su commandsandcolors.net. Alto: ogni schieramento ne vince il 40–60%. Medio: 20–80%. Basso: uno schieramento vince più dell'80%. Indeterminato: meno di {0} partite giocate lì, troppo poche per giudicare.",
+ "ui.browser.balLine": "Equilibrio: {0}.",
  "ui.browser.rules.any": "Qualsiasi (nessun filtro)",
  "ui.browser.rules.anyOf": "Qualsiasi regola: {0}",
  "ui.browser.rules.types": "Tipi di regole speciali: {0}",
@@ -4380,5 +4383,10 @@
  "ui.joinLegacy.loading": "Leggo l'elenco delle stanze del server…",
  "ui.joinLegacy.unreachable": "Impossibile leggere l'elenco delle stanze del server: scrivi qui sotto il nome della stanza.",
  "ui.joinLegacy.none": "Al momento nessuna partita v4 aperta sul server.",
- "ui.joinLegacy.other": "Oppure una stanza per nome:"
+ "ui.joinLegacy.other": "Oppure una stanza per nome:",
+ "ui.browser.bal.all": "Qualsiasi",
+ "ui.browser.bal.high": "Alto (40–60%)",
+ "ui.browser.bal.medium": "Medio (20–80%)",
+ "ui.browser.bal.low": "Basso (uno schieramento oltre l'80%)",
+ "ui.browser.bal.unknown": "Indeterminato (meno di {0} partite)"
 }
