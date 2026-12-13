@@ -16,7 +16,8 @@ import javax.swing.SwingUtilities;
  * pre-game mode (Start or Scenario Browser screens)"; he chose "hide it, show a small pre-game bar"). While the Start
  * Screen, the scenario browser or nothing is showing, the game's own toolbar buttons (dice, hands, notes, options,
  * line of sight, zoom...) are hidden, since none of them can act on a battlefield that is not there, and a short
- * pre-game bar takes their place (Player Aids, Display). Back to the game brings the game toolbar back. Vassal's own
+ * pre-game bar took their place (Player Aids, Display) until Mark dropped it (13 Dec 2026): now no toolbar shows
+ * off the battlefield at all. Back to the game brings the game toolbar back. Vassal's own
  * buttons (Undo, the server) are not touched.
  *
  * Possibly core (cc-ue-core docs/seeding.md): it holds plain Swing components and a visibility rule, no game types.
@@ -53,8 +54,15 @@ final class PreGameBar {
   static void apply() {
     Container parent = null; boolean changed = false;
     for (Component c : game) { boolean v = !on && wanted.test(c); if (c.isVisible() != v) { c.setVisible(v); changed = true; } if (parent == null) parent = c.getParent(); }
-    for (Component c : pre) { boolean v = on && !(c instanceof JToolBar.Separator); if (c.isVisible() != v) { c.setVisible(v); changed = true; } if (parent == null) parent = c.getParent(); }
+    for (Component c : pre) { boolean v = false; if (c.isVisible() != v) { c.setVisible(v); changed = true; } if (parent == null) parent = c.getParent(); }
     changed |= startScreen();
+    // no bar at all off the battlefield (Mark, 13 Dec 2026, of the pre-game Display… bar: "pointless. drop it. also drop
+    // it from the browser screen"): the toolbar itself goes, so no empty strip is left; display settings stay in
+    // Preferences and on the battlefield's own bar
+    if (toolbar != null && toolbar.isVisible() == on) {
+      toolbar.setVisible(!on); changed = true;
+      Container tp = toolbar.getParent(); if (tp != null) { tp.revalidate(); tp.repaint(); }
+    }
     if (changed && parent != null) { parent.revalidate(); parent.repaint(); }
   }
 
