@@ -1,3 +1,8 @@
+0.1.371 (13 Dec 2026) - The round Battalion Mass counter casts a round shadow
+- A unit in Battalion Mass shows its round counter on the battlefield without the dark square behind it: a counter's
+  drop shadow now follows the counter's own shape, round for Battalion Mass, square for the square and Garrison markers
+  (Mark, 13 Dec 2026: "the square background is not required and looks messy").
+
 0.1.370 (12 Dec 2026) - A retreat through an objective hex does not take the objective
 - A unit retreating through an objective hex no longer counts as occupying it: temporary objective banners are looked at
   where the retreat ends, not on each hex it passes. In Mark's Elchingen game against Bernabot (12 Dec 2026), an Austrian
