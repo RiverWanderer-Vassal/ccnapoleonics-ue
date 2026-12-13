@@ -1115,7 +1115,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     if (i < 0 && forced == null && !java.awt.GraphicsEnvironment.isHeadless() && !guest()) {
       String[] pf = { I18n.t("ui.style.v4"), I18n.t("ui.style.v5"), I18n.t("ui.style.new") };
-      i = JOptionPane.showOptionDialog(null, I18n.t("ui.style.ask"), I18n.t("ui.style.title"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, pf, pf[1]);
+      i = JOptionPane.showOptionDialog(null, I18n.t("ui.style.ask"), I18n.t("ui.style.title"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, pf, pf[2]);   // Enter: the new look, a first timer's answer (release check, 13 Dec 2026)
       if (i >= 0) { styleCode.setValue(STYLE_CODES[i]); styleJustAsked = true; }   // closed: asked again next time, the new look till then
     }
     STYLE = i < 0 ? 2 : i;
@@ -1409,7 +1409,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (v != null) for (String x : v.split(",")) if (!x.trim().isEmpty()) done.add(x.trim());
     h.lessonsDone = done;
     h.scenarioTexts = allTexts();
-    h.openTutorial = this::showTutorial;
+    h.openCourse = this::showTutorial;
     h.play = code -> {
       ScenarioBrowser.presetFirstBattle(code);
       if (startCard != null) { holder.remove(startCard); startCard = null; }   // a fresh browser takes the preset
@@ -1437,7 +1437,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         () -> { if (firstDonePref != null) firstDonePref.setValue(Boolean.TRUE); },
         () -> { if (firstHintsPref != null) firstHintsPref.setValue(Boolean.FALSE); });
   }
-  void showTutorial() {
+  void showTutorial() { showTutorial(null); }
+  /** The tutorial; with a course ("base", "module") its first lesson not yet done starts at once (Start here). */
+  void showTutorial(String course) {
     // the module course: a step may ask for the Start Screen, the scenario browser, the Quick setup or About
     LessonWindow.opener = what -> {
       switch (what) {
@@ -1452,7 +1454,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Set<String> done = new TreeSet<>();
     String v = lessonsDonePref == null ? null : lessonsDonePref.getValueString();
     if (v != null) for (String x : v.split(",")) if (!x.trim().isEmpty()) done.add(x.trim());
-    LessonWindow.showCourses(GameModule.getGameModule().getPlayerWindow(), done, id -> { done.add(id); if (lessonsDonePref != null) lessonsDonePref.setValue(String.join(",", done)); });
+    LessonWindow.showCourses(GameModule.getGameModule().getPlayerWindow(), done, id -> { done.add(id); if (lessonsDonePref != null) lessonsDonePref.setValue(String.join(",", done)); }, course,
+        course == null ? null : () -> { if (offerFirstBattle()) showFirstBattle(); });   // from Start here: back to it, the step ticked
   }
   /** What's new: this version's change log entry, then the earlier ones newest first (CHANGELOG.txt in the module), or null. */
   String whatsNew() {
@@ -2326,7 +2329,18 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   boolean keepCarried;
   /** The versions just received, for the state that follows them. */
   VersionCmd pendingVersion;
-  String scenarioText(String scen) { String t = carried.get(scen); return t != null && !t.isEmpty() ? t : scenarios().get(scen); }
+  String scenarioText(String scen) { String t = carried.get(scen); return t != null && !t.isEmpty() ? t : libraryText(scen); }
+  /** The library's text for a save's scenario key. A key is "name — date", with " (CODE)" added when another scenario
+   *  already had that name and date, so a key can gain or lose its code as scenarios are added, renamed or moved: an old
+   *  save whose key is no longer listed is found by the code in its key (release check 13 Dec 2026:
+   *  a GX02 Waterloo game saved as "Waterloo — 18 June 1815 (GX02)" no longer opened; backward compatibility, Mark 8 Dec). */
+  static String libraryText(String key) {
+    if (key == null) return null;
+    String t = scenarios().get(key); if (t != null) return t;
+    java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(.*) \\(([A-Za-z0-9]+)\\)$").matcher(key);
+    if (m.matches()) { for (String x : scenarios().values()) { try { if (Scenario.parse(x).code.equalsIgnoreCase(m.group(2))) return x; } catch (RuntimeException e) { } } return scenarios().get(m.group(1)); }
+    return null;
+  }
   void onVersion(VersionCmd v) { pendingVersion = v; }
   /** The game needs a newer module than this one: said plainly, and the game is not opened. */
   boolean tooNew(VersionCmd v) {

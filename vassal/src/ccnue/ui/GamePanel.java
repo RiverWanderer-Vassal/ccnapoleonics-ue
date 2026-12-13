@@ -361,7 +361,7 @@ public final class GamePanel extends JPanel {
         @Override public void mouseExited(java.awt.event.MouseEvent e) { hoverLog(null); }
       };
       log.addMouseMotionListener(lh); log.addMouseListener(lh); }
-    JScrollPane ls = new JScrollPane(log); ls.setBorder(new TitledBorder(new LineBorder(new Color(0x8c7a52)), I18n.t("ui.panel.battleLog")));
+    JScrollPane ls = new JScrollPane(log); ls.setName("ccn.battleLog"); ls.setBorder(new TitledBorder(new LineBorder(new Color(0x8c7a52)), I18n.t("ui.panel.battleLog")));
     ls.setPreferredSize(new Dimension(EAST_W - 10, 160));
     JPanel eastTop = new JPanel(new BorderLayout()); eastTop.setBackground(DARK); eastTop.add(table, BorderLayout.NORTH);
     eastTop.add(honors, BorderLayout.SOUTH); honors.setVisible(false);   // Leaders of Honor (Inspired Tacticians), when in play

@@ -1,3 +1,24 @@
+0.1.379 (13 Dec 2026) - Start here flows: release checks
+- Start here (Mark, 13 Dec 2026: "make sure it flows smoothly"): each step's button now starts its course at once
+  (Start the rules lessons, Start the module course) at the first lesson not yet done, and the Start here window closes
+  first. Left open, it sat over the Start Screen the module course points at: the course's blue outline was drawn over
+  it, and the About page opened hidden behind it.
+- The tutorial's list of lessons steps aside while a lesson runs and comes back when it closes, on the next lesson;
+  started from Start here, closing the list brings Start here back with the step ticked.
+- The module course's blue outline is not drawn over a window that covers the button it outlines, a click on the
+  outline reaches the button under it, and the coach moves to the other side of the screen when it stands over what a
+  step points at (the scenario browser's Players on a laptop screen).
+- The module course's "Choosing a scenario" lesson follows the scenario browser as it is now: the format bar, the
+  Length and Balance filters, the Objectives tour button (the old Battlefield tour button is gone, so its step and the
+  lesson's try could not be done) and the Players box. Every step of every lesson checked in Vassal: nothing it points
+  at, waits for or aims at is missing.
+- The first-battle hints sit over the lower part of the battle log, as wide as it, instead of over the prompt, the
+  cards in play and the player bar.
+- The first question at a new install (v4, v5 or the new look) has the new look as its default (Enter).
+- A save of a scenario whose name and date another scenario has since stopped sharing (an old Waterloo GX02 game) opens
+  again: the scenario is found by the code in its key.
+- Licence heading: "Commands & Colors: Napoleonics - Ultimate Edition" (Mark, 13 Dec 2026).
+
 0.1.378 (13 Dec 2026) - Start here: the First battle path for new players
 - Start Screen: a new player's first button is Start here (Mark, 13 Dec 2026: "it's a beast, so I think players need
   an 'easy in'"; he chose the First battle path). It opens three steps to a first battle against Bernabot: 1. Learn the

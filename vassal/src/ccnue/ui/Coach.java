@@ -102,8 +102,11 @@ public final class Coach {
   /** Rectangles a game supplies, in screen coordinates (null while not showing): the battlefield's painted buttons... */
   private static final Map<String, Supplier<Rectangle>> REGIONS = new ConcurrentHashMap<>();
   public static void region(String name, Supplier<Rectangle> r) { REGIONS.put(name, r); }
+  /** The window the last anchor found by {@link #locate} is in (null for a region). */
+  static Window lastWindow;
   /** Where an anchor is on the screen now, or null. */
   public static Rectangle locate(String spec, UnaryOperator<String> words) {
+    lastWindow = null;
     if (spec == null || spec.isEmpty()) return null;
     if (spec.startsWith("region:")) { Supplier<Rectangle> r = REGIONS.get(spec.substring(7)); return r == null ? null : r.get(); }
     String name = spec.startsWith("name:") ? spec.substring(5) : null;
@@ -113,7 +116,7 @@ public final class Coach {
     for (Window w : Window.getWindows()) {
       if (!w.isShowing() || w == glow) continue;
       Component c = find(w, name, want);
-      if (c != null) { Point p = c.getLocationOnScreen(); return new Rectangle(p.x, p.y, c.getWidth(), c.getHeight()); }
+      if (c != null) { lastWindow = w; Point p = c.getLocationOnScreen(); return new Rectangle(p.x, p.y, c.getWidth(), c.getHeight()); }
     }
     return null;
   }
@@ -175,7 +178,10 @@ public final class Coach {
 
   static void place() {
     List<Rectangle> rs = new ArrayList<>();
-    for (String s : lit) { Rectangle r = locate(s, litWords); if (r != null && r.width > 0 && r.height > 0) rs.add(r); }
+    List<Rectangle> found = new ArrayList<>(); List<Window> in = new ArrayList<>();
+    for (String s : lit) { Rectangle r = locate(s, litWords); if (r != null && r.width > 0 && r.height > 0) { found.add(r); in.add(lastWindow); } }
+    stepAside(found);
+    for (int i = 0; i < found.size(); i++) if (!covered(found.get(i), in.get(i))) rs.add(found.get(i));
     litAt = rs.toArray(new Rectangle[0]);
     if (rs.isEmpty()) { if (glow != null && glow.isVisible()) glow.setVisible(false); return; }
     Rectangle all = new Rectangle(rs.get(0)); for (Rectangle r : rs) all.add(r);
@@ -202,13 +208,51 @@ public final class Coach {
           g.dispose();
         }
       });
-      // clicks go through the outline's empty middle on most systems; the window is kept only as large as the anchors
+      // clicks go through the outline's empty middle on most systems; the window is kept only as large as the anchors.
+      // Where they do not (a window shape not honoured), a click on the light is passed to the button under it, so the
+      // lit button still works (Mark, 13 Dec 2026: About did nothing during the module course's try)
+      glow.getContentPane().addMouseListener(new java.awt.event.MouseAdapter() {
+        @Override public void mouseReleased(MouseEvent m) {
+          Point p = m.getLocationOnScreen();
+          for (Window w : Window.getWindows()) {
+            if (w == glow || !w.isShowing() || !w.getBounds().contains(p)) continue;
+            Component c = w instanceof RootPaneContainer ? SwingUtilities.getDeepestComponentAt(((RootPaneContainer) w).getRootPane(), p.x - w.getLocationOnScreen().x - ((RootPaneContainer) w).getRootPane().getX(), p.y - w.getLocationOnScreen().y - ((RootPaneContainer) w).getRootPane().getY()) : null;
+            AbstractButton b = c instanceof AbstractButton ? (AbstractButton) c : c == null ? null : (AbstractButton) SwingUtilities.getAncestorOfClass(AbstractButton.class, c);
+            if (b != null && b.isEnabled() && b.isShowing()) { signal("click:" + words(b)); b.doClick(); return; }
+          }
+        }
+      });
     }
     if (!glow.getBounds().equals(all)) glow.setBounds(all);
     if (!glow.isVisible()) glow.setVisible(true);
     // only the outline catches the mouse: the middle is left to the window under it
     try { glow.setShape(ring(all, litAt)); } catch (UnsupportedOperationException ex) { /* no shaped windows */ }
     glow.repaint();
+  }
+  /** An anchor another window covers: the window in front (the active one, when it is not the anchor's own) holds the
+   *  anchor's middle. The light is then not drawn, as it would show over that window (Mark, 13 Dec 2026: the outline of
+   *  a Start Screen button drawn over the Start here window). */
+  static boolean covered(Rectangle r, Window in) {
+    Window a = KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow();
+    if (in == null || a == null || a == glow || a == in || !a.isShowing()) return false;
+    if (!a.getBounds().contains(r.x + r.width / 2, r.y + r.height / 2)) return false;
+    for (Window x = in.getOwner(); x != null; x = x.getOwner()) if (x == a) return false;   // the anchor's window floats over the active one
+    return true;
+  }
+  /** The module course's coach window (it stands at a screen edge, in front). */
+  public static Window coachWindow;
+  /** The coach moves to the other side of the screen when it stands over what a step points at (Mark, 13 Dec 2026: the
+   *  scenario browser's Play as and Opponent were under it on a laptop screen). */
+  static void stepAside(List<Rectangle> rs) {
+    Window c = coachWindow; if (c == null || !c.isShowing()) return;
+    Rectangle cb = c.getBounds(); boolean over = false;
+    for (Rectangle r : rs) if (cb.intersects(r)) over = true;
+    if (!over) return;
+    Rectangle scr = c.getGraphicsConfiguration().getBounds();
+    int x = cb.x + cb.width / 2 > scr.x + scr.width / 2 ? scr.x + 12 : scr.x + scr.width - cb.width - 12;
+    Rectangle to = new Rectangle(x, cb.y, cb.width, cb.height);
+    for (Rectangle r : rs) if (to.intersects(r)) return;   // nowhere clear: it stays
+    c.setLocation(x, cb.y);
   }
   static final int PAD = 6;
   /** Whether the light can be drawn with soft edges (per-pixel translucency); else the ring is plain blue. */
