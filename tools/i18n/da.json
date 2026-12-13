@@ -4380,5 +4380,12 @@
  "ui.joinLegacy.loading": "Læser serverens rumliste…",
  "ui.joinLegacy.unreachable": "Serverens rumliste kunne ikke læses: skriv rummets navn nedenfor.",
  "ui.joinLegacy.none": "Ingen åbne v4-spil på serveren lige nu.",
- "ui.joinLegacy.other": "Eller et rum efter navn:"
+ "ui.joinLegacy.other": "Eller et rum efter navn:",
+ "ui.fairplay.signInAsk": "Fair Play-terninger i dette modul kræver, at du logger ind med Discord (Værktøjer › Log ind med Discord…). Indtil videre slås dette spils slag på denne computer og markeres som ikke sikrede (⚠). Log ind nu, så er dine næste slag sikrede igen.",
+ "ui.fairplay.signInYes": "Log ind med Discord…",
+ "ui.fairplay.signInNo": "Ikke nu (slå her, ikke sikret)",
+ "ui.fairplay.signInWhy": "log ind med Discord for at bruge Fair Play-terninger",
+ "ui.fairplay.signedIn": "Logget ind med Discord: dine næste slag bruger Fair Play-terninger igen.",
+ "ui.fairplay.banned": "Fair Play: din Discord-konto er udelukket fra serveren Vassal Integration Services og kan derfor ikke bruge Fair Play-terninger. Dine slag slås på denne computer og markeres som ikke sikrede (⚠). Kontakt modulets vedligeholder, hvis du mener, det er en fejl.",
+ "ui.fairplay.bannedWhy": "denne Discord-konto er udelukket fra Fair Play"
 }

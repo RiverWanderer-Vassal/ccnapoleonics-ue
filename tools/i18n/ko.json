@@ -4380,5 +4380,12 @@
  "ui.joinLegacy.loading": "서버의 방 목록을 읽는 중…",
  "ui.joinLegacy.unreachable": "서버의 방 목록을 읽을 수 없습니다. 아래에 방 이름을 입력하세요.",
  "ui.joinLegacy.none": "지금 서버에 열린 v4 게임이 없습니다.",
- "ui.joinLegacy.other": "또는 방 이름으로:"
+ "ui.joinLegacy.other": "또는 방 이름으로:",
+ "ui.fairplay.signInAsk": "이 모듈의 페어 플레이 주사위를 쓰려면 Discord로 로그인해야 합니다(도구 › Discord로 로그인…). 당분간 이 게임의 주사위는 이 컴퓨터에서 굴려지고 보호되지 않음(⚠)으로 표시됩니다. 지금 로그인하면 다음 주사위부터 다시 보호됩니다.",
+ "ui.fairplay.signInYes": "Discord로 로그인…",
+ "ui.fairplay.signInNo": "나중에 (여기서 굴림, 보호되지 않음)",
+ "ui.fairplay.signInWhy": "페어 플레이 주사위를 쓰려면 Discord로 로그인하세요",
+ "ui.fairplay.signedIn": "Discord로 로그인했습니다. 다음 주사위부터 다시 페어 플레이 주사위를 씁니다.",
+ "ui.fairplay.banned": "페어 플레이: 회원님의 Discord 계정은 Vassal Integration Services 서버에서 차단되어 페어 플레이 주사위를 쓸 수 없습니다. 주사위는 이 컴퓨터에서 굴려지고 보호되지 않음(⚠)으로 표시됩니다. 잘못되었다고 생각되면 모듈 관리자에게 문의하세요.",
+ "ui.fairplay.bannedWhy": "이 Discord 계정은 페어 플레이에서 차단되었습니다"
 }

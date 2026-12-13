@@ -234,7 +234,8 @@ final class ServerPlay {
         SwingUtilities.invokeLater(() -> { timers(st, false); ServerNames.whoAreYouPlaying(this, id, other, m.holder); });
       } catch (Exception e) {
         LOG.log(Level.INFO, "room not opened", e);
-        SwingUtilities.invokeLater(() -> { GameModule.getGameModule().warn(I18n.t("ui.server.notOpened", reason(e))); m.byEmailNote(); });
+        // sign-in needed for Fair Play (offered once a session) or banned (core v0.94.0, docs/fair-play.md rule 14)
+        SwingUtilities.invokeLater(() -> { GameModule.getGameModule().warn(I18n.t("ui.server.notOpened", reason(e))); m.byEmailNote(); FairPlayRefusals.handle(e, m.holder); });
       }
     }, "ccnue-room-open").start();
   }
@@ -370,7 +371,7 @@ final class ServerPlay {
 
   void refused(DiceService.Refused e) {
     LOG.info("room refused: " + e.status + " " + e.getMessage());
-    SwingUtilities.invokeLater(() -> { GameModule.getGameModule().warn(I18n.t("ui.server.refused", e.getMessage())); resync(); });
+    SwingUtilities.invokeLater(() -> { GameModule.getGameModule().warn(I18n.t("ui.server.refused", reason(e))); resync(); });
   }
 
   // ------------------------------------------------------------ receiving
@@ -791,6 +792,7 @@ final class ServerPlay {
     SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(near, msg, I18n.t("ui.server.menu"), JOptionPane.WARNING_MESSAGE));
   }
   static String reason(Exception e) {
+    if (FairPlayRefusals.signIn(e) || FairPlayRefusals.banned(e)) return FairPlayRefusals.why(e);
     if (e instanceof DiceService.Refused) return e.getMessage();
     return e instanceof java.net.ConnectException || e instanceof java.net.http.HttpTimeoutException ? I18n.t("ui.server.unreachable") : String.valueOf(e.getMessage());
   }

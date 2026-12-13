@@ -4380,5 +4380,12 @@
  "ui.joinLegacy.loading": "Reading the server's room list…",
  "ui.joinLegacy.unreachable": "The server's room list could not be read: type the room's name below.",
  "ui.joinLegacy.none": "No open v4 games on the server right now.",
- "ui.joinLegacy.other": "Or a room by name:"
+ "ui.joinLegacy.other": "Or a room by name:",
+ "ui.fairplay.signInAsk": "Fair Play dice in this module need you to sign in with Discord (Tools › Sign in with Discord…). For now this game's rolls are made on this computer and marked as not secured (⚠). Sign in now, and your next rolls are secured again.",
+ "ui.fairplay.signInYes": "Sign in with Discord…",
+ "ui.fairplay.signInNo": "Not now (roll here, not secured)",
+ "ui.fairplay.signInWhy": "sign in with Discord to use Fair Play dice",
+ "ui.fairplay.signedIn": "Signed in with Discord: your next rolls use Fair Play dice again.",
+ "ui.fairplay.banned": "Fair Play: your Discord account is banned from the Vassal Integration Services server, so it can't use Fair Play dice. Your rolls are made on this computer and marked as not secured (⚠). Ask the module's maintainer if you think this is a mistake.",
+ "ui.fairplay.bannedWhy": "this Discord account is banned from Fair Play"
 }

@@ -4380,5 +4380,12 @@
  "ui.joinLegacy.loading": "正在读取服务器的房间列表…",
  "ui.joinLegacy.unreachable": "无法读取服务器的房间列表：请在下方输入房间名称。",
  "ui.joinLegacy.none": "服务器上目前没有开放的 v4 对局。",
- "ui.joinLegacy.other": "或按名称指定房间："
+ "ui.joinLegacy.other": "或按名称指定房间：",
+ "ui.fairplay.signInAsk": "本模块的公平骰子需要你用 Discord 登录（工具 › 使用 Discord 登录…）。目前本局的掷骰在这台电脑上进行，并标记为未受保护（⚠）。现在登录，你接下来的掷骰将再次受到保护。",
+ "ui.fairplay.signInYes": "使用 Discord 登录…",
+ "ui.fairplay.signInNo": "暂不（在此掷骰，未受保护）",
+ "ui.fairplay.signInWhy": "请用 Discord 登录以使用公平骰子",
+ "ui.fairplay.signedIn": "已用 Discord 登录：你接下来的掷骰将再次使用公平骰子。",
+ "ui.fairplay.banned": "公平骰子：你的 Discord 帐号已被 Vassal Integration Services 服务器封禁，因此不能使用公平骰子。你的掷骰在这台电脑上进行，并标记为未受保护（⚠）。如果你认为这是误会，请联系模块的维护者。",
+ "ui.fairplay.bannedWhy": "此 Discord 帐号已被公平骰子封禁"
 }
