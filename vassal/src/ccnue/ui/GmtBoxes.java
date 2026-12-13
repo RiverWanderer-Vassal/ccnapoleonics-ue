@@ -67,6 +67,17 @@ public final class GmtBoxes {
     }
     return l;
   }
+  /** The same boxes as {@link #aboutAreas}, in the same order, drawn whole when the pointer lifts one to the front. */
+  public static List<AboutLinks.Lift> aboutLifts() {
+    List<AboutLinks.Lift> l = new ArrayList<>();
+    l.add(new AboutLinks.Lift(cover(0), 450, 210, 232, 0));
+    int[] angles = { -54, -36, -18, 0, 18, 36, 54 };
+    for (int i : new int[] { 3, 2, 4, 1, 5, 0, 6 }) {
+      double a = Math.toRadians(angles[i]);
+      l.add(new AboutLinks.Lift(cover(i + 1), 450 + 318 * Math.sin(a), 440 - 318 * Math.cos(a), 206, angles[i]));
+    }
+    return l;
+  }
   static ccue.ui.FrontDoor.Area area(int box, java.awt.Shape s) {
     String[] b = BOXES[box];
     String title = b[1] == null ? GAME + " (" + I18n.t("ui.box.base") + ")" : GAME + " " + b[1];
