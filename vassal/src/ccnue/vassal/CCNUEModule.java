@@ -1060,11 +1060,17 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       "Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).",
       "All original game content for Commands & Colors: Napoleonics is copyright and TM GMT Games, LLC, and may be used only under that policy.",
       "An unofficial community project; not an official GMT Games release." };
-  /** The notice for an HTML label (About's line, which wraps). */
+  /** About's own last line in place of the notice's third (Mark, 12 Dec 2026: the About picture's wording, "nice and
+   *  succinct"; "let's not keep repeating 'unofficial'"). LICENSE.txt and the README keep the notice's three lines. */
+  /** About's last line in place of the notice's third (Mark, 12 Dec 2026: "let's not keep repeating 'unofficial'"; the
+   *  About picture's old wording, "nice and succinct"). LICENSE.txt and the README keep the notice's three lines. */
+  static final String ABOUT_UNOFFICIAL = "Unofficial: not a GMT product, and not endorsed by GMT Games or Richard Borg.";
+  /** GMT's notice as About shows it (an HTML line, which wraps; Mark, 12 Dec 2026): "Produced under GMT Games' Fan
+   *  Creation Policy", the policy's name a link ({@link ccnue.ui.AboutLinks}), the copyright line, and
+   *  {@link #ABOUT_UNOFFICIAL}. */
   static String gmtNoticeHtml() {
-    StringBuilder b = new StringBuilder();
-    for (String l : GMT_NOTICE) { if (b.length() > 0) b.append("<br>"); b.append(l.replace("&", "&amp;").replace("<", "&lt;")); }
-    return b.toString();
+    return "Produced under GMT Games' " + ccnue.ui.AboutLinks.POLICY_LINK + ".<br>"
+        + GMT_NOTICE[1].replace("&", "&amp;").replace("<", "&lt;") + "<br>" + ABOUT_UNOFFICIAL;
   }
   /** The notice in the chat at start-up: GMT's three lines, then where the licence is. */
   static final String NOTICE = String.join(" ", GMT_NOTICE) + " See Help \u203a About \u203a Licence.";
@@ -1221,7 +1227,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     a.picture = aboutPicture(); a.pictureAreas = ccnue.ui.GmtBoxes.aboutAreas();   // each box opens its own GMT page
     // the Guest moniker (core "The Guest Module"), the full build's label for the testers, else the version
     a.versionLine = guest() ? I18n.t("ui.guest.title", VERSION) : !PUBLIC ? I18n.t("ui.about.fullBuild", VERSION) : "Ultimate Edition for Vassal \u00b7 v" + VERSION;
-    a.line = st("about.line") + "<br><br>" + gmtNoticeHtml();   // GMT's Fan Creation Policy notice, wrapped (Mark, 12 Dec 2026)
+    // all About's words are here, readable, none in the picture (Mark, 12 Dec 2026: "rationalise why text is in the top
+    // box"): what the module is and covers, then GMT's notice, once each
+    a.line = st("about.line") + "<br>" + st("about.scope") + "<br><br>" + gmtNoticeHtml();
     a.buttons.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.about.credits"), null, () -> showCredits(owner)));
     if (!guest()) a.buttons.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.box.find"), null, () -> ccnue.ui.GmtBoxes.show(owner)));   // the Guest carries no box covers
     a.buttons.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.module.menuLicence"), null, this::showLicence));
@@ -1229,6 +1237,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // VASSAL's logo and version, small, right-justified on the footer (core ModuleAbout; Mark, 20 Nov 2026)
     a.footerRight = ccue.vassal.ModuleAbout.vassalBadge(new Color(0x9aa4c0));
     JDialog d = ccue.ui.FrontDoor.about(owner, a);
+    ccnue.ui.AboutLinks.apply(d);   // the policy's name clickable
     ccue.ui.OneWindow.track("ccn.about", d);
   }
   /** Shows the Start Screen in the module's window (built afresh, so its greyed verbs and update line are current). */

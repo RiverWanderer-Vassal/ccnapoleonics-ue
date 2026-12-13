@@ -73,10 +73,7 @@ def centred(text, y, font, fill):
 centred('Ultimate Edition for Vassal  ·  v%s' % ver, 446, ImageFont.truetype(serif, 26), GOLD)
 d.line((250, 486, 650, 486), fill=GOLD + (160,), width=1)
 small = ImageFont.truetype(sans, 13)
-lines = ['Standard, EPIC and Grand Battles  ·  11 languages',
-         'Game design: Richard Borg  ·  Published by GMT Games',
-         'Unofficial: not a GMT product, and not endorsed by GMT Games or Richard Borg.',
-         'Game and box art © GMT Games, used with GMT’s permission for Vassal modules.']
+lines = []   # no words under the title: About's text below the picture has them (Mark, 12 Dec 2026)
 for k, t in enumerate(lines):
     centred(t, 496 + k * 21, small, CREAM)   # (about_version.py repaints these lines too)
 d.rectangle((6, 6, W - 7, H - 7), outline=GOLD, width=2)
