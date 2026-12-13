@@ -1229,7 +1229,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     a.versionLine = guest() ? I18n.t("ui.guest.title", VERSION) : !PUBLIC ? I18n.t("ui.about.fullBuild", VERSION) : "Ultimate Edition for Vassal \u00b7 v" + VERSION;
     // all About's words are here, readable, none in the picture (Mark, 12 Dec 2026: "rationalise why text is in the top
     // box"): what the module is and covers, then GMT's notice, once each
-    a.line = st("about.line") + "<br>" + st("about.scope") + "<br><br>" + gmtNoticeHtml();
+    a.line = st("about.line") + "<br><br>" + gmtNoticeHtml();   // no scope line (Mark, 13 Dec 2026: "drop that")
     a.buttons.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.about.credits"), null, () -> showCredits(owner)));
     if (!guest()) a.buttons.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.box.find"), null, () -> ccnue.ui.GmtBoxes.show(owner)));   // the Guest carries no box covers
     a.buttons.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.module.menuLicence"), null, this::showLicence));
@@ -1238,6 +1238,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     a.footerRight = ccue.vassal.ModuleAbout.vassalBadge(new Color(0x9aa4c0));
     JDialog d = ccue.ui.FrontDoor.about(owner, a);
     ccnue.ui.AboutLinks.apply(d);   // the policy's name clickable
+    if (a.picture != null) ccnue.ui.AboutLinks.liftBoxes(d, a.pictureAreas, ccnue.ui.GmtBoxes.aboutLifts(), a.picture.getWidth());   // the box under the pointer comes to the front
     ccue.ui.OneWindow.track("ccn.about", d);
   }
   /** Shows the Start Screen in the module's window (built afresh, so its greyed verbs and update line are current). */

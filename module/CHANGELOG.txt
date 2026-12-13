@@ -1,3 +1,8 @@
+0.1.374 (13 Dec 2026) - About: boxes come to the front on hover; scope line dropped
+- About: hovering any visible part of a box in the picture brings that box to the front, whole, and the whole box then
+  opens its page at GMT Games while the pointer stays on it (Mark, 13 Dec 2026). Full builds (the Guest has no covers).
+- About: the line under the module's description listing what it covers is gone (Mark, 13 Dec 2026: "drop that").
+
 0.1.373 (13 Dec 2026) - About and Privacy tidied
 - About: the picture keeps only the art, title and version; the small credit lines baked into it are gone (Mark,
   12 Dec 2026: "the top text is unreadable"). Below it, readable text: what the module is, "Produced under GMT Games'
