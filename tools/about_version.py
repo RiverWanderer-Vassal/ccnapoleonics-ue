@@ -12,10 +12,6 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 src, out, ver = sys.argv[1], sys.argv[2], sys.argv[3]
-CREDITS = ['Standard, EPIC and Grand Battles  ·  11 languages',
-           'Game design: Richard Borg  ·  Published by GMT Games',
-           'Unofficial: not a GMT product, and not endorsed by GMT Games or Richard Borg.',
-           'Game and box art © GMT Games, used with GMT’s permission for Vassal modules.']
 W, H = 900, 640
 NAVY, NAVY2, GOLD = (16, 28, 64), (38, 58, 112), (217, 165, 32)
 Y0, Y1, X0, X1 = 438, 482, 12, W - 12   # the version line's band: below the logotype, above the gold rule at 486
@@ -47,13 +43,12 @@ x = (W - tracked_width(t)) / 2
 for ch in t:
     d.text((x, 446), ch, font=f, fill=GOLD)
     x += d.textlength(ch, font=f) + TRACK
-# the credits under the gold rule, as build_about.py sets them (repainted here too, so the About follows the names
-# standard without the box covers: cc-ue-core docs/repo-standard.md, "Unofficial", Mark 9 Nov 2026)
-CREAM = (246, 236, 214)
-C0, C1 = 490, H - 10
-a = np.array(im); a[C0:C1, X0:X1] = bgarr[C0:C1, X0:X1]; im = Image.fromarray(a); d = ImageDraw.Draw(im)
-small = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13)
-for k, line in enumerate(CREDITS):
-    d.text(((W - d.textlength(line, font=small)) / 2, 496 + k * 21), line, font=small, fill=CREAM)
+# no text under the title (Mark, 12 Dec 2026: "the top text is unreadable - too small. rationalise why text is in the
+# top box"): the credits, the editions and the "Unofficial" line are now readable text under the picture (About's
+# line), with GMT's notice. The picture keeps the art, the title and the version, and is cut just below the version
+# line, with the gold frame drawn again round what is left.
+H2 = 500
+a = np.array(im); a[Y1:H2, X0 - 6:X1 + 6] = bgarr[Y1:H2, X0 - 6:X1 + 6]; im = Image.fromarray(a[:H2]); d = ImageDraw.Draw(im)
+d.rectangle((6, 6, W - 7, H2 - 7), outline=GOLD, width=2)
 im.save(out)
 print('About: v%s' % ver)
