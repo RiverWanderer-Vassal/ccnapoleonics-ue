@@ -106,7 +106,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.374";
+  public static final String VERSION = "0.1.375";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -1290,6 +1290,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     s.onDontShow = v -> { if (showIntroPref != null) showIntroPref.setValue(!v); };
     if (frontCard != null) holder.remove(frontCard);
     frontCard = ccue.ui.FrontDoor.card(s, null);
+    if (s.picture != null) ccnue.ui.AboutLinks.liftBoxes(frontCard, s.pictureAreas, ccnue.ui.GmtBoxes.aboutLifts(), s.picture.getWidth());   // the box under the pointer comes to the front, as on About
     holder.add(frontCard, "front");
     show("front");
     JButton def = ccue.ui.FrontDoor.defaultButton(frontCard);
