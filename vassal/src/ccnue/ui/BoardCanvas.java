@@ -3759,6 +3759,24 @@ public final class BoardCanvas extends JComponent {
     if (u.squareSlot >= 100 && u.squareSlot < 200) { BufferedImage bm = Art.get("counter_BM.png"); if (bm != null) sq = bm; }
     return sq;
   }
+  /** Shadows in the shape of the counter's own art (its alpha), cached per image and alpha. */
+  static final Map<BufferedImage, BufferedImage> COUNTER_SHADOWS = Collections.synchronizedMap(new java.util.WeakHashMap<>());
+  /**
+   * A counter's drop shadow, size sz at (x, y): the counter's own outline, so a round counter (Battalion Mass) casts a
+   * round shadow (Mark, 13 Dec 2026: "the square background is not required and looks messy (to the round BM counter)");
+   * a square counter still casts a square one.
+   */
+  static void counterShadow(Graphics2D g, BufferedImage im, int x, int y, int sz, int alpha) {
+    BufferedImage sh = COUNTER_SHADOWS.computeIfAbsent(im, k -> {
+      BufferedImage b = new BufferedImage(k.getWidth(), k.getHeight(), BufferedImage.TYPE_INT_ARGB);
+      for (int yy = 0; yy < k.getHeight(); yy++) for (int xx = 0; xx < k.getWidth(); xx++) b.setRGB(xx, yy, ((k.getRGB(xx, yy) >>> 24) & 0xff) << 24);
+      return b;
+    });
+    java.awt.Composite c = g.getComposite();
+    g.setComposite(java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, alpha / 255f));
+    g.drawImage(sh, x, y, sz, sz, null);
+    g.setComposite(c);
+  }
   /** The markers on a unit: square, Garrison, Hungarian +1, Paper Strength, La Garde Recule's banner. */
   void paintUnitMarkers(Graphics2D g, Piece u, Point2D p) {
     if (u.inSquare()) {   // the GMT square counter, at the hex's upper left, over the blocks' edge, with a shadow so it reads on any ground
@@ -3766,7 +3784,7 @@ public final class BoardCanvas extends JComponent {
       BufferedImage sq = squareCounter(g(), u);
       if (sq != null) {
         int sz = 44, sx = (int) (p.getX() - R * 1.0), sy = (int) (p.getY() - R * 0.72);
-        g.setColor(new Color(0, 0, 0, 90)); g.fillRoundRect(sx + 3, sy + 3, sz, sz, 6, 6);
+        counterShadow(g, sq, sx + 3, sy + 3, sz, 90);   // the counter's own shape: round for Battalion Mass (Mark, 13 Dec 2026)
         g.drawImage(sq, sx, sy, sz, sz, null);
       }
     }
