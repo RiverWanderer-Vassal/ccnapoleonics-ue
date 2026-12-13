@@ -35,7 +35,24 @@ public final class FrontDoorCheck {
     log.println("CHECK no dialog for it: " + dialogs());
     log.println("CHECK its buttons: " + buttons(m.frontCard) + "; default " + def(gm));
     OnlineCheck.shot(out + "/start_screen.png");
-    SwingUtilities.invokeAndWait(() -> gm.getPlayerWindow().getRootPane().getDefaultButton().doClick()); Thread.sleep(2500);
+    // a new player (new look, no battle against Bernabot finished): Start here first, and the default (FirstBattle)
+    JButton here = find(m.frontCard, ccnue.ui.I18n.t("ui.first.button"));
+    if (here != null) {
+      log.println("CHECK Start here is the default: " + (gm.getPlayerWindow().getRootPane().getDefaultButton() == here));
+      SwingUtilities.invokeAndWait(here::doClick); Thread.sleep(1500);
+      javax.swing.JDialog fb = null;
+      for (java.awt.Window w : java.awt.Window.getWindows()) if (w instanceof javax.swing.JDialog && w.isShowing() && ccnue.ui.I18n.t("ui.first.title").equals(((javax.swing.JDialog) w).getTitle())) fb = (javax.swing.JDialog) w;
+      log.println("CHECK Start here opens its window: " + (fb != null));
+      OnlineCheck.shot(out + "/start_here.png");
+      JButton cor = null;
+      if (fb != null) for (java.awt.Component c : all(fb.getContentPane())) if (c instanceof JButton && "first.play.B004".equals(c.getName())) cor = (JButton) c;
+      if (cor != null) { JButton cb = cor; SwingUtilities.invokeAndWait(cb::doClick); Thread.sleep(2500); }
+      log.println("CHECK a starter opens the browser: " + browserShowing(m));
+      OnlineCheck.shot(out + "/start_here_browser.png");
+      JButton bk = find(m.holder, ccue.ui.StartStrings.t((k, x) -> ccnue.ui.I18n.t(k, x), "start.back"));
+      if (bk != null) { SwingUtilities.invokeAndWait(bk::doClick); Thread.sleep(1500); }
+    }
+    SwingUtilities.invokeAndWait(() -> find(m.frontCard, ccnue.ui.I18n.t("ui.intro.newGame")).doClick()); Thread.sleep(2500);
     log.println("CHECK Browse scenarios: browser showing " + browserShowing(m) + ", Start Screen showing " + m.frontCard.isShowing() + ", default now " + def(gm));
     JButton back = find(m.holder, ccue.ui.StartStrings.t((k, x) -> ccnue.ui.I18n.t(k, x), "start.back"));
     log.println("CHECK the browser's ‹ Start Screen: " + (back != null && back.isShowing()));
@@ -79,6 +96,11 @@ public final class FrontDoorCheck {
   static String def(GameModule gm) { JButton d = gm.getPlayerWindow().getRootPane().getDefaultButton(); return d == null ? "none" : d.getText(); }
   static String dialogs() { StringBuilder b = new StringBuilder(); for (Window w : Window.getWindows()) if (w instanceof JDialog && w.isVisible()) b.append('[').append(((JDialog) w).getTitle()).append(']'); return b.length() == 0 ? "none" : b.toString(); }
   static JDialog lastDialog() { JDialog d = null; for (Window w : Window.getWindows()) if (w instanceof JDialog && w.isVisible()) d = (JDialog) w; return d; }
+  static java.util.List<java.awt.Component> all(Container c) {
+    java.util.List<java.awt.Component> l = new java.util.ArrayList<>();
+    for (java.awt.Component k : c.getComponents()) { l.add(k); if (k instanceof Container) l.addAll(all((Container) k)); }
+    return l;
+  }
   static JButton find(Container c, String text) {
     List<Component> all = new ArrayList<>(); OnlineCheck.walk(c, all);
     for (Component x : all) if (x instanceof JButton && text.equals(((JButton) x).getText())) return (JButton) x;

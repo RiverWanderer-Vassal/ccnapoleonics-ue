@@ -1,3 +1,21 @@
+0.1.378 (13 Dec 2026) - Start here: the First battle path for new players
+- Start Screen: a new player's first button is Start here (Mark, 13 Dec 2026: "it's a beast, so I think players need
+  an 'easy in'"; he chose the First battle path). It opens three steps to a first battle against Bernabot: 1. Learn the
+  rules (the first five rules lessons), 2. Learn the module (the module course), 3. Fight your first battle. The step to
+  start with is suggested from the Quick setup (the module course for those who know the board game), and finished
+  steps are ticked.
+- Step 3 offers four small, even battles from the base game: Roliça (French First Position), Corunna, Bussaco
+  (Reynier's Assault) and Salamanca (Attack on the French Left), all Balance High on commandsandcolors.net. Choosing one
+  opens the scenario browser on it with a side at random, Bernabot as the opponent, here: press Start Game.
+- In that first battle against Bernabot a small Hints window at the screen's right edge says what each step of the
+  turn asks and how to do it in the module (play a card, give orders, move, battle, retreat, battle back, take ground,
+  bonus attack...), with the banners needed to win, and says so while Bernabot plays. Hide for this game, or No more
+  hints. It is a window of its own: the battlefield keeps its size.
+- Start here and the hints end once a battle against Bernabot has been played to its end, or when the player ticks
+  "Don't show Start here again". Never shown to players who chose the v4 or v5 look, nor in the Guest or public builds.
+- Test reports no longer attach the v4 copy of the game log (core v0.94.0; Mark, 13 Dec 2026: "there is not a need to
+  attach the v4 log").
+
 0.1.377 (13 Dec 2026) - Scenario browser: Balance filter
 - Scenario browser: a new Balance filter under Length shows only scenarios about this close to an even game, judged
   by the games played on commandsandcolors.net (Mark, 13 Dec 2026). High: each side wins 40-60% of them. Medium:
