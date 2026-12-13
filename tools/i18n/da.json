@@ -2655,6 +2655,9 @@
  "ui.browser.tours.step": "<b>{0} {1}/{2}:</b> {3}",
  "ui.browser.rules": "Særregler:",
  "ui.browser.rulesTip": "Vis kun scenarier med en bestemt slags særregel: vælg en kategori eller en regeltype i den.",
+ "ui.browser.bal": "Balance:",
+ "ui.browser.balTip": "Vis kun scenarier, der er så tæt på et lige spil, bedømt ud fra spillene på commandsandcolors.net. Høj: hver side vinder 40–60 % af dem. Middel: 20–80 %. Lav: én side vinder over 80 %. Ubestemt: færre end {0} spil spillet der, for få til at bedømme.",
+ "ui.browser.balLine": "Balance: {0}.",
  "ui.browser.rules.any": "Alle (intet filter)",
  "ui.browser.rules.anyOf": "Enhver regel: {0}",
  "ui.browser.rules.types": "Særregeltyper: {0}",
@@ -4380,5 +4383,10 @@
  "ui.joinLegacy.loading": "Læser serverens rumliste…",
  "ui.joinLegacy.unreachable": "Serverens rumliste kunne ikke læses: skriv rummets navn nedenfor.",
  "ui.joinLegacy.none": "Ingen åbne v4-spil på serveren lige nu.",
- "ui.joinLegacy.other": "Eller et rum efter navn:"
+ "ui.joinLegacy.other": "Eller et rum efter navn:",
+ "ui.browser.bal.all": "Alle",
+ "ui.browser.bal.high": "Høj (40–60 %)",
+ "ui.browser.bal.medium": "Middel (20–80 %)",
+ "ui.browser.bal.low": "Lav (én side over 80 %)",
+ "ui.browser.bal.unknown": "Ubestemt (under {0} spil)"
 }

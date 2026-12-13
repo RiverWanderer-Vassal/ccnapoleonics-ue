@@ -1,3 +1,10 @@
+0.1.377 (13 Dec 2026) - Scenario browser: Balance filter
+- Scenario browser: a new Balance filter under Length shows only scenarios about this close to an even game, judged
+  by the games played on commandsandcolors.net (Mark, 13 Dec 2026). High: each side wins 40-60% of them. Medium:
+  20-80%. Low: one side wins more than 80%. Indeterminate: fewer than 30 games played there, too few to judge (at 10
+  games a 50/50 scenario can show anywhere from 20% to 80%). Today: 58 High, 54 Medium, 11 Low, 146 Indeterminate.
+- The scenario's details give its band under the commandsandcolors.net results ("Balance: High (40-60%).").
+
 0.1.375 (13 Dec 2026) - Start Screen: boxes come to the front on hover; no Display… bar off the battlefield
 - Start Screen: hovering any visible part of a box in the picture brings that box to the front, whole, and the whole
   box then opens its page at GMT Games, as on About (Mark, 13 Dec 2026: "have it work in the startup screen too").

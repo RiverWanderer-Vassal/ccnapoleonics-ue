@@ -2655,6 +2655,9 @@
  "ui.browser.tours.step": "<b>{0} {1}/{2}:</b> {3}",
  "ui.browser.rules": "특별 규칙:",
  "ui.browser.rulesTip": "특정 종류의 특별 규칙이 있는 시나리오만 표시합니다. 분류나 그 안의 규칙 종류를 고르세요.",
+ "ui.browser.bal": "균형:",
+ "ui.browser.balTip": "commandsandcolors.net에서 플레이된 게임을 기준으로, 이 정도로 균형 잡힌 시나리오만 표시. 높음: 각 진영 승률 40–60%. 보통: 20–80%. 낮음: 한 진영 승률 80% 초과. 판단 불가: 그곳에서 플레이된 게임이 {0}회 미만으로 판단하기에 너무 적음.",
+ "ui.browser.balLine": "균형: {0}.",
  "ui.browser.rules.any": "전체 (필터 없음)",
  "ui.browser.rules.anyOf": "모든 규칙: {0}",
  "ui.browser.rules.types": "특별 규칙 종류: {0}",
@@ -4380,5 +4383,10 @@
  "ui.joinLegacy.loading": "서버의 방 목록을 읽는 중…",
  "ui.joinLegacy.unreachable": "서버의 방 목록을 읽을 수 없습니다. 아래에 방 이름을 입력하세요.",
  "ui.joinLegacy.none": "지금 서버에 열린 v4 게임이 없습니다.",
- "ui.joinLegacy.other": "또는 방 이름으로:"
+ "ui.joinLegacy.other": "또는 방 이름으로:",
+ "ui.browser.bal.all": "전체",
+ "ui.browser.bal.high": "높음 (40–60%)",
+ "ui.browser.bal.medium": "보통 (20–80%)",
+ "ui.browser.bal.low": "낮음 (한 진영 80% 초과)",
+ "ui.browser.bal.unknown": "판단 불가 ({0}게임 미만)"
 }

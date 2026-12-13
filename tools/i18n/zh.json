@@ -2655,6 +2655,9 @@
  "ui.browser.tours.step": "<b>{0} {1}/{2}：</b> {3}",
  "ui.browser.rules": "特殊规则：",
  "ui.browser.rulesTip": "只显示含某类特殊规则的剧本：选择一个类别，或其中的一种规则。",
+ "ui.browser.bal": "平衡：",
+ "ui.browser.balTip": "按 commandsandcolors.net 上的对局结果，只显示接近势均力敌程度如此的剧本。高：每方胜率 40–60%。中：20–80%。低：一方胜率超过 80%。待定：该站对局少于 {0} 局，不足以判断。",
+ "ui.browser.balLine": "平衡：{0}。",
  "ui.browser.rules.any": "全部（不筛选）",
  "ui.browser.rules.anyOf": "任意规则：{0}",
  "ui.browser.rules.types": "特殊规则类型：{0}",
@@ -4380,5 +4383,10 @@
  "ui.joinLegacy.loading": "正在读取服务器的房间列表…",
  "ui.joinLegacy.unreachable": "无法读取服务器的房间列表：请在下方输入房间名称。",
  "ui.joinLegacy.none": "服务器上目前没有开放的 v4 对局。",
- "ui.joinLegacy.other": "或按名称指定房间："
+ "ui.joinLegacy.other": "或按名称指定房间：",
+ "ui.browser.bal.all": "任意",
+ "ui.browser.bal.high": "高（40–60%）",
+ "ui.browser.bal.medium": "中（20–80%）",
+ "ui.browser.bal.low": "低（一方超过 80%）",
+ "ui.browser.bal.unknown": "待定（少于 {0} 局）"
 }
