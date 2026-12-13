@@ -12,6 +12,17 @@
   Report.html or pictures, which the report service would refuse.
 - Core v0.93.0 (from v0.90.0): also the one door to Vassal's internals (VassalHooks, v0.91.0) and the steady battlefield
   while the computer steps (v0.92.0).
+0.1.371 (13 Dec 2026) - The round Battalion Mass counter casts a round shadow
+- A unit in Battalion Mass shows its round counter on the battlefield without the dark square behind it: a counter's
+  drop shadow now follows the counter's own shape, round for Battalion Mass, square for the square and Garrison markers
+  (Mark, 13 Dec 2026: "the square background is not required and looks messy").
+
+0.1.370 (12 Dec 2026) - A retreat through an objective hex does not take the objective
+- A unit retreating through an objective hex no longer counts as occupying it: temporary objective banners are looked at
+  where the retreat ends, not on each hex it passes. In Mark's Elchingen game against Bernabot (12 Dec 2026), an Austrian
+  Line unit retreated two hexes by way of the empty town and the French lost the banner they hold while no Austrian unit
+  occupies a town, though no Austrian unit ever stood there. A retreat that ends on the objective still takes it at once.
+  New games; games begun before replay as they were.
 
 0.1.369 (12 Dec 2026) - GMT Games' Fan Creation Policy: notice, rule books as links, licences
 - GMT notice, as GMT's Fan Creation Policy asks, in Help › About (wrapped), the licence and the README: "Vassal module

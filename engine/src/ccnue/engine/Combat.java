@@ -1011,6 +1011,13 @@ public final class Combat {
    *  player"): of the routes to one end hex, the one that overruns none of the side's own Garrisons and crosses the
    *  fewest thin-ice hexes (routePenalty). Older games keep the first route found. */
   static final String ROUTE_BEST = "ROUTE_BEST";
+  /**
+   * New games (Mark, 12 Dec 2026, Elchingen v Bernabot, game 932ad0): a unit retreating through an objective hex does not
+   * occupy it. Temporary objective banners are looked at again only where the retreat ends, not on each hex it passes:
+   * before, an Austrian Line unit retreating from 9,5 to 9,3 by way of the town at 8,4 took the French "no Austrian in a
+   * town" banner away, though no Austrian unit ever stood in the town. Saved games replay as they were.
+   */
+  static final String RETREAT_THROUGH = "RETREAT_THROUGH";
 
   static final class RetreatProc implements Proc {
     final int unitId; final int flags; final boolean bounce, checkedLeader, retire; final Side by;
@@ -1245,7 +1252,13 @@ public final class Combat {
       if (n <= 0) return Collections.emptyMap();
       return bestRoutes(g, u, n, new int[1]);
     }
-    void follow(Game g, Piece u, List<Hex> route) { for (Hex h : route) { if (left == 0) break; step(g, u, h); } }
+    /** Along a route (RETREAT_THROUGH): the hexes passed are not occupied, so objectives are looked at once, at its end. */
+    boolean passing;
+    void follow(Game g, Piece u, List<Hex> route) {
+      passing = g.option(RETREAT_THROUGH);
+      try { for (Hex h : route) { if (left == 0) break; step(g, u, h); } }
+      finally { if (passing) { passing = false; g.refreshObjectives(); } }
+    }
     /**
      * The end hexes the unit may retreat to for the fewest hits, each with a route there. cost[0] is set to those hits
      * (hexes it cannot retreat). A unit that cannot move at all has its own hex as the one end hex.
@@ -1343,7 +1356,7 @@ public final class Combat {
         g.log(retire ? "log.retiresOntoLeader" : "log.retreatsOntoLeader", Msg.p(u), Msg.p(lone));
         left = 0;
       } else if (left == 0) g.log(retire ? "log.retiresTo" : "log.retreatsTo", Msg.p(u), to, retreatFrom);
-      g.refreshObjectives();
+      if (!passing) g.refreshObjectives();   // RETREAT_THROUGH: a route's hexes passed are not occupied (follow looks at its end)
     }
     /** Blücher (Iconic), "No Quarter" (Grand Battles rule book 2025, section 6; games from 0.1.74): after any retreat by
      *  an enemy unit (Mark, 6 Nov 2026: any retreat, retiring included, whatever caused it; asked after the retreat), the
