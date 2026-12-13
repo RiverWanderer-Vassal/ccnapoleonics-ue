@@ -13,6 +13,8 @@
   hints. It is a window of its own: the battlefield keeps its size.
 - Start here and the hints end once a battle against Bernabot has been played to its end, or when the player ticks
   "Don't show Start here again". Never shown to players who chose the v4 or v5 look, nor in the Guest or public builds.
+- Test reports no longer attach the v4 copy of the game log (core v0.94.0; Mark, 13 Dec 2026: "there is not a need to
+  attach the v4 log").
 
 0.1.377 (13 Dec 2026) - Scenario browser: Balance filter
 - Scenario browser: a new Balance filter under Length shows only scenarios about this close to an even game, judged
