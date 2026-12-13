@@ -586,6 +586,14 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       gm.getPrefs().addOption(null, introSeenPref);
       lessonsDonePref = new VASSAL.configure.StringConfigurer("ccnue.LESSONS_DONE", "", "");   // the lessons finished (hidden)
       gm.getPrefs().addOption(null, lessonsDonePref);
+      // the First battle path (FirstBattle; Mark, 13 Dec 2026): a battle against Bernabot finished, its hints wanted,
+      // Start here no longer wanted (all hidden)
+      firstDonePref = new VASSAL.configure.BooleanConfigurer("ccnue.FIRST_BATTLE_DONE", "", Boolean.FALSE);
+      gm.getPrefs().addOption(null, firstDonePref);
+      firstHintsPref = new VASSAL.configure.BooleanConfigurer("ccnue.FIRST_BATTLE_HINTS", "", Boolean.TRUE);
+      gm.getPrefs().addOption(null, firstHintsPref);
+      firstNeverPref = new VASSAL.configure.BooleanConfigurer("ccnue.FIRST_BATTLE_HIDE", "", Boolean.FALSE);
+      gm.getPrefs().addOption(null, firstNeverPref);
     }
     if (ccue.vassal.DockName.offered()) { // the module's name in the Mac Dock (core DockName): from the next opening
       opt(gm, SYSTEM_TAB, new VASSAL.configure.BooleanConfigurer(DOCK_NAME_PREF, I18n.t("ui.prefs.dockName"), Boolean.TRUE), Boolean.TRUE);
@@ -1263,6 +1271,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     boolean anyWaiting = waitingGames != null && !waitingGames.isEmpty();
     if (anyWaiting) s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t(waitingGames.size() == 1 ? "ui.server.waiting1" : "ui.server.waiting", waitingGames.size()),
         "<html>" + I18n.t("ui.server.waitingTip") + "<br>" + ServerPlay.waitingList() + "</html>", () -> server.chooseWaiting(holder)).always());
+    if (!busy && offerFirstBattle()) s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.first.button"), I18n.t("ui.first.buttonTip"), this::showFirstBattle));   // the First battle path: first, and the default, for a new player
     if (!guest()) s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.intro.newGame"), I18n.t("ui.intro.newGameTip"), this::browseFromFront));
     s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.intro.join"), I18n.t("ui.intro.joinTip"), this::joinOnline));
     s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.intro.open"), I18n.t("ui.intro.openTip"), () -> openFile(holder)));
@@ -1383,6 +1392,51 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static void fairPlayStarted() { try { java.util.prefs.Preferences.userRoot().node("ccnue/privacy").put(FAIR_PLAY_NOTED, "yes"); } catch (RuntimeException ignored) { } }
   /** The lessons finished on this computer (a hidden preference: the ticks on the course list). */
   VASSAL.configure.StringConfigurer lessonsDonePref;
+  VASSAL.configure.BooleanConfigurer firstDonePref, firstHintsPref, firstNeverPref;
+  static boolean on(VASSAL.configure.BooleanConfigurer c, boolean dflt) { return c == null ? dflt : Boolean.TRUE.equals(c.getValue()); }
+  /** The Start Screen offers Start here (FirstBattle): full builds with a computer opponent, the new look (never to a
+   *  player who chose the v4 or v5 look: Mark, 13 Dec 2026), until a battle against Bernabot is finished or the player
+   *  says not to show it again. */
+  boolean offerFirstBattle() {
+    return !guest() && !PUBLIC && storedStyle() == 2 && !on(firstDonePref, false) && !on(firstNeverPref, false)
+        && !FirstBattle.starters(allTexts()).isEmpty();
+  }
+  void showFirstBattle() {
+    FirstBattle.Host h = new FirstBattle.Host();
+    h.knowsBoardGame = new QuickSetupCcn(this).current().experience == ccue.setup.Profile.Experience.BOARD_GAME;
+    Set<String> done = new TreeSet<>();
+    String v = lessonsDonePref == null ? null : lessonsDonePref.getValueString();
+    if (v != null) for (String x : v.split(",")) if (!x.trim().isEmpty()) done.add(x.trim());
+    h.lessonsDone = done;
+    h.scenarioTexts = allTexts();
+    h.openTutorial = this::showTutorial;
+    h.play = code -> {
+      ScenarioBrowser.presetFirstBattle(code);
+      if (startCard != null) { holder.remove(startCard); startCard = null; }   // a fresh browser takes the preset
+      browseFromFront();
+      if (startCard == null && GameModule.getGameModule().getGameState().isGameStarted()) showStart();
+    };
+    h.hintsOn = () -> on(firstHintsPref, true);
+    h.setHints = x -> { if (firstHintsPref != null) firstHintsPref.setValue(x); if (!x) FirstBattle.closeHints(); };
+    h.never = () -> { if (firstNeverPref != null) firstNeverPref.setValue(Boolean.TRUE); showFront(); };
+    FirstBattle.show(GameModule.getGameModule().getPlayerWindow(), h);
+  }
+  /** Five times a second (aiTimer): the first battles' hint window, when one is wanted. */
+  void watchFirstBattle() {
+    if (PUBLIC || guest() || on(firstDonePref, false)) return;
+    Side ai = aiSide();
+    // a battle against Bernabot played to its end: Start here and the hints have done their job (hints shown or not)
+    if (game != null && game.phase() == Game.Phase.OVER && ai != null && mySide() == ai.other() && !replayingLog()) {
+      if (firstDonePref != null) firstDonePref.setValue(Boolean.TRUE);
+      return;
+    }
+    if (!on(firstHintsPref, true) || storedStyle() != 2) return;
+    if (FirstBattle.currentGame == null) { FirstBattle.currentGame = () -> game; FirstBattle.mySide = this::mySide; }
+    FirstBattle.watch(GameModule.getGameModule().getPlayerWindow(), panel != null && holder.isShowing() && panel.isShowing() ? game : null, mySide(),
+        ai != null && mySide() == ai.other() && !replayingLog(), true,
+        () -> { if (firstDonePref != null) firstDonePref.setValue(Boolean.TRUE); },
+        () -> { if (firstHintsPref != null) firstHintsPref.setValue(Boolean.FALSE); });
+  }
   void showTutorial() {
     // the module course: a step may ask for the Start Screen, the scenario browser, the Quick setup or About
     LessonWindow.opener = what -> {
@@ -3925,6 +3979,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Stepping through the computer's turn (core v0.82.0 BotSteps): its chosen step, waiting for Next move, or null. */
   Runnable aiHeld;
   void aiStep() {
+    try { watchFirstBattle(); } catch (RuntimeException ignored) { }   // the first battles' hints (never in the bot's way)
     Side s = aiSide();
     if (aiHeld != null) {   // paused: its step waits for Next move (at once) or Auto (after its pace), and the board's showing
       ccue.seat.BotSteps st = ccue.seat.BotSteps.SHARED;
