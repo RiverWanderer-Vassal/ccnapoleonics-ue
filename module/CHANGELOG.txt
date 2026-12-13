@@ -1,3 +1,10 @@
+0.1.370 (12 Dec 2026) - A retreat through an objective hex does not take the objective
+- A unit retreating through an objective hex no longer counts as occupying it: temporary objective banners are looked at
+  where the retreat ends, not on each hex it passes. In Mark's Elchingen game against Bernabot (12 Dec 2026), an Austrian
+  Line unit retreated two hexes by way of the empty town and the French lost the banner they hold while no Austrian unit
+  occupies a town, though no Austrian unit ever stood there. A retreat that ends on the objective still takes it at once.
+  New games; games begun before replay as they were.
+
 0.1.369 (12 Dec 2026) - GMT Games' Fan Creation Policy: notice, rule books as links, licences
 - GMT notice, as GMT's Fan Creation Policy asks, in Help › About (wrapped), the licence and the README: "Vassal module
   produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx)." "All original game content for
