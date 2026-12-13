@@ -182,6 +182,8 @@ public final class Coach {
     for (String s : lit) { Rectangle r = locate(s, litWords); if (r != null && r.width > 0 && r.height > 0) { found.add(r); in.add(lastWindow); } }
     stepAside(found);
     for (int i = 0; i < found.size(); i++) if (!covered(found.get(i), in.get(i))) rs.add(found.get(i));
+    // another program in front: the light goes out (it is a window kept on top, and would show over that program)
+    if (KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow() == null) rs.clear();
     litAt = rs.toArray(new Rectangle[0]);
     if (rs.isEmpty()) { if (glow != null && glow.isVisible()) glow.setVisible(false); return; }
     Rectangle all = new Rectangle(rs.get(0)); for (Rectangle r : rs) all.add(r);

@@ -66,7 +66,9 @@ public final class FirstBattle {
     // every way on closes this window first: left open, it sat over the Start Screen that the module course points at,
     // with the course's outline drawn over it and the About page opening hidden behind it (Mark, 13 Dec 2026)
     boolean rulesDone = h.lessonsDone.containsAll(RULES_LESSONS);
-    boolean moduleDone = h.lessonsDone.stream().anyMatch(x -> x.startsWith("module-"));
+    // the module course is done when all its lessons are (one lesson done ticked it, 0.1.378)
+    List<String> moduleLessons = new ArrayList<>(); for (ccnue.lessons.Lesson l : LessonGame.library()) if ("module".equals(l.course)) moduleLessons.add(l.id);
+    boolean moduleDone = !moduleLessons.isEmpty() && h.lessonsDone.containsAll(moduleLessons);
     // the step suggested for this player: the module course for those who know the board game, else the rules
     int suggest = h.knowsBoardGame || rulesDone ? (moduleDone ? 3 : 2) : 1;
     root.add(step(I18n.t("ui.first.step1"), I18n.t("ui.first.step1Text"), rulesDone, suggest == 1, button(I18n.t("ui.first.startRules"), () -> { d.dispose(); h.openCourse.accept("base"); })));
@@ -145,11 +147,11 @@ public final class FirstBattle {
     Hints(Window owner, Supplier<Game> game, Supplier<Side> mySide, Runnable onOver, Runnable stopAll) {
       this.game = game; this.mySide = mySide; this.onOver = onOver;
       win = new JDialog(owner, I18n.t("ui.first.hintsTitle"), Dialog.ModalityType.MODELESS);
-      win.setFocusableWindowState(false); win.setAlwaysOnTop(true);
+      win.setFocusableWindowState(false);   // above its own game window only, never over other windows or programs
       JPanel root = new JPanel(new BorderLayout(0, 8)); root.setBackground(PAPER); root.setBorder(new EmptyBorder(10, 12, 10, 12));
       body.setForeground(INK); body.setVerticalAlignment(SwingConstants.TOP);
       root.add(body, BorderLayout.CENTER);
-      JPanel bp = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0)); bp.setOpaque(false);
+      JPanel bp = new JPanel(new GridLayout(0, 1, 0, 4)); bp.setOpaque(false);   // stacked: the window fits the battle log's width
       bp.add(button(I18n.t("ui.first.hide"), this::close));
       bp.add(button(I18n.t("ui.first.stop"), () -> { stopAll.run(); close(); }));
       root.add(bp, BorderLayout.SOUTH);
@@ -169,7 +171,7 @@ public final class FirstBattle {
       // player bars (Mark, 13 Dec 2026: no window may cover another); the screen's right edge when there is no log
       Component logPane = find(owner(), "ccn.battleLog");
       Rectangle lr = logPane != null && logPane.isShowing() ? new Rectangle(logPane.getLocationOnScreen(), logPane.getSize()) : null;
-      int textW = lr != null ? Math.max(200, lr.width - 40) : 290;
+      int textW = lr != null ? Math.max(150, lr.width - 64) : 290;   // the window no wider than the log
       body.setText("<html><body style='width:" + textW + "px;font-size:12px'>" + t + "</body></html>");
       win.pack();
       boolean moved = placedAt != null && !placedAt.equals(win.getLocation());   // the player moved it: it stays there
