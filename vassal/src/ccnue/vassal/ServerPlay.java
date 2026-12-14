@@ -234,7 +234,7 @@ final class ServerPlay {
         SwingUtilities.invokeLater(() -> { timers(st, false); ServerNames.whoAreYouPlaying(this, id, other, m.holder); });
       } catch (Exception e) {
         LOG.log(Level.INFO, "room not opened", e);
-        // sign-in needed for Fair Play (offered once a session) or banned (core v0.94.0, docs/fair-play.md rule 14)
+        // sign-in needed for Fair Play (offered once a session) or banned (core v0.95.0, docs/fair-play.md rule 14)
         SwingUtilities.invokeLater(() -> { GameModule.getGameModule().warn(I18n.t("ui.server.notOpened", reason(e))); m.byEmailNote(); FairPlayRefusals.handle(e, m.holder); });
       }
     }, "ccnue-room-open").start();

@@ -97,6 +97,12 @@ public final class ScenarioBrowser extends JPanel {
    *  5 longer (Grand Battles). */
   static int length(Scenario s) { return format(s) == 3 ? 5 : s.banners < 6 ? 1 : s.banners <= 8 ? 2 : s.banners <= 12 ? 3 : 4; }
   final JCheckBox fanToo = new JCheckBox(I18n.t("ui.browser.fanToo"), true);
+  /** Filter: how even the scenario plays by commandsandcolors.net's results (Mark, 13 Dec 2026; ccnue.engine.Balance):
+   *  Any, then the bands in Balance.Band's order (High, Medium, Low, Indeterminate). */
+  final JComboBox<String> balanceFilter = new JComboBox<>(new String[] { I18n.t("ui.browser.bal.all"), I18n.t("ui.browser.bal.high"), I18n.t("ui.browser.bal.medium"), I18n.t("ui.browser.bal.low"), I18n.t("ui.browser.bal.unknown", ccnue.engine.Balance.MIN_GAMES) });
+  static String balanceName(ccnue.engine.Balance.Band b) {
+    switch (b) { case HIGH: return I18n.t("ui.browser.bal.high"); case MEDIUM: return I18n.t("ui.browser.bal.medium"); case LOW: return I18n.t("ui.browser.bal.low"); default: return I18n.t("ui.browser.bal.unknown", ccnue.engine.Balance.MIN_GAMES); }
+  }
   /** The special rule type filter (Mark, 23 Nov 2026; core standard "The scenario browser"): "" any, "cat:..." any of a
    *  category, else a rule type ({@link RuleTypes}); chosen from a nested menu under the button. */
   String ruleFilter = "";
@@ -603,7 +609,7 @@ public final class ScenarioBrowser extends JPanel {
       public void removeUpdate(javax.swing.event.DocumentEvent e) { rebuild(); }
       public void changedUpdate(javax.swing.event.DocumentEvent e) { rebuild(); }
     });
-    JLabel[] lbl = { new JLabel(I18n.t("ui.browser.search")), new JLabel(I18n.t("ui.browser.groupBy")), new JLabel(I18n.t("ui.browser.fmt")), new JLabel(I18n.t("ui.browser.len")) };
+    JLabel[] lbl = { new JLabel(I18n.t("ui.browser.search")), new JLabel(I18n.t("ui.browser.groupBy")), new JLabel(I18n.t("ui.browser.fmt")), new JLabel(I18n.t("ui.browser.len")), new JLabel(I18n.t("ui.browser.bal")) };
     int lw = 0; for (JLabel l : lbl) lw = Math.max(lw, l.getPreferredSize().width);
     for (JLabel l : lbl) l.setPreferredSize(new Dimension(lw, l.getPreferredSize().height));   // the boxes line up
     // the search heads the scenario list (Mark, 8 Nov 2026: restored where it was looked for)
@@ -615,6 +621,10 @@ public final class ScenarioBrowser extends JPanel {
     groupBy.addActionListener(e -> rebuild()); fanToo.addActionListener(e -> rebuild());
     JPanel fp = new JPanel(new BorderLayout(4, 0)); fp.setOpaque(false); fp.add(lbl[2], BorderLayout.WEST); fp.add(formatFilter);
     JPanel lp = new JPanel(new BorderLayout(4, 0)); lp.setOpaque(false); lp.add(lbl[3], BorderLayout.WEST); lp.add(lengthFilter);
+    JPanel bp = new JPanel(new BorderLayout(4, 0)); bp.setOpaque(false); bp.add(lbl[4], BorderLayout.WEST); bp.add(balanceFilter);
+    balanceFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.balTip", ccnue.engine.Balance.MIN_GAMES)));
+    balanceFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); });
+    balanceFilter.setName("coach.browser.balance");
     formatFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.fmtTip"))); lengthFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.lenTip")));
     formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); }); lengthFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); });
     search.setName("coach.browser.search"); tree.setName("coach.browser.list"); formatFilter.setName("coach.browser.format"); lengthFilter.setName("coach.browser.length");   // the module tutorial's anchors
@@ -638,7 +648,7 @@ public final class ScenarioBrowser extends JPanel {
       m.show(ruleButton, 0, ruleButton.getHeight());
     });
     setRuleFilter(SESSION.isEmpty() ? "" : SESSION_RULE, false);
-    JPanel tops = new JPanel(new GridLayout(6, 1, 0, 6)); tops.setOpaque(false); tops.add(sp); tops.add(fseg); tops.add(gp); tops.add(lp); tops.add(rp); tops.add(fanToo);
+    JPanel tops = new JPanel(new GridLayout(7, 1, 0, 6)); tops.setOpaque(false); tops.add(sp); tops.add(fseg); tops.add(gp); tops.add(lp); tops.add(bp); tops.add(rp); tops.add(fanToo);
     left.add(tops, BorderLayout.NORTH);
     tree.setRootVisible(false); tree.setShowsRootHandles(true); tree.putClientProperty("JTree.lineStyle", "None");   // no guide lines beside the triangles
     tree.setRowHeight(26); tree.setBackground(PAPER); tree.setCellRenderer(new RowRenderer(tree));
@@ -929,6 +939,7 @@ public final class ScenarioBrowser extends JPanel {
     restoring = SESSION_TREE != null;
     rebuild();
     restoreSession();
+    applyFirstBattle();
     // kept for the rest of this VASSAL session (Mark, 10 Nov 2026): whatever was opened or changed here comes back
     addHierarchyListener(e -> { if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && !isShowing()) saveSession(); });
     // the room re-checked while shown: creating or joining a room, or disconnecting, enables Start Game at once
@@ -950,7 +961,7 @@ public final class ScenarioBrowser extends JPanel {
   static String SESSION_SCENARIO;
   boolean restoring;
   /** The controls kept, by field name: the filters first (they rebuild the list), then the scenario's own choices. */
-  static final String[] FILTERS = { "search", "groupBy", "formatFilter", "lengthFilter", "fanToo" };
+  static final String[] FILTERS = { "search", "groupBy", "formatFilter", "lengthFilter", "balanceFilter", "fanToo" };
   static final Set<String> NOT_KEPT = new HashSet<>(Arrays.asList("seatChoice", "tree"));
   List<java.lang.reflect.Field> keptFields() {
     List<java.lang.reflect.Field> l = new ArrayList<>();
@@ -988,6 +999,23 @@ public final class ScenarioBrowser extends JPanel {
     ruleButton.setText((t.length() > 34 ? t.substring(0, 33) + "\u2026" : t) + "  \u25be"); ruleButton.setToolTipText(Tip.wrap(t + " \u2014 " + I18n.t("ui.browser.rulesTip")));
     ruleButton.setFont(ruleButton.getFont().deriveFont(ruleFilter.isEmpty() ? Font.PLAIN : Font.BOLD));
     if (rebuild) rebuild();
+  }
+  /** The First battle path (FirstBattle; Mark, 13 Dec 2026): the next browser opens on this starter scenario with no
+   *  filter, a side at random and Bernabot as the opponent, here; the player presses Start Game. Taken once. */
+  static String firstBattle;
+  public static void presetFirstBattle(String code) { firstBattle = code; }
+  void applyFirstBattle() {
+    String code = firstBattle; firstBattle = null;
+    if (code == null) return;
+    search.setText(""); formatFilter.setSelectedIndex(0); lengthFilter.setSelectedIndex(0); balanceFilter.setSelectedIndex(0); setRuleFilter("", false);
+    selected = null; SESSION_SCENARIO = code; restoring = true; rebuild(); restoring = false;
+    TreePath p = tree.getSelectionPath();
+    if (p != null) { tree.expandPath(p.getParentPath()); tree.scrollPathToVisible(p); }
+    JRadioButton r = sideButtons.get(RANDOM);
+    if (r != null && r.isEnabled() && !r.isSelected()) r.doClick();
+    if (opponentAllowed() && opponent.getItemCount() > 1) opponent.setSelectedIndex(1);
+    whereHere.setSelected(true);
+    updateStart();
   }
   void restoreSession() {
     if (SESSION.isEmpty()) { restoring = false; return; }
@@ -1941,6 +1969,7 @@ public final class ScenarioBrowser extends JPanel {
       if (!s.official && !fanToo.isSelected()) continue;
       if (formatFilter.getSelectedIndex() > 0 && format(s) != formatFilter.getSelectedIndex()) continue;
       if (lengthFilter.getSelectedIndex() > 0 && length(s) != lengthFilter.getSelectedIndex()) continue;
+      if (balanceFilter.getSelectedIndex() > 0 && ccnue.engine.Balance.of(s).ordinal() + 1 != balanceFilter.getSelectedIndex()) continue;
       if (!RuleTypes.matches(s, ruleFilter)) continue;
       DefaultMutableTreeNode g = groups.computeIfAbsent(groupKey(s, by), k -> { DefaultMutableTreeNode n = new DefaultMutableTreeNode(groupLabel(k, by)); root.add(n); return n; });
       DefaultMutableTreeNode leaf = new DefaultMutableTreeNode(new Item(s));
@@ -2082,7 +2111,8 @@ public final class ScenarioBrowser extends JPanel {
       if (!c[16].isEmpty()) sb.append(I18n.t("ui.browser.historicalWinner", c[16])).append("<br>");
       int games = parse(c[3]);
       if (games > 0) sb.append("<font color='#5a4a2a'>").append(I18n.t("ui.browser.ccnStats", games, army(s, Side.TOP), c[4], army(s, Side.BOTTOM), c[5]))
-          .append(c[6].isEmpty() ? "" : "<br>" + I18n.t("ui.browser.avgVp", army(s, Side.TOP), c[6], army(s, Side.BOTTOM), c[7])).append("</font><br>");
+          .append(c[6].isEmpty() ? "" : "<br>" + I18n.t("ui.browser.avgVp", army(s, Side.TOP), c[6], army(s, Side.BOTTOM), c[7]))
+          .append("<br>").append(I18n.t("ui.browser.balLine", balanceName(ccnue.engine.Balance.of(s)))).append("</font><br>");
     }
     // commandsandcolors.net's special-rule tags: each at the end of the rule it covers, the rest in the lead-in (RuleTags)
     List<List<String>> tags = RuleTags.place(s);

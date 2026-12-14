@@ -15,7 +15,7 @@ import javax.swing.*;
 import javax.swing.text.JTextComponent;
 
 /**
- * Fair Play sign-in and bans (core v0.94.0; fairplay-service 0.6.15+, Mark 13 Dec 2026) in the real VASSAL Player,
+ * Fair Play sign-in and bans (core v0.95.0; fairplay-service 0.6.15+, Mark 13 Dec 2026) in the real VASSAL Player,
  * against the service's local dev server with CCNue in REQUIRE_SIGNIN and the stand-in Discord:
  *   node scripts/discord-smoke.mjs --stand-in
  *   npx wrangler dev --var DISCORD_API:http://127.0.0.1:8799 --var DISCORD_BOT_TOKEN:test --var DISCORD_CLIENT_SECRET:test \

@@ -11,7 +11,7 @@ import javax.swing.SwingUtilities;
 import VASSAL.build.GameModule;
 
 /**
- * Fair Play refusals for sign-in and bans (fairplay-service 0.6.15+, Mark 13 Dec 2026; core v0.94.0, docs/fair-play.md
+ * Fair Play refusals for sign-in and bans (fairplay-service 0.6.15+, Mark 13 Dec 2026; core v0.95.0, docs/fair-play.md
  * rule 14). Never a dead end: the game goes on with rolls made here, marked not secured, as when the service is down.
  * <ul>
  *   <li><b>Sign in</b> (401, CCNue in the service's REQUIRE_SIGNIN): the player is offered Sign in with Discord… at that

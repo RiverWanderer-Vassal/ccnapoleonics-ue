@@ -65,7 +65,7 @@ final class Setup implements CCNUEModule.SetupHook {
           if (id == null) {   // no service: the game starts anyway; rolls are secured between the clients when both are online
             m.panelFlash(I18n.t("ui.module.serviceNotUsed", FairPlayRefusals.why(fail)));
             beginGame(g, o, false);
-            // sign-in needed (offered once a session) or banned (said plainly): core v0.94.0, docs/fair-play.md rule 14
+            // sign-in needed (offered once a session) or banned (said plainly): core v0.95.0, docs/fair-play.md rule 14
             SwingUtilities.invokeLater(() -> FairPlayRefusals.handle(fail, m.holder));
             return;
           }
