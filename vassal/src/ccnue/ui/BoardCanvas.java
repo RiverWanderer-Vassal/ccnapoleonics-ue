@@ -457,7 +457,10 @@ public final class BoardCanvas extends JComponent {
   /** A film in figures walks its moves (Mark, 3 Dec 2026: figures' legs move as they move): each hex takes this long, so
    *  a stride is seen; at the table and in blocks, HEX_MS. */
   static final int FILM_WALK_MS = 420;
-  int hexMs() { return film && figures() ? FILM_WALK_MS : HEX_MS; }
+  int hexMs() { return film && figures() ? FILM_WALK_MS : brisk ? HEX_MS / 2 : HEX_MS; }
+  /** Several steps wait their turn (CCNUEModule.SHOW_BRISK): moves go at twice the pace so the board catches up while
+   *  every cause is still seen before its effect; dice keep their throw (their hits are timed from it). Never in films. */
+  public static volatile boolean brisk;
   final javax.swing.Timer moveTimer = new javax.swing.Timer(30, e -> {
     long now = Clock.now();
     moving.values().removeIf(m -> now - (Long) m[1] > (long) hexMs() * (((List<?>) m[0]).size() - 1));
@@ -597,7 +600,8 @@ public final class BoardCanvas extends JComponent {
     return Math.max(settleMs(), Math.round((end + 0.35) * 1000));
   }
   /** When the last die of roll {@code from + b} settles (seconds after the throw), with the seeds paintBoardDice throws
-   *  them with; -1 when it has no dice. */
+   *  them with (seeded by the roll's own index, so a roll shown again with the next, or alone, throws the same: review of
+   *  14 Dec 2026); -1 when it has no dice. */
   static double throwEnd(Combat.Roll r, int from, int b) {
     List<Face> dice = new ArrayList<>(); List<Boolean> again = new ArrayList<>();
     boolean lancers = r.reroll != null && r.kept != null && !r.reroll.isEmpty();
@@ -606,7 +610,7 @@ public final class BoardCanvas extends JComponent {
     if (dice.isEmpty()) return -1;
     double end = 0;
     for (int i = 0; i < dice.size(); i++)
-      end = Math.max(end, new Dice3D.Throw(dice.get(i), 0, 0, 0, 0, from * 104729L + b * 977 + i, again.get(i) ? 1.0 : i * 0.06).end());
+      end = Math.max(end, new Dice3D.Throw(dice.get(i), 0, 0, 0, 0, (from + b) * 104729L + i, again.get(i) ? 1.0 : i * 0.06).end());
     return end;
   }
   /**
@@ -5251,7 +5255,7 @@ public final class BoardCanvas extends JComponent {
       List<Dice3D.Throw> throwsL = new ArrayList<>(); double end = 0;
       for (int i = 0; i < n; i++) {
         double lx = pos[i][0], ly = pos[i][1];
-        Dice3D.Throw d = new Dice3D.Throw(dice.get(i), src.getX(), src.getY(), lx, ly, from * 104729L + b * 977 + i, again.get(i) ? 1.0 : i * 0.06);
+        Dice3D.Throw d = new Dice3D.Throw(dice.get(i), src.getX(), src.getY(), lx, ly, (from + b) * 104729L + i, again.get(i) ? 1.0 : i * 0.06);
         throwsL.add(d); end = Math.max(end, d.end());
       }
       // the ones in the air last, so a die landing is not covered by one still flying

@@ -956,7 +956,12 @@ public final class GamePanel extends JPanel {
     Decision dd = g.decision();
     Side deciding = g.phase() == Game.Phase.OVER ? null : dd != null && dd.side != null ? dd.side : g.active();
     boolean tc = deciding != null && deciding != top, bc = deciding != null && deciding == top;
-    if (tc != topBar.compact || bc != bottomBar.compact) { topBar.compact = tc; bottomBar.compact = bc; topBar.getParent().revalidate(); topBar.getParent().doLayout(); }
+    // the bar of the side to decide opens once the step that handed it over has been shown (finding 9: the side bars
+    // switched while the last dice still tumbled); a step undone or a game loaded switches at once
+    boolean barsChange = tc != topBar.compact || bc != bottomBar.compact;
+    if (barsChange && board.busy() && !flipForce && g.historySize() > barsSeen) { if (!flipWait.isRunning()) { flipAsked = Clock.now(); flipWait.start(); } }
+    else if (barsChange) { topBar.compact = tc; bottomBar.compact = bc; topBar.getParent().revalidate(); topBar.getParent().doLayout(); }
+    if (!barsChange || !flipWait.isRunning()) barsSeen = g.historySize();
     sideButton.setToolTipText(Tip.wrap(I18n.t("ui.panel.youArePlaying", ScenarioBrowser.sideText(c.sideLabel()))));
     boolean canUndo = c.canUndo();
     undo.setEnabled(canUndo || board.hasTentative());
@@ -2941,7 +2946,7 @@ public final class GamePanel extends JPanel {
   // flashes with a short call: a bugle flourish for a gain, a muted brass "wah-wah" for a loss
   private final EnumMap<Side, Integer> bannersSeen = new EnumMap<>(Side.class);
   /** Solo and hot-seat: the board turns for the side to play once the step before has been shown. */
-  private long flipAsked; private boolean flipForce;
+  private long flipAsked; private boolean flipForce; private int barsSeen = -1;
   private final javax.swing.Timer flipWait = new javax.swing.Timer(100, e -> flipTick((javax.swing.Timer) e.getSource()));
   private void flipTick(javax.swing.Timer t) {
     if (board.busy() && Clock.now() - flipAsked < BoardCanvas.HOLD_MAX_MS) return;
