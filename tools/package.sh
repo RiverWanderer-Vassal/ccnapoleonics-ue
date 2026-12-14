@@ -128,6 +128,14 @@ if command -v xvfb-run >/dev/null 2>&1; then
   ERR=$(find $LH -name 'errorLog*' -exec grep -h " ERROR " {} + 2>/dev/null | head -3)
   [ -z "$ERR" ] || { echo "ERRORS IN VASSAL'S LOG, build refused:"; echo "$ERR"; rm -f $ROOT/build/$OUT; exit 1; }
   rm -rf "$LH"
+  # the board never runs ahead of the game (core standard, cause before effect, 14 Dec 2026): random games through every
+  # intake (the module's step queue: bursts, a log, the computer player, clicks), dice on the battlefield, real time
+  if [ -z "$GUEST$PUB" ] && [ "${SKIP_VISUAL_SYNC:-}" != 1 ]; then
+    VS=$(mktemp -d); javac -nowarn -cp "$ROOT/build/mod:$V/*" -d $VS $ROOT/harness/VisualSyncCheck.java 2>&1 | grep -v "Picked up" || true
+    VSR=$(cd $ROOT && timeout 900 xvfb-run -a java -Dccnue.art=art -cp "$VS:$ROOT/build/mod:$V/*" ccnue.ui.VisualSyncCheck 20 2>&1 | grep -E "^(INTAKES|VISUAL SYNC|FAIL)")
+    echo "$VSR"; rm -rf "$VS"
+    echo "$VSR" | grep -q "VISUAL SYNC OK" || { echo "THE BOARD RAN AHEAD OF THE GAME (harness/VisualSyncCheck), build refused"; rm -f $ROOT/build/$OUT; exit 1; }
+  elif [ -z "$GUEST$PUB" ]; then echo "VISUAL SYNC CHECK SKIPPED (SKIP_VISUAL_SYNC=1): say so in the PR"; fi
 fi
 if [ -n "$PUB" ]; then   # the public build: no computer player, no figures, no source
   BAD=$(unzip -Z1 $ROOT/build/$OUT | grep -E "$PUB_GONE" || true)

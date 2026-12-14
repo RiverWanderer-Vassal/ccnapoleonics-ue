@@ -2374,7 +2374,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     return true;
   }
   void loadState(String scen, List<String> history) {
-    showQueue.clear(); showTimer.stop();   // the whole game comes with the state: steps still waiting are in it or replaced
+    showQueue.clear();   // the whole game comes with the state: steps still waiting are in it or replaced
     rebuildWhy = null;
     if (!undoing) clearRedo();   // a save, a resync, the other player's undo: nothing can be redone
     VersionCmd v = pendingVersion; pendingVersion = null;
@@ -2492,46 +2492,25 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    * board has taken in and shown the one before (its dice landed, hits fallen, moves made, sounds heard), as the game
    * rooms' steps already were (ServerPlay.startPlayer). Applied on arrival, a step replaced the dice of the one still
    * being shown while its hits fell, and several at once showed their hits and moves before their dice (review of
-   * 14 Dec 2026, findings 1 and 2; Mark: "a viewer always sees a cause before its effect"). More than SHOW_BACKLOG
-   * waiting (a log stepped to its end, a long catch-up) is applied at once, shown as it stands. On the event thread.
+   * 14 Dec 2026, findings 1 and 2; Mark: "a viewer always sees a cause before its effect"). The rules are in
+   * ccnue.ui.ShowQueue (brisk pace from a few waiting, a jump only past its backlog, a 9 s safety net). On the event thread.
    */
-  final java.util.ArrayDeque<ActionCmd> showQueue = new java.util.ArrayDeque<>();
-  static final int SHOW_BACKLOG = 8;
-  /** The least time between two steps applied from the queue, so a step with nothing to animate is still seen. */
-  static final int SHOW_GAP_MS = 300;
-  private long showLast, showWaitSince;
-  final javax.swing.Timer showTimer = new javax.swing.Timer(60, e -> showNext());
+  final ccnue.ui.ShowQueue<ActionCmd> showQueue = new ccnue.ui.ShowQueue<>(
+      () -> panel == null || game == null || panel.board().caughtUp(),
+      () -> panel != null && game != null && (panel.board().animating() || ccnue.ui.Sounds.pending()),
+      c -> { if (game != null) applyReceived(c); }, System::currentTimeMillis);
   /** Steps are waiting their turn (the board counts as busy meanwhile: BoardCanvas.stepsWaiting). */
-  boolean stepsWaiting() { return !showQueue.isEmpty(); }
-  /** The board is still showing the last step, or has not yet taken it in. */
-  boolean showing() {
-    if (panel == null || game == null) return false;
-    ccnue.ui.BoardCanvas b = panel.board();
-    if (!b.caughtUp()) { if (showWaitSince == 0) showWaitSince = System.currentTimeMillis(); return System.currentTimeMillis() - showWaitSince < 1500; }
-    showWaitSince = 0;
-    return b.animating() || ccnue.ui.Sounds.pending() || System.currentTimeMillis() - showLast < SHOW_GAP_MS;
-  }
-  void showNext() {
-    if (showQueue.isEmpty()) { showTimer.stop(); return; }
-    if (game == null) { showQueue.clear(); showTimer.stop(); return; }
-    if (showQueue.size() > SHOW_BACKLOG) { showAll(); return; }
-    if (showing()) return;
-    applyReceived(showQueue.poll());
-    if (showQueue.isEmpty()) showTimer.stop();
-  }
-  /** Every step waiting applied now, in order (before a save, a load, an undo, this player's own step, or a backlog). */
-  void showAll() {
-    showTimer.stop();
-    while (!showQueue.isEmpty()) applyReceived(showQueue.poll());
-  }
+  boolean stepsWaiting() { return showQueue.waiting(); }
+  /** Every step waiting applied now, in order (before a save, an undo, a restart, this player's own step). */
+  void showAll() { showQueue.flush(); }
 
   /** Runs {@code r} once no received step waits its turn (at once if none; all applied after a minute at most). */
   void afterShowQueue(Runnable r) {
-    if (showQueue.isEmpty()) { r.run(); return; }
+    if (!showQueue.waiting()) { r.run(); return; }
     long t0 = System.currentTimeMillis();
     javax.swing.Timer t = new javax.swing.Timer(100, null);
     t.addActionListener(e -> {
-      if (!showQueue.isEmpty() && System.currentTimeMillis() - t0 < 60000) return;
+      if (showQueue.waiting() && System.currentTimeMillis() - t0 < 60000) return;
       t.stop(); showAll(); r.run();
     });
     t.start();
@@ -2541,15 +2520,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     refusedWhy = null;
     if (game == null) { GameModule.getGameModule().warn(I18n.t("ui.module.actionBeforeSetup")); return; }
     if (panel != null && SwingUtilities.isEventDispatchThread() && ccnue.ui.ViewOptions.on(ccnue.ui.ViewOptions.Opt.ANIMATION)) {
-      if (!showQueue.isEmpty() || showing()) { showQueue.add(c); if (!showTimer.isRunning()) showTimer.start(); return; }
-    } else showAll();
+      showQueue.offer(c); return;
+    }
+    showAll();
     applyReceived(c);
   }
   /** One step from the other player or a log, applied here. */
   void applyReceived(ActionCmd c) {
     refusedWhy = null;
     if (game == null) return;
-    showLast = System.currentTimeMillis(); showWaitSince = 0;
     clearRedo();   // another player's step: nothing here can be redone
     Action a0;
     try { a0 = Action.decode(c.action); }
@@ -3166,6 +3145,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    * ("French is already taken") and both players stayed where they were.
    */
   void swapSidesAtTable() {
+    showAll();
     PlayerRoster pr = roster(); if (pr == null || seatClash != null) return;
     Command c = null;
     for (PlayerRoster.PlayerInfo pi : pr.getPlayers().clone()) {
@@ -3869,6 +3849,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public int undoFloor() { return game == null ? 0 : undoRefusal() != null ? game.historySize() : Math.max(1, game.undoLimit(undoSide())); }
   @Override public int redoSteps() { return canRedo() ? redo.size() : 0; }
   @Override public void requestUndo() {
+    showAll();   // Back takes back the last step received too, never one still waiting its turn (review of 14 Dec 2026)
     String why = undoRefusal();
     if (why != null) { if (!why.isEmpty()) panelFlash(why); return; }
     if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
@@ -3920,6 +3901,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** Redo: the next undone step put back as it was played, with its recorded results (nothing new is rolled or drawn). */
   @Override public void requestRedo() {
+    showAll();
     if (!canRedo()) return;
     if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
     int n = game.historySize();
@@ -4184,7 +4166,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public boolean matchOver() { Object[] mt = game == null ? null : ccnue.results.MatchScore.parse(game.options()); return mt != null && mt[2] != null && game.phase() == Game.Phase.OVER; }
   @Override public void matchDialog() { flow.showMatch(); }
   @Override public boolean canRestart() { return !guest() && game != null && game.historySize() > 0 && !replayingLog() && !observer() && pendingOptions == null; }
-  @Override public void restart(boolean swap) { flow.restartAsked(swap); }
+  @Override public void restart(boolean swap) { showAll(); flow.restartAsked(swap); }
   /** The step at which the player let the computer's timeline roll go (-1: not yet). */
   int aiRollReleasedAt = -1;
   @Override public void releaseComputerRoll() { if (game != null) { aiRollReleasedAt = game.historySize(); aiNext = 0; aiWaitedAt = aiAfterOwn = game.historySize(); } }
