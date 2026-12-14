@@ -1,4 +1,4 @@
-# Objective banners: the scenario's words or GMT's formal definitions (0.1.384)
+# Objective banners: the scenario's words or GMT's formal definitions (0.1.385)
 
 Mark, 14 Dec 2026: scenarios written before Expansion 5 (Generals, Marshals & Tacticians) often have objectives like
 the formal Victory Banner objectives that expansion defined, but the formal rules do not apply to them by default.
@@ -47,7 +47,7 @@ start-on-the-hex condition, not the scenario's banner values.
 
 Default now immediate (the formal definition, since the official name is used): EPIC09, EPIC10, GB08 and M510
 (Expansion 5 and later); Community AK01, BH11, BH13 (battery), BH15, CK01, CS01, EA02, JH01, MD07, ML01, MM12,
-MM14, MM18, PF08, PM03, TC01, WO01, YK02 (Aderklaa, Aspern/Essling). Games begun before 0.1.384 keep turn-start
+MM14, MM18, PF08, PM03, TC01, WO01, YK02 (Aderklaa, Aspern/Essling). Games begun before 0.1.385 keep turn-start
 scoring.
 
 Immediate only with the formal option (the scenario's words describe the objective without naming the formal
