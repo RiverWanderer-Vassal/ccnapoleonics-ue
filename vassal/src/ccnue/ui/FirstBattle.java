@@ -147,7 +147,7 @@ public final class FirstBattle {
     Hints(Window owner, Supplier<Game> game, Supplier<Side> mySide, Runnable onOver, Runnable stopAll) {
       this.game = game; this.mySide = mySide; this.onOver = onOver;
       win = new JDialog(owner, I18n.t("ui.first.hintsTitle"), Dialog.ModalityType.MODELESS);
-      win.setFocusableWindowState(false);   // above its own game window only, never over other windows or programs
+      win.setFocusableWindowState(false);   // never takes the keyboard from the game; kept in front of it by follow()
       JPanel root = new JPanel(new BorderLayout(0, 8)); root.setBackground(PAPER); root.setBorder(new EmptyBorder(10, 12, 10, 12));
       body.setForeground(INK); body.setVerticalAlignment(SwingConstants.TOP);
       root.add(body, BorderLayout.CENTER);
@@ -166,6 +166,11 @@ public final class FirstBattle {
       // iMac walk, 14 Dec 2026)
       if (g == null || forGame != null && !same(g, forGame) || owner() == null || !owner().isShowing()) { close(); return; }
       forGame = g;
+      // in front of its game window while that window is the active one, and only then: on the Mac a click on the game
+      // window raised it over this non-focusable window, which then stayed hidden behind it (Mark's iMac walk, 14 Dec
+      // 2026); never over another program or another of the module's windows (13 Dec 2026)
+      boolean front = owner().isActive();
+      if (win.isAlwaysOnTop() != front) win.setAlwaysOnTop(front);
       String t = text(g, mySide.get());
       if (g.phase() == Game.Phase.OVER && !overTold) { overTold = true; onOver.run(); }
       if (t.equals(shown)) return;

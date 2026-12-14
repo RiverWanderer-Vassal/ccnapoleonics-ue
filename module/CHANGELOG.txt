@@ -1,3 +1,8 @@
+0.1.382 (14 Dec 2026) - First battle hints stay in front of the game
+- On the Mac a click on the game window (raising a card) put the hints window behind it, out of sight for the rest
+  of the battle. The hints now stay in front of the game window while it is the active one, and still never sit over
+  another program or another of the module's windows (Mark's iMac walk, 14 Dec 2026).
+
 0.1.381 (14 Dec 2026) - First battle hints stay through the turn
 - The hints in a first battle against Bernabot closed for good the moment a card was raised: the module rebuilds the
   game at every action, Back and Reset, and the hint window took the rebuilt game for a new one. It now follows the
