@@ -2525,6 +2525,18 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     while (!showQueue.isEmpty()) applyReceived(showQueue.poll());
   }
 
+  /** Runs {@code r} once no received step waits its turn (at once if none; all applied after a minute at most). */
+  void afterShowQueue(Runnable r) {
+    if (showQueue.isEmpty()) { r.run(); return; }
+    long t0 = System.currentTimeMillis();
+    javax.swing.Timer t = new javax.swing.Timer(100, null);
+    t.addActionListener(e -> {
+      if (!showQueue.isEmpty() && System.currentTimeMillis() - t0 < 60000) return;
+      t.stop(); showAll(); r.run();
+    });
+    t.start();
+  }
+
   void receive(ActionCmd c) {
     refusedWhy = null;
     if (game == null) { GameModule.getGameModule().warn(I18n.t("ui.module.actionBeforeSetup")); return; }
@@ -2754,8 +2766,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (game == null) return;
     SwingUtilities.invokeLater(() -> {
       if (game == null) return;
+      // a fingerprint is checked once the steps waiting their turn have been applied (they are not missing, only not yet
+      // shown); a list or a difference first applies them, so it compares the whole game
+      if (!"FP".equals(y.kind)) showAll();
       switch (y.kind) {
-        case "FP": sync.onFp(y.from, y.n, y.fa, y.fs); break;
+        case "FP": afterShowQueue(() -> { if (game != null) sync.onFp(y.from, y.n, y.fa, y.fs); }); break;
         case "ASK": sync.onAsk(y.from); break;
         case "LIST": if (y.list != null) sync.onList(y.from, y.list); break;
         case "DIFF": sync.onDiff(y.n); break;
