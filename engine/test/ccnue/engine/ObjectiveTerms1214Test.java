@@ -10,8 +10,8 @@ import java.util.*;
  * Victory Banner objectives on each scenario's own terms (SCEN_1214, Mark 14 Dec 2026) and the scenario options
  * VB_FORMAL (GMT's formal definitions) and SQ_ORIGINAL (the 2012-2016 Sand Quarry):
  * A318/P407/P420 gain a banner for every Scout card as written (formal Time Pressure with the option, and in games
- * begun before SCEN_1214); exits over the enemy baseline need no turn start there unless VB_FORMAL (EPIC10, GB08 name
- * a Breakthrough: always); named Temporary objectives with no turn-start words are gained the moment they are
+ * begun before SCEN_1214); exits over the enemy baseline need no turn start there unless VB_FORMAL (Mark, 14 Dec 2026:
+ * Möckern EPIC10/GB08 too; Expansion 5's own scenarios M510/M511/M515/M517 always, in new games); named Temporary objectives with no turn-start words are gained the moment they are
  * occupied; the Sand Quarry's infantry dice by option; every scenario starts, plays and replays with each option.
  */
 public final class ObjectiveTerms1214Test {
@@ -59,10 +59,15 @@ public final class ObjectiveTerms1214Test {
       check(o[0] == 0 && o[1] > 0, c + ": a game begun before SCEN_1214 keeps the formal Time Pressure");
       check(ScenarioAnswersTest.scen(c).scenOptions.contains(Game.VB_FORMAL), c + ": offers the VB_FORMAL option");
     }
-    // EPIC05/GB05/FG01: the winning banner may come from a Scout card as written (final), not with the option
-    Scenario e5 = ScenarioAnswersTest.scen("EPIC05");
-    check(e5.forOptions(new HashSet<>(Arrays.asList(Game.SCEN_1214))).scoutBannerFinal.contains(Side.TOP), "EPIC05: as written the Scout banner may win");
-    check(!e5.forOptions(new HashSet<>(Arrays.asList(Game.SCEN_1214, Game.VB_FORMAL))).scoutBannerFinal.contains(Side.TOP), "EPIC05: formal, never the winning banner");
+    // EPIC05/GB05 (Raab): a banner for a Scout card is Time Pressure (Mark, 14 Dec 2026): never the winning banner; FG01
+    // (Community, unnamed) may win with it as written, not with the option
+    for (String c : new String[] { "EPIC05", "GB05" }) {
+      Scenario e = ScenarioAnswersTest.scen(c);
+      check(!e.forOptions(new HashSet<>(Arrays.asList(Game.SCEN_1214))).scoutBannerFinal.contains(Side.TOP) && !e.scenOptions.contains(Game.VB_FORMAL), c + ": Time Pressure, never the winning banner, no option");
+    }
+    Scenario fg = ScenarioAnswersTest.scen("FG01");
+    check(fg.forOptions(new HashSet<>(Arrays.asList(Game.SCEN_1114, Game.SCEN_1214))).scoutBannerFinal.contains(Side.TOP), "FG01: as written the Scout banner may win");
+    check(!fg.forOptions(new HashSet<>(Arrays.asList(Game.SCEN_1114, Game.SCEN_1214, Game.VB_FORMAL))).scoutBannerFinal.contains(Side.TOP), "FG01: formal, never the winning banner");
 
     // --- Breakthrough: P406's exit hexes; a unit that moved onto the hex this turn
     for (boolean formal : new boolean[] { false, true }) {
@@ -74,10 +79,13 @@ public final class ObjectiveTerms1214Test {
       u.moved = 0;
       check(g.exitFrom(ex, u) != null, "P406: exit from the hex the unit started on");
     }
-    for (String c : new String[] { "EPIC10", "GB08" }) {   // they name a Breakthrough: the start condition in new games
-      Game g = game(c, false, 1), o = game(c, true, 1);
-      boolean nw = false, ol = false; for (Scenario.Exit x : g.scenario.exits) nw |= g.exitFromStart(x); for (Scenario.Exit x : o.scenario.exits) ol |= o.exitFromStart(x);
-      check(nw && !ol, c + ": the named Breakthrough needs a start on the baseline in new games only");
+    for (String c : new String[] { "EPIC10", "GB08", "M510", "M511", "M515", "M517" }) {
+      boolean exp5 = c.startsWith("M5");   // Expansion 5, where the formal definitions began: formal in new games
+      Game g = game(c, false, 1), f = exp5 ? g : game(c, false, 1, Game.VB_FORMAL), o = game(c, true, 1);
+      boolean nw = false, fo = false, ol = false;
+      for (Scenario.Exit x : g.scenario.exits) nw |= g.exitFromStart(x); for (Scenario.Exit x : f.scenario.exits) fo |= f.exitFromStart(x); for (Scenario.Exit x : o.scenario.exits) ol |= o.exitFromStart(x);
+      check(nw == exp5 && fo && !ol, c + ": start on the baseline " + (exp5 ? "in new games" : "with the option only"));
+      check(ScenarioAnswersTest.scen(c).scenOptions.contains(Game.VB_FORMAL) != exp5, c + ": VB_FORMAL offered " + !exp5);
     }
 
     // --- named Temporary objectives with no turn-start words: gained the moment they are occupied (CK01's ford)

@@ -1,3 +1,11 @@
+0.1.386 (14 Dec 2026) - Objective terms: Mark's answers
+- Möckern (EPIC10, GB08): exits from the French baseline count for any ordered unit, as the scenario says; "GMT's formal
+  Victory Banner definitions" adds the start-on-the-baseline condition (Mark, 14 Dec 2026).
+- Expansion 5's own scenarios, where the formal definitions began (Möckern French Right and French Left, Vauchamps,
+  Orthez French Left): the formal Breakthrough rule, a unit starting its turn on the exit hex.
+- Raab (EPIC05, GB05): a banner for a Scout card is the Time Pressure objective, so a Scout card never takes the
+  winning banner, with no option.
+
 0.1.385 (14 Dec 2026) - Objectives on the scenario's own terms, GMT's formal definitions as an option
 - Scenarios play their Victory Banner objectives as their own words say (Mark, 14 Dec 2026). Where a scenario written
   before Expansion 5 has an objective like the formal ones that expansion defined (Time Pressure, Breakthrough,
