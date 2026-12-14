@@ -43,7 +43,7 @@ public final class FirstBattle {
     public Set<String> lessonsDone = Collections.emptySet();
     /** The scenarios the module has (texts), to name the starters. */
     public List<String> scenarioTexts = Collections.emptyList();
-    public Runnable openTutorial = () -> { };
+    public java.util.function.Consumer<String> openCourse = c -> { };   // "base" (the rules) or "module", started at its first lesson not done
     /** Open the scenario browser on this starter, a side at random, against Bernabot. */
     public Consumer<String> play = c -> { };
     public BooleanSupplier hintsOn = () -> true;
@@ -63,13 +63,17 @@ public final class FirstBattle {
     root.setBackground(PAPER); root.setBorder(new EmptyBorder(16, 20, 14, 20));
     root.add(text("<b style='font-size:15pt'>" + I18n.t("ui.first.title") + "</b><br>" + I18n.t("ui.first.intro"), 640));
     root.add(Box.createVerticalStrut(10));
+    // every way on closes this window first: left open, it sat over the Start Screen that the module course points at,
+    // with the course's outline drawn over it and the About page opening hidden behind it (Mark, 13 Dec 2026)
     boolean rulesDone = h.lessonsDone.containsAll(RULES_LESSONS);
-    boolean moduleDone = h.lessonsDone.stream().anyMatch(x -> x.startsWith("module-"));
+    // the module course is done when all its lessons are (one lesson done ticked it, 0.1.378)
+    List<String> moduleLessons = new ArrayList<>(); for (ccnue.lessons.Lesson l : LessonGame.library()) if ("module".equals(l.course)) moduleLessons.add(l.id);
+    boolean moduleDone = !moduleLessons.isEmpty() && h.lessonsDone.containsAll(moduleLessons);
     // the step suggested for this player: the module course for those who know the board game, else the rules
     int suggest = h.knowsBoardGame || rulesDone ? (moduleDone ? 3 : 2) : 1;
-    root.add(step(I18n.t("ui.first.step1"), I18n.t("ui.first.step1Text"), rulesDone, suggest == 1, button(I18n.t("ui.first.openTutorial"), h.openTutorial)));
+    root.add(step(I18n.t("ui.first.step1"), I18n.t("ui.first.step1Text"), rulesDone, suggest == 1, button(I18n.t("ui.first.startRules"), () -> { d.dispose(); h.openCourse.accept("base"); })));
     root.add(Box.createVerticalStrut(8));
-    root.add(step(I18n.t("ui.first.step2"), I18n.t("ui.first.step2Text"), moduleDone, suggest == 2, button(I18n.t("ui.first.openTutorial"), h.openTutorial)));
+    root.add(step(I18n.t("ui.first.step2"), I18n.t("ui.first.step2Text"), moduleDone, suggest == 2, button(I18n.t("ui.first.startModule"), () -> { d.dispose(); h.openCourse.accept("module"); })));
     root.add(Box.createVerticalStrut(8));
     JPanel battles = new JPanel(new GridLayout(0, 1, 0, 4)); battles.setOpaque(false);
     for (Scenario s : starters(h.scenarioTexts)) {
@@ -143,11 +147,11 @@ public final class FirstBattle {
     Hints(Window owner, Supplier<Game> game, Supplier<Side> mySide, Runnable onOver, Runnable stopAll) {
       this.game = game; this.mySide = mySide; this.onOver = onOver;
       win = new JDialog(owner, I18n.t("ui.first.hintsTitle"), Dialog.ModalityType.MODELESS);
-      win.setFocusableWindowState(false); win.setAlwaysOnTop(true);
+      win.setFocusableWindowState(false);   // above its own game window only, never over other windows or programs
       JPanel root = new JPanel(new BorderLayout(0, 8)); root.setBackground(PAPER); root.setBorder(new EmptyBorder(10, 12, 10, 12));
       body.setForeground(INK); body.setVerticalAlignment(SwingConstants.TOP);
       root.add(body, BorderLayout.CENTER);
-      JPanel bp = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0)); bp.setOpaque(false);
+      JPanel bp = new JPanel(new GridLayout(0, 1, 0, 4)); bp.setOpaque(false);   // stacked: the window fits the battle log's width
       bp.add(button(I18n.t("ui.first.hide"), this::close));
       bp.add(button(I18n.t("ui.first.stop"), () -> { stopAll.run(); close(); }));
       root.add(bp, BorderLayout.SOUTH);
@@ -163,13 +167,27 @@ public final class FirstBattle {
       if (g.phase() == Game.Phase.OVER && !overTold) { overTold = true; onOver.run(); }
       if (t.equals(shown)) return;
       shown = t;
-      body.setText("<html><body style='width:290px;font-size:12px'>" + t + "</body></html>");
+      // over the lower part of the battle log, as wide as it: off the battlefield, the prompt, the cards in play and the
+      // player bars (Mark, 13 Dec 2026: no window may cover another); the screen's right edge when there is no log
+      Component logPane = find(owner(), "ccn.battleLog");
+      Rectangle lr = logPane != null && logPane.isShowing() ? new Rectangle(logPane.getLocationOnScreen(), logPane.getSize()) : null;
+      int textW = lr != null ? Math.max(150, lr.width - 64) : 290;   // the window no wider than the log
+      body.setText("<html><body style='width:" + textW + "px;font-size:12px'>" + t + "</body></html>");
       win.pack();
-      if (!win.isVisible()) {
+      boolean moved = placedAt != null && !placedAt.equals(win.getLocation());   // the player moved it: it stays there
+      if (!win.isVisible() || !moved) {
         Rectangle scr = owner().getGraphicsConfiguration().getBounds();
-        win.setLocation(scr.x + scr.width - win.getWidth() - 12, scr.y + 110);
-        win.setVisible(true);
+        Point at = lr != null ? new Point(lr.x + lr.width - win.getWidth(), lr.y + lr.height - win.getHeight() - 4)
+            : new Point(scr.x + scr.width - win.getWidth() - 12, scr.y + 110);
+        win.setLocation(at); placedAt = win.getLocation();
+        if (!win.isVisible()) win.setVisible(true);
       }
+    }
+    Point placedAt;
+    static Component find(Container c, String name) {
+      if (c == null) return null;
+      for (Component k : c.getComponents()) { if (name.equals(k.getName())) return k; if (k instanceof Container) { Component f = find((Container) k, name); if (f != null) return f; } }
+      return null;
     }
     Window owner() { return win.getOwner(); }
   }

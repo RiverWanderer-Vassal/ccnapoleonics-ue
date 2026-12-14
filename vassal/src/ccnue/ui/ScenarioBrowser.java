@@ -627,9 +627,10 @@ public final class ScenarioBrowser extends JPanel {
     balanceFilter.setName("coach.browser.balance");
     formatFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.fmtTip"))); lengthFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.lenTip")));
     formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); }); lengthFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); });
-    search.setName("coach.browser.search"); tree.setName("coach.browser.list"); formatFilter.setName("coach.browser.format"); lengthFilter.setName("coach.browser.length");   // the module tutorial's anchors
+    search.setName("coach.browser.search"); tree.setName("coach.browser.list"); lengthFilter.setName("coach.browser.length");   // the module tutorial's anchors
     // the format as four segments (All / Standard / Epic / Grand), kept in step with the list's filter
     JPanel fseg = new JPanel(new GridLayout(1, 0, 0, 0)); fseg.setOpaque(false); ButtonGroup fg = new ButtonGroup();
+    fseg.setName("coach.browser.format");   // the module tutorial's anchor (the bar a player sees, not the hidden list)
     for (int i = 0; i < formatFilter.getItemCount(); i++) {
       final int k = i; Segment b = new Segment(String.valueOf(formatFilter.getItemAt(i)), i == 0, i == formatFilter.getItemCount() - 1, INK);
       b.setToolTipText(formatFilter.getToolTipText()); fg.add(b); fseg.add(b); if (i == 0) b.setSelected(true);
@@ -802,6 +803,7 @@ public final class ScenarioBrowser extends JPanel {
     soloMode.setSelectedIndex(Math.max(0, Math.min(soloMode.getItemCount() - 1, defaultSoloMode)));   // the Players preference
     soloRow = row(soloModeLabel, soloMode);
     JPanel players = group(I18n.t("ui.browser.grp.players"), playersRow, sides, soloRow, opponentRow, whereRow, seatRow, comp);
+    players.setName("coach.browser.players");   // the module tutorial's anchor
     JPanel opts = row(new JLabel(I18n.t("ui.browser.optionalRules"))), optBoxes = row(new JLabel("  "), gmtRules, marchSquare), optSubs = row(new JLabel("  "), sub(), grandBattery, sub(), garrison, sub(), garOriginal);
     gmtRules.addActionListener(e -> deckChanged()); competitive.addActionListener(e -> deckChanged());
     JPanel vars = row(new JLabel(I18n.t("ui.browser.variants"))), varBoxes = row(new JLabel("  "));

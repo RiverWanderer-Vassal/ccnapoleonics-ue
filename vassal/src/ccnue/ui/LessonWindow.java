@@ -96,6 +96,7 @@ public final class LessonWindow implements Controller {
       win.setAlwaysOnTop(true); win.setFocusableWindowState(true);
       win.setSize(340, Math.min(620, scr.height - 80));
       win.setLocation(scr.x + scr.width - win.getWidth() - 12, scr.y + 60);
+      Coach.coachWindow = win;
     } else {
       win.setSize(Math.min(1440, scr.width - 40), Math.min(875, scr.height - 60)); win.setLocationRelativeTo(owner);
     }
@@ -196,8 +197,13 @@ public final class LessonWindow implements Controller {
    * game's course has lessons so far; the others are listed as coming (Mark, 12 Nov 2026: base game, each army
    * expansion, Generals Marshals & Tacticians, EPIC 2nd edition, Grand Battles 1st and 2nd editions).
    */
-  public static void showCourses(Window owner, Set<String> done, Consumer<String> markDone) {
-    if (ccue.ui.OneWindow.front("ccn.lessons")) return;   // one window of each kind (core standards)
+  public static void showCourses(Window owner, Set<String> done, Consumer<String> markDone) { showCourses(owner, done, markDone, null, null); }
+  /** The same, starting the first lesson not yet done of {@code course} ("module", "base") at once when it is given: the
+   *  Start here window's steps go straight into their course (Mark, 13 Dec 2026: "make sure it flows smoothly"), and
+   *  {@code back} runs when the list is closed (back to Start here, with the step ticked). */
+  public static void showCourses(Window owner, Set<String> done, Consumer<String> markDone, String course, Runnable back) {
+    if (course == null && ccue.ui.OneWindow.front("ccn.lessons")) return;   // one window of each kind (core standards)
+    Window was = ccue.ui.OneWindow.get("ccn.lessons"); if (was != null) was.dispose();
     List<Lesson> all = LessonGame.library();
     JDialog d = new JDialog(owner, I18n.t("ui.lessons.title"), Dialog.ModalityType.MODELESS);
     DefaultListModel<Object> m = new DefaultListModel<>();
@@ -214,6 +220,7 @@ public final class LessonWindow implements Controller {
     for (String c : new String[] { "ui.lessons.courseArmies", "ui.lessons.courseGmt", "ui.lessons.courseEpic", "ui.lessons.courseGb1", "ui.lessons.courseGb2" }) m.addElement(I18n.t("ui.lessons.courseSoon", I18n.t(c)));
     JList<Object> list = new JList<>(m);
     int[] n = { 0 };
+    boolean[] listClosed = { false };   // the list's own Close (it is not yet displayable when a course starts at once)
     list.setCellRenderer(new DefaultListCellRenderer() {
       @Override public Component getListCellRendererComponent(JList<?> li, Object v, int i, boolean sel, boolean f) {
         if (v instanceof Lesson) {
@@ -229,19 +236,27 @@ public final class LessonWindow implements Controller {
     list.setSelectionModel(new DefaultListSelectionModel() {
       @Override public void setSelectionInterval(int a, int b) { if (m.getElementAt(b) instanceof Lesson) super.setSelectionInterval(a, b); }
     });
-    for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && !done.contains(((Lesson) m.get(i)).id)) { list.setSelectedIndex(i); break; }
+    for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && !done.contains(((Lesson) m.get(i)).id) && (course == null || ((Lesson) m.get(i)).course.equals(course))) { list.setSelectedIndex(i); break; }
+    if (course != null && list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && ((Lesson) m.get(i)).course.equals(course)) { list.setSelectedIndex(i); break; }
     if (list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson) { list.setSelectedIndex(i); break; }
     JButton start = new ccue.ui.ReadableButton(I18n.t("ui.lessons.start")), close = new ccue.ui.ReadableButton(I18n.t("ui.lessons.close"));
     Runnable go = () -> {
       Object v = list.getSelectedValue(); if (!(v instanceof Lesson)) return;
       if (ccue.ui.OneWindow.front("ccn.lesson")) return;   // one lesson at a time: the open one comes to the front
-      new LessonWindow(owner, (Lesson) v, id -> {
+      LessonWindow lw = new LessonWindow(owner, (Lesson) v, id -> {
         done.add(id); if (markDone != null) markDone.accept(id);
         // finished: the list moves on to the next lesson (Mark, 13 Nov 2026: "bump the lesson number on")
         int at = -1; for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && ((Lesson) m.get(i)).id.equals(id)) at = i;
         for (int i = at + 1; at >= 0 && i < m.size(); i++) if (m.get(i) instanceof Lesson) { list.setSelectedIndex(i); list.ensureIndexIsVisible(i); break; }
-        list.repaint(); d.toFront(); start.requestFocusInWindow();
-      }).show();
+        list.repaint();
+      });
+      // the list steps aside while a lesson runs (it sat over the Start Screen the module course points at) and comes
+      // back when the lesson closes, on the next lesson (Mark, 13 Dec 2026)
+      lw.win.addWindowListener(new java.awt.event.WindowAdapter() {
+        @Override public void windowClosed(java.awt.event.WindowEvent e) { if (!listClosed[0]) { d.setVisible(true); d.toFront(); start.requestFocusInWindow(); } }
+      });
+      d.setVisible(false);
+      lw.show();
     };
     start.addActionListener(e -> go.run()); close.addActionListener(e -> d.dispose());
     list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) go.run(); } });
@@ -249,7 +264,11 @@ public final class LessonWindow implements Controller {
     JPanel bs = new JPanel(new FlowLayout(FlowLayout.RIGHT)); bs.add(ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, () -> "the list of lessons")); bs.add(start); bs.add(close);
     JPanel p = new JPanel(new BorderLayout(0, 8)); p.setBorder(new EmptyBorder(10, 10, 10, 10));
     p.add(new JScrollPane(list), BorderLayout.CENTER); p.add(bs, BorderLayout.SOUTH);
-    d.setContentPane(p); d.setSize(460, 520); d.setLocationRelativeTo(owner); ccue.ui.OneWindow.track("ccn.lessons", d); d.setVisible(true);
+    d.setContentPane(p); d.setSize(460, 520); d.setLocationRelativeTo(owner); ccue.ui.OneWindow.track("ccn.lessons", d);
+    d.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosed(java.awt.event.WindowEvent e) { listClosed[0] = true; } });
+    if (back != null) d.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosed(java.awt.event.WindowEvent e) { SwingUtilities.invokeLater(back); } });
+    if (course != null && list.getSelectedValue() instanceof Lesson) { go.run(); return; }   // straight into the course; the list follows the lesson
+    d.setVisible(true);
     SwingUtilities.invokeLater(start::requestFocusInWindow);
   }
 }
