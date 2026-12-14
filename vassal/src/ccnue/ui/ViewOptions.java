@@ -26,18 +26,27 @@ public final class ViewOptions {
     // off by default (Mark, 11 Nov 2026: "the presentation of buttons on the map (stay etc) is unhelpful. Those buttons
     // can appear, as before, in the cream strip"): the choices stay in the prompt strip, the map is for pointing and clicking
     CHOICE_BUBBLE("Choices beside the unit (reactions, battle back, flags, take ground)", false),
-    DICE_PREVIEW("Dice counts on combat targets", true),
     COMBAT_WINDOW("Combat window (dice faces)", true),
-    ARROWS("Movement arrows for the current turn", true),
-    /** The movement signs (core MoveSigns; Mark, 20 Nov 2026, from CCN 5.2 and v5): on the hexes a picked unit may reach,
-     *  a Stop sign where the terrain stops it, No Battle where it could not battle after moving there (both where both). */
-    MOVE_SIGNS("Movement: Stop and No Battle signs on the hexes a unit can reach (as in v5)", true),
-    MOVE_ANIM("Animate moves hex by hex (no arrows)", true),
+    DICE_ON_BOARD("Dice thrown onto the battlefield (instead of the dice tray)", true),   // to the table by default (Mark, 11 Nov 2026)
+    // the dice that took effect ringed (a hit red, a flag yellow): off by default (Eylau playtest, 11 Nov 2026: "don't ring
+    // rolled dice or at least have an option that can be turned off"); each player's own, never in the game or its log
+    RING_DICE("Ring the dice that take effect", false),
     /** The firing and its hits close up (Mark, 15 Nov 2026): zoomed in, as figures, animated and heard, in any display mode. */
     BATTLE_CLOSEUP("Battle close-up: each attack zoomed in on, with figures, animation and sound (fire and hits only)", true),   // on by default (Mark, 16 Nov 2026)
     /** The close-up in figures, else keeping the pieces shown (Mark, 2 Dec 2026: "Closeup keeping blocks should be a
      *  selectable option", in films and at the table). */
     CLOSEUP_FIGURES("Battle close-up: in figures (off: the close-up keeps the pieces shown, blocks stay blocks)", true),
+    DICE_PREVIEW("Dice counts on combat targets", true),
+    /** At the board game's pace (Quick setup play style, core v0.45.0; Mark, 24 Nov 2026: "Not pure manual no. but drag
+     *  and drop and commands etc, as long as rules are not broken"): in the new look, no dice counts before the dice, each
+     *  roll made by pressing its count, and new games with Confirmed rolls. The v4 and v5 looks have it as the Legacy dice. */
+    TABLE_PACE("At the board game's pace: you work out each roll and press its count (no dice counts shown before the dice); new games start with Confirmed rolls", false),
+    ANIMATION("Combat animation", true),
+    ARROWS("Movement arrows for the current turn", true),
+    /** The movement signs (core MoveSigns; Mark, 20 Nov 2026, from CCN 5.2 and v5): on the hexes a picked unit may reach,
+     *  a Stop sign where the terrain stops it, No Battle where it could not battle after moving there (both where both). */
+    MOVE_SIGNS("Movement: Stop and No Battle signs on the hexes a unit can reach (as in v5)", true),
+    MOVE_ANIM("Animate moves hex by hex (no arrows)", true),
     SOLO_SHOW_HANDS("Solo: show both hands face up", false),
     /** Pass and play (core HandOver; Mark, 6 Dec 2026): two people, both sides, one computer; the screen is covered when
      *  play passes to the other side, and only the side whose player pressed has its cards drawn. Off: solo as before. */
@@ -64,11 +73,6 @@ public final class ViewOptions {
     SOUND("Sound effects", true),
     /** Key moments (Quick setup, Mark, 22 Nov 2026): only the dice, hits, a Leader lost and victory are heard. */
     SOUND_KEY_ONLY("Sound effects: key moments only (the dice, hits, a Leader lost and victory)", false),
-    ANIMATION("Combat animation", true),
-    DICE_ON_BOARD("Dice thrown onto the battlefield (instead of the dice tray)", true),   // to the table by default (Mark, 11 Nov 2026)
-    // the dice that took effect ringed (a hit red, a flag yellow): off by default (Eylau playtest, 11 Nov 2026: "don't ring
-    // rolled dice or at least have an option that can be turned off"); each player's own, never in the game or its log
-    RING_DICE("Ring the dice that take effect", false),
     WHEEL_ZOOM("Mouse-wheel zoom on the battlefield (middle-drag or Alt+drag to pan, middle double-click to fit)", true),
     /** The battlefield tilted, as seen from a chair at the table, the blocks standing up (TiltView; Mark, 25 Nov 2026). */
     TILT("Tilted 3D battlefield (as seen from your chair at the table; the blocks stand up)", false),
@@ -79,10 +83,6 @@ public final class ViewOptions {
     HEX_COORDS("Hex coordinates on the board (A1 is the bottom left hex)", false),
     /** Full auto (Quick setup, Mark, 22 Nov 2026): with every order given, the ordering ends by itself (Undo takes it back). */
     AUTO_END_ORDERS("Full auto: ordering ends by itself once every order is given", false),
-    /** At the board game's pace (Quick setup play style, core v0.45.0; Mark, 24 Nov 2026: "Not pure manual no. but drag
-     *  and drop and commands etc, as long as rules are not broken"): in the new look, no dice counts before the dice, each
-     *  roll made by pressing its count, and new games with Confirmed rolls. The v4 and v5 looks have it as the Legacy dice. */
-    TABLE_PACE("At the board game's pace: you work out each roll and press its count (no dice counts shown before the dice); new games start with Confirmed rolls", false),
     TAC_IN_PLACE("Tactician cards: play from the hand, no prompts (cards lift for the selected unit; click a card, then its unit)", true),
     EDGE_BANNERS("Victory Banners along the board edge (a block for each, hover for details)", true),
     EDGE_BANNER_STRENGTH("Victory Banners along the board edge: the strength of each block", true),
@@ -128,6 +128,14 @@ public final class ViewOptions {
       case LOG_INDEX: case BATTLE_FOLLOW: case AUTO_LOG: return Group.WINDOWS;
       default: return Group.OTHER;
     }
+  }
+  /** Sub-options and their parents (Mark, 14 Dec 2026: "sub options aren't clearly marked as such"): shown under the
+   *  parent, indented, and greyed while it is off (Display menu and Preferences). FIGURE_BASES hangs under Pieces. */
+  public static final Map<Opt, Opt> PARENT = new EnumMap<>(Opt.class);
+  static {
+    PARENT.put(Opt.DICE_ON_BOARD, Opt.COMBAT_WINDOW); PARENT.put(Opt.RING_DICE, Opt.COMBAT_WINDOW);
+    PARENT.put(Opt.CLOSEUP_FIGURES, Opt.BATTLE_CLOSEUP); PARENT.put(Opt.SOUND_KEY_ONLY, Opt.SOUND);
+    PARENT.put(Opt.TILT_LABELS, Opt.TILT); PARENT.put(Opt.EDGE_BANNER_STRENGTH, Opt.EDGE_BANNERS);
   }
   /** The group of a display preference, by its key (ccnue.&lt;OPT&gt;, or the key of a choice of several). */
   public static Group groupOfKey(String key) {
@@ -175,7 +183,7 @@ public final class ViewOptions {
   static { listeners.add(() -> { ccnue.engine.Text.showCoords = on(Opt.HEX_COORDS); }); }
   public static void set(Opt o, boolean v) { setQuiet(o, v); if (saver != null) saver.accept(o, v); Coach.signal("option:" + o.name() + (v ? ":on" : ":off")); }   // the module tutorial
   /** Set without saving (used when the host's own preference changes). */
-  public static void setQuiet(Opt o, boolean v) { if (on(o) == v && vals.containsKey(o)) return; vals.put(o, v); for (Runnable r : listeners) r.run(); }
+  public static void setQuiet(Opt o, boolean v) { if (on(o) == v && vals.containsKey(o)) return; vals.put(o, v); for (Runnable r : new ArrayList<>(listeners)) r.run(); }   // (a copy: a listener may add another)
   public static void setSaver(BiConsumer<Opt, Boolean> s) { saver = s; }
   /** Double-click on a piece: NONE (no effect), ALWAYS (skip to the next phase) or UNDOABLE (skip only when the skip can
    *  be undone, i.e. nothing hidden is revealed: no dice, no cards drawn). */

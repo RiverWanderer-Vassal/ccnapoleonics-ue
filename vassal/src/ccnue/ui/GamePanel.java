@@ -477,14 +477,51 @@ public final class GamePanel extends JPanel {
           }
           continue;
         }
-        if (o == ViewOptions.Opt.DICE_ON_BOARD) {   // a choice of two (Mark, 10 Nov 2026): "Dice animation: to table / to dice tray"
-          JMenu dm = new JMenu(I18n.t("ui.diceAnim")); ButtonGroup bg = new ButtonGroup();
+        if (o == ViewOptions.Opt.DICE_ON_BOARD) {   // a choice of two (Mark, 10 Nov 2026): "Dice animation: to table / to dice tray";
+          // under Show the dice, indented, greyed while the dice are not shown (Mark, 14 Dec 2026: sub-options clearly marked)
+          ButtonGroup bg = new ButtonGroup(); boolean shown = ViewOptions.on(ViewOptions.Opt.COMBAT_WINDOW);
           for (boolean table : new boolean[] { true, false }) {
-            JRadioButtonMenuItem it = new JRadioButtonMenuItem(I18n.t(table ? "ui.diceAnim.TABLE" : "ui.diceAnim.TRAY"), ViewOptions.on(o) == table);
-            it.addActionListener(ev -> ViewOptions.setQuiet(o, table)); bg.add(it); dm.add(it);
+            JRadioButtonMenuItem it = new JRadioButtonMenuItem(SUB + I18n.t(table ? "ui.diceWhere.TABLE" : "ui.diceWhere.TRAY"), ViewOptions.on(o) == table);
+            it.setEnabled(shown); it.addActionListener(ev -> ViewOptions.setQuiet(o, table)); bg.add(it); m.add(it);
           }
-          m.add(dm); continue;
+          continue;
         }
+        if (o == ViewOptions.Opt.DICE_PREVIEW && extras) {   // Dice counts: one choice of three (Mark, 14 Dec 2026), so the
+          // board game's pace can no longer be ticked against "Dice counts on combat targets"
+          if (m.getItemCount() > 0) m.addSeparator();
+          JMenuItem head = new JMenuItem(I18n.t("ui.diceCounts")); head.setEnabled(false); m.add(head);
+          boolean pace = ViewOptions.on(ViewOptions.Opt.TABLE_PACE), shown = !pace && ViewOptions.on(o);
+          ButtonGroup bg = new ButtonGroup();
+          String[] keys = { "ui.diceCounts.SHOWN", "ui.diceCounts.HIDDEN", "ui.diceCounts.PACE" };
+          for (int k = 0; k < 3; k++) {
+            final int kk = k;
+            JRadioButtonMenuItem it = new JRadioButtonMenuItem(SUB + I18n.t(keys[k]), k == 0 ? shown : k == 1 ? !pace && !shown : pace);
+            if (k == 2) it.setToolTipText(Tip.wrap(I18n.t("ui.diceCounts.PACE.tip")));
+            it.addActionListener(ev -> { ViewOptions.setQuiet(ViewOptions.Opt.TABLE_PACE, kk == 2); ViewOptions.setQuiet(o, kk == 0); board.repaint(); });
+            bg.add(it); m.add(it);
+          }
+          m.addSeparator();
+          continue;
+        }
+        if (o == ViewOptions.Opt.TABLE_PACE) continue;   // (in Dice counts above)
+        if (o == ViewOptions.Opt.SOUND || o == ViewOptions.Opt.TOOLTIPS) {   // one choice of three each, in place of two ticks
+          // that could contradict each other (Mark, 14 Dec 2026), as in Preferences
+          boolean snd = o == ViewOptions.Opt.SOUND;
+          ViewOptions.Opt second = snd ? ViewOptions.Opt.SOUND_KEY_ONLY : ViewOptions.Opt.HOVER_MINIMAL;
+          int now = !ViewOptions.on(o) && !(!snd && ViewOptions.on(second)) ? 2 : ViewOptions.on(second) ? 1 : 0;
+          String[] keys = snd ? new String[] { "ui.sound.ON", "ui.sound.KEY", "ui.sound.OFF" } : new String[] { "ui.prefs.hover.FULL", "ui.prefs.hover.SUMMARY", "ui.prefs.hover.NONE" };
+          JMenuItem head = new JMenuItem(I18n.t(snd ? "ui.sound.head" : "ui.prefs.hoverPieces")); head.setEnabled(false); m.add(head);
+          ButtonGroup bg = new ButtonGroup();
+          for (int k = 0; k < 3; k++) {
+            final int kk = k;
+            JRadioButtonMenuItem it = new JRadioButtonMenuItem(SUB + I18n.t(keys[k]), k == now);
+            it.addActionListener(ev -> { ViewOptions.setQuiet(o, kk != 2); ViewOptions.setQuiet(second, kk == 1); repaint(); });
+            bg.add(it); m.add(it);
+          }
+          m.addSeparator();
+          continue;
+        }
+        if (o == ViewOptions.Opt.SOUND_KEY_ONLY || o == ViewOptions.Opt.HOVER_MINIMAL) continue;   // (in the choices above)
         if (o == ViewOptions.Opt.LABELS || o == ViewOptions.Opt.V5) continue;   // in the Pieces sub-menu
         if (o == ViewOptions.Opt.FIGURES) {   // Pieces: Blocks, Figures or Labels (#323): the one in use ticked, as the other
           // one-of-several choices here (Mark, 13 Nov 2026: "Maybe a tick by the selected one would be better?"; greyed means unavailable)
@@ -496,8 +533,9 @@ public final class GamePanel extends JPanel {
           }
           m.add(pm); continue;
         }
-        JCheckBoxMenuItem it = new JCheckBoxMenuItem(o.text(), o == ViewOptions.Opt.LOG_POINTERS && !ViewOptions.chosen(o) ? !c.otherPlayerConnected() : ViewOptions.on(o)); /* log pointers until chosen: on for a game by email (Mark, 22 Nov 2026) */
-        if (o == ViewOptions.Opt.CLOSEUP_FIGURES) it.setEnabled(ViewOptions.on(ViewOptions.Opt.BATTLE_CLOSEUP));   // only with the close-up on
+        ViewOptions.Opt parent = ViewOptions.PARENT.get(o);
+        JCheckBoxMenuItem it = new JCheckBoxMenuItem((parent != null || o == ViewOptions.Opt.FIGURE_BASES ? SUB : "") + o.text(), o == ViewOptions.Opt.LOG_POINTERS && !ViewOptions.chosen(o) ? !c.otherPlayerConnected() : ViewOptions.on(o)); /* log pointers until chosen: on for a game by email (Mark, 22 Nov 2026) */
+        if (parent != null) it.setEnabled(ViewOptions.on(parent));   // a sub-option: only with its parent on (Mark, 14 Dec 2026)
         if (o == ViewOptions.Opt.FIGURE_BASES) it.setEnabled(ViewOptions.on(ViewOptions.Opt.FIGURES));   // figures only: greyed otherwise
         it.addActionListener(ev -> ViewOptions.setQuiet(o, it.isSelected()));
         m.add(it);
@@ -534,7 +572,10 @@ public final class GamePanel extends JPanel {
         it.addActionListener(ev -> ViewOptions.setHandLayout(mode)); hg.add(it); hl.add(it);
       }
       m.add(hl);
-      for (JMenu gm : groups.values()) if (gm.getItemCount() > 0) top.add(gm);
+      for (JMenu gm : groups.values()) {   // (no divider left at a menu's end)
+        while (gm.getMenuComponentCount() > 0 && gm.getMenuComponent(gm.getMenuComponentCount() - 1) instanceof JSeparator) gm.remove(gm.getMenuComponentCount() - 1);
+        if (gm.getItemCount() > 0) top.add(gm);
+      }
       return top;
     };
     roll.addActionListener(e -> popAbove(displayMenu.get(), roll));
@@ -2553,6 +2594,9 @@ public final class GamePanel extends JPanel {
   public static java.util.function.Consumer<Boolean> activeDiceSaver;
   public static boolean noCounts() { return extras ? tablePace() : !moderated && !activeDice; }
   /** The new look at the board game's pace (Quick setup play style, core v0.45.0): the ribbon's rules in the prompt. */
+  /** A sub-option's indent in the Display menu (Mark, 14 Dec 2026: "sub options aren't clearly marked as such"): the
+   *  branch mark Preferences uses, set in by an em space. */
+  static final String SUB = "\u2003\u2514 ";
   public static boolean tablePace() { return extras && ViewOptions.on(ViewOptions.Opt.TABLE_PACE); }
   static { I18n.noCounts = GamePanel::noCounts; I18n.tablePace = GamePanel::tablePace; }
   /** The override key (Ctrl, Cmd on a Mac) held now: the ribbon's other counts lit, as rolls outside the rules. */
