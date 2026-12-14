@@ -4,6 +4,7 @@ package ccnue.ui;
 import ccue.engine.Side;
 import ccnue.engine.*;
 import ccnue.engine.Action;
+import ccnue.engine.Board.Hex;
 import java.util.*;
 import javax.swing.*;
 
@@ -23,7 +24,7 @@ import javax.swing.*;
  *   xvfb-run -a java -Dccnue.art=art -cp "/tmp/h:build/mod:$V/*" ccnue.ui.VisualSyncCheck [rolled steps, default 40]
  */
 public final class VisualSyncCheck {
-  static int rolled, held, outlines, prompts, banners, settled, logHeld, cards;
+  static int rolled, held, outlines, prompts, banners, settled, logHeld, cards, ghosts;
   public static void main(String[] a) throws Exception {
     Standalone.setArt(System.getProperty("ccnue.art", "art"));
     ViewOptions.setQuiet(ViewOptions.Opt.SOUND, false);
@@ -34,7 +35,7 @@ public final class VisualSyncCheck {
     long seed = 3;
     while (rolled < want && seed < 40) run(seed++, want);
     System.out.println("VISUAL SYNC: " + rolled + " steps that rolled, " + held + " hits held until their dice landed, " + outlines + " attacks kept their outlines, "
-        + prompts + " choices waited, " + banners + " banner changes waited, " + logHeld + " battle log steps waited, " + cards + " hover cards told the strength drawn, " + settled + " steps caught up exactly");
+        + prompts + " choices waited, " + banners + " banner changes waited, " + logHeld + " battle log steps waited, " + cards + " hover cards told the strength drawn, " + ghosts + " units or Leaders gone stood until their dice landed, " + settled + " steps caught up exactly");
     if (rolled == 0 || held == 0 || logHeld == 0 || cards == 0 || outlines == 0 || settled == 0) { System.out.println("FAIL too few cases"); System.exit(1); }
     System.out.println("VISUAL SYNC OK");
     System.exit(0);
@@ -58,6 +59,7 @@ public final class VisualSyncCheck {
         if (ra == null) return;
         Map<Integer, Integer> before = new HashMap<>();
         for (Piece q : g.pieces()) if (!q.isLeader()) before.put(q.id, q.gone ? 0 : b.shownBlocks(q));
+        Map<Integer, Hex> at0 = new HashMap<>(); for (Piece q : g.pieces()) if (!q.gone && q.hex != null) at0.put(q.id, q.hex);
         int r0 = g.rolls.size(), hs0 = g.historySize();
         int[] vb = { g.banners(Side.TOP), g.banners(Side.BOTTOM) };
         try { g.apply(ra); } catch (RuntimeException e) { return; }
@@ -70,7 +72,7 @@ public final class VisualSyncCheck {
           int was = before.get(q.id);
           if (q.blocks >= was) continue;
           boolean byRoll = false; long settle = Long.MAX_VALUE;
-          for (int i = r0; i < g.rolls.size(); i++) if (g.rolls.get(i).targetId == q.id) { byRoll = true; settle = Math.min(settle, b.trayStart + (long) (i - b.trayFrom) * b.rollStepMs() + BoardCanvas.settleMs(g.rolls.get(i))); }
+          for (int i = r0; i < g.rolls.size(); i++) if (g.rolls.get(i).targetId == q.id) { byRoll = true; settle = Math.min(settle, b.trayStart + (long) (i - b.trayFrom) * b.rollStepMs() + BoardCanvas.settleMs(g.rolls.get(i), i)); }
           if (!byRoll || settle <= now + 50) continue;
           check(b.shownBlocks(q) > q.blocks, "step " + g.historySize() + ": " + q + " drawn with its hits off while its dice are still landing (" + b.shownBlocks(q) + " shown, had " + was + ")");
           long[] falls = b.held.get(q.id);
@@ -82,6 +84,17 @@ public final class VisualSyncCheck {
           check(b.hoverSig(g, q.hex).contains(":" + b.shownBlocks(q)), "step " + g.historySize() + ": the hover card's strength is not the board's");
           cards++;
         }
+        // a unit eliminated or a Leader lost by the step's dice still stands where it stood until they have landed
+        // (cause before effect, 14 Dec 2026, findings 4 and 7), and the board paints it
+        for (Piece q : g.pieces()) {
+          Hex h0 = at0.get(q.id); if (!q.gone || h0 == null || q.exited) continue;
+          if (b.diceUntil() <= System.currentTimeMillis() + 50) continue;
+          if (!q.isLeader() && (b.held.get(q.id) == null)) continue;   // lost otherwise than to the dice
+          check(b.ghostAt(g, h0, q.isLeader()) != null, "step " + g.historySize() + ": " + q + " gone from the board before its dice have landed");
+          ghosts++;
+        }
+        { java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(Math.max(1, b.getWidth()), Math.max(1, b.getHeight()), java.awt.image.BufferedImage.TYPE_INT_ARGB);
+          java.awt.Graphics2D gi = im.createGraphics(); b.paint(gi); gi.dispose(); }
         if (b.busy()) {
           int first = -1; java.util.List<ccue.engine.Msg> l = g.logMsgs();
           for (int i = 0; i < l.size(); i++) if (g.logStep(i) >= hs0) { first = i; break; }
@@ -106,6 +119,7 @@ public final class VisualSyncCheck {
       SwingUtilities.invokeAndWait(() -> {
         for (Piece q : g.pieces()) if (!q.isLeader() && !q.gone) check(b.shownBlocks(q) == q.blocks, q + " drawn with " + b.shownBlocks(q) + " blocks after the dice were shown, has " + q.blocks);
         check(b.combatHeld(g) == null, "the attack's outlines still held after it was shown");
+        for (Piece q : g.pieces()) if (q.gone && q.hex == null) for (Hex hx : g.board.allHexes()) if (b.ghostAt(g, hx, q.isLeader()) != null && b.ghostAt(g, hx, q.isLeader()).id == q.id) check(false, q + " still drawn after its dice were shown");
         for (Side sd : Side.values()) check(p.heldBanners(sd) == 0, "a banner change still waiting after its cause was shown");
         Decision d2 = g.decision(); check(d2 == null || !b.holdPrompt(d2), "a choice still held after the dice were shown");
         check(p.logShown == g.logMsgs().size(), "the battle log still holds " + (g.logMsgs().size() - p.logShown) + " lines after the dice were shown");

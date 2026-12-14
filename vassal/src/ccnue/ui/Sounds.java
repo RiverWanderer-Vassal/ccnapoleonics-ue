@@ -69,8 +69,19 @@ public final class Sounds {
     int i = m.key.equals("log.movesWith") ? 2 : 1;
     return m.args.length > i && m.args[i] instanceof Integer ? (Integer) m.args[i] : 1;
   }
-  public static void update(Game g) {
+  public static void update(Game g) { update(g, 0, false); }
+  /** When the step's first hits fall on the board (Clock ms; 0: not known), for the hits' sound. */
+  static long hitsAtMs;
+  /**
+   * The sounds of the steps taken in since the last update. {@code hitsAt}: when the board drops the step's first hits
+   * (its own dice's settling time, review of 14 Dec 2026, finding 10: the hits were heard after a fixed settling time,
+   * before big rolls had landed); {@code jump}: the board took in a jump (a load, a catch-up), which is not heard, the
+   * same rule as the board's (BoardCanvas.STEP_BURST).
+   */
+  public static void update(Game g, long hitsAt, boolean jump) {
+    hitsAtMs = hitsAt;
     List<Msg> log = g.logMsgs();
+    if (jump) { heardGame = g; heard = log.size(); return; }
     if (g != heardGame && heardGame != null && heard >= 0 && log.size() >= heard && log.size() - heard <= 30) heardGame = g; // same game rebuilt by an action
     if (g != heardGame || heard < 0 || log.size() < heard || log.size() - heard > 30) { heardGame = g; heard = log.size(); return; }
     if (!ViewOptions.on(ViewOptions.Opt.SOUND)) { heard = log.size(); return; }
@@ -100,7 +111,7 @@ public final class Sounds {
       }
       else if (!battle || !fig && !fireOrHits(k)) {   // blocks: board-game sounds only (with the close-up, all but the fire and its hits)
         if (k.equals("log.formsSquare")) delay = once(done, "v5_fliplo", delay, 0);
-        else if (k.startsWith("log.loses")) { int n = m.args.length > 1 && m.args[1] instanceof Integer ? (Integer) m.args[1] : 1; delay = once(done, "v5_" + Math.min(3, Math.max(1, n)) + "hits", delay, hitsGap()); }
+        else if (k.startsWith("log.loses")) { int n = m.args.length > 1 && m.args[1] instanceof Integer ? (Integer) m.args[1] : 1; delay = once(done, "v5_" + Math.min(3, Math.max(1, n)) + "hits", delay, hitsGap(delay)); }
         // banners won or lost: the side bar's call once the cause has been shown (GamePanel.watchBanners)
         else if (k.equals("log.winsWith")) delay = once(done, "v5_1bell", delay, 300);
       }
@@ -118,7 +129,7 @@ public final class Sounds {
       else if (k.equals("log.meleeRoll") || k.equals("log.battlesBack") || k.equals("log.retire") || k.equals("log.rollsAgainstLeader") || k.equals("log.chargeIfCharged")) { String sn = meleeSound(g, m); delay = once(done, sn, delay, 300, sn.startsWith("musket") ? 0f : diceGain(dice)); }
       else if (k.startsWith("log.squareFirst") || k.equals("log.strikesFirst")) delay = once(done, k.startsWith("log.squareFirst") ? musket(dice) : meleeSound(g, m), delay, 300, k.startsWith("log.squareFirst") ? volleyGain(dice) : diceGain(dice));
       else if (k.equals("log.formsSquare")) delay = once(done, "v5_fliplo", delay, 0);
-      else if (k.startsWith("log.loses")) { int n = m.args.length > 1 && m.args[1] instanceof Integer ? (Integer) m.args[1] : 1; delay = once(done, "v5_" + Math.min(3, Math.max(1, n)) + "hits", delay, hitsGap()); }
+      else if (k.startsWith("log.loses")) { int n = m.args.length > 1 && m.args[1] instanceof Integer ? (Integer) m.args[1] : 1; delay = once(done, "v5_" + Math.min(3, Math.max(1, n)) + "hits", delay, hitsGap(delay)); }
       else if (k.equals("log.gainsBanner")) { Msg why = m.args.length > 3 && m.args[3] instanceof Msg ? (Msg) m.args[3] : null; if (why != null && why.key.startsWith("why.")) delay = once(done, "collapse", delay, 200); }   // the banner's own call comes from the side bar
       else if (k.equals("log.winsWith")) delay = once(done, "bugle", delay, 300);
       // a Leader lost: CCA's mournful call, the UE standard for Leader hits (Mark, 23 Nov 2026, Hougoumont [t7.2.180]); the
@@ -131,7 +142,12 @@ public final class Sounds {
    *  for a hit appears a little before the dice roll finishes. It should be a little after"): after the dice's settling time. */
   /** A roll's line where every die hit (log.firesAtAll, log.meleeRollAll) sounds as the roll's own line. */
   static String plain(String k) { return "log.firesAtAll".equals(k) ? "log.firesAt" : "log.meleeRollAll".equals(k) ? "log.meleeRoll" : k; }
-  static int hitsGap() { return ViewOptions.on(ViewOptions.Opt.ANIMATION) || ViewOptions.on(ViewOptions.Opt.DICE_ON_BOARD) ? (int) BoardCanvas.settleMs() + 150 : 250; }
+  static int hitsGap(int delay) {
+    if (!(ViewOptions.on(ViewOptions.Opt.ANIMATION) || ViewOptions.on(ViewOptions.Opt.DICE_ON_BOARD))) return 250;
+    int fixed = (int) BoardCanvas.settleMs() + 150;
+    if (hitsAtMs <= 0) return fixed;
+    return (int) Math.max(150, hitsAtMs - Clock.now() + 100 - delay);   // as the first block falls, never before
+  }
   /** The firing and hits stage of combat (the battle close-up's sounds): fire, melee, battle back and the blocks lost;
    *  not Leader checks, retreats, banners or the game's end. */
   static boolean fireOrHits(String k) {

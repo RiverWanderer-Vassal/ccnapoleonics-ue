@@ -1,3 +1,23 @@
+0.1.384 (14 Dec 2026) - A cause is seen before its effect
+- Mark, 14 Dec 2026: "a viewer always sees a cause before its effect", "sequencing is a priority". From the review of
+  the board's timing (findings 1 to 10).
+- The other player's steps, and a log stepped through, wait their turn: each is applied only once the board has shown
+  the one before (its dice landed, hits fallen, moves made, sounds heard). Before, a step arriving while the last was
+  still shown replaced its dice as its hits fell, and several arriving at once showed hits and moves first and then
+  threw the dice. A long run (a log stepped to its end) is still shown at once, as it stands.
+- One rule for what counts as a jump (more than 3 steps at once): moves, hits, dice, sounds and banners all follow it.
+- The dice's own times: each roll's hits, the moves after it, the prompt's buttons, the battle log, the computer's next
+  step and the banner count wait until that roll's thrown dice have really settled, not a fixed 2.2 s (big rolls and
+  lancers were cut short by up to 0.9 s).
+- A retreat or other move made with dice waits for its own roll: in a step with First Strike and then the attack, the
+  unit no longer moves before the second roll's dice appear.
+- A Leader lost stays on the board until the dice that took him have landed; a unit eliminated stands as itself
+  (label, strength, formation) until its dice land, then its blocks fall; blocks won back by Rally come once its dice
+  have landed.
+- Solo and hot seat: the board turns round and the side bars switch only once the turn's last dice and hits have been
+  shown. The hits' sound comes as the first block falls, from the roll's own time.
+- A log replayed step by step counts banners once their dice have landed, as in play.
+
 0.1.383 (14 Dec 2026) - Display options: sub-options marked under their parents
 - Display › Combat and dice reads in order (Mark, 14 Dec 2026: "sub options aren't clearly marked as such"): Show the
   dice, with where they go (thrown onto the battlefield or in the dice tray) and the rings set in beneath it with a
