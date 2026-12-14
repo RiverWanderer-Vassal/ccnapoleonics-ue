@@ -106,7 +106,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.379";
+  public static final String VERSION = "0.1.380";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -3546,15 +3546,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     final boolean wasAssuming = assuming;
     String label = scenarioName == null ? "CCN UE" : scenarioName;
     new Thread(() -> {
-      String gid = null; try { gid = DiceService.newGame(label); } catch (Exception ignored) { }
-      final String g = gid;
+      String gid = null; Exception err = null; try { gid = DiceService.newGame(label); } catch (Exception e) { err = e; }
+      final String g = gid; final Exception fail = err;
       SwingUtilities.invokeLater(() -> {
         serviceBusy = false;
         if (g != null) {
           assuming = false;   // the registration itself is nobody's assumed answer
           try { actLocal(new Action(Action.Type.SETTING, "ALL", "DICE", g)); } catch (RuntimeException ex) { assuming = wasAssuming; unsecuredByAgreement(x); return; }
           assuming = wasAssuming; serviceRoll(x, null);
-        } else { assuming = wasAssuming; unsecuredByAgreement(x); }
+        } else { assuming = wasAssuming; FairPlayRefusals.handle(fail, holder); unsecuredByAgreement(x); }
       });
     }, "ccnue-dice-register").start();
   }
@@ -3592,10 +3592,14 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         String why = fail == null ? "" : (fail instanceof DiceService.Refused ? ((DiceService.Refused) fail).status + ": " : "") + fail.getMessage();
         Action local = Action.decode(x.core());
         if (start != null) {   // the opening deal: start without the service (rolls are then secured between the clients, or agreed)
-          panelFlash(I18n.t("ui.module.serviceNotUsed", why));
+          panelFlash(I18n.t("ui.module.serviceNotUsed", FairPlayRefusals.banned(fail) ? FairPlayRefusals.why(fail) : why));
           Set<String> o2 = new TreeSet<>(start); o2.removeIf(z -> z.startsWith("DICE:"));
-          beginGame(game, o2, false); return;
+          beginGame(game, o2, false);
+          SwingUtilities.invokeLater(() -> FairPlayRefusals.handle(fail, holder));
+          return;
         }
+        // banned (core v0.95.0): said plainly once in the chat, not "could not be reached"; then the usual agreement
+        if (FairPlayRefusals.handle(fail, holder)) { unsecuredByAgreement(local); return; }
         JOptionPane.showMessageDialog(holder, I18n.t(fault ? "ui.module.serviceRefused" : "ui.module.serviceDown", why), I18n.t("ui.module.secureTitle"), fault ? JOptionPane.WARNING_MESSAGE : JOptionPane.INFORMATION_MESSAGE);
         unsecuredByAgreement(local);
       });
