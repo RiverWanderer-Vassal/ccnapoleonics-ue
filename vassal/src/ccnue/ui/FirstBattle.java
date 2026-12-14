@@ -147,7 +147,7 @@ public final class FirstBattle {
     Hints(Window owner, Supplier<Game> game, Supplier<Side> mySide, Runnable onOver, Runnable stopAll) {
       this.game = game; this.mySide = mySide; this.onOver = onOver;
       win = new JDialog(owner, I18n.t("ui.first.hintsTitle"), Dialog.ModalityType.MODELESS);
-      win.setFocusableWindowState(false);   // above its own game window only, never over other windows or programs
+      win.setFocusableWindowState(false);   // never takes the keyboard from the game; kept in front of it by follow()
       JPanel root = new JPanel(new BorderLayout(0, 8)); root.setBackground(PAPER); root.setBorder(new EmptyBorder(10, 12, 10, 12));
       body.setForeground(INK); body.setVerticalAlignment(SwingConstants.TOP);
       root.add(body, BorderLayout.CENTER);
@@ -161,8 +161,16 @@ public final class FirstBattle {
     void close() { timer.stop(); win.dispose(); if (current == this) current = null; }
     void follow() {
       Game g = game.get();
-      if (g == null || forGame != null && g != forGame || owner() == null || !owner().isShowing()) { close(); return; }
+      // the module rebuilds its Game object at every action, Back and Reset (a replay of the history), so the window
+      // follows the game by its first action, not the object: the hints had closed at the first card raised (Mark's
+      // iMac walk, 14 Dec 2026)
+      if (g == null || forGame != null && !same(g, forGame) || owner() == null || !owner().isShowing()) { close(); return; }
       forGame = g;
+      // in front of its game window while that window is the active one, and only then: on the Mac a click on the game
+      // window raised it over this non-focusable window, which then stayed hidden behind it (Mark's iMac walk, 14 Dec
+      // 2026); never over another program or another of the module's windows (13 Dec 2026)
+      boolean front = owner().isActive();
+      if (win.isAlwaysOnTop() != front) win.setAlwaysOnTop(front);
       String t = text(g, mySide.get());
       if (g.phase() == Game.Phase.OVER && !overTold) { overTold = true; onOver.run(); }
       if (t.equals(shown)) return;
@@ -212,7 +220,7 @@ public final class FirstBattle {
    */
   public static void watch(Window owner, Game g, Side me, boolean againstBernabot, boolean wanted, Runnable onOver, Runnable stopAll) {
     if (!wanted || g == null || !againstBernabot || me == null || owner == null || !owner.isShowing()) return;
-    if (current != null || g == lastGame) return;
+    if (current != null || lastGame != null && same(g, lastGame)) return;   // Hide keeps it closed for this game, rebuilt or not
     lastGame = g;
     current = new Hints(owner, () -> currentGame == null ? null : currentGame.get(), () -> mySide == null ? null : mySide.get(), onOver, stopAll);
     current.forGame = g;
@@ -220,6 +228,16 @@ public final class FirstBattle {
     current.follow();
   }
   static Game lastGame;
+  /**
+   * The same game: the same object, or a rebuild of it (the same scenario and first action; a set-out game and the
+   * game started from it count as one).
+   */
+  static boolean same(Game a, Game b) {
+    if (a == b) return true;
+    if (a == null || b == null || a.scenario == null || b.scenario == null || !a.scenario.name.equals(b.scenario.name)) return false;
+    String fa = a.firstAction(), fb = b.firstAction();
+    return fa.isEmpty() || fb.isEmpty() || fa.equals(fb);
+  }
   /** The module's game and side, for the hint window to follow. */
   public static Supplier<Game> currentGame; public static Supplier<Side> mySide;
   /** Closes the hint window (the module closing, hints switched off). */
