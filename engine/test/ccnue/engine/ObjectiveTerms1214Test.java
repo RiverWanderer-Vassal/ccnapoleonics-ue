@@ -126,7 +126,6 @@ public final class ObjectiveTerms1214Test {
       if (sets.size() == 1 && !t.contains("SCEN_1214")) continue;   // and those whose objectives changed in new games
       for (String[] o : sets) for (boolean old : new boolean[] { false, true }) {
         if (old && o.length > 0) continue;
-        if (old && s.code.equals("MB03")) continue;   // a pre-SCEN_1110 MB03 game does not replay (err.cardNotInHand) on main too: not this change
         try {
           Game g = game(s.code, old, 5, o); Random rnd = new Random(9);
           for (int i = 0; i < 600 && g.phase() != Game.Phase.OVER; i++) RandomPlayer.step(g, rnd);

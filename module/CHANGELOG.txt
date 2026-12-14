@@ -17,6 +17,8 @@
   die fewer into it in melee, not ranged combat, and one die fewer out of it).
 - Special rules tour: every objective has a step of its own; time pressure and exits for banners are Objectives
   steps, the exit hexes lit, no longer folded into another rule.
+- A game begun before the battle-notes corrections of 10 Nov 2026 replays with the set-up it had, also in scenarios
+  that have later corrections (an MB03 replay stopped with "That card is not in your hand").
 - Games begun on earlier versions play on as before. The full table is in docs/objective-banner-terms.md.
 
 0.1.384 (14 Dec 2026) - A cause is seen before its effect

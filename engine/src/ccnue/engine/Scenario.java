@@ -674,9 +674,11 @@ public final class Scenario {
   public Scenario legacy() {
     Scenario l = parse(source, condOptions);   // games before SCEN_1110 have none of the later options either
     for (String x : new ArrayList<>(l.oldLines)) read(l, x);
-    l.oldLines.clear();
+    l.oldLines.clear(); l.isLegacy = true;
     return l;
   }
+  /** Made by {@link #legacy}: its "old:" lines are read already (a replay from it keeps them, M511 with since-lines). */
+  private boolean isLegacy;
   /** "since OPTION: LINE" / "until OPTION: LINE": a line read only in games with (since) or without (until) the option,
    *  so a battle-notes correction leaves saved games as they were (SCEN_1114). unit: and leader: lines too (SCEN_1115:
    *  the game makes its pieces again when the set-up differs); not exit: or tag: lines. The options such lines name. */
@@ -693,6 +695,7 @@ public final class Scenario {
    *  until-lines of the options it lacks, and before SCEN_1110 its "old:" lines too. */
   public Scenario forOptions(Set<String> opts) {
     Set<String> absent = new TreeSet<>(condOptions); absent.removeAll(opts);
+    if (!opts.contains("SCEN_1110") && isLegacy) return this;
     if (!opts.contains("SCEN_1110") && !oldLines.isEmpty()) return legacy();
     return absent.isEmpty() ? this : parse(source, absent);
   }
