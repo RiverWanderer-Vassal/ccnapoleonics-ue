@@ -1,3 +1,9 @@
+0.1.387 (15 Dec 2026) - Tutorial: lit parts take clicks and typing
+- The module course's blue outline lay over the part it pointed at, and on the Mac that took every click and keystroke:
+  the scenario list, the Search box and the filters could not be used while lit (Mark, 14 Dec 2026). The outline is
+  now four thin strips round the part, with nothing over the part itself.
+- Choosing a scenario: the first step says to open a box with its triangle before clicking a scenario.
+
 0.1.386 (14 Dec 2026) - Objective terms: Mark's answers
 - Möckern (EPIC10, GB08): exits from the French baseline count for any ordered unit, as the scenario says; "GMT's formal
   Victory Banner definitions" adds the start-on-the-baseline condition (Mark, 14 Dec 2026).

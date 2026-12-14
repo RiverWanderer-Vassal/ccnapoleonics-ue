@@ -55,7 +55,7 @@ public final class CoachShot {
     check(w[0].outcome == 1, "module-01: clicking About… meets the try's goal");
     snap("module-01_try_done.png");
     SwingUtilities.invokeAndWait(() -> w[0].win.dispose()); settle();
-    check(Coach.litNow().length == 0 || !Coach.glow.isVisible(), "module-01: the light goes out when the coach closes");
+    check(Coach.litNow().length == 0 || !Coach.glowShowing(), "module-01: the light goes out when the coach closes");
 
     // 2. a lesson with its own battlefield: the map buttons and the toolbar, by real clicks
     SwingUtilities.invokeAndWait(() -> { front.setVisible(false); w[0] = new LessonWindow(null, by.get("module-04"), null); w[0].win.setBounds(0, 0, 1440, 875); w[0].show(); });
