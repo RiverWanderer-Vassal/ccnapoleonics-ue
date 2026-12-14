@@ -466,7 +466,7 @@ public final class Combat {
         break;
       case FORDABLE_RIVER: if (g.scenario.streamsFree || g.scenario.streamsNoReduction) break;
       case MARSH: if (melee || arm == Arm.CAVALRY) r += 1; break;
-      case SAND_QUARRY: r += arm == Arm.CAVALRY ? 2 : arm == Arm.ARTILLERY ? 1 : (melee ? 0 : 1); break;
+      case SAND_QUARRY: r += arm == Arm.CAVALRY ? 2 : arm == Arm.ARTILLERY ? 1 : (melee == !g.option(Game.SQ_ORIGINAL) ? 0 : 1); break;   // SQ_ORIGINAL: the 2012-2016 rule book's infantry -1 in melee, not ranged
       default:
         if (at == Terrain.HILL && arm == Arm.CAVALRY && !fwOutReplaces) { r += 1; down = true; } // down hill
     }
@@ -480,7 +480,7 @@ public final class Combat {
       case TOWN: case CHURCH: r += arm == Arm.CAVALRY ? 3 : arm == Arm.ARTILLERY ? 1 : 0; break;
       case MARSH: r += 1; break;
       case ORCHARD: r += arm == Arm.INFANTRY ? 0 : 1; break;
-      case SAND_QUARRY: r += arm == Arm.CAVALRY ? 2 : 0; break;
+      case SAND_QUARRY: r += arm == Arm.CAVALRY ? 2 : arm == Arm.INFANTRY && g.option(Game.SQ_ORIGINAL) ? 1 : 0; break;   // SQ_ORIGINAL: infantry battling out -1 (2012-2016 rule book)
       case FORDABLE_RIVER: if (!g.scenario.streamsNoReduction) r += 1; break;
       default:
     }

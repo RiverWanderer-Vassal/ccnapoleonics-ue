@@ -3599,6 +3599,8 @@
  "log.optOtmMarch": "Optional rule in force: \"on the move\" orders are played as March Moves.",
  "opt.OTM_MARCH.tip": "The Breakthrough map's \"on the move\" orders (Attack cards 1 unit, Probe and Scout cards 2, anywhere on the battlefield) follow the EPIC March Move rules: a unit next to the enemy cannot be ordered, and it may not move next to the enemy. Off: as the scenario says, they move as normal but may not battle.",
  "opt.GG03_NO_PRUSSIANS": "No Prussian reinforcements (for a new French player)",
+ "opt.VB_FORMAL": "GMT's formal Victory Banner definitions",
+ "opt.SQ_ORIGINAL": "Sand Quarry as originally defined",
  "opt.GG03_NO_PRUSSIANS.tip": "The battle notes' option: give a new player the French and leave out the Prussian reinforcements (no timeline roll). Please do not report such games on the scenario page.",
  "log.leaderWin": "{0} win: {1} has fallen.",
  "log.leaderOffDiscard": "{0} has left the battlefield: a Command card is discarded at random: {1} ({2} left in hand).",
@@ -3607,6 +3609,7 @@
  "why.dismounted": "dismounted -1",
  "why.perBlock": "one per block",
  "why.rangeOnly": "range {0}",
+ "why.scoutVb": "Scout card played",
  "log.handCap": "{0} has crossed: from now on the side holds at most {1} Command cards.",
  "log.handCapDiscard": "{0} discards a Command card at random: {1} ({2} left in hand).",
  "log.flankClearGained": "{0} gains a Temporary Victory Banner: no enemy unit in the left or the right section ({2}/{3}).",
@@ -3666,6 +3669,7 @@
  "log.firesAtAll": "{0} fires at {1} on {2} with {3|one:# die|other:# dice} ({4}): {5} — every die hits.",
  "log.meleeRollAll": "{0} rolls {1|one:# die|other:# dice} ({2}): {3} — every die hits.",
  "log.retreatOnlyWay": "{0}: only one way open: it retreats {2|one:# hex|other:# hexes} to {1}.",
+ "log.scoutVb": "{0} gains a Permanent Victory Banner for the Scout card played.",
  "mr.zoneIn.leftbank": "the left bank",
  "mr.zoneOut.leftbank": "the right bank",
  "ruletype.OBJ_TEMPORARY": "Temporary objectives",
@@ -4442,5 +4446,7 @@
  "ui.sound.head": "Sound effects",
  "ui.sound.ON": "On",
  "ui.sound.KEY": "Key moments only",
- "ui.sound.OFF": "Off"
+ "ui.sound.OFF": "Off",
+ "opt.VB_FORMAL.tip": "The objectives this scenario describes in its own words are played as GMT's Victory Banner Explanations define them (Expansions 5 and 7): a Breakthrough exit only by a unit that started its turn on that enemy baseline hex; Time Pressure (after a Scout card, a Permanent Victory Banner in place of the second card drawn, never the winning banner); a Temporary Victory Banner Objective gained the moment it is occupied. Off: as the scenario's notes say. The scenario's special rules list what changes.",
+ "opt.SQ_ORIGINAL.tip": "The Sand Quarry as the rule book defined it before the 2026 printing: infantry battling into it roll 1 die fewer in melee only (none fewer in ranged combat), and infantry battling out of it roll 1 die fewer in ranged and melee combat. Off: the 2026 Terrain Effects Chart (infantry 1 die fewer in ranged combat into it, none battling out)."
 }

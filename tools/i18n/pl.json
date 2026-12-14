@@ -3599,6 +3599,8 @@
  "log.optOtmMarch": "Obowiązuje zasada opcjonalna: rozkazy „w ruchu” rozgrywa się jako marsz.",
  "opt.OTM_MARCH.tip": "Rozkazy „w ruchu” z mapy Breakthrough (karty Ataku 1 jednostka, Rozpoznania i Zwiadu 2, w dowolnym miejscu pola bitwy) podlegają zasadom marszu z EPIC: jednostce obok wroga nie można wydać rozkazu i nie może ona wejść obok wroga. Wyłączone: zgodnie ze scenariuszem ruszają się normalnie, ale nie mogą walczyć.",
  "opt.GG03_NO_PRUSSIANS": "Bez pruskich posiłków (dla nowego gracza francuskiego)",
+ "opt.VB_FORMAL": "Formalne definicje Sztandarów Zwycięstwa GMT",
+ "opt.SQ_ORIGINAL": "Piaskownia według pierwotnej definicji",
  "opt.GG03_NO_PRUSSIANS.tip": "Opcja z notatek bitwy: daj nowemu graczowi Francuzów i pomiń pruskie posiłki (bez rzutu na osi czasu). Prosimy nie zgłaszać takich gier na stronie scenariusza.",
  "log.leaderWin": "{0} wygrywają: {1} poległ.",
  "log.leaderOffDiscard": "{0} opuścił pole bitwy: losowo odrzucona karta Rozkazu: {1} ({2} na ręce).",
@@ -3607,6 +3609,7 @@
  "why.dismounted": "spieszona -1",
  "why.perBlock": "jedna na blok",
  "why.rangeOnly": "zasięg {0}",
+ "why.scoutVb": "zagrana karta Zwiadu",
  "log.handCap": "{0} przeprawił się: odtąd strona ma najwyżej {1} karty Rozkazu.",
  "log.handCapDiscard": "{0} losowo odrzuca kartę Rozkazu: {1} ({2} na ręce).",
  "log.flankClearGained": "{0} zdobywa tymczasowy Sztandar Zwycięstwa: brak jednostek wroga w lewej lub prawej sekcji ({2}/{3}).",
@@ -3666,6 +3669,7 @@
  "log.firesAtAll": "{0} ostrzeliwuje cel: {1} na polu: {2} — {3|one:# kość|few:# kości|many:# kości|other:# kości} ({4}): {5} — każda kość trafia.",
  "log.meleeRollAll": "{0} rzuca {1|one:# kością|few:# kośćmi|many:# kośćmi|other:# kośćmi} ({2}): {3} — każda kość trafia.",
  "log.retreatOnlyWay": "{0}: otwarta jest tylko jedna droga: wycofuje się o {2|one:# heks|few:# heksy|many:# heksów|other:# heksu} do {1}.",
+ "log.scoutVb": "{0} zdobywa stały Sztandar Zwycięstwa za zagraną kartę Zwiadu.",
  "mr.zoneIn.leftbank": "lewy brzeg",
  "mr.zoneOut.leftbank": "prawy brzeg",
  "ruletype.OBJ_TEMPORARY": "Cele tymczasowe",
@@ -4442,5 +4446,7 @@
  "ui.sound.head": "Efekty dźwiękowe",
  "ui.sound.ON": "Włączone",
  "ui.sound.KEY": "Tylko kluczowe chwile",
- "ui.sound.OFF": "Wyłączone"
+ "ui.sound.OFF": "Wyłączone",
+ "opt.VB_FORMAL.tip": "Cele, które ten scenariusz opisuje własnymi słowami, rozgrywa się tak, jak definiują je Victory Banner Explanations GMT (dodatki 5 i 7): przełamanie tylko jednostką, która zaczęła turę na tym heksie linii bazowej wroga; presja czasu (po karcie Zwiadu stały Sztandar Zwycięstwa zamiast drugiej dobieranej karty, nigdy zwycięski sztandar); tymczasowy cel Sztandaru Zwycięstwa zdobywany w chwili zajęcia. Wyłączone: jak mówią notatki scenariusza. Zasady specjalne scenariusza podają, co się zmienia.",
+ "opt.SQ_ORIGINAL.tip": "Piaskownia tak, jak definiowała ją instrukcja przed wydaniem z 2026 r.: piechota walcząca w nią rzuca 1 kością mniej tylko w walce wręcz (w walce na dystans bez zmian), a piechota walcząca z niej rzuca 1 kością mniej w walce na dystans i wręcz. Wyłączone: tabela efektów terenu 2026 (piechota 1 kością mniej na dystans w nią, z niej bez zmian)."
 }

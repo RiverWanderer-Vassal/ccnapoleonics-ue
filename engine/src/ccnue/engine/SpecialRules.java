@@ -441,7 +441,8 @@ final class SpecialRules {
   /** End of turn: the Scout card that may take a banner instead of its second card (index), or -1. */
   static int scoutBanner(Game g) {
     Side s = g.active;
-    if (!g.scenario.scoutBanner.contains(s) || g.banners(s) + 1 >= g.scenario.banners) return -1;   // never the winning banner
+    if (!g.scenario.scoutBanner.contains(s)) return -1;
+    if (g.banners(s) + 1 >= g.bannersNeeded(s) && !(g.option(Game.SCEN_1214) && g.scenario.scoutBannerFinal.contains(s) && !g.option(Game.VB_FORMAL))) return -1;   // never the winning banner (unless the scenario's own words allow it, SCEN_1214)
     if (g.epicCards != null) {
       for (int i = 0; i < g.epicCards.length; i++) {
         Card c = g.epicCards[i]; if (c == null || !c.isScout()) continue;
@@ -452,6 +453,17 @@ final class SpecialRules {
       return -1;
     }
     return g.played != null && g.played.isScout() ? 0 : -1;
+  }
+
+  /** A318, P407, P420 as written (scoutvb:, SCEN_1214): at the end of the turn, a Permanent Victory Banner for each Scout
+   *  card the side played, the card played as printed and its cards drawn as usual; the winning banner too. */
+  static void scoutVb(Game g) {
+    Side s = g.active;
+    if (!g.scenario.scoutVb.contains(s) || !g.option(Game.SCEN_1214)) return;
+    int n = 0;
+    if (g.epicCards != null) { for (Card c : g.epicCards) if (c != null && c.isScout()) n++; }
+    else if (g.played != null && g.played.isScout()) n = 1;
+    for (int i = 0; i < n && g.phase() != Game.Phase.OVER; i++) { g.log("log.scoutVb", s); g.gainBanner(s, Msg.of("why.scoutVb")); }
   }
 
   static final class ScoutBannerProc implements Game.Proc {
@@ -2248,6 +2260,7 @@ final class SpecialRules {
   /** BH02: objectives gained the moment their condition holds (after every action). */
   static void anytime(Game g) {
     if (!on7(g) || !g.battleBegun || g.phase == Game.Phase.OVER) return;
+    if (g.option(Game.SCEN_1214)) { for (Side s : new Side[] { g.active, g.active.other() }) { g.scoreObjectives(s, true); if (g.phase == Game.Phase.OVER) return; } g.checkVictory(); return; }   // every kind, hex by hex and permanent too
     for (int i = 0; i < g.scenario.objectives.size(); i++) {
       Scenario.Objective o = g.scenario.objectives.get(i);
       if (!o.anytime || o.permanent || Game.perHex(o)) continue;

@@ -3599,6 +3599,8 @@
  "log.optOtmMarch": "Optionale Regel in Kraft: Befehle „in Bewegung“ werden als Marsch gespielt.",
  "opt.OTM_MARCH.tip": "Die Befehle „in Bewegung“ der Breakthrough-Karte (Angriffskarten 1 Einheit, Erkundungs- und Aufklärungskarten 2, irgendwo auf dem Schlachtfeld) folgen den EPIC-Regeln für den Marsch: eine Einheit neben dem Feind kann nicht befohlen werden und darf nicht neben den Feind ziehen. Aus: wie im Szenario, sie ziehen normal, dürfen aber nicht kämpfen.",
  "opt.GG03_NO_PRUSSIANS": "Keine preußischen Verstärkungen (für einen neuen französischen Spieler)",
+ "opt.VB_FORMAL": "GMTs formale Definitionen der Siegesbanner",
+ "opt.SQ_ORIGINAL": "Sandgrube wie ursprünglich definiert",
  "opt.GG03_NO_PRUSSIANS.tip": "Option der Schlachtnotizen: einem neuen Spieler die Franzosen geben und die preußischen Verstärkungen weglassen (kein Zeitleistenwurf). Solche Partien bitte nicht auf der Szenarioseite melden.",
  "log.leaderWin": "{0} gewinnen: {1} ist gefallen.",
  "log.leaderOffDiscard": "{0} hat das Schlachtfeld verlassen: eine Befehlskarte wird zufällig abgeworfen: {1} ({2} auf der Hand).",
@@ -3607,6 +3609,7 @@
  "why.dismounted": "abgesessen -1",
  "why.perBlock": "einer je Block",
  "why.rangeOnly": "Entfernung {0}",
+ "why.scoutVb": "Aufklärungskarte gespielt",
  "log.handCap": "{0} hat übergesetzt: von jetzt an hält diese Seite höchstens {1} Befehlskarten.",
  "log.handCapDiscard": "{0} wirft zufällig eine Befehlskarte ab: {1} ({2} auf der Hand).",
  "log.flankClearGained": "{0} erhält ein temporäres Siegesbanner: keine feindliche Einheit im linken oder rechten Abschnitt ({2}/{3}).",
@@ -3666,6 +3669,7 @@
  "log.firesAtAll": "{0} beschießt {1} ({2}) mit {3|one:# Würfel|other:# Würfeln} ({4}): {5} — jeder Würfel trifft.",
  "log.meleeRollAll": "{0} würfelt mit {1|one:# Würfel|other:# Würfeln} ({2}): {3} — jeder Würfel trifft.",
  "log.retreatOnlyWay": "{0}: nur ein Weg ist offen: sie zieht sich {2|one:# Feld|other:# Felder} nach {1} zurück.",
+ "log.scoutVb": "{0} erhält ein permanentes Siegesbanner für die gespielte Aufklärungskarte.",
  "mr.zoneIn.leftbank": "das linke Ufer",
  "mr.zoneOut.leftbank": "das rechte Ufer",
  "ruletype.OBJ_TEMPORARY": "Temporäre Ziele",
@@ -4442,5 +4446,7 @@
  "ui.sound.head": "Soundeffekte",
  "ui.sound.ON": "An",
  "ui.sound.KEY": "Nur Schlüsselmomente",
- "ui.sound.OFF": "Aus"
+ "ui.sound.OFF": "Aus",
+ "opt.VB_FORMAL.tip": "Die Ziele, die dieses Szenario mit eigenen Worten beschreibt, werden so gespielt, wie GMTs Victory Banner Explanations sie definieren (Erweiterungen 5 und 7): ein Durchbruch nur durch eine Einheit, die ihren Zug auf diesem feindlichen Grundlinienfeld begann; Zeitdruck (nach einer Aufklärungskarte ein permanentes Siegesbanner statt der zweiten gezogenen Karte, nie das siegbringende Banner); ein temporäres Siegesbannerziel wird im Moment der Besetzung gewonnen. Aus: wie die Szenarionotizen sagen. Die Sonderregeln des Szenarios nennen, was sich ändert.",
+ "opt.SQ_ORIGINAL.tip": "Die Sandgrube, wie das Regelbuch sie vor der Ausgabe 2026 definierte: Infanterie, die in sie hinein kämpft, würfelt nur im Nahkampf 1 Würfel weniger (im Fernkampf keinen weniger), und Infanterie, die aus ihr heraus kämpft, würfelt im Fern- und Nahkampf 1 Würfel weniger. Aus: die Geländetabelle 2026 (Infanterie im Fernkampf hinein 1 Würfel weniger, heraus keiner)."
 }
