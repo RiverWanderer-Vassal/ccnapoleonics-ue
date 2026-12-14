@@ -161,7 +161,10 @@ public final class FirstBattle {
     void close() { timer.stop(); win.dispose(); if (current == this) current = null; }
     void follow() {
       Game g = game.get();
-      if (g == null || forGame != null && g != forGame || owner() == null || !owner().isShowing()) { close(); return; }
+      // the module rebuilds its Game object at every action, Back and Reset (a replay of the history), so the window
+      // follows the game by its first action, not the object: the hints had closed at the first card raised (Mark's
+      // iMac walk, 14 Dec 2026)
+      if (g == null || forGame != null && !same(g, forGame) || owner() == null || !owner().isShowing()) { close(); return; }
       forGame = g;
       String t = text(g, mySide.get());
       if (g.phase() == Game.Phase.OVER && !overTold) { overTold = true; onOver.run(); }
@@ -212,7 +215,7 @@ public final class FirstBattle {
    */
   public static void watch(Window owner, Game g, Side me, boolean againstBernabot, boolean wanted, Runnable onOver, Runnable stopAll) {
     if (!wanted || g == null || !againstBernabot || me == null || owner == null || !owner.isShowing()) return;
-    if (current != null || g == lastGame) return;
+    if (current != null || lastGame != null && same(g, lastGame)) return;   // Hide keeps it closed for this game, rebuilt or not
     lastGame = g;
     current = new Hints(owner, () -> currentGame == null ? null : currentGame.get(), () -> mySide == null ? null : mySide.get(), onOver, stopAll);
     current.forGame = g;
@@ -220,6 +223,16 @@ public final class FirstBattle {
     current.follow();
   }
   static Game lastGame;
+  /**
+   * The same game: the same object, or a rebuild of it (the same scenario and first action; a set-out game and the
+   * game started from it count as one).
+   */
+  static boolean same(Game a, Game b) {
+    if (a == b) return true;
+    if (a == null || b == null || a.scenario == null || b.scenario == null || !a.scenario.name.equals(b.scenario.name)) return false;
+    String fa = a.firstAction(), fb = b.firstAction();
+    return fa.isEmpty() || fb.isEmpty() || fa.equals(fb);
+  }
   /** The module's game and side, for the hint window to follow. */
   public static Supplier<Game> currentGame; public static Supplier<Side> mySide;
   /** Closes the hint window (the module closing, hints switched off). */

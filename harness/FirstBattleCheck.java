@@ -44,6 +44,11 @@ public final class FirstBattleCheck {
     check(FirstBattle.text(g, me).contains(I18n.t("ui.first.hint.PLAY_CARD")), "the player to act is told to play a card");
     check(FirstBattle.text(g, me.other()).contains(I18n.t("ui.first.hint.WAIT")), "the other player is told it is Bernabot's turn");
     check(FirstBattle.text(g, me).contains(I18n.t("ui.first.goal", g.scenario.banners)), "the goal names the banners to win");
+    // the module rebuilds its Game at every action, Back and Reset: the hints follow the game, not the object
+    Game rebuilt = Game.replay(g.scenario, g.encodedHistory());
+    check(FirstBattle.same(g, rebuilt), "a rebuilt game is the same game for the hints");
+    Game other = new Game(Scenario.parse(Scenario.ROLICA), new Random(6)); other.start();
+    check(!g.firstAction().equals(other.firstAction()) == !FirstBattle.same(g, other), "a new game is another game for the hints");
     String[] played = { null };
     SwingUtilities.invokeAndWait(() -> {
       try {
