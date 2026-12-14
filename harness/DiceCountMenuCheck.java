@@ -69,7 +69,8 @@ public final class DiceCountMenuCheck {
     // the new look: the pace tick as before, no hints item
     GamePanel.extras = true; GamePanel.moderated = false;
     cm = combat(p);
-    check(item(cm, pace) != null && item(cm, hints) == null, "new look: board-game-pace tick, no hints item");
+    String paceRadio = GamePanel.SUB + I18n.t("ui.diceCounts.PACE");   // (from 0.1.383 one of the three Dice counts choices)
+    check(item(cm, paceRadio) != null && item(cm, pace) == null && item(cm, hints) == null, "new look: board-game-pace choice under Dice counts, no hints item");
     ViewOptions.setQuiet(ViewOptions.Opt.TABLE_PACE, true);
     check(GamePanel.noCounts() && b.hoverHtml(tgt).contains(tableNote), "new look at the board game's pace: hover explains the ?");
     ViewOptions.setQuiet(ViewOptions.Opt.TABLE_PACE, false);

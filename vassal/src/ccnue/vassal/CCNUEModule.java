@@ -106,7 +106,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.382";
+  public static final String VERSION = "0.1.383";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -321,6 +321,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       apply.run(); prefsApply.add(apply);   // applied at the start of each session, not live (Mark, 5 Nov 2026)
     }
     VASSAL.configure.StringEnumConfigurer piecesCfg = null; String[] piecesNames = null;
+    final java.util.EnumMap<ViewOptions.Opt, VASSAL.configure.BooleanConfigurer> subCfgs = new java.util.EnumMap<>(ViewOptions.Opt.class);
     for (ViewOptions.Opt o : ViewOptions.Opt.values()) {   // the display ticks (the game's own are placed below)
       if (o == ViewOptions.Opt.TOOLTIPS || o == ViewOptions.Opt.HOVER_MINIMAL || o == ViewOptions.Opt.AUTO_LOG || GAME_OPTS.contains(o) || o == ViewOptions.Opt.HISTORICAL_PORTRAITS || ViewOptions.MANUAL.contains(o)) continue;
       if (o == ViewOptions.Opt.LABELS || o == ViewOptions.Opt.V5) continue;   // with FIGURES: the Pieces choice
@@ -358,6 +359,21 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         dc.setValue(dn[1]); opt(gm, UI_TAB, dc, dn[1]);
         Runnable ap = () -> ViewOptions.setQuiet(o, dn[1].equals(dc.getValueString()));
         ap.run(); prefsApply.add(ap); dc.addPropertyChangeListener(e -> ap.run());
+        final VASSAL.configure.BooleanConfigurer sw = subCfgs.get(ViewOptions.Opt.COMBAT_WINDOW);
+        if (sw != null) subOf(dc, sw, () -> Boolean.TRUE.equals(sw.booleanValue()));   // where the dice go: only while they are shown
+        continue;
+      }
+      if (ViewOptions.PARENT.containsKey(o) && subCfgs.get(ViewOptions.PARENT.get(o)) != null && o != ViewOptions.Opt.DICE_ON_BOARD) {
+        // a sub-option (Mark, 14 Dec 2026: "sub options aren't clearly marked as such"): under its parent with the branch
+        // mark, greyed while the parent is off
+        boolean def = v5Look() ? ON_52.contains(o) || o.def && !OFF_PUBLIC.contains(o) : o.def;
+        SubOption so = new SubOption("ccnue." + o.name(), I18n.t("ui.opt." + o.name())); so.setValue(def);
+        opt(gm, UI_TAB, so, def);
+        Runnable ap = () -> ViewOptions.setQuiet(o, Boolean.TRUE.equals(so.booleanValue()));
+        ap.run(); prefsApply.add(ap); so.addPropertyChangeListener(e -> ap.run());
+        final VASSAL.configure.BooleanConfigurer pc = subCfgs.get(ViewOptions.PARENT.get(o));
+        subOf(so, pc, () -> Boolean.TRUE.equals(pc.booleanValue()));
+        subCfgs.put(o, so);
         continue;
       }
       // Choices beside the unit: off by default from 11 Nov 2026 (Mark); a new key, so the new default reaches everyone once.
@@ -369,7 +385,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           : o == ViewOptions.Opt.EDGE_BANNERS && v5Look() ? boolOpt(gm, UI_TAB, o, null, "ccnue.EDGE_BANNERS_V4V5") : boolOpt(gm, UI_TAB, o, null);
         if (o == ViewOptions.Opt.EDGE_BANNERS) edgeBannersCfg = c;
         if (o == ViewOptions.Opt.BATTLE_CLOSEUP) closeUpCfg = c;
-        if (o == ViewOptions.Opt.CLOSEUP_FIGURES && closeUpCfg != null) { final VASSAL.configure.BooleanConfigurer cu = closeUpCfg; subOf(c, cu, () -> Boolean.TRUE.equals(cu.booleanValue())); }   // only with the close-up on
+        subCfgs.put(o, c);   // a parent of sub-options (ViewOptions.PARENT)
+        if (o == ViewOptions.Opt.TABLE_PACE && subCfgs.get(ViewOptions.Opt.DICE_PREVIEW) != null) {   // the board game's pace hides
+          // the counts, so their tick greys while it is on (Mark, 14 Dec 2026)
+          final VASSAL.configure.BooleanConfigurer tp = c;
+          subOf(subCfgs.get(ViewOptions.Opt.DICE_PREVIEW), tp, () -> !Boolean.TRUE.equals(tp.booleanValue()));
+        }
     }
     // no saver: nothing in a game writes back to the preferences (Mark, 5 Nov 2026)
     // ---- Manual (#282 stage 3, Mark 13 Nov 2026: "manual options should be on a separate Settings tab"); correction mode

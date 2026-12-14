@@ -1,3 +1,17 @@
+0.1.383 (14 Dec 2026) - Display options: sub-options marked under their parents
+- Display › Combat and dice reads in order (Mark, 14 Dec 2026: "sub options aren't clearly marked as such"): Show the
+  dice, with where they go (thrown onto the battlefield or in the dice tray) and the rings set in beneath it with a
+  branch mark; Battle close-up, with In figures beneath it. A sub-option is greyed while its parent is off (with the
+  dice hidden, where they go and the rings do nothing).
+- Dice counts is one choice of three: shown on combat targets, not shown, or I work them out (the board game's pace).
+  The pace tick and "Dice counts on combat targets" can no longer be set against each other.
+- "Combat animation" is named for what it does: Other animation (cards, flashes, dice rolling).
+- Sound effects (On, Key moments only, Off) and Hover over pieces (Full, Summary, None) are one choice each in the
+  Display menu, as in Preferences, in place of two ticks that could contradict each other.
+- Tilted 3D view: the labels on the blocks sit under it, greyed while it is off; Victory Banners along the board edge:
+  the strength of each block likewise. Preferences show the same sub-options with the same marks.
+- Shorter labels throughout; existing settings are kept as they were.
+
 0.1.382 (14 Dec 2026) - First battle hints stay in front of the game
 - On the Mac a click on the game window (raising a card) put the hints window behind it, out of sight for the rest
   of the battle. The hints now stay in front of the game window while it is the active one, and still never sit over
