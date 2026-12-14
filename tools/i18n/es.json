@@ -3599,6 +3599,8 @@
  "log.optOtmMarch": "Regla opcional en vigor: las órdenes «en movimiento» se juegan como Marchas.",
  "opt.OTM_MARCH.tip": "Las órdenes «en movimiento» del mapa Breakthrough (cartas de Ataque 1 unidad, de Sondeo y Exploración 2, en cualquier parte del campo) siguen las reglas de Marcha de EPIC: no se puede ordenar una unidad adyacente al enemigo, ni puede mover adyacente a él. Desactivada: como dice el escenario, mueven con normalidad pero no pueden combatir.",
  "opt.GG03_NO_PRUSSIANS": "Sin refuerzos prusianos (para un jugador francés novel)",
+ "opt.VB_FORMAL": "Definiciones formales de GMT de los Estandartes de Victoria",
+ "opt.SQ_ORIGINAL": "Cantera de arena según su definición original",
  "opt.GG03_NO_PRUSSIANS.tip": "Opción de las notas de batalla: dar los franceses a un jugador novel y prescindir de los refuerzos prusianos (sin tirada de cronología). Por favor, no registre estas partidas en la página del escenario.",
  "log.leaderWin": "{0} ganan: {1} ha caído.",
  "log.leaderOffDiscard": "{0} ha abandonado el campo de batalla: se descarta una carta de Mando al azar: {1} ({2} en la mano).",
@@ -3607,6 +3609,7 @@
  "why.dismounted": "desmontada -1",
  "why.perBlock": "uno por bloque",
  "why.rangeOnly": "alcance {0}",
+ "why.scoutVb": "carta de Exploración jugada",
  "log.handCap": "{0} ha cruzado: desde ahora el bando tiene como máximo {1} cartas de Mando.",
  "log.handCapDiscard": "{0} descarta una carta de Mando al azar: {1} ({2} en la mano).",
  "log.flankClearGained": "{0} gana un Estandarte de Victoria temporal: ninguna unidad enemiga en la sección izquierda o derecha ({2}/{3}).",
@@ -3666,6 +3669,7 @@
  "log.firesAtAll": "{0} dispara contra {1} en {2} con {3|one:# dado|other:# dados} ({4}): {5} — todos los dados impactan.",
  "log.meleeRollAll": "{0} tira {1|one:# dado|other:# dados} ({2}): {3} — todos los dados impactan.",
  "log.retreatOnlyWay": "{0}: solo queda un camino abierto: se retira {2|one:# hexágono|other:# hexágonos} hasta {1}.",
+ "log.scoutVb": "{0} gana un Estandarte de Victoria permanente por la carta de Exploración jugada.",
  "mr.zoneIn.leftbank": "la orilla izquierda",
  "mr.zoneOut.leftbank": "la orilla derecha",
  "ruletype.OBJ_TEMPORARY": "Objetivos temporales",
@@ -4442,5 +4446,7 @@
  "ui.sound.head": "Efectos de sonido",
  "ui.sound.ON": "Activados",
  "ui.sound.KEY": "Solo momentos clave",
- "ui.sound.OFF": "Desactivados"
+ "ui.sound.OFF": "Desactivados",
+ "opt.VB_FORMAL.tip": "Los objetivos que este escenario describe con sus propias palabras se juegan como los definen las Victory Banner Explanations de GMT (expansiones 5 y 7): una ruptura solo con una unidad que empezó su turno en ese hexágono de la línea base enemiga; presión del tiempo (tras una carta de Exploración, un Estandarte de Victoria permanente en lugar de la segunda carta robada, nunca el estandarte ganador); un objetivo de Estandarte de Victoria temporal se gana en el momento en que se ocupa. Desactivado: como dicen las notas del escenario. Las reglas especiales del escenario indican qué cambia.",
+ "opt.SQ_ORIGINAL.tip": "La cantera de arena tal como la definía el reglamento antes de la edición de 2026: la infantería que combate hacia ella tira 1 dado menos solo en cuerpo a cuerpo (ninguno menos a distancia), y la infantería que combate desde ella tira 1 dado menos a distancia y en cuerpo a cuerpo. Desactivado: la tabla de efectos del terreno de 2026 (infantería 1 dado menos a distancia hacia ella, ninguno desde ella)."
 }

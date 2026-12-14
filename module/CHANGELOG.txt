@@ -1,3 +1,26 @@
+0.1.385 (14 Dec 2026) - Objectives on the scenario's own terms, GMT's formal definitions as an option
+- Scenarios play their Victory Banner objectives as their own words say (Mark, 14 Dec 2026). Where a scenario written
+  before Expansion 5 has an objective like the formal ones that expansion defined (Time Pressure, Breakthrough,
+  Temporary hexes), the new scenario option "GMT's formal Victory Banner definitions" plays it under the formal
+  definition instead. Community scenarios likewise, unless they name the official objective.
+- Time pressure: A318 Wagram (Gross-Enzersdorf), P407 Altenzaun and P420 Wavre gain a banner for every Scout card
+  played, as written; the formal option makes it the Time Pressure choice (a banner and one card drawn instead of two,
+  never the winning banner). Raab (EPIC05, GB05) and Alentejo allow the winning banner as written. Landshut's
+  once-per-section Scout banner becomes Time Pressure under the option.
+- Breakthrough: exits from the enemy baseline in 20 scenarios count for any ordered unit, as written; under the option
+  the unit must start its turn on the exit hex. Möckern (EPIC10, GB08), which names a Breakthrough Objective, keeps the
+  formal rule.
+- Hex objectives named Temporary or Permanent with no turn start (Expansion 5 on and Community scenarios using the
+  official name) are gained the moment a unit takes the hex. Albuera's river sections, Sacile's bridges, Puebla,
+  Heilsberg's Russian towns, Oporto and Wagram's three towns do so only under the option.
+- Sand Quarry: the nine scenarios with Sand Quarry tiles offer "Sand Quarry as originally defined" (infantry roll one
+  die fewer into it in melee, not ranged combat, and one die fewer out of it).
+- Special rules tour: every objective has a step of its own; time pressure and exits for banners are Objectives
+  steps, the exit hexes lit, no longer folded into another rule.
+- A game begun before the battle-notes corrections of 10 Nov 2026 replays with the set-up it had, also in scenarios
+  that have later corrections (an MB03 replay stopped with "That card is not in your hand").
+- Games begun on earlier versions play on as before. The full table is in docs/objective-banner-terms.md.
+
 0.1.384 (14 Dec 2026) - A cause is seen before its effect
 - Mark, 14 Dec 2026: "a viewer always sees a cause before its effect", "sequencing is a priority". From the review of
   the board's timing (findings 1 to 10).

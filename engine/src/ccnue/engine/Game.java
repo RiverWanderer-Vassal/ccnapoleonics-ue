@@ -439,7 +439,7 @@ public final class Game {
   public void start(Set<String> options) { apply(startAction(options)); }
   /** The action that starts a game with these options (the host may give it a seed before applying it). */
   public static Action startAction(Set<String> options) {
-    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); }   // rule handling that changed: new games use the new way, saved games replay as they were
+    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SCEN_1214); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); }   // rule handling that changed: new games use the new way, saved games replay as they were
     List<String> a = new ArrayList<>(); a.add("START"); a.addAll(o);
     return new Action(Action.Type.CONCEDE, a.toArray(new String[0]));
   }
@@ -1913,6 +1913,7 @@ public final class Game {
     phase = Phase.END; procs.clear();
     if (catchUp) { endCatchUp(); return; }
     // choices before anything is drawn: a Scout card's Guerrilla counter (EPIC), the sub-commander's Scout (two boards, four players)
+    if (!guAsked) { SpecialRules.scoutVb(this); if (phase == Phase.OVER) { decision = dec(Kind.GAME_OVER, null, "prompt.wins", winner); return; } }   // A318, P407, P420 as written (SCEN_1214)
     if (!guAsked) { guAsked = true; int k = NationalRules.scoutGain(this); if (k >= 0) { Proc p = new NationalRules.EpicScoutGuerrillaProc(k); push(p); decision = p.run(this); return; }  k = SpecialRules.scoutBanner(this); if (k >= 0) { Proc p = new SpecialRules.ScoutBannerProc(k); push(p); decision = p.run(this); return; } }
     if (it != null && !it.endAsked && Inspired.endTurn(this)) { pendingAfterWindow = 3; pump(); return; }   // Inspired Tacticians: Recover instead of a draw
     if (!subScoutDone && TwoBoards.subScout(this)) { subScoutDone = true; Proc p = new TwoBoards.SubScoutProc(); push(p); decision = p.run(this); return; }
@@ -2385,6 +2386,22 @@ public final class Game {
    *  and Saint-Cyr, MD16 Wrede and Macdonald, MD19 Nansouty, MD21 Thielmann, MD22 Schwarzenberg, MM16 Gudin, on the
    *  scenarios' since SCEN_1201 lines. New games; games begun before it keep what they had. */
   static final String SCEN_1201 = "SCEN_1201";
+  /**
+   * Victory Banner objectives on each scenario's own terms (Mark, 14 Dec 2026: "Scenarios produced prior to expansion 5
+   * often have similar rules for Victory Banner objectives to those that debuted in that expansion. However, those formal
+   * rules don't apply by default"): the scenarios' since/until SCEN_1214 lines. A scenario written before the formal
+   * definitions, and a Community scenario that does not name one, play as their words say (A318, P407, P420: a banner for
+   * every Scout card played; exits with no "start on the baseline" condition); one that names a formal objective plays it
+   * as GMT's Victory Banner Explanations define it (a Temporary or Permanent objective with no turn-start wording is
+   * gained the moment it is occupied: the objectives' "anytime"; a named Breakthrough needs the unit to start its turn on
+   * the baseline). New games; games begun before it keep what they had. {@link #VB_FORMAL} plays the formal definitions.
+   */
+  public static final String SCEN_1214 = "SCEN_1214";
+  /** Scenario option (scenoption: VB_FORMAL): GMT's formal Victory Banner definitions for the objectives a scenario
+   *  describes in its own words (Time Pressure, Breakthrough, Temporary and Permanent objectives). SCEN_1214. */
+  public static final String VB_FORMAL = "VB_FORMAL";
+  /** Scenario option (scenoption: SQ_ORIGINAL): the Sand Quarry as the 2012-2016 rule books defined it (Combat.terrainDice). */
+  public static final String SQ_ORIGINAL = "SQ_ORIGINAL";
   /**
    * Iron Will counters are for Prussian units only wherever the side's army mixes nations (Mark, 11 Nov 2026: "Iron Will
    * should be Prussian-only wherever an army mixes nations"): EPIC10 Möckern, GX02 Waterloo and the rest. A side that is
@@ -2921,7 +2938,7 @@ public final class Game {
       int row = (p.side == Side.TOP) != e.enemy ? 1 : board.rows;
       if (h.r != row) continue;
       if (e.arm != null && p.arm() != e.arm) continue;
-      if (e.fromStart && (p.moved > 0 || !h.equals(p.hex))) continue;   // GX01: only from the baseline hex it started on
+      if (exitFromStart(e) && (p.moved > 0 || !h.equals(p.hex))) continue;   // GX01: only from the baseline hex it started on
       if (e.hex != null && !e.hex.equals(h)) continue;
       if (!e.hexes.isEmpty() && !e.hexes.contains(h)) continue;   // AC01: the withdrawal hexes only (SCEN_1123B)
       if (e.opens != null && !SpecialRules.exitOpen(this, e)) continue;   // AC01: not before the withdrawal begins
@@ -2934,6 +2951,8 @@ public final class Game {
     }
     return null;
   }
+  /** An exit only from the baseline hex the unit started its turn on (GX01; the formal Breakthrough Objective, SCEN_1214). */
+  public boolean exitFromStart(Scenario.Exit e) { return e.fromStart || (e.startOpt != null && option(e.startOpt)); }
   public boolean offBoard(Hex h) { return h.r < 1 || h.r > board.rows || h.c < 1 || h.c > board.cols; }   // a side edge exit leaves to column 0 (EPIC22) or past the last column (PF07)   // a side edge exit (EPIC22) leaves to column 0
   /** The leader that moves with this unit (attached and not ordered to stay behind/detach). */
   Piece riderOf(Piece u) {
@@ -3322,9 +3341,13 @@ public final class Game {
   /** New games (Mark, 9 Nov 2026): a temporary objective a side occupies when the battle begins is held from the start,
    *  not a banner still to come at its first turn. */
   static final String OBJ_HELD_START = "OBJ_HELD_START";
-  void scoreObjectives(Side s) {
+  void scoreObjectives(Side s) { scoreObjectives(s, false); }
+  /** As above; now: only the objectives gained the moment their condition holds ("anytime": a formal Temporary or
+   *  Permanent Victory Banner Objective Hex with no turn-start wording, SCEN_1214), after any action of either side. */
+  void scoreObjectives(Side s, boolean now) {
     for (int i = 0; i < scenario.objectives.size(); i++) {
       Scenario.Objective o = scenario.objectives.get(i);
+      if (now && (!o.anytime || o.kind.equals("fewer"))) continue;
       if (o.kind.equals("fewer")) { if (o.side != null && s == o.side.other() && (o.opt == null || option(o.opt))) SpecialRules.fewerCheck(this, i, o); continue; }   // BH09
       if (!o.forSide(s)) continue;
       for (Hex h : perHex(o) ? o.hexes : Collections.singletonList((Hex) null)) {
@@ -3351,7 +3374,7 @@ public final class Game {
           if (objTaken.add(key)) { bannerHex = h == null ? o.hexes.get(0) : h; try { for (int k = 0; k < v; k++) gainBanner(s, Msg.of("why.objective", bannerHex)); } finally { bannerHex = null; } }
         } else if (objHeld.getOrDefault(key, 0) < v) {
           objHeld.put(key, v);
-          log("log.holdsObjective", s, h == null ? o.hexes.get(0) : h, banners(s), bannersNeeded(s));
+          log(now && o.kind.equals("flankclear") ? "log.flankClearGained" : "log.holdsObjective", s, h == null ? o.hexes.get(0) : h, banners(s), bannersNeeded(s));
         }
       }
     }

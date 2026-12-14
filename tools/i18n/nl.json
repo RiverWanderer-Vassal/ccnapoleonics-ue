@@ -3599,6 +3599,8 @@
  "log.optOtmMarch": "Optionele regel van kracht: bevelen \"in beweging\" worden als Mars gespeeld.",
  "opt.OTM_MARCH.tip": "De bevelen \"in beweging\" van de Breakthrough-kaart (Aanvalskaarten 1 eenheid, Verkennings- en Patrouillekaarten 2, overal op het slagveld) volgen de EPIC-regels voor Mars: een eenheid naast de vijand kan geen bevel krijgen en mag niet naast de vijand bewegen. Uit: zoals het scenario zegt, ze bewegen normaal maar mogen niet vechten.",
  "opt.GG03_NO_PRUSSIANS": "Geen Pruisische versterkingen (voor een nieuwe Franse speler)",
+ "opt.VB_FORMAL": "GMT's formele definities van overwinningsbanieren",
+ "opt.SQ_ORIGINAL": "Zandgroeve zoals oorspronkelijk gedefinieerd",
  "opt.GG03_NO_PRUSSIANS.tip": "Optie uit de slagnotities: geef een nieuwe speler de Fransen en laat de Pruisische versterkingen weg (geen tijdlijnworp). Meld zulke partijen niet op de scenariopagina.",
  "log.leaderWin": "{0} winnen: {1} is gevallen.",
  "log.leaderOffDiscard": "{0} heeft het slagveld verlaten: een Bevelkaart wordt willekeurig afgelegd: {1} ({2} in de hand).",
@@ -3607,6 +3609,7 @@
  "why.dismounted": "afgestegen -1",
  "why.perBlock": "één per blok",
  "why.rangeOnly": "afstand {0}",
+ "why.scoutVb": "Verkenningskaart gespeeld",
  "log.handCap": "{0} is overgestoken: voortaan heeft deze zijde hoogstens {1} Bevelkaarten.",
  "log.handCapDiscard": "{0} legt willekeurig een Bevelkaart af: {1} ({2} in de hand).",
  "log.flankClearGained": "{0} krijgt een tijdelijke Overwinningsbanier: geen vijandelijke eenheid in de linker- of rechtersectie ({2}/{3}).",
@@ -3666,6 +3669,7 @@
  "log.firesAtAll": "{0} vuurt op {1} ({2}) met {3|one:# dobbelsteen|other:# dobbelstenen} ({4}): {5} — elke dobbelsteen treft.",
  "log.meleeRollAll": "{0} gooit {1|one:# dobbelsteen|other:# dobbelstenen} ({2}): {3} — elke dobbelsteen treft.",
  "log.retreatOnlyWay": "{0}: er is maar één weg open: de eenheid trekt {2|one:# hex|other:# hexen} terug naar {1}.",
+ "log.scoutVb": "{0} krijgt een permanente overwinningsbanier voor de gespeelde Verkenningskaart.",
  "mr.zoneIn.leftbank": "de linkeroever",
  "mr.zoneOut.leftbank": "de rechteroever",
  "ruletype.OBJ_TEMPORARY": "Tijdelijke doelen",
@@ -4442,5 +4446,7 @@
  "ui.sound.head": "Geluidseffecten",
  "ui.sound.ON": "Aan",
  "ui.sound.KEY": "Alleen sleutelmomenten",
- "ui.sound.OFF": "Uit"
+ "ui.sound.OFF": "Uit",
+ "opt.VB_FORMAL.tip": "De doelen die dit scenario in eigen woorden beschrijft, worden gespeeld zoals GMT's Victory Banner Explanations ze definiëren (uitbreidingen 5 en 7): een doorbraak alleen door een eenheid die haar beurt op dat vijandelijke basislijnveld begon; tijdsdruk (na een Verkenningskaart een permanente overwinningsbanier in plaats van de tweede getrokken kaart, nooit de winnende banier); een tijdelijk overwinningsbanierdoel wordt gewonnen op het moment dat het bezet wordt. Uit: zoals de scenarionotities zeggen. De speciale regels van het scenario noemen wat er verandert.",
+ "opt.SQ_ORIGINAL.tip": "De zandgroeve zoals het regelboek haar vóór de uitgave van 2026 definieerde: infanterie die erin vecht, gooit alleen in het gevecht van man tegen man 1 dobbelsteen minder (op afstand geen minder), en infanterie die eruit vecht, gooit op afstand en van man tegen man 1 dobbelsteen minder. Uit: de terreintabel van 2026 (infanterie op afstand erin 1 dobbelsteen minder, eruit geen)."
 }

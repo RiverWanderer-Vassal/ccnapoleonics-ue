@@ -3599,6 +3599,8 @@
  "log.optOtmMarch": "Regola opzionale in vigore: gli ordini «in movimento» si giocano come Marce.",
  "opt.OTM_MARCH.tip": "Gli ordini «in movimento» della mappa Breakthrough (carte Attacco 1 unità, Sondaggio ed Esplorazione 2, ovunque sul campo) seguono le regole EPIC della Marcia: un'unità adiacente al nemico non può essere ordinata e non può muovere adiacente al nemico. Disattivata: come dice lo scenario, muovono normalmente ma non possono combattere.",
  "opt.GG03_NO_PRUSSIANS": "Nessun rinforzo prussiano (per un nuovo giocatore francese)",
+ "opt.VB_FORMAL": "Definizioni formali GMT degli Stendardi di Vittoria",
+ "opt.SQ_ORIGINAL": "Cava di sabbia come definita in origine",
  "opt.GG03_NO_PRUSSIANS.tip": "Opzione delle note di battaglia: affidare i francesi a un nuovo giocatore ed escludere i rinforzi prussiani (nessun tiro della cronologia). Si prega di non registrare queste partite nella pagina dello scenario.",
  "log.leaderWin": "{0} vincono: {1} è caduto.",
  "log.leaderOffDiscard": "{0} ha lasciato il campo di battaglia: una carta Comando viene scartata a caso: {1} ({2} in mano).",
@@ -3607,6 +3609,7 @@
  "why.dismounted": "appiedata -1",
  "why.perBlock": "uno per blocco",
  "why.rangeOnly": "gittata {0}",
+ "why.scoutVb": "carta Esplorazione giocata",
  "log.handCap": "{0} ha attraversato: d'ora in poi la parte tiene al massimo {1} carte Comando.",
  "log.handCapDiscard": "{0} scarta una carta Comando a caso: {1} ({2} in mano).",
  "log.flankClearGained": "{0} ottiene uno Stendardo di Vittoria temporaneo: nessuna unità nemica nella sezione sinistra o destra ({2}/{3}).",
@@ -3666,6 +3669,7 @@
  "log.firesAtAll": "{0} spara su {1} ({2}) con {3|one:# dado|other:# dadi} ({4}): {5} — tutti i dadi colpiscono.",
  "log.meleeRollAll": "{0} tira {1|one:# dado|other:# dadi} ({2}): {3} — tutti i dadi colpiscono.",
  "log.retreatOnlyWay": "{0}: una sola via aperta: ripiega di {2|one:# esagono|other:# esagoni} fino a {1}.",
+ "log.scoutVb": "{0} ottiene uno Stendardo di Vittoria permanente per la carta Esplorazione giocata.",
  "mr.zoneIn.leftbank": "la riva sinistra",
  "mr.zoneOut.leftbank": "la riva destra",
  "ruletype.OBJ_TEMPORARY": "Obiettivi temporanei",
@@ -4442,5 +4446,7 @@
  "ui.sound.head": "Effetti sonori",
  "ui.sound.ON": "Attivi",
  "ui.sound.KEY": "Solo momenti chiave",
- "ui.sound.OFF": "Disattivati"
+ "ui.sound.OFF": "Disattivati",
+ "opt.VB_FORMAL.tip": "Gli obiettivi che questo scenario descrive con parole proprie si giocano come li definiscono le Victory Banner Explanations di GMT (espansioni 5 e 7): uno sfondamento solo da un'unità che ha iniziato il turno su quell'esagono della linea di base nemica; pressione del tempo (dopo una carta Esplorazione, uno Stendardo di Vittoria permanente invece della seconda carta pescata, mai lo stendardo della vittoria); un obiettivo di Stendardo di Vittoria temporaneo si ottiene nel momento in cui viene occupato. Disattivata: come dicono le note dello scenario. Le regole speciali dello scenario indicano cosa cambia.",
+ "opt.SQ_ORIGINAL.tip": "La cava di sabbia come la definiva il regolamento prima dell'edizione 2026: la fanteria che combatte verso di essa tira 1 dado in meno solo in mischia (nessuno in meno a distanza), e la fanteria che combatte da essa tira 1 dado in meno a distanza e in mischia. Disattivata: la tabella degli effetti del terreno 2026 (fanteria 1 dado in meno a distanza verso di essa, nessuno da essa)."
 }

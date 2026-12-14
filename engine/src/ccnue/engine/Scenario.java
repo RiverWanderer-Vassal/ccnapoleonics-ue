@@ -159,6 +159,13 @@ public final class Scenario {
   /** scoutbanner: SIDE: time pressure (EPIC21): a Scout card may take a Permanent Victory Banner instead of the second
    *  card (the side draws one card; the card's Corps Command Stars unused), never for the winning banner. */
   public final Set<Side> scoutBanner = EnumSet.noneOf(Side.class);
+  /** scoutbanner: SIDE final: the scenario's own words let that banner be the winning one (EPIC05 and GB05 "racing
+   *  against time", FG01: no exception written; the formal Time Pressure Objective has it). SCEN_1214. */
+  public final Set<Side> scoutBannerFinal = EnumSet.noneOf(Side.class);
+  /** scoutvb: SIDE: the side gains a Permanent Victory Banner for each Scout card it plays, the card played as printed
+   *  and its cards drawn as usual, the winning banner too (A318, P407, P420 as written, before GMT's formal Time
+   *  Pressure Objective: Mark, 14 Dec 2026). SCEN_1214. */
+  public final Set<Side> scoutVb = EnumSet.noneOf(Side.class);
   /** onthemove: yes: the Community Breakthrough maps' "on the move" orders (Breakthrough): Attack cards +1 unit, Probe and Scout +2. */
   public boolean onTheMove;
   /** M501 Sahagun: a banner for each enemy block eliminated, not for each unit. */
@@ -564,6 +571,10 @@ public final class Scenario {
     public final Side side; public final Flank flank; public final int per, after;
     /** Over the enemy's baseline (GX01), only this arm (or null), banners per exit, and only from a baseline hex the unit started its turn on. */
     public boolean enemy, fromStart; public Types.Arm arm; public int worth = 1;
+    /** start=OPTION: only from a baseline hex the unit started its turn on, in games with that option (the formal
+     *  Breakthrough Objective: VB_FORMAL for a scenario whose own words have no such condition; SCEN_1214 for one that
+     *  names a Breakthrough but leaves the condition out). */
+    public String startOpt;
     /** No banner for a Cossack unit's exit (EPIC10 Möckern). */
     public boolean noCossack;
     /** Only once each side has had a unit eliminated (PD02 Venta del Pozo: the rearguard's escape). */
@@ -663,9 +674,11 @@ public final class Scenario {
   public Scenario legacy() {
     Scenario l = parse(source, condOptions);   // games before SCEN_1110 have none of the later options either
     for (String x : new ArrayList<>(l.oldLines)) read(l, x);
-    l.oldLines.clear();
+    l.oldLines.clear(); l.isLegacy = true;
     return l;
   }
+  /** Made by {@link #legacy}: its "old:" lines are read already (a replay from it keeps them, M511 with since-lines). */
+  private boolean isLegacy;
   /** "since OPTION: LINE" / "until OPTION: LINE": a line read only in games with (since) or without (until) the option,
    *  so a battle-notes correction leaves saved games as they were (SCEN_1114). unit: and leader: lines too (SCEN_1115:
    *  the game makes its pieces again when the set-up differs); not exit: or tag: lines. The options such lines name. */
@@ -682,6 +695,7 @@ public final class Scenario {
    *  until-lines of the options it lacks, and before SCEN_1110 its "old:" lines too. */
   public Scenario forOptions(Set<String> opts) {
     Set<String> absent = new TreeSet<>(condOptions); absent.removeAll(opts);
+    if (!opts.contains("SCEN_1110") && isLegacy) return this;
     if (!opts.contains("SCEN_1110") && !oldLines.isEmpty()) return legacy();
     return absent.isEmpty() ? this : parse(source, absent);
   }
@@ -808,6 +822,7 @@ public final class Scenario {
             if (w[i].startsWith("hex=")) ex.hex = Board.parse(w[i].substring(4));
             else if (w[i].equals("enemy")) ex.enemy = true;
             else if (w[i].equals("start")) ex.fromStart = true;
+            else if (w[i].startsWith("start=")) ex.startOpt = w[i].substring(6);   // SCEN_1214
             else if (w[i].startsWith("arm=")) ex.arm = Types.Arm.valueOf(w[i].substring(4));
             else if (w[i].startsWith("worth=")) ex.worth = Integer.parseInt(w[i].substring(6));
             else if (w[i].equals("nocossack")) ex.noCossack = true;
@@ -875,7 +890,8 @@ public final class Scenario {
         case "iconic": s.iconic.put(Side.valueOf(w[0]), w[1].toUpperCase(java.util.Locale.ROOT)); break;
         case "motherrussiabonus": s.motherRussiaBonus.put(Side.valueOf(w[0]), Integer.parseInt(w[1])); break;
         case "redeploy": s.redeploy.put(Side.valueOf(w[0]), Integer.parseInt(w[1])); break;
-        case "scoutbanner": s.scoutBanner.add(Side.valueOf(w[0])); break;
+        case "scoutbanner": s.scoutBanner.add(Side.valueOf(w[0])); if (Arrays.asList(w).contains("final")) s.scoutBannerFinal.add(Side.valueOf(w[0])); break;
+        case "scoutvb": s.scoutVb.add(Side.valueOf(w[0])); break;   // SCEN_1214
         case "onthemove": s.onTheMove = true; break;
         case "blockbanners": s.blockBanners = true; break;
         case "scenoption": s.scenOptions.addAll(Arrays.asList(w)); break;

@@ -3599,6 +3599,8 @@
  "log.optOtmMarch": "可选规则生效：“行进中”命令按行军进行。",
  "opt.OTM_MARCH.tip": "Breakthrough 地图的“行进中”命令（进攻卡 1 个单位，试探与侦察卡 2 个，战场任意位置）按 EPIC 行军规则进行：与敌相邻的单位不能被命令，也不能移动到与敌相邻。关闭：按剧本，正常移动但不能战斗。",
  "opt.GG03_NO_PRUSSIANS": "无普鲁士援军（供新手法军玩家使用）",
+ "opt.VB_FORMAL": "GMT胜利旗的正式定义",
+ "opt.SQ_ORIGINAL": "采砂场按原始定义",
  "opt.GG03_NO_PRUSSIANS.tip": "战役说明中的选项：让新手执法军，并去掉普鲁士援军（不进行时间线掷骰）。请勿在剧本页面报告此类对局。",
  "log.leaderWin": "{0} 获胜：{1} 已阵亡。",
  "log.leaderOffDiscard": "{0}已离开战场：随机弃掉一张指挥卡：{1}（手中剩{2}张）。",
@@ -3607,6 +3609,7 @@
  "why.dismounted": "下马 -1",
  "why.perBlock": "每个方块1颗",
  "why.rangeOnly": "射程{0}",
+ "why.scoutVb": "打出侦察卡",
  "log.handCap": "{0}已渡过：此后该方最多持有{1}张指挥卡。",
  "log.handCapDiscard": "{0}随机弃掉一张指挥卡：{1}（手中剩{2}张）。",
  "log.flankClearGained": "{0}获得一面临时胜利旗：左翼或右翼区域没有敌方部队（{2}/{3}）。",
@@ -3666,6 +3669,7 @@
  "log.firesAtAll": "{0}以{3|other:#颗骰子}射击位于{2}的{1}（{4}）：{5} — 全部骰子命中。",
  "log.meleeRollAll": "{0}掷{1|other:#颗骰子}（{2}）：{3} — 全部骰子命中。",
  "log.retreatOnlyWay": "{0}：只有一条退路：向 {1} 撤退 {2} 格。",
+ "log.scoutVb": "{0}因打出的侦察卡获得一面永久胜利旗。",
  "mr.zoneIn.leftbank": "左岸",
  "mr.zoneOut.leftbank": "右岸",
  "ruletype.OBJ_TEMPORARY": "临时目标",
@@ -4442,5 +4446,7 @@
  "ui.sound.head": "音效",
  "ui.sound.ON": "开",
  "ui.sound.KEY": "仅关键时刻",
- "ui.sound.OFF": "关"
+ "ui.sound.OFF": "关",
+ "opt.VB_FORMAL.tip": "按GMT的Victory Banner Explanations（扩展5和7）的定义来进行本剧本用自己的话描述的目标：突破只限在该敌方底线六角格开始回合的单位；时间压力（打出侦察卡后，以一面永久胜利旗代替抽的第二张卡，决定胜负的旗除外）；临时胜利旗目标在被占领时立即获得。关闭：按剧本说明。剧本的特殊规则会列出变化。",
+ "opt.SQ_ORIGINAL.tip": "按2026年版之前规则书定义的采砂场：向其中作战的步兵只在近战中少掷1颗骰（远程不减），从其中作战的步兵在远程和近战中都少掷1颗骰。关闭：2026年地形效果表（步兵远程攻击其中少1颗，从其中作战不减）。"
 }

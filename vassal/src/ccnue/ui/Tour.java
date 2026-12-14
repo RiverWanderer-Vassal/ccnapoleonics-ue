@@ -163,6 +163,8 @@ public final class Tour {
     for (int i = 0; i < sc.specialRules.size(); i++) if (aboutBanners(sc.specialRules.get(i))) objRules.add(i);
     Map<Integer, Set<Integer>> ruleGroups = new TreeMap<>();
     for (int i : objRules) {
+      // a rule about units leaving the battlefield is a step of its own (AK01: "from the four marked hexes"), unless it is about an objective too
+      { String lo = sc.specialRules.get(i).toLowerCase(Locale.ROOT); if (exitRule(lo) && !lo.contains("objective")) continue; }
       Set<Integer> m = groupsNamed(g, ghex, sizes, sc.specialRules.get(i));
       // of several, those for the side the rule gives the banner to ("The Coalition player gains ...")
       Side to = gainer(sc, sc.specialRules.get(i));
@@ -203,7 +205,11 @@ public final class Tour {
     for (Set<Integer> m : ruleGroups.values()) { int first = -1; for (int gi : m) { if (first < 0) first = find(comp, gi); else comp[find(comp, gi)] = first; } }
     Map<Integer, List<Integer>> stepGroups = new LinkedHashMap<>();
     for (int gi = 0; gi < groups.size(); gi++) stepGroups.computeIfAbsent(find(comp, gi), x -> new ArrayList<>()).add(gi);
-    int n = stepGroups.size(), k = 0;
+    // objectives that are not hexes held (Mark, 14 Dec 2026: "make sure all scenarios are calling out all objectives"):
+    // Time Pressure (Scout cards) and exits over a baseline are Objectives steps of their own, an exit's hexes lit
+    List<Integer> extra = new ArrayList<>();
+    for (int i : objRules) if (!ruleGroups.containsKey(i) && !skip.contains(i) && ownObjective(sc.specialRules.get(i))) extra.add(i);
+    int n = stepGroups.size() + extra.size(), k = 0;
     for (List<Integer> sg : stepGroups.values()) {
       StringBuilder spec = new StringBuilder(); List<Integer> objs = new ArrayList<>();
       for (int gi : sg) for (int o : groups.get(gi)) objs.add(o);
@@ -215,8 +221,14 @@ public final class Tour {
       String head = n > 1 ? I18n.t("ui.tour.objGroup", ++k, n) + " " : "";
       l.add(new String[] { spec.toString(), head + String.join("<br>", parts) });
     }
+    for (int i : extra) {
+      String en = sc.specialRules.get(i).toLowerCase(Locale.ROOT);
+      String spec = exitRule(en) ? exitSpec(g) : "";
+      String head = n > 1 ? I18n.t("ui.tour.objGroup", ++k, n) + " " : "";
+      l.add(new String[] { spec, head + ruleText(sc, i) });
+    }
     for (int i = 0; i < sc.specialRules.size(); i++) {
-      if (ruleGroups.containsKey(i) || skip.contains(i)) continue;
+      if (ruleGroups.containsKey(i) || skip.contains(i) || extra.contains(i)) continue;
       String en = sc.specialRules.get(i).toLowerCase(Locale.ROOT);
       String spec = terrainSpec(g, en);
       if (objRules.contains(i) && !spec.startsWith("WATER:")) spec = "";   // its terrain is the objectives' (or it is about none)
@@ -496,9 +508,33 @@ public final class Tour {
     if (sc.gunboats != null && en.contains("gunboat")) for (Board.Hex h : b.allHexes()) if (h.c <= sc.gunboats.range) l.add(h);
     return l;
   }
+  /** A rule about an objective that is not a hex held: Time Pressure (a Scout card's banner) or an exit for banners. */
+  static boolean ownObjective(String rule) {
+    String en = rule.toLowerCase(Locale.ROOT);
+    if (!aboutBanners(rule)) return false;
+    return en.matches("(?s).*\\b(time pressure|against time)\\b.*") || (en.matches("(?s).*\\bscout\\b.*") && en.matches("(?s).*\\b(banners?|victory points?)\\b.*")) || exitRule(en);
+  }
+  /** A rule about units leaving the battlefield for banners. Lower-case text. */
+  static boolean exitRule(String en) {
+    return en.matches("(?s).*\\b(exits?|exiting|exited)\\b.*(battlefield|baseline|board|map|edge|hex).*|.*\\b(leaves?|leaving) the (battlefield|board)\\b.*|.*\\bmoves? off\\b.*") && en.matches("(?s).*\\b(banners?|victory points?)\\b.*");
+  }
+  /** The hexes the scenario's units may leave the battlefield from, as "x,y" tokens: the named exit hexes, else the
+   *  baseline row (or its section) they leave over. */
+  static String exitSpec(Game g) {
+    Scenario sc = g.scenario; Set<Board.Hex> l = new LinkedHashSet<>();
+    for (Scenario.Exit e : sc.exits) {
+      if (e.hex != null) l.add(e.hex);
+      l.addAll(e.hexes);
+      if (e.hex != null || !e.hexes.isEmpty() || e.group() || e.edge) continue;
+      int row = (e.side == Side.TOP) != e.enemy ? 1 : g.board.rows;
+      for (Board.Hex h : g.board.allHexes()) if (h.r == row && (e.flank == null || g.board.flanks(h, e.side).contains(e.flank))) l.add(h);
+    }
+    StringBuilder b = new StringBuilder(); for (Board.Hex h : l) b.append(b.length() == 0 ? "" : " ").append(h.c).append(',').append(h.r);
+    return b.toString();
+  }
   static boolean aside(String rule) {
     String en = rule.toLowerCase(Locale.ROOT);
-    return en.matches("(?s).*\\b(exits?|exiting|scout)\\b.*") || (en.matches("(?s).*\\bstarts? (the battle )?with\\b.*") && !en.matches("(?s).*\\bhex(es)?\\b.*"));
+    return en.matches("(?s).*\\b(exits?|exiting|scout|time pressure)\\b.*") || en.matches("(?s).*\\b(leaves?|leaving) the (battlefield|board)\\b.*") || (en.matches("(?s).*\\bstarts? (the battle )?with\\b.*") && !en.matches("(?s).*\\bhex(es)?\\b.*"));
   }
   /** The words of a text, lower case and without accents. */
   static List<String> words(String s) {

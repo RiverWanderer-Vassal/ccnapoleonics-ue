@@ -3599,6 +3599,8 @@
  "log.optOtmMarch": "Règle optionnelle en vigueur : les ordres « en mouvement » se jouent comme des marches.",
  "opt.OTM_MARCH.tip": "Les ordres « en mouvement » de la carte Breakthrough (cartes d'Attaque 1 unité, de Sondage et d'Éclaireur 2, n'importe où sur le champ de bataille) suivent les règles de marche EPIC : une unité au contact de l'ennemi ne peut pas être ordonnée et ne peut pas se déplacer au contact de l'ennemi. Désactivée : comme le dit le scénario, elles se déplacent normalement mais ne peuvent pas combattre.",
  "opt.GG03_NO_PRUSSIANS": "Pas de renforts prussiens (pour un nouveau joueur français)",
+ "opt.VB_FORMAL": "Définitions formelles de GMT des Bannières de Victoire",
+ "opt.SQ_ORIGINAL": "Carrière de sable selon sa définition d'origine",
  "opt.GG03_NO_PRUSSIANS.tip": "Option des notes de bataille : confier les Français à un nouveau joueur et retirer les renforts prussiens (pas de jet de chronologie). Merci de ne pas signaler ces parties sur la page du scénario.",
  "log.leaderWin": "{0} gagnent : {1} est tombé.",
  "log.leaderOffDiscard": "{0} a quitté le champ de bataille : une carte de Commandement est défaussée au hasard : {1} ({2} en main).",
@@ -3607,6 +3609,7 @@
  "why.dismounted": "démontée -1",
  "why.perBlock": "un par bloc",
  "why.rangeOnly": "portée {0}",
+ "why.scoutVb": "carte Éclaireur jouée",
  "log.handCap": "{0} a traversé : désormais ce camp n'a pas plus de {1} cartes de Commandement.",
  "log.handCapDiscard": "{0} défausse une carte de Commandement au hasard : {1} ({2} en main).",
  "log.flankClearGained": "{0} gagne une Bannière de Victoire temporaire : aucune unité ennemie dans la section gauche ou droite ({2}/{3}).",
@@ -3666,6 +3669,7 @@
  "log.firesAtAll": "{0} tire sur {1} ({2}) avec {3|one:# dé|other:# dés} ({4}) : {5} — tous les dés touchent.",
  "log.meleeRollAll": "{0} lance {1|one:# dé|other:# dés} ({2}) : {3} — tous les dés touchent.",
  "log.retreatOnlyWay": "{0} : un seul chemin est ouvert : elle retraite de {2|one:# hexagone|other:# hexagones} jusqu'en {1}.",
+ "log.scoutVb": "{0} gagne une Bannière de Victoire permanente pour la carte Éclaireur jouée.",
  "mr.zoneIn.leftbank": "la rive gauche",
  "mr.zoneOut.leftbank": "la rive droite",
  "ruletype.OBJ_TEMPORARY": "Objectifs temporaires",
@@ -4442,5 +4446,7 @@
  "ui.sound.head": "Effets sonores",
  "ui.sound.ON": "Activés",
  "ui.sound.KEY": "Moments clés seulement",
- "ui.sound.OFF": "Désactivés"
+ "ui.sound.OFF": "Désactivés",
+ "opt.VB_FORMAL.tip": "Les objectifs que ce scénario décrit avec ses propres mots se jouent comme les définissent les Victory Banner Explanations de GMT (extensions 5 et 7) : une percée seulement par une unité qui a commencé son tour sur cet hexagone de la ligne de base ennemie ; pression du temps (après une carte Éclaireur, une Bannière de Victoire permanente au lieu de la seconde carte piochée, jamais la bannière de la victoire) ; un objectif de Bannière de Victoire temporaire gagné dès qu'il est occupé. Désactivé : comme le disent les notes du scénario. Les règles spéciales du scénario indiquent ce qui change.",
+ "opt.SQ_ORIGINAL.tip": "La carrière de sable telle que la définissait le livret de règles avant l'édition 2026 : l'infanterie qui combat vers elle lance 1 dé de moins en mêlée seulement (aucun de moins à distance), et l'infanterie qui combat depuis elle lance 1 dé de moins à distance et en mêlée. Désactivé : la table des effets du terrain 2026 (infanterie 1 dé de moins à distance vers elle, aucun depuis elle)."
 }

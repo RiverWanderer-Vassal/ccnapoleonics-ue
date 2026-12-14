@@ -181,6 +181,7 @@ public final class MiniAid {
     Terrain tr = gm.board.tile(h);
     String[] r = null;
     for (String[] x : ReferencePages.TERRAIN) if (x[0].equals(tr.name())) r = x;
+    if (r != null && tr == Terrain.SAND_QUARRY && gm.option("SQ_ORIGINAL")) { r = r.clone(); r[2] = "–1ᴹ"; r[5] = "–1"; }   // the scenario option: the 2012-2016 rule book's Sand Quarry
     if (r == null) return "";
     r = r.clone();
     if (tr == Terrain.FORD && gm.scenario.fords.equals("free")) r[1] = "free";

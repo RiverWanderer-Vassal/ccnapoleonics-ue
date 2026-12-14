@@ -57,6 +57,7 @@ final class Versions {
     OPTION.put("FS_NO_STAND", "0.1.324");    // Prussian Line Infantry: no +1 melee die on First Strike / Infantry Fight First
     OPTION.put("IIL_LIGHT", "0.1.287");      // ... but still offered to Light Infantry taking ground into a forest
     OPTION.put("SCEN_1201", "0.1.290");      // every Leader of Honor a scenario's rules name (honor lines)
+    OPTION.put("SCEN_1214", "0.1.385");      // Victory Banner objectives on each scenario's own terms (VB_FORMAL option)
     OPTION.put("ROLL_FIRST", "0.1.231");     // Rally and Elan roll before Leader Unit Reform is played
     OPTION.put("TAC_BONUS", "0.1.192");      // combat Tactician cards when a bonus attack is declared
     OPTION.put("REVIEW_1118", "0.1.181");    // rules review fixes of 18 Nov 2026

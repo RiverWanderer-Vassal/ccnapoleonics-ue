@@ -3599,6 +3599,8 @@
  "log.optOtmMarch": "Valgfri regel i kraft: \"i bevægelse\"-ordrer spilles som March Moves.",
  "opt.OTM_MARCH.tip": "Breakthrough-kortets \"i bevægelse\"-ordrer (Angrebskort 1 enhed, Sonderings- og Spejderkort 2, hvor som helst på slagmarken) følger EPIC-reglerne for March Move: en enhed ved siden af fjenden kan ikke beordres, og den må ikke flytte ved siden af fjenden. Fra: som scenariet siger, flytter de normalt men må ikke kæmpe.",
  "opt.GG03_NO_PRUSSIANS": "Ingen preussiske forstærkninger (for en ny fransk spiller)",
+ "opt.VB_FORMAL": "GMT's formelle definitioner af sejrsbannere",
+ "opt.SQ_ORIGINAL": "Sandgrav som oprindeligt defineret",
  "opt.GG03_NO_PRUSSIANS.tip": "Kampnoternes valgmulighed: giv en ny spiller franskmændene og udelad de preussiske forstærkninger (intet tidslinjeslag). Indrapportér venligst ikke sådanne spil på scenariesiden.",
  "log.leaderWin": "{0} vinder: {1} er faldet.",
  "log.leaderOffDiscard": "{0} har forladt slagmarken: et kommandokort kasseres tilfældigt: {1} ({2} tilbage på hånden).",
@@ -3607,6 +3609,7 @@
  "why.dismounted": "afsiddet -1",
  "why.perBlock": "én pr. klods",
  "why.rangeOnly": "afstand {0}",
+ "why.scoutVb": "spejderkort spillet",
  "log.handCap": "{0} er gået over: fra nu af har siden højst {1} kommandokort.",
  "log.handCapDiscard": "{0} kasserer et kommandokort tilfældigt: {1} ({2} tilbage på hånden).",
  "log.flankClearGained": "{0} får et midlertidigt sejrsbanner: ingen fjendtlig enhed i venstre eller højre sektion ({2}/{3}).",
@@ -3666,6 +3669,7 @@
  "log.firesAtAll": "{0} skyder på {1} ({2}) med {3|one:# terning|other:# terninger} ({4}): {5} — alle terninger træffer.",
  "log.meleeRollAll": "{0} slår {1|one:# terning|other:# terninger} ({2}): {3} — alle terninger træffer.",
  "log.retreatOnlyWay": "{0}: kun én vej er åben: den trækker sig {2|one:# felt|other:# felter} tilbage til {1}.",
+ "log.scoutVb": "{0} får et permanent sejrsbanner for det spillede spejderkort.",
  "mr.zoneIn.leftbank": "venstre bred",
  "mr.zoneOut.leftbank": "højre bred",
  "ruletype.OBJ_TEMPORARY": "Midlertidige mål",
@@ -4442,5 +4446,7 @@
  "ui.sound.head": "Lydeffekter",
  "ui.sound.ON": "Til",
  "ui.sound.KEY": "Kun nøgleøjeblikke",
- "ui.sound.OFF": "Fra"
+ "ui.sound.OFF": "Fra",
+ "opt.VB_FORMAL.tip": "De mål, scenariet beskriver med egne ord, spilles som GMT's Victory Banner Explanations definerer dem (udvidelse 5 og 7): et gennembrud kun af en enhed, der begyndte sin tur på det fjendtlige basislinjefelt; tidspres (efter et spejderkort et permanent sejrsbanner i stedet for det andet trukne kort, aldrig det vindende banner); et midlertidigt sejrsbannermål vindes i det øjeblik, det besættes. Fra: som scenariets noter siger. Scenariets særregler viser, hvad der ændres.",
+ "opt.SQ_ORIGINAL.tip": "Sandgraven som regelbogen definerede den før 2026-udgaven: infanteri, der kæmper ind i den, slår 1 terning færre kun i nærkamp (ingen færre i afstandskamp), og infanteri, der kæmper ud af den, slår 1 terning færre i afstands- og nærkamp. Fra: 2026-terrænoversigten (infanteri 1 terning færre i afstandskamp ind i den, ingen ud af den)."
 }
