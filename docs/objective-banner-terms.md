@@ -1,4 +1,4 @@
-# Objective banners: the scenario's words or GMT's formal definitions (0.1.385)
+# Objective banners: the scenario's words or GMT's formal definitions (0.1.385, 0.1.386)
 
 Mark, 14 Dec 2026: scenarios written before Expansion 5 (Generals, Marshals & Tacticians) often have objectives like
 the formal Victory Banner objectives that expansion defined, but the formal rules do not apply to them by default.
@@ -29,19 +29,21 @@ library were read; the scenarios below are those where the words and the formal 
 | Scenario | The scenario's words (default) | Formal option |
 |---|---|---|
 | A318 Wagram (Gross-Enzersdorf), P407 Altenzaun, P420 Wavre | Every Scout card the defender plays gains a Permanent banner; the card is played as printed (2 cards drawn) | Take the banner and draw one card instead of two, not the winning banner |
-| EPIC05 and GB05 Raab, FG01 Alentejo | Banner for a Scout card instead of the usual draw, the winning banner allowed | Not the winning banner |
+| EPIC05 and GB05 Raab (after Expansion 5) | Time Pressure (Mark, 14 Dec 2026: a banner for a Scout card is Time Pressure): never the winning banner | (no option) |
+| FG01 Alentejo (Community, unnamed) | Banner for a Scout card instead of the usual draw, the winning banner allowed | Not the winning banner |
 | BH03 Landshut | One Scout banner per section | Time Pressure: any Scout card, not the winning banner |
 
 ## Breakthrough exits
 
 | Scenario | Default | Formal option |
 |---|---|---|
-| A309, A313, A314, P406, P407, P412, P415, R210, R211, M510, M511, M515, M517 (official, unnamed) | Any ordered unit exiting from the hexes the scenario gives gains its banner(s) | The unit must start its turn on the exit hex |
+| A309, A313, A314, P406, P407, P412, P415, R210, R211 (official, before Expansion 5) | Any ordered unit exiting from the hexes the scenario gives gains its banner(s) | The unit must start its turn on the exit hex |
 | AK01, BH07, MD09, MD10, MD12, MM16, GG05 (Community, unnamed) | As above | As above |
-| EPIC10, GB08 (named "Breakthrough") | The formal rule: the unit must start its turn on the baseline | (no option needed) |
+| EPIC10, GB08 Möckern (Mark, 14 Dec 2026: his directive applies) | Any ordered unit (not Cossacks) exiting from the French baseline | The unit must start its turn on the baseline |
+| M510, M511, M515, M517 (Expansion 5, where the formal definitions began) | The formal rule: the unit must start its turn on the exit hex | (no option) |
 
-Scenario counts are kept in both (e.g. M510/M511 a banner per two exits): the formal option changes timing and the
-start-on-the-hex condition, not the scenario's banner values.
+Scenario banner counts are the same either way (e.g. M510/M511 a banner per two exits): the formal option changes
+timing and the start-on-the-hex condition only.
 
 ## Hex objectives named "Temporary"/"Permanent" without "at the start of the turn"
 
