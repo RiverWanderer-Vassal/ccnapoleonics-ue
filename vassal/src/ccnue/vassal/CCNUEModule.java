@@ -106,7 +106,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.383";
+  public static final String VERSION = "0.1.384";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -254,6 +254,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // itself with the fix?"): on stock Vassal the Player restarts once through a link named after the module
     if (ccue.vassal.DockName.restart(GameModule.getGameModule().getGameName(), DOCK_NAME_PREF)) return;
     instance = this;
+    ccnue.ui.BoardCanvas.stepsWaiting = this::stepsWaiting;   // the board is busy while received steps wait their turn
     dropSideWizard();
     BugReports.install(); BugReports.installFeedback();   // + Feedback… in the tutorial and the scenario browser (core v0.41.0)   // errors in this module's code come to its own issue form first (VASSAL 3.8 bug handlers)
     ccue.vassal.HangWatch.start("CCN UE " + VERSION, AutoLog::base);   // a stuck event thread: every thread's stack written to the logs folder (exit hang, 13 Nov 2026)
@@ -1996,6 +1997,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
 
   @Override public Command getRestoreCommand() {
+    showAll();   // a save holds every step received, shown or not
     if (game == null) return new NullCommand();
     return stateCommand(game.encodedHistory());
   }
@@ -2372,6 +2374,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     return true;
   }
   void loadState(String scen, List<String> history) {
+    showQueue.clear();   // the whole game comes with the state: steps still waiting are in it or replaced
     rebuildWhy = null;
     if (!undoing) clearRedo();   // a save, a resync, the other player's undo: nothing can be redone
     VersionCmd v = pendingVersion; pendingVersion = null;
@@ -2483,9 +2486,49 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    */
   volatile String refusedWhy, rebuildWhy;
 
+  // ---------------------------------------------------------------- steps shown in turn (cause before effect)
+  /**
+   * Steps from the other player and from a log being stepped through, waiting their turn: each is applied only once the
+   * board has taken in and shown the one before (its dice landed, hits fallen, moves made, sounds heard), as the game
+   * rooms' steps already were (ServerPlay.startPlayer). Applied on arrival, a step replaced the dice of the one still
+   * being shown while its hits fell, and several at once showed their hits and moves before their dice (review of
+   * 14 Dec 2026, findings 1 and 2; Mark: "a viewer always sees a cause before its effect"). The rules are in
+   * ccnue.ui.ShowQueue (brisk pace from a few waiting, a jump only past its backlog, a 9 s safety net). On the event thread.
+   */
+  final ccnue.ui.ShowQueue<ActionCmd> showQueue = new ccnue.ui.ShowQueue<>(
+      () -> panel == null || game == null || panel.board().caughtUp(),
+      () -> panel != null && game != null && (panel.board().animating() || ccnue.ui.Sounds.pending()),
+      c -> { if (game != null) applyReceived(c); }, System::currentTimeMillis);
+  /** Steps are waiting their turn (the board counts as busy meanwhile: BoardCanvas.stepsWaiting). */
+  boolean stepsWaiting() { return showQueue.waiting(); }
+  /** Every step waiting applied now, in order (before a save, an undo, a restart, this player's own step). */
+  void showAll() { showQueue.flush(); }
+
+  /** Runs {@code r} once no received step waits its turn (at once if none; all applied after a minute at most). */
+  void afterShowQueue(Runnable r) {
+    if (!showQueue.waiting()) { r.run(); return; }
+    long t0 = System.currentTimeMillis();
+    javax.swing.Timer t = new javax.swing.Timer(100, null);
+    t.addActionListener(e -> {
+      if (showQueue.waiting() && System.currentTimeMillis() - t0 < 60000) return;
+      t.stop(); showAll(); r.run();
+    });
+    t.start();
+  }
+
   void receive(ActionCmd c) {
     refusedWhy = null;
     if (game == null) { GameModule.getGameModule().warn(I18n.t("ui.module.actionBeforeSetup")); return; }
+    if (panel != null && SwingUtilities.isEventDispatchThread() && ccnue.ui.ViewOptions.on(ccnue.ui.ViewOptions.Opt.ANIMATION)) {
+      showQueue.offer(c); return;
+    }
+    showAll();
+    applyReceived(c);
+  }
+  /** One step from the other player or a log, applied here. */
+  void applyReceived(ActionCmd c) {
+    refusedWhy = null;
+    if (game == null) return;
     clearRedo();   // another player's step: nothing here can be redone
     Action a0;
     try { a0 = Action.decode(c.action); }
@@ -2702,8 +2745,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (game == null) return;
     SwingUtilities.invokeLater(() -> {
       if (game == null) return;
+      // a fingerprint is checked once the steps waiting their turn have been applied (they are not missing, only not yet
+      // shown); a list or a difference first applies them, so it compares the whole game
+      if (!"FP".equals(y.kind)) showAll();
       switch (y.kind) {
-        case "FP": sync.onFp(y.from, y.n, y.fa, y.fs); break;
+        case "FP": afterShowQueue(() -> { if (game != null) sync.onFp(y.from, y.n, y.fa, y.fs); }); break;
         case "ASK": sync.onAsk(y.from); break;
         case "LIST": if (y.list != null) sync.onList(y.from, y.list); break;
         case "DIFF": sync.onDiff(y.n); break;
@@ -3099,6 +3145,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    * ("French is already taken") and both players stayed where they were.
    */
   void swapSidesAtTable() {
+    showAll();
     PlayerRoster pr = roster(); if (pr == null || seatClash != null) return;
     Command c = null;
     for (PlayerRoster.PlayerInfo pi : pr.getPlayers().clone()) {
@@ -3462,6 +3509,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
 
   @Override public void act(Action a) {
+    showAll();   // never on a position missing a step already received
     // an action made while the one before is still being checked on a worker waits its turn and is then checked
     // afresh, on the position it will meet (as CCA 0.1.137; nothing is dropped)
     if (checking || !queued.isEmpty() && !queueDraining) { queued.add(a); return; }
@@ -3752,6 +3800,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   /** The other player's undo. */
   void receiveUndo(UndoCmd u) {
+    showAll();   // the steps before it applied first, in order
     if (game == null) return;
     clearRedo();
     noteUndo(u.history, u.from);
@@ -3800,6 +3849,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public int undoFloor() { return game == null ? 0 : undoRefusal() != null ? game.historySize() : Math.max(1, game.undoLimit(undoSide())); }
   @Override public int redoSteps() { return canRedo() ? redo.size() : 0; }
   @Override public void requestUndo() {
+    showAll();   // Back takes back the last step received too, never one still waiting its turn (review of 14 Dec 2026)
     String why = undoRefusal();
     if (why != null) { if (!why.isEmpty()) panelFlash(why); return; }
     if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
@@ -3851,6 +3901,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** Redo: the next undone step put back as it was played, with its recorded results (nothing new is rolled or drawn). */
   @Override public void requestRedo() {
+    showAll();
     if (!canRedo()) return;
     if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
     int n = game.historySize();
@@ -4115,7 +4166,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public boolean matchOver() { Object[] mt = game == null ? null : ccnue.results.MatchScore.parse(game.options()); return mt != null && mt[2] != null && game.phase() == Game.Phase.OVER; }
   @Override public void matchDialog() { flow.showMatch(); }
   @Override public boolean canRestart() { return !guest() && game != null && game.historySize() > 0 && !replayingLog() && !observer() && pendingOptions == null; }
-  @Override public void restart(boolean swap) { flow.restartAsked(swap); }
+  @Override public void restart(boolean swap) { showAll(); flow.restartAsked(swap); }
   /** The step at which the player let the computer's timeline roll go (-1: not yet). */
   int aiRollReleasedAt = -1;
   @Override public void releaseComputerRoll() { if (game != null) { aiRollReleasedAt = game.historySize(); aiNext = 0; aiWaitedAt = aiAfterOwn = game.historySize(); } }

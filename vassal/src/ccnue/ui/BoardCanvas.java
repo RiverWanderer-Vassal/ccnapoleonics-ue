@@ -457,7 +457,10 @@ public final class BoardCanvas extends JComponent {
   /** A film in figures walks its moves (Mark, 3 Dec 2026: figures' legs move as they move): each hex takes this long, so
    *  a stride is seen; at the table and in blocks, HEX_MS. */
   static final int FILM_WALK_MS = 420;
-  int hexMs() { return film && figures() ? FILM_WALK_MS : HEX_MS; }
+  int hexMs() { return film && figures() ? FILM_WALK_MS : brisk ? HEX_MS / 2 : HEX_MS; }
+  /** Several steps wait their turn (CCNUEModule.SHOW_BRISK): moves go at twice the pace so the board catches up while
+   *  every cause is still seen before its effect; dice keep their throw (their hits are timed from it). Never in films. */
+  public static volatile boolean brisk;
   final javax.swing.Timer moveTimer = new javax.swing.Timer(30, e -> {
     long now = Clock.now();
     moving.values().removeIf(m -> now - (Long) m[1] > (long) hexMs() * (((List<?>) m[0]).size() - 1));
@@ -478,9 +481,20 @@ public final class BoardCanvas extends JComponent {
     repaint();
   });
   void noteLosses(Game gm, boolean animate) {
+    // the step's dice still to be shown: what they cause waits for them (review of 14 Dec 2026, findings 4, 7, 8)
+    boolean diced = animate && trayStart > 0 && (ViewOptions.on(Opt.ANIMATION) || closeUp());
+    long diceLanded = diced ? resultsAt() - 450 : 0;
     for (Piece p : gm.pieces()) {
-      if (p.isLeader()) continue;
+      if (p.isLeader()) {   // a Leader lost stays on the board until the dice that took him have landed (finding 4)
+        int now = p.gone ? 0 : 1; Integer was = lastBlocks.get(p.id); Hex at = lastPos.get(p.id);
+        if (diced && was != null && was == 1 && now == 0 && at != null && !p.exited && diceLanded > Clock.now())
+          ghosts.put(p.id, new Object[] { at, diceLanded + LOSS_MS / 2 });
+        lastBlocks.put(p.id, now);
+        continue;
+      }
       int now = p.gone ? 0 : p.blocks; Integer was = lastBlocks.get(p.id);
+      // blocks won back by a roll (Rally) come once its dice have landed (finding 8)
+      if (diced && was != null && !p.gone && now > was && diceLanded > Clock.now()) gains.put(p.id, new long[] { was, diceLanded });
       Hex at = p.hex != null ? p.hex : lastPos.get(p.id);
       // a Garrison relieved by the unit that moves in simply goes (Mark, P406 Halle, 4 Dec 2026: "the garrison should just
       // disappear - no need to have the old block rise up"); only one lost in battle falls
@@ -494,9 +508,12 @@ public final class BoardCanvas extends JComponent {
           long[] when = lossTimes(gm, p.id, was - now);
           for (int k = 0; k < was - now; k++) {
             double ox = (k - (was - now - 1) / 2.0) * R * 0.35;
-            losses.add(new Object[] { im, c.getX() + ox, c.getY() + R * 0.1, when[k] + k * 180L, sc, figures, p.gone });
+            losses.add(new Object[] { im, c.getX() + ox, c.getY() + R * 0.1, when[k] + k * 180L, sc, figures, false });
           }
-          if (!p.gone) held.put(p.id, when); else held.remove(p.id);   // the blocks stay until their dice have landed
+          held.put(p.id, when);   // the blocks stay until their dice have landed
+          // a unit eliminated stands as itself, label, strength and formation, until its dice have landed and its
+          // blocks fall one by one (finding 7: it was swapped at once for a row of loose blocks)
+          if (p.gone) { long last = 0; for (long x : when) last = Math.max(last, x); ghosts.put(p.id, new Object[] { at, last }); }
           lossTimer.start();
         }
       }
@@ -505,11 +522,40 @@ public final class BoardCanvas extends JComponent {
   }
   /** Blocks still standing on the board until the dice that took them have landed: unit id -> when each falls. */
   final Map<Integer, long[]> held = new HashMap<>();
+  /** Units and Leaders gone in the step, still drawn where they stood until the dice that took them have landed:
+   *  id -> {hex, until (Clock ms)}. */
+  final Map<Integer, Object[]> ghosts = new HashMap<>();
+  /** Blocks won back in the step, shown once its dice have landed: id -> {blocks before, when}. */
+  final Map<Integer, long[]> gains = new HashMap<>();
+  /** Until when a piece gone or blocks gained are still held for their dice. */
+  long goneUntil() {
+    long now = Clock.now(), u = 0;
+    for (Object[] o : ghosts.values()) u = Math.max(u, (Long) o[1]);
+    for (long[] x : gains.values()) u = Math.max(u, x[1]);
+    if (u <= now) { ghosts.clear(); gains.clear(); }
+    return u;
+  }
+  /** The unit (or Leader) gone in this step and still shown on hex h, as it stood, or null. */
+  Piece ghostAt(Game gm, Hex h, boolean leader) {
+    if (ghosts.isEmpty() || h == null) return null;
+    long now = Clock.now();
+    for (Map.Entry<Integer, Object[]> e : ghosts.entrySet()) {
+      if (!h.equals(e.getValue()[0]) || (Long) e.getValue()[1] <= now) continue;
+      Piece p = gm.piece(e.getKey()); if (p == null || p.isLeader() != leader) continue;
+      int b = leader ? p.blocks : shownBlocks(p); if (!leader && b <= 0) continue;
+      Piece q = p.shownAs(b); q.hex = h; q.gone = false;
+      return q;
+    }
+    return null;
+  }
   /** The blocks drawn for a unit: its blocks, and any whose dice are still being shown. */
   int shownBlocks(Piece u) {
+    long[] gn = gains.get(u.id);
+    if (gn != null) { if (gn[1] > Clock.now()) return (int) gn[0]; gains.remove(u.id); }
     long[] t = held.get(u.id); if (t == null) return u.blocks;
     long now = Clock.now(); int k = 0; for (long x : t) if (x > now) k++;
     if (k == 0) { held.remove(u.id); return u.blocks; }
+    if (u.gone) return k;   // eliminated: the blocks still to fall
     return Math.min(Math.max(u.blocks, u.type.blocks), u.blocks + k);
   }
   /** The unit as the board shows it (hover cards follow the board, not the game; core standard "The board never runs
@@ -536,12 +582,36 @@ public final class BoardCanvas extends JComponent {
    * a further 0.06 s after the one before, and tumbles for up to 1.6 s (Dice3D.Throw); flags thrown again by lancers
    * start 1 s later. A fixed 1.9 s was too short for five dice or more, and for lancers.
    */
-  static long settleMs(Combat.Roll r) {
+  static long settleMs(Combat.Roll r) { return settleMs(r, -1); }
+  /**
+   * The same, from the dice themselves (cause before effect, Mark 14 Dec 2026: "a viewer always sees a cause before its
+   * effect"): roll {@code ri}'s dice are thrown with fixed seeds (paintBoardDice), so the time the last of them settles is
+   * known exactly, as CCA's rollShownAt; then the moment the board takes to show them settled (rings, result) and a
+   * moment to read them. An unknown roll (ri &lt; 0) is estimated as before.
+   */
+  static long settleMs(Combat.Roll r, int ri) {
     if (!ViewOptions.on(Opt.DICE_ON_BOARD) || r == null) return settleMs();
-    int n = (r.faces == null ? 0 : r.faces.size()) + (r.reroll == null ? 0 : r.reroll.size());
-    double end = 0.15 + 0.06 * Math.max(0, n - 1) + 1.6;
-    if (r.reroll != null && !r.reroll.isEmpty()) end = Math.max(end, 1.0 + 0.15 + 1.6);
+    double end = ri >= 0 ? throwEnd(r, ri, 0) : -1;
+    if (end < 0) {
+      int n = (r.faces == null ? 0 : r.faces.size()) + (r.reroll == null ? 0 : r.reroll.size());
+      end = 0.15 + 0.06 * Math.max(0, n - 1) + 1.6;
+      if (r.reroll != null && !r.reroll.isEmpty()) end = Math.max(end, 1.0 + 0.15 + 1.6);
+    } else end += 0.15;   // paintBoardDice draws them settled (rings, result) 0.15 s after the last lands
     return Math.max(settleMs(), Math.round((end + 0.35) * 1000));
+  }
+  /** When the last die of roll {@code from + b} settles (seconds after the throw), with the seeds paintBoardDice throws
+   *  them with (seeded by the roll's own index, so a roll shown again with the next, or alone, throws the same: review of
+   *  14 Dec 2026); -1 when it has no dice. */
+  static double throwEnd(Combat.Roll r, int from, int b) {
+    List<Face> dice = new ArrayList<>(); List<Boolean> again = new ArrayList<>();
+    boolean lancers = r.reroll != null && r.kept != null && !r.reroll.isEmpty();
+    if (lancers) { for (Face f : r.kept) { dice.add(f); again.add(false); } for (Face f : r.reroll) { dice.add(f); again.add(true); } }
+    else if (r.faces != null) for (Face f : r.faces) { dice.add(f); again.add(false); }
+    if (dice.isEmpty()) return -1;
+    double end = 0;
+    for (int i = 0; i < dice.size(); i++)
+      end = Math.max(end, new Dice3D.Throw(dice.get(i), 0, 0, 0, 0, (from + b) * 104729L + i, again.get(i) ? 1.0 : i * 0.06).end());
+    return end;
   }
   /**
    * When each of a unit's lost blocks falls (Eylau playtest, 11 Nov 2026, [t3.4.80]: "attacker dice came up too quickly
@@ -553,12 +623,12 @@ public final class BoardCanvas extends JComponent {
     long now = Clock.now(); long[] t = new long[Math.max(0, lost)]; Arrays.fill(t, now);
     int n = gm.rolls.size();
     if (trayStart <= 0 || trayFrom < 0 || trayFrom >= n || n - trayFrom > TRAY_CHAIN || lost <= 0) return t;
-    int k = 0; long last = trayStart + (long) (n - 1 - trayFrom) * rollStepMs() + settleMs(gm.rolls.get(n - 1));
+    int k = 0; long last = trayStart + (long) (n - 1 - trayFrom) * rollStepMs() + settleMs(gm.rolls.get(n - 1), n - 1);
     for (int i = trayFrom; i < n && k < lost; i++) {
       Combat.Roll r = gm.rolls.get(i);
       if (r.targetId != id) continue;
       int hits = DiceEffect.of(gm, i)[0];
-      for (int j = 0; j < hits && k < lost; j++) t[k++] = trayStart + (long) (i - trayFrom) * rollStepMs() + settleMs(r);
+      for (int j = 0; j < hits && k < lost; j++) t[k++] = trayStart + (long) (i - trayFrom) * rollStepMs() + settleMs(r, i);
     }
     while (k < lost) t[k++] = last;
     return t;
@@ -570,7 +640,7 @@ public final class BoardCanvas extends JComponent {
     Game gm = g(); if (gm == null) return 0;
     int n = gm.rolls.size();
     if (trayStart <= 0 || trayFrom < 0 || trayFrom >= n) return 0;
-    return trayStart + (long) Math.min(TRAY_CHAIN - 1, n - 1 - trayFrom) * rollStepMs() + settleMs(gm.rolls.get(n - 1)) + 450;
+    return trayStart + (long) Math.min(TRAY_CHAIN - 1, n - 1 - trayFrom) * rollStepMs() + settleMs(gm.rolls.get(n - 1), n - 1) + 450;
   }
   void paintLosses(Graphics2D g0) {
     long now = Clock.now();
@@ -606,13 +676,17 @@ public final class BoardCanvas extends JComponent {
     }
     plays.update(gm, panel != null && (panel.c.replayingLog() || panel.c.reviewing()));   // a review game (#464) is stepped like a log
     int hs = gm.historySize();
-    boolean small = lastPosHistory >= 0 && hs > lastPosHistory && hs - lastPosHistory <= 3;
-    if (!small && hs != lastPosHistory) held.clear();   // a load, an undo or a jump: the blocks as they are
+    boolean small = stepOfPlay(lastPosHistory, hs);
+    if (!small && hs != lastPosHistory) { held.clear(); ghosts.clear(); gains.clear(); }   // a load, an undo or a jump: the blocks as they are
     noteLosses(gm, small);
     // a move made in the same step as dice (a retreat, Retire and Reform, a Leader's retreat): it starts once the dice have
     // landed and their hits have come off (Mark, 16 Nov 2026, Rolica [t6.5.129]: "the retire move of R&R cav should be after
     // the dice roll has finished and any hits have been applied")
-    long moveStart = Clock.now() + (small && gm.rolls.size() > movesRollsSeen && movesRollsSeen >= 0 ? settleMs() + LOSS_MS / 2 : 0);
+    // ... once the step's last roll, thrown in turn after any before it in the step, has landed (review of 14 Dec 2026,
+    // finding 3: a fixed 2.45 s, so in a step with two rolls the unit moved about 1.1 s before its own dice appeared)
+    boolean rolled = small && gm.rolls.size() > movesRollsSeen && movesRollsSeen >= 0;
+    long moveStart = Clock.now() + (rolled ? settleMs() + LOSS_MS / 2 : 0);
+    if (rolled && trayStart > 0) moveStart = Math.max(moveStart, resultsAt() - 450 + LOSS_MS / 2);
     movesRollsSeen = gm.rolls.size();
     // Call Forward Reserves, and Short Supply (Mark, Czarnowo, 18 Nov 2026: "the same visuals as CFR - flash and place"):
     // placed, not moved
@@ -862,13 +936,39 @@ public final class BoardCanvas extends JComponent {
   long animsUntil;
   /** Something is still being shown on the battlefield: a combat effect (playing or queued), a move, blocks falling, or
    *  dice still tumbling into the tray. The side bars wait for this before they mark banners won or lost. */
-  public boolean busy() {
+  public boolean busy() { return !film && stepsWaiting.getAsBoolean() || animating(); }
+  /** Steps received and waiting their turn to be shown (CCNUEModule's queue): the board is not done while any wait. */
+  public static java.util.function.BooleanSupplier stepsWaiting = () -> false;
+  /** The board itself is still showing a step: {@link #busy()} without the steps waiting to be applied. */
+  public boolean animating() {
     long now = Clock.now();
     if (film) return !anims.isEmpty() || !moving.isEmpty() || !losses.isEmpty() || !placing.isEmpty() || now < animsUntil || Clock.pending()
-      || (trayStart > 0 && now - trayStart < 2200 + (long) trayExtra() * rollStepMs());   // a film: the timers' work is done by filmTick
+      || now < diceUntil();   // a film: the timers' work is done by filmTick
     return !anims.isEmpty() || animTimer.isRunning() || moveTimer.isRunning() || lossTimer.isRunning() || now < animsUntil
-      || (trayStart > 0 && now - trayStart < 2200 + (long) trayExtra() * rollStepMs());
+      || now < diceUntil() || now < goneUntil();
   }
+  /** Until when the step's dice are being shown: thrown, settled, their hits fallen and a moment to read them. It was a
+   *  fixed 2.2 s a roll, shorter than five dice or lancers take, so the prompt, the log and the computer's next step came
+   *  up to 0.9 s before the dice had landed (review of 14 Dec 2026, finding 6): now each roll's own settling time. */
+  long diceUntil() {
+    if (trayStart <= 0) return 0;
+    return Math.max(trayStart + 2200 + (long) trayExtra() * rollStepMs(), resultsAt());
+  }
+  /** This refresh takes in a jump (BoardCanvas.STEP_BURST): asked before animateMoves takes the steps in. */
+  public boolean jumpNow() { Game gm = g(); return gm != null && lastPosHistory >= 0 && gm.historySize() != lastPosHistory && !stepOfPlay(lastPosHistory, gm.historySize()); }
+  /** When the step's first roll has landed and its hits fall (Clock ms), or 0 when no dice are being thrown. */
+  public long firstHitsAt() {
+    Game gm = g(); if (gm == null || trayStart <= 0 || trayFrom < 0 || trayFrom >= gm.rolls.size()) return 0;
+    return trayStart + settleMs(gm.rolls.get(trayFrom), trayFrom);
+  }
+  /** The board has taken in every step of the game (its last refresh saw the game's history as it stands). */
+  public boolean caughtUp() { Game gm = g(); return gm == null || lastPosHistory == gm.historySize(); }
+  /** More steps than this taken in at once are a jump (a load, a catch-up): shown as they stand, not animated. One rule for
+   *  moves, hits, dice, sounds and banners (review of 14 Dec 2026, finding 2: moves and hits animated up to 3 steps, dice
+   *  up to 6 rolls, sounds 30 lines and banners 30 steps, so a burst showed its hits and moves and then threw the dice). */
+  public static final int STEP_BURST = 3;
+  /** Whether going from {@code from} steps to {@code to} is a step of play the board shows (not an undo, a load or a jump). */
+  public static boolean stepOfPlay(int from, int to) { return from >= 0 && to > from && to - from <= STEP_BURST; }
   /** Drawn for a film (GameFilm): no controls on the battlefield, and the animation timers' work done by {@link #filmTick}. */
   public boolean film;
   /** A film's scale for screen-scale panels (frame height over 864). */
@@ -926,7 +1026,8 @@ public final class BoardCanvas extends JComponent {
     // the game replaced (an undo, the table's copy, a load) or many rolls at once: the last roll shows still, and goes as
     // any other once its battle is over (Mark, 15 Nov 2026: "dice still hang around ... even reappeared": it stayed until
     // the next roll, so an undo brought the turn's last dice back for good)
-    if (gm != rollsGame || rollsSeen < 0 || n < rollsSeen || n - rollsSeen > 6) { trayFrom = Math.max(0, n - 1); trayStart = 0; diceStep = gm.historySize(); diceTurnStart = turnRollStart(gm); diceOrdering = false; diceFadeStart = 0; }
+    boolean jump = lastPosHistory >= 0 && gm.historySize() != lastPosHistory && !stepOfPlay(lastPosHistory, gm.historySize());
+    if (gm != rollsGame || rollsSeen < 0 || n < rollsSeen || n - rollsSeen > 6 || jump && n != rollsSeen) { trayFrom = Math.max(0, n - 1); trayStart = 0; diceStep = gm.historySize(); diceTurnStart = turnRollStart(gm); diceOrdering = false; diceFadeStart = 0; }
     else if (n > rollsSeen) { trayFrom = Math.max(rollsSeen, turnRollStart(gm)); trayStart = ViewOptions.on(Opt.ANIMATION) ? Clock.now() : 0; if (trayStart > 0) trayTimer.start(); cwClosedAt = -1; diceStep = gm.historySize(); diceTurnStart = turnRollStart(gm); diceOrdering = ordering(gm); diceFadeStart = 0; diceTimeline = timelineRoll(gm); if (diceTimeline) diceOrdering = false;
       // the step's dice were thrown before it ended the turn (the turn's last attack, the turn then over): they are the
       // ended turn's and are shown as such, until the next player event (Mark, MD15 v BernaBot, 3 Dec 2026: "it is the
@@ -935,7 +1036,7 @@ public final class BoardCanvas extends JComponent {
       if (!film && rollsSeen < gm.turnRollStart && n <= gm.turnRollStart && !diceTimeline) { trayFrom = Math.max(rollsSeen, n - TRAY_CHAIN); diceTurnStart = -2; diceOrdering = false; }
       if (trayStart > 0) holdCombat(gm, rollsSeen, n); }   // the attack keeps its outlines while its dice and hits are shown
     if (gm != rollsGame || gm.historySize() < combatHoldStep) combatHold = null;   // another game, or taken back
-    if (gm != rollsGame || rollsSeen < 0 || n < rollsSeen || n - rollsSeen > 6 || !(ViewOptions.on(Opt.ANIMATION) && ViewOptions.on(Opt.FIGURES) || ViewOptions.on(Opt.BATTLE_CLOSEUP) || film && filmPanel)) { rollsGame = gm; rollsSeen = n; return; }   // blocks: no battle effects, unless the battle close-up (or a film's combat panel) is on
+    if (gm != rollsGame || rollsSeen < 0 || n < rollsSeen || n - rollsSeen > 6 || jump || !(ViewOptions.on(Opt.ANIMATION) && ViewOptions.on(Opt.FIGURES) || ViewOptions.on(Opt.BATTLE_CLOSEUP) || film && filmPanel)) { rollsGame = gm; rollsSeen = n; return; }   // blocks: no battle effects, unless the battle close-up (or a film's combat panel) is on
     long delay = 0; boolean cuAsked = false;
     for (int i = rollsSeen; i < n; i++) {
       CombatAnim a = CombatAnim.of(gm, gm.rolls.get(i), this::centre);
@@ -986,7 +1087,7 @@ public final class BoardCanvas extends JComponent {
     c.kind = c.back ? "back" : k.equals("roll.strikesFirst") || k.equals("roll.squareFirst") ? "first" : k.equals("roll.firesAt") ? "fire" : "melee";
     boolean same = cpanel != null && (cpanel.close < 0 || now < cpanel.close) && (cpanel.attacker == c.target && cpanel.target == c.attacker || cpanel.attacker == c.attacker && cpanel.target == c.target);
     c.open = same ? cpanel.open : now; c.dice = now + (same ? 0 : 200);
-    c.close = c.dice + settleMs(r) + PANEL_READ_MS;
+    c.close = c.dice + settleMs(r, ri) + PANEL_READ_MS;
     if (same) c.place = cpanel.place;
     cpanel = c;
     animsUntil = Math.max(animsUntil, c.close + (long) ccue.film.CombatPanel.CLOSE_MS);
@@ -1092,7 +1193,7 @@ public final class BoardCanvas extends JComponent {
   void filmJump() {
     Game gm = g(); if (gm == null) return;
     rollsGame = gm; rollsSeen = gm.rolls.size(); trayFrom = gm.rolls.size(); trayStart = 0; diceStep = gm.historySize();
-    combatHold = null; lastPosHistory = -1; held.clear(); filmArrows.clear(); filmCrosses.clear();
+    combatHold = null; lastPosHistory = -1; held.clear(); ghosts.clear(); gains.clear(); filmArrows.clear(); filmCrosses.clear();
     if (camera.active()) camera.cancel();
   }
   void paintFilmCrosses(Graphics2D g) {
@@ -3275,7 +3376,7 @@ public final class BoardCanvas extends JComponent {
     if (now == trackShown) return now;
     if (timelineRoll(gm) && ViewOptions.on(Opt.ANIMATION)) {
       boolean unseen = rollsGame != gm || rollsSeen != gm.rolls.size();   // the roll not yet taken up by the tray
-      long until = trayStart == 0 ? 0 : trayStart + settleMs(gm.rolls.isEmpty() ? null : gm.rolls.get(gm.rolls.size() - 1));
+      long until = trayStart == 0 ? 0 : trayStart + settleMs(gm.rolls.isEmpty() ? null : gm.rolls.get(gm.rolls.size() - 1), gm.rolls.size() - 1);
       long left = until - Clock.now();
       if (unseen || (diceTimeline && gm.historySize() == diceStep && left > 0)) {
         if (trackTimer == null) { trackTimer = new javax.swing.Timer(100, e -> repaint()); trackTimer.setRepeats(false); }
@@ -3376,6 +3477,8 @@ public final class BoardCanvas extends JComponent {
     }
     for (Hex h : hexes) {
       Piece u = gm.unitAt(h), l = gm.leaderAt(h);
+      if (u == null) u = ghostAt(gm, h, false);   // gone in this step, its dice not yet landed
+      if (l == null) l = ghostAt(gm, h, true);
       if (pend != null) {
         if (h.equals(pendFrom)) { if (u == pend) u = null; if (l == pend || l == pendRider) l = null; }
         if (h.equals(pendingHex)) { if (pend.isLeader()) l = pend; else { u = pend; if (pendRider != null) l = pendRider; } }
@@ -5152,7 +5255,7 @@ public final class BoardCanvas extends JComponent {
       List<Dice3D.Throw> throwsL = new ArrayList<>(); double end = 0;
       for (int i = 0; i < n; i++) {
         double lx = pos[i][0], ly = pos[i][1];
-        Dice3D.Throw d = new Dice3D.Throw(dice.get(i), src.getX(), src.getY(), lx, ly, from * 104729L + b * 977 + i, again.get(i) ? 1.0 : i * 0.06);
+        Dice3D.Throw d = new Dice3D.Throw(dice.get(i), src.getX(), src.getY(), lx, ly, (from + b) * 104729L + i, again.get(i) ? 1.0 : i * 0.06);
         throwsL.add(d); end = Math.max(end, d.end());
       }
       // the ones in the air last, so a die landing is not covered by one still flying

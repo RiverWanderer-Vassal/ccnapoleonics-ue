@@ -914,7 +914,8 @@ public final class GamePanel extends JPanel {
     if (honors != null) honors.update();
     cards.refresh();
     DispatchWindow.announce(this);
-    if (c.game() != null) { Sounds.update(c.game()); board.animateNewRolls(); noteLogHold(c.game()); board.animateMoves(); watchBanners(c.game()); }
+    // the dice taken in first, so the sounds follow the board's own times (review of 14 Dec 2026, finding 10)
+    if (c.game() != null) { boolean jump = board.jumpNow(); board.animateNewRolls(); Sounds.update(c.game(), board.firstHitsAt(), jump); noteLogHold(c.game()); board.animateMoves(); watchBanners(c.game()); }
     Game g = c.game();
     battleWin.sync(g != null);
     if (g == null) return;
@@ -935,8 +936,12 @@ public final class GamePanel extends JPanel {
     }
     if (!replay) replayView = false;
     // solo and hot-seat: the side to play always has its baseline at the bottom (Mark, 3 Nov 2026)
-    if (!replay && c.isHotSeat() && g.active() != null && board.flipped != (g.active() == Side.TOP))
-      board.setFlipped(g.active() == Side.TOP);
+    // ... once the step that ended the turn has been shown, its dice landed and their hits fallen (review of 14 Dec 2026,
+    // finding 9: the board turned round and the side bars switched while the turn's last dice were still tumbling)
+    if (!replay && c.isHotSeat() && g.active() != null && board.flipped != (g.active() == Side.TOP)) {
+      if (board.busy() && !flipForce) { if (!flipWait.isRunning()) { flipAsked = Clock.now(); flipWait.start(); } }
+      else board.setFlipped(g.active() == Side.TOP);
+    }
     if (g.historySize() < passPlaySeen) handOver().reset();   // a new game, or one loaded: covered again for the side to decide
     passPlaySeen = g.historySize();
     handOver().refresh();
@@ -951,7 +956,12 @@ public final class GamePanel extends JPanel {
     Decision dd = g.decision();
     Side deciding = g.phase() == Game.Phase.OVER ? null : dd != null && dd.side != null ? dd.side : g.active();
     boolean tc = deciding != null && deciding != top, bc = deciding != null && deciding == top;
-    if (tc != topBar.compact || bc != bottomBar.compact) { topBar.compact = tc; bottomBar.compact = bc; topBar.getParent().revalidate(); topBar.getParent().doLayout(); }
+    // the bar of the side to decide opens once the step that handed it over has been shown (finding 9: the side bars
+    // switched while the last dice still tumbled); a step undone or a game loaded switches at once
+    boolean barsChange = tc != topBar.compact || bc != bottomBar.compact;
+    if (barsChange && board.busy() && !flipForce && g.historySize() > barsSeen) { if (!flipWait.isRunning()) { flipAsked = Clock.now(); flipWait.start(); } }
+    else if (barsChange) { topBar.compact = tc; bottomBar.compact = bc; topBar.getParent().revalidate(); topBar.getParent().doLayout(); }
+    if (!barsChange || !flipWait.isRunning()) barsSeen = g.historySize();
     sideButton.setToolTipText(Tip.wrap(I18n.t("ui.panel.youArePlaying", ScenarioBrowser.sideText(c.sideLabel()))));
     boolean canUndo = c.canUndo();
     undo.setEnabled(canUndo || board.hasTentative());
@@ -2935,17 +2945,26 @@ public final class GamePanel extends JPanel {
   // ---- banners won or lost (Mark, 5 Nov 2026): once what caused it has been shown in full, the side's banner count
   // flashes with a short call: a bugle flourish for a gain, a muted brass "wah-wah" for a loss
   private final EnumMap<Side, Integer> bannersSeen = new EnumMap<>(Side.class);
+  /** Solo and hot-seat: the board turns for the side to play once the step before has been shown. */
+  private long flipAsked; private boolean flipForce; private int barsSeen = -1;
+  private final javax.swing.Timer flipWait = new javax.swing.Timer(100, e -> flipTick((javax.swing.Timer) e.getSource()));
+  private void flipTick(javax.swing.Timer t) {
+    if (board.busy() && Clock.now() - flipAsked < BoardCanvas.HOLD_MAX_MS) return;
+    t.stop(); flipForce = board.busy(); flipAsked = 0; refresh(); flipForce = false;
+  }
   private int bannersHist = -1;
   private final EnumMap<Side, Integer> bannerChange = new EnumMap<>(Side.class);
   private final javax.swing.Timer bannerWait = new javax.swing.Timer(80, e -> fireBannerFlash());
   void watchBanners(Game g) {
     int hs = g.historySize();
-    boolean step = bannersHist >= 0 && hs > bannersHist && hs - bannersHist <= 30 && !c.replayingLog();   // a step of play, not an undo, a load or a log replay
+    // a step of play, not an undo, a load or a jump (the board's rule); a log replayed step by step too, so its banners
+    // wait for their dice as in play (review of 14 Dec 2026, finding 5)
+    boolean step = BoardCanvas.stepOfPlay(bannersHist, hs);
     // a refresh with no new step (the same history: a prompt, a hover, the player's own panel updating) changes nothing
     // and keeps the change still waiting for its flash and call. It used to clear it, so a player's own banner, refreshed
     // locally while its dice settled, was never heard; the opponent's, arriving alone, was (Mark, 3 Dec 2026, MD15 v
     // Riclev d9c25e [t4.4.97]: "Why only my opponent getting a bugle for banner gains?")
-    boolean same = bannersHist >= 0 && hs == bannersHist && !c.replayingLog();
+    boolean same = bannersHist >= 0 && hs == bannersHist;
     for (Side s : Side.values()) {
       int now = g.banners(s), was = bannersSeen.getOrDefault(s, now);
       if ((step || same) && now != was) bannerChange.merge(s, now - was, Integer::sum);
