@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0} slutter sig til angrebet. Terningerne på målet tæller den nu med.",
  "ui.board.caAddLater": "Det artilleri kan ikke slutte sig til nu: angrebet kunne ikke tages tilbage. Brug Annullér angrebet og erklær det igen.",
  "ui.board.shortSupplied": "Forsyningsmangel",
+ "ui.board.pickWhich": "Mere end én af dine enheder kan kæmpe mod {0} (markeret): klik på den, der skal kæmpe, og derefter på {0}.",
  "ui.panel.tacDefaultSelected": "Afløs {0} for at flytte den valgte leder op til 3 felter",
  "ui.panel.tacDefaultPick": "Vælg en leder på slagmarken til kortets standardhandling (flyt op til 3 felter).",
  "ui.panel.tacDefaultFor": "Flytter {0}",

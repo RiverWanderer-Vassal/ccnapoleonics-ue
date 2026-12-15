@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0} se joint à l'attaque. Les dés sur la cible la comptent désormais.",
  "ui.board.caAddLater": "Cette artillerie ne peut pas se joindre maintenant : l'attaque n'a pas pu être reprise. Utilisez Annuler l'attaque et déclarez-la à nouveau.",
  "ui.board.shortSupplied": "Manque de ravitaillement",
+ "ui.board.pickWhich": "Plusieurs de vos unités peuvent combattre {0} (en surbrillance) : cliquez sur celle qui combat, puis sur {0}.",
  "ui.panel.tacDefaultSelected": "Défausser {0} pour déplacer le chef sélectionné jusqu'à 3 hexagones",
  "ui.panel.tacDefaultPick": "Sélectionnez un chef sur le champ de bataille pour l'action par défaut de la carte (déplacement jusqu'à 3 hexagones).",
  "ui.panel.tacDefaultFor": "Déplace {0}",

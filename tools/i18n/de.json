@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0} schließt sich dem Angriff an. Die Würfel auf dem Ziel zählen sie jetzt mit.",
  "ui.board.caAddLater": "Diese Artillerie kann jetzt nicht dazukommen: Der Angriff ließ sich nicht zurücknehmen. Nimm den Angriff zurück und erkläre ihn neu.",
  "ui.board.shortSupplied": "Nachschubmangel",
+ "ui.board.pickWhich": "Mehr als eine deiner Einheiten kann {0} angreifen (markiert): klicke auf die Einheit, die kämpfen soll, dann auf {0}.",
  "ui.panel.tacDefaultSelected": "{0} abwerfen, um den gewählten Anführer bis zu 3 Felder zu bewegen",
  "ui.panel.tacDefaultPick": "Wählen Sie einen Anführer auf dem Schlachtfeld für die Standardaktion der Karte (bis zu 3 Felder bewegen).",
  "ui.panel.tacDefaultFor": "Bewegt {0}",

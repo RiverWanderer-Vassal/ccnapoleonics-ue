@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0}加入了攻击。目标上的骰子已将其计入。",
  "ui.board.caAddLater": "该炮兵现在无法加入：攻击无法撤回。请使用“取消攻击”后重新宣布。",
  "ui.board.shortSupplied": "补给短缺",
+ "ui.board.pickWhich": "你有多个单位可与{0}作战（已高亮）：先点击要作战的单位，再点击{0}。",
  "ui.panel.tacDefaultSelected": "弃掉{0}，将所选指挥官最多移动3格",
  "ui.panel.tacDefaultPick": "请在战场上为该卡的默认行动（最多移动3格）选择一名指挥官。",
  "ui.panel.tacDefaultFor": "移动{0}",

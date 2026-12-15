@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0} se une al ataque. Los dados sobre el objetivo ya la cuentan.",
  "ui.board.caAddLater": "Esa artillería no puede unirse ahora: no se pudo deshacer el ataque. Usa Cancelar el ataque y decláralo de nuevo.",
  "ui.board.shortSupplied": "Falta de suministros",
+ "ui.board.pickWhich": "Más de una de tus unidades puede combatir contra {0} (resaltadas): haz clic en la que combatirá y luego en {0}.",
  "ui.panel.tacDefaultSelected": "Descartar {0} para mover el líder seleccionado hasta 3 hexágonos",
  "ui.panel.tacDefaultPick": "Seleccione un líder en el campo de batalla para la acción por defecto de la carta (mover hasta 3 hexágonos).",
  "ui.panel.tacDefaultFor": "Mueve a {0}",

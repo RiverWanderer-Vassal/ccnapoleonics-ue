@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0} joins the attack. The dice on the target now count it.",
  "ui.board.caAddLater": "That artillery can't join now: the attack could not be taken back to add it. Use Cancel the attack and declare it again.",
  "ui.board.shortSupplied": "Short Supply",
+ "ui.board.pickWhich": "More than one of your units can battle {0} (outlined): click the one to battle with, then {0}.",
  "ui.panel.tacDefaultSelected": "Discard {0} to move selected leader up to 3 hexes",
  "ui.panel.tacDefaultPick": "Select a Leader on the battlefield for the card's default action (move up to 3 hexes).",
  "ui.panel.tacDefaultFor": "Moves {0}",
