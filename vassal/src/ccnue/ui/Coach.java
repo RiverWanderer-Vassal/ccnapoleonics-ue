@@ -63,7 +63,7 @@ public final class Coach {
   static void watch(AWTEvent e) {
     if (e.getID() == WindowEvent.WINDOW_OPENED || e.getID() == WindowEvent.WINDOW_ACTIVATED && ((WindowEvent) e).getOppositeWindow() == null) {
       Window w = ((WindowEvent) e).getWindow();
-      if (w == glow) return;
+      if (isGlow(w)) return;
       String t = w instanceof Dialog ? ((Dialog) w).getTitle() : w instanceof Frame ? ((Frame) w).getTitle() : null;
       if (t != null && !t.isEmpty() && e.getID() == WindowEvent.WINDOW_OPENED) signal("window:" + t);
       return;
@@ -114,7 +114,7 @@ public final class Coach {
     if (name == null && text == null) return null;
     String want = norm(text);
     for (Window w : Window.getWindows()) {
-      if (!w.isShowing() || w == glow) continue;
+      if (!w.isShowing() || isGlow(w)) continue;
       Component c = find(w, name, want);
       if (c != null) { lastWindow = w; Point p = c.getLocationOnScreen(); return new Rectangle(p.x, p.y, c.getWidth(), c.getHeight()); }
     }
@@ -155,7 +155,17 @@ public final class Coach {
 
   // ------------------------------------------------------------------ the light
 
-  static JWindow glow;
+  /**
+   * The outline: four thin windows round each lit part (above, below, left, right), never one window over it. A window
+   * laid over the part, even see-through with only its ring shaped, took every click and keystroke on the Mac, so the
+   * scenario list, the Search box and the filters could not be used while lit (Mark, 14 Dec 2026). Nothing of the
+   * light now covers the part itself.
+   */
+  static final List<JWindow> strips = new ArrayList<>();
+  static boolean isGlow(Window w) { return w != null && strips.contains(w); }
+  /** Whether the outline shows (tests). */
+  public static boolean glowShowing() { for (JWindow w : strips) if (w.isVisible()) return true; return false; }
+  static void hideGlow() { for (JWindow w : strips) if (w.isVisible()) w.setVisible(false); }
   static javax.swing.Timer follow;
   static String[] lit = new String[0];
   static UnaryOperator<String> litWords = x -> x;
@@ -168,7 +178,7 @@ public final class Coach {
     if (GraphicsEnvironment.isHeadless()) return;
     lit = specs == null || specs.trim().isEmpty() ? new String[0] : specs.trim().split("\\s+");
     litWords = words == null ? x -> x : words; litSince = System.currentTimeMillis();
-    if (lit.length == 0) { if (glow != null) glow.setVisible(false); if (follow != null) follow.stop(); return; }
+    if (lit.length == 0) { hideGlow(); if (follow != null) follow.stop(); return; }
     if (follow == null) { follow = new javax.swing.Timer(60, e -> place()); }
     follow.start(); place();
   }
@@ -185,58 +195,54 @@ public final class Coach {
     // another program in front: the light goes out (it is a window kept on top, and would show over that program)
     if (KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow() == null) rs.clear();
     litAt = rs.toArray(new Rectangle[0]);
-    if (rs.isEmpty()) { if (glow != null && glow.isVisible()) glow.setVisible(false); return; }
-    Rectangle all = new Rectangle(rs.get(0)); for (Rectangle r : rs) all.add(r);
-    all.grow(PAD, PAD);
-    if (glow == null) {
-      glow = new JWindow(); glow.setFocusableWindowState(false); glow.setAlwaysOnTop(true);
-      try {
-        translucent = glow.getGraphicsConfiguration().getDevice().isWindowTranslucencySupported(GraphicsDevice.WindowTranslucency.PERPIXEL_TRANSLUCENT);
-        if (translucent) glow.setBackground(new Color(0, 0, 0, 0));
-      } catch (RuntimeException ex) { translucent = false; }
-      glow.setContentPane(new JComponent() {
-        @Override protected void paintComponent(Graphics g0) {
-          Graphics2D g = (Graphics2D) g0.create();
-          if (!translucent) { g.setColor(ccue.ui.TourHighlight.BLUE); g.fillRect(0, 0, getWidth(), getHeight()); g.dispose(); return; }   // no translucency: the ring (the window's shape) in plain blue
-          g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-          double t = (System.currentTimeMillis() - litSince) / 900.0;
-          int a = 150 + (int) (105 * (0.5 + 0.5 * Math.sin(t * Math.PI)));
-          Point o = getLocationOnScreen();
-          for (Rectangle r : litAt) {
-            int x = r.x - o.x - PAD + 3, y = r.y - o.y - PAD + 3, w = r.width + 2 * PAD - 6, h = r.height + 2 * PAD - 6;
-            g.setStroke(new BasicStroke(6f)); g.setColor(new Color(255, 255, 255, a / 2)); g.drawRoundRect(x, y, w, h, 14, 14);
-            g.setStroke(new BasicStroke(3.5f)); g.setColor(withAlpha(ccue.ui.TourHighlight.BLUE, a)); g.drawRoundRect(x, y, w, h, 14, 14);
-          }
-          g.dispose();
-        }
-      });
-      // clicks go through the outline's empty middle on most systems; the window is kept only as large as the anchors.
-      // Where they do not (a window shape not honoured), a click on the light is passed to the button under it, so the
-      // lit button still works (Mark, 13 Dec 2026: About did nothing during the module course's try)
-      glow.getContentPane().addMouseListener(new java.awt.event.MouseAdapter() {
-        @Override public void mouseReleased(MouseEvent m) {
-          Point p = m.getLocationOnScreen();
-          for (Window w : Window.getWindows()) {
-            if (w == glow || !w.isShowing() || !w.getBounds().contains(p)) continue;
-            Component c = w instanceof RootPaneContainer ? SwingUtilities.getDeepestComponentAt(((RootPaneContainer) w).getRootPane(), p.x - w.getLocationOnScreen().x - ((RootPaneContainer) w).getRootPane().getX(), p.y - w.getLocationOnScreen().y - ((RootPaneContainer) w).getRootPane().getY()) : null;
-            AbstractButton b = c instanceof AbstractButton ? (AbstractButton) c : c == null ? null : (AbstractButton) SwingUtilities.getAncestorOfClass(AbstractButton.class, c);
-            if (b != null && b.isEnabled() && b.isShowing()) { signal("click:" + words(b)); b.doClick(); return; }
-          }
-        }
-      });
+    if (rs.isEmpty()) { hideGlow(); return; }
+    List<Rectangle> bars = new ArrayList<>();
+    for (Rectangle r : rs) {
+      bars.add(new Rectangle(r.x - PAD, r.y - PAD, r.width + 2 * PAD, PAD));   // above
+      bars.add(new Rectangle(r.x - PAD, r.y + r.height, r.width + 2 * PAD, PAD));   // below
+      bars.add(new Rectangle(r.x - PAD, r.y, PAD, r.height));   // left
+      bars.add(new Rectangle(r.x + r.width, r.y, PAD, r.height));   // right
     }
-    if (!glow.getBounds().equals(all)) glow.setBounds(all);
-    if (!glow.isVisible()) glow.setVisible(true);
-    // only the outline catches the mouse: the middle is left to the window under it
-    try { glow.setShape(ring(all, litAt)); } catch (UnsupportedOperationException ex) { /* no shaped windows */ }
-    glow.repaint();
+    while (strips.size() < bars.size()) strips.add(strip());
+    for (int k = 0; k < strips.size(); k++) {
+      JWindow w = strips.get(k);
+      if (k >= bars.size()) { if (w.isVisible()) w.setVisible(false); continue; }
+      if (!w.getBounds().equals(bars.get(k))) w.setBounds(bars.get(k));
+      if (!w.isVisible()) w.setVisible(true);
+      w.repaint();
+    }
+  }
+  /** One strip of the outline: paints its share of every lit part's ring (the rings are drawn in screen terms). */
+  static JWindow strip() {
+    JWindow w = new JWindow(); w.setFocusableWindowState(false); w.setAlwaysOnTop(true);
+    try {
+      translucent = w.getGraphicsConfiguration().getDevice().isWindowTranslucencySupported(GraphicsDevice.WindowTranslucency.PERPIXEL_TRANSLUCENT);
+      if (translucent) w.setBackground(new Color(0, 0, 0, 0));
+    } catch (RuntimeException ex) { translucent = false; }
+    w.setContentPane(new JComponent() {
+      @Override protected void paintComponent(Graphics g0) {
+        Graphics2D g = (Graphics2D) g0.create();
+        if (!translucent) { g.setColor(ccue.ui.TourHighlight.BLUE); g.fillRect(0, 0, getWidth(), getHeight()); g.dispose(); return; }   // no translucency: plain blue bars
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        double t = (System.currentTimeMillis() - litSince) / 900.0;
+        int a = 150 + (int) (105 * (0.5 + 0.5 * Math.sin(t * Math.PI)));
+        Point o = getLocationOnScreen();
+        for (Rectangle r : litAt) {
+          int x = r.x - o.x - PAD + 3, y = r.y - o.y - PAD + 3, ww = r.width + 2 * PAD - 6, h = r.height + 2 * PAD - 6;
+          g.setStroke(new BasicStroke(6f)); g.setColor(new Color(255, 255, 255, a / 2)); g.drawRoundRect(x, y, ww, h, 14, 14);
+          g.setStroke(new BasicStroke(3.5f)); g.setColor(withAlpha(ccue.ui.TourHighlight.BLUE, a)); g.drawRoundRect(x, y, ww, h, 14, 14);
+        }
+        g.dispose();
+      }
+    });
+    return w;
   }
   /** An anchor another window covers: the window in front (the active one, when it is not the anchor's own) holds the
    *  anchor's middle. The light is then not drawn, as it would show over that window (Mark, 13 Dec 2026: the outline of
    *  a Start Screen button drawn over the Start here window). */
   static boolean covered(Rectangle r, Window in) {
     Window a = KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow();
-    if (in == null || a == null || a == glow || a == in || !a.isShowing()) return false;
+    if (in == null || a == null || isGlow(a) || a == in || !a.isShowing()) return false;
     if (!a.getBounds().contains(r.x + r.width / 2, r.y + r.height / 2)) return false;
     for (Window x = in.getOwner(); x != null; x = x.getOwner()) if (x == a) return false;   // the anchor's window floats over the active one
     return true;
@@ -259,15 +265,5 @@ public final class Coach {
   static final int PAD = 6;
   /** Whether the light can be drawn with soft edges (per-pixel translucency); else the ring is plain blue. */
   static boolean translucent;
-  static Shape ring(Rectangle all, Rectangle[] rs) {
-    java.awt.geom.Area a = new java.awt.geom.Area();
-    for (Rectangle r : rs) {
-      int x = r.x - all.x, y = r.y - all.y;
-      java.awt.geom.Area o = new java.awt.geom.Area(new java.awt.geom.RoundRectangle2D.Double(x - PAD, y - PAD, r.width + 2 * PAD, r.height + 2 * PAD, 16, 16));
-      o.subtract(new java.awt.geom.Area(new Rectangle(x + 1, y + 1, r.width - 2, r.height - 2)));
-      a.add(o);
-    }
-    return a;
-  }
   static Color withAlpha(Color c, int a) { return new Color(c.getRed(), c.getGreen(), c.getBlue(), Math.max(0, Math.min(255, a))); }
 }

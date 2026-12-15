@@ -9,7 +9,7 @@ step:
 open: browser
 point: name:coach.browser.list
 say: This is the <b>scenario browser</b>. The list on the left holds every battle, grouped by box: the base game, each expansion, then the Community scenarios.
-say: Click a scenario in the list.
+say: Open a box with the small triangle beside its name, then click a scenario in it.
 wait: browser.select
 done: Its battlefield is shown in the preview, with the armies, the Victory Banners needed and the special rules beside it.
 
