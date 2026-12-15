@@ -120,6 +120,16 @@ public final class BoardCanvas extends JComponent {
   /** The selected unit was picked by the player in this combat phase (a click on it), not left selected from the move
    *  phase (cc-ue-issues #18 [t6.4.137]: "I'm sure I clicked on the Light", and the Line, the last unit moved, attacked). */
   Integer pickedInCombat;
+  /** The turn in which {@link #pickedInCombat} was clicked (a pick from an earlier turn does not count). */
+  int pickedTurn = -1;
+  /** The selected unit was clicked as the attacker in this combat phase, not left selected from the move phase. */
+  boolean pickedNow(Game gm) { return selected != null && selected.equals(pickedInCombat) && gm != null && pickedTurn == gm.turn(); }
+  /** Units of the decision that could battle h now. */
+  static List<Integer> attackersOf(Game gm, Decision d, Hex h) {
+    List<Integer> l = new ArrayList<>();
+    for (int id : d.pieces) { Piece a = gm.piece(id); if (a != null && !a.isLeader() && Combat.targets(gm, a).contains(h)) l.add(id); }
+    return l;
+  }
   Hex pendingTarget;           // combat target awaiting Combined Arms choice
   int firstClickStep = -1;     // the game's step and choice when the first click of a double-click came (see click)
   Kind firstClickKind;
@@ -6299,6 +6309,13 @@ public final class BoardCanvas extends JComponent {
             if (Board.distance(lead.hex, h) > 1 && !cacChosen.isEmpty() && !Combat.isGrandBattery(gm, lead, h, new ArrayList<>(cacChosen))) { panel.flash(I18n.t("ui.board.gbNotHere")); return; }
             attack(selected, h); return;
           }
+          if (selected != null && !pickedNow(gm) && Combat.targets(gm, gm.piece(selected)).contains(h)) {
+            // left selected from the move phase: it battles only when no other unit could battle that target (Mark, 15 Dec
+            // 2026, Rolica #42e8ad, as cc-ue-issues #18): otherwise the units that could are outlined, to click one first
+            List<Integer> att = attackersOf(gm, d, h);
+            if (att.size() > 1) { selected = null; showAttackers(att, h); Piece en = gm.unitAt(h) != null ? gm.unitAt(h) : gm.leaderAt(h);
+              if (panel != null) panel.flash(I18n.t("ui.board.pickWhich", en == null ? h.toString() : I18n.piece(gm, en))); repaint(); panel.refresh(); return; }
+          }
           if (selected != null && Combat.targets(gm, gm.piece(selected)).contains(h)) {
             List<Integer> cac = supportCandidates(gm, gm.piece(selected), h);
             if (cac.isEmpty()) { attack(selected, h); return; }
@@ -6310,7 +6327,7 @@ public final class BoardCanvas extends JComponent {
           // the attacker clicked again (Mark, 19 Nov 2026: the combat "can be canceled ... from the main attacker"): what was
           // being set up (its target, its artillery) is cancelled; clicked again with nothing set up, it is put down
           if (u != null && u.id == (selected == null ? -1 : selected) && pendingTarget == null && cacChosen.isEmpty()) { selected = null; pickedInCombat = null; repaint(); panel.refresh(); return; }
-          selected = (u != null && d.pieces.contains(u.id)) ? u.id : null; pendingTarget = null; cacChosen.clear(); pickedInCombat = selected;
+          selected = (u != null && d.pieces.contains(u.id)) ? u.id : null; pendingTarget = null; cacChosen.clear(); pickedInCombat = selected; pickedTurn = gm.turn();
           repaint(); panel.refresh(); return;
         }
         case RETREAT: if (d.hexes.contains(h)) act(new Action(Action.Type.RETREAT, h.toString())); return;
@@ -6539,7 +6556,7 @@ public final class BoardCanvas extends JComponent {
     if (u == null || !d.canDecline || u.side != d.side || !u.ordered || u.battled || d.pieces.contains(u.id) || !c.canActPiece(u)) return;
     act(new Action(Action.Type.DECLINE));
     Decision n = g().decision();
-    if (n != null && n.kind == Kind.COMBAT && n.pieces.contains(u.id)) { selected = u.id; pickedInCombat = u.id; pendingTarget = null; cacChosen.clear(); panel.refresh(); repaint(); }
+    if (n != null && n.kind == Kind.COMBAT && n.pieces.contains(u.id)) { selected = u.id; pickedInCombat = u.id; pickedTurn = g().turn(); pendingTarget = null; cacChosen.clear(); panel.refresh(); repaint(); }
   }
   /** A click on a hex the selected piece can reach that holds another piece that can move: move there, or select it. */
   void moveOrSelectMenu(Game gm, Piece sp, Piece other, Hex h, MouseEvent e) {
@@ -6679,9 +6696,12 @@ public final class BoardCanvas extends JComponent {
     act(new Action(Action.Type.MOVES_DONE));
     Game ng = g(); Decision nd = ng == null ? null : ng.decision();
     if (nd == null || nd.kind != Kind.COMBAT) { repaint(); return true; }   // a Tactician window or the like first: the player goes on from there
-    Integer a = prefer != null && att.contains(prefer) ? prefer : att.size() == 1 ? att.get(0) : null;
-    if (a == null) { selected = null; if (panel != null) panel.flash(I18n.t("ui.board.pickAttacker")); repaint(); return true; }
-    selected = a; pendingTarget = null; cacChosen.clear(); pickedInCombat = a;
+    // the unit just moved battles only when no other unit could battle that enemy (Mark, 15 Dec 2026, Rolica #42e8ad:
+    // "I thought I battled first with the Light Infantry", and the Line, the last unit moved, battled): otherwise the
+    // player clicks the attacker first, the units that could are outlined
+    Integer a = att.size() == 1 ? att.get(0) : null;
+    if (a == null) { selected = null; showAttackers(att, h); if (panel != null) panel.flash(I18n.t("ui.board.pickWhich", I18n.piece(ng, ng.unitAt(h) != null ? ng.unitAt(h) : en))); repaint(); return true; }
+    selected = a; pendingTarget = null; cacChosen.clear(); pickedInCombat = a; pickedTurn = ng.turn();
     click(h, new MouseEvent(this, MouseEvent.MOUSE_RELEASED, e.getWhen(), 0, e.getX(), e.getY(), 1, false, MouseEvent.BUTTON1));   // as the click on the target in the combat phase
     return true;
   }
@@ -6719,6 +6739,8 @@ public final class BoardCanvas extends JComponent {
     return moveDiceMap;
   }
 
+  /** The units that could battle the clicked target, outlined (pulsing) for a moment: the player clicks one of them. */
+  void showAttackers(List<Integer> att, Hex h) { stillToMove = new ArrayList<>(att); stillAt = Clock.now(); stillEnemy = null; stillTimer.restart(); }
   /** The units still to move, outlined (pulsing) for a moment after an enemy was clicked. */
   void paintStillToMove(Graphics2D g) {
     if (stillToMove.isEmpty() || g() == null) return;

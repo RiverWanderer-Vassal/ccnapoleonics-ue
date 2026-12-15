@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0} dołącza do ataku. Kości na celu już ją uwzględniają.",
  "ui.board.caAddLater": "Ta artyleria nie może teraz dołączyć: nie udało się cofnąć ataku. Użyj Anuluj atak i zadeklaruj go ponownie.",
  "ui.board.shortSupplied": "Braki w zaopatrzeniu",
+ "ui.board.pickWhich": "Więcej niż jedna twoja jednostka może walczyć z {0} (podświetlone): kliknij tę, która ma walczyć, a potem {0}.",
  "ui.panel.tacDefaultSelected": "Odrzuć {0}, aby przesunąć wybranego dowódcę do 3 heksów",
  "ui.panel.tacDefaultPick": "Wybierz dowódcę na polu bitwy dla domyślnej akcji karty (ruch do 3 heksów).",
  "ui.panel.tacDefaultFor": "Przesuwa: {0}",

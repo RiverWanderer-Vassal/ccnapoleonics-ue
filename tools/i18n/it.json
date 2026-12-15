@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0} si unisce all'attacco. I dadi sul bersaglio ora la contano.",
  "ui.board.caAddLater": "Quell'artiglieria non può unirsi ora: non è stato possibile ritirare l'attacco. Usa Annullare l'attacco e dichiaralo di nuovo.",
  "ui.board.shortSupplied": "Rifornimenti scarsi",
+ "ui.board.pickWhich": "Più di una tua unità può combattere {0} (evidenziate): fai clic su quella che combatte, poi su {0}.",
  "ui.panel.tacDefaultSelected": "Scarta {0} per muovere il comandante selezionato fino a 3 esagoni",
  "ui.panel.tacDefaultPick": "Seleziona un comandante sul campo di battaglia per l'azione predefinita della carta (muovere fino a 3 esagoni).",
  "ui.panel.tacDefaultFor": "Muove {0}",

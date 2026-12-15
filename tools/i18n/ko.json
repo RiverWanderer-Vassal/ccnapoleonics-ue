@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0}이(가) 공격에 합류했습니다. 목표의 주사위에 반영되었습니다.",
  "ui.board.caAddLater": "그 포병은 지금 합류할 수 없습니다. 공격을 되돌릴 수 없었습니다. 공격 취소 후 다시 선언하세요.",
  "ui.board.shortSupplied": "보급 부족",
+ "ui.board.pickWhich": "{0}와(과) 전투할 수 있는 유닛이 여럿입니다(강조 표시). 전투할 유닛을 클릭한 다음 {0}을(를) 클릭하세요.",
  "ui.panel.tacDefaultSelected": "{0}을(를) 버리고 선택한 지휘관을 최대 3헥스 이동",
  "ui.panel.tacDefaultPick": "카드의 기본 행동(최대 3헥스 이동)을 위해 전장에서 지휘관을 선택하십시오.",
  "ui.panel.tacDefaultFor": "{0} 이동",

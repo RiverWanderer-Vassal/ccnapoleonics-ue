@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0}が攻撃に加わりました。目標のダイスに反映されています。",
  "ui.board.caAddLater": "その砲兵は今は加われません。攻撃を取り消せませんでした。攻撃を取り消してから宣言し直してください。",
  "ui.board.shortSupplied": "補給不足",
+ "ui.board.pickWhich": "{0}と戦闘できるユニットが複数あります（強調表示）。戦闘するユニットをクリックしてから{0}をクリックしてください。",
  "ui.panel.tacDefaultSelected": "{0}を捨てて選択した指揮官を最大3ヘクス移動",
  "ui.panel.tacDefaultPick": "カードの既定アクション（最大3ヘクス移動）のため、戦場で指揮官を選んでください。",
  "ui.panel.tacDefaultFor": "{0}を移動",

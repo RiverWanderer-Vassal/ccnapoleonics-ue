@@ -1988,6 +1988,7 @@
  "ui.board.caAdded": "{0} doet mee aan de aanval. De dobbelstenen op het doel tellen hem nu mee.",
  "ui.board.caAddLater": "Die artillerie kan nu niet meedoen: de aanval kon niet worden teruggenomen. Gebruik Aanval annuleren en verklaar hem opnieuw.",
  "ui.board.shortSupplied": "Bevoorradingstekort",
+ "ui.board.pickWhich": "Meer dan één van je eenheden kan {0} bevechten (gemarkeerd): klik op de eenheid die vecht en daarna op {0}.",
  "ui.panel.tacDefaultSelected": "Leg {0} af om de gekozen leider tot 3 hexen te verplaatsen",
  "ui.panel.tacDefaultPick": "Kies een leider op het slagveld voor de standaardactie van de kaart (tot 3 hexen verplaatsen).",
  "ui.panel.tacDefaultFor": "Verplaatst {0}",

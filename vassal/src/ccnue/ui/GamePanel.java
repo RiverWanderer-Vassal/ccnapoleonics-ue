@@ -5322,7 +5322,7 @@ public final class GamePanel extends JPanel {
     // in combat the unit the card went on is the one to battle: it is picked as the attacker, so the next click is its
     // target (Mark, 1 Dec 2026, Friedland v BernaBot: "SIT seems hard to get right"; the card, then the unit, then the
     // target did nothing, and clicking the unit again could land on the small card and take it back)
-    if (d.kind == Kind.COMBAT && d.pieces.contains(u.id)) { board.selected = u.id; board.pendingTarget = null; board.cacChosen.clear(); board.pickedInCombat = u.id; }
+    if (d.kind == Kind.COMBAT && d.pieces.contains(u.id)) { board.selected = u.id; board.pendingTarget = null; board.cacChosen.clear(); board.pickedInCombat = u.id; board.pickedTurn = g.turn(); }
     refresh(); board.repaint(); return true;
   }
   /** The units lit for the picked card, and the armed ones (painted by the battlefield). */
