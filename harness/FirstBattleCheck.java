@@ -91,6 +91,15 @@ public final class FirstBattleCheck {
         Game g2 = new Game(Scenario.parse(Scenario.ROLICA), new Random(6)); g2.start();
         FirstBattle.watch(owner, g2, me, false, true, () -> { }, () -> { });
         check(FirstBattle.current == null, "no hints against a person");
+        // the Start Screen's Start here: step N of 3, framed in gold (option A, 15 Dec 2026)
+        Set<String> none = new TreeSet<>(), rules = new TreeSet<>(FirstBattle.RULES_LESSONS), all = new TreeSet<>(rules);
+        for (ccnue.lessons.Lesson l : LessonGame.library()) if ("module".equals(l.course)) all.add(l.id);
+        check(FirstBattle.suggested(none, false) == 1 && FirstBattle.suggested(none, true) == 2 && FirstBattle.suggested(rules, false) == 2
+            && FirstBattle.suggested(all, false) == 3, "step N of 3: 1 new, 2 after the rules or knowing the game, 3 after both");
+        JPanel row = new JPanel(new FlowLayout()); JButton sh = new JButton("Start here · step 1 of 3"); row.add(sh); row.add(new JButton("Browse scenarios"));
+        FirstBattle.goldFrame(row, sh.getText()); FirstBattle.goldFrame(row, sh.getText());
+        check(row.getComponentCount() == 2 && "first.gold".equals(row.getComponent(0).getName()) && sh.getParent() == row.getComponent(0)
+            && ((Container) row.getComponent(0)).getComponentCount() == 1, "Start here framed in gold once, in its place");
         owner.dispose();
       } catch (Exception e) { throw new RuntimeException(e); }
     });

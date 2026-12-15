@@ -616,6 +616,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       gm.getPrefs().addOption(null, firstHintsPref);
       firstNeverPref = new VASSAL.configure.BooleanConfigurer("ccnue.FIRST_BATTLE_HIDE", "", Boolean.FALSE);
       gm.getPrefs().addOption(null, firstNeverPref);
+      // Start here only for a new player (Mark, 15 Dec 2026, option A): "new" when the module first opened on this
+      // computer with this version or later, "old" for a player who had it before; and whether it has opened by itself
+      firstNewPref = new VASSAL.configure.StringConfigurer("ccnue.FIRST_BATTLE_NEW", "", "");
+      gm.getPrefs().addOption(null, firstNewPref);
+      firstOpenedPref = new VASSAL.configure.BooleanConfigurer("ccnue.FIRST_BATTLE_OPENED", "", Boolean.FALSE);
+      gm.getPrefs().addOption(null, firstOpenedPref);
     }
     if (ccue.vassal.DockName.offered()) { // the module's name in the Mac Dock (core DockName): from the next opening
       opt(gm, SYSTEM_TAB, new VASSAL.configure.BooleanConfigurer(DOCK_NAME_PREF, I18n.t("ui.prefs.dockName"), Boolean.TRUE), Boolean.TRUE);
@@ -968,6 +974,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       for (int i = 0; i < tools.getItemCount(); i++) if (tools.getItem(i) != null && st("start.title").equals(tools.getItem(i).getText())) return;
       List<JMenuItem> mine = new ArrayList<>();
       JMenuItem start = new JMenuItem(st("start.title")); start.setToolTipText(Tip.wrap(st("start.toolbarTip"))); start.addActionListener(e -> showFront()); mine.add(start);
+      if (!guest() && !PUBLIC) { JMenuItem asNew = new JMenuItem(I18n.t("ui.first.preview")); asNew.setToolTipText(Tip.wrap(I18n.t("ui.first.previewTip"))); asNew.addActionListener(e -> previewFirstBattle()); mine.add(asNew); }
       { JMenuItem held = new JMenuItem(I18n.t("ui.server.menu")); held.setToolTipText(Tip.wrap(I18n.t("ui.server.menuTip"))); held.addActionListener(e -> server.choose(GameModule.getGameModule().getPlayerWindow())); mine.add(held);
         JMenuItem notes = new JMenuItem(I18n.t("ui.discord.menu")); notes.setToolTipText(Tip.wrap(I18n.t("ui.discord.menuTip"))); notes.addActionListener(e -> server.discordNotes(GameModule.getGameModule().getPlayerWindow())); mine.add(notes); }
       if (!guest()) { JMenuItem conv = new JMenuItem(I18n.t("ui.legacy.menu")); conv.addActionListener(e -> LegacyImport.choose(CCNUEModule.this, GameModule.getGameModule().getPlayerWindow())); mine.add(conv);
@@ -1208,6 +1215,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // a new install: the start-up page never shown on this computer (core quick-setup.md); the Quick setup comes first
     String seen = introSeenPref == null ? null : introSeenPref.getValueString();
     boolean setup = quickSetup != null && !guest() && quickSetup.showAtStart(seen == null || seen.isEmpty());   // (the Guest has its welcome instead; Quick setup… stays on its Start Screen)
+    // a new player or not, decided once: a computer that never showed the start-up page is a new install
+    if (firstNewPref != null && (firstNewPref.getValueString() == null || firstNewPref.getValueString().isEmpty()))
+      firstNewPref.setValue(seen == null || seen.isEmpty() ? "new" : "old");
     if (introSeenPref != null) introSeenPref.setValue(VERSION);
     boolean show = on || fresh || setup || guest();   // the Guest: its welcome every time (core GuestIntro)
     Runnable open = setup ? () -> showQuickSetup(true) : guest() ? () -> showGuestWelcome(this::showFront) : this::showFront;
@@ -1293,7 +1303,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     boolean anyWaiting = waitingGames != null && !waitingGames.isEmpty();
     if (anyWaiting) s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t(waitingGames.size() == 1 ? "ui.server.waiting1" : "ui.server.waiting", waitingGames.size()),
         "<html>" + I18n.t("ui.server.waitingTip") + "<br>" + ServerPlay.waitingList() + "</html>", () -> server.chooseWaiting(holder)).always());
-    if (!busy && offerFirstBattle()) s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.first.button"), I18n.t("ui.first.buttonTip"), this::showFirstBattle));   // the First battle path: first, and the default, for a new player
+    boolean first = !busy && offerFirstBattle();
+    String firstLabel = first ? I18n.t("ui.first.buttonStep", FirstBattle.suggested(lessonsDone(), knowsBoardGame())) : null;
+    if (first) s.verbs.add(ccue.ui.FrontDoor.Action.staying(firstLabel, I18n.t("ui.first.buttonTip"), this::showFirstBattle));   // the First battle path: first, and the default, for a new player
     if (!guest()) s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.intro.newGame"), I18n.t("ui.intro.newGameTip"), this::browseFromFront));
     s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.intro.join"), I18n.t("ui.intro.joinTip"), this::joinOnline));
     s.verbs.add(ccue.ui.FrontDoor.Action.staying(I18n.t("ui.intro.open"), I18n.t("ui.intro.openTip"), () -> openFile(holder)));
@@ -1326,6 +1338,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     show("front");
     JButton def = ccue.ui.FrontDoor.defaultButton(frontCard);
     if (def != null) { gm.getPlayerWindow().getRootPane().setDefaultButton(def); SwingUtilities.invokeLater(def::requestFocusInWindow); }
+    if (first) {
+      FirstBattle.goldFrame(frontCard, firstLabel);   // Start here outlined in gold (Mark, 15 Dec 2026)
+      // it opens by itself once, after the Quick setup of a new install (or once as a new player from Tools)
+      boolean auto = firstPreviewOpen || !on(firstOpenedPref, false);
+      if (auto) { firstPreviewOpen = false; if (firstOpenedPref != null) firstOpenedPref.setValue(Boolean.TRUE); SwingUtilities.invokeLater(() -> { if (frontCard != null && frontCard.isShowing()) showFirstBattle(); }); }
+    }
     checkForUpdate();
     checkServerGames();
   }
@@ -1420,16 +1438,29 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    *  player who chose the v4 or v5 look: Mark, 13 Dec 2026), until a battle against Bernabot is finished or the player
    *  says not to show it again. */
   boolean offerFirstBattle() {
-    return !guest() && !PUBLIC && storedStyle() == 2 && !on(firstDonePref, false) && !on(firstNeverPref, false)
-        && !FirstBattle.starters(allTexts()).isEmpty();
+    if (guest() || PUBLIC || FirstBattle.starters(allTexts()).isEmpty()) return false;
+    if (firstPreview) return true;   // Tools › Start here as a new player: this session only, nothing saved
+    // only a new player (Mark, 15 Dec 2026, option A: "never shown to players who already have games")
+    return firstNewPref != null && "new".equals(firstNewPref.getValueString())
+        && storedStyle() == 2 && !on(firstDonePref, false) && !on(firstNeverPref, false);
   }
-  void showFirstBattle() {
-    FirstBattle.Host h = new FirstBattle.Host();
-    h.knowsBoardGame = new QuickSetupCcn(this).current().experience == ccue.setup.Profile.Experience.BOARD_GAME;
+  VASSAL.configure.StringConfigurer firstNewPref; VASSAL.configure.BooleanConfigurer firstOpenedPref;
+  /** Tools › Start here as a new player: the Start Screen as a new player sees it, this session only; and Start here opening by itself once. */
+  boolean firstPreview, firstPreviewOpen;
+  void previewFirstBattle() { firstPreview = true; firstPreviewOpen = true; showFront(); }
+  Set<String> lessonsDone() {
     Set<String> done = new TreeSet<>();
     String v = lessonsDonePref == null ? null : lessonsDonePref.getValueString();
     if (v != null) for (String x : v.split(",")) if (!x.trim().isEmpty()) done.add(x.trim());
-    h.lessonsDone = done;
+    return done;
+  }
+  boolean knowsBoardGame() {
+    try { return new QuickSetupCcn(this).current().experience == ccue.setup.Profile.Experience.BOARD_GAME; } catch (RuntimeException e) { return false; }
+  }
+  void showFirstBattle() {
+    FirstBattle.Host h = new FirstBattle.Host();
+    h.knowsBoardGame = knowsBoardGame();
+    h.lessonsDone = lessonsDone();
     h.scenarioTexts = allTexts();
     h.openCourse = this::showTutorial;
     h.play = code -> {
@@ -1440,12 +1471,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     };
     h.hintsOn = () -> on(firstHintsPref, true);
     h.setHints = x -> { if (firstHintsPref != null) firstHintsPref.setValue(x); if (!x) FirstBattle.closeHints(); };
-    h.never = () -> { if (firstNeverPref != null) firstNeverPref.setValue(Boolean.TRUE); showFront(); };
+    h.never = () -> { if (firstNeverPref != null) firstNeverPref.setValue(Boolean.TRUE); firstPreview = false; showFront(); };
     FirstBattle.show(GameModule.getGameModule().getPlayerWindow(), h);
   }
   /** Five times a second (aiTimer): the first battles' hint window, when one is wanted. */
   void watchFirstBattle() {
     if (PUBLIC || guest() || on(firstDonePref, false)) return;
+    if (!firstPreview && (firstNewPref == null || !"new".equals(firstNewPref.getValueString()))) return;   // a new player's (option A, 15 Dec 2026)
     Side ai = aiSide();
     // a battle against Bernabot played to its end: Start here and the hints have done their job (hints shown or not)
     if (game != null && game.phase() == Game.Phase.OVER && ai != null && mySide() == ai.other() && !replayingLog()) {
