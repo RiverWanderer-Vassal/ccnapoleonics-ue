@@ -1,3 +1,10 @@
+0.1.390 (15 Dec 2026) - The attacker is the unit you meant
+- A click on a target battles with the unit left picked from the move phase only when no other of your units could
+  battle that target (Mark, 15 Dec 2026, Roliça: "I thought I battled first with the Light Infantry", and the Line,
+  the last unit moved, battled). Otherwise the units that could battle it are outlined and the bar says to click the
+  one to battle with first. A unit you click in the combat phase battles at once, as before; so does a click on an
+  enemy during movement when only one unit could battle it.
+
 0.1.389 (15 Dec 2026) - Start here for new players only
 - Start here shows only on a new install (Mark, 15 Dec 2026, option A): a player who had the module before never sees
   it, nor the first-battle hints. On a new install it opens by itself once, after the Quick setup.
