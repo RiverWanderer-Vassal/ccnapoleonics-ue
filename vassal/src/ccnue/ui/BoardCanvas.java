@@ -939,6 +939,9 @@ public final class BoardCanvas extends JComponent {
   public boolean busy() { return !film && stepsWaiting.getAsBoolean() || animating(); }
   /** Steps received and waiting their turn to be shown (CCNUEModule's queue): the board is not done while any wait. */
   public static java.util.function.BooleanSupplier stepsWaiting = () -> false;
+  /** The board's "shown" signal (core ccue.show.Shown, v0.96.0): whatever waits for the board asks it, whenShown/whenIdle
+   *  in place of its own timer polling busy() (review of 14 Dec 2026, finding 15). */
+  public final ccue.show.Shown shown = new ccue.show.Shown(() -> { Game gm = g(); return gm == null ? 0 : gm.historySize(); }, this::busy, HOLD_MAX_MS, Clock::now);
   /** The board itself is still showing a step: {@link #busy()} without the steps waiting to be applied. */
   public boolean animating() {
     long now = Clock.now();

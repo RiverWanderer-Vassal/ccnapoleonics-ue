@@ -36,7 +36,7 @@ public final class VisualSyncCheck {
     while (rolled < want && seed < 40) run(seed++, want);
     int direct = rolled;
     for (long qs = 41; rolled - direct < want / 2 && qs < 60; qs++) runQueued(qs, want / 2 - (rolled - direct));
-    System.out.println("INTAKES: " + queued + " steps through the module's queue (" + bursts + " bursts from the other player, " + logSteps + " log steps, " + botSteps + " computer steps, " + flushes + " clicks that applied what waited, " + brisk + " times at the brisk pace)");
+    System.out.println("INTAKES: " + queued + " steps through the module's queue (" + bursts + " bursts from the other player, " + logSteps + " log steps, " + botSteps + " computer steps, " + flushes + " clicks that applied what waited, " + brisk + " times at the brisk pace; " + beatCount + " beats recorded, none before its cause)");
     System.out.println("VISUAL SYNC: " + rolled + " steps that rolled, " + held + " hits held until their dice landed, " + outlines + " attacks kept their outlines, "
         + prompts + " choices waited, " + banners + " banner changes waited, " + logHeld + " battle log steps waited, " + cards + " hover cards told the strength drawn, " + ghosts + " units or Leaders gone stood until their dice landed, " + settled + " steps caught up exactly");
     if (rolled == 0 || held == 0 || logHeld == 0 || cards == 0 || outlines == 0 || settled == 0 || ghosts == 0 || queued == 0 || bursts == 0 || flushes == 0) { System.out.println("FAIL too few cases"); System.exit(1); }
@@ -140,13 +140,13 @@ public final class VisualSyncCheck {
   }
 
   /**
-   * Every intake through the queue the module uses (ShowQueue, as CCNUEModule.receive): the other player's commands in
+   * Every intake through the queue the module uses (core's StepQueue with ShowSteps' gate, as CCNUEModule.receive): the other player's commands in
    * bursts, a log stepped through one by one, the computer player stepping once the board is idle, and this player's own
    * click, which first applies what waits. The steps are chosen on a copy of the game played ahead (same dice), offered
    * to the queue and applied to the table's game when it lets them: each is checked as above when applied, none may be
    * applied while the board still shows the one before (but a click's flush), and the copy and the table end equal.
    */
-  static int queued, bursts, flushes, botSteps, logSteps, brisk;
+  static int beatCount, queued, bursts, flushes, botSteps, logSteps, brisk;
   static void runQueued(long seed, int want) throws Exception {
     Object[] h = new Object[3];
     SwingUtilities.invokeAndWait(() -> {
@@ -158,13 +158,28 @@ public final class VisualSyncCheck {
     });
     Game g = (Game) h[0], ahead = (Game) h[2]; GamePanel p = (GamePanel) h[1]; BoardCanvas b = p.board();
     boolean[] flushing = { false };
-    ShowQueue<Action>[] q = new ShowQueue[1];
+    @SuppressWarnings("unchecked") ccue.show.StepQueue<Action>[] q = new ccue.show.StepQueue[1];
+    // the beat recorder (core ccue.show.Beats): each step applied is a beat caused by the one before being shown; a
+    // frame watcher marks a step shown once the board has taken it in and stopped showing it. A click applies what
+    // waits on purpose, so its steps have no cause.
+    ccue.show.Beats beats = new ccue.show.Beats(System::currentTimeMillis); beats.on = true;
+    int[] lastApplied = { -1 }; boolean[] lastShown = { true };
+    javax.swing.Timer frames = new javax.swing.Timer(20, e -> {
+      if (!lastShown[0] && b.caughtUp() && !b.animating() && !Sounds.pending()) { beats.instant("s" + lastApplied[0] + ".shown", "s" + lastApplied[0] + ".applied"); lastShown[0] = true; }
+    });
     SwingUtilities.invokeAndWait(() -> {
-      q[0] = new ShowQueue<Action>(b::caughtUp, () -> b.animating() || Sounds.pending(), a -> {
+      q[0] = ShowSteps.queue(b::caughtUp, () -> b.animating() || Sounds.pending(), a -> {
         if (!flushing[0]) check(!b.animating(), "step " + g.historySize() + " applied from the queue while the board still showed the one before");
+        int k = g.historySize();
+        // this moment is a frame too: the step before, taken in and no longer shown, is shown now (the frame watcher may
+        // not have run since the board finished)
+        if (!lastShown[0] && b.caughtUp() && !b.animating() && !Sounds.pending()) { beats.instant("s" + lastApplied[0] + ".shown", "s" + lastApplied[0] + ".applied"); lastShown[0] = true; }
+        beats.instant("s" + k + ".applied", flushing[0] || lastApplied[0] < 0 ? null : "s" + lastApplied[0] + ".shown");
         applyAndCheck(g, p, b, a);
+        lastApplied[0] = k; lastShown[0] = false;
         queued++;
       }, System::currentTimeMillis);
+      frames.start();
       BoardCanvas.stepsWaiting = q[0]::waiting;
     });
     Random r = new Random(seed * 11);
@@ -181,7 +196,7 @@ public final class VisualSyncCheck {
           Action a; try { a = RandomPlayer.choose(ahead, r); } catch (RuntimeException e) { over[0] = true; return; }
           if (a == null) { over[0] = true; return; }
           try { ahead.apply(a); } catch (RuntimeException e) { over[0] = true; return; }
-          if (click) { flushing[0] = true; applyAndCheck(g, p, b, a); flushing[0] = false; continue; }
+          if (click) { flushing[0] = true; int k = g.historySize(); beats.instant("s" + k + ".applied", null); applyAndCheck(g, p, b, a); lastApplied[0] = k; lastShown[0] = false; flushing[0] = false; continue; }
           q[0].offer(a);
         }
         if (n[0] > 1) bursts++;
@@ -199,7 +214,10 @@ public final class VisualSyncCheck {
     waitIdle(b); Thread.sleep(400);
     SwingUtilities.invokeAndWait(() -> {
       check(!q[0].waiting(), "steps still waiting two minutes on");
-      check(q[0].forced == 0, q[0].forced + " steps applied after the longest wait (the board never said it was done)");
+      frames.stop();
+      java.util.List<String> f = beats.faults(120);
+      check(f.isEmpty(), "a step applied before the one before it was shown: " + (f.isEmpty() ? "" : f.get(0) + " (" + f.size() + " in all)"));
+      beatCount += beats.all().size();
       check(g.encodedHistory().equals(ahead.encodedHistory()), "the table's game differs from the steps offered (order lost)");
       checkSettled(g, p, b);
       BoardCanvas.stepsWaiting = () -> false;
