@@ -43,7 +43,7 @@ public final class MctsMatch {
         Game g = new Game(Scenario.parse(text), new Random(seed)); g.start(new LinkedHashSet<>(ep ? Arrays.asList("PLAYERS:2") : Collections.<String>emptyList()));
         if (Epic.on(g) != ep || g.players() != 2 || g.board.isGrand()) return;
         Ismcts mc = new Ismcts(); LookaheadBot ls = LookaheadBot.stronger();
-        Ismcts om = null; if ("mc".equals(System.getProperty("match.vs"))) { om = new Ismcts(); om.learned = null; }   // the same search without the learned score
+        Ismcts om = null; if ("mc".equals(System.getProperty("match.vs"))) { om = new Ismcts(); om.learned = null; om.stances = false; }   // the same search without the learned score
         Random rb = new Random(seed * 7919 + 13), ro = new Random(seed * 104729 + 3);
         int steps = 0, rej = 0; long[] cnt = new long[6];   // me: orders, attacks, attacks on damaged units; then the other side
         while (g.phase() != Game.Phase.OVER && steps < 60000 && g.turn() < (ep ? 400 : 150)) {
@@ -57,12 +57,13 @@ public final class MctsMatch {
         int turns = Math.max(1, g.turn());
         int k = games.incrementAndGet(); String r;
         if (g.phase() != Game.Phase.OVER || g.winner() == null) { other.incrementAndGet(); r = "none"; } else if (g.winner() == me) { wins.incrementAndGet(); r = "win"; } else { losses.incrementAndGet(); r = "loss"; }
-        synchronized (st) { for (int i = 0; i < 6; i++) st[i] += cnt[i]; st[6] += turns; time[0] += mc.nanos / 1e9; time[1] += mc.searched; }
+        synchronized (st) { for (int i = 0; i < 6; i++) st[i] += cnt[i]; st[6] += turns; if (mc.stances) for (int i = 0; i < 3; i++) st[7 + i] += mc.styleCount[i]; time[0] += mc.nanos / 1e9; time[1] += mc.searched; }
         double sc = (wins.get() + 0.5 * other.get()) / k, se = Math.sqrt(sc * (1 - sc) / k);
         System.out.printf(Locale.ROOT, "%d %s %s %s %d-%d | %d-%d-%d score %.1f%% ±%.1f (%.0f min) | %.2f s/choice (%.0f iters, %d abandoned) | per turn: mc ord %.2f att %.2f dmg %.2f ; stronger ord %.2f att %.2f dmg %.2f%n",
           k, Scenario.parse(text).code, me, r, g.banners(me), g.banners(me.other()), wins.get(), losses.get(), other.get(), 100 * sc, 196 * se, (System.currentTimeMillis() - t0) / 60000.0,
           time[0] / Math.max(1, time[1]), (double) mc.iterations / Math.max(1, mc.searched), mc.abandoned,
           2.0 * st[0] / st[6], 2.0 * st[1] / st[6], 2.0 * st[2] / st[6], 2.0 * st[3] / st[6], 2.0 * st[4] / st[6], 2.0 * st[5] / st[6]);
+        if (mc.stances && k % 10 == 0) System.out.println("styles chosen " + st[7] + " " + st[8] + " " + st[9]);
       } catch (Throwable e) { System.out.println("ERR " + e); e.printStackTrace(System.out); }
     });
     ex.shutdown(); ex.awaitTermination(30, TimeUnit.DAYS);
