@@ -106,7 +106,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.387";
+  public static final String VERSION = "0.1.388";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -2374,7 +2374,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     return true;
   }
   void loadState(String scen, List<String> history) {
-    showQueue.clear();   // the whole game comes with the state: steps still waiting are in it or replaced
+    showQueue.clear(); ccnue.ui.BoardCanvas.brisk = false;   // the whole game comes with the state: steps still waiting are in it or replaced
     rebuildWhy = null;
     if (!undoing) clearRedo();   // a save, a resync, the other player's undo: nothing can be redone
     VersionCmd v = pendingVersion; pendingVersion = null;
@@ -2493,16 +2493,16 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    * rooms' steps already were (ServerPlay.startPlayer). Applied on arrival, a step replaced the dice of the one still
    * being shown while its hits fell, and several at once showed their hits and moves before their dice (review of
    * 14 Dec 2026, findings 1 and 2; Mark: "a viewer always sees a cause before its effect"). The rules are in
-   * ccnue.ui.ShowQueue (brisk pace from a few waiting, a jump only past its backlog, a 9 s safety net). On the event thread.
+   * core's ccue.show.StepQueue with this board's gate, ccnue.ui.ShowSteps (brisk pace from a few waiting, a jump only past its backlog, a 9 s safety net). On the event thread.
    */
-  final ccnue.ui.ShowQueue<ActionCmd> showQueue = new ccnue.ui.ShowQueue<>(
+  final ccue.show.StepQueue<ActionCmd> showQueue = ccnue.ui.ShowSteps.queue(
       () -> panel == null || game == null || panel.board().caughtUp(),
       () -> panel != null && game != null && (panel.board().animating() || ccnue.ui.Sounds.pending()),
       c -> { if (game != null) applyReceived(c); }, System::currentTimeMillis);
   /** Steps are waiting their turn (the board counts as busy meanwhile: BoardCanvas.stepsWaiting). */
   boolean stepsWaiting() { return showQueue.waiting(); }
   /** Every step waiting applied now, in order (before a save, an undo, a restart, this player's own step). */
-  void showAll() { showQueue.flush(); }
+  void showAll() { showQueue.flush(); ccnue.ui.BoardCanvas.brisk = false; }
 
   /** Runs {@code r} once no received step waits its turn (at once if none; all applied after a minute at most). */
   void afterShowQueue(Runnable r) {

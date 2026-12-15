@@ -1,3 +1,13 @@
+0.1.388 (15 Dec 2026) - Core 0.96: one step queue and one "shown" signal
+- Core v0.96.0 (ccue.show), the second half of "a cause is seen before its effect" (Mark, 14 Dec 2026). The steps
+  waiting their turn (the other player's, a log's) now go through core's step queue, with this board's gate
+  (ccnue.ui.ShowSteps): same rules as 0.1.384 (brisk pace from 4 waiting, shown at once only past 24, a 9 s safety net).
+  At the brisk pace the pause between steps stays at 0.3 s.
+- The board has one "shown" signal (core Shown): the board turning round and the deciding side's bar opening in solo
+  and hot seat, and the pass-and-play cover, wait on it instead of their own timers.
+- The visual sync check records every step as a beat (core Beats) and fails if a step is applied before the one before
+  it has been shown (781 beats in a 40-step run, none early).
+
 0.1.387 (15 Dec 2026) - Tutorial: lit parts take clicks and typing
 - The module course's blue outline lay over the part it pointed at, and on the Mac that took every click and keystroke:
   the scenario list, the Search box and the filters could not be used while lit (Mark, 14 Dec 2026). The outline is

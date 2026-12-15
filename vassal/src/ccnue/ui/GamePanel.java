@@ -939,7 +939,7 @@ public final class GamePanel extends JPanel {
     // ... once the step that ended the turn has been shown, its dice landed and their hits fallen (review of 14 Dec 2026,
     // finding 9: the board turned round and the side bars switched while the turn's last dice were still tumbling)
     if (!replay && c.isHotSeat() && g.active() != null && board.flipped != (g.active() == Side.TOP)) {
-      if (board.busy() && !flipForce) { if (!flipWait.isRunning()) { flipAsked = Clock.now(); flipWait.start(); } }
+      if (board.busy() && !flipForce) waitForShown();
       else board.setFlipped(g.active() == Side.TOP);
     }
     if (g.historySize() < passPlaySeen) handOver().reset();   // a new game, or one loaded: covered again for the side to decide
@@ -959,9 +959,9 @@ public final class GamePanel extends JPanel {
     // the bar of the side to decide opens once the step that handed it over has been shown (finding 9: the side bars
     // switched while the last dice still tumbled); a step undone or a game loaded switches at once
     boolean barsChange = tc != topBar.compact || bc != bottomBar.compact;
-    if (barsChange && board.busy() && !flipForce && g.historySize() > barsSeen) { if (!flipWait.isRunning()) { flipAsked = Clock.now(); flipWait.start(); } }
+    if (barsChange && board.busy() && !flipForce && g.historySize() > barsSeen) waitForShown();
     else if (barsChange) { topBar.compact = tc; bottomBar.compact = bc; topBar.getParent().revalidate(); topBar.getParent().doLayout(); }
-    if (!barsChange || !flipWait.isRunning()) barsSeen = g.historySize();
+    if (!barsChange || !flipPending) barsSeen = g.historySize();
     sideButton.setToolTipText(Tip.wrap(I18n.t("ui.panel.youArePlaying", ScenarioBrowser.sideText(c.sideLabel()))));
     boolean canUndo = c.canUndo();
     undo.setEnabled(canUndo || board.hasTentative());
@@ -2946,11 +2946,13 @@ public final class GamePanel extends JPanel {
   // flashes with a short call: a bugle flourish for a gain, a muted brass "wah-wah" for a loss
   private final EnumMap<Side, Integer> bannersSeen = new EnumMap<>(Side.class);
   /** Solo and hot-seat: the board turns for the side to play once the step before has been shown. */
-  private long flipAsked; private boolean flipForce; private int barsSeen = -1;
-  private final javax.swing.Timer flipWait = new javax.swing.Timer(100, e -> flipTick((javax.swing.Timer) e.getSource()));
-  private void flipTick(javax.swing.Timer t) {
-    if (board.busy() && Clock.now() - flipAsked < BoardCanvas.HOLD_MAX_MS) return;
-    t.stop(); flipForce = board.busy(); flipAsked = 0; refresh(); flipForce = false;
+  private boolean flipForce, flipPending; private int barsSeen = -1;
+  /** The board turns and the deciding bar opens once the board has shown what it holds (BoardCanvas.shown, with its own
+   *  9 s safety net, after which they switch anyway). */
+  private void waitForShown() {
+    if (flipPending) return;
+    flipPending = true;
+    board.shown.whenIdle(() -> { flipPending = false; flipForce = board.busy(); refresh(); flipForce = false; });
   }
   private int bannersHist = -1;
   private final EnumMap<Side, Integer> bannerChange = new EnumMap<>(Side.class);
@@ -5794,7 +5796,7 @@ public final class GamePanel extends JPanel {
       }
       public String sideName(String side) { Game g = c.game(); return g == null ? side : I18n.side(g, Side.valueOf(side)); }
       public Color sideColour(String side) { return board.sideColor(Side.valueOf(side)); }
-      public boolean busy() { return board.busy(); }
+      public boolean busy() { return board.shown.busy().getAsBoolean(); }
       public void revealed(String side) { GamePanel.this.refresh(); repaintAll(); }
       public String text(String key, Object... args) { return I18n.t(key, args); }
     });
