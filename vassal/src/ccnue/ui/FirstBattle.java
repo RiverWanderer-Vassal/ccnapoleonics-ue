@@ -54,6 +54,45 @@ public final class FirstBattle {
 
   static JDialog open;
 
+  static boolean rulesDone(Set<String> done) { return done.containsAll(RULES_LESSONS); }
+  /** The module course is done when all its lessons are (one lesson done ticked it, 0.1.378). */
+  static boolean moduleDone(Set<String> done) {
+    List<String> moduleLessons = new ArrayList<>(); for (ccnue.lessons.Lesson l : LessonGame.library()) if ("module".equals(l.course)) moduleLessons.add(l.id);
+    return !moduleLessons.isEmpty() && done.containsAll(moduleLessons);
+  }
+  /** The step suggested for this player (1 to 3), as the Start Screen's "Start here · step N of 3" says: the module
+   *  course for those who know the board game, else the rules; the battle once both are done. */
+  public static int suggested(Set<String> done, boolean knowsBoardGame) {
+    return knowsBoardGame || rulesDone(done) ? (moduleDone(done) ? 3 : 2) : 1;
+  }
+  /** The Start Screen's Start here button framed in gold (Mark, 15 Dec 2026: "gold then"): a frame round the button,
+   *  the button's own face untouched (a border of its own changes the Mac's button). Possibly core: a highlighted verb. */
+  public static final Color GOLD = new Color(0xe8c870);
+  public static void goldFrame(Container page, String label) {
+    JButton b = findButton(page, label);
+    if (b == null || b.getParent() == null || "first.gold".equals(b.getParent().getName())) return;
+    Container row = b.getParent(); int at = -1;
+    for (int i = 0; i < row.getComponentCount(); i++) if (row.getComponent(i) == b) at = i;
+    JPanel frame = new JPanel(new BorderLayout()) {
+      @Override protected void paintComponent(Graphics g) {
+        Graphics2D g2 = (Graphics2D) g.create();
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setColor(GOLD); g2.setStroke(new BasicStroke(3f));
+        g2.drawRoundRect(2, 2, getWidth() - 5, getHeight() - 5, 12, 12); g2.dispose();
+      }
+    };
+    frame.setName("first.gold"); frame.setOpaque(false); frame.setBorder(new EmptyBorder(4, 4, 4, 4));
+    row.remove(b); frame.add(b); row.add(frame, at);
+    row.revalidate(); row.repaint();
+  }
+  static JButton findButton(Container c, String label) {
+    for (Component k : c.getComponents()) {
+      if (k instanceof JButton && label.equals(((JButton) k).getText())) return (JButton) k;
+      if (k instanceof Container) { JButton b = findButton((Container) k, label); if (b != null) return b; }
+    }
+    return null;
+  }
+
   /** The Start here window (one at a time). */
   public static void show(Window owner, Host h) {
     if (open != null && open.isDisplayable()) { open.toFront(); return; }
@@ -65,12 +104,8 @@ public final class FirstBattle {
     root.add(Box.createVerticalStrut(10));
     // every way on closes this window first: left open, it sat over the Start Screen that the module course points at,
     // with the course's outline drawn over it and the About page opening hidden behind it (Mark, 13 Dec 2026)
-    boolean rulesDone = h.lessonsDone.containsAll(RULES_LESSONS);
-    // the module course is done when all its lessons are (one lesson done ticked it, 0.1.378)
-    List<String> moduleLessons = new ArrayList<>(); for (ccnue.lessons.Lesson l : LessonGame.library()) if ("module".equals(l.course)) moduleLessons.add(l.id);
-    boolean moduleDone = !moduleLessons.isEmpty() && h.lessonsDone.containsAll(moduleLessons);
-    // the step suggested for this player: the module course for those who know the board game, else the rules
-    int suggest = h.knowsBoardGame || rulesDone ? (moduleDone ? 3 : 2) : 1;
+    boolean rulesDone = rulesDone(h.lessonsDone), moduleDone = moduleDone(h.lessonsDone);
+    int suggest = suggested(h.lessonsDone, h.knowsBoardGame);
     root.add(step(I18n.t("ui.first.step1"), I18n.t("ui.first.step1Text"), rulesDone, suggest == 1, button(I18n.t("ui.first.startRules"), () -> { d.dispose(); h.openCourse.accept("base"); })));
     root.add(Box.createVerticalStrut(8));
     root.add(step(I18n.t("ui.first.step2"), I18n.t("ui.first.step2Text"), moduleDone, suggest == 2, button(I18n.t("ui.first.startModule"), () -> { d.dispose(); h.openCourse.accept("module"); })));

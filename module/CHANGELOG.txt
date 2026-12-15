@@ -1,3 +1,12 @@
+0.1.389 (15 Dec 2026) - Start here for new players only
+- Start here shows only on a new install (Mark, 15 Dec 2026, option A): a player who had the module before never sees
+  it, nor the first-battle hints. On a new install it opens by itself once, after the Quick setup.
+- The button says how far the player has come, "Start here · step 1 of 3" (2 once the rules lessons are done or the
+  player knows the board game, 3 once the module course is done too), and is framed in gold. It goes when the first
+  battle against Bernabot is finished; Browse scenarios is then the first button and the default.
+- Tools › Start here as a new player: the Start Screen as a new player sees it, with Start here open, for this session
+  only; nothing is saved.
+
 0.1.388 (15 Dec 2026) - Core 0.96: one step queue and one "shown" signal
 - Core v0.96.0 (ccue.show), the second half of "a cause is seen before its effect" (Mark, 14 Dec 2026). The steps
   waiting their turn (the other player's, a log's) now go through core's step queue, with this board's gate
