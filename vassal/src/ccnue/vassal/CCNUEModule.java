@@ -108,7 +108,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.392";
+  public static final String VERSION = "0.1.393";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -270,13 +270,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       try { return f.exists() ? new FileInputStream(f) : null; } catch (IOException e) { return null; }
     });
     I18n.setLanguage(VASSAL.i18n.Resources.getLocale().getLanguage());
+    migratePrefs(GameModule.getGameModule());   // before any setting is read (the look, the start-up page): a renamed module keeps them
     readStyle(GameModule.getGameModule());
     if (v5Look()) { ViewOptions.legacyNames = true; ccnue.ui.GamePanel.extras = false; ccnue.ui.ScenarioBrowser.fiveTwo = true; }
     if (PUBLIC) ViewOptions.lock(OFF_PUBLIC);
     ccnue.ui.GamePanel.v4Profile = STYLE == 0; ScenarioBrowser.defaultConfirmLight = STYLE == 0;
     PREFS_TAB = I18n.t("ui.prefs.tabGame"); UI_TAB = I18n.t("ui.prefs.tabUi"); SYSTEM_TAB = I18n.t("ui.prefs.tabSystem");
     GameModule gm = GameModule.getGameModule();
-    migratePrefs(gm);
     gm.addCommandEncoder(this);
     gm.getGameState().addGameComponent(this);
     // the art in art/ and the sounds in sounds/, never images/: Vassal slices every picture in images/ into tiles on a
@@ -1128,7 +1128,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     JOptionPane.showMessageDialog(GameModule.getGameModule().getPlayerWindow(), new JScrollPane(ta), I18n.t("ui.module.menuLicence"), JOptionPane.PLAIN_MESSAGE);
   }
   static final String GMT_URL = "https://www.gmtgames.com/p-1251-commands-colors-napoleonics.aspx";
-  static final String MODULE_NAME = "Commands & Colors: Napoleonics Ultimate Edition";
+  static final String MODULE_NAME = "Commands & Colors: Napoleonics - Ultimate Edition for Vassal";   // (Mark, 16 Dec 2026)
   /** The style, from the preferences (a code, so a change of language keeps it); asked once, when the module is first
    *  opened, before anything is built (the look follows it). No question for a test run with no screen, or one that
    *  names the style (-Dccnue.style=V4|V5|NEW). */
@@ -1874,7 +1874,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** View options that belong with the game set-up rather than the display. */
   static final Set<ViewOptions.Opt> GAME_OPTS = ViewOptions.GAME;
   /** Names the module had before (VASSAL keeps each module's preferences under its name). */
-  static final String[] OLD_NAMES = { "Commands & Colors: Napoleonics - UE", "Commands & Colors: Napoleonics - Ultimate Edition" };   // newest first (core v0.6.4 names, #146)
+  static final String[] OLD_NAMES = { "Commands & Colors: Napoleonics Ultimate Edition", "Commands & Colors: Napoleonics - UE", "Commands & Colors: Napoleonics - Ultimate Edition" };   // newest first (core v0.6.4 names, #146; renamed again 0.1.393, Mark 16 Dec 2026)
   /**
    * The module was renamed (0.1.18: "… - UE"): once, its preferences (player name and password, display settings) are
    * carried over from the old name, so nothing has to be set again.
@@ -1883,7 +1883,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     try {
       VASSAL.preferences.Prefs prefs = gm.getPrefs();
       File now = prefs.getFile();
-      if (now == null || prefs.getStoredValue("ccnue.QUICK_START") != null) return;   // already has this module's settings
+      if (now == null || prefs.getStoredValue("ccnue.QUICK_START") != null || prefs.getStoredValue("ccnue.INTRO_SEEN") != null) return;   // already has this module's settings
       for (String old : OLD_NAMES) {
         File f = new File(now.getParentFile(), VASSAL.preferences.Prefs.sanitize(old));
         if (!f.exists() || f.equals(now)) continue;

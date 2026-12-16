@@ -1,4 +1,4 @@
-# Commands & Colors: Napoleonics Ultimate Edition
+# Commands & Colors: Napoleonics - Ultimate Edition for Vassal
 
 A fully rules-enforced Vassal module for Richard Borg's Commands & Colors: Napoleonics (GMT Games), "CCN UE": the first of the Ultimate Edition modules, and the one whose architecture the others share through the core (`ccue`). The module plays the rules for the players: it offers only legal orders, moves and battles, rolls and resolves combat, retreats, squares, national rules and Tactician cards, and keeps the game record.
 
