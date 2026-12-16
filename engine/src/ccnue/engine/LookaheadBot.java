@@ -98,6 +98,13 @@ public final class LookaheadBot {
   static final double[] TUNED_DELTA = { -0.2691, 0.1332, 0.8796, 0.3820, 0.4058, 0.0689, 0.0313, 0.1271, -0.0874, -0.0330,
     0.7863, 0.1394, 0.1080, 0.8719, 0.1988 };
   static final EvalFeatures EVAL_FEATURES = new EvalFeatures();
+  /** Tuning by play (SPSA): corrections to the hand weights, term by term (the last two: leader and match risk). */
+  static double deltaTerms(Game g, Side me, double[] d) {
+    double v = 0; double[] f = EVAL_FEATURES.of(g, me); for (int i = 0; i < f.length && i < d.length; i++) v += d[i] * f[i];
+    if (d.length > f.length) v -= d[f.length] * leaderRisk(g, me) / Math.max(1e-9, W_LRISK);
+    if (d.length > f.length + 1) v -= d[f.length + 1] * matchRisk(g, me) / Math.max(1e-9, W_MATCH);
+    return v;
+  }
   boolean bannerRisk;
   /** HeuristicBot.bannerRisk in every heuristic this bot uses: the Epic/Grand Battle player, the fallback, the generator and the rollouts. */
   public LookaheadBot withBannerRisk() { bannerRisk = true; wide.bannerRisk = fallback.bannerRisk = generator.bannerRisk = true; return this; }
@@ -198,11 +205,7 @@ public final class LookaheadBot {
     public double eval(Game g, Side me) {
       double v = model == null ? LookaheadBot.eval(g, me, wThreat, wChance, scoreAhead, scoreFlags, lastBanner, objectiveRisk) : fitted(g, me, model);
       if (wertingen && model == null && g.phase() != Game.Phase.OVER) v -= (wThreat / W_THREAT) * (leaderRisk(g, me) + matchRisk(g, me));
-      if (evalDelta != null && g.phase() != Game.Phase.OVER) {   // tuning by play (SPSA): corrections to the hand weights, term by term
-        double[] f = EVAL_FEATURES.of(g, me); for (int i = 0; i < f.length && i < evalDelta.length; i++) v += evalDelta[i] * f[i];
-        if (evalDelta.length > f.length) v -= evalDelta[f.length] * leaderRisk(g, me) / Math.max(1e-9, W_LRISK);
-        if (evalDelta.length > f.length + 1) v -= evalDelta[f.length + 1] * matchRisk(g, me) / Math.max(1e-9, W_MATCH);
-      }
+      if (evalDelta != null && g.phase() != Game.Phase.OVER) v += deltaTerms(g, me, evalDelta);   // tuning by play (SPSA)
       if (cardKeep && g.phase() != Game.Phase.OVER) for (Card k : g.hands.get(me)) v += HeuristicBot.W_KEEP * HeuristicBot.keepValue(k);
       BattlePlan bp = plan != null ? plan : scenarioPlans ? BattlePlan.forScenario(g.scenario.code, me) : null;
       return bp == null || g.phase() == Game.Phase.OVER ? v : v + bp.score(g, me);

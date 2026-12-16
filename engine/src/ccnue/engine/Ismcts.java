@@ -57,7 +57,15 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   public double exitWeight = Double.parseDouble(sp("exit", "2"));
   private final LookaheadBot base = aimed(LookaheadBot.stronger());
   /** Closing with the enemy ({@code ai.mc.hunt}, blocks per hex beyond 2 between each unit and the nearest enemy, up to 6; 0 off). */
-  public double huntWeight = Double.parseDouble(sp("hunt", "0.15"));
+  public double huntWeight = Double.parseDouble(sp("hunt", "0.2191"));
+  /**
+   * The search's own tuning by play (SPSA on the tree search, iterations 1-125, 14-15 Dec 2026; {@code ai.mc.tuned}, on): corrections on top of
+   * Stronger's {@link LookaheadBot#TUNED_DELTA} in the tree's score only, with closing weight 0.2191 (was 0.15). With the turn style,
+   * 232-218 of 450 paired games (51.6%) against the search without both, a little busier (attacks 1.06 v 1.01, orders 1.77 v 1.67 a side-turn).
+   */
+  static final double[] MC_DELTA = { 0.9388, 0.2079, 0.0766, 0.3708, 0.1886, -0.0561, -0.0891, -0.0505, -0.0160, -0.0212,
+    -0.7284, -0.0293, 0.1749, -0.3826, -0.0514 };
+  public boolean tuned = !"0".equals(sp("tuned", "1"));
   private LookaheadBot aimed(LookaheadBot b) { b.exitAim = exitWeight > 0; b.hunt = huntWeight > 0; return b; }
   /**
    * Whole-turn style ({@code ai.mc.stance}, 0 off; Mark, 15 Dec 2026, "plan whole turns"): the first level of every search
@@ -157,7 +165,7 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   /** The position, squashed to (0, 1) around the root's score. */
   private double value(LookaheadBot lb, Game c, Side me) {
     if (c.phase() == Game.Phase.OVER) return c.winner() == me ? 1000 : c.winner() == null ? 0 : -1000;
-    double v = score != null ? score.applyAsDouble(c, me) : lb.adapter().eval(c, me);
+    double v = score != null ? score.applyAsDouble(c, me) : lb.adapter().eval(c, me) + (tuned ? LookaheadBot.deltaTerms(c, me, MC_DELTA) : 0);
     if (learned != null) v += learned.correction(c, me);
     if (huntWeight > 0) for (Piece p : c.own(me)) if (!p.isLeader() && !p.gone && p.hex != null) v -= huntWeight * Math.min(6, Math.max(0, HeuristicBot.distEnemy(c, p.hex, me) - 2));
     if (exitWeight > 0 && !c.scenario.exits.isEmpty()) v += exitWeight * (LearnedScore.exitNear(c, me) - LearnedScore.exitNear(c, me.other()));
