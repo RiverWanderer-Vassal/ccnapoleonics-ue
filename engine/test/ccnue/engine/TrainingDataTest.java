@@ -48,6 +48,10 @@ public final class TrainingDataTest {
       check(n != null && n.index == idx && n.by.equals("computer") && n.kind.startsWith("PLAY_CARD") && n.note.text.contains("à la carte"), spec[0] + ": the comment lands on the computer's card: " + (n == null ? "none" : n.toJson()));
       check(rows.stream().allMatch(r -> !r.by.equals("computer") || !r.reason.isEmpty() || r.botChoice.isEmpty() || true), spec[0] + ": " + TrainingData.summary(rows));
     }
+    // Settings' deeper search (11 Dec 2026); a review reads BernaBot's saved reasons instead of searching again (16 Dec 2026)
+    java.util.Map<Integer, String[]> why = AiRecord.whyLines(java.util.Arrays.asList("4\tTOP\tORDER|3\tthe one to go", "5\tTOP\tORDER|4\ttaken back\tUNDONE", "x"));
+    check(why.size() == 1 && why.get(4)[0].equals("ORDER|3") && why.get(4)[1].equals("the one to go"), "saved reasons are read, undone ones left out");
+    check(AiRecord.treesFor(4) == 3 && AiRecord.treesFor(8) == 7 && AiRecord.treesFor(32) == AiRecord.MAX_TREES && AiRecord.treesFor(2) == 3, "deeper search: one tree per spare core, 3 to 8");
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }
