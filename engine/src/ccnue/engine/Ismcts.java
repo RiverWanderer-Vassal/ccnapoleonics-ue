@@ -63,9 +63,11 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
    * Whole-turn style ({@code ai.mc.stance}, 0 off; Mark, 15 Dec 2026, "plan whole turns"): the first level of every search
    * chooses how the rest of this side's turn is played in the iterations, one of Standard's {@link HeuristicBot#stance stances}
    * (steady, assault, advance together), so a choice is judged in a turn where the other units carry on in that style rather
-   * than one unit at a time. The answer is the best choice under the best-valued style.
+   * than one unit at a time. The answer is the best choice under the best-valued style. Paired against the search without it
+   * (MctsMatch -Dmatch.vs=mc, 300 iterations, 3 seed blocks): 290-260-28 of 578, 52.6%; orders 1.75 v 1.64 a turn. On by
+   * default (Mark, 16 Dec 2026: ship small gains that do no harm, and stack them).
    */
-  public boolean stances = !"0".equals(sp("stance", "0"));
+  public boolean stances = !"0".equals(sp("stance", "1"));
   private final List<LookaheadBot> helpers = new ArrayList<>();
   private String reason = "", last; private int lastHist = -1;
   public long searched, iterations, abandoned, nanos;
