@@ -56,8 +56,9 @@ final class QuickSetupCcn implements QuickSetupGame {
     p.help = !on(Opt.ORDER_HINTS) && !on(Opt.DICE_PREVIEW) ? Profile.BoardHelp.CLEAN
         : hover == HOVER_SUMMARY || !on(Opt.MOVE_SIGNS) || !on(Opt.ARROWS) ? Profile.BoardHelp.LIGHT : Profile.BoardHelp.FULL;
     boolean table = index("ccnue.DICE_ANIMATION_2") != DICE_TRAY;
-    p.show = !on(Opt.ANIMATION) && !on(Opt.MOVE_ANIM) && !on(Opt.BATTLE_CLOSEUP) ? Profile.Show.NONE
-        : !on(Opt.BATTLE_CLOSEUP) || !table ? Profile.Show.BRISK
+    // the battle close-up and its figures play no part (Mark, 16 Dec 2026: switched on by hand only, never by a level)
+    p.show = !on(Opt.ANIMATION) && !on(Opt.MOVE_ANIM) ? Profile.Show.NONE
+        : !on(Opt.MOVE_ANIM) || !table ? Profile.Show.BRISK
         : on(Opt.RING_DICE) ? Profile.Show.CINEMATIC : Profile.Show.STANDARD;
     p.sound = !on(Opt.SOUND) ? Profile.Sound.OFF : on(Opt.SOUND_KEY_ONLY) ? Profile.Sound.KEY_MOMENTS : Profile.Sound.ON;
     String mode = pieceMode();   // by name: the list differs by build and look (no Figures in the public build; v5's counters)
@@ -121,7 +122,8 @@ final class QuickSetupCcn implements QuickSetupGame {
     }
     if (p.show != was.show) {
       boolean none = p.show == Profile.Show.NONE, brisk = p.show == Profile.Show.BRISK;
-      set(Opt.BATTLE_CLOSEUP, !none && !brisk);
+      // never the battle close-up or its figures: those are switched on by hand only (Mark, 16 Dec 2026: "these settings
+      // should only be enabled manually in a kind of expert mode"; core standard "Zoom and figures are switched on by hand")
       choose("ccnue.DICE_ANIMATION_2", none || brisk ? DICE_TRAY : DICE_TABLE);
       set(Opt.ANIMATION, !none); set(Opt.COMBAT_WINDOW, !none);
       set(Opt.MOVE_ANIM, !none && !brisk);

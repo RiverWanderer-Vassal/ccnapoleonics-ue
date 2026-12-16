@@ -32,10 +32,13 @@ public final class ViewOptions {
     // rolled dice or at least have an option that can be turned off"); each player's own, never in the game or its log
     RING_DICE("Ring the dice that take effect", false),
     /** The firing and its hits close up (Mark, 15 Nov 2026): zoomed in, as figures, animated and heard, in any display mode. */
-    BATTLE_CLOSEUP("Battle close-up: each attack zoomed in on, with figures, animation and sound (fire and hits only)", true),   // on by default (Mark, 16 Nov 2026)
+    // off by default and never switched on by the Quick setup or any other preset (Mark, 16 Dec 2026: "these settings should
+    // only be enabled manually in a kind of expert mode"; core standard "Zoom and figures are switched on by hand"); a player's
+    // saved choice is kept (replaces Mark, 16 Nov 2026: on by default)
+    BATTLE_CLOSEUP("Battle close-up: each attack zoomed in on, with figures, animation and sound (fire and hits only)", false),
     /** The close-up in figures, else keeping the pieces shown (Mark, 2 Dec 2026: "Closeup keeping blocks should be a
      *  selectable option", in films and at the table). */
-    CLOSEUP_FIGURES("Battle close-up: in figures (off: the close-up keeps the pieces shown, blocks stay blocks)", true),
+    CLOSEUP_FIGURES("Battle close-up: in figures (off: the close-up keeps the pieces shown, blocks stay blocks)", false),   // off by default, by hand only (Mark, 16 Dec 2026)
     DICE_PREVIEW("Dice counts on combat targets", true),
     /** At the board game's pace (Quick setup play style, core v0.45.0; Mark, 24 Nov 2026: "Not pure manual no. but drag
      *  and drop and commands etc, as long as rules are not broken"): in the new look, no dice counts before the dice, each

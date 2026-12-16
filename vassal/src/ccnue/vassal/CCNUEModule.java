@@ -106,7 +106,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.390";
+  public static final String VERSION = "0.1.391";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -378,7 +378,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         continue;
       }
       // Choices beside the unit: off by default from 11 Nov 2026 (Mark); a new key, so the new default reaches everyone once.
-      // Battle close-up: on by default from 16 Nov 2026 (Mark), likewise under a new key.
+      // Battle close-up: on by default from 16 Nov 2026 (Mark), likewise under a new key; off by default from 16 Dec 2026
+      // (Mark: switched on by hand only), on the same key, so a player's saved choice is kept.
       VASSAL.configure.BooleanConfigurer c = o == ViewOptions.Opt.CHOICE_BUBBLE ? boolOpt(gm, UI_TAB, o, null, "ccnue.CHOICE_BUBBLE_2")
           : o == ViewOptions.Opt.BATTLE_CLOSEUP ? boolOpt(gm, UI_TAB, o, null, "ccnue.BATTLE_CLOSEUP_2")
           // Victory Banners along the board edge: on by default in the v4 and v5 styles (Mark, 23 Nov 2026: "banners along the
