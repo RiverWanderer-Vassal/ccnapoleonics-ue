@@ -59,9 +59,19 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   /** Closing with the enemy ({@code ai.mc.hunt}, blocks per hex beyond 2 between each unit and the nearest enemy, up to 6; 0 off). */
   public double huntWeight = Double.parseDouble(sp("hunt", "0.15"));
   private LookaheadBot aimed(LookaheadBot b) { b.exitAim = exitWeight > 0; b.hunt = huntWeight > 0; return b; }
+  /**
+   * Whole-turn style ({@code ai.mc.stance}, 0 off; Mark, 15 Dec 2026, "plan whole turns"): the first level of every search
+   * chooses how the rest of this side's turn is played in the iterations, one of Standard's {@link HeuristicBot#stance stances}
+   * (steady, assault, advance together), so a choice is judged in a turn where the other units carry on in that style rather
+   * than one unit at a time. The answer is the best choice under the best-valued style. Paired against the search without it
+   * (MctsMatch -Dmatch.vs=mc, 300 iterations, 3 seed blocks): 290-260-28 of 578, 52.6%; orders 1.75 v 1.64 a turn. On by
+   * default (Mark, 16 Dec 2026: ship small gains that do no harm, and stack them).
+   */
+  public boolean stances = !"0".equals(sp("stance", "1"));
   private final List<LookaheadBot> helpers = new ArrayList<>();
   private String reason = "", last; private int lastHist = -1;
   public long searched, iterations, abandoned, nanos;
+  public final long[] styleCount = new long[3];
   public String reason() { return reason; }
 
   static final class Edge { final Action a; final String why; final double prior; int n, avail; double w; Node next; Edge(Action a, String why, double prior) { this.a = a; this.why = why; this.prior = prior; } }
@@ -83,12 +93,16 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
       int n = Epic.on(g) ? epicIters : iters;
       if (trees <= 1) { tree = new Node(); for (int i = 0; i < n; i++) iterate(base, tree, g, me, v0, seed + 7919L * i); }
       else tree = parallel(g, me, v0, seed, n);
+      Edge style = null;
+      if (stances) { for (Edge e : tree.edges.values()) if (e.n >= MIN_N && (style == null || q(e, true) > q(style, true))) style = e;
+        if (style == null || style.next == null) { Action a = base.choose(g, r); reason = base.reason(); return a; }
+        styleCount[Arrays.asList(STYLE).indexOf(style.why)]++; tree = style.next; }
       Edge best = null;
       if (maxBackup) { int most = 0; for (Edge e : tree.edges.values()) most = Math.max(most, e.n);
         for (Edge e : tree.edges.values()) if (e.n >= Math.max(MIN_N, most / 4) && (best == null || q(e, true) > q(best, true))) best = e; }
       else for (Edge e : tree.edges.values()) if (best == null || e.n > best.n || (e.n == best.n && e.w / Math.max(1, e.n) > best.w / Math.max(1, best.n))) best = e;
       if (best == null) { Action a = base.choose(g, r); reason = base.reason(); return a; }
-      reason = best.why + String.format(Locale.ROOT, " [tree search: %d of %d visits, win chance %.0f%%]", best.n, n, 100 * best.w / Math.max(1, best.n));
+      reason = best.why + (style != null ? " (" + style.why + ")" : "") + String.format(Locale.ROOT, " [tree search: %d of %d visits, outlook %.0f%%]", best.n, n, 100 * best.w / Math.max(1, best.n));
       return best.a.fresh();
     } catch (RuntimeException e) {
       Action a = base.choose(g, r); reason = base.reason(); return a;
@@ -110,9 +124,15 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
       if (threads <= 1) for (java.util.concurrent.Callable<Node> j : jobs) done.add(j.call());
       else for (Future<Node> f : pool(Math.min(threads, trees)).invokeAll(jobs)) done.add(f.get());
     } catch (Exception e) { throw new RuntimeException(e); }
+    return merge(done, stances);
+  }
+  private Node merge(List<Node> done, boolean deeper) {
     Node sum = new Node();
+    Map<String, List<Node>> below = new HashMap<>();
     for (Node n : done)
-      for (Map.Entry<String, Edge> e : n.edges.entrySet()) { Edge x = e.getValue(); Edge s = sum.edges.computeIfAbsent(e.getKey(), k -> new Edge(x.a, x.why, x.prior)); s.n += x.n; s.w += q(x, true) * x.n; s.avail += x.avail; }
+      for (Map.Entry<String, Edge> e : n.edges.entrySet()) { Edge x = e.getValue(); Edge s = sum.edges.computeIfAbsent(e.getKey(), k -> new Edge(x.a, x.why, x.prior)); s.n += x.n; s.w += q(x, true) * x.n; s.avail += x.avail;
+        if (deeper && x.next != null) below.computeIfAbsent(e.getKey(), k -> new ArrayList<>()).add(x.next); }
+    if (deeper) for (Map.Entry<String, List<Node>> b : below.entrySet()) sum.edges.get(b.getKey()).next = merge(b.getValue(), false);
     return sum;
   }
 
@@ -123,6 +143,7 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
    */
   public boolean maxBackup = !"0".equals(sp("max", "1"));
   static final int MIN_N = 4;
+  static final String[] STYLE = { "the turn played steadily", "the turn played as an assault", "the turn played as an advance together" };
   double q(Edge e, boolean ours) {
     double m = e.w / Math.max(1, e.n);
     if (!maxBackup || e.next == null || e.next.edges.isEmpty()) return m;
@@ -150,7 +171,15 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
     HeuristicBot[] pol = new HeuristicBot[2];
     for (Side s : Side.values()) { HeuristicBot b = HeuristicBot.standard(); b.wertingen = s == me; b.cardKeep = b.spareReal = b.realReach = true; pol[s.ordinal()] = b; }
     List<Edge> path = new ArrayList<>(); List<Boolean> mine = new ArrayList<>();
-    Node node = root; boolean inTree = true; Side act = c.active(); int changes = 0, steps = 0, fails = 0;
+    Node node = root; boolean inTree = true;
+    if (stances) {   // the turn's style: a bandit over the stances at the top of the tree
+      Edge pick = null; double bv = -1e18;
+      for (int i = 0; i < HeuristicBot.STANCES; i++) { final int ii = i; root.edges.computeIfAbsent("stance" + i, k -> new Edge(null, STYLE[ii], 0)); }
+      for (Edge e : root.edges.values()) { double u = e.n == 0 ? 1e9 - e.why.length() : q(e, true) + cx * Math.sqrt(Math.log(Math.max(1, e.avail)) / e.n); if (u > bv) { bv = u; pick = e; } }
+      for (Edge e : root.edges.values()) e.avail++;
+      HeuristicBot b = HeuristicBot.stance(Arrays.asList(STYLE).indexOf(pick.why)); b.wertingen = true; b.cardKeep = b.spareReal = b.realReach = true; pol[me.ordinal()] = b;
+      path.add(pick); mine.add(true); if (pick.next == null) pick.next = new Node(); node = pick.next;
+    } Side act = c.active(); int changes = 0, steps = 0, fails = 0;
     synchronized (this) { iterations++; }
     while (c.phase() != Game.Phase.OVER && steps++ < 1500) {
       Decision d = c.decision(); if (d == null) break;
@@ -176,7 +205,7 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
       if (a == null) a = fails > 0 ? RandomPlayer.choose(c, rr) : pol[d.side.ordinal()].choose(c, rr);
       try { c.apply(a); fails = 0; }
       catch (RuntimeException e) {
-        if (!path.isEmpty() && path.get(path.size() - 1).a.core().equals(a.core())) { synchronized (this) { abandoned++; } return; }   // a tree choice refused: no score for this iteration
+        if (!path.isEmpty() && path.get(path.size() - 1).a != null && path.get(path.size() - 1).a.core().equals(a.core())) { synchronized (this) { abandoned++; } return; }   // a tree choice refused: no score for this iteration
         if (++fails > 30) break;
       }
     }
