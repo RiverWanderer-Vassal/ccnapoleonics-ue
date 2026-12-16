@@ -516,9 +516,12 @@ public final class BoardCanvas extends JComponent {
           double sc = figures ? figureScale(p, im) : blockScale(p, im);
           Point2D c = centre(at);
           long[] when = lossTimes(gm, p.id, was - now);
+          // each block leaves the unit at the moment its falling copy starts, so the block standing and the block going are
+          // never both seen (Mark, Roliça 227d83, 15 Dec 2026: "two blocks show when only 1 remains")
+          for (int k = 0; k < when.length; k++) when[k] += k * 180L;
           for (int k = 0; k < was - now; k++) {
             double ox = (k - (was - now - 1) / 2.0) * R * 0.35;
-            losses.add(new Object[] { im, c.getX() + ox, c.getY() + R * 0.1, when[k] + k * 180L, sc, figures, false });
+            losses.add(new Object[] { im, c.getX() + ox, c.getY() + R * 0.1, when[k], sc, figures, false });
           }
           held.put(p.id, when);   // the blocks stay until their dice have landed
           // a unit eliminated stands as itself, label, strength and formation, until its dice have landed and its
@@ -565,7 +568,9 @@ public final class BoardCanvas extends JComponent {
     long[] t = held.get(u.id); if (t == null) return u.blocks;
     long now = Clock.now(); int k = 0; for (long x : t) if (x > now) k++;
     if (k == 0) { held.remove(u.id); return u.blocks; }
-    if (u.gone) return k;   // eliminated: the blocks still to fall
+    // eliminated: the blocks still to fall. Also for the copy ghostAt draws in its place (not gone, its blocks already
+    // those still to fall): adding them again showed two blocks for the last one (Mark, Roliça 227d83, 15 Dec 2026)
+    if (u.gone || ghosts.containsKey(u.id)) return k;
     return Math.min(Math.max(u.blocks, u.type.blocks), u.blocks + k);
   }
   /** The unit as the board shows it (hover cards follow the board, not the game; core standard "The board never runs
