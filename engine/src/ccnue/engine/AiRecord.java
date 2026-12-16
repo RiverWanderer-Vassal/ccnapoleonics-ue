@@ -37,8 +37,10 @@ public final class AiRecord implements ccue.ai.Record<Game, Action> {
   public String level() { return level; }
 
   /** The computer opponent of a level, as a core bot. */
-  public static Bot<Game, Action> bot(String level) {
-    if ("BERNABOT".equals(level)) return bernabot(1);
+  public static Bot<Game, Action> bot(String level) { return bot(level, TREES); }
+  /** The computer opponent of a level; BernaBot with {@code trees} trees. */
+  public static Bot<Game, Action> bot(String level, int trees) {
+    if ("BERNABOT".equals(level)) return bernabot(1, trees);
     if ("STRONGER".equals(level)) { LookaheadBot b = LookaheadBot.stronger(); return   // as the module plays it (15 Nov 2026)
       new Bot<Game, Action>() { public Action choose(Game g, Random r) { return b.choose(g, r); } public String reason() { return b.reason(); } }; }
     TurnPlanner b = new TurnPlanner(); return new Bot<Game, Action>() { public Action choose(Game g, Random r) { return b.choose(g, r); } public String reason() { return b.reason(); } };
@@ -46,10 +48,53 @@ public final class AiRecord implements ccue.ai.Record<Game, Action> {
 
   /**
    * Bernabot, the one computer opponent (Mark, 11 Dec 2026): the tree search ({@link Ismcts}) on the Stronger level, as
-   * {@link #TREES} root-parallel trees run on {@code threads} threads (the same answer on any number of threads, so records replay).
+   * {@code trees} root-parallel trees run on {@code threads} threads (the same answer on any number of threads, so records replay).
    */
-  public static Bot<Game, Action> bernabot(int threads) { Ismcts b = new Ismcts(); b.trees = TREES; b.threads = Math.max(1, threads); return b; }
-  static final int TREES = 3;
+  public static Bot<Game, Action> bernabot(int threads, int trees) {
+    Ismcts b = new Ismcts(); b.trees = Math.max(1, trees); b.threads = Math.max(1, threads);
+    // the iterations are shared out among the trees, so each tree gets the same: more trees, more search in the same time
+    b.iters = ITERS_PER_TREE * b.trees; b.epicIters = EPIC_ITERS_PER_TREE * b.trees; return b;
+  }
+  /** Each tree's iterations: 3 trees make the measured 600 (Epic 300). */
+  public static final int ITERS_PER_TREE = 200, EPIC_ITERS_PER_TREE = 100;
+  /** BernaBot's standard trees (a 4-core machine). */
+  public static final int TREES = 3;
+  /** At most this many trees. */
+  public static final int MAX_TREES = 8;
+  /**
+   * More cores, deeper search (Mark, 11 Dec 2026): one tree per spare core (one core is left for the display), at least
+   * {@link #TREES} and at most {@link #MAX_TREES}, with Settings' deeper search. Not recorded in the game: replays read
+   * the moves, and the training review reads BernaBot's reasons from the game's ".why" file ({@link #recorded}).
+   */
+  public static int treesFor(int cores) { return Math.max(TREES, Math.min(MAX_TREES, cores - 1)); }
+  /** Threads to run the trees on: one per spare core, at least 2, never more than the trees. */
+  public static int threadsFor(int cores, int trees) { return Math.max(1, Math.min(trees, Math.max(2, cores - 1))); }
+  /**
+   * The computer's own choices and reasons as the game saved them ("&lt;log&gt;.why", one line per computer action:
+   * {@code <history index>\t<side>\t<action>\t<reason>[\tUNDONE]}), by history index; undone lines left out.
+   */
+  public static Map<Integer, String[]> whyLines(List<String> lines) {
+    Map<Integer, String[]> m = new HashMap<>();
+    for (String l : lines) { String[] f = l.split("\t", -1); if (f.length < 4 || (f.length > 4 && "UNDONE".equals(f[4]))) continue;
+      try { m.put(Integer.parseInt(f[0]), new String[] { f[2], f[3] }); } catch (NumberFormatException e) { /* not a line */ } }
+    return m;
+  }
+  /**
+   * A bot that answers with the saved choice and reason where the game saved one ({@link #whyLines}), and asks
+   * {@code ask} elsewhere (Mark, 16 Dec 2026: save BernaBot's reason with each move rather than search again to rebuild it,
+   * so a review needs neither the same search nor the same machine).
+   */
+  public static Bot<Game, Action> recorded(Map<Integer, String[]> why, Bot<Game, Action> ask) {
+    return new Bot<Game, Action>() {
+      String reason;
+      public Action choose(Game g, Random r) {
+        String[] w = why.get(g.historySize());
+        if (w != null) { reason = w[1]; return Action.decode(w[0]); }
+        Action a = ask.choose(g, r); reason = ask.reason(); return a;
+      }
+      public String reason() { return reason; }
+    };
+  }
 
   @Override public Game fresh() { return new Game(scenario, new Random(0)); }
   /** Decoded afresh on every call: a replay consumes an action's recorded randomness. */

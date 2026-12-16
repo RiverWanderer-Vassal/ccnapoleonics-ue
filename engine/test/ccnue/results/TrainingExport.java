@@ -12,7 +12,7 @@ import java.util.*;
 /**
  * Training data from CCN UE games (cc-ue-core docs/training-mode.md): every decision of every game in the logs or saves
  * given, one JSON line each (position, options, choice, player or computer, the computer's reason, the player's
- * comment). With --ask-player the computer is also asked in the player's place, to measure how often it picks what the
+ * comment; BernaBot's reasons from the game's ".why" file beside it, where there is one). With --ask-player the computer is also asked in the player's place, to measure how often it picks what the
  * player picked.
  *
  *   java -cp <run-kit classes>:<VASSAL lib>/xz-*.jar ccnue.results.TrainingExport <.vlog|.vsav|folder>... [--ask-player] [--out rows.jsonl]
@@ -34,7 +34,10 @@ public final class TrainingExport {
       AiRecord rec = new AiRecord(sc, log.history);
       final String level = rec.level().isEmpty() ? "STANDARD" : rec.level();
       List<TrainingData.Row> r;
-      try { r = TrainingData.rows(rec, s -> AiRecord.bot(level), ask); } catch (RuntimeException e) { System.err.println("skip " + f + ": " + e); continue; }
+      // BernaBot's own choices and reasons as the game saved them beside the log, where it did (16 Dec 2026)
+      String n = f.getFileName().toString(); Path wf = f.resolveSibling((n.endsWith(".vlog") ? n.substring(0, n.length() - 5) : n) + ".why");
+      Map<Integer, String[]> why = Files.isRegularFile(wf) ? AiRecord.whyLines(Files.readAllLines(wf, StandardCharsets.UTF_8)) : new HashMap<>();
+      try { r = TrainingData.rows(rec, s -> AiRecord.recorded(why, AiRecord.bot(level)), ask); } catch (RuntimeException e) { System.err.println("skip " + f + ": " + e); continue; }
       String game = f.getFileName().toString().replace("\\", "\\\\").replace("\"", "\\\"");
       for (TrainingData.Row x : r) o.println("{\"game\":\"" + game + "\",\"scenario\":\"" + sc.code + "\"," + x.toJson().substring(1));
       games++; rows += r.size();
