@@ -1,3 +1,12 @@
+0.1.393 (16 Dec 2026) - Module name
+- The module is now called "Commands & Colors: Napoleonics - Ultimate Edition for Vassal" (Mark, 16 Dec 2026), in
+  Vassal's module list, the window title, About and the Start Screen. The description no longer repeats the name:
+  "Taking Napoleonics fun to another level!".
+- Vassal keeps each module's settings under its name: on the first opening under the new name, the settings of the old
+  one are carried over (look, Quick setup, lessons done, Start here), before any is read.
+- A game saved before the rename and opened through Vassal's own Load dialog may ask once whether to load a game made
+  with a different module: answer Yes, it loads as before.
+
 0.1.392 (16 Dec 2026) - The last block is the one that goes
 - A unit losing its last block no longer shows two blocks while it goes (Mark, 15 Dec 2026, Roliça, British turn 10:
   "two blocks show when only 1 remains ... It is the final block that should move ... and fade, not an additional
