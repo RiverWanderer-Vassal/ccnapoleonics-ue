@@ -1,3 +1,11 @@
+0.1.392 (16 Dec 2026) - The last block is the one that goes
+- A unit losing its last block no longer shows two blocks while it goes (Mark, 15 Dec 2026, Roliça, British turn 10:
+  "two blocks show when only 1 remains ... It is the final block that should move ... and fade, not an additional
+  block"). The unit eliminated stands with the blocks it still had until its dice have landed, then that block itself
+  moves toward the banner line of the side that wins it and fades (it used to lift up the screen whoever won it). A
+  unit losing several blocks now has each one leave the unit just as it goes, with no moment where a block is gone
+  before it is seen to go.
+
 0.1.391 (16 Dec 2026) - Zoom and figures only by hand
 - The Battle close-up (combat zoom) and its "in figures" part is now off on a new install and no Quick setup level turns it on (Mark,
   16 Dec 2026: "these settings should only be enabled manually in a kind of expert mode"). Switch it on yourself in

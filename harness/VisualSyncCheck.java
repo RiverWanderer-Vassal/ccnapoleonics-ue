@@ -24,7 +24,7 @@ import javax.swing.*;
  *   xvfb-run -a java -Dccnue.art=art -cp "/tmp/h:build/mod:$V/*" ccnue.ui.VisualSyncCheck [rolled steps, default 40]
  */
 public final class VisualSyncCheck {
-  static int rolled, held, outlines, prompts, banners, settled, logHeld, cards, ghosts;
+  static int rolled, held, outlines, prompts, banners, settled, logHeld, cards, ghosts, lastBlock;
   public static void main(String[] a) throws Exception {
     Standalone.setArt(System.getProperty("ccnue.art", "art"));
     ViewOptions.setQuiet(ViewOptions.Opt.SOUND, false);
@@ -38,8 +38,8 @@ public final class VisualSyncCheck {
     for (long qs = 41; rolled - direct < want / 2 && qs < 60; qs++) runQueued(qs, want / 2 - (rolled - direct));
     System.out.println("INTAKES: " + queued + " steps through the module's queue (" + bursts + " bursts from the other player, " + logSteps + " log steps, " + botSteps + " computer steps, " + flushes + " clicks that applied what waited, " + brisk + " times at the brisk pace; " + beatCount + " beats recorded, none before its cause)");
     System.out.println("VISUAL SYNC: " + rolled + " steps that rolled, " + held + " hits held until their dice landed, " + outlines + " attacks kept their outlines, "
-        + prompts + " choices waited, " + banners + " banner changes waited, " + logHeld + " battle log steps waited, " + cards + " hover cards told the strength drawn, " + ghosts + " units or Leaders gone stood until their dice landed, " + settled + " steps caught up exactly");
-    if (rolled == 0 || held == 0 || logHeld == 0 || cards == 0 || outlines == 0 || settled == 0 || ghosts == 0 || queued == 0 || bursts == 0 || flushes == 0) { System.out.println("FAIL too few cases"); System.exit(1); }
+        + prompts + " choices waited, " + banners + " banner changes waited, " + logHeld + " battle log steps waited, " + cards + " hover cards told the strength drawn, " + ghosts + " units or Leaders gone stood until their dice landed (" + lastBlock + " units with only the blocks still to fall), " + settled + " steps caught up exactly");
+    if (rolled == 0 || held == 0 || logHeld == 0 || cards == 0 || outlines == 0 || settled == 0 || ghosts == 0 || lastBlock == 0 || queued == 0 || bursts == 0 || flushes == 0) { System.out.println("FAIL too few cases"); System.exit(1); }
     System.out.println("VISUAL SYNC OK");
     System.exit(0);
   }
@@ -104,7 +104,15 @@ public final class VisualSyncCheck {
           Hex h0 = at0.get(q.id); if (!q.gone || h0 == null || q.exited) continue;
           if (b.diceUntil() <= System.currentTimeMillis() + 50) continue;
           if (!q.isLeader() && (b.held.get(q.id) == null)) continue;   // lost otherwise than to the dice
-          check(b.ghostAt(g, h0, q.isLeader()) != null, "step " + g.historySize() + ": " + q + " gone from the board before its dice have landed");
+          Piece gh = b.ghostAt(g, h0, q.isLeader());
+          check(gh != null, "step " + g.historySize() + ": " + q + " gone from the board before its dice have landed");
+          // the unit stands with the blocks still to fall, never more (Mark, Roliça 227d83, 15 Dec 2026: "two blocks show
+          // when only 1 remains"): the board draws shownBlocks of the copy ghostAt returns
+          if (gh != null && !q.isLeader()) {
+            int left = 0; long tNow = Clock.now(); for (long f : b.held.get(q.id)) if (f > tNow) left++;
+            check(b.shownBlocks(gh) == left, "step " + g.historySize() + ": " + q + " eliminated is drawn with " + b.shownBlocks(gh) + " blocks while " + left + " are still to fall");
+            lastBlock++;
+          }
           ghosts++;
         }
         { java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(Math.max(1, b.getWidth()), Math.max(1, b.getHeight()), java.awt.image.BufferedImage.TYPE_INT_ARGB);
