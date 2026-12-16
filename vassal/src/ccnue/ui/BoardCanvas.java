@@ -478,7 +478,7 @@ public final class BoardCanvas extends JComponent {
     if (moving.isEmpty()) { ((javax.swing.Timer) e.getSource()).stop(); followId = null; }
     repaint();
   });
-  // ---------------------------------------------------------------- lost blocks: the figure falls and fades (blocks lift away)
+  // ---------------------------------------------------------------- lost blocks: the figure falls and fades (blocks go toward the winner's banner line)
 
   final Map<Integer, Integer> lastBlocks = new HashMap<>();
   /** {image, x, y, start ms, scale, figure?} */
@@ -521,7 +521,11 @@ public final class BoardCanvas extends JComponent {
           for (int k = 0; k < when.length; k++) when[k] += k * 180L;
           for (int k = 0; k < was - now; k++) {
             double ox = (k - (was - now - 1) / 2.0) * R * 0.35;
-            losses.add(new Object[] { im, c.getX() + ox, c.getY() + R * 0.1, when[k], sc, figures, false });
+            // a block goes toward the banner line of the side that wins it (Mark, Roliça 227d83, 15 Dec 2026: "the final
+            // block ... should move towards the opposing banner line and fade"): down the screen when that side's track
+            // is at the bottom (as paintEdgeBanners places it), else up
+            double toward = (p.side.other() == Side.BOTTOM) != flipped ? 1 : -1;
+            losses.add(new Object[] { im, c.getX() + ox, c.getY() + R * 0.1, when[k], sc, figures, false, toward });
           }
           held.put(p.id, when);   // the blocks stay until their dice have landed
           // a unit eliminated stands as itself, label, strength and formation, until its dice have landed and its
@@ -674,7 +678,8 @@ public final class BoardCanvas extends JComponent {
         g.translate(x, y + h / 2 - 4); g.rotate(ang);
         g.drawImage(im, (int) (-w / 2), (int) (-h), (int) w, (int) h, null);
       } else {     // a block lifts away and fades
-        g.translate(x, y - 40 * t); double z = 1 + 0.25 * t;
+        double toward = o.length > 7 ? (Double) o[7] : -1;
+        g.translate(x, y + toward * R * 0.9 * t); double z = 1 + 0.25 * t;
         g.drawImage(im, (int) (-w * z / 2), (int) (-h * z / 2), (int) (w * z), (int) (h * z), null);
       }
       g.dispose();
