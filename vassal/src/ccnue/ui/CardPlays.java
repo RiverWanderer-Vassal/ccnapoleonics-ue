@@ -74,6 +74,8 @@ final class CardPlays {
     /** Where it stood once landed (board coordinates), and whether it goes from there to its place in the In Play corner
      *  ({@link #flights}) rather than off its player's edge. */
     Rectangle2D landed; boolean toCorner;
+    /** Taken from the Courier Rack (Epic), not played from the hand: a film plays it out of the rack ({@link #filmIn}). */
+    boolean rack;
     Play(BufferedImage im, Side side, boolean command, Card card, Tactician tac) { this.im = im; shown = im; this.side = side; this.command = command; this.card = card; this.tac = tac; }
     boolean done(long now) { return done(now, null); }
     boolean done(long now, Game g) {
@@ -120,6 +122,20 @@ final class CardPlays {
    *  (Mark, 17 Dec 2026, Epic Medellín film: "play to the board in the section"). */
   long holdMs() { return bc.film ? FILM_HOLD_MS : HOLD_MS; }
   static final int FILM_HOLD_MS = 3200;
+  /**
+   * A film of a wide battlefield (GameFilm) draws each Command card's flight onto the battlefield itself, from where it
+   * comes in the frame (Mark, 17 Dec 2026, Epic film: "cards played from hand "emerge" from the relevant icon. when the
+   * card is played from the Courier rack, the rack appears from the bottom right ... and the card plays from there"):
+   * this draws the card only once landed, and lists it in {@link #arriving} meanwhile.
+   */
+  boolean filmIn;
+  /** A Courier Rack card waits this long in the rack while the rack slides in, before it flies (films, filmIn). */
+  static final int RACK_IN_MS = 700;
+  /** The cards on their way in, as last painted (filmIn): the play, where it lands (board coordinates), its progress
+   *  (under 0: not yet set off). */
+  final List<Object[]> arriving = new ArrayList<>();
+  /** The last card taken from the Courier Rack still on the table, or null. */
+  Play rackPlay() { Play r = null; for (Play p : plays) if (p.command && p.rack) r = p; return r; }
   void startTimer() { if (ViewOptions.on(Opt.ANIMATION) && !timer.isRunning()) timer.start(); }
 
   // ---------------------------------------------------------------- following the log
@@ -141,7 +157,11 @@ final class CardPlays {
         case "log.turn": case "log.catchUpStart": case "log.catchUpEnd": sendOffAll(); break;
         case "log.initRoll": rollShownUntil = Math.max(rollShownUntil, now + BoardCanvas.rollStepMs()); break;   // the cards wait for it
         case "log.plays": case "log.rackTakes": case "log.mcgSubPlays":
-          if (a.length > 1 && a[0] instanceof Side && a[1] instanceof Card) command(g, (Side) a[0], (Card) a[1], now, anim); break;
+          if (a.length > 1 && a[0] instanceof Side && a[1] instanceof Card) {
+            command(g, (Side) a[0], (Card) a[1], now, anim);
+            if (m.key.equals("log.rackTakes")) fromRack(last((Card) a[1]), now, anim);
+          }
+          break;
         case "log.gbOwnPlays":
           if (a.length > 2 && a[0] instanceof Side && a[2] instanceof Card) command(g, (Side) a[0], (Card) a[2], now, anim); break;
         case "log.epicPlaysIn": case "log.epicPlaysCic": case "log.epicPlaysAsIn": case "log.epicPlaysAsCic":   // EPIC_ONEPASS: one line, the card and where it goes
@@ -150,6 +170,7 @@ final class CardPlays {
             Play p = last((Card) a[1]);
             if (p != null && a.length > 4 && a[4] instanceof Card) p.shown = CardFaces.layered(p.im, java.util.Collections.singletonList((Card) a[4]), null, true);   // a Counter-attack overprinted at once
             if (p != null && a.length > 3 && a[3] instanceof Flank) retarget(p, (Flank) a[3], null, now, anim);
+            if (p != null && a[1] == g.rackTakenFirst()) fromRack(p, now, anim);
           }
           break;
         case "log.epicSection":   // a card that names no section: it goes over the one chosen for it
@@ -229,9 +250,16 @@ final class CardPlays {
     p.auto = auto;   // it waits for the turn's other cards (EPIC, Grand Battles) and any initiative roll: release()
     plays.add(p);
   }
+  /** A card taken from the Courier Rack: in a film it waits in the rack while the rack slides in. */
+  void fromRack(Play p, long now, boolean anim) {
+    if (p == null) return;
+    p.rack = true;
+    if (filmIn && anim && rects.get(p) == null) p.t0 = now + RACK_IN_MS;
+  }
   void retarget(Play p, Flank f, Card sc, long now, boolean anim) {
     if (Objects.equals(p.flank, f)) { if (sc != null) p.sectionCard = sc; return; }
     Rectangle2D r = rects.get(p);
+    if (r == null && now < p.t0 + FLY_MS) { p.flank = f; if (sc != null) p.sectionCard = sc; return; }   // not yet shown: it simply flies to its section
     p.from = anim && r != null ? new Point2D.Double(r.getCenterX(), r.getCenterY()) : null;
     p.flank = f; if (sc != null) p.sectionCard = sc;
     if (anim && p.from != null) p.t0 = now; else p.t0 = now - FLY_MS;
@@ -404,6 +432,7 @@ final class CardPlays {
   static double ease(double t) { t = Math.max(0, Math.min(1, t)); return 1 - (1 - t) * (1 - t) * (1 - t); }
 
   void paint(Graphics2D g0) {
+    arriving.clear();
     Game g = bc.g(); if (g == null || plays.isEmpty()) return;
     long now = now();
     rects.clear();
@@ -435,6 +464,7 @@ final class CardPlays {
 
   void paintCommand(Graphics2D g0, Play p, Rectangle2D land, long now) {
     double t = (now - p.t0) / (double) FLY_MS;
+    if (filmIn && p.offAt == 0 && p.from == null && t < 1) { arriving.add(new Object[] { p, land, t }); return; }   // the film draws its way in
     Point2D to = new Point2D.Double(land.getCenterX(), land.getCenterY());
     Point2D from = p.from != null ? p.from : edgePoint(p.side, to.getX(), land.getHeight());
     double e = ease(t), sc = p.from != null ? 1 : 0.55 + 0.45 * e, alpha = 1;
