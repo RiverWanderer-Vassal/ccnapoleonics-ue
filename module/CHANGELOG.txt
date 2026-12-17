@@ -1,3 +1,9 @@
+0.1.400 (unreleased) - zoom back out with the whole board
+- 3D (tilted) view, at the table and in films: zooming back out of a battle close-up (or out with the wheel) shows the
+  whole battlefield at once. The sharp picture of the board covered only the part in view and the rest came a second
+  or two after the zoom ended, so pieces stood on the empty background (Mark, 17 Dec 2026, Epic Medellín film). The
+  whole board is now always drawn underneath at the window's size; the sharp picture still draws over it.
+
 0.1.399 (17 Dec 2026) - Epic Medellín film
 From Mark's notes on the film of his Epic Medellín game (17 Dec 2026):
 - Films of Epic and Grand Battles: the turn's Command cards are played onto the battlefield, the hand's card and the

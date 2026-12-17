@@ -2020,6 +2020,46 @@ public final class BoardCanvas extends JComponent {
     ty0 -= R * 1.1 * tilt.scaleAt((x0 + x1) / 2, y0);   // the far row's standing figures and their names
     return new Rectangle2D.Double(tx0, Math.max(0, ty0), tx1 - tx0, Math.min(viewH(), ty1) - Math.max(0, ty0));
   }
+  /**
+   * The whole tilted board at the window's fitted size, drawn under the sharp picture. TiltView's sharp picture covers
+   * only the part in view (a quarter more each way) and is remade on its worker after a zoom, so on the way back out of
+   * a close-up (or a wheel zoom out) the rest of the board came only after the zoom had ended: pieces stood on the empty
+   * background for a second or two (Mark, 17 Dec 2026, Epic Medellín film: "when zooming back out - make sure that all
+   * of the image is back on displayed before the viewer notices. At the moment the board is drawn after the image zooms
+   * out"). This picture is made at once (on this thread) and only when the board's look, the camera or the window
+   * changes, so the whole board is always there; the sharp one draws over it as soon as it is ready.
+   */
+  void paintUnderlay(Graphics2D g) {
+    double k = scale / Math.max(1e-6, userZoom);   // pixels per tilt unit with the board fitted to the window
+    if (k <= 0 || getWidth() <= 0) return;
+    double x0 = -R, y0 = -R, x1 = boardW() + R, y1 = boardH() + R;
+    Rectangle2D whole = tilt.tiltBounds(x0, y0, x1, y1);
+    Object key = Arrays.asList(layerKey(), tilt.toString(), Math.round(k * 1000));
+    if (underlay == null || !key.equals(underlayKey)) {
+      int w = (int) Math.ceil(whole.getWidth() * k), h = (int) Math.ceil(whole.getHeight() * k);
+      if (w <= 0 || h <= 0 || (long) w * h > ccue.ui.TiltView.MAX_PIXELS) return;
+      BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB_PRE);
+      Graphics2D ig = im.createGraphics();
+      try {
+        ig.setRenderingHints(g.getRenderingHints());
+        ig.scale(k, k); ig.translate(-whole.getX(), -whole.getY());
+        underTilt.forget();   // a new picture made now, never left to the worker
+        underTilt.setElevation(tilt.elevation()); underTilt.setup(boardW(), boardH(), R * 1.3, R);
+        underTilt.paintBoard(ig, layerKey(), this::paintBoard, x0, y0, x1, y1, whole, () -> { });
+      } finally { ig.dispose(); }
+      underlay = im; underlayKey = key; underlayAt = whole;
+    }
+    Graphics2D d = (Graphics2D) g.create();
+    try {
+      d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+      AffineTransform at = AffineTransform.getTranslateInstance(underlayAt.getX(), underlayAt.getY());
+      at.scale(underlayAt.getWidth() / underlay.getWidth(), underlayAt.getHeight() / underlay.getHeight());
+      d.drawImage(underlay, at, null);
+    } finally { d.dispose(); }
+  }
+  /** The camera that makes {@link #underlay} (TiltView keeps one picture per camera). */
+  final ccue.ui.TiltView underTilt = new ccue.ui.TiltView();
+  BufferedImage underlay; Object underlayKey; Rectangle2D underlayAt;
   /** The width and height that the view fits to the window: the board's, or the tilted board's. */
   double viewW() { if (!tilting()) return boardW(); tiltSetup(); return tilt.width(); }
   double viewH() { if (!tilting()) return boardH(); tiltSetup(); return tilt.height(); }
@@ -2050,6 +2090,7 @@ public final class BoardCanvas extends JComponent {
   void paintTilted(Graphics2D g) {
     tiltSetup();
     Rectangle2D view = new Rectangle2D.Double(-ox / scale, -oy / scale, getWidth() / scale, getHeight() / scale);
+    paintUnderlay(g);
     tilt.paintBoard(g, layerKey(), this::paintBoard, -R, -R, boardW() + R, boardH() + R, view, this::repaint);
     ProjectingGraphics pg = new ProjectingGraphics((Graphics2D) g.create(), tilt, ProjectingGraphics.Mode.PLANE);
     try {
