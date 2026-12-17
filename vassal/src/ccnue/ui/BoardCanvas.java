@@ -858,6 +858,11 @@ public final class BoardCanvas extends JComponent {
     if (!straight && !displaced && !gm.offBoard(to)) {
       List<Hex> legal = gm.route(p, from, to); if (legal != null) return legal;
     }
+    // a Leader moved outside combat (a Tactician card's or a Leader of Honor's move at the turn's end, Epic) moves: the
+    // legal way, never through the enemy (Mark, 17 Dec 2026, Epic Medellín film); only a retreat or an escape goes straight
+    if (straight && gm.phase() != Game.Phase.COMBAT && !gm.offBoard(to)) {
+      List<Hex> legal = gm.route(p, from, to); if (legal != null) return legal;
+    }
     // ... and straight back: each step into one of the two hexes behind, through units of either side (Czarnowo, 17 Nov
     // 2026, [t3.3.117]: "Retreating or escaping leaders should move directly back through one of the two hexes behind it.
     // Including through own units ... show this in the animation as well")
@@ -994,6 +999,8 @@ public final class BoardCanvas extends JComponent {
   public static boolean stepOfPlay(int from, int to) { return from >= 0 && to > from && to - from <= STEP_BURST; }
   /** Drawn for a film (GameFilm): no controls on the battlefield, and the animation timers' work done by {@link #filmTick}. */
   public boolean film;
+  /** A film shows the cards played on the battlefield, as at the table (Epic and Grand Battle films: Mark, 17 Dec 2026). */
+  public boolean filmCardPlays;
   /** A film's scale for screen-scale panels (frame height over 864). */
   public double filmU = 1;
   /** A film's effect choices (Make video; Mark, 2 Dec 2026: "animation and sound options to cover the available
@@ -1020,6 +1027,7 @@ public final class BoardCanvas extends JComponent {
     clouds.removeIf(cl -> cl.gone(now));
     placing.values().removeIf(m -> now - (Long) m[2] > PLACE_MS + 500);
     flares.removeIf(f -> now - (Long) f[2] > FLARE_MS);
+    if (filmCardPlays) { plays.tick(); plays.timer.stop(); }   // the cards on the battlefield, on the film clock
     if (camera.active()) { camera.timer().stop(); camera.tick(); }
     for (javax.swing.Timer t : new javax.swing.Timer[] { animTimer, moveTimer, lossTimer, cloudTimer, placeTimer, flareTimer, trayTimer }) t.stop();
     return busy() || camera.active();
@@ -1120,7 +1128,9 @@ public final class BoardCanvas extends JComponent {
   /** Draws the panel over the film's frame: {@code ox, oy} the battlefield's corner in the frame, {@code u} the film's
    *  scale. Placed beside the fight, clear of its units and dice (filmKeep). Its units are this game's blocks, as at the
    *  table, whatever the film's pieces; they lose their blocks as the battlefield's do. */
-  public void paintCombatPanel(Graphics2D g, double ox, double oy, double vw, double vh, double u) {
+  public void paintCombatPanel(Graphics2D g, double ox, double oy, double vw, double vh, double u) { paintCombatPanel(g, ox, oy, new Rectangle2D.Double(ox, oy, vw, vh), u); }
+  /** The same, the battlefield seen in the frame being {@code area} (a wide film's canvas is cropped to the frame). */
+  public void paintCombatPanel(Graphics2D g, double ox, double oy, Rectangle2D area, double u) {
     if (!panelUp()) return;
     Game gm = g(); if (gm == null || cpanel.roll >= gm.rolls.size()) return;
     CPanel c = cpanel; Combat.Roll r = gm.rolls.get(c.roll); long now = Clock.now();
@@ -1149,7 +1159,7 @@ public final class BoardCanvas extends JComponent {
     double hr = R * scaleAt(centre(c.ha)) * 1.1;
     keep.add(new Rectangle2D.Double(ox + pa.getX() - hr, oy + pa.getY() - hr, 2 * hr, 2 * hr));
     keep.add(new Rectangle2D.Double(ox + pb.getX() - hr, oy + pb.getY() - hr, 2 * hr, 2 * hr));
-    if (c.place == null) c.place = ccue.film.CombatPanel.place(l0.box.getWidth(), l0.box.getHeight(), new Rectangle2D.Double(ox, oy, vw, vh), keep, mid);
+    if (c.place == null) c.place = ccue.film.CombatPanel.place(l0.box.getWidth(), l0.box.getHeight(), area, keep, mid);
     ccue.film.CombatPanel.Layout l = ccue.film.CombatPanel.layout(c.place.getX(), c.place.getY(), u, faces.size(), Math.max(1, ct.lines.size()));
     Graphics2D q = ccue.film.CombatPanel.open(g, l, open);
     try {
@@ -1910,7 +1920,7 @@ public final class BoardCanvas extends JComponent {
     if (!clouds.isEmpty()) { long now = Clock.now(); for (CombatAnim.Cloud cl : clouds) cl.paint(g, now); }
     for (CombatAnim a : anims) { a.paint(g, R); keepClear(g, a.from); keepClear(g, a.to); }
     paintGuerrillas(g);
-    if (!film) plays.paint(g);   // the cards played (#157, #177); a film shows the card in play beside the battlefield
+    if (!film || filmCardPlays) plays.paint(g);   // the cards played (#157, #177); a film shows the card in play beside the battlefield
     paintManualDrag(g);
     paintCombatWindow(g);
     if (!flares.isEmpty()) paintFlares(g);
@@ -1985,6 +1995,31 @@ public final class BoardCanvas extends JComponent {
     if (!tilting()) return g2;
     tiltSetup(); return new ProjectingGraphics(g2, tilt, ProjectingGraphics.Mode.PLANE);
   }
+  /**
+   * What a film of a wide (Epic, Grand Battle) battlefield must keep in its frame, in view units (as {@link #viewW}): the
+   * hexes edge to edge, the edge tracks (Victory Banners, casualties) and, tilted, room above the far row for its standing
+   * pieces and their names. The board picture's margins and a tilted board's near corners outside it may be cropped (Mark,
+   * 17 Dec 2026, Epic Medellín film: "The Epic map can be zoomed slightly more. It is ok to crop the corners, as long as the
+   * hex board and pieces are not cropped (including casualties)"). Null before a game is shown.
+   */
+  Rectangle2D filmContent() {
+    Game gm = g(); if (gm == null) return null;
+    double x0 = Double.MAX_VALUE, x1 = -Double.MAX_VALUE, y0 = Double.MAX_VALUE, y1 = -Double.MAX_VALUE;
+    for (Hex h : gm.board.allHexes()) { Point2D c = centre(h); x0 = Math.min(x0, c.getX()); x1 = Math.max(x1, c.getX()); y0 = Math.min(y0, c.getY()); y1 = Math.max(y1, c.getY()); }
+    if (x0 > x1) return null;
+    double half = R * Math.sqrt(3) / 2 + 2;
+    x0 = Math.max(0, x0 - half); x1 = Math.min(boardW(), x1 + half);
+    if (band() > 0) { y0 = 0; y1 = boardH(); }   // the edge tracks have their own strips at the edges
+    else { y0 = Math.max(0, y0 - R * 1.6); y1 = Math.min(boardH(), y1 + R * 1.6); }   // ... or sit on the picture's margin
+    if (!tilting()) return new Rectangle2D.Double(x0, y0, x1 - x0, y1 - y0);
+    tiltSetup();
+    double tx0 = Double.MAX_VALUE, tx1 = -Double.MAX_VALUE, ty0 = Double.MAX_VALUE, ty1 = -Double.MAX_VALUE;
+    for (double[] c : new double[][] { { x0, y0 }, { x1, y0 }, { x0, y1 }, { x1, y1 } }) {
+      Point2D t = tilt.toTilt(c[0], c[1]); tx0 = Math.min(tx0, t.getX()); tx1 = Math.max(tx1, t.getX()); ty0 = Math.min(ty0, t.getY()); ty1 = Math.max(ty1, t.getY());
+    }
+    ty0 -= R * 1.1 * tilt.scaleAt((x0 + x1) / 2, y0);   // the far row's standing figures and their names
+    return new Rectangle2D.Double(tx0, Math.max(0, ty0), tx1 - tx0, Math.min(viewH(), ty1) - Math.max(0, ty0));
+  }
   /** The width and height that the view fits to the window: the board's, or the tilted board's. */
   double viewW() { if (!tilting()) return boardW(); tiltSetup(); return tilt.width(); }
   double viewH() { if (!tilting()) return boardH(); tiltSetup(); return tilt.height(); }
@@ -2047,7 +2082,7 @@ public final class BoardCanvas extends JComponent {
       if (!clouds.isEmpty()) { long now = Clock.now(); for (CombatAnim.Cloud cl : clouds) cl.paint(ug, now); }
       for (CombatAnim a : anims) { a.paint(ug, R); keepClear(ug, a.from); keepClear(ug, a.to); }
       paintGuerrillas(ug);
-      if (!film) plays.paint(ug);
+      if (!film || filmCardPlays) plays.paint(ug);
       paintCombatWindow(ug);
     } finally { ug.dispose(); tiltRaw = null; }
     ProjectingGraphics lg = new ProjectingGraphics((Graphics2D) g.create(), tilt, ProjectingGraphics.Mode.PLANE);

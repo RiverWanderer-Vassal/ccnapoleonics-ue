@@ -568,6 +568,36 @@ final class Tactics {
     return out;
   }
 
+  /** The way a Leader's default move goes to {@code to}, by the same rules as {@link #leaderHexes} (up to 3 hexes, not
+   *  through enemy units, stopping terrain ends it), nearest the straight line among the shortest: kept in
+   *  {@link Game#routes} so the board and films draw the legal way, never through the enemy (core standard "Moves along a
+   *  legal route"; Mark, 17 Dec 2026, Epic Medellín film [t12.5.733]: "the movement track follows a path through
+   *  enemy (illegal) ... should follow a legal path"). Null if there is none. */
+  static List<Hex> leaderWay(Game g, Piece l, Hex to) {
+    if (l.hex == null || to == null) return null;
+    Map<Hex, Integer> dist = new HashMap<>(); Map<Hex, Hex> prev = new HashMap<>(); Deque<Hex> q = new ArrayDeque<>();
+    dist.put(l.hex, 0); q.add(l.hex);
+    final double ax = l.hex.x(), ay = l.hex.r * 1.732, bx = to.x(), by = to.r * 1.732;
+    while (!q.isEmpty()) {
+      Hex h = q.poll(); int d = dist.get(h);
+      if (h.equals(to)) break;
+      if (d == 3) continue;
+      if (d > 0 && g.stopTerrain(g.board.terrain(h))) continue;
+      List<Hex> ns = new ArrayList<>(g.board.neighbours(h));
+      ns.sort(Comparator.comparingDouble(n -> Game.lineDist(n, ax, ay, bx, by)));
+      for (Hex n : ns) {
+        if (dist.containsKey(n) || g.impassable(n, l)) continue;
+        Piece u = g.unitAt(n); if (u != null && u.side != l.side) continue;
+        Piece el = g.leaderAt(n); if (el != null && el != l && el.side != l.side && g.option(Game.REVIEW_1118)) continue;
+        dist.put(n, d + 1); prev.put(n, h); q.add(n);
+      }
+    }
+    if (!prev.containsKey(to)) return null;
+    LinkedList<Hex> way = new LinkedList<>();
+    for (Hex h = to; h != null; h = prev.get(h)) way.addFirst(h);
+    return way;
+  }
+
   // ------------------------------------------------------------------ the window
 
   static final class WindowProc implements Game.Proc {
@@ -673,6 +703,7 @@ final class Tactics {
       Hex h = Board.parse(a.arg(0)); if (!hexes.contains(h)) return false;
       Piece p = g.piece(pid);
       Piece rider = p.isLeader() ? null : rider(g, p);
+      if ("DEFAULT".equals(what) && p.isLeader()) { List<Hex> way = leaderWay(g, p, h); g.routes.remove(p.id); if (way != null) g.routes.put(p.id, way); }   // the legal way, for the board's animation
       p.hex = h; if (rider != null) rider.hex = h;
       g.log("log.tacMoved." + what, Msg.p(p), h);
       g.refreshObjectives();
