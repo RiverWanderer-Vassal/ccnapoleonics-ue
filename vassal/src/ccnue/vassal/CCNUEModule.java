@@ -488,10 +488,14 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       ScenarioBrowser.computerOpponent = !PUBLIC;   // the public build has no computer opponent (Mark, 23 Nov 2026)
       opt(gm, PREFS_TAB, ds, sideLabels[0]); opt(gm, PREFS_TAB, sm, modes[0]); if (ScenarioBrowser.computerOpponent) opt(gm, PREFS_TAB, dop, opps[0]); opt(gm, PREFS_TAB, dw, whereLabels[0]);
       if (ScenarioBrowser.computerOpponent) subOf(dop, ds, () -> !sideLabels[0].equals(ds.getValueString()));   // a computer opponent plays the other side
-      if (ScenarioBrowser.computerOpponent) {   // BernaBot as on a 4-core machine unless the player asks for more (Mark, 11 Dec 2026)
+      if (ScenarioBrowser.computerOpponent) {   // BernaBot's deeper search (Mark, 11 and 17 Dec 2026)
         VASSAL.configure.BooleanConfigurer deep = new VASSAL.configure.BooleanConfigurer("ccnue.BOT_DEEPER", I18n.t("ui.prefs.botDeeper"), true);
-        opt(gm, PREFS_TAB, deep, Boolean.FALSE); subOf(deep, dop, () -> !opps[0].equals(dop.getValueString()));
-        Runnable ap = () -> botDeeper = Boolean.TRUE.equals(deep.booleanValue()); ap.run(); prefsApply.add(ap);
+        // On by default (8 trees beat 3, 53.6% of 1,446 paired games; Mark, 17 Dec 2026); a computer with 4 cores or fewer
+        // cannot run more than the standard 3 searches, so there it is off and greyed (Mark, 17 Dec 2026).
+        boolean roomy = AiRecord.treesFor(Runtime.getRuntime().availableProcessors()) > AiRecord.TREES;
+        opt(gm, PREFS_TAB, deep, Boolean.TRUE); if (!roomy) deep.setValue(Boolean.FALSE);
+        subOf(deep, dop, () -> roomy && !opps[0].equals(dop.getValueString()));
+        Runnable ap = () -> botDeeper = roomy && Boolean.TRUE.equals(deep.booleanValue()); ap.run(); prefsApply.add(ap);
       }
       java.util.function.BooleanSupplier person = () -> !sideLabels[0].equals(ds.getValueString()) && (!ScenarioBrowser.computerOpponent || opps[0].equals(dop.getValueString()));
       subOf(dw, ds, person); subOf(dw, dop, person);   // a person: either may change it
