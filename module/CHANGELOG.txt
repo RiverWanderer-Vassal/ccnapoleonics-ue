@@ -1,3 +1,9 @@
+0.1.394 (17 Dec 2026) - Line of sight on top
+- The line of sight (its line, the red crosses, the end marks and the "Line of sight clear, range…" label) is now drawn
+  above everything on the battlefield (Mark, 17 Dec 2026: "LoS label and indication line / arrows should always be
+  uppermost"). In the 3D view the blocks standing in front used to hide the line and its label; they no longer do. Flat,
+  it is also drawn above the retreat labels. A core standard for every UE module.
+
 0.1.393 (16 Dec 2026) - Module name
 - The module is now called "Commands & Colors: Napoleonics - Ultimate Edition for Vassal" (Mark, 16 Dec 2026), in
   Vassal's module list, the window title, About and the Start Screen. The description no longer repeats the name:
