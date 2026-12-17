@@ -144,7 +144,7 @@ public final class ViewOptions {
   public static Group groupOfKey(String key) {
     String k = key == null ? "" : key.startsWith("ccnue.") ? key.substring(6) : key;
     switch (k) {
-      case "PIECES": case "EDGE_BANNERS_V4V5": case "STYLE": case "PLACE_NAMES": return Group.LOOK;
+      case "PIECES": case "EDGE_BANNERS_V4V5": case "STYLE": case "PLACE_NAMES": case "GRAPHICS": return Group.LOOK;
       case "CHOICE_BUBBLE_2": case "DOUBLE_CLICK": case "NO_BATTLE_SIGN_LABEL": return Group.MOVE;
       case "DICE_ANIMATION_2": case "BATTLE_CLOSEUP_2": case "DICE_MODE_52": return Group.COMBAT;
       case "HAND_WINDOWS_LABEL": case "HAND_LAYOUT": case "CA_OVERPRINT": case "CA_OVERPRINT_2": return Group.CARDS;
@@ -165,7 +165,19 @@ public final class ViewOptions {
   private static final List<Runnable> listeners = new ArrayList<>();
   private ViewOptions() {}
 
-  public static boolean on(Opt o) { return !locked.contains(o) && vals.getOrDefault(o, o.def); }
+  public static boolean on(Opt o) { return !locked.contains(o) && !heavyOff(o) && vals.getOrDefault(o, o.def); }
+  /** The heavy options (core GraphicsPower, "Light graphics on slow computers"; Mark, 17 Dec 2026: "can we disable some
+   *  options, like the more intensive graphics on computers that don't have the horsepower"; "not just allow - actually
+   *  turn off and grey out the option to switch it on"): off and greyed while this computer is judged too slow (or
+   *  Preferences › Graphics is Light). The lighter way takes their place: blocks, the flat battlefield, dice in the tray,
+   *  arrows for moves. The player's saved choice is kept. Never in a film, which is drawn off the screen at its own pace. */
+  public static final Set<Opt> HEAVY = EnumSet.of(Opt.TILT, Opt.FIGURES, Opt.BATTLE_CLOSEUP, Opt.DICE_ON_BOARD, Opt.MOVE_ANIM, Opt.ANIMATION);
+  /** Is this heavy option off for light graphics just now (greyed, with {@link #lightTip()} as its hover)? */
+  public static boolean heavyOff(Opt o) { return HEAVY.contains(o) && ccue.ui.GraphicsPower.light() && !Clock.filming(); }
+  /** The hover of an option greyed for light graphics. */
+  public static String lightTip() { return I18n.t(ccue.ui.GraphicsPower.mode() == ccue.ui.GraphicsPower.Mode.LIGHT ? "ui.light.tipSet" : "ui.light.tipSlow"); }
+  /** Tell the listeners (menus, the battlefield) that light graphics came or went. */
+  public static void lightChanged() { for (Runnable r : new ArrayList<>(listeners)) r.run(); }
   /** Options this build does not offer: off, and left out of the menus and preferences (CCN 5.2, Mark 20 Nov 2026: "no
    *  special effects beyond the sounds found in v5"). */
   private static final Set<Opt> locked = EnumSet.noneOf(Opt.class);

@@ -4453,5 +4453,14 @@
  "ui.sound.KEY": "Solo momentos clave",
  "ui.sound.OFF": "Desactivados",
  "opt.VB_FORMAL.tip": "Los objetivos que este escenario describe con sus propias palabras se juegan como los definen las Victory Banner Explanations de GMT (expansiones 5 y 7): una ruptura solo con una unidad que empezó su turno en ese hexágono de la línea base enemiga; presión del tiempo (tras una carta de Exploración, un Estandarte de Victoria permanente en lugar de la segunda carta robada, nunca el estandarte ganador); un objetivo de Estandarte de Victoria temporal se gana en el momento en que se ocupa. Desactivado: como dicen las notas del escenario. Las reglas especiales del escenario indican qué cambia.",
- "opt.SQ_ORIGINAL.tip": "La cantera de arena tal como la definía el reglamento antes de la edición de 2026: la infantería que combate hacia ella tira 1 dado menos solo en cuerpo a cuerpo (ninguno menos a distancia), y la infantería que combate desde ella tira 1 dado menos a distancia y en cuerpo a cuerpo. Desactivado: la tabla de efectos del terreno de 2026 (infantería 1 dado menos a distancia hacia ella, ninguno desde ella)."
+ "opt.SQ_ORIGINAL.tip": "La cantera de arena tal como la definía el reglamento antes de la edición de 2026: la infantería que combate hacia ella tira 1 dado menos solo en cuerpo a cuerpo (ninguno menos a distancia), y la infantería que combate desde ella tira 1 dado menos a distancia y en cuerpo a cuerpo. Desactivado: la tabla de efectos del terreno de 2026 (infantería 1 dado menos a distancia hacia ella, ninguno desde ella).",
+ "ui.light.pref": "Gráficos",
+ "ui.light.AUTO": "Automático (ligero en un ordenador lento)",
+ "ui.light.FULL": "Completos",
+ "ui.light.LIGHT": "Ligero (sin campo de batalla 3D, figuras, primeros planos, dados lanzados ni animación)",
+ "ui.light.tipSlow": "Desactivado: este ordenador dibuja el campo de batalla demasiado despacio. Preferencias › Gráficos: Completos lo vuelve a activar.",
+ "ui.light.tipSet": "Desactivado: Preferencias › Gráficos está en Ligero.",
+ "ui.light.menu": "Gráficos ligeros: las opciones pesadas están desactivadas",
+ "ui.light.now": "Este ordenador dibuja el campo de batalla despacio, así que los gráficos pesados están desactivados (Preferencias › Gráficos).",
+ "ui.light.figures": "Las figuras están desactivadas: se muestran bloques."
 }

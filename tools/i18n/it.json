@@ -4453,5 +4453,14 @@
  "ui.sound.KEY": "Solo momenti chiave",
  "ui.sound.OFF": "Disattivati",
  "opt.VB_FORMAL.tip": "Gli obiettivi che questo scenario descrive con parole proprie si giocano come li definiscono le Victory Banner Explanations di GMT (espansioni 5 e 7): uno sfondamento solo da un'unità che ha iniziato il turno su quell'esagono della linea di base nemica; pressione del tempo (dopo una carta Esplorazione, uno Stendardo di Vittoria permanente invece della seconda carta pescata, mai lo stendardo della vittoria); un obiettivo di Stendardo di Vittoria temporaneo si ottiene nel momento in cui viene occupato. Disattivata: come dicono le note dello scenario. Le regole speciali dello scenario indicano cosa cambia.",
- "opt.SQ_ORIGINAL.tip": "La cava di sabbia come la definiva il regolamento prima dell'edizione 2026: la fanteria che combatte verso di essa tira 1 dado in meno solo in mischia (nessuno in meno a distanza), e la fanteria che combatte da essa tira 1 dado in meno a distanza e in mischia. Disattivata: la tabella degli effetti del terreno 2026 (fanteria 1 dado in meno a distanza verso di essa, nessuno da essa)."
+ "opt.SQ_ORIGINAL.tip": "La cava di sabbia come la definiva il regolamento prima dell'edizione 2026: la fanteria che combatte verso di essa tira 1 dado in meno solo in mischia (nessuno in meno a distanza), e la fanteria che combatte da essa tira 1 dado in meno a distanza e in mischia. Disattivata: la tabella degli effetti del terreno 2026 (fanteria 1 dado in meno a distanza verso di essa, nessuno da essa).",
+ "ui.light.pref": "Grafica",
+ "ui.light.AUTO": "Automatica (leggera su un computer lento)",
+ "ui.light.FULL": "Completa",
+ "ui.light.LIGHT": "Leggera (niente campo di battaglia 3D, figure, primi piani, dadi lanciati o animazioni)",
+ "ui.light.tipSlow": "Disattivato: questo computer disegna il campo di battaglia troppo lentamente. Preferenze › Grafica: Completa lo riattiva.",
+ "ui.light.tipSet": "Disattivato: Preferenze › Grafica è impostata su Leggera.",
+ "ui.light.menu": "Grafica leggera: le opzioni pesanti sono disattivate",
+ "ui.light.now": "Questo computer disegna il campo di battaglia lentamente, quindi la grafica pesante è disattivata (Preferenze › Grafica).",
+ "ui.light.figures": "Le figure sono disattivate: vengono mostrati i blocchi."
 }

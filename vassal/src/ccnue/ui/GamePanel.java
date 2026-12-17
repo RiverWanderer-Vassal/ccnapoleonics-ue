@@ -463,6 +463,10 @@ public final class GamePanel extends JPanel {
         JMenuItem ch = new JMenuItem(I18n.t("ui.changed.menu")); ch.setToolTipText(Tip.wrap(I18n.t("ui.changed.menuTip")));
         ch.addActionListener(ev -> changedSettings.run()); top.add(ch); top.addSeparator();
       }
+      if (ccue.ui.GraphicsPower.light()) {   // light graphics: one line at the top says so, and where to change it
+        JMenuItem lt = new JMenuItem(I18n.t("ui.light.menu")); lt.setEnabled(false); lt.setToolTipText(Tip.wrap(ViewOptions.lightTip()));
+        top.add(lt); top.addSeparator();
+      }
       for (ViewOptions.Opt o : ViewOptions.Opt.values()) {
         JMenu m = in.apply(ViewOptions.group(o));
         if (ViewOptions.GAME.contains(o) || o == ViewOptions.Opt.AUTO_LOG || ViewOptions.MANUAL.contains(o)) continue;   // game options are under More...; every game is logged; Manual's under More… › Manual
@@ -482,7 +486,9 @@ public final class GamePanel extends JPanel {
           ButtonGroup bg = new ButtonGroup(); boolean shown = ViewOptions.on(ViewOptions.Opt.COMBAT_WINDOW);
           for (boolean table : new boolean[] { true, false }) {
             JRadioButtonMenuItem it = new JRadioButtonMenuItem(SUB + I18n.t(table ? "ui.diceWhere.TABLE" : "ui.diceWhere.TRAY"), ViewOptions.on(o) == table);
-            it.setEnabled(shown); it.addActionListener(ev -> ViewOptions.setQuiet(o, table)); bg.add(it); m.add(it);
+            it.setEnabled(shown && !(table && ViewOptions.heavyOff(o)));   // light graphics: the dice go to the tray (Mark, 17 Dec 2026)
+            if (table && ViewOptions.heavyOff(o)) it.setToolTipText(Tip.wrap(ViewOptions.lightTip()));
+            it.addActionListener(ev -> ViewOptions.setQuiet(o, table)); bg.add(it); m.add(it);
           }
           continue;
         }
@@ -528,6 +534,7 @@ public final class GamePanel extends JPanel {
           JMenu pm = new JMenu(I18n.t("ui.pieces")); ButtonGroup pg = new ButtonGroup();
           for (String mode : ViewOptions.pieceModes()) {
             JRadioButtonMenuItem pi = new JRadioButtonMenuItem(ViewOptions.pieceName(mode), mode.equals(ViewOptions.pieces()));
+            if ("FIGURES".equals(mode) && ViewOptions.heavyOff(ViewOptions.Opt.FIGURES)) { pi.setEnabled(false); pi.setToolTipText(Tip.wrap(ViewOptions.lightTip())); }   // light graphics
             pi.addActionListener(ev -> { ViewOptions.setPieces(mode); board.repaint(); });
             pg.add(pi); pm.add(pi);
           }
@@ -537,6 +544,10 @@ public final class GamePanel extends JPanel {
         JCheckBoxMenuItem it = new JCheckBoxMenuItem((parent != null || o == ViewOptions.Opt.FIGURE_BASES ? SUB : "") + o.text(), o == ViewOptions.Opt.LOG_POINTERS && !ViewOptions.chosen(o) ? !c.otherPlayerConnected() : ViewOptions.on(o)); /* log pointers until chosen: on for a game by email (Mark, 22 Nov 2026) */
         if (parent != null) it.setEnabled(ViewOptions.on(parent));   // a sub-option: only with its parent on (Mark, 14 Dec 2026)
         if (o == ViewOptions.Opt.FIGURE_BASES) it.setEnabled(ViewOptions.on(ViewOptions.Opt.FIGURES));   // figures only: greyed otherwise
+        if (ViewOptions.heavyOff(o) || parent != null && ViewOptions.heavyOff(parent)) {   // light graphics (Mark, 17 Dec 2026: "turn off and
+          // grey out the option to switch it on"): off, greyed, the hover says why
+          it.setEnabled(false); it.setToolTipText(Tip.wrap(ViewOptions.lightTip()));
+        }
         it.addActionListener(ev -> ViewOptions.setQuiet(o, it.isSelected()));
         m.add(it);
         if (o == ViewOptions.Opt.PLACE_LABELS) {   // Place names during the game: Show / Hide (Mark, 10 Nov 2026, Q28)

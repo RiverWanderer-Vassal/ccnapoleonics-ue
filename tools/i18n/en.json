@@ -4453,5 +4453,14 @@
  "ui.sound.KEY": "Key moments only",
  "ui.sound.OFF": "Off",
  "opt.VB_FORMAL.tip": "The objectives this scenario describes in its own words are played as GMT's Victory Banner Explanations define them (Expansions 5 and 7): a Breakthrough exit only by a unit that started its turn on that enemy baseline hex; Time Pressure (after a Scout card, a Permanent Victory Banner in place of the second card drawn, never the winning banner); a Temporary Victory Banner Objective gained the moment it is occupied. Off: as the scenario's notes say. The scenario's special rules list what changes.",
- "opt.SQ_ORIGINAL.tip": "The Sand Quarry as the rule book defined it before the 2026 printing: infantry battling into it roll 1 die fewer in melee only (none fewer in ranged combat), and infantry battling out of it roll 1 die fewer in ranged and melee combat. Off: the 2026 Terrain Effects Chart (infantry 1 die fewer in ranged combat into it, none battling out)."
+ "opt.SQ_ORIGINAL.tip": "The Sand Quarry as the rule book defined it before the 2026 printing: infantry battling into it roll 1 die fewer in melee only (none fewer in ranged combat), and infantry battling out of it roll 1 die fewer in ranged and melee combat. Off: the 2026 Terrain Effects Chart (infantry 1 die fewer in ranged combat into it, none battling out).",
+ "ui.light.pref": "Graphics",
+ "ui.light.AUTO": "Automatic (light on a slow computer)",
+ "ui.light.FULL": "Full",
+ "ui.light.LIGHT": "Light (no 3D battlefield, figures, close-ups, thrown dice or animation)",
+ "ui.light.tipSlow": "Off: this computer draws the battlefield too slowly for it. Preferences › Graphics: Full switches it back on.",
+ "ui.light.tipSet": "Off: Preferences › Graphics is set to Light.",
+ "ui.light.menu": "Light graphics: the heavy options are off",
+ "ui.light.now": "This computer draws the battlefield slowly, so the heavy graphics are off (Preferences › Graphics).",
+ "ui.light.figures": "Figures are off: blocks are shown."
 }
