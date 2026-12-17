@@ -60,6 +60,7 @@ final class Epic {
       g.epicCards = new Card[] { c, g.epicRackFirst }; g.epicSec = new Flank[2];
       preset(g, 0, g.epicHandSec); preset(g, 1, g.epicRackSec);
       g.epicRackFirst = null; g.epicRackWasFirst = true;
+      if (g.players() >= 4) { assignDecision(g); return; }
       nextSection(g); return;
     }
     g.epicCards = new Card[] { c, null }; g.epicSec = new Flank[2];
@@ -182,6 +183,21 @@ final class Epic {
       }
       opts.add(g.epicCards.length > 1 ? a0 + "," + a1 : a0);
     }
+    if (onePass(g)) {   // EPIC_ONEPASS_ALL: the sections given with the cards name their commanders
+      LinkedHashSet<String> k = new LinkedHashSet<>();
+      for (String o : opts) {
+        String[] p = o.split(","); boolean fits = true;
+        for (int i = 0; i < g.epicCards.length && fits; i++) {
+          Flank want = i < g.epicSec.length ? g.epicSec[i] : null;
+          if (want == null) continue;
+          String x = p[Math.min(i, p.length - 1)];
+          Flank at = GrandBattle.on(g) ? GrandBattle.flank(x) : sectionOfSeat(g, x);
+          if (at != want && !(at == null && "CIC".equals(x) && multi(g.epicCards[i]))) fits = false;
+        }
+        if (fits) k.add(o);
+      }
+      if (!k.isEmpty()) opts = k;
+    }
     if (opts.isEmpty()) {   // no legal split (e.g. two cards for one section): the first card's commander takes both, as for two players
       String a0 = holders(g, g.epicCards[0]).get(0); opts.add(g.epicCards.length > 1 ? a0 + "," + a0 : a0);
     }
@@ -203,6 +219,7 @@ final class Epic {
     if (GrandBattle.on(g)) {
       int n = g.epicCards.length; g.epicOwn = new boolean[n]; g.epicCmd = new int[n]; g.epicHalf = new Integer[n];
       Arrays.fill(g.epicCmd, g.command);   // the CIC's hand at the start of the turn
+      if (onePass(g)) { logPlays(g); autoFirst(g); }
       GrandBattle.afterAssign(g); return;
     }
     nextSection(g);
@@ -235,7 +252,8 @@ final class Epic {
   }
   static void nextSection(Game g) {
     if (onePass(g)) for (int i = 0; i < g.epicCards.length; i++)   // a section given with a card, no longer open now both cards are known: asked
-      if (g.epicSec[i] != null && needsSection(g.epicCards[i]) && !sectionOptions(g, i).contains(g.epicSec[i])) g.epicSec[i] = null;
+      if (g.epicSec[i] != null && needsSection(g.epicCards[i]) && !sectionOptions(g, i).contains(g.epicSec[i])
+          && !(g.epicSeat != null && i < g.epicSeat.length && sectionOfSeat(g, g.epicSeat[i]) != null)) g.epicSec[i] = null;   // (a commander's own section stays)
     for (int i = 0; i < g.epicCards.length; i++) {
       if (g.epicCards[i].section || g.epicSec[i] != null) continue;
       if (g.epicCards[i].takeCommandFlank() != null) { g.epicSec[i] = g.epicCards[i].takeCommandFlank(); continue; }
@@ -273,16 +291,30 @@ final class Epic {
    * line says what it copies, and a card whose orders are automatic (Force March) is ordered first ([t10.2.590]).
    */
   static final String ONE_PASS = "EPIC_ONEPASS";
-  static boolean onePass(Game g) { return g.option(ONE_PASS) && on(g) && g.players() < 4 && !TwoBoards.on(g) && !GrandBattle.on(g) && g.solo == null; }
+  static boolean onePass(Game g) {
+    return g.option(ONE_PASS) && on(g) && !TwoBoards.on(g) && g.solo == null && ((g.players() < 4 && !GrandBattle.on(g)) || g.option(ONE_PASS_ALL));
+  }
+  /** EPIC_ONEPASS_ALL (Mark, 17 Dec 2026: "command card play is identical in the official game (at least) for all player
+   *  counts"): the one-pass card play in EPIC with 4 to 8 players and in Grand Battles too. With 6 and 8 players the
+   *  section given with a card is its commander's; in Grand Battles every card the CIC hands out (a multi-section card
+   *  too) goes to the commander of the section given with it. New games and upgradable. Not two boards, not CDG solo. */
+  static final String ONE_PASS_ALL = "EPIC_ONEPASS_ALL";
   /** A card that names no section of its own and is not a multi-section card: its section is chosen. */
   static boolean needsSection(Card c) { return c != null && !c.section && c.takeCommandFlank() == null; }
+  /** As {@link #needsSection(Card)}; in Grand Battles a card with more than one commander who may receive it (a Tactic or
+   *  multi-section card): the section given is its commander's. */
+  static boolean needsSection(Game g, Card c) {
+    if (c == null) return false;
+    if (GrandBattle.on(g)) return GrandBattle.holders(g, c).size() > 1;
+    return needsSection(c);
+  }
   /** "SEC:LEFT" (or "LEFT") at argument k of the action, or null. */
   static Flank secArg(Action a, int k) {
     String x = a.arg(k); if (x == null) return null;
     if (x.startsWith("SEC:")) x = x.substring(4);
     try { return Flank.valueOf(x); } catch (IllegalArgumentException e) { return null; }
   }
-  static void preset(Game g, int i, Flank f) { if (f != null && needsSection(g.epicCards[i])) g.epicSec[i] = f; }
+  static void preset(Game g, int i, Flank f) { if (f != null && needsSection(g, g.epicCards[i])) g.epicSec[i] = f; }
   /** The sections card i may go to now that both cards are known (as nextSection offers them). */
   static List<Flank> sectionOptions(Game g, int i) {
     List<Flank> opts = allowed(g, i);
@@ -292,17 +324,29 @@ final class Epic {
   /** The sections card c may be given as it is played: the other card of the turn (if chosen) and its section count.
    *  Empty when c needs no section or the game does not play that way. */
   static List<Flank> sectionChoices(Game g, Card c) {
-    if (!onePass(g) || !needsSection(c)) return Collections.emptyList();
+    if (onePass(g) && GrandBattle.on(g) && g.epicStage == 5 && g.gbSeat != null)   // a Corps Commander's own card: its half, LEFT / RIGHT
+      return c != null && GrandBattle.ownNeedsHalf(c) ? Arrays.asList(Flank.LEFT, Flank.RIGHT) : Collections.<Flank>emptyList();
+    if (!onePass(g) || !needsSection(g, c)) return Collections.emptyList();
     Card other = null; Flank otherSec = null;
     if (g.epicCards != null && g.epicCards.length > 0 && g.epicCards[0] != null && g.phase() == Game.Phase.ORDER && g.epicStage == 1) { other = g.epicCards[0]; otherSec = g.epicSec[0]; }
     else if (g.epicRackFirst != null) { other = g.epicRackFirst; otherSec = g.epicRackSec; }
+    if (GrandBattle.on(g)) {   // a section whose commander may receive it, not the one the other card goes to
+      Flank taken = other == null ? null : sectionOf(other) != null ? sectionOf(other) : other.takeCommandFlank() != null ? other.takeCommandFlank() : otherSec;
+      List<Flank> l = new ArrayList<>();
+      for (String x : GrandBattle.holders(g, c)) { Flank f = GrandBattle.flank(x); if (f != null && f != taken && !l.contains(f)) l.add(f); }
+      return l;
+    }
     Card[] cs = other == null ? new Card[] { c } : new Card[] { c, other };
     Flank[] ss = other == null ? new Flank[1] : new Flank[] { null, otherSec };
-    Card[] oc = g.epicCards; Flank[] os = g.epicSec;
+    Card[] oc = g.epicCards; Flank[] os = g.epicSec; List<Flank> l;
     try {
       g.epicCards = cs; g.epicSec = ss;
-      return sectionOptions(g, 0);
+      l = sectionOptions(g, 0);
     } finally { g.epicCards = oc; g.epicSec = os; }
+    if (g.players() == 6 && other != null && multi(other) && l.size() > 1) {   // six players: the CIC plays the multi-section card, so this one goes to another commander
+      List<Flank> k = new ArrayList<>(l); k.remove(g.cicSection()); if (!k.isEmpty()) l = k;
+    }
+    return l;
   }
   /** The hand cards that may go with rack card r (the pair rule, as for the second card; not a Section card for the
    *  section r was given). */
@@ -335,7 +379,7 @@ final class Epic {
     Card c = Card.valueOf(a.arg(0));
     if (!rackFirstChoices(g).contains(c)) throw g.err("err.notOnRack");
     g.rack.remove(c); g.epicRackFirst = c;
-    g.epicRackSec = needsSection(c) ? secArg(a, 2) : null;
+    g.epicRackSec = needsSection(g, c) ? secArg(a, 2) : null;
     Decision d = g.dec(Kind.PLAY_CARD, g.active, "prompt.handAfterRack", g.active, c);
     d.cards.addAll(handPartners(g, c));
     g.decision = d;
@@ -365,6 +409,11 @@ final class Epic {
     if (g.epicCards.length < 2 || !automatic(g, 1) || automatic(g, 0)) return;
     Card c = g.epicCards[0]; g.epicCards[0] = g.epicCards[1]; g.epicCards[1] = c;
     Flank f = g.epicSec[0]; g.epicSec[0] = g.epicSec[1]; g.epicSec[1] = f;
+    if (g.epicSeat != null && g.epicSeat.length > 1) { String x = g.epicSeat[0]; g.epicSeat[0] = g.epicSeat[1]; g.epicSeat[1] = x; }
+    if (g.epicOwn != null && g.epicOwn.length > 1) { boolean x = g.epicOwn[0]; g.epicOwn[0] = g.epicOwn[1]; g.epicOwn[1] = x; }
+    if (g.epicCmd != null && g.epicCmd.length > 1) { int x = g.epicCmd[0]; g.epicCmd[0] = g.epicCmd[1]; g.epicCmd[1] = x; }
+    if (g.epicHalf != null && g.epicHalf.length > 1) { Integer x = g.epicHalf[0]; g.epicHalf[0] = g.epicHalf[1]; g.epicHalf[1] = x; }
+    g.epicRackWasFirst = !g.epicRackWasFirst;   // (the card lines are already written)
     g.log("log.autoFirst", g.epicCards[0]);
   }
 

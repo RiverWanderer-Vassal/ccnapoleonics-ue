@@ -61,6 +61,7 @@ final class Versions {
     OPTION.put("GU_ORDERS_ONLY", "0.1.395");    // a stopped card: no orders or Corps Command Stars, end-of-turn draws as normal (Borg)
     OPTION.put("GU_FIRST", "0.1.397");          // Epic: the Guerrilla Action asked once, before any card is ordered
     OPTION.put("EPIC_ONEPASS", "0.1.397");      // Epic: section chosen on the card as played, Courier Rack card first or second
+    OPTION.put("EPIC_ONEPASS_ALL", "0.1.398");  // the same card play with 4 to 8 players and in Grand Battles (Corps Commanders too)
     OPTION.put("ROLL_FIRST", "0.1.231");     // Rally and Elan roll before Leader Unit Reform is played
     OPTION.put("TAC_BONUS", "0.1.192");      // combat Tactician cards when a bonus attack is declared
     OPTION.put("REVIEW_1118", "0.1.181");    // rules review fixes of 18 Nov 2026

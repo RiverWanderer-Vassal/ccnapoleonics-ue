@@ -4421,6 +4421,10 @@ public final class GamePanel extends JPanel {
             }
             act(new Action(Action.Type.CHOOSE_CARD, cd.name()));
           }
+          else if (!onRack.get(i) && g.epicOnePass() && d.kind == Kind.CHOOSE_CARD && d.msg != null && d.msg.key.startsWith("prompt.gbOwn") && d.cards.contains(cd)) {   // EPIC_ONEPASS_ALL: a Corps Commander's own card, its half on the card
+            if (!sectionChoices(g, cd).isEmpty()) { if (selectedCard == cd) { selectedCard = null; selectedPos = -1; } else { selectedCard = cd; selectedPos = handPos.get(i); } refresh(); return; }
+            act(new Action(Action.Type.CHOOSE_CARD, cd.name()));
+          }
           else if (!onRack.get(i) && handChoice(g, d, handSide()) && d.cards.contains(cd)) act(new Action(Action.Type.CHOOSE_CARD, cd.name()));   // a discard from the hand (Napoleon, Iconic; Scout keep; GX01 deal)
           dragCard = cd; dragFromRack = onRack.get(i);
         }
@@ -4530,7 +4534,7 @@ public final class GamePanel extends JPanel {
       Decision d = g.decision();
       if (g.epicOnePass()) {   // EPIC_ONEPASS: the engine says where the card may go, Take Command any section too
         if (cd == null || d == null || !c.canAct(d.side)) return Collections.emptyList();
-        boolean ok = d.kind == Kind.PLAY_CARD ? (d.cards.contains(cd) || g.rackFirstChoices().contains(cd)) : d.kind == Kind.CHOOSE_CARD && d.msg != null && "prompt.rackCard".equals(d.msg.key) && d.cards.contains(cd);
+        boolean ok = d.kind == Kind.PLAY_CARD ? (d.cards.contains(cd) || g.rackFirstChoices().contains(cd)) : d.kind == Kind.CHOOSE_CARD && d.msg != null && ("prompt.rackCard".equals(d.msg.key) || d.msg.key.startsWith("prompt.gbOwn")) && d.cards.contains(cd);   // (a Corps Commander's own card: its half, as Left / Right)
         if (!ok) return Collections.emptyList();
         List<Board.Flank> l = g.epicSectionChoices(cd);
         return l.size() >= 2 ? l : Collections.<Board.Flank>emptyList();
