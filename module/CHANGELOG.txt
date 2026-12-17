@@ -1,4 +1,16 @@
-0.1.400 (unreleased) - zoom back out with the whole board
+0.1.400 (17 Dec 2026) - Guerrilla counters and cards to the corner
+From Mark's notes on the Epic Medellín build (17 Dec 2026):
+- Guerrilla counters stand just beyond the board's edge on their player's side, on the strip of the edge banners,
+  as near their section's middle as the banners allow, raised off the board by their shadow. On the 3D battlefield
+  they lie on it in perspective. Two or more in a section are a stack, each counter stepped aside and up, so they can
+  be counted (no "x2" badge).
+- Command cards played onto the battlefield then fly from where they stood to their place in the In Play corner,
+  shrinking as they go, instead of leaving by the player's edge. The corner leaves a card's place empty while the card
+  is still on the battlefield, so a card is never shown twice.
+- Epic and Grand Battles: the turn's two cards in the In Play corner keep the order they stood in across the
+  battlefield, left to right (left, multi-section, center, multi-section, right), as you see the board.
+- Films do the same: the cards fly from the battlefield to the strip at the foot, whose places wait empty until they
+  arrive, in the same order.
 - 3D (tilted) view, at the table and in films: zooming back out of a battle close-up (or out with the wheel) shows the
   whole battlefield at once. The sharp picture of the board covered only the part in view and the rest came a second
   or two after the zoom ended, so pieces stood on the empty background (Mark, 17 Dec 2026, Epic Medellín film). The

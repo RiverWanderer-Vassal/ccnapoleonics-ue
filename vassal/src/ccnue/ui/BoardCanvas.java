@@ -1598,14 +1598,13 @@ public final class BoardCanvas extends JComponent {
   Geo geo() { Game gm = g(); return gm == null ? STANDARD : gm.board.cols == 17 ? BT_WIDE : gm.board.rows == 17 ? BT_DEEP : gm.board.cols == 28 ? xgb(gm.scenario.boardArt) : gm.board.cols == 26 ? GRAND : gm.board.cols >= 20 ? EPIC : STANDARD; }
 
   /**
-   * The Guerrilla counters where they are held (Mark, Epic Medellín, 17 Dec 2026 [t1.1.1]: "Indicate where the Spanish
-   * GAC have been placed!"): in an EPIC battle each counter is placed in a section and stops only cards played there, so
-   * it stands on the Spanish side's edge of the battlefield, in the middle of its section, with a count when there are two
-   * or more.
+   * Epic: each section's Guerrilla counters on the battlefield (Mark, Epic Medellín, 17 Dec 2026: "show the Guerrilla
+   * counters on the board in their sections"; and later that day: "GA counter position - raised just above the edge of the
+   * board, follow 3d perspective if setting is selected, stack multiples with an offset enough to show the count"): on the
+   * holder's margin just beyond the hexes of its baseline, as near the section's middle as the banners on the edge track
+   * allow, lying on the board (in perspective when the battlefield is tilted) but raised off it by its shadow; two or more
+   * are a stack, each counter stepped aside and up from the one under it so they can be counted.
    */
-  /** Epic: each section's Guerrilla counters on the battlefield (Mark, Epic Medellín, 17 Dec 2026: "show the Guerrilla
-   *  counters on the board in their sections"), at the notch between two hexes of the holder's baseline row nearest the
-   *  section's middle that no banner on the edge track covers. */
   void paintGuerrillas(Graphics2D gr) {
     Game g = g(); if (g == null || !g.board.isEpic()) return;
     double minY = Double.MAX_VALUE, maxY = -Double.MAX_VALUE;
@@ -1613,36 +1612,44 @@ public final class BoardCanvas extends JComponent {
     for (Side s : Side.values()) {
       if (!g.scenario.guerrilla.containsKey(s)) continue;
       boolean bottom = plays.down(s);
-      double rowY = bottom ? maxY : minY, apex = bottom ? maxY + R / 2 : minY - R / 2;
+      int size = (int) Math.round(R * 0.62);
+      double rowY = bottom ? maxY : minY;
       for (Board.Flank f : Board.Flank.values()) {
         int n = g.guerrillaIn(s, f); if (n <= 0) continue;
-        int size = (int) Math.round(R * 0.62);
+        double step = size * 0.30, lift = size * 0.10, sw = size + step * (n - 1);   // the stack: each one aside and up
+        // just beyond the board's edge, on the strip where the edge track's banners stand (or as far out as the canvas goes)
+        double gap = R * 0.06, cy = bottom ? boardH() - band() + gap + size / 2.0 + lift * (n - 1) : band() - gap - size / 2.0;
+        cy = bottom ? Math.min(cy, boardH() - size / 2.0) : Math.max(cy, size / 2.0 + lift * (n - 1));
         // the notches of this section's baseline row, nearest the section's middle first
         List<Double> xs = new ArrayList<>();
         for (Hex h : g.board.allHexes()) { Point2D c = centre(h); if (Math.abs(c.getY() - rowY) < 1) { java.util.EnumSet<Board.Flank> fl = g.board.flanks(h, s); if (fl.contains(f)) xs.add(c.getX()); } }
         Collections.sort(xs);
         double mid = plays.sectionX(g, s, f), x = mid;
-        List<Double> notches = new ArrayList<>(); for (int i = 1; i < xs.size(); i++) notches.add((xs.get(i - 1) + xs.get(i)) / 2);
-        notches.sort(java.util.Comparator.comparingDouble(v -> Math.abs(v - mid)));
-        for (double nx : notches) {
-          Rectangle2D r = new Rectangle2D.Double(nx - size / 2.0, apex - size / 2.0, size, size); boolean free = true;
+        List<Double> spots = new ArrayList<>(); spots.add(mid);
+        for (int i = 1; i < xs.size(); i++) spots.add((xs.get(i - 1) + xs.get(i)) / 2);
+        for (double hx : xs) spots.add(hx);
+        spots.sort(java.util.Comparator.comparingDouble(v -> Math.abs(v - mid)));
+        for (double nx : spots) {
+          Rectangle2D r = new Rectangle2D.Double(nx - sw / 2.0, cy - size / 2.0 - lift * (n - 1), sw, size + lift * (n - 1)); boolean free = true;
           for (Rectangle2D e : edgeRects) if (e.intersects(r)) { free = false; break; }
           if (free) { x = nx; break; }
         }
-        GamePanel.Count k = new GamePanel.Count("GU", n, I18n.t("ui.panel.cnt.gu", n));
-        BufferedImage im = GamePanel.counterIcon(k, size);
+        BufferedImage im = GamePanel.counterIcon(new GamePanel.Count("GU", 1, I18n.t("ui.panel.cnt.gu", 1)), size);
         Graphics2D q = (Graphics2D) gr.create();
         try {
           q.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-          int x0 = (int) Math.round(x - size / 2.0), y0 = (int) Math.round(apex - size / 2.0);
-          q.setColor(new Color(0, 0, 0, 90)); q.fillRoundRect(x0 + 2, y0 + 3, size, size, size / 4, size / 4);
-          if (im != null) q.drawImage(im, x0, y0, size, size, null);
-          else { q.setColor(new Color(60, 70, 50)); q.fillRoundRect(x0, y0, size, size, size / 4, size / 4); GamePanel.paintCountShape(q, "GU", x0 + size / 4, y0 + size / 6, size / 2, size * 2 / 3, false); }
-          if (n > 1) {
-            String t = "\u00d7" + n; q.setFont(new Font("SansSerif", Font.BOLD, Math.max(10, size / 3)));
-            FontMetrics fm = q.getFontMetrics(); int tx = x0 + size - fm.stringWidth(t) / 2, ty = y0 + size;
-            q.setColor(new Color(255, 250, 235)); q.fillOval(tx - 3, ty - fm.getAscent(), fm.stringWidth(t) + 6, fm.getAscent() + 3);
-            q.setColor(Color.BLACK); q.drawString(t, tx, ty);
+          q.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+          double x0 = x - sw / 2.0;
+          for (int i = 0; i < n; i++) {
+            double cx0 = x0 + step * i, cy0 = cy - size / 2.0 - lift * i;
+            // raised off the board: a soft shadow well below it (the bottom one's on the board, the others' on the one below)
+            // (the counter is round)
+            q.setColor(new Color(0, 0, 0, i == 0 ? 110 : 80));
+            q.fill(new java.awt.geom.Ellipse2D.Double(cx0 + size * 0.07, cy0 + size * 0.11, size, size));
+            if (im != null) q.drawImage(im, (int) Math.round(cx0), (int) Math.round(cy0), size, size, null);
+            else { q.setColor(new Color(60, 70, 50)); q.fill(new java.awt.geom.Ellipse2D.Double(cx0, cy0, size, size)); GamePanel.paintCountShape(q, "GU", (int) Math.round(cx0 + size / 4.0), (int) Math.round(cy0 + size / 6.0), size / 2, size * 2 / 3, false); }
+            q.setColor(new Color(20, 20, 14, 150)); q.setStroke(new BasicStroke(Math.max(1f, size / 40f)));
+            q.draw(new java.awt.geom.Ellipse2D.Double(cx0, cy0, size, size));   // its rim, so the stack's counters part
           }
         } finally { q.dispose(); }
       }
@@ -2104,6 +2111,7 @@ public final class BoardCanvas extends JComponent {
       paintFlankMarch(pg);
       paintFlankForce(pg);
       if (ViewOptions.on(Opt.EDGE_BANNERS)) { standRaw = g; try { paintEdgeBanners(pg); } finally { standRaw = null; } }   // lying on the edge (see stand)
+      paintGuerrillas(pg);   // lying on the margin, in perspective
       paintBatteryPartners(pg);
       if (!flares.isEmpty()) paintFlares(pg);
       if (!overrideMarks.isEmpty()) paintOverrideMarks(pg);
@@ -2122,7 +2130,6 @@ public final class BoardCanvas extends JComponent {
       if (ViewOptions.on(Opt.DICE_PREVIEW) && !hintsOff()) paintTargetsInfo(ug);
       if (!clouds.isEmpty()) { long now = Clock.now(); for (CombatAnim.Cloud cl : clouds) cl.paint(ug, now); }
       for (CombatAnim a : anims) { a.paint(ug, R); keepClear(ug, a.from); keepClear(ug, a.to); }
-      paintGuerrillas(ug);
       if (!film || filmCardPlays) plays.paint(ug);
       paintCombatWindow(ug);
     } finally { ug.dispose(); tiltRaw = null; }
