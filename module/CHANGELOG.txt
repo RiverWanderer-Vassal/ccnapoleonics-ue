@@ -1,4 +1,4 @@
-NEXT (17 Dec 2026) - Light graphics on slow computers
+0.1.396 (17 Dec 2026) - Light graphics on slow computers
 - On a computer without the power for them, the heavy graphics are switched off and greyed out (Mark, 17 Dec 2026:
   "not just allow - actually turn off and grey out the option to switch it on"): the tilted 3D battlefield, Figures,
   the battle close-up, dice thrown onto the battlefield, moves animated hex by hex, and the card, flash and dice-rolling
