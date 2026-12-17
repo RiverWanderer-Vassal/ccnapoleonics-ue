@@ -1863,8 +1863,8 @@ public final class BoardCanvas extends JComponent {
     paintCombatWindow(g);
     if (!flares.isEmpty()) paintFlares(g);
     if (!overrideMarks.isEmpty()) paintOverrideMarks(g);
-    paintLosThreads(g);
-    paintFlagEndsTop(g);   // the retreat labels last, above the pieces, the settled dice and their captions (Mark, 1 Dec 2026)
+    paintFlagEndsTop(g);   // the retreat labels above the pieces, the settled dice and their captions (Mark, 1 Dec 2026)
+    paintLosThreads(g);   // uppermost: the line of sight's line, marks and label above every piece (core standard, Mark 17 Dec 2026)
   }
 
   /** Manual: the piece in hand, under the pointer (standing up there when the board is tilted). */
@@ -1977,7 +1977,6 @@ public final class BoardCanvas extends JComponent {
       paintFlankForce(pg);
       if (ViewOptions.on(Opt.EDGE_BANNERS)) { standRaw = g; try { paintEdgeBanners(pg); } finally { standRaw = null; } }   // lying on the edge (see stand)
       paintBatteryPartners(pg);
-      paintLosThreads(pg);
       if (!flares.isEmpty()) paintFlares(pg);
       if (!overrideMarks.isEmpty()) paintOverrideMarks(pg);
     } finally { pg.dispose(); }
@@ -1999,7 +1998,10 @@ public final class BoardCanvas extends JComponent {
       paintCombatWindow(ug);
     } finally { ug.dispose(); tiltRaw = null; }
     ProjectingGraphics lg = new ProjectingGraphics((Graphics2D) g.create(), tilt, ProjectingGraphics.Mode.PLANE);
-    try { paintFlagEndsTop(lg); } finally { lg.dispose(); }   // the retreat labels last, above the pieces and the dice (Mark, 1 Dec 2026)
+    try {
+      paintFlagEndsTop(lg);   // the retreat labels above the pieces and the dice (Mark, 1 Dec 2026)
+      paintLosThreads(lg);   // uppermost, lying on the board: the blocks standing in front never hide it (core standard, Mark 17 Dec 2026)
+    } finally { lg.dispose(); }
   }
 
   /** Victory Banners along the board edge as on the table (Mark, 9 Nov 2026): each side's banners in the margin by its
