@@ -4236,7 +4236,7 @@
  "ui.v4log.differencesShort": "Log per il modulo CCN v4 scritto: {0} ({1} differenze dalla partita UE, elencate accanto)",
  "ui.v4log.failed": "Impossibile creare il log v4: {0}",
  "ui.v4log.notUe": "{0} non è un log di partita CCN UE.",
- "ui.v4log.epic": "Le partite Epic non possono ancora essere rigiocate in v4; il loro log _v4 viene ancora creato alla vecchia maniera a fine partita.",
+ "ui.v4log.noEpicModule": "Nessun modulo CCN Epic v4 trovato. Scegli il tuo modulo CCN Epic v4 in Preferenze, Sistema di gioco.",
  "ui.film.head.win": "{0} vincono la battaglia!",
  "ui.film.head.leaderLost": "{0} cade",
  "ui.film.head.unitLost": "{0} eliminato",

@@ -57,7 +57,8 @@ final class V4Launch {
     try {
       home = Files.createTempDirectory("ccnue-v4-");
       Path part = out.resolveSibling(out.getFileName() + ".part");
-      List<String> cmd = child(home, ue, "ccnue.vassal.V4Play", Collections.emptyList(), ueLog.toString(), v4mod.toString(), part.toString());
+      // an Epic game in Epic v4, through Epic v4's own procedures (Mark, 17 Dec 2026: "Real Epic v4 replay")
+      List<String> cmd = child(home, ue, epic(ueLog) ? "ccnue.vassal.EpicPlay" : "ccnue.vassal.V4Play", Collections.emptyList(), ueLog.toString(), v4mod.toString(), part.toString());
       ProcessBuilder pb = new ProcessBuilder(cmd).redirectErrorStream(true);
       pb.environment().put("APPDATA", home.resolve("AppData").toString());   // Windows keeps Vassal's settings there
       Process p = pb.start();
@@ -129,6 +130,10 @@ final class V4Launch {
     }
     List<String> sides = ccue.vlog.Seats.sides(build);
     if (sides.isEmpty()) throw new IOException(v4mod.getName() + " has no player roster");
+    // Epic v4 (4.0.8): its join action "Set Name for side including CiC if Solitaire is taking the role" reports Bad Data
+    // when a player opens the log with every side taken (it reads an empty side). Solitaire stays free there, so the
+    // player opening the log meets Epic v4's side wizard as in any Epic v4 game (Mark, 17 Dec 2026: Bad Data on opening).
+    if (epic(ueLog)) { sides = new ArrayList<>(sides); sides.remove("Solitaire"); }
     ccue.vassal.RosterScrub.reseatFile(v4log.toFile(), ccnue.legacy.V5Export.legacySeats(seats, ccnue.legacy.V5Export.Target.V4), sides);
   }
 
@@ -141,8 +146,9 @@ final class V4Launch {
   static void choose(CCNUEModule m, java.awt.Component owner) {
     File f = ccue.ui.FilePicker.openOne(owner, I18n.t("ui.v4log.chooseTitle"), null, I18n.t("ui.legacy.fileType"), "vlog");
     if (f == null) return;
-    File v4 = AutoLog.legacyModule(AutoLog.v4Chosen, ccnue.legacy.V5Export.Target.V4);
-    if (v4 == null) { message(owner, I18n.t("ui.v4log.noModule"), true); return; }
+    boolean epic = epic(f.toPath());
+    File v4 = epic ? AutoLog.legacyModule(AutoLog.epic4Chosen, ccnue.legacy.V5Export.Target.EPIC_V4) : AutoLog.legacyModule(AutoLog.v4Chosen, ccnue.legacy.V5Export.Target.V4);
+    if (v4 == null) { message(owner, I18n.t(epic ? "ui.v4log.noEpicModule" : "ui.v4log.noModule"), true); return; }
     String started = I18n.t("ui.v4log.started", f.getName());
     m.panelFlash(started);
     // a small window of its own while it runs (Mark, 2 Dec 2026: from the Start Screen nothing seemed to happen, as the
@@ -181,14 +187,22 @@ final class V4Launch {
     return d;
   }
 
+  /** Whether this UE log is a game on an Epic board (played again in Epic v4 by EpicPlay). */
+  static boolean epic(Path log) {
+    try {
+      ccue.results.GameLog gl = ccue.results.GameLog.read(log, "CCN6S", "CCN6A");
+      if (gl == null) return false;
+      return new ccnue.engine.Game(ccnue.engine.Scenario.parse(ccnue.results.CcnResults.scenarioText(gl.scenarioRef)), new Random(0)).board.isEpic();
+    } catch (Exception | LinkageError e) { return false; }
+  }
+
   /** Why this log cannot be played in v4, or null. */
   static String check(Path log) {
     try {
       ccue.results.GameLog gl = ccue.results.GameLog.read(log, "CCN6S", "CCN6A");
       if (gl == null) return I18n.t("ui.v4log.notUe", log.getFileName().toString());
       ccnue.engine.Scenario sc = ccnue.engine.Scenario.parse(ccnue.results.CcnResults.scenarioText(gl.scenarioRef));
-      ccnue.engine.Game g = new ccnue.engine.Game(sc, new Random(0));
-      if (g.board.isEpic()) return I18n.t("ui.v4log.epic");
+      new ccnue.engine.Game(sc, new Random(0));
       return null;
     } catch (Exception | LinkageError e) { return String.valueOf(e.getMessage()); }
   }

@@ -39,10 +39,16 @@ import VASSAL.counters.*;
  * the UE game did. After each turn the v4 board, hands and banners are checked against the UE game; any difference is
  * reported.
  */
-public final class V4Play {
+public class V4Play {
   // ---------- v4.2.11's places and names ----------
   static final String MAIN = "Main Map";
-  static final ccue.vlog.OffsetGrid GRID = ccnue.legacy.V5Export.GRID;
+  /** The board's hex grid (v4.2.11's; Epic v4 has its own) and its size in hexes. */
+  ccue.vlog.OffsetGrid grid = ccnue.legacy.V5Export.GRID;
+  int cols = 13, rows = 9;
+  /** Where the Attacker and Target counters wait between attacks. */
+  int markerX = 1175, attackerY = 517, targetY = 480;
+  /** The decks' names. */
+  String cmdDeck = "Draw Deck", tacDeck = "Tactic Draw Deck", tacDiscard = "Tactic Discard Pile";
   static final String[] DECK_ITEM = { "Base Game (70 Command Cards)", "G, M & T Decks (75 Command Cards & Tactician Deck)", "G, M & T Decks (90 Command Cards & Tactician Deck)" };
   /** v4's die faces by nextInt(6): ART, CAV, XSW (sabre), FLG, INF, INF. */
   static int face(Types.Face f) {
@@ -144,8 +150,22 @@ public final class V4Play {
     final Map<Deck, Object[]> side = new LinkedHashMap<>(); final Map<Deck, Integer> sideSize = new HashMap<>();
     int calls, free, planSize = -1;
     @SuppressWarnings("unchecked")
+    /** Draw streams: a deck's next cards in the order a button deals them, whatever shuffles come between (deck name to
+     *  {wanted card names, the deck's size when the stream began}). */
+    final Map<String, Object[]> streams = new LinkedHashMap<>();
+    /** A one-off choice by the module's own Random(n) (Epic v4's random card for a square): the number for this bound, or -1. */
+    volatile java.util.function.IntUnaryOperator pick;
     @Override public int nextInt(int bound) {
       calls++;
+      if (queue.isEmpty()) for (Map.Entry<String, Object[]> e : streams.entrySet()) {
+        Deck de = deck(e.getKey()); if (de == null || de.getPieceCount() != bound) continue;
+        List<String> w = (List<String>) e.getValue()[0]; int drawn = (Integer) e.getValue()[1] - bound;
+        if (drawn < 0) { drawn = streamDrawn(de, w); e.getValue()[1] = bound + drawn; }   // the deck grew: a reshuffle
+        if (drawn >= w.size()) continue;
+        plan(de, w.subList(drawn, w.size()));
+        if (DEBUG) say.println("  . streamed " + e.getKey() + " " + w.subList(drawn, w.size()) + " at " + bound);
+        break;
+      }
       if (queue.isEmpty()) for (Iterator<Map.Entry<Deck, Object[]>> it = side.entrySet().iterator(); it.hasNext(); ) {
         Map.Entry<Deck, Object[]> e = it.next(); Deck de = e.getKey();
         if (de.getPieceCount() < sideSize.get(de)) { it.remove(); sideSize.remove(de); continue; }   // drawn
@@ -168,6 +188,7 @@ public final class V4Play {
         }
       }
       if (queue.isEmpty()) for (Map.Entry<Deck, Object[]> e : side.entrySet()) if (e.getKey().getPieceCount() == bound) { plan(e.getKey(), (List<String>) e.getValue()[1]); break; }
+      if (queue.isEmpty() && pick != null) { int r = pick.applyAsInt(bound); if (r >= 0) { pick = null; return r; } }
       Integer q = queue.poll();
       if (q == null) { free++; if (DEBUG && !draws.isEmpty()) say.println("  . free nextInt(" + bound + ") head " + draws.peek()[0] + " planSize " + planSize + " draws " + draws.size()); return super.nextInt(bound); }
       if (q < 0 || q >= bound) throw new IllegalStateException("steered " + q + " out of " + bound);
@@ -376,7 +397,7 @@ public final class V4Play {
       GamePiece best = null;
       for (GamePiece v : army) {
         if (used.contains(v) || isLeader(v) != p.isLeader()) continue;
-        Point at = v.getPosition(); int[] h = GRID.hex(at.x, at.y);
+        Point at = v.getPosition(); int[] h = grid.hex(at.x, at.y);
         if (h[0] != p.hex.c || h[1] != p.hex.r) continue;
         if (!sameNation(p, v)) { if (best == null) best = v; continue; }
         best = v; break;
@@ -387,8 +408,8 @@ public final class V4Play {
       if (!p.isLeader()) { Object st = best.getProperty("Strength"); if (st != null && !String.valueOf(p.blocks).equals(String.valueOf(st))) problem(p.label() + " starts with " + p.blocks + " blocks, v4 with " + st); }
     }
     for (GamePiece v : army) if (!used.contains(v)) {
-      Point at = v.getPosition(); int[] h = GRID.hex(at.x, at.y);
-      if (h[0] >= 1 && h[1] >= 1 && h[1] <= 9 && h[0] <= 13) problem("v4 counter " + name(v) + " at " + h[0] + "," + h[1] + " is not in the UE game");
+      Point at = v.getPosition(); int[] h = grid.hex(at.x, at.y);
+      if (h[0] >= 1 && h[1] >= 1 && h[1] <= rows && h[0] <= cols) problem("v4 counter " + name(v) + " at " + h[0] + "," + h[1] + " is not in the UE game");
     }
     note("matched " + v4.size() + " pieces");
   }
@@ -462,7 +483,7 @@ public final class V4Play {
       if (m.getMapName().endsWith("Hand") || m.getMapName().equals("HiddenDeckStorage")) continue;
       for (GamePiece v : pieces(m)) {
         if (taken.contains(v.getId()) || !isArmy(v) || isLeader(v) != p.isLeader() || !sameNation(p, v)) continue;
-        if (m.getMapName().equals(MAIN)) { Point at = v.getPosition(); int[] h = GRID.hex(at.x, at.y); if (h[0] >= 1 && h[0] <= 13 && h[1] >= 1 && h[1] <= 9) continue; }   // on the battlefield already
+        if (m.getMapName().equals(MAIN)) { Point at = v.getPosition(); int[] h = grid.hex(at.x, at.y); if (h[0] >= 1 && h[0] <= cols && h[1] >= 1 && h[1] <= rows) continue; }   // on the battlefield already
         String n = name(v).toLowerCase(Locale.ROOT).replaceAll("\\s*\\(.*", "");
         int score = n.equals(label) ? 3 : label.contains(n) || n.contains(label) ? 2 : 1;
         if (p.isLeader() && p.name != null && name(v).contains(p.name)) score = 4;
@@ -496,13 +517,12 @@ public final class V4Play {
       List<Tactician> hand = g.tacticianHand(s);
       if (hand.isEmpty()) continue;
       as(s); showHand(s);
-      steerDraw(TAC_DECK, tacNames(hand));
+      steerDraw(tacDeck, tacNames(hand));
       press(handMap(s), "Draw Tactician Card x" + hand.size());
       checkSteered("the opening Tactician cards of " + v4side.get(s));
     }
     checkHands();   // the opening hands, Command and Tactician cards
   }
-  static final String TAC_DECK = "Tactic Draw Deck", TAC_DISCARD = "Tactic Discard Pile";
   static List<String> tacNames(List<Tactician> l) { List<String> n = new ArrayList<>(); for (Tactician t : l) n.add(t.title); return n; }
   static List<Tactician> minusT(List<Tactician> a, List<Tactician> b) { List<Tactician> l = new ArrayList<>(a); for (Tactician t : b) l.remove(t); return l; }
   GamePiece tacIn(Side s, Tactician t) { for (GamePiece p : pieces(handMap(s))) if (isTactician(p) && norm(name(p)).equals(norm(t.title))) return p; return null; }
@@ -517,10 +537,10 @@ public final class V4Play {
     GamePiece c = tacIn(s, t);
     if (c == null) { problem("no " + t.title + " in v4's " + v4side.get(s) + " Hand to play"); return; }
     as(s);
-    boolean played = keyNamed(c, "Play") != null;
-    String how = tacDefault.remove(t) && keyNamed(c, "Play Default Action") != null ? "Play Default Action" : played ? "Play" : "Discard";   // discarded to move a unit: v4's default action
+    boolean played = keyNamed(c, tacPlay) != null;
+    String how = tacDefault.remove(t) && keyNamed(c, "Play Default Action") != null ? "Play Default Action" : played ? tacPlay : "Discard";   // discarded to move a unit: v4's default action
     key(c, how);
-    if (played) {   // to the Tactic Discard Pile, as the UE game's card went
+    if (played && tacDiscardAfter) {   // to the Tactic Discard Pile, as the UE game's card went
       GamePiece on = byId(c.getId());
       for (Side who : new Side[] { s, s.other() }) { as(who); if (on != null && keyNamed(on, "Discard") != null && !(on.getParent() instanceof Deck)) { key(on, "Discard"); break; } }
       as(s);
@@ -531,9 +551,11 @@ public final class V4Play {
       for (Tactician t : minusT(before.get(s), g.tacticianHand(s))) playTac(s, t);
       for (Tactician t : minusT(g.tacticianHand(s), before.get(s))) {
         if (!fromDiscard(t)) continue;   // drawn from the deck: the turn's end (endTurn)
-        Deck d = deck(TAC_DISCARD); GamePiece c = null;
+        Deck d = deck(tacDiscard); GamePiece c = null;
         if (d != null) for (int i = 0; i < d.getPieceCount(); i++) if (norm(name(d.getPieceAt(i))).equals(norm(t.title))) c = d.getPieceAt(i);
-        if (c == null) { problem("v4's " + TAC_DISCARD + " has no " + t.title + " to take back"); continue; }
+        // played this turn and not yet discarded (Epic v4 discards the played Tactician cards at the turn's end): from the table
+        if (c == null) for (GamePiece p : pieces(map(MAIN))) if (isTactician(p) && !(p.getParent() instanceof Deck) && norm(name(p)).equals(norm(t.title))) c = p;
+        if (c == null) { problem("v4's " + tacDiscard + " has no " + t.title + " to take back"); continue; }
         as(s); showHand(s);
         move(Collections.singletonList(c), handMap(s), tacSpot(s));
       }
@@ -548,6 +570,8 @@ public final class V4Play {
     return false;
   }
   List<Tactician> tacDiscardBefore = new ArrayList<>();
+  /** v4's command that plays a Tactician card, and whether its player then discards it (Epic v4 discards at the turn's end). */
+  String tacPlay = "Play"; boolean tacDiscardAfter = true;
   /** Tactician cards discarded in this step for their default action (to move a unit). */
   final List<Tactician> tacDefault = new ArrayList<>();
   /** Where a Tactician card goes in a hand: beside the hand's other Tactician cards. */
@@ -567,7 +591,7 @@ public final class V4Play {
     for (Side s : Side.values()) {
       for (Tactician t : tacMissing(s)) {
         as(s); showHand(s);
-        steerDraw(TAC_DECK, Collections.singletonList(t.title));
+        steerDraw(tacDeck, Collections.singletonList(t.title));
         press(handMap(s), "Draw Tactician Card x1");
         checkSteered("the Tactician draw of " + v4side.get(s));
       }
@@ -673,7 +697,7 @@ public final class V4Play {
       Side activeBefore = g.active(); int turnBefore = g.turnNumber();
       Map<Side, List<Card>> handsBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) handsBefore.put(s, new ArrayList<>(g.hand(s)));
       Map<Side, Card[]> trackBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) trackBefore.put(s, g.squareTrack(s));
-      List<Card> discardBefore = new ArrayList<>(g.discardPile());
+      List<Card> discardBefore = new ArrayList<>(g.discardPile()), rackBefore = new ArrayList<>(g.rack());
       Map<Side, List<Tactician>> tacBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) tacBefore.put(s, new ArrayList<>(g.tacticianHand(s)));
       tacDiscardBefore = new ArrayList<>(g.tacticianDiscard()); tacDefault.clear();
       Map<Side, Integer> bannersBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) bannersBefore.put(s, g.banners(s));
@@ -690,6 +714,7 @@ public final class V4Play {
       }
       // 1. a Command card played: from the hand to the table, and the opponent discards it (as v4 players do)
       if (act.type == Action.Type.PLAY_CARD && !"RACK".equals(act.arg(1))) playCard(actor, handsBefore.get(actor), g.hand(actor));
+      epicCards(actor, act, handsBefore, rackBefore);
       // 2. orders, as the turn goes (v4's End Turn clears them itself)
       if (!turnEnded) syncOrders(actor);
       // a unit out of square: v4's UnSquare (its card goes back to the hand), by a move or by its order (ORDER|id|unsquare:
@@ -755,6 +780,9 @@ public final class V4Play {
     checkBoard("the end");
   }
 
+  /** Epic: this turn's cards from the hand and the Courier Rack, played once both and their sections are known (EpicPlay). */
+  void epicCards(Side actor, Action act, Map<Side, List<Card>> handsBefore, List<Card> rackBefore) throws Exception { }
+
   Piece piece(Object ref) { int id = ((Msg.Ref) ref).id(); for (Piece p : g.pieces()) if (p.id == id) return p; return null; }
 
   void playCard(Side s, List<Card> before, List<Card> after) throws Exception {
@@ -789,15 +817,15 @@ public final class V4Play {
     String hex = act.type == Action.Type.BONUS_ATTACK ? act.arg(0) : act.arg(1);
     lastAttacker = aid;
     Piece atk = null; for (Piece p : g.pieces()) if (p.id == aid) atk = p;
-    String[] h = hex.split(","); int[] tp = GRID.pixel(Integer.parseInt(h[0]), Integer.parseInt(h[1]));
+    String[] h = hex.split(","); int[] tp = px(Integer.parseInt(h[0]), Integer.parseInt(h[1]));
     if (atk == null || v4.get(atk.id) == null) { problem("no attacker for " + act.args); return; }
     as(actor);
-    Hex ah = shownHex.get(atk.id); int[] ap = GRID.pixel(ah.c, ah.r);
+    Hex ah = shownHex.get(atk.id); int[] ap = px(ah.c, ah.r);
     List<GamePiece> ms = new ArrayList<>(); for (GamePiece p : pieces(map(MAIN))) if (name(p).equals("Attacker") || name(p).equals("Target")) ms.add(p);
     debug("markers: " + describe(ms));
     GamePiece a = marker("Attacker"), t = marker("Target");
-    if (a == null) a = freshMarker("Attacker", 517);
-    if (t == null) t = freshMarker("Target", 480);
+    if (a == null) a = freshMarker("Attacker", attackerY);
+    if (t == null) t = freshMarker("Target", targetY);
     if (a == null || t == null) { problem("v4's Attacker or Target counter is missing"); return; }
     Point tAt = t.getPosition();
     if (Math.abs(tAt.x - ap[0]) < 5 && Math.abs(tAt.y - ap[1]) < 5) {   // a Bonus Attack from the hex just taken, where the Target counter still lies: it moves on first
@@ -825,7 +853,7 @@ public final class V4Play {
     for (VASSAL.build.widget.PieceSlot x : gm.getAllDescendantComponentsOf(VASSAL.build.widget.PieceSlot.class)) {
       if (!n.equals(x.getConfigureName()) || x.getPiece() == null) continue;
       GamePiece np = PieceCloner.getInstance().clonePiece(x.getPiece());
-      onEdt(() -> { send(map(MAIN).placeOrMerge(np, new Point(1175, y))); return null; });
+      onEdt(() -> { send(map(MAIN).placeOrMerge(np, new Point(markerX, y))); return null; });
       debug("a fresh " + n + " counter from v4's palette");
       return np;
     }
@@ -834,7 +862,7 @@ public final class V4Play {
   /** The Attacker or Target counter: the one at its home on the table if any, else any. */
   GamePiece marker(String n) {
     GamePiece any = null;
-    for (GamePiece p : pieces(map(MAIN))) if (name(p).equals(n)) { if (p.getPosition().x == 1175) return p; any = p; }
+    for (GamePiece p : pieces(map(MAIN))) if (name(p).equals(n)) { if (p.getPosition().x == markerX) return p; any = p; }
     return any;
   }
 
@@ -843,17 +871,24 @@ public final class V4Play {
     int n = r.faces.size();
     if (r.title != null && r.title.key.equals("roll.leaderCheck")) {   // v4's Combat Tools > Leader Check rolls for the exposed leader
       for (Types.Face f : r.faces) rng.queue.add(face(f));
-      pressText("Leader Check");
+      leaderCheck(r);
       checkSteered("the Leader Check " + r.faces);
       return;
     }
     if (n < 1 || n > 16) { problem("a roll of " + n + " dice (v4 rolls 16 at most)"); return; }
     for (Types.Face f : r.faces) rng.queue.add(face(f));
-    if (n <= 8) pressTool(n == 1 ? "1 die" : n + " dice");
-    else rollMany(n);
+    dice(n);
     checkSteered("the roll " + r.faces);
   }
 
+  /** v4's Leader Check (its Combat Tools menu item). */
+  void leaderCheck(Combat.Roll r) throws Exception { pressText("Leader Check"); }
+
+  /** v4's dice buttons: the toolbar's for 1 to 8, the 7+ menu's beyond. */
+  void dice(int n) throws Exception {
+    if (n <= 8) pressTool(n == 1 ? "1 die" : n + " dice");
+    else rollMany(n);
+  }
   /** 9 to 16 dice: v4's own "x9"... command under the toolbar's 7+ menu (its Ctrl+9 for nine), run as that menu runs it. */
   void rollMany(int n) throws Exception {
     VASSAL.build.module.map.MassKeyCommand pick = null;
@@ -919,7 +954,7 @@ public final class V4Play {
     Set<String> before = new HashSet<>(); for (GamePiece v : pieces(map(MAIN))) before.add(v.getId());
     as(u.side);
     key(byId(v4.get(u.id)), "Garrison Marker");
-    int[] px = GRID.pixel(at.c, at.r);
+    int[] px = px(at.c, at.r);
     GamePiece marker = null;
     for (GamePiece v : pieces(map(MAIN))) {
       if (before.contains(v.getId()) || !name(v).contains("Garrison")) continue;
@@ -949,7 +984,7 @@ public final class V4Play {
 
   void moveUe(List<Integer> ids, Hex to) throws Exception {
     List<GamePiece> l = new ArrayList<>(); for (int id : ids) l.add(byId(v4.get(id)));
-    int[] px = GRID.pixel(to.c, to.r);
+    int[] px = px(to.c, to.r);
     move(l, map(MAIN), new Point(px[0], px[1]));
     for (int id : ids) shownHex.put(id, to);
   }
@@ -964,7 +999,7 @@ public final class V4Play {
       if (v == null) { problem("no v4 counter for the arriving " + p.label()); continue; }
       v4.put(p.id, v.getId()); shownBlocks.put(p.id, p.blocks);
       as(p.side);
-      int[] px = GRID.pixel(p.hex.c, p.hex.r);
+      int[] px = px(p.hex.c, p.hex.r);
       move(Collections.singletonList(v), map(MAIN), new Point(px[0], px[1]));
       shownHex.put(p.id, p.hex);
       Object st = v.getProperty("Strength");
@@ -1014,7 +1049,7 @@ public final class V4Play {
       List<String> two = new ArrayList<>(names(gained)); if (other.size() == 1) two.add(other.get(0).title);
       else problem("the Scout's other card is not in the UE discard pile (" + other + ")");
       for (String n : two) steerDraw(Collections.singletonList(n));
-      if (!tacGained.isEmpty()) steerDraw(TAC_DECK, tacNames(tacGained));   // v4's Scout also draws the card's Tactician card
+      if (!tacGained.isEmpty()) steerDraw(tacDeck, tacNames(tacGained));   // v4's Scout also draws the card's Tactician card
       press(handMap(s), "Standard Action: Draw 2, Choose 1");
       scoutChoose(s, gained.get(0));   // v4 deals the Scout's Tactician card once the Command card is chosen
       checkSteered("the Scout draw of " + v4side.get(s));
@@ -1023,7 +1058,7 @@ public final class V4Play {
       press(handMap(s), "Confirm Élan End Turn");
       checkSteered("the Élan turn end of " + v4side.get(s));
     } else if (gained.size() == 1 && tacGained.size() == 1) {   // a card that draws a Tactician card: v4's own End Turn for it
-      steerDraw(names(gained)); steerDraw(TAC_DECK, tacNames(tacGained));
+      steerDraw(names(gained)); steerDraw(tacDeck, tacNames(tacGained));
       press(handMap(s), "End Turn: Draw Command & Tactician Cards");
       checkSteered("the turn-end draws of " + v4side.get(s));
     } else if (gained.size() == 1) {
@@ -1065,11 +1100,14 @@ public final class V4Play {
       for (Card c : lost) {
         if (resp.equals("FIRST_STRIKE")) firstStrike(s, c);
         else if (resp.equals("SQUARE")) square(s, c);
-        else problem(v4side.get(s) + " lost " + c.title + " in the middle of a turn (" + act.type + " " + act.args + ", not driven yet)");
+        else if (!lostOther(s, c, act)) problem(v4side.get(s) + " lost " + c.title + " in the middle of a turn (" + act.type + " " + act.args + ", not driven yet)");
       }
       // cards coming back (a square's card after UnSquare) are checked with the hands at the turn's end
     }
   }
+
+  /** A card lost from a hand some other way (a scenario rule): driven by a module that knows how, else false. */
+  boolean lostOther(Side s, Card c, Action act) throws Exception { return false; }
 
   void firstStrike(Side s, Card c) throws Exception {
     as(s);
@@ -1120,7 +1158,7 @@ public final class V4Play {
       if (v == null) { problem(when + ": v4 lost the counter of " + p.label()); bad++; continue; }
       if (p.gone) continue;
       if (p.hex == null) continue;
-      int[] want = GRID.pixel(p.hex.c, p.hex.r); Point at = v.getPosition();
+      int[] want = px(p.hex.c, p.hex.r); Point at = v.getPosition();
       if (v.getMap() == null || !MAIN.equals(v.getMap().getMapName()) || Math.abs(at.x - want[0]) > 25 || Math.abs(at.y - want[1]) > 25) {
         problem(when + ": " + p.label() + " is at " + p.hex + " in UE, at " + (v.getMap() == null ? "nowhere" : v.getMap().getMapName() + " " + at.x + "," + at.y) + " in v4"); bad++;
       }
@@ -1156,8 +1194,36 @@ public final class V4Play {
   }
 
   /** Steers v4's next draw from the Command deck to deal these cards, in this order. */
-  void steerDraw(List<String> wanted) { steerDraw("Draw Deck", wanted); }
+  void steerDraw(List<String> wanted) { steerDraw(cmdDeck, wanted); }
   void steerDraw(String deck, List<String> wanted) { rng.draws.add(new Object[] { deck, new ArrayList<>(wanted) }); }
+  /** Steers every draw from this deck until these cards are dealt, in this order (a button that deals several hands
+   *  and shuffles between them). */
+  void steerStream(String deck, List<String> wanted) {
+    Deck d = deck(deck);
+    if (d == null) { problem("v4 has no deck " + deck); return; }
+    rng.streams.put(deck, new Object[] { new ArrayList<>(wanted), d.getPieceCount() });
+  }
+  /** How many of a stream's cards are dealt: the first k whose rest the deck still holds (a reshuffle, as Epic v4's
+   *  Élan, brings the discards back into the deck between the draws, so the deck's size says nothing). */
+  int streamDrawn(Deck d, List<String> w) {
+    List<String> in = new ArrayList<>(); for (int i = 0; i < d.getPieceCount(); i++) in.add(norm(name(d.getPieceAt(i))));
+    for (int k = 0; k <= w.size(); k++) {
+      List<String> left = new ArrayList<>(in); boolean all = true;
+      for (String x : w.subList(k, w.size())) if (!left.remove(norm(x))) { all = false; break; }
+      if (all) return k;
+    }
+    return w.size();
+  }
+  /** The streams not dealt in full, reported and dropped. */
+  void checkStreams(String what) {
+    for (Map.Entry<String, Object[]> e : rng.streams.entrySet()) {
+      Deck d = deck(e.getKey()); List<String> w = (List<String>) e.getValue()[0];
+      int drawn = d == null ? 0 : (Integer) e.getValue()[1] - d.getPieceCount(), want = w.size();
+      if (d != null && drawn < 0) drawn = streamDrawn(d, w);
+      if (drawn != want) problem(what + ": v4 dealt " + drawn + " of the " + want + " cards the UE game drew from its " + e.getKey() + " (" + w + ")");
+    }
+    rng.streams.clear();
+  }
   /** The random numbers that make a draw from this deck deal these cards: the draw shuffles the deck (Collections.shuffle:
    *  nextInt(n) .. nextInt(2), each swapping position i-1 with the number drawn) and takes the top ones. */
   void plan(Deck d, List<String> wanted) {
@@ -1195,6 +1261,8 @@ public final class V4Play {
   static String name(GamePiece p) { String n = HONOR_AS.get(p.getId()); return n != null ? n : String.valueOf(Decorator.getInnermost(p).getName()); }
   /** The Leaders of Honor put in at the set-up: each answers to the generic leader's name it replaced ("British Leader"). */
   static final Map<String, String> HONOR_AS = new ConcurrentHashMap<>();
+  /** A hex's centre on v4's board. */
+  int[] px(int c, int r) { return grid.pixel(c, r); }
   static VASSAL.build.module.Map map(String n) { for (VASSAL.build.module.Map m : VASSAL.build.module.Map.getMapList()) if (m.getMapName().equals(n)) return m; return null; }
   static List<GamePiece> pieces(VASSAL.build.module.Map m) {
     List<GamePiece> l = new ArrayList<>();
@@ -1278,6 +1346,15 @@ public final class V4Play {
   static final boolean DEBUG = Boolean.getBoolean("v4play.debug"), HIDDEN = Boolean.getBoolean("v4play.hidden");
   void debug(String s) { if (DEBUG) say.println("  . " + s); }
   int chatSeen;
+  static String tree(Component c) {
+    StringBuilder b = new StringBuilder(c.getClass().getSimpleName());
+    if (c instanceof Container && ((Container) c).getComponentCount() > 0) {
+      b.append('(');
+      for (Component x : ((Container) c).getComponents()) b.append(tree(x)).append(' ');
+      b.append(')');
+    }
+    return b.toString();
+  }
   void chatDebug() throws Exception {
     if (!DEBUG) return;
     String t = (String) onEdt(() -> { javax.swing.text.JTextComponent c = chatPane(); return c == null ? "" : c.getText(); });
@@ -1335,6 +1412,7 @@ public final class V4Play {
   void startDialogPump() {
     Thread t = new Thread(() -> {
       Set<Window> seen = Collections.newSetFromMap(new WeakHashMap<>());
+      Map<Window, Long> emptySince = new WeakHashMap<>();
       while (true) {
         try {
           Thread.sleep(150);
@@ -1344,9 +1422,14 @@ public final class V4Play {
             if (w instanceof FileDialog) { SwingUtilities.invokeLater(w::dispose); problem("Vassal asked for a file"); continue; }
             if (!(w instanceof Dialog) || !((Dialog) w).isModal() || !(w instanceof RootPaneContainer)) continue;
             Container c = ((RootPaneContainer) w).getContentPane();
+            if (c.getComponentCount() == 0) {   // a dialog still being built (Epic v4's prompts show empty for a moment)
+              Long since = emptySince.putIfAbsent(w, System.currentTimeMillis());
+              if (since == null || System.currentTimeMillis() - since < 5000) continue;
+            }
             StringBuilder text = new StringBuilder(); collect(c, text);
             String tx = text.toString().replaceAll("\\s+", " ").trim();
-            if (fillPasswords(c, secret) | fillName(c, playerName.get(Side.BOTTOM))) continue;   // the dialog's OK or Finish comes alive on the next look
+            if (fillPasswords(c, secret) | fillName(c, playerName.get(Side.BOTTOM))) continue;
+            if (answer((Dialog) w, c, tx)) continue;   // the dialog's OK or Finish comes alive on the next look
             JComboBox<?> side = wizardSide == null ? null : combo(c, wizardSide);
             if (side == null && wizardSide != null && wizardFallback != null && (side = combo(c, wizardFallback)) != null) { say.println("dialog: " + wizardSide + " is taken, joining as " + wizardFallback); wizardSide = wizardFallback; }
             AbstractButton b;
@@ -1364,12 +1447,23 @@ public final class V4Play {
               final AbstractButton bb = b; SwingUtilities.invokeLater(() -> bb.doClick(0));
               if (tx.contains("Unable to Read File") && tx.contains(".wav")) { if (!seen.contains(w)) { seen.add(w); debug("v4 is missing a sound: " + tx); } continue; }   // v4.2.11's own missing Shuffle.wav
               if (!seen.contains(w)) { seen.add(w); if (step > 0) problem("v4 said: " + ((Dialog) w).getTitle() + " " + tx); else say.println("dialog: " + ((Dialog) w).getTitle() + " " + tx); }
-            } else if (!seen.contains(w)) { seen.add(w); problem("a dialog the driver cannot answer: " + ((Dialog) w).getTitle() + " " + tx + combos(c)); }
+            } else if (!seen.contains(w)) { seen.add(w); problem("a dialog the driver cannot answer: " + ((Dialog) w).getTitle() + " " + tx + combos(c) + buttons(c) + (DEBUG ? " [" + w.getClass().getName() + " " + tree(c) + "]" : "")); }
           }
         } catch (Throwable e) { /* keep pumping */ }
       }
     }, "v4-dialogs");
     t.setDaemon(true); t.start();
+  }
+  /** A module's own question, answered as the UE game played it (EpicPlay); true when answered. */
+  boolean answer(Dialog w, Container c, String text) { return false; }
+  static String buttons(Container c) {
+    StringBuilder b = new StringBuilder();
+    for (Component x : c.getComponents()) {
+      if (x instanceof AbstractButton) b.append(" [button: ").append(((AbstractButton) x).getText()).append(']');
+      else if (x instanceof JList) { JList<?> l = (JList<?>) x; b.append(" [list:"); for (int i = 0; i < l.getModel().getSize(); i++) b.append(' ').append(l.getModel().getElementAt(i)); b.append(']'); }
+      else if (x instanceof Container) b.append(buttons((Container) x));
+    }
+    return b.toString();
   }
   static String combos(Container c) {
     StringBuilder b = new StringBuilder();

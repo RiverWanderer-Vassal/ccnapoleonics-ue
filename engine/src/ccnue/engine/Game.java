@@ -690,6 +690,15 @@ public final class Game {
   }
   public List<Tactician> tacticianDiscard() { return Collections.unmodifiableList(tacDiscard); }
   public Card[] epicCards() { return epicCards == null ? null : epicCards.clone(); }
+  /** Where this turn's Epic card i goes: "LEFT", "CENTER" or "RIGHT" for a section, "CIC" in front of the Commander in
+   *  Chief, null while its section is still to be chosen (for the Epic v4 log, ccnue.vassal.EpicPlay). */
+  public String epicPlace(int i) {
+    if (epicCards == null || i >= epicCards.length || epicCards[i] == null) return null;
+    Card c = epicCards[i];
+    Flank f = Epic.sectionOf(c) != null ? Epic.sectionOf(c) : c.takeCommandFlank() != null ? c.takeCommandFlank() : Epic.multi(c) ? null : epicSec == null || i >= epicSec.length ? null : epicSec[i];
+    if (f != null) return f.name();
+    return Epic.multi(c) ? "CIC" : null;
+  }
   /** EPIC_ONEPASS (Mark, Epic Medellín, 17 Dec 2026): a card's section is given with it, and the Courier Rack card may come first. */
   public boolean epicOnePass() { return Epic.onePass(this); }
   /** The Courier Rack cards the side on turn may take before playing from its hand (EPIC_ONEPASS), else empty. */

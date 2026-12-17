@@ -4236,7 +4236,7 @@
  "ui.v4log.differencesShort": "Log for the CCN v4 module written: {0} ({1} differences from the UE game, listed beside it)",
  "ui.v4log.failed": "The v4 log could not be made: {0}",
  "ui.v4log.notUe": "{0} is not a CCN UE game log.",
- "ui.v4log.epic": "Epic games cannot be played in v4 yet; their _v4 log is still made the old way at the game's end.",
+ "ui.v4log.noEpicModule": "No CCN Epic v4 module was found. Choose your CCN Epic v4 module under Preferences, Game System.",
  "ui.film.head.win": "{0} win the battle!",
  "ui.film.head.leaderLost": "{0} falls",
  "ui.film.head.unitLost": "{0} eliminated",
