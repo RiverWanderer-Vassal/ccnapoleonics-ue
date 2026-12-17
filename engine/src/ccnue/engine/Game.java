@@ -197,6 +197,7 @@ public final class Game {
       n++;
       if (epicCards != null) for (int i = 1; i < epicCards.length; i++) if (epicCards[i] != null) n++;
     }
+    if (epicRackFirst != null && played == null) n++;   // taken from the Courier Rack first, before the hand card (EPIC_ONEPASS)
     return n;
   }
   /** The card in play has gone to the discards (the end of the turn); false from the next card play. */

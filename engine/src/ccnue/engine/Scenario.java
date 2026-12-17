@@ -706,7 +706,7 @@ public final class Scenario {
     {
       String line = raw.trim();
       // "#faq: author | date | text": a ruling on this scenario (Mark, Epic Medellín, 17 Dec 2026). Written as a comment
-      // so modules before 0.1.396, which throw on an unknown key, skip it in a game's carried scenario text (CCN6V).
+      // so modules before 0.1.397, which throw on an unknown key, skip it in a game's carried scenario text (CCN6V).
       if (line.regionMatches(true, 0, "#faq:", 0, 5)) line = line.substring(1);
       else if (line.isEmpty() || line.startsWith("#")) return;
       int k = line.indexOf(':');
