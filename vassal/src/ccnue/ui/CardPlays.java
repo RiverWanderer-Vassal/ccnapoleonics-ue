@@ -4,6 +4,7 @@ package ccnue.ui;
 import ccue.engine.Msg;
 import ccue.engine.Side;
 import ccnue.engine.At;
+import ccnue.engine.Board;
 import ccnue.engine.Board.Flank;
 import ccnue.engine.Board.Hex;
 import ccnue.engine.Card;
@@ -110,6 +111,10 @@ final class CardPlays {
     if (!any) timer.stop();
     bc.repaint();
   }
+  /** How long a Command card stays landed before it goes by itself: a film holds the turn's cards long enough to be read
+   *  (Mark, 17 Dec 2026, Epic Medellín film: "play to the board in the section"). */
+  long holdMs() { return bc.film ? FILM_HOLD_MS : HOLD_MS; }
+  static final int FILM_HOLD_MS = 3200;
   void startTimer() { if (ViewOptions.on(Opt.ANIMATION) && !timer.isRunning()) timer.start(); }
 
   // ---------------------------------------------------------------- following the log
@@ -209,7 +214,7 @@ final class CardPlays {
     for (Play p : plays) if (p.command && p.offAt == 0 && p.side != s && !p.auto && (!theirs(p.side) || mineOnline(s))) sendOff(p);
     if (plays.stream().anyMatch(p -> p.auto && p.side != s)) release(now);
     if (ownWindow(s)) return;   // played from the hand's own window on this screen: straight to the In Play area
-    boolean auto = autoDiscard() || mineOnline(s);   // this player's own card, online: it goes by itself (Mark, 16 Nov 2026, Corunna [t1.2.23])
+    boolean auto = autoDiscard() || mineOnline(s) || bc.film;   // a film: nobody clicks, it goes by itself   // this player's own card, online: it goes by itself (Mark, 16 Nov 2026, Corunna [t1.2.23])
     if (auto && !anim) return;   // nothing moves: straight to the In Play area
     BufferedImage im = CardFaces.image(c); if (im == null) return;
     Play p = new Play(im, s, true, c, null);
@@ -254,7 +259,7 @@ final class CardPlays {
     for (Play p : plays) if (p.auto && p.autoOffAt > 0) next = Math.max(next, (p.offAt > 0 ? p.offAt : p.autoOffAt) + OFF_MS);
     boolean any = false;
     for (Play p : plays) if (p.command && p.auto && p.autoOffAt == 0 && p.offAt == 0) {
-      p.autoOffAt = Math.max(next, p.t0 + FLY_MS + HOLD_MS); next = p.autoOffAt + OFF_MS; any = true;
+      p.autoOffAt = Math.max(next, (bc.film ? Math.max(p.t0 + FLY_MS, now) : p.t0 + FLY_MS) + holdMs()); next = p.autoOffAt + OFF_MS; any = true;   // a film: the turn's cards seen together
     }
     if (any) startTimer();
   }
@@ -360,6 +365,26 @@ final class CardPlays {
     for (Hex h : g.board.allHexes()) { EnumSet<Flank> fl = g.board.flanks(h, s); if (fl.size() == 1 && fl.contains(f)) { sum += bc.centre(h).getX(); n++; } }
     return n == 0 ? bc.boardW() / 2 : sum / n;
   }
+  /**
+   * Where a landed Command card stands across the battlefield: over the section it orders; on an Epic or Grand Battle
+   * board a card ordering several sections stands on a section line between two of them (Mark, 17 Dec 2026, Epic Medellín
+   * film: "play to the board in the section (or Epic multisection, on one of the two boundaries between sections)"): the
+   * line between the two it orders, else one no other card of the turn stands on. {@code used}: the lines taken so far.
+   */
+  double placeX(Game g, Play p, Set<Long> used) {
+    if (p.flank != null || !g.board.isEpic() || p.sectionCard == null || g.board.sectionLines().length == 0) return sectionX(g, p.side, p.flank);
+    List<Double> xs = new ArrayList<>();
+    for (int ex : g.board.sectionLines()) xs.add(bc.centre(Board.fromX(ex, ex % 2 == 1 ? 1 : 2)).getX());
+    Collections.sort(xs);
+    Card c = p.sectionCard; List<Flank> ordered = new ArrayList<>();
+    if (c.section) for (Flank f : Flank.values()) if (c.orders(f) != 0) ordered.add(f);
+    double want;
+    if (ordered.size() == 2) want = (sectionX(g, p.side, ordered.get(0)) + sectionX(g, p.side, ordered.get(1))) / 2;
+    else { want = Double.NaN; for (double x : xs) if (!used.contains(Math.round(x))) { want = x; break; } if (Double.isNaN(want)) want = xs.get(0); }
+    double best = xs.get(0); for (double x : xs) if (Math.abs(x - want) < Math.abs(best - want)) best = x;
+    used.add(Math.round(best));
+    return best;
+  }
   /** A card played, on the battlefield: a third larger since 15 Nov 2026 (Mark: "increase the size of cards as they are played
    *  to the board"; the hands and the In Play area keep their size). */
   double cardH() { return Math.min(BoardCanvas.R * 3.6, bc.boardH() * 0.48); }
@@ -374,10 +399,14 @@ final class CardPlays {
     double ch = cardH(), gap = BoardCanvas.R * 0.25;
     // landed Command cards over the same section stand side by side
     Map<String, List<Play>> groups = new LinkedHashMap<>();
-    for (Play p : plays) if (p.command && p.placed == null) groups.computeIfAbsent(p.side + ":" + Math.round(sectionX(g, p.side, p.flank)), k -> new ArrayList<>()).add(p);
+    Map<Play, Double> at = new IdentityHashMap<>(); Set<Long> lines = new HashSet<>();
+    for (Play p : plays) if (p.command && p.placed == null) {
+      double x = placeX(g, p, lines); at.put(p, x);
+      groups.computeIfAbsent(p.side + ":" + Math.round(x), k -> new ArrayList<>()).add(p);
+    }
     for (List<Play> grp : groups.values()) {
       double tw = 0; for (Play p : grp) tw += ch * p.im.getWidth() / p.im.getHeight(); tw += gap * (grp.size() - 1);
-      double cx0 = sectionX(g, grp.get(0).side, grp.get(0).flank), x = cx0 - tw / 2;
+      double cx0 = at.get(grp.get(0)), x = cx0 - tw / 2;
       x = Math.max(gap, Math.min(bc.boardW() - tw - gap, x));
       for (Play p : grp) {
         double cw = ch * p.im.getWidth() / p.im.getHeight();

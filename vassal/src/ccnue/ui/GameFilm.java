@@ -93,6 +93,7 @@ public final class GameFilm {
   GameFilm(Game g, int w, int h) {
     this.g = g; this.w = w; this.h = h; this.u = h / 1080.0;
     p = new GamePanel(new Watcher(g)); p.board.film = true; p.board.filmU = h / 864.0;   // the track and other screen-scale panels about as big in the frame as at the table
+    p.board.filmCardPlays = g.board.isEpic();   // Epic and Grand Battles: the turn's cards land on the battlefield over their sections
     p.setSize(w, h); Standalone.layout(p);
   }
 
@@ -141,12 +142,35 @@ public final class GameFilm {
       double hb = h - strip - 2 * m, wb = hb * bW / bH, col = (w - wb) / 2;
       side = col >= 300 * u;
     }
+    canvas = null;
     if (side) { by = m; stripY = h - strip; bh = stripY - m - by; bw = (int) Math.round(bh * bW / bH); bx = (w - bw) / 2; }
     else {
-      by = bar; bw = w; int fit = bW > 0 ? (int) Math.ceil(bH * w / bW) : h - bar - strip;
-      stripY = Math.max(h - (int) Math.round(330 * u), Math.min(h - strip, by + fit + m)); bh = stripY - m - by;
+      by = bar; bx = 0; bw = w;
+      java.awt.geom.Rectangle2D c = wide ? p.board.filmContent() : null;
+      double vW = p.board.viewW(), vH = p.board.viewH();
+      if (c != null && c.getWidth() > 0 && c.getHeight() > 0 && vW > 0 && vH > 0) {
+        // Epic and Grand Battles: the hexes, pieces and edge tracks fill the frame's width, the picture's margins and a
+        // tilted board's near corners cropped, the battlefield up under the armies' bar and the rest of the height the log's
+        // (Mark, 17 Dec 2026, Epic Medellín film: "The Epic map can be zoomed slightly more. It is ok to crop the corners,
+        // as long as the hex board and pieces are not cropped (including casualties). ... there is room to shift the board
+        // up and have more room for the text log below"). The board is drawn on a canvas a little larger than the frame,
+        // fitted as at the table (so the close-up camera works as ever), and the frame shows its middle.
+        double f = (w - 2.0 * m) / c.getWidth();
+        if (by + 2 * m + c.getHeight() * f > h - strip) f = (h - strip - by - 2.0 * m) / c.getHeight();
+        int cw = (int) Math.ceil(vW * f), ch = (int) Math.ceil(vH * f);
+        double fit = Math.min(cw / vW, ch / vH);   // what the board's own fit makes of that canvas
+        int cx = (int) Math.round((w - c.getWidth() * fit) / 2 - c.getX() * fit - (cw - vW * fit) / 2);
+        int cy = (int) Math.round(by + m - c.getY() * fit - (ch - vH * fit) / 2);
+        canvas = new Rectangle(cx, cy, cw, ch);
+        stripY = Math.min(h - strip, (int) Math.ceil(by + 2 * m + c.getHeight() * fit)); bh = stripY - m - by;
+      } else {
+        int fit = bW > 0 ? (int) Math.ceil(bH * w / bW) : h - bar - strip;
+        stripY = Math.max(h - (int) Math.round(330 * u), Math.min(h - strip, by + fit + m)); bh = stripY - m - by;
+      }
     }
   }
+  /** A wide battlefield's canvas in the frame (larger than the frame, cropped to it: see {@link #layout}), or null. */
+  Rectangle canvas;
 
   /** {@code refresh}: an action's first frame (the screen takes in the new position and starts its animations and
    *  sounds); the frames after it only draw the animation on. */
@@ -165,7 +189,10 @@ public final class GameFilm {
     // card's column as the camera zooms in, so the fight is centred in all the room there is, and narrows as it zooms out
     zoomed = side ? zoomedIn() : 0;
     int bwNow = bw + (int) Math.round((w - bx - bw) * zoomed);
-    { p.board.setSize(bwNow, bh); p.board.doLayout(); Graphics2D bg = (Graphics2D) gr.create(bx, by, bwNow, bh); p.board.printAll(bg); bg.dispose(); }
+    if (canvas != null) {   // cropped to the band between the armies' bar and the log
+      p.board.setSize(canvas.width, canvas.height); p.board.doLayout();
+      Graphics2D bg = (Graphics2D) gr.create(); bg.clipRect(0, by, w, stripY - by); bg.translate(canvas.x, canvas.y); p.board.printAll(bg); bg.dispose();
+    } else { p.board.setSize(bwNow, bh); p.board.doLayout(); Graphics2D bg = (Graphics2D) gr.create(bx, by, bwNow, bh); p.board.printAll(bg); bg.dispose(); }
     if (side) {   // the battle's panel from the first frame; the armies' hidden under the titles and the tour, then in over the battle's first second (core film standards)
       double t = noColumn ? 0 : columnFrom < 0 ? 1 : Math.min(1, (Clock.now() - columnFrom) / 1000.0);
       if (t >= 1) paintColumns(gr);
@@ -178,7 +205,8 @@ public final class GameFilm {
     gr.setColor(PARCH); gr.fillRect(0, stripY, w - cardsW, h - stripY);
     paintLog(gr, caption, w - cardsW);
     headBottom = by; headRect = null;
-    p.board.paintCombatPanel(gr, bx, by, bwNow, bh, u);   // the film's combat panel (a style), over the battlefield
+    if (canvas != null) p.board.paintCombatPanel(gr, canvas.x, canvas.y, new java.awt.geom.Rectangle2D.Double(0, by, w, bh), u);
+    else p.board.paintCombatPanel(gr, bx, by, bwNow, bh, u);   // the film's combat panel (a style), over the battlefield
     paintHeadline(gr);
     paintCallout(gr);
     gr.dispose();
@@ -587,29 +615,57 @@ public final class GameFilm {
       gr.drawImage(stepDown(box, bw0, bh0), x + (cw - bw0) / 2, cy + (int) Math.round(8 * u) + (left - bh0) / 2, null);
     }
   }
+  /** A colour laid at this alpha (0-255) over another. */
+  static Color over(Color c, int alpha, Color under) {
+    double a = alpha / 255.0;
+    return new Color((int) Math.round(c.getRed() * a + under.getRed() * (1 - a)), (int) Math.round(c.getGreen() * a + under.getGreen() * (1 - a)), (int) Math.round(c.getBlue() * a + under.getBlue() * (1 - a)));
+  }
+  /** The text colour wanted, or dark grey where it would not stand out from the background (WCAG contrast under 3:1): the
+   *  Victory Banners count in gold on the Spanish yellow (Mark, 17 Dec 2026, Epic Medellín film: "yellow background demands
+   *  a contrasting colour (dark grey?) for the victory banners part"). Possibly core (docs/seeding.md, film text). */
+  static Color readable(Color want, Color bg) { return contrast(want, bg) >= 3.0 ? want : contrast(INK_GREY, bg) >= contrast(want, bg) ? INK_GREY : want; }
+  static final Color INK_GREY = new Color(0x2a2a2a);
+  static double contrast(Color a, Color b) { double la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); }
+  static double lum(Color c) { return 0.2126 * lin(c.getRed()) + 0.7152 * lin(c.getGreen()) + 0.0722 * lin(c.getBlue()); }
+  static double lin(int v) { double x = v / 255.0; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }
   /** Epic and Grand Battle boards: the armies along the top, one half each. */
   void paintTopBar(Graphics2D gr) {
     int bar = by, pad = (int) Math.round(16 * u);
     for (int i = 0; i < 2; i++) {
       Side s = SIDES[i]; int x0 = i * w / 2, x1 = (i + 1) * w / 2;
       Color nc = nation(g, s); gr.setColor(new Color(nc.getRed(), nc.getGreen(), nc.getBlue(), 150)); gr.fillRect(x0, 0, x1 - x0, bar);
+      Color bg = over(nc, 150, DARK);
       if (g.phase() != Game.Phase.OVER && g.active() == s) { gr.setColor(GOLD); gr.setStroke(new BasicStroke((float) (3 * u))); gr.drawRect(x0 + 2, 2, x1 - x0 - 4, bar - 4); }
       String pl = PLAYERS.getOrDefault(s, ""), t = I18n.side(g, s) + (pl.isEmpty() ? "" : " · " + pl);
       String c = I18n.t("ui.film.bannersOf", g.banners(s), g.bannersNeeded(s));
       Font f = serif(Font.BOLD, 30); FontMetrics cf = gr.getFontMetrics(sans(Font.BOLD, 26));
       int room = x1 - x0 - 3 * pad - cf.stringWidth(c); f = fitFont(gr, f, t, room, (int) Math.round(18 * u)); FontMetrics fm = gr.getFontMetrics(f);
-      gr.setFont(f); gr.setColor(Color.WHITE); gr.drawString(ellipsize(t, fm, room), x0 + pad, (bar + fm.getAscent() - fm.getDescent()) / 2);
-      gr.setFont(cf.getFont()); gr.setColor(GOLD); gr.drawString(c, x1 - pad - cf.stringWidth(c), (bar + cf.getAscent() - cf.getDescent()) / 2);
+      gr.setFont(f); gr.setColor(readable(Color.WHITE, bg)); gr.drawString(ellipsize(t, fm, room), x0 + pad, (bar + fm.getAscent() - fm.getDescent()) / 2);
+      gr.setFont(cf.getFont()); gr.setColor(readable(GOLD, bg)); gr.drawString(c, x1 - pad - cf.stringWidth(c), (bar + cf.getAscent() - cf.getDescent()) / 2);
     }
   }
   /** Epic and Grand Battle boards: the card in play at the right of the strip. Returns the width it takes. */
   int paintStripCard(Graphics2D gr) {
-    BufferedImage card = cardNow(); int sh = h - stripY, pad = (int) Math.round(10 * u);
-    if (card == null) return 0;
-    int ch = sh - 2 * pad, cw = (int) Math.round(ch * card.getWidth() / (double) card.getHeight());
-    gr.setColor(DARK); gr.fillRect(w - cw - 2 * pad, stripY, cw + 2 * pad, sh);
-    drawCard(gr, card, w - cw - pad, stripY + pad, cw, ch);
-    return cw + 2 * pad;
+    List<BufferedImage> cards = cardsNow(); int sh = h - stripY, pad = (int) Math.round(10 * u);
+    if (cards.isEmpty()) return 0;
+    // the turn's cards side by side (Epic: the hand's card and the Courier Rack's; Mark, 17 Dec 2026, Epic Medellín film:
+    // "show the card played ("taken") from the Courier rack, as well as the card played from hand"), no taller than the
+    // strip's old height so the log keeps its width
+    int ch = Math.min(sh - 2 * pad, (int) Math.round(220 * u)), total = pad;
+    int[] cws = new int[cards.size()];
+    for (int i = 0; i < cards.size(); i++) { BufferedImage c = cards.get(i); cws[i] = (int) Math.round(ch * c.getWidth() / (double) c.getHeight()); total += cws[i] + pad; }
+    gr.setColor(DARK); gr.fillRect(w - total, stripY, total, sh);
+    int x = w - total + pad, y = stripY + (sh - ch) / 2;
+    for (int i = 0; i < cards.size(); i++) { drawCard(gr, cards.get(i), x, y, cws[i], ch); x += cws[i] + pad; }
+    return total;
+  }
+  /** The Command cards on the table now: the card played and, Epic, the Courier Rack card with it (or taken first). */
+  List<BufferedImage> cardsNow() {
+    List<BufferedImage> l = new ArrayList<>();
+    List<Card> cs = new ArrayList<>(g.inPlay()); if (cs.isEmpty() && g.played() != null) cs.add(g.played());
+    if (g.rackTakenFirst() != null && !cs.contains(g.rackTakenFirst())) cs.add(g.rackTakenFirst());
+    for (Card c : cs) { BufferedImage im = CardFaces.image(c); if (im != null) l.add(im); }
+    return l;
   }
 
   /** The battle's name without filler ("Battle of", a leading "The"). */

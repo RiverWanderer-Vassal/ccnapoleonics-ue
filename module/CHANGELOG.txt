@@ -1,3 +1,18 @@
+0.1.399 (17 Dec 2026) - Epic Medellín film
+From Mark's notes on the film of his Epic Medellín game (17 Dec 2026):
+- Films of Epic and Grand Battles: the turn's Command cards are played onto the battlefield, the hand's card and the
+  Courier Rack's ("taken") alike, each over the section it orders; a card for several sections stands on a section
+  line between two of them. The strip at the foot shows the turn's cards side by side, not only the hand's.
+- At the table too: on an Epic or Grand Battle board a card played for several sections lands on a section line, not
+  in the middle of the Center section.
+- Films: the Victory Banners count on a light army colour (the Spanish yellow) is written in dark grey, not gold; any
+  text on the armies' bar too light to read on it goes dark.
+- Films of Epic and Grand Battles: the battlefield is larger. The hexes, pieces and the banner/casualty tracks fill the
+  frame's width (the board picture's margins and the tilted board's near corners may be cut off), the battlefield sits
+  up under the armies' bar, and the log at the foot has the rest of the height.
+- A Leader moved by a discarded Tactician card (or a Leader of Honor's reposition) is drawn along a legal way, never
+  through enemy units; it was drawn on a straight line as if escaping ([t12.5.733] Portago).
+
 0.1.398 (17 Dec 2026) - The new card play for every player count
 - EPIC with 4 to 8 players and Grand Battles now play Command cards as two-player EPIC has since 0.1.397 (Mark, 17 Dec
   2026: "command card play is identical in the official game (at least) for all player counts"): the Commander in
