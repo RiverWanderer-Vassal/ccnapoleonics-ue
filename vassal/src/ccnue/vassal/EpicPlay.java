@@ -398,16 +398,14 @@ public class EpicPlay extends V4Play {
    *  track, past its last slot (Epic v4's tracks have no spare slots beyond the scenario's banner count). */
   @Override void leaderOff(Piece p) throws Exception {
     if (p == null || v4.get(p.id) == null || shownGone.contains(p.id)) return;
-    List<GamePiece> all = new ArrayList<>(slots(v4side.get(p.side), true)); all.addAll(slots(v4side.get(p.side), false));
-    GamePiece free = null; for (GamePiece q : slots(v4side.get(p.side), false)) if (free == null && occupant(q) == null) free = q;
-    Point at;
-    if (free != null) at = free.getPosition();
-    else {
-      if (all.isEmpty()) { problem(p.label() + " left the battlefield but Epic v4 has no banner track for " + v4side.get(p.side)); return; }
-      all.sort(Comparator.comparingInt((GamePiece q) -> q.getPosition().x));
-      Point last = all.get(all.size() - 1).getPosition(), prev = all.size() > 1 ? all.get(all.size() - 2).getPosition() : new Point(last.x - 40, last.y);
-      at = new Point(last.x + (last.x - prev.x), last.y);
-    }
+    // Epic v4's track pieces are "<side> VB Slot/<n>", one per banner the side needs, with no spare (non-banner) slot:
+    // the Leader stands just past the track's last slot, as Epic v4's players set him
+    List<GamePiece> all = new ArrayList<>();
+    for (GamePiece q : pieces(map(MAIN))) if (name(q).startsWith(v4side.get(p.side) + " VB Slot")) all.add(q);
+    if (all.isEmpty()) { problem(p.label() + " left the battlefield but Epic v4 has no banner track for " + v4side.get(p.side)); return; }
+    all.sort(Comparator.comparingInt((GamePiece q) -> q.getPosition().x));
+    Point last = all.get(all.size() - 1).getPosition(), prev = all.size() > 1 ? all.get(all.size() - 2).getPosition() : new Point(last.x - 40, last.y);
+    Point at = new Point(last.x + (last.x - prev.x), last.y);
     GamePiece v = byId(v4.get(p.id));
     if (v == null) { problem(p.label() + " left the battlefield but is not on Epic v4's board"); return; }
     as(p.side);
