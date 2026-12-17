@@ -244,10 +244,16 @@ final class GrandBattle {
       g.epicHalf = Arrays.copyOf(g.epicHalf, n + 1);
       g.log("log.gbOwnPlays", g.active, Msg.k("seat." + x), c);
     }
+    if (Epic.onePass(g) && ownNeedsHalf(c)) {   // EPIC_ONEPASS_ALL: the half given with the card (SEC:LEFT his left, SEC:RIGHT his right)
+      Flank hf = Epic.secArg(a, 1); int k = i >= 0 ? i : g.epicCards.length - 1;
+      if (hf == Flank.LEFT) g.epicHalf[k] = 0; else if (hf == Flank.RIGHT) g.epicHalf[k] = 1;
+    }
     g.gbPlayed.add(x);
     g.gbQueue.remove(0);
     next(g);
   }
+  /** A Corps Commander's own card whose half he chooses: a Centre Section card or Force March (see {@link #halves}). */
+  static boolean ownNeedsHalf(Card c) { return Epic.sectionOf(c) == Flank.CENTER || c == Card.FORCE_MARCH; }
 
   /** Halves: a commander's own Left / Right Section card orders in that half; his own Centre card and any Force March
    *  in a half he chooses ("HALF:0" his left, "HALF:1" his right). */

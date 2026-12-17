@@ -103,7 +103,7 @@ public final class RandomPlayer {
       }
       case CHOOSE_CARD: {
         Card c = d.cards.get(r.nextInt(d.cards.size()));
-        a = g.epicOnePass() && d.msg != null && "prompt.rackCard".equals(d.msg.key) ? withSection(g, r, new Action(Action.Type.CHOOSE_CARD, c.name()), c) : new Action(Action.Type.CHOOSE_CARD, c.name());
+        a = g.epicOnePass() && d.msg != null && ("prompt.rackCard".equals(d.msg.key) || d.msg.key.startsWith("prompt.gbOwn")) ? withSection(g, r, new Action(Action.Type.CHOOSE_CARD, c.name()), c) : new Action(Action.Type.CHOOSE_CARD, c.name());
         break;
       }
       case ASSIGN: a = new Action(Action.Type.ASSIGN, d.options.get(r.nextInt(d.options.size()))); break;

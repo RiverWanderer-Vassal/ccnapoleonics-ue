@@ -1,3 +1,18 @@
+0.1.398 (17 Dec 2026) - The new card play for every player count
+- EPIC with 4 to 8 players and Grand Battles now play Command cards as two-player EPIC has since 0.1.397 (Mark, 17 Dec
+  2026: "command card play is identical in the official game (at least) for all player counts"): the Commander in
+  Chief gives each card its section as he plays it, may take the Courier Rack card first or second, and each card is
+  one log line; a Force March is ordered first. With 6 and 8 players, and in Grand Battles, the section given is the
+  commander's who receives the card, so the hand-out is no longer asked when the sections settle it (with 4 players
+  the Commander in Chief still chooses which card he keeps).
+- Grand Battles: the Corps Commanders' own cards follow the same play once the Commander in Chief's cards are handed
+  out (Mark, 17 Dec 2026): a Centre Section card or a Force March from his own hand is given its half (left or right)
+  on the card as it is played, not asked afterwards. A Force March from the Commander in Chief still asks its half
+  once it is handed out.
+- Two boards (McGilchrist) and the CDG solo games keep their own card play.
+- The "March from square" hover is back as it was before 0.1.397 (Mark: it is a 1st edition rule).
+- New games play it; a game in progress can take it up from the start of a turn.
+
 0.1.397 (17 Dec 2026) - Epic Medellín feedback
 From Mark's Epic Medellín game (17 Dec 2026, its #comments and test report #131):
 - Test reports keep the game's #comments and name the game log. Every report since at least #119 said "Comments: 0"
