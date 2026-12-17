@@ -93,7 +93,7 @@ public final class GameFilm {
   GameFilm(Game g, int w, int h) {
     this.g = g; this.w = w; this.h = h; this.u = h / 1080.0;
     p = new GamePanel(new Watcher(g)); p.board.film = true; p.board.filmU = h / 864.0;   // the track and other screen-scale panels about as big in the frame as at the table
-    p.board.filmCardPlays = g.board.isEpic();   // Epic and Grand Battles: the turn's cards land on the battlefield over their sections
+    p.board.filmCardPlays = g.board.isEpic(); p.board.plays.filmIn = p.board.filmCardPlays;   // Epic and Grand Battles: the turn's cards land on the battlefield over their sections
     p.setSize(w, h); Standalone.layout(p);
   }
 
@@ -175,7 +175,7 @@ public final class GameFilm {
   /** {@code refresh}: an action's first frame (the screen takes in the new position and starts its animations and
    *  sounds); the frames after it only draw the animation on. */
   BufferedImage frame(List<String> caption, boolean refresh) {
-    if (refresh) p.refresh();
+    if (refresh) { rackBefore = rackSeen; rackSeen = new ArrayList<>(g.rack()); p.refresh(); }
     p.setSize(w, h); Standalone.layout(p);
     layout();
     BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_3BYTE_BGR);
@@ -189,6 +189,7 @@ public final class GameFilm {
     // card's column as the camera zooms in, so the fight is centred in all the room there is, and narrows as it zooms out
     zoomed = side ? zoomedIn() : 0;
     int bwNow = bw + (int) Math.round((w - bx - bw) * zoomed);
+    p.board.filmView = canvas == null ? null : new java.awt.geom.Rectangle2D.Double(-canvas.x, by - canvas.y, w, stripY - by);   // the dice tray stays in the part seen
     if (canvas != null) {   // cropped to the band between the armies' bar and the log
       p.board.setSize(canvas.width, canvas.height); p.board.doLayout();
       Graphics2D bg = (Graphics2D) gr.create(); bg.clipRect(0, by, w, stripY - by); bg.translate(canvas.x, canvas.y); p.board.printAll(bg); bg.dispose();
@@ -200,11 +201,11 @@ public final class GameFilm {
         lg.setRenderingHints(gr.getRenderingHints()); paintColumns(lg); lg.dispose();
         Graphics2D cg = (Graphics2D) gr.create(); cg.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, (float) t)); cg.drawImage(lay, 0, 0, null); cg.dispose(); } }
     } else { paintTopBar(gr); battleRect = null; }
-    if (endStrip) { gr.dispose(); return im; }
+    if (endStrip) { if (!side) paintBoxCorner(gr); gr.dispose(); return im; }
     int cardsW = side ? 0 : paintStripCard(gr);
     gr.setColor(PARCH); gr.fillRect(0, stripY, w - cardsW, h - stripY);
     paintLog(gr, caption, w - cardsW);
-    if (!side) paintCardFlights(gr);   // over the battlefield and the strip
+    if (!side) { paintRack(gr); paintArrivals(gr); paintCardFlights(gr); }   // over the battlefield and the strip
     headBottom = by; headRect = null;
     if (canvas != null) p.board.paintCombatPanel(gr, canvas.x, canvas.y, new java.awt.geom.Rectangle2D.Double(0, by, w, bh), u);
     else p.board.paintCombatPanel(gr, bx, by, bwNow, bh, u);   // the film's combat panel (a style), over the battlefield
@@ -640,11 +641,45 @@ public final class GameFilm {
       String pl = PLAYERS.getOrDefault(s, ""), t = I18n.side(g, s) + (pl.isEmpty() ? "" : " · " + pl);
       String c = I18n.t("ui.film.bannersOf", g.banners(s), g.bannersNeeded(s));
       Font f = serif(Font.BOLD, 30); FontMetrics cf = gr.getFontMetrics(sans(Font.BOLD, 26));
-      int room = x1 - x0 - 3 * pad - cf.stringWidth(c); f = fitFont(gr, f, t, room, (int) Math.round(18 * u)); FontMetrics fm = gr.getFontMetrics(f);
+      // the army's hand: a card back and the count, beside its banners (Mark, 17 Dec 2026, Epic film: "hand counts on the
+      // top with the side banners"); the cards it plays come out of it (paintArrivals)
+      String hc = String.valueOf(g.hand(s).size()); FontMetrics hf = gr.getFontMetrics(sans(Font.BOLD, 26));
+      int ih = (int) Math.round(bar * 0.72), iw = (int) Math.round(ih * 0.68), hw = iw + (int) Math.round(6 * u) + hf.stringWidth(hc);
+      int hx = x1 - 2 * pad - cf.stringWidth(c) - hw;
+      int room = hx - x0 - 2 * pad; f = fitFont(gr, f, t, room, (int) Math.round(18 * u)); FontMetrics fm = gr.getFontMetrics(f);
       gr.setFont(f); gr.setColor(readable(Color.WHITE, bg)); gr.drawString(ellipsize(t, fm, room), x0 + pad, (bar + fm.getAscent() - fm.getDescent()) / 2);
+      Rectangle icon = new Rectangle(hx, (bar - ih) / 2, iw, ih); handIcons.put(s, icon);
+      BufferedImage back = CardFaces.back();
+      if (back != null) { Graphics2D ig = (Graphics2D) gr.create(); ig.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        ig.setColor(new Color(0, 0, 0, 110)); ig.fillRoundRect(icon.x + 3, icon.y + 3, iw, ih, 6, 6); ig.drawImage(stepDown(back, iw, ih), icon.x, icon.y, null); ig.dispose(); }
+      else { gr.setColor(PARCH); gr.fillRoundRect(icon.x, icon.y, iw, ih, 6, 6); }
+      gr.setFont(hf.getFont()); gr.setColor(readable(Color.WHITE, bg)); gr.drawString(hc, hx + iw + (int) Math.round(6 * u), (bar + hf.getAscent() - hf.getDescent()) / 2);
       gr.setFont(cf.getFont()); gr.setColor(readable(GOLD, bg)); gr.drawString(c, x1 - pad - cf.stringWidth(c), (bar + cf.getAscent() - cf.getDescent()) / 2);
     }
   }
+  /** Epic and Grand Battle films: where the box cover stands in the bottom right corner (set by the opening frame), or null. */
+  Rectangle boxRect;
+  /**
+   * The expansion's box (a commandsandcolors.net scenario: the C&C.net logo) in the bottom right corner of an Epic or
+   * Grand Battle film's opening and ending frames (Mark, 17 Dec 2026: "at the start of epic / gb mode video, show the
+   * expansion cover bottom right. It fades as the initial text rolls in. At the end it shows in that position again as
+   * the game credits roll in, and stays there"). Under the titles it is left undarkened (titleClear) and goes as they
+   * give way to the battle; at the end it is on the last position under the result and the credits.
+   */
+  void paintBoxCorner(Graphics2D gr) {
+    BufferedImage box = g.scenario.official ? GmtBoxes.cover(g.scenario.box()) : Art.get("ccnnet_logo.png");
+    if (box == null) return;
+    int pad = (int) Math.round(16 * u), bh0 = h - stripY - 2 * pad, bw0 = (int) Math.round(bh0 * box.getWidth() / (double) box.getHeight());
+    int maxW = (int) Math.round(w * 0.22); if (bw0 > maxW) { bw0 = maxW; bh0 = (int) Math.round(bw0 * box.getHeight() / (double) box.getWidth()); }
+    if (bh0 <= 0) return;
+    int x = w - pad - bw0, y = h - pad - bh0;
+    Graphics2D t = (Graphics2D) gr.create(); t.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+    if (g.scenario.official) { t.setColor(new Color(0, 0, 0, 130)); t.fillRect(x + (int) Math.round(5 * u), y + (int) Math.round(7 * u), bw0, bh0); }
+    t.drawImage(stepDown(box, bw0, bh0), x, y, null); t.dispose();
+    boxRect = new Rectangle(x, y, bw0, bh0);
+  }
+  /** Where each army's hand icon stands in the top bar (frame coordinates), as last painted. */
+  final Map<Side, Rectangle> handIcons = new EnumMap<>(Side.class);
   /** Epic and Grand Battle boards: the card in play at the right of the strip. Returns the width it takes. */
   int paintStripCard(Graphics2D gr) {
     List<Card> cs = cardsNow(); int sh = h - stripY, pad = (int) Math.round(10 * u);
@@ -689,6 +724,68 @@ public final class GameFilm {
       double k = p.board.scaleAt(new java.awt.geom.Point2D.Double(land.getCenterX(), land.getCenterY()));
       java.awt.geom.Rectangle2D from = new java.awt.geom.Rectangle2D.Double(ox + c.getX() - land.getWidth() * k / 2, oy + c.getY() - land.getHeight() * k / 2, land.getWidth() * k, land.getHeight() * k);
       CardPlays.drawFlight(gr, cp.shown, from, CardPlays.fitted(cp.shown, slot), (double) f[2], cp.shown != cp.im ? null : p.board.sideColor(cp.side));
+    }
+  }
+
+  /** The Courier Rack before this step and after it (taken at each step's first frame). */
+  List<Card> rackBefore = new ArrayList<>(), rackSeen = new ArrayList<>();
+  /** The rack as shown while a card is played out of it, and the play it is shown for. */
+  List<Card> rackShown = new ArrayList<>(); Object rackFor;
+  /** Where the card taken from the rack stood in it, as last painted (frame coordinates). */
+  final Map<Card, Rectangle> rackSlots = new EnumMap<>(Card.class);
+  static final int RACK_SLIDE_MS = 500, RACK_STAY_MS = 300;
+  /**
+   * The Courier Rack, while a card is played out of it (Mark, 17 Dec 2026, Epic film: "when the card is played from the
+   * Courier rack, the rack appears from the bottom right (shift in horizontal) and the card plays from there, using the
+   * space occupied by the 2 played cards and the right of the text. It is withdrawn once the card is played from it"):
+   * it slides in from the right over the strip's cards and the right of the log, the card flies out of its slot onto the
+   * battlefield, and the rack slides away.
+   */
+  void paintRack(Graphics2D gr) {
+    rackSlots.clear();
+    CardPlays.Play rp = p.board.plays.rackPlay(); if (rp == null) return;
+    long el = CardPlays.now() - rp.t0, inAt = -CardPlays.RACK_IN_MS, outAt = CardPlays.FLY_MS + RACK_STAY_MS;
+    double show = el < inAt + RACK_SLIDE_MS ? CardPlays.ease((el - inAt) / (double) RACK_SLIDE_MS) : el < outAt ? 1 : 1 - CardPlays.ease((el - outAt) / (double) RACK_SLIDE_MS);
+    if (show <= 0) return;
+    if (rackFor != rp) { rackFor = rp; rackShown = new ArrayList<>(rackBefore); if (!rackShown.contains(rp.card)) rackShown.add(0, rp.card); }
+    int sh = h - stripY, pad = (int) Math.round(12 * u), base = (int) Math.round(30 * u), gap = (int) Math.round(10 * u), slots = Math.max(5, rackShown.size());
+    BufferedImage back = CardFaces.back(); double ratio = back != null ? back.getWidth() / (double) back.getHeight() : 0.68;
+    int ch = sh - 2 * pad - base, cw = (int) Math.round(ch * ratio);
+    int rw = 2 * pad + slots * cw + (slots - 1) * gap;
+    if (rw > w * 0.75) { cw = (int) ((w * 0.75 - 2 * pad - (slots - 1) * gap) / slots); ch = (int) Math.round(cw / ratio); rw = 2 * pad + slots * cw + (slots - 1) * gap; }
+    int rx = (int) Math.round(w - rw * show), ry = stripY;
+    Graphics2D t = (Graphics2D) gr.create();
+    t.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    t.setColor(new Color(0, 0, 0, 120)); t.fillRect(rx - (int) Math.round(8 * u), ry, (int) Math.round(8 * u), sh);   // its shadow on the log
+    t.setPaint(new GradientPaint(rx, ry, new Color(0x24365e), rx, ry + sh, new Color(0x16213d))); t.fillRect(rx, ry, rw, sh);
+    t.setColor(GOLD); t.setStroke(new BasicStroke((float) (2 * u))); t.drawLine(rx, ry, rx, ry + sh);
+    t.setColor(new Color(0x0f1830)); t.fillRect(rx, ry + sh - base, rw, base);
+    String name = I18n.t("ui.panel.rack"); Font nf = serif(Font.ITALIC | Font.BOLD, 24); t.setFont(nf); FontMetrics fm = t.getFontMetrics();
+    t.setColor(GOLD); t.drawString(name, rx + (rw - fm.stringWidth(name)) / 2, ry + sh - base + (base + fm.getAscent() - fm.getDescent()) / 2);
+    int y = ry + pad, taken = rackShown.indexOf(rp.card);   // (the deck has two of some cards: the first one is taken)
+    for (int k = 0; k < slots; k++) {
+      Rectangle r = new Rectangle(rx + pad + k * (cw + gap), y, cw, ch);
+      Card c = k < rackShown.size() ? rackShown.get(k) : null;
+      if (k == taken) rackSlots.put(c, r);
+      if (c == null || k == taken && el >= 0) { t.setColor(new Color(0, 0, 0, 80)); t.fillRoundRect(r.x, r.y, r.width, r.height, 10, 10); continue; }   // the taken card on its way out, or out
+      BufferedImage im = CardFaces.image(c); if (im != null) drawCard(t, im, r.x, r.y, r.width, r.height);
+    }
+    t.dispose();
+  }
+  /** The Command cards on their way onto the battlefield (CardPlays.filmIn): out of their army's hand icon, or out of the
+   *  Courier Rack's slot. */
+  void paintArrivals(Graphics2D gr) {
+    double ox = canvas != null ? canvas.x : bx, oy = canvas != null ? canvas.y : by;
+    for (Object[] f : p.board.plays.arriving) {
+      CardPlays.Play cp = (CardPlays.Play) f[0]; java.awt.geom.Rectangle2D land = (java.awt.geom.Rectangle2D) f[1]; double t = (double) f[2];
+      if (t < 0) continue;   // still in the rack, drawn there
+      Rectangle src = cp.rack ? rackSlots.get(cp.card) : handIcons.get(cp.side);
+      if (src == null && cp.rack) src = new Rectangle(w - (int) Math.round(120 * u), stripY + (int) Math.round(20 * u), (int) Math.round(100 * u), (int) Math.round(150 * u));
+      if (src == null) continue;
+      java.awt.geom.Point2D c = p.board.toScreen(land.getCenterX(), land.getCenterY());
+      double k = p.board.scaleAt(new java.awt.geom.Point2D.Double(land.getCenterX(), land.getCenterY()));
+      java.awt.geom.Rectangle2D to = new java.awt.geom.Rectangle2D.Double(ox + c.getX() - land.getWidth() * k / 2, oy + c.getY() - land.getHeight() * k / 2, land.getWidth() * k, land.getHeight() * k);
+      CardPlays.drawFlight(gr, cp.shown, src, to, t, cp.shown != cp.im ? null : p.board.sideColor(cp.side));
     }
   }
 
@@ -1136,7 +1233,7 @@ public final class GameFilm {
     @Override public void held() { f.nextCallout(); }
     @Override public boolean reading() { return f.scrolling || f.calloutShowing() || !f.callQueue.isEmpty(); }
     @Override public BufferedImage frame(List<String> caption, boolean first) { return f.frame(caption, first); }
-    @Override public java.awt.Rectangle titleClear() { return f.side ? f.battleRect : null; }
+    @Override public java.awt.Rectangle titleClear() { return f.side ? f.battleRect : f.boxRect; }
     @Override public BufferedImage openingFrame() {   // the strip dark; under the titles the column holds the battle's panel only
       f.endStrip = true; f.noColumn = true; BufferedImage im = f.frame(Collections.emptyList(), true); f.endStrip = false; f.noColumn = false; f.p.board.filmTick(); return im;
     }

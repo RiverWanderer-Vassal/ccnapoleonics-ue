@@ -1,3 +1,16 @@
+0.1.401 (17 Dec 2026) - Epic film: hand counts, Courier Rack, dice in view, box cover
+From Mark's notes on the Epic film (17 Dec 2026):
+- Films of Epic and Grand Battles: each army's hand count (a card back and the number) stands in its top bar beside the
+  Victory Banners, and the cards it plays from hand come out of it onto the battlefield.
+- A card taken from the Courier Rack: the rack slides in from the bottom right over the strip's cards and the right of
+  the log, the card flies from its slot onto the battlefield, and the rack slides away again.
+- The dice (the tray, or dice thrown on the battlefield) stay whole on screen through a battle's zoom in and out, and
+  never over the units in the fight; a film keeps them in the part of the battlefield its frame shows. The tray keeps
+  its place through a battle while it stays clear and in view.
+- The expansion's box (or the commandsandcolors.net logo) in the bottom right corner under the opening titles, going
+  as they give way to the battle, and again at the end under the result and the credits, where it stays.
+- A Command card whose section is set as it is played now flies to that section rather than appearing there.
+
 0.1.400 (17 Dec 2026) - Guerrilla counters and cards to the corner
 From Mark's notes on the Epic Medellín build (17 Dec 2026):
 - Guerrilla counters stand just beyond the board's edge on their player's side, on the strip of the edge banners,

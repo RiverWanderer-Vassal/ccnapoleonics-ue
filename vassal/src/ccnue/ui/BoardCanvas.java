@@ -1956,9 +1956,10 @@ public final class BoardCanvas extends JComponent {
   }
   /** The part of the battlefield in view, in board units (tilted: the box round what is seen of the board). */
   Rectangle2D visibleBoard() {
-    if (!tilting()) return new Rectangle2D.Double(-ox / scale, -oy / scale, getWidth() / scale, getHeight() / scale);
+    Rectangle2D v = filmView != null ? filmView : new Rectangle2D.Double(0, 0, getWidth(), getHeight());   // a film: the part of the canvas its frame shows
+    if (!tilting()) return new Rectangle2D.Double((v.getX() - ox) / scale, (v.getY() - oy) / scale, v.getWidth() / scale, v.getHeight() / scale);
     double x0 = Double.MAX_VALUE, y0 = Double.MAX_VALUE, x1 = -Double.MAX_VALUE, y1 = -Double.MAX_VALUE;
-    for (double[] c : new double[][] { { 0, 0 }, { getWidth(), 0 }, { getWidth(), getHeight() }, { 0, getHeight() } }) {
+    for (double[] c : new double[][] { { v.getMinX(), v.getMinY() }, { v.getMaxX(), v.getMinY() }, { v.getMaxX(), v.getMaxY() }, { v.getMinX(), v.getMaxY() } }) {
       Point2D b = toBoard(c[0], c[1]);
       x0 = Math.min(x0, b.getX()); y0 = Math.min(y0, b.getY()); x1 = Math.max(x1, b.getX()); y1 = Math.max(y1, b.getY());
     }
@@ -5259,17 +5260,38 @@ public final class BoardCanvas extends JComponent {
     for (Hex hx : near) if (gm.unitAt(hx) != null || gm.leaderAt(hx) != null) involved.add(centre(hx));
     double[][] spots = { { R, -total / 2 }, { -R - w, -total / 2 }, { -w / 2, -R * 1.2 - total }, { -w / 2, R * 1.2 },
         { R * 2.6, -total / 2 }, { -R * 2.6 - w, -total / 2 }, { -w / 2, -R * 2.8 - total }, { -w / 2, R * 2.8 },
-        { R * 1.8, -R * 1.8 - total }, { -R * 1.8 - w, -R * 1.8 - total }, { R * 1.8, R * 1.8 }, { -R * 1.8 - w, R * 1.8 } };
-    double x = at.getX() + R, y = at.getY() - total / 2; int best = Integer.MAX_VALUE;
-    for (double[] sp : spots) {
-      double sx = Math.max(10, Math.min(at.getX() + sp[0], boardW() - w - 10)), sy = Math.max(10, Math.min(at.getY() + sp[1], boardH() - total - 10));
-      Rectangle2D rr = new Rectangle2D.Double(sx - R * 0.55, sy - R * 0.55, w + R * 1.1, total + R * 1.1);   // a unit's blocks reach about half a hex from its centre
-      int hit = 0; for (Point2D c : involved) if (rr.contains(c)) hit++;
-      if (hit < best) { best = hit; x = sx; y = sy; if (hit == 0) break; }
-    }
+        { R * 1.8, -R * 1.8 - total }, { -R * 1.8 - w, -R * 1.8 - total }, { R * 1.8, R * 1.8 }, { -R * 1.8 - w, R * 1.8 },
+        { R * 4.2, -total / 2 }, { -R * 4.2 - w, -total / 2 }, { -w / 2, -R * 4.4 - total }, { -w / 2, R * 4.4 } };
+    // the place: on screen whole, through a zoom too, and clear of every unit in or near the battle (Mark, 4 Nov 2026; and
+    // 17 Dec 2026, Epic film: "if the dice tray is displayed, keep it fully on screen during zooms but never overlaying
+    // the pieces/graphics involved in the action"). Both are judged where they are seen (a tilted board's units stand up
+    // from their hexes): first a place that covers none of them and is all in view, else the fewest covered, moved into
+    // view. A battle keeps its place while it still does both, so the tray does not hop as the camera moves.
     int battle = Math.max(gm.battleRollStart, turnRollStart(gm));
-    if (battle != cwFrom) { cwFrom = battle; cwDX = cwDY = 0; }      // a new battle opens in its own place
+    if (battle != cwFrom) { cwFrom = battle; cwDX = cwDY = 0; traySpot = -1; }      // a new battle opens in its own place
+    Rectangle2D view = trayView();
+    List<Rectangle2D> standing = new ArrayList<>(); for (Point2D c : involved) standing.add(pieceOnScreen(c));
+    double x = at.getX() + R, y = at.getY() - total / 2; double best = Double.MAX_VALUE; int bestK = -1;
+    for (int pass = 0; pass < 2 && bestK < 0; pass++)
+      for (int i = 0; i < spots.length; i++) {
+        if (pass == 0 && i != traySpot) continue;   // the battle's place so far, first
+        double[] sp = spots[i];
+        double sx = Math.max(10, Math.min(at.getX() + sp[0], boardW() - w - 10)), sy = Math.max(10, Math.min(at.getY() + sp[1], boardH() - total - 10));
+        Rectangle2D sr = trayOnScreen(sx, sy, w, total);
+        int hit = 0; for (Rectangle2D pr : standing) if (sr.intersects(pr)) hit++;
+        double out = outside(sr, view);
+        double score = hit * 1e6 + out;
+        if (pass == 0 && score > 0) break;   // no longer clear and in view: choose again
+        if (score < best) { best = score; bestK = i; x = sx; y = sy; if (score == 0) break; }
+      }
+    traySpot = bestK;
     x = Math.max(-w + 60, Math.min(x + cwDX, boardW() - 60)); y = Math.max(0, Math.min(y + cwDY, boardH() - 30));
+    if (cwDX == 0 && cwDY == 0) {   // still out of view somewhere: moved in, as it is seen
+      Rectangle2D sr = trayOnScreen(x, y, w, total); double sk = Math.max(1e-6, sr.getWidth() / w);
+      double dx = Math.max(0, view.getMinX() - sr.getMinX()) - Math.max(0, sr.getMaxX() - view.getMaxX());
+      double dy = Math.max(0, view.getMinY() - sr.getMinY()) - Math.max(0, sr.getMaxY() - view.getMaxY());
+      x += dx / sk; y += dy / sk;
+    }
     cwRect = new Rectangle2D.Double(x, y, w, total);
     double y0 = y;
     trayK = k; trayAt = new Point2D.Double(x, y);
@@ -5388,7 +5410,10 @@ public final class BoardCanvas extends JComponent {
         if (cands.isEmpty()) cands.add(tc);
       }
       double[][] pos = null; Point2D land = null; int split = n;
-      for (Point2D c : cands) { double[][] q = diceAt(c, n, b, from, 0, dieU, gap, jit, rowH, capH); if (diceClear(gm, q, keep)) { pos = q; land = new Point2D.Double(q[n][0], q[n][1]); break; } }
+      // ... and, of those, first where every die is in view (Mark, 17 Dec 2026, Epic film: "keep it fully on screen during
+      // zooms but never overlaying the pieces/graphics involved in the action")
+      for (int pass = 0; pass < 2 && pos == null; pass++)
+        for (Point2D c : cands) { double[][] q = diceAt(c, n, b, from, 0, dieU, gap, jit, rowH, capH); if (diceClear(gm, q, keep) && (pass == 1 || diceInView(q, n, dieU))) { pos = q; land = new Point2D.Double(q[n][0], q[n][1]); break; } }
       if (pos == null && n > 1 && cands.size() > 1) {   // two groups, round the hexes in the combat
         int a = (n + 1) / 2;
         outer:
@@ -5508,6 +5533,36 @@ public final class BoardCanvas extends JComponent {
   static double boxH(Combat.Roll r, int dw) { return 136 + (r.reroll != null && r.kept != null && !r.reroll.isEmpty() ? dw + 12 : 0); }
   /** The tray's scale while it is painted, and its corner: dice tumbling in from a unit are placed in its own coordinates. */
   double trayK = 1; Point2D trayAt;
+  /** The battle's place for the dice tray (an index into its places), kept while it stays clear and in view. */
+  int traySpot = -1;
+  /** A film's battlefield bigger than its frame: the part of this canvas the frame shows (pixels); null: all of it. */
+  public Rectangle2D filmView;
+  /** Where the dice tray may stand on screen: what is shown of this canvas, less a margin. */
+  Rectangle2D trayView() {
+    Rectangle2D v = filmView != null ? filmView : new Rectangle2D.Double(0, 0, getWidth(), getHeight());
+    return new Rectangle2D.Double(v.getX() + 8, v.getY() + 8, v.getWidth() - 16, v.getHeight() - 16);
+  }
+  /** The dice tray at board units (x, y, w, h) as it is seen: drawn upright about its centre (see anchored). */
+  Rectangle2D trayOnScreen(double x, double y, double w, double h) {
+    Point2D c = new Point2D.Double(x + w / 2, y + h / 2), sc = toScreen(c.getX(), c.getY()); double k = scaleAt(c);
+    return new Rectangle2D.Double(sc.getX() - w * k / 2, sc.getY() - h * k / 2, w * k, h * k);
+  }
+  /** A unit at board point c as it is seen: its blocks (about half a hex each way), standing up from the hex when tilted. */
+  Rectangle2D pieceOnScreen(Point2D c) {
+    Point2D sc = toScreen(c.getX(), c.getY()); double k = scaleAt(c), up = tilting() ? R * 1.6 : R * 0.55;
+    return new Rectangle2D.Double(sc.getX() - R * 0.6 * k, sc.getY() - up * k, R * 1.2 * k, (up + R * 0.55) * k);
+  }
+  /** Are the first n dice of q (board units, dieU across) all in the part of the battlefield seen? */
+  boolean diceInView(double[][] q, int n, double dieU) {
+    Rectangle2D v = trayView();
+    for (int i = 0; i < n; i++) { Point2D c = new Point2D.Double(q[i][0], q[i][1]), sc = toScreen(c.getX(), c.getY()); double r = dieU * scaleAt(c) * 0.75;
+      if (sc.getX() - r < v.getMinX() || sc.getX() + r > v.getMaxX() || sc.getY() - r < v.getMinY() || sc.getY() + r > v.getMaxY()) return false; }
+    return true;
+  }
+  /** How far rectangle r reaches outside v (pixels, summed over its sides). */
+  static double outside(Rectangle2D r, Rectangle2D v) {
+    return Math.max(0, v.getMinX() - r.getMinX()) + Math.max(0, r.getMaxX() - v.getMaxX()) + Math.max(0, v.getMinY() - r.getMinY()) + Math.max(0, r.getMaxY() - v.getMaxY());
+  }
   void paintRollBox(Graphics2D g, Combat.Roll r, double x, double y, double w, double h, int dw, long start) {
     RoundRectangle2D box = new RoundRectangle2D.Double(x, y, w, h, 16, 16);
     g.setColor(new Color(0, 0, 0, 90)); g.fill(new RoundRectangle2D.Double(x + 5, y + 6, w, h, 16, 16));
