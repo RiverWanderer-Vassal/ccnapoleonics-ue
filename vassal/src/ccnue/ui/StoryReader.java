@@ -66,7 +66,7 @@ public final class StoryReader {
           turn++; boolean atEnd = k > m0; turnStarts.add(atEnd ? i + 1 : i);
           if (m.args.length > 1) { if (atEnd) nextLabel = String.valueOf(m.args[1]); else label = String.valueOf(m.args[1]); }
           story.add(new Event(i, turn, side(m.args[0]), Kind.TURN, null, null, turn));
-        } else if (m.key.equals("log.plays") && m.args.length > 1 && m.args[1] instanceof Card) {
+        } else if ((m.key.equals("log.plays") || m.key.startsWith("log.epicPlays")) && m.args.length > 1 && m.args[1] instanceof Card) {
           String c = I18n.card((Card) m.args[1]);
           story.add(new Event(i, turn, side(m.args[0]), Kind.CARD, c, null, 0));
           cardsAt.computeIfAbsent(i, z -> new ArrayList<>()).add(new String[] { side(m.args[0]), c });

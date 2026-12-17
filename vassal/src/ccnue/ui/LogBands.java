@@ -27,7 +27,7 @@ import javax.swing.text.*;
 final class LogBands {
   /** Lines in bold for good: they change the game's course. */
   static final Set<String> SIGNIFICANT = new HashSet<>(Arrays.asList(
-      "log.plays", "log.rackTakes", "log.epicSection", "log.counterBecomes", "log.playsFirstStrike", "log.gbOwnPlays", "log.gbReplaces", "log.mcgSubPlays",
+      "log.plays", "log.epicPlaysIn", "log.epicPlaysCic", "log.epicPlaysAsIn", "log.epicPlaysAsCic", "log.rackTakes", "log.epicSection", "log.counterBecomes", "log.playsFirstStrike", "log.gbOwnPlays", "log.gbReplaces", "log.mcgSubPlays",
       "log.tacPlayed", "log.tacPlayedAlone", "log.tacDefault", "log.guerrillaPlayed", "log.vive.played",
       "log.gainsBanner", "log.holdsObjective", "log.losesObjective", "log.winsWith", "log.elimWin", "log.scoutBanner",
       "log.cannotRetreat", "log.cannotRetreatWhy", "log.cannotRetreatHexes", "log.squareNoRetreat", "log.squareNoRetreatLoses", "log.garrisonLost",

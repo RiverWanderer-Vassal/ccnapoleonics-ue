@@ -127,7 +127,10 @@ final class NationalRules {
   /** Counters side s can spend from a seat ("CIC": the side's own, when they are not divided). */
   static int counters(Game g, Side s, String seat) { return g.guSec() ? g.natCount("GS", s, seat) : g.privateNat() ? g.natCount("GU", s, seat) : g.guerrilla(s); }
   /** Before the active side's card i is ordered: may the Spanish side try to stop it? Pushes the question and returns true. */
-  static boolean epicStop(Game g, int i) {
+  static boolean epicStop(Game g, int i) { return epicStop(g, i, i); }
+  /** As epicStop(g, i), the card to order once it is answered being {@code then} (GU_FIRST: the turn's first card, both
+   *  cards asked about before it). */
+  static boolean epicStop(Game g, int i, int then) {
     Side sp = g.active.other();
     if (!g.scenario.guerrilla.containsKey(sp) || g.guUsed || g.guAskedFor >= i) return false;
     Card c = g.epicCards[i];
@@ -136,12 +139,20 @@ final class NationalRules {
     String seat = facingSeat(g, sp, i);
     if (counters(g, sp, seat) <= 0) return false;
     g.epicIdx = i;
-    g.push(new EpicGuerrillaProc(i, seat));
+    g.push(new EpicGuerrillaProc(i, seat, then));
     return true;
   }
   static final class EpicGuerrillaProc implements Game.Proc {
     final int idx; final String seat; int stage;
-    EpicGuerrillaProc(int idx, String seat) { this.idx = idx; this.seat = seat; }
+    /** The card ordered next (idx, unless asked ahead under GU_FIRST: then the first card, or the second still to ask). */
+    final int then;
+    EpicGuerrillaProc(int idx, String seat) { this(idx, seat, idx); }
+    EpicGuerrillaProc(int idx, String seat, int then) { this.idx = idx; this.seat = seat; this.then = then; }
+    /** Answered: go on to the next card to ask about (GU_FIRST, card 0 passed), else order the card {@code then}. */
+    void next(Game g) {
+      if (idx == 0 && then == 0 && g.option(Epic.GU_FIRST) && g.epicCards.length > 1 && epicStop(g, 1, 0)) return;
+      Epic.startCardGo(g, then);
+    }
     @Override public Decision run(Game g) {
       Side sp = g.active.other();
       if (stage == 0) {
@@ -153,7 +164,8 @@ final class NationalRules {
         Decision d = g.dec(Kind.RESPOND, g.active, "prompt.guerrillaRoll", sp, g.epicCards[idx]);
         d.options.add("GUERRILLA_ROLL"); return d;
       }
-      if (stage == 1) { stage = 3; Epic.startCardGo(g, idx); }
+      if (stage == 1) { stage = 3; next(g); }
+      if (stage == 2 && then != idx) { stage = 3; Epic.startCardGo(g, then); }   // asked ahead: stopped now, it orders nothing when its turn comes
       if (stage == 2) { stage = 3; g.epicIdx = idx; g.effective = g.epicCards[idx]; g.noOrdersPossible(); }
       return null;
     }

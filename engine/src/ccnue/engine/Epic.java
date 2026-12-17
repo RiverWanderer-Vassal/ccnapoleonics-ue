@@ -56,7 +56,14 @@ final class Epic {
   // ------------------------------------------------------------------ choosing the second card and the sections
 
   static void afterHandCard(Game g, Card c) {
+    if (onePass(g) && g.epicRackFirst != null) {   // EPIC_ONEPASS: the rack card was taken first
+      g.epicCards = new Card[] { c, g.epicRackFirst }; g.epicSec = new Flank[2];
+      preset(g, 0, g.epicHandSec); preset(g, 1, g.epicRackSec);
+      g.epicRackFirst = null; g.epicRackWasFirst = true;
+      nextSection(g); return;
+    }
     g.epicCards = new Card[] { c, null }; g.epicSec = new Flank[2];
+    if (onePass(g)) preset(g, 0, g.epicHandSec);
     if (TwoBoards.four(g)) { g.epicCards = new Card[] { c }; g.epicSec = new Flank[1]; TwoBoards.subCard(g); return; }   // the sub-commander's own card
     List<Card> l = rackChoices(g);
     if (l.isEmpty() && TwoBoards.on(g)) { g.epicCards = new Card[] { c }; g.epicSec = new Flank[1]; TwoBoards.boardsDecision(g); return; }
@@ -90,6 +97,14 @@ final class Epic {
     return hand;
   }
   static List<Card> rackChoices(Game g) {
+    if (onePass(g) && g.epicSec != null && g.epicSec[0] != null) {   // EPIC_ONEPASS: not a Section card for the section the first card took
+      List<Card> l = rackChoices0(g), k = new ArrayList<>();
+      for (Card r : l) if (sectionOf(r) != g.epicSec[0]) k.add(r);
+      return k.isEmpty() ? l : k;
+    }
+    return rackChoices0(g);
+  }
+  static List<Card> rackChoices0(Game g) {
     if (TwoBoards.on(g)) return new ArrayList<>(new LinkedHashSet<>(g.rack));   // two boards: any rack card (a card per board)
     if (pairRule(g)) {
       List<Card> hand = new ArrayList<>(Solo.cdg(g) ? g.solo.playableCards(g, g.active) : g.hands.get(g.active)); hand.add(g.epicCards[0]);   // CDG: the cards the Fate Die allowed
@@ -108,7 +123,7 @@ final class Epic {
     Card c = Card.valueOf(a.arg(0));
     if (!g.decision.cards.contains(c)) throw g.err("err.notOnRack");
     g.rack.remove(c); g.epicCards[1] = c;
-    g.log("log.rackTakes", g.active, c);
+    if (onePass(g)) preset(g, 1, secArg(a, 1)); else g.log("log.rackTakes", g.active, c);
     if (TwoBoards.on(g)) { TwoBoards.boardsDecision(g); return; }   // which card on which board
     if (g.players() >= 4) { assignDecision(g); return; }
     nextSection(g);
@@ -219,6 +234,8 @@ final class Epic {
     return l;
   }
   static void nextSection(Game g) {
+    if (onePass(g)) for (int i = 0; i < g.epicCards.length; i++)   // a section given with a card, no longer open now both cards are known: asked
+      if (g.epicSec[i] != null && needsSection(g.epicCards[i]) && !sectionOptions(g, i).contains(g.epicSec[i])) g.epicSec[i] = null;
     for (int i = 0; i < g.epicCards.length; i++) {
       if (g.epicCards[i].section || g.epicSec[i] != null) continue;
       if (g.epicCards[i].takeCommandFlank() != null) { g.epicSec[i] = g.epicCards[i].takeCommandFlank(); continue; }
@@ -227,6 +244,7 @@ final class Epic {
       if (g.epicCards[i] == Card.COUNTER_ATTACK && g.option(Game.FIX_1111B) && !TwoBoards.on(g)) {   // only where it faces a card it can copy
         List<Flank> f = counterSections(g, i); if (!f.isEmpty()) opts = f;
       }
+      if (onePass(g) && opts.size() == 1) { g.epicSec[i] = opts.get(0); continue; }   // EPIC_ONEPASS: one section open, nothing to ask
       g.epicStage = 2; g.epicSecIdx = i;
       Decision d = g.dec(Kind.ORDER_SECTION, g.active, "prompt.epicSection", g.active, g.epicCards[i]);
       for (Flank f : opts) d.options.add(f.name());
@@ -234,6 +252,7 @@ final class Epic {
       return;
     }
     g.epicStage = 0;
+    if (onePass(g)) { logPlays(g); autoFirst(g); }
     startCard(g, 0);
   }
   static void sectionPick(Game g, Action a) {
@@ -241,8 +260,112 @@ final class Epic {
     if (!g.decision.options.contains(a.arg(0))) throw g.err("err.chooseSection");
     Flank f = Flank.valueOf(a.arg(0));
     g.epicSec[g.epicSecIdx] = f;
-    g.log("log.epicSection", g.active, g.epicCards[g.epicSecIdx], f);
+    if (!onePass(g)) g.log("log.epicSection", g.active, g.epicCards[g.epicSecIdx], f);
     nextSection(g);
+  }
+
+  // ------------------------------------------------------------------ EPIC_ONEPASS (Mark, Epic Medellín, 17 Dec 2026)
+  /**
+   * New games, EPIC with 2 players (Mark, Epic Medellín, 17 Dec 2026): a card's section is given with the card as it is
+   * played, Take Command any section included, with no second question ([t6.1.320]: "This should be an upfront
+   * selection"); the Courier Rack card may be taken before the hand card as well as after ([t2.5.74]); each card's play
+   * is one log line, "French plays Bombard from the Courier Rack in the Center section" ([t4.2.190]); a Counter-attack's
+   * line says what it copies, and a card whose orders are automatic (Force March) is ordered first ([t10.2.590]).
+   */
+  static final String ONE_PASS = "EPIC_ONEPASS";
+  static boolean onePass(Game g) { return g.option(ONE_PASS) && on(g) && g.players() < 4 && !TwoBoards.on(g) && !GrandBattle.on(g) && g.solo == null; }
+  /** A card that names no section of its own and is not a multi-section card: its section is chosen. */
+  static boolean needsSection(Card c) { return c != null && !c.section && c.takeCommandFlank() == null; }
+  /** "SEC:LEFT" (or "LEFT") at argument k of the action, or null. */
+  static Flank secArg(Action a, int k) {
+    String x = a.arg(k); if (x == null) return null;
+    if (x.startsWith("SEC:")) x = x.substring(4);
+    try { return Flank.valueOf(x); } catch (IllegalArgumentException e) { return null; }
+  }
+  static void preset(Game g, int i, Flank f) { if (f != null && needsSection(g.epicCards[i])) g.epicSec[i] = f; }
+  /** The sections card i may go to now that both cards are known (as nextSection offers them). */
+  static List<Flank> sectionOptions(Game g, int i) {
+    List<Flank> opts = allowed(g, i);
+    if (g.epicCards[i] == Card.COUNTER_ATTACK && g.option(Game.FIX_1111B)) { List<Flank> f = counterSections(g, i); if (!f.isEmpty()) opts = f; }
+    return opts;
+  }
+  /** The sections card c may be given as it is played: the other card of the turn (if chosen) and its section count.
+   *  Empty when c needs no section or the game does not play that way. */
+  static List<Flank> sectionChoices(Game g, Card c) {
+    if (!onePass(g) || !needsSection(c)) return Collections.emptyList();
+    Card other = null; Flank otherSec = null;
+    if (g.epicCards != null && g.epicCards.length > 0 && g.epicCards[0] != null && g.phase() == Game.Phase.ORDER && g.epicStage == 1) { other = g.epicCards[0]; otherSec = g.epicSec[0]; }
+    else if (g.epicRackFirst != null) { other = g.epicRackFirst; otherSec = g.epicRackSec; }
+    Card[] cs = other == null ? new Card[] { c } : new Card[] { c, other };
+    Flank[] ss = other == null ? new Flank[1] : new Flank[] { null, otherSec };
+    Card[] oc = g.epicCards; Flank[] os = g.epicSec;
+    try {
+      g.epicCards = cs; g.epicSec = ss;
+      return sectionOptions(g, 0);
+    } finally { g.epicCards = oc; g.epicSec = os; }
+  }
+  /** The hand cards that may go with rack card r (the pair rule, as for the second card; not a Section card for the
+   *  section r was given). */
+  static List<Card> handPartners(Game g, Card r) {
+    List<Card> hand = g.hands.get(g.active), rack = new ArrayList<>(g.rack);
+    if (g.epicRackFirst == null) rack.remove(r);   // (r is still on the rack when the choices are worked out)
+    List<Card> both = new ArrayList<>(rack); both.add(r);
+    List<Card> l = new ArrayList<>();
+    if (pairRule(g)) { boolean split = splitPossible(hand, both); for (Card h : hand) if (!split || !sameSection(h, r)) l.add(h); }
+    else {
+      List<Card> all = new ArrayList<>(hand); all.addAll(both); boolean same = true; Flank f = null;
+      for (Card x : all) { Flank y = sectionOf(x); if (y == null) { same = false; break; } if (f == null) f = y; else if (f != y) same = false; }
+      for (Card h : hand) { Flank f1 = sectionOf(h); if (f1 == null || sectionOf(r) != f1 || same) l.add(h); }
+    }
+    Flank given = g.epicRackFirst == r ? g.epicRackSec : null;
+    if (given != null) { List<Card> k = new ArrayList<>(); for (Card h : l) if (sectionOf(h) != given) k.add(h); if (!k.isEmpty()) l = k; }
+    return l;
+  }
+  /** The Courier Rack cards that may be taken before the hand card: each has a hand card to go with it. */
+  static List<Card> rackFirstChoices(Game g) {
+    if (!onePass(g) || g.phase() != Game.Phase.CARD || g.epicRackFirst != null || g.rack.isEmpty() || g.firstCard.get(g.active) != null) return Collections.emptyList();
+    Decision d = g.decision();
+    if (d == null || d.kind != Kind.PLAY_CARD || d.side != g.active) return Collections.emptyList();
+    LinkedHashSet<Card> l = new LinkedHashSet<>();
+    for (Card r : g.rack) if (!handPartners(g, r).isEmpty()) l.add(r);
+    return new ArrayList<>(l);
+  }
+  /** PLAY_CARD|card|RACK[|SEC:section]: the Courier Rack card first; the hand card is asked next. */
+  static void rackFirst(Game g, Action a) {
+    Card c = Card.valueOf(a.arg(0));
+    if (!rackFirstChoices(g).contains(c)) throw g.err("err.notOnRack");
+    g.rack.remove(c); g.epicRackFirst = c;
+    g.epicRackSec = needsSection(c) ? secArg(a, 2) : null;
+    Decision d = g.dec(Kind.PLAY_CARD, g.active, "prompt.handAfterRack", g.active, c);
+    d.cards.addAll(handPartners(g, c));
+    g.decision = d;
+  }
+  /** One line for each card, in the order they were played: where it came from and where it goes. */
+  static void logPlays(Game g) {
+    int n = g.epicCards.length;
+    int[] order = n > 1 && g.epicRackWasFirst ? new int[] { 1, 0 } : n > 1 ? new int[] { 0, 1 } : new int[] { 0 };
+    for (int i : order) {
+      Card c = g.epicCards[i];
+      Msg.K src = Msg.k(i == 0 ? "log.src.hand" : "log.src.rack");
+      Flank f = sectionOf(c) != null ? sectionOf(c) : c.takeCommandFlank() != null ? c.takeCommandFlank() : multi(c) ? null : g.epicSec[i];
+      Card copy = c == Card.COUNTER_ATTACK ? counterCopy(g, i) : null;
+      if (copy != null) g.log(f == null ? "log.epicPlaysAsCic" : "log.epicPlaysAsIn", g.active, c, src, f == null ? "" : f, copy);
+      else g.log(f == null ? "log.epicPlaysCic" : "log.epicPlaysIn", g.active, c, src, f == null ? "" : f);
+    }
+  }
+  /** A card that orders on its own (Force March: every infantry unit of its section). */
+  static boolean automatic(Game g, int i) {
+    Card c = g.epicCards[i];
+    if (c == Card.COUNTER_ATTACK) c = counterCopy(g, i);
+    return c == Card.FORCE_MARCH;
+  }
+  /** The card whose orders are automatic is ordered first, so the player orders the other card's units knowing which
+   *  are taken (Mark, Epic Medellín [t10.2.590]). */
+  static void autoFirst(Game g) {
+    if (g.epicCards.length < 2 || !automatic(g, 1) || automatic(g, 0)) return;
+    Card c = g.epicCards[0]; g.epicCards[0] = g.epicCards[1]; g.epicCards[1] = c;
+    Flank f = g.epicSec[0]; g.epicSec[0] = g.epicSec[1]; g.epicSec[1] = f;
+    g.log("log.autoFirst", g.epicCards[0]);
   }
 
   // ------------------------------------------------------------------ ordering the two cards in turn
@@ -308,9 +431,22 @@ final class Epic {
       for (Types.Face f : roll) { if (f == Types.Face.INFANTRY) g.elanPre[0]++; else if (f == Types.Face.CAVALRY) g.elanPre[1]++; else if (f == Types.Face.ARTILLERY) g.elanPre[2]++; else if (f == Types.Face.FLAG) g.elanPre[3]++; }
       g.log("log.elanRolls", ccue.engine.Msg.dice(roll));
     }
-    if (NationalRules.epicStop(g, i)) return;   // the Spanish may try to stop it first (Guerrilla Action)
+    if (g.option(GU_FIRST)) {
+      // GU_FIRST: both cards face the Guerrilla Action before either orders a unit (Mark, Epic Medellín [t2.2.85])
+      if (i == 0) {
+        if (NationalRules.epicStop(g, 0, 0)) return;
+        if (g.epicCards.length > 1 && NationalRules.epicStop(g, 1, 0)) return;
+      } else if (g.stopped(g.epicCards[i])) { g.epicIdx = i; g.effective = g.epicCards[i]; g.noOrdersPossible(); return; }   // stopped before the first card ordered
+      startCardGo(g, i);
+      return;
+    }
+    if (NationalRules.epicStop(g, i, i)) return;   // the Spanish may try to stop it first (Guerrilla Action)
     startCardGo(g, i);
   }
+  /** New games (Mark, Epic Medellín, 17 Dec 2026 [t2.2.85]: "By the rules, Guerrilla Action play should precede ordering
+   *  in any section"): the Spanish may try to stop either of the turn's two cards before any unit is ordered. Before: each
+   *  card was asked about just before it ordered, the first card's units already ordered. */
+  static final String GU_FIRST = "GU_FIRST";
   static void startCardGo(Game g, int i) {
     g.epicIdx = i; g.tcLeader = null; g.tcAutoDetach = false;
     Card c = g.epicCards[i];

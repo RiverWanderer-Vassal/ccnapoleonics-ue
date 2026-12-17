@@ -101,7 +101,7 @@ public final class Sounds {
       boolean dicey = roll || hasDice(m);
       int dice = dicey ? diceIn(m) : 0;
       if (dicey) delay = once(done, diceSound(dice), delay, 0);   // the dice, in both views
-      if (k.equals("log.plays")) delay = once(done, "v5_flip", delay, 0);
+      if (k.equals("log.plays") || k.startsWith("log.epicPlays")) delay = once(done, "v5_flip", delay, 0);
       else if (k.equals("log.turn")) { if (!keyOnly()) delay = once(done, "v5_1bell", delay, 0); }
       else if (k.equals("log.deckExhausted") || k.equals("log.elanReshuffle")) delay = once(done, "v5_shuffle", delay, 0);
       else if (k.startsWith("log.moves") && movesHeard > 0) movesHeard--;

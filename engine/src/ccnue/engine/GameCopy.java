@@ -63,7 +63,7 @@ final class GameCopy {
     g.scoutDraw = new ArrayList<>(s.scoutDraw); g.shortSupplyPiece = s.shortSupplyPiece; g.tcLeader = s.tcLeader;
     g.tacBeforeDone = s.tacBeforeDone; g.tacAfterDone = s.tacAfterDone; g.tacEndDone = s.tacEndDone; g.pendingAfterWindow = s.pendingAfterWindow;
     g.it = s.it == null ? null : s.it.copy();
-    g.rack.clear(); g.rack.addAll(s.rack); g.epicCards = s.epicCards == null ? null : s.epicCards.clone(); g.epicSec = s.epicSec == null ? null : s.epicSec.clone();
+    g.rack.clear(); g.rack.addAll(s.rack); g.epicCards = s.epicCards == null ? null : s.epicCards.clone(); g.epicSec = s.epicSec == null ? null : s.epicSec.clone(); g.epicRackFirst = s.epicRackFirst; g.epicHandSec = s.epicHandSec; g.epicRackSec = s.epicRackSec; g.epicRackWasFirst = s.epicRackWasFirst;
     g.epicIdx = s.epicIdx; g.epicStage = s.epicStage; g.epicSecIdx = s.epicSecIdx;
     g.corpsHands.clear();
     for (Map.Entry<Side, EnumMap<Flank, List<Card>>> e : s.corpsHands.entrySet()) {

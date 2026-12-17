@@ -608,6 +608,9 @@ public final class Scenario {
    *  30 Nov 2026). A name only: the units keep their nation's rules. */
   public final Map<Side, Set<Nation>> alliedBlocks = new EnumMap<>(Side.class);
   public final List<String> specialRules = new ArrayList<>();
+  /** Rulings on this scenario (Mark, Epic Medellín, 17 Dec 2026: "include scenario FAQ(s), with attribution, after Special
+   *  rules in the scenario notes"; "author and date"): {author, date (may be empty), text}, from its faq: lines. */
+  public final List<String[]> faqs = new ArrayList<>();
   /** scenoption: KEY...: optional rules of this scenario, offered as tick boxes when it is chosen (text: "opt.KEY"). */
   public final List<String> scenOptions = new ArrayList<>();
   /** 1-based index of the special rule that explains the objective hexes (0: the first rule mentioning objectives). */
@@ -702,7 +705,10 @@ public final class Scenario {
   private static void read(Scenario s, String raw) {
     {
       String line = raw.trim();
-      if (line.isEmpty() || line.startsWith("#")) return;
+      // "#faq: author | date | text": a ruling on this scenario (Mark, Epic Medellín, 17 Dec 2026). Written as a comment
+      // so modules before 0.1.396, which throw on an unknown key, skip it in a game's carried scenario text (CCN6V).
+      if (line.regionMatches(true, 0, "#faq:", 0, 5)) line = line.substring(1);
+      else if (line.isEmpty() || line.startsWith("#")) return;
       int k = line.indexOf(':');
       if (k < 0) throw new IllegalArgumentException("Bad scenario line: " + line);
       String key = line.substring(0, k).trim().toLowerCase(Locale.ROOT), val = line.substring(k + 1).trim();
@@ -932,6 +938,11 @@ public final class Scenario {
           s.riverTiles.put(Board.parse(w[0]), new String[] { nm, w[w.length - 1] }); break;
         }
         case "rule": s.specialRules.add(val); break;
+        case "faq": {   // #faq: author | date | text (the date may be empty): a ruling on this scenario, shown after its special rules
+          String[] p = val.split("\\|", 3);
+          if (p.length == 3) s.faqs.add(new String[] { p[0].trim(), p[1].trim(), p[2].trim() }); else s.faqs.add(new String[] { "", "", val.trim() });
+          break;
+        }
         case "objectiverule": s.objectiveRule = Integer.parseInt(val.trim()); break;
         case "tour": { int bar = val.indexOf('|'); s.tour.add(new String[] { val.substring(0, bar).trim(), val.substring(bar + 1).trim() }); break; }
         case "note": s.notes = s.notes.isEmpty() ? val : s.notes + "\n" + val; break;

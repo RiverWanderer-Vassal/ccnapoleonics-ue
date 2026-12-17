@@ -195,12 +195,14 @@ final class BugReports implements BugHandler {
     return (m.scenarioName == null ? "" : m.scenarioName) + (code == null || code.isEmpty() ? "" : " (" + code + ")");
   }
 
-  static String state(String context) {
+  static String state(String context) { return state(context, AutoLog.current); }
+  /** The game's state, with the log named: a report made at a game's close names the log just ended (Medellín, 17 Dec 2026: "Game log: -"). */
+  static String state(String context, java.io.File log) {
     CCNUEModule m = CCNUEModule.getInstance();
     Game g = m == null ? null : m.game;
     return "Actions: " + (g == null ? 0 : g.historySize())
       + (context == null ? "" : "\nWhile: " + context)
-      + "\nGame log: " + logPath();
+      + "\nGame log: " + (log == null ? "-" : log.getAbsolutePath());
   }
 
   static String logPath() { return AutoLog.current == null ? "-" : AutoLog.current.getAbsolutePath(); }

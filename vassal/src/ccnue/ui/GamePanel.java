@@ -4360,7 +4360,13 @@ public final class GamePanel extends JPanel {
           int sb = secAt(e.getPoint());
           if (sb >= 0 && selectedCard != null && d != null && (d.kind == Kind.PLAY_CARD || d.kind == Kind.CHOOSE_CARD) && c.canAct(d.side)) {   // a section button: played there
             Card cd = selectedCard; Board.Flank f = (Board.Flank) secButtons.get(sb)[1];
+            boolean fromRack = selectedPos < 0;
             selectedCard = null; selectedPos = -1; secHover = -1; secButtons.clear();
+            if (g.epicOnePass()) {   // EPIC_ONEPASS (Mark, Epic Medellín, 17 Dec 2026): the section goes with the card, one step
+              if (d.kind == Kind.PLAY_CARD) act(fromRack ? new Action(Action.Type.PLAY_CARD, cd.name(), "RACK", "SEC:" + f.name()) : new Action(Action.Type.PLAY_CARD, cd.name(), "SEC:" + f.name()));
+              else act(new Action(Action.Type.CHOOSE_CARD, cd.name(), "SEC:" + f.name()));
+              return;
+            }
             dropSection.put(cd, f);   // answered when the section is asked (at once for a single card, after the second card otherwise)
             act(new Action(d.kind == Kind.PLAY_CARD ? Action.Type.PLAY_CARD : Action.Type.CHOOSE_CARD, cd.name()));
             return;
@@ -4402,6 +4408,12 @@ public final class GamePanel extends JPanel {
             if (isSelected(cd, k) && !sectionChoices(g, cd).isEmpty()) { selectedCard = null; selectedPos = -1; refresh(); return; }   // the card again, not a section: back in the hand
             if (e.getClickCount() >= 2 || isSelected(cd, k)) { selectedCard = null; selectedPos = -1; act(new Action(Action.Type.PLAY_CARD, cd.name())); }
             else { selectedCard = cd; selectedPos = k; refresh(); }
+          } else if (onRack.get(i) && d.kind == Kind.PLAY_CARD && g.rackFirstChoices().contains(cd)) {   // EPIC_ONEPASS: the Courier Rack card first
+            if (!sectionChoices(g, cd).isEmpty()) {
+              if (selectedCard == cd && selectedPos < 0) { selectedCard = null; selectedPos = -1; } else { selectedCard = cd; selectedPos = -1; }
+              refresh(); return;
+            }
+            act(new Action(Action.Type.PLAY_CARD, cd.name(), "RACK"));
           } else if (onRack.get(i) && d.kind == Kind.CHOOSE_CARD && d.cards.contains(cd)) {
             if (!sectionChoices(g, cd).isEmpty()) {   // Epic: a Tactic card from the rack is lifted with its section buttons; again: back
               if (selectedCard == cd) { selectedCard = null; selectedPos = -1; } else { selectedCard = cd; selectedPos = -1; }
@@ -4516,6 +4528,13 @@ public final class GamePanel extends JPanel {
     /** The lifted card's sections (two or more), else empty: an Epic Tactic card that names no section of its own. */
     List<Board.Flank> sectionChoices(Game g, Card cd) {
       Decision d = g.decision();
+      if (g.epicOnePass()) {   // EPIC_ONEPASS: the engine says where the card may go, Take Command any section too
+        if (cd == null || d == null || !c.canAct(d.side)) return Collections.emptyList();
+        boolean ok = d.kind == Kind.PLAY_CARD ? (d.cards.contains(cd) || g.rackFirstChoices().contains(cd)) : d.kind == Kind.CHOOSE_CARD && d.msg != null && "prompt.rackCard".equals(d.msg.key) && d.cards.contains(cd);
+        if (!ok) return Collections.emptyList();
+        List<Board.Flank> l = g.epicSectionChoices(cd);
+        return l.size() >= 2 ? l : Collections.<Board.Flank>emptyList();
+      }
       if (cd == null || d == null || !c.canAct(d.side) || !d.cards.contains(cd) || !g.board.isEpic() || cd.section || cd.isTakeCommand()) return Collections.emptyList();
       boolean first = d.kind == Kind.PLAY_CARD, second = d.kind == Kind.CHOOSE_CARD && d.msg != null && "prompt.rackCard".equals(d.msg.key);
       if (!first && !second) return Collections.emptyList();

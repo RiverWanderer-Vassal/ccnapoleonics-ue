@@ -695,7 +695,7 @@ public final class GameFilm {
   static final java.util.regex.Pattern TURN_HEAD = java.util.regex.Pattern.compile("^\u2014 .* \u2014$");
   /** The log lines that start a new paragraph of the strip: a turn, a card played, orders given, an attack, the cards
    *  drawn, the end of the battle. What follows one (the dice, hits, retreats, battle back, moves) runs on after it. */
-  static final Set<String> NEW_PARAGRAPH = new HashSet<>(Arrays.asList("log.turn", "log.plays", "log.playsFirstStrike", "log.orders",
+  static final Set<String> NEW_PARAGRAPH = new HashSet<>(Arrays.asList("log.turn", "log.plays", "log.epicPlaysIn", "log.epicPlaysCic", "log.epicPlaysAsIn", "log.epicPlaysAsCic", "log.playsFirstStrike", "log.orders",
       "log.meleeAttack", "log.meleeAttackCA", "log.bonusAttack", "log.bonusAttackCA", "log.firesAt", "log.firesAtAll", "log.firesAtLeader",
       "log.turnDrawCards", "log.turnDrawTactician"));
   /**
