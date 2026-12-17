@@ -91,7 +91,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    *  named testers) has everything, and says so on About. */
   static final boolean PUBLIC = !GUEST && !present("ccnue.engine.HeuristicBot");
   /** Settings: BernaBot searches one tree per spare core (up to 8) instead of the standard 3 (Mark, 11 Dec 2026). */
-  static volatile boolean botDeeper;
+  static volatile boolean botDeeper = true;   // deeper search by default: 8 trees beat 3, 53.6% of 1,446 paired games (Mark, 17 Dec 2026)
   /** The player's style, chosen when the module is first opened (Preferences changes it from the next opening):
    *  0 came from v4, 1 came from v5 (v5.1's look, toolbar and Game Options), 2 the new look (this module's own). */
   static int STYLE = 2;
@@ -489,7 +489,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       opt(gm, PREFS_TAB, ds, sideLabels[0]); opt(gm, PREFS_TAB, sm, modes[0]); if (ScenarioBrowser.computerOpponent) opt(gm, PREFS_TAB, dop, opps[0]); opt(gm, PREFS_TAB, dw, whereLabels[0]);
       if (ScenarioBrowser.computerOpponent) subOf(dop, ds, () -> !sideLabels[0].equals(ds.getValueString()));   // a computer opponent plays the other side
       if (ScenarioBrowser.computerOpponent) {   // BernaBot as on a 4-core machine unless the player asks for more (Mark, 11 Dec 2026)
-        VASSAL.configure.BooleanConfigurer deep = new VASSAL.configure.BooleanConfigurer("ccnue.BOT_DEEPER", I18n.t("ui.prefs.botDeeper"), false);
+        VASSAL.configure.BooleanConfigurer deep = new VASSAL.configure.BooleanConfigurer("ccnue.BOT_DEEPER", I18n.t("ui.prefs.botDeeper"), true);
         opt(gm, PREFS_TAB, deep, Boolean.FALSE); subOf(deep, dop, () -> !opps[0].equals(dop.getValueString()));
         Runnable ap = () -> botDeeper = Boolean.TRUE.equals(deep.booleanValue()); ap.run(); prefsApply.add(ap);
       }
