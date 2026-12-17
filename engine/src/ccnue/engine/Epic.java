@@ -343,7 +343,7 @@ final class Epic {
   /** The current card's orders are complete: go on to the second card, or return false to start movement. */
   static boolean ordersDone(Game g) {
     if (g.epicIdx < 0) return false;
-    if (g.option(MARCH) && g.marchDoneFor < g.epicIdx && g.effective != null && g.effective.threeStars()) { g.marchDoneFor = g.epicIdx; g.marchIdx = g.epicIdx; g.marchLeft = 3; marchNext(g); return true; }
+    if (g.option(MARCH) && g.marchDoneFor < g.epicIdx && g.effective != null && g.effective.threeStars() && !starsLost(g)) { g.marchDoneFor = g.epicIdx; g.marchIdx = g.epicIdx; g.marchLeft = 3; marchNext(g); return true; }
     for (Piece p : g.own(g.active)) if (p.ordered && p.orderCard == null && !p.extraOrder) p.orderCard = g.effective;
     for (Piece p : g.own(g.active)) if (p.ordered && p.orderIdx < 0) p.orderIdx = g.epicIdx;   // whose units they are
     if (g.epicIdx + 1 < g.epicCards.length) { startCard(g, g.epicIdx + 1); return true; }
@@ -371,6 +371,18 @@ final class Epic {
   }
 
   // ------------------------------------------------------------------ Corps Command Stars: March Move
+
+  /**
+   * New games, upgradable (Mark, 17 Dec 2026): Borg's ruling on a stopped card (C&C.net FAQ, Guerrilla Tokens, 2 Nov 2025:
+   * "the only affect is that no orders are issued"; end-of-turn actions are completed as normal). A Command card a
+   * Guerrilla Action stopped (1) keeps its end-of-turn actions: a Scout's two cards, its printed Tactician card (Game.drawsLost;
+   * this replaces Mark's 18 Nov 2026 ruling), and (2) in Epic and Grand Battles has no Corps Command Stars, so no March
+   * Move and no Tactician card drawn in their place (Mark: "the draw is in lieu of March Moves, and there aren't any since
+   * orders are cancelled"). Before, a stopped card lost its draws but a three-star card still offered its March Moves.
+   */
+  static final String GU_ORDERS_ONLY = "GU_ORDERS_ONLY";
+  /** The card now being ordered was stopped by a Guerrilla Action and so has no stars to use (GU_ORDERS_ONLY). */
+  static boolean starsLost(Game g) { return g.option(GU_ORDERS_ONLY) && g.stopped(g.effective); }
 
   /** Games started from 0.1.52 play the EPIC Corps Command Stars (March Move). */
   static final String MARCH = "MARCH";
@@ -543,7 +555,7 @@ final class Epic {
   }
   static boolean anyScout(Game g) {
     if (g.epicCards == null) return false;
-    for (Card c : g.epicCards) if (c != null && c.isScout() && !g.stopped(c)) return true;   // not one a Guerrilla Action stopped
+    for (Card c : g.epicCards) if (c != null && c.isScout() && !g.drawsLost(c)) return true;   // not one a Guerrilla Action stopped (before GU_ORDERS_ONLY)
     return false;
   }
 }
