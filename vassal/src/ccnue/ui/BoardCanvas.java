@@ -1806,7 +1806,12 @@ public final class BoardCanvas extends JComponent {
   Runnable afterPaint;
   @Override protected void paintComponent(Graphics g0) {
     refreshHoverCard();
-    try { paintComponent0(g0); } finally { if (afterPaint != null) SwingUtilities.invokeLater(afterPaint); }
+    boolean timed = !film && panel != null && animating();   // light graphics (core GraphicsPower): real frames while something moves
+    long t0 = timed ? System.nanoTime() : 0;
+    try { paintComponent0(g0); } finally {
+      if (timed) ccue.ui.GraphicsPower.frame(System.nanoTime() - t0);
+      if (afterPaint != null) SwingUtilities.invokeLater(afterPaint);
+    }
   }
   void paintComponent0(Graphics g0) {
     Graphics2D g = (Graphics2D) g0.create();

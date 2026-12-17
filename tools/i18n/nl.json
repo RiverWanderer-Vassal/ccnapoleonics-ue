@@ -4453,5 +4453,14 @@
  "ui.sound.KEY": "Alleen sleutelmomenten",
  "ui.sound.OFF": "Uit",
  "opt.VB_FORMAL.tip": "De doelen die dit scenario in eigen woorden beschrijft, worden gespeeld zoals GMT's Victory Banner Explanations ze definiëren (uitbreidingen 5 en 7): een doorbraak alleen door een eenheid die haar beurt op dat vijandelijke basislijnveld begon; tijdsdruk (na een Verkenningskaart een permanente overwinningsbanier in plaats van de tweede getrokken kaart, nooit de winnende banier); een tijdelijk overwinningsbanierdoel wordt gewonnen op het moment dat het bezet wordt. Uit: zoals de scenarionotities zeggen. De speciale regels van het scenario noemen wat er verandert.",
- "opt.SQ_ORIGINAL.tip": "De zandgroeve zoals het regelboek haar vóór de uitgave van 2026 definieerde: infanterie die erin vecht, gooit alleen in het gevecht van man tegen man 1 dobbelsteen minder (op afstand geen minder), en infanterie die eruit vecht, gooit op afstand en van man tegen man 1 dobbelsteen minder. Uit: de terreintabel van 2026 (infanterie op afstand erin 1 dobbelsteen minder, eruit geen)."
+ "opt.SQ_ORIGINAL.tip": "De zandgroeve zoals het regelboek haar vóór de uitgave van 2026 definieerde: infanterie die erin vecht, gooit alleen in het gevecht van man tegen man 1 dobbelsteen minder (op afstand geen minder), en infanterie die eruit vecht, gooit op afstand en van man tegen man 1 dobbelsteen minder. Uit: de terreintabel van 2026 (infanterie op afstand erin 1 dobbelsteen minder, eruit geen).",
+ "ui.light.pref": "Graphics",
+ "ui.light.AUTO": "Automatisch (licht op een trage computer)",
+ "ui.light.FULL": "Volledig",
+ "ui.light.LIGHT": "Licht (geen 3D-slagveld, figuren, close-ups, geworpen dobbelstenen of animatie)",
+ "ui.light.tipSlow": "Uit: deze computer tekent het slagveld er te traag voor. Voorkeuren › Graphics: Volledig zet het weer aan.",
+ "ui.light.tipSet": "Uit: Voorkeuren › Graphics staat op Licht.",
+ "ui.light.menu": "Lichte graphics: de zware opties staan uit",
+ "ui.light.now": "Deze computer tekent het slagveld traag, dus de zware graphics staan uit (Voorkeuren › Graphics).",
+ "ui.light.figures": "Figuren staan uit: blokken worden getoond."
 }

@@ -4453,5 +4453,14 @@
  "ui.sound.KEY": "Nur Schlüsselmomente",
  "ui.sound.OFF": "Aus",
  "opt.VB_FORMAL.tip": "Die Ziele, die dieses Szenario mit eigenen Worten beschreibt, werden so gespielt, wie GMTs Victory Banner Explanations sie definieren (Erweiterungen 5 und 7): ein Durchbruch nur durch eine Einheit, die ihren Zug auf diesem feindlichen Grundlinienfeld begann; Zeitdruck (nach einer Aufklärungskarte ein permanentes Siegesbanner statt der zweiten gezogenen Karte, nie das siegbringende Banner); ein temporäres Siegesbannerziel wird im Moment der Besetzung gewonnen. Aus: wie die Szenarionotizen sagen. Die Sonderregeln des Szenarios nennen, was sich ändert.",
- "opt.SQ_ORIGINAL.tip": "Die Sandgrube, wie das Regelbuch sie vor der Ausgabe 2026 definierte: Infanterie, die in sie hinein kämpft, würfelt nur im Nahkampf 1 Würfel weniger (im Fernkampf keinen weniger), und Infanterie, die aus ihr heraus kämpft, würfelt im Fern- und Nahkampf 1 Würfel weniger. Aus: die Geländetabelle 2026 (Infanterie im Fernkampf hinein 1 Würfel weniger, heraus keiner)."
+ "opt.SQ_ORIGINAL.tip": "Die Sandgrube, wie das Regelbuch sie vor der Ausgabe 2026 definierte: Infanterie, die in sie hinein kämpft, würfelt nur im Nahkampf 1 Würfel weniger (im Fernkampf keinen weniger), und Infanterie, die aus ihr heraus kämpft, würfelt im Fern- und Nahkampf 1 Würfel weniger. Aus: die Geländetabelle 2026 (Infanterie im Fernkampf hinein 1 Würfel weniger, heraus keiner).",
+ "ui.light.pref": "Grafik",
+ "ui.light.AUTO": "Automatisch (leicht auf einem langsamen Computer)",
+ "ui.light.FULL": "Voll",
+ "ui.light.LIGHT": "Leicht (kein 3D-Schlachtfeld, keine Figuren, Nahaufnahmen, geworfenen Würfel oder Animation)",
+ "ui.light.tipSlow": "Aus: Dieser Computer zeichnet das Schlachtfeld dafür zu langsam. Einstellungen › Grafik: Voll schaltet es wieder ein.",
+ "ui.light.tipSet": "Aus: Einstellungen › Grafik steht auf Leicht.",
+ "ui.light.menu": "Leichte Grafik: die aufwendigen Optionen sind aus",
+ "ui.light.now": "Dieser Computer zeichnet das Schlachtfeld langsam, daher ist die aufwendige Grafik aus (Einstellungen › Grafik).",
+ "ui.light.figures": "Figuren sind aus: Blöcke werden gezeigt."
 }

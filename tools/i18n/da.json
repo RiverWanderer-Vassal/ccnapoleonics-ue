@@ -4453,5 +4453,14 @@
  "ui.sound.KEY": "Kun nøgleøjeblikke",
  "ui.sound.OFF": "Fra",
  "opt.VB_FORMAL.tip": "De mål, scenariet beskriver med egne ord, spilles som GMT's Victory Banner Explanations definerer dem (udvidelse 5 og 7): et gennembrud kun af en enhed, der begyndte sin tur på det fjendtlige basislinjefelt; tidspres (efter et spejderkort et permanent sejrsbanner i stedet for det andet trukne kort, aldrig det vindende banner); et midlertidigt sejrsbannermål vindes i det øjeblik, det besættes. Fra: som scenariets noter siger. Scenariets særregler viser, hvad der ændres.",
- "opt.SQ_ORIGINAL.tip": "Sandgraven som regelbogen definerede den før 2026-udgaven: infanteri, der kæmper ind i den, slår 1 terning færre kun i nærkamp (ingen færre i afstandskamp), og infanteri, der kæmper ud af den, slår 1 terning færre i afstands- og nærkamp. Fra: 2026-terrænoversigten (infanteri 1 terning færre i afstandskamp ind i den, ingen ud af den)."
+ "opt.SQ_ORIGINAL.tip": "Sandgraven som regelbogen definerede den før 2026-udgaven: infanteri, der kæmper ind i den, slår 1 terning færre kun i nærkamp (ingen færre i afstandskamp), og infanteri, der kæmper ud af den, slår 1 terning færre i afstands- og nærkamp. Fra: 2026-terrænoversigten (infanteri 1 terning færre i afstandskamp ind i den, ingen ud af den).",
+ "ui.light.pref": "Grafik",
+ "ui.light.AUTO": "Automatisk (let på en langsom computer)",
+ "ui.light.FULL": "Fuld",
+ "ui.light.LIGHT": "Let (ingen 3D-slagmark, figurer, nærbilleder, kastede terninger eller animation)",
+ "ui.light.tipSlow": "Slået fra: denne computer tegner slagmarken for langsomt til det. Indstillinger › Grafik: Fuld slår det til igen.",
+ "ui.light.tipSet": "Slået fra: Indstillinger › Grafik står på Let.",
+ "ui.light.menu": "Let grafik: de tunge muligheder er slået fra",
+ "ui.light.now": "Denne computer tegner slagmarken langsomt, så den tunge grafik er slået fra (Indstillinger › Grafik).",
+ "ui.light.figures": "Figurer er slået fra: der vises brikker."
 }

@@ -1,3 +1,15 @@
+0.1.396 (17 Dec 2026) - Light graphics on slow computers
+- On a computer without the power for them, the heavy graphics are switched off and greyed out (Mark, 17 Dec 2026:
+  "not just allow - actually turn off and grey out the option to switch it on"): the tilted 3D battlefield, Figures,
+  the battle close-up, dice thrown onto the battlefield, moves animated hex by hex, and the card, flash and dice-rolling
+  animation. Blocks, the flat battlefield, the dice tray and movement arrows take their place. Sound, the combat window
+  and films are not touched.
+- The module measures this computer: a few seconds after the Start Screen appears it times a battlefield-sized drawing
+  in the background, and it watches the real frames while pieces move. A slow verdict from real play is remembered.
+- Each greyed option's hover says why. The Display menu says "Light graphics" at the top while it is on.
+- Preferences › Game Display › Graphics: Automatic (the default), Full (never light) or Light (always). Your own
+  choices are kept and come back with Full.
+
 0.1.395 (17 Dec 2026) - Guerrilla Action: what a stopped card loses
 - A Command card stopped by a Guerrilla Action now loses only its orders, as Richard Borg ruled (commandsandcolors.net
   FAQ, Guerrilla Tokens, 2 Nov 2025: "no orders are issued"; end-of-turn actions are completed as normal). Its

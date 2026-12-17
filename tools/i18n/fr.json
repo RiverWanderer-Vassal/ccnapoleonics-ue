@@ -4453,5 +4453,14 @@
  "ui.sound.KEY": "Moments clés seulement",
  "ui.sound.OFF": "Désactivés",
  "opt.VB_FORMAL.tip": "Les objectifs que ce scénario décrit avec ses propres mots se jouent comme les définissent les Victory Banner Explanations de GMT (extensions 5 et 7) : une percée seulement par une unité qui a commencé son tour sur cet hexagone de la ligne de base ennemie ; pression du temps (après une carte Éclaireur, une Bannière de Victoire permanente au lieu de la seconde carte piochée, jamais la bannière de la victoire) ; un objectif de Bannière de Victoire temporaire gagné dès qu'il est occupé. Désactivé : comme le disent les notes du scénario. Les règles spéciales du scénario indiquent ce qui change.",
- "opt.SQ_ORIGINAL.tip": "La carrière de sable telle que la définissait le livret de règles avant l'édition 2026 : l'infanterie qui combat vers elle lance 1 dé de moins en mêlée seulement (aucun de moins à distance), et l'infanterie qui combat depuis elle lance 1 dé de moins à distance et en mêlée. Désactivé : la table des effets du terrain 2026 (infanterie 1 dé de moins à distance vers elle, aucun depuis elle)."
+ "opt.SQ_ORIGINAL.tip": "La carrière de sable telle que la définissait le livret de règles avant l'édition 2026 : l'infanterie qui combat vers elle lance 1 dé de moins en mêlée seulement (aucun de moins à distance), et l'infanterie qui combat depuis elle lance 1 dé de moins à distance et en mêlée. Désactivé : la table des effets du terrain 2026 (infanterie 1 dé de moins à distance vers elle, aucun depuis elle).",
+ "ui.light.pref": "Graphismes",
+ "ui.light.AUTO": "Automatique (allégé sur un ordinateur lent)",
+ "ui.light.FULL": "Complets",
+ "ui.light.LIGHT": "Allégé (ni champ de bataille 3D, ni figurines, ni gros plans, ni dés lancés, ni animation)",
+ "ui.light.tipSlow": "Désactivé : cet ordinateur dessine le champ de bataille trop lentement. Préférences › Graphismes : Complets le réactive.",
+ "ui.light.tipSet": "Désactivé : Préférences › Graphismes est sur Allégé.",
+ "ui.light.menu": "Graphismes allégés : les options lourdes sont désactivées",
+ "ui.light.now": "Cet ordinateur dessine le champ de bataille lentement : les graphismes lourds sont désactivés (Préférences › Graphismes).",
+ "ui.light.figures": "Figurines désactivées : les blocs sont affichés."
 }

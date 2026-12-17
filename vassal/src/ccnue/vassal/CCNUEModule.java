@@ -108,7 +108,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.395";
+  public static final String VERSION = "0.1.396";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -395,6 +395,29 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           final VASSAL.configure.BooleanConfigurer tp = c;
           subOf(subCfgs.get(ViewOptions.Opt.DICE_PREVIEW), tp, () -> !Boolean.TRUE.equals(tp.booleanValue()));
         }
+    }
+    // ---- Graphics (Mark, 17 Dec 2026: "can we disable some options, like the more intensive graphics on computers that
+    // don't have the horsepower"; "not just allow - actually turn off and grey out the option to switch it on"; he chose
+    // "Measure the drawing speed"; core GraphicsPower): Automatic (light on a computer measured as slow) / Full / Light
+    { final String[] gk = { "AUTO", "FULL", "LIGHT" }; final String[] gn = new String[3];
+      for (int i = 0; i < 3; i++) gn[i] = I18n.t("ui.light." + gk[i]);
+      VASSAL.configure.StringEnumConfigurer gc = new VASSAL.configure.StringEnumConfigurer("ccnue.GRAPHICS", I18n.t("ui.light.pref"), gn);
+      gc.setValue(gn[0]); opt(gm, UI_TAB, gc, gn[0]);
+      Runnable ap = () -> ccue.ui.GraphicsPower.setMode(ccue.ui.GraphicsPower.Mode.valueOf(gk[Math.max(0, Arrays.asList(gn).indexOf(gc.getValueString()))]));
+      ap.run(); prefsApply.add(ap); gc.addPropertyChangeListener(e -> ap.run());
+      graphicsCfg = gc; final VASSAL.configure.StringEnumConfigurer pcf = piecesCfg; final String[] pnf = piecesNames;
+      // hidden: the real frames found this computer too slow in an earlier session (cleared by choosing Full)
+      final VASSAL.configure.BooleanConfigurer slow = new VASSAL.configure.BooleanConfigurer("ccnue.GRAPHICS_SLOW", "", false);
+      gm.getPrefs().addOption(null, slow);
+      ccue.ui.GraphicsPower.restore(Boolean.TRUE.equals(slow.booleanValue()));
+      ccue.ui.GraphicsPower.setSaver(v -> SwingUtilities.invokeLater(() -> { slow.setValue(v); savePrefs(); }));
+      gc.addPropertyChangeListener(e -> { if (gn[1].equals(gc.getValueString()) && Boolean.TRUE.equals(slow.booleanValue())) slow.setValue(false); });
+      ccue.ui.GraphicsPower.addListener(() -> SwingUtilities.invokeLater(() -> {
+        LOG.info("CCNue: " + ccue.ui.GraphicsPower.summary());
+        ViewOptions.lightChanged(); lightPrefs(subCfgs, pcf, pnf);
+        if (ccue.ui.GraphicsPower.light() && panel != null) panel.note(I18n.t("ui.light.now"));
+      }));
+      lightPrefs(subCfgs, pcf, pnf);
     }
     // no saver: nothing in a game writes back to the preferences (Mark, 5 Nov 2026)
     // ---- Manual (#282 stage 3, Mark 13 Nov 2026: "manual options should be on a separate Settings tab"); correction mode
@@ -1836,6 +1859,54 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** A sub-option greyed out while its parent does not call for it; follows the parent's control as it is changed in
    *  the dialog (VASSAL holds back the preference's own change events until OK). */
+  /** Preferences › Graphics, for the Display menu's Light note. */
+  VASSAL.configure.StringEnumConfigurer graphicsCfg;
+  /** Light graphics (core GraphicsPower): each heavy option's control greyed, with the reason as its hover, while the
+   *  computer is judged too slow; its sub-options greyed with it; the Figures entry of Pieces greyed. The saved values stay. */
+  static void lightPrefs(java.util.Map<ViewOptions.Opt, VASSAL.configure.BooleanConfigurer> cfgs, VASSAL.configure.StringEnumConfigurer pieces, String[] pieceNames) {
+    VASSAL.configure.Configurer dice = gm().getPrefs().getOption("ccnue.DICE_ANIMATION_2");
+    java.util.List<Object[]> heavy = new ArrayList<>();   // { configurer, its option }
+    for (ViewOptions.Opt o : ViewOptions.HEAVY) if (cfgs.get(o) != null) heavy.add(new Object[] { cfgs.get(o), o });
+    if (dice != null) heavy.add(new Object[] { dice, ViewOptions.Opt.DICE_ON_BOARD });
+    for (java.util.Map.Entry<ViewOptions.Opt, ViewOptions.Opt> e : ViewOptions.PARENT.entrySet())   // sub-options of a heavy one
+      if (ViewOptions.HEAVY.contains(e.getValue()) && cfgs.get(e.getKey()) != null) heavy.add(new Object[] { cfgs.get(e.getKey()), e.getValue() });
+    for (Object[] h : heavy) {
+      VASSAL.configure.Configurer c = (VASSAL.configure.Configurer) h[0]; ViewOptions.Opt o = (ViewOptions.Opt) h[1];
+      boolean off = ViewOptions.heavyOff(o);
+      Component ctl = c.getControls();
+      for (JComponent x : all(ctl, JComponent.class)) {
+        if (off) { x.setEnabled(false); x.setToolTipText(ccnue.ui.Tip.wrap(ViewOptions.lightTip())); }
+        else if (x.getToolTipText() != null && x.getToolTipText().equals(ccnue.ui.Tip.wrap(ViewOptions.lightTip()))) x.setToolTipText(null);
+      }
+      if (!off) {   // back as the parents say
+        if (c instanceof VASSAL.configure.BooleanConfigurer && !(c instanceof SubOption)) ((VASSAL.configure.BooleanConfigurer) c).setEnabled(true);
+        else if (c instanceof SubOption) { ViewOptions.Opt sub = null; for (java.util.Map.Entry<ViewOptions.Opt, VASSAL.configure.BooleanConfigurer> e : cfgs.entrySet()) if (e.getValue() == c) sub = e.getKey();
+          VASSAL.configure.BooleanConfigurer pc = sub == null ? null : cfgs.get(ViewOptions.PARENT.get(sub)); ((SubOption) c).setEnabled(pc == null || Boolean.TRUE.equals(pc.booleanValue())); }
+        else if (c instanceof VASSAL.configure.StringEnumConfigurer) { VASSAL.configure.BooleanConfigurer sw = cfgs.get(ViewOptions.Opt.COMBAT_WINDOW); ((VASSAL.configure.StringEnumConfigurer) c).setEnabled(sw == null || Boolean.TRUE.equals(sw.booleanValue())); }
+      }
+    }
+    if (pieces != null && pieceNames != null) {   // Pieces: the Figures entry greyed (it reads as Blocks meanwhile)
+      String fig = ViewOptions.pieceName("FIGURES"); boolean off = ViewOptions.heavyOff(ViewOptions.Opt.FIGURES);
+      for (JComboBox<?> cb : all(pieces.getControls(), JComboBox.class)) {
+        @SuppressWarnings("unchecked") JComboBox<Object> box = (JComboBox<Object>) cb;
+        if (!(box.getRenderer() instanceof LightRenderer)) box.setRenderer(new LightRenderer(box.getRenderer()));
+        ((LightRenderer) box.getRenderer()).grey = off ? fig : null;
+        box.setToolTipText(off ? ccnue.ui.Tip.wrap(I18n.t("ui.light.figures") + " " + ViewOptions.lightTip()) : null);
+        box.repaint();
+      }
+    }
+  }
+  /** A list renderer that greys one entry (the Figures piece style under light graphics). */
+  static final class LightRenderer implements ListCellRenderer<Object> {
+    final ListCellRenderer<Object> base; String grey;
+    @SuppressWarnings("unchecked") LightRenderer(ListCellRenderer<?> b) { base = (ListCellRenderer<Object>) b; }
+    @Override public Component getListCellRendererComponent(JList<?> l, Object v, int i, boolean sel, boolean foc) {
+      @SuppressWarnings("unchecked") Component c = base.getListCellRendererComponent((JList<Object>) l, v, i, sel, foc);
+      boolean g = grey != null && grey.equals(String.valueOf(v));
+      c.setEnabled(!g); c.setForeground(g ? java.awt.Color.GRAY : l.getForeground());
+      return c;
+    }
+  }
   static void subOf(VASSAL.configure.Configurer child, VASSAL.configure.Configurer parent, java.util.function.BooleanSupplier on) {
     Runnable r = () -> {
       boolean e = on.getAsBoolean();
@@ -1953,6 +2024,22 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     t.setInitialDelay(250);
     t.start();
   }
+  /** Light graphics (core GraphicsPower; Mark, 17 Dec 2026, "Measure the drawing speed"): a few seconds after the Start
+   *  Screen is up, a battlefield-like drawing the size of the module's window (in the screen's own pixels: twice each way on
+   *  a Retina screen) is timed on a background thread. Once per session. */
+  static boolean graphicsMeasured;
+  void measureGraphics() {
+    if (graphicsMeasured || Boolean.getBoolean("ccnue.noGraphicsMeasure")) return;
+    graphicsMeasured = true;
+    javax.swing.Timer d = new javax.swing.Timer(4000, e -> {
+      JFrame pw = gm().getPlayerWindow();
+      if (pw == null) return;
+      double sc = pw.getGraphicsConfiguration() == null ? 1 : pw.getGraphicsConfiguration().getDefaultTransform().getScaleX();
+      int w = (int) Math.round(Math.max(800, pw.getWidth()) * sc), h = (int) Math.round(Math.max(600, pw.getHeight()) * sc);
+      ccue.ui.GraphicsPower.measure(w, h, ccue.ui.GraphicsPower.typicalFrame(w, h), () -> LOG.info("CCNue: " + ccue.ui.GraphicsPower.summary() + " (" + w + "x" + h + ")"));
+    });
+    d.setRepeats(false); d.start();
+  }
   /** What the start-up must still wait for, or null: a modal dialog, or (Quick start off) VASSAL's welcome wizard, for up
    *  to two minutes; never an ordinary window. */
   static String startUpBlocker(long ms) {
@@ -1971,7 +2058,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     int[] n = { 0 };
     c.addActionListener(e -> {
       boolean front = frontCard != null && frontCard.isShowing(), start = startCard != null && startCard.isShowing(), playing = game != null && game.historySize() > 0;
-      if (front || start || playing) { c.stop(); LOG.info("CCNue: start-up: " + (front ? "Start Screen" : start ? "scenario browser" : "game") + " showing " + (System.currentTimeMillis() - t0) + " ms after the module loaded"); return; }
+      if (front || start || playing) { c.stop(); LOG.info("CCNue: start-up: " + (front ? "Start Screen" : start ? "scenario browser" : "game") + " showing " + (System.currentTimeMillis() - t0) + " ms after the module loaded"); measureGraphics(); return; }
       if (++n[0] < 15) return;   // six seconds: the alpha notice may still be on its way
       c.stop();
       for (java.awt.Window w : java.awt.Window.getWindows()) if (w.isShowing() && w instanceof java.awt.Dialog && ((java.awt.Dialog) w).isModal()) { LOG.info("CCNue: start-up: \"" + ((java.awt.Dialog) w).getTitle() + "\" is up; the Start Screen follows it"); return; }

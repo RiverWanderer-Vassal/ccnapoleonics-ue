@@ -1652,7 +1652,8 @@ public final class ScenarioBrowser extends JPanel {
         case 3: return Tip.wrap(I18n.t(view == 1 && !listShown() ? "ui.browser.btn.swapGmt" : "ui.browser.btn.swap"));
         case 4: return Tip.wrap(I18n.t(listOn ? "ui.browser.btn.savePieces" : "ui.browser.btn.savePiecesOff"));
         case 5: return Tip.wrap(I18n.t(BattlefieldWindow.isOpen() ? "ui.battleWin.backTip" : "ui.battleWin.openTip"));
-        case 6: return Tip.wrap(I18n.t(view == 1 || listShown() ? "ui.browser.btn.tiltOff" : previewTilt ? "ui.browser.btn.flat" : "ui.browser.btn.tilt"));
+        case 6: if (ViewOptions.heavyOff(ViewOptions.Opt.TILT)) return Tip.wrap(ViewOptions.lightTip());
+                return Tip.wrap(I18n.t(view == 1 || listShown() ? "ui.browser.btn.tiltOff" : previewTilt ? "ui.browser.btn.flat" : "ui.browser.btn.tilt"));
         default: return null;
       }
     }
@@ -1663,7 +1664,7 @@ public final class ScenarioBrowser extends JPanel {
       g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
       for (int i = 0; i < N; i++) {
         boolean listOn = listShown();   // (the detached window always shows the map)
-        int y = i * STEP, fn = fn(i); boolean on = fn == 2 && listOn || fn == 6 && previewTilt && view != 1 && !listOn, off = listOn ? fn == 1 || fn == 3 || fn == 6 : fn == 4 || ((fn == 3 || fn == 6) && view == 1);
+        int y = i * STEP, fn = fn(i); boolean on = fn == 2 && listOn || fn == 6 && previewTilt && !ViewOptions.heavyOff(ViewOptions.Opt.TILT) && view != 1 && !listOn, off = listOn ? fn == 1 || fn == 3 || fn == 6 : fn == 4 || ((fn == 3 || fn == 6) && view == 1) || fn == 6 && ViewOptions.heavyOff(ViewOptions.Opt.TILT);   // light graphics: no 3D view
         g.setColor(on ? new Color(0xe9dcb5) : new Color(0xfbf8f0)); g.fillRoundRect(0, y, W, H, 7, 7);   // opaque: map names must not show through the buttons
         g.setColor(new Color(0x8c7a52)); g.drawRoundRect(0, y, W, H, 7, 7);
         Graphics2D q = (Graphics2D) g.create(); q.translate(0, y);
@@ -1779,7 +1780,7 @@ public final class ScenarioBrowser extends JPanel {
    *  view option for the scenario viewer as well"): the battlefield's own setting to begin with; the map's tilt button
    *  switches it. Not on GMT's setup sheet, which stays as printed. */
   boolean previewTilt = ViewOptions.on(ViewOptions.Opt.TILT) && !ViewOptions.locked(ViewOptions.Opt.TILT);
-  void toggleTilt() { previewTilt = !previewTilt; Magnifier.hide(); if (selected != null) preview.replaceImage(previewImage(selected)); buttonsRepaint(); }
+  void toggleTilt() { if (ViewOptions.heavyOff(ViewOptions.Opt.TILT)) { previewTilt = false; return; } previewTilt = !previewTilt; Magnifier.hide(); if (selected != null) preview.replaceImage(previewImage(selected)); buttonsRepaint(); }
   /** The opening position, with the army variants ticked (they change units on the map, e.g. Russian Suvorov). */
   /** A scenario's battlefield with none of its pieces (Terrain only); the full game if it cannot be set out bare. */
   static Game bare(String source, Set<String> variants, Game full) {
@@ -1800,7 +1801,7 @@ public final class ScenarioBrowser extends JPanel {
       preview.probe = SetupSheet.probe(g, SHEET_W, flip); preview.probeFigures = previewFigures;
       return previews.computeIfAbsent(key + "|sheet|" + flip, k -> SetupSheet.render(g, SHEET_W, flip));
     }
-    boolean tilt = previewTilt;
+    boolean tilt = previewTilt && !ViewOptions.heavyOff(ViewOptions.Opt.TILT);   // light graphics: flat
     preview.probe = BoardCanvas.probe(g, 1800, flip, tilt); preview.probeFigures = previewFigures;
     return previews.computeIfAbsent(key + "|" + previewFigures + "|" + flip + "|" + tilt + "|" + ViewOptions.pieces() + ViewOptions.v5Number() + ViewOptions.v5Code(), k -> {
       boolean was = ViewOptions.on(ViewOptions.Opt.FIGURES);
