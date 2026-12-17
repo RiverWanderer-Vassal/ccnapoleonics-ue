@@ -158,7 +158,7 @@ public final class CcnResults implements ResultsHooks<Game> {
   @Override public String sideOnTurn(Game g) { return g.active().name(); }
   @Override public String cardPlayed(Game g, String encodedAction) {
     Action a = Action.decode(encodedAction);
-    return a.type == Action.Type.PLAY_CARD ? a.arg(0) : null;
+    return a.type == Action.Type.PLAY_CARD && !"RACK".equals(a.arg(1)) ? a.arg(0) : null;   // (EPIC_ONEPASS: a Courier Rack card taken first is not the hand card)
   }
 
   @Override public Outcome outcome(Game g) {

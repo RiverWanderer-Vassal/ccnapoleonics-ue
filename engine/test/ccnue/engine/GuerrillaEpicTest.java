@@ -22,13 +22,14 @@ public class GuerrillaEpicTest {
     int bad = 0;
     String[][] runs = { { "EPIC 2", "E", "" }, { "EPIC 6", "E", "PLAYERS:6" }, { "EPIC 8", "E", "PLAYERS:8" }, { "GB 8", "G", "PLAYERS:8" }, { "GB two boards 4", "G", "PLAYERS:4,GBP:MCG" } };
     for (String[] run : runs) {
-      int asked = 0, stopped = 0, gains = 0, subScouts = 0, oldMarch = 0; Set<String> starStops = new HashSet<>();
+      int asked = 0, ahead = 0, stopped = 0, gains = 0, subScouts = 0, oldMarch = 0; Set<String> starStops = new HashSet<>();
       for (long seed = 1; seed <= 10; seed++) {
         Game g = new Game(Scenario.parse(run[1].equals("E") ? epic : gb), new Random(seed));
         Set<String> o = new HashSet<>(Arrays.asList("DECK:GMT90")); for (String x : run[2].split(",")) if (!x.isEmpty()) o.add(x);
         boolean old = seed % 2 == 0;   // even seeds: an older game, without GU_ORDERS_ONLY
         g.start(o);
         if (old) g.options.remove(Epic.GU_ORDERS_ONLY);
+        if (seed % 3 == 0) g.options.remove(Epic.GU_FIRST);   // every third seed: before GU_FIRST
         Random r = new Random(seed);
         for (int i = 0; i < 2000 && g.phase() != Game.Phase.OVER; i++) {
           Decision d = g.decision();
@@ -39,6 +40,10 @@ public class GuerrillaEpicTest {
             if (Epic.multi(c)) { bad++; System.out.println(run[0] + ": a multi-section card may be stopped: " + c); }
             if (NationalRules.counters(g, d.side, p.seat) <= 0) { bad++; System.out.println(run[0] + ": asked with no counter at " + p.seat); }
             if (g.guUsed) { bad++; System.out.println(run[0] + ": a second counter in one turn"); }
+            if (g.option(Epic.GU_FIRST)) {   // GU_FIRST (Mark, Epic Medellín [t2.2.85]): asked before any unit of the turn is ordered
+              if (p.idx != p.then) ahead++;
+              for (Piece u : g.pieces) if (u.side == g.active && u.ordered && !u.gone) { bad++; System.out.println(run[0] + " seed " + seed + ": guerrilla asked after " + u + " was ordered"); break; }
+            }
           }
           if (d.msg != null && d.msg.key.equals("prompt.mcgSubScout")) subScouts++;
           if (d.msg != null && d.msg.key.equals("prompt.marchMove") && g.stopped(g.epicCards[g.marchIdx])) {   // GU_ORDERS_ONLY (Mark, 17 Dec 2026)
@@ -49,12 +54,12 @@ public class GuerrillaEpicTest {
           try { RandomPlayer.step(g, r); } catch (RuntimeException e) { bad++; System.out.println(run[0] + " seed " + seed + " step " + i + ": " + e + " at " + d); e.printStackTrace(System.out); break; }
         }
         for (String l : g.log()) { if (l.contains("plays a Guerrilla counter") && l.contains("orders nothing")) stopped++; if (l.contains("takes a Guerrilla counter")) gains++; }
-        if (old) continue;   // (its options were changed after the start, which a replay does not see)
+        if (old || seed % 3 == 0) continue;   // (its options were changed after the start, which a replay does not see)
         Game copy = Game.replay(g.scenario, g.encodedHistory());
         if (!copy.log().equals(g.log())) { bad++; System.out.println(run[0] + ": replay differs, seed " + seed); }
       }
-      System.out.println(run[0] + ": stop questions " + asked + ", stops " + stopped + ", Scout gains " + gains + ", three-star cards stopped " + starStops.size() + ", older games' March Moves on a stopped card " + oldMarch + (run[0].contains("two boards") ? ", sub-commander Scout choices " + subScouts : ""));
-      if (asked == 0) bad++;
+      System.out.println(run[0] + ": stop questions " + asked + " (second card asked ahead " + ahead + "), stops " + stopped + ", Scout gains " + gains + ", three-star cards stopped " + starStops.size() + ", older games' March Moves on a stopped card " + oldMarch + (run[0].contains("two boards") ? ", sub-commander Scout choices " + subScouts : ""));
+      if (asked == 0 || ahead == 0) bad++;
     }
     System.out.println("EPIC guerrilla: problems " + bad);
     if (bad > 0) System.exit(1);

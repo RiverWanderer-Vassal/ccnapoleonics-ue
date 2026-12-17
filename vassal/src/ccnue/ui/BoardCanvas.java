@@ -1587,6 +1587,57 @@ public final class BoardCanvas extends JComponent {
   static final Geo BT_DEEP = new Geo("board_bt_deep.jpg", 1188, 1335, 25.25, 43.75, 60, 75.8, false);
   Geo geo() { Game gm = g(); return gm == null ? STANDARD : gm.board.cols == 17 ? BT_WIDE : gm.board.rows == 17 ? BT_DEEP : gm.board.cols == 28 ? xgb(gm.scenario.boardArt) : gm.board.cols == 26 ? GRAND : gm.board.cols >= 20 ? EPIC : STANDARD; }
 
+  /**
+   * The Guerrilla counters where they are held (Mark, Epic Medellín, 17 Dec 2026 [t1.1.1]: "Indicate where the Spanish
+   * GAC have been placed!"): in an EPIC battle each counter is placed in a section and stops only cards played there, so
+   * it stands on the Spanish side's edge of the battlefield, in the middle of its section, with a count when there are two
+   * or more.
+   */
+  /** Epic: each section's Guerrilla counters on the battlefield (Mark, Epic Medellín, 17 Dec 2026: "show the Guerrilla
+   *  counters on the board in their sections"), at the notch between two hexes of the holder's baseline row nearest the
+   *  section's middle that no banner on the edge track covers. */
+  void paintGuerrillas(Graphics2D gr) {
+    Game g = g(); if (g == null || !g.board.isEpic()) return;
+    double minY = Double.MAX_VALUE, maxY = -Double.MAX_VALUE;
+    for (Hex h : g.board.allHexes()) { double y = centre(h).getY(); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+    for (Side s : Side.values()) {
+      if (!g.scenario.guerrilla.containsKey(s)) continue;
+      boolean bottom = plays.down(s);
+      double rowY = bottom ? maxY : minY, apex = bottom ? maxY + R / 2 : minY - R / 2;
+      for (Board.Flank f : Board.Flank.values()) {
+        int n = g.guerrillaIn(s, f); if (n <= 0) continue;
+        int size = (int) Math.round(R * 0.62);
+        // the notches of this section's baseline row, nearest the section's middle first
+        List<Double> xs = new ArrayList<>();
+        for (Hex h : g.board.allHexes()) { Point2D c = centre(h); if (Math.abs(c.getY() - rowY) < 1) { java.util.EnumSet<Board.Flank> fl = g.board.flanks(h, s); if (fl.contains(f)) xs.add(c.getX()); } }
+        Collections.sort(xs);
+        double mid = plays.sectionX(g, s, f), x = mid;
+        List<Double> notches = new ArrayList<>(); for (int i = 1; i < xs.size(); i++) notches.add((xs.get(i - 1) + xs.get(i)) / 2);
+        notches.sort(java.util.Comparator.comparingDouble(v -> Math.abs(v - mid)));
+        for (double nx : notches) {
+          Rectangle2D r = new Rectangle2D.Double(nx - size / 2.0, apex - size / 2.0, size, size); boolean free = true;
+          for (Rectangle2D e : edgeRects) if (e.intersects(r)) { free = false; break; }
+          if (free) { x = nx; break; }
+        }
+        GamePanel.Count k = new GamePanel.Count("GU", n, I18n.t("ui.panel.cnt.gu", n));
+        BufferedImage im = GamePanel.counterIcon(k, size);
+        Graphics2D q = (Graphics2D) gr.create();
+        try {
+          q.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+          int x0 = (int) Math.round(x - size / 2.0), y0 = (int) Math.round(apex - size / 2.0);
+          q.setColor(new Color(0, 0, 0, 90)); q.fillRoundRect(x0 + 2, y0 + 3, size, size, size / 4, size / 4);
+          if (im != null) q.drawImage(im, x0, y0, size, size, null);
+          else { q.setColor(new Color(60, 70, 50)); q.fillRoundRect(x0, y0, size, size, size / 4, size / 4); GamePanel.paintCountShape(q, "GU", x0 + size / 4, y0 + size / 6, size / 2, size * 2 / 3, false); }
+          if (n > 1) {
+            String t = "\u00d7" + n; q.setFont(new Font("SansSerif", Font.BOLD, Math.max(10, size / 3)));
+            FontMetrics fm = q.getFontMetrics(); int tx = x0 + size - fm.stringWidth(t) / 2, ty = y0 + size;
+            q.setColor(new Color(255, 250, 235)); q.fillOval(tx - 3, ty - fm.getAscent(), fm.stringWidth(t) + 6, fm.getAscent() + 3);
+            q.setColor(Color.BLACK); q.drawString(t, tx, ty);
+          }
+        } finally { q.dispose(); }
+      }
+    }
+  }
   double boardW() { Geo o = geo(); return o.w * o.s; }
   double boardH() { Geo o = geo(); return o.h * o.s + 2 * band(); }
 
@@ -1858,6 +1909,7 @@ public final class BoardCanvas extends JComponent {
     if (ViewOptions.on(Opt.DICE_PREVIEW) && !hintsOff()) paintTargetsInfo(g);
     if (!clouds.isEmpty()) { long now = Clock.now(); for (CombatAnim.Cloud cl : clouds) cl.paint(g, now); }
     for (CombatAnim a : anims) { a.paint(g, R); keepClear(g, a.from); keepClear(g, a.to); }
+    paintGuerrillas(g);
     if (!film) plays.paint(g);   // the cards played (#157, #177); a film shows the card in play beside the battlefield
     paintManualDrag(g);
     paintCombatWindow(g);
@@ -1994,6 +2046,7 @@ public final class BoardCanvas extends JComponent {
       if (ViewOptions.on(Opt.DICE_PREVIEW) && !hintsOff()) paintTargetsInfo(ug);
       if (!clouds.isEmpty()) { long now = Clock.now(); for (CombatAnim.Cloud cl : clouds) cl.paint(ug, now); }
       for (CombatAnim a : anims) { a.paint(ug, R); keepClear(ug, a.from); keepClear(ug, a.to); }
+      paintGuerrillas(ug);
       if (!film) plays.paint(ug);
       paintCombatWindow(ug);
     } finally { ug.dispose(); tiltRaw = null; }

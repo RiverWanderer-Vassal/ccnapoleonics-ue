@@ -13,6 +13,12 @@ public final class RandomPlayer {
   /** Spare orders in random play (LATE_ORDERS): off by default, so seeded games stay as they were; the fuzzer turns it on
    *  with -Dccnue.randomLate=true. */
   static final boolean LATE = Boolean.getBoolean("ccnue.randomLate");
+  /** EPIC_ONEPASS: a section for card c added to the action (most of the time), when it needs one. */
+  static Action withSection(Game g, Random r, Action a, Card c) {
+    List<Board.Flank> f = g.epicSectionChoices(c);
+    if (!f.isEmpty() && r.nextInt(4) != 0) a.args.add("SEC:" + f.get(r.nextInt(f.size())).name());
+    return a;
+  }
   public static Action choose(Game g, Random r) {
     Decision d = g.decision();
     Action a;
@@ -23,7 +29,15 @@ public final class RandomPlayer {
       if (d.kind == Decision.Kind.COMBAT) for (Piece p : g.own(g.active())) if (g.lateMovable(p)) return new Action(Action.Type.MOVE, String.valueOf(p.id), "reopen");
     }
     switch (d.kind) {
-      case PLAY_CARD: a = new Action(Action.Type.PLAY_CARD, d.cards.get(r.nextInt(d.cards.size())).name()); break;
+      case PLAY_CARD: {
+        if (g.epicOnePass()) {   // EPIC_ONEPASS: sometimes the Courier Rack card first; a section given with the card
+          List<Card> rf = g.rackFirstChoices();
+          if (!rf.isEmpty() && r.nextInt(3) == 0) { Card c = rf.get(r.nextInt(rf.size())); a = withSection(g, r, new Action(Action.Type.PLAY_CARD, c.name(), "RACK"), c); break; }
+          Card c = d.cards.get(r.nextInt(d.cards.size()));
+          a = withSection(g, r, new Action(Action.Type.PLAY_CARD, c.name()), c); break;
+        }
+        a = new Action(Action.Type.PLAY_CARD, d.cards.get(r.nextInt(d.cards.size())).name()); break;
+      }
       case ORDER: {
         List<Integer> cand = new ArrayList<>();
         for (int id : d.pieces) if (!g.piece(id).ordered) cand.add(id);
@@ -87,7 +101,11 @@ public final class RandomPlayer {
         for (int id : Combat.combinedArmsCandidates(g, g.piece(d.pieces.get(0)), h)) if (r.nextBoolean()) args.add(String.valueOf(id));
         a = new Action(Action.Type.BONUS_ATTACK, args.toArray(new String[0])); break;
       }
-      case CHOOSE_CARD: a = new Action(Action.Type.CHOOSE_CARD, d.cards.get(r.nextInt(d.cards.size())).name()); break;
+      case CHOOSE_CARD: {
+        Card c = d.cards.get(r.nextInt(d.cards.size()));
+        a = g.epicOnePass() && d.msg != null && "prompt.rackCard".equals(d.msg.key) ? withSection(g, r, new Action(Action.Type.CHOOSE_CARD, c.name()), c) : new Action(Action.Type.CHOOSE_CARD, c.name());
+        break;
+      }
       case ASSIGN: a = new Action(Action.Type.ASSIGN, d.options.get(r.nextInt(d.options.size()))); break;
       case SELECT_PIECE: a = (d.canDecline && r.nextInt(4) == 0) || d.pieces.isEmpty() ? new Action(Action.Type.DECLINE) : new Action(Action.Type.SELECT_PIECE, String.valueOf(d.pieces.get(r.nextInt(d.pieces.size())))); break;
       case SELECT_HEX: a = new Action(Action.Type.SELECT_HEX, d.hexes.get(r.nextInt(d.hexes.size())).toString()); break;

@@ -117,7 +117,8 @@ final class BannerTrack extends JComponent {
           BufferedImage im = Art.get("mini_" + BoardCanvas.prefix(m.nation) + "_" + art(m.unit, m.nation) + ".png");
           drawFit(gr, im, cell);
           if (!"LDR".equals(m.unit)) badge(gr, String.valueOf(m.strength), cell, num);
-          tip = I18n.t(m.unit.equals("LDR") ? "ui.track.leader" : "ui.track.unit", unitName(m), m.strength);
+          String named = "LDR".equals(m.unit) ? leaderName(g, m) : null;
+          tip = named != null ? I18n.t("ui.track.leaderNamed", named) : I18n.t(m.unit.equals("LDR") ? "ui.track.leader" : "ui.track.unit", unitName(m), m.strength);
         } else if (m.hex != null) {
           slotBack(gr, cell);
           drawFit(gr, panel.board.objectiveTile(m.hex), shrink(cell, 0.86));
@@ -162,6 +163,15 @@ final class BannerTrack extends JComponent {
     if (code.equals("GAR")) return "LN";
     if (code.equals("RB")) return "RA";
     return code;
+  }
+  /** The Leader's own name when the scenario names him (Mark, Epic Medellín [t9.5.529]: "if mouseover says Leader - it
+   *  should name the leader if they are named in the scenario"), else null. */
+  static String leaderName(Game g, Game.BannerMark m) {
+    if (g == null || m.pieceId <= 0) return null;
+    try {
+      ccnue.engine.Piece p = g.piece(m.pieceId);
+      return BoardCanvas.genericLeader(p) ? null : I18n.piece(g, p);
+    } catch (IllegalArgumentException e) { return null; }
   }
   static String unitName(Game.BannerMark m) {
     if ("LDR".equals(m.unit)) return I18n.text().nation(m.nation);

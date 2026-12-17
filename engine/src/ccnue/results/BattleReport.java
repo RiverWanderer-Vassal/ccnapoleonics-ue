@@ -20,7 +20,7 @@ public final class BattleReport {
       "log.gainsBanner", "log.holdsObjective", "log.losesObjective", "log.scoutBanner", "log.leaderHit", "log.leaderOff",
       "log.cannotRetreat", "log.cannotRetreatWhy", "log.cannotRetreatHexes", "log.squareNoRetreat", "log.squareNoRetreatLoses", "log.garrisonLost",
       "log.garde.recule", "log.garde.lost", "log.garde.lastLost", "log.lastReserve", "log.it.emperor"));
-  static final Set<String> CARDS = new HashSet<>(Arrays.asList("log.plays", "log.playsFirstStrike", "log.rackTakes", "log.epicSection", "log.gbOwnPlays", "log.tacPlayed", "log.tacPlayedAlone"));
+  static final Set<String> CARDS = new HashSet<>(Arrays.asList("log.plays", "log.epicPlaysIn", "log.epicPlaysCic", "log.epicPlaysAsIn", "log.epicPlaysAsCic", "log.playsFirstStrike", "log.rackTakes", "log.epicSection", "log.gbOwnPlays", "log.tacPlayed", "log.tacPlayedAlone"));
   /** The log lines that end a battle. */
   public static final Set<String> END = new HashSet<>(Arrays.asList("log.winsWith", "log.elimWin", "log.suddenDeath", "log.breakthroughVictory", "log.concedes", "log.night.lost", "log.night.draw"));
 

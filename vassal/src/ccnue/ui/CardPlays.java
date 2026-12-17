@@ -134,6 +134,14 @@ final class CardPlays {
           if (a.length > 1 && a[0] instanceof Side && a[1] instanceof Card) command(g, (Side) a[0], (Card) a[1], now, anim); break;
         case "log.gbOwnPlays":
           if (a.length > 2 && a[0] instanceof Side && a[2] instanceof Card) command(g, (Side) a[0], (Card) a[2], now, anim); break;
+        case "log.epicPlaysIn": case "log.epicPlaysCic": case "log.epicPlaysAsIn": case "log.epicPlaysAsCic":   // EPIC_ONEPASS: one line, the card and where it goes
+          if (a.length > 1 && a[0] instanceof Side && a[1] instanceof Card) {
+            command(g, (Side) a[0], (Card) a[1], now, anim);
+            Play p = last((Card) a[1]);
+            if (p != null && a.length > 4 && a[4] instanceof Card) p.shown = CardFaces.layered(p.im, java.util.Collections.singletonList((Card) a[4]), null, true);   // a Counter-attack overprinted at once
+            if (p != null && a.length > 3 && a[3] instanceof Flank) retarget(p, (Flank) a[3], null, now, anim);
+          }
+          break;
         case "log.epicSection":   // a card that names no section: it goes over the one chosen for it
           if (a.length > 2 && a[1] instanceof Card && a[2] instanceof Flank) { Play p = last((Card) a[1]); if (p != null) retarget(p, (Flank) a[2], null, now, anim); } break;
         case "log.counterBecomes":   // overprinted with the card it became, over that card's section (#158)

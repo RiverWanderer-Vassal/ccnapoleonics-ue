@@ -108,7 +108,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.396";
+  public static final String VERSION = "0.1.397";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -1020,6 +1020,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       else for (JMenuItem it : mine) tools.insert(it, at++);
       final JMenu tm = tools;
       hideVassalTools(tm);
+      // Window: every open window by name, to bring one back from behind the board (Mark, Epic Medellín, 17 Dec 2026)
+      { String help = null; try { help = VASSAL.i18n.Resources.getString("General.help"); } catch (RuntimeException e) { }
+        WindowMenu.install(mb, I18n.t("ui.window.menu"), I18n.t("ui.window.none"), help); }
       // the Mac's own menu bar shows a tooltip's HTML as text: plain tips there, now and each time a menu opens
       Tip.plainMenuTips(mb);
       if (Tip.nativeMenuBar()) for (int i = 0; i < mb.getMenuCount(); i++) { JMenu m = mb.getMenu(i); if (m != null) m.addMenuListener(new javax.swing.event.MenuListener() {

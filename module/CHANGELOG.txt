@@ -1,3 +1,31 @@
+0.1.397 (17 Dec 2026) - Epic Medellín feedback
+From Mark's Epic Medellín game (17 Dec 2026, its #comments and test report #131):
+- Test reports keep the game's #comments and name the game log. Every report since at least #119 said "Comments: 0"
+  and "Game log: -": the report offered when the game closed was built after the comments had been cleared. It now
+  reads them from the chat file beside the log.
+- EPIC: the Guerrilla Action is asked once, before any card is ordered, for either card ([t2.2.85] "Guerrilla Action
+  play should precede ordering in any section"). It used to be asked just before each card was ordered.
+- EPIC, two players: each card's section is chosen on the card as it is played, Tactic cards and Take Command
+  included; it is not asked again afterwards.
+- EPIC, two players: the Courier Rack card may be taken first or second. Click a rack card at the start of the turn to
+  take it first, then play the hand card.
+- EPIC: one log line for each card played, saying where it came from and where it goes ("French plays Bombard from the
+  Courier Rack in the Center section"; a card for every section "in front of the Commander in Chief"). A
+  Counter-Attack says which card it copies ("plays Counter-Attack (as Force March) ...").
+- EPIC: a card whose orders are automatic (Force March, or a Counter-Attack copying it) is ordered first, and the log
+  says so.
+- EPIC: the Guerrilla counters are shown on the battlefield, on the holder's baseline in the section where they were
+  placed.
+- Battle Notes: a "Scenario FAQ" block after the special rules, each ruling with its author and date. Medellín and
+  Sokolnitz carry Richard Borg's rulings (moved out of the special-rule text).
+- The banner track's hover names the Leader eliminated when the scenario names him ("Cuesta, eliminated").
+- A Window menu lists every open window of the module (Battle Notes, the Special Window, hands, aids...) to bring one
+  back from behind the board.
+- "March from square" (EPIC and Grand Battles option): the hover now says it is a Community variant; standard EPIC and
+  Grand Battles (2nd edition) need an order for a unit to leave a square (Mark, 17 Dec 2026).
+- New games play the EPIC changes; a game in progress can take them up from the start of a turn, like the other rule
+  updates.
+
 0.1.396 (17 Dec 2026) - Light graphics on slow computers
 - On a computer without the power for them, the heavy graphics are switched off and greyed out (Mark, 17 Dec 2026:
   "not just allow - actually turn off and grey out the option to switch it on"): the tilted 3D battlefield, Figures,

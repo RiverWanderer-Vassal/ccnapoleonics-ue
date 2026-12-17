@@ -197,6 +197,7 @@ public final class Game {
       n++;
       if (epicCards != null) for (int i = 1; i < epicCards.length; i++) if (epicCards[i] != null) n++;
     }
+    if (epicRackFirst != null && played == null) n++;   // taken from the Courier Rack first, before the hand card (EPIC_ONEPASS)
     return n;
   }
   /** The card in play has gone to the discards (the end of the turn); false from the next card play. */
@@ -261,6 +262,9 @@ public final class Game {
   // EPIC: Courier Rack, the turn's two cards, the sections chosen for Tactic cards, the card being ordered
   final List<Card> rack = new ArrayList<>();
   Card[] epicCards; Flank[] epicSec; int epicIdx = -1, epicStage, epicSecIdx;
+  /** EPIC_ONEPASS: the Courier Rack card taken before the hand card (null: none), the sections given with the two cards
+   *  as they were played (null: none given), and whether the rack card came first this turn. */
+  Card epicRackFirst; Flank epicHandSec, epicRackSec; boolean epicRackWasFirst;
   /** Grand Battles: each Corps Commander's Command cards; this turn's cards played from a commander's own hand, the
    *  "Equal to Command" count of each card, the half each card is limited to (-1 both), the commanders still to
    *  choose their own card, the one choosing now, and those who played their own (each draws one at the end). */
@@ -439,7 +443,7 @@ public final class Game {
   public void start(Set<String> options) { apply(startAction(options)); }
   /** The action that starts a game with these options (the host may give it a seed before applying it). */
   public static Action startAction(Set<String> options) {
-    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SCEN_1214); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); o.add(Epic.GU_ORDERS_ONLY); }   // rule handling that changed: new games use the new way, saved games replay as they were
+    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SCEN_1214); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); o.add(Epic.GU_ORDERS_ONLY); o.add(Epic.GU_FIRST); o.add(Epic.ONE_PASS); }   // rule handling that changed: new games use the new way, saved games replay as they were
     List<String> a = new ArrayList<>(); a.add("START"); a.addAll(o);
     return new Action(Action.Type.CONCEDE, a.toArray(new String[0]));
   }
@@ -686,6 +690,15 @@ public final class Game {
   }
   public List<Tactician> tacticianDiscard() { return Collections.unmodifiableList(tacDiscard); }
   public Card[] epicCards() { return epicCards == null ? null : epicCards.clone(); }
+  /** EPIC_ONEPASS (Mark, Epic Medellín, 17 Dec 2026): a card's section is given with it, and the Courier Rack card may come first. */
+  public boolean epicOnePass() { return Epic.onePass(this); }
+  /** The Courier Rack cards the side on turn may take before playing from its hand (EPIC_ONEPASS), else empty. */
+  public List<Card> rackFirstChoices() { return Epic.rackFirstChoices(this); }
+  /** The Courier Rack card taken first this turn, still waiting for the hand card, or null. */
+  public Card rackTakenFirst() { return epicRackFirst; }
+  /** The sections card c may be played in, given with it (EPIC_ONEPASS): empty when it needs none (Section cards, a
+   *  Take Command card naming its section, multi-section cards) or when it is not played that way. */
+  public List<Flank> epicSectionChoices(Card c) { return Epic.sectionChoices(this, c); }
   public List<Card> discardPile() { return Collections.unmodifiableList(discard); }
   public Card[] squareTrack(Side s) { return squareTrack.get(s).clone(); }
   /** Grand Battles and the four-player two-board game: the seat whose hand gave the card on square slot {@code slot}
@@ -951,7 +964,7 @@ public final class Game {
    * replay as they were played. Options that only act at the start of a game do nothing once it has begun.
    */
   public static final List<String> UPGRADABLE = Collections.unmodifiableList(Arrays.asList(Tactics.TAC_TIMING, Tactics.TAC_TIMING2, Tactics.CFR_HEXES,
-      Combat.FALLBACK_STAY, Combat.FW_HALT, Tactics.CT_LAST, Combat.SQUARE_KEEPS_CARD, "ICONIC", "OBJ_HELD_START", Epic.ELAN_FIRST, "GU_ROLL", Combat.ROCKETS, Orders.ELAN_WILD, Combat.RU_MI_DOWN, Combat.CARDS_2611, Game.CA_COPY, Combat.LEADER_ONE, Combat.FW_TERRAIN, Overrides.PLACE_MOVES, Tactics.LIS_MOVE, Game.SHAKEDOWN_1110, Game.RULES_1110B, Game.SHAKEDOWN_1110C, Game.TC_1110, Game.ANSWERS_1110, Game.ANSWERS_1110B, Game.SCEN_1110, Game.IW_PRUSSIAN, Game.SCEN_1113, Game.SCEN_1114, Game.SCEN_1115, Game.SCEN_1116, Game.SCEN_1117, Game.SCEN_1118, Game.SCEN_1123, Game.SCEN_1123B, Game.SCEN_1123C, Game.FIX_1111, Game.FIX_1111B, Game.IFL_ENGINE, Game.IFL_HOLD, Game.FIX_1111C, Game.ANSWERS_1112, Game.VB_REOCCUPY, Game.TC_1115, Game.SQ_1115, Game.HTL_NEEDED, Game.FALLBACK_ONCE, Game.BLOCKED_IGNORE, Game.CT_OTHER_COPY, Game.STOP_HALT, Game.LBO_ORDERING, Game.FALLBACK_AFTER, Game.ONE_BATTLE, Game.SHORT_IGNORE, Game.MANUAL_ALL, Game.REACT_FIT, Game.SQ_FH, Game.TC_REVERT, Game.TAC_ENABLES, Game.MR_ANY_ORDER, Game.MANUAL_TOOLS, Game.MAJ_MORE, Game.CFR_ONE_LEADER, Game.TC_CHOICE, Game.OWN_STRENGTH, Game.REVIEW_1118, Game.FW_OUT, Game.FW_FRONT, Game.ROLL_FIRST, Game.GAR_FLAGS, Game.GAR_RETREAT, Game.LBO_CONVERT, Game.BB_NOCONFIRM, Game.ARR_FIRSTHEX, Game.IMP_KEEP, Game.ARR_MOVED, Epic.ELAN_FIRST_CA, GrandBattle.LEADERSHIP_SEC, Game.IIL_GROUND, Game.IIL_LIGHT, Epic.GU_ORDERS_ONLY));
+      Combat.FALLBACK_STAY, Combat.FW_HALT, Tactics.CT_LAST, Combat.SQUARE_KEEPS_CARD, "ICONIC", "OBJ_HELD_START", Epic.ELAN_FIRST, "GU_ROLL", Combat.ROCKETS, Orders.ELAN_WILD, Combat.RU_MI_DOWN, Combat.CARDS_2611, Game.CA_COPY, Combat.LEADER_ONE, Combat.FW_TERRAIN, Overrides.PLACE_MOVES, Tactics.LIS_MOVE, Game.SHAKEDOWN_1110, Game.RULES_1110B, Game.SHAKEDOWN_1110C, Game.TC_1110, Game.ANSWERS_1110, Game.ANSWERS_1110B, Game.SCEN_1110, Game.IW_PRUSSIAN, Game.SCEN_1113, Game.SCEN_1114, Game.SCEN_1115, Game.SCEN_1116, Game.SCEN_1117, Game.SCEN_1118, Game.SCEN_1123, Game.SCEN_1123B, Game.SCEN_1123C, Game.FIX_1111, Game.FIX_1111B, Game.IFL_ENGINE, Game.IFL_HOLD, Game.FIX_1111C, Game.ANSWERS_1112, Game.VB_REOCCUPY, Game.TC_1115, Game.SQ_1115, Game.HTL_NEEDED, Game.FALLBACK_ONCE, Game.BLOCKED_IGNORE, Game.CT_OTHER_COPY, Game.STOP_HALT, Game.LBO_ORDERING, Game.FALLBACK_AFTER, Game.ONE_BATTLE, Game.SHORT_IGNORE, Game.MANUAL_ALL, Game.REACT_FIT, Game.SQ_FH, Game.TC_REVERT, Game.TAC_ENABLES, Game.MR_ANY_ORDER, Game.MANUAL_TOOLS, Game.MAJ_MORE, Game.CFR_ONE_LEADER, Game.TC_CHOICE, Game.OWN_STRENGTH, Game.REVIEW_1118, Game.FW_OUT, Game.FW_FRONT, Game.ROLL_FIRST, Game.GAR_FLAGS, Game.GAR_RETREAT, Game.LBO_CONVERT, Game.BB_NOCONFIRM, Game.ARR_FIRSTHEX, Game.IMP_KEEP, Game.ARR_MOVED, Epic.ELAN_FIRST_CA, GrandBattle.LEADERSHIP_SEC, Game.IIL_GROUND, Game.IIL_LIGHT, Epic.GU_ORDERS_ONLY, Epic.GU_FIRST, Epic.ONE_PASS));
   /** The newer rule handling this game does not have yet (empty for games started on the current version). */
   public List<String> missingUpgrades() { List<String> l = new ArrayList<>(); if (turn > 0) for (String o : UPGRADABLE) if (!options.contains(o)) l.add(o); return l; }
   /** Tactician cards played in place (the UI's hand): see Tactics.inPlace / inPlaceWindow. */
@@ -1086,6 +1099,7 @@ public final class Game {
     tacBeforeDone = g.tacBeforeDone; tacAfterDone = g.tacAfterDone; tacEndDone = g.tacEndDone; pendingAfterWindow = g.pendingAfterWindow; it = g.it == null ? null : g.it.copy();
     rack.clear(); rack.addAll(g.rack); epicCards = g.epicCards == null ? null : g.epicCards.clone(); epicSec = g.epicSec == null ? null : g.epicSec.clone();
     epicIdx = g.epicIdx; epicStage = g.epicStage; epicSecIdx = g.epicSecIdx;
+    epicRackFirst = g.epicRackFirst; epicHandSec = g.epicHandSec; epicRackSec = g.epicRackSec; epicRackWasFirst = g.epicRackWasFirst;
     epicBoard = g.epicBoard == null ? null : g.epicBoard.clone(); subCommand = g.subCommand;
     guUsed = g.guUsed; guAsked = g.guAsked; scoutOne = g.scoutOne; subScoutDone = g.subScoutDone; guAskedFor = g.guAskedFor; handGrowDone = g.handGrowDone;
     firstCard.clear(); firstCard.putAll(g.firstCard); firstCardAsked = g.firstCardAsked; conscriptAsked = g.conscriptAsked; turnEndDone = g.turnEndDone; timeline = g.timeline; forcePos = g.forcePos; forceTurn = g.forceTurn;
@@ -1289,7 +1303,10 @@ public final class Game {
     if (!procs.isEmpty()) { need(procs.peek().accept(this, a), "err.notLegalNow"); return; }
     if (decision.kind == Kind.CHOOSE_CARD && solo != null && decision.msg != null && "prompt.po3Keep".equals(decision.msg.key)) { solo.acceptKeep(this, a); return; }
     switch (decision.kind) {
-      case PLAY_CARD: need(a.type == Action.Type.PLAY_CARD, "err.playCard"); playCard(Card.valueOf(a.arg(0))); break;
+      case PLAY_CARD: need(a.type == Action.Type.PLAY_CARD, "err.playCard");
+        if (Epic.onePass(this) && "RACK".equals(a.arg(1))) { Epic.rackFirst(this, a); break; }   // EPIC_ONEPASS: the Courier Rack card first
+        if (Epic.onePass(this)) epicHandSec = Epic.secArg(a, 1);   // its section, given as it is played
+        playCard(Card.valueOf(a.arg(0))); break;
       case ORDER: case ORDER_SECTION: case SELECT_PIECE: case SELECT_HEX: case CHOOSE_CARD: Orders.accept(this, a); break;
       case ASSIGN: if (epicStage == 7) TwoBoards.boardsPick(this, a); else Epic.assign(this, a); break;
       case MOVE:
@@ -1560,6 +1577,8 @@ public final class Game {
     if (kind.equals("IW")) ironWill.put(s, total);
     if (kind.equals("GU")) guerrilla.put(s, total);
   }
+  /** The Guerrilla counters side s holds in section f (GUSEC: each placed in a section), 0 when they are not placed in sections. */
+  public int guerrillaIn(Side s, Flank f) { return guSec() ? natCount("GS", s, f.name()) : 0; }
   int natCount(String kind, Side s, String seat) { return natSeat.getOrDefault(kind + ":" + s + ":" + seat, 0); }
   /** Iron Will counters usable for a unit: with divided counters, those of the commanders of its section. */
   int ironWillFor(Piece u) {
@@ -1753,7 +1772,7 @@ public final class Game {
     turnRollStart = battleRollStart = rolls.size();
     for (Piece p : pieces) p.resetTurn();
     phase = Phase.CARD; played = effective = null; playedDiscarded = false; forceMarchFlank = null; shortSupplyPiece = null; tcLeader = null; tcAutoDetach = false; tacUsedOn.clear(); tacOn.clear(); tacBeforeDone = tacAfterDone = tacEndDone = false; barricadeAsked = false; otmOn = otmDone = false; otmLeft = 0; pendingAfterWindow = 0; Inspired.turnStart(this);
-    epicCards = null; epicSec = null; epicIdx = -1; epicStage = 0; epicSeat = null; seatIdx = 0; marchIdx = marchDoneFor = -1; marchLeft = 0; initDone = false; starsUnused.clear(); elanPre = null; epicOwn = null; epicCmd = null; epicHalf = null; epicBoard = null; guUsed = guAsked = scoutOne = subScoutDone = handGrowDone = turnEndDone = false; guAskedFor = -1; gbQueue.clear(); gbPlayed.clear(); gbSeat = null;
+    epicCards = null; epicSec = null; epicIdx = -1; epicStage = 0; epicSeat = null; seatIdx = 0; marchIdx = marchDoneFor = -1; marchLeft = 0; initDone = false; starsUnused.clear(); elanPre = null; epicOwn = null; epicCmd = null; epicHalf = null; epicBoard = null; guUsed = guAsked = scoutOne = subScoutDone = handGrowDone = turnEndDone = false; guAskedFor = -1; gbQueue.clear(); gbPlayed.clear(); gbSeat = null; epicRackFirst = null; epicHandSec = epicRackSec = null; epicRackWasFirst = false;
     // turn-start objectives
     turnStartRec = new StartRecord(this); overAtStart = false;
     if (option(LATE_ORDERS)) for (Piece p : pieces) if (p.isLeader() && !p.gone && p.hex != null) marks.put("LHEX:" + p.id, p.hex.c * 1000 + p.hex.r); else if (p.isLeader()) marks.remove("LHEX:" + p.id);   // LATE_ORDERS: where each Leader began the turn
@@ -1783,7 +1802,7 @@ public final class Game {
   private void playCard(Card c) {
     List<Card> hand = hands.get(active);
     need(hand.contains(c), "err.cardNotInHand");
-    need(Solo.cdg(this) || Epic.playableHand(this, hand).contains(c), "err.noRackPartner");   // (CDG: the decision's cards are already paired among those the Fate Die allows)   // EPIC (REVIEW_1118): the pair would go to one section when another play splits them
+    need(Solo.cdg(this) || (epicRackFirst != null ? Epic.handPartners(this, epicRackFirst).contains(c) : Epic.playableHand(this, hand).contains(c)), "err.noRackPartner");   // (CDG: the decision's cards are already paired among those the Fate Die allows)   // EPIC (REVIEW_1118): the pair would go to one section when another play splits them
     Card fc = firstCard.get(active);
     if (fc != null) { need(c == fc || !hand.contains(fc), "err.firstCard", fc); firstCard.remove(active); }   // S116: the first turn's card
     routes.clear();   // a new turn: the last turn's moves are no one's route now (BoardCanvas.hexPath)
@@ -1791,7 +1810,7 @@ public final class Game {
     if (Solo.cdg(this)) { need(decision != null && decision.cards.contains(c), "err.cdgNotAllowed"); solo.played(this, c); }   // CDG: a card the Fate Die allows, off its slot
     else hand.remove(c);
     played = c; effective = c; phase = Phase.ORDER; playedDiscarded = false;
-    log("log.plays", active, c);
+    if (!Epic.onePass(this)) log("log.plays", active, c);   // EPIC_ONEPASS: one line for each card once its section is known (Epic.logPlays)
     if (SpecialRules.cardArrivals(this)) return;   // AS01: a corps arrives with the side's Nth Command card from hand (SCEN_1123B)
     afterPlay(c);
   }

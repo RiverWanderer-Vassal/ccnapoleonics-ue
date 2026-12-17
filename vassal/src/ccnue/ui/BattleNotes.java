@@ -40,6 +40,16 @@ public final class BattleNotes {
     sb.append("<h3>").append(I18n.t("ui.notes.specialRules")).append(RuleTags.html(tags.get(0), 0)).append("</h3>");
     if (sc.specialRules.isEmpty()) sb.append(I18n.t("ui.notes.none"));
     else { sb.append("<ul>"); for (int i = 1; i <= sc.specialRules.size(); i++) sb.append("<li>").append(esc(t.scenarioPart(sc, "rule." + i))).append(RuleTags.html(tags.get(i), i)).append("</li>"); sb.append("</ul>"); }
+    if (!sc.faqs.isEmpty()) {   // the scenario's FAQ, after its special rules, each with its author and date
+      sb.append("<h3>").append(I18n.t("ui.notes.faq")).append("</h3><ul>");
+      for (int i = 1; i <= sc.faqs.size(); i++) {
+        String[] f = sc.faqs.get(i - 1);
+        sb.append("<li>").append(esc(t.scenarioPart(sc, "faq." + i)));
+        if (!f[0].isEmpty()) sb.append(" <i>(").append(esc(f[1].isEmpty() ? f[0] : I18n.t("ui.notes.faqBy", f[0], f[1]))).append(")</i>");
+        sb.append("</li>");
+      }
+      sb.append("</ul>");
+    }
     String hist = t.scenarioText(sc, "history", sc.history());
     if (!hist.isEmpty()) {
       sb.append("<h3>").append(I18n.t("ui.notes.history")).append("</h3>");

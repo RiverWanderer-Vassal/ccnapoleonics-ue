@@ -170,7 +170,8 @@ final class TestReports {
     r.key = key;
     String code = g.scenario.code == null ? "" : g.scenario.code;
     r.title = title(m, g, key);
-    List<String> comments = ActionComments.inChat();
+    File log = AutoLog.current != null ? AutoLog.current : closingLog;
+    List<String> comments = comments(log);
     StringBuilder sum = new StringBuilder();
     String end = endLine(g);
     sum.append(end == null ? "The game ended." : end).append('\n');
@@ -186,14 +187,13 @@ final class TestReports {
     r.fields.put("comments", comments.isEmpty() ? "_None._" : String.join("\n", comments));
     r.fields.put("scenario", BugReports.scenario());
     r.fields.put("environment", BugReports.environment());
-    r.fields.put("game-state", BugReports.state(null) + "\nOptions: " + new java.util.TreeSet<>(g.options()));
+    r.fields.put("game-state", BugReports.state(null, log) + "\nOptions: " + new java.util.TreeSet<>(g.options()));
     r.fields.put("debug", ccnue.ui.GamePanel.debugText(g));
     try {
       ByteArrayOutputStream b = new ByteArrayOutputStream();
       javax.imageio.ImageIO.write(m.flow.picture(g), "jpg", b);
       r.picture = b.toByteArray();
     } catch (Exception | Error e) { r.picture = null; }
-    File log = AutoLog.current != null ? AutoLog.current : closingLog;
     if (log != null) { r.folder = log.getParentFile(); r.base = LogNames.beside(log, "").getName(); r.keepAt = LogNames.beside(log, " test report.zip"); snapshot(r); }
     else r.keepAt = new File(AutoLog.folder(m.scenarioName), "CCN" + LogNames.part(code) + "-" + key + " test report.zip");
     // (no save of the game: VASSAL asks for a save's comments, and the log replays the game from its start anyway)
@@ -205,6 +205,24 @@ final class TestReports {
     String logName = r.base, plain = "CCN" + LogNames.part(code) + "-game";
     r.fields.replaceAll((k, v) -> v == null ? null : anon(logName == null || logName.isEmpty() ? v : v.replace(logName, plain), names));
     return r;
+  }
+
+  /**
+   * The players' #comments (Mark, Epic Medellín, 17 Dec 2026: the report said "Comments: 0" with ten in the game). A
+   * report offered at the game's close comes after the automatic log has ended, which empties the chat kept in memory,
+   * so the comments are read from the saved chat beside the log ("&lt;name&gt; chat.txt"), the one the player keeps.
+   */
+  static List<String> comments(File log) {
+    List<String> live = ActionComments.inChat();
+    if (log == null) return live;
+    File chat = LogNames.beside(log, " chat.txt");
+    if (!chat.isFile()) return live;
+    try {
+      List<String> lines = java.nio.file.Files.readAllLines(chat.toPath(), java.nio.charset.StandardCharsets.UTF_8);
+      List<String> saved = new java.util.ArrayList<>();
+      for (String s : ccue.vassal.ActionComments.fromChat(lines)) saved.add(s.replaceFirst("\\*\\* \\(bot\\)", "** (Computer Opponent)"));
+      return saved.size() >= live.size() ? saved : live;
+    } catch (java.io.IOException | RuntimeException e) { return live; }
   }
 
   /** The issue's title: "[CCN UE 0.1.327] Test report: Bailén (S101) #a1b2c3" (the key at the end: the relay knows the game by it). */

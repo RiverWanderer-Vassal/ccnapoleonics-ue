@@ -689,7 +689,7 @@ public final class V4Play {
         if (r != null && !r.trim().isEmpty() && !r.trim().equals(lastOverride)) { lastOverride = r.trim(); say(actor, "Override agreed: " + lastOverride); }
       }
       // 1. a Command card played: from the hand to the table, and the opponent discards it (as v4 players do)
-      if (act.type == Action.Type.PLAY_CARD) playCard(actor, handsBefore.get(actor), g.hand(actor));
+      if (act.type == Action.Type.PLAY_CARD && !"RACK".equals(act.arg(1))) playCard(actor, handsBefore.get(actor), g.hand(actor));
       // 2. orders, as the turn goes (v4's End Turn clears them itself)
       if (!turnEnded) syncOrders(actor);
       // a unit out of square: v4's UnSquare (its card goes back to the hand), by a move or by its order (ORDER|id|unsquare:
@@ -1060,7 +1060,7 @@ public final class V4Play {
   void handChanges(Map<Side, List<Card>> before, Action act) throws Exception {
     for (Side s : before.keySet()) {
       List<Card> lost = minus(before.get(s), g.hand(s)), gained = minus(g.hand(s), before.get(s));
-      if (act.type == Action.Type.PLAY_CARD && s == g.stepActor(step)) lost.remove(turnCard);
+      if (act.type == Action.Type.PLAY_CARD && !"RACK".equals(act.arg(1)) && s == g.stepActor(step)) lost.remove(turnCard);
       String resp = act.type == Action.Type.RESPOND ? String.valueOf(act.arg(0)) : "";
       for (Card c : lost) {
         if (resp.equals("FIRST_STRIKE")) firstStrike(s, c);
