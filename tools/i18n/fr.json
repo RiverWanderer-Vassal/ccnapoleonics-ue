@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "Cartes du corps : {0}",
  "log.optMarchSquare": "Règle optionnelle en vigueur : une marche peut faire sortir une unité du carré.",
  "ui.browser.marchSquare": "Marche depuis le carré",
- "ui.browser.marchSquareTip": "Variante de la Communauté pour EPIC et Grand Battles : les étoiles de commandement de corps et le drapeau d'initiative peuvent ordonner une marche à une unité en carré (elle quitte le carré). EPIC et Grand Battles standard (2e édition) ne le permettent pas : une unité ne quitte un carré que sur ordre. Activée par défaut avec la 1re édition, dont les règles de marche ne l'interdisent pas ; désactivée avec la 2e.",
+ "ui.browser.marchSquareTip": "Règle optionnelle EPIC : les étoiles de commandement de corps et le drapeau d'initiative peuvent ordonner une marche à une unité en carré (elle quitte le carré). Les règles ne le permettent pas.",
  "log.natDeal.MR": "{0} : le {1} a {2|one:# dé Mère Russie|other:# dés Mère Russie}.",
  "log.natDeal.IW": "{0} : le {1} a {2|one:# pion Volonté de fer|other:# pions Volonté de fer}.",
  "prompt.extra.MR": "{0} (commandant en chef) : donnez un dé Mère Russie à un commandant ayant des unités russes ({1} à distribuer)",

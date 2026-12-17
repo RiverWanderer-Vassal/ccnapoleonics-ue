@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "軍団のカード：{0}",
  "log.optMarchSquare": "任意ルール適用中：行軍命令で方陣のユニットを出せる。",
  "ui.browser.marchSquare": "方陣から行軍",
- "ui.browser.marchSquareTip": "EPICとGrand Battlesのコミュニティ版ルール：軍団指揮の星とイニシアチブの旗で方陣のユニットに行軍を命じられる（方陣を解く）。標準のEPICとGrand Battles（第2版）では認められず、ユニットは命令を受けたときにのみ方陣を解く。行軍ルールがこれを禁じていない第1版では既定でオン、第2版ではオフ。",
+ "ui.browser.marchSquareTip": "EPIC任意ルール：軍団指揮の星とイニシアチブの旗で方陣のユニットに行軍を命じられる（方陣を解く）。正式ルールでは認められていない。",
  "log.natDeal.MR": "{0}：{1}は母なるロシアのダイスを{2|other:#個}持つ。",
  "log.natDeal.IW": "{0}：{1}は鉄の意志マーカーを{2|other:#個}持つ。",
  "prompt.extra.MR": "{0}（総司令官）：ロシア軍ユニットを持つ指揮官に母なるロシアのダイスを渡す（残り{1}個）",

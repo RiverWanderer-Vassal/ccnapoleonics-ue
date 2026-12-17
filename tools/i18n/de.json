@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "Korpskarten: {0}",
  "log.optMarchSquare": "Optionale Regel in Kraft: ein Marschbefehl darf eine Einheit aus dem Karree holen.",
  "ui.browser.marchSquare": "Marsch aus dem Karree",
- "ui.browser.marchSquareTip": "Community-Variante für EPIC und Grand Battles: Korpskommandosterne und die Initiativ-Flagge dürfen einer Einheit im Karree einen Marsch befehlen (sie verlässt das Karree). Standard-EPIC und Grand Battles (2. Auflage) erlauben das nicht: Eine Einheit verlässt ein Karree nur auf Befehl. Mit der 1. Auflage, deren Marschregeln es nicht verbieten, standardmäßig an; mit der 2. aus.",
+ "ui.browser.marchSquareTip": "Optionale EPIC-Regel: Korpskommandosterne und die Initiativ-Flagge dürfen einer Einheit im Karree einen Marsch befehlen (sie verlässt das Karree). Die Regeln erlauben das nicht.",
  "log.natDeal.MR": "{0}: der {1} hat {2|one:# Mütterchen-Russland-Würfel|other:# Mütterchen-Russland-Würfel}.",
  "log.natDeal.IW": "{0}: der {1} hat {2|one:# Eiserner-Wille-Marker|other:# Eiserner-Wille-Marker}.",
  "prompt.extra.MR": "{0} (Oberbefehlshaber): gib einem Befehlshaber mit russischen Einheiten einen Mütterchen-Russland-Würfel (noch {1} zu verteilen)",

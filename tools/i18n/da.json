@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "Korpskort: {0}",
  "log.optMarchSquare": "Valgfri regel gælder: en march må beordre en enhed ud af karré.",
  "ui.browser.marchSquare": "March fra karré",
- "ui.browser.marchSquareTip": "Community-variant for EPIC og Grand Battles: korpskommandostjerner og initiativflaget må beordre en enhed i karré til march (den forlader karréen). Standard-EPIC og Grand Battles (2. udgave) tillader det ikke: en enhed forlader kun karréen, når den får ordre. Slået til som standard med 1. udgave, hvis marchregler ikke forbyder det; slået fra med 2. udgave.",
+ "ui.browser.marchSquareTip": "Valgfri EPIC-regel: korpskommandostjerner og initiativflaget må beordre en enhed i karré til march (den forlader karréen). Reglerne tillader det ikke.",
  "log.natDeal.MR": "{0}: {1} har {2|one:# Moder Rusland-terning|other:# Moder Rusland-terninger}.",
  "log.natDeal.IW": "{0}: {1} har {2|one:# jernviljemarkør|other:# jernviljemarkører}.",
  "prompt.extra.MR": "{0} (øverstkommanderende): giv en Moder Rusland-terning til en kommandør med russiske enheder ({1} tilbage at uddele)",

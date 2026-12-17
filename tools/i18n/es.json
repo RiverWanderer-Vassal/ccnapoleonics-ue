@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "Cartas del cuerpo: {0}",
  "log.optMarchSquare": "Regla opcional en vigor: una marcha puede sacar a una unidad del cuadro.",
  "ui.browser.marchSquare": "Marcha desde el cuadro",
- "ui.browser.marchSquareTip": "Variante de la Comunidad para EPIC y Grand Battles: las estrellas de mando de cuerpo y la bandera de iniciativa pueden ordenar marcha a una unidad en cuadro (sale del cuadro). EPIC y Grand Battles estándar (2.ª edición) no lo permiten: una unidad solo sale del cuadro si recibe una orden. Activada por defecto con la 1.ª edición, cuyas reglas de marcha no lo prohíben; desactivada con la 2.ª.",
+ "ui.browser.marchSquareTip": "Regla opcional EPIC: las estrellas de mando de cuerpo y la bandera de iniciativa pueden ordenar marcha a una unidad en cuadro (sale del cuadro). Las reglas no lo permiten.",
  "log.natDeal.MR": "{0}: el {1} tiene {2|one:# dado de Madre Rusia|other:# dados de Madre Rusia}.",
  "log.natDeal.IW": "{0}: el {1} tiene {2|one:# ficha de Voluntad de hierro|other:# fichas de Voluntad de hierro}.",
  "prompt.extra.MR": "{0} (comandante en jefe): da un dado de Madre Rusia a un comandante con unidades rusas (quedan {1} por repartir)",

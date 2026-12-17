@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "军团卡：{0}",
  "log.optMarchSquare": "可选规则生效：行军命令可使部队脱离方阵。",
  "ui.browser.marchSquare": "从方阵行军",
- "ui.browser.marchSquareTip": "EPIC与Grand Battles社区变体规则：军团指挥星和主动骰旗帜可命令方阵中的部队行军（脱离方阵）。标准EPIC与Grand Battles（第2版）不允许：部队只有在接到命令时才脱离方阵。第1版的行军规则未禁止此举，默认开启；第2版默认关闭。",
+ "ui.browser.marchSquareTip": "EPIC可选规则：军团指挥星和主动骰旗帜可命令方阵中的部队行军（脱离方阵）。正式规则不允许。",
  "log.natDeal.MR": "{0}：{1}有{2|other:#颗}俄罗斯母亲骰子。",
  "log.natDeal.IW": "{0}：{1}有{2|other:#个}钢铁意志标记。",
  "prompt.extra.MR": "{0}（总司令）：将一颗俄罗斯母亲骰子交给拥有俄军部队的指挥官（还剩{1}颗）",
