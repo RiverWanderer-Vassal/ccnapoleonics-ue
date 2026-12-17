@@ -11,6 +11,10 @@ From Mark's notes on the Epic Medellín build (17 Dec 2026):
   battlefield, left to right (left, multi-section, center, multi-section, right), as you see the board.
 - Films do the same: the cards fly from the battlefield to the strip at the foot, whose places wait empty until they
   arrive, in the same order.
+- 3D (tilted) view, at the table and in films: zooming back out of a battle close-up (or out with the wheel) shows the
+  whole battlefield at once. The sharp picture of the board covered only the part in view and the rest came a second
+  or two after the zoom ended, so pieces stood on the empty background (Mark, 17 Dec 2026, Epic Medellín film). The
+  whole board is now always drawn underneath at the window's size; the sharp picture still draws over it.
 
 0.1.399 (17 Dec 2026) - Epic Medellín film
 From Mark's notes on the film of his Epic Medellín game (17 Dec 2026):
