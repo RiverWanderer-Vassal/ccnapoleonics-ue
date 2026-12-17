@@ -1,3 +1,16 @@
+0.1.402 (17 Dec 2026) - Epic games' _v4 log played again in Epic v4 itself
+From Mark's Epic Medellín game (17 Dec 2026: "Real Epic v4 replay"):
+- An Epic game's "_v4" log (at the game's end, and Tools > "Make a v4 log of a game...") is now made the way the
+  classic one is: the game is played again, out of sight, in the player's own CCN Epic v4 module, through Epic v4's own
+  controls. The cards are dealt from its decks, played into the section slots below the board, the Courier Rack is
+  taken from and refilled, the deck counts, discards and Tactician cards follow, counters stand on their hex centres,
+  and Epic v4's own Scout, Guerrilla, Elan, square, Leader Check and flag commands do the work. Board, hands,
+  Tactician cards and Courier Rack are compared with the UE game at every turn's end; any difference is listed beside
+  the log.
+- Opening such a log no longer reports "Bad Data in Module: Set Name for side including CiC..." (Epic v4 4.0.8): the
+  Solitaire seat is left free, so Epic v4's side wizard runs as in any Epic v4 game.
+- The CCN Epic v4 module chosen in Preferences is the one used (else the newest in Vassal's module library).
+
 0.1.401 (17 Dec 2026) - Epic film: hand counts, Courier Rack, dice in view, box cover
 From Mark's notes on the Epic film (17 Dec 2026):
 - Films of Epic and Grand Battles: each army's hand count (a card back and the number) stands in its top bar beside the

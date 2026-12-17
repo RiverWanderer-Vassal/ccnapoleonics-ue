@@ -403,20 +403,11 @@ final class AutoLog {
       String setup = null;
       try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(m)) { setup = ccnue.legacy.V5Export.setupName(z, sc.code); } catch (Exception e) { /* below */ }
       if (setup == null) msg = I18n.t("ui.log.v4.noSetup", sc.code, m.getName());
-      else if (want == ccnue.legacy.V5Export.Target.V4) {   // played again in v4 itself, through its own controls (Mark, 1 Dec 2026)
+      else {   // played again in v4 itself, through its own controls (Mark, 1 Dec 2026); Epic in Epic v4 (Mark, 17 Dec 2026)
         V4Launch.Result r = V4Launch.run(log.toPath(), m, out, null, seats);
+        String written = want == ccnue.legacy.V5Export.Target.EPIC_V4 ? "ui.log.v4.writtenEpic" : "ui.log.v4.written";
         msg = !r.ok() ? I18n.t("ui.log.v4.failed", String.valueOf(r.failure))
-          : r.problems.isEmpty() ? I18n.t("ui.log.v4.written", out.toString()) : I18n.t("ui.v4log.differencesShort", out.toString(), r.problems.size());
-      } else {
-        java.nio.file.Path tmp = out.resolveSibling(out.getFileName() + ".part");
-        try {
-          try (java.io.OutputStream os = new java.io.BufferedOutputStream(java.nio.file.Files.newOutputStream(tmp))) { ccnue.legacy.V5Export.export(history, sc, m.toPath(), os, seats); }
-          java.nio.file.Files.move(tmp, out, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-          msg = I18n.t(want == ccnue.legacy.V5Export.Target.EPIC_V4 ? "ui.log.v4.writtenEpic" : "ui.log.v4.written", out.toString());
-        } catch (Exception | OutOfMemoryError e) {
-          try { java.nio.file.Files.deleteIfExists(tmp); } catch (Exception ignored) { }
-          msg = I18n.t("ui.log.v4.failed", String.valueOf(e.getMessage()));
-        }
+          : r.problems.isEmpty() ? I18n.t(written, out.toString()) : I18n.t("ui.v4log.differencesShort", out.toString(), r.problems.size());
       }
       final String say = msg;
       javax.swing.SwingUtilities.invokeLater(() -> { GameModule gm = GameModule.getGameModule(); if (gm != null) gm.warn(say); });
