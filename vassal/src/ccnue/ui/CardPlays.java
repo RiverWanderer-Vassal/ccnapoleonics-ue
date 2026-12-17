@@ -22,8 +22,8 @@ import java.util.List;
  * Cards played, on the battlefield (#157, #177; Mark, 9 and 10 Nov 2026).
  * <ul>
  * <li>A Command card played comes in from its player's edge and lands, large, over the section it orders (the middle of
- *     the battlefield for a card that orders more than one section or none); clicked, it moves off toward its player's edge
- *     (the bottom, or the top when the board is seen from the other side) and goes to the In Play area. A new turn sends it
+ *     the battlefield for a card that orders more than one section or none); clicked, it flies to its place in the In
+ *     Play area (Mark, 17 Dec 2026; {@link #flights}), or, where that area is not beside it, off toward its player's edge. A new turn sends it
  *     off too. Counter-attack lands overprinted with the card it became, over that card's section. It waits there for its
  *     viewer to acknowledge it: a click, or a drag onto the decks window (the card table), puts it on the played pile; a
  *     drag elsewhere moves it aside, off the units being ordered, and it stays where it is dropped. A card this screen's
@@ -71,6 +71,9 @@ final class CardPlays {
     /** Where its viewer dragged it to (its centre, board coordinates; null: over its section). It stays there. */
     Point2D placed;
     BufferedImage shown;
+    /** Where it stood once landed (board coordinates), and whether it goes from there to its place in the In Play corner
+     *  ({@link #flights}) rather than off its player's edge. */
+    Rectangle2D landed; boolean toCorner;
     Play(BufferedImage im, Side side, boolean command, Card card, Tactician tac) { this.im = im; shown = im; this.side = side; this.command = command; this.card = card; this.tac = tac; }
     boolean done(long now) { return done(now, null); }
     boolean done(long now, Game g) {
@@ -106,10 +109,12 @@ final class CardPlays {
     long now = now();
     for (Play p : plays) if (p.autoOffAt > 0 && p.offAt == 0 && now >= p.autoOffAt) sendOff(p);
     Game g = bc.g();
-    plays.removeIf(p -> p.done(now, g));
+    boolean gone = plays.removeIf(p -> p.done(now, g));
     boolean any = false; for (Play p : plays) if (p.moving(now)) any = true;
     if (!any) timer.stop();
     bc.repaint();
+    if (gone && bc.panel != null) bc.panel.table.repaint();   // a card arrived in the In Play corner: shown there now
+    if (overlay != null) overlay.repaint();
   }
   /** How long a Command card stays landed before it goes by itself: a film holds the turn's cards long enough to be read
    *  (Mark, 17 Dec 2026, Epic Medellín film: "play to the board in the section"). */
@@ -209,6 +214,7 @@ final class CardPlays {
     startTimer();
   }
   void command(Game g, Side s, Card c, long now, boolean anim) {
+    lastX.remove(c);   // where it stood last time is no guide to where it stands now (the corner's order: cornerX)
     // the other side's card has had its turn; the opponent's waits for this viewer's click, or goes when this viewer plays his
     // own (Mark, 16 Nov 2026, Corunna [t2.5.85]: "then show the current Command card(s), then stop after your own are played")
     for (Play p : plays) if (p.command && p.offAt == 0 && p.side != s && !p.auto && (!theirs(p.side) || mineOnline(s))) sendOff(p);
@@ -240,7 +246,12 @@ final class CardPlays {
     for (Flank f : Flank.values()) if (c.orders(f) != 0) { only = f; k++; }
     return k == 1 ? only : null;
   }
-  void sendOff(Play p) { if (p.offAt > 0) return; if (ViewOptions.on(Opt.ANIMATION)) { p.offAt = now(); startTimer(); } else p.offAt = now() - OFF_MS - 1; }
+  void sendOff(Play p) {
+    if (p.offAt > 0) return;
+    if (ViewOptions.on(Opt.ANIMATION)) { p.toCorner = p.command && p.landed != null && cornerReady(); p.offAt = now(); startTimer(); }
+    else p.offAt = now() - OFF_MS - 1;
+    if (bc.panel != null) bc.panel.table.repaint();
+  }
   void sendOffAll() {
     release(now()); for (Play p : plays) if (p.command && !p.auto && !theirs(p.side)) sendOff(p);   // the opponent's stays until this viewer clicks it
     // a Tactician card played on a unit goes with its turn, rolled or not (Mark, 15 Nov 2026: one stayed on its unit across
@@ -438,7 +449,8 @@ final class CardPlays {
     boolean layered = p.shown != p.im && p.shown != null && p.im != null;   // Counter-Attack with the card it became laid over it (#158)
     if (layered) { w *= p.shown.getWidth() / (double) p.im.getWidth(); h *= p.shown.getHeight() / (double) p.im.getHeight(); }
     Rectangle2D r = new Rectangle2D.Double(cx - w / 2, cy - h / 2, w, h);
-    if (p.offAt == 0) rects.put(p, r);
+    if (p.offAt == 0) { rects.put(p, r); if (t >= 1) { p.landed = r; if (p.card != null) lastX.put(p.card, r.getCenterX()); } }
+    if (p.offAt > 0 && p.toCorner) return;   // on its way to the In Play corner, drawn over the whole window (flights)
     drawCard(g0, p.shown, r, layered ? null : bc.sideColor(p.side), (float) alpha, 4f);
     if (p == held && moved) {   // in the hand: outlined; gold over the decks window, where it goes onto the played pile
       Graphics2D g = BoardCanvas.anchored(g0, r.getCenterX(), r.getCenterY());
@@ -511,6 +523,92 @@ final class CardPlays {
       gl.dispose();
     }
   }
+  // ---------------------------------------------------------------- off the battlefield, into the In Play corner
+
+  /**
+   * Mark, 17 Dec 2026 (Epic Medellín): "cards flow on to the board then off to their corner display position, maintain
+   * screen order of the two cards in the corner (left - multi - center - multi - right). cards must look as though moved
+   * to the corner, not displayed twice." A Command card sent off once landed flies from where it stood to its place in the
+   * In Play corner (the card table beside the battlefield; in a film, the strip's card place), shrinking as it goes; the
+   * corner leaves its place empty while the card is still on the battlefield ({@link #onBoard}), and orders the turn's two
+   * cards as they stood across the battlefield ({@link #cornerX}).
+   */
+  final Map<Card, Double> lastX = new EnumMap<>(Card.class);
+  /** Is card c still on the battlefield (landing, landed, or on its way to the corner)? The corner leaves it out until then. */
+  boolean onBoard(Card c) {
+    if (c == null) return false;
+    long now = now(); Game g = bc.g();
+    for (Play p : plays) if (p.command && p.card == c && !p.done(now, g)) return true;
+    return false;
+  }
+  /** Where card c stood (or would stand) across the battlefield on this screen: the corner keeps that order. */
+  double cornerX(Game g, Card c) {
+    Double x = lastX.get(c); if (x != null) return x;
+    return sectionX(g, g.active(), sectionOf(c));
+  }
+  /** The cards flying to the corner now: {play, landed rectangle (board coordinates), progress 0..1}. */
+  List<Object[]> flights() {
+    List<Object[]> l = new ArrayList<>(); long now = now();
+    for (Play p : plays) if (p.command && p.toCorner && p.offAt > 0 && p.landed != null) l.add(new Object[] { p, p.landed, Math.min(1, Math.max(0, (now - p.offAt) / (double) OFF_MS)) });
+    return l;
+  }
+  /** A card flying from rectangle a to rectangle b (the same coordinates), u of the way, eased in and out, lifted a
+   *  little on its way (its shadow further below), its edge in its side's colour. */
+  static void drawFlight(Graphics2D g0, BufferedImage im, Rectangle2D a, Rectangle2D b, double u, Color edge) {
+    if (im == null) return;
+    double e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    double cx = a.getCenterX() + (b.getCenterX() - a.getCenterX()) * e, cy = a.getCenterY() + (b.getCenterY() - a.getCenterY()) * e;
+    double w = a.getWidth() + (b.getWidth() - a.getWidth()) * e, h = a.getHeight() + (b.getHeight() - a.getHeight()) * e;
+    double lift = Math.sin(Math.PI * e) * Math.max(6, h * 0.08);
+    Graphics2D g = (Graphics2D) g0.create();
+    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+    double arc = Math.max(4, w / 14);
+    g.setColor(new Color(0, 0, 0, 100)); g.fill(new RoundRectangle2D.Double(cx - w / 2 + 3 + lift * 0.6, cy - h / 2 + 4 + lift, w, h, arc, arc));
+    g.drawImage(im, (int) Math.round(cx - w / 2), (int) Math.round(cy - h / 2), (int) Math.round(w), (int) Math.round(h), null);
+    if (edge != null) { g.setColor(edge); g.setStroke(new BasicStroke((float) Math.max(1.5, 4 * w / Math.max(1, a.getWidth())))); g.draw(new RoundRectangle2D.Double(cx - w / 2, cy - h / 2, w, h, arc, arc)); }
+    g.dispose();
+  }
+  /** A picture fitted into r (its aspect kept), at r's top left. */
+  static Rectangle2D fitted(BufferedImage im, Rectangle2D r) {
+    if (im == null) return r;
+    double f = Math.min(r.getWidth() / im.getWidth(), r.getHeight() / im.getHeight());
+    return new Rectangle2D.Double(r.getX(), r.getY(), im.getWidth() * f, im.getHeight() * f);
+  }
+  /** Over the whole window (the battlefield cannot draw beyond its own edge): the cards flying to the card table. */
+  javax.swing.JComponent overlay;
+  /** Can a card fly to the card table here: animated, at the table, with the card table showing in the battlefield's window. */
+  boolean cornerReady() {
+    if (bc.film) return bc.filmCardPlays;   // a film draws the flight to its strip itself (GameFilm)
+    if (bc.panel == null || !ViewOptions.on(Opt.ANIMATION) || !bc.isShowing() || !bc.panel.table.isShowing()) return false;
+    javax.swing.JRootPane rp = javax.swing.SwingUtilities.getRootPane(bc);
+    if (rp == null || rp != javax.swing.SwingUtilities.getRootPane(bc.panel.table)) return false;
+    javax.swing.JLayeredPane lp = rp.getLayeredPane();
+    if (overlay == null) {
+      overlay = new javax.swing.JComponent() {
+        @Override public boolean contains(int x, int y) { return false; }   // never takes the mouse
+        @Override protected void paintComponent(Graphics g) { paintFlights((Graphics2D) g, this); }
+      };
+      overlay.setOpaque(false);
+    }
+    if (overlay.getParent() != lp) { if (overlay.getParent() != null) overlay.getParent().remove(overlay); lp.add(overlay, javax.swing.JLayeredPane.DRAG_LAYER); }
+    overlay.setBounds(0, 0, lp.getWidth(), lp.getHeight());
+    return true;
+  }
+  /** The flights, in component on's coordinates: from the card as it stood on the battlefield to its place on the card table. */
+  void paintFlights(Graphics2D g, Component on) {
+    Game gm = bc.g(); if (gm == null || bc.panel == null || bc.film) return;
+    for (Object[] f : flights()) {
+      Play p = (Play) f[0]; Rectangle2D land = (Rectangle2D) f[1];
+      Point2D c = bc.toScreen(land.getCenterX(), land.getCenterY()); double k = bc.scaleAt(new Point2D.Double(land.getCenterX(), land.getCenterY()));
+      Point a = javax.swing.SwingUtilities.convertPoint(bc, (int) Math.round(c.getX()), (int) Math.round(c.getY()), on);
+      Rectangle2D from = new Rectangle2D.Double(a.x - land.getWidth() * k / 2, a.y - land.getHeight() * k / 2, land.getWidth() * k, land.getHeight() * k);
+      Rectangle slot = bc.panel.table.slotOf(gm, p.card); if (slot == null) continue;
+      Rectangle to = javax.swing.SwingUtilities.convertRectangle(bc.panel.table, slot, on);
+      drawFlight(g, p.shown, from, fitted(p.shown, to), (double) f[2], p.shown != p.im ? null : bc.sideColor(p.side));
+    }
+  }
+
   static void drawCard(Graphics2D g0, BufferedImage im, Rectangle2D r, Color edge, float alpha, float stroke) {
     if (im == null || alpha <= 0) return;
     Graphics2D g = BoardCanvas.anchored(g0, r.getCenterX(), r.getCenterY());   // tilted, the card, its shadow and frame stand as one

@@ -204,6 +204,7 @@ public final class GameFilm {
     int cardsW = side ? 0 : paintStripCard(gr);
     gr.setColor(PARCH); gr.fillRect(0, stripY, w - cardsW, h - stripY);
     paintLog(gr, caption, w - cardsW);
+    if (!side) paintCardFlights(gr);   // over the battlefield and the strip
     headBottom = by; headRect = null;
     if (canvas != null) p.board.paintCombatPanel(gr, canvas.x, canvas.y, new java.awt.geom.Rectangle2D.Double(0, by, w, bh), u);
     else p.board.paintCombatPanel(gr, bx, by, bwNow, bh, u);   // the film's combat panel (a style), over the battlefield
@@ -646,26 +647,49 @@ public final class GameFilm {
   }
   /** Epic and Grand Battle boards: the card in play at the right of the strip. Returns the width it takes. */
   int paintStripCard(Graphics2D gr) {
-    List<BufferedImage> cards = cardsNow(); int sh = h - stripY, pad = (int) Math.round(10 * u);
+    List<Card> cs = cardsNow(); int sh = h - stripY, pad = (int) Math.round(10 * u);
+    stripSlots.clear();
+    List<BufferedImage> cards = new ArrayList<>(); List<Card> of = new ArrayList<>();
+    for (Card c : cs) { BufferedImage im = CardFaces.image(c); if (im != null) { cards.add(im); of.add(c); } }
     if (cards.isEmpty()) return 0;
     // the turn's cards side by side (Epic: the hand's card and the Courier Rack's; Mark, 17 Dec 2026, Epic Medellín film:
     // "show the card played ("taken") from the Courier rack, as well as the card played from hand"), no taller than the
-    // strip's old height so the log keeps its width
+    // strip's old height so the log keeps its width; in the order they stood across the battlefield, and a card still on
+    // the battlefield leaves its place empty until it has flown there (Mark, 17 Dec 2026: "cards must look as though moved
+    // to the corner, not displayed twice")
     int ch = Math.min(sh - 2 * pad, (int) Math.round(220 * u)), total = pad;
     int[] cws = new int[cards.size()];
     for (int i = 0; i < cards.size(); i++) { BufferedImage c = cards.get(i); cws[i] = (int) Math.round(ch * c.getWidth() / (double) c.getHeight()); total += cws[i] + pad; }
     gr.setColor(DARK); gr.fillRect(w - total, stripY, total, sh);
     int x = w - total + pad, y = stripY + (sh - ch) / 2;
-    for (int i = 0; i < cards.size(); i++) { drawCard(gr, cards.get(i), x, y, cws[i], ch); x += cws[i] + pad; }
+    for (int i = 0; i < cards.size(); i++) {
+      stripSlots.put(of.get(i), new Rectangle(x, y, cws[i], ch));
+      if (!p.board.plays.onBoard(of.get(i))) drawCard(gr, cards.get(i), x, y, cws[i], ch);
+      x += cws[i] + pad;
+    }
     return total;
   }
-  /** The Command cards on the table now: the card played and, Epic, the Courier Rack card with it (or taken first). */
-  List<BufferedImage> cardsNow() {
-    List<BufferedImage> l = new ArrayList<>();
+  /** Where each of the turn's cards stands in the strip (frame coordinates), as last painted. */
+  final Map<Card, Rectangle> stripSlots = new EnumMap<>(Card.class);
+  /** The Command cards on the table now: the card played and, Epic, the Courier Rack card with it (or taken first), in
+   *  the order they stood across the battlefield. */
+  List<Card> cardsNow() {
     List<Card> cs = new ArrayList<>(g.inPlay()); if (cs.isEmpty() && g.played() != null) cs.add(g.played());
     if (g.rackTakenFirst() != null && !cs.contains(g.rackTakenFirst())) cs.add(g.rackTakenFirst());
-    for (Card c : cs) { BufferedImage im = CardFaces.image(c); if (im != null) l.add(im); }
-    return l;
+    cs.sort(Comparator.comparingDouble(c -> p.board.plays.cornerX(g, c)));
+    return cs;
+  }
+  /** The cards flying from the battlefield to their places in the strip (the board drew them landed; see CardPlays.flights). */
+  void paintCardFlights(Graphics2D gr) {
+    double ox = canvas != null ? canvas.x : bx, oy = canvas != null ? canvas.y : by;
+    for (Object[] f : p.board.plays.flights()) {
+      CardPlays.Play cp = (CardPlays.Play) f[0]; java.awt.geom.Rectangle2D land = (java.awt.geom.Rectangle2D) f[1];
+      Rectangle slot = stripSlots.get(cp.card); if (slot == null) continue;
+      java.awt.geom.Point2D c = p.board.toScreen(land.getCenterX(), land.getCenterY());
+      double k = p.board.scaleAt(new java.awt.geom.Point2D.Double(land.getCenterX(), land.getCenterY()));
+      java.awt.geom.Rectangle2D from = new java.awt.geom.Rectangle2D.Double(ox + c.getX() - land.getWidth() * k / 2, oy + c.getY() - land.getHeight() * k / 2, land.getWidth() * k, land.getHeight() * k);
+      CardPlays.drawFlight(gr, cp.shown, from, CardPlays.fitted(cp.shown, slot), (double) f[2], cp.shown != cp.im ? null : p.board.sideColor(cp.side));
+    }
   }
 
   /** The battle's name without filler ("Battle of", a leading "The"). */

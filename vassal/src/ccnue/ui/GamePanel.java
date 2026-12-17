@@ -5872,6 +5872,19 @@ public final class GamePanel extends JPanel {
     /** EPIC: the turn's two cards side by side (hand card, then Courier Rack card), not one over the other. */
     final Rectangle epicA = new Rectangle(8, 34, 62, 87), epicB = new Rectangle(74, 34, 62, 87);
     boolean twoCards(Game g) { Card[] ep = g.epicCards(); return ep != null && ep.length > 1 && ep[1] != null; }
+    /** The turn's two cards (EPIC) in the order they stood across the battlefield, left to right (Mark, 17 Dec 2026: "maintain
+     *  screen order of the two cards in the corner (left - multi - center - multi - right)"). */
+    Card[] corner(Game g) {
+      Card[] ep = g.epicCards(); Card a = ep[0] != null ? ep[0] : g.played(), b = ep[1];
+      return board.plays.cornerX(g, b) < board.plays.cornerX(g, a) ? new Card[] { b, a } : new Card[] { a, b };
+    }
+    /** Where card c goes in the In Play corner (null: it has no place there now). */
+    Rectangle slotOf(Game g, Card c) {
+      if (g == null || c == null || g.played() == null) return null;
+      if (!twoCards(g)) return play;
+      Card[] two = corner(g);
+      return two[0] == c ? epicA : two[1] == c ? epicB : null;
+    }
     final int px = 140, mw = 34, mh = 48;
     Rectangle deckR(int row) { return new Rectangle(px, 26 + row * 90, mw, mh); }
     Rectangle discR(int row) { return new Rectangle(px + mw + 8, 26 + row * 90, mw, mh); }
@@ -5882,9 +5895,9 @@ public final class GamePanel extends JPanel {
         @Override public void mouseMoved(MouseEvent e) {
           Game g = c.game(); if (g == null || !ViewOptions.on(ViewOptions.Opt.CARD_ZOOM)) return;
           Card cd = null;
-          Card[] ep = g.epicCards();
-          if (twoCards(g) && epicB.contains(e.getPoint())) cd = ep[1];
-          else if (twoCards(g) && epicA.contains(e.getPoint())) cd = ep[0] != null ? ep[0] : g.played();
+          Card[] two = twoCards(g) ? corner(g) : null;
+          if (two != null && epicB.contains(e.getPoint())) cd = two[1];
+          else if (two != null && epicA.contains(e.getPoint())) cd = two[0];
           else if (!twoCards(g) && play.contains(e.getPoint())) cd = g.played();
           else if (discR(0).contains(e.getPoint()) && !g.discardPile().isEmpty()) cd = g.discardPile().get(g.discardPile().size() - 1);
           else if (g.gmtDeck() && discR(1).contains(e.getPoint()) && !g.tacticianDiscard().isEmpty()) {
@@ -5932,9 +5945,10 @@ public final class GamePanel extends JPanel {
       if (p != null) {
         Card[] ep = g.epicCards();
         if (twoCards(g)) {   // EPIC: both of the turn's cards, side by side (hover either to read it)
-          Card a = ep[0] != null ? ep[0] : p;
-          for (Object[] o : new Object[][] { { a, epicA }, { ep[1], epicB } }) {
+          Card[] two = corner(g);
+          for (Object[] o : new Object[][] { { two[0], epicA }, { two[1], epicB } }) {
             Rectangle r = (Rectangle) o[1]; BufferedImage im = CardFaces.image((Card) o[0]);
+            if (board.plays.onBoard((Card) o[0])) { gr.setColor(new Color(255, 255, 255, 60)); gr.drawRoundRect(r.x, r.y, r.width, r.height, 6, 6); continue; }   // still on the battlefield: its place waits for it
             gr.setColor(new Color(0, 0, 0, 90)); gr.fillRoundRect(r.x + 3, r.y + 3, r.width, r.height, 6, 6);
             if (im != null) gr.drawImage(im, r.x, r.y, r.width, r.height, null);
           }
@@ -5943,6 +5957,7 @@ public final class GamePanel extends JPanel {
           // Counter-Attack: the card it copied laid over it, in greyscale, as CCA (Mark, 3 Dec 2026: "Still not putting
           // setting selection onto played cards - LIKE IT DOES IN CCA !!!!!!!"; core "Last turn's cards and Counter-Attack")
           BufferedImage im = p == Card.COUNTER_ATTACK ? CardFaces.counterPlayedZoom(g) : CardFaces.image(p);
+          if (board.plays.onBoard(p)) { im = null; gr.setColor(new Color(255, 255, 255, 60)); gr.drawRoundRect(play.x, play.y, play.width, play.height, 10, 10); }   // still on the battlefield: its place waits for it
           if (im != null && (p != Card.COUNTER_ATTACK || im == CardFaces.image(p))) gr.drawImage(im, play.x, play.y, play.width, play.height, null);
           else if (im != null) {   // fitted to the In Play area: two cards laid one over the other are wider and taller than one
             double f = Math.min(play.width / (double) im.getWidth(), play.height / (double) im.getHeight());
