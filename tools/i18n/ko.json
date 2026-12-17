@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "군단 카드: {0}",
  "log.optMarchSquare": "선택 규칙 적용: 행군 명령으로 방진의 유닛을 빼낼 수 있다.",
  "ui.browser.marchSquare": "방진에서 행군",
- "ui.browser.marchSquareTip": "EPIC 및 Grand Battles 커뮤니티 변형 규칙: 군단 지휘 별과 주도권 깃발로 방진에 있는 유닛에 행군을 명령할 수 있다 (방진을 푼다). 표준 EPIC 및 Grand Battles(2판)에서는 허용하지 않으며, 유닛은 명령을 받을 때만 방진을 푼다. 행군 규칙이 이를 금지하지 않는 1판에서는 기본으로 켜짐, 2판에서는 꺼짐.",
+ "ui.browser.marchSquareTip": "EPIC 선택 규칙: 군단 지휘 별과 주도권 깃발로 방진에 있는 유닛에 행군을 명령할 수 있다 (방진을 푼다). 정식 규칙에서는 허용하지 않는다.",
  "log.natDeal.MR": "{0}: {1}은(는) 어머니 러시아 주사위 {2|other:#개}를 가진다.",
  "log.natDeal.IW": "{0}: {1}은(는) 강철 의지 마커 {2|other:#개}를 가진다.",
  "prompt.extra.MR": "{0} (총사령관): 러시아 유닛이 있는 지휘관에게 어머니 러시아 주사위를 주세요 (남은 {1}개)",

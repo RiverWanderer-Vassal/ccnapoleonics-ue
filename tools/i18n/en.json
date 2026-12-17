@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "Corps cards: {0}",
  "log.optMarchSquare": "Optional rule in force: a March Move may order a unit out of square.",
  "ui.browser.marchSquare": "March from square",
- "ui.browser.marchSquareTip": "Community variant for EPIC and Grand Battles: Corps Command Stars and the initiative Flag may order a unit in square to March Move (it leaves the square). Standard EPIC and Grand Battles (2nd edition) do not allow it: a unit leaves a square only when ordered. On by default with the 1st edition, whose March Move rules do not forbid it; off with the 2nd.",
+ "ui.browser.marchSquareTip": "EPIC and Grand Battles optional rule: Corps Command Stars and the initiative Flag may order a unit in square to March Move (it leaves the square). On by default with the 1st edition, whose March Move rules do not forbid it; off with the 2nd, which does.",
  "log.natDeal.MR": "{0}: the {1} has {2|one:# Mother Russia die|other:# Mother Russia dice}.",
  "log.natDeal.IW": "{0}: the {1} has {2|one:# Iron Will counter|other:# Iron Will counters}.",
  "prompt.extra.MR": "{0} (Commander in Chief): give a Mother Russia die to a commander with Russian units ({1} to hand out)",

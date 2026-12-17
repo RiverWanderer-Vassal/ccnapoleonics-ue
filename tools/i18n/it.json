@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "Carte del corpo: {0}",
  "log.optMarchSquare": "Regola opzionale in vigore: una marcia può far uscire un'unità dal quadrato.",
  "ui.browser.marchSquare": "Marcia dal quadrato",
- "ui.browser.marchSquareTip": "Variante della Comunità per EPIC e Grand Battles: le stelle di comando di corpo e la bandiera d'iniziativa possono ordinare la marcia a un'unità in quadrato (esce dal quadrato). EPIC e Grand Battles standard (2ª edizione) non lo permettono: un'unità esce dal quadrato solo se riceve un ordine. Attiva per impostazione predefinita con la 1ª edizione, le cui regole di marcia non lo vietano; disattiva con la 2ª.",
+ "ui.browser.marchSquareTip": "Regola opzionale EPIC: le stelle di comando di corpo e la bandiera d'iniziativa possono ordinare la marcia a un'unità in quadrato (esce dal quadrato). Le regole non lo permettono.",
  "log.natDeal.MR": "{0}: il {1} ha {2|one:# dado Madre Russia|other:# dadi Madre Russia}.",
  "log.natDeal.IW": "{0}: il {1} ha {2|one:# segnalino Volontà di ferro|other:# segnalini Volontà di ferro}.",
  "prompt.extra.MR": "{0} (comandante in capo): dai un dado Madre Russia a un comandante con unità russe (ancora {1} da distribuire)",

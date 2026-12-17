@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "Karty korpusu: {0}",
  "log.optMarchSquare": "Obowiązuje zasada opcjonalna: rozkaz marszu może wyprowadzić jednostkę z czworoboku.",
  "ui.browser.marchSquare": "Marsz z czworoboku",
- "ui.browser.marchSquareTip": "Wariant Społeczności dla EPIC i Grand Battles: gwiazdy dowodzenia korpusu i flaga inicjatywy mogą rozkazać marsz jednostce w czworoboku (opuszcza czworobok). Standardowe EPIC i Grand Battles (2. edycja) na to nie pozwalają: jednostka opuszcza czworobok tylko na rozkaz. Domyślnie włączony w 1. edycji, której zasady marszu tego nie zabraniają; wyłączony w 2.",
+ "ui.browser.marchSquareTip": "Zasada opcjonalna EPIC: gwiazdy dowodzenia korpusu i flaga inicjatywy mogą rozkazać marsz jednostce w czworoboku (opuszcza czworobok). Zasady na to nie pozwalają.",
  "log.natDeal.MR": "{0}: {1} ma {2|one:# kość Matki Rosji|few:# kości Matki Rosji|many:# kości Matki Rosji|other:# kości Matki Rosji}.",
  "log.natDeal.IW": "{0}: {1} ma {2|one:# żeton Żelaznej woli|few:# żetony Żelaznej woli|many:# żetonów Żelaznej woli|other:# żetonów Żelaznej woli}.",
  "prompt.extra.MR": "{0} (naczelny wódz): daj kość Matki Rosji dowódcy z jednostkami rosyjskimi (do rozdania: {1})",

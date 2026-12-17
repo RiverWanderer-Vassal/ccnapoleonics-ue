@@ -669,7 +669,7 @@
  "ui.panel.corpsHand": "Korpskaarten: {0}",
  "log.optMarchSquare": "Optionele regel van kracht: een marsbevel mag een eenheid uit het carré halen.",
  "ui.browser.marchSquare": "Mars uit carré",
- "ui.browser.marchSquareTip": "Community-variant voor EPIC en Grand Battles: korpscommandosterren en de initiatiefvlag mogen een eenheid in carré een marsbevel geven (ze verlaat het carré). Standaard EPIC en Grand Battles (2e editie) staan dat niet toe: een eenheid verlaat een carré alleen op bevel. Standaard aan met de 1e editie, waarvan de marsregels het niet verbieden; uit met de 2e.",
+ "ui.browser.marchSquareTip": "Optionele EPIC-regel: korpscommandosterren en de initiatiefvlag mogen een eenheid in carré een marsbevel geven (ze verlaat het carré). De regels staan dat niet toe.",
  "log.natDeal.MR": "{0}: de {1} heeft {2|one:# Moeder-Ruslanddobbelsteen|other:# Moeder-Ruslanddobbelstenen}.",
  "log.natDeal.IW": "{0}: de {1} heeft {2|one:# IJzeren-wil-fiche|other:# IJzeren-wil-fiches}.",
  "prompt.extra.MR": "{0} (opperbevelhebber): geef een Moeder-Ruslanddobbelsteen aan een bevelhebber met Russische eenheden (nog {1} uit te delen)",
