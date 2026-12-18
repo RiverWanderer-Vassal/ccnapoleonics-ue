@@ -1,3 +1,9 @@
+0.1.426 (19 Dec 2026) - Make video: a clearer progress window
+- While a film is made, its window is titled "Making Video for Vassal: <battle>", and the words sit above the bar, not
+  on it: the opening titles and tour, "Turn 12 of 14" as the battle is filmed, the result and credits, then "Adding the
+  music and sound…", with "about 2 minutes left" once the pace is known and "Game 1 of 2" first in a match. No more
+  "step 874 of 880". Closing the window stops the film, as Stop does.
+
 0.1.425 (18 Dec 2026) - Make video: no GMT view
 - Make video no longer offers the GMT view (GMT's setup-sheet look is not suited to films). Films always show Vassal's
   painted battlefield, flat unless "Tilted 3D view" is ticked, with Blocks as the pieces unless another is chosen.
