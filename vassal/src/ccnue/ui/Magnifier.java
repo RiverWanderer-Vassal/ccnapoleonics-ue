@@ -279,7 +279,9 @@ public final class Magnifier {
       if (unit != null || leader != null) west.add(imgs, BorderLayout.NORTH);
       JPanel tp = new JPanel(new GridBagLayout()); tp.setOpaque(false);
       JPanel stack = new JPanel(); stack.setOpaque(false); stack.setLayout(new BoxLayout(stack, BoxLayout.Y_AXIS));
-      JLabel tl = new JLabel(new ImageIcon(tile.getScaledInstance(tw, th, Image.SCALE_SMOOTH))); tl.setAlignmentX(0.5f); stack.add(tl);
+      // drawn here, whole, at once (Mark, 18 Dec 2026: the Hill + Field Works tile came up cut off at the bottom; a
+      // getScaledInstance picture is made in the background and can be shown before it is finished)
+      JLabel tl = new JLabel(new ImageIcon(scaledNow(tile, tw, th))); tl.setAlignmentX(0.5f); stack.add(tl);
       if (place != null) {
         JComponent nl = placeName(place, Math.max(tw, 170)); nl.setAlignmentX(0.5f); stack.add(Box.createVerticalStrut(2)); stack.add(nl); nameComp = nl;
       }
@@ -381,6 +383,20 @@ public final class Magnifier {
       return frame(all);
     }
     return frame(p);
+  }
+  /** A picture scaled to w x h now, on this thread (halving first, then bilinear), complete when it returns. */
+  static BufferedImage scaledNow(BufferedImage src, int w, int h) {
+    BufferedImage cur = src;
+    while (cur.getWidth() / 2 >= w && cur.getHeight() / 2 >= h) cur = drawn(cur, cur.getWidth() / 2, cur.getHeight() / 2);
+    return drawn(cur, w, h);
+  }
+  private static BufferedImage drawn(BufferedImage src, int w, int h) {
+    BufferedImage o = new BufferedImage(Math.max(1, w), Math.max(1, h), BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g = o.createGraphics();
+    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+    g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+    g.drawImage(src, 0, 0, o.getWidth(), o.getHeight(), null); g.dispose();
+    return o;
   }
   /** A label of HTML no wider than target pixels (Swing's CSS width is not the label's width: narrowed until it fits). */
   static JLabel fitted(String html, int target) {

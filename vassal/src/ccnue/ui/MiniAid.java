@@ -203,14 +203,29 @@ public final class MiniAid {
       }
     }
     boolean fw = gm.board.hasFieldWorks(h);
+    // field works (Mark, 18 Dec 2026, after the 2026 Terrain Tile Effects Chart): named as the tile is, with its number of
+    // sides; across a field works hexside their own dice replace the terrain's (footnote 5), except in a town or forest,
+    // whose own effects still apply (Austrian Expansion; FW_TERRAIN): there the field works change only movement and flags
+    String tname = I18n.text().raw("terrain." + Text.tileKey(gm, h, tr));
+    boolean fwKeeps = fw && gm.option("FW_TERRAIN") && (tr == Terrain.TOWN || tr == Terrain.CHURCH || tr == Terrain.FOREST);
+    boolean fwAcross = fw && !fwKeeps;
+    String inText = I18n.language().equals("en") ? tname.toLowerCase(Locale.ROOT) : tname;   // "the hill's own effects"
+    String title = fw ? I18n.t("ui.pieces.fwOn", tname, I18n.t("ui.pieces.fwSided", gm.board.fieldWorks(h).size())) : tname;
     StringBuilder sb = new StringBuilder("<table cellspacing=1 cellpadding=2 border=0><tr><td bgcolor='#f5cf96' nowrap><b>")
-      .append(I18n.text().raw("terrain." + Text.tileKey(gm, h, tr))).append(fw ? " + " + I18n.t("ui.aid.fieldWorks") : "").append("</b></td><td><font>")
+      .append(title).append("</b></td><td><font>")
       .append(r[1].equals("none") || r[1].equals("free") ? I18n.t("ui.board.aid.colMove") + ": " : "")
-      .append(I18n.t("aid.terrain.mv." + r[1]).replaceAll("[¹²³⁴⁵⁶⁷⁸]", "")).append(waterNote).append("</font></td></tr></table>");
+      .append(I18n.t("aid.terrain.mv." + r[1]).replaceAll("[¹²³⁴⁵⁶⁷⁸]", "").trim()).append(waterNote)
+      .append(fwAcross ? "; " + I18n.t("ui.aid.fwMoveAcross") : fwKeeps ? "; " + I18n.t("ui.aid.fwMoveOut") : "").append("</font></td></tr></table>");
     boolean two = !r[5].isEmpty();
     boolean any = !(r[2].equals("0") && r[3].equals("0") && r[4].equals("0") && (!two || (r[5].equals("0") && r[6].equals("0") && r[7].equals("0"))));
     StringBuilder dice = new StringBuilder();
-    if (tr.rules() == Terrain.HILL) {
+    if (fwAcross) {   // the field works' own line of the chart: across them, into and out of this hex
+      dice.append("<table cellspacing=1 cellpadding=3 border=0><tr><td></td>").append(th(I18n.t("ui.aid.fwAcrossHead"), "colspan=3")).append("</tr><tr><td></td>")
+        .append(th(I18n.t("face.INFANTRY"))).append(th(I18n.t("face.CAVALRY"))).append(th(I18n.t("face.ARTILLERY"))).append("</tr>");
+      dice.append(row(I18n.t("aid.terrain.into"), "–1", "–2", "0"));
+      dice.append(row(I18n.t("aid.terrain.out"), "0", gm.option("FW_OUT") ? "–2" : "0", "0"));
+      dice.append("</table>");
+    } else if (tr.rules() == Terrain.HILL) {
       // the chart packs three cases into one cell: battling up onto the hill, down from it, and from hill to hill
       dice.append("<table cellspacing=1 cellpadding=3 border=0><tr><td></td>").append(th(I18n.t("face.INFANTRY"))).append(th(I18n.t("face.CAVALRY"))).append(th(I18n.t("face.ARTILLERY"))).append("</tr>");
       dice.append(row(I18n.t("aid.terrain.up"), "–1", "–1", "0"));
@@ -224,20 +239,19 @@ public final class MiniAid {
       dice.append("</table>");
     }
     List<String> n = new ArrayList<>();
-    if (fw) {
-      List<String> dirs = new ArrayList<>();
-      for (Hex x : gm.board.fieldWorks(h)) dirs.add(I18n.t("ui.aid.dir." + dirOf(h, x)));
-      n.add(I18n.t("ui.aid.fieldWorksSides", String.join(", ", dirs)));
-      n.add(I18n.t("ui.aid.fieldWorksRules"));
-    }
     if (r[8].startsWith("yes")) n.add(I18n.t("ui.aid.blocksLos") + (r[8].equals("yes2") ? " " + I18n.t("ui.aid.losExceptions") : ""));
-    if (r[9].equals("no") || fw) n.add(I18n.t("ui.aid.noSquare"));
+    if (fwKeeps) n.add(I18n.t("ui.aid.fwSameCombat", inText));
+    if (fw && !gm.scenario.fieldWorksNoFlag) n.add(I18n.t(fwAcross ? "ui.aid.fwFlagStar" : "ui.aid.fwFlagAcross"));
+    // no square against cavalry attacking across the field works; across another side infantry may (the chart's note 7)
+    if (r[9].equals("no")) n.add(I18n.t("ui.aid.noSquare"));
+    else if (fw) n.add(I18n.t("ui.aid.fwSquare"));
     if (r[10].equals("1")) n.add(I18n.t("ui.aid.ignoreFlag"));
     if (r[10].equals("2")) n.add(I18n.t("ui.aid.ignoreFlags2"));   // a castle
     if (tr.rules() == Terrain.FOREST) n.add(I18n.t("aid.terrain.note1"));
     if (tr.rules() == Terrain.TOWN || tr.rules() == Terrain.CHURCH) n.add(I18n.t("aid.terrain.note4"));
     if (String.join("", r).contains("⁵")) n.add(I18n.t("aid.terrain.note5"));   // no Cavalry Charge bonus into or out of it
     if (tr == Terrain.MARSH || tr == Terrain.SAND_QUARRY) n.add(I18n.t("ui.aid.artImpassable"));
+    if (fwAcross) n.add("<i>" + (tr == Terrain.CLEAR ? I18n.t("ui.aid.fwAcrossNoteClear", tname) : I18n.t("ui.aid.fwAcrossNote", inText, tname)) + "</i>");
     // as on the 2026 chart: reductions apply to melee and ranged combat alike unless marked M (melee only) or R (ranged only)
     // the key for just the markers this terrain uses
     List<String> key = new ArrayList<>();
@@ -268,10 +282,6 @@ public final class MiniAid {
     // the numbers in the unit stats' type (bold), Mark, 4 Nov 2026
     return "<tr><td nowrap>" + label + "</td><td bgcolor='" + INF + "' align=center><font size=4><b>" + clean(i) + "</b></font></td><td bgcolor='" + CAV + "' align=center><font size=4><b>" + clean(c)
       + "</b></font></td><td bgcolor='" + ART + "' align=center><font size=4 color='white'><b>" + clean(a) + "</b></font></td></tr>";
-  }
-  static String dirOf(Hex h, Hex n) {
-    for (String d : new String[] { "E", "NE", "NW", "W", "SW", "SE" }) if (n.equals(Board.step(h, d))) return d;
-    return "E";
   }
   static String clean(String s) { return s.replaceAll("[¹²³⁴⁵⁶⁷⁸]", "").replace("ᴹ", "<sup>M</sup>").replace("ᴿ", "<sup>R</sup>").replace("–", "−"); }
 }
