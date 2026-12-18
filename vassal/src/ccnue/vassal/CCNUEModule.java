@@ -3501,6 +3501,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   String seatRoster(Side s, String seat) { for (String[] x : SEAT_SUFFIX) if (x[0].equals(seat)) return rosterName(s) + x[1]; return rosterName(s); }
   /** Someone holds this seat of this side (otherwise the Commander in Chief plays it too). */
   boolean seatPresent(Side s, String seat) {
+    if (soloRole() && (s == aiSide() || !mySeats().contains(seat))) return true;   // the solo role: the computer's commanders hold them
     PlayerRoster pr = roster(); if (pr == null) return false;
     for (PlayerRoster.PlayerInfo pi : pr.getPlayers()) for (String[] x : SEAT_SUFFIX) if (x[0].equals(seat) && (rosterName(s) + x[1]).equalsIgnoreCase(pi.getSide())) return true;
     return false;
@@ -3652,7 +3653,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Decision d = game.decision();
     if (game.players() < 4 || d == null || d.side != s) return true;
     String need = game.seatNow();
-    return "ANY".equals(need) || need.equals(mySeat()) || ("CIC".equals(mySeat()) && !seatPresent(s, need));
+    if ("ANY".equals(need) && d.kind == Decision.Kind.RESPOND && soloRole() && matesIdleAt != game.historySize()) return false;   // his fellow commanders' Tactician cards first
+    // mySeats(): a Grand Battle CIC who also plays a Corps Commander answers as CIC while sitting in that seat (the
+    // other side's attacks: a stall found by the solo-role harness, 18 Dec 2026)
+    return "ANY".equals(need) || need.equals(mySeat()) || mySeats().contains(need) || ("CIC".equals(mySeat()) && !seatPresent(s, need));
   }
   @Override public Side viewSide() {
     Side m = mySide();
@@ -3680,6 +3684,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (a.type == Action.Type.SETTING && (mySide() == null || mySide().name().equals(a.arg(0)))) { actLocal(a); return; }   // a player's own standing choice
     boolean otherGeneral = d != null && !canAct(d.side) && (a.type == Action.Type.ORDER || a.type == Action.Type.UNORDER) && otherGeneralOrder(a);
     if (a.type != Action.Type.OVERRIDE && !otherGeneral && (d == null || !canAct(d.side))) throw new IllegalArgumentException(I18n.t("ui.module.notYourDecision"));
+    if ((a.type == Action.Type.MOVES_DONE || a.type == Action.Type.COMBAT_DONE) && soloRole() && d.side == mySide() && matesIdleAt != game.historySize()) {   // the solo role: the phase ends once his fellow commanders are done too
+      pendingDone = a; panelFlash(I18n.t("ui.module.matesFinishing")); if (panel != null) panel.refresh(); return;
+    }
     if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
     if (aiSide() != null) { actLocal(a); return; }   // against the computer: every roll here
     // legal, and does it roll or draw? Answered on a quick copy (Game.quickCopy, a fraction of a millisecond). Where the
@@ -4232,6 +4239,68 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** EPIC with 6 or 8 players: the computer's side is a bot for each commander, playing together (Mark, 18 Dec 2026).
    *  Paired games against one bot for the side: 6 players 60.5% of 580, 8 players 57.8% of 495; but on the Grand Battle
    *  board with eight seats 41.9% of 267, and at 4 players 45%, so those keep the one bot. */
+  /** The solo role (Mark, 18 Dec 2026): against the computer in a game of 4, 6 or 8 players the player takes one seat;
+   *  the computer plays the other side and the rest of the player's own side, a bot for each of his fellow commanders,
+   *  playing together but never seeing his own Tactician cards (GameCopy.hideSeats). */
+  boolean soloRole() { return game != null && game.players() > 2 && aiSide() != null && mySide() == aiSide().other(); }
+  /** The seats the player holds in the solo role: his own, and the Corps Commander seat a Grand Battle CIC also plays. */
+  Set<String> mySeats() {
+    Set<String> l = new HashSet<>(); l.add(rosterSeat());
+    String auto = game == null ? null : game.gbCicSeat();
+    if ("CIC".equals(rosterSeat()) && auto != null && game.grandBattle()) l.add(auto);
+    return l;
+  }
+  /** The player's fellow commanders (the solo role). */
+  SeatBots aiMates;
+  /** The history size at which the fellow commanders last found nothing to do (they wait for the player), or -1. */
+  int matesIdleAt = -1;
+  /** The player's Done for movement or battles, held until his fellow commanders have finished theirs. */
+  Action pendingDone;
+  /** Is it the fellow commanders' part now? Not on the player's own decision, nor once they wait for him (his held Done then goes). */
+  boolean matesTurn(Decision d) {
+    int h = game.historySize();
+    if (pendingDone != null && (d.kind != Decision.Kind.MOVE && d.kind != Decision.Kind.COMBAT || (pendingDone.type == Action.Type.MOVES_DONE) != (d.kind == Decision.Kind.MOVE))) pendingDone = null;
+    if (matesIdleAt == h) {
+      if (pendingDone != null) { Action a = pendingDone; pendingDone = null; try { actLocal(a); } catch (RuntimeException ignored) { } if (panel != null) panel.refresh(); }
+      return false;
+    }
+    String need = game.seatNow();
+    return "ANY".equals(need) || !mySeats().contains(need);
+  }
+  /** The fellow commanders' step: on a copy with the player's own cards hidden; nothing to do means they wait for him. */
+  void matesStep(Side me) {
+    if (aiMates == null) {
+      int cores = Runtime.getRuntime().availableProcessors();
+      aiMates = new SeatBots(AiRecord.gameKey(game.encodedHistory()).hashCode() * 31L + 7, Math.max(1, Math.min(3, cores - 1)));
+      aiMates.only = me; aiMates.leave.addAll(mySeats());
+    }
+    aiThinking = true; final int gen = ++aiGen; final Game live = game; final List<String> hist = live.encodedHistory(); final SeatBots b = aiMates; final Set<String> hide = mySeats();
+    if (panel != null) panel.refresh();
+    Thread t = new Thread(() -> {
+      List<Action> l = new ArrayList<>(); boolean idle = false; Throwable err = null;
+      try {
+        Game copy = Game.replay(live.scenario, hist);
+        GameCopy.hideSeats(copy, me, hide, new Random(AiRecord.gameKey(hist).hashCode() + hist.size()));
+        synchronized (b) { l = b.stepActions(copy); idle = b.waiting || l.isEmpty(); }
+      } catch (Throwable x) { err = x; }
+      final List<Action> acts = l; final boolean wait = idle; final Throwable fail = err;
+      SwingUtilities.invokeLater(() -> {
+        aiThinking = false;
+        if (gen != aiGen || game != live || game.historySize() != hist.size()) { if (panel != null) panel.refresh(); return; }   // the player acted meanwhile: think again
+        aiNext = System.currentTimeMillis() + aiPaceMs;
+        if (fail != null) { aiNext += 3000; panelFlash(I18n.t("ui.module.aiFailed", String.valueOf(fail))); if (panel != null) panel.refresh(); return; }
+        if (wait) { matesIdleAt = hist.size(); if (panel != null) panel.refresh(); return; }
+        Runnable apply = () -> { for (Action x : acts) if (game == live) aiApply(x, "", me); };
+        if (!ccue.seat.BotSteps.SHARED.mayStep()) {
+          aiHeld = () -> { if (gen != aiGen || game != live || !game.encodedHistory().equals(hist)) { if (panel != null) panel.refresh(); return; } apply.run(); };
+          if (panel != null) panel.refresh();
+          return;
+        }
+        apply.run();
+      });
+    }, "ccnue-ai-mates");
+    t.setDaemon(true); t.start();
+  }
   static boolean seatBotsHere(Game g) { return g.players() >= 6 && !g.board.isGrand(); }
   void aiStep() {
     try { watchFirstBattle(); } catch (RuntimeException ignored) { }   // the first battles' hints (never in the bot's way)
@@ -4245,11 +4314,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (s == null || aiThinking || game == null || pendingOptions != null || mySide() != s.other()) return;
     Decision d = game.decision();
     boolean go = ccue.seat.BotSteps.SHARED.granted();   // Next move: no pace to wait out
-    if (d == null || d.side != s || game.phase() == Game.Phase.OVER || replayingLog() || (System.currentTimeMillis() < aiNext && !go)) return;
+    boolean mates = d != null && d.side == s.other() && soloRole();   // the solo role: the player's fellow commanders
+    if (mates && !matesTurn(d)) return;
+    if (d == null || (d.side != s && !mates) || game.phase() == Game.Phase.OVER || replayingLog() || (System.currentTimeMillis() < aiNext && !go)) return;
     if (game.anyManual()) return;   // the computer does not play while Manual is on (#282)
     // the board first shows each roll and its hits (Eylau playtest, 11 Nov 2026, [t3.4.80]): the computer waits for it
     if (panel != null && panel.board().busy() && System.currentTimeMillis() < aiNext + ccnue.ui.BoardCanvas.HOLD_MAX_MS) return;
-    if (aiFor != game) { aiFor = game; aiBot = null; if (aiSeats != null) aiSeats.close(); aiSeats = null; aiAfterOwn = aiWaitedAt = aiRollsAt = -1; ccue.seat.BotSteps.SHARED.reset(); }
+    if (aiFor != game) { aiFor = game; aiBot = null; if (aiSeats != null) aiSeats.close(); aiSeats = null; if (aiMates != null) aiMates.close(); aiMates = null; matesIdleAt = -1; pendingDone = null; aiAfterOwn = aiWaitedAt = aiRollsAt = -1; ccue.seat.BotSteps.SHARED.reset(); }
     // its timeline roll waits while the player reads the last turn's dice, until the player presses (Mark, MD15 v
     // BernaBot, 3 Dec 2026: "clearing the dice at end of turn before I can read them")
     if (d.kind == Decision.Kind.RESPOND && d.options.size() == 1 && "TIMELINE_ROLL".equals(d.options.get(0)) && !computerRollReleased()
@@ -4258,6 +4329,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (d.kind == Decision.Kind.PLAY_CARD && panel != null && panel.board().lastTurnDiceShowing() && !panel.board().lastDiceRead()) return;
     int h = game.historySize();
     if (h != aiAfterOwn && h != aiWaitedAt && !go) { aiWaitedAt = h; aiNext = System.currentTimeMillis() + aiPaceMs + extraRollsMs(); return; }   // the player has just acted: let it be seen first
+    if (mates) { matesStep(s.other()); return; }
     if (aiBot == null) {
       // one Bernabot, whatever level the game was set up with (Mark, 11 Dec 2026): the strongest player; Epic, Grand Battle and
       // 3+ player games are Standard's inside it. Rollout threads: one per spare core, 2 to 4 (the display keeps going on the rest)
@@ -4289,6 +4361,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         else if (bot instanceof LookaheadBot) { a = ((LookaheadBot) bot).choose(copy, rnd); why = ((LookaheadBot) bot).reason(); }
         else if (bot instanceof TurnPlanner) { a = ((TurnPlanner) bot).choose(copy, rnd); why = ((TurnPlanner) bot).reason(); }
         else { a = ((HeuristicBot) bot).choose(copy, rnd); why = ((HeuristicBot) bot).reason(); }
+        a = SeatBots.withSeat(copy.decision(), a);   // each seat plays its own Tactician cards (6 or 8 players): the seat holding it
         }
       } catch (Throwable x) { err = x; }
       final Action act = a; final String w = why; final Throwable fail = err; final List<Action> rest = more;
@@ -4309,14 +4382,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     t.setDaemon(true); t.start();
   }
   /** The computer's step, applied here as the player's own would be. */
-  void aiApply(Action act, String w) {
+  void aiApply(Action act, String w) { aiApply(act, w, aiSide()); }
+  void aiApply(Action act, String w, Side by) {
         ccue.seat.BotSteps.SHARED.stepped();
         try {
           int at = game.historySize();
           actLocal(act);
           aiAfterOwn = game.historySize();
           // the reason, kept beside the log whatever AI_WHY says (#449)
-          try { BotWhy.add(AiRecord.gameKey(game.encodedHistory()), at, String.valueOf(aiSide()), act.encode(), w); } catch (RuntimeException ignored) { }
+          try { BotWhy.add(AiRecord.gameKey(game.encodedHistory()), at, String.valueOf(by), act.encode(), w); } catch (RuntimeException ignored) { }
           if (game.lastStepRevealed() || act.type == Action.Type.PLAY_CARD) aiNext += aiPaceMs;   // dice or a card: twice the pause
           aiNext += extraRollsMs();
           if (ViewOptions.on(ViewOptions.Opt.AI_WHY) && w != null && !w.isEmpty()) GameModule.getGameModule().warn(I18n.t("ui.module.aiWhy", aiName(), w));
@@ -4330,6 +4404,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     public String botName() { return aiName(); }
     public boolean botToPlay() {
       Side s = aiSide(); Decision d = game == null || s == null ? null : game.decision();
+      if (d != null && s != null && d.side == s.other() && soloRole() && game.phase() != Game.Phase.OVER && !replayingLog() && !game.anyManual())
+        return game.historySize() != matesIdleAt && ("ANY".equals(game.seatNow()) || !mySeats().contains(game.seatNow()));   // the player's fellow commanders
       return d != null && d.side == s && mySide() == s.other() && game.phase() != Game.Phase.OVER && !replayingLog() && !game.anyManual();
     }
     public boolean thinking() { return aiThinking; }

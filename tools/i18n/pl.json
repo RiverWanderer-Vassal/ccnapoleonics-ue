@@ -3303,6 +3303,7 @@
  "ui.module.versionOlderThem": "{0} używa wersji {1} modułu; ty masz {2}. Zasady mogą się różnić między wersjami, więc wasze dwa ekrany mogą przestać się zgadzać co do gry. Poproś {0} o aktualizację do {2}, zanim zagracie dalej.",
  "ui.module.versionOlderMe": "{0} używa wersji {1} modułu; ty masz {2}, starszą. Zasady mogą się różnić między wersjami, więc wasze dwa ekrany mogą przestać się zgadzać co do gry. Zaktualizuj do {1}, zanim zagracie dalej.",
  "ui.module.undoAttackDeclared": "Nie można cofnąć: twój atak został ogłoszony, a przeciwnik decyduje, jak na niego odpowiedzieć.",
+ "ui.module.matesFinishing": "Pozostali dowódcy twojej strony jeszcze nie skończyli. Faza kończy się, gdy tylko skończą.",
  "ov.diceAgreed": "{1} rzucił {0} kośćmi tam, gdzie zasady dają {2}",
  "ov.returnCard": "{0} odłożona z ręki {1} z powrotem na stos kart rozkazów",
  "ui.panel.cnt.cmdSize": "{0}, wielkość dowodzenia: {1}",

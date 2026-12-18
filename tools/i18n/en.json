@@ -3303,6 +3303,7 @@
  "ui.module.versionOlderThem": "{0} is using version {1} of the module; you have {2}. The rules can differ between versions, so your two screens may not agree about the game. Ask {0} to update to {2} before you play on.",
  "ui.module.versionOlderMe": "{0} is using version {1} of the module; you have {2}, an older one. The rules can differ between versions, so your two screens may not agree about the game. Update to {1} before you play on.",
  "ui.module.undoAttackDeclared": "Cannot undo: your attack is declared and your opponent is deciding how to answer it.",
+ "ui.module.matesFinishing": "Your fellow commanders are still finishing. The phase ends as soon as they are done.",
  "ov.diceAgreed": "{1} rolled {0} dice where the rules give {2}",
  "ov.returnCard": "{0} put back on the Command card deck from {1}'s hand",
  "ui.panel.cnt.cmdSize": "{0} Command size: {1}",

@@ -3303,6 +3303,7 @@
  "ui.module.versionOlderThem": "{0}使用的是模块版本{1}，你的是{2}。不同版本的规则可能不同，你们两边的画面可能对游戏状态不一致。继续之前，请{0}更新到{2}。",
  "ui.module.versionOlderMe": "{0}使用的是模块版本{1}，你的是较旧的{2}。不同版本的规则可能不同，你们两边的画面可能对游戏状态不一致。继续之前，请更新到{1}。",
  "ui.module.undoAttackDeclared": "无法撤销：你的攻击已宣布，对手正在决定如何应对。",
+ "ui.module.matesFinishing": "友军指挥官仍在行动。他们一完成，本阶段即结束。",
  "ov.diceAgreed": "{1} 掷了 {0} 颗骰子，规则给 {2} 颗",
  "ov.returnCard": "将{0}从{1}的手牌放回指挥卡牌堆",
  "ui.panel.cnt.cmdSize": "{0}指挥规模：{1}",

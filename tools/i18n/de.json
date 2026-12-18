@@ -3303,6 +3303,7 @@
  "ui.module.versionOlderThem": "{0} verwendet Version {1} des Moduls; Sie haben {2}. Die Regeln können sich zwischen Versionen unterscheiden, sodass Ihre beiden Bildschirme beim Spiel auseinanderlaufen können. Bitten Sie {0}, vor dem Weiterspielen auf {2} zu aktualisieren.",
  "ui.module.versionOlderMe": "{0} verwendet Version {1} des Moduls; Sie haben {2}, eine ältere. Die Regeln können sich zwischen Versionen unterscheiden, sodass Ihre beiden Bildschirme beim Spiel auseinanderlaufen können. Aktualisieren Sie vor dem Weiterspielen auf {1}.",
  "ui.module.undoAttackDeclared": "Rückgängig nicht möglich: Dein Angriff ist angesagt, und dein Gegner entscheidet, wie er darauf antwortet.",
+ "ui.module.matesFinishing": "Deine Mitkommandeure sind noch nicht fertig. Die Phase endet, sobald sie fertig sind.",
  "ov.diceAgreed": "{1} würfelte mit {0} Würfeln, wo die Regeln {2} geben",
  "ov.returnCard": "{0} von der Hand von {1} zurück auf den Befehlskartenstapel gelegt",
  "ui.panel.cnt.cmdSize": "{0} Kommandogröße: {1}",
