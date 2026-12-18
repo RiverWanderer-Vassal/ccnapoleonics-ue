@@ -340,6 +340,9 @@ public final class Magnifier {
         split = fill(notes, sideW, room);
         if (cw >= widest || split[1].replaceAll("<[^>]*>", "").trim().isEmpty()) break;
       }
+      // what does not fit beside the table runs on in the same column, straight under it (Mark, 18 Dec 2026: the Hill +
+      // Field Works card's notes broke off mid-sentence and went on below the tile, a ragged column)
+      split = new String[] { notes, "" };
       p.remove(t);
       String cell = "<table cellspacing=0 cellpadding=0 border=0><tr><td width=" + sideW + ">%s</td></tr></table>";
       t = textLabel(html.replace(MiniAid.SLOT, String.format(cell, split[0])), bw);
@@ -366,20 +369,24 @@ public final class Magnifier {
     }
     // the notes run on from the column beside the table (Mark): under that column, left-aligned as it is (Mark, 11 Nov
     // 2026: a sentence's last words had been pushed to the card's right edge)
-    if (rest) below = colX > 0 ? "<div style='margin-left:" + colX + "px'>" + below + "</div>" : "<div>" + below + "</div>";
-    else below = null;
-    if (obj.length() > 0) below = (below == null ? "" : below) + "<div>" + obj + "</div>";
-    if (below != null) {
-      int target = Math.max(p.getPreferredSize().width, cardW), w = target;
-      JLabel n;
-      do {   // Swing's CSS width is not the label's width: narrow it until the row is no wider than the card
-        n = new JLabel("<html><body style='width:" + w + "px'>" + below + "</body></html>"); n.setFont(new Font("SansSerif", Font.PLAIN, 13));
-        w -= 8;
-      } while (n.getPreferredSize().width > target && w > 200);
+    // Mark, 18 Dec 2026 (the Hill + Field Works card): the run-on notes start exactly under that column, set by a border
+    // in screen pixels (an HTML margin is scaled with the font and pushed them far to the right, a ragged column)
+    JPanel south = new JPanel(); south.setOpaque(false); south.setLayout(new BoxLayout(south, BoxLayout.Y_AXIS));
+    int target = Math.max(p.getPreferredSize().width, cardW);
+    if (rest) { JLabel n = fitted("<div>" + below + "</div>", target - colX); n.setBorder(BorderFactory.createEmptyBorder(0, colX, 0, 0)); n.setAlignmentX(0f); south.add(n); }
+    if (obj.length() > 0) { JLabel n = fitted("<div>" + obj + "</div>", target); n.setAlignmentX(0f); south.add(n); }
+    if (south.getComponentCount() > 0) {
       JPanel all = new JPanel(new BorderLayout(0, 4)); all.setOpaque(false);
-      all.add(p, BorderLayout.CENTER); all.add(n, BorderLayout.SOUTH);
+      all.add(p, BorderLayout.CENTER); all.add(south, BorderLayout.SOUTH);
       return frame(all);
     }
     return frame(p);
+  }
+  /** A label of HTML no wider than target pixels (Swing's CSS width is not the label's width: narrowed until it fits). */
+  static JLabel fitted(String html, int target) {
+    int w = target; JLabel n;
+    do { n = new JLabel("<html><body style='width:" + w + "px'>" + html + "</body></html>"); n.setFont(new Font("SansSerif", Font.PLAIN, 13)); w -= 8; }
+    while (n.getPreferredSize().width > target && w > 120);
+    return n;
   }
 }

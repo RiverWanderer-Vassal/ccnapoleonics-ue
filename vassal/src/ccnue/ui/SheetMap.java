@@ -80,6 +80,19 @@ public final class SheetMap {
     public final String text; public final double x, y, angle, size, spacing; public final Color ink; public final boolean italic, halo;
     /** Other places the name may go, in order of preference, when (x, y) is not clear of the pieces and the names before it. */
     public final List<Point2D> spots = new ArrayList<>();
+    /** The name's words at each of those places (null: as text): a long name over two lines where one hex holds it. */
+    public final List<String> spotText = new ArrayList<>();
+    /** Placed by the white under it (Mark, 18 Dec 2026: "near to the location but ideally in white space, so that plain
+     *  black text can be read"): of its clear places, the one over the most white, the nearer ones first on a tie. */
+    public boolean preferWhite;
+    /** The place's own hex centre, for how near each place is (null: the order alone). */
+    public Point2D home;
+    /** A water's name where it cannot be set on its own water (clear of the pieces, wholly on the blue): this name instead,
+     *  placed by the white (GMT's blue italic beside the canal; Mark, 18 Dec 2026, GB10's Canal of Languedoc). */
+    public Label fallback;
+    /** Set across a gap (between a water's stretches): its width is no cost. */
+    public boolean across;
+    Label as(String t) { Label l = new Label(t, x, y, angle, size, spacing, ink, italic, halo); return l; }
     public Label(String text, double x, double y, double angle, double size, double spacing, Color ink, boolean italic, boolean halo) {
       this.text = text; this.x = x; this.y = y; this.angle = angle; this.size = size; this.spacing = spacing; this.ink = ink; this.italic = italic; this.halo = halo;
     }
@@ -210,12 +223,20 @@ public final class SheetMap {
       Rectangle2D[] b = leaderLayout(g, lay, s.leaders.get(i), r, taken, s); ll.set(i, b); taken.add(b[0]); if (b[1] != null) taken.add(b[1]);
     }
     taken.removeAll(fixed);
-    List<Point2D> at = new ArrayList<>();
-    for (Label l : s.labels) { Point2D p = place(g, l, taken, s.frame, s); at.add(p); taken.add(labelBounds(g, l, p)); }
+    List<Point2D> at = new ArrayList<>(); List<Label> shown = new ArrayList<>();
+    for (Label l : s.labels) { at.add(null); shown.add(null); }
+    // the places' names first, then a water's name that may have to leave its water (it takes what room is left)
+    List<Integer> order = new ArrayList<>(); for (int i = 0; i < s.labels.size(); i++) order.add(i);
+    order.sort(java.util.Comparator.comparingInt(i -> s.labels.get(i).fallback != null ? 1 : 0));
+    for (int i : order) { Label l = s.labels.get(i);
+      Object[] c = l.preferWhite ? placeWhite(g, l, taken, s.frame, s) : new Object[] { place(g, l, taken, s.frame, s), l };
+      if (l.fallback != null && !onOwnWater(g, l, (Point2D) c[0], taken, s)) c = placeWhite(g, l.fallback, taken, s.frame, s);
+      Point2D p = (Point2D) c[0]; Label v = (Label) c[1]; at.set(i, p); shown.set(i, v); taken.add(labelBounds(g, v, p));
+    }
     for (int i = 0; i < s.units.size(); i++) unit(g, lay, s.units.get(i), ul.get(i), r, s);
     for (int i = 0; i < s.leaders.size(); i++) leader(g, lay, s.leaders.get(i), ll.get(i), r, s);
     if (s.over != null) { Graphics2D q = (Graphics2D) g.create(); s.over.accept(q); q.dispose(); }
-    for (int i = 0; i < s.labels.size(); i++) label(g, s.labels.get(i), at.get(i), s);
+    for (int i = 0; i < s.labels.size(); i++) label(g, shown.get(i), at.get(i), s);
     for (Ribbon rb : s.ribbons) ribbon(g, lay, rb, r);
     if (s.frame != null) { g.setColor(TAN_EDGE); g.setStroke(new BasicStroke((float) (r * 0.03))); g.draw(s.frame); }
   }
@@ -374,6 +395,60 @@ public final class SheetMap {
     }
     return best;
   }
+  /** A place name by the white under it: each place (with its words there), clear of the pieces and names and inside the
+   *  frame, costs its order (the nearer first) plus the green or water under the letters; the cheapest wins. Plain
+   *  black letters on the white need nothing; where some green is under them it is lightened behind the letters. */
+  static Object[] placeWhite(Graphics2D g, Label l, List<Rectangle2D> taken, Rectangle2D frame, Sheet s) {
+    List<Point2D> all = new ArrayList<>(); all.add(new Point2D.Double(l.x, l.y)); all.addAll(l.spots);
+    Point2D best = null; Label bestL = l; double least = Double.MAX_VALUE;
+    for (int i = 0; i < all.size(); i++) {
+      String t = i == 0 ? null : l.spotText.size() >= i ? l.spotText.get(i - 1) : null;
+      Label v = t == null ? l : l.as(t); Point2D p = all.get(i);
+      Rectangle2D b = labelBounds(g, v, p);
+      if (frame != null && !frame.contains(b)) continue;
+      boolean clear = true; for (Rectangle2D x : taken) if (x.intersects(b)) { clear = false; break; }
+      if (!clear) continue;
+      double[] mm = shadeRange(g, v, p, s);
+      double r = s.r;   // the hex radius
+      double near = l.home == null ? i * 0.08 : p.distance(l.home) / r * 0.7;
+      double wide = l.across ? 0 : Math.max(0, b.getWidth() - 1.6 * r) / r * 0.8;   // GMT keeps a name within about a hex, over two lines
+      double cost = near + wide + (1 - whiteShare(g, v, p, s)) * 2.2 + (mm[0] < 0.42 ? 6 : 0) + (frameShare(v, p, s, g) > 0 ? 4 : 0);
+      if (cost < least) { least = cost; best = p; bestL = v; }
+    }
+    if (best == null) return new Object[] { place(g, l, taken, frame, s), l };
+    return new Object[] { best, bestL };
+  }
+  /** Whether any of a name's letters would sit off the hexes, on the frame (the shade there reads 0.7 exactly). */
+  static double frameShare(Label l, Point2D p, Sheet s, Graphics2D g) {
+    if (s == null || s.hexes == null) return 0;
+    g.setFont(serifCap(l.italic ? Font.ITALIC : Font.PLAIN, l.size));
+    String[] lines = l.text.split("\n"); double w = 0; for (String t : lines) w = Math.max(w, advance(g, t, l.spacing));
+    double h = l.size * (1 + 1.75 * (lines.length - 1)), r = s.r; int off = 0;
+    for (double fx : new double[] { 0, 0.5, 1 }) for (double fy : new double[] { 0, 1 }) {
+      Point2D q = new Point2D.Double(p.getX() - w / 2 + w * fx, p.getY() - h / 2 + h * fy); boolean in = false;
+      for (Point2D c : s.hexes) if (Math.abs(c.getX() - q.getX()) < r && Math.abs(c.getY() - q.getY()) < r && hex(c, r).contains(q)) { in = true; break; }
+      if (!in) off++;
+    }
+    return off;
+  }
+  /** A water's name at p is clear of the pieces and names, and wholly on its water. */
+  static boolean onOwnWater(Graphics2D g, Label l, Point2D p, List<Rectangle2D> taken, Sheet s) {
+    Rectangle2D b = labelBounds(g, l, p);
+    for (Rectangle2D t : taken) if (t.intersects(b)) return false;
+    return readsInOwnInk(g, l, p, s);
+  }
+  /** How much of a name's box lies on the white (the paper): 0 to 1. */
+  static double whiteShare(Graphics2D g, Label l, Point2D p, Sheet s) {
+    if (s == null || s.shade == null) return 1;
+    g.setFont(serifCap(l.italic ? Font.ITALIC : Font.PLAIN, l.size));
+    String[] lines = l.text.split("\n"); double w = 0; for (String t : lines) w = Math.max(w, advance(g, t, l.spacing));
+    double h = l.size * (1 + 1.75 * (lines.length - 1)); int n = 0, white = 0;
+    for (int i = 0; i <= 10; i++) for (int j = 0; j <= 4; j++) {
+      double x = p.getX() - w / 2 + w * i / 10, y = p.getY() - h / 2 + h * j / 4; n++;
+      if (s.shade.applyAsDouble(new Point2D.Double(x, y)) > 0.93) white++;
+    }
+    return white / (double) n;
+  }
   /** A name's box centred on p (a turned name: the box round it turned). */
   static Rectangle2D labelBounds(Graphics2D g, Label l, Point2D p) {
     g.setFont(serifCap(l.italic ? Font.ITALIC : Font.PLAIN, l.size));
@@ -401,7 +476,11 @@ public final class SheetMap {
     q.setFont(serifCap(l.italic ? Font.ITALIC : Font.PLAIN, l.size));
     q.translate(p.getX(), p.getY()); q.rotate(l.angle);
     String[] lines = l.text.split("\n"); double lead = l.size * 1.75, y0 = l.size / 2 - (lines.length - 1) * lead / 2;
-    for (int i = 0; i < lines.length; i++) text(q, lines[i], 0, y0 + i * lead, l.ink, l.spacing, l.halo ? l.size * 0.22 : 0);
+    // dark letters over a tile: the ground lightened behind them, as GMT prints them (Mark, 18 Dec 2026), not an outline
+    boolean glow = l.halo && !light(l.ink) && s != null && s.shade != null && shadeRange(g, l, p, s)[0] <= 0.93;
+    for (int i = 0; i < lines.length; i++)
+      if (glow) tileText(q, lines[i], 0, y0 + i * lead, l.ink, l.spacing, l.size * 0.12);
+      else text(q, lines[i], 0, y0 + i * lead, l.ink, l.spacing, l.halo ? l.size * 0.22 : 0);
     q.dispose();
   }
   /** Field works on the hexside facing direction d (0 = E, counter-clockwise): a bank with its ditch's teeth outward. */
@@ -496,7 +575,13 @@ public final class SheetMap {
       out.append(q.getFont().createGlyphVector(q.getFontRenderContext(), ch).getOutline((float) cx, (float) baseline), false);
       cx += q.getFont().getStringBounds(ch, q.getFontRenderContext()).getWidth() + spacing; i += n;
     }
-    q.setColor(new Color(255, 255, 255, 150)); q.setStroke(new BasicStroke((float) (2 * halo), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); q.draw(out);
+    // GMT lightens the ground behind the lettering, a soft glow that fades out, rather than outlining it (Mark, 18 Dec
+    // 2026): layers of wide, faint round strokes, lightest close to the letters
+    q.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    float fs = q.getFont().getSize2D();
+    for (float k : new float[] { 0.95f, 0.72f, 0.5f, 0.3f }) {
+      q.setColor(new Color(255, 255, 240, 42)); q.setStroke(new BasicStroke(Math.max((float) (2 * halo), fs * k), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); q.draw(out);
+    }
     q.setColor(ink); q.fill(out); q.setStroke(new BasicStroke((float) (halo * 0.45), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); q.draw(out);
     q.dispose();
   }

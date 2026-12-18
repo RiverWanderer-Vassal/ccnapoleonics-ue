@@ -2702,6 +2702,20 @@ public final class BoardCanvas extends JComponent {
     Terrain t = gm.board.tile(h);
     String f = tileFor(t);
     if (f == null && watery(t)) f = t == Terrain.FORD ? "tile_RiverFord.png" : t == Terrain.BRIDGE ? "tile_RiverBridge.png" : "tile_River.png";
+    if (gm.board.hasFieldWorks(h)) {   // GMT's Field Works tile over the hex's own, along its fortified sides as on the board (Mark, 18 Dec 2026)
+      java.awt.image.BufferedImage base = f == null ? null : Art.get(f);
+      int w = 325, ht = 375;
+      java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(w, ht, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+      Graphics2D g2 = im.createGraphics();
+      g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+      g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+      if (base != null) g2.drawImage(base, 0, 0, w, ht, null);
+      java.util.List<Point2D> to = new ArrayList<>(); for (Hex n : gm.board.fieldWorks(h)) to.add(centre(n));
+      Point2D c = centre(h), mid = new Point2D.Double(w / 2.0, ht / 2.0);
+      boolean drawn = fieldWorksTile(g2, mid, ht / 2.0, fwSides(c, to), base == null && !watery(t));
+      g2.dispose();
+      if (drawn) return im;
+    }
     return f == null ? null : Art.get(f);
   }
   /** The terrain tile for an objective's icon in the side bars: the hex's own tile (open ground: none). */

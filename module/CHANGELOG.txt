@@ -1,3 +1,20 @@
+0.1.408 (18 Dec 2026) - Field Works on the hover card, GMT-style place names and label glow
+From Mark's first look at 0.1.406 (18 Dec 2026):
+- The hover card's terrain picture shows the Field Works: GMT's Field Works tile on open ground, the earthworks over a
+  Hill or Town tile, along the hex's fortified sides as on the map (it showed a bare Hill, or no tile at all on Clear).
+- A terrain's notes on the hover card run on in one column beside the terrain table, straight down; they no longer
+  break off mid-sentence and continue far to the right under the tile.
+- GMT set-up sheet: unit codes and Leader names on a terrain tile stand on a soft lightened patch of the tile, as GMT
+  prints them, instead of a white outline.
+- GMT set-up sheet place names follow GMT's rule (Mark, 18 Dec 2026, on the Toulouse sheet): near the place, in white
+  space where they can be read in plain black; a long name over two lines where that fits one hex better (Matabiau,
+  St. Etienne and Pont des Demoiselles bridges); any green under the letters is lightened behind them.
+- A water's name that cannot be set along its own water (too short, or crowded) goes beside it in blue italic, in the
+  white; a water in separate stretches (the Toulouse Grand Battle's Canal of Languedoc, which it now names) has its
+  name on one line across the white between the stretches, spread to fill it (Mark, 18 Dec 2026).
+- A unit on a bridge or ford is drawn raised and to the right, so the crossing under it can be read; a Leader with it
+  moves with it.
+
 0.1.407 (18 Dec 2026) - Three new Community scenarios from commandsandcolors.net: Sagunto, Toulouse, Saragossa
 New on commandsandcolors.net (published 14 Dec 2026, by Juan Manuel Núñez Olarte and Andrés del Cerro Rodríguez),
 with all their special rules:

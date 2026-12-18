@@ -23,8 +23,10 @@ public final class TerrainCardShots {
       java.lang.reflect.Field f = Standalone.class.getDeclaredField("panel"); f.setAccessible(true); f.set(s, p);
       BoardCanvas bc = p.board();
       for (Board.Hex h : g.board.allHexes()) {
-        if (g.unitAt(h) != null || g.leaderAt(h) != null) continue;
-        String t = String.valueOf(g.board.terrain(h));
+        boolean fw = g.board.hasFieldWorks(h), occupied = g.unitAt(h) != null || g.leaderAt(h) != null;
+        if (occupied && !fw) continue;
+        // Field Works hexes too, with a unit on them or not (Mark, 18 Dec 2026: the card showed no Field Works tile)
+        String t = String.valueOf(g.board.terrain(h)) + (fw ? "_FW" + (occupied ? "_unit" : "") : "");
         if (sizes.containsKey(t) || t.equals("CLEAR")) continue;
         JComponent c = bc.hoverCard(h, false); if (c == null) continue;
         Dimension d = c.getPreferredSize(); c.setSize(d); lay(c);
