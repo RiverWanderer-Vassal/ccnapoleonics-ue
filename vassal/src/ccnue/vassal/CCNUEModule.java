@@ -1064,6 +1064,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (!guest()) mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.module.menuScenarioPage")) {
       @Override public void actionPerformed(java.awt.event.ActionEvent e) { VASSAL.tools.BrowserSupport.openURL(scenarioUrl()); }
     }));
+    // Help › Ask AI (Mark, 18 Dec 2026): the AI notebook for the rules of the game being played (its format's own where
+    // there is one) and for using the module, with a line saying what is being played copied to paste (AiNotebooks)
+    mm.addToSection("Documentation.Module", AI_NOTEBOOKS.menu(k -> I18n.t("ui." + k), this::aiFormat, this::aiContext));
     mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.module.menuPlayerAids")) {
       @Override public void actionPerformed(java.awt.event.ActionEvent e) { PlayerAids.show(GameModule.getGameModule().getPlayerWindow()); }
     }));
@@ -1077,6 +1080,28 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }));
     else addHelpExtras(mm);
     addHelpRest(mm);
+  }
+  /** Mark's notebooks (Gemini Notebook, public), until ai/notebooks.json has been read; the module notebook is added there. */
+  static final AiNotebooks AI_NOTEBOOKS = new AiNotebooks("ccn", Map.of(
+      "rules", "https://notebook.google.com/notebook/99e87f41-106d-4447-adfd-4beda7be25b8")).refresh();
+  /** The game's format for Ask AI: its solitaire system, Epic or Grand Battle key, or null (a standard game, or none). */
+  String aiFormat() { return aiFormat(game); }
+  static String aiFormat(Game g) {
+    if (g == null) return null;
+    String solo = g.soloRulesKey();
+    return solo != null ? solo : g.rulesKey();
+  }
+  /** The line Ask AI copies: game, format, scenario, and whose turn and phase it is. */
+  String aiContext() { return aiContext(game); }
+  static String aiContext(Game g) {
+    if (g == null || g.scenario == null) return I18n.t("ui.askNb.contextNone");
+    String f = aiFormat(g);
+    String fmt = f == null ? I18n.t("ui.askNb.fmt.base") : f.startsWith("solo") ? I18n.t("ui.askNb.fmt.solo")
+        : f.startsWith("epic") ? I18n.t("ui.askNb.fmt.epic", g.players()) : I18n.t("ui.askNb.fmt.gb", g.players());
+    String sc = g.scenario.name + (g.scenario.date == null || g.scenario.date.isEmpty() ? "" : " (" + g.scenario.date + ")");
+    if (g.phase() == Game.Phase.OVER) return I18n.t("ui.askNb.contextOver", fmt, sc);
+    String side = g.sideName(g.active());
+    return I18n.t("ui.askNb.context", fmt, sc, side == null ? "" : side, g.turnNumber(), I18n.t("ui.panel.phase." + g.phase()));
   }
   /** Help's entries beyond the Guest's: Community, Submit and Game results. */
   void addHelpExtras(VASSAL.tools.menu.MenuManager mm) {

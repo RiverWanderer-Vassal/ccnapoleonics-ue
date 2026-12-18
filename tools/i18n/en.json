@@ -4523,5 +4523,17 @@
  "log.src.hand": "hand",
  "log.src.rack": "the Courier Rack",
  "ui.window.menu": "Window",
- "ui.window.none": "No windows open"
+ "ui.window.none": "No windows open",
+ "ui.askNb.menu": "Ask AI",
+ "ui.askNb.rules": "Ask about the rules…",
+ "ui.askNb.module": "Ask about using this module…",
+ "ui.askNb.tip": "Opens an AI notebook (Gemini Notebook; a Google account is needed) in your browser: for the rules, the one for the game you are playing. A line saying what you are playing is copied: paste it ahead of your question.",
+ "ui.askNb.none": "There is no AI notebook for this yet.",
+ "ui.askNb.context": "Commands & Colors: Napoleonics, {0}. Scenario: {1}. {2}, turn {3}, phase: {4}. My question: ",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics, {0}. Scenario: {1}, game over. My question: ",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics (Ultimate Edition Vassal module). My question: ",
+ "ui.askNb.fmt.base": "two-player game",
+ "ui.askNb.fmt.epic": "Epic, {0} players",
+ "ui.askNb.fmt.gb": "Grand Battle, {0} players",
+ "ui.askNb.fmt.solo": "solitaire"
 }

@@ -1,3 +1,12 @@
+0.1.412 (18 Dec 2026) - Help › Ask AI
+- Help › Ask AI › Ask about the rules… opens an AI notebook on the rules (Gemini Notebook, formerly NotebookLM; a
+  Google account is needed) in the browser. It opens the notebook for the game being played where there is one (Epic,
+  Grand Battles, a solitaire system), else the main Commands & Colors: Napoleonics notebook.
+- Help › Ask AI › Ask about using this module… opens the notebook about the module itself, once it is published.
+- Both copy a line saying what is being played (format, scenario, whose turn, which phase), to paste ahead of the
+  question so the AI knows the situation.
+- The notebook links are read from an online list, so a notebook can be added or replaced without a new module.
+
 0.1.411 (18 Dec 2026) - River names on the water, Field Works listed apart
 - GMT set-up sheet: river, stream and canal names are white text on their own water again, in every scenario. Only
   where a watercourse runs in separate stretches with a gap between them (the Canal of Languedoc along the bottom of
