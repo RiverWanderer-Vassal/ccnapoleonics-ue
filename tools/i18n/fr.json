@@ -4236,7 +4236,7 @@
  "ui.v4log.differencesShort": "Journal pour le module CCN v4 écrit : {0} ({1} différences avec la partie UE, listées à côté)",
  "ui.v4log.failed": "Le journal v4 n'a pas pu être créé : {0}",
  "ui.v4log.notUe": "{0} n'est pas un journal de partie CCN UE.",
- "ui.v4log.epic": "Les parties Epic ne peuvent pas encore être rejouées dans v4 ; leur journal _v4 est encore créé à l'ancienne en fin de partie.",
+ "ui.v4log.noEpicModule": "Aucun module CCN Epic v4 trouvé. Choisissez votre module CCN Epic v4 dans Préférences, Système de jeu.",
  "ui.film.head.win": "{0} remportent la bataille !",
  "ui.film.head.leaderLost": "{0} tombe",
  "ui.film.head.unitLost": "{0} éliminé",

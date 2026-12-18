@@ -4236,7 +4236,7 @@
  "ui.v4log.differencesShort": "已写出 CCN v4 模块的记录：{0}（与 UE 对局有 {1} 处不同，列在旁边）",
  "ui.v4log.failed": "无法生成 v4 记录：{0}",
  "ui.v4log.notUe": "{0} 不是 CCN UE 对局记录。",
- "ui.v4log.epic": "Epic 对局暂不能在 v4 中重演；其 _v4 记录仍在对局结束时按旧方式生成。",
+ "ui.v4log.noEpicModule": "未找到 CCN Epic v4 模块。请在“首选项 › 游戏系统”中选择你的 CCN Epic v4 模块。",
  "ui.film.head.win": "{0}赢得战斗！",
  "ui.film.head.leaderLost": "{0}阵亡",
  "ui.film.head.unitLost": "{0}被消灭",

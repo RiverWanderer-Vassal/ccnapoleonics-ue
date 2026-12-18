@@ -1,3 +1,33 @@
+0.1.403 (18 Dec 2026) - Epic _v4 log: Tactician markers, March Moves, Guerrilla counters
+From Mark's look at the Medellín Epic v4 log (18 Dec 2026):
+- A Tactician card played to the battlefield now does what Epic v4's players do: its Tactician Card Marker goes onto
+  the unit it helped (Epic v4 marks the unit and removes the marker), any other unit it helped is marked too, a marker
+  with no unit is cleared, and the card goes to the Tactician discards straight away.
+- Leader Unit Reform: the marker rolls the reform dice itself and clears its dice widget; no second roll in the Dice
+  Tray.
+- March Moves are marked with Epic v4's own March Move command (its star on the unit).
+- A Guerrilla counter is played from Epic v4's Guerrilla Action store of the section where the targeted card lies (the
+  store's count goes down), the active player rolls the defence die on the counter, and the counter is then cleared.
+  Where the stopped card still draws its printed Tactician card (Mark's ruling of 17 Dec 2026), the card is drawn from
+  the hand, as Epic v4's tip says.
+- "ignore 1 flag": Epic v4 4.0.8's own chat line names a picture the module lacks (a broken picture); the log now
+  writes that line with Epic v4's flag die face.
+- At every turn's end the replay checks that no played Tactician card, Tactician marker, unit mark or Guerrilla
+  counter is left on the battlefield.
+
+0.1.402 (17 Dec 2026) - Epic games' _v4 log played again in Epic v4 itself
+From Mark's Epic Medellín game (17 Dec 2026: "Real Epic v4 replay"):
+- An Epic game's "_v4" log (at the game's end, and Tools > "Make a v4 log of a game...") is now made the way the
+  classic one is: the game is played again, out of sight, in the player's own CCN Epic v4 module, through Epic v4's own
+  controls. The cards are dealt from its decks, played into the section slots below the board, the Courier Rack is
+  taken from and refilled, the deck counts, discards and Tactician cards follow, counters stand on their hex centres,
+  and Epic v4's own Scout, Guerrilla, Elan, square, Leader Check and flag commands do the work. Board, hands,
+  Tactician cards and Courier Rack are compared with the UE game at every turn's end; any difference is listed beside
+  the log.
+- Opening such a log no longer reports "Bad Data in Module: Set Name for side including CiC..." (Epic v4 4.0.8): the
+  Solitaire seat is left free, so Epic v4's side wizard runs as in any Epic v4 game.
+- The CCN Epic v4 module chosen in Preferences is the one used (else the newest in Vassal's module library).
+
 0.1.401 (17 Dec 2026) - Epic film: hand counts, Courier Rack, dice in view, box cover
 From Mark's notes on the Epic film (17 Dec 2026):
 - Films of Epic and Grand Battles: each army's hand count (a card back and the number) stands in its top bar beside the

@@ -4236,7 +4236,7 @@
  "ui.v4log.differencesShort": "Registro para el módulo CCN v4 escrito: {0} ({1} diferencias con la partida UE, listadas a su lado)",
  "ui.v4log.failed": "No se pudo crear el registro v4: {0}",
  "ui.v4log.notUe": "{0} no es un registro de partida de CCN UE.",
- "ui.v4log.epic": "Las partidas Epic aún no pueden jugarse en v4; su registro _v4 se sigue creando a la antigua al final de la partida.",
+ "ui.v4log.noEpicModule": "No se encontró ningún módulo CCN Epic v4. Elige tu módulo CCN Epic v4 en Preferencias, Sistema de juego.",
  "ui.film.head.win": "¡{0} ganan la batalla!",
  "ui.film.head.leaderLost": "Cae {0}",
  "ui.film.head.unitLost": "{0} eliminado",

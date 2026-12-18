@@ -4236,7 +4236,7 @@
  "ui.v4log.differencesShort": "CCN v4モジュール用のログを書き出しました：{0}（UEのゲームとの差異{1}件、隣に一覧）",
  "ui.v4log.failed": "v4ログを作成できませんでした：{0}",
  "ui.v4log.notUe": "{0} はCCN UEのゲームログではありません。",
- "ui.v4log.epic": "Epicのゲームはまだv4で再現できません。その_v4ログは従来どおりゲーム終了時に作成されます。",
+ "ui.v4log.noEpicModule": "CCN Epic v4モジュールが見つかりません。環境設定の「ゲームシステム」でCCN Epic v4モジュールを選んでください。",
  "ui.film.head.win": "{0} の勝利！",
  "ui.film.head.leaderLost": "{0} 戦死",
  "ui.film.head.unitLost": "{0} 壊滅",

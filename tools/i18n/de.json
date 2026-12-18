@@ -4236,7 +4236,7 @@
  "ui.v4log.differencesShort": "Protokoll für das CCN-v4-Modul geschrieben: {0} ({1} Abweichungen von der UE-Partie, daneben aufgeführt)",
  "ui.v4log.failed": "Das v4-Protokoll konnte nicht erstellt werden: {0}",
  "ui.v4log.notUe": "{0} ist kein CCN-UE-Partieprotokoll.",
- "ui.v4log.epic": "Epic-Partien können noch nicht in v4 nachgespielt werden; ihr _v4-Protokoll entsteht weiterhin auf die alte Weise am Partieende.",
+ "ui.v4log.noEpicModule": "Kein CCN-Epic-v4-Modul gefunden. Wähle dein CCN-Epic-v4-Modul unter Einstellungen, Spielsystem.",
  "ui.film.head.win": "{0} gewinnen die Schlacht!",
  "ui.film.head.leaderLost": "{0} fällt",
  "ui.film.head.unitLost": "{0} vernichtet",
