@@ -43,8 +43,11 @@ TABLE = {
 FACES = {
     'French': [(2, (280, 1973), 'FA'), (2, (589, 1972), 'GFA'), (2, (403, 2611), 'HA'), (2, (714, 2615), 'GHA')],
     'British': [(2, (490, 1245), 'FA'), (2, (490, 1840), 'HA'), (2, (470, 2575), 'RA')],
-    'Portuguese': [(1, (529, 2181), 'FA')],
-    'Spanish': [(1, (526, 2483), 'FA')],
+    # the Spanish and Portuguese cards' block faces carry each other's foot artillery (the Unit column, the Portuguese
+    # sticker sheet and v4 agree: Portuguese gunners in blue, Spanish in brown; Mark, 18 Dec 2026): each is written
+    # under the other army's name
+    'Portuguese': [(1, (529, 2181), 'FA', 'span')],
+    'Spanish': [(1, (526, 2483), 'FA', 'port')],
     'Russian': [(1, (333, 2853), 'FA'), (1, (628, 2853), 'GFA'), (2, (350, 2834), 'HA'), (2, (634, 2834), 'GHA')],
     'Austrian': [(2, (505, 1973), 'FA'), (2, (508, 2456), 'HA')],
     'Prussian': [(2, (506, 2041), 'FA'), (2, (509, 2527), 'HA')],
@@ -173,11 +176,14 @@ def main():
             for code, b in zip(codes, boxes):
                 t = trim(pg[page - 1], b)
                 rows.append((pre, code, nat, page, 'table', b, t))
-        for page, pt, code in FACES.get(nat, []):
+        for page, pt, code, *to in FACES.get(nat, []):
             t = face_box(pg[page - 1], pt)
+            if to:   # another army's sticker: written now, from this card's page
+                pg[page - 1].crop(t).save(os.path.join(out, '%s_%s.png' % (to[0], code)))
+                rows.append((to[0], code, nat, page, 'block face, written', t, t)); continue
             rows.append((pre, code, nat, page, 'block face', t, t))
         for pre_, code, nat_, page, kind, b, t in rows:
-            if pre_ != pre: continue
+            if pre_ != pre or nat_ != nat: continue   # another card's row: written with its own card's page
             c = pg[page - 1].crop(t)
             if '%s_%s' % (pre, code) in SKIP: continue
             if code.startswith('='):
