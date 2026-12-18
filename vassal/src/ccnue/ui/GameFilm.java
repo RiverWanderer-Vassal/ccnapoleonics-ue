@@ -34,7 +34,7 @@ import ccue.film.Frames;
  * <pre>
  *   java -Djava.awt.headless=true -Dccnue.vmod=&lt;module&gt; (or -Dccnue.art=&lt;folder&gt;) -cp &lt;module classes&gt;:&lt;VASSAL lib&gt;/*
  *        ccnue.ui.GameFilm &lt;game.ccnfilm&gt; &lt;video file, without .mp4&gt;
- *   -Dw -Dh (default 2560x1440, core "Films at 1440p"); -Dfigures=1|0; -Dpieces=BLOCKS|FIGURES|LABELS|V5; -Dview=GMT|VASSAL; -Dtilt=1|0; -Dplayers=TOP=name|BOTTOM=name; -Dplayed=ms;
+ *   -Dw -Dh (default 2560x1440, core "Films at 1440p"); -Dfigures=1|0; -Dpieces=BLOCKS|FIGURES|LABELS|V5; -Dview=VASSAL (the only view a film offers; Mark, 18 Dec 2026: no GMT view in films); -Dtilt=1|0; -Dplayers=TOP=name|BOTTOM=name; -Dplayed=ms;
  *   -Dversion=x.y.z; -Dccnue.opts=NAME=1,...; -Dkeep=1 keeps the working files. Prints "PROGRESS done total" as it goes,
  *   then "VIDEO &lt;file&gt; &lt;seconds&gt; s", or "ERROR ...".
  * </pre>
@@ -1278,10 +1278,10 @@ public final class GameFilm {
     if (System.getProperty("figures") != null) ViewOptions.setQuiet(ViewOptions.Opt.FIGURES, "1".equals(System.getProperty("figures")));
     // the film's own look, chosen in Make video in the terms of setting up a game (Mark, 1 Dec 2026: "use the same terms
     // that we use to set up a game"), never the player's screen: the pieces (GMT blocks, Figures, Legacy v4, Legacy v5)
-    // and the view, flat unless the tilted 3D view is asked for with the Vassal view
+    // and the view, always Vassal's battlefield (no GMT view in films: Mark, 18 Dec 2026), flat unless the tilted 3D view is asked for
     String pc = System.getProperty("pieces"); if (pc != null && Arrays.asList(ViewOptions.PIECES).contains(pc)) ViewOptions.setPieces(pc);
     String view = System.getProperty("view");
-    if (view != null) ViewOptions.setQuiet(ViewOptions.Opt.TILT, "VASSAL".equals(view) && "1".equals(System.getProperty("tilt")));
+    if (view != null) ViewOptions.setQuiet(ViewOptions.Opt.TILT, !"GMT".equals(view) && "1".equals(System.getProperty("tilt")));
   }
 
   /** The film's input, written by the module: "CCNFILM 1", the scenario's text in Base64, then one step a line. */
