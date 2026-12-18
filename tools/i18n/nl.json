@@ -4287,6 +4287,7 @@
  "ui.v4log.failed": "De v4-log kon niet worden gemaakt: {0}",
  "ui.v4log.notUe": "{0} is geen CCN UE-spellog.",
  "ui.v4log.noEpicModule": "Geen CCN Epic v4-module gevonden. Kies je CCN Epic v4-module onder Voorkeuren, Spelsysteem.",
+ "ui.v4log.module": "Gespeeld in {0}, versie {1} ({2}).",
  "ui.film.head.win": "{0} winnen de slag!",
  "ui.film.head.leaderLost": "{0} sneuvelt",
  "ui.film.head.unitLost": "{0} uitgeschakeld",

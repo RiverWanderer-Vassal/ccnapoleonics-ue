@@ -4287,6 +4287,7 @@
  "ui.v4log.failed": "v4-loggen kunne ikke laves: {0}",
  "ui.v4log.notUe": "{0} er ikke en CCN UE-spillog.",
  "ui.v4log.noEpicModule": "Intet CCN Epic v4-modul blev fundet. Vælg dit CCN Epic v4-modul under Indstillinger, Spilsystem.",
+ "ui.v4log.module": "Spillet i {0}, version {1} ({2}).",
  "ui.film.head.win": "{0} vinder slaget!",
  "ui.film.head.leaderLost": "{0} falder",
  "ui.film.head.unitLost": "{0} elimineret",

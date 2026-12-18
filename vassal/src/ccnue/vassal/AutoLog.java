@@ -428,6 +428,7 @@ final class AutoLog {
         String written = want == ccnue.legacy.V5Export.Target.EPIC_V4 ? "ui.log.v4.writtenEpic" : "ui.log.v4.written";
         msg = !r.ok() ? I18n.t("ui.log.v4.failed", String.valueOf(r.failure))
           : r.problems.isEmpty() ? I18n.t(written, out.toString()) : I18n.t("ui.v4log.differencesShort", out.toString(), r.problems.size());
+        msg += " " + V4Launch.moduleLine(m);   // which v4 module and version (Mark, 18 Dec 2026)
       }
       final String say = msg;
       javax.swing.SwingUtilities.invokeLater(() -> { GameModule gm = GameModule.getGameModule(); if (gm != null) gm.warn(say); });

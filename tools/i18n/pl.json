@@ -4287,6 +4287,7 @@
  "ui.v4log.failed": "Nie udało się utworzyć logu v4: {0}",
  "ui.v4log.notUe": "{0} nie jest logiem rozgrywki CCN UE.",
  "ui.v4log.noEpicModule": "Nie znaleziono modułu CCN Epic v4. Wybierz swój moduł CCN Epic v4 w Preferencjach, System gry.",
+ "ui.v4log.module": "Rozegrano w {0}, wersja {1} ({2}).",
  "ui.film.head.win": "{0} wygrywają bitwę!",
  "ui.film.head.leaderLost": "{0} poległ",
  "ui.film.head.unitLost": "{0} zniszczony",

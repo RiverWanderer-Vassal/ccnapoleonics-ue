@@ -149,7 +149,8 @@ final class V4Launch {
     boolean epic = epic(f.toPath());
     File v4 = epic ? AutoLog.legacyModule(AutoLog.epic4Chosen, ccnue.legacy.V5Export.Target.EPIC_V4) : AutoLog.legacyModule(AutoLog.v4Chosen, ccnue.legacy.V5Export.Target.V4);
     if (v4 == null) { message(owner, I18n.t(epic ? "ui.v4log.noEpicModule" : "ui.v4log.noModule"), true); return; }
-    String started = I18n.t("ui.v4log.started", f.getName());
+    final String using = moduleLine(v4);   // which v4 module and version is used (Mark, 18 Dec 2026)
+    String started = I18n.t("ui.v4log.started", f.getName()) + "\n" + using;
     m.panelFlash(started);
     // a small window of its own while it runs (Mark, 2 Dec 2026: from the Start Screen nothing seemed to happen, as the
     // chat line is not on screen there); it takes no focus and closes when the result is shown
@@ -164,12 +165,35 @@ final class V4Launch {
       final Result r = res; final String why = fail;
       javax.swing.SwingUtilities.invokeLater(() -> {
         busy.dispose();
-        if (why != null || r == null || !r.ok()) message(owner, I18n.t("ui.v4log.failed", why == null ? "?" : why), true);
-        else if (r.problems.isEmpty()) message(owner, I18n.t("ui.v4log.done", r.log.toString()), false);
-        else message(owner, I18n.t("ui.v4log.differences", r.log.toString(), r.problems.size(), String.join("\n", r.problems.subList(0, Math.min(8, r.problems.size())))), true);
+        if (why != null || r == null || !r.ok()) message(owner, I18n.t("ui.v4log.failed", why == null ? "?" : why) + "\n" + using, true);
+        else if (r.problems.isEmpty()) message(owner, I18n.t("ui.v4log.done", r.log.toString()) + "\n" + using, false);
+        else message(owner, I18n.t("ui.v4log.differences", r.log.toString(), r.problems.size(), String.join("\n", r.problems.subList(0, Math.min(8, r.problems.size())))) + "\n" + using, true);
       });
     }, "ccnue-v4-play");
     t.setDaemon(true); t.start();
+  }
+
+  /**
+   * "Played in <module name>, version <n> (<file>)." for the v4 or Epic v4 module a log is made with, read from its
+   * moduledata (Mark, 18 Dec 2026: "when converting to v4 say what version of v4 is being used").
+   */
+  static String moduleLine(File v4mod) {
+    String name = null, version = null;
+    try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(v4mod)) {
+      java.util.zip.ZipEntry e = z.getEntry("moduledata");
+      if (e != null) try (InputStream in = z.getInputStream(e)) {
+        String d = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        name = tag(d, "name"); version = tag(d, "version");
+      }
+    } catch (IOException ignored) { /* the file name alone, below */ }
+    return I18n.t("ui.v4log.module", name == null ? v4mod.getName() : name, version == null ? "?" : version, v4mod.getName());
+  }
+
+  private static String tag(String xml, String t) {
+    java.util.regex.Matcher m = java.util.regex.Pattern.compile("<" + t + ">([^<]*)</" + t + ">").matcher(xml);
+    if (!m.find()) return null;
+    String v = m.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&apos;", "'").replace("&amp;", "&").trim();
+    return v.isEmpty() ? null : v;
   }
 
   /** The window shown while a v4 log is made: the text and a moving bar, not modal, and it takes no focus. */

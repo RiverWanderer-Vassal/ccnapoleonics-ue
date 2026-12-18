@@ -4287,6 +4287,7 @@
  "ui.v4log.failed": "Das v4-Protokoll konnte nicht erstellt werden: {0}",
  "ui.v4log.notUe": "{0} ist kein CCN-UE-Partieprotokoll.",
  "ui.v4log.noEpicModule": "Kein CCN-Epic-v4-Modul gefunden. Wähle dein CCN-Epic-v4-Modul unter Einstellungen, Spielsystem.",
+ "ui.v4log.module": "Gespielt in {0}, Version {1} ({2}).",
  "ui.film.head.win": "{0} gewinnen die Schlacht!",
  "ui.film.head.leaderLost": "{0} fällt",
  "ui.film.head.unitLost": "{0} vernichtet",
