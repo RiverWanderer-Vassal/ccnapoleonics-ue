@@ -233,6 +233,10 @@ final class SetupSheet {
     s.terrain = g -> terrain(bc, g);
     s.shade = shade(bc, f);
     double top = f.getY(), bottom = f.getMaxY();
+    if (b.sideways) {   // PF02 London: the sections are the board's thirds from top to bottom ({y, left, right, 0, 1}: a line across)
+      int t = Math.max(1, b.rows / 3);
+      for (int r : new int[] { t, b.rows - t }) s.sections.add(new double[] { (bc.centre(Board.hex(1, r)).getY() + bc.centre(Board.hex(1, r + 1)).getY()) / 2, f.getX(), f.getMaxX(), 0, 1 });
+    } else
     for (int ex : b.sectionLines()) s.sections.add(new double[] { bc.centre(Board.fromX(ex, ex % 2 == 1 ? 1 : 2)).getX(), top, bottom, 0 });
     for (int ex : b.subLines()) s.sections.add(new double[] { bc.centre(Board.fromX(ex, ex % 2 == 1 ? 1 : 2)).getX(), top, bottom, 1 });
     labels(bc, s, f);

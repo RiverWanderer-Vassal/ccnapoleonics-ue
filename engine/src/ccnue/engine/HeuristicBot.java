@@ -399,6 +399,10 @@ public final class HeuristicBot {
       }
       case SELECT_PIECE:
         if (d.msg != null && d.msg.key.equals("prompt.shortSupply")) return shortSupplyPick(g, d);
+        if (d.msg != null && d.msg.key.equals("prompt.mergeUnit") && !d.pieces.isEmpty()) {   // PF02: the unit farthest from the enemy joins
+          int b = d.pieces.get(0); for (int id : d.pieces) if (!g.adjacentToEnemyUnit(g.piece(id).hex, d.side)) { b = id; break; }
+          reason = "joins " + g.piece(b).label() + " to its neighbour"; return new Action(Action.Type.SELECT_PIECE, String.valueOf(b));
+        }
         return selectPiece(g, d);
       case SELECT_HEX:
         if (d.msg != null && (d.msg.key.equals("prompt.shortSupplyHex") || d.msg.key.equals("prompt.tacHex.SHORT_SUPPLY"))) return shortSupplyPlace(g, d);
@@ -1042,6 +1046,10 @@ public final class HeuristicBot {
       for (String x : o) if (x.startsWith("ENTER:")) { Piece p = g.piece(Integer.parseInt(x.substring(6))); int v = p.isLeader() ? 0 : p.blocks + (p.arm() == Arm.ARTILLERY ? 1 : 0); if (v > bv) { bv = v; b = x; } }
       if (b != null) { reason = "brings reinforcements on"; return new Action(Action.Type.RESPOND, b); }
       if (o.contains("ENTRY_DONE")) { reason = "reinforcements in"; return new Action(Action.Type.RESPOND, "ENTRY_DONE"); }
+    }
+    if (o.contains("MERGE_YES")) {   // PF02 Unit Consolidation: join a weakened unit that is out of the enemy's reach into its neighbour
+      boolean any = false; for (int id : d.pieces) if (!g.adjacentToEnemyUnit(g.piece(id).hex, s)) any = true;
+      reason = any ? "joins two weakened units" : "keeps its units apart"; return new Action(Action.Type.RESPOND, any ? "MERGE_YES" : "MERGE_NO");
     }
     if (o.contains("FLANK_ROLL")) { reason = "rolls for the flanking manoeuvre"; return new Action(Action.Type.RESPOND, "FLANK_ROLL"); }
     if (k.equals("prompt.gunboatCount")) { String b = null; int bn = 0; for (String x : o) if (x.startsWith("GB:")) { int n = Integer.parseInt(x.substring(3)); if (n > bn) { bn = n; b = x; } } if (b != null) { reason = "every gunboat fires"; return new Action(Action.Type.RESPOND, b); } }

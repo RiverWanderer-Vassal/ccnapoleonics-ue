@@ -1797,7 +1797,7 @@ public final class Game {
     flankOrdersDone = false;
     // GX02: the march roll before the cards. Run now: a turn may start from inside pump's last step (no unit can battle)
     boolean council = !resumed && Dispatches.aideDeCamp(this);   // Dispatches (Community option): the Aide-de-Camp phase; the Council may ask
-    if ((!resumed && FlankMarch.turnStart(this)) || (!resumed && SpecialRules.reinforceStart(this)) || (!resumed && SpecialRules.timelineStart(this)) || council) { cardDecisionPending = true; pump(); return; }
+    if ((!resumed && FlankMarch.turnStart(this)) || (!resumed && SpecialRules.reinforceStart(this)) || (!resumed && SpecialRules.timelineStart(this)) || council || (!resumed && SpecialRules.mergeStart(this))) { cardDecisionPending = true; pump(); return; }
     cardDecision();
   }
   /** The side on turn plays (or, with commanders, hands out) its Command card. */

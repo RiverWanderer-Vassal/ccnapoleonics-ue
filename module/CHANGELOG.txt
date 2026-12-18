@@ -1,3 +1,23 @@
+0.1.410 (18 Dec 2026) - PF02 Battle of London
+New Community scenario from commandsandcolors.net, with all its special rules played by the module:
+- PF02 Battle of London (June 1812, Pedro Fernández): Napoleon has crossed the Channel and storms London. The battle is
+  played from left to right: the British baseline is the left edge and the French the right, each side retreats toward
+  its own edge, and the sections are North, Middle and South, the board's thirds from top to bottom (Left = North,
+  Center = Middle, Right = South for both players). The section lines are drawn across the board and the GMT set-up
+  sheet.
+- Victory is 60 enemy blocks, each block eliminated counting 1. Tower Bridge, St Paul's Cathedral and Hyde Park are
+  worth 3 temporary blocks to the side holding them at the start of its turn; Buckingham Palace 3 to the British, and
+  a Sudden Death win to the French if they hold it at the start of their turn.
+- London Defences (a British unit in a fortification ignores an artillery attack's first hit), Explosive Ammunition
+  (artillery fire that hits a unit in the open takes 1 block from each unit next to it), Armour-Piercing Ammunition,
+  Elite Troops (+1 die next to a Guard unit), Garrison Reserve (1 Infantry order more in any section with a card for 4
+  or more units), Breaking the Line (a French unit that clears a fortification may take it and battle again), King
+  George III (British units in and next to the Palace ignore an attack's first hit) and Unit Consolidation (at the
+  start of a turn, two adjacent units of one type with 2 blocks or fewer may join; the joined unit does not battle).
+- The Thames is crossed only by its four bridges; 3 Portuguese Line Infantry and a 4-block Light Infantry unit (the
+  Edinburgh Scottish Volunteers) stand in for missing British units, as the scenario says.
+- BernaBot joins weakened units out of the enemy's reach.
+
 0.1.409 (18 Dec 2026) - BernaBot looks ahead in Grand Battles
 From Emil's Waterloo Grand Battle report (18 Dec 2026: the bot did not defend the Victory Banner hexes):
 - BernaBot now uses its look-ahead search on two-player Grand Battle boards, as it already did in Epic; before, it

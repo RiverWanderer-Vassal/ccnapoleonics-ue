@@ -205,7 +205,7 @@ public final class SheetMap {
     g.setColor(GRID); g.setStroke(new BasicStroke((float) (r * 0.022)));
     for (Point2D p : s.hexes) g.draw(hex(p, r));
     if (s.terrain != null) { Graphics2D q = (Graphics2D) g.create(); s.terrain.accept(q); q.dispose(); }
-    for (double[] l : s.sections) sectionLine(g, lay, l[0], l[1], l[2], r, l.length > 3 && l[3] > 0);
+    for (double[] l : s.sections) { if (l.length > 4 && l[4] > 0) sectionLineAcross(g, lay, l[0], l[1], l[2], r); else sectionLine(g, lay, l[0], l[1], l[2], r, l.length > 3 && l[3] > 0); }
     // the pieces' places first, then each name where it is clear of them (as the sheets set them); the names are drawn
     // last, so nothing covers one
     List<Rectangle2D> taken = new ArrayList<>();
@@ -357,6 +357,13 @@ public final class SheetMap {
     float[] dash = new float[lay.sectionDash.length]; for (int i = 0; i < dash.length; i++) dash[i] = (float) (r * lay.sectionDash[i]);
     g.setStroke(new BasicStroke((float) (r * lay.sectionW * (sub ? 0.8 : 1)), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, dash, 0));
     g.draw(new Line2D.Double(x, y0, x, y1));
+  }
+  /** A section line across the sheet (PF02 London, played from left to right). */
+  public static void sectionLineAcross(Graphics2D g, Layout lay, double y, double x0, double x1, double r) {
+    g.setColor(lay.sectionInk);
+    float[] dash = new float[lay.sectionDash.length]; for (int i = 0; i < dash.length; i++) dash[i] = (float) (r * lay.sectionDash[i]);
+    g.setStroke(new BasicStroke((float) (r * lay.sectionW), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, dash, 0));
+    g.draw(new Line2D.Double(x0, y, x1, y));
   }
   /** A side's ribbon: a rounded bar in its army's colour with a fine dark edge, the name in spaced serif capitals. */
   public static void ribbon(Graphics2D g, Layout lay, Ribbon rb, double r) {
