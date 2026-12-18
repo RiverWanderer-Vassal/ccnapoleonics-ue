@@ -580,6 +580,22 @@ public final class Game {
     if (played != null && active == s && phase != Phase.OVER) n++;   // (by turn, not by card: a hand may hold another copy of it)
     return n;
   }
+  /** Grand Battles: the Corps Commander seats with Command hands of their own (L, C, R), empty otherwise (CDG: the
+   *  Corps Commanders' display stands for them). */
+  public List<String> corpsSeats() {
+    if (!GrandBattle.on(this) || Solo.cdg(this)) return Collections.emptyList();
+    List<String> l = new ArrayList<>(); for (Flank f : Flank.values()) l.add(GrandBattle.seat(f)); return l;
+  }
+  /**
+   * Grand Battles: a Corps Commander's Command size as shown to the players (Mark, 18 Dec 2026: "no indication at all of
+   * the Command size for the Corps Commanders"): his hand plus the card of his own he played this turn, until his draw at
+   * the turn's end, as {@link #handShown}. CDG: the Corps Commanders' display holds one hand for the three seats.
+   */
+  public int corpsHandShown(Side s, String seat) {
+    int n = GrandBattle.hand(this, s, seat).size();
+    if (active == s && phase != Phase.OVER && !playedDiscarded && gbPlayed.contains(seat)) n++;   // (until the turn's end: then he draws)
+    return n;
+  }
   public Card effectiveCard() { return effective; }
   /** What a Counter-attack played now by side s would become (the other side's last card, its flanks mirrored), or null
    *  when it has nothing to copy. For the screen: its card's hover (#158). */

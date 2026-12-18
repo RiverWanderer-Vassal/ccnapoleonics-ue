@@ -4536,5 +4536,13 @@
  "ui.askNb.fmt.base": "2人用ゲーム",
  "ui.askNb.fmt.epic": "Epic、{0}人",
  "ui.askNb.fmt.gb": "Grand Battle、{0}人",
- "ui.askNb.fmt.solo": "ソロプレイ"
+ "ui.askNb.fmt.solo": "ソロプレイ",
+ "ui.panel.seatCnt.cmd": "{0}の{1}の指揮力：{2}",
+ "ui.panel.seatCnt.tac": "{0}の{1}の手札の戦術家カード：{2}",
+ "ui.panel.seatCnt.tag.CIC": "総",
+ "ui.panel.seatCnt.tag.L": "左",
+ "ui.panel.seatCnt.tag.C": "中",
+ "ui.panel.seatCnt.tag.R": "右",
+ "ui.panel.seatCnt.tag.SUB": "軍団",
+ "ui.panel.seatCnt.tag.PRU": "普"
 }

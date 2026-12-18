@@ -1,3 +1,30 @@
+0.1.421 (18 Dec 2026) - Each Corps Commander's hands in Grand Battles
+- Grand Battles: the side bars now show each commander's own hands, tagged CiC, L, C and R: the Commander in Chief's
+  Command size, and each Corps Commander's Command size and Tactician cards (before, one Tactician count for the whole
+  side and no Corps Commander Command size at all). Hover over a count for it in words. EPIC games with a Tactician hand
+  for each commander show them the same way.
+- Classic Vassal look: under the Commander in Chief's counters, a row for each Corps Commander with his green (Command)
+  and red (Tactician) counters.
+- On a crowded side bar the commanders' counts take the status line; the status stays in the bar's hover.
+- (0.1.419 was a dev build of this change without 0.1.420.)
+
+0.1.420 (18 Dec 2026) - Light graphics no longer bars a capable computer
+- Mark's 8-core 5K iMac had been judged too slow for the heavy graphics (Mark, 18 Dec 2026: "why would my imac ... have
+  been barred from heavier graphic options?"). Two faults in 0.1.396's test, both fixed:
+  - the start-up drawing was timed at the screen's own pixel count (a 5K screen is four times a laptop's), drawn in
+    memory by the processor, while the real screen is drawn by the graphics chip. It is now timed at the 13" laptop's
+    battlefield size on every computer;
+  - frames that drew the whole board again (each zoom step of the battle close-up, a board zoomed past the picture size,
+    the 3D view) counted as slow frames. Only frames that move pieces over the kept board picture count now.
+- A slow verdict saved by 0.1.396 is forgotten, so every computer is judged afresh. Preferences › Game Display ›
+  Graphics: Full still overrides any verdict.
+
+0.1.418 (18 Dec 2026) - Tilted blocks: more of each rear cavalry label, shorter shadows
+- Tilted 3D battlefield: in a cavalry file each block behind stands about 2 mm further right, so more of its face and
+  label shows beside the block in front (artillery as before).
+- Block shadows fall a little less steeply and not so far: a shadow reaches the foot of the label on the block behind
+  and stops there.
+
 0.1.417 (18 Dec 2026) - Leader beside his cavalry or artillery, tilted
 - Tilted 3D battlefield: a Leader attached to cavalry or artillery now stands one row back and to the left of the
   front block, so most of his block shows beside the file instead of hiding behind it, his name over his own block.

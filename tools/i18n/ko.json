@@ -4536,5 +4536,13 @@
  "ui.askNb.fmt.base": "2인 게임",
  "ui.askNb.fmt.epic": "Epic, {0}인",
  "ui.askNb.fmt.gb": "Grand Battle, {0}인",
- "ui.askNb.fmt.solo": "솔로 플레이"
+ "ui.askNb.fmt.solo": "솔로 플레이",
+ "ui.panel.seatCnt.cmd": "{0} {1} 지휘 규모: {2}",
+ "ui.panel.seatCnt.tac": "{0} {1} 손에 든 전술가 카드: {2}",
+ "ui.panel.seatCnt.tag.CIC": "총",
+ "ui.panel.seatCnt.tag.L": "좌",
+ "ui.panel.seatCnt.tag.C": "중",
+ "ui.panel.seatCnt.tag.R": "우",
+ "ui.panel.seatCnt.tag.SUB": "군단",
+ "ui.panel.seatCnt.tag.PRU": "프"
 }
