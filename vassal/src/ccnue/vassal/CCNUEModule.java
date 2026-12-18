@@ -4214,6 +4214,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** STANDARD (the heuristic player) or STRONGER (the look-ahead player). */
   String aiLevel() { String[] f = aiOption(); return f == null ? "STANDARD" : f[2]; }
   boolean aiThinking; int aiGen; long aiNext; Game aiFor; Object aiBot;
+  /** The computer's side in a game of 6 or 8 players: one bot for each of its commanders, each acting on its own (Mark, 18 Dec 2026). */
+  SeatBots aiSeats;
   /** The pause after each of the computer's steps (Preferences: Slow, Normal, Fast), in ms. */
   static final int[] AI_PACE_MS = { 2500, 1200, 400 };
   int aiPaceMs = AI_PACE_MS[1];
@@ -4243,7 +4245,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (game.anyManual()) return;   // the computer does not play while Manual is on (#282)
     // the board first shows each roll and its hits (Eylau playtest, 11 Nov 2026, [t3.4.80]): the computer waits for it
     if (panel != null && panel.board().busy() && System.currentTimeMillis() < aiNext + ccnue.ui.BoardCanvas.HOLD_MAX_MS) return;
-    if (aiFor != game) { aiFor = game; aiBot = null; aiAfterOwn = aiWaitedAt = aiRollsAt = -1; ccue.seat.BotSteps.SHARED.reset(); }
+    if (aiFor != game) { aiFor = game; aiBot = null; if (aiSeats != null) aiSeats.close(); aiSeats = null; aiAfterOwn = aiWaitedAt = aiRollsAt = -1; ccue.seat.BotSteps.SHARED.reset(); }
     // its timeline roll waits while the player reads the last turn's dice, until the player presses (Mark, MD15 v
     // BernaBot, 3 Dec 2026: "clearing the dice at end of turn before I can read them")
     if (d.kind == Decision.Kind.RESPOND && d.options.size() == 1 && "TIMELINE_ROLL".equals(d.options.get(0)) && !computerRollReleased()
@@ -4261,12 +4263,21 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       if (System.getProperty("ai.la.threads") == null) System.setProperty("ai.la.threads", String.valueOf(Math.max(2, Math.min(4, cores - 1))));
       aiBot = AiRecord.bernabot(threads, trees);
     }
-    aiThinking = true; final int gen = ++aiGen; final Game live = game; final List<String> hist = live.encodedHistory(); final Object bot = aiBot;
+    if (aiSeats == null && game.players() >= 6) {   // 6 or 8 players: a bot for each commander of its side (Mark, 18 Dec 2026; 59% of 300 paired 6-player games; at 4 players, 45%: one bot for now)
+      int cores = Runtime.getRuntime().availableProcessors();
+      aiSeats = new SeatBots(AiRecord.gameKey(game.encodedHistory()).hashCode(), Math.max(1, Math.min(3, cores - 1))); aiSeats.only = s;
+    }
+    aiThinking = true; final int gen = ++aiGen; final Game live = game; final List<String> hist = live.encodedHistory(); final Object bot = aiBot; final SeatBots seats = game.players() >= 6 ? aiSeats : null;
     if (panel != null) panel.refresh();
     Thread t = new Thread(() -> {
-      Action a = null; String why = ""; Throwable err = null;
+      Action a = null; String why = ""; Throwable err = null; List<Action> more = new ArrayList<>();
       try {
         Game copy = Game.replay(live.scenario, hist);
+        if (seats != null) {   // each commander's own bot; the step may hold a Dispatch before the decision
+          List<Action> l; synchronized (seats) { l = seats.stepActions(copy); }
+          if (!l.isEmpty()) { a = l.get(0); more.addAll(l.subList(1, l.size())); }
+          why = "";
+        } else {
         // the computer's Random comes from the game and the point reached (cc-ue-core docs/training-mode.md), so the record
         // replays its choice and reason exactly: training data and players' comments (ccnue.engine.AiRecord)
         Random rnd = ccue.ai.Coaching.botRandom(AiRecord.gameKey(hist), hist.size());
@@ -4274,14 +4285,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         else if (bot instanceof LookaheadBot) { a = ((LookaheadBot) bot).choose(copy, rnd); why = ((LookaheadBot) bot).reason(); }
         else if (bot instanceof TurnPlanner) { a = ((TurnPlanner) bot).choose(copy, rnd); why = ((TurnPlanner) bot).reason(); }
         else { a = ((HeuristicBot) bot).choose(copy, rnd); why = ((HeuristicBot) bot).reason(); }
+        }
       } catch (Throwable x) { err = x; }
-      final Action act = a; final String w = why; final Throwable fail = err;
+      final Action act = a; final String w = why; final Throwable fail = err; final List<Action> rest = more;
       SwingUtilities.invokeLater(() -> {
         aiThinking = false;
         if (gen != aiGen || game != live || game.historySize() != hist.size()) { if (panel != null) panel.refresh(); return; }   // undone or reloaded meanwhile
         aiNext = System.currentTimeMillis() + aiPaceMs;
         if (act == null) { aiNext += 3000; if (fail != null) panelFlash(I18n.t("ui.module.aiFailed", String.valueOf(fail))); if (panel != null) panel.refresh(); return; }
-        Runnable apply = () -> aiApply(act, w);
+        Runnable apply = () -> { aiApply(act, w); for (Action x : rest) if (game == live) aiApply(x, ""); };
         if (!ccue.seat.BotSteps.SHARED.mayStep()) {   // paused: held until Next move or Auto; dropped if the game moved meanwhile
           aiHeld = () -> { if (gen != aiGen || game != live || !game.encodedHistory().equals(hist)) { if (panel != null) panel.refresh(); return; } apply.run(); };
           if (panel != null) panel.refresh();
