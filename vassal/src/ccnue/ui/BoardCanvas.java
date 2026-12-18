@@ -4061,7 +4061,7 @@ public final class BoardCanvas extends JComponent {
           else g.drawImage(sh, (int) (bx - iw / 2) + 1, (int) (by - ih / 2) + 1, (int) iw, (int) ih, null);   // soft dark edge for contrast
         }
         if (figures) drawFigure(g, u, im, bx - iw / 2, by - ih / 2, iw, ih, fk++);   // striding while it moves
-        else drawArt(g, im, bx - iw / 2, by - ih / 2, iw, ih);   // to the sub-pixel: true size at any zoom
+        else { blockShadow(g, im, bx - iw / 2, by - ih / 2, sc); drawArt(g, im, bx - iw / 2, by - ih / 2, iw, ih); }   // to the sub-pixel: true size at any zoom
         noteArt(u.id, bx - iw / 2, by - ih / 2, iw, ih, sc, figures);
         double top = by - ih / 2 + ART_CLEAR * sc;   // (the art has a clear row above the block)
         if (Double.isNaN(unitTop) || top < unitTop) unitTop = top;
@@ -4549,8 +4549,76 @@ public final class BoardCanvas extends JComponent {
   static final double ART_RIGHT = ART_PAD_W - ART_CLEAR - ART_DEPTH_X;
   /** Each block stands one block's thickness plus 2 mm behind the one in front, in the same projection: art px across and up. */
   static final double STEP_X = (BLOCK_DEPTH_MM + 2) / 2 * Math.cos(ART_THETA) * ART_PX_PER_MM, STEP_Y = (BLOCK_DEPTH_MM + 2) / 2 * Math.sin(ART_THETA) * ART_PX_PER_MM;
-  /** Infantry two up: the gap between the two files (art px, 1.2 mm). */
-  static final double FILE_GAP = 1.2 * ART_PX_PER_MM;
+  /** Infantry two up: the gap between the two files' faces (art px): the left block's side face, 3.46 mm across, and
+   *  2.5 mm of open ground beyond it, so the two files stand clear of each other as on the GMT box (Mark, 18 Dec 2026:
+   *  "the infantry blocks are separated slightly"; it was 1.2 mm, the left block's side hidden by the right block). */
+  static final double FILE_GAP = ART_DEPTH_X + 2.5 * ART_PX_PER_MM;
+  /**
+   * Each block's shadow on the table (Mark, 18 Dec 2026, from the GMT box photograph: "an appropriate shadow for each
+   * block"): the light from the front left and above, so a block's shadow falls to its right and a little behind it,
+   * soft-edged, on the ground and on the lower part of a block standing behind it. Drawn in the block picture's own
+   * oblique projection (so it lies on the ground in the flat and the tilted views alike), just before the block, so
+   * the blocks behind (drawn earlier) take the shadow of the ones in front. SHADOW_RIGHT and SHADOW_BACK are the shadow's
+   * reach across and behind, per unit of the block's height.
+   */
+  static final double SHADOW_RIGHT = Double.parseDouble(System.getProperty("ccnue.shadowRight", "0.55")),
+      SHADOW_BACK = Double.parseDouble(System.getProperty("ccnue.shadowBack", "0.3")), SHADOW_BLUR_MM = 1.6;
+  static final int SHADOW_ALPHA = Integer.getInteger("ccnue.shadowAlpha", 150);
+  static boolean BLOCK_SHADOWS_ON = !Boolean.getBoolean("ccnue.noBlockShadows");
+  private static final Map<BufferedImage, Object[]> BLOCK_SHADOWS = Collections.synchronizedMap(new java.util.WeakHashMap<>());
+  /** The block picture's shadow (made once per picture, at the art's scale) drawn under it: im's top left at (x, y), scale sc. */
+  static void blockShadow(Graphics2D g, BufferedImage im, double x, double y, double sc) {
+    if (im == null || faceWidth(im) <= 0 || !BLOCK_SHADOWS_ON) return;
+    Object[] s = BLOCK_SHADOWS.computeIfAbsent(im, BoardCanvas::makeBlockShadow);
+    BufferedImage sh = (BufferedImage) s[0]; double ox = (Double) s[1], oy = (Double) s[2];
+    drawArt(g, sh, x + ox * sc, y + oy * sc, sh.getWidth() * sc, sh.getHeight() * sc);
+  }
+  /** {shadow picture, its left and top against the block picture's (art px)}. */
+  static Object[] makeBlockShadow(BufferedImage im) {
+    double fw = faceWidth(im), fh = im.getHeight() - ART_PAD_H, left = ART_CLEAR, foot = im.getHeight() - ART_CLEAR;
+    double backX = ART_DEPTH_X, backY = ART_DEPTH_Y;   // the block's 8 mm depth in the picture
+    double hmm = fh / ART_PX_PER_MM, back = SHADOW_BACK * hmm;   // mm behind the block's back face
+    double offX = SHADOW_RIGHT * fh + back / 2 * Math.cos(ART_THETA) * ART_PX_PER_MM, offY = -back / 2 * Math.sin(ART_THETA) * ART_PX_PER_MM;
+    double[][] foot4 = { {left, foot}, {left + fw, foot}, {left + fw + backX, foot - backY}, {left + backX, foot - backY} };
+    java.awt.geom.Area a = new java.awt.geom.Area();
+    for (int i = 0; i < 4; i++) {   // the footprint swept along the light: each edge's quad, and both ends
+      double[] p = foot4[i], q = foot4[(i + 1) % 4];
+      Path2D quad = new Path2D.Double(); quad.moveTo(p[0], p[1]); quad.lineTo(q[0], q[1]); quad.lineTo(q[0] + offX, q[1] + offY); quad.lineTo(p[0] + offX, p[1] + offY); quad.closePath();
+      a.add(new java.awt.geom.Area(quad));
+    }
+    int blur = (int) Math.round(SHADOW_BLUR_MM * ART_PX_PER_MM), pad = blur * 2 + 2;
+    Rectangle2D bb = a.getBounds2D();
+    int w = (int) Math.ceil(bb.getWidth()) + 2 * pad, h = (int) Math.ceil(bb.getHeight()) + 2 * pad;
+    BufferedImage m = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g = m.createGraphics(); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    g.translate(pad - bb.getX(), pad - bb.getY()); g.setColor(new Color(18, 22, 8, SHADOW_ALPHA)); g.fill(a); g.dispose();
+    // soft edges: three box blurs (near enough a Gaussian), the darkest under the block's foot
+    for (int k = 0; k < 3; k++) m = boxBlur(m, blur / 2);
+    return new Object[] { m, bb.getX() - pad, bb.getY() - pad };
+  }
+  /** A box blur of radius r on an ARGB picture (premultiplied: the colour stays even where it fades). */
+  static BufferedImage boxBlur(BufferedImage src, int r) {
+    if (r < 1) return src;
+    int w = src.getWidth(), h = src.getHeight(); int[] in = src.getRGB(0, 0, w, h, null, 0, w), out = new int[in.length];
+    for (int pass = 0; pass < 2; pass++) {
+      boolean horiz = pass == 0;
+      int lines = horiz ? h : w, len = horiz ? w : h;
+      for (int l = 0; l < lines; l++) {
+        long sa = 0, sr = 0, sg = 0, sb = 0; int n = 0;
+        for (int i = -r; i <= len - 1 + r; i++) {
+          if (i + r < len && i + r >= 0) { int c = in[horiz ? l * w + i + r : (i + r) * w + l]; int al = c >>> 24; sa += al; sr += ((c >> 16) & 255) * al; sg += ((c >> 8) & 255) * al; sb += (c & 255) * al; }
+          n = Math.min(i + r, len - 1) - Math.max(i - r, 0) + 1;
+          if (i - r - 1 >= 0 && i - r - 1 < len) { int c = in[horiz ? l * w + i - r - 1 : (i - r - 1) * w + l]; int al = c >>> 24; sa -= al; sr -= ((c >> 16) & 255) * al; sg -= ((c >> 8) & 255) * al; sb -= (c & 255) * al; }
+          if (i >= 0 && i < len) {
+            int al = (int) (sa / (2 * r + 1)); int idx = horiz ? l * w + i : i * w + l;
+            out[idx] = sa == 0 ? 0 : (al << 24) | ((int) (sr / sa) << 16) | ((int) (sg / sa) << 8) | (int) (sb / sa);
+          }
+        }
+      }
+      if (pass == 0) { int[] t = in; in = out; out = t; }
+    }
+    BufferedImage d = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB); d.setRGB(0, 0, w, h, out, 0, w); return d;
+  }
   /** The block picture as drawn (kept as a seam: the pictures are now drawn to the block's true depth, nothing to narrow). */
   static BufferedImage slim(BufferedImage im) { return im; }
   /** Draws a picture at a position and size given to the sub-pixel (drawImage's int box truncates a block by up to one
@@ -4861,7 +4929,8 @@ public final class BoardCanvas extends JComponent {
         }
         return;
       } else {
-        if (figures) drawFigure(g, l, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, 1); else drawArt(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih);
+        if (figures) drawFigure(g, l, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, 1);
+        else { blockShadow(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc); drawArt(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih); }
         noteArt(l.id, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, sc, figures);
         if (!figures) honorFace(g, l, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc);
       }
