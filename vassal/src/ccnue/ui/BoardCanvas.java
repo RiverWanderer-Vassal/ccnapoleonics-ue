@@ -4051,7 +4051,7 @@ public final class BoardCanvas extends JComponent {
     double frontX = Double.NaN, frontY = 0, frontW = 0, frontH = 0;   // the front-right block (for the strength number)
     BufferedImage sh = figures && im != null ? shadowOf(key, im) : null;
     int fk = 0, bi = 0;
-    double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, twoUp(u), faceWidth(im) / ART_PX_PER_MM, unitWithLeader) : null;
+    double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, twoUp(u), faceWidth(im) / ART_PX_PER_MM, unitWithLeader, fileMore(u)) : null;
     double sc0 = sc;
     for (double[] o : f) {
       double bx = p.getX() + o[0] * R * spreadX, by = p.getY() + o[1] * R * spreadY;
@@ -4608,7 +4608,7 @@ public final class BoardCanvas extends JComponent {
   }
   /** Ground between the two infantry files, and between a block and the one behind it (mm). */
   static final double GROUND_FILE_GAP = 5.0, GROUND_ROW_GAP = 3.0, GROUND_SHIFT = 0.28, GROUND_MARGIN_MM = 1.5, GROUND_REAR_SHOW = 2.5,
-      /** A single file (cavalry, artillery): this much more of each rear block's face and label beside the one in front (Mark, 18 Dec 2026: "about 2mm"). */
+      /** A cavalry file: this much more of each rear block's face and label beside the one in front (Mark, 18 Dec 2026: "about 2mm"). */
       GROUND_FILE_MORE = 2.0;
   /** How far an attached Leader beside a single file stands in behind its front block (mm). */
   static final double LEADER_TUCK_MM = 6;
@@ -4620,9 +4620,12 @@ public final class BoardCanvas extends JComponent {
    * block's footprint (its face by its 8 mm depth) to lie inside the hex with GROUND_MARGIN_MM clear, the whole set
    * centred. leader: one more entry, last, for an attached Leader's 22 mm block, behind the unit at its left.
    */
-  static double[][] groundForm(int n0, boolean twoUp, double w, boolean leader) {
+  /** The extra face shown by each rear block of this unit's single file (mm): cavalry only (Mark, 18 Dec 2026: artillery
+   *  "is ok"). */
+  static double fileMore(Piece u) { return u.type.arm == Arm.CAVALRY ? GROUND_FILE_MORE : 0; }
+  static double[][] groundForm(int n0, boolean twoUp, double w, boolean leader, double more) {
     final int n = Math.max(1, Math.min(n0, 6));
-    String key = n + (twoUp ? "t" : "f") + Math.round(w * 10) + (leader ? "L" : "");
+    String key = n + (twoUp ? "t" : "f") + Math.round(w * 10) + (leader ? "L" : "") + "m" + Math.round(more * 10);
     return GROUND.computeIfAbsent(key, k0 -> {
       double rr = R - GROUND_MARGIN_MM * UNITS_PER_MM / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6);
       double[][] best = null;
@@ -4632,7 +4635,7 @@ public final class BoardCanvas extends JComponent {
       for (double k = 1; k >= -0.95; k -= 0.05) {
         double kk = Math.max(k, 0), show = k >= 0 ? GROUND_REAR_SHOW : GROUND_REAR_SHOW * (1 + k);   // close up the rows first, then the strip
         double back = BLOCK_DEPTH_MM + GROUND_ROW_GAP * kk;
-        double right = twoUp ? side + show : side + (GROUND_SHIFT * w - side + GROUND_FILE_MORE) * (k >= 0 ? 1 : Math.max(1 + k, 0.2)), fileGap = twoUp ? Math.max(GROUND_FILE_GAP * Math.max(kk, 0.6), right + 1) : 0;
+        double right = twoUp ? side + show : side + (GROUND_SHIFT * w - side + more) * (k >= 0 ? 1 : Math.max(1 + k, 0.2)), fileGap = twoUp ? Math.max(GROUND_FILE_GAP * Math.max(kk, 0.6), right + 1) : 0;
         List<double[]> l = new ArrayList<>(); List<Double> wd = new ArrayList<>();
         int deep = twoUp ? (n + 1) / 2 : n;
         for (int r = deep - 1; r >= 0; r--)
@@ -5021,7 +5024,7 @@ public final class BoardCanvas extends JComponent {
       } else {
         if (!figures && attached && leaderOf != null && leaderGround != null && groundStanding()) {   // tilted: on the ground behind his unit
           BufferedImage ui = slim(Art.get("mini_" + artName(leaderOf) + ".png"));
-          double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), twoUp(leaderOf), faceWidth(ui) / ART_PX_PER_MM, true);
+          double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), twoUp(leaderOf), faceWidth(ui) / ART_PX_PER_MM, true, fileMore(leaderOf));
           if (gf != null) {
             double[] st = standOn(leaderGround, gf[gf.length - 1], im, sc); sc = st[2]; iw = im.getWidth() * sc; ih = im.getHeight() * sc;
             p = new Point2D.Double(st[0], st[1] + 4); leaderStoodAt = p; leaderBeside = !twoUp(leaderOf); leaderScale = sc;

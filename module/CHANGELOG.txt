@@ -1,6 +1,6 @@
-0.1.418 (18 Dec 2026) - Tilted blocks: more of each rear cavalry and artillery label, shorter shadows
-- Tilted 3D battlefield: in a cavalry or artillery file each block behind stands about 2 mm further right, so more of
-  its face and label shows beside the block in front.
+0.1.418 (18 Dec 2026) - Tilted blocks: more of each rear cavalry label, shorter shadows
+- Tilted 3D battlefield: in a cavalry file each block behind stands about 2 mm further right, so more of its face and
+  label shows beside the block in front (artillery as before).
 - Block shadows fall a little less steeply and not so far: a shadow reaches the foot of the label on the block behind
   and stops there.
 
