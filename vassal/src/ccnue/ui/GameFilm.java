@@ -1413,13 +1413,29 @@ public final class GameFilm {
       long t0 = Clock.now() + 400, end = Clock.now() + ms - 500; int k = 0;
       List<Piece> moved = new ArrayList<>();
       for (Piece pc : g.pieces()) { Board.Hex h0 = was.get(pc.id); if (h0 != null && !pc.gone && pc.hex != null && !h0.equals(pc.hex)) moved.add(pc); }
-      long step = moved.isEmpty() ? 0 : Math.min(160, 1600 / moved.size());
-      for (Piece pc : moved) b.filmArrows.add(new Object[] { b.centre(was.get(pc.id)), b.centre(pc.hex), t0 + step * k++, end, BoardCanvas.nationColour(pc.nation) });
+      // one thick arrow per army and section where two or more units went that way (the original video thread: "thick
+      // per-section advance and retire arrows"), a thin one for a unit on its own
+      Map<String, List<Piece>> bySection = new LinkedHashMap<>();
+      for (Piece pc : moved) {
+        Board.Hex h0 = was.get(pc.id); java.util.EnumSet<Board.Section> sec = g.board.screenSections(h0);
+        bySection.computeIfAbsent(pc.side + "/" + (sec.isEmpty() ? "" : sec.iterator().next()), x -> new ArrayList<>()).add(pc);
+      }
+      long step = bySection.isEmpty() ? 0 : Math.min(400, 1600 / bySection.size());
+      for (List<Piece> grp : bySection.values()) {
+        double fx = 0, fy = 0, tx = 0, ty = 0;
+        for (Piece pc : grp) { java.awt.geom.Point2D a = b.centre(was.get(pc.id)), z = b.centre(pc.hex); fx += a.getX(); fy += a.getY(); tx += z.getX(); ty += z.getY(); }
+        int n = grp.size();
+        if (n == 1) { Piece pc = grp.get(0); b.filmArrows.add(new Object[] { b.centre(was.get(pc.id)), b.centre(pc.hex), t0 + step * k++, end, BoardCanvas.nationColour(pc.nation) }); continue; }
+        b.filmArrows.add(new Object[] { new java.awt.geom.Point2D.Double(fx / n, fy / n), new java.awt.geom.Point2D.Double(tx / n, ty / n), t0 + step * k++, end,
+            BoardCanvas.nationColour(grp.get(0).nation), Math.min(3.0, 1.6 + 0.2 * n) });
+      }
       long cross = t0 + step * k + 300;
       if (Boolean.getBoolean("film.debug")) System.out.println("SEGUE moved " + moved.size() + " was " + was.size() + " arrows " + b.filmArrows.size() + " at " + Clock.now());
       for (Piece pc : g.pieces()) { Board.Hex h0 = was.get(pc.id); if (h0 != null && (pc.gone || pc.hex == null)) b.filmCrosses.add(new Object[] { b.centre(h0), cross, end }); }
       f.showHeadline(told.head, ms);
     }
+    /** Moves played as waves: highlights films (Overview and Extended). */
+    boolean waves() { return "highlights".equals(System.getProperty("mode")); }
     @Override public void endInterlude() { f.p.board.filmArrows.clear(); f.p.board.filmCrosses.clear(); }
     @Override public ccue.film.FilmRun.Step play(int at) {
       int applied = at, step0 = applied, lines0 = g.log().size(), rolls0 = g.rolls.size();
@@ -1431,6 +1447,18 @@ public final class GameFilm {
         Action nx = Action.decode(hist.get(applied)); if (nx.type != Action.Type.ORDER && nx.type != Action.Type.UNORDER) break;
         g.applyRecorded(nx); applied++;
       }
+      // highlights: a run of moves is one wave (Mark, 17 Dec 2026: "the overview needs to be more aggressive in
+      // summarising the longer movement sequences"): the moves walk out together, the order they were made in kept in
+      // the strip, one hold; never past an attack, a card or anything else (the film never cuts into a fight)
+      int wave = 1;
+      if (act.type == Action.Type.MOVE && waves()) {
+        while (applied < hist.size() && wave < WAVE_MAX) {
+          Action nx = Action.decode(hist.get(applied)); if (nx.type != Action.Type.MOVE) break;
+          try { g.applyRecorded(nx); } catch (RuntimeException e) { if (!repeatsRecent(hist, applied)) throw e; }
+          applied++; wave++;
+        }
+      }
+      f.p.board.filmBurst = applied - step0;
       int[] sentences = new int[1];
       // a correction made with the rules off (OVERRIDE) is the end result of the step before it, never a step of its
       // own, and the film never shows the rules off (Mark, 2 Dec 2026: "It should have consolidated that correction
@@ -1445,7 +1473,7 @@ public final class GameFilm {
       List<String> caption = captionLines(g, lines0, sentences);
       if (folded) { List<String> heads = new ArrayList<>(); for (Iterator<String> it = caption.iterator(); it.hasNext(); ) { String c = it.next(); if (TURN_HEAD.matcher(c).matches()) { heads.add(c); it.remove(); } } caption.addAll(heads); }
       CStep s = new CStep(applied, caption);
-      s.act = act; s.step0 = step0; s.sentences = sentences[0]; s.newRolls = g.rolls.size() - rolls0;
+      s.act = act; s.step0 = step0; s.sentences = wave > 1 ? Math.min(sentences[0], 2) : sentences[0]; s.newRolls = g.rolls.size() - rolls0;
       List<List<Callout>> calls = calloutsIn(g, lines0, rolls0);
       s.call = calls.get(0).isEmpty() ? null : calls.get(0).get(0); s.after = calls.get(1);
       s.floor = g.turnRollStart > rolls0 && s.newRolls > 0 ? rolls0 : -1;   // dice thrown before the turn ended in this step
@@ -1506,6 +1534,8 @@ public final class GameFilm {
     return c.get(new Random().nextInt(c.size()));
   }
   /** Words read a second in an interlude's story; its shortest and longest time on screen. */
+  /** The most moves one wave of a highlights film walks out together. */
+  static final int WAVE_MAX = 12;
   static final double TALE_WORDS_S = 3.2; static final long SEGUE_MIN_MS = 5000, SEGUE_MAX_MS = 11000;
   /** Whether the step at {@code i} repeats one of the three before it (an action the table sent twice). */
   static boolean repeatsRecent(List<String> hist, int i) {
