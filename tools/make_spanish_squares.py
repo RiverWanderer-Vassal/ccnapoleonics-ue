@@ -23,7 +23,7 @@ def main():
     for k in range(4):
         c = im.crop((X0 + 2, YS[k] + 2, X1 - 1, YS[k + 1] - 1)).resize((60, 60), Image.LANCZOS)
         p = os.path.join(out, "square_SPA_%d.png" % (k + 1))
-        c.convert("RGBA").save(p)
+        c = c.convert("RGBA"); c.info.pop("icc_profile", None); c.save(p)   # no ICC profile: the packager repacks losslessly
         print("wrote", p)
 
 if __name__ == "__main__":
