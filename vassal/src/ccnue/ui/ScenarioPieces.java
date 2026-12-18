@@ -222,7 +222,7 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     }
   }
   static BufferedImage bridgePiece;
-  /** GMT's bridge alone, cut from its river tile: its grey stonework and what joins it that is neither grass nor water. */
+  /** GMT's bridge cut from its river tile: its grey stonework, what joins it that is neither grass nor water, and a little of the river. */
   static BufferedImage bridgePiece() {
     if (bridgePiece != null) return bridgePiece;
     BufferedImage t = Art.get("tile_RiverBridge.png"); if (t == null) return null;
@@ -242,8 +242,16 @@ final class ScenarioPieces extends JComponent implements Scrollable {
       }
       m = n;
     }
+    // a short stretch of its river either side, fading out, so it reads as a bridge (Mark, 18 Dec 2026)
+    double sx = 0; int sn = 0; for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) if (m[y][x]) { sx += x; sn++; }
+    double cx = sn > 0 ? sx / sn : w / 2.0, half = w * 0.29, fade = w * 0.077;
     BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) if (m[y][x]) im.setRGB(x, y, c[y][x]);
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+      int p = c[y][x];
+      if (m[y][x]) { im.setRGB(x, y, p); continue; }
+      int a = p >>> 24, r = (p >> 16) & 255, b = p & 255; double d = Math.abs(x - cx);
+      if (a > 128 && b > r + 15 && d <= half) im.setRGB(x, y, ((int) (255 * Math.min(1, (half - d) / fade)) << 24) | (p & 0xffffff));
+    }
     return bridgePiece = im;
   }
   /** List the field works apart from the terrain under them (kept for the Vassal session once set, as the zoom). */
