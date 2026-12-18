@@ -4536,5 +4536,13 @@
  "ui.askNb.fmt.base": "partida a dos jugadores",
  "ui.askNb.fmt.epic": "Epic, {0} jugadores",
  "ui.askNb.fmt.gb": "Grand Battle, {0} jugadores",
- "ui.askNb.fmt.solo": "solitario"
+ "ui.askNb.fmt.solo": "solitario",
+ "ui.panel.seatCnt.cmd": "{0}, {1}: tamaño de mando {2}",
+ "ui.panel.seatCnt.tac": "{0}, {1}: cartas de Táctico en mano {2}",
+ "ui.panel.seatCnt.tag.CIC": "CJ",
+ "ui.panel.seatCnt.tag.L": "I",
+ "ui.panel.seatCnt.tag.C": "C",
+ "ui.panel.seatCnt.tag.R": "D",
+ "ui.panel.seatCnt.tag.SUB": "Cpo",
+ "ui.panel.seatCnt.tag.PRU": "Pr"
 }

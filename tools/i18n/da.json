@@ -4536,5 +4536,13 @@
  "ui.askNb.fmt.base": "spil for to",
  "ui.askNb.fmt.epic": "Epic, {0} spillere",
  "ui.askNb.fmt.gb": "Grand Battle, {0} spillere",
- "ui.askNb.fmt.solo": "solospil"
+ "ui.askNb.fmt.solo": "solospil",
+ "ui.panel.seatCnt.cmd": "{0} {1}: kommandostørrelse {2}",
+ "ui.panel.seatCnt.tac": "{0} {1}: taktikerkort på hånden {2}",
+ "ui.panel.seatCnt.tag.CIC": "ØK",
+ "ui.panel.seatCnt.tag.L": "V",
+ "ui.panel.seatCnt.tag.C": "C",
+ "ui.panel.seatCnt.tag.R": "H",
+ "ui.panel.seatCnt.tag.SUB": "Kps",
+ "ui.panel.seatCnt.tag.PRU": "Pr"
 }

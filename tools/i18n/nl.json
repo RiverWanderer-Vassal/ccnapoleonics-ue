@@ -4536,5 +4536,13 @@
  "ui.askNb.fmt.base": "spel voor twee",
  "ui.askNb.fmt.epic": "Epic, {0} spelers",
  "ui.askNb.fmt.gb": "Grand Battle, {0} spelers",
- "ui.askNb.fmt.solo": "solo"
+ "ui.askNb.fmt.solo": "solo",
+ "ui.panel.seatCnt.cmd": "{0} {1}: commandogrootte {2}",
+ "ui.panel.seatCnt.tac": "{0} {1}: tacticuskaarten in de hand {2}",
+ "ui.panel.seatCnt.tag.CIC": "OB",
+ "ui.panel.seatCnt.tag.L": "L",
+ "ui.panel.seatCnt.tag.C": "M",
+ "ui.panel.seatCnt.tag.R": "R",
+ "ui.panel.seatCnt.tag.SUB": "Kps",
+ "ui.panel.seatCnt.tag.PRU": "Pr"
 }

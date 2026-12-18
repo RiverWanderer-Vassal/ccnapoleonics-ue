@@ -1,3 +1,13 @@
+0.1.421 (18 Dec 2026) - Each Corps Commander's hands in Grand Battles
+- Grand Battles: the side bars now show each commander's own hands, tagged CiC, L, C and R: the Commander in Chief's
+  Command size, and each Corps Commander's Command size and Tactician cards (before, one Tactician count for the whole
+  side and no Corps Commander Command size at all). Hover over a count for it in words. EPIC games with a Tactician hand
+  for each commander show them the same way.
+- Classic Vassal look: under the Commander in Chief's counters, a row for each Corps Commander with his green (Command)
+  and red (Tactician) counters.
+- On a crowded side bar the commanders' counts take the status line; the status stays in the bar's hover.
+- (0.1.419 was a dev build of this change without 0.1.420.)
+
 0.1.420 (18 Dec 2026) - Light graphics no longer bars a capable computer
 - Mark's 8-core 5K iMac had been judged too slow for the heavy graphics (Mark, 18 Dec 2026: "why would my imac ... have
   been barred from heavier graphic options?"). Two faults in 0.1.396's test, both fixed:

@@ -3436,15 +3436,43 @@ public final class GamePanel extends JPanel {
    *  hover. kind: CMD and TAC are hands (their deck's back), IW, GU and BM counters. */
   static final class Count {
     final String kind, words; final int n;
-    Count(String kind, int n, String words) { this.kind = kind; this.n = n; this.words = words; }
+    /** The seat whose hand it is ("CIC", "L", "C", "R"...), or null: the side's one hand. */
+    final String seat;
+    Count(String kind, int n, String words) { this(kind, n, words, null); }
+    Count(String kind, int n, String words, String seat) { this.kind = kind; this.n = n; this.words = words; this.seat = seat; }
   }
+  /** The seats whose hands are shown one by one: Grand Battles (each Corps Commander's Command hand and Tactician cards)
+   *  and EPIC with private Tactician hands (Mark, 18 Dec 2026: "In Grand Battle, the tactician card count is amalgamated
+   *  and there no indication at all of the Command size for the Corps Commanders"). Empty: the side's hands as one. */
+  static List<String> handSeats(Game g) {
+    List<String> corps = g.corpsSeats(); boolean tac = g.gmtDeck() && g.privateTac();
+    if (corps.isEmpty() && !tac) return Collections.emptyList();
+    List<String> l = new ArrayList<>(); l.add("CIC");
+    for (String x : corps) if (!l.contains(x)) l.add(x);
+    if (tac) for (String x : g.tacPlaySeats()) if (!l.contains(x)) l.add(x);
+    return l;
+  }
+  /** The short tag before a seat's counts on a side bar ("CiC", "L", "C", "R"). */
+  static String seatTag(String seat) { return I18n.t("ui.panel.seatCnt.tag." + seat); }
   static List<Count> counts(Game g, Side s) {
     List<Count> l = new ArrayList<>();
     // the hover says what the number is (Rolica playtest, 22 Nov 2026, [t4.1.154]: "convey clearly that the number is the
     // Command size for that side (state side) ... Similar for the Tactician card number, except that is always the number
     // of cards in hand")
-    l.add(new Count("CMD", g.handShown(s), I18n.t("ui.panel.cnt.cmdSize", I18n.side(g, s), g.handShown(s))));   // with the card played this turn (Game.handShown)
-    if (g.gmtDeck()) l.add(new Count("TAC", g.tacticianHand(s).size(), I18n.t("ui.panel.cnt.tacHand", I18n.side(g, s), g.tacticianHand(s).size())));
+    List<String> seats = handSeats(g);
+    if (seats.isEmpty()) {
+      l.add(new Count("CMD", g.handShown(s), I18n.t("ui.panel.cnt.cmdSize", I18n.side(g, s), g.handShown(s))));   // with the card played this turn (Game.handShown)
+      if (g.gmtDeck()) l.add(new Count("TAC", g.tacticianHand(s).size(), I18n.t("ui.panel.cnt.tacHand", I18n.side(g, s), g.tacticianHand(s).size())));
+    } else {   // each commander's own hands, tagged with his seat (Grand Battles, EPIC with private Tactician hands)
+      List<String> corps = g.corpsSeats(), tacs = g.gmtDeck() && g.privateTac() ? g.tacPlaySeats() : Collections.<String>emptyList();
+      for (String x : seats) {
+        String who = I18n.t("seat." + x);
+        int cmd = "CIC".equals(x) ? g.handShown(s) : corps.contains(x) ? g.corpsHandShown(s, x) : -1;
+        if (cmd >= 0) l.add(new Count("CMD", cmd, I18n.t("ui.panel.seatCnt.cmd", I18n.side(g, s), who, cmd), x));
+        if (tacs.contains(x)) { int t = g.tacticianHand(s, x).size(); l.add(new Count("TAC", t, I18n.t("ui.panel.seatCnt.tac", I18n.side(g, s), who, t), x)); }
+        else if (g.gmtDeck() && !g.privateTac() && "CIC".equals(x)) l.add(new Count("TAC", g.tacticianHand(s).size(), I18n.t("ui.panel.cnt.tacHand", I18n.side(g, s), g.tacticianHand(s).size()), x));
+      }
+    }
     // a side that starts with none but gains them (MD15: the Prussians bring 1 on arrival; Mark's game, 30 Nov 2026:
     // "Iron Will not displayed")
     if (g.scenario.ironWill.containsKey(s) || g.scenario.ironWillPrussian.contains(s) || g.ironWill(s) > 0) l.add(new Count("IW", g.ironWill(s), I18n.t("ui.panel.cnt.iw", g.ironWill(s))));
@@ -3469,17 +3497,35 @@ public final class GamePanel extends JPanel {
       Graphics2D g2 = out.createGraphics(); g2.drawImage(sc, 0, 0, null); g2.dispose(); return out;
     });
   }
+  /** The seat tag's type (the counts' type, lighter and smaller). */
+  static Font tagFont(boolean compact) { return new Font("SansSerif", Font.BOLD, compact ? 9 : 11); }
+  /** The width of k's seat tag where it starts a seat's group (after prev), else 0. */
+  static int tagW(FontMetrics tfm, Count k, Count prev) {
+    if (k.seat == null || (prev != null && k.seat.equals(prev.seat))) return 0;
+    return tfm.stringWidth(seatTag(k.seat)) + 3;
+  }
   static int countsWidth(Graphics2D gr, List<Count> l, boolean compact) {
-    int w = 0; FontMetrics fm = gr.getFontMetrics(countFont(compact));
-    for (Count k : l) w += (w > 0 ? (compact ? 6 : 8) : 0) + iconW(k, compact) + 3 + fm.stringWidth(String.valueOf(k.n));
+    int w = 0; FontMetrics fm = gr.getFontMetrics(countFont(compact)), tfm = gr.getFontMetrics(tagFont(compact)); Count prev = null;
+    for (Count k : l) {
+      int tw = tagW(tfm, k, prev);
+      w += (w > 0 ? (compact ? 6 : 8) + (tw > 0 && prev != null ? (compact ? 4 : 6) : 0) : 0) + tw + iconW(k, compact) + 3 + fm.stringWidth(String.valueOf(k.n));
+      prev = k;
+    }
     return w;
   }
   /** The icons from x along the text's baseline; each one's hover in words through tip. Returns the width used. */
   static int paintCounts(Graphics2D gr, List<Count> l, int x, int baseY, boolean compact, java.util.function.BiConsumer<Rectangle, String> tip) {
     Font f = countFont(compact); FontMetrics fm = gr.getFontMetrics(f);
-    int ih = compact ? 13 : 15, x0 = x;
+    int ih = compact ? 13 : 15, x0 = x; FontMetrics tfm = gr.getFontMetrics(tagFont(compact)); Count prev = null;
     for (Count k : l) {
-      if (x > x0) x += compact ? 6 : 8;
+      int tw = tagW(tfm, k, prev);
+      if (x > x0) x += (compact ? 6 : 8) + (tw > 0 && prev != null ? (compact ? 4 : 6) : 0);   // a little more between seats
+      prev = k;
+      if (tw > 0) {   // the seat's tag, then its hands
+        gr.setFont(tagFont(compact)); gr.setColor(new Color(255, 230, 160)); gr.drawString(seatTag(k.seat), x, baseY);
+        if (tip != null) tip.accept(new Rectangle(x - 2, baseY - ih, tw, ih + 4), "<b>" + esc(I18n.t("seat." + k.seat)) + "</b>");
+        x += tw;
+      }
       int iw = iconW(k, compact), top = baseY - ih + 2;
       Graphics2D q = (Graphics2D) gr.create(); q.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
       q.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
@@ -3600,6 +3646,10 @@ public final class GamePanel extends JPanel {
    */
   final class LeaderColumn extends JComponent {
     static final int W = 84, PW = 60, PH = 72, CNT_W = 26, CNT_H = 22;   // one sideways card's length and a small margin
+    /** A Corps Commander's row of counters (Grand Battles): smaller counters. */
+    static final int ROW_W = 21, ROW_H = 17;
+    /** The seat rows' places and their words, for the hover. */
+    final List<Object[]> seatTips = new ArrayList<>();
     final Map<Side, Rectangle> spots = new EnumMap<>(Side.class), cmdSpots = new EnumMap<>(Side.class), tacSpots = new EnumMap<>(Side.class);
     /** Each side's square slots as drawn, by slot index. */
     final Map<Side, List<Rectangle>> slotSpots = new EnumMap<>(Side.class);
@@ -3719,6 +3769,7 @@ public final class GamePanel extends JPanel {
     }
     @Override public String getToolTipText(MouseEvent e) {
       Game g = c.game(); if (g == null) return null;
+      for (Object[] t : seatTips) if (((Rectangle) t[0]).contains(e.getPoint())) return Tip.wrap((String) t[1]);   // a commander's row
       java.util.function.Function<String, String> esc = x -> x.replace("&", "&amp;").replace("<", "&lt;");
       for (Side s : Side.values()) {
         if (contains(cmdSpots, s, e.getPoint()) || contains(tacSpots, s, e.getPoint())) return null;   // the cards themselves, or nothing
@@ -3742,7 +3793,7 @@ public final class GamePanel extends JPanel {
       Graphics2D gr = (Graphics2D) g0.create(); gr.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
       gr.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
       gr.setColor(DARK); gr.fillRect(0, 0, getWidth(), getHeight());
-      Game g = c.game(); spots.clear(); cmdSpots.clear(); tacSpots.clear(); slotSpots.clear(); if (g == null) { gr.dispose(); return; }
+      Game g = c.game(); spots.clear(); cmdSpots.clear(); tacSpots.clear(); slotSpots.clear(); seatTips.clear(); if (g == null) { gr.dispose(); return; }
       Side top = board.flipped ? Side.BOTTOM : Side.TOP;   // the side whose baseline is at the top of the screen
       int half = getHeight() / 2;
       for (Side s : new Side[] { top, top.other() }) {
@@ -3755,7 +3806,11 @@ public final class GamePanel extends JPanel {
         if (por == null) por = topBar.leaderPortrait(g.scenario.sideNation.get(s));
         if (por == null) por = topBar.sideFlags(g, s);
         int clockH = c.clockText(s) != null ? 18 : 0;
-        int x = 6 + (W - 6 - PW) / 2, y = up ? 14 : getHeight() - 14 - PH - 26 - clockH;
+        // Grand Battles / EPIC with private Tactician hands: a row for each other commander under the CIC's counters
+        List<Count> seatRows = new ArrayList<>(); for (Count k : counts(g, s)) if (k.seat != null && !"CIC".equals(k.seat)) seatRows.add(k);
+        List<String> rowSeats = new ArrayList<>(); for (Count k : seatRows) if (!rowSeats.contains(k.seat)) rowSeats.add(k.seat);
+        int rowsH = rowSeats.size() * (ROW_H + 2);
+        int x = 6 + (W - 6 - PW) / 2, y = up ? 14 : getHeight() - 14 - PH - 26 - clockH - rowsH;
         Rectangle r = new Rectangle(x, y, PW, PH); spots.put(s, r);
         gr.setColor(Color.BLACK); gr.fillRect(r.x - 1, r.y - 1, r.width + 2, r.height + 2);
         if (por != null) {   // the portrait filling its frame, cut to fit (top kept: the face)
@@ -3767,12 +3822,26 @@ public final class GamePanel extends JPanel {
         // the card counters: Command (green) and Tactician (red), as Epic's
         int cy = y + PH + 4; Font f = new Font("Dialog", Font.BOLD, 16); gr.setFont(f);
         counter(gr, x, cy, new Color(33, 73, 6), String.valueOf(g.hand(s).size())); cmdSpots.put(s, new Rectangle(x, cy, CNT_W, CNT_H));
-        if (g.gmtDeck()) { counter(gr, x + PW - CNT_W, cy, new Color(153, 0, 51), String.valueOf(g.tacticianHand(s).size())); tacSpots.put(s, new Rectangle(x + PW - CNT_W, cy, CNT_W, CNT_H)); }
+        int cicTac = !g.gmtDeck() ? -1 : rowSeats.isEmpty() ? g.tacticianHand(s).size() : g.tacPlaySeats().contains("CIC") ? g.tacticianHand(s, "CIC").size() : -1;
+        if (cicTac >= 0) { counter(gr, x + PW - CNT_W, cy, new Color(153, 0, 51), String.valueOf(cicTac)); tacSpots.put(s, new Rectangle(x + PW - CNT_W, cy, CNT_W, CNT_H)); }
+        // the other commanders' rows: his seat, his Command hand (green) and Tactician cards (red), small
+        int ry = cy + CNT_H + 3;
+        for (String seat : rowSeats) {
+          gr.setFont(new Font("Dialog", Font.BOLD, 11)); gr.setColor(new Color(255, 230, 160));
+          String tag = seatTag(seat); gr.drawString(tag, x, ry + ROW_H - 5);
+          seatTips.add(new Object[] { new Rectangle(x, ry, PW - 2 * (ROW_W + 2), ROW_H), I18n.t("seat." + seat) });
+          for (Count k : seatRows) if (seat.equals(k.seat)) {
+            int cx = k.kind.equals("TAC") ? x + PW - ROW_W : x + PW - 2 * ROW_W - 3;
+            smallCounter(gr, cx, ry, k.kind.equals("TAC") ? new Color(153, 0, 51) : new Color(33, 73, 6), String.valueOf(k.n));
+            seatTips.add(new Object[] { new Rectangle(cx, ry, ROW_W, ROW_H), k.words });
+          }
+          ry += ROW_H + 2;
+        }
         String clock = c.clockText(s);
-        if (clock != null) { gr.setFont(new Font("Dialog", Font.PLAIN, 11)); gr.setColor(new Color(0xe8e0c8)); gr.drawString(clock, x, cy + 22 + 14); }
+        if (clock != null) { gr.setFont(new Font("Dialog", Font.PLAIN, 11)); gr.setColor(new Color(0xe8e0c8)); gr.drawString(clock, x, cy + 22 + rowsH + 14); }
         // the square track, from the commander towards the middle
-        int room = up ? half - (cy + CNT_H + clockH + 12) - 6 : (y - 12) - (half + 6);
-        paintSquares(gr, g, s, up, up ? cy + CNT_H + clockH + 12 : y - 12, room);
+        int room = up ? half - (cy + CNT_H + rowsH + clockH + 12) - 6 : (y - 12) - (half + 6);
+        paintSquares(gr, g, s, up, up ? cy + CNT_H + rowsH + clockH + 12 : y - 12, room);
       }
       gr.dispose();
     }
@@ -3860,6 +3929,10 @@ public final class GamePanel extends JPanel {
       int z = (int) Math.round(Math.max(28, board.R * 0.9));
       g2.setColor(new Color(0, 0, 0, 90)); g2.fillRoundRect(dragAt.x - z / 2 + 3, dragAt.y - z / 2 + 3, z, z, 6, 6);
       g2.drawImage(sq, dragAt.x - z / 2, dragAt.y - z / 2, z, z, null);
+    }
+    void smallCounter(Graphics2D gr, int x, int y, Color bg, String n) {
+      gr.setColor(bg); gr.fillRoundRect(x, y, ROW_W, ROW_H, 5, 5); gr.setColor(new Color(255, 204, 51)); gr.drawRoundRect(x, y, ROW_W, ROW_H, 5, 5);
+      gr.setFont(new Font("Dialog", Font.BOLD, 12)); FontMetrics fm = gr.getFontMetrics(); gr.drawString(n, x + (ROW_W - fm.stringWidth(n)) / 2, y + ROW_H - 4);
     }
     void counter(Graphics2D gr, int x, int y, Color bg, String n) {
       gr.setColor(bg); gr.fillRoundRect(x, y, CNT_W, CNT_H, 6, 6); gr.setColor(new Color(255, 204, 51)); gr.drawRoundRect(x, y, CNT_W, CNT_H, 6, 6);
@@ -4036,6 +4109,9 @@ public final class GamePanel extends JPanel {
       int subRoom = Math.max(30, nameMax - (iconsW > 0 ? iconsW + 8 : 0));
       gr.setFont(subF);
       if (gr.getFontMetrics().stringWidth(sub) > subRoom) sub = clocked(statusOf(g));
+      // every commander's hands (Grand Battles) leave no room beside them: the hands keep the line, the status is in the
+      // bar's hover (and the gold edge says whose turn it is)
+      if (iconsW > 0 && subRoom < 90 && counts.stream().anyMatch(k -> k.seat != null)) sub = "";
       subF = fit(gr, subF, sub, subRoom, compact ? 8 : 9);
       // still too wide at the smallest type: onto two lines under a smaller name, never cut (core "Wrap, never truncate")
       List<String> subLines = TextFit.lines(gr.getFontMetrics(subF), sub, subRoom);
