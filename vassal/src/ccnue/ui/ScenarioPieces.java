@@ -77,7 +77,9 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     return false;
   }
   /** The tick's width at the list's font: its box and its words. */
-  int chipW(FontMetrics fm) { return 14 + 5 + fm.stringWidth(I18n.t("ui.pieces.fwApart")) + 4; }
+  int chipW(FontMetrics fm) { return 14 + 5 + fm.stringWidth(chipText) + 4; }
+  /** The tick's words and hover text: field works, bridges or both (Mark, 18 Dec 2026: bridges listed apart too). */
+  String chipText = "", chipTip = "";
   Entry entryAt(Point screenLocal) {
     List<Object[]> at = new ArrayList<>(); Graphics2D g = measure(); try { layout(g, logicalW(getWidth()), at); } finally { g.dispose(); }
     Point p = new Point((int) (screenLocal.x / zoom), (int) (screenLocal.y / zoom));
@@ -172,6 +174,12 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     boolean fwOnTerrain = false;
     for (Hex h : g.board.allHexes()) if (!g.board.fieldWorks(h).isEmpty() && BoardCanvas.tileFor(g.board.tile(h)) != null) fwOnTerrain = true;
     boolean apart = fwApart && fwOnTerrain;
+    // bridges too (Mark, 18 Dec 2026): listed apart, the river tile under each counts with the other river tiles
+    int bridges = 0; Hex aBridge = null;
+    for (Hex h : g.board.allHexes()) { Object[] rt = bc.riverTile(h); if (rt != null && rt[0] != null && ((String) rt[0]).contains("Bridge")) { bridges++; if (aBridge == null) aBridge = h; } }
+    boolean brApart = fwApart && bridges > 0;
+    chipText = I18n.t(fwOnTerrain && bridges > 0 ? "ui.pieces.fwBridgesApart" : fwOnTerrain ? "ui.pieces.fwApart" : "ui.pieces.bridgesApart");
+    chipTip = fwOnTerrain && bridges > 0 ? I18n.t("ui.pieces.fwApartTip") + " " + I18n.t("ui.pieces.bridgesApartTip") : fwOnTerrain ? I18n.t("ui.pieces.fwApartTip") : I18n.t("ui.pieces.bridgesApartTip");
     int hexes = 0;
     for (Hex h : g.board.allHexes()) {
       Terrain t = g.board.tile(h); String f = BoardCanvas.tileFor(t);
@@ -194,8 +202,8 @@ final class ScenarioPieces extends JComponent implements Scrollable {
       if (any) hexes++;
     }
     Map<String, Integer> water = new TreeMap<>(Comparator.comparingInt(ScenarioPieces::waterOrder));
-    for (Hex h : g.board.allHexes()) { Object[] rt = bc.riverTile(h); if (rt != null && rt[0] != null) { String k = ((String) rt[0]).replace(".png", ""); water.merge(k, 1, Integer::sum); where.putIfAbsent(k, h); hexes++; } }
-    Group th = new Group(I18n.t("ui.pieces.terrain", hexes), INK, true); th.fwChoice = fwOnTerrain; groups.add(th);
+    for (Hex h : g.board.allHexes()) { Object[] rt = bc.riverTile(h); if (rt != null && rt[0] != null) { String k = ((String) rt[0]).replace(".png", ""); if (brApart) k = k.replace("Bridge", ""); water.merge(k, 1, Integer::sum); where.putIfAbsent(k, h); hexes++; } }
+    Group th = new Group(I18n.t("ui.pieces.terrain", hexes), INK, true); th.fwChoice = fwOnTerrain || bridges > 0; groups.add(th);
     Group tg = new Group("", INK, false); groups.add(tg);
     List<Map.Entry<String, int[]>> tl = new ArrayList<>(tiles.entrySet()); tl.sort((a, b) -> b.getValue()[0] - a.getValue()[0]);
     for (Map.Entry<String, int[]> e : tl) { String n = I18n.text().rawOr("terrain." + e.getKey(), e.getKey()); tg.entries.add(new Entry(Art.get(files.get(e.getKey())), null, e.getValue()[0], I18n.t("ui.pieces.count", e.getValue()[0], n)).named(n).asTile().card(where.get(e.getKey()), "T")); }
@@ -207,6 +215,36 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     Group fg = apart ? new Group(I18n.t("ui.pieces.fwRow"), INK, false) : tg;
     for (String k : fk) { int n = fw.get(k)[0]; fg.entries.add(new Entry(fwPic.get(k), null, n, I18n.t("ui.pieces.count", n, fwName.get(k))).named(fwName.get(k)).asTile().card(where.get("FW " + k), "T")); }
     if (apart && !fg.entries.isEmpty()) groups.add(fg);
+    if (brApart) {   // the bridges on their own row, the bridge alone without its river
+      Group bg = new Group(I18n.t("ui.pieces.bridgeRow"), INK, false); String n = I18n.t("ui.pieces.tile.RiverBridge");
+      bg.entries.add(new Entry(bridgePiece(), null, bridges, I18n.t("ui.pieces.count", bridges, n)).named(n).asTile().card(aBridge, "T"));
+      groups.add(bg);
+    }
+  }
+  static BufferedImage bridgePiece;
+  /** GMT's bridge alone, cut from its river tile: its grey stonework and what joins it that is neither grass nor water. */
+  static BufferedImage bridgePiece() {
+    if (bridgePiece != null) return bridgePiece;
+    BufferedImage t = Art.get("tile_RiverBridge.png"); if (t == null) return null;
+    int w = t.getWidth(), h = t.getHeight();
+    boolean[][] m = new boolean[h][w]; int[][] c = new int[h][w];
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+      int p = t.getRGB(x, y); c[y][x] = p; int a = p >>> 24, r = (p >> 16) & 255, g = (p >> 8) & 255, b = p & 255;
+      int mx = Math.max(r, Math.max(g, b)), mn = Math.min(r, Math.min(g, b));
+      m[y][x] = a > 128 && mx < 200 && (mx - mn) < 0.22 * Math.max(mx, 1);
+    }
+    for (int it = 0; it < 4; it++) {   // grow into the bridge's edges and shadow, never into grass or water
+      boolean[][] n = new boolean[h][]; for (int y = 0; y < h; y++) n[y] = m[y].clone();
+      for (int y = 1; y < h - 1; y++) for (int x = 1; x < w - 1; x++) {
+        if (m[y][x] || !(m[y - 1][x] || m[y + 1][x] || m[y][x - 1] || m[y][x + 1])) continue;
+        int p = c[y][x], a = p >>> 24, r = (p >> 16) & 255, g = (p >> 8) & 255, b = p & 255;
+        if (a > 128 && Math.max(r, Math.max(g, b)) < 215 && !(g > r + 12 && g >= b - 5) && !(b > r + 15)) n[y][x] = true;
+      }
+      m = n;
+    }
+    BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) if (m[y][x]) im.setRGB(x, y, c[y][x]);
+    return bridgePiece = im;
   }
   /** List the field works apart from the terrain under them (kept for the Vassal session once set, as the zoom). */
   static boolean fwApart;
@@ -364,7 +402,7 @@ final class ScenarioPieces extends JComponent implements Scrollable {
   @Override public String getToolTipText(java.awt.event.MouseEvent ev) {
     List<Object[]> at = new ArrayList<>(); Graphics2D g = measure(); try { layout(g, logicalW(getWidth()), at); } finally { g.dispose(); }
     Point p = new Point((int) (ev.getX() / zoom), (int) (ev.getY() / zoom));
-    for (Object[] o : at) if (CHIP.equals(o[0]) && ((Rectangle) o[1]).contains(p)) return Tip.wrap(I18n.t("ui.pieces.fwApartTip"));
+    for (Object[] o : at) if (CHIP.equals(o[0]) && ((Rectangle) o[1]).contains(p)) return Tip.wrap(chipTip);
     for (Object[] o : at) if (o[0] instanceof Entry && ((Rectangle) o[1]).contains(p)) { if (((Entry) o[0]).hex != null && probe != null) return null; String t = ((Entry) o[0]).tip; return Tip.wrap(t != null && t.indexOf('<') >= 0 && !t.regionMatches(true, 0, "<html>", 0, 6) ? "<html>" + t + "</html>" : t); }   // its bold and line breaks shown, not as text
     return null;
   }
@@ -391,7 +429,7 @@ final class ScenarioPieces extends JComponent implements Scrollable {
         g.setFont(base); FontMetrics fm = g.getFontMetrics(); int by = r.y + (r.height - 13) / 2;
         g.setColor(PAPER); g.fillRoundRect(r.x, by, 13, 13, 3, 3); g.setColor(SOFT); g.drawRoundRect(r.x, by, 13, 13, 3, 3);
         if (fwApart) { g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); g.setColor(INK); g.drawPolyline(new int[] { r.x + 3, r.x + 6, r.x + 11 }, new int[] { by + 7, by + 10, by + 3 }, 3); g.setStroke(new BasicStroke(1f)); }
-        g.setColor(INK); g.drawString(I18n.t("ui.pieces.fwApart"), r.x + 19, r.y + (r.height + fm.getAscent() - fm.getDescent()) / 2);
+        g.setColor(INK); g.drawString(chipText, r.x + 19, r.y + (r.height + fm.getAscent() - fm.getDescent()) / 2);
         continue;
       }
       Entry e = (Entry) o[0];
