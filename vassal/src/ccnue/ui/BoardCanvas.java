@@ -2793,6 +2793,42 @@ public final class BoardCanvas extends JComponent {
   }
   static final int[][] NB = { {2, 0}, {1, -1}, {-1, -1}, {-2, 0}, {-1, 1}, {1, 1} };
 
+  /**
+   * GMT's Field Works tile on the hex centred at p (radius r, corner to centre), its earthwork along each side d (0 = E,
+   * counter-clockwise) where sides[d] (Mark, 18 Dec 2026: "field works do not show the actual GMT tiles, I've asked for
+   * this to be remedied so many times"): the earthwork cut from GMT's printed tile (tools/make_fieldworks_art.py), each
+   * side's two halves joined to a fortified neighbour or ending the run as the tile ends it, so 2-, 3- and 4-sided works
+   * look as GMT's own tiles. With ground, first the Field Works tile's green (the hex has no other tile: Clear). False when
+   * the art is missing (the caller draws its own stand-in).
+   */
+  static boolean fieldWorksTile(Graphics2D g, Point2D p, double r, boolean[] sides, boolean ground) {
+    java.awt.image.BufferedImage jcw = Art.get("fw_join_cw.png"), jccw = Art.get("fw_join_ccw.png"), ccw0 = Art.get("fw_cap_cw.png"), cccw = Art.get("fw_cap_ccw.png");
+    if (jcw == null || jccw == null || ccw0 == null || cccw == null) return false;
+    double w = Math.sqrt(3) * r, h = 2 * r, x = p.getX() - w / 2, y = p.getY() - h / 2;
+    Graphics2D q = (Graphics2D) g.create();
+    q.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+    java.awt.image.BufferedImage gr = ground ? Art.get("tile_FieldWorksClear.png") : null;
+    if (gr != null) q.drawImage(gr, (int) Math.round(x), (int) Math.round(y), (int) Math.round(w), (int) Math.round(h), null);
+    for (int d = 0; d < 6; d++) {
+      if (!sides[d]) continue;
+      Graphics2D t = (Graphics2D) q.create();
+      t.rotate(-Math.toRadians(60 * (d - 5)), p.getX(), p.getY());   // the art is the SE side (5); turned counter-clockwise to d
+      java.awt.geom.AffineTransform at = new java.awt.geom.AffineTransform(); at.translate(x, y);
+      for (java.awt.image.BufferedImage im : new java.awt.image.BufferedImage[] { sides[(d + 5) % 6] ? jcw : ccw0, sides[(d + 1) % 6] ? jccw : cccw }) {
+        java.awt.geom.AffineTransform a = new java.awt.geom.AffineTransform(at); a.scale(w / im.getWidth(), h / im.getHeight());
+        t.drawImage(im, a, null);
+      }
+      t.dispose();
+    }
+    q.dispose();
+    return true;
+  }
+  /** The fortified sides of a hex, by screen direction (0 = E, counter-clockwise), from each side's neighbour's centre. */
+  static boolean[] fwSides(Point2D p, java.util.Collection<Point2D> towards) {
+    boolean[] s = new boolean[6];
+    for (Point2D q : towards) { double a = Math.toDegrees(Math.atan2(-(q.getY() - p.getY()), q.getX() - p.getX())); s[(int) Math.floorMod(Math.round(a / 60.0), 6)] = true; }
+    return s;
+  }
   /** Official river tiles, rotated to each hex's connections; river ends bend off the battlefield edge. */
   /** Field works: an earthwork bank along each fortified hexside, inside the hex. */
   void paintFieldWorks(Graphics2D g) {
@@ -2800,6 +2836,9 @@ public final class BoardCanvas extends JComponent {
     for (Hex h : b.allHexes()) {
       if (!b.hasFieldWorks(h)) continue;
       Point2D p = centre(h);
+      // GMT's own Field Works tile: its green on Clear, its earthwork over any other tile (Mark, 18 Dec 2026)
+      java.util.List<Point2D> to = new ArrayList<>(); for (Hex n : b.fieldWorks(h)) to.add(centre(n));
+      if (fieldWorksTile(g, p, R, fwSides(p, to), tileFor(b.tile(h)) == null && !watery(b.tile(h)))) continue;
       for (Hex n : b.fieldWorks(h)) {
         int k = sideTo(p, centre(n));
         // the hexside facing direction k (0 = E ...): its two corners are at angles 60k-30 and 60k+30 (screen y down)

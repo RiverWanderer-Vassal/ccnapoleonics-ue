@@ -231,6 +231,7 @@ final class SetupSheet {
     Rectangle2D f = frame(bc); s.frame = f;
     for (Hex h : b.allHexes()) s.hexes.add(bc.centre(h));
     s.terrain = g -> terrain(bc, g);
+    s.shade = shade(bc, f);
     double top = f.getY(), bottom = f.getMaxY();
     for (int ex : b.sectionLines()) s.sections.add(new double[] { bc.centre(Board.fromX(ex, ex % 2 == 1 ? 1 : 2)).getX(), top, bottom, 0 });
     for (int ex : b.subLines()) s.sections.add(new double[] { bc.centre(Board.fromX(ex, ex % 2 == 1 ? 1 : 2)).getX(), top, bottom, 1 });
@@ -267,6 +268,26 @@ final class SetupSheet {
     s.over = g -> bc.paintFlankMarch(g);
     return s;
   }
+  /**
+   * How light the sheet is at each point under the names (0 black, 1 white): the white hexes and the terrain painted
+   * small, so SheetMap sets each name where it can be read, in an ink that shows (Mark, 18 Dec 2026).
+   */
+  static java.util.function.ToDoubleFunction<Point2D> shade(BoardCanvas bc, Rectangle2D f) {
+    double k = 0.4;   // 30 pixels to a hex's radius: enough to tell the water and the tiles from the white
+    BufferedImage im = new BufferedImage((int) Math.ceil(f.getWidth() * k), (int) Math.ceil(f.getHeight() * k), BufferedImage.TYPE_INT_RGB);
+    Graphics2D g = im.createGraphics();
+    g.setColor(layout(bc.g()).tan); g.fillRect(0, 0, im.getWidth(), im.getHeight());
+    g.scale(k, k); g.translate(-f.getX(), -f.getY());
+    g.setColor(SheetMap.PAPER); for (Hex h : bc.g().board.allHexes()) g.fill(SheetMap.hex(bc.centre(h), R));
+    terrain(bc, g);
+    g.dispose();
+    return p -> {
+      int x = (int) ((p.getX() - f.getX()) * k), y = (int) ((p.getY() - f.getY()) * k);
+      if (x < 0 || y < 0 || x >= im.getWidth() || y >= im.getHeight()) return 0.7;
+      int c = im.getRGB(x, y);
+      return (0.299 * (c >> 16 & 255) + 0.587 * (c >> 8 & 255) + 0.114 * (c & 255)) / 255;
+    };
+  }
   /** The battlefield's terrain: the same official tiles (and the same picture of each) as the painted battlefield. */
   static void terrain(BoardCanvas bc, Graphics2D g) {
     Board b = bc.g().board;
@@ -282,6 +303,10 @@ final class SetupSheet {
     for (Hex h : b.allHexes()) {
       if (!b.hasFieldWorks(h)) continue;
       Point2D p = bc.centre(h);
+      // GMT's Field Works tile, as the sheets print it: on Clear its own green tile (not the white of an open hex), on a
+      // Hill or Town the earthwork over that tile (Mark, 18 Dec 2026)
+      List<Point2D> to = new ArrayList<>(); for (Hex n : b.fieldWorks(h)) to.add(bc.centre(n));
+      if (BoardCanvas.fieldWorksTile(g, p, R, BoardCanvas.fwSides(p, to), BoardCanvas.tileFor(b.tile(h)) == null && !BoardCanvas.watery(b.tile(h)))) continue;
       for (Hex n : b.fieldWorks(h)) SheetMap.fieldWorks(g, p, BoardCanvas.sideTo(p, bc.centre(n)), R);
     }
   }

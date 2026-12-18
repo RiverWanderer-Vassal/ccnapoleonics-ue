@@ -47,6 +47,10 @@ public final class SheetMap {
     public Consumer<Graphics2D> over;
     /** The measurements to draw it by: the EPIC sheets' (the default) or a 13 x 9 scenario book's. */
     public Layout layout = EPIC;
+    /** How light the battlefield is at a point, 0 (black) to 1 (white), as painted under the names (the white hexes, the
+     *  tiles, the water), or null: so a name is set where it can be read and in an ink that shows on what is under it
+     *  (Mark, 18 Dec 2026: labels "white on white" where GMT prints black on the white). */
+    public java.util.function.ToDoubleFunction<Point2D> shade;
     public Sheet(double r) { this.r = r; }
   }
   /** A side's name on a ribbon, centred on (x, y). */
@@ -195,17 +199,23 @@ public final class SheetMap {
     for (Ribbon rb : s.ribbons) taken.add(ribbonBounds(g, lay, rb, r));
     List<Rectangle2D[]> ul = new ArrayList<>(), ll = new ArrayList<>();
     for (Unit u : s.units) { Rectangle2D[] b = unitLayout(g, lay, u, r); ul.add(b); for (Rectangle2D x : b) if (x != null) taken.add(x); }
-    for (Leader l : s.leaders) { Rectangle2D[] b = leaderLayout(g, lay, l, r, null); ll.add(b); taken.add(b[0]); }   // the stars first
+    for (Leader l : s.leaders) { Rectangle2D[] b = leaderLayout(g, lay, l, r, null, s); ll.add(b); taken.add(b[0]); }   // the stars first
+    // a watercourse's or a feature's name keeps its own place (along the water, over the hill): the Leaders' names keep
+    // clear of it where they can (EPIC19: D'Armagnac's name over the Canal of Languedoc)
+    List<Rectangle2D> fixed = new ArrayList<>();
+    for (Label l : s.labels) if (l.angle != 0 || l.spacing > 0) fixed.add(labelBounds(g, l, new Point2D.Double(l.x, l.y)));
+    taken.addAll(fixed);
     for (int i = 0; i < s.leaders.size(); i++) {   // then each Leader's name where it is clear
       taken.remove(ll.get(i)[0]);
-      Rectangle2D[] b = leaderLayout(g, lay, s.leaders.get(i), r, taken); ll.set(i, b); taken.add(b[0]); if (b[1] != null) taken.add(b[1]);
+      Rectangle2D[] b = leaderLayout(g, lay, s.leaders.get(i), r, taken, s); ll.set(i, b); taken.add(b[0]); if (b[1] != null) taken.add(b[1]);
     }
+    taken.removeAll(fixed);
     List<Point2D> at = new ArrayList<>();
-    for (Label l : s.labels) { Point2D p = place(g, l, taken, s.frame); at.add(p); taken.add(labelBounds(g, l, p)); }
-    for (int i = 0; i < s.units.size(); i++) unit(g, lay, s.units.get(i), ul.get(i), r);
-    for (int i = 0; i < s.leaders.size(); i++) leader(g, lay, s.leaders.get(i), ll.get(i), r);
+    for (Label l : s.labels) { Point2D p = place(g, l, taken, s.frame, s); at.add(p); taken.add(labelBounds(g, l, p)); }
+    for (int i = 0; i < s.units.size(); i++) unit(g, lay, s.units.get(i), ul.get(i), r, s);
+    for (int i = 0; i < s.leaders.size(); i++) leader(g, lay, s.leaders.get(i), ll.get(i), r, s);
     if (s.over != null) { Graphics2D q = (Graphics2D) g.create(); s.over.accept(q); q.dispose(); }
-    for (int i = 0; i < s.labels.size(); i++) label(g, s.labels.get(i), at.get(i));
+    for (int i = 0; i < s.labels.size(); i++) label(g, s.labels.get(i), at.get(i), s);
     for (Ribbon rb : s.ribbons) ribbon(g, lay, rb, r);
     if (s.frame != null) { g.setColor(TAN_EDGE); g.setStroke(new BasicStroke((float) (r * 0.03))); g.draw(s.frame); }
   }
@@ -236,7 +246,7 @@ public final class SheetMap {
     return new Rectangle2D[] { box, new Rectangle2D.Double(u.at.getX() - cw / 2, cy - cap / 2, cw, cap), badge };
   }
   /** A unit's sticker with a fine dark edge, and its code in capitals over or under it. */
-  static void unit(Graphics2D g, Layout lay, Unit u, Rectangle2D[] at, double r) {
+  static void unit(Graphics2D g, Layout lay, Unit u, Rectangle2D[] at, double r, Sheet s) {
     Rectangle2D box = at[0]; double w = box.getWidth(), h = box.getHeight();
     if (u.art != null) g.drawImage(u.art, (int) Math.round(box.getX()), (int) Math.round(box.getY()), (int) Math.round(w), (int) Math.round(h), null);
     else { g.setColor(new Color(0xE8E2D4)); g.fill(box); }
@@ -249,13 +259,14 @@ public final class SheetMap {
     if (at.length > 2 && at[2] != null) { Rectangle2D b = at[2]; g.drawImage(u.badge, (int) Math.round(b.getX()), (int) Math.round(b.getY()), (int) Math.round(b.getWidth()), (int) Math.round(b.getHeight()), null); }
     if (at[1] == null) return;
     g.setFont(serifCap(Font.PLAIN, lay.codeCap * r));
-    // a light halo behind the code (Mark, 11 Nov 2026: "hard to read the unit codes - black on hill"): GMT prints them
-    // bare, legible on its paler print; on screen the hill and forest art is darker, so the code gets the names' halo
-    text(g, u.code, at[1].getCenterX(), at[1].getMaxY(), u.ink, r * 0.012, r * 0.035);
+    // GMT prints the codes black and bare. Over a tile, a soft light halo (Mark, 11 Nov 2026: "hard to read the unit
+    // codes - black on hill"), thin enough that the letters stay black, not white outlines (Mark, 18 Dec 2026); on the
+    // white, none
+    tileText(g, u.code, at[1].getCenterX(), at[1].getMaxY(), u.ink, r * 0.012, haloFor(s, at[1], r));
   }
   /** Where a Leader's star and name go: {star, name (null: none)}, as measured from the sheets; a name not clear there
    *  goes to the star's other side, then beside it. */
-  static Rectangle2D[] leaderLayout(Graphics2D g, Layout lay, Leader l, double r, List<Rectangle2D> taken) {
+  static Rectangle2D[] leaderLayout(Graphics2D g, Layout lay, Leader l, double r, List<Rectangle2D> taken, Sheet s) {
     double x = l.at.getX(), y = l.at.getY(), sr = lay.star * r;
     List<Point2D> stars = new ArrayList<>();
     if (l.withUnit) for (int side : new int[] { -1, 1 }) stars.add(new Point2D.Double(x + side * lay.starUnitDx * r, y + (l.top ? lay.starUnitDyTop : -lay.starUnitDyBottom) * r));
@@ -279,6 +290,16 @@ public final class SheetMap {
       if (firstChoice == null) firstChoice = first;
       if (!clear(sb, taken, l.at, sb0)) continue;
       if (!named) return new Rectangle2D[] { sb, null };
+      for (Rectangle2D b : new Rectangle2D[] { first, other, side }) if (clear(b, taken, null, sb0) && !overWater(s, b)) return new Rectangle2D[] { sb, b };
+    }
+    // nowhere clear and off the water: the first clear place, then the first
+    for (Point2D c : stars) {
+      double sx = c.getX(), sy = c.getY();
+      Rectangle2D sb = new Rectangle2D.Double(sx - sr, sy - sr, 2 * sr, 2 * sr);
+      if (!clear(sb, taken, l.at, sb0) || !named) continue;
+      Rectangle2D first = new Rectangle2D.Double(sx - nw / 2, sy + (down ? 1 : -1) * lay.nameDy * r - cap / 2, nw, cap);
+      Rectangle2D other = new Rectangle2D.Double(sx - nw / 2, sy - (down ? 1 : -1) * lay.nameDy * r - cap / 2, nw, cap);
+      Rectangle2D side = new Rectangle2D.Double(sx < x ? sx - sr - r * 0.06 - nw : sx + sr + r * 0.06, sy - cap / 2, nw, cap);
       for (Rectangle2D b : new Rectangle2D[] { first, other, side }) if (clear(b, taken, null, sb0)) return new Rectangle2D[] { sb, b };
     }
     return new Rectangle2D[] { sb0, named ? firstChoice : null };
@@ -292,14 +313,14 @@ public final class SheetMap {
     return true;
   }
   /** A Leader's star in his army's colour (the Austrians' and Portuguese white, outlined), his name in italic. */
-  static void leader(Graphics2D g, Layout lay, Leader l, Rectangle2D[] at, double r) {
+  static void leader(Graphics2D g, Layout lay, Leader l, Rectangle2D[] at, double r, Sheet s) {
     Rectangle2D sb = at[0]; double sr = sb.getWidth() / 2;
     Shape st = star(sb.getCenterX(), sb.getCenterY(), sr);
     g.setColor(l.fill); g.fill(st);
     g.setColor(l.edge); g.setStroke(new BasicStroke((float) (r * (l.fill.equals(Color.WHITE) ? 0.035 : 0.02)), BasicStroke.CAP_ROUND, BasicStroke.JOIN_MITER)); g.draw(st);
     if (at[1] == null) return;
     g.setFont(serifCap(Font.ITALIC, lay.nameCap * r));
-    text(g, l.name, at[1].getCenterX(), at[1].getMaxY(), l.ink, 0, r * 0.03);
+    tileText(g, l.name, at[1].getCenterX(), at[1].getMaxY(), l.ink, 0, Math.max(r * 0.02, haloFor(s, at[1], r)));
   }
   public static Shape star(double x, double y, double r) {
     Path2D p = new Path2D.Double();
@@ -333,14 +354,16 @@ public final class SheetMap {
     return new Rectangle2D.Double(rb.x - w / 2, rb.y - h / 2, w, h);
   }
   /** The first of a name's places that is clear of what is taken and inside the frame (else its first place). */
-  static Point2D place(Graphics2D g, Label l, List<Rectangle2D> taken, Rectangle2D frame) {
+  static Point2D place(Graphics2D g, Label l, List<Rectangle2D> taken, Rectangle2D frame, Sheet s) {
     List<Point2D> all = new ArrayList<>(); all.add(new Point2D.Double(l.x, l.y)); all.addAll(l.spots);
-    for (Point2D p : all) {
-      Rectangle2D b = labelBounds(g, l, p);
-      if (frame != null && !frame.contains(b)) continue;
-      boolean clear = true; for (Rectangle2D t : taken) if (t.intersects(b)) { clear = false; break; }
-      if (clear) return p;
-    }
+    // clear of the pieces and names, and where its own ink shows (a stream's light name wholly on its water), first
+    for (int pass = 0; pass < 2; pass++)
+      for (Point2D p : all) {
+        Rectangle2D b = labelBounds(g, l, p);
+        if (frame != null && !frame.contains(b)) continue;
+        boolean clear = true; for (Rectangle2D t : taken) if (t.intersects(b)) { clear = false; break; }
+        if (clear && (pass == 1 || readsInOwnInk(g, l, p, s))) return p;
+      }
     // none clear: the one that covers least of the pieces and names (a turned name: its own place)
     if (l.angle != 0) return all.get(0);
     Point2D best = all.get(0); double least = Double.MAX_VALUE;
@@ -363,7 +386,17 @@ public final class SheetMap {
     return t.createTransformedShape(b).getBounds2D();
   }
   /** A place name: centred on p, turned by its angle, its letters spread for a feature's name; over two lines at a break. */
-  public static void label(Graphics2D g, Label l, Point2D p) {
+  public static void label(Graphics2D g, Label l, Point2D p) { label(g, l, p, null); }
+  /** As above, in an ink that shows on what is under it: a light name (a stream's) is set in the dark ink, with a light
+   *  halo, where any of it leaves the water; a dark name gets the light halo over a darker tile. */
+  public static void label(Graphics2D g, Label l, Point2D p, Sheet s) {
+    Color ink = l.ink; boolean halo = l.halo;
+    if (s != null && s.shade != null) {
+      double[] mm = shadeRange(g, l, p, s);
+      if (light(ink) && mm[1] > 0.6) { ink = INK; halo = true; }    // part of it on the white or a pale tile
+      else if (!light(ink) && mm[0] < 0.55) halo = true;            // a dark name over a dark tile or the water
+    }
+    if (ink != l.ink || halo != l.halo) l = new Label(l.text, l.x, l.y, l.angle, l.size, l.spacing, ink, l.italic, halo);
     Graphics2D q = (Graphics2D) g.create();
     q.setFont(serifCap(l.italic ? Font.ITALIC : Font.PLAIN, l.size));
     q.translate(p.getX(), p.getY()); q.rotate(l.angle);
@@ -381,6 +414,39 @@ public final class SheetMap {
     g.setStroke(new BasicStroke((float) (r * 0.028), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
     for (int i = 1; i <= 5; i++) { double t = i / 6.0, sx = x1 + (x2 - x1) * t, sy = y1 + (y2 - y1) * t; g.draw(new Line2D.Double(sx, sy, sx + nx * len, sy + ny * len)); }
   }
+  // ---------------------------------------------------------------- reading what is under a name
+  static boolean light(Color c) { return (0.299 * c.getRed() + 0.587 * c.getGreen() + 0.114 * c.getBlue()) / 255 > 0.6; }
+  /** The darkest and lightest of the battlefield under a box (a grid of points over it), or {1, 1} without a shade. */
+  static double[] shadeRange(Sheet s, Rectangle2D b, double angle, Point2D about) {
+    if (s == null || s.shade == null) return new double[] { 1, 1 };
+    double lo = 1, hi = 0;
+    for (int i = 0; i <= 8; i++) for (int j = 0; j <= 2; j++) {
+      double x = b.getX() + b.getWidth() * (0.04 + 0.92 * i / 8), y = b.getY() + b.getHeight() * (0.2 + 0.3 * j);
+      if (angle != 0) { double dx = x - about.getX(), dy = y - about.getY(), c = Math.cos(angle), sn = Math.sin(angle); x = about.getX() + dx * c - dy * sn; y = about.getY() + dx * sn + dy * c; }
+      double v = s.shade.applyAsDouble(new Point2D.Double(x, y)); lo = Math.min(lo, v); hi = Math.max(hi, v);
+    }
+    return new double[] { lo, hi };
+  }
+  /** Under a place name at p (its unturned box, turned with it). */
+  static double[] shadeRange(Graphics2D g, Label l, Point2D p, Sheet s) {
+    g.setFont(serifCap(l.italic ? Font.ITALIC : Font.PLAIN, l.size));
+    String[] lines = l.text.split("\n"); double w = 0; for (String t : lines) w = Math.max(w, advance(g, t, l.spacing));
+    double h = l.size * (1 + 1.75 * (lines.length - 1));
+    return shadeRange(s, new Rectangle2D.Double(p.getX() - w / 2, p.getY() - h / 2, w, h), l.angle, p);
+  }
+  /** A name at p shows in its own ink: a light name wholly over the dark (the water), a dark one anywhere. */
+  static boolean readsInOwnInk(Graphics2D g, Label l, Point2D p, Sheet s) {
+    if (!light(l.ink) || s == null || s.shade == null) return true;
+    return shadeRange(g, l, p, s)[1] <= 0.6;
+  }
+  /** A box over the water (a dark stretch under any of it): no place for a Leader's name. */
+  static boolean overWater(Sheet s, Rectangle2D b) { return shadeRange(s, b, 0, null)[0] < 0.42; }
+  /** The light halo a dark code or name needs under its box: none on the white, a thin soft one over a tile. */
+  static double haloFor(Sheet s, Rectangle2D b, double r) {
+    if (s == null || s.shade == null) return r * 0.02;
+    return shadeRange(s, b, 0, null)[0] > 0.93 ? 0 : r * 0.03;
+  }
+
   /** A hex no piece may enter: grey diagonal hatching inside it. */
   public static void closed(Graphics2D g, Point2D p, double r) {
     Shape clip = g.getClip(); Path2D hx = hex(p, r);
@@ -417,5 +483,21 @@ public final class SheetMap {
     }
     if (halo > 0) { g.setColor(new Color(255, 255, 255, 235)); g.setStroke(new BasicStroke((float) (2 * halo), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); g.draw(out); }
     g.setColor(ink); g.fill(out);
+  }
+  /** A code or name over a tile: a soft light halo (part see-through, so it reads as the tile lightened, not as white
+   *  letters) and the letters a touch heavier, so they stay black at the sheet's small sizes (Mark, 18 Dec 2026). */
+  static void tileText(Graphics2D g, String t, double x, double baseline, Color ink, double spacing, double halo) {
+    if (halo <= 0) { text(g, t, x, baseline, ink, spacing, 0); return; }
+    Graphics2D q = (Graphics2D) g.create();
+    double w = advance(q, t, spacing), cx = x - w / 2;
+    Path2D out = new Path2D.Double();
+    for (int i = 0; i < t.length(); ) {
+      int cp = t.codePointAt(i), n = Character.charCount(cp); String ch = t.substring(i, i + n);
+      out.append(q.getFont().createGlyphVector(q.getFontRenderContext(), ch).getOutline((float) cx, (float) baseline), false);
+      cx += q.getFont().getStringBounds(ch, q.getFontRenderContext()).getWidth() + spacing; i += n;
+    }
+    q.setColor(new Color(255, 255, 255, 150)); q.setStroke(new BasicStroke((float) (2 * halo), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); q.draw(out);
+    q.setColor(ink); q.fill(out); q.setStroke(new BasicStroke((float) (halo * 0.45), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); q.draw(out);
+    q.dispose();
   }
 }

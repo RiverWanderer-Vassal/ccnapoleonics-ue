@@ -1,3 +1,19 @@
+0.1.406 (18 Dec 2026) - Field Works as GMT tiles, catalogue by terrain, Corps Commanders, readable labels
+From Mark's look at the scenario catalogue (18 Dec 2026):
+- Field Works are drawn with GMT's own Field Works tile everywhere: the GMT set-up sheet, the Vassal board and the
+  Game pieces list. On open ground the whole green tile shows; on a Hill or Town the tile's earthworks sit on that
+  tile, joined along the sides that are fortified, as on GMT's scenario sheets.
+- Game pieces list: Field Works are itemised by the terrain under them ("Hill with 2-sided Field Works", "3-sided
+  Field Works" on open ground), each with its picture. A tick "List field works apart" counts the terrain with its
+  own kind (a Hill with Field Works counts as a Hill) and lists the Field Works pieces in a row of their own by
+  sides ("2-sided Field Works x 3"), whatever is under them.
+- Grand Battles: Battle notes and the scenario's Sides show each army's Corps Commanders as GMT's sheet does: Right,
+  Centre and Left, with Command cards, Tactician cards and, where the scenario has them, Mother Russia rolls, Iron
+  Will and Guerrilla counters.
+- GMT set-up sheet labels: a name over water or dark terrain is set in dark ink with a light halo where it leaves the
+  water, never white on white; leader names are placed off rivers and lakes where there is room; unit codes on tiles
+  are bold black, as GMT prints them.
+
 0.1.405 (18 Dec 2026) - Reports carry the computer's reasons
 So a game against BernaBot can be studied from a report (Mark, 18 Dec 2026):
 - Help > Report an issue...: with Game log ticked, the report now also carries the log's companion files, the

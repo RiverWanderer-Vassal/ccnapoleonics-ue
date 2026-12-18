@@ -46,6 +46,8 @@ final class ScenarioPieces extends JComponent implements Scrollable {
   /** A side's heading (big) or a row: its title at the left and its pieces. */
   static final class Group {
     final String title; final Color colour; final boolean big; final List<Entry> entries = new ArrayList<>();
+    /** The terrain heading of a battle with field works: carries the "List field works apart" tick. */
+    boolean fwChoice;
     Group(String title, Color colour, boolean big) { this.title = title; this.colour = colour; this.big = big; }
   }
   final List<Group> groups = new ArrayList<>();
@@ -56,10 +58,26 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     setOpaque(true); setBackground(PAPER); ToolTipManager.sharedInstance().registerComponent(this);
     // a piece's player aid card pops up over it, as on the battlefield (Mark, 12 Nov 2026: "mouse-overs should give the
     // popup player aid for the piece as defined in the scenario"); the markers keep their hover text
-    addMouseMotionListener(new java.awt.event.MouseMotionAdapter() { @Override public void mouseMoved(java.awt.event.MouseEvent ev) { hoverCard(ev); } });
-    addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseExited(java.awt.event.MouseEvent ev) { hovered = null; Magnifier.hide(); } });
+    addMouseMotionListener(new java.awt.event.MouseMotionAdapter() { @Override public void mouseMoved(java.awt.event.MouseEvent ev) { setCursor(Cursor.getPredefinedCursor(onChip(ev.getPoint()) ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR)); hoverCard(ev); } });
+    addMouseListener(new java.awt.event.MouseAdapter() {
+      @Override public void mouseExited(java.awt.event.MouseEvent ev) { hovered = null; Magnifier.hide(); }
+      @Override public void mousePressed(java.awt.event.MouseEvent ev) {   // the "List field works apart" tick
+        if (!SwingUtilities.isLeftMouseButton(ev) || !onChip(ev.getPoint())) return;
+        fwApart = !fwApart; show(shown); changed();
+      }
+    });
   }
   Entry hovered;
+  static final String CHIP = "fw-apart";
+  /** The point (on screen) is on the "List field works apart" tick. */
+  boolean onChip(Point screenLocal) {
+    List<Object[]> at = new ArrayList<>(); Graphics2D g = measure(); try { layout(g, logicalW(getWidth()), at); } finally { g.dispose(); }
+    Point p = new Point((int) (screenLocal.x / zoom), (int) (screenLocal.y / zoom));
+    for (Object[] o : at) if (CHIP.equals(o[0]) && ((Rectangle) o[1]).contains(p)) return true;
+    return false;
+  }
+  /** The tick's width at the list's font: its box and its words. */
+  int chipW(FontMetrics fm) { return 14 + 5 + fm.stringWidth(I18n.t("ui.pieces.fwApart")) + 4; }
   Entry entryAt(Point screenLocal) {
     List<Object[]> at = new ArrayList<>(); Graphics2D g = measure(); try { layout(g, logicalW(getWidth()), at); } finally { g.dispose(); }
     Point p = new Point((int) (screenLocal.x / zoom), (int) (screenLocal.y / zoom));
@@ -78,8 +96,9 @@ final class ScenarioPieces extends JComponent implements Scrollable {
   }
 
   /** The pieces of a scenario's opening position. */
+  Game shown;
   void show(Game g) {
-    groups.clear();
+    shown = g; groups.clear();
     if (g != null) build(g);
     revalidate(); repaint();
   }
@@ -137,23 +156,70 @@ final class ScenarioPieces extends JComponent implements Scrollable {
       if (cs > 0) { String t = I18n.t("ui.pieces.conscripts"); mk.entries.add(new Entry(Art.get("marker_conscript.png"), t, cs, I18n.t("ui.pieces.count", cs, t)).named(t)); }
       if (!mk.entries.isEmpty()) groups.add(mk);
     }
-    // the terrain: the tiles by kind, the watercourse pieces by the shape each hex takes, the field works
+    // the terrain: the tiles by kind, the watercourse pieces by the shape each hex takes, the field works. Field works
+    // are GMT's tiles: a Hill with 2-sided Field Works is its own tile, so by default each kind is listed by the terrain
+    // under it and how many hexsides it covers (Mark, 18 Dec 2026: "Inventory of Fieldworks Terrain needs to itemise by
+    // type of terrain e.g. Hill with 2-sided Fieldworks"); with "List field works apart" the hills go with the hills and
+    // the field works are counted by their sides alone ("2-sided FW x 3, 4-sided x 2").
     BoardCanvas bc = BoardCanvas.probe(g, 800, false); probe = bc;
     Map<String, int[]> tiles = new LinkedHashMap<>(); Map<String, String> files = new HashMap<>(); Map<String, Hex> where = new HashMap<>();
-    for (Terrain t : Terrain.values()) {
-      String f = BoardCanvas.tileFor(t); if (f == null) continue;
-      for (Hex h : g.board.allHexes()) if (g.board.tile(h) == t) { tiles.computeIfAbsent(t.name(), k -> new int[1])[0]++; files.put(t.name(), f); where.putIfAbsent(t.name(), h); }
+    // field works: kind -> count, its picture (the first such hex's own tile), its name and its hex
+    Map<String, int[]> fw = new LinkedHashMap<>(); Map<String, BufferedImage> fwPic = new HashMap<>(); Map<String, String> fwName = new HashMap<>();
+    int hexes = 0;
+    for (Hex h : g.board.allHexes()) {
+      Terrain t = g.board.tile(h); String f = BoardCanvas.tileFor(t);
+      int n = g.board.fieldWorks(h).size();
+      boolean any = f != null || n > 0;
+      if (n > 0) {
+        boolean on = f != null && !fwApart;   // its own kind: "Hill with 2-sided Field Works"
+        String k = (on ? t.name() : "CLEAR") + "/" + n;
+        if (!fw.containsKey(k)) {
+          List<Point2D> to = new ArrayList<>(); for (Hex x : g.board.fieldWorks(h)) to.add(bc.centre(x));
+          fwPic.put(k, fwTile(on ? f : null, BoardCanvas.fwSides(bc.centre(h), to)));
+          String sided = I18n.t("ui.pieces.fwSided", n);
+          fwName.put(k, on ? I18n.t("ui.pieces.fwOn", I18n.text().rawOr("terrain." + t.name(), t.name()), sided) : sided);
+          where.put("FW " + k, h);
+        }
+        fw.computeIfAbsent(k, x -> new int[1])[0]++;
+        if (on) { hexes++; continue; }   // listed with its field works, not with the plain tiles
+      }
+      if (f != null) { tiles.computeIfAbsent(t.name(), k -> new int[1])[0]++; files.put(t.name(), f); where.putIfAbsent(t.name(), h); }
+      if (any) hexes++;
     }
     Map<String, Integer> water = new TreeMap<>(Comparator.comparingInt(ScenarioPieces::waterOrder));
-    for (Hex h : g.board.allHexes()) { Object[] rt = bc.riverTile(h); if (rt != null && rt[0] != null) { String k = ((String) rt[0]).replace(".png", ""); water.merge(k, 1, Integer::sum); where.putIfAbsent(k, h); } }
-    int works = 0; for (Hex h : g.board.allHexes()) works += g.board.fieldWorks(h).size();
-    int all = 0; for (int[] n : tiles.values()) all += n[0]; for (int n : water.values()) all += n;
-    groups.add(new Group(I18n.t("ui.pieces.terrain", all), INK, true));
+    for (Hex h : g.board.allHexes()) { Object[] rt = bc.riverTile(h); if (rt != null && rt[0] != null) { String k = ((String) rt[0]).replace(".png", ""); water.merge(k, 1, Integer::sum); where.putIfAbsent(k, h); hexes++; } }
+    Group th = new Group(I18n.t("ui.pieces.terrain", hexes), INK, true); th.fwChoice = !fw.isEmpty(); groups.add(th);
     Group tg = new Group("", INK, false); groups.add(tg);
     List<Map.Entry<String, int[]>> tl = new ArrayList<>(tiles.entrySet()); tl.sort((a, b) -> b.getValue()[0] - a.getValue()[0]);
     for (Map.Entry<String, int[]> e : tl) { String n = I18n.text().rawOr("terrain." + e.getKey(), e.getKey()); tg.entries.add(new Entry(Art.get(files.get(e.getKey())), null, e.getValue()[0], I18n.t("ui.pieces.count", e.getValue()[0], n)).named(n).asTile().card(where.get(e.getKey()), "T")); }
     for (Map.Entry<String, Integer> e : water.entrySet()) { String n = I18n.text().rawOr("ui.pieces.tile." + e.getKey().replace("tile_", ""), e.getKey()); tg.entries.add(new Entry(Art.get(e.getKey() + ".png"), null, e.getValue(), I18n.t("ui.pieces.count", e.getValue(), n)).named(n).asTile().card(where.get(e.getKey()), "T")); }
-    if (works > 0) tg.entries.add(new Entry(null, I18n.t("ui.pieces.fieldWorks"), works, I18n.t("ui.pieces.count", works, I18n.t("ui.pieces.fieldWorks"))).named(I18n.t("ui.pieces.fieldWorks")));
+    // the field works last: on their own row when listed apart, by their sides; else by kind, the commonest first
+    List<String> fk = new ArrayList<>(fw.keySet());
+    if (fwApart) fk.sort(Comparator.comparingInt(k -> Integer.parseInt(k.substring(k.indexOf('/') + 1))));
+    else fk.sort((a, b) -> fw.get(b)[0] - fw.get(a)[0]);
+    Group fg = fwApart ? new Group(I18n.t("ui.pieces.fwRow"), INK, false) : tg;
+    for (String k : fk) { int n = fw.get(k)[0]; fg.entries.add(new Entry(fwPic.get(k), null, n, I18n.t("ui.pieces.count", n, fwName.get(k))).named(fwName.get(k)).asTile().card(where.get("FW " + k), "T")); }
+    if (fwApart && !fg.entries.isEmpty()) groups.add(fg);
+  }
+  /** List the field works apart from the terrain under them (kept for the Vassal session once set, as the zoom). */
+  static boolean fwApart;
+  /** A Field Works tile's picture: GMT's earthwork on the given sides over the terrain's tile (null: Clear, the Field
+   *  Works tile's own green). */
+  static BufferedImage fwTile(String tileFile, boolean[] sides) {
+    int w = 163, h = 188;
+    BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g = im.createGraphics();
+    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    BufferedImage base = tileFile == null ? null : Art.get(tileFile);
+    if (base != null) g.drawImage(base, 0, 0, w, h, null);
+    Point2D c = new Point2D.Double(w / 2.0, h / 2.0);
+    if (!BoardCanvas.fieldWorksTile(g, c, h / 2.0, sides, base == null)) {   // no art: the stand-in earthwork
+      if (base == null) { g.setColor(new Color(0x9fbf5a)); g.fill(SheetMap.hex(c, h / 2.0)); }
+      for (int d = 0; d < 6; d++) if (sides[d]) SheetMap.fieldWorks(g, c, d, h / 2.0);
+    }
+    g.dispose();
+    return im;
   }
   /**
    * The list as plain text (Mark, 11 Nov 2026: "best offer an option to export a list (text file) of the components"):
@@ -224,8 +290,10 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     for (Group gr : groups) {   // a title too long for its place wraps and the group grows (core "Wrap, never truncate")
       if (gr.big) {
         FontMetrics bm = g.getFontMetrics(base.deriveFont(Font.BOLD, base.getSize2D() + 3));
-        int hh = HEAD + (TextFit.count(bm, gr.title, w - 2 * PAD) - 1) * bm.getHeight();
-        if (out != null) out.add(new Object[] { gr, new Rectangle(PAD, y, w - 2 * PAD, hh) });
+        int cw = gr.fwChoice ? chipW(g.getFontMetrics(base)) + 12 : 0;   // the tick at the heading's right
+        int hh = HEAD + (TextFit.count(bm, gr.title, w - 2 * PAD - cw) - 1) * bm.getHeight();
+        if (out != null) out.add(new Object[] { gr, new Rectangle(PAD, y, w - 2 * PAD - cw, hh) });
+        if (out != null && cw > 0) out.add(new Object[] { CHIP, new Rectangle(w - PAD - cw + 12, y + 2, cw - 12, HEAD - 6) });
         y += hh + 6; continue;
       }
       int x0 = PAD + (gr.title.isEmpty() ? 0 : TITLE), x = x0, rh = rowH(gr), top = y;
@@ -283,6 +351,7 @@ final class ScenarioPieces extends JComponent implements Scrollable {
   @Override public String getToolTipText(java.awt.event.MouseEvent ev) {
     List<Object[]> at = new ArrayList<>(); Graphics2D g = measure(); try { layout(g, logicalW(getWidth()), at); } finally { g.dispose(); }
     Point p = new Point((int) (ev.getX() / zoom), (int) (ev.getY() / zoom));
+    for (Object[] o : at) if (CHIP.equals(o[0]) && ((Rectangle) o[1]).contains(p)) return Tip.wrap(I18n.t("ui.pieces.fwApartTip"));
     for (Object[] o : at) if (o[0] instanceof Entry && ((Rectangle) o[1]).contains(p)) { if (((Entry) o[0]).hex != null && probe != null) return null; String t = ((Entry) o[0]).tip; return Tip.wrap(t != null && t.indexOf('<') >= 0 && !t.regionMatches(true, 0, "<html>", 0, 6) ? "<html>" + t + "</html>" : t); }   // its bold and line breaks shown, not as text
     return null;
   }
@@ -302,7 +371,14 @@ final class ScenarioPieces extends JComponent implements Scrollable {
         g.setFont(base.deriveFont(Font.BOLD, gr.big ? base.getSize2D() + 3 : base.getSize2D())); g.setColor(gr.big ? gr.colour : SOFT);
         FontMetrics fm = g.getFontMetrics(); String t = gr.title; int n = TextFit.count(fm, t, r.width);
         TextFit.draw(g, t, r.x, gr.big ? r.y + fm.getAscent() + 4 : n == 1 ? r.y + (Math.min(r.height, rowH(gr)) + fm.getAscent() - fm.getDescent()) / 2 : r.y + fm.getAscent() + 2, r.width, -1);
-        if (gr.big) { g.setColor(RULE); g.drawLine(r.x, r.y + r.height, r.x + r.width, r.y + r.height); }
+        if (gr.big) { g.setColor(RULE); g.drawLine(r.x, r.y + r.height, logicalW(getWidth()) - PAD, r.y + r.height); }
+        continue;
+      }
+      if (CHIP.equals(o[0])) {   // a tick box and its words, as a check box
+        g.setFont(base); FontMetrics fm = g.getFontMetrics(); int by = r.y + (r.height - 13) / 2;
+        g.setColor(PAPER); g.fillRoundRect(r.x, by, 13, 13, 3, 3); g.setColor(SOFT); g.drawRoundRect(r.x, by, 13, 13, 3, 3);
+        if (fwApart) { g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); g.setColor(INK); g.drawPolyline(new int[] { r.x + 3, r.x + 6, r.x + 11 }, new int[] { by + 7, by + 10, by + 3 }, 3); g.setStroke(new BasicStroke(1f)); }
+        g.setColor(INK); g.drawString(I18n.t("ui.pieces.fwApart"), r.x + 19, r.y + (r.height + fm.getAscent() - fm.getDescent()) / 2);
         continue;
       }
       Entry e = (Entry) o[0];
