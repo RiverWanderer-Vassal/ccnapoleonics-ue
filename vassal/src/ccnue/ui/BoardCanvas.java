@@ -2378,7 +2378,17 @@ public final class BoardCanvas extends JComponent {
     // replaced by the standard board's green, with the sub-section lines lighter).
     // the red lines go over the printed ones on the standard board too, whatever the pieces (Mark, P406 Halle, 4 Dec 2026:
     // "Section lines in red is not working (live at least) - it should"; only the v5.1 pieces drew them there)
-    if (!o.printedLines || ViewOptions.on(Opt.RED_LINES)) {
+    if (b.sideways) {   // PF02 London, played from left to right: the North, Middle and South sections are the board's thirds from top to bottom
+      boolean red = ViewOptions.on(Opt.RED_LINES);
+      g.setColor(red ? new Color(204, 28, 28, 235) : new Color(24, 48, 0, 235));
+      g.setStroke(new BasicStroke(2.2f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, new float[] { 11, 4, 2.5f, 4 }, 0));
+      int t = Math.max(1, b.rows / 3);
+      for (int r : new int[] { t, b.rows - t }) {
+        double y = (centre(Board.hex(1, r)).getY() + centre(Board.hex(1, r + 1)).getY()) / 2;
+        g.draw(new Line2D.Double(centre(Board.hex(1, 1)).getX() - SQ3 / 2 * R, y, centre(Board.hex(b.cols, 1)).getX() + SQ3 / 2 * R, y));
+      }
+    }
+    if (!b.sideways && (!o.printedLines || ViewOptions.on(Opt.RED_LINES))) {
       boolean red = ViewOptions.on(Opt.RED_LINES);   // display option (Mark, 4 Nov 2026): red, and a lighter red for the sub-sections
       g.setColor(red ? new Color(204, 28, 28, 235) : new Color(24, 48, 0, 235));
       g.setStroke(new BasicStroke(2.2f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, new float[] { 11, 4, 2.5f, 4 }, 0));

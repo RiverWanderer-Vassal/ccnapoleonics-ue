@@ -408,6 +408,7 @@ public final class Combat {
       if (add > 0) { n += add; if (why != null) why.add(Msg.of("why.unitPlus", add, Msg.k("tac." + a.tac.name()))); }
     }
     if (a.hungarian && !capped) { n += 1; if (why != null) why.add(Msg.of("why.hungarian")); }
+    if (!capped && SpecialRules.elite(g, a)) { n += 1; if (why != null) why.add(Msg.of("why.elite")); }   // PF02: Elite Troops, next to a Guard unit
     if (!capped && active && SpecialRules.coordDie(g, a)) { n += 1; if (why != null) why.add(Msg.of("why.coordinated")); }   // PF08 (SCEN_1123B)   // Archduke (Iconic): +1 die in all combat
     if (a.paperMarker && !capped && (melee ? a.type.code.equals("LN") : a.type.code.equals("LT"))) { n += 1; if (why != null) why.add(Msg.of("why.paperMarker")); }   // Suvorov: Paper Strength marker
     int red = rocketFire(g, a, melee) ? 0 : terrainReduction(g, a, ah, th, melee);   // terrain does not reduce rocket fire
@@ -937,9 +938,11 @@ public final class Combat {
         if (flags > 0) g.log("log.rocketFlags", Msg.p(tu));
         if (sab >= 2) g.push(new RocketBackfire(a.id, tu.side));   // after the target's hits and retreat
         resolveOnUnit(g, tu, hits, flags, a.side, false, false, true);
+        SpecialRules.explosive(g, a, target, hits);   // PF02: Explosive Ammunition
         return null;
       }
       resolveOnUnit(g, tu, hits, flags, a.side, false, false);
+      SpecialRules.explosive(g, a, target, hits);   // PF02: Explosive Ammunition
       return null;
     }
     @Override public boolean accept(Game g, Action act) {
@@ -990,6 +993,7 @@ public final class Combat {
   /** As above; noIgnore: the unit may not ignore any of the flags (a Rocket Battery's fire). */
   static void resolveOnUnit(Game g, Piece u, int hits, int flags, Side by, boolean bounce, boolean melee, boolean noIgnore) {
     Hex hex = u.hex;
+    hits = SpecialRules.shieldHits(g, u, hits, by);   // PF02: London Defences, King George III
     int lost = applyHits(g, u, hits, by);
     boolean gone = u.blocks == 0;
     boolean leaderOk = g.leaderAt(hex) != null && g.leaderAt(hex).side == u.side;
@@ -1631,7 +1635,9 @@ public final class Combat {
   static final class MeleeProc implements Proc {
     final int attId; final Hex target; final List<Integer> cac; final boolean bonus;
     int stage; String response = "NONE"; Hex attStart; int defId; boolean defIsLeader;
-    boolean smoke, fellBack, forwardUsed, iilAsked, btsAsked, cfAsked, cfBreak;   // Battlefield Smoke: the attack rolls at most 2 dice; Leader Orders a Fall Back: unit symbols only
+    boolean smoke, fellBack, forwardUsed, iilAsked, btsAsked, cfAsked, cfBreak;
+    /** PF02 Breaking the Line: this attack drove an enemy unit out of a fortification; the attacker may take the hex and battle again. */
+    boolean btl;   // Battlefield Smoke: the attack rolls at most 2 dice; Leader Orders a Fall Back: unit symbols only
     /** FIX_1111 (Mark's Austerlitz playtest, 11 Nov 2026): the attacker's Battlefield Smoke against the battle back
      *  ("after a combat is declared, but before the dice roll"): asked once the defender battles back; bbSmoke: played. */
     boolean bbSmokeAsked, bbSmoke;
@@ -2025,7 +2031,8 @@ public final class Combat {
               iilAsked = true;
               if (!Tactics.forAttack(g, a.side, Tactics.Window.MELEE_WON, a, true, target).isEmpty()) { g.push(new Tactics.WindowProc(Tactics.Window.MELEE_WON, a.side, a.id, true, target)); break; }
             }
-            boolean canAdvance = (a.arm() == Arm.CAVALRY || (a.arm() == Arm.INFANTRY && !a.inSquare())) && !(a.joinedUnorderedLeader && !g.option(Game.REVIEW_1118))   // REVIEW_1118 (Mark, 18 Nov 2026): a unit that joined a Leader may Take Ground either way
+            btl = !bonus && SpecialRules.breakLine(g, a, target) && (a.arm() == Arm.CAVALRY || (a.arm() == Arm.INFANTRY && !a.inSquare())) && !g.impassable(target, a) && !Game.isGarrison(a);   // PF02: Breaking the Line
+            boolean canAdvance = btl || (a.arm() == Arm.CAVALRY || (a.arm() == Arm.INFANTRY && !a.inSquare())) && !(a.joinedUnorderedLeader && !g.option(Game.REVIEW_1118))   // REVIEW_1118 (Mark, 18 Nov 2026): a unit that joined a Leader may Take Ground either way
                 && !g.impassable(target, a) && !SpecialRules.noClimb(g, a, target) && !SpecialRules.fwCross(g, a.hex, target) && !Game.isGarrison(a) && !a.fwCrossed   // a unit that crossed field works this turn does not take ground; GG01 (SCEN_1123B)
                 && !(g.option(Game.STOP_HALT) && a.turnFrom != null && !a.turnFrom.equals(a.hex) && g.stopsAt(a.hex, a));   // nor one stopped by the terrain it moved into (STOP_HALT)
             if (!canAdvance) return null;
@@ -2055,7 +2062,7 @@ public final class Combat {
           case 53: { // bonus attack
             stage = 99;
             Terrain t = g.board.terrain(a.hex);
-            if (g.option(Game.IIL_LIGHT) ? Game.entryStopsBattle(a, t) : (t == Terrain.FOREST || t == Terrain.TOWN || t == Terrain.CHURCH)) return null;   // IIL_LIGHT: Light Infantry may battle from a forest it took (taking ground follows the move rules)
+            if (!btl && (g.option(Game.IIL_LIGHT) ? Game.entryStopsBattle(a, t) : (t == Terrain.FOREST || t == Terrain.TOWN || t == Terrain.CHURCH))) return null;   // PF02 Breaking the Line: the second melee as the rule gives it   // IIL_LIGHT: Light Infantry may battle from a forest it took (taking ground follows the move rules)
             List<Hex> tg = new ArrayList<>();
             for (Hex n : g.board.neighbours(a.hex)) {
               Piece u = g.unitAt(n), l = g.leaderAt(n);
@@ -2396,7 +2403,9 @@ public final class Combat {
           moveWithLeader(g, a, target);
           boolean brk = a.arm() == Arm.CAVALRY && !bonus && !SpecialRules.dismounted(g, a);   // AC02: dismounted cavalry only takes ground (SCEN_1123B)
           g.log(brk ? "log.breakthrough" : "log.takesGround", Msg.p(a), target, was);
+          if (btl) g.log("log.breakLine", Msg.p(a));
           if (brk) stage = 52;
+          else if (btl) stage = 53;   // PF02 Breaking the Line: a second melee
           else if (a.arm() == Arm.INFANTRY && !bonus && a.tac == Tactician.INSPIRED_INFANTRY_LEADER && Tactics.attachedLeader(g, a) != null) stage = 53;   // a second melee
           else stage = 99;
           return true;

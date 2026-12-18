@@ -85,6 +85,135 @@ final class SpecialRules {
   /** A reinforcement group sets up, one unit at a time (then its Leader), on free hexes of its zone. */
   /** End of a turn (SCEN_1115): the side's turn-numbered draws (GG07), then any group arriving now. True when a group
    *  sets up first (the turn then ends when it is done). */
+  // ================================================================== PF02 Battle of London (Pedro Fernández)
+
+  /** A fortification (PF02): a hex with Field Works (the London defences and the star fort of Buckingham Palace). */
+  static boolean fortified(Game g, Hex h) { return h != null && g.board.hasFieldWorks(h); }
+  /** elite: SIDE CODES (PF02 Elite Troops): a unit next to one of its side's units of these types has 1 die more. */
+  static boolean elite(Game g, Piece a) {
+    Set<String> c = g.scenario.elite.get(a.side);
+    if (c == null || a.hex == null || a.isLeader()) return false;
+    for (Hex n : g.board.neighbours(a.hex)) { Piece u = g.unitAt(n); if (u != null && u != a && u.side == a.side && u.type != null && c.contains(u.type.code)) return true; }
+    return false;
+  }
+  /** London Defences and King George III (PF02): the hits unit u takes from the attack now resolved (the attacker stands
+   *  on g.attackFrom), its first hit ignored when a rule shields it. The two rules shield the same first hit. */
+  static int shieldHits(Game g, Piece u, int hits, Side by) {
+    if (hits <= 0 || u.isLeader() || by == u.side || u.hex == null) return hits;
+    Piece att = g.attackFrom == null ? null : g.unitAt(g.attackFrom);
+    String why = null;
+    if (g.scenario.londonDef == u.side && att != null && att.side == by && att.arm() == Arm.ARTILLERY && fortified(g, u.hex)) why = "log.londonDefences";
+    else if (palaceShield(g, u)) why = "log.kingGeorge";
+    if (why == null) return hits;
+    g.log(why, Msg.p(u));
+    return hits - 1;
+  }
+  /** palaceguard: SIDE HEX (PF02 King George III): while no enemy unit holds the Palace, the side's units in it and next to it. */
+  static boolean palaceShield(Game g, Piece u) {
+    Object[] pg = g.scenario.palaceGuard;
+    if (pg == null || pg[0] != u.side || u.hex == null) return false;
+    Hex ph = (Hex) pg[1]; Piece occ = g.unitAt(ph);
+    if (occ != null && occ.side != u.side) return false;
+    return u.hex.equals(ph) || g.board.adjacent(u.hex, ph);
+  }
+  /** explosive: SIDE... (PF02 Explosive Ammunition): artillery fire that scores a hit on a unit not in a fortification
+   *  takes 1 block from each enemy unit next to the target (after the target's own hits). */
+  static void explosive(Game g, Piece a, Hex th, int hits) {
+    if (hits <= 0 || a.arm() != Arm.ARTILLERY || !g.scenario.explosive.contains(a.side) || fortified(g, th) || g.phase == Game.Phase.OVER) return;
+    List<Piece> l = new ArrayList<>();
+    for (Hex n : g.board.neighbours(th)) { Piece u = g.unitAt(n); if (u != null && !u.gone && u.side != a.side) l.add(u); }
+    if (l.isEmpty()) return;
+    g.log("log.explosive", Msg.p(a), l.size());
+    Hex from = g.attackFrom;
+    for (Piece u : l) {
+      if (g.phase == Game.Phase.OVER) return;
+      g.attackFrom = a.hex;
+      Combat.resolveOnUnit(g, u, 1, 0, a.side, false, false);
+    }
+    g.attackFrom = from;
+  }
+  /** breakline: SIDE (PF02 Breaking the Line): the side's unit attacking an enemy unit in a fortification. */
+  static boolean breakLine(Game g, Piece a, Hex target) { return g.scenario.breakLine == a.side && !a.isLeader() && fortified(g, target); }
+  /** reserveorder: SIDE (PF02 Garrison Reserve): the card now ordered lets the side order 4 or more units. */
+  static boolean reserveOrder(Game g) {
+    Card c = g.effective; Side s = g.active;
+    if (g.scenario.reserveOrder != s || c == null || c.isTakeCommand()) return false;
+    if (!c.section) return Orders.tacticLimit(g) >= 4;
+    int n = 0; for (Flank f : Flank.values()) n += Orders.cap(g, f);
+    return n >= 4;
+  }
+  /** The unit p may be the Garrison Reserve's extra order (an Infantry unit, not a Leader). */
+  static boolean reserveUnit(Game g, Piece p) { return !p.isLeader() && p.arm() == Arm.INFANTRY && reserveOrder(g); }
+
+  /** merge: SIDE... (PF02 Unit Consolidation): at the start of its turn, before its Command card, the side may join two
+   *  of its adjacent units of the same type with 2 blocks or fewer each; one leaves the battlefield, the other takes its
+   *  blocks (up to the type's strength) and may not battle that turn. As many joins as the player wants. */
+  static boolean mergeStart(Game g) {
+    if (!g.scenario.merge.contains(g.active) || MergeProc.pairs(g).isEmpty()) return false;
+    g.push(new MergeProc());
+    return true;
+  }
+  static final class MergeProc implements Game.Proc {
+    int stage; Integer unit;
+    static boolean small(Game g, Piece p) { return !p.gone && p.hex != null && p.side == g.active && !p.isLeader() && p.type != null && p.blocks <= 2 && !p.inSquare() && g.onField(p); }
+    static List<Piece> partners(Game g, Piece p) {
+      List<Piece> l = new ArrayList<>();
+      if (!small(g, p)) return l;
+      for (Hex n : g.board.neighbours(p.hex)) { Piece u = g.unitAt(n); if (u != null && u != p && small(g, u) && u.type == p.type) l.add(u); }
+      return l;
+    }
+    static List<Piece> pairs(Game g) { List<Piece> l = new ArrayList<>(); for (Piece p : g.pieces) if (!partners(g, p).isEmpty()) l.add(p); return l; }
+    @Override public Decision run(Game g) {
+      if (stage == 0) {
+        if (pairs(g).isEmpty()) return null;
+        Decision d = g.dec(Kind.RESPOND, g.active, "prompt.merge", g.active);
+        d.options.add("MERGE_YES"); d.options.add("MERGE_NO");
+        for (Piece p : pairs(g)) d.pieces.add(p.id);
+        return d;
+      }
+      if (stage == 1) {
+        Decision d = g.dec(Kind.SELECT_PIECE, g.active, "prompt.mergeUnit", g.active);
+        for (Piece p : pairs(g)) d.pieces.add(p.id);
+        return d;
+      }
+      if (stage == 2) {
+        Piece p = g.piece(unit);
+        Decision d = g.dec(Kind.SELECT_HEX, g.active, "prompt.mergeInto", Msg.p(p));
+        for (Piece u : partners(g, p)) d.hexes.add(u.hex);
+        d.pieces.add(p.id);
+        return d;
+      }
+      return null;
+    }
+    @Override public boolean accept(Game g, Action a) {
+      if (stage == 0) {
+        if (a.type != Action.Type.RESPOND) return false;
+        if ("MERGE_NO".equals(a.arg(0))) { stage = 3; return true; }
+        if (!"MERGE_YES".equals(a.arg(0))) return false;
+        stage = 1; return true;
+      }
+      if (stage == 1) {
+        if (a.type != Action.Type.SELECT_PIECE) return false;
+        Piece p = g.piece(a.intArg(0)); if (p == null || partners(g, p).isEmpty()) return false;
+        unit = p.id; stage = 2; return true;
+      }
+      if (stage == 2) {
+        if (a.type != Action.Type.SELECT_HEX) return false;
+        Piece p = g.piece(unit); Hex h = Board.parse(a.arg(0)); Piece k = g.unitAt(h);
+        if (k == null || !partners(g, p).contains(k)) return false;
+        int total = p.blocks + k.blocks, now = Math.min(total, k.type.blocks);
+        Hex from = p.hex;
+        k.blocks = now; k.battled = true;
+        p.blocks = 0; p.gone = true; p.hex = null;
+        g.log("log.merge", Msg.p(p), Msg.p(k), now);
+        g.refreshObjectives();
+        stage = 0; unit = null; return true;
+      }
+      return false;
+    }
+    @Override public Game.Proc rebind(Game g) { MergeProc c = new MergeProc(); c.stage = stage; c.unit = unit; return c; }
+  }
+
   /** citywin (NC03 Saragossa): "If by the 15th turn of the French player there are no French units inside the city, the
    *  Spanish player wins": checked as that turn ends. */
   static void cityWin(Game g) {

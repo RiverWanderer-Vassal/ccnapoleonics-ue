@@ -154,13 +154,14 @@ final class Orders {
       List<Piece> all = new ArrayList<>(used); all.addAll(cand);
       return Math.max(0, maxFit(g, all) - used.size());
     }
-    return Math.max(0, Math.min(tacticLimit(g) - used.size(), cand.size()));
+    return Math.max(0, Math.min(tacticLimit(g) + (SpecialRules.reserveOrder(g) ? 1 : 0) - used.size(), cand.size()));
   }
 
   /** Maximum number of the pieces (taken in order, so already-ordered ones first) that can be assigned to sections with capacity. */
   static int maxFit(Game g, List<Piece> set) {
     List<Integer> slotFlank = new ArrayList<>();
     for (Flank f : Flank.values()) for (int i = 0; i < Math.min(cap(g, f), set.size()); i++) slotFlank.add(f.ordinal());
+    if (SpecialRules.reserveOrder(g)) slotFlank.add(3);   // PF02 Garrison Reserve
     int[] owner = new int[slotFlank.size()]; Arrays.fill(owner, -1);
     int n = 0;
     for (int i = 0; i < set.size(); i++) if (augment(g, set, i, slotFlank, owner, new boolean[owner.length])) n++;
@@ -169,7 +170,7 @@ final class Orders {
   private static boolean augment(Game g, List<Piece> set, int i, List<Integer> slotFlank, int[] owner, boolean[] seen) {
     EnumSet<Flank> fl = EnumSet.noneOf(Flank.class); fl.addAll(g.oflanks(set.get(i).hex));
     for (int k = 0; k < owner.length; k++) {
-      if (seen[k] || !fl.contains(Flank.values()[slotFlank.get(k)])) continue;
+      if (seen[k] || (slotFlank.get(k) == 3 ? !SpecialRules.reserveUnit(g, set.get(i)) : !fl.contains(Flank.values()[slotFlank.get(k)]))) continue;
       seen[k] = true;
       if (owner[k] < 0 || augment(g, set, owner[k], slotFlank, owner, seen)) { owner[k] = i; return true; }
     }
@@ -224,7 +225,7 @@ final class Orders {
       List<Piece> set = new ArrayList<>(orderedPieces(g)); set.add(p);
       return fits(g, set);
     }
-    if (orderedPieces(g).size() >= tacticLimit(g)) return false;
+    if (orderedPieces(g).size() >= tacticLimit(g)) return orderedPieces(g).size() == tacticLimit(g) && SpecialRules.reserveUnit(g, p);   // PF02 Garrison Reserve: 1 Infantry unit more
     if (typeLimitedFallback(g)) return !p.isLeader();
     if (c == Card.FIRE_AND_HOLD && g.adjacentToEnemyUnit(p.hex, s) && !p.isLeader()) return false;
     // Fire and Hold: only units that could get a target this turn (Mark, 5 Nov 2026; games from 0.1.69): a ranged unit with
@@ -238,12 +239,14 @@ final class Orders {
   /** Bipartite check that each ordered piece can be assigned to a flank with spare capacity. */
   static boolean fits(Game g, List<Piece> set) {
     if (GrandBattle.on(g) && g.epicIdx >= 0) return GrandBattle.fits(g, set);
-    int[] cap = new int[3];
+    int[] cap = new int[4];
     for (Flank f : Flank.values()) cap[f.ordinal()] = cap(g, f);
+    cap[3] = SpecialRules.reserveOrder(g) ? 1 : 0;   // PF02 Garrison Reserve: 1 Infantry unit in any section
     return assign(g, set, 0, cap);
   }
   private static boolean assign(Game g, List<Piece> set, int i, int[] cap) {
     if (i == set.size()) return true;
+    if (cap[3] > 0 && SpecialRules.reserveUnit(g, set.get(i))) { cap[3]--; boolean ok = assign(g, set, i + 1, cap); cap[3]++; if (ok) return true; }
     for (Flank f : g.oflanks(set.get(i).hex)) {
       if (cap[f.ordinal()] > 0) { cap[f.ordinal()]--; boolean ok = assign(g, set, i + 1, cap); cap[f.ordinal()]++; if (ok) return true; }
     }
@@ -416,11 +419,10 @@ final class Orders {
     // REVIEW_1118 (Mark, 18 Nov 2026): the baseline, else the row in front, and so on, but only rows behind the unit: a
     // unit with no free hex behind it stays where it is, so the card may not be played on it
     int rows = 2;
-    if (g.option(Game.REVIEW_1118)) rows = Math.abs(p.hex.r - g.board.baselineRow(p.side));
+    if (g.option(Game.REVIEW_1118)) rows = g.board.depth(p.hex, p.side);
     for (int pass = 0; pass < rows && l.isEmpty(); pass++) {
-      int row = g.board.baselineRow(p.side) - pass * p.side.homeStep();
       for (Hex h : g.board.allHexes()) {
-        if (h.r != row || h.equals(p.hex)) continue;
+        if (g.board.depth(h, p.side) != pass || h.equals(p.hex)) continue;   // the line of hexes pass lines from the baseline (PF02: columns)
         EnumSet<Section> hs = g.board.screenSections(h); hs.retainAll(sec);
         if (hs.isEmpty() || g.impassable(h, p)) continue;
         if (g.unitAt(h) != null) continue;
