@@ -39,6 +39,9 @@ public final class BoardCanvas extends JComponent {
   public static BufferedImage squareMarker(Nation n, int number) {
     int k = Math.max(0, Math.min(6, number));
     if (n == Nation.FRENCH) return relabelled("square_BOTTOM_", k);
+    // the Spanish Expansion's own yellow counters (Mark, 17 Dec 2026: "the Spanish square markers are not RED ... Use the
+    // square marker of the lead Army - yellow for spanish"; tools/make_spanish_squares.py)
+    if (n == Nation.SPANISH && Art.get("square_SPA_1.png") != null) return relabelled("square_SPA_", k);
     BufferedImage base = relabelled("square_TOP_", k);
     if (base == null || n == null || n == Nation.BRITISH || n == Nation.SPANISH || n == Nation.PORTUGUESE) return base;
     return SQUARES.computeIfAbsent(n.name() + k, key -> {
