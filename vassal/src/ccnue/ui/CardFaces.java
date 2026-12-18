@@ -200,8 +200,9 @@ public final class CardFaces {
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_LCD_HRGB);
     g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
+    g.scale(blank.getWidth() / 400.0, blank.getWidth() / 400.0);   // card_layout.json is on a 400 px card; the GMT print blanks are 750
     int[] area = lb[0];
-    int x0 = Math.max(area[0], 36), x1 = Math.min(area[2], blank.getWidth() - 36), y0 = area[1] + 2, y1 = area[3];
+    int x0 = Math.max(area[0], 36), x1 = Math.min(area[2], 400 - 36), y0 = area[1] + 2, y1 = area[3];
     double titleSize = lb[1] != null ? Math.min(38, Math.max(24, (lb[1][3] - lb[1][1]) * (lb[1][3] - lb[1][1] > 60 ? 0.5 : 0.95))) : 32;
     double bodySize = 19;
     // shrink both until everything fits the cleared area

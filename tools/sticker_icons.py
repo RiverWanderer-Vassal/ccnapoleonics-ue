@@ -46,6 +46,8 @@ def template(name, arc):
     if name in _cache: return _cache[name]
     src, box, units = TEMPLATES[name]
     a = np.asarray(Image.open(os.path.join(arc, src)).convert('RGB')).astype(int)
+    if a.shape[0] > 300:   # a 600 dpi GMT print sticker: the boxes are on the ARC crops, about 190 px high
+        f = a.shape[0] / 190.0; box = tuple(int(round(v * f)) for v in box)
     bgm, _ = background(a)
     t = a[box[1]:box[3], box[0]:box[2]]
     m = ~bgm[box[1]:box[3], box[0]:box[2]]
