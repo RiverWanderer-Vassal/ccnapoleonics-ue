@@ -750,6 +750,7 @@ public class V4Play {
         else if (m.key.equals("log.leaderOff")) leaderOff(piece(m.args[0]));
         else if (m.key.equals("log.garrisonRelieved")) relieved((Hex) m.args[1]);
         else if (m.key.equals("log.timelineRoll") && m.args.length > 2 && m.args[2] instanceof Number) timeline((Side) m.args[0], ((Number) m.args[2]).intValue());
+        else otherMsg(m);
       }
       for (; rollSeen < g.rolls.size(); rollSeen++) roll(g.rolls.get(rollSeen));   // a roll without a log line
       // a square's card back in the hand without v4's UnSquare (the unit in square eliminated): taken back from the Square Track
@@ -807,9 +808,14 @@ public class V4Play {
       as(p.side);
       GamePiece v = byId(id);
       key(v, "Order");
+      if (want && p.march) marchMark(p, v);
       if (want) shownOrdered.add(p.id); else shownOrdered.remove(p.id);
     }
   }
+  /** A log line no step above acts on (EpicPlay: the Guerrilla counter played). */
+  void otherMsg(Msg m) throws Exception {}
+  /** A unit ordered by an Epic March Move: v4.2.11 has no March Move (EpicPlay marks it). */
+  void marchMark(Piece p, GamePiece v) throws Exception {}
 
   int lastAttacker = -1;
   void markers(Side actor, Action act) throws Exception {

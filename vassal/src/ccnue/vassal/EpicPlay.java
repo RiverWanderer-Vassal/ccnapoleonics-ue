@@ -10,6 +10,7 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.List;
 import VASSAL.counters.*;
+import javax.swing.KeyStroke;
 
 /**
  * An Epic CCN UE game played again in the Epic v4 module (CCNapoEpic4), through that module's own controls, so that
@@ -29,7 +30,7 @@ public class EpicPlay extends V4Play {
     grid = new ccue.vlog.OffsetGrid(102.25, 146, 87.5, 134, 75.78);
     cols = 25; rows = 9;
     cmdDeck = "Command Deck"; tacDeck = "Tactician Deck"; tacDiscard = "Tactician Discard Pile";
-    tacPlay = "Play Card Action"; tacDiscardAfter = false;   // Epic v4: the turn's end discards the played Tactician cards
+    tacPlay = "Play Card Action"; tacDiscardAfter = false;   // Epic v4: playTac below marks the unit, then discards the card
   }
 
   public static void main(String[] a) throws Exception {
@@ -140,16 +141,17 @@ public class EpicPlay extends V4Play {
   /** Epic v4's Dice Tray buttons: x1 to x16. */
   @Override void dice(int n) throws Exception { press(map("Dice Tray"), "x" + n); }
 
-  /** The defender's flags ignored: Epic v4's chat-only "ignore 1 flag", once for each flag (it has no "ignore N"). */
+  /** "Ignore a flag (chat only)", Epic v4's chat line for a flag ignored, once per flag. Epic v4 4.0.8's own command
+   *  shows the picture "flaghex v2.png", which the module lacks (a broken picture: Mark, 18 Dec 2026), so the line is
+   *  written here in Epic v4's own words with its flag die face (flg.png). */
   @Override void ignoreFlags(Piece p, int n) throws Exception {
     if (p == null || n < 1) return;
     as(p.side);
-    VASSAL.build.module.map.MassKeyCommand one = null;
-    for (VASSAL.build.module.map.MassKeyCommand k : gm.getAllDescendantComponentsOf(VASSAL.build.module.map.MassKeyCommand.class))
-      if ("Ignore a flag (chat only)".equals(k.getConfigureName())) one = k;
-    if (one == null) { problem("Epic v4 has no \"Ignore a flag\""); return; }
-    final VASSAL.build.module.map.MassKeyCommand k = one;
-    for (int i = 0; i < n; i++) onEdt(() -> { k.apply(); return null; });
+    String img = gm.getDataArchive().contains("images/flaghex v2.png") ? "flaghex v2.png" : "flg.png";   // a later Epic v4 with the picture: its own
+    for (int i = 0; i < n; i++) onEdt(() -> {
+      VASSAL.command.Command c = new VASSAL.build.module.Chatter.DisplayText(gm.getChatter(), "* <img src=\"" + img + "\" width=\"22\" height=\"22\"> "
+        + VASSAL.build.module.GlobalOptions.getInstance().getPlayerId() + " ignore <b>1</b> flag *");
+      c.execute(); send(c); return null; });
   }
 
   /** Epic v4's Leader Check: its main map key (the attack marker on the exposed leader's hex offers it once the hits
@@ -396,6 +398,131 @@ public class EpicPlay extends V4Play {
 
   /** A leader who left the battlefield without giving a banner (a retreat off the board): beside his own side's banner
    *  track, past its last slot (Epic v4's tracks have no spare slots beyond the scenario's banner count). */
+  /** A Tactician card played to the battlefield, as Epic v4's players do it (Medellín, Mark 18 Dec 2026: "you aren't
+   *  placing the TC marker on the benefitting unit, nor clearing them or the Tactician cards after they are played"):
+   *  "Play Card Action" puts the card in its section's TC box and Epic v4 drops a Tactician Card Marker beside it; the
+   *  marker goes onto the unit the card helped (its "Apply Tactician Card" marks the unit, which Epic v4 clears at the
+   *  turn's end, and deletes the marker), any other unit it helped gets the unit's own "Apply Tactician Card", a marker
+   *  with no unit to go to is cleared, and the card goes to the Tactician discards. */
+  @Override void playTac(Side s, Tactician t) throws Exception {
+    Set<String> markersBefore = new HashSet<>(); for (GamePiece m : tcMarkers()) markersBefore.add(m.getId());
+    super.playTac(s, t);
+    GamePiece card = null;
+    for (GamePiece c : pieces(map(MAIN))) if (isTactician(c) && !(c.getParent() instanceof Deck) && norm(name(c)).equals(norm(t.title))) card = c;
+    if (card == null) return;   // a default action, or a card Epic v4 already put away (Capable Tactician)
+    GamePiece marker = null; for (GamePiece m : tcMarkers()) if (!markersBefore.contains(m.getId())) marker = m;
+    List<GamePiece> units = new ArrayList<>();
+    for (Piece p : g.pieces()) if (g.tacticiansOn(p).contains(t) && tacMarked.add(p.id + ":" + t.name())) { GamePiece v = byId(v4.get(p.id)); if (v != null && v.getMap() == map(MAIN)) units.add(v); }
+    as(s);
+    // Leader Unit Reform: Epic v4's marker rolls the two reform dice itself as it is applied (its "Leader Unit Reform"
+    // chat line), so the UE game's reform roll goes to it, not to the Dice Tray
+    if (t == Tactician.LEADER_UNIT_REFORM && marker != null && !units.isEmpty()) {
+      Combat.Roll r = lurRoll; if (r == null) for (Combat.Roll x : g.rolls) if (x.title != null && x.title.key.equals("roll.reform") && !lurDone.contains(x)) r = x;
+      if (r != null) { for (Types.Face f : r.faces) rng.queue.add(face(f)); lurDone.add(r); lurRoll = null; }
+    }
+    // the card to the Tactician discards first: while it lies beside its marker, the marker offers only "Return to Hand"
+    GamePiece on = byId(card.getId());
+    if (on != null && on.getMap() == map(MAIN)) {
+      stroke(on, 68, 130); waitQuiet(200);
+      on = byId(card.getId());
+      if (on != null && on.getMap() == map(MAIN)) problem(t.title + " stayed on the battlefield after its play");
+    }
+    if (marker == null) return;
+    if (units.isEmpty()) { stroke(marker, 86, 130); waitQuiet(200); }
+    else {
+      for (GamePiece u : units.subList(0, units.size() - 1)) for (KeyCommand k : keys(u)) if (k.getName() != null && k.getName().startsWith("Apply Tactician Card") && !k.getName().contains("Leader")) { final GamePiece uu = u; onEdt(() -> { send(uu.keyEvent(k.getKeyStroke())); return null; }); break; }
+      move(Collections.singletonList(marker), map(MAIN), units.get(units.size() - 1).getPosition());
+      waitQuiet(200);
+      GamePiece still = byId(marker.getId());
+      if (still != null && still.getMap() != null) { stroke(still, 80, 520); waitQuiet(200); }
+    }
+    GamePiece still = byId(marker.getId());
+    if (still != null && still.getMap() != null) problem("the Tactician Card Marker of " + t.title + " stayed on the battlefield");
+  }
+  void stroke(GamePiece p, int code, int mods) throws Exception { onEdt(() -> { send(p.keyEvent(KeyStroke.getKeyStroke(code, mods))); return null; }); }
+  /** A March Move, marked with Epic v4's own March Move command (its star on the unit, cleared at the turn's end; Mark,
+   *  18 Dec 2026: "place march moves markers when used!"). A Leader marching alone takes "March Move (Leader)"; a Leader
+   *  riding with a marching unit goes with it unmarked, as in Epic v4. */
+  @Override void marchMark(Piece p, GamePiece v) throws Exception {
+    boolean leader = p.isLeader();
+    if (leader && !p.detachOrdered && g.unitAt(p.hex) != null) return;
+    for (KeyCommand k : keys(v)) {
+      String n = k.getName(); if (n == null || !n.startsWith("March Move")) continue;
+      if (n.contains("(Leader)") != leader) continue;
+      onEdt(() -> { send(v.keyEvent(k.getKeyStroke())); return null; }); waitQuiet(100);
+      debug("march move " + p.label() + ": " + n + " -> TCstate " + v.getProperty("TCstate_Level"));
+      return;
+    }
+    problem(p.label() + " made a March Move but Epic v4 offers no March Move for it");
+  }
+  /** A Guerrilla counter played against the active side's card (Mark, 18 Dec 2026: "don't forget to update the game when
+   *  a Guerrilla Action counter is used"): the Spanish player plays it from Epic v4's Guerrilla Action store (Ctrl+P on
+   *  the store, which takes one from the store's count and lays the counter on the card), and the active player rolls
+   *  its defence die with the counter's "Roll to Defend"; Epic v4 then removes the counter on a sabre or cancels the
+   *  card. Without the separate roll option UE logs play and roll as one line: the counter goes down just before. */
+  @Override void otherMsg(Msg m) throws Exception {
+    if (m.key.equals("log.guerrillaPlayed") && m.args.length > 1 && m.args[0] instanceof Side) guerrillaCounter((Side) m.args[0], m.args[1]);
+  }
+  GamePiece gaCounter; boolean gaStopped;
+  /** The counter comes from the store of the screen section where the targeted card lies (Epic v4's store plays only
+   *  into its own section's card zone, "Cmd" + its section). */
+  void guerrillaCounter(Side sp, Object target) throws Exception {
+    if (gaCounter != null && byId(gaCounter.getId()) != null && gaCounter.getMap() != null) return;
+    String zone = null;
+    if (target instanceof Card) for (GamePiece c : pieces(map(MAIN))) {
+      Object z = c.getProperty("CurrentZone");
+      if ("Command".equals(String.valueOf(c.getProperty("Cardtype"))) && z != null && String.valueOf(z).startsWith("Cmd") && norm(name(c)).equals(norm(((Card) target).title))) zone = String.valueOf(z);
+    }
+    if (zone == null) { problem(v4side.get(sp) + " played a Guerrilla counter against " + target + ", which is not in an Epic v4 card zone"); return; }
+    as(sp);
+    Set<String> before = new HashSet<>(); for (GamePiece p : pieces(map(MAIN))) if (p.getProperty("GAmkr") != null) before.add(p.getId());
+    for (GamePiece st : pieces(map(MAIN))) {
+      if (st.getProperty("GAstore") == null || !v4side.get(sp).equals(String.valueOf(st.getProperty("Side")))) continue;
+      if (!zone.equals("Cmd" + st.getProperty("scrSection"))) continue;
+      stroke(st, 80, 130); waitQuiet(300);
+      for (GamePiece p : pieces(map(MAIN))) if (p.getProperty("GAmkr") != null && !before.contains(p.getId())) gaCounter = p;
+      debug("guerrilla store " + name(st) + " section=" + st.getProperty("scrSection") + " card zone " + zone + " -> " + (gaCounter == null ? "nothing" : name(gaCounter) + " at " + gaCounter.getPosition() + " zone " + gaCounter.getProperty("CurrentZone")));
+      if (gaCounter != null) return;
+    }
+    problem(v4side.get(sp) + " played a Guerrilla counter in " + zone + " but Epic v4's Guerrilla Action store there would not play one");
+  }
+  final Set<Combat.Roll> lurDone = Collections.newSetFromMap(new IdentityHashMap<>());
+  Combat.Roll lurRoll;
+  @Override void roll(Combat.Roll r) throws Exception {
+    if (r.title != null && r.title.key.equals("roll.reform")) {   // Leader Unit Reform: rolled by Epic v4's marker (playTac)
+      if (lurDone.contains(r)) checkSteered("the Leader Unit Reform roll " + r.faces); else lurRoll = r;
+      return;
+    }
+    if (r.title == null || !r.title.key.equals("roll.guerrilla")) { super.roll(r); return; }
+    if (gaCounter == null || byId(gaCounter.getId()) == null) {
+      Object target = null;   // the card, from the roll's own log line (play and roll in one line)
+      for (Msg m : g.logMsgs()) if (m.key.startsWith("log.guerrilla") && !m.key.equals("log.guerrillaGained") && m.args.length > 1) target = m.args[1];
+      guerrillaCounter(r.side.other(), target);
+    }
+    if (gaCounter == null) { super.roll(r); return; }
+    as(r.side);
+    for (Types.Face f : r.faces) rng.queue.add(face(f));
+    if (keyNamed(gaCounter, "Roll to Defend") != null) key(gaCounter, "Roll to Defend"); else stroke(gaCounter, 82, 520);
+    waitQuiet(500);
+    checkSteered("the Guerrilla defence roll " + r.faces);
+    // a failed defence leaves the counter on the cancelled card, holding Epic v4's dice control: its player discards it
+    // (else the next roll asks for the counter's dice button, and no second Guerrilla counter can be played)
+    GamePiece still = byId(gaCounter.getId());
+    for (Side who : new Side[] { r.side, r.side.other() }) {
+      if (still == null || still.getMap() == null) break;
+      as(who); if (keyNamed(still, "Discard") != null) { key(still, "Discard"); waitQuiet(300); }
+      still = byId(gaCounter.getId());
+    }
+    as(r.side);
+    debug("guerrilla counter after the roll: " + (still == null || still.getMap() == null ? "gone" : "at " + still.getPosition()) + ", dice control " + gm.getProperty("gDiceControl"));
+    if (still != null && still.getMap() != null) problem("Epic v4's Guerrilla Action counter stayed on the card after its defence roll");
+    gaCounter = null;
+    if (!r.faces.contains(Types.Face.SABRE)) gaStopped = true;
+  }
+
+  final Set<String> tacMarked = new HashSet<>();
+  List<GamePiece> tcMarkers() { List<GamePiece> l = new ArrayList<>(); for (GamePiece p : pieces(map(MAIN))) if ("Tactician Card Marker".equals(name(p))) l.add(p); return l; }
+
   @Override void leaderOff(Piece p) throws Exception {
     if (p == null || v4.get(p.id) == null || shownGone.contains(p.id)) return;
     // Epic v4's track pieces are "<side> VB Slot/<n>", one per banner the side needs, with no spare (non-banner) slot:
@@ -455,11 +582,28 @@ public class EpicPlay extends V4Play {
       for (String d : new String[] { cmdDeck, tacDeck, "Discard Pile", tacDiscard }) { Deck dk = deck(d); debug("deck " + d + " " + (dk == null ? "?" : dk.getPieceCount())); }
       debug("gActiveSide=" + gm.getProperty("gActiveSide"));
       return null; });
+    // a card stopped by a Guerrilla counter: Epic v4 also cancels the turn's Tactician draws, where UE (Mark's ruling of
+    // 17 Dec 2026, Borg's FAQ: only the orders are lost) still draws the printed ones: drawn from the hand, as Epic v4's
+    // own tip says
+    if (gaStopped) rng.streams.remove(tacDeck);   // Epic v4 dealt none: drawn below
     checkStreams("the turn end of " + v4side.get(s)); checkSteered("the turn end of " + v4side.get(s));
     tacticianDrawsLeft(tacBefore);
+    gaStopped = false;
     turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null;
     shownOrdered.clear();
     checkBoard("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
-    checkHands(); checkRack();
+    checkHands(); checkRack(); checkCleared("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
+  }
+  /** Nothing of the turn's Tactician cards or March Moves left on the battlefield. */
+  void checkCleared(String when) {
+    for (GamePiece p : pieces(map(MAIN))) {
+      if (isTactician(p) && p.getProperty("Cardtype") != null && !(p.getParent() instanceof Deck)) problem("at " + when + " " + name(p) + " still lies on the battlefield");
+      if (p.getProperty("GAmkr") != null && !"".equals(String.valueOf(p.getProperty("GAmkr")))) problem("at " + when + " a Guerrilla Action counter is still on the battlefield");
+      if ("Tactician Card Marker".equals(name(p))) problem("at " + when + " a Tactician Card Marker (" + p.getProperty("TCname") + ") is still on the battlefield");
+      Object lv = p.getProperty("TCstate_Level");
+      if (lv != null && !"1".equals(String.valueOf(lv)) && !"".equals(String.valueOf(lv))) problem("at " + when + " " + name(p) + " still carries a Tactician or March Move mark");
+    }
+    tacMarked.clear();
+    if (lurRoll != null) { problem("at " + when + " the Leader Unit Reform roll " + lurRoll.faces + " found no Epic v4 marker to roll it"); lurRoll = null; }
   }
 }
