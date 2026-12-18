@@ -130,6 +130,13 @@ public final class ScenarioBrowser extends JPanel {
     /** A unit or terrain tour step: its hover card, drawn beside the battlefield (Mark, 5 Nov 2026), and the room kept for it. */
     BufferedImage card;
     static final int CARD_GAP = 12, BUTTONS = 40;
+    /** The card's picture is drawn at this many pixels per point, so it stays sharp on a Retina screen when enlarged. */
+    static final int CARD_RES = 3;
+    /** The card's size as drawn (Mark, 18 Dec 2026: "the terrain tour displays unreadable player aids", Grand Battles):
+     *  never smaller than CARD_MIN of its own size, where its text is still read easily (the map gives up the room, or the
+     *  card lies over the map's edge, where it can be dragged aside), and enlarged up to CARD_MAX where the gap beside the
+     *  battlefield allows it. */
+    static final double CARD_MIN = 1.0, CARD_MAX = 1.6;
     /** The room kept beside the battlefield for the whole of a tour that shows cards (the widest card's width as drawn),
      *  so the battlefield stays where it is from step to step (Mark, 20 Nov 2026: "the map jerks around ... keep the map
      *  in a fixed location within the window"); 0 when none. */
@@ -147,11 +154,11 @@ public final class ScenarioBrowser extends JPanel {
     }
     /** The width the battlefield is fitted to: the pane less the cards' room, when the map can still be read beside it. */
     int viewW() {
-      int cw = reserveW > 0 ? reserveW : card == null ? 0 : card.getWidth() / 2;
+      int cw = reserveW > 0 ? reserveW : card == null ? 0 : card.getWidth() / CARD_RES;
       if (cw == 0 || im == null) return getWidth();
-      // the map keeps at least 85% of the width it would have alone; a wider card is scaled down to the room left
+      // the map keeps at least 70% of the width it would have alone; a card wider than the room left lies over its edge
       int natural = (int) Math.min(getWidth(), (getHeight() - 2.0) * im.getWidth() / im.getHeight()) + 2;
-      int v = Math.max((int) (natural * 0.85), getWidth() - (cw + CARD_GAP + BUTTONS));
+      int v = Math.max((int) (natural * 0.70), getWidth() - (int) Math.ceil(cw * CARD_MIN + CARD_GAP + BUTTONS));
       return getWidth() - v >= 160 + CARD_GAP + BUTTONS ? v : getWidth();
     }
     /** Where the card is drawn: centred in the gap between the battlefield (as fitted) and the pane's edge (Mark, 20 Nov
@@ -166,9 +173,14 @@ public final class ScenarioBrowser extends JPanel {
         left = mapRight + CARD_GAP / 2; right = getWidth() - BUTTONS;
       }
       int room = Math.max(40, right - left);
-      double k = Math.min(1, Math.min((getHeight() - 8.0) / (card.getHeight() / 2.0), room / (card.getWidth() / 2.0)));   // the picture is drawn at twice the size
-      int w = (int) (card.getWidth() / 2.0 * k), h = (int) (card.getHeight() / 2.0 * k);
-      return new Rectangle(left + (room - w) / 2, Math.max(4, (getHeight() - h) / 2), w, h);
+      double cw = card.getWidth() / (double) CARD_RES, ch = card.getHeight() / (double) CARD_RES;
+      double k = Math.max(CARD_MIN, Math.min(CARD_MAX, room / cw));    // as large as the gap allows
+      k = Math.min(k, (getHeight() - 8.0) / ch);                           // but the card always fits the pane's height
+      k = Math.min(k, (getWidth() - 12.0) / cw);                           // and its width
+      int w = (int) Math.round(cw * k), h = (int) Math.round(ch * k);
+      int x = left + (room - w) / 2;
+      if (w > room) x = Math.max(6, right - w);   // wider than the gap: over the battlefield's edge, flush with the gap's right
+      return new Rectangle(x, Math.max(4, (getHeight() - h) / 2), w, h);
     }
     final javax.swing.Timer hoverTimer = new javax.swing.Timer(450, e -> showCard());
     /** Picture pixel under a point of this component. */
@@ -1532,9 +1544,30 @@ public final class ScenarioBrowser extends JPanel {
       Graphics2D g = (Graphics2D) g0.create();
       g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
       g.setColor(new Color(0, 0, 0, 60)); g.fillRect(cb.x + 3, cb.y + 3, cb.width, cb.height);   // a shadow: it lies over the map
-      g.drawImage(preview.card, cb.x, cb.y, cb.width, cb.height, null); g.setColor(new Color(0x8c7a52)); g.drawRect(cb.x - 1, cb.y - 1, cb.width + 1, cb.height + 1);
+      g.drawImage(scaled(preview.card, cb, g), cb.x, cb.y, cb.width, cb.height, null); g.setColor(new Color(0x8c7a52)); g.drawRect(cb.x - 1, cb.y - 1, cb.width + 1, cb.height + 1);
       g.dispose();
     }
+  }
+  /** The card at the screen's own pixel size, made smooth by halving steps (one bilinear step from a picture several times
+   *  the size skips pixels and the small text breaks up); kept while the card and its size stay the same. */
+  private BufferedImage scaledSrc, scaledIm;
+  BufferedImage scaled(BufferedImage src, Rectangle cb, Graphics2D g) {
+    double ds = Math.max(1, g.getTransform().getScaleX());
+    int tw = Math.max(1, (int) Math.round(cb.width * ds)), th = Math.max(1, (int) Math.round(cb.height * ds));
+    if (scaledSrc == src && scaledIm != null && scaledIm.getWidth() == tw && scaledIm.getHeight() == th) return scaledIm;
+    BufferedImage cur = src;
+    while (cur.getWidth() / 2 >= tw && cur.getHeight() / 2 >= th) cur = resize(cur, cur.getWidth() / 2, cur.getHeight() / 2);
+    if (cur.getWidth() != tw || cur.getHeight() != th) cur = resize(cur, tw, th);
+    scaledSrc = src; scaledIm = cur;
+    return cur;
+  }
+  static BufferedImage resize(BufferedImage src, int w, int h) {
+    BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g = out.createGraphics();
+    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+    g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+    g.drawImage(src, 0, 0, w, h, null); g.dispose();
+    return out;
   }
   /** The battle being chosen, in the battlefield's own window (#385, set-up): shown there while the chooser stays here. */
   FitImage bigPreview;
@@ -1937,9 +1970,10 @@ public final class ScenarioBrowser extends JPanel {
     if (c == null) return null;
     Dimension d = c.getPreferredSize(); if (d.width <= 0 || d.height <= 0) return null;
     c.setSize(d); Standalone.layout(c);
-    // drawn at twice the size, so it stays sharp on a Retina screen and when scaled to fit
-    BufferedImage im = new BufferedImage(d.width * 2, d.height * 2, BufferedImage.TYPE_INT_ARGB);
-    Graphics2D g = im.createGraphics(); g.scale(2, 2);
+    // drawn at CARD_RES times the size, so it stays sharp on a Retina screen and when enlarged to fill the gap
+    int res = FitImage.CARD_RES;
+    BufferedImage im = new BufferedImage(d.width * res, d.height * res, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g = im.createGraphics(); g.scale(res, res);
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     c.printAll(g); g.dispose();
