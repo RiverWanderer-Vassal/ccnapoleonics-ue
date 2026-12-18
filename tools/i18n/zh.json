@@ -4536,5 +4536,13 @@
  "ui.askNb.fmt.base": "双人对局",
  "ui.askNb.fmt.epic": "Epic,{0} 名玩家",
  "ui.askNb.fmt.gb": "Grand Battle,{0} 名玩家",
- "ui.askNb.fmt.solo": "单人游戏"
+ "ui.askNb.fmt.solo": "单人游戏",
+ "ui.panel.seatCnt.cmd": "{0}{1}指挥规模：{2}",
+ "ui.panel.seatCnt.tac": "{0}{1}手中的战术家卡：{2}",
+ "ui.panel.seatCnt.tag.CIC": "总",
+ "ui.panel.seatCnt.tag.L": "左",
+ "ui.panel.seatCnt.tag.C": "中",
+ "ui.panel.seatCnt.tag.R": "右",
+ "ui.panel.seatCnt.tag.SUB": "军团",
+ "ui.panel.seatCnt.tag.PRU": "普"
 }
