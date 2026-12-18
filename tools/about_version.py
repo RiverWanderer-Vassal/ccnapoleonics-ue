@@ -17,13 +17,13 @@ NAVY, NAVY2, GOLD = (16, 28, 64), (38, 58, 112), (217, 165, 32)
 Y0, Y1, X0, X1 = 438, 482, 12, W - 12   # the version line's band: below the logotype, above the gold rule at 486
 
 im = Image.open(src).convert('RGB')
-assert im.size == (W, H), im.size
+assert im.size[0] == W and im.size[1] in (H, 500), im.size   # 500: the picture cut below the version line (0.1.373 About tidy); the gradient is the 640-high one's top
 px = np.zeros((H, W, 3), float)
 for c in range(3):
     px[..., c] = np.linspace(NAVY2[c], NAVY[c], H)[:, None]
 yy, xx = np.mgrid[0:H, 0:W]
 glow = np.exp(-(((xx - W / 2) / 360.0) ** 2 + ((yy - 190) / 220.0) ** 2)) * 38
-bgarr = np.clip(px + glow[..., None], 0, 255).astype(np.uint8)
+bgarr = np.clip(px + glow[..., None], 0, 255).astype(np.uint8)[:im.size[1]]
 a = np.array(im)
 # check the computed background matches the picture beside the text, so a different About picture is never painted over
 side = np.abs(a[Y0:Y1, X0:200].astype(int) - bgarr[Y0:Y1, X0:200].astype(int)).max()
