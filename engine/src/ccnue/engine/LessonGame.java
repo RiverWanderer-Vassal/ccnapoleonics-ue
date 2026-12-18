@@ -48,7 +48,7 @@ public final class LessonGame {
     String idx = Scenario.resource("ccnue/lessons/index.txt");
     for (String id : idx == null ? new String[0] : idx.split("\\s+")) {
       if (id.isEmpty() || id.startsWith("#")) continue;
-      String t = Scenario.resource("ccnue/lessons/" + id + ".txt"); if (t != null) l.add(Lesson.parse(t));
+      String t = Scenario.resource("ccnue/lessons/" + id + ".txt"); if (t != null) l.add(Lesson.parse(t.replace("Preferences", ccue.setup.Settings.name())));
     }
     return l;
   }
