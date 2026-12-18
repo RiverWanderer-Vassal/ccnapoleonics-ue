@@ -63,7 +63,7 @@ public final class Overrides {
   /** After an army variant is switched: every unit takes the type the variants now in force give it (blocks kept, within the new maximum). */
   static void retype(Game g) {
     for (Piece p : g.pieces) if (p.type != null && !p.type.is(Types.Trait.GARRISON)) {
-      UnitType v = Types.type(p.nation, p.type.code, g.options);
+      UnitType v = Types.type(p, g.options);
       if (v != p.type) { p.type = v; p.blocks = Math.min(p.blocks, v.blocks); }
     }
   }

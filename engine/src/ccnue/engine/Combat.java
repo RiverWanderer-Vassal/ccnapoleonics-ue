@@ -100,6 +100,12 @@ public final class Combat {
     blockedLine(g, from, to, a[0] - nx, a[1] - ny, b[0] - nx, b[1] - ny, strict, true, out);
     return out;
   }
+  /** Its melee sabres score hits: its type's rule, or a militia unit in a building where the scenario says so
+   *  (militiasabre: SIDE, NC03 Saragossa: "Spanish militia units inside a building will hit with sabres"). */
+  static boolean sabres(Game g, Piece u) {
+    if (u.type.sabreHits()) return true;
+    return u.type.is(Trait.MILITIA) && g.scenario.militiaSabre == u.side && u.hex != null && Tactics.building(g.board.terrain(u.hex));
+  }
   /** Do the Field Works on target protect it from an attack out of from? Null when target has no Field Works. */
   public static Boolean fieldWorksProtect(Game g, Hex target, Hex from) {
     if (target == null || from == null || !g.board.hasFieldWorks(target)) return null;
@@ -382,7 +388,7 @@ public final class Combat {
       int add = 0; Card c = g.cardFor(a); Terrain at = g.board.terrain(ah), tt = g.board.terrain(th);
       List<Msg> named = new ArrayList<>();   // each card by name (#127, Mark, 9 Nov 2026: "+1 Leadership, +1 Infantry Ranged Leader")
       int cardAdd = 0;
-      if (c == Card.BAYONET_CHARGE && melee && t.arm == Arm.INFANTRY && t.is(Trait.GUARD)) cardAdd += 1;
+      if (c == Card.BAYONET_CHARGE && melee && t.arm == Arm.INFANTRY && t.is(Trait.GUARD) && !a.chargeBroken) cardAdd += 1;
       if (c == Card.BOMBARD && t.arm == Arm.ARTILLERY && a.moved == 0) cardAdd += t.is(Trait.GUARD) || SpecialRules.sr(a, "guardart") ? 3 : 2;
       if (c == Card.CAVALRY_CHARGE && t.arm == Arm.CAVALRY && !(breaksCharge(g, ah) && !SpecialRules.chargeOut(g, a, ah)) && !breaksCharge(g, th) && at != Terrain.TOWN && tt != Terrain.TOWN && at != Terrain.CHURCH && tt != Terrain.CHURCH && at != Terrain.SAND_QUARRY && tt != Terrain.SAND_QUARRY)
         cardAdd += t.is(Trait.GUARD) ? 2 : 1;
@@ -430,6 +436,7 @@ public final class Combat {
   static int terrainReduction(Game g, Piece a, Hex ah, Hex th, boolean melee) {
     Arm arm = SpecialRules.hitArm(g, a); Terrain tt = g.board.terrain(th), at = g.board.terrain(ah);   // AC02: dismounted cavalry as infantry (SCEN_1123B)
     int r = 0;
+    if (g.scenario.breached(th, ah)) tt = Terrain.CLEAR;   // NC03: through a breach, open ground (fwFront gives no Field Works either)
     // Sappers (SHAKEDOWN_1110): "when targeting an enemy on any non-clear terrain, will ignore all terrain combat
     // reductions in melee": battling out of a marsh or stream (and up a steep hill) too, not only the target hex's
     if (melee && a.tac == Tactician.SAPPERS && g.option(Game.SHAKEDOWN_1110) && sappersTarget(g, ah, th)) return 0;
@@ -496,7 +503,7 @@ public final class Combat {
   /** Is the attack or target at x in front of the Field Works on h? FW_FRONT (new games): the facing diagrams' area
    *  (Board.fieldWorksFront); earlier games: the hexside on the target's neighbour nearest x. */
   static boolean fwFront(Game g, Hex h, Hex x) {
-    if (!g.board.hasFieldWorks(h)) return false;
+    if (!g.board.hasFieldWorks(h) || g.scenario.breached(h, x)) return false;   // NC03: a breach
     return g.option(Game.FW_FRONT) ? g.board.fieldWorksFront(h, x) : g.board.fieldWorksBetween(h, firstStepToward(g, h, x));
   }
   static Hex firstStepToward(Game g, Hex from, Hex to) {
@@ -1056,8 +1063,9 @@ public final class Combat {
       if (u.ignore1) m++;   // GX01 Community option: the Duchy of Warsaw
       m += SpecialRules.extraIgnore(g, u, from);   // DM01 Guard artillery, MM10 Highlanders against cavalry (SCEN_1117)
       Terrain t = g.board.terrain(u.hex);
-      if (t == Terrain.CHURCH || g.board.tile(u.hex) == Terrain.WALLED_GARDEN) m++;
-      if (g.board.tile(u.hex) == Terrain.CASTLE) m++;   // a castle: 2 flags (2026 Terrain Tile Effects Chart)
+      boolean breach = from != null && g.scenario.breached(u.hex, from);   // NC03: battled through a breach, open ground
+      if (!breach && (t == Terrain.CHURCH || g.board.tile(u.hex) == Terrain.WALLED_GARDEN)) m++;
+      if (!breach && g.board.tile(u.hex) == Terrain.CASTLE) m++;   // a castle: 2 flags (2026 Terrain Tile Effects Chart)
       if (g.scenario.ignoreFlagBoth.contains(u.hex) || g.scenario.ignoreFlagHexes.get(u.hex) == u.side) m++;   // e.g. B006 the Fortress of Almeida
       if (SpecialRules.hitArm(g, u) != Arm.CAVALRY && from != null && !g.scenario.fieldWorksNoFlag && fwFront(g, u.hex, from)) m++;
       Piece l = g.leaderAt(u.hex); if (l != null && l.side == u.side && SpecialRules.commands(g, l, u)) m++;   // TC01: his own contingent (SCEN_1118)
@@ -2210,9 +2218,9 @@ public final class Combat {
         g.log("log.lancers", Msg.dice(f), Msg.dice(nf));
         lz = split(f, nf); first = f; f = nf;
       }
-      int hits = countHits(f, SpecialRules.hitArm(g, a), true, def.type.sabreHits());
+      int hits = countHits(f, SpecialRules.hitArm(g, a), true, sabres(g, def));
       int flags = count(f, Face.FLAG);
-      g.attackFrom = def.hex; Roll r = new Roll(def.side, Msg.of(square ? "roll.squareFirst" : "roll.strikesFirst", Msg.p(def)), f, a.id); r.hitFaces = hitFaces(SpecialRules.hitArm(g, a), true, def.type.sabreHits()); addRoll(g, r);
+      g.attackFrom = def.hex; Roll r = new Roll(def.side, Msg.of(square ? "roll.squareFirst" : "roll.strikesFirst", Msg.p(def)), f, a.id); r.hitFaces = hitFaces(SpecialRules.hitArm(g, a), true, sabres(g, def)); addRoll(g, r);
       if (lz != null) { r.kept = lz[0]; r.reroll = lz[1]; r.thrown = thrown(first, f); }
       r.result = Msg.of("res.hitsFlags", hits, flags);
       // First Strike: its dice itemised, as an attack's are (Mark, P406 Halle, 4 Dec 2026 [t4.4.153]: "PR line do not get +1
@@ -2240,9 +2248,9 @@ public final class Combat {
         lz = split(f, nf);
         first = f; f = nf;
       }
-      int hits = countHits(f, SpecialRules.hitArm(g, du), true, a.type.sabreHits());
+      int hits = countHits(f, SpecialRules.hitArm(g, du), true, sabres(g, a));
       int flags = count(f, Face.FLAG);
-      g.attackFrom = a.hex; Roll r = new Roll(a.side, Msg.of("roll.attacks", Msg.p(a), Msg.p(du)), f, du.id); r.hitFaces = hitFaces(SpecialRules.hitArm(g, du), true, a.type.sabreHits()); addRoll(g, r);
+      g.attackFrom = a.hex; Roll r = new Roll(a.side, Msg.of("roll.attacks", Msg.p(a), Msg.p(du)), f, du.id); r.hitFaces = hitFaces(SpecialRules.hitArm(g, du), true, sabres(g, a)); addRoll(g, r);
       if (lz != null) { r.kept = lz[0]; r.reroll = lz[1]; r.thrown = thrown(first, f); }
       r.result = Msg.of("res.hitsFlags", hits, flags);
       if (art > 0) why.add(Msg.of("why.combinedArms", art));
@@ -2257,11 +2265,11 @@ public final class Combat {
       na = agreed(g, a, na);
       List<Face> ra0 = g.rollDice(na), fa = lancerReroll(g, a, du, ra0), rd0 = g.rollDice(nd), fd = lancerReroll(g, du, a, rd0);
       spendAttackCard(g, a);   // a one-combat Leader card is used (LEADER_ONE)
-      int ha = countHits(fa, SpecialRules.hitArm(g, du), true, a.type.sabreHits()), fla = count(fa, Face.FLAG);
-      int hd = countHits(fd, SpecialRules.hitArm(g, a), true, du.type.sabreHits()), fld = count(fd, Face.FLAG);
+      int ha = countHits(fa, SpecialRules.hitArm(g, du), true, sabres(g, a)), fla = count(fa, Face.FLAG);
+      int hd = countHits(fd, SpecialRules.hitArm(g, a), true, sabres(g, du)), fld = count(fd, Face.FLAG);
       Roll ra = new Roll(a.side, Msg.of("roll.attacks", Msg.p(a), Msg.p(du)), fa, du.id); ra.result = Msg.of("res.hitsFlags", ha, fla); addRoll(g, ra);
       Roll rd = new Roll(du.side, Msg.of("roll.chargeIfCharged", Msg.p(du)), fd, a.id); rd.result = Msg.of("res.hitsFlags", hd, fld); addRoll(g, rd);
-      ra.hitFaces = hitFaces(SpecialRules.hitArm(g, du), true, a.type.sabreHits()); rd.hitFaces = hitFaces(SpecialRules.hitArm(g, a), true, du.type.sabreHits());
+      ra.hitFaces = hitFaces(SpecialRules.hitArm(g, du), true, sabres(g, a)); rd.hitFaces = hitFaces(SpecialRules.hitArm(g, a), true, sabres(g, du));
       ra.thrown = thrown(ra0, fa); rd.thrown = thrown(rd0, fd);
       if (fa != ra0) { List<Face>[] z = split(ra0, fa); ra.kept = z[0]; ra.reroll = z[1]; }
       if (fd != rd0) { List<Face>[] z = split(rd0, fd); rd.kept = z[0]; rd.reroll = z[1]; }
@@ -2292,9 +2300,9 @@ public final class Combat {
       n = agreed(g, du, n);
       if (n <= 0) { g.log("log.noDice", Msg.p(du)); return; }
       List<Face> f = g.rollDice(n);
-      int hits = countHits(f, SpecialRules.hitArm(g, a), true, du.type.sabreHits());
+      int hits = countHits(f, SpecialRules.hitArm(g, a), true, sabres(g, du));
       int flags = count(f, Face.FLAG);
-      g.attackFrom = du.hex; Roll r = new Roll(du.side, Msg.of("roll.battlesBack", Msg.p(du)), f, a.id); r.hitFaces = hitFaces(SpecialRules.hitArm(g, a), true, du.type.sabreHits()); addRoll(g, r);
+      g.attackFrom = du.hex; Roll r = new Roll(du.side, Msg.of("roll.battlesBack", Msg.p(du)), f, a.id); r.hitFaces = hitFaces(SpecialRules.hitArm(g, a), true, sabres(g, du)); addRoll(g, r);
       r.result = Msg.of("res.hitsFlags", hits, flags);
       g.log("log.battlesBack", Msg.p(du), n, Msg.dice(f), hits, flags);
       if (du.tac == Tactician.BATTLE_BACK_BONUS || du.tac == Tactician.CAVALRY_LEADER) du.tacSpent = true;   // used (read only with CARDS_2611)

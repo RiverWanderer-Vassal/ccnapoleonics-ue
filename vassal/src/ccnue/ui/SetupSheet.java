@@ -246,7 +246,7 @@ final class SetupSheet {
       u.dashed = mx && p.nation == Nation.PORTUGUESE;   // as the sheets draw them: on the British blocks
       // the French Conscript counter beside the sticker, where it tells units apart (as BoardCanvas.conscriptShown; the
       // EPIC11 Orthez sheet): on the side away from the middle of the battlefield, as the sheet sets all three
-      if (BoardCanvas.conscriptShown(gm, p)) { u.badge = Art.get("marker_conscript.png"); u.badgeLeft = u.at.getX() < f.getCenterX(); }
+      if (BoardCanvas.conscriptShown(gm, p)) { u.badge = BoardCanvas.markerArt(p); u.badgeLeft = u.at.getX() < f.getCenterX(); }
       s.units.add(u);
     }
     for (Piece l : gm.pieces()) {

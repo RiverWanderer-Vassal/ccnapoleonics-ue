@@ -100,7 +100,7 @@ public final class Tour {
     for (Side s : new Side[] { g.scenario.first, g.scenario.first.other() }) for (Piece p : g.pieces()) if (p.side == s && !p.gone && !p.isLeader() && p.type != null) { String k = key(p); if (!l.contains(k)) l.add(k); }
     return l;
   }
-  static String key(Piece p) { return p.nation.name() + ":" + p.type.code + (p.conscriptCounter() ? ":C" : ""); }
+  static String key(Piece p) { return p.nation.name() + ":" + p.type.code + (p.conscriptCounter() ? ":C" : "") + (BoardCanvas.trained(p) ? ":T" : ""); }
   /** The rules a step owns, as text lines after its heading. */
   static String ownRules(Game g, Map<Integer, Set<String>> own, String owner) {
     StringBuilder sb = new StringBuilder();
@@ -784,7 +784,7 @@ public final class Tour {
       UnitType t = any.type; String[] c = ReferencePages.cells(t, t.blocks);
       String data = I18n.t("ui.board.aid.colMove") + ": " + c[0] + " · " + I18n.t("ui.board.aid.colIgnore") + ": " + c[1] + " · " + I18n.t("ui.board.aid.colRange") + ": " + c[2]
           + " · " + I18n.t("ui.board.aid.colFireStanding") + ": " + c[3] + " · " + I18n.t("ui.board.aid.colFireMoving") + ": " + c[4] + " · " + I18n.t("ui.board.aid.colMelee") + ": " + c[5];
-      String head = I18n.t("ui.tour.unitStep", "<b>" + I18n.text().unitType(t) + (k.endsWith(":C") ? " " + I18n.t("ui.tour.conscripts") : "") + "</b>", I18n.side(g, any.side), n, t.blocks);
+      String head = I18n.t("ui.tour.unitStep", "<b>" + I18n.text().unitType(t) + (k.endsWith(":C") ? " " + I18n.t("ui.tour.conscripts") : "") + (k.endsWith(":T") ? " " + I18n.t("ui.tour.trained") : "") + "</b>", I18n.side(g, any.side), n, t.blocks);
       String rules = ownRules(g, own, "U:" + k);
       String txt = head + " " + Blocks.html(t.nation, t.blocks, t.blocks)
           + "<br>" + data.replace("<br>", " ") + "<br><i>" + c[6].replace("<br>", "; ") + "</i>" + rules;

@@ -104,7 +104,10 @@ public final class MiniAid {
     if (t.arm == Arm.ARTILLERY && !t.is(Trait.ROCKET)) { if (t.is(Trait.FOOT_ART)) notes.add(I18n.t("ui.board.aid.footArt")); }   // Horse Artillery: the card's own "Single block unit may not battle if moved" says it   // no "after moving 1 hex" sentence: the dice row shows the values as the unit stands (Mark, 11 Nov 2026)
     // the Army Reference Card's own notes (translated; English as printed), with the card's icons; our short notes otherwise
     String[] card = Scenario.arcNotes(u.nation, t.code);
+    boolean lateWar = t != ccnue.engine.Types.type(u.nation, t.code);   // a Late War unit (option or trained, NC01, NC02): the Spanish card's moving penalties do not apply
+    if (lateWar && u.nation == ccnue.engine.Types.Nation.SPANISH) notes.add(I18n.t("ui.aid.trained"));
     for (String cn : card) {
+      if (lateWar && cn.contains("if moving")) continue;
       if (cn.toLowerCase(Locale.ROOT).contains("conscripts note")) { if (u.conscript) notes.add(I18n.t("ui.aid.conscripts")); continue; }
       if (u.noMeleeVsInf() && cn.contains("against infantry")) { if (!u.conscript) notes.add(I18n.t("ui.aid.noInfBonus")); continue; }   // Conscripts (and a scenario's nomeleebonus units) lose the extra die against infantry
       if (cn.contains("[") || cn.toLowerCase(Locale.ROOT).contains("note below")) continue;   // the card's pointers to its own icons and footnotes

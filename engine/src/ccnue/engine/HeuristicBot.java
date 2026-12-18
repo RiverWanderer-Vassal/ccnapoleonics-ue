@@ -494,7 +494,7 @@ public final class HeuristicBot {
   static boolean canBattleAfter(Game g, Piece p, Hex h, int len) {
     if (p.type == null || len <= 0) return true;
     Board.Terrain t = g.board.terrain(h);
-    if ((t == Board.Terrain.FOREST && !p.type.is(Types.Trait.LIGHT_INF)) || ((t == Board.Terrain.TOWN || t == Board.Terrain.CHURCH) && p.tac != Tactician.LOOP_HOLE_BUILDINGS)) return false;
+    if ((t == Board.Terrain.FOREST && !p.type.is(Types.Trait.LIGHT_INF)) || ((t == Board.Terrain.TOWN || t == Board.Terrain.CHURCH) && !p.loopHoles())) return false;
     Piece l = g.leaderAt(p.hex); boolean led = l != null && l.side == p.side;
     int was = p.moved; p.moved = len;
     try { return g.battleAllowedAfterMove(p, led); } catch (RuntimeException e) { return true; } finally { p.moved = was; }

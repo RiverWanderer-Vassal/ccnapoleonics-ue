@@ -154,6 +154,8 @@ final class ScenarioPieces extends JComponent implements Scrollable {
       if (bm > 0) { String t = I18n.t("ui.pieces.battalionMass"); mk.entries.add(new Entry(null, t, bm, I18n.t("ui.pieces.count", bm, I18n.t("ui.notes.battalionMass"))).named(t)); }
       int cs = 0; for (Piece p : g.pieces()) if (p.side == sd && !p.gone && p.hex != null && g.board.onBoard(p.hex) && (p.conscript || p.conscriptMarker)) cs++;
       if (cs > 0) { String t = I18n.t("ui.pieces.conscripts"); mk.entries.add(new Entry(Art.get("marker_conscript.png"), t, cs, I18n.t("ui.pieces.count", cs, t)).named(t)); }
+      Piece tr = null; int tn = 0; for (Piece p : g.pieces()) if (p.side == sd && !p.gone && p.hex != null && g.board.onBoard(p.hex) && BoardCanvas.trained(p)) { tn++; tr = p; }
+      if (tn > 0) { String t = I18n.t("ui.pieces.trained"); mk.entries.add(new Entry(BoardCanvas.markerArt(tr), t, tn, I18n.t("ui.pieces.count", tn, t)).named(t)); }   // NC01: the Army of Extremadura
       if (!mk.entries.isEmpty()) groups.add(mk);
     }
     // the terrain: the tiles by kind, the watercourse pieces by the shape each hex takes, the field works. Field works

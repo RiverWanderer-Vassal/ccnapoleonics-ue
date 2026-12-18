@@ -207,8 +207,8 @@ public final class Magnifier {
    * narrower than the block (16 mm infantry, 20 mm cavalry, 26 mm artillery). Null for other units or with no art.
    */
   static JComponent conscriptCounter(ccnue.engine.Piece u, double labelW) {
-    if (u == null || u.type == null || !u.conscriptCounter()) return null;
-    BufferedImage im = Art.get("marker_conscript.png"); if (im == null) return null;
+    if (u == null || u.type == null || !BoardCanvas.hasMarker(u)) return null;
+    BufferedImage im = BoardCanvas.markerArt(u); if (im == null) return null;
     double sticker = u.type.arm == ccnue.engine.Types.Arm.INFANTRY ? 16 : u.type.arm == ccnue.engine.Types.Arm.CAVALRY ? 20 : 26;
     int d = Math.max(16, (int) Math.round(labelW * BoardCanvas.CONSCRIPT_MM / sticker));
     return new JLabel(new ImageIcon(im.getScaledInstance(d, d, Image.SCALE_SMOOTH)));

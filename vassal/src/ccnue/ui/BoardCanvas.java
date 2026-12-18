@@ -4403,7 +4403,7 @@ public final class BoardCanvas extends JComponent {
    */
   void paintConscript(Graphics2D g0, Piece u, Point2D p, double[][] f, double sc, BufferedImage blockIm, double spreadX, double spreadY) {
     if (g() == null || !conscriptShown(g(), u)) return;
-    BufferedImage im = Art.get("marker_conscript.png");
+    BufferedImage im = markerArt(u);
     double d = CONSCRIPT_MM * UNITS_PER_MM, r = d / 2, cx, cy;
     if (f != null && f.length > 0 && blockIm != null) {
       double fy = -1e9, fx = 1e9;
@@ -4451,10 +4451,37 @@ public final class BoardCanvas extends JComponent {
    * units of its nation and type without it. The units play as Conscripts either way, and the hover aid says so.
    */
   static boolean conscriptShown(Game gm, Piece u) {
-    if (u == null || u.isLeader() || u.type == null || !u.conscriptCounter()) return false;
-    for (Piece o : gm.pieces()) if (!o.isLeader() && o.type != null && o.side == u.side && o.nation == u.nation && o.type.code.equals(u.type.code) && !o.conscriptCounter()) return true;
+    if (u == null || u.isLeader() || u.type == null || !hasMarker(u)) return false;
+    for (Piece o : gm.pieces()) if (!o.isLeader() && o.type != null && o.side == u.side && o.nation == u.nation && o.type.code.equals(u.type.code) && !hasMarker(o)) return true;
     return false;
   }
+  /** A scenario's trained unit (unit flag latewar: NC01 Sagunto, "identified by a Spanish victory banner"). */
+  static boolean trained(Piece u) { return u != null && u.sr.contains("latewar"); }
+  /** Carries a counter beside its blocks: the French Conscript counter, or a trained unit's banner counter. */
+  static boolean hasMarker(Piece u) { return u != null && u.type != null && (u.conscriptCounter() || trained(u)); }
+  /** The round counter a unit carries ({@link #hasMarker}): the Conscript counter, or the army's victory banner on a round
+   *  counter for a trained unit; null for others. */
+  static BufferedImage markerArt(Piece u) {
+    if (u == null) return null;
+    if (u.conscriptCounter()) return Art.get("marker_conscript.png");
+    if (!trained(u)) return null;
+    String key = "trained:" + u.nation.name();
+    BufferedImage c = TRAINED.get(key); if (c != null) return c;
+    int d = 128; c = new BufferedImage(d, d, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g = c.createGraphics();
+    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+    g.setColor(new Color(0xF2C200)); g.fillOval(1, 1, d - 2, d - 2);   // Spanish yellow (never red: Mark, 17 Dec 2026)
+    g.setColor(new Color(0x7a1010)); g.setStroke(new BasicStroke(6f)); g.drawOval(4, 4, d - 8, d - 8);
+    BufferedImage vb = Art.get("vb_" + u.nation.name() + ".png");
+    if (vb != null) {
+      double f = Math.min(d * 0.64 / vb.getWidth(), d * 0.64 / vb.getHeight());
+      int w = (int) Math.round(vb.getWidth() * f), h = (int) Math.round(vb.getHeight() * f);
+      g.drawImage(vb, (d - w) / 2, (d - h) / 2, w, h, null);
+    } else { g.setColor(new Color(0xB01818)); g.fillRect(d / 4, d * 3 / 8, d / 2, d / 4); }
+    g.dispose(); TRAINED.put(key, c); return c;
+  }
+  private static final Map<String, BufferedImage> TRAINED = new HashMap<>();
   private static final Map<String, BufferedImage> SHADOWS = new HashMap<>();
   /** The figure's silhouette, dark and semi-transparent, drawn just behind it so it stands out from any terrain. */
   static BufferedImage shadowOf(String key, BufferedImage im) {
@@ -5732,7 +5759,7 @@ public final class BoardCanvas extends JComponent {
       int iw = sticker == null ? 0 : 58;
       // a Conscript unit's counter under its sticker, at its size against it (16 mm across; see Magnifier.conscriptCounter),
       // the two centred together in the sticker's column (Mark, 11 Nov 2026: "below the block label ... centre the two")
-      BufferedImage cons = sticker != null && u.conscriptCounter() ? Art.get("marker_conscript.png") : null;
+      BufferedImage cons = sticker != null && hasMarker(u) ? markerArt(u) : null;
       int cd = cons == null ? 0 : (int) Math.round(52 * CONSCRIPT_MM / (u.type.arm == Arm.INFANTRY ? 16 : u.type.arm == Arm.CAVALRY ? 20 : 26));
       int sth = sticker == null ? 0 : 52 * sticker.getHeight() / sticker.getWidth();
       Point2D bp = centre(u.hex);
@@ -5867,6 +5894,7 @@ public final class BoardCanvas extends JComponent {
    *  shown on the board (Mark, 11 Nov 2026: "mouseover should always name the unit (Conscripts)"). */
   static String summaryName(Game gm, Piece u) {
     String n = plainSummaryName(gm, u);
+    if (trained(u) && !u.isLeader()) return I18n.t("ui.board.hover.trained", n);   // NC01, NC02: the Spanish trained troops
     return u.conscript && !u.isLeader() ? I18n.t("ui.board.hover.conscripts", n) : n;
   }
   private static String plainSummaryName(Game gm, Piece u) {
