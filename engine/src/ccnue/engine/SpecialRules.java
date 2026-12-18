@@ -85,6 +85,19 @@ final class SpecialRules {
   /** A reinforcement group sets up, one unit at a time (then its Leader), on free hexes of its zone. */
   /** End of a turn (SCEN_1115): the side's turn-numbered draws (GG07), then any group arriving now. True when a group
    *  sets up first (the turn then ends when it is done). */
+  /** citywin (NC03 Saragossa): "If by the 15th turn of the French player there are no French units inside the city, the
+   *  Spanish player wins": checked as that turn ends. */
+  static void cityWin(Game g) {
+    Object[] c = g.scenario.cityWin;
+    if (c == null || g.phase == Game.Phase.OVER) return;
+    Side s = (Side) c[0]; int n = (Integer) c[1];
+    if (g.active != s.other() || (g.turn + 1) / 2 != n) return;
+    @SuppressWarnings("unchecked") List<Hex> hx = (List<Hex>) c[2];
+    for (Hex h : hx) { Piece u = g.unitAt(h); if (u != null && u.side == s.other()) return; }
+    g.winner = s; g.phase = Game.Phase.OVER; g.procs.clear(); g.endReason = "sudden-death";
+    g.log("log.cityWin", s, s.other(), n);
+    g.decision = g.dec(Decision.Kind.GAME_OVER, null, "prompt.wins", s);
+  }
   static boolean turnEnd(Game g) {
     if (!g.option(Game.SCEN_1115) || g.catchUp) return false;   // a catch-up replays the turn's end only in part: not these events again
     cardArrivalDraws(g);
@@ -1281,7 +1294,7 @@ final class SpecialRules {
     g.log("log.firstRollMover", m);
   }
   /** noretreat: SIDE: the side's units do not retreat: each flag they cannot ignore costs a block where they stand. */
-  static boolean noRetreat(Game g, Piece u) { return g.scenario.noRetreat == u.side && on5(g); }
+  static boolean noRetreat(Game g, Piece u) { return g.scenario.noRetreat == u.side && on5(g) || u.sr.contains("stand"); }   // stand: NC03 the Spanish foot artillery
   /** E606 (retreatnearest:, SCEN_1123): the French retreat toward the nearer baseline, whoever's it is ("regardless of
    *  nationality"); on the middle row, toward their own. The side whose rear the unit at h retreats to. */
   static Side retreatSide(Game g, Piece u, Hex h) {

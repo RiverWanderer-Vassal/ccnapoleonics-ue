@@ -208,6 +208,12 @@ public final class Types {
   public static UnitType garrison(Nation n) {
     return TYPES.computeIfAbsent(n.name() + ":GAR", k -> new UnitType(n, "GAR", "Garrison", Arm.INFANTRY, 1, 0, 0, 0, 2, 0, 0, 0, 0, Trait.GARRISON));
   }
+  /** A unit's type under the army variants in force and its own scenario variant: a "latewar" unit (NC01, NC02: the
+   *  Spanish trained troops, "use the Spanish Late War card") takes the Late War type whatever the options. */
+  public static UnitType type(Piece p, Collection<String> variants) {
+    if (p.sr.contains("latewar")) { UnitType u = VARIANTS.get(p.nation.name() + ":" + p.type.code + "@LATE_WAR"); if (u != null) return u; }
+    return type(p.nation, p.type.code, variants);
+  }
   /** The unit type under any army variants in force (e.g. "LATE_WAR"); the official type otherwise. */
   public static UnitType type(Nation n, String code, Collection<String> variants) {
     for (String v : variants) { UnitType u = VARIANTS.get(n.name() + ":" + code + "@" + v); if (u != null) return u; }

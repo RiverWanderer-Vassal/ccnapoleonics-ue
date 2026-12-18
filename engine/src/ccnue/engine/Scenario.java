@@ -132,6 +132,20 @@ public final class Scenario {
   public boolean battalionMassNew(Side s) { return battalionMass.contains(s) || austrianLine(s); }
   /** Field works: hex -> fortified hexsides (screen directions E, NE, NW, W, SW, SE). */
   public final Map<Hex, List<String>> fieldWorks = new LinkedHashMap<>();
+  /** breach: HEX DIRS (NC03 Saragossa, "the six breaches"): a unit on the hex has no terrain or Field Works benefit
+   *  against a battle through these hexsides; the hex is open ground on that side. */
+  public final Map<Hex, List<String>> breaches = new LinkedHashMap<>();
+  /** Is th breached on the side toward ah (the hexside an attack from ah comes through)? */
+  public boolean breached(Hex th, Hex ah) {
+    List<String> d = th == null || ah == null ? null : breaches.get(th);
+    if (d == null) return false;
+    Hex best = null; int bd = 99;
+    for (String x : d) { Hex n = Board.step(th, x); if (n == null) continue; if (n.equals(ah)) return true; int dd = Board.distance(n, ah); if (dd < bd) bd = dd; }
+    if (Board.distance(th, ah) <= 1) return false;
+    // ranged: through the breached side when that side is the nearest way toward the attacker
+    int min = 99; for (String x : new String[] { "E", "NE", "NW", "W", "SW", "SE" }) { Hex n = Board.step(th, x); if (n != null) min = Math.min(min, Board.distance(n, ah)); }
+    return bd == min;
+  }
   /** Scenario-specific unit rules, e.g. "swiss BOTTOM 2": when 2 French Swiss units are eliminated the rest leave. */
   public final List<String[]> unitRules = new ArrayList<>();
   /** Explicit river tiles from the published setups: hex -> {image, rotation in 60° steps counter-clockwise}. */
@@ -205,6 +219,9 @@ public final class Scenario {
     /** chargeout: with breakcharge, a cavalry unit that began its turn on the hex may still charge out of it (MB04 the
      *  Kolbenbach; SCEN_1118). */
     public boolean chargeOut;
+    /** breakbayonet: a unit that moves through it breaks its Bayonet Charge: it moves and battles as normal, without the
+     *  Guard's extra die (NC03 Saragossa, the Huerva). */
+    public boolean breakBayonet;
     WaterRule(Set<Types.Arm> stop, Set<Types.Arm> battle) { this.stop = stop; this.battle = battle; }
   }
   public final Map<Hex, WaterRule> waterRules = new HashMap<>();
@@ -456,6 +473,12 @@ public final class Scenario {
   public Side noRetreat;
   /** retreatnearest: SIDE: the side's units retreat toward whichever baseline is nearer (E606, SCEN_1123). */
   public Side retreatNearest;
+  /** militiasabre: SIDE (NC03): the side's militia score sabres in melee while in a building. loophole: SIDE (NC03): the
+   *  side's infantry may move onto a town or church and battle, as with Loop-Hole Buildings. */
+  public Side militiaSabre, loopHole;
+  /** citywin: SIDE turn=N HEXES (NC03 Saragossa): when the enemy's Nth turn ends with none of its units on these hexes
+   *  (the city), the side wins at once. {side, N, hexes}. */
+  public Object[] cityWin;
   /** artminus: (BH10) artillery battles at one die less except in melee; infnofire: infantry may not fire at range. */
   public boolean artMinus, infNoFire;
   /** redraw: CARD... (BH10): a drawn card of these is discarded and another drawn. */
@@ -858,6 +881,7 @@ public final class Scenario {
         case "motherrussia": { Set<String> r = new TreeSet<>(); for (int i = 1; i < w.length; i++) r.add(w[i]); if (r.isEmpty()) r.addAll(Arrays.asList("INFANTRY", "CAVALRY", "ARTILLERY", "SABRE", "FLAG")); s.motherRussia.put(Side.valueOf(w[0]), r); break; }
         case "battalionmass": s.battalionMass.add(Side.valueOf(w[0])); break;
         case "fieldworks": { List<String> d = new ArrayList<>(); for (int i = 1; i < w.length; i++) d.add(w[i]); s.fieldWorks.put(Board.parse(w[0]), d); break; }
+        case "breach": { List<String> d = new ArrayList<>(); for (int i = 1; i < w.length; i++) d.add(w[i]); s.breaches.put(Board.parse(w[0]), d); break; }   // NC03
         case "unitrule": s.unitRules.add(w); break;
         case "fords": s.fords = w[0]; break;
         case "elimwin": {
@@ -906,12 +930,13 @@ public final class Scenario {
         case "nightwithdrawal": s.night = w; break;
         case "noshortsupply": for (int i = 1; i < w.length; i++) s.noShortSupply.put(Board.parse(w[i]), Side.valueOf(w[0])); break;
         case "waterrule": {
-          Set<Types.Arm> stop = arms("all"), battle = arms("all"), imp = EnumSet.noneOf(Types.Arm.class); List<Hex> hx = new ArrayList<>(); boolean mo = false, bc = false, ia = false, co = false, ao = false, nl = false;
+          Set<Types.Arm> stop = arms("all"), battle = arms("all"), imp = EnumSet.noneOf(Types.Arm.class); List<Hex> hx = new ArrayList<>(); boolean mo = false, bc = false, ia = false, co = false, ao = false, nl = false, bb = false;
           Map<Types.Arm, Integer> out = new EnumMap<>(Types.Arm.class);
           for (String x : w) {
             if (x.equals("meleeonly")) mo = true;
             else if (x.equals("chargeout")) co = true;   // MB04 the Kolbenbach (SCEN_1118)
             else if (x.equals("breakcharge")) bc = true;
+            else if (x.equals("breakbayonet")) bb = true;   // NC03 the Huerva
             else if (x.startsWith("impassable=")) imp = arms(x.substring(11));
             else if (x.startsWith("out=")) for (String kv : x.substring(4).split(",")) { String[] p = kv.split(":"); out.put(Types.Arm.valueOf(p[0]), Integer.parseInt(p[1])); }
             else if (x.startsWith("stop=")) stop = arms(x.substring(5));
@@ -921,7 +946,7 @@ public final class Scenario {
             else if (x.equals("nolos")) nl = true;
             else if (!x.startsWith("name=")) hx.add(Board.parse(x));
           }
-          for (Hex h : hx) { WaterRule wr = new WaterRule(stop, battle); wr.meleeOnly = mo; wr.breakCharge = bc; wr.chargeOut = co; wr.intoAll = ia; wr.adjOnly = ao; wr.noLos = nl; wr.impassable = imp; wr.out.putAll(out); s.waterRules.put(h, wr); }
+          for (Hex h : hx) { WaterRule wr = new WaterRule(stop, battle); wr.meleeOnly = mo; wr.breakCharge = bc; wr.breakBayonet = bb; wr.chargeOut = co; wr.intoAll = ia; wr.adjOnly = ao; wr.noLos = nl; wr.impassable = imp; wr.out.putAll(out); s.waterRules.put(h, wr); }
           break;
         }
         case "handloss": {   // handloss: SIDE every=2 min=3 (EPIC16 Medellín)
@@ -1020,6 +1045,13 @@ public final class Scenario {
           s.firstRoll = new Object[] { n, f, t }; break; }
         case "noretreat": s.noRetreat = Side.valueOf(w[0]); break;
         case "retreatnearest": s.retreatNearest = Side.valueOf(w[0]); break;
+        case "militiasabre": s.militiaSabre = Side.valueOf(w[0]); break;   // NC03
+        case "loophole": s.loopHole = Side.valueOf(w[0]); break;   // NC03
+        case "citywin": {   // NC03
+          int n = 0; List<Hex> hx = new ArrayList<>();
+          for (int i = 1; i < w.length; i++) { if (w[i].startsWith("turn=")) n = Integer.parseInt(w[i].substring(5)); else hx.add(Board.parse(w[i])); }
+          s.cityWin = new Object[] { Side.valueOf(w[0]), n, hx }; break;
+        }
         case "artminus": s.artMinus = true; break;
         case "infnofire": s.infNoFire = true; break;
         case "redraw": for (String x : w) s.redraw.add(Card.valueOf(x)); break;

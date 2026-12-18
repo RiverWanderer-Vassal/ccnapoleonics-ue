@@ -1,3 +1,22 @@
+0.1.407 (18 Dec 2026) - Three new Community scenarios from commandsandcolors.net: Sagunto, Toulouse, Saragossa
+New on commandsandcolors.net (published 14 Dec 2026, by Juan Manuel Núñez Olarte and Andrés del Cerro Rodríguez),
+with all their special rules:
+- NC01 Sagunto (25 October 1811): the Army of Extremadura's trained units (yellow on the map) fight with the Late War
+  Spanish Army card and carry a Spanish banner counter beside their blocks; the other Spanish units keep the standard
+  Spanish card. Shore fire from the flotilla on the French left, 3 Guerrilla counters.
+- NC02 Toulouse (The Heights of Calvinet) (10 April 1814): Wellington (Iconic) against Soult on the Epic board. The
+  Heights of Calvinet are a 3-banner majority objective the French begin holding; Breakthrough exits behind the Canal
+  of Languedoc; trained Spanish (Late War card); a Portuguese Light Infantry unit with Baker rifles (range 3, rounds
+  down after moving); French conscripts and 3-block cavalry; the canal impassable except at its bridges.
+- NC03 EPIC Saragossa (Third French assault) (4 August 1808): the French storm the city. New rules for it: breaches in
+  the perimeter (that side of the hex is clear ground: no terrain or Field Works benefit), Spanish infantry always
+  loop-holed in buildings, Spanish militia hit with sabres from inside a building, siege batteries (foot artillery of
+  both sides may not move or retreat: flags cost blocks), the Huerva (does not stop movement, breaks a Bayonet
+  Charge), Breakthrough exits from the clear hexes beyond El Coso, and the Spanish win at once if no French unit is in
+  the city when the French player's 15th turn ends.
+- The special rule filter lists the new rules (city held, trained units, units that may not retreat, militia sabres,
+  breaches, loop-holed buildings). Hover cards name trained units "(Trained)" and give their Late War notes; the Game
+  pieces list counts them.
 0.1.406 (18 Dec 2026) - Field Works as GMT tiles, catalogue by terrain, Corps Commanders, readable labels
 From Mark's look at the scenario catalogue (18 Dec 2026):
 - Field Works are drawn with GMT's own Field Works tile everywhere: the GMT set-up sheet, the Vassal board and the

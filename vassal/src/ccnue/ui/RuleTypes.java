@@ -23,18 +23,20 @@ final class RuleTypes {
   static void cat(String c, String... keys) { for (String k : keys) CAT.put(k, c); }
   static {
     cat("victory", "exit", "objectivesatstart", "elimwin", "elimbanners", "blockbanners", "leaderbanners", "sidebanners", "tagbanners", "firstblock",
-        "scoutbanner", "scoutsection", "timeline", "nightwithdrawal", "elimworth", "escape", "evacuate", "leaderwin", "nobanners");
+        "scoutbanner", "scoutsection", "timeline", "nightwithdrawal", "elimworth", "escape", "evacuate", "leaderwin", "nobanners", "citywin");
     cat("command", "deck", "firstcard", "openingcard", "openingcards", "redraw", "handloss", "handgrow", "nodraw", "exitcard", "scoutkeep",
         "scoutsupply", "tacexchange", "tacmove", "slowstart", "firstroll", "corps", "movecap", "noshortsupply", "turndraw", "commandby", "balloon", "fog", "handcap", "onthemove");
     cat("leaders", "iconic", "redeploy", "honor", "itrule", "formation", "meleebonusnear", "meleebonusleader", "leaderoff", "noleaderoff");
     cat("national", "motherrussia", "motherrussiabonus", "guerrilla", "ironwill", "battalionmass", "afraid", "paperchoice", "conscriptchoice",
-        "hungarianunits", "unitrule", "impetuous", "desert", "mrtwice", "dismounted");
+        "hungarianunits", "unitrule", "impetuous", "desert", "mrtwice", "dismounted", "latewar");
     cat("combat", "ignoreflag", "noretreat", "nosquare", "squaremax", "squaremove", "infnofire", "artrange", "artminus", "firereduce",
-        "nochargethree", "fieldworksnoflag", "apammo", "sappers", "coordinated", "linecounter", "shorefire", "takelances", "offbattery");
+        "nochargethree", "fieldworksnoflag", "apammo", "sappers", "coordinated", "linecounter", "shorefire", "takelances", "offbattery", "militiasabre", "stand");
     cat("movement", "retreatnearest", "nostop", "flankmarch", "flankforce", "flanking", "raft", "withdraw", "barricade", "anyretreat", "passfriendly", "noclimb");
-    cat("terrain", "fieldworks", "waterrule", "streams", "fords", "steephill", "thinice", "closed", "gunboats", "fwwall");
+    cat("terrain", "fieldworks", "waterrule", "streams", "fords", "steephill", "thinice", "closed", "gunboats", "fwwall", "breach", "loophole");
     cat("setup", "arrival", "reinforce", "entry", "counterdeploy", "reachtrigger", "tag");
   }
+  /** Unit-line flags that make a special rule of their own (in CAT): the Spanish trained troops, the guns that stand. */
+  static final String[] UNIT_FLAGS = { "latewar", "stand" };
   /** The objective kinds, by the word on an objective: line. */
   static final String[][] OBJ = { { "temporary", "OBJ_TEMPORARY" }, { "permanent", "OBJ_PERMANENT" }, { "majority", "OBJ_MAJORITY" },
       { "group", "OBJ_GROUP" }, { "turnstart", "OBJ_TURN_START" }, { "clear", "OBJ_CLEAR" }, { "eachclear", "OBJ_CLEAR" } };
@@ -51,6 +53,7 @@ final class RuleTypes {
       String k = line.substring(0, i).trim(); if (!k.matches("[a-z]+")) continue;
       String v = line.substring(i + 1).trim();
       if (k.equals("objective")) { Set<String> w = new HashSet<>(Arrays.asList(v.split("\\s+"))); for (String[] o : OBJ) if (w.contains(o[0])) t.add(o[1]); for (String x : w) if (x.startsWith("start=")) t.add("OBJ_START_HELD"); }
+      else if (k.equals("unit")) { for (String f : UNIT_FLAGS) if ((" " + v + " ").contains(" " + f + " ")) t.add(f.toUpperCase(Locale.ROOT)); }   // NC01-NC03: rules a unit line carries
       else if (k.equals("scenoption")) { String[] w = v.split("\\s+"); if (w.length > 0 && !w[0].isEmpty()) t.add("OPT:" + w[0]); }
       else if (CAT.containsKey(k)) t.add(k.toUpperCase(Locale.ROOT));
     }

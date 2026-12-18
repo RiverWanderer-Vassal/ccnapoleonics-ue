@@ -31,8 +31,8 @@ public final class ConscriptShot {
       List<String> shown = new ArrayList<>(), hidden = new ArrayList<>(), plain = new ArrayList<>();
       for (Piece p : g.pieces()) {
         if (p.isLeader() || p.type == null) continue;
-        if (p.conscriptCounter()) (BoardCanvas.conscriptShown(g, p) ? shown : hidden).add(g.board.coord(p.hex) + (p.conscript ? "" : " (marker)"));
-        else if (p.noInfBonus) plain.add(g.board.coord(p.hex));
+        if (p.conscriptCounter()) (BoardCanvas.conscriptShown(g, p) ? shown : hidden).add((p.hex == null ? "off-board" : g.board.coord(p.hex)) + (p.conscript ? "" : " (marker)"));
+        else if (p.noInfBonus) plain.add(p.hex == null ? "off-board" : g.board.coord(p.hex));
       }
       if (shown.isEmpty() && hidden.isEmpty() && plain.isEmpty()) continue;
       String c = !shown.isEmpty() ? "mixed: counters shown " + shown : !hidden.isEmpty() ? "all Conscripts: no counter " + hidden : "";

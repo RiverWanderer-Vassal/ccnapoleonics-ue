@@ -380,6 +380,8 @@ public final class Game {
       String rv = reserveToken(u[3]);
       Piece p = new Piece(id++, Side.valueOf(u[0]), n, Types.type(n, u[2]), null, rv != null ? null : Board.parse(u[3])); p.reserve = rv;
       unitFlags(p, u[4]);
+      if (s.loopHole == p.side && p.type.arm == Arm.INFANTRY) p.sr.add("loophole");   // NC03: the Spanish infantry in Saragossa
+      if (p.sr.contains("latewar")) { boolean full = p.blocks == p.type.deployBlocks(); p.type = Types.type(p, Collections.<String>emptyList()); if (full) p.blocks = p.type.deployBlocks(); }   // NC01, NC02: trained troops
       if (p.hex != null) p.tag = s.unitTags.get(p.hex);   // tag: (R216 Davout's command)
       pieces.add(p);
     }
@@ -415,7 +417,7 @@ public final class Game {
       else if (f.startsWith("blocks=")) p.blocks = Integer.parseInt(f.substring(7));
       else if (f.equals("nobanner")) p.noBanner = true;   // gives no banner when eliminated (EA01: the 2-block detachments)
       else if (f.equals("ignore1")) p.ignore1 = true;   // ignores one more flag (SS01: the Saxon Light Cavalry)
-      else if (f.matches("rounddown|nosquare|nomove|outfree|hatable|rangedplus|guardart|ignorecav|noexitbanner") || f.startsWith("range=") || f.startsWith("stay=")) p.sr.add(f);   // SCEN_1117 unit rules (since-lines)
+      else if (f.matches("rounddown|nosquare|nomove|outfree|hatable|rangedplus|guardart|ignorecav|noexitbanner|latewar|stand") || f.startsWith("range=") || f.startsWith("stay=")) p.sr.add(f);   // SCEN_1117 unit rules (since-lines)
     }
   }
   /**
@@ -1367,7 +1369,7 @@ public final class Game {
   /** Before the start (scenario browser preview): units as the chosen army variants deploy them (as {@link #doStart} does). */
   public void applyVariants(Collection<String> opts) {
     for (Piece p : pieces) if (p.type != null) {
-      UnitType v = Types.type(p.nation, p.type.code, opts);
+      UnitType v = Types.type(p, opts);
       if (v != p.type) { boolean full = p.blocks == p.type.deployBlocks(); p.type = v; if (full) p.blocks = v.deployBlocks(); }
     }
     Inspired.rename(this, opts);   // Leaders of Honor in place of the scenario's leaders
@@ -1387,7 +1389,7 @@ public final class Game {
     oldUnitFlags();   // a game begun before SCEN_1111: the Conscript flags its units had
     // army variants switch unit types before the battle (deploying at the variant's strength)
     for (Piece p : pieces) if (p.type != null) {
-      UnitType v = Types.type(p.nation, p.type.code, options);
+      UnitType v = Types.type(p, options);
       if (v != p.type) { boolean full = p.blocks == p.type.deployBlocks(); p.type = v; if (full) p.blocks = v.deployBlocks(); }
     }
     Inspired.rename(this, options);
@@ -2521,7 +2523,7 @@ public final class Game {
 
   void nextTurn() {
     if (!handGrowDone) { handGrowDone = true; handGrow(); }
-    if (!turnEndDone) { turnEndDone = true; SpecialRules.fogRoll(this); SpecialRules.thinIceEnd(this); if (phase == Phase.OVER) return; if (SpecialRules.turnEnd(this)) { Proc p = procs.peek(); Decision d = p.run(this); if (d != null) decision = d; else procs.remove(p); return; } }   // as GrandBattle's CorpsLimitProc: the decision now, whoever called   // GG07: late draws and Desaix (SCEN_1115)
+    if (!turnEndDone) { turnEndDone = true; SpecialRules.fogRoll(this); SpecialRules.thinIceEnd(this); SpecialRules.cityWin(this); if (phase == Phase.OVER) return; if (SpecialRules.turnEnd(this)) { Proc p = procs.peek(); Decision d = p.run(this); if (d != null) decision = d; else procs.remove(p); return; } }   // as GrandBattle's CorpsLimitProc: the decision now, whoever called   // GG07: late draws and Desaix (SCEN_1115)
     if (GrandBattle.limitDue(this)) { Proc p = new GrandBattle.CorpsLimitProc(2); push(p); decision = p.run(this); return; }   // GB1_CORPS_HAND: over the limit after the turn's draws, discard down first (ANSWERS_1110B)
     if (Epic.on(this)) Epic.refill(this);
     FlankMarch.turnEnd(this);
@@ -3024,6 +3026,7 @@ public final class Game {
     List<Hex> way = from == null ? null : route(p, from, to);   // the legal way, found before the move, for the board's animation
     routes.remove(p.id); if (way != null) routes.put(p.id, way);
     if (rider != null) { routes.remove(rider.id); if (way != null) routes.put(rider.id, way); }
+    if (way != null && !p.isLeader()) for (Hex w : way) { Scenario.WaterRule wr = scenario.waterRules.get(w); if (wr != null && wr.breakBayonet && !w.equals(from)) p.chargeBroken = true; }   // NC03 the Huerva
     p.hex = to; p.moved = d + SpecialRules.entryUsed(this, p); p.moveDone = true;   // TC01, MB04: the entry hex counts (SCEN_1118)
     iflMover = p.id;   // the unit now moving (IFL_ENGINE)
     if (rider != null) { rider.hex = to; if (rider.ordered) rider.moveDone = true; if (option(LATE_ORDERS) && rider.turnFrom == null) rider.turnFrom = from; }
@@ -3058,7 +3061,7 @@ public final class Game {
   /** Moving onto this terrain ends the unit's battle for the turn: a forest (not Light Infantry, which may move into a
    *  forest and battle), a town or a church (not with Loop-Hole Buildings). */
   static boolean entryStopsBattle(Piece p, Terrain t) {
-    return (t == Terrain.FOREST && !p.type.is(Trait.LIGHT_INF)) || ((t == Terrain.TOWN || t == Terrain.CHURCH) && p.tac != Tactician.LOOP_HOLE_BUILDINGS);
+    return (t == Terrain.FOREST && !p.type.is(Trait.LIGHT_INF)) || ((t == Terrain.TOWN || t == Terrain.CHURCH) && !p.loopHoles());
   }
   /**
    * The movement signs (core MoveSigns; Mark, 20 Nov 2026, from CCN 5.2 and v5): what moving p to h, d hexes along its
@@ -3076,7 +3079,7 @@ public final class Game {
     try {
       p.hex = h; p.moved = d + SpecialRules.entryUsed(this, p);
       Terrain t = board.terrain(h);
-      boolean nb = (t == Terrain.FOREST && !p.type.is(Trait.LIGHT_INF)) || ((t == Terrain.TOWN || t == Terrain.CHURCH) && p.tac != Tactician.LOOP_HOLE_BUILDINGS)
+      boolean nb = (t == Terrain.FOREST && !p.type.is(Trait.LIGHT_INF)) || ((t == Terrain.TOWN || t == Terrain.CHURCH) && !p.loopHoles())
           || !battleAllowedAfterMove(p, led);
       return new boolean[] { stop, nb };
     } finally { p.hex = was; p.moved = moved; }
@@ -3098,7 +3101,7 @@ public final class Game {
       return m <= 1;
     }
     // infantry
-    if (c == Card.BAYONET_CHARGE) return m <= 2;
+    if (c == Card.BAYONET_CHARGE) return m <= (p.chargeBroken ? t.moveBattle : 2);   // NC03: the Huerva breaks the charge
     if (c == Card.FORCE_MARCH) {
       boolean led = option(SHAKEDOWN_1110) ? ledAtStart : leaderAt(p.hex) != null;   // "with an attached Leader": where it starts, not where it ends
       boolean fast = t.is(Trait.LIGHT_INF) || t.is(Trait.GUARD) || t.is(Trait.GRENADIER) || t.code.equals("HI") || led;
