@@ -496,7 +496,13 @@ public final class SheetMap {
       out.append(q.getFont().createGlyphVector(q.getFontRenderContext(), ch).getOutline((float) cx, (float) baseline), false);
       cx += q.getFont().getStringBounds(ch, q.getFontRenderContext()).getWidth() + spacing; i += n;
     }
-    q.setColor(new Color(255, 255, 255, 150)); q.setStroke(new BasicStroke((float) (2 * halo), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); q.draw(out);
+    // GMT lightens the ground behind the lettering, a soft glow that fades out, rather than outlining it (Mark, 18 Dec
+    // 2026): layers of wide, faint round strokes, lightest close to the letters
+    q.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    float fs = q.getFont().getSize2D();
+    for (float k : new float[] { 0.95f, 0.72f, 0.5f, 0.3f }) {
+      q.setColor(new Color(255, 255, 240, 42)); q.setStroke(new BasicStroke(Math.max((float) (2 * halo), fs * k), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); q.draw(out);
+    }
     q.setColor(ink); q.fill(out); q.setStroke(new BasicStroke((float) (halo * 0.45), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); q.draw(out);
     q.dispose();
   }
