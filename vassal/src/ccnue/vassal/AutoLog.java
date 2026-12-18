@@ -118,6 +118,26 @@ final class AutoLog {
     return new File(game, name + ".vlog");
   }
 
+  /**
+   * The game's log for Help › Report an issue… (Mark, 18 Dec 2026: the computer's reasons, "&lt;log&gt;.why", must go with a
+   * report): the log being written; else, for a game opened from its log (a log replayed is not logged again) or with
+   * logging off, the newest log in the game's own folder in this scenario's logs folder, found by the game's key, so
+   * the report carries that game's files, its earlier sessions and the computer's reasons among them. Null if none.
+   */
+  static File forReport(String scenario) {
+    if (current != null) return current;
+    String[] nm = null; try { nm = names.get(); } catch (RuntimeException ignored) { }
+    if (nm == null || nm.length < 4 || nm[3] == null || nm[3].isEmpty() || scenario == null) return null;
+    String key = "-" + nm[3];
+    File[] games = folder(scenario).listFiles(f -> f.isDirectory() && f.getName().endsWith(key));
+    File best = null;
+    if (games != null) for (File g : games) {
+      File[] logs = g.listFiles(f -> f.isFile() && f.getName().endsWith(".vlog") && !ccue.vassal.TestReport.v4Copy(f.getName()));
+      if (logs != null) for (File l : logs) if (best == null || l.lastModified() > best.lastModified()) best = l;
+    }
+    return best;
+  }
+
   /** Start logging this game (a new game, or a saved game opened to continue it). Not while a log is being replayed. */
   static void begin(String scenario) { begin(scenario, false); }
   /** startedHere: this computer has just made the START action (else a save, log or received game is continued). */

@@ -3008,7 +3008,7 @@
  "ui.report.title": "报告问题",
  "ui.report.kindProblem": "出了问题（故障、崩溃或结果错误）",
  "ui.report.kindRequest": "规则问题，或希望添加或修改的内容",
- "ui.report.log": "游戏日志（{0}）：精确重放整局，包括每次掷骰",
+ "ui.report.log": "游戏日志（{0}）及其附带文件（电脑对手的决策理由、用时、聊天）：精确重放整局，包括每次掷骰",
  "ui.report.noLog": "游戏日志：本局没有（自动记录已关闭，或没有打开的游戏）",
  "ui.report.save": "存档：当前状态的游戏",
  "ui.report.noGame": "存档：没有打开的游戏",

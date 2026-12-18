@@ -3008,7 +3008,7 @@
  "ui.report.title": "Report an issue",
  "ui.report.kindProblem": "Something went wrong (a fault, crash or wrong result)",
  "ui.report.kindRequest": "A rules question, or something you would like added or changed",
- "ui.report.log": "Game log ({0}): replays the game exactly, every roll included",
+ "ui.report.log": "Game log ({0}) and its companion files (the computer opponent's reasons, times, chat): replays the game exactly, every roll included",
  "ui.report.noLog": "Game log: none for this game (automatic logging is off, or no game is open)",
  "ui.report.save": "Saved game: the game as it is now",
  "ui.report.noGame": "Saved game: no game is open",

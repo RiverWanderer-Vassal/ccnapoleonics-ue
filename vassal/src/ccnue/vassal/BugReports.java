@@ -142,7 +142,7 @@ final class BugReports implements BugHandler {
     @Override public String environment() { return BugReports.environment(); }
     @Override public String scenario() { return BugReports.scenario(); }
     @Override public String gameState(String context) { return state(context); }
-    @Override public java.io.File gameLog() { AutoLog.flush(); return AutoLog.current; }
+    @Override public java.io.File gameLog() { AutoLog.flush(); CCNUEModule m = CCNUEModule.getInstance(); return AutoLog.forReport(m == null ? null : m.scenarioName); }   // a game opened from its log too: its own log and the computer's reasons (Mark, 18 Dec 2026)
     @Override public java.io.File reportsFolder() { return new java.io.File(AutoLog.base(), "Reports"); }
     @Override public boolean gameOpen() { CCNUEModule m = CCNUEModule.getInstance(); return m != null && m.game != null; }
     @Override public String text(String key, Object... args) { return I18n.t(key, args); }
