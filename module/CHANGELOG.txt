@@ -1,3 +1,10 @@
+0.1.422 (18 Dec 2026) - Tilted blocks: inside their hex, cavalry in echelon
+- Tilted 3D battlefield: every block, its side and top included, now stands inside its own hex; a wide unit such as two
+  files of infantry moves a little left instead of reaching into the hex beside it.
+- Cavalry stand in echelon: each block behind steps well to the right of the one in front, so about twice as much of its
+  face and label shows, as far as the hex allows. An attached Leader stands at least a row back, at the left, with the
+  front blocks passing across his front.
+
 0.1.421 (18 Dec 2026) - Each Corps Commander's hands in Grand Battles
 - Grand Battles: the side bars now show each commander's own hands, tagged CiC, L, C and R: the Commander in Chief's
   Command size, and each Corps Commander's Command size and Tactician cards (before, one Tactician count for the whole
