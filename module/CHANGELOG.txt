@@ -1,3 +1,12 @@
+0.1.405 (18 Dec 2026) - Reports carry the computer's reasons
+So a game against BernaBot can be studied from a report (Mark, 18 Dec 2026):
+- Help > Report an issue...: with Game log ticked, the report now also carries the log's companion files, the
+  computer opponent's reasons for each of its choices among them (the game's ".why" file), with its times, seats,
+  undo record and chat, as the automatic test report already did. The tick says so.
+- A game opened again from its log or a save: the report finds the game's own log folder by the game's key and sends
+  its logs and the computer's reasons from every session, newest session first (within the report's size limit).
+- Core: cc-ue-core v0.98.0 (IssueReporter companion files; every zipped text file has the home folder left out).
+
 0.1.404 (18 Dec 2026) - Epic film top bar, Overview move waves, GMT print cards, Spanish squares yellow
 From Mark's look at the Epic Medellín film (17-18 Dec 2026):
 - Epic and Grand Battle films: each army's top bar names the army, then its historical Commander and the player

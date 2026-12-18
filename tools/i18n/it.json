@@ -3008,7 +3008,7 @@
  "ui.report.title": "Segnala un problema",
  "ui.report.kindProblem": "Qualcosa è andato storto (un difetto, un crash o un risultato sbagliato)",
  "ui.report.kindRequest": "Una domanda sulle regole, o qualcosa che vorresti aggiunto o cambiato",
- "ui.report.log": "Log della partita ({0}): riproduce la partita esattamente, ogni tiro compreso",
+ "ui.report.log": "Log della partita ({0}) con i suoi file associati (motivazioni dell'avversario computer, tempi, chat): riproduce la partita esattamente, ogni tiro compreso",
  "ui.report.noLog": "Log della partita: nessuno (il log automatico è disattivato o non c'è una partita aperta)",
  "ui.report.save": "Partita salvata: la partita com'è ora",
  "ui.report.noGame": "Partita salvata: nessuna partita aperta",

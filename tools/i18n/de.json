@@ -3008,7 +3008,7 @@
  "ui.report.title": "Problem melden",
  "ui.report.kindProblem": "Etwas ist schiefgegangen (ein Fehler, ein Absturz oder ein falsches Ergebnis)",
  "ui.report.kindRequest": "Eine Regelfrage oder ein Wunsch nach Ergänzung oder Änderung",
- "ui.report.log": "Spielprotokoll ({0}): spielt die Partie genau nach, jeder Wurf eingeschlossen",
+ "ui.report.log": "Spielprotokoll ({0}) mit seinen Begleitdateien (Begründungen des Computergegners, Zeiten, Chat): spielt die Partie genau nach, jeder Wurf eingeschlossen",
  "ui.report.noLog": "Spielprotokoll: keines für diese Partie (automatische Protokollierung aus, oder keine Partie offen)",
  "ui.report.save": "Gespeicherte Partie: die Partie wie jetzt",
  "ui.report.noGame": "Gespeicherte Partie: keine Partie offen",

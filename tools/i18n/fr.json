@@ -3008,7 +3008,7 @@
  "ui.report.title": "Signaler un problème",
  "ui.report.kindProblem": "Quelque chose ne va pas (un défaut, un plantage ou un résultat faux)",
  "ui.report.kindRequest": "Une question de règles, ou un ajout ou un changement souhaité",
- "ui.report.log": "Journal de la partie ({0}) : rejoue la partie à l'identique, chaque lancer compris",
+ "ui.report.log": "Journal de la partie ({0}) avec ses fichiers associés (raisons de l'adversaire ordinateur, temps, chat) : rejoue la partie à l'identique, chaque lancer compris",
  "ui.report.noLog": "Journal de la partie : aucun (journalisation automatique désactivée, ou aucune partie ouverte)",
  "ui.report.save": "Partie sauvegardée : la partie dans son état actuel",
  "ui.report.noGame": "Partie sauvegardée : aucune partie ouverte",

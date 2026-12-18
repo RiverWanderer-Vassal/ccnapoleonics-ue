@@ -1,1 +1,1 @@
-cc-ue-core v0.97.0 (04c4488): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
+cc-ue-core claude/report-bot-why (7412365): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.

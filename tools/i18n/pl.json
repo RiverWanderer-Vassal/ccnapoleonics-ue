@@ -3008,7 +3008,7 @@
  "ui.report.title": "Zgłoś problem",
  "ui.report.kindProblem": "Coś poszło nie tak (błąd, awaria lub zły wynik)",
  "ui.report.kindRequest": "Pytanie o zasady albo coś, co chcesz dodać lub zmienić",
- "ui.report.log": "Log gry ({0}): odtwarza grę dokładnie, z każdym rzutem",
+ "ui.report.log": "Log gry ({0}) z plikami towarzyszącymi (powody przeciwnika komputerowego, czasy, czat): odtwarza grę dokładnie, z każdym rzutem",
  "ui.report.noLog": "Log gry: brak dla tej gry (automatyczny zapis wyłączony lub żadna gra nie jest otwarta)",
  "ui.report.save": "Zapisana gra: gra w obecnym stanie",
  "ui.report.noGame": "Zapisana gra: żadna gra nie jest otwarta",

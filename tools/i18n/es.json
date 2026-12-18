@@ -3008,7 +3008,7 @@
  "ui.report.title": "Informar de un problema",
  "ui.report.kindProblem": "Algo ha ido mal (un fallo, un cierre inesperado o un resultado erróneo)",
  "ui.report.kindRequest": "Una duda de reglas, o algo que te gustaría que se añadiera o cambiara",
- "ui.report.log": "Registro de la partida ({0}): reproduce la partida exactamente, con cada tirada",
+ "ui.report.log": "Registro de la partida ({0}) con sus archivos complementarios (los motivos del rival del ordenador, tiempos, chat): reproduce la partida exactamente, con cada tirada",
  "ui.report.noLog": "Registro de la partida: ninguno (el registro automático está desactivado o no hay partida abierta)",
  "ui.report.save": "Partida guardada: la partida tal como está ahora",
  "ui.report.noGame": "Partida guardada: no hay partida abierta",
