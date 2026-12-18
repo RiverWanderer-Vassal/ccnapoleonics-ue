@@ -8,6 +8,7 @@
     the 3D view) counted as slow frames. Only frames that move pieces over the kept board picture count now.
 - A slow verdict saved by 0.1.396 is forgotten, so every computer is judged afresh. Preferences › Game Display ›
   Graphics: Full still overrides any verdict.
+
 0.1.418 (18 Dec 2026) - Tilted blocks: more of each rear cavalry label, shorter shadows
 - Tilted 3D battlefield: in a cavalry file each block behind stands about 2 mm further right, so more of its face and
   label shows beside the block in front (artillery as before).
