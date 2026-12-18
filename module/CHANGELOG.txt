@@ -1,3 +1,14 @@
+0.1.409 (18 Dec 2026) - BernaBot looks ahead in Grand Battles
+From Emil's Waterloo Grand Battle report (18 Dec 2026: the bot did not defend the Victory Banner hexes):
+- BernaBot now uses its look-ahead search on two-player Grand Battle boards, as it already did in Epic; before, it
+  played Grand Battles by its simple rules alone. In paired games against the bot of 0.1.408 it won 18 of 20 Grand
+  Battles; a choice takes about 0.3 s, at most about 7 s.
+Not listed before (BernaBot):
+- 0.1.391 and 0.1.392: BernaBot plans its whole turn in one style (steady, assault or advance together) and its
+  search's scoring was tuned, each from paired-game tests.
+- 0.1.394: the deeper search (8 searches instead of 3) is on by default; on computers with 4 cores or fewer it is off
+  and greyed in Preferences, as they cannot run more than the standard 3.
+
 0.1.408 (18 Dec 2026) - Field Works on the hover card, GMT-style place names and label glow
 From Mark's first look at 0.1.406 (18 Dec 2026):
 - The hover card's terrain picture shows the Field Works: GMT's Field Works tile on open ground, the earthworks over a
