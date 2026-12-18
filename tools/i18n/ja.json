@@ -4523,5 +4523,17 @@
  "log.src.hand": "手札",
  "log.src.rack": "伝令ラック",
  "ui.window.menu": "ウインドウ",
- "ui.window.none": "開いているウインドウはありません"
+ "ui.window.none": "開いているウインドウはありません",
+ "ui.askNb.menu": "AIに質問",
+ "ui.askNb.rules": "ルールについて質問…",
+ "ui.askNb.module": "このモジュールの使い方について質問…",
+ "ui.askNb.tip": "AIノートブック(Gemini Notebook、Googleアカウントが必要)をブラウザで開きます。ルールはプレイ中のゲームのものを開きます。プレイ中の状況を示す1行がコピーされるので、質問の前に貼り付けてください。",
+ "ui.askNb.none": "これに対応するAIノートブックはまだありません。",
+ "ui.askNb.context": "Commands & Colors: Napoleonics、{0}。シナリオ: {1}。{2}、ターン {3}、フェイズ: {4}。質問: ",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics、{0}。シナリオ: {1}、ゲーム終了。質問: ",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics(Ultimate Edition Vassalモジュール)。質問: ",
+ "ui.askNb.fmt.base": "2人用ゲーム",
+ "ui.askNb.fmt.epic": "Epic、{0}人",
+ "ui.askNb.fmt.gb": "Grand Battle、{0}人",
+ "ui.askNb.fmt.solo": "ソロプレイ"
 }

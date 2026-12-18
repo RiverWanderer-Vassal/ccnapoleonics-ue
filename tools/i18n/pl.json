@@ -4523,5 +4523,17 @@
  "log.src.hand": "ręki",
  "log.src.rack": "stojaka kurierskiego",
  "ui.window.menu": "Okno",
- "ui.window.none": "Brak otwartych okien"
+ "ui.window.none": "Brak otwartych okien",
+ "ui.askNb.menu": "Zapytaj AI",
+ "ui.askNb.rules": "Pytanie o zasady…",
+ "ui.askNb.module": "Pytanie o korzystanie z tego modułu…",
+ "ui.askNb.tip": "Otwiera notatnik AI (Gemini Notebook; potrzebne konto Google) w przeglądarce: dla zasad ten do gry, w którą grasz. Kopiowany jest wiersz opisujący grę: wklej go przed pytaniem.",
+ "ui.askNb.none": "Nie ma jeszcze notatnika AI do tego.",
+ "ui.askNb.context": "Commands & Colors: Napoleonics, {0}. Scenariusz: {1}. {2}, tura {3}, faza: {4}. Moje pytanie: ",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics, {0}. Scenariusz: {1}, gra zakończona. Moje pytanie: ",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics (moduł Vassal Ultimate Edition). Moje pytanie: ",
+ "ui.askNb.fmt.base": "gra dwuosobowa",
+ "ui.askNb.fmt.epic": "Epic, {0} graczy",
+ "ui.askNb.fmt.gb": "Grand Battle, {0} graczy",
+ "ui.askNb.fmt.solo": "gra solo"
 }

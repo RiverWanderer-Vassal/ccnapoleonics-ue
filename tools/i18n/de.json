@@ -4523,5 +4523,17 @@
  "log.src.hand": "der Hand",
  "log.src.rack": "der Kurierleiste",
  "ui.window.menu": "Fenster",
- "ui.window.none": "Keine Fenster offen"
+ "ui.window.none": "Keine Fenster offen",
+ "ui.askNb.menu": "KI fragen",
+ "ui.askNb.rules": "Fragen zu den Regeln…",
+ "ui.askNb.module": "Fragen zur Bedienung dieses Moduls…",
+ "ui.askNb.tip": "Öffnet ein KI-Notizbuch (Gemini Notebook; ein Google-Konto ist nötig) im Browser: für die Regeln das zum gerade gespielten Spiel. Eine Zeile mit dem, was du spielst, wird kopiert: füge sie vor deiner Frage ein.",
+ "ui.askNb.none": "Dafür gibt es noch kein KI-Notizbuch.",
+ "ui.askNb.context": "Commands & Colors: Napoleonics, {0}. Szenario: {1}. {2}, Zug {3}, Phase: {4}. Meine Frage: ",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics, {0}. Szenario: {1}, Spiel beendet. Meine Frage: ",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics (Vassal-Modul Ultimate Edition). Meine Frage: ",
+ "ui.askNb.fmt.base": "Spiel für zwei",
+ "ui.askNb.fmt.epic": "Epic, {0} Spieler",
+ "ui.askNb.fmt.gb": "Grand Battle, {0} Spieler",
+ "ui.askNb.fmt.solo": "Solospiel"
 }

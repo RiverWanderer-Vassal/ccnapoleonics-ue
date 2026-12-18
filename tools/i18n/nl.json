@@ -4523,5 +4523,17 @@
  "log.src.hand": "de hand",
  "log.src.rack": "het koeriersrek",
  "ui.window.menu": "Venster",
- "ui.window.none": "Geen vensters open"
+ "ui.window.none": "Geen vensters open",
+ "ui.askNb.menu": "AI vragen",
+ "ui.askNb.rules": "Vragen over de regels…",
+ "ui.askNb.module": "Vragen over het gebruik van deze module…",
+ "ui.askNb.tip": "Opent een AI-notitieboek (Gemini Notebook; een Google-account is nodig) in je browser: voor de regels dat van het spel dat je speelt. Een regel met wat je speelt wordt gekopieerd: plak die vóór je vraag.",
+ "ui.askNb.none": "Hiervoor is nog geen AI-notitieboek.",
+ "ui.askNb.context": "Commands & Colors: Napoleonics, {0}. Scenario: {1}. {2}, beurt {3}, fase: {4}. Mijn vraag: ",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics, {0}. Scenario: {1}, spel afgelopen. Mijn vraag: ",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics (Ultimate Edition Vassal-module). Mijn vraag: ",
+ "ui.askNb.fmt.base": "spel voor twee",
+ "ui.askNb.fmt.epic": "Epic, {0} spelers",
+ "ui.askNb.fmt.gb": "Grand Battle, {0} spelers",
+ "ui.askNb.fmt.solo": "solo"
 }
