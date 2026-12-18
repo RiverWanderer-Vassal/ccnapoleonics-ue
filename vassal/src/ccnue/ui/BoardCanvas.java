@@ -3724,7 +3724,8 @@ public final class BoardCanvas extends JComponent {
       if (tilting()) {   // tilted: this hex's pieces stand up, placed and sized as the board is where they stand
         Point2D mv0 = movingAt(u != null ? u.id : l.id);
         g = (Graphics2D) g0.create(); g.transform(tilt.upright(mv0 != null ? mv0 : p));
-      }
+        uprightAt = mv0 != null ? mv0 : p;
+      } else uprightAt = null;
       Composite comp0 = g.getComposite();
       // Call Forward Reserves: out where it was, in where it is placed (a Leader already on the hex stays as he is)
       Piece lead = u != null ? u : l;
@@ -3744,7 +3745,7 @@ public final class BoardCanvas extends JComponent {
         p = new Point2D.Double(p.getX(), p.getY() - 12 * lift);
       }
       boolean leaderBehind = u != null && l != null && !figures() && !v4Labels() && !leaderDisc(l);   // blocks: the Leader stands tucked in behind the unit
-      if (leaderBehind) { Composite cu = g.getComposite(); if (pf >= 0 && !leaderToo) g.setComposite(comp0); leaderScale = leaderBlockScale(l, u); paintLeader(g, l, leaderSpot(pf >= 0 && !leaderToo ? stay : p, u), true, d); g.setComposite(cu); }
+      if (leaderBehind) { Composite cu = g.getComposite(); if (pf >= 0 && !leaderToo) g.setComposite(comp0); leaderScale = leaderBlockScale(l, u); leaderOf = u; leaderGround = pf >= 0 && !leaderToo ? stay : p; try { paintLeader(g, l, leaderSpot(pf >= 0 && !leaderToo ? stay : p, u), true, d); } finally { leaderOf = null; } g.setComposite(cu); }
       if (moveDust && u != null && mv != null && figures() && (u.arm() == Arm.CAVALRY || u.type.code.equals("HA") || u.type.is(Trait.ROCKET))) {
         // figures (Mark, 3 Nov 2026): a little dust under cavalry, horse artillery and rocket batteries on the move
         long t = Clock.now();
@@ -3767,10 +3768,11 @@ public final class BoardCanvas extends JComponent {
         Point2D pu = p;
         for (CombatAnim a : anims) if (a.shooterId == u.id) { Point2D o = a.lunge(); pu = new Point2D.Double(p.getX() + o.getX(), p.getY() + o.getY()); }
         unitTop = Double.NaN; v5Bottom = Double.NaN;
-        paintUnit(g, u, pu, d);
+        unitWithLeader = leaderBehind;
+        try { paintUnit(g, u, pu, d); } finally { unitWithLeader = false; }
       }
       if (pf >= 0 && !leaderToo) { g.setComposite(comp0); p = stay; }
-      if (leaderBehind) { paintBehindName(g, l, leaderSpot(p, u)); leaderScale = 0; }
+      if (leaderBehind) { paintBehindName(g, l, leaderStoodAt != null ? leaderStoodAt : leaderSpot(p, u)); leaderScale = 0; leaderStoodAt = null; }
       if (l != null && !leaderBehind && !leaderUnder) paintLeader(g, l, u == null || leaderDisc(l) ? p : leaderSpot(p, u), u != null, d);
       g.setComposite(comp0);
       if (g != g0) { g.dispose(); g = g0; }
@@ -4048,9 +4050,14 @@ public final class BoardCanvas extends JComponent {
     paintConscript(g, u, p, spaced ? f : null, sc, im, spreadX, spreadY);   // on the ground, before the blocks: its far edge goes under them
     double frontX = Double.NaN, frontY = 0, frontW = 0, frontH = 0;   // the front-right block (for the strength number)
     BufferedImage sh = figures && im != null ? shadowOf(key, im) : null;
-    int fk = 0;
+    int fk = 0, bi = 0;
+    double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, twoUp(u), faceWidth(im) / ART_PX_PER_MM, unitWithLeader) : null;
+    double sc0 = sc;
     for (double[] o : f) {
       double bx = p.getX() + o[0] * R * spreadX, by = p.getY() + o[1] * R * spreadY;
+      if (ground != null) {   // tilted: each block stands on its own place on the ground of its hex (Mark, 18 Dec 2026)
+        double[] st = standOn(p, ground[bi++], im, sc0); bx = st[0]; by = st[1]; sc = st[2];
+      }
       if (im != null) {
         double iw = im.getWidth() * sc, ih = im.getHeight() * sc;
         if (!Double.isNaN(boxH)) by += (boxH - ih) / 2;   // a figure's feet where its block's base would be
@@ -4561,9 +4568,9 @@ public final class BoardCanvas extends JComponent {
    * the blocks behind (drawn earlier) take the shadow of the ones in front. SHADOW_RIGHT and SHADOW_BACK are the shadow's
    * reach across and behind, per unit of the block's height.
    */
-  static final double SHADOW_RIGHT = Double.parseDouble(System.getProperty("ccnue.shadowRight", "0.55")),
-      SHADOW_BACK = Double.parseDouble(System.getProperty("ccnue.shadowBack", "0.3")), SHADOW_BLUR_MM = 1.6;
-  static final int SHADOW_ALPHA = Integer.getInteger("ccnue.shadowAlpha", 150);
+  static final double SHADOW_RIGHT = Double.parseDouble(System.getProperty("ccnue.shadowRight", "0.35")),
+      SHADOW_BACK = Double.parseDouble(System.getProperty("ccnue.shadowBack", "0.2")), SHADOW_BLUR_MM = Double.parseDouble(System.getProperty("ccnue.shadowBlur", "0.5"));
+  static final int SHADOW_ALPHA = Integer.getInteger("ccnue.shadowAlpha", 165);
   static boolean BLOCK_SHADOWS_ON = !Boolean.getBoolean("ccnue.noBlockShadows");
   private static final Map<BufferedImage, Object[]> BLOCK_SHADOWS = Collections.synchronizedMap(new java.util.WeakHashMap<>());
   /** The block picture's shadow (made once per picture, at the art's scale) drawn under it: im's top left at (x, y), scale sc. */
@@ -4573,6 +4580,73 @@ public final class BoardCanvas extends JComponent {
     BufferedImage sh = (BufferedImage) s[0]; double ox = (Double) s[1], oy = (Double) s[2];
     drawArt(g, sh, x + ox * sc, y + oy * sc, sh.getWidth() * sc, sh.getHeight() * sc);
   }
+  /** While paintPieces draws a hex tilted: the board point its upright graphics stands at; else null. */
+  Point2D uprightAt;
+  /** While an attached Leader is drawn behind his unit: the unit, and its hex's centre. */
+  Piece leaderOf; Point2D leaderGround;
+  /** Tilted: where the attached Leader behind the unit was drawn (for his name), and whether the unit drawn has one. */
+  Point2D leaderStoodAt; boolean unitWithLeader;
+  /** Blocks stand each on its own ground (the tilted battlefield, not the side panel's pictures). */
+  boolean groundStanding() { return tilting() && uprightAt != null && !panelPaint; }
+  /**
+   * Where a block picture is drawn so that its front face's foot stands on the ground at foot (mm from the hex's centre,
+   * x right, y towards the player), in the hex's upright graphics: {picture centre x, y, scale}. Further back stands
+   * smaller, as the board is there.
+   */
+  double[] standOn(Point2D hex, double[] footMm, BufferedImage im, double sc) {
+    Point2D f = new Point2D.Double(hex.getX() + footMm[0] * UNITS_PER_MM, hex.getY() + footMm[1] * UNITS_PER_MM);
+    Point2D tf = tilt.toTilt(f.getX(), f.getY());
+    Point2D l = tilt.toBoardUpright(tf.getX(), tf.getY(), uprightAt);
+    double s = sc * tilt.scaleAt(f.getX(), f.getY()) / tilt.scaleAt(uprightAt.getX(), uprightAt.getY());
+    double fw = faceWidth(im);
+    double left = l.getX() - (ART_CLEAR + fw / 2) * s, top = l.getY() - (im.getHeight() - ART_CLEAR) * s;
+    return new double[] { left + im.getWidth() * s / 2, top + im.getHeight() * s / 2, s };
+  }
+  /** Ground between the two infantry files, and between a block and the one behind it (mm). */
+  static final double GROUND_FILE_GAP = 5.0, GROUND_ROW_GAP = 3.0, GROUND_SHIFT = 0.28, GROUND_MARGIN_MM = 1.5;
+  /**
+   * The unit's blocks on the ground of its hex, tilted (Mark, 18 Dec 2026, from the GMT box: "blocks stay within the
+   * confines of a single hex"): each block's front-face foot, mm from the hex's centre, back rows first (the drawing
+   * order). Infantry two up in two files GROUND_FILE_GAP apart; every block behind another GROUND_ROW_GAP behind it and
+   * GROUND_SHIFT of its width to the right (as the box photographs). The spacing closes up as far as it must for every
+   * block's footprint (its face by its 8 mm depth) to lie inside the hex with GROUND_MARGIN_MM clear, the whole set
+   * centred. leader: one more entry, last, for an attached Leader's 22 mm block, behind the unit at its left.
+   */
+  static double[][] groundForm(int n0, boolean twoUp, double w, boolean leader) {
+    final int n = Math.max(1, Math.min(n0, 6));
+    String key = n + (twoUp ? "t" : "f") + Math.round(w * 10) + (leader ? "L" : "");
+    return GROUND.computeIfAbsent(key, k0 -> {
+      double rr = R - GROUND_MARGIN_MM * UNITS_PER_MM / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6);
+      double[][] best = null;
+      for (double k = 1; k >= 0.05; k -= 0.05) {
+        double back = BLOCK_DEPTH_MM + GROUND_ROW_GAP * k, right = GROUND_SHIFT * w * k, fileGap = GROUND_FILE_GAP * Math.max(k, 0.6);
+        List<double[]> l = new ArrayList<>(); List<Double> wd = new ArrayList<>();
+        int deep = twoUp ? (n + 1) / 2 : n;
+        for (int r = deep - 1; r >= 0; r--)
+          for (int c = 0; c < (twoUp ? 2 : 1); c++) {
+            if ((twoUp ? r * 2 + c : r) >= n) continue;
+            l.add(new double[] { c * (w + fileGap) + r * right, -r * back }); wd.add(w);
+          }
+        if (leader) { l.add(new double[] { -w * 0.15 + deep * right, -deep * back }); wd.add(22.0); }
+        double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        for (int i = 0; i < l.size(); i++) { double[] o = l.get(i); double ww = wd.get(i); x0 = Math.min(x0, o[0] - ww / 2); x1 = Math.max(x1, o[0] + ww / 2); y0 = Math.min(y0, o[1] - BLOCK_DEPTH_MM); y1 = Math.max(y1, o[1]); }
+        double cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+        for (double[] o : l) { o[0] -= cx; o[1] -= cy; }
+        boolean in = true;
+        for (int i = 0; i < l.size() && in; i++) {
+          double[] o = l.get(i); double ww = wd.get(i);
+          for (double x : new double[] { o[0] - ww / 2, o[0] + ww / 2 }) for (double y : new double[] { o[1] - BLOCK_DEPTH_MM, o[1] }) {
+            double bx = x * UNITS_PER_MM, by = y * UNITS_PER_MM;
+            if (Math.abs(bx) > half || Math.abs(bx) / SQ3 + Math.abs(by) > rr) in = false;
+          }
+        }
+        best = l.toArray(new double[0][]);
+        if (in) break;
+      }
+      return best;
+    });
+  }
+  private static final Map<String, double[][]> GROUND = new java.util.concurrent.ConcurrentHashMap<>();
   /** {shadow picture, its left and top against the block picture's (art px)}. */
   static Object[] makeBlockShadow(BufferedImage im) {
     double fw = faceWidth(im), fh = im.getHeight() - ART_PAD_H, left = ART_CLEAR, foot = im.getHeight() - ART_CLEAR;
@@ -4929,6 +5003,14 @@ public final class BoardCanvas extends JComponent {
         }
         return;
       } else {
+        if (!figures && attached && leaderOf != null && leaderGround != null && groundStanding()) {   // tilted: on the ground behind his unit
+          BufferedImage ui = slim(Art.get("mini_" + artName(leaderOf) + ".png"));
+          double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), twoUp(leaderOf), faceWidth(ui) / ART_PX_PER_MM, true);
+          if (gf != null) {
+            double[] st = standOn(leaderGround, gf[gf.length - 1], im, sc); sc = st[2]; iw = im.getWidth() * sc; ih = im.getHeight() * sc;
+            p = new Point2D.Double(st[0], st[1] + 4); leaderStoodAt = p;
+          }
+        }
         if (figures) drawFigure(g, l, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, 1);
         else { blockShadow(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc); drawArt(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih); }
         noteArt(l.id, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, sc, figures);
