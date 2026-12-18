@@ -4068,7 +4068,7 @@ public final class BoardCanvas extends JComponent {
           else g.drawImage(sh, (int) (bx - iw / 2) + 1, (int) (by - ih / 2) + 1, (int) iw, (int) ih, null);   // soft dark edge for contrast
         }
         if (figures) drawFigure(g, u, im, bx - iw / 2, by - ih / 2, iw, ih, fk++);   // striding while it moves
-        else { blockShadow(g, im, bx - iw / 2, by - ih / 2, sc); drawArt(g, im, bx - iw / 2, by - ih / 2, iw, ih); }   // to the sub-pixel: true size at any zoom
+        else { if (tilting()) blockShadow(g, im, bx - iw / 2, by - ih / 2, sc); drawArt(g, im, bx - iw / 2, by - ih / 2, iw, ih); }   // to the sub-pixel: true size at any zoom
         noteArt(u.id, bx - iw / 2, by - ih / 2, iw, ih, sc, figures);
         double top = by - ih / 2 + ART_CLEAR * sc;   // (the art has a clear row above the block)
         if (Double.isNaN(unitTop) || top < unitTop) unitTop = top;
@@ -4563,7 +4563,8 @@ public final class BoardCanvas extends JComponent {
   /**
    * Each block's shadow on the table (Mark, 18 Dec 2026, from the GMT box photograph: "an appropriate shadow for each
    * block"): the light from the front left and above, so a block's shadow falls to its right and a little behind it,
-   * soft-edged, on the ground and on the lower part of a block standing behind it. Drawn in the block picture's own
+   * on the ground and on the lower part of a block standing behind it; tilted views only (Mark, 18 Dec 2026: "no shadow
+   * in flat views"). Drawn in the block picture's own
    * oblique projection (so it lies on the ground in the flat and the tilted views alike), just before the block, so
    * the blocks behind (drawn earlier) take the shadow of the ones in front. SHADOW_ANGLE is the shadow's direction in the
    * picture, degrees up from the right (Mark, 18 Dec 2026: "pointing about 45 degrees more sharply to the rear" than the
@@ -5018,7 +5019,7 @@ public final class BoardCanvas extends JComponent {
           }
         }
         if (figures) drawFigure(g, l, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, 1);
-        else { blockShadow(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc); drawArt(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih); }
+        else { if (tilting()) blockShadow(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc); drawArt(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih); }
         noteArt(l.id, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, sc, figures);
         if (!figures) honorFace(g, l, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc);
       }
