@@ -4229,6 +4229,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   final javax.swing.Timer aiTimer = new javax.swing.Timer(200, e -> aiStep());
   /** Stepping through the computer's turn (core v0.82.0 BotSteps): its chosen step, waiting for Next move, or null. */
   Runnable aiHeld;
+  /** EPIC with 6 or 8 players: the computer's side is a bot for each commander, playing together (Mark, 18 Dec 2026).
+   *  Paired games against one bot for the side: 6 players 60.5% of 580, 8 players 57.8% of 495; but on the Grand Battle
+   *  board with eight seats 41.9% of 267, and at 4 players 45%, so those keep the one bot. */
+  static boolean seatBotsHere(Game g) { return g.players() >= 6 && !g.board.isGrand(); }
   void aiStep() {
     try { watchFirstBattle(); } catch (RuntimeException ignored) { }   // the first battles' hints (never in the bot's way)
     Side s = aiSide();
@@ -4263,11 +4267,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       if (System.getProperty("ai.la.threads") == null) System.setProperty("ai.la.threads", String.valueOf(Math.max(2, Math.min(4, cores - 1))));
       aiBot = AiRecord.bernabot(threads, trees);
     }
-    if (aiSeats == null && game.players() >= 6) {   // 6 or 8 players: a bot for each commander of its side (Mark, 18 Dec 2026; 59% of 300 paired 6-player games; at 4 players, 45%: one bot for now)
+    if (aiSeats == null && seatBotsHere(game)) {   // a bot for each commander of its side (Mark, 18 Dec 2026)
       int cores = Runtime.getRuntime().availableProcessors();
       aiSeats = new SeatBots(AiRecord.gameKey(game.encodedHistory()).hashCode(), Math.max(1, Math.min(3, cores - 1))); aiSeats.only = s;
     }
-    aiThinking = true; final int gen = ++aiGen; final Game live = game; final List<String> hist = live.encodedHistory(); final Object bot = aiBot; final SeatBots seats = game.players() >= 6 ? aiSeats : null;
+    aiThinking = true; final int gen = ++aiGen; final Game live = game; final List<String> hist = live.encodedHistory(); final Object bot = aiBot; final SeatBots seats = seatBotsHere(game) ? aiSeats : null;
     if (panel != null) panel.refresh();
     Thread t = new Thread(() -> {
       Action a = null; String why = ""; Throwable err = null; List<Action> more = new ArrayList<>();
