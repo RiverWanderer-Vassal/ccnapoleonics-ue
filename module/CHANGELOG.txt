@@ -1,3 +1,8 @@
+0.1.426 (18 Dec 2026) - Epic _v4 log: no gap on the banner track
+- An Epic game's _v4 log no longer leaves a banner slot empty when a unit and its Leader fall in the same step (Mark,
+  18 Dec 2026: "eliminated leader skips a vb slot"; Medellín: Trias, Albuquerque and Lasalle). Epic v4's banner
+  tracks are closed up after every step, in the order the banners were won, as the classic v4 log already was.
+
 0.1.425 (18 Dec 2026) - Make video: no GMT view
 - Make video no longer offers the GMT view (GMT's setup-sheet look is not suited to films). Films always show Vassal's
   painted battlefield, flat unless "Tilted 3D view" is ticked, with Blocks as the pieces unless another is chosen.

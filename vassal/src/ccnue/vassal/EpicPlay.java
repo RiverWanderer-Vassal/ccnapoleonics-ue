@@ -520,6 +520,51 @@ public class EpicPlay extends V4Play {
     if (!r.faces.contains(Types.Face.SABRE)) gaStopped = true;
   }
 
+  /** Epic v4's banner tracks closed up, in the order the banners were won (Mark, 18 Dec 2026: "eliminated leader skips
+   *  a vb slot", as the classic module did before settleTracks): when a unit and its Leader fall in one step Epic v4
+   *  sets the Leader one slot too far (Medellín turn 27: Trias on slot 13, slot 12 empty). Epic v4's slots are
+   *  "<side> VB Slot/<n>" pieces along the track, all banner slots; a counter stands on a slot when within a few
+   *  pixels of it. */
+  @Override void settleTracks() throws Exception {
+    for (String track : new String[] { "French", "Allies" }) {
+      List<GamePiece> sl = new ArrayList<>();
+      for (GamePiece q : pieces(map(MAIN))) if (name(q).startsWith(track + " VB Slot")) sl.add(q);
+      if (sl.isEmpty()) continue;
+      sl.sort(Comparator.comparingInt((GamePiece q) -> q.getPosition().x));
+      sl.removeIf(q -> near(q) == null && foreign(q));   // a banner the scenario starts with (Epic v4's own counter) keeps its slot
+      List<Integer> order = trackOrder.computeIfAbsent(track, k -> new ArrayList<>());
+      Map<Integer, Integer> at = new HashMap<>();   // UE piece id -> slot index
+      for (int i = 0; i < sl.size(); i++) { Integer id = near(sl.get(i)); if (id != null) at.put(id, i); }
+      order.removeIf(id -> !at.containsKey(id));
+      List<Integer> fresh = new ArrayList<>(at.keySet()); fresh.removeAll(order);
+      fresh.sort(Comparator.comparingInt(at::get));
+      order.addAll(fresh);
+      for (int i = 0; i < order.size() && i < sl.size(); i++) {
+        int id = order.get(i);
+        if (at.get(id) == i) continue;
+        GamePiece v = byId(v4.get(id)); if (v == null) continue;
+        Piece p = null; for (Piece q : g.pieces()) if (q.id == id) p = q;
+        if (p != null) as(p.side);
+        move(Collections.singletonList(v), map(MAIN), sl.get(i).getPosition());
+        note((p == null ? "a counter" : p.label()) + " closed up to banner slot " + (i + 1) + " of the " + track + " track");
+      }
+    }
+  }
+  boolean foreign(GamePiece slot) {
+    Point s = slot.getPosition();
+    for (GamePiece v : pieces(map(MAIN))) if (v != slot && !name(v).contains("VB Slot") && !name(v).startsWith("Highlight") && Math.abs(v.getPosition().x - s.x) < 20 && Math.abs(v.getPosition().y - s.y) < 20) return true;
+    return false;
+  }
+  /** The UE piece whose Epic v4 counter stands on this slot. */
+  Integer near(GamePiece slot) {
+    Point s = slot.getPosition();
+    for (Map.Entry<Integer, String> e : v4.entrySet()) {
+      GamePiece v = byId(e.getValue());
+      if (v != null && v.getMap() == slot.getMap() && Math.abs(v.getPosition().x - s.x) < 20 && Math.abs(v.getPosition().y - s.y) < 20) return e.getKey();
+    }
+    return null;
+  }
+
   final Set<String> tacMarked = new HashSet<>();
   List<GamePiece> tcMarkers() { List<GamePiece> l = new ArrayList<>(); for (GamePiece p : pieces(map(MAIN))) if ("Tactician Card Marker".equals(name(p))) l.add(p); return l; }
 
@@ -604,6 +649,14 @@ public class EpicPlay extends V4Play {
       if (lv != null && !"1".equals(String.valueOf(lv)) && !"".equals(String.valueOf(lv))) problem("at " + when + " " + name(p) + " still carries a Tactician or March Move mark");
     }
     tacMarked.clear();
+    if (Boolean.getBoolean("v4play.debug")) for (String track : new String[] { "French", "Allies" }) {
+      StringBuilder b = new StringBuilder();
+      for (GamePiece q : pieces(map(MAIN))) if (name(q).startsWith(track + " VB Slot")) {
+        b.append(" | ").append(name(q)).append(" @").append(q.getPosition().x).append(",").append(q.getPosition().y).append(" L").append(q.getProperty("_Level")).append(" free=").append(q.getProperty("isSlotFree"));
+        for (GamePiece v : pieces(map(MAIN))) if (v != q && Math.abs(v.getPosition().x - q.getPosition().x) < 30 && Math.abs(v.getPosition().y - q.getPosition().y) < 30 && !name(v).contains("VB Slot")) b.append(" <").append(name(v)).append(" @").append(v.getPosition().x).append(",").append(v.getPosition().y).append(">");
+      }
+      debug("track " + track + b);
+    }
     if (lurRoll != null) { problem("at " + when + " the Leader Unit Reform roll " + lurRoll.faces + " found no Epic v4 marker to roll it"); lurRoll = null; }
   }
 }
