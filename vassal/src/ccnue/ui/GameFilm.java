@@ -645,9 +645,15 @@ public final class GameFilm {
       // its player, then straight after them (Mark: "line up after the names. if need be use two lines Nationality/ player
       // then Command icon (number) Tactician icon (number) SQUARE TRACK VB symbol n/z"): the hand (its cards come out of
       // it, paintArrivals), the Tactician cards, the Infantry in Square track and the Victory Banners
-      int xl = x0 + pad; BufferedImage por = portrait(s);
+      // the right-hand army mirrored (Mark, 18 Dec 2026: "order the side on the right in the reverse field order to the one
+      // on the left - ie. commander portrait far right... through to banner/target on the left"; "Swap wellington and lars"):
+      // its portrait at the far right, its names right-aligned before it (the player before the commander), then its
+      // cards, square track and Victory Banners towards the middle
+      boolean mir = i == 1;
+      int xl = x0 + pad, nameRight = x1 - pad; BufferedImage por = portrait(s);
       if (por != null) {
         int oh = bar - (int) Math.round(10 * u), ow = (int) Math.round(oh * 0.8), oy = (bar - oh) / 2;
+        int px0 = xl; if (mir) { px0 = x1 - pad - ow; xl = px0; }
         Graphics2D q = (Graphics2D) gr.create(); q.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         q.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
         java.awt.geom.Ellipse2D ov = new java.awt.geom.Ellipse2D.Double(xl, oy, ow, oh);
@@ -657,7 +663,8 @@ public final class GameFilm {
         q.drawImage(stepDown(por, dw, dh), xl + (ow - dw) / 2, oy, null); q.setClip(clip);
         q.setStroke(new BasicStroke((float) (3 * u))); q.setColor(new Color(0xc9a24a)); q.draw(ov);
         q.setStroke(new BasicStroke((float) (1 * u))); q.setColor(new Color(0x6b4e17)); q.draw(new java.awt.geom.Ellipse2D.Double(xl + 2 * u, oy + 2 * u, ow - 4 * u, oh - 4 * u));
-        q.dispose(); xl += ow + (int) Math.round(12 * u);
+        q.dispose();
+        if (mir) { nameRight = px0 - (int) Math.round(12 * u); xl = x0 + pad; } else xl += ow + (int) Math.round(12 * u);
       }
       // the army over its player, on two lines, so the row after them has room for a Grand Battle's six square slots
       // (Mark, 17 Dec 2026: "to make room for a potential 6 track display (Grand Battles) - so me nationality and name on
@@ -668,38 +675,42 @@ public final class GameFilm {
       // always does, ends in "…" (Mark: "should a name exceed the available space, use an ellipse to truncate the name")
       // the player after the commander (Mark, 17 Dec 2026: "add player name with centre dot separator")
       String pl = PLAYERS.getOrDefault(s, ""), army = I18n.side(g, s), cmd = g.scenario.commander.getOrDefault(s, "").replace('_', ' ').trim();
-      int itemsW = barItems(gr, s, 0, 0, bar, ih, ink, bg, cf, hf, true, 0);
-      int nameW = Math.max((int) Math.round(40 * u), right - itemsW - sep - xl);
+      int itemsW = barItems(gr, s, 0, 0, bar, ih, ink, bg, cf, hf, true, 0, mir);
+      int nameW = Math.max((int) Math.round(40 * u), mir ? nameRight - (xl + itemsW + sep) : right - itemsW - sep - xl);
       // names too long for their room, in this order (Mark, 17 Dec 2026): the cards and counts move right into the square
       // track's unused room; both lines 12% smaller; the commander cut to 8 letters and "…"; the player cut as far as
       // needed (to 3 letters, then the commander further); the army's name last of all
       Font fa = f, fp = serif(Font.PLAIN, 24);
       pairShift = 0;
-      int need = nameNeed(gr, fa, fp, army, cmd, pl);
+      java.util.function.BinaryOperator<String> two = (cc, pp) -> mir ? line2(pp, cc) : line2(cc, pp);
+      int need = nameNeed(gr, fa, fp, army, two.apply(cmd, pl));
       if (need > nameW) { pairShift = Math.min(pairSlack(s, bar), need - nameW); nameW += pairShift; }
-      if (need > nameW) { fa = fa.deriveFont(fa.getSize2D() * 0.88f); fp = fp.deriveFont(fp.getSize2D() * 0.88f); need = nameNeed(gr, fa, fp, army, cmd, pl); }
+      if (need > nameW) { fa = fa.deriveFont(fa.getSize2D() * 0.88f); fp = fp.deriveFont(fp.getSize2D() * 0.88f); need = nameNeed(gr, fa, fp, army, two.apply(cmd, pl)); }
       FontMetrics am = gr.getFontMetrics(fa), pm = gr.getFontMetrics(fp);
       String c2 = cmd, p2 = pl;
       // refinements: a commander of several words keeps his surname first ("Gregorio de la Cuesta" -> "Cuesta"), and is
       // cut only as far as needed, never below 8 letters, before the player is cut
       if (need > nameW && c2.contains(" ")) { String last = c2.substring(c2.lastIndexOf(' ') + 1); if (last.length() > 1) c2 = last; }
-      while (gr.getFontMetrics(fp).stringWidth(line2(c2, p2)) > nameW && c2.replace("…", "").length() > 8) c2 = cut(c2.replace("…", ""), c2.replace("…", "").length() - 1);
-      while (gr.getFontMetrics(fp).stringWidth(line2(c2, p2)) > nameW && p2.length() > 3) p2 = cut(p2.replace("…", ""), p2.replace("…", "").length() - 1);
-      while (gr.getFontMetrics(fp).stringWidth(line2(c2, p2)) > nameW && c2.replace("…", "").length() > 1) c2 = cut(c2.replace("…", ""), c2.replace("…", "").length() - 1);
-      String l2 = ellipsize(line2(c2, p2), pm, nameW);
+      while (gr.getFontMetrics(fp).stringWidth(two.apply(c2, p2)) > nameW && c2.replace("…", "").length() > 8) c2 = cut(c2.replace("…", ""), c2.replace("…", "").length() - 1);
+      while (gr.getFontMetrics(fp).stringWidth(two.apply(c2, p2)) > nameW && p2.length() > 3) p2 = cut(p2.replace("…", ""), p2.replace("…", "").length() - 1);
+      while (gr.getFontMetrics(fp).stringWidth(two.apply(c2, p2)) > nameW && c2.replace("…", "").length() > 1) c2 = cut(c2.replace("…", ""), c2.replace("…", "").length() - 1);
+      String l2 = ellipsize(two.apply(c2, p2), pm, nameW);
       int lineGap = (int) Math.round(2 * u), textH = am.getAscent() + am.getDescent() + (l2.isEmpty() ? 0 : lineGap + pm.getAscent() + pm.getDescent());
       int ty = (bar - textH) / 2;
-      gr.setFont(fa); gr.setColor(ink); gr.drawString(ellipsize(army, am, nameW), xl, ty + am.getAscent());
-      if (!l2.isEmpty()) { gr.setFont(fp); gr.drawString(l2, xl, ty + am.getAscent() + am.getDescent() + lineGap + pm.getAscent()); }
-      barItems(gr, s, right - itemsW, 0, bar, ih, ink, bg, cf, hf, false, right);
+      String a2 = ellipsize(army, am, nameW);
+      int ax = mir ? nameRight - am.stringWidth(a2) : xl, lx = mir ? nameRight - pm.stringWidth(l2) : xl;
+      gr.setFont(fa); gr.setColor(ink); gr.drawString(a2, ax, ty + am.getAscent());
+      if (!l2.isEmpty()) { gr.setFont(fp); gr.drawString(l2, lx, ty + am.getAscent() + am.getDescent() + lineGap + pm.getAscent()); }
+      if (mir) barItems(gr, s, xl, 0, bar, ih, ink, bg, cf, hf, false, 0, true);
+      else barItems(gr, s, right - itemsW, 0, bar, ih, ink, bg, cf, hf, false, right, false);
     }
   }
   /** The cards and counts' move to the right (into the square track's unused room) for this frame's names. */
   int pairShift;
   static String cut(String t, int n) { return t.length() <= n ? t : t.substring(0, Math.max(0, n)).trim() + "…"; }
   static String line2(String cmd, String pl) { return cmd.isEmpty() ? pl : pl.isEmpty() ? cmd : cmd + " · " + pl; }
-  static int nameNeed(Graphics2D gr, Font fa, Font fp, String army, String cmd, String pl) {
-    return Math.max(gr.getFontMetrics(fa).stringWidth(army), gr.getFontMetrics(fp).stringWidth(line2(cmd, pl)));
+  static int nameNeed(Graphics2D gr, Font fa, Font fp, String army, String second) {
+    return Math.max(gr.getFontMetrics(fa).stringWidth(army), gr.getFontMetrics(fp).stringWidth(second));
   }
   /** The square track's unused room in the bar (six slots kept for Grand Battles; this scenario's track at its right). */
   int pairSlack(Side s, int bh) {
@@ -708,7 +719,7 @@ public final class GameFilm {
   }
   /** The top bar's row after the names, from x, in the band y..y+bh: the hand, the Tactician cards, the square track and
    *  the Victory Banners. Returns its width; with measure nothing is drawn. */
-  int barItems(Graphics2D gr, Side s, int x, int y, int bh, int ih, Color ink, Color bg, FontMetrics cf, FontMetrics hf, boolean measure, int right) {
+  int barItems(Graphics2D gr, Side s, int x, int y, int bh, int ih, Color ink, Color bg, FontMetrics cf, FontMetrics hf, boolean measure, int right, boolean mirror) {
     // laid out from the bar's right end (Mark, 17 Dec 2026: "VB should be right justified"; then "right shift the square
     // tracks towards the VB area, allowing half a VB banner space between the two. Move the card / counts the same, with
     // the same spacer distance between the end of that pair and the start of the square track")
@@ -726,10 +737,17 @@ public final class GameFilm {
     int trackW = sq.length == 0 ? 0 : sq.length * sw2 + (sq.length - 1) * sg, roomW = 6 * sw2 + 5 * sg;
     int total = pairW + spacer + roomW + spacer + vbW;
     if (measure) return total;
-    int vbX = right > 0 ? Math.max(x + total - vbW, right - vbW) : x + total - vbW;
-    int trackX = vbX - spacer - trackW, pairX = vbX - spacer - roomW - spacer - pairW + pairShift;
-    int px = countIcon(gr, CardFaces.back(), String.valueOf(g.hand(s).size()), pairX, y, bh, iw, ih, ink, hf, s, false) + sep;
-    countIcon(gr, CardFaces.tacticianBack(), String.valueOf(g.tacticianHand(s).size()), px, y, bh, iw, ih, ink, hf, null, false);
+    int vbX, trackX, pairX;
+    if (mirror) {   // the right-hand army, from x at the bar's middle: Victory Banners, square track (at its left end), Tactician cards, hand
+      vbX = x; trackX = x + vbW + spacer; pairX = x + vbW + spacer + roomW + spacer - pairShift;
+      int px = countIcon(gr, CardFaces.tacticianBack(), String.valueOf(g.tacticianHand(s).size()), pairX, y, bh, iw, ih, ink, hf, null, false) + sep;
+      countIcon(gr, CardFaces.back(), String.valueOf(g.hand(s).size()), px, y, bh, iw, ih, ink, hf, s, false);
+    } else {
+      vbX = right > 0 ? Math.max(x + total - vbW, right - vbW) : x + total - vbW;
+      trackX = vbX - spacer - trackW; pairX = vbX - spacer - roomW - spacer - pairW + pairShift;
+      int px = countIcon(gr, CardFaces.back(), String.valueOf(g.hand(s).size()), pairX, y, bh, iw, ih, ink, hf, s, false) + sep;
+      countIcon(gr, CardFaces.tacticianBack(), String.valueOf(g.tacticianHand(s).size()), px, y, bh, iw, ih, ink, hf, null, false);
+    }
     if (trackW > 0) {   // the game's own Infantry in Square track (the rule book's slots, in the army's colour; as Classic Vassal's column)
       BufferedImage back = CardFaces.back(); Types.Nation nat = g.scenario.sideNation.get(s);
       for (int k = 0; k < sq.length; k++) {   // slot k holds the card set aside for square marker k + 1
@@ -1382,6 +1400,10 @@ public final class GameFilm {
       };
     }
     @Override public int size() { return hist.size(); }
+    // the turn being filmed, for the progress window's "Turn 12 of 14" (core FilmRun.Host.turn; Mark, 18 Dec 2026)
+    @Override public int turn(int at) { return num(story.turnAt.get(at)); }
+    @Override public int turns() { int n = 0; for (String l : story.turnAt.values()) n = Math.max(n, num(l)); return n; }
+    int num(String l) { try { return l == null ? 0 : Integer.parseInt(l.trim()); } catch (NumberFormatException e) { return 0; } }
     /** The scenario set out: the steps before the first that plays a card, orders, moves or attacks, applied unseen. */
     @Override public int opening() {
       int applied = 0;

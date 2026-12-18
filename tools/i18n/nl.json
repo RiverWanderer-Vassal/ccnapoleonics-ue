@@ -4546,5 +4546,19 @@
  "ui.panel.seatCnt.tag.C": "M",
  "ui.panel.seatCnt.tag.R": "R",
  "ui.panel.seatCnt.tag.SUB": "Kps",
- "ui.panel.seatCnt.tag.PRU": "Pr"
+ "ui.panel.seatCnt.tag.PRU": "Pr",
+ "film.progress.title": "Video voor Vassal maken: {0}",
+ "film.progress.titleNone": "Video voor Vassal maken",
+ "film.progress.starting": "Het slagveld wordt klaargezet…",
+ "film.progress.titles": "De openingstitels en de rondleiding over het slagveld",
+ "film.progress.battle": "De slag wordt gefilmd",
+ "film.progress.turn": "Beurt {0} van {1}",
+ "film.progress.ending": "De uitslag en de aftiteling",
+ "film.progress.sound": "Muziek en geluid toevoegen…",
+ "film.progress.joining": "De twee partijen worden tot één film samengevoegd…",
+ "film.progress.game": "Partij {0} van {1}",
+ "film.progress.leftMin": "nog ongeveer {0} minuten",
+ "film.progress.leftOne": "nog ongeveer een minuut",
+ "film.progress.leftLess": "nog minder dan een minuut",
+ "film.progress.stop": "Stop"
 }

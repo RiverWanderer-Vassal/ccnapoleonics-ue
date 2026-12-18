@@ -4546,5 +4546,19 @@
  "ui.panel.seatCnt.tag.C": "中",
  "ui.panel.seatCnt.tag.R": "右",
  "ui.panel.seatCnt.tag.SUB": "軍団",
- "ui.panel.seatCnt.tag.PRU": "普"
+ "ui.panel.seatCnt.tag.PRU": "普",
+ "film.progress.title": "Vassal用ビデオを作成中: {0}",
+ "film.progress.titleNone": "Vassal用ビデオを作成中",
+ "film.progress.starting": "戦場を準備しています…",
+ "film.progress.titles": "オープニングタイトルと戦場紹介",
+ "film.progress.battle": "戦闘を撮影中",
+ "film.progress.turn": "ターン {0} / {1}",
+ "film.progress.ending": "結果とクレジット",
+ "film.progress.sound": "音楽と効果音を追加しています…",
+ "film.progress.joining": "2つのゲームを1本の映像にまとめています…",
+ "film.progress.game": "ゲーム {0} / {1}",
+ "film.progress.leftMin": "残り約{0}分",
+ "film.progress.leftOne": "残り約1分",
+ "film.progress.leftLess": "残り1分未満",
+ "film.progress.stop": "停止"
 }

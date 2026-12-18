@@ -4546,5 +4546,19 @@
  "ui.panel.seatCnt.tag.C": "中",
  "ui.panel.seatCnt.tag.R": "右",
  "ui.panel.seatCnt.tag.SUB": "军团",
- "ui.panel.seatCnt.tag.PRU": "普"
+ "ui.panel.seatCnt.tag.PRU": "普",
+ "film.progress.title": "正在制作 Vassal 视频：{0}",
+ "film.progress.titleNone": "正在制作 Vassal 视频",
+ "film.progress.starting": "正在准备战场…",
+ "film.progress.titles": "片头字幕与战场导览",
+ "film.progress.battle": "正在拍摄战斗",
+ "film.progress.turn": "第 {0} 回合，共 {1} 回合",
+ "film.progress.ending": "结果与片尾字幕",
+ "film.progress.sound": "正在添加音乐和音效…",
+ "film.progress.joining": "正在将两局合成为一部影片…",
+ "film.progress.game": "第 {0} 局，共 {1} 局",
+ "film.progress.leftMin": "约剩 {0} 分钟",
+ "film.progress.leftOne": "约剩 1 分钟",
+ "film.progress.leftLess": "不到 1 分钟",
+ "film.progress.stop": "停止"
 }

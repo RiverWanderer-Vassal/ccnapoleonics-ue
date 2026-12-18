@@ -4546,5 +4546,19 @@
  "ui.panel.seatCnt.tag.C": "C",
  "ui.panel.seatCnt.tag.R": "H",
  "ui.panel.seatCnt.tag.SUB": "Kps",
- "ui.panel.seatCnt.tag.PRU": "Pr"
+ "ui.panel.seatCnt.tag.PRU": "Pr",
+ "film.progress.title": "Laver video til Vassal: {0}",
+ "film.progress.titleNone": "Laver video til Vassal",
+ "film.progress.starting": "Gør slagmarken klar…",
+ "film.progress.titles": "Åbningsteksterne og rundturen på slagmarken",
+ "film.progress.battle": "Filmer slaget",
+ "film.progress.turn": "Tur {0} af {1}",
+ "film.progress.ending": "Resultatet og rulleteksterne",
+ "film.progress.sound": "Tilføjer musik og lyd…",
+ "film.progress.joining": "Sætter de to spil sammen til én film…",
+ "film.progress.game": "Spil {0} af {1}",
+ "film.progress.leftMin": "ca. {0} minutter tilbage",
+ "film.progress.leftOne": "ca. et minut tilbage",
+ "film.progress.leftLess": "under et minut tilbage",
+ "film.progress.stop": "Stop"
 }

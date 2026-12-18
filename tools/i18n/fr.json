@@ -4546,5 +4546,19 @@
  "ui.panel.seatCnt.tag.C": "C",
  "ui.panel.seatCnt.tag.R": "D",
  "ui.panel.seatCnt.tag.SUB": "Cps",
- "ui.panel.seatCnt.tag.PRU": "Pr"
+ "ui.panel.seatCnt.tag.PRU": "Pr",
+ "film.progress.title": "Création de la vidéo pour Vassal : {0}",
+ "film.progress.titleNone": "Création de la vidéo pour Vassal",
+ "film.progress.starting": "Préparation du champ de bataille…",
+ "film.progress.titles": "Le générique d'ouverture et la visite du champ de bataille",
+ "film.progress.battle": "Tournage de la bataille",
+ "film.progress.turn": "Tour {0} sur {1}",
+ "film.progress.ending": "Le résultat et le générique de fin",
+ "film.progress.sound": "Ajout de la musique et du son…",
+ "film.progress.joining": "Assemblage des deux parties en un seul film…",
+ "film.progress.game": "Partie {0} sur {1}",
+ "film.progress.leftMin": "environ {0} minutes restantes",
+ "film.progress.leftOne": "environ une minute restante",
+ "film.progress.leftLess": "moins d'une minute restante",
+ "film.progress.stop": "Arrêter"
 }
