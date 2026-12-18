@@ -476,6 +476,19 @@ public final class Scenario {
   /** militiasabre: SIDE (NC03): the side's militia score sabres in melee while in a building. loophole: SIDE (NC03): the
    *  side's infantry may move onto a town or church and battle, as with Loop-Hole Buildings. */
   public Side militiaSabre, loopHole;
+  /** PF02 London. sideways: played from left to right (Board.sideways). elite: SIDE CODES: a unit next to one of the side's
+   *  units of these types battles with 1 die more. londondef: SIDE: the side's unit in a fortification (a Field Works hex)
+   *  ignores the first hit of an artillery attack. explosive: SIDE...: the side's artillery firing at a unit not in a
+   *  fortification, scoring a hit, takes 1 block from each unit next to the target. reserveorder: SIDE: a card ordering 4 or
+   *  more units orders 1 Infantry unit more, in any section. breakline: SIDE: a unit of the side that makes an enemy unit
+   *  in a fortification retreat or eliminates it may take its hex and battle again. palaceguard: SIDE HEX: while no enemy
+   *  unit holds the hex, the side's units in it and next to it ignore the first hit of each attack. merge: SIDE...: two of
+   *  the side's adjacent units of one type with 2 blocks or fewer may join at the start of its turn (no combat that turn). */
+  public boolean sideways;
+  public final Map<Side, Set<String>> elite = new EnumMap<>(Side.class);
+  public Side londonDef, reserveOrder, breakLine;
+  public final Set<Side> explosive = EnumSet.noneOf(Side.class), merge = EnumSet.noneOf(Side.class);
+  public Object[] palaceGuard;
   /** citywin: SIDE turn=N HEXES (NC03 Saragossa): when the enemy's Nth turn ends with none of its units on these hexes
    *  (the city), the side wins at once. {side, N, hexes}. */
   public Object[] cityWin;
@@ -1047,6 +1060,14 @@ public final class Scenario {
         case "retreatnearest": s.retreatNearest = Side.valueOf(w[0]); break;
         case "militiasabre": s.militiaSabre = Side.valueOf(w[0]); break;   // NC03
         case "loophole": s.loopHole = Side.valueOf(w[0]); break;   // NC03
+        case "sideways": s.sideways = true; break;   // PF02
+        case "elite": for (int i = 1; i < w.length; i++) s.elite.computeIfAbsent(Side.valueOf(w[0]), z -> new HashSet<>()).add(w[i]); break;   // PF02
+        case "londondef": s.londonDef = Side.valueOf(w[0]); break;   // PF02
+        case "explosive": for (String x : w) s.explosive.add(Side.valueOf(x)); break;   // PF02
+        case "reserveorder": s.reserveOrder = Side.valueOf(w[0]); break;   // PF02
+        case "breakline": s.breakLine = Side.valueOf(w[0]); break;   // PF02
+        case "palaceguard": s.palaceGuard = new Object[] { Side.valueOf(w[0]), Board.parse(w[1]) }; break;   // PF02
+        case "merge": for (String x : w) s.merge.add(Side.valueOf(x)); break;   // PF02
         case "citywin": {   // NC03
           int n = 0; List<Hex> hx = new ArrayList<>();
           for (int i = 1; i < w.length; i++) { if (w[i].startsWith("turn=")) n = Integer.parseInt(w[i].substring(5)); else hx.add(Board.parse(w[i])); }
@@ -1157,6 +1178,7 @@ public final class Scenario {
 
   public Board buildBoard() {
     Board b = new Board(cols, rows, grandLines);
+    b.sideways = sideways;
     terrain.forEach(b::setTerrain);
     fieldWorks.forEach((h, dirs) -> { for (String d : dirs) { Hex n = Board.step(h, d); if (n != null) b.addFieldWorks(h, n); } });
     labels.forEach(b::setLabel);

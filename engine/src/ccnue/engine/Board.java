@@ -242,17 +242,30 @@ public final class Board {
     int dy = Math.abs(a.r - b.r), dx = Math.abs(a.x() - b.x());
     return dy + Math.max(0, (dx - dy) / 2);
   }
-  /** Neighbours one row nearer the given side's baseline. */
+  /**
+   * sideways: (PF02 London) the battle is played from left to right: the TOP side's baseline is the right edge, the BOTTOM
+   * side's the left edge; each side retreats toward its own edge, and the sections are the board's thirds from top to
+   * bottom (North, Middle, South), Left = North, Center = Middle, Right = South for both players.
+   */
+  public boolean sideways;
+  /** Neighbours one row nearer the given side's baseline (sideways: each neighbour nearer that side's edge). */
   public List<Hex> rearNeighbours(Hex h, Side side) {
     List<Hex> l = new ArrayList<>();
+    if (sideways) { for (Hex n : neighbours(h)) if (side == Side.TOP ? n.x() > h.x() : n.x() < h.x()) l.add(n); return l; }
     for (Hex n : neighbours(h)) if (n.r == h.r + side.homeStep()) l.add(n);
     return l;
   }
-  public boolean isBaseline(Hex h, Side side) { return side == Side.TOP ? h.r == 1 : h.r == rows; }
+  /** How many lines of hexes lie between h and the side's baseline (0: on it). Sideways: columns from that side's edge. */
+  public int depth(Hex h, Side side) {
+    if (!sideways) return Math.abs(h.r - baselineRow(side));
+    return side == Side.TOP ? (2 * cols - 1 - h.x()) / 2 : (h.x() - 1) / 2;
+  }
+  public boolean isBaseline(Hex h, Side side) { if (sideways) return depth(h, side) == 0; return side == Side.TOP ? h.r == 1 : h.r == rows; }
   public int baselineRow(Side side) { return side == Side.TOP ? 1 : rows; }
 
   /** Screen sections: 0 = screen-left, 1 = centre, 2 = screen-right. A hex cut by a dotted line is in two. */
   public EnumSet<Section> screenSections(Hex h) {
+    if (sideways) { int t = Math.max(1, rows / 3); return EnumSet.of(h.r <= t ? Section.SCREEN_LEFT : h.r <= rows - t ? Section.CENTRE : Section.SCREEN_RIGHT); }   // PF02: North, Middle, South
     int x = h.x(); EnumSet<Section> s = EnumSet.noneOf(Section.class);
     if (x <= leftEdgeX) s.add(Section.SCREEN_LEFT);
     if (x >= leftEdgeX && x <= rightEdgeX) s.add(Section.CENTRE);
@@ -267,6 +280,7 @@ public final class Board {
   public EnumSet<Flank> flanks(Hex h, Side side) {
     EnumSet<Flank> f = EnumSet.noneOf(Flank.class);
     for (Section s : screenSections(h)) {
+      if (sideways) { f.add(s == Section.SCREEN_LEFT ? Flank.LEFT : s == Section.CENTRE ? Flank.CENTER : Flank.RIGHT); continue; }   // PF02: the same for both players
       if (s == Section.CENTRE) f.add(Flank.CENTER);
       else if ((s == Section.SCREEN_LEFT) == (side == Side.BOTTOM)) f.add(Flank.LEFT);
       else f.add(Flank.RIGHT);

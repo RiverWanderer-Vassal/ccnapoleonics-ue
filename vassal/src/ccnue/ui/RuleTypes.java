@@ -23,17 +23,18 @@ final class RuleTypes {
   static void cat(String c, String... keys) { for (String k : keys) CAT.put(k, c); }
   static {
     cat("victory", "exit", "objectivesatstart", "elimwin", "elimbanners", "blockbanners", "leaderbanners", "sidebanners", "tagbanners", "firstblock",
-        "scoutbanner", "scoutsection", "timeline", "nightwithdrawal", "elimworth", "escape", "evacuate", "leaderwin", "nobanners", "citywin");
+        "scoutbanner", "scoutsection", "timeline", "nightwithdrawal", "elimworth", "escape", "evacuate", "leaderwin", "nobanners", "citywin", "palaceguard");
     cat("command", "deck", "firstcard", "openingcard", "openingcards", "redraw", "handloss", "handgrow", "nodraw", "exitcard", "scoutkeep",
-        "scoutsupply", "tacexchange", "tacmove", "slowstart", "firstroll", "corps", "movecap", "noshortsupply", "turndraw", "commandby", "balloon", "fog", "handcap", "onthemove");
+        "scoutsupply", "tacexchange", "tacmove", "slowstart", "firstroll", "corps", "movecap", "noshortsupply", "turndraw", "commandby", "balloon", "fog", "handcap", "onthemove", "reserveorder");
     cat("leaders", "iconic", "redeploy", "honor", "itrule", "formation", "meleebonusnear", "meleebonusleader", "leaderoff", "noleaderoff");
     cat("national", "motherrussia", "motherrussiabonus", "guerrilla", "ironwill", "battalionmass", "afraid", "paperchoice", "conscriptchoice",
         "hungarianunits", "unitrule", "impetuous", "desert", "mrtwice", "dismounted", "latewar");
     cat("combat", "ignoreflag", "noretreat", "nosquare", "squaremax", "squaremove", "infnofire", "artrange", "artminus", "firereduce",
-        "nochargethree", "fieldworksnoflag", "apammo", "sappers", "coordinated", "linecounter", "shorefire", "takelances", "offbattery", "militiasabre", "stand");
-    cat("movement", "retreatnearest", "nostop", "flankmarch", "flankforce", "flanking", "raft", "withdraw", "barricade", "anyretreat", "passfriendly", "noclimb");
+        "nochargethree", "fieldworksnoflag", "apammo", "sappers", "coordinated", "linecounter", "shorefire", "takelances", "offbattery", "militiasabre", "stand",
+        "londondef", "explosive", "elite", "breakline");
+    cat("movement", "retreatnearest", "nostop", "flankmarch", "flankforce", "flanking", "raft", "withdraw", "barricade", "anyretreat", "passfriendly", "noclimb", "sideways");
     cat("terrain", "fieldworks", "waterrule", "streams", "fords", "steephill", "thinice", "closed", "gunboats", "fwwall", "breach", "loophole");
-    cat("setup", "arrival", "reinforce", "entry", "counterdeploy", "reachtrigger", "tag");
+    cat("setup", "arrival", "reinforce", "entry", "counterdeploy", "reachtrigger", "tag", "merge");
   }
   /** Unit-line flags that make a special rule of their own (in CAT): the Spanish trained troops, the guns that stand. */
   static final String[] UNIT_FLAGS = { "latewar", "stand" };

@@ -509,7 +509,7 @@ final class Tactics {
       if (p.isLeader()) return new String[] { "ui.tacWhy.cfrLeader" };
       if (p.side != g.active) return new String[] { "ui.tacWhy.ownUnit" };
       if (!g.onField(p)) return null;
-      if (p.hex.r != g.board.baselineRow(p.side)) return new String[] { "ui.tacWhy.cfrBaseline" };
+      if (!g.board.isBaseline(p.hex, p.side)) return new String[] { "ui.tacWhy.cfrBaseline" };
       if (!free(g, p)) return new String[] { "ui.tacWhy.used" };
       if (reserveHexes(g, p).isEmpty()) return new String[] { "ui.tacWhy.cfrNoHex" };
       return null;
@@ -529,7 +529,7 @@ final class Tactics {
   }
   static List<Hex> reserveHexes(Game g, Piece p) {
     List<Hex> l = new ArrayList<>();
-    if (p.isLeader() || Game.isGarrison(p) || !g.onField(p) || !free(g, p) || p.hex.r != g.board.baselineRow(p.side)) return l;
+    if (p.isLeader() || Game.isGarrison(p) || !g.onField(p) || !free(g, p) || !g.board.isBaseline(p.hex, p.side)) return l;
     EnumSet<Section> sec = g.board.screenSections(p.hex);
     for (Hex h : g.board.allHexes()) {
       if (h.equals(p.hex) || g.unitAt(h) != null || g.impassable(h, p)) continue;

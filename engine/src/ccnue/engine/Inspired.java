@@ -504,7 +504,7 @@ final class Inspired {
   /** Call Forward Reserves as his Coup de Main: a unit from the baseline in his section, placed with him or next to him. */
   static List<Hex> reserveHexes(Game g, Honor h, Piece p) {
     List<Hex> l = new ArrayList<>(); Piece ld = g.piece(h.leader);
-    if (ld.hex == null || p.isLeader() || Game.isGarrison(p) || !g.onField(p) || !Tactics.free(g, p) || p.hex.r != g.board.baselineRow(p.side)) return l;
+    if (ld.hex == null || p.isLeader() || Game.isGarrison(p) || !g.onField(p) || !Tactics.free(g, p) || !g.board.isBaseline(p.hex, p.side)) return l;
     EnumSet<Board.Section> sec = g.board.screenSections(ld.hex); sec.retainAll(g.board.screenSections(p.hex)); if (sec.isEmpty()) return l;
     for (Hex x : g.board.allHexes()) {
       if (x.equals(p.hex) || Board.distance(x, ld.hex) > 1 || g.unitAt(x) != null || g.impassable(x, p)) continue;
