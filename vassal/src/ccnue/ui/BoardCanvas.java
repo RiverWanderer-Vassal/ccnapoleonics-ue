@@ -4570,8 +4570,8 @@ public final class BoardCanvas extends JComponent {
    * picture, degrees up from the right (Mark, 18 Dec 2026: "pointing about 45 degrees more sharply to the rear" than the
    * first samples' near-level shadow); SHADOW_LENGTH its reach per unit of the block's height.
    */
-  static final double SHADOW_ANGLE = Double.parseDouble(System.getProperty("ccnue.shadowAngle", "50")),
-      SHADOW_LENGTH = Double.parseDouble(System.getProperty("ccnue.shadowLength", "0.55")), SHADOW_BLUR_MM = Double.parseDouble(System.getProperty("ccnue.shadowBlur", "0.5"));
+  static final double SHADOW_ANGLE = Double.parseDouble(System.getProperty("ccnue.shadowAngle", "42")),
+      SHADOW_LENGTH = Double.parseDouble(System.getProperty("ccnue.shadowLength", "0.45")), SHADOW_BLUR_MM = Double.parseDouble(System.getProperty("ccnue.shadowBlur", "0.5"));
   static final int SHADOW_ALPHA = Integer.getInteger("ccnue.shadowAlpha", 165);
   static boolean BLOCK_SHADOWS_ON = !Boolean.getBoolean("ccnue.noBlockShadows");
   private static final Map<BufferedImage, Object[]> BLOCK_SHADOWS = Collections.synchronizedMap(new java.util.WeakHashMap<>());
@@ -4607,7 +4607,9 @@ public final class BoardCanvas extends JComponent {
     return new double[] { left + im.getWidth() * s / 2, top + im.getHeight() * s / 2, s };
   }
   /** Ground between the two infantry files, and between a block and the one behind it (mm). */
-  static final double GROUND_FILE_GAP = 5.0, GROUND_ROW_GAP = 3.0, GROUND_SHIFT = 0.28, GROUND_MARGIN_MM = 1.5, GROUND_REAR_SHOW = 2.5;
+  static final double GROUND_FILE_GAP = 5.0, GROUND_ROW_GAP = 3.0, GROUND_SHIFT = 0.28, GROUND_MARGIN_MM = 1.5, GROUND_REAR_SHOW = 2.5,
+      /** A single file (cavalry, artillery): this much more of each rear block's face and label beside the one in front (Mark, 18 Dec 2026: "about 2mm"). */
+      GROUND_FILE_MORE = 2.0;
   /** How far an attached Leader beside a single file stands in behind its front block (mm). */
   static final double LEADER_TUCK_MM = 6;
   /**
@@ -4630,7 +4632,7 @@ public final class BoardCanvas extends JComponent {
       for (double k = 1; k >= -0.95; k -= 0.05) {
         double kk = Math.max(k, 0), show = k >= 0 ? GROUND_REAR_SHOW : GROUND_REAR_SHOW * (1 + k);   // close up the rows first, then the strip
         double back = BLOCK_DEPTH_MM + GROUND_ROW_GAP * kk;
-        double right = twoUp ? side + show : GROUND_SHIFT * w * Math.max(kk, 0.3), fileGap = twoUp ? Math.max(GROUND_FILE_GAP * Math.max(kk, 0.6), right + 1) : 0;
+        double right = twoUp ? side + show : side + (GROUND_SHIFT * w - side + GROUND_FILE_MORE) * (k >= 0 ? 1 : Math.max(1 + k, 0.2)), fileGap = twoUp ? Math.max(GROUND_FILE_GAP * Math.max(kk, 0.6), right + 1) : 0;
         List<double[]> l = new ArrayList<>(); List<Double> wd = new ArrayList<>();
         int deep = twoUp ? (n + 1) / 2 : n;
         for (int r = deep - 1; r >= 0; r--)
