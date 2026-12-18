@@ -4054,7 +4054,7 @@ public final class BoardCanvas extends JComponent {
     double frontX = Double.NaN, frontY = 0, frontW = 0, frontH = 0;   // the front-right block (for the strength number)
     BufferedImage sh = figures && im != null ? shadowOf(key, im) : null;
     int fk = 0, bi = 0;
-    double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, twoUp(u), faceWidth(im) / ART_PX_PER_MM, unitWithLeader, fileMore(u)) : null;
+    double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, twoUp(u), faceWidth(im) / ART_PX_PER_MM, unitWithLeader, fileMore(u), fileSpread(u)) : null;
     double sc0 = sc;
     for (double[] o : f) {
       double bx = p.getX() + o[0] * R * spreadX, by = p.getY() + o[1] * R * spreadY;
@@ -4613,8 +4613,6 @@ public final class BoardCanvas extends JComponent {
   static final double GROUND_FILE_GAP = 5.0, GROUND_ROW_GAP = 3.0, GROUND_SHIFT = 0.28, GROUND_MARGIN_MM = 1.5, GROUND_REAR_SHOW = 2.5,
       /** A cavalry file: this much more of each rear block's face and label beside the one in front (Mark, 18 Dec 2026: "about 2mm"). */
       GROUND_FILE_MORE = 2.0;
-  /** How far an attached Leader beside a single file stands in behind its front block (mm). */
-  static final double LEADER_TUCK_MM = 6;
   /**
    * The unit's blocks on the ground of its hex, tilted (Mark, 18 Dec 2026, from the GMT box: "blocks stay within the
    * confines of a single hex"): each block's front-face foot, mm from the hex's centre, back rows first (the drawing
@@ -4626,9 +4624,14 @@ public final class BoardCanvas extends JComponent {
   /** The extra face shown by each rear block of this unit's single file (mm): cavalry only (Mark, 18 Dec 2026: artillery
    *  "is ok"). */
   static double fileMore(Piece u) { return u.type.arm == Arm.CAVALRY ? GROUND_FILE_MORE : 0; }
-  static double[][] groundForm(int n0, boolean twoUp, double w, boolean leader, double more) {
+  /** How many times the usual strip of each rear block shows beside the block in front: four in a cavalry file (Mark,
+   *  18 Dec 2026: "quadruple the gap at least"), as far as the hex allows. */
+  static double fileSpread(Piece u) { return u.type.arm == Arm.CAVALRY ? 4 : 1; }
+  static double[][] groundForm(int n0, boolean twoUp, double w, boolean leader, double more) { return groundForm(n0, twoUp, w, leader, more, 1); }
+  static double[][] groundForm(int n0, boolean twoUp, double w, boolean leader, double more, double spread) {
     final int n = Math.max(1, Math.min(n0, 6));
-    String key = n + (twoUp ? "t" : "f") + Math.round(w * 10) + (leader ? "L" : "") + "m" + Math.round(more * 10);
+    String key = n + (twoUp ? "t" : "f") + Math.round(w * 10) + (leader ? "L" : "") + "m" + Math.round(more * 10) + "s" + Math.round(spread * 10);
+    if (!twoUp && spread > 1) { double[][] c = GROUND.get(key); if (c == null) GROUND.put(key, c = spreadFile(n, w, leader, more, spread)); return c; }
     return GROUND.computeIfAbsent(key, k0 -> {
       double rr = R - GROUND_MARGIN_MM * UNITS_PER_MM / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6);
       double[][] best = null;
@@ -4638,7 +4641,8 @@ public final class BoardCanvas extends JComponent {
       for (double k = 1; k >= -0.95; k -= 0.05) {
         double kk = Math.max(k, 0), show = k >= 0 ? GROUND_REAR_SHOW : GROUND_REAR_SHOW * (1 + k);   // close up the rows first, then the strip
         double back = BLOCK_DEPTH_MM + GROUND_ROW_GAP * kk;
-        double right = twoUp ? side + show : side + (GROUND_SHIFT * w - side + more) * (k >= 0 ? 1 : Math.max(1 + k, 0.2)), fileGap = twoUp ? Math.max(GROUND_FILE_GAP * Math.max(kk, 0.6), right + 1) : 0;
+        double right = twoUp ? side + show : side + (GROUND_SHIFT * w - side + more) * (k >= 0 ? 1 : Math.max(1 + k, 0.2));
+        double fileGap = twoUp ? Math.max(GROUND_FILE_GAP * Math.max(kk, 0.6), right + 1) : 0;
         List<double[]> l = new ArrayList<>(); List<Double> wd = new ArrayList<>();
         int deep = twoUp ? (n + 1) / 2 : n;
         for (int r = deep - 1; r >= 0; r--)
@@ -4649,16 +4653,23 @@ public final class BoardCanvas extends JComponent {
         // an attached Leader: infantry two up, behind the files at the left; a single file (cavalry, artillery), one row
         // back and to the left of the front block, most of his block showing beside the file (Mark, 18 Dec 2026: "the
         // leader attached to cav should be shifted to show from behind the cav ... left shifted")
-        if (leader) { l.add(twoUp ? new double[] { -w * 0.15 + deep * right, -deep * back } : new double[] { -w / 2 - 11 + LEADER_TUCK_MM, -back }); wd.add(22.0); }
+        // single file: he stands at the back, beside the last block, and the blocks in front of him reach left across
+        // his front (Mark, 18 Dec 2026: "the front two cav blocks ... can left shift across the leader block front. The
+        // leader block can stand further back")
+        int lr = Math.max(n - 1, 1);
+        if (leader) { l.add(twoUp ? new double[] { -w * 0.15 + deep * right, -deep * back } : new double[] { (lr == n - 1 ? lr * right : 0) - w / 2 - 11 - 1.5, -lr * back }); wd.add(22.0); }
         double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-        for (int i = 0; i < l.size(); i++) { double[] o = l.get(i); double ww = wd.get(i); x0 = Math.min(x0, o[0] - ww / 2); x1 = Math.max(x1, o[0] + ww / 2); y0 = Math.min(y0, o[1] - BLOCK_DEPTH_MM); y1 = Math.max(y1, o[1]); }
+        for (int i = 0; i < l.size(); i++) { double[] o = l.get(i); double ww = wd.get(i); x0 = Math.min(x0, o[0] - ww / 2); x1 = Math.max(x1, o[0] + ww / 2 + side); y0 = Math.min(y0, o[1] - BLOCK_DEPTH_MM); y1 = Math.max(y1, o[1]); }
         double cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
         for (double[] o : l) { o[0] -= cx; o[1] -= cy; }
         boolean in = true;
         for (int i = 0; i < l.size() && in; i++) {
           double[] o = l.get(i); double ww = wd.get(i);
+          // the corners as the picture shows them: the side face and top stand out to the right of the face by the
+          // block's depth, so the whole drawn block, not just its face, stays in the hex (Mark, 18 Dec 2026: "keep block
+          // within own hexes")
           for (double x : new double[] { o[0] - ww / 2, o[0] + ww / 2 }) for (double y : new double[] { o[1] - BLOCK_DEPTH_MM, o[1] }) {
-            double bx = x * UNITS_PER_MM, by = y * UNITS_PER_MM;
+            double bx = (x + (y < o[1] || x > o[0] ? side : 0)) * UNITS_PER_MM, by = y * UNITS_PER_MM;
             if (Math.abs(bx) > half || Math.abs(bx) / SQ3 + Math.abs(by) > rr) in = false;
           }
         }
@@ -4667,6 +4678,50 @@ public final class BoardCanvas extends JComponent {
       }
       return best;
     });
+  }
+  /**
+   * A cavalry file in echelon (Mark, 18 Dec 2026, on Trant's light cavalry: "quadruple the gap at least ... the front two
+   * cav blocks - and a further one in 4 blocks units - can left shift across the leader block front. The leader block can
+   * stand further back"; "the group should be arranged to avoid impinging on other hexes"). Each block behind stands as
+   * far right of the one in front as the hex allows, up to spread times the usual strip of face and label; then the
+   * ground between the rows as near GROUND_ROW_GAP as fits; an attached Leader stands behind every block he shares
+   * ground with, as far left and then as near the front as fits, so the front blocks pass across his front.
+   */
+  static double[][] spreadFile(int n, double w, boolean leader, double more, double spread) {
+    double side = ART_DEPTH_X / ART_PX_PER_MM, rMax = side + spread * (GROUND_SHIFT * w + more - side);
+    for (double r = rMax; r >= 0; r -= 0.5)
+      for (double g = GROUND_ROW_GAP; g >= 0; g -= 0.5) {
+        double back = BLOCK_DEPTH_MM + g;
+        List<double[]> l = new ArrayList<>(); List<Double> wd = new ArrayList<>();
+        for (int i = n - 1; i >= 0; i--) { l.add(new double[] { i * r, -i * back }); wd.add(w); }
+        if (!leader) { if (centredInHex(l, wd, side)) return l.toArray(new double[0][]); continue; }
+        for (double lx = -40; lx <= 40; lx += 1)
+          for (double ly = -BLOCK_DEPTH_MM - 1; ly >= -70; ly -= 1) {   // at least a row back
+            boolean clear = true;   // behind every block he shares ground with
+            for (double[] o : l) if (Math.abs(o[0] - lx) < (w + 22) / 2 + 1 && ly > o[1] - BLOCK_DEPTH_MM - 1) { clear = false; break; }
+            if (!clear) continue;
+            List<double[]> l2 = new ArrayList<>(); for (double[] o : l) l2.add(o.clone()); l2.add(new double[] { lx, ly });
+            List<Double> wd2 = new ArrayList<>(wd); wd2.add(22.0);
+            if (centredInHex(l2, wd2, side)) return l2.toArray(new double[0][]);
+          }
+      }
+    return groundForm(n, false, w, leader, more, 1);
+  }
+  /** Centres the footprints (picture corners, side face included) on the hex and says whether all lie inside it. */
+  static boolean centredInHex(List<double[]> l, List<Double> wd, double side) {
+    double rr = R - GROUND_MARGIN_MM * UNITS_PER_MM / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6);
+    double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (int i = 0; i < l.size(); i++) { double[] o = l.get(i); double ww = wd.get(i); x0 = Math.min(x0, o[0] - ww / 2); x1 = Math.max(x1, o[0] + ww / 2 + side); y0 = Math.min(y0, o[1] - BLOCK_DEPTH_MM); y1 = Math.max(y1, o[1]); }
+    double cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    for (double[] o : l) { o[0] -= cx; o[1] -= cy; }
+    for (int i = 0; i < l.size(); i++) {
+      double[] o = l.get(i); double ww = wd.get(i);
+      for (double x : new double[] { o[0] - ww / 2, o[0] + ww / 2 }) for (double y : new double[] { o[1] - BLOCK_DEPTH_MM, o[1] }) {
+        double bx = (x + (y < o[1] || x > o[0] ? side : 0)) * UNITS_PER_MM, by = y * UNITS_PER_MM;
+        if (Math.abs(bx) > half || Math.abs(bx) / SQ3 + Math.abs(by) > rr) return false;
+      }
+    }
+    return true;
   }
   private static final Map<String, double[][]> GROUND = new java.util.concurrent.ConcurrentHashMap<>();
   /** {shadow picture, its left and top against the block picture's (art px)}. */
@@ -5027,7 +5082,7 @@ public final class BoardCanvas extends JComponent {
       } else {
         if (!figures && attached && leaderOf != null && leaderGround != null && groundStanding()) {   // tilted: on the ground behind his unit
           BufferedImage ui = slim(Art.get("mini_" + artName(leaderOf) + ".png"));
-          double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), twoUp(leaderOf), faceWidth(ui) / ART_PX_PER_MM, true, fileMore(leaderOf));
+          double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), twoUp(leaderOf), faceWidth(ui) / ART_PX_PER_MM, true, fileMore(leaderOf), fileSpread(leaderOf));
           if (gf != null) {
             double[] st = standOn(leaderGround, gf[gf.length - 1], im, sc); sc = st[2]; iw = im.getWidth() * sc; ih = im.getHeight() * sc;
             p = new Point2D.Double(st[0], st[1] + 4); leaderStoodAt = p; leaderBeside = !twoUp(leaderOf); leaderScale = sc;
