@@ -1,3 +1,11 @@
+0.1.415 (18 Dec 2026) - Readable tour cards
+- Scenario browser, Units, Leaders and Terrain tours: the player aid card beside the battlefield is never shrunk below
+  its own size any more, so its text stays readable (Grand Battles shrank it to fit the narrow gap beside their wide
+  map). Where the gap is wider it is enlarged, up to 1.6 times, and drawn sharper. Where there is no room at all it lies
+  over the edge of the battlefield and can still be dragged aside.
+- Also in this build (merged earlier, not yet released): BernaBot plays each commander on the computer's side in EPIC
+  at 6 or 8 players.
+
 0.1.414 (18 Dec 2026) - Terrain inventory hover: the piece, its name, how many
 - Game pieces list: hovering over a terrain tile, field works or bridge now shows only the piece, its official tile
   name and how many there are. It no longer shows one hex's place name or terrain effects, which can differ from hex
