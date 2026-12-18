@@ -32,6 +32,7 @@ public final class BattleNotes {
       if (sc.guerrilla.containsKey(s)) sb.append("• ").append(I18n.t("ui.notes.guerrilla", sc.guerrilla.get(s)[0])).append("<br>");
       if (sc.motherRussia.containsKey(s)) sb.append("• ").append(I18n.t("ui.notes.motherRussia")).append("<br>");
       if (sc.battalionMass.contains(s) || g.battalionMassFree(s) >= 0) sb.append("• ").append(I18n.t("ui.notes.battalionMass")).append("<br>");
+      sb.append(corpsHtml(sc, s, I18n.side(g, s), true));
       sb.append("</td>");
     }
     sb.append("</tr></table><h3>").append(I18n.t("ui.notes.victory")).append("</h3>").append(I18n.t("ui.notes.banners", sc.banners));
@@ -59,6 +60,33 @@ public final class BattleNotes {
     String url = scenarioUrl(sc);
     if (url != null) sb.append("<p><a href='").append(url).append("'>").append(I18n.t("ui.notes.online")).append("</a></p>");
     return sb.append("</body></html>").toString();
+  }
+  /**
+   * A Grand Battle side's Corps Commanders, as GMT's Battle Notes print them (Mark, 18 Dec 2026: "Grand Battles - you
+   * aren't showing the Corps Commander setups"): a table headed "&lt;army&gt; Corps Commanders" with a column for each
+   * Corps Commander (Right, Centre, Left, as the scenario books order them) and a row for each thing he starts with:
+   * Command cards, Tactician cards (when shown), then the scenario's extras (Mother Russia roll dice, Iron Will,
+   * Guerrilla). Empty when the battle has none.
+   */
+  static String corpsHtml(Scenario sc, Side s, String army, boolean tactician) {
+    java.util.Map<Board.Flank, java.util.Map<String, Integer>> c = sc.corps.get(s);
+    if (c == null || c.isEmpty()) return "";
+    Board.Flank[] cols = { Board.Flank.RIGHT, Board.Flank.CENTER, Board.Flank.LEFT };
+    String[][] rows = { { "cards", "ui.notes.corpsCommand" }, { "tactician", "ui.notes.corpsTactician" }, { "russia", "ui.notes.corpsRussia" }, { "ironwill", "ui.notes.corpsIronWill" }, { "guerrilla", "ui.notes.corpsGuerrilla" } };
+    StringBuilder b = new StringBuilder("<div style='margin-top:4px'><b><i>").append(I18n.t("ui.notes.corps", esc(army))).append("</i></b></div>");
+    b.append("<table cellspacing=0 cellpadding=2><tr><td></td>");
+    for (Board.Flank f : cols) if (c.containsKey(f)) b.append("<td align=center><b><i>").append(I18n.t("ui.notes.corps" + (f == Board.Flank.RIGHT ? "Right" : f == Board.Flank.LEFT ? "Left" : "Centre"))).append("</i></b></td>");
+    b.append("</tr>");
+    int shaded = 0;
+    for (String[] r : rows) {
+      if (r[0].equals("tactician") && !tactician) continue;
+      boolean any = false; for (java.util.Map<String, Integer> m : c.values()) if (m.containsKey(r[0])) any = true;
+      if (!any) continue;
+      b.append("<tr").append(shaded++ % 2 == 0 ? " bgcolor='#dfe6cf'" : "").append("><td>").append(I18n.t(r[1])).append("&nbsp;&nbsp;</td>");
+      for (Board.Flank f : cols) if (c.containsKey(f)) { Integer v = c.get(f).get(r[0]); b.append("<td align=center>").append(v == null ? "–" : v).append("</td>"); }
+      b.append("</tr>");
+    }
+    return b.append("</table>").toString();
   }
   static String esc(String s) { return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"); }
   /** commandsandcolors.net scenario page (core B001 -> maps/001.html; others by code). */

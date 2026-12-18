@@ -1182,6 +1182,7 @@ public final class ScenarioBrowser extends JPanel {
       if (s.guerrilla.containsKey(sd)) b.append("<br>• ").append(I18n.t("ui.notes.guerrilla", s.guerrilla.get(sd)[0]));
       if (s.motherRussia.containsKey(sd)) b.append("<br>• ").append(I18n.t("ui.notes.motherRussia"));
       if (s.battalionMassNew(sd)) b.append("<br>• ").append(I18n.t("ui.notes.battalionMass"));   // new games (FIX_1111)
+      b.append(BattleNotes.corpsHtml(s, sd, army(s, sd), gmtChosen()));   // a Grand Battle's Corps Commanders, as GMT's notes print them
       card.add(TextFit.wrapLabel(b.append("</span></html>").toString())); sideCards.add(card);   // every line shown, the card as tall as it needs (core "Wrap, never truncate")
     }
     sideCards.revalidate(); sideCards.repaint();
