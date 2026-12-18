@@ -1,3 +1,23 @@
+0.1.404 (18 Dec 2026) - Epic film top bar, Overview move waves, GMT print cards, Spanish squares yellow
+From Mark's look at the Epic Medellín film (17-18 Dec 2026):
+- Epic and Grand Battle films: each army's top bar names the army, then its historical Commander and the player
+  ("Commander · player"), beside the Commander in Chief's gilt-oval portrait; then the Command card and Tactician card
+  icons with their counts, the army's Infantry in Square track (the rule book's slots, room for six: a held slot
+  shows a Command card back, a free slot its numbered square counter) and, right-justified, a Victory Banner icon with
+  the count. A long name first moves the cards into unused track room, then the text is set 12% smaller, then the
+  Commander's name and then the player's are cut short with "…".
+- Spanish square counters are yellow (the lead army's counters, GMT's Spanish Expansion sheet), on the table and in
+  films; never red.
+- The opening's box cover sits centred above the version line, clear of it.
+- Overview and Extended films play a run of moves as one wave: the moves walk out together, in one hold (a run of 11
+  moves took about 20 seconds). Interludes draw one thick arrow per army and section where units went the same way,
+  instead of an arrow for every unit.
+- Command cards from GMT's 2026 print file: 750 x 1050 (were 400 x 560 scans), and translated faces drawn on true
+  blanks.
+- The Spanish and Portuguese foot artillery were the wrong way round (GMT's 2026 reference cards print each other's on
+  the block beside the range chart): Portuguese gunners in blue, Spanish in brown, as the cards' unit lists, the
+  Portuguese sticker sheet and v4 have them.
+
 0.1.403 (18 Dec 2026) - Epic _v4 log: Tactician markers, March Moves, Guerrilla counters
 From Mark's look at the Medellín Epic v4 log (18 Dec 2026):
 - A Tactician card played to the battlefield now does what Epic v4's players do: its Tactician Card Marker goes onto

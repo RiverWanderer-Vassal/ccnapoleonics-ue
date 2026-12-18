@@ -39,6 +39,9 @@ public final class BoardCanvas extends JComponent {
   public static BufferedImage squareMarker(Nation n, int number) {
     int k = Math.max(0, Math.min(6, number));
     if (n == Nation.FRENCH) return relabelled("square_BOTTOM_", k);
+    // the Spanish Expansion's own yellow counters (Mark, 17 Dec 2026: "the Spanish square markers are not RED ... Use the
+    // square marker of the lead Army - yellow for spanish"; tools/make_spanish_squares.py)
+    if (n == Nation.SPANISH && Art.get("square_SPA_1.png") != null) return relabelled("square_SPA_", k);
     BufferedImage base = relabelled("square_TOP_", k);
     if (base == null || n == null || n == Nation.BRITISH || n == Nation.SPANISH || n == Nation.PORTUGUESE) return base;
     return SQUARES.computeIfAbsent(n.name() + k, key -> {
@@ -696,7 +699,7 @@ public final class BoardCanvas extends JComponent {
     }
     plays.update(gm, panel != null && (panel.c.replayingLog() || panel.c.reviewing()));   // a review game (#464) is stepped like a log
     int hs = gm.historySize();
-    boolean small = stepOfPlay(lastPosHistory, hs);
+    boolean small = stepOfPlay(lastPosHistory, hs) || (film && lastPosHistory >= 0 && hs > lastPosHistory && hs - lastPosHistory <= filmBurst);   // a film's wave of moves walks out too
     if (!small && hs != lastPosHistory) { held.clear(); ghosts.clear(); gains.clear(); }   // a load, an undo or a jump: the blocks as they are
     noteLosses(gm, small);
     // a move made in the same step as dice (a retreat, Retire and Reform, a Leader's retreat): it starts once the dice have
@@ -1001,6 +1004,8 @@ public final class BoardCanvas extends JComponent {
   public boolean film;
   /** A film shows the cards played on the battlefield, as at the table (Epic and Grand Battle films: Mark, 17 Dec 2026). */
   public boolean filmCardPlays;
+  /** The history steps a film's current step spans (GameFilm: a highlights wave of moves), animated as one step of play. */
+  public int filmBurst;
   /** A film's scale for screen-scale panels (frame height over 864). */
   public double filmU = 1;
   /** A film's effect choices (Make video; Mark, 2 Dec 2026: "animation and sound options to cover the available
@@ -1264,9 +1269,10 @@ public final class BoardCanvas extends JComponent {
       Graphics2D gg = (Graphics2D) g.create();
       gg.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
       gg.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, (float) alpha));
-      float wd = (float) (R * 0.09), dash = (float) (R * 0.22);
+      double thick = a.length > 5 ? (Double) a[5] : 1;   // a section's thrust (interludes): thicker
+      float wd = (float) (R * 0.09 * thick), dash = (float) (R * 0.22 * thick);
       java.awt.geom.Path2D head = new java.awt.geom.Path2D.Double();
-      double hl = R * 0.36, hw = R * 0.22;
+      double hl = R * 0.36 * Math.sqrt(thick), hw = R * 0.22 * Math.sqrt(thick);
       head.moveTo(x1 + ux * hl * 0.35, y1 + uy * hl * 0.35);
       head.lineTo(x1 - ux * hl * 0.65 - uy * hw, y1 - uy * hl * 0.65 + ux * hw);
       head.lineTo(x1 - ux * hl * 0.65 + uy * hw, y1 - uy * hl * 0.65 - ux * hw); head.closePath();
