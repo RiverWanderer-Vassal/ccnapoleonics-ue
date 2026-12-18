@@ -1880,10 +1880,13 @@ public final class BoardCanvas extends JComponent {
   Runnable afterPaint;
   @Override protected void paintComponent(Graphics g0) {
     refreshHoverCard();
-    boolean timed = !film && panel != null && animating();   // light graphics (core GraphicsPower): real frames while something moves
-    long t0 = timed ? System.nanoTime() : 0;
+    // light graphics (core GraphicsPower): real frames while something moves, never in the 3D view, and only frames that
+    // reused the board picture: a frame that drew the whole board again (a zoom step of the close-up, a board too big for
+    // the picture) is not a sign of a slow computer (Mark, 18 Dec 2026: his 8-core iMac had been judged slow)
+    boolean timed = !film && panel != null && animating() && !tilting();
+    long t0 = timed ? System.nanoTime() : 0; int full0 = boardLayer.fullDrawings();
     try { paintComponent0(g0); } finally {
-      if (timed) ccue.ui.GraphicsPower.frame(System.nanoTime() - t0);
+      if (timed && boardLayer.fullDrawings() == full0) ccue.ui.GraphicsPower.frame(System.nanoTime() - t0);
       if (afterPaint != null) SwingUtilities.invokeLater(afterPaint);
     }
   }
