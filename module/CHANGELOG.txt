@@ -1,3 +1,8 @@
+0.1.423 (18 Dec 2026) - Tilted cavalry: one spacing, two columns for big units
+- Tilted 3D battlefield: cavalry of 2, 3 or 4 blocks all stand with the same step between blocks, the one a unit of 4
+  with its Leader can take inside the hex.
+- Cavalry of 5 or 6 blocks stand in two columns, the rows close behind each other, the Leader behind at the left.
+
 0.1.422 (18 Dec 2026) - Tilted blocks: inside their hex, cavalry in echelon
 - Tilted 3D battlefield: every block, its side and top included, now stands inside its own hex; a wide unit such as two
   files of infantry moves a little left instead of reaching into the hex beside it.
