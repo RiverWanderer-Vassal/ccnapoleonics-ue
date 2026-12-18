@@ -4523,5 +4523,17 @@
  "log.src.hand": "mano",
  "log.src.rack": "il Portacarte dei Corrieri",
  "ui.window.menu": "Finestra",
- "ui.window.none": "Nessuna finestra aperta"
+ "ui.window.none": "Nessuna finestra aperta",
+ "ui.askNb.menu": "Chiedi all'IA",
+ "ui.askNb.rules": "Domande sulle regole…",
+ "ui.askNb.module": "Domande sull'uso di questo modulo…",
+ "ui.askNb.tip": "Apre un taccuino IA (Gemini Notebook; serve un account Google) nel browser: per le regole, quello del gioco in corso. Viene copiata una riga che descrive la partita: incollala prima della domanda.",
+ "ui.askNb.none": "Non c'è ancora un taccuino IA per questo.",
+ "ui.askNb.context": "Commands & Colors: Napoleonics, {0}. Scenario: {1}. {2}, turno {3}, fase: {4}. La mia domanda: ",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics, {0}. Scenario: {1}, partita finita. La mia domanda: ",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics (modulo Vassal Ultimate Edition). La mia domanda: ",
+ "ui.askNb.fmt.base": "partita a due giocatori",
+ "ui.askNb.fmt.epic": "Epic, {0} giocatori",
+ "ui.askNb.fmt.gb": "Grand Battle, {0} giocatori",
+ "ui.askNb.fmt.solo": "in solitario"
 }

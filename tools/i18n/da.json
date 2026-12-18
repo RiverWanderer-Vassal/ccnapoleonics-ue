@@ -4523,5 +4523,17 @@
  "log.src.hand": "hånden",
  "log.src.rack": "kurerholderen",
  "ui.window.menu": "Vindue",
- "ui.window.none": "Ingen åbne vinduer"
+ "ui.window.none": "Ingen åbne vinduer",
+ "ui.askNb.menu": "Spørg AI",
+ "ui.askNb.rules": "Spørg om reglerne…",
+ "ui.askNb.module": "Spørg om brugen af dette modul…",
+ "ui.askNb.tip": "Åbner en AI-notesbog (Gemini Notebook; kræver en Google-konto) i din browser: for reglerne den til det spil, du spiller. En linje om, hvad du spiller, kopieres: indsæt den før dit spørgsmål.",
+ "ui.askNb.none": "Der er endnu ingen AI-notesbog til dette.",
+ "ui.askNb.context": "Commands & Colors: Napoleonics, {0}. Scenarie: {1}. {2}, tur {3}, fase: {4}. Mit spørgsmål: ",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics, {0}. Scenarie: {1}, spillet er slut. Mit spørgsmål: ",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics (Ultimate Edition Vassal-modul). Mit spørgsmål: ",
+ "ui.askNb.fmt.base": "spil for to",
+ "ui.askNb.fmt.epic": "Epic, {0} spillere",
+ "ui.askNb.fmt.gb": "Grand Battle, {0} spillere",
+ "ui.askNb.fmt.solo": "solospil"
 }

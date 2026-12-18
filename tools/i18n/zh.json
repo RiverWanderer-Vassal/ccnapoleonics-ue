@@ -4523,5 +4523,17 @@
  "log.src.hand": "手牌",
  "log.src.rack": "传令架",
  "ui.window.menu": "窗口",
- "ui.window.none": "没有打开的窗口"
+ "ui.window.none": "没有打开的窗口",
+ "ui.askNb.menu": "询问 AI",
+ "ui.askNb.rules": "询问规则…",
+ "ui.askNb.module": "询问本模块的用法…",
+ "ui.askNb.tip": "在浏览器中打开 AI 笔记本(Gemini Notebook,需要 Google 账号):规则方面会打开你正在玩的游戏对应的笔记本。会复制一行说明当前对局的文字,请把它粘贴在问题前面。",
+ "ui.askNb.none": "目前还没有对应的 AI 笔记本。",
+ "ui.askNb.context": "Commands & Colors: Napoleonics,{0}。剧本:{1}。{2},第 {3} 回合,阶段:{4}。我的问题:",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics,{0}。剧本:{1},对局已结束。我的问题:",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics(Ultimate Edition Vassal 模块)。我的问题:",
+ "ui.askNb.fmt.base": "双人对局",
+ "ui.askNb.fmt.epic": "Epic,{0} 名玩家",
+ "ui.askNb.fmt.gb": "Grand Battle,{0} 名玩家",
+ "ui.askNb.fmt.solo": "单人游戏"
 }

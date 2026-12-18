@@ -4523,5 +4523,17 @@
  "log.src.hand": "la mano",
  "log.src.rack": "el atril de correos",
  "ui.window.menu": "Ventana",
- "ui.window.none": "No hay ventanas abiertas"
+ "ui.window.none": "No hay ventanas abiertas",
+ "ui.askNb.menu": "Preguntar a la IA",
+ "ui.askNb.rules": "Preguntar sobre las reglas…",
+ "ui.askNb.module": "Preguntar sobre el uso de este módulo…",
+ "ui.askNb.tip": "Abre un cuaderno de IA (Gemini Notebook; se necesita una cuenta de Google) en el navegador: para las reglas, el del juego que estás jugando. Se copia una línea con lo que estás jugando: pégala antes de tu pregunta.",
+ "ui.askNb.none": "Todavía no hay un cuaderno de IA para esto.",
+ "ui.askNb.context": "Commands & Colors: Napoleonics, {0}. Escenario: {1}. {2}, turno {3}, fase: {4}. Mi pregunta: ",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics, {0}. Escenario: {1}, partida terminada. Mi pregunta: ",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics (módulo de Vassal Ultimate Edition). Mi pregunta: ",
+ "ui.askNb.fmt.base": "partida a dos jugadores",
+ "ui.askNb.fmt.epic": "Epic, {0} jugadores",
+ "ui.askNb.fmt.gb": "Grand Battle, {0} jugadores",
+ "ui.askNb.fmt.solo": "solitario"
 }

@@ -4523,5 +4523,17 @@
  "log.src.hand": "손패",
  "log.src.rack": "전령 거치대",
  "ui.window.menu": "창",
- "ui.window.none": "열린 창 없음"
+ "ui.window.none": "열린 창 없음",
+ "ui.askNb.menu": "AI에게 질문",
+ "ui.askNb.rules": "규칙에 대해 질문…",
+ "ui.askNb.module": "이 모듈 사용법에 대해 질문…",
+ "ui.askNb.tip": "브라우저에서 AI 노트북(Gemini Notebook, Google 계정 필요)을 엽니다. 규칙은 지금 하는 게임의 노트북을 엽니다. 지금 하는 게임을 설명하는 한 줄이 복사되니 질문 앞에 붙여 넣으세요.",
+ "ui.askNb.none": "아직 이에 대한 AI 노트북이 없습니다.",
+ "ui.askNb.context": "Commands & Colors: Napoleonics, {0}. 시나리오: {1}. {2}, {3}턴, 단계: {4}. 질문: ",
+ "ui.askNb.contextOver": "Commands & Colors: Napoleonics, {0}. 시나리오: {1}, 게임 종료. 질문: ",
+ "ui.askNb.contextNone": "Commands & Colors: Napoleonics (Ultimate Edition Vassal 모듈). 질문: ",
+ "ui.askNb.fmt.base": "2인 게임",
+ "ui.askNb.fmt.epic": "Epic, {0}인",
+ "ui.askNb.fmt.gb": "Grand Battle, {0}인",
+ "ui.askNb.fmt.solo": "솔로 플레이"
 }

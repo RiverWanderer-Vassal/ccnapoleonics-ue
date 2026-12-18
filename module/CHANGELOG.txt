@@ -1,3 +1,12 @@
+0.1.413 (18 Dec 2026) - Help › Ask AI
+- Help › Ask AI › Ask about the rules… opens an AI notebook on the rules (Gemini Notebook, formerly NotebookLM; a
+  Google account is needed) in the browser. It opens the notebook for the game being played where there is one (Epic,
+  Grand Battles, a solitaire system), else the main Commands & Colors: Napoleonics notebook.
+- Help › Ask AI › Ask about using this module… opens the notebook about the module itself, once it is published.
+- Both copy a line saying what is being played (format, scenario, whose turn, which phase), to paste ahead of the
+  question so the AI knows the situation.
+- The notebook links are read from an online list, so a notebook can be added or replaced without a new module.
+
 0.1.412 (18 Dec 2026) - Bridge picture with its river
 - Game pieces list: with field works and bridges listed apart, the bridge's picture now shows a short stretch of its
   river either side, fading out, so it reads as a bridge at a glance.
