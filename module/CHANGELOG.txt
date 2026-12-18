@@ -1,3 +1,16 @@
+0.1.424 (18 Dec 2026) - Field works hover card, as on the Terrain chart
+- The hover card of a hex with field works names it as the tile is printed, with its number of sides ("Hill with
+  3-sided Field Works"); the line of compass points is gone (the tile shows the sides).
+- Clear, Hill, Orchard and the like: the field works' stop rule sits beside the terrain's own movement ("Move: None;
+  across the field works: must stop entering or leaving"), and the dice table gives the values across the field works,
+  Into and Out, with a footnote: they apply only when battling across a field works hexside; otherwise the terrain's
+  own effects apply (see it on the Terrain chart).
+- Town, Church and Forest with field works keep their own combat table; the card says the field works change only
+  movement (out across them: must stop) and flags (infantry and artillery ignore 1 flag when battled across them).
+- Squares, as the chart's note 7: no square here, except infantry attacked by cavalry across a side without field works.
+- The terrain tile on the hover card is drawn whole at once (the Hill + Field Works tile could show cut off at the
+  bottom).
+
 0.1.423 (18 Dec 2026) - Tilted cavalry: one spacing, two columns for big units
 - Tilted 3D battlefield: cavalry of 2, 3 or 4 blocks all stand with the same step between blocks, the one a unit of 4
   with its Leader can take inside the hex.
