@@ -1,3 +1,8 @@
+0.1.417 (18 Dec 2026) - Leader beside his cavalry or artillery, tilted
+- Tilted 3D battlefield: a Leader attached to cavalry or artillery now stands one row back and to the left of the
+  front block, so most of his block shows beside the file instead of hiding behind it, his name over his own block.
+  With infantry he still stands behind the two files.
+
 0.1.416 (18 Dec 2026) - Blocks with gaps and shadows on the tilted battlefield
 From the GMT box photograph (Mark, 18 Dec 2026):
 - Tilted 3D battlefield: every block now stands on its own place on the ground of its hex, so a unit's blocks stay

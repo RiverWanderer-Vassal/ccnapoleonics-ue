@@ -3772,7 +3772,7 @@ public final class BoardCanvas extends JComponent {
         try { paintUnit(g, u, pu, d); } finally { unitWithLeader = false; }
       }
       if (pf >= 0 && !leaderToo) { g.setComposite(comp0); p = stay; }
-      if (leaderBehind) { paintBehindName(g, l, leaderStoodAt != null ? leaderStoodAt : leaderSpot(p, u)); leaderScale = 0; leaderStoodAt = null; }
+      if (leaderBehind) { paintBehindName(g, l, leaderStoodAt != null ? leaderStoodAt : leaderSpot(p, u)); leaderScale = 0; leaderStoodAt = null; leaderBeside = false; }
       if (l != null && !leaderBehind && !leaderUnder) paintLeader(g, l, u == null || leaderDisc(l) ? p : leaderSpot(p, u), u != null, d);
       g.setComposite(comp0);
       if (g != g0) { g.dispose(); g = g0; }
@@ -4588,6 +4588,8 @@ public final class BoardCanvas extends JComponent {
   Piece leaderOf; Point2D leaderGround;
   /** Tilted: where the attached Leader behind the unit was drawn (for his name), and whether the unit drawn has one. */
   Point2D leaderStoodAt; boolean unitWithLeader;
+  /** Tilted: the attached Leader stands beside his unit's single file (his name goes over his own block). */
+  boolean leaderBeside;
   /** Blocks stand each on its own ground (the tilted battlefield, not the side panel's pictures). */
   boolean groundStanding() { return tilting() && uprightAt != null && !panelPaint; }
   /**
@@ -4606,6 +4608,8 @@ public final class BoardCanvas extends JComponent {
   }
   /** Ground between the two infantry files, and between a block and the one behind it (mm). */
   static final double GROUND_FILE_GAP = 5.0, GROUND_ROW_GAP = 3.0, GROUND_SHIFT = 0.28, GROUND_MARGIN_MM = 1.5, GROUND_REAR_SHOW = 2.5;
+  /** How far an attached Leader beside a single file stands in behind its front block (mm). */
+  static final double LEADER_TUCK_MM = 6;
   /**
    * The unit's blocks on the ground of its hex, tilted (Mark, 18 Dec 2026, from the GMT box: "blocks stay within the
    * confines of a single hex"): each block's front-face foot, mm from the hex's centre, back rows first (the drawing
@@ -4634,7 +4638,10 @@ public final class BoardCanvas extends JComponent {
             if ((twoUp ? r * 2 + c : r) >= n) continue;
             l.add(new double[] { c * (w + fileGap) + r * right, -r * back }); wd.add(w);
           }
-        if (leader) { l.add(new double[] { -w * 0.15 + deep * right, -deep * back }); wd.add(22.0); }
+        // an attached Leader: infantry two up, behind the files at the left; a single file (cavalry, artillery), one row
+        // back and to the left of the front block, most of his block showing beside the file (Mark, 18 Dec 2026: "the
+        // leader attached to cav should be shifted to show from behind the cav ... left shifted")
+        if (leader) { l.add(twoUp ? new double[] { -w * 0.15 + deep * right, -deep * back } : new double[] { -w / 2 - 11 + LEADER_TUCK_MM, -back }); wd.add(22.0); }
         double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
         for (int i = 0; i < l.size(); i++) { double[] o = l.get(i); double ww = wd.get(i); x0 = Math.min(x0, o[0] - ww / 2); x1 = Math.max(x1, o[0] + ww / 2); y0 = Math.min(y0, o[1] - BLOCK_DEPTH_MM); y1 = Math.max(y1, o[1]); }
         double cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
@@ -5015,7 +5022,7 @@ public final class BoardCanvas extends JComponent {
           double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), twoUp(leaderOf), faceWidth(ui) / ART_PX_PER_MM, true);
           if (gf != null) {
             double[] st = standOn(leaderGround, gf[gf.length - 1], im, sc); sc = st[2]; iw = im.getWidth() * sc; ih = im.getHeight() * sc;
-            p = new Point2D.Double(st[0], st[1] + 4); leaderStoodAt = p;
+            p = new Point2D.Double(st[0], st[1] + 4); leaderStoodAt = p; leaderBeside = !twoUp(leaderOf); leaderScale = sc;
           }
         }
         if (figures) drawFigure(g, l, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, 1);
@@ -5078,6 +5085,10 @@ public final class BoardCanvas extends JComponent {
     double y = Double.isNaN(unitTop) ? p.getY() - ih / 2 - 5 : unitTop - 8;   // 5 higher (Mark, 4 Nov 2026)
     g.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 13)); g.setColor(new Color(0x2a1d0a));
     String nm = I18n.piece(g(), l);
+    if (leaderBeside) {   // tilted, beside a single file: over his own block, centred
+      leaderBeside = false;
+      drawCentred(g, nm, p.getX(), p.getY() - 4 - ih / 2 + ART_PAD_H * sc - 6, 3); return;
+    }
     drawCentred(g, nm, x + g.getFontMetrics().stringWidth(nm) / 2.0, y, 3);
   }
 
