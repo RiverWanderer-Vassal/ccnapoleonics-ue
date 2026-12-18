@@ -1,3 +1,14 @@
+0.1.416 (18 Dec 2026) - Blocks with gaps and shadows on the tilted battlefield
+From the GMT box photograph (Mark, 18 Dec 2026):
+- Tilted 3D battlefield: every block now stands on its own place on the ground of its hex, so a unit's blocks stay
+  inside their hex (the front blocks no longer stand over the hex in front, or the board's edge).
+- Each block casts a crisp shadow to the right and towards the rear, on the ground and a little on the block behind.
+  Shadows are drawn in the tilted view only; the flat view has none.
+- Infantry stand in two files with clear ground between them, and each block behind shows a strip of its face and
+  label beside the block in front.
+- Also in this build (merged earlier, not yet released): solo role, taking one seat of a 4-, 6- or 8-player EPIC or
+  Grand Battle game against the computer.
+
 0.1.415 (18 Dec 2026) - Readable tour cards
 - Scenario browser, Units, Leaders and Terrain tours: the player aid card beside the battlefield is never shrunk below
   its own size any more, so its text stays readable (Grand Battles shrank it to fit the narrow gap beside their wide
