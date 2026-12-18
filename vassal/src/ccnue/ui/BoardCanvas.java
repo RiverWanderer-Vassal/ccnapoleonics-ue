@@ -4054,7 +4054,7 @@ public final class BoardCanvas extends JComponent {
     double frontX = Double.NaN, frontY = 0, frontW = 0, frontH = 0;   // the front-right block (for the strength number)
     BufferedImage sh = figures && im != null ? shadowOf(key, im) : null;
     int fk = 0, bi = 0;
-    double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, twoUp(u), faceWidth(im) / ART_PX_PER_MM, unitWithLeader, fileMore(u), fileSpread(u)) : null;
+    double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, groundTwoUp(u, n), faceWidth(im) / ART_PX_PER_MM, unitWithLeader, fileMore(u), fileSpread(u)) : null;
     double sc0 = sc;
     for (double[] o : f) {
       double bx = p.getX() + o[0] * R * spreadX, by = p.getY() + o[1] * R * spreadY;
@@ -4689,8 +4689,12 @@ public final class BoardCanvas extends JComponent {
    */
   static double[][] spreadFile(int n, double w, boolean leader, double more, double spread) {
     double side = ART_DEPTH_X / ART_PX_PER_MM, rMax = side + spread * (GROUND_SHIFT * w + more - side);
+    // 2 to 4 blocks: one spacing, the one a file of 4 with its Leader takes, whatever the count (Mark, 18 Dec 2026: "keep
+    // a uniform spacing between cav blocks for blocks 2-4")
+    double gMax = GROUND_ROW_GAP;
+    if (n >= 2 && n < 4) { double[][] four = spreadFile(4, w, true, more, spread); rMax = Math.max(0, four[2][0] - four[3][0]); gMax = Math.max(0, four[3][1] - four[2][1] - BLOCK_DEPTH_MM + 1e-9); }
     for (double r = rMax; r >= 0; r -= 0.5)
-      for (double g = GROUND_ROW_GAP; g >= 0; g -= 0.5) {
+      for (double g = gMax; g >= 0; g -= 0.5) {
         double back = BLOCK_DEPTH_MM + g;
         List<double[]> l = new ArrayList<>(); List<Double> wd = new ArrayList<>();
         for (int i = n - 1; i >= 0; i--) { l.add(new double[] { i * r, -i * back }); wd.add(w); }
@@ -4781,6 +4785,9 @@ public final class BoardCanvas extends JComponent {
   /** Width of a block picture's face (art pixels). */
   static int faceWidth(BufferedImage im) { return im.getWidth() - ART_PAD_W; }
   static boolean twoUp(Piece u) { return u.type.arm == Arm.INFANTRY && u.blocks >= 2; }
+  /** Standing on the tilted ground in two columns: infantry, and cavalry of 5 or 6 blocks (Mark, 18 Dec 2026: "for 5-6
+   *  blocks present the blocks in 2 columns, likely meaning a lesser offset between the rows"). */
+  static boolean groundTwoUp(Piece u, int n) { return twoUp(u) || u.type.arm == Arm.CAVALRY && n >= 5; }
   /** Board units to the millimetre: a hex is 54 mm across the flats (2026 rule book), drawn 2R·cos 30° units across. */
   static final double UNITS_PER_MM = 2 * R * Math.cos(Math.PI / 6) / 54;
   /** True to size on the hex (#189, Mark, 10 Nov 2026, the 2026 rule book): blocks 18 × 18 mm (infantry), 22 × 22 mm
@@ -5082,10 +5089,10 @@ public final class BoardCanvas extends JComponent {
       } else {
         if (!figures && attached && leaderOf != null && leaderGround != null && groundStanding()) {   // tilted: on the ground behind his unit
           BufferedImage ui = slim(Art.get("mini_" + artName(leaderOf) + ".png"));
-          double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), twoUp(leaderOf), faceWidth(ui) / ART_PX_PER_MM, true, fileMore(leaderOf), fileSpread(leaderOf));
+          double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), groundTwoUp(leaderOf, Math.max(1, Math.min(shownBlocks(leaderOf), 6))), faceWidth(ui) / ART_PX_PER_MM, true, fileMore(leaderOf), fileSpread(leaderOf));
           if (gf != null) {
             double[] st = standOn(leaderGround, gf[gf.length - 1], im, sc); sc = st[2]; iw = im.getWidth() * sc; ih = im.getHeight() * sc;
-            p = new Point2D.Double(st[0], st[1] + 4); leaderStoodAt = p; leaderBeside = !twoUp(leaderOf); leaderScale = sc;
+            p = new Point2D.Double(st[0], st[1] + 4); leaderStoodAt = p; leaderBeside = !groundTwoUp(leaderOf, Math.max(1, Math.min(shownBlocks(leaderOf), 6))); leaderScale = sc;
           }
         }
         if (figures) drawFigure(g, l, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, 1);
