@@ -347,6 +347,12 @@ final class SetupSheet {
         double ang = waterAngle(bc, h);
         double x = Math.abs(ang) < 1e-6 ? inside(shown, p.getX(), size, R * 0.06, f) : p.getX();
         SheetMap.Label wl = new SheetMap.Label(shown, x, p.getY(), ang, size, R * 0.06, new Color(0xF2F4EE), false, false);
+        // other places along the same water, should the name not fit on this hex's (the hexes beside it, and halfway)
+        for (Hex n : b.neighbours(h)) if (BoardCanvas.watery(b.tile(n))) {
+          Point2D q = bc.centre(n);
+          wl.spots.add(new Point2D.Double((p.getX() + q.getX()) / 2, (p.getY() + q.getY()) / 2)); wl.spotText.add(null);
+          wl.spots.add(q); wl.spotText.add(null);
+        }
         // where the water is too short or crowded for it: GMT's blue italic beside the water, in the white (Mark, 18 Dec 2026)
         SheetMap.Label fb = new SheetMap.Label(shown, p.getX(), p.getY(), 0, size, 0, new Color(0x2F6FB0), true, true);
         String two = twoLines(shown);
@@ -354,7 +360,7 @@ final class SetupSheet {
         for (Point2D c : near) for (double dy : new double[] { 0, 0.42, -0.42, 0.92, -0.92 }) for (String tx : two == null ? new String[] { shown } : new String[] { shown, two }) {
           fb.spots.add(new Point2D.Double(c.getX(), c.getY() + dy * R)); fb.spotText.add(tx == shown ? null : tx);
         }
-        fb.preferWhite = true; fb.home = p; wl.fallback = fb;
+        fb.preferWhite = true; fb.home = p;   // no longer used beside the water: water names stay white on it (Mark, 18 Dec 2026)
         // a watercourse in stretches (GB10's canal along the bottom edge): the name across the gap between this stretch
         // and the nearest other one, on one line (Mark, 18 Dec 2026: "the name is for the entire water course ... place the
         // name across the gap between the water tiles")

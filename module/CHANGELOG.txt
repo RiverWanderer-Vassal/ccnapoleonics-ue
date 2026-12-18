@@ -1,3 +1,14 @@
+0.1.411 (18 Dec 2026) - River names on the water, Field Works listed apart
+- GMT set-up sheet: river, stream and canal names are white text on their own water again, in every scenario. Only
+  where a watercourse runs in separate stretches with a gap between them (the Canal of Languedoc along the bottom of
+  Toulouse) does its name go once across the gap, in blue italic.
+- 0.1.410 had lost Toulouse's Canal of Languedoc name: it was built from scenarios fetched before the name was added.
+- Game pieces list: with "List field works apart" ticked, the Field Works row shows the earthworks alone, with no tile
+  under them. The tick now sits just to the right of the Terrain heading, and is only offered when some field works
+  stand on terrain other than Clear, or the battlefield has bridges.
+- Bridges can be listed apart with the same tick ("List field works and bridges apart"): one count of all the bridges,
+  shown without their river, and each straight or bent river under a bridge counted with the other river tiles.
+
 0.1.410 (18 Dec 2026) - PF02 Battle of London
 New Community scenario from commandsandcolors.net, with all its special rules played by the module:
 - PF02 Battle of London (June 1812, Pedro Fernández): Napoleon has crossed the Channel and storms London. The battle is

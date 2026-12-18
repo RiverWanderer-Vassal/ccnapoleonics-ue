@@ -230,7 +230,13 @@ public final class SheetMap {
     order.sort(java.util.Comparator.comparingInt(i -> s.labels.get(i).fallback != null ? 1 : 0));
     for (int i : order) { Label l = s.labels.get(i);
       Object[] c = l.preferWhite ? placeWhite(g, l, taken, s.frame, s) : new Object[] { place(g, l, taken, s.frame, s), l };
-      if (l.fallback != null && !onOwnWater(g, l, (Point2D) c[0], taken, s)) c = placeWhite(g, l.fallback, taken, s.frame, s);
+      // a water's name is white on its water (Mark, 18 Dec 2026: "watercourse name should generally be white text on the
+      // river tile, consistently"): where it does not fit there as set, closer letters, then a smaller size
+      if (light(l.ink) && !onOwnWater(g, l, (Point2D) c[0], taken, s)) {
+        Object[] fit = l.fallback != null ? null : fitOnWater(g, l, taken, s);
+        if (fit != null) c = fit;
+        else if (l.fallback != null) c = placeWhite(g, l.fallback, taken, s.frame, s);   // a canal in stretches: across the gap (Mark)
+      }
       Point2D p = (Point2D) c[0]; Label v = (Label) c[1]; at.set(i, p); shown.set(i, v); taken.add(labelBounds(g, v, p));
     }
     for (int i = 0; i < s.units.size(); i++) unit(g, lay, s.units.get(i), ul.get(i), r, s);
@@ -437,6 +443,22 @@ public final class SheetMap {
       if (!in) off++;
     }
     return off;
+  }
+  /** A water's name set to fit on its water: its own places, with closer letters, then smaller (to 70%), first where it is
+   *  clear of the pieces and names, then anywhere on the water; null when no setting fits on the water. */
+  static Object[] fitOnWater(Graphics2D g, Label l, List<Rectangle2D> taken, Sheet s) {
+    List<Point2D> all = new ArrayList<>(); all.add(new Point2D.Double(l.x, l.y)); all.addAll(l.spots);
+    for (int pass = 0; pass < 2; pass++)
+      for (double k : new double[] { 1, 0.9, 0.8, 0.7 })
+        for (double sp : new double[] { l.spacing, l.spacing / 2, 0 }) {
+          Label v = new Label(l.text, l.x, l.y, l.angle, l.size * k, sp, l.ink, l.italic, l.halo);
+          for (Point2D p : all) {
+            if (!readsInOwnInk(g, v, p, s)) continue;
+            if (pass == 0) { Rectangle2D b = labelBounds(g, v, p); boolean clear = true; for (Rectangle2D t : taken) if (t.intersects(b)) { clear = false; break; } if (!clear) continue; }
+            return new Object[] { p, v };
+          }
+        }
+    return null;
   }
   /** A water's name at p is clear of the pieces and names, and wholly on its water. */
   static boolean onOwnWater(Graphics2D g, Label l, Point2D p, List<Rectangle2D> taken, Sheet s) {
