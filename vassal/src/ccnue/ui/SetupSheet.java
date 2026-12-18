@@ -242,7 +242,12 @@ final class SetupSheet {
       if (p.gone || p.hex == null || p.isLeader() || !b.onBoard(p.hex)) continue;
       boolean atTop = (p.side == Side.TOP) != flip;
       boolean mx = mixed.contains(p.side);
-      SheetMap.Unit u = new SheetMap.Unit(bc.centre(p.hex), sticker(p), code(p, pre.get(p.side)), mx ? ink(p.nation) : SheetMap.INK, atTop);
+      // on a bridge or ford: the sticker raised and set right, so the crossing under it can be read (Mark, 18 Dec 2026,
+      // GB10's Pont des Demoiselles); the Leaders and pieces beside it keep clear of it as of any sticker
+      Point2D at = bc.centre(p.hex);
+      Terrain under = b.tile(p.hex);
+      if (under == Terrain.BRIDGE || under == Terrain.FORD) at = new Point2D.Double(at.getX() + R * 0.22, at.getY() - R * 0.30);
+      SheetMap.Unit u = new SheetMap.Unit(at, sticker(p), code(p, pre.get(p.side)), mx ? ink(p.nation) : SheetMap.INK, atTop);
       u.dashed = mx && p.nation == Nation.PORTUGUESE;   // as the sheets draw them: on the British blocks
       // the French Conscript counter beside the sticker, where it tells units apart (as BoardCanvas.conscriptShown; the
       // EPIC11 Orthez sheet): on the side away from the middle of the battlefield, as the sheet sets all three
@@ -254,7 +259,9 @@ final class SetupSheet {
       boolean atTop = (l.side == Side.TOP) != flip;
       Piece u = gm.unitAt(l.hex);
       String name = BoardCanvas.genericLeader(l) ? null : I18n.piece(gm, l);
-      s.leaders.add(new SheetMap.Leader(bc.centre(l.hex), u != null, atTop, starFill(l.nation), starEdge(l.nation), ink(l.nation), name));
+      Point2D la = bc.centre(l.hex); Terrain lu = b.tile(l.hex);
+      if (u != null && (lu == Terrain.BRIDGE || lu == Terrain.FORD)) la = new Point2D.Double(la.getX() + R * 0.22, la.getY() - R * 0.30);   // with its raised sticker
+      s.leaders.add(new SheetMap.Leader(la, u != null, atTop, starFill(l.nation), starEdge(l.nation), ink(l.nation), name));
     }
     for (Side sd : Side.values()) {
       Object[] rb = ribbon(gm, sd); String name = (String) rb[0]; if (name == null || name.isEmpty()) continue;
@@ -332,10 +339,19 @@ final class SetupSheet {
         SheetMap.Label lb = new SheetMap.Label(shown, cx, cy, 0, size, R * 0.06, SheetMap.INK, false, true);
         lb.spots.add(new Point2D.Double(cx, cy + R * 0.55)); lb.spots.add(new Point2D.Double(cx, cy - R * 0.55));
         s.labels.add(lb);
-      } else if (BoardCanvas.watery(t)) {
+      } else if (BoardCanvas.watery(t) && t != Terrain.BRIDGE && t != Terrain.FORD) {   // a watercourse: along the water
         double ang = waterAngle(bc, h);
         double x = Math.abs(ang) < 1e-6 ? inside(shown, p.getX(), size, R * 0.06, f) : p.getX();
-        s.labels.add(new SheetMap.Label(shown, x, p.getY(), ang, size, R * 0.06, new Color(0xF2F4EE), false, false));
+        SheetMap.Label wl = new SheetMap.Label(shown, x, p.getY(), ang, size, R * 0.06, new Color(0xF2F4EE), false, false);
+        // where the water is too short or crowded for it: GMT's blue italic beside the water, in the white (Mark, 18 Dec 2026)
+        SheetMap.Label fb = new SheetMap.Label(shown, p.getX(), p.getY(), 0, size, 0, new Color(0x2F6FB0), true, true);
+        String two = twoLines(shown);
+        List<Point2D> near = new ArrayList<>(); near.add(p); for (Hex n : b.neighbours(h)) near.add(bc.centre(n));
+        for (Point2D c : near) for (double dy : new double[] { 0, 0.42, -0.42, 0.92, -0.92 }) for (String tx : two == null ? new String[] { shown } : new String[] { shown, two }) {
+          fb.spots.add(new Point2D.Double(c.getX(), c.getY() + dy * R)); fb.spotText.add(tx == shown ? null : tx);
+        }
+        fb.preferWhite = true; fb.home = p; wl.fallback = fb;
+        s.labels.add(wl);
       } else {
         boolean lake = t == Terrain.LAKE || t == Terrain.FROZEN_LAKE;
         String text = lake && shown.trim().contains(" ") ? shown.trim().replaceFirst(" ", "\n") : shown;
@@ -356,11 +372,31 @@ final class SetupSheet {
         for (double[] q : at) {
           double base = q[0] == 0 ? cx : q[0] > 0 ? hi : lo;   // screen right or left of the place
           Point2D sp = new Point2D.Double(base + q[1] * R, p.getY() + q[2] * R);
-          if (lb == null) lb = new SheetMap.Label(text, sp.getX(), sp.getY(), 0, size, 0, ink, false, true); else lb.spots.add(sp);
+          if (lb == null) lb = new SheetMap.Label(text, sp.getX(), sp.getY(), 0, size, 0, ink, false, true); else { lb.spots.add(sp); lb.spotText.add(null); }
         }
+        // then in the hex itself and the hexes round it, on one line or two, in the upper or lower half or over a hex's
+        // top or bottom corner (Mark, 18 Dec 2026, GB10's bridges: "Matabiau Bridge is on two lines over the apex of
+        // the hex", "fits in this hex over two lines in lower half of hex"), the nearest first
+        String two = twoLines(text);
+        List<Point2D> near = new ArrayList<>(); near.add(p); for (Hex n : b.neighbours(h)) near.add(bc.centre(n));
+        List<Object[]> extra = new ArrayList<>();
+        for (Point2D c : near) for (double dy : new double[] { 0, 0.42, -0.42, 0.92, -0.92 }) for (String tx : two == null ? new String[] { text } : new String[] { text, two }) {
+          Point2D sp = new Point2D.Double(c.getX(), c.getY() + dy * R);
+          extra.add(new Object[] { sp, tx, sp.distance(p) + (tx == two ? R * 0.25 : 0) });
+        }
+        extra.sort(java.util.Comparator.comparingDouble(o -> (double) o[2]));
+        for (Object[] o : extra) { lb.spots.add((Point2D) o[0]); lb.spotText.add(o[1] == text ? null : (String) o[1]); }
+        lb.preferWhite = true; lb.home = p;
         s.labels.add(lb);
       }
     }
+  }
+  /** A name of several words over two lines, broken at the space nearest its middle (null: one word, or already two). */
+  static String twoLines(String t) {
+    if (t.contains("\n") || !t.trim().contains(" ")) return null;
+    t = t.trim(); int best = -1;
+    for (int i = t.indexOf(' '); i >= 0; i = t.indexOf(' ', i + 1)) if (best < 0 || Math.abs(i - t.length() / 2.0) < Math.abs(best - t.length() / 2.0)) best = i;
+    return t.substring(0, best) + "\n" + t.substring(best + 1);
   }
   static double width(String t, double cap) { return SheetMap.serifCap(Font.PLAIN, cap).getStringBounds(t, new java.awt.font.FontRenderContext(null, true, true)).getWidth(); }
   /** A level name's centre, moved in so it stays inside the frame. */
