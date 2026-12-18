@@ -10,7 +10,8 @@ From Mark's first look at 0.1.406 (18 Dec 2026):
   space where they can be read in plain black; a long name over two lines where that fits one hex better (Matabiau,
   St. Etienne and Pont des Demoiselles bridges); any green under the letters is lightened behind them.
 - A water's name that cannot be set along its own water (too short, or crowded) goes beside it in blue italic, in the
-  white, as GMT prints the Canal of Languedoc; the Toulouse Grand Battle now names the canal.
+  white; a water in separate stretches (the Toulouse Grand Battle's Canal of Languedoc, which it now names) has its
+  name on one line across the white between the stretches, spread to fill it (Mark, 18 Dec 2026).
 - A unit on a bridge or ford is drawn raised and to the right, so the crossing under it can be read; a Leader with it
   moves with it.
 

@@ -90,6 +90,8 @@ public final class SheetMap {
     /** A water's name where it cannot be set on its own water (clear of the pieces, wholly on the blue): this name instead,
      *  placed by the white (GMT's blue italic beside the canal; Mark, 18 Dec 2026, GB10's Canal of Languedoc). */
     public Label fallback;
+    /** Set across a gap (between a water's stretches): its width is no cost. */
+    public boolean across;
     Label as(String t) { Label l = new Label(t, x, y, angle, size, spacing, ink, italic, halo); return l; }
     public Label(String text, double x, double y, double angle, double size, double spacing, Color ink, boolean italic, boolean halo) {
       this.text = text; this.x = x; this.y = y; this.angle = angle; this.size = size; this.spacing = spacing; this.ink = ink; this.italic = italic; this.halo = halo;
@@ -409,7 +411,7 @@ public final class SheetMap {
       double[] mm = shadeRange(g, v, p, s);
       double r = s.r;   // the hex radius
       double near = l.home == null ? i * 0.08 : p.distance(l.home) / r * 0.7;
-      double wide = Math.max(0, b.getWidth() - 1.6 * r) / r * 0.8;   // GMT keeps a name within about a hex, over two lines
+      double wide = l.across ? 0 : Math.max(0, b.getWidth() - 1.6 * r) / r * 0.8;   // GMT keeps a name within about a hex, over two lines
       double cost = near + wide + (1 - whiteShare(g, v, p, s)) * 2.2 + (mm[0] < 0.42 ? 6 : 0) + (frameShare(v, p, s, g) > 0 ? 4 : 0);
       if (cost < least) { least = cost; best = p; bestL = v; }
     }

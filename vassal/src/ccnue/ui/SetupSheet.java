@@ -351,6 +351,20 @@ final class SetupSheet {
           fb.spots.add(new Point2D.Double(c.getX(), c.getY() + dy * R)); fb.spotText.add(tx == shown ? null : tx);
         }
         fb.preferWhite = true; fb.home = p; wl.fallback = fb;
+        // a watercourse in stretches (GB10's canal along the bottom edge): the name across the gap between this stretch
+        // and the nearest other one, on one line (Mark, 18 Dec 2026: "the name is for the entire water course ... place the
+        // name across the gap between the water tiles")
+        double[] gp = waterGap(bc, h);
+        if (gp != null) {
+          Point2D gap = new Point2D.Double(gp[0], gp[1]);
+          fb.home = gap; fb.spots.clear(); fb.spotText.clear();
+          for (double dx : new double[] { 0, -0.5, 0.5, -1, 1 }) for (double dy : new double[] { 0, -0.3, 0.3, -0.6, 0.6 }) { fb.spots.add(new Point2D.Double(gap.getX() + dx * R, gap.getY() + dy * R)); fb.spotText.add(null); }
+          // spread to fill the white between the stretches, as GMT sets it ("filling 3 white tiles across")
+          double gs = size * 1.15, sp = Math.max(0, (gp[2] * 0.88 - width(shown, gs)) / Math.max(1, shown.length() - 1));
+          SheetMap.Label g2 = new SheetMap.Label(shown, gap.getX(), gap.getY(), 0, gs, sp, fb.ink, true, true);
+          for (int i = 1; i < fb.spots.size(); i++) { g2.spots.add(fb.spots.get(i)); g2.spotText.add(null); }
+          g2.preferWhite = true; g2.home = gap; g2.across = true; wl.fallback = g2;
+        }
         s.labels.add(wl);
       } else {
         boolean lake = t == Terrain.LAKE || t == Terrain.FROZEN_LAKE;
@@ -390,6 +404,22 @@ final class SetupSheet {
         s.labels.add(lb);
       }
     }
+  }
+  /** The middle of the gap between a canal or river's stretch through h and the nearest other stretch of the same kind of
+   *  water (river, bridge, ford tiles; not the fordable streams), or null when it runs unbroken. */
+  static double[] waterGap(BoardCanvas bc, Hex h) {
+    Board b = bc.g().board;
+    java.util.function.Predicate<Hex> wet = x -> { Terrain t = b.tile(x); return t == Terrain.RIVER || t == Terrain.BRIDGE || t == Terrain.FORD; };
+    if (!wet.test(h)) return null;
+    Set<Hex> run = new HashSet<>(); Deque<Hex> todo = new ArrayDeque<>(); todo.add(h); run.add(h);
+    while (!todo.isEmpty()) for (Hex n : b.neighbours(todo.poll())) if (wet.test(n) && run.add(n)) todo.add(n);
+    double[] best = null; double least = Double.MAX_VALUE;
+    for (Hex o : b.allHexes()) if (wet.test(o) && !run.contains(o)) for (Hex a : run) {
+      Point2D pa = bc.centre(a), po = bc.centre(o); double d = pa.distance(po);
+      // the middle of the gap, and the white between the two stretches' facing edges
+      if (d < least && d <= R * 2 * 6) { least = d; best = new double[] { (pa.getX() + po.getX()) / 2, (pa.getY() + po.getY()) / 2, d - Math.sqrt(3) * R }; }
+    }
+    return best;
   }
   /** A name of several words over two lines, broken at the space nearest its middle (null: one word, or already two). */
   static String twoLines(String t) {
