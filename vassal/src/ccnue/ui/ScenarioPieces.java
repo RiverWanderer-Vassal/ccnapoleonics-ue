@@ -167,17 +167,22 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     Map<String, int[]> tiles = new LinkedHashMap<>(); Map<String, String> files = new HashMap<>(); Map<String, Hex> where = new HashMap<>();
     // field works: kind -> count, its picture (the first such hex's own tile), its name and its hex
     Map<String, int[]> fw = new LinkedHashMap<>(); Map<String, BufferedImage> fwPic = new HashMap<>(); Map<String, String> fwName = new HashMap<>();
+    // the tick is offered only when some field works stand on a tile other than Clear (Mark, 18 Dec 2026); without it
+    // the field works are listed with the terrain
+    boolean fwOnTerrain = false;
+    for (Hex h : g.board.allHexes()) if (!g.board.fieldWorks(h).isEmpty() && BoardCanvas.tileFor(g.board.tile(h)) != null) fwOnTerrain = true;
+    boolean apart = fwApart && fwOnTerrain;
     int hexes = 0;
     for (Hex h : g.board.allHexes()) {
       Terrain t = g.board.tile(h); String f = BoardCanvas.tileFor(t);
       int n = g.board.fieldWorks(h).size();
       boolean any = f != null || n > 0;
       if (n > 0) {
-        boolean on = f != null && !fwApart;   // its own kind: "Hill with 2-sided Field Works"
+        boolean on = f != null && !apart;   // its own kind: "Hill with 2-sided Field Works"
         String k = (on ? t.name() : "CLEAR") + "/" + n;
         if (!fw.containsKey(k)) {
           List<Point2D> to = new ArrayList<>(); for (Hex x : g.board.fieldWorks(h)) to.add(bc.centre(x));
-          fwPic.put(k, fwTile(on ? f : null, BoardCanvas.fwSides(bc.centre(h), to)));
+          fwPic.put(k, fwTile(on ? f : null, BoardCanvas.fwSides(bc.centre(h), to), !apart));
           String sided = I18n.t("ui.pieces.fwSided", n);
           fwName.put(k, on ? I18n.t("ui.pieces.fwOn", I18n.text().rawOr("terrain." + t.name(), t.name()), sided) : sided);
           where.put("FW " + k, h);
@@ -190,24 +195,26 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     }
     Map<String, Integer> water = new TreeMap<>(Comparator.comparingInt(ScenarioPieces::waterOrder));
     for (Hex h : g.board.allHexes()) { Object[] rt = bc.riverTile(h); if (rt != null && rt[0] != null) { String k = ((String) rt[0]).replace(".png", ""); water.merge(k, 1, Integer::sum); where.putIfAbsent(k, h); hexes++; } }
-    Group th = new Group(I18n.t("ui.pieces.terrain", hexes), INK, true); th.fwChoice = !fw.isEmpty(); groups.add(th);
+    Group th = new Group(I18n.t("ui.pieces.terrain", hexes), INK, true); th.fwChoice = fwOnTerrain; groups.add(th);
     Group tg = new Group("", INK, false); groups.add(tg);
     List<Map.Entry<String, int[]>> tl = new ArrayList<>(tiles.entrySet()); tl.sort((a, b) -> b.getValue()[0] - a.getValue()[0]);
     for (Map.Entry<String, int[]> e : tl) { String n = I18n.text().rawOr("terrain." + e.getKey(), e.getKey()); tg.entries.add(new Entry(Art.get(files.get(e.getKey())), null, e.getValue()[0], I18n.t("ui.pieces.count", e.getValue()[0], n)).named(n).asTile().card(where.get(e.getKey()), "T")); }
     for (Map.Entry<String, Integer> e : water.entrySet()) { String n = I18n.text().rawOr("ui.pieces.tile." + e.getKey().replace("tile_", ""), e.getKey()); tg.entries.add(new Entry(Art.get(e.getKey() + ".png"), null, e.getValue(), I18n.t("ui.pieces.count", e.getValue(), n)).named(n).asTile().card(where.get(e.getKey()), "T")); }
     // the field works last: on their own row when listed apart, by their sides; else by kind, the commonest first
     List<String> fk = new ArrayList<>(fw.keySet());
-    if (fwApart) fk.sort(Comparator.comparingInt(k -> Integer.parseInt(k.substring(k.indexOf('/') + 1))));
+    if (apart) fk.sort(Comparator.comparingInt(k -> Integer.parseInt(k.substring(k.indexOf('/') + 1))));
     else fk.sort((a, b) -> fw.get(b)[0] - fw.get(a)[0]);
-    Group fg = fwApart ? new Group(I18n.t("ui.pieces.fwRow"), INK, false) : tg;
+    Group fg = apart ? new Group(I18n.t("ui.pieces.fwRow"), INK, false) : tg;
     for (String k : fk) { int n = fw.get(k)[0]; fg.entries.add(new Entry(fwPic.get(k), null, n, I18n.t("ui.pieces.count", n, fwName.get(k))).named(fwName.get(k)).asTile().card(where.get("FW " + k), "T")); }
-    if (fwApart && !fg.entries.isEmpty()) groups.add(fg);
+    if (apart && !fg.entries.isEmpty()) groups.add(fg);
   }
   /** List the field works apart from the terrain under them (kept for the Vassal session once set, as the zoom). */
   static boolean fwApart;
   /** A Field Works tile's picture: GMT's earthwork on the given sides over the terrain's tile (null: Clear, the Field
    *  Works tile's own green). */
-  static BufferedImage fwTile(String tileFile, boolean[] sides) {
+  static BufferedImage fwTile(String tileFile, boolean[] sides) { return fwTile(tileFile, sides, true); }
+  /** ground false: the earthwork alone, no tile under it (the field works listed apart; Mark, 18 Dec 2026). */
+  static BufferedImage fwTile(String tileFile, boolean[] sides, boolean ground) {
     int w = 163, h = 188;
     BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g = im.createGraphics();
@@ -216,8 +223,8 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     BufferedImage base = tileFile == null ? null : Art.get(tileFile);
     if (base != null) g.drawImage(base, 0, 0, w, h, null);
     Point2D c = new Point2D.Double(w / 2.0, h / 2.0);
-    if (!BoardCanvas.fieldWorksTile(g, c, h / 2.0, sides, base == null)) {   // no art: the stand-in earthwork
-      if (base == null) { g.setColor(new Color(0x9fbf5a)); g.fill(SheetMap.hex(c, h / 2.0)); }
+    if (!BoardCanvas.fieldWorksTile(g, c, h / 2.0, sides, ground && base == null)) {   // no art: the stand-in earthwork
+      if (base == null && ground) { g.setColor(new Color(0x9fbf5a)); g.fill(SheetMap.hex(c, h / 2.0)); }
       for (int d = 0; d < 6; d++) if (sides[d]) SheetMap.fieldWorks(g, c, d, h / 2.0);
     }
     g.dispose();
@@ -295,7 +302,11 @@ final class ScenarioPieces extends JComponent implements Scrollable {
         int cw = gr.fwChoice ? chipW(g.getFontMetrics(base)) + 12 : 0;   // the tick at the heading's right
         int hh = HEAD + (TextFit.count(bm, gr.title, w - 2 * PAD - cw) - 1) * bm.getHeight();
         if (out != null) out.add(new Object[] { gr, new Rectangle(PAD, y, w - 2 * PAD - cw, hh) });
-        if (out != null && cw > 0) out.add(new Object[] { CHIP, new Rectangle(w - PAD - cw + 12, y + 2, cw - 12, HEAD - 6) });
+        if (out != null && cw > 0) {   // about ten letters right of the heading (Mark, 18 Dec 2026), at the right if it can't
+          int cx = PAD + bm.stringWidth(gr.title) + 10 * g.getFontMetrics(base).charWidth('n');
+          if (cx + cw - 12 > w - PAD) cx = w - PAD - cw + 12;
+          out.add(new Object[] { CHIP, new Rectangle(cx, y + 2, cw - 12, HEAD - 6) });
+        }
         y += hh + 6; continue;
       }
       int x0 = PAD + (gr.title.isEmpty() ? 0 : TITLE), x = x0, rh = rowH(gr), top = y;
