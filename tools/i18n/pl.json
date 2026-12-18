@@ -4545,5 +4545,19 @@
  "ui.panel.seatCnt.tag.C": "Ś",
  "ui.panel.seatCnt.tag.R": "P",
  "ui.panel.seatCnt.tag.SUB": "Kor",
- "ui.panel.seatCnt.tag.PRU": "Pr"
+ "ui.panel.seatCnt.tag.PRU": "Pr",
+ "film.progress.title": "Tworzenie filmu dla Vassala: {0}",
+ "film.progress.titleNone": "Tworzenie filmu dla Vassala",
+ "film.progress.starting": "Przygotowywanie pola bitwy…",
+ "film.progress.titles": "Napisy początkowe i przegląd pola bitwy",
+ "film.progress.battle": "Filmowanie bitwy",
+ "film.progress.turn": "Tura {0} z {1}",
+ "film.progress.ending": "Wynik i napisy końcowe",
+ "film.progress.sound": "Dodawanie muzyki i dźwięku…",
+ "film.progress.joining": "Łączenie dwóch partii w jeden film…",
+ "film.progress.game": "Partia {0} z {1}",
+ "film.progress.leftMin": "zostało około {0} min",
+ "film.progress.leftOne": "została około minuta",
+ "film.progress.leftLess": "została niecała minuta",
+ "film.progress.stop": "Zatrzymaj"
 }

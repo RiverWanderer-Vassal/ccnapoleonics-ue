@@ -4545,5 +4545,19 @@
  "ui.panel.seatCnt.tag.C": "중",
  "ui.panel.seatCnt.tag.R": "우",
  "ui.panel.seatCnt.tag.SUB": "군단",
- "ui.panel.seatCnt.tag.PRU": "프"
+ "ui.panel.seatCnt.tag.PRU": "프",
+ "film.progress.title": "Vassal용 영상 만드는 중: {0}",
+ "film.progress.titleNone": "Vassal용 영상 만드는 중",
+ "film.progress.starting": "전장을 준비하는 중…",
+ "film.progress.titles": "오프닝 타이틀과 전장 둘러보기",
+ "film.progress.battle": "전투 촬영 중",
+ "film.progress.turn": "턴 {0} / {1}",
+ "film.progress.ending": "결과와 크레딧",
+ "film.progress.sound": "음악과 소리를 넣는 중…",
+ "film.progress.joining": "두 게임을 하나의 영상으로 합치는 중…",
+ "film.progress.game": "게임 {0} / {1}",
+ "film.progress.leftMin": "약 {0}분 남음",
+ "film.progress.leftOne": "약 1분 남음",
+ "film.progress.leftLess": "1분 미만 남음",
+ "film.progress.stop": "중지"
 }

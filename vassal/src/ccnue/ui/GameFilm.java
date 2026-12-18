@@ -1382,6 +1382,10 @@ public final class GameFilm {
       };
     }
     @Override public int size() { return hist.size(); }
+    // the turn being filmed, for the progress window's "Turn 12 of 14" (core FilmRun.Host.turn; Mark, 18 Dec 2026)
+    @Override public int turn(int at) { return num(story.turnAt.get(at)); }
+    @Override public int turns() { int n = 0; for (String l : story.turnAt.values()) n = Math.max(n, num(l)); return n; }
+    int num(String l) { try { return l == null ? 0 : Integer.parseInt(l.trim()); } catch (NumberFormatException e) { return 0; } }
     /** The scenario set out: the steps before the first that plays a card, orders, moves or attacks, applied unseen. */
     @Override public int opening() {
       int applied = 0;

@@ -4545,5 +4545,19 @@
  "ui.panel.seatCnt.tag.C": "M",
  "ui.panel.seatCnt.tag.R": "R",
  "ui.panel.seatCnt.tag.SUB": "Kps",
- "ui.panel.seatCnt.tag.PRU": "Pr"
+ "ui.panel.seatCnt.tag.PRU": "Pr",
+ "film.progress.title": "Video für Vassal wird erstellt: {0}",
+ "film.progress.titleNone": "Video für Vassal wird erstellt",
+ "film.progress.starting": "Das Schlachtfeld wird vorbereitet…",
+ "film.progress.titles": "Vorspann und Rundgang über das Schlachtfeld",
+ "film.progress.battle": "Die Schlacht wird gefilmt",
+ "film.progress.turn": "Zug {0} von {1}",
+ "film.progress.ending": "Ergebnis und Abspann",
+ "film.progress.sound": "Musik und Ton werden hinzugefügt…",
+ "film.progress.joining": "Die beiden Partien werden zu einem Film verbunden…",
+ "film.progress.game": "Partie {0} von {1}",
+ "film.progress.leftMin": "noch etwa {0} Minuten",
+ "film.progress.leftOne": "noch etwa eine Minute",
+ "film.progress.leftLess": "noch weniger als eine Minute",
+ "film.progress.stop": "Stopp"
 }

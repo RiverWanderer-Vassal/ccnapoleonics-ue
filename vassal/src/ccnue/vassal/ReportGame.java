@@ -180,15 +180,14 @@ final class ReportGame {
    *  summary"): the first game filmed with -Dmatch=1, the return game with -Dmatch=2 and the first's result, joined. */
   static void video(List<Game> games, List<String[]> players, List<Long> played, File dir, String[] look) {
     if (ccue.ui.OneWindow.front("ccn.film")) return;
-    JProgressBar bar = new JProgressBar(0, 1); bar.setStringPainted(true); bar.setIndeterminate(true); bar.setPreferredSize(new java.awt.Dimension(380, 24));
-    JButton stop = new ccue.ui.ReadableButton(I18n.t("ui.film.cancel"));
-    JDialog dlg = new JDialog(GameModule.getGameModule().getPlayerWindow(), I18n.t("ui.film.title"), java.awt.Dialog.ModalityType.MODELESS);
-    ccue.ui.OneWindow.track("ccn.film", dlg);
-    JPanel pp = new JPanel(new java.awt.BorderLayout(8, 8)); pp.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-    pp.add(bar, java.awt.BorderLayout.CENTER); pp.add(stop, java.awt.BorderLayout.EAST);
-    dlg.setContentPane(pp); dlg.pack(); dlg.setLocationRelativeTo(GameModule.getGameModule().getPlayerWindow()); dlg.setVisible(true);
+    // the window shown while it films (core film standard "The film's progress window"; Mark, 18 Dec 2026: "video making
+    // caption should be above the bar !!", "Making Video for Vassal: Waterloo - and the rest as you suggest")
     boolean[] stopped = { false };
-    stop.addActionListener(e -> { stopped[0] = true; Process p = filming; if (p != null) p.destroy(); });
+    Game first = games.get(0);
+    ccue.film.FilmProgress prog = new ccue.film.FilmProgress(GameModule.getGameModule().getPlayerWindow(), first.scenario.name.isEmpty() ? first.scenario.code : first.scenario.name,
+        (k, a) -> I18n.t(k, a), () -> { stopped[0] = true; Process p = filming; if (p != null) p.destroy(); });
+    ccue.ui.OneWindow.track("ccn.film", prog.window());
+    prog.show();
     Thread t = new Thread(() -> {
       String error = null; List<String> made = new ArrayList<>();
       try {
@@ -198,6 +197,7 @@ final class ReportGame {
           File in = File.createTempFile("ccnue-film", ".ccnfilm"); in.deleteOnExit();
           ccnue.ui.GameFilm.writeInput(in, g.scenario, g.encodedHistory());
           boolean match = games.size() > 1;
+          if (match) prog.game(i + 1, games.size());
           String name = safe(g.scenario.name.isEmpty() ? g.scenario.code : g.scenario.name) + (match ? " " + I18n.t(i == 0 ? "ui.film.firstGame" : "ui.film.returnGame") : "");
           String[] pl = players.get(i);
           List<String> cmd = new ArrayList<>(Arrays.asList(new File(new File(System.getProperty("java.home"), "bin"), "java").getPath(),
@@ -214,9 +214,8 @@ final class ReportGame {
           try (java.io.BufferedReader rd = new java.io.BufferedReader(new java.io.InputStreamReader(filming.getInputStream(), StandardCharsets.UTF_8))) {
             String l;
             while ((l = rd.readLine()) != null) {
-              if (l.startsWith("PROGRESS ")) { String[] q = l.split(" "); int d = Integer.parseInt(q[1]), tot = Integer.parseInt(q[2]);
-                SwingUtilities.invokeLater(() -> { bar.setIndeterminate(false); bar.setMaximum(Math.max(1, tot)); bar.setValue(d); bar.setString(I18n.t("ui.film.making", d, tot) + (games.size() > 1 ? " (" + (n + 1) + "/" + games.size() + ")" : "")); }); }
-              else if (l.startsWith("VIDEO ")) made.add(l.substring(6).replaceFirst(" \\d+ s$", ""));
+              if (prog.feed(l)) continue;
+              if (l.startsWith("VIDEO ")) made.add(l.substring(6).replaceFirst(" \\d+ s$", ""));
               else if (l.startsWith("ERROR ") && error == null) error = l.substring(6);
             }
           }
@@ -225,6 +224,7 @@ final class ReportGame {
           if (error != null) break;
         }
         if (error == null && !stopped[0] && games.size() > 1 && made.size() == 2) {   // the match's two parts joined into its one film
+          prog.joining();
           Game g0 = games.get(0);
           File one = new File(dir, safe(g0.scenario.name.isEmpty() ? g0.scenario.code : g0.scenario.name) + ".mp4");
           String j = join(made.get(0), made.get(1), one);
@@ -233,8 +233,8 @@ final class ReportGame {
         }
       } catch (Exception e) { error = String.valueOf(e.getMessage()); }
       final String err = error;
+      prog.close();
       SwingUtilities.invokeLater(() -> {
-        dlg.dispose();
         if (stopped[0]) return;
         if (err != null) { JOptionPane.showMessageDialog(GameModule.getGameModule().getPlayerWindow(), I18n.t("ui.film.failed", err), I18n.t("ui.film.title"), JOptionPane.ERROR_MESSAGE); return; }
         GameModule.getGameModule().warn(I18n.t("ui.film.made", dir.getPath()));
