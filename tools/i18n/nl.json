@@ -3303,6 +3303,7 @@
  "ui.module.versionOlderThem": "{0} gebruikt versie {1} van de module; u hebt {2}. De regels kunnen per versie verschillen, waardoor uw twee schermen het oneens kunnen worden over het spel. Vraag {0} om naar {2} bij te werken voordat u verder speelt.",
  "ui.module.versionOlderMe": "{0} gebruikt versie {1} van de module; u hebt {2}, een oudere. De regels kunnen per versie verschillen, waardoor uw twee schermen het oneens kunnen worden over het spel. Werk bij naar {1} voordat u verder speelt.",
  "ui.module.undoAttackDeclared": "Kan niet ongedaan maken: je aanval is aangekondigd en je tegenstander beslist hoe hij erop antwoordt.",
+ "ui.module.matesFinishing": "Je medecommandanten zijn nog niet klaar. De fase eindigt zodra zij klaar zijn.",
  "ov.diceAgreed": "{1} gooide {0} dobbelstenen waar de regels er {2} geven",
  "ov.returnCard": "{0} uit de hand van {1} teruggelegd op de stapel bevelkaarten",
  "ui.panel.cnt.cmdSize": "{0} commandogrootte: {1}",

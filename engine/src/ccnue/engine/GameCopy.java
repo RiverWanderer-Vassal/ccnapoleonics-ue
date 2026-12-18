@@ -18,7 +18,7 @@ import java.util.*;
  * <p>Hidden information is not the copy's business: {@link #redeal} replaces what the copying side cannot see (the
  * other side's hands, the decks, the cards on the Square Tracks) with a fresh deal from the unseen cards.
  */
-final class GameCopy {
+public final class GameCopy {
   private GameCopy() { }
 
   /** True when the game is in a state this class can copy. */
@@ -129,5 +129,21 @@ final class GameCopy {
       List<Tactician> th = g.tacHands.get(o); int m = th.size(); th.clear(); for (int i = 0; i < m; i++) th.add(tp.get(i));
       g.tacDeck.clear(); g.tacDeck.addAll(tp.subList(m, tp.size()));
     }
+  }
+
+  /**
+   * The solo role's firewall (Mark, 18 Dec 2026): a person's fellow commanders, played by bots, never see the Tactician
+   * cards the person's own seats hold. On a copy, those cards are dealt again at random from the cards no one on this
+   * side can see (the Tactician deck), each to the same seat.
+   */
+  public static void hideSeats(Game g, Side side, Set<String> seats, Random r) {
+    if (!g.gmtDeck() || seats.isEmpty()) return;
+    List<Tactician> h = g.tacHands.get(side); List<String> o = g.tacOwner.get(side);
+    List<Integer> at = new ArrayList<>(); List<Tactician> pool = new ArrayList<>(g.tacDeck);
+    for (int i = 0; i < h.size(); i++) if (seats.contains(o.get(i))) { at.add(i); pool.add(h.get(i)); }
+    if (at.isEmpty()) return;
+    Collections.sort(pool); Collections.shuffle(pool, r);
+    for (int k = 0; k < at.size(); k++) h.set(at.get(k), pool.get(k));
+    g.tacDeck.clear(); g.tacDeck.addAll(pool.subList(at.size(), pool.size()));
   }
 }
