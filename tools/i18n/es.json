@@ -3303,6 +3303,7 @@
  "ui.module.versionOlderThem": "{0} usa la versión {1} del módulo; usted tiene la {2}. Las reglas pueden cambiar entre versiones, así que sus dos pantallas podrían no coincidir sobre la partida. Pida a {0} que actualice a la {2} antes de seguir jugando.",
  "ui.module.versionOlderMe": "{0} usa la versión {1} del módulo; usted tiene la {2}, más antigua. Las reglas pueden cambiar entre versiones, así que sus dos pantallas podrían no coincidir sobre la partida. Actualice a la {1} antes de seguir jugando.",
  "ui.module.undoAttackDeclared": "No se puede deshacer: tu ataque está declarado y tu oponente está decidiendo cómo responder.",
+ "ui.module.matesFinishing": "Tus compañeros comandantes aún no han terminado. La fase termina en cuanto terminen.",
  "ov.diceAgreed": "{1} tiró {0} dados donde las reglas dan {2}",
  "ov.returnCard": "{0} devuelta de la mano de {1} al mazo de cartas de Mando",
  "ui.panel.cnt.cmdSize": "{0}, tamaño de mando: {1}",

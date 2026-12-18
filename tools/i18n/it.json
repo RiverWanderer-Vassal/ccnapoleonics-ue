@@ -3303,6 +3303,7 @@
  "ui.module.versionOlderThem": "{0} usa la versione {1} del modulo; voi avete la {2}. Le regole possono cambiare tra le versioni, quindi i vostri due schermi potrebbero non concordare sulla partita. Chiedete a {0} di aggiornare alla {2} prima di continuare.",
  "ui.module.versionOlderMe": "{0} usa la versione {1} del modulo; voi avete la {2}, più vecchia. Le regole possono cambiare tra le versioni, quindi i vostri due schermi potrebbero non concordare sulla partita. Aggiornate alla {1} prima di continuare.",
  "ui.module.undoAttackDeclared": "Impossibile annullare: il tuo attacco è dichiarato e l'avversario sta decidendo come rispondere.",
+ "ui.module.matesFinishing": "I tuoi colleghi comandanti non hanno ancora finito. La fase termina appena hanno finito.",
  "ov.diceAgreed": "{1} ha tirato {0} dadi dove le regole ne danno {2}",
  "ov.returnCard": "{0} rimessa dalla mano di {1} nel mazzo delle carte Comando",
  "ui.panel.cnt.cmdSize": "{0}, dimensione del comando: {1}",

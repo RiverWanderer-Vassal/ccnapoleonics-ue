@@ -3303,6 +3303,7 @@
  "ui.module.versionOlderThem": "{0} bruger version {1} af modulet; du har {2}. Reglerne kan være forskellige fra version til version, så jeres to skærme er måske ikke enige om spillet. Bed {0} om at opdatere til {2}, før I spiller videre.",
  "ui.module.versionOlderMe": "{0} bruger version {1} af modulet; du har {2}, som er ældre. Reglerne kan være forskellige fra version til version, så jeres to skærme er måske ikke enige om spillet. Opdatér til {1}, før I spiller videre.",
  "ui.module.undoAttackDeclared": "Kan ikke fortrydes: dit angreb er erklæret, og din modstander beslutter, hvordan det skal besvares.",
+ "ui.module.matesFinishing": "Dine medkommandører er ikke færdige endnu. Fasen slutter, så snart de er færdige.",
  "ov.diceAgreed": "{1} slog {0} terninger, hvor reglerne giver {2}",
  "ov.returnCard": "{0} lagt tilbage i kommandokortbunken fra {1}s hånd",
  "ui.panel.cnt.cmdSize": "{0} kommandostørrelse: {1}",

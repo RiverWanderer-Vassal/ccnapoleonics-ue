@@ -1353,9 +1353,10 @@ public final class ScenarioBrowser extends JPanel {
     confirmRolls.setSelected(!computer && (solo != null && solo.isSelected() ? defaultConfirmSolo : whereOnline.isSelected() && defaultConfirmOnline));
   }
   public String where() { return whereOnline.isSelected() ? ONLINE : whereEmail.isSelected() ? EMAIL : HERE; }
-  /** Two-player games: standard, EPIC with 2 players, and Grand Battles with 2 players in either Community format
-   *  (McGilchrist's two boards or GG's three sections; Mark, 11 Nov 2026: GbPlan). */
-  boolean opponentAllowed() { return computerOpponent && (!epicSelected || playersChoice.getSelectedIndex() == 0); }
+  /** Every format: standard, EPIC and Grand Battles with 2 players (McGilchrist's two boards or GG's three sections; Mark,
+   *  11 Nov 2026: GbPlan), and with 4, 6 or 8 the solo role (Mark, 18 Dec 2026): the player takes the seat chosen beside
+   *  Players and the computer plays every other seat, a bot for each of his fellow commanders. */
+  boolean opponentAllowed() { return computerOpponent; }
   /** Whether the computer opponent is offered (CCN 5.2: not, Mark 20 Nov 2026 "Bot will not be included but may be used
    *  for testing": -Dccnue.bots=true). Set by the module. */
   public static boolean computerOpponent = true;

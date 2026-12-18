@@ -3303,6 +3303,7 @@
  "ui.module.versionOlderThem": "{0} utilise la version {1} du module ; vous avez la {2}. Les règles peuvent différer d'une version à l'autre, et vos deux écrans risquent de ne pas s'accorder sur la partie. Demandez à {0} de passer à la {2} avant de continuer.",
  "ui.module.versionOlderMe": "{0} utilise la version {1} du module ; vous avez la {2}, plus ancienne. Les règles peuvent différer d'une version à l'autre, et vos deux écrans risquent de ne pas s'accorder sur la partie. Passez à la {1} avant de continuer.",
  "ui.module.undoAttackDeclared": "Impossible d'annuler : ton attaque est déclarée et ton adversaire choisit comment y répondre.",
+ "ui.module.matesFinishing": "Vos collègues commandants n'ont pas encore fini. La phase se termine dès qu'ils ont fini.",
  "ov.diceAgreed": "{1} a lancé {0} dés là où les règles en donnent {2}",
  "ov.returnCard": "{0} remise de la main de {1} sur la pioche des cartes de Commandement",
  "ui.panel.cnt.cmdSize": "{0}, taille de commandement : {1}",

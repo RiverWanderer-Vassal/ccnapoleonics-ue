@@ -49,6 +49,15 @@ public final class SeatBots implements AutoCloseable {
 
   /** The side these bots play, or null for both (SeatSoak): only its Dispatches are prepared. */
   public Side only;
+  /**
+   * The solo role (Mark, 18 Dec 2026: "A solo mode player adopts one role, and the rest of his side may coordinate with
+   * each other"): the seats of {@link #only} that a person plays. The bots play the side's other seats and leave these
+   * alone: a decision of one of them, and the person's own units in movement and battles, wait for the person.
+   */
+  public final Set<String> leave = new HashSet<>();
+  /** The last step found nothing for the bots to do: the decision waits for the person ({@link #leave}). */
+  public boolean waiting;
+  boolean person(Side side, String seat) { return side == only && leave.contains(seat); }
 
   public SeatBots(long seed, int threads) {
     this.seed = seed; this.threads = Math.max(1, threads);
@@ -67,7 +76,8 @@ public final class SeatBots implements AutoCloseable {
     dispatches(g);
     readDispatches(g);
     Decision d = g.decision(); Side side = d.side == null ? g.active() : d.side;
-    String seat = g.seatNow();
+    String seat = g.seatNow(); waiting = false;
+    if (person(side, seat)) { waiting = true; return; }
     if ("ANY".equals(seat) && (d.kind == Kind.MOVE || d.kind == Kind.COMBAT)) { together(g, d, side); return; }
     if ("ANY".equals(seat) && d.kind == Kind.RESPOND) { respondBySeat(g, d, side); return; }
     if ("ANY".equals(seat)) seat = "CIC";
@@ -86,6 +96,15 @@ public final class SeatBots implements AutoCloseable {
     for (int i = h; i < all.size(); i++) out.add(Action.decode(all.get(i)));
     return out;
   }
+  /**
+   * One bot for a whole side in a game where each seat plays its own Tactician cards (6 or 8 players): its answer names the
+   * card without the seat ("TAC:SHORT_SUPPLY:43"), and is given to the seat that holds it ("TAC:SHORT_SUPPLY:43@R").
+   */
+  public static Action withSeat(Decision d, Action a) {
+    if (a == null || a.type != Action.Type.RESPOND || d == null || a.args.isEmpty() || d.options.contains(a.arg(0))) return a;
+    for (String o : d.options) if (o.startsWith(a.arg(0) + "@")) return new Action(Action.Type.RESPOND, o);
+    return a;
+  }
   private void apply(Game g, Side side, String seat, Action a) {
     count(side, seat);
     try { g.apply(a); }
@@ -98,12 +117,13 @@ public final class SeatBots implements AutoCloseable {
     String key = side + ":" + g.turn() + ":" + g.epicIdx + ":" + d.kind;
     if (!key.equals(phaseKey)) { phaseKey = key; queue.clear(); done.clear(); refusals.clear(); }
     Map<String, List<Integer>> mine = new LinkedHashMap<>();
-    for (String s : g.seats(side)) mine.put(s, new ArrayList<>());
-    for (int id : d.pieces) mine.computeIfAbsent(g.seatOfPiece(g.piece(id)), k -> new ArrayList<>()).add(id);
+    for (String s : g.seats(side)) if (!person(side, s)) mine.put(s, new ArrayList<>());
+    boolean theirs = false;   // the person has units of his own to move or battle with: he ends the phase
+    for (int id : d.pieces) { String x = g.seatOfPiece(g.piece(id)); if (person(side, x)) theirs = true; else mine.computeIfAbsent(x, k -> new ArrayList<>()).add(id); }
     for (Map.Entry<String, List<Integer>> e : mine.entrySet()) if (e.getValue().isEmpty()) done.add(e.getKey());
     if (queue.isEmpty()) {
       List<String> thinking = new ArrayList<>(); for (String s : mine.keySet()) if (!done.contains(s)) thinking.add(s);
-      if (thinking.isEmpty()) { finish(g, d, side); return; }
+      if (thinking.isEmpty()) { if (theirs) waiting = true; else finish(g, d, side); return; }
       stats.rounds++;
       List<Action> props = propose(g, d, side, thinking, mine);
       for (int i = 0; i < thinking.size(); i++) {
@@ -111,7 +131,7 @@ public final class SeatBots implements AutoCloseable {
         if (a == null || a.type == Action.Type.MOVES_DONE || a.type == Action.Type.COMBAT_DONE) done.add(thinking.get(i));
         else { queue.add(new Prop(thinking.get(i), a)); stats.proposals++; }
       }
-      if (queue.isEmpty()) { finish(g, d, side); return; }
+      if (queue.isEmpty()) { if (theirs) waiting = true; else finish(g, d, side); return; }
     }
     Prop p = queue.poll();
     count(side, p.seat);
@@ -155,13 +175,16 @@ public final class SeatBots implements AutoCloseable {
 
   private void respondBySeat(Game g, Decision d, Side side) {
     List<String> plain = new ArrayList<>(); for (String o : d.options) if (!o.contains("@")) plain.add(o);
+    boolean stake = person(side, "CIC") && !plain.isEmpty();   // the person may play a card of his own, or answers for the side
     for (String seat : g.seats(side)) {
+      if (person(side, seat)) { for (String o : d.options) if (o.endsWith("@" + seat)) stake = true; continue; }
       List<String> own = new ArrayList<>(plain); boolean any = false;
       for (String o : d.options) if (o.endsWith("@" + seat)) { own.add(o); any = true; }
       if (!any) continue;
       Action a = null; try { a = bot(side, seat).pick(g, filtered(d, null, own), rnd(side, seat)); } catch (RuntimeException e) { }
       if (a != null && a.args.size() > 0 && a.arg(0).endsWith("@" + seat)) { stats.tacBySeat++; apply(g, side, seat, a); return; }
     }
+    if (stake) { waiting = true; return; }   // none of the bots plays one: the person answers
     Action a = null;
     if (!plain.isEmpty()) try { a = bot(side, "CIC").pick(g, filtered(d, null, plain), rnd(side, "CIC")); } catch (RuntimeException e) { }
     if (a == null) a = new Action(Action.Type.RESPOND, plain.isEmpty() ? d.options.get(0) : plain.get(0));
@@ -190,6 +213,7 @@ public final class SeatBots implements AutoCloseable {
     if (!Dispatches.on(g)) return;
     for (Side s : Side.values()) {
       if (only != null && s != only) continue;
+      if (person(s, "CIC")) continue;   // the person is the Commander in Chief: he writes them
       if (!Dispatches.mayPrepare(g, s)) continue;
       if (!planned.add(s + ":" + g.turn())) continue;
       for (String seat : Dispatches.recipients(g)) {
@@ -200,7 +224,8 @@ public final class SeatBots implements AutoCloseable {
         Flank f = Dispatches.sectionOf(g, seat); if (f == null) continue;
         Dispatches.Card c = choose(g, s, f, seat);
         if (c == null) continue;
-        String note = c == Dispatches.Card.SPECIAL_ORDERS ? "Hold " + nearestEnemy(g, s, f) + " at all costs" : nearestEnemy(g, s, f) + " — " + mainArm(g, s, f);
+        String note = person(s, seat) ? (c == Dispatches.Card.SPECIAL_ORDERS ? "Hold at all costs" : (mainArm(g, s, f).equals("all arms") ? "Lead with all arms" : "Lead with your " + mainArm(g, s, f)))   // to a person: no hex names in player text
+            : c == Dispatches.Card.SPECIAL_ORDERS ? "Hold " + nearestEnemy(g, s, f) + " at all costs" : nearestEnemy(g, s, f) + " — " + mainArm(g, s, f);
         try {
           g.apply(new Action(Action.Type.SETTING, s.name(), "DSP_PREP", seat, c.name(), Dispatches.clean(note)));
           stats.dspPrepared++; stats.dspCards.merge(c.name(), 1, Integer::sum);
