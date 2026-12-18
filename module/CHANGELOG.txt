@@ -1,3 +1,10 @@
+0.1.414 (18 Dec 2026) - Terrain inventory hover: the piece, its name, how many
+- Game pieces list: hovering over a terrain tile, field works or bridge now shows only the piece, its official tile
+  name and how many there are. It no longer shows one hex's place name or terrain effects, which can differ from hex
+  to hex (rivers).
+- The river tiles take their official names in English: River Straight, River Bend, River End, River Fork, River
+  Junction, Ford on a Bend, Bridge on a Bend.
+
 0.1.413 (18 Dec 2026) - Help › Ask AI
 - Help › Ask AI › Ask about the rules… opens an AI notebook on the rules (Gemini Notebook, formerly NotebookLM; a
   Google account is needed) in the browser. It opens the notebook for the game being played where there is one (Epic,

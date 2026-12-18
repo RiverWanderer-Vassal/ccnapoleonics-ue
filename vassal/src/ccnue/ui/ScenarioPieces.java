@@ -91,10 +91,19 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     if (e == hovered) return;
     hovered = e; Magnifier.hide();
     if (e == null || e.hex == null || probe == null) return;
-    JComponent c = e.names != null ? Magnifier.piece(null, e.pic, "<html>" + e.tip + "</html>") : probe.typeCard(e.hex, e.card);
+    JComponent c = cardFor(e);
     if (c == null) return;
     Point sp = new Point(ev.getPoint()); SwingUtilities.convertPointToScreen(sp, this);
     Magnifier.show(this, e, c, new Point(sp.x + 18, sp.y + 12));
+  }
+  /** An entry's hover card. */
+  JComponent cardFor(Entry e) {
+    // over a terrain tile: only the piece, its official name and how many; no place name or one hex's effects (a
+    // river's can differ from hex to hex) (Mark, 18 Dec 2026)
+    if ("T".equals(e.card)) return Magnifier.piece(null, null, "<html><b>" + e.name.replace("&", "&amp;").replace("<", "&lt;") + "</b> &nbsp;×" + e.count + "</html>", null, e.pic, null);
+    JComponent c = e.names != null ? Magnifier.piece(null, e.pic, "<html>" + e.tip + "</html>")
+        : probe.typeCard(e.hex, e.card);
+    return c;
   }
 
   /** The pieces of a scenario's opening position. */
