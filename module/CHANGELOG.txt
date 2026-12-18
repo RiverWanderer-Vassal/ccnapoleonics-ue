@@ -1,3 +1,13 @@
+0.1.420 (18 Dec 2026) - Light graphics no longer bars a capable computer
+- Mark's 8-core 5K iMac had been judged too slow for the heavy graphics (Mark, 18 Dec 2026: "why would my imac ... have
+  been barred from heavier graphic options?"). Two faults in 0.1.396's test, both fixed:
+  - the start-up drawing was timed at the screen's own pixel count (a 5K screen is four times a laptop's), drawn in
+    memory by the processor, while the real screen is drawn by the graphics chip. It is now timed at the 13" laptop's
+    battlefield size on every computer;
+  - frames that drew the whole board again (each zoom step of the battle close-up, a board zoomed past the picture size,
+    the 3D view) counted as slow frames. Only frames that move pieces over the kept board picture count now.
+- A slow verdict saved by 0.1.396 is forgotten, so every computer is judged afresh. Preferences › Game Display ›
+  Graphics: Full still overrides any verdict.
 0.1.418 (18 Dec 2026) - Tilted blocks: more of each rear cavalry label, shorter shadows
 - Tilted 3D battlefield: in a cavalry file each block behind stands about 2 mm further right, so more of its face and
   label shows beside the block in front (artillery as before).

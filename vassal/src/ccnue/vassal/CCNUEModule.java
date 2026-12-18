@@ -407,7 +407,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       ap.run(); prefsApply.add(ap); gc.addPropertyChangeListener(e -> ap.run());
       graphicsCfg = gc; final VASSAL.configure.StringEnumConfigurer pcf = piecesCfg; final String[] pnf = piecesNames;
       // hidden: the real frames found this computer too slow in an earlier session (cleared by choosing Full)
-      final VASSAL.configure.BooleanConfigurer slow = new VASSAL.configure.BooleanConfigurer("ccnue.GRAPHICS_SLOW", "", false);
+      final VASSAL.configure.BooleanConfigurer slow = new VASSAL.configure.BooleanConfigurer("ccnue.GRAPHICS_SLOW_2", "", false);   // _2: verdicts of 0.1.396, made at the screen's pixel count and from whole-board redraws, are dropped (Mark, 18 Dec 2026)
       gm.getPrefs().addOption(null, slow);
       ccue.ui.GraphicsPower.restore(Boolean.TRUE.equals(slow.booleanValue()));
       ccue.ui.GraphicsPower.setSaver(v -> SwingUtilities.invokeLater(() -> { slow.setValue(v); savePrefs(); }));
@@ -2053,8 +2053,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     t.start();
   }
   /** Light graphics (core GraphicsPower; Mark, 17 Dec 2026, "Measure the drawing speed"): a few seconds after the Start
-   *  Screen is up, a battlefield-like drawing the size of the module's window (in the screen's own pixels: twice each way on
-   *  a Retina screen) is timed on a background thread. Once per session. */
+   *  Screen is up, a battlefield-like drawing at the benchmark size is timed on a background thread. Once per session. */
   static boolean graphicsMeasured;
   void measureGraphics() {
     if (graphicsMeasured || Boolean.getBoolean("ccnue.noGraphicsMeasure")) return;
@@ -2062,8 +2061,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     javax.swing.Timer d = new javax.swing.Timer(4000, e -> {
       JFrame pw = gm().getPlayerWindow();
       if (pw == null) return;
-      double sc = pw.getGraphicsConfiguration() == null ? 1 : pw.getGraphicsConfiguration().getDefaultTransform().getScaleX();
-      int w = (int) Math.round(Math.max(800, pw.getWidth()) * sc), h = (int) Math.round(Math.max(600, pw.getHeight()) * sc);
+      // the 13" laptop's battlefield (1440x875, the module's benchmark), whatever the screen: the timed drawing is done in
+      // memory by the processor, while a Retina or 5K screen is drawn by the graphics chip, so timing the screen's own
+      // pixel count judged Mark's 8-core 5K iMac slow (18 Dec 2026)
+      int w = 1440, h = 875;
       ccue.ui.GraphicsPower.measure(w, h, ccue.ui.GraphicsPower.typicalFrame(w, h), () -> LOG.info("CCNue: " + ccue.ui.GraphicsPower.summary() + " (" + w + "x" + h + ")"));
     });
     d.setRepeats(false); d.start();
