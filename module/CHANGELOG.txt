@@ -1,3 +1,7 @@
+0.1.425 (18 Dec 2026) - Make video: no GMT view
+- Make video no longer offers the GMT view (GMT's setup-sheet look is not suited to films). Films always show Vassal's
+  painted battlefield, flat unless "Tilted 3D view" is ticked, with Blocks as the pieces unless another is chosen.
+
 0.1.424 (18 Dec 2026) - Field works hover card, as on the Terrain chart
 - The hover card of a hex with field works names it as the tile is printed, with its number of sides ("Hill with
   3-sided Field Works"); the line of compass points is gone (the tile shows the sides).
