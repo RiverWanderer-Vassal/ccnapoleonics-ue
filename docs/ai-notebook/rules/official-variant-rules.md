@@ -1,0 +1,170 @@
+# Official: optional rules, scenario special rules and solitaire systems as played by the CCN UE Vassal module
+
+Part of the OFFICIAL group of sources. It lists, in the words the Commands & Colors: Napoleonics Ultimate Edition (CCN UE) Vassal module uses, the optional rules from GMT's rule books and from the scenarios' own battle notes, the kinds of scenario special rule the module enforces, and the solitaire systems it plays. The full rules are in the GMT rule books and FAQs. Unofficial (Community) rules are in a separate source whose name starts "Unofficial".
+
+
+## Optional rules (official, or from a scenario's battle notes)
+
+- **Allied Line Infantry retreat 2 hexes a flag**: Optional rule (as in standard Quatre Bras): the Dutch-Belgian, Nassau, Brunswick and Hanoverian Line Infantry (brown blocks) retreat 2 hexes for each flag. Off: 1 hex, the standard rule.
+- **Grand Battery (Generals, Marshals & Tacticians)**
+- **Garrison**
+- **Garrison: original rule**: Garrison, original rule (off by default): a Garrison blocks retreats by units of its own side as well as enemy ones. Off: the current rule (Expansion 7 update), in which a friendly unit may retreat into or through a Garrison's hex; the Garrison is eliminated (no Victory Banner) and the retreat carries on.
+- **French Conscripts (advanced)**: The battle notes' option for the advanced French player: before the battle the French choose four of their Line Infantry units to be Conscripts (no extra melee die against infantry, retreat 2 hexes per flag).
+- **Thin ice (advanced)**: The battle notes' advanced rule: a unit on a frozen lake loses a block at the end of each player turn it stays there, and one for each frozen lake hex it passes through in a retreat (no Leader casualty check).
+- **La Grande Manoeuvre at the start (advanced)**: The battle notes' advanced rule: the French start with La Grande Manoeuvre and 5 random Command cards.
+- **Losses in the desert: French**: The battle notes' optional rule for the French: before the battle they roll a die for each card in hand; each Infantry, Cavalry or Artillery symbol costs one of their units of that arm a block (their choice, never a unit's last block).
+- **Losses in the desert: Mamelukes**: The battle notes' optional rule for the Mamelukes: before the battle they roll a die for each card in hand; each Infantry, Cavalry or Artillery symbol costs one of their units of that arm a block (their choice, never a unit's last block).
+- **A Tactician card for a move (optional)**: The battle notes' optional rule: at the end of his turn the French player may discard a Tactician card to move one unit 1 hex (it may not battle).
+- **Hungarian Line Infantry (optional)**: The battle notes' optional rule: the two Austrian Line Infantry units on the baseline (I9 and L9) are Hungarian regiments: 5 blocks and +1 die while they last (Expansion 7 rules, section 6).
+- **Original rules: Hougoumont and La Haye Sainte as Towns (no flag ignored)**
+- **No Prussian reinforcements (for a new French player)**: The battle notes' option: give a new player the French and leave out the Prussian reinforcements (no timeline roll). Please do not report such games on the scenario page.
+- **GMT's formal Victory Banner definitions**: The objectives this scenario describes in its own words are played as GMT's Victory Banner Explanations define them (Expansions 5 and 7): a Breakthrough exit only by a unit that started its turn on that enemy baseline hex; Time Pressure (after a Scout card, a Permanent Victory Banner in place of the second card drawn, never the winning banner); a Temporary Victory Banner Objective gained the moment it is occupied. Off: as the scenario's notes say. The scenario's special rules list what changes.
+- **Sand Quarry as originally defined**: The Sand Quarry as the rule book defined it before the 2026 printing: infantry battling into it roll 1 die fewer in melee only (none fewer in ranged combat), and infantry battling out of it roll 1 die fewer in ranged and melee combat. Off: the 2026 Terrain Effects Chart (infantry 1 die fewer in ranged combat into it, none battling out).
+- Optional rules from the Generals, Marshals & Tacticians expansion. Always in play with its deck; with the base deck, tick to use them.
+- Optional rule, off unless you choose it: infantry may be left in a town or other building hex as a Garrison. It is normally used with the Generals, Marshals & Tacticians deck.
+- Optional rule, off unless you choose it. It is normally used with the Generals, Marshals & Tacticians deck.
+
+Mother Russia: A unit takes a Paper Strength marker (+1 die: Line Infantry in melee, Light Infantry in ranged combat).
+
+## Scenario special rules the module enforces (by kind)
+
+- Temporary objectives
+- Permanent objectives
+- Majority objectives
+- Objective groups
+- Objectives scored at turn start
+- Objectives held clear of the enemy
+- Objectives held from the start
+- Exit for banners
+- Objectives counted when the battle starts
+- Sudden death by eliminating units
+- Extra banners for eliminated units
+- A banner for each block
+- Extra banners for Leaders
+- Different banner targets
+- Banners for a named command
+- Banners for first blocks lost
+- Scout card for a banner (time pressure)
+- Scout card for a banner
+- Timeline roll
+- Night Withdrawal
+- Base deck only
+- Opening card chosen face down
+- Set opening card
+- Cards redrawn
+- Cards lost with units
+- Hand grows
+- No card drawn
+- Card lost when a command exits
+- Scout keeps both cards
+- Scout with Short Supply
+- Tactician cards exchanged
+- Tactician card for a move
+- Slow start
+- Roll for first turn
+- Corps commanders
+- Movement limit
+- No Short Supply in some hexes
+- Fog
+- Iconic Commander
+- Iconic Commander redeploys
+- Leaders of Honor
+- Inspired Tacticians rules
+- Formation under its Leader
+- Melee bonus only near a Leader
+- Mother Russia
+- Mother Russia bonus dice
+- Guerrillas
+- Iron Will
+- Battalion Mass
+- Nervous cavalry
+- Paper strength upgrades
+- Conscripts chosen
+- Units leave the battle
+- Impetuous cavalry
+- Desertion
+- Units ignore flags
+- No retreat
+- No square against a card
+- Square limit
+- Squares move
+- Infantry may not fire
+- Shorter artillery range
+- Artillery one die less
+- Fire into a hex reduced
+- No three-hex Cavalry Charge
+- Field works ignore no flag
+- Retreat to the nearer baseline
+- Terrain that does not stop
+- Flank march
+- Flanking force
+- Flanking manoeuvre
+- Raft crossing
+- Withdrawal over the baseline
+- Barricade
+- Field works
+- Watercourse rules
+- Stream rules
+- Ford rules
+- Steep hills
+- Thin ice
+- Hexes no piece may enter
+- Gunboats
+- Reinforcements arrive
+- Reinforcement roll
+- Units enter when ordered
+- Counters deployed
+- Arrival triggered
+- Named commands
+- Units leave after any retreat
+- Armour-Piercing Ammunition
+- Coordinated Attack
+- Dismounted cavalry
+- Pieces worth more banners
+- A Leader's escape
+- Evacuation
+- Sudden death by eliminating a Leader
+- No banners for eliminations
+- Hand limit
+- On the move (Breakthrough)
+- Extra cards on a turn
+- Leaders lead one command
+- Observation balloon
+- Set opening hand
+- Melee bonus with a Leader
+- A Leader leaves the battlefield
+- Leaders may not leave
+- Mother Russia rolled twice
+- Hungarian units
+- Sappers
+- Line Counterattack
+- Flotilla fire
+- Lances taken
+- Off-board battery
+- Moves pass through friendly units
+- Units held back by orders
+- Field works block movement
+- Win if the enemy holds no part of the city
+- Trained Spanish units (Late War card)
+- Units that may not retreat
+- Militia hit with sabres in buildings
+- Breaches in the defences
+- Loop-holed buildings always
+- Played from left to right
+- Elite troops: +1 die next to the Guard
+- Fortifications ignore the first artillery hit
+- Explosive ammunition: artillery hits units next to the target
+- Garrison reserve: 1 more Infantry order
+- Breaking the line: battle again after taking a fortification
+- The King's palace: first hit ignored, Sudden Death if taken
+- Weakened units of one type may join
+
+## Solitaire systems (GMT's Power of Three and the CDG Solo System, Pack 2)
+
+- Power of Three (Richard Borg)
+- CDG Solo System (GMT)
+- Solo Rules: CDG Solo System with the CCN playsheet (GMT Games website)
+- Solo Rules: CDG Solo System with the EPIC and Grand Battles playsheet (GMT Games website)
+- Solo: the side not on turn plays First Strike at random (card-driven solo)
+- Solo: show both hands face up
+- Solo and against the computer: auto discard (each Command card played is held a moment, then goes to the In Play area by itself, in the order played; no click)
