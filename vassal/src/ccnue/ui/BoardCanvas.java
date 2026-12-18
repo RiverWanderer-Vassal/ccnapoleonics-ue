@@ -4565,11 +4565,12 @@ public final class BoardCanvas extends JComponent {
    * block"): the light from the front left and above, so a block's shadow falls to its right and a little behind it,
    * soft-edged, on the ground and on the lower part of a block standing behind it. Drawn in the block picture's own
    * oblique projection (so it lies on the ground in the flat and the tilted views alike), just before the block, so
-   * the blocks behind (drawn earlier) take the shadow of the ones in front. SHADOW_RIGHT and SHADOW_BACK are the shadow's
-   * reach across and behind, per unit of the block's height.
+   * the blocks behind (drawn earlier) take the shadow of the ones in front. SHADOW_ANGLE is the shadow's direction in the
+   * picture, degrees up from the right (Mark, 18 Dec 2026: "pointing about 45 degrees more sharply to the rear" than the
+   * first samples' near-level shadow); SHADOW_LENGTH its reach per unit of the block's height.
    */
-  static final double SHADOW_RIGHT = Double.parseDouble(System.getProperty("ccnue.shadowRight", "0.35")),
-      SHADOW_BACK = Double.parseDouble(System.getProperty("ccnue.shadowBack", "0.2")), SHADOW_BLUR_MM = Double.parseDouble(System.getProperty("ccnue.shadowBlur", "0.5"));
+  static final double SHADOW_ANGLE = Double.parseDouble(System.getProperty("ccnue.shadowAngle", "50")),
+      SHADOW_LENGTH = Double.parseDouble(System.getProperty("ccnue.shadowLength", "0.55")), SHADOW_BLUR_MM = Double.parseDouble(System.getProperty("ccnue.shadowBlur", "0.5"));
   static final int SHADOW_ALPHA = Integer.getInteger("ccnue.shadowAlpha", 165);
   static boolean BLOCK_SHADOWS_ON = !Boolean.getBoolean("ccnue.noBlockShadows");
   private static final Map<BufferedImage, Object[]> BLOCK_SHADOWS = Collections.synchronizedMap(new java.util.WeakHashMap<>());
@@ -4651,8 +4652,8 @@ public final class BoardCanvas extends JComponent {
   static Object[] makeBlockShadow(BufferedImage im) {
     double fw = faceWidth(im), fh = im.getHeight() - ART_PAD_H, left = ART_CLEAR, foot = im.getHeight() - ART_CLEAR;
     double backX = ART_DEPTH_X, backY = ART_DEPTH_Y;   // the block's 8 mm depth in the picture
-    double hmm = fh / ART_PX_PER_MM, back = SHADOW_BACK * hmm;   // mm behind the block's back face
-    double offX = SHADOW_RIGHT * fh + back / 2 * Math.cos(ART_THETA) * ART_PX_PER_MM, offY = -back / 2 * Math.sin(ART_THETA) * ART_PX_PER_MM;
+    double ang = Math.toRadians(SHADOW_ANGLE), len = SHADOW_LENGTH * fh;   // up and to the right, as the picture shows the table
+    double offX = len * Math.cos(ang), offY = -len * Math.sin(ang);
     double[][] foot4 = { {left, foot}, {left + fw, foot}, {left + fw + backX, foot - backY}, {left + backX, foot - backY} };
     java.awt.geom.Area a = new java.awt.geom.Area();
     for (int i = 0; i < 4; i++) {   // the footprint swept along the light: each edge's quad, and both ends
