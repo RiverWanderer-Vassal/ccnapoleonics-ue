@@ -14,7 +14,8 @@ public class LoadCheck {
     new Thread(() -> { try { VASSAL.launch.Player.main(new String[] { "--standalone", "--load", a[0] }); } catch (Throwable e) { } }).start();
     for (int i = 0; i < 240 && GameModule.getGameModule() == null; i++) Thread.sleep(500);
     for (int i = 0; i < 25; i++) { Thread.sleep(1000);
-      SwingUtilities.invokeLater(() -> { for (Window w : Window.getWindows()) if (w.isVisible() && w instanceof JDialog) { JButton c = button(((JDialog) w).getContentPane(), "Cancel"); if (c != null && ((JDialog) w).getTitle() != null && ((JDialog) w).getTitle().contains("username")) c.doClick(); } }); }
+      SwingUtilities.invokeLater(() -> { for (Window w : Window.getWindows()) if (w.isVisible() && w instanceof JDialog) { JButton c = button(((JDialog) w).getContentPane(), "Cancel"); if (c != null && ((JDialog) w).getTitle() != null && ((JDialog) w).getTitle().contains("username")) c.doClick();
+        JButton look = button(((JDialog) w).getContentPane(), "New look"); if (look != null) look.doClick(); } }); }   // the first-run layout question (v4 / v5 / New look) holds the module's build until answered
     // the edition and its pages under VASSAL's own loader (cc-ue-core standards, "A Guest removes data, not classes"):
     // which build this is, then the start page and About opened; any failure is printed and the pages line is not
     final Object[] mod = { null };

@@ -27,6 +27,12 @@ import build_tiles as bt
 W, H = bt.W_OUT, bt.H_OUT          # 325 x 375, pointy-top hex filling the canvas
 CX, CY, R = W / 2, H / 2, H / 2    # hex centre and radius (centre to corner)
 
+def save(im, path):
+    """Saved with fully clear pixels black, so the build's lossless repack (tools/images/lossless.py) finds every pixel
+    the same."""
+    a = np.array(im.convert('RGBA')); a[a[..., 3] == 0] = 0
+    Image.fromarray(a).save(path)
+
 def pt(angle_deg, rr=R * 1.2):
     a = math.radians(angle_deg); return (CX + rr * math.cos(a), CY - rr * math.sin(a))   # screen y down
 
@@ -62,7 +68,7 @@ def main(sheet, art):
     g = Image.composite(from_back, tile, blur(wedge(190, 300)))
     g = Image.composite(from_on, g, blur(wedge(300, 410)))
     hexm = np.asarray(bt.hexmask(W, H)) > 0
-    g.putalpha(bt.hexmask(W, H)); g.save(os.path.join(art, 'tile_FieldWorksClear.png'))
+    g.putalpha(bt.hexmask(W, H)); save(g, os.path.join(art, 'tile_FieldWorksClear.png'))
     # the overlay: what differs from the ground (a heavy blur of the plain ground, so the grass's grain stays out)
     bg = np.asarray(g.convert('RGB').filter(ImageFilter.GaussianBlur(10))).astype(float)
     pix = a[..., :3]
@@ -80,10 +86,10 @@ def main(sheet, art):
         m = (wedge(60 * side, 60 * side + 45) if ccw else wedge(60 * side - 45, 60 * side)) if cap else half(side, ccw)
         p = Image.new('RGBA', (W, H), (0, 0, 0, 0)); p.paste(ov, (0, 0), m)
         return p.rotate(60 * (5 - side), resample=Image.BICUBIC, center=(CX, CY))   # PIL turns counter-clockwise
-    piece(5, False).save(os.path.join(art, 'fw_join_cw.png'))
-    piece(5, True).save(os.path.join(art, 'fw_join_ccw.png'))
-    piece(4, False, cap=True).save(os.path.join(art, 'fw_cap_cw.png'))     # the SW side's west end: a run's clockwise end
-    piece(0, True, cap=True).save(os.path.join(art, 'fw_cap_ccw.png'))     # the E side's north end: a run's counter-clockwise end
+    save(piece(5, False), os.path.join(art, 'fw_join_cw.png'))
+    save(piece(5, True), os.path.join(art, 'fw_join_ccw.png'))
+    save(piece(4, False, cap=True), os.path.join(art, 'fw_cap_cw.png'))     # the SW side's west end: a run's clockwise end
+    save(piece(0, True, cap=True), os.path.join(art, 'fw_cap_ccw.png'))     # the E side's north end: a run's counter-clockwise end
     print('wrote tile_FieldWorksClear.png and fw_{join,cap}_{cw,ccw}.png to', art)
 
 if __name__ == '__main__':
