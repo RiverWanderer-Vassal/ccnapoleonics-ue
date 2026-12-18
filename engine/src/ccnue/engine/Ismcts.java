@@ -228,9 +228,11 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   public boolean epic = !"0".equals(sp("epic", "1"));
   /** Iterations for an Epic choice ({@code ai.mc.epicIters}, 300): the boards and turns are bigger (600 took 1-6.5 s a choice on one core). */
   public int epicIters = Integer.parseInt(sp("epicIters", "300"));
+  /** Two-player Grand Battles searched too ({@code ai.mc.grand}, on; Emil's Waterloo GB report, 18 Dec 2026: banner hexes left undefended; search on won 18 of 20 paired GB games). */
+  public boolean grand = !"0".equals(sp("grand", "1"));
   boolean searchable(Game g, Decision d) {
     if (!epic || !Epic.on(g)) return LookaheadBot.searchable(g, d);
-    if (d == null || !GameCopy.copyable(g) || g.players() != 2 || g.board.isGrand()) return false;
+    if (d == null || !GameCopy.copyable(g) || g.players() != 2 || (g.board.isGrand() && !grand)) return false;
     switch (d.kind) {
       case PLAY_CARD: return d.cards.size() > 1;
       case ORDER: return !g.takeCommandLeaderPending();
