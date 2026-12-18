@@ -77,6 +77,58 @@ public final class NoPeekTest {
         steps++;
       }
     }
+    // sides firewalled (Mark, 18 Dec 2026: "Bots on opposite sides are firewalled and can't cooperate"): the tree search on
+    // two-player Grand Battle boards (0.1.409), and the per-commander bots of a 6-player Epic side (SeatBots)
+    int gbSearch = 0, seatChecked = 0;
+    for (String code : new String[] { "MD06", "GB01" }) {
+      Scenario sc = null; for (String t : Scenario.builtIn()) { Scenario q = Scenario.parse(t); if (q.code.equals(code)) sc = q; }
+      Game g = new Game(sc, new Random(code.hashCode())); g.start(new LinkedHashSet<>(Arrays.asList("PLAYERS:2")));
+      Random r = new Random(5); int steps = 0, here = 0; HeuristicBot driver = new HeuristicBot();
+      while (g.phase() != Game.Phase.OVER && steps < 3000 && here < 6) {
+        Decision d = g.decision();
+        if (d != null && GameCopy.copyable(g) && steps % 13 == 0) {
+          Ismcts probe = new Ismcts(); probe.grand = true;
+          if (probe.searchable(g, d)) {
+            Game base = GameCopy.copy(g, new Random(1)), other = GameCopy.copy(g, new Random(1));
+            swapHidden(other, d.side, new Random(steps));
+            if (!sameHidden(base, other, d.side)) {
+              Ismcts mx = new Ismcts(), my = new Ismcts(); mx.grand = my.grand = true; mx.iters = my.iters = 40;
+              Action x = mx.choose(base, new Random(99)), y = my.choose(other, new Random(99));
+              checked++; gbSearch++; here++;
+              if (!x.core().equals(y.core()) || !mx.reason().equals(my.reason())) { fails++; System.out.println("FAIL  " + code + " step " + steps + " Ismcts (Grand Battle): " + x.core() + " vs " + y.core() + " at " + d.kind); }
+            }
+          }
+        }
+        try { g.apply(steps % 2 == 0 ? driver.choose(g, r) : RandomPlayer.choose(g, r)); } catch (RuntimeException e) { }
+        steps++;
+      }
+    }
+    {
+      Scenario sc = null; for (String t : Scenario.builtIn()) { Scenario q = Scenario.parse(t); if (q.code.equals("EPIC21")) sc = q; }
+      Game g = new Game(sc, new Random(21)); g.start(new LinkedHashSet<>(Arrays.asList("DECK:GMT90", "PLAYERS:6")));
+      Random r = new Random(5); int steps = 0, here = 0; HeuristicBot driver = new HeuristicBot();
+      while (g.phase() != Game.Phase.OVER && steps < 6000 && here < 20) {
+        Decision d = g.decision();
+        if (d != null && d.side != null && GameCopy.copyable(g) && steps % 7 == 0) {
+          Game base = GameCopy.copy(g, new Random(1)), other = GameCopy.copy(g, new Random(1));
+          swapHidden(other, d.side, new Random(steps));
+          if (!sameHidden(base, other, d.side)) {
+            List<String> x = new ArrayList<>(), y = new ArrayList<>();
+            try (SeatBots sx = new SeatBots(7, 1); SeatBots sy = new SeatBots(7, 1)) {
+              sx.only = sy.only = d.side;
+              for (Action c : sx.stepActions(base)) x.add(c.core());
+              for (Action c : sy.stepActions(other)) y.add(c.core());
+            }
+            checked++; seatChecked++; here++;
+            if (!x.equals(y)) { fails++; System.out.println("FAIL  EPIC21 6 players step " + steps + " SeatBots: " + x + " vs " + y + " at " + d.kind); }
+          }
+        }
+        try { g.apply(steps % 2 == 0 ? driver.choose(g, r) : RandomPlayer.choose(g, r)); } catch (RuntimeException e) { }
+        steps++;
+      }
+    }
+    System.out.println("Grand Battle tree search positions checked: " + gbSearch + "; 6-player per-commander bots: " + seatChecked);
+    if (gbSearch == 0 || seatChecked == 0) fails++;
  System.out.println("all-seeing bot: its choice or scores moved with the other hand in " + seeingDiffers + " of " + seeingChecked + " positions");
     if (seeingDiffers == 0) fails++;
     System.out.println("two-player Grand Battle positions checked: " + gbChecked + " (" + gbPlan + " at the turn plan's decisions)");

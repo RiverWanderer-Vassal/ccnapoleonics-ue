@@ -12,7 +12,7 @@ import java.util.concurrent.*;
 /**
  * Bots that play a multiplayer game the way its players do (6 or 8 players, Epic and Grand Battles): one bot for each seat
  * of each side, the Commander in Chief and the section (Corps) Commanders, each with its own {@link HeuristicBot}.
- * Stage 1 of the seat bots (not used by the module yet):
+ * Stage 1 of the seat bots (the module's computer side in games of 6 or 8 players, {@link #stepActions}):
  * <ul>
  * <li>A decision goes to the seat the engine names ({@link Game#seatNow()}). The Commander in Chief plays the Command
  *     cards, hands them out (a Tactic card to the commander whose section it would do most in) and answers for his side
@@ -47,6 +47,9 @@ public final class SeatBots implements AutoCloseable {
 
   private static final class Prop { final String seat; final Action a; Prop(String s, Action a) { seat = s; this.a = a; } }
 
+  /** The side these bots play, or null for both (SeatSoak): only its Dispatches are prepared. */
+  public Side only;
+
   public SeatBots(long seed, int threads) {
     this.seed = seed; this.threads = Math.max(1, threads);
     pool = this.threads > 1 ? Executors.newFixedThreadPool(this.threads, r -> { Thread t = new Thread(r, "seat-bot"); t.setDaemon(true); return t; }) : null;
@@ -72,6 +75,16 @@ public final class SeatBots implements AutoCloseable {
     HeuristicBot b = bot(side, seat); Random r = rnd(side, seat);
     Action a = b.choose(g, r);
     apply(g, side, seat, a == null ? RandomPlayer.choose(g, r) : a);
+  }
+  /**
+   * One step, as the actions it made (the module: the computer's side in a game of 6 or 8 players, each commander its
+   * own bot, Mark 18 Dec 2026). Played on a copy of the game; the caller applies them to the game in the same order.
+   */
+  public List<Action> stepActions(Game g) {
+    int h = g.historySize(); step(g);
+    List<String> all = g.encodedHistory(); List<Action> out = new ArrayList<>();
+    for (int i = h; i < all.size(); i++) out.add(Action.decode(all.get(i)));
+    return out;
   }
   private void apply(Game g, Side side, String seat, Action a) {
     count(side, seat);
@@ -176,6 +189,7 @@ public final class SeatBots implements AutoCloseable {
   private void dispatches(Game g) {
     if (!Dispatches.on(g)) return;
     for (Side s : Side.values()) {
+      if (only != null && s != only) continue;
       if (!Dispatches.mayPrepare(g, s)) continue;
       if (!planned.add(s + ":" + g.turn())) continue;
       for (String seat : Dispatches.recipients(g)) {
