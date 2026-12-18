@@ -4604,7 +4604,7 @@ public final class BoardCanvas extends JComponent {
     return new double[] { left + im.getWidth() * s / 2, top + im.getHeight() * s / 2, s };
   }
   /** Ground between the two infantry files, and between a block and the one behind it (mm). */
-  static final double GROUND_FILE_GAP = 5.0, GROUND_ROW_GAP = 3.0, GROUND_SHIFT = 0.28, GROUND_MARGIN_MM = 1.5;
+  static final double GROUND_FILE_GAP = 5.0, GROUND_ROW_GAP = 3.0, GROUND_SHIFT = 0.28, GROUND_MARGIN_MM = 1.5, GROUND_REAR_SHOW = 2.5;
   /**
    * The unit's blocks on the ground of its hex, tilted (Mark, 18 Dec 2026, from the GMT box: "blocks stay within the
    * confines of a single hex"): each block's front-face foot, mm from the hex's centre, back rows first (the drawing
@@ -4619,8 +4619,13 @@ public final class BoardCanvas extends JComponent {
     return GROUND.computeIfAbsent(key, k0 -> {
       double rr = R - GROUND_MARGIN_MM * UNITS_PER_MM / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6);
       double[][] best = null;
-      for (double k = 1; k >= 0.05; k -= 0.05) {
-        double back = BLOCK_DEPTH_MM + GROUND_ROW_GAP * k, right = GROUND_SHIFT * w * k, fileGap = GROUND_FILE_GAP * Math.max(k, 0.6);
+      // infantry two up: each block behind shows a strip of its face, label and all, right of the side of the block in
+      // front (Mark, 18 Dec 2026: "show a couple of mm of the rear labels"), and the next file stands clear of that strip
+      double side = ART_DEPTH_X / ART_PX_PER_MM;
+      for (double k = 1; k >= -0.95; k -= 0.05) {
+        double kk = Math.max(k, 0), show = k >= 0 ? GROUND_REAR_SHOW : GROUND_REAR_SHOW * (1 + k);   // close up the rows first, then the strip
+        double back = BLOCK_DEPTH_MM + GROUND_ROW_GAP * kk;
+        double right = twoUp ? side + show : GROUND_SHIFT * w * Math.max(kk, 0.3), fileGap = twoUp ? Math.max(GROUND_FILE_GAP * Math.max(kk, 0.6), right + 1) : 0;
         List<double[]> l = new ArrayList<>(); List<Double> wd = new ArrayList<>();
         int deep = twoUp ? (n + 1) / 2 : n;
         for (int r = deep - 1; r >= 0; r--)
