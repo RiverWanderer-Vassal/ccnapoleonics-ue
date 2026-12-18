@@ -112,21 +112,17 @@ final class ReportGame {
   }
   /** The film's look: the view and the pieces, in the terms of setting up a game (Mark, 1 Dec 2026: "use the same terms
    *  that we use to set up a game, so that two sets of options that define the board view"; not the player's own screen).
-   *  The view GMT (the default) or Vassal, the tilted 3D view only with Vassal (as the scenario chooser's tilt button);
-   *  the pieces as the game names them. Both open on GMT and Blocks every time (Mark, 2 Dec 2026: the dialog had opened on
-   *  Vassal, the last film's choice; GMT is the default); the music and the tilt are kept for the next film. Null if
-   *  cancelled. */
+   *  The view is always Vassal's painted battlefield: the GMT view is never offered (Mark, 18 Dec 2026: "videos - don't
+   *  offer the GMT view, it is not suitable for videos"; core standard "Make video never offers the GMT view"), flat unless
+   *  the tilted 3D view is ticked (as the scenario chooser's tilt button); the pieces as the game names them, Blocks every
+   *  time; the music and the tilt are kept for the next film. Null if cancelled. */
   static String[] askLook(ReportDialog.Level level) {
     java.util.prefs.Preferences fp = java.util.prefs.Preferences.userRoot().node("ccnue/film");
     JPanel p = new JPanel(); p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
     JLabel vh = new JLabel(I18n.t("ui.browser.view")); vh.setFont(vh.getFont().deriveFont(java.awt.Font.BOLD)); p.add(vh);
-    boolean vassal = false;
-    JRadioButton gmt = new JRadioButton("GMT", !vassal), vas = new JRadioButton("Vassal", vassal);
-    ButtonGroup vg = new ButtonGroup(); vg.add(gmt); vg.add(vas); p.add(gmt); p.add(vas);
     boolean tiltOk = !ccnue.ui.ViewOptions.locked(ccnue.ui.ViewOptions.Opt.TILT);
     JCheckBox tilt = new JCheckBox(I18n.t("ui.film.optTilt"), fp.getBoolean("tilt", false));
-    tilt.setBorder(BorderFactory.createEmptyBorder(0, 22, 0, 0));
-    if (tiltOk) { p.add(tilt); Runnable en = () -> tilt.setEnabled(vas.isSelected()); vas.addActionListener(e -> en.run()); gmt.addActionListener(e -> en.run()); en.run(); }
+    if (tiltOk) p.add(tilt); else vh.setVisible(false);
     p.add(Box.createVerticalStrut(10));
     JLabel ph = new JLabel(I18n.t("ui.film.optPieces")); ph.setFont(ph.getFont().deriveFont(java.awt.Font.BOLD)); p.add(ph);
     String[] modes = ccnue.ui.ViewOptions.pieceModes(); String was = "BLOCKS";
@@ -165,9 +161,9 @@ final class ReportGame {
     Object[] opts = { I18n.t("ui.film.make"), I18n.t("ui.film.close") };
     int k = JOptionPane.showOptionDialog(GameModule.getGameModule().getPlayerWindow(), both, I18n.t("ui.film.title"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opts, opts[0]);
     if (k != 0) return null;
-    String view = vas.isSelected() ? "VASSAL" : "GMT", pieces = "BLOCKS";
+    String view = "VASSAL", pieces = "BLOCKS";
     for (int i = 0; i < pr.size(); i++) if (pr.get(i).isSelected()) pieces = modes[i];
-    boolean t = tiltOk && vas.isSelected() && tilt.isSelected();
+    boolean t = tiltOk && tilt.isSelected();
     String mus = mk.get(Math.max(0, music.getSelectedIndex()));
     fp.put("view", view); fp.put("pieces", pieces); fp.put("music", mus); if (tiltOk) fp.putBoolean("tilt", tilt.isSelected());
     fp.putBoolean("tour", tour.isSelected());
