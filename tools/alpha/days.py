@@ -70,5 +70,5 @@ json.dump(cfg, open(os.path.join(out, "ALPHA-days.json"), "w"), indent=1)
 with open(os.path.join(out, "upload.sh"), "w") as f:
     f.write("#!/bin/bash\n# Puts the alpha's locked files in R2 (run in fairplay-service, wrangler signed in). R2_TARGET='--local --persist-to X' for a dev server.\n"
             "set -e; D=$(cd \"$(dirname \"$0\")\" && pwd)\n")
-    for n in locked: f.write(f'npx wrangler r2 object put "commandsandcolors-reports/alpha/CCNue/{n}" --file "$D/{n}" ${R2_TARGET:---remote}\n')
+    for n in locked: f.write(f'npx wrangler r2 object put "commandsandcolors-reports/alpha/CCNue/{n}" --file "$D/{n}" ${{R2_TARGET:---remote}}\n')
 print(f"alpha days: {len(codes)} scenarios over 12 days, {len(locked)} locked files in {out}; none in the module")
