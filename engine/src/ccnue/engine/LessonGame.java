@@ -203,6 +203,18 @@ public final class LessonGame {
     rebuild(tryFrom); answerOthers();
     trying = !"none".equals(t.goal);
   }
+  /** Back (Mark, 19 Dec 2026: "lesson steps should have a back button surely? Including the final step."): to the step
+   *  before, set out as it began; from the try, to the last step. In the module course nothing on the battlefield is set
+   *  back, so the step shows as done and Next is offered. */
+  public boolean canBack() { return step > 0 && !lesson.steps.isEmpty(); }
+  public void back() {
+    if (!canBack()) return;
+    step = Math.min(step, lesson.steps.size()) - 1;
+    while (stepFrom.size() > step + 1) stepFrom.remove(stepFrom.size() - 1);
+    trying = false; tryFixed = false;
+    rebuild(stepFrom.get(step)); enterStep();
+    if (game == null) stepDone = true;
+  }
   public void restartStep() { if (inTry()) { startTry(); return; } int from = stepFrom.get(step); rebuild(from); enterStep(); }
   public void restartLesson() { applied.clear(); step = 0; stepFrom.clear(); stepFrom.add(0); tryFrom = 0; tryFixed = false; trying = false; rebuild(0); if (inTry()) startTry(); else enterStep(); }
 

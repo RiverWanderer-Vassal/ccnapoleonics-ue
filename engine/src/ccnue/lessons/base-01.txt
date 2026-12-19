@@ -43,7 +43,7 @@ say: Most Command cards order units in one section, so the section a unit is in 
 step:
 light: UNITS:BOTTOM
 say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
-say: Hover over any unit to see its card: its movement and the battle dice it rolls.
+say: Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
 
 step:
 light: UNITS:TOP
