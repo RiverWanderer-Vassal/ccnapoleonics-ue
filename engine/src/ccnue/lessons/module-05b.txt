@@ -1,15 +1,20 @@
 # Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
-# Cards and orders, after movement, as practice steps (Mark, 19 Dec 2026: "focus on getting the user up to speed on the movement controls";
+# Movement, after cards and orders (module-05), as practice steps (Mark, 19 Dec 2026: "focus on getting the user up to speed on the movement controls";
 # the script must say only what the step lets the player do, and the step take all the script says).
 lesson: module-05b
 course: module
-title: Cards and orders
+title: Moving your units
 rules: Using the module
 seed: 4
 player: BOTTOM
 hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT
+pre: PLAY_CARD|ATTACK_CENTER
+pre: ORDER|@5,8
+pre: ORDER|@6,8
+pre: ORDER|@9,8
+pre: ORDERS_DONE
 scenario:
-name: Module lesson 5b — Cards and orders
+name: Module lesson 5b — Moving your units
 board: 13 9
 side: TOP British BRITISH cards=4
 side: BOTTOM French FRENCH cards=5 first
@@ -34,56 +39,52 @@ leader: TOP BRITISH Wellesley 11,2
 end
 
 step:
-point: name:coach.hand
-say: A turn begins with a Command card. (The rules course explains each card: this course is about the module's controls.)
-todo: Play <b>Attack Center</b>: click it in your hand, or drag it onto the battlefield.
-do: PLAY_CARD|ATTACK_CENTER
-done: The card is played. The units it may order are lit.
+say: As in the lesson before, Attack Center is played and three of your units are <b>ordered</b>: the 2 Line Infantry units in the middle and the Light Cavalry to their right. This lesson is about moving them.
 
 step:
-say: Click a lit unit to <b>order</b> it.
-todo: Click any lit unit.
-free: ORDER or UNORDER
-until: orders 1
-solve: ORDER|@5,8
-done: Ordered: the unit is marked.
+say: Click an ordered unit to <b>pick it up</b>: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
+todo: Click the Line Infantry unit on the left of the pair, then click a lit hex.
+free: MOVE
+wait: move.shown
+done: The unit stands on its new hex, still picked up: its move is not made yet.
 
 step:
-say: A second click on an ordered unit takes its order back.
-todo: Click the unit you ordered once more.
-free: ORDER or UNORDER
-until: not orders 1
-solve: UNORDER|@5,8
-done: The order is free again.
+say: Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
+todo: Click a different lit hex for the same unit.
+free: MOVE
+wait: move.changed
+done: You may do this as often as you like until the move is made.
 
 step:
-say: Attack Center gives <b>3</b> orders in the Center. A unit on a section line counts for both sections, so the Light Cavalry may be ordered too.
-todo: Order any 3 of the lit units.
-free: ORDER or UNORDER
-until: orders 3
-solve: ORDER|@5,8
-solve: ORDER|@6,8
-solve: ORDER|@9,8
-done: Every order is given.
+say: A move is <b>made</b> when you pick up the next unit, or finish movement. The Light Cavalry may move up to 3 hexes: its lit hexes show exactly where.
+todo: Click the Light Cavalry, then click one of its lit hexes.
+free: MOVE
+wait: move.shown
+done: The Line Infantry's move is made. The cavalry is still picked up.
 
 step:
-say: With every order given you can still change your mind: an order can be moved from one unit to another.
-todo: Click a lit unit that has no order, then click the ordered unit that is to give its order up.
-free: ORDER or UNORDER
-wait: order.swap
-done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
+say: To take your last action back, press <b>◀ Back</b>, among the action buttons, or the <b>left curly arrow</b> at the bottom right (Ctrl/Cmd + Z does the same). The cavalry goes back where it stood.
+todo: Press <b>◀ Back</b> or the left curly arrow. (If no unit is waiting on a new hex, move one first.)
+free: MOVE
+wait: undo
+done: Each press takes back one more action, as far back as the last dice roll or card drawn: those stay. The right curly arrow puts an action back.
 
 step:
-point: key:ui.panel.doneOrdering
-say: Now the <b>click-through</b>: with every order given, a click on one of your ordered units ends the ordering and picks that unit up, ready to move.
-todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
-do: ORDERS_DONE
-done: Movement has begun, as in the lesson before.
+point: key:ui.panel.finishMovement
+say: Now move all three ordered units wherever you like. Then press <b>Finish movement</b>. A double-click on the unit you just moved does the same.
+todo: Move the 2 Line Infantry units and the Light Cavalry, then press <b>Finish movement</b>.
+free: MOVE
+free: MOVES_DONE when moves 3
+until: not deciding MOVE
+solve: MOVE|@5,8|5,7
+solve: MOVE|@6,8|6,7
+solve: MOVE|@9,8|9,7
+done: Movement is over. In a game you may finish movement with units left unmoved. Combat comes next: it has a lesson of its own.
 
 try:
-from: start
-say: Your turn again: play any card you like, give all its orders, and end the ordering.
-goal: deciding MOVE
-hint: Each card says how many units it orders and in which section. The lit units are the ones it may order.
-hint: With the orders given, click an ordered unit, or press <b>Done ordering</b>.
-success: Card, orders, click-through: every turn in the module starts this way.
+from: pre
+say: Once more, without the coach: move all three ordered units, then finish movement.
+goal: moves 3
+hint: Click a unit, then a lit hex. Picking up the next unit makes the move.
+hint: The last unit's move is made when you press <b>Finish movement</b>.
+success: That is moving in the module: pick up, place, change your mind, finish.

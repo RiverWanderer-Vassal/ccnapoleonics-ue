@@ -1,5 +1,10 @@
 Commands & Colors: Napoleonics - Ultimate Edition for Vassal (CCN UE), the rules-enforced Vassal module. This file is a source for the "using the module" notebook: questions about the module itself (menus, buttons, options, online play, the computer player, films and reports). Questions about the game's rules belong to the rules notebook.
 
+0.1.438 (19 Dec 2026) - Tutorial: lessons in the rule book's order
+- "Using the module": Cards and orders is lesson 5 again and Moving your units follows it (Mark, 19 Dec 2026: the
+  order of the lessons "should follow the logical flow of the rule book"; his focus on movement was about what the
+  movement lesson teaches, not where it comes). The movement lesson is unchanged but for its opening line.
+
 0.1.437 (19 Dec 2026) - Tutorial: lessons that let you do what they say; movement first
 - Review of the "Using the module" course (Mark, 19 Dec 2026: "reads as a free-form set of abilities - but the actual
   abilities seem to be constrained by the lesson code ... focus on getting the user up to speed on the movement
