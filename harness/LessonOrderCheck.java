@@ -7,7 +7,7 @@ import java.util.*;
 import javax.swing.*;
 
 /**
- * "Cards and orders" (module-05b; Mark, 19 Dec 2026: the script read as free-form but the step took one action only),
+ * "Cards and orders" (module-05; Mark, 19 Dec 2026: the script read as free-form but the step took one action only),
  * played on screen with clicks: any lit unit is ordered, a second click takes the order back, an order is moved onto
  * another unit and taken back with Undo, and the click-through ends the ordering.
  *   xvfb-run -a java -Dccnue.art=art -cp "build/mod:$V/*:out" ccnue.ui.LessonOrderCheck
@@ -29,7 +29,7 @@ public final class LessonOrderCheck {
   static Board.Hex at(String start) { return w.lg.startPiece(start).hex; }
   public static void main(String[] a) throws Exception {
     Standalone.setArt(System.getProperty("ccnue.art", "art"));
-    Lesson l = null; for (Lesson x : LessonGame.library()) if (x.id.equals("module-05b")) l = x;
+    Lesson l = null; for (Lesson x : LessonGame.library()) if (x.id.equals("module-05")) l = x;
     final Lesson lesson = l;
     SwingUtilities.invokeAndWait(() -> { w = new LessonWindow(null, lesson, null); w.win.setSize(1440, 875); w.win.setVisible(true); });
     Thread.sleep(1500);

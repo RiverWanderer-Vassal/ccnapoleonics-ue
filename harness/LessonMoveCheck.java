@@ -7,7 +7,7 @@ import java.util.*;
 import javax.swing.*;
 
 /**
- * "Moving your units" (module-05; Mark, 19 Dec 2026: "focus on getting the user up to speed on the movement
+ * "Moving your units" (module-05b; Mark, 19 Dec 2026: "focus on getting the user up to speed on the movement
  * controls"), played on screen with clicks: a move stays picked up and can be changed, the next unit's pick-up makes
  * it, Back and the Undo arrow take back one action, Finish movement is refused until all three have moved, and the
  * Try it yourself keeps its count of tries when a move is taken back.
@@ -30,7 +30,7 @@ public final class LessonMoveCheck {
   static Board.Hex at(String start) { return w.lg.startPiece(start).hex; }
   public static void main(String[] a) throws Exception {
     Standalone.setArt(System.getProperty("ccnue.art", "art"));
-    Lesson l = null; for (Lesson x : LessonGame.library()) if (x.id.equals("module-05")) l = x;
+    Lesson l = null; for (Lesson x : LessonGame.library()) if (x.id.equals("module-05b")) l = x;
     final Lesson lesson = l;
     SwingUtilities.invokeAndWait(() -> { w = new LessonWindow(null, lesson, null); w.win.setSize(1440, 875); w.win.setVisible(true); });
     Thread.sleep(1500);
