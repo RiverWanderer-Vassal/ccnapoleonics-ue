@@ -19,12 +19,19 @@ public final class Profile {
    *  command, with the rules still checked ("Not pure manual no. but drag and drop and commands etc, as long as rules are
    *  not broken"). TABLE starts at the most hands-on level. */
   public enum Style { ADMIN, TABLE }
-  /** No Manual (rules off) level (Mark, 22 Nov 2026): Manual stays a choice made in a game. */
-  public enum Automation { HANDS_ON, STANDARD, ASSISTED, FULL }
-  public enum BoardHelp { FULL, LIGHT, CLEAN }
-  public enum Show { CINEMATIC, STANDARD, BRISK, NONE }
-  public enum Sound { ON, KEY_MOMENTS, OFF }
-  public enum Units { BLOCKS, FIGURES, LABELS }
+  /** No Manual (rules off) level (Mark, 22 Nov 2026): Manual stays a choice made in a game. Three levels (Mark, 19 Dec
+   *  2026, of Standard and Assisted: "I not sure that Standard and Assisted are much different", then "drop it"): Assisted
+   *  is gone, and a stored ASSISTED reads as FULL. */
+  public enum Automation { HANDS_ON, STANDARD, FULL }
+  /* One order on every page (Mark, 19 Dec 2026, "we should probably have a consistent ordering", then "yes" to closest to
+   * the board game first, most help last): the pages show these answers in this order, as Automation's. */
+  public enum BoardHelp { CLEAN, LIGHT, FULL }
+  // Units: the plainest first (Mark, 19 Dec 2026: "v4 is the most retrograde")
+  /** No "None" answer (Mark, 19 Dec 2026, "then what is the point on none"): Brisk is light, with no animation that light
+   *  graphics turns off, so it is the slow computer's answer. A stored NONE reads as BRISK. */
+  public enum Show { BRISK, STANDARD, CINEMATIC }
+  public enum Sound { OFF, KEY_MOMENTS, ON }
+  public enum Units { LABELS, BLOCKS, FIGURES }
   public enum Opponent { ONLINE, EMAIL, COMPUTER, SOLO }
   /** How a solo player handles the two hands (Mark, 24 Nov 2026): open hands, Richard Borg's Power of Three, GMT's CDG Solo System. */
   public enum SoloMode { NORMAL, POWER_OF_THREE, CDG }
@@ -76,8 +83,8 @@ public final class Profile {
     if (v == null) return;
     try {
       switch (f) {
-        case "experience": experience = Experience.valueOf(v); break; case "earlier": earlier = Earlier.valueOf(v); break; case "style": style = Style.valueOf(v); break; case "automation": automation = Automation.valueOf(v); break;
-        case "help": help = BoardHelp.valueOf(v); break; case "show": show = Show.valueOf(v); break; case "sound": sound = Sound.valueOf(v); break;
+        case "experience": experience = Experience.valueOf(v); break; case "earlier": earlier = Earlier.valueOf(v); break; case "style": style = Style.valueOf(v); break; case "automation": automation = "ASSISTED".equals(v) ? Automation.FULL : Automation.valueOf(v); break;
+        case "help": help = BoardHelp.valueOf(v); break; case "show": show = "NONE".equals(v) ? Show.BRISK : Show.valueOf(v); break; case "sound": sound = Sound.valueOf(v); break;
         case "units": units = Units.valueOf(v); break; case "screen": screen = Screen.valueOf(v); break; case "opponent": opponent = Opponent.valueOf(v); break;
         case "soloMode": soloMode = SoloMode.valueOf(v); break;
         case "displayName": displayName = v.trim(); break; case "ccnNet": ccnNet = v.trim(); break; case "bgg": bgg = v.trim(); break;

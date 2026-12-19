@@ -45,6 +45,7 @@ import java.util.*;
  * try:                            the Try it yourself
  * from: start | pre | here        where it begins (default: here, the position the steps left)
  * say: text
+ * todo: text                       (what to do in the module, in green while the step waits)
  * goal: CONDITION                 the game decides (none: just look around, then Finish); "seen SIGNAL" holds once the
  *                                 module has given that signal during the try
  * hint: text                      (exercises) a hint, shown one at a time when asked for
@@ -68,6 +69,9 @@ public final class Lesson {
   }
   public static final class Step {
     public String say = "", light = "", done = "", point = "", open = "";
+    /** What to do in the module, shown in green while the step waits for it (Mark, 19 Dec 2026: "Do it in the module:
+     *  this step goes on by itself once you have" was "kind of unhelpful"). Empty: the general line. */
+    public String todo = "";
     public final List<Line> lines = new ArrayList<>();
     public final List<String> checks = new ArrayList<>();
     /** Signals the step waits for, each a list of alternatives (all lines must be seen, in any order). */
@@ -96,7 +100,7 @@ public final class Lesson {
       if (s.equals("step:")) { st = new Step(); l.steps.add(st); tr = null; continue; }
       if (s.equals("try:")) { tr = new Try(); l.tryIt = tr; st = null; continue; }
       int k = s.indexOf(':'); if (k < 0) continue;
-      String key = s.substring(0, k).trim(), v = s.substring(k + 1).trim();
+      String key = s.substring(0, k).trim(), v = settings(s.substring(k + 1).trim());
       if (tr != null) {
         switch (key) {
           case "from": tr.from = v; break;
@@ -116,6 +120,7 @@ public final class Lesson {
           case "say": st.say = join(st.say, v); break;
           case "light": st.light = v; break;
           case "done": st.done = join(st.done, v); break;
+          case "todo": st.todo = join(st.todo, v); break;
           case "check": st.checks.add(v); break;
           case "point": st.point = v; break;
           case "open": st.open = v; break;
@@ -147,6 +152,10 @@ public final class Lesson {
     }
     return l;
   }
+  /** {settings}: where this module's own settings are, by system: "Settings (Cmd+,)" in the module's menu on a Mac from
+   *  macOS 13, "Preferences (Cmd+,)" before, "File › Preferences" elsewhere (Mark, 19 Dec 2026: "it is the module that
+   *  determines the settings", not Vassal). */
+  static String settings(String v) { return v.contains("{settings}") ? v.replace("{settings}", ccue.setup.Settings.where()) : v; }
   static String join(String a, String b) { return a.isEmpty() ? b : a + " " + b; }
 
   /** Does an action's text (fields joined by '|') match a pattern? '*' matches any one field; a trailing "|*" any rest. */

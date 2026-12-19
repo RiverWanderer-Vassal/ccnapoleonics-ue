@@ -44,6 +44,18 @@ public final class LessonTest {
         for (long s = 1; s <= seeds && good.size() < 8; s++) { l.seed = s; try { if (play(l, false) == null) good.add(s); } catch (RuntimeException e) { } }
         l.seed = keep; System.out.println("     " + id + ": seeds whose checks hold: " + good);
       }
+      if (l.steps.size() >= 2 && new LessonGame(l).canNext()) {   // Back on every step after the first and from the try (Mark, 19 Dec 2026)
+        LessonGame b = new LessonGame(l);
+        int at0 = b.game == null ? 0 : b.game.historySize();
+        boolean first = !b.canBack(); b.next(); boolean second = b.canBack(); b.back();
+        boolean backed = b.step == 0 && (b.game == null ? b.stepDone : b.game.historySize() == at0);
+        boolean fromTry = true;
+        if (b.game == null) {   // the module course: every step can be passed, so on to the try and back
+          while (!b.inTry()) b.next();
+          fromTry = b.canBack(); b.back(); fromTry &= b.step == l.steps.size() - 1 && !b.trying && b.canNext();
+        }
+        check(first && second && backed && fromTry, id + ": Back from a step" + (b.game == null ? " and from the try" : ""));
+      }
       String why = play(l, true);
       check(why == null, id + ": steps played through" + (why == null ? "" : " — " + why));
     }

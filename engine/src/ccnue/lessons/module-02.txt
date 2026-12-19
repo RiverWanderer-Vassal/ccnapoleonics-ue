@@ -11,24 +11,28 @@ point: name:coach.browser.list
 say: This is the <b>scenario browser</b>. The list on the left holds every battle, grouped by box: the base game, each expansion, then the Community scenarios.
 say: Open a box with the small triangle beside its name, then click a scenario in it.
 wait: browser.select
+todo: In the list on the left, click the small triangle beside <b>Base Game</b>, then click any scenario under it.
 done: Its battlefield is shown in the preview, with the armies, the Victory Banners needed and the special rules beside it.
 
 step:
 point: name:coach.browser.search
 say: To find a battle quickly, type part of its name, its code, a year or a commander in the <b>Search</b> box: try <i>Rolica</i>.
 wait: browser.search
+todo: Click in the <b>Search</b> box above the list and type <i>Rolica</i>.
 done: The list now shows only the battles that match. Clear the box to see them all again.
 
 step:
 point: name:coach.browser.format name:coach.browser.length
 say: The <b>All / Standard / EPIC / Grand Battles</b> bar and the <b>Length</b> and <b>Balance</b> filters narrow the list: the format, how long a battle usually lasts, and how even it is. Choose a length.
 wait: browser.filter
+todo: Above the list, click <b>Length</b> and choose any length.
 done: Filters and search work together. Set them back to <i>All</i> when you are done.
 
 step:
 point: key:ui.browser.tours.objectives
 say: The tour buttons under the preview light the battle on the preview, one thing at a time: <b>Objectives</b> (the Victory Banner objectives and special rules), <b>Units</b>, <b>Leaders</b> and <b>Terrain</b>. It is a good habit before any new battle. Press <b>Objectives</b> now.
 wait: click:key:ui.browser.tours.objectives
+todo: Under the preview, click <b>Objectives</b>.
 done: The same tours are offered when a game starts.
 
 step:

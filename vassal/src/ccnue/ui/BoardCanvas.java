@@ -7075,7 +7075,9 @@ public final class BoardCanvas extends JComponent {
    * passes, orders are done, movement ends) - but only if the piece can act in the next phase; then the piece gets its
    * single click there (ordered, or selected to move or to battle). The skip is tried on a copy of the game first: if
    * the piece could not act, or (setting "only if it can be undone") the skip would roll dice or draw cards, nothing
-   * happens.
+   * happens. With "Next phase" (Full auto) such a skip asks first and goes on only on OK (Mark, 19 Dec 2026: "I'm not sure
+   * I want a mode where double click ends the phase irrevocably", then "have it wherever double click ends a phase but with
+   * a confirmation prompt").
    */
   boolean skipToNextPhase(Game gm, Decision d, Hex h, MouseEvent e) {
     String mode = ViewOptions.doubleClick();
@@ -7111,16 +7113,18 @@ public final class BoardCanvas extends JComponent {
     // try it on a copy: the piece must be able to act in the next phase (and, if asked, nothing hidden may be revealed)
     // (a quick copy first, Game.quickCopy; a refusal there is confirmed on a full replay of the game)
     Game copy = null;
+    boolean irrevocable = false;   // "Next phase": the skip rolls dice or draws a card, so it asks first
     for (int attempt = 0; attempt < 2 && copy == null; attempt++) {
       Game t = attempt == 0 ? g().quickCopy() : Game.replay(gm.scenario, g().encodedHistory());
       if (t == null) continue;
       try {
         boolean revealed = false;
+        irrevocable = false;
         for (Action a : skip) {
           t.apply(a.fresh());
           // would reveal dice or cards: no action; but ending the orders is what the double-click asks, as the Done button
           // would (Mark, 15 Nov 2026: Fire and Hold with no target ends the turn, and a card is drawn)
-          if ("UNDOABLE".equals(mode) && !endOrders && t.lastStepRevealed()) { revealed = true; break; }
+          if (!endOrders && t.lastStepRevealed()) { if ("UNDOABLE".equals(mode)) { revealed = true; break; } irrevocable = true; }
         }
         if (revealed) return true;
         copy = t;
@@ -7132,10 +7136,19 @@ public final class BoardCanvas extends JComponent {
     // 2026: a double-click on the last ordered unit did not end ordering); ending ordering stands if combat follows
     boolean goesOn = nd != null && (nd.kind == Kind.MOVE || nd.kind == Kind.COMBAT) || endOrders;   // or the turn ends (nothing can battle)
     if (!(endOrders && goesOn) && (nd == null || !nd.pieces.contains(p.id) || !(nd.kind == Kind.ORDER || nd.kind == Kind.MOVE || nd.kind == Kind.COMBAT))) return true;   // not eligible: no action
+    if (irrevocable && !confirmIrrevocable()) return true;
     for (Action a : skip) act(a);
     Decision now = g().decision();
     if (now != null && c.canAct(now.side)) click(h, new MouseEvent(this, MouseEvent.MOUSE_CLICKED, e.getWhen(), e.getModifiersEx(), e.getX(), e.getY(), 1, false, e.getButton()));   // its single click in the new phase
     return true;
+  }
+
+  /** Full auto's double-click, before a phase end that dice or a card draw makes final: OK goes on, Cancel leaves the
+   *  game as it is (Mark, 19 Dec 2026). A test may answer for the player. */
+  static java.util.function.BooleanSupplier irrevocableAnswer;
+  boolean confirmIrrevocable() {
+    if (irrevocableAnswer != null) return irrevocableAnswer.getAsBoolean();
+    return JOptionPane.showConfirmDialog(this, I18n.t("ui.dblclick.confirm"), I18n.t("ui.dblclick.confirmTitle"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE) == JOptionPane.OK_OPTION;
   }
 
   /**
