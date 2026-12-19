@@ -3817,6 +3817,7 @@ public final class BoardCanvas extends JComponent {
     if (pendingId == null || pendingHex == null) return false;
     Integer id = pendingId; pendingId = null; pendingHex = null; selected = id;   // back where it stood, still picked up
     repaint(); if (panel != null) panel.refresh();
+    Coach.signal("undo");   // the module tutorial
     return true;
   }
   boolean hasTentative() { return pendingId != null && pendingHex != null; }
@@ -6869,8 +6870,10 @@ public final class BoardCanvas extends JComponent {
               for (Piece q : new Piece[] { gm.unitAt(h), gm.leaderAt(h) }) if (q != null && q != sp && d.pieces.contains(q.id) && c.canActPiece(q)) { other = q; break; }
               if (other != null && e != null && e.getComponent() == this) { moveOrSelectMenu(gm, sp, other, h, e); return; }
               Hex shownAt = pendingHex != null && selected.equals(pendingId) ? pendingHex : sp.hex;
+              boolean again = pendingHex != null && selected.equals(pendingId);
               pendingId = selected; pendingHex = h;
               animateTentative(gm, sp, shownAt, h);
+              if (c.tentativeMoves()) Coach.signal(again ? "move.changed" : "move.shown");   // the module tutorial
               if (!c.tentativeMoves()) { commitPending(); selected = null; }   // a lesson: the move is made at once
               repaint(); panel.refresh(); return;
             }
@@ -7211,7 +7214,9 @@ public final class BoardCanvas extends JComponent {
     JPopupMenu m = new JPopupMenu();
     m.add(item(I18n.t("ui.board.moveHere", I18n.piece(gm, sp)), () -> {
       Hex shownAt = pendingHex != null && sp.id == (pendingId == null ? -1 : pendingId) ? pendingHex : sp.hex;
+      boolean again = pendingHex != null && Integer.valueOf(sp.id).equals(pendingId);
       pendingId = sp.id; pendingHex = h; animateTentative(gm, sp, shownAt, h);
+      if (c.tentativeMoves()) Coach.signal(again ? "move.changed" : "move.shown");   // the module tutorial
       if (!c.tentativeMoves()) { commitPending(); selected = null; }
       repaint(); panel.refresh();
     }));
@@ -7287,6 +7292,7 @@ public final class BoardCanvas extends JComponent {
       act(new Action(Action.Type.ORDER, String.valueOf(nw.id)));
       Game ng = g(); Piece got = ng == null ? null : ng.piece(nw.id);
       if (panel != null && got != null && got.ordered) panel.flash(I18n.t("ui.board.swapDone", I18n.piece(ng, ng.piece(p.id)), I18n.piece(ng, got)));
+      if (got != null && got.ordered) Coach.signal("order.swap");   // the module tutorial
       repaint(); return true;
     }
     if (p.ordered) {   // on to movement, this piece picked up

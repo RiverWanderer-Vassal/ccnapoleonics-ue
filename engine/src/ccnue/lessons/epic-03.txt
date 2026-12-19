@@ -70,13 +70,15 @@ done: deck you then draw a Tactician card at the end of the turn instead.
 
 step:
 say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
-say: begun: move two of the marching Line Infantry units forward. They may move, but they will not battle this turn.
-do: MOVE|@8,10|* or MOVE|@10,10|* or MOVE|@12,10|* x2
-
-step:
+say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
+say: move, but they will not battle this turn.
 point: key:ui.panel.finishMovement
-say: Press <b>Finish movement</b>.
-do: MOVES_DONE
+free: MOVE
+free: MOVES_DONE when moves 2
+until: not deciding MOVE
+solve: MOVE|@8,10|8,9
+solve: MOVE|@10,10|10,9
+solve: MOVES_DONE
 done: Nothing is in reach, so the turn ends. Scout Center lets you draw two Command cards and keep one: the module
 done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
 

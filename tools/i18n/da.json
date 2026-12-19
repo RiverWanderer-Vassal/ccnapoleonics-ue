@@ -2720,6 +2720,7 @@
  "ui.lessons.notThisTime": "Ikke denne gang: turen er slut. Prøv igen, eller afslut lektionen.",
  "ui.lessons.notNow": "I denne lektion: {0}",
  "ui.lessons.pressNext": "Tryk Næste for at fortsætte.",
+ "ui.lessons.nothingBack": "Der er intet at fortryde i dette trin.",
  "ui.intro.tutorialTip": "Lær at spille og at bruge modulet, én kort lektion ad gangen.",
  "ui.intro.learn": "Lær",
  "ui.intro.learnTip": "Gennemgangen (korte lektioner på slagmarken) og videoen om, hvordan man spiller",

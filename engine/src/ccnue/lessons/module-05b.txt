@@ -1,0 +1,89 @@
+# Course "Using the module" (Mark, 30 Nov 2026: "walk a newbie through how to use the module"). Our own words.
+# Cards and orders, after movement, as practice steps (Mark, 19 Dec 2026: "focus on getting the user up to speed on the movement controls";
+# the script must say only what the step lets the player do, and the step take all the script says).
+lesson: module-05b
+course: module
+title: Cards and orders
+rules: Using the module
+seed: 4
+player: BOTTOM
+hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT
+scenario:
+name: Module lesson 5b — Cards and orders
+board: 13 9
+side: TOP British BRITISH cards=4
+side: BOTTOM French FRENCH cards=5 first
+banners: 4
+terrain: HILL 7,4
+terrain: FOREST 3,5 4,4
+terrain: TOWN 11,5
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,8
+unit: BOTTOM FRENCH LT 8,8
+unit: BOTTOM FRENCH FA 7,9
+unit: BOTTOM FRENCH LC 9,8
+unit: BOTTOM FRENCH LN 11,9
+unit: TOP BRITISH LN 6,5
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 9,4
+unit: TOP BRITISH FA 7,2
+unit: TOP BRITISH LN 11,2
+leader: BOTTOM FRENCH Delaborde 6,8
+leader: TOP BRITISH Wellesley 11,2
+end
+
+step:
+point: name:coach.hand
+say: A turn begins with a Command card. (The rules course explains each card: this course is about the module's controls.)
+todo: Play <b>Attack Center</b>: click it in your hand, or drag it onto the battlefield.
+do: PLAY_CARD|ATTACK_CENTER
+done: The card is played. The units it may order are lit.
+
+step:
+say: Click a lit unit to <b>order</b> it.
+todo: Click any lit unit.
+free: ORDER or UNORDER
+until: orders 1
+solve: ORDER|@5,8
+done: Ordered: the unit is marked.
+
+step:
+say: A second click on an ordered unit takes its order back.
+todo: Click the unit you ordered once more.
+free: ORDER or UNORDER
+until: not orders 1
+solve: UNORDER|@5,8
+done: The order is free again.
+
+step:
+say: Attack Center gives <b>3</b> orders in the Center. A unit on a section line counts for both sections, so the Light Cavalry may be ordered too.
+todo: Order any 3 of the lit units.
+free: ORDER or UNORDER
+until: orders 3
+solve: ORDER|@5,8
+solve: ORDER|@6,8
+solve: ORDER|@9,8
+done: Every order is given.
+
+step:
+say: With every order given you can still change your mind: an order can be moved from one unit to another.
+todo: Click a lit unit that has no order, then click the ordered unit that is to give its order up.
+free: ORDER or UNORDER
+wait: order.swap
+done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
+
+step:
+point: key:ui.panel.doneOrdering
+say: Now the <b>click-through</b>: with every order given, a click on one of your ordered units ends the ordering and picks that unit up, ready to move.
+todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
+do: ORDERS_DONE
+done: Movement has begun, as in the lesson before.
+
+try:
+from: start
+say: Your turn again: play any card you like, give all its orders, and end the ordering.
+goal: deciding MOVE
+hint: Each card says how many units it orders and in which section. The lit units are the ones it may order.
+hint: With the orders given, click an ordered unit, or press <b>Done ordering</b>.
+success: Card, orders, click-through: every turn in the module starts this way.

@@ -2720,6 +2720,7 @@
  "ui.lessons.notThisTime": "今回は達成できませんでした：手番が終わりました。もう一度挑戦するか、レッスンを終了してください。",
  "ui.lessons.notNow": "このレッスンでは：{0}",
  "ui.lessons.pressNext": "「次へ」を押して続けます。",
+ "ui.lessons.nothingBack": "このステップで取り消せる操作はありません。",
  "ui.intro.tutorialTip": "短いレッスンで、遊び方とモジュールの使い方を学びます。",
  "ui.intro.learn": "学ぶ",
  "ui.intro.learnTip": "チュートリアル（戦場での短いレッスン）と遊び方の動画",

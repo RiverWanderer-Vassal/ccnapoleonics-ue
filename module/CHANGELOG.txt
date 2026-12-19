@@ -1,3 +1,27 @@
+0.1.437 (19 Dec 2026) - Tutorial: lessons that let you do what they say; movement first
+- Review of the "Using the module" course (Mark, 19 Dec 2026: "reads as a free-form set of abilities - but the actual
+  abilities seem to be constrained by the lesson code ... focus on getting the user up to speed on the movement
+  controls"). A lesson step took only the one action it listed, so "a second click takes an order back" and the like
+  were refused. Steps may now be practice steps: any action of their kind is taken, as often as you like, and the step
+  is done once its goal holds.
+- New lesson 5, "Moving your units", before cards and orders: pick a unit up, place it on a lit hex, change your mind,
+  the move made when the next unit is picked up, a move taken back, then all three units and Finish movement. In these
+  lessons and in every Try it yourself a move now waits on its new hex, still picked up, exactly as in a game (lessons
+  made each move at once).
+- New lesson 6, "Cards and orders": play the card, order any lit unit, take an order back, give all three orders, move
+  an order from one unit to another, and the click-through. Its Try it yourself takes any card.
+- Back, the left curly arrow (bottom right) and Ctrl/Cmd+Z take back your last action in a lesson, as in a game. They
+  used to start the whole step again, and a Try it yourself with them, which cost a star in the practice exercises.
+- In a game too: with a move waiting on its new hex, Back takes that move back first, as the Undo arrow already did
+  (it passed over it and took back the move before).
+- Every step that asks for something says what to click, in green.
+- Corrected: the Undo arrow is at the bottom right, not "top left"; F5 does not finish movement (a double-click on the
+  unit just moved does); the retreat hexes lit in "Battles, dice and retreats" were not the ones offered; its last
+  step pointed at a Finish combat button that was no longer on screen; an attack set up but not rolled is taken back
+  with Cancel the attack.
+- EPIC with 2 players: its order and movement steps are practice steps too (any unit of the section, in any order,
+  orders taken back), and "Back sets this step back to its start" now reads as it works.
+
 0.1.436 (19 Dec 2026) - Tutorial: Using the module for EPIC with 2 players
 - Help › Tutorial has a new course, "Using the module: EPIC with 2 players" (Mark, 19 Dec 2026: "Priority is a module
   tutorial for Epic 1 v 1"), five lessons on the wide EPIC battlefield, each with a Try it yourself:

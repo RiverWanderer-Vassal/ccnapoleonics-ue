@@ -79,7 +79,7 @@ todo: Click <b>More…</b>, under the battle log on the right.
 
 step:
 point: name:coach.undo name:coach.redo name:coach.rulesOff
-say: The arrows take back a step and put it back (Undo also with Ctrl/Cmd + Z). Online, a step that showed new information, such as a dice roll or a card drawn, can't be taken back.
+say: The curly arrows at the bottom right: the left one takes back your last action (Ctrl/Cmd + Z does the same, and so does <b>◀ Back</b> among the action buttons); the right one puts it back. An action that showed new information, such as a dice roll or a card drawn, can't be taken back. You will use them in the next lesson.
 say: <b>Turn rules off…</b> is Manual: for fixing something by hand, as at the table.
 
 try:

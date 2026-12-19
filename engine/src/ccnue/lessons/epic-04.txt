@@ -69,7 +69,7 @@ step:
 point: name:coach.hand
 say: Before the dice, the module stops: you hold a Tactician card for this battle. <b>Superb Infantry Training</b> lets
 say: an infantry unit that moved fire with all its dice, not half. Click the card in your hand: it goes on the firing
-say: unit. (<b>No Tactician card</b> rolls without it, and the card stays in your hand.)
+say: unit. (In a game, <b>No Tactician card</b> would roll without it, and the card would stay in your hand.)
 do: RESPOND|TAC:SUPERB_INFANTRY_TRAINING:@8,10
 done: Played, and the dice are rolled in full.
 

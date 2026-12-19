@@ -2720,6 +2720,7 @@
  "ui.lessons.notThisTime": "이번에는 실패: 턴이 끝났습니다. 다시 시도하거나 레슨을 마치세요.",
  "ui.lessons.notNow": "이 레슨에서는: {0}",
  "ui.lessons.pressNext": "계속하려면 다음을 누르세요.",
+ "ui.lessons.nothingBack": "이 단계에서는 되돌릴 것이 없습니다.",
  "ui.intro.tutorialTip": "짧은 레슨으로 게임 방법과 모듈 사용법을 배웁니다.",
  "ui.intro.learn": "배우기",
  "ui.intro.learnTip": "튜토리얼(전장에서의 짧은 강의)과 플레이 방법 영상",

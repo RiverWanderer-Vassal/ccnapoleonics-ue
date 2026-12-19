@@ -5747,9 +5747,12 @@ public final class GamePanel extends JPanel {
     ccue.ui.FrontDoor.available(rb, resetOn, rtip); rb.setToolTipText(rtip);
     // Back: the last step
     int bt = n - 1;
-    boolean backOn = bt >= floor && bt >= 1 && g.stepTurn(bt) >= 0;
-    JButton bb = button(I18n.t("ui.panel.backPhase"), () -> undoTo(c.game().historySize() - 1), false);
-    String btip = Tip.wrap(backOn ? I18n.t("ui.panel.backPhaseTip") : why != null && !why.isEmpty() ? why : I18n.t("ui.panel.backLimit"));
+    // a move shown on the battlefield but not yet made is the last step: Back takes that back first, as the Undo arrow
+    // does (0.1.437; until then Back passed over it and took back the move before it)
+    boolean tent = board.hasTentative();
+    boolean backOn = tent || (bt >= floor && bt >= 1 && g.stepTurn(bt) >= 0);
+    JButton bb = button(I18n.t("ui.panel.backPhase"), () -> { if (board.undoTentative()) return; undoTo(c.game().historySize() - 1); }, false);
+    String btip = Tip.wrap(tent ? I18n.t("ui.undo.tentative", I18n.piece(g, g.piece(board.pendingId))) : backOn ? I18n.t("ui.panel.backPhaseTip") : why != null && !why.isEmpty() ? why : I18n.t("ui.panel.backLimit"));
     ccue.ui.FrontDoor.available(bb, backOn, btip); bb.setToolTipText(btip);
   }
   /** Where Reset goes: this phase's start, or the previous phase's when nothing has been done in this one yet; never

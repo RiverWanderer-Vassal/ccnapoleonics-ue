@@ -2720,6 +2720,7 @@
  "ui.lessons.notThisTime": "Diesmal nicht: der Zug ist vorbei. Noch einmal versuchen oder die Lektion abschließen.",
  "ui.lessons.notNow": "In dieser Lektion: {0}",
  "ui.lessons.pressNext": "Mit Weiter geht es weiter.",
+ "ui.lessons.nothingBack": "In diesem Schritt gibt es nichts zurückzunehmen.",
  "ui.intro.tutorialTip": "Spielen und das Modul bedienen lernen, eine kurze Lektion nach der anderen.",
  "ui.intro.learn": "Lernen",
  "ui.intro.learnTip": "Das Tutorial (kurze Lektionen auf dem Schlachtfeld) und das Video zum Spielablauf",
