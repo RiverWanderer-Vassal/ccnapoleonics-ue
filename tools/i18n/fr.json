@@ -4287,6 +4287,7 @@
  "ui.v4log.failed": "Le journal v4 n'a pas pu être créé : {0}",
  "ui.v4log.notUe": "{0} n'est pas un journal de partie CCN UE.",
  "ui.v4log.noEpicModule": "Aucun module CCN Epic v4 trouvé. Choisissez votre module CCN Epic v4 dans Préférences, Système de jeu.",
+ "ui.v4log.module": "Joué dans {0}, version {1} ({2}).",
  "ui.film.head.win": "{0} remportent la bataille !",
  "ui.film.head.leaderLost": "{0} tombe",
  "ui.film.head.unitLost": "{0} éliminé",

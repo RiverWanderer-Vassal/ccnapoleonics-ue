@@ -4287,6 +4287,7 @@
  "ui.v4log.failed": "The v4 log could not be made: {0}",
  "ui.v4log.notUe": "{0} is not a CCN UE game log.",
  "ui.v4log.noEpicModule": "No CCN Epic v4 module was found. Choose your CCN Epic v4 module under Preferences, Game System.",
+ "ui.v4log.module": "Played in {0}, version {1} ({2}).",
  "ui.film.head.win": "{0} win the battle!",
  "ui.film.head.leaderLost": "{0} falls",
  "ui.film.head.unitLost": "{0} eliminated",
