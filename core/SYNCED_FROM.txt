@@ -1,1 +1,1 @@
-cc-ue-core claude/three-levels (24f32fb): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
+cc-ue-core claude/three-levels (5851a08): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.

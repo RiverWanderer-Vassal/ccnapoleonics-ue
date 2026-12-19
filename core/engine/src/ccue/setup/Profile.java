@@ -19,6 +19,11 @@ public final class Profile {
    *  command, with the rules still checked ("Not pure manual no. but drag and drop and commands etc, as long as rules are
    *  not broken"). TABLE starts at the most hands-on level. */
   public enum Style { ADMIN, TABLE }
+  /** How would you like to play? (Mark, 19 Dec 2026: "how many set up stages might be saved by combining all \"v4\"
+   *  options and having the others combined for the (default) UE settings? with a customise option"): one page in place
+   *  of the play style, automation, board help, show and sound, and units pages. UE ★ and V4 set them all
+   *  ({@link #lookPreset}); CUSTOM shows those five pages. */
+  public enum Look { V4, UE, CUSTOM }
   /** No Manual (rules off) level (Mark, 22 Nov 2026): Manual stays a choice made in a game. Three levels (Mark, 19 Dec
    *  2026, of Standard and Assisted: "I not sure that Standard and Assisted are much different", then "drop it"): Assisted
    *  is gone, and a stored ASSISTED reads as FULL. */
@@ -43,6 +48,9 @@ public final class Profile {
   public Experience experience = Experience.BOARD_GAME;
   public Earlier earlier = Earlier.ANY;
   public Style style = Style.ADMIN;
+  public Look look = Look.UE;
+  /** Whether the look was read from a stored answer (a player who set it before; an older module stored none). */
+  public transient boolean lookStored;
   public Automation automation = Automation.STANDARD;
   public BoardHelp help = BoardHelp.FULL;
   public Show show = Show.STANDARD;
@@ -64,14 +72,36 @@ public final class Profile {
 
   public Profile copy() { return decode(encode()); }
 
+  /** The answers a look sets (UE ★: the module does the admin, Standard, full board help, the usual show (Brisk on a slow
+   *  computer), sound on, blocks; V4: the board game's pace, Hands on, a clean board, Brisk, sound on, v4 counters where
+   *  the game has them). CUSTOM changes nothing. */
+  public void lookPreset(Look l, boolean slow, java.util.function.Predicate<Units> offers) {
+    look = l;
+    switch (l) {
+      case UE: style = Style.ADMIN; automation = Automation.STANDARD; help = BoardHelp.FULL; show = slow ? Show.BRISK : Show.STANDARD; sound = Sound.ON; units = Units.BLOCKS; break;
+      case V4: style = Style.TABLE; automation = Automation.HANDS_ON; help = BoardHelp.CLEAN; show = Show.BRISK; sound = Sound.ON; units = offers.test(Units.LABELS) ? Units.LABELS : Units.BLOCKS; break;
+      default: break;
+    }
+  }
+  /** Which look these answers are: UE or V4 when they are that look's answers exactly, else CUSTOM. On a slow computer
+   *  every Show answer plays as Brisk (light graphics turns the rest off), so Show is read as Brisk there. */
+  public Look lookOf(boolean slow, java.util.function.Predicate<Units> offers) {
+    Show show = slow ? Show.BRISK : this.show;
+    for (Look l : new Look[] { Look.UE, Look.V4 }) {
+      Profile t = copy(); t.lookPreset(l, slow, offers);
+      if (t.style == style && t.automation == automation && t.help == help && t.show == show && t.sound == sound && t.units == units) return l;
+    }
+    return Look.CUSTOM;
+  }
+
   /** The fields in a fixed order, for storing, comparing and the summary page. */
   public static final List<String> FIELDS = Collections.unmodifiableList(Arrays.asList(
-      "experience", "earlier", "style", "automation", "help", "show", "sound", "units", "screen", "opponent", "soloMode",
+      "experience", "earlier", "look", "style", "automation", "help", "show", "sound", "units", "screen", "opponent", "soloMode",
       "displayName", "ccnNet", "bgg", "vassalForum", "discord", "testReports", "results", "resultsName"));
 
   public String get(String f) {
     switch (f) {
-      case "experience": return experience.name(); case "earlier": return earlier.name(); case "style": return style.name(); case "automation": return automation.name(); case "help": return help.name();
+      case "experience": return experience.name(); case "earlier": return earlier.name(); case "style": return style.name(); case "look": return look.name(); case "automation": return automation.name(); case "help": return help.name();
       case "show": return show.name(); case "sound": return sound.name(); case "units": return units.name(); case "screen": return screen.name(); case "opponent": return opponent.name(); case "soloMode": return soloMode.name();
       case "displayName": return displayName; case "ccnNet": return ccnNet; case "bgg": return bgg; case "vassalForum": return vassalForum; case "discord": return discord;
       case "testReports": return String.valueOf(testReports); case "results": return String.valueOf(results); case "resultsName": return String.valueOf(resultsName);
@@ -83,7 +113,7 @@ public final class Profile {
     if (v == null) return;
     try {
       switch (f) {
-        case "experience": experience = Experience.valueOf(v); break; case "earlier": earlier = Earlier.valueOf(v); break; case "style": style = Style.valueOf(v); break; case "automation": automation = "ASSISTED".equals(v) ? Automation.FULL : Automation.valueOf(v); break;
+        case "experience": experience = Experience.valueOf(v); break; case "earlier": earlier = Earlier.valueOf(v); break; case "style": style = Style.valueOf(v); break; case "look": look = Look.valueOf(v); lookStored = true; break; case "automation": automation = "ASSISTED".equals(v) ? Automation.FULL : Automation.valueOf(v); break;
         case "help": help = BoardHelp.valueOf(v); break; case "show": show = "NONE".equals(v) ? Show.BRISK : Show.valueOf(v); break; case "sound": sound = Sound.valueOf(v); break;
         case "units": units = Units.valueOf(v); break; case "screen": screen = Screen.valueOf(v); break; case "opponent": opponent = Opponent.valueOf(v); break;
         case "soloMode": soloMode = SoloMode.valueOf(v); break;

@@ -4569,5 +4569,14 @@
  "film.progress.leftLess": "under et minut tilbage",
  "film.progress.stop": "Stop",
  "ui.match.tieMenu": "Matchens tiebreaks",
- "ui.match.tieMenuTip": "Når et matchs to spil ender lige i sejrsbannere, afgør disse det, i denne rækkefølge. Fjern fluebenet fra dem, du ikke bruger."
+ "ui.match.tieMenuTip": "Når et matchs to spil ender lige i sejrsbannere, afgør disse det, i denne rækkefølge. Fjern fluebenet fra dem, du ikke bruger.",
+ "setup.look.head": "Hvordan vil du gerne spille?",
+ "setup.look.UE": "Ultimate Edition",
+ "setup.look.UE.text": "Modulet klarer administrationen: terninger, træffere og tilbagetog regnes ud, fuld hjælp på brættet, terninger kastet på bordet, enheder som klodser.",
+ "setup.look.UE.slow": "Modulet klarer administrationen: terninger, træffere og tilbagetog regnes ud, fuld hjælp på brættet, enheder som klodser. Holdt let til denne computer: terninger i bakken, ingen animation.",
+ "setup.look.V4": "Som {0}",
+ "setup.look.V4.text": "I brætspillets tempo: du trækker brikkerne og giver hver ordre, et rent bræt, terninger i bakken, enheder som brikker, i det klassiske Vassal-layout. Reglerne kontrolleres stadig.",
+ "setup.look.CUSTOM": "Tilpas…",
+ "setup.look.CUSTOM.text": "Vælg selv hver del på de næste sider: spillestil, automatik, hjælp på brættet, effekter og lyd, og hvordan enhederne tegnes.",
+ "setup.field.look": "Spillemåde"
 }
