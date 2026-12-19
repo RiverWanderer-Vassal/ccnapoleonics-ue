@@ -1,0 +1,104 @@
+# Course "Using the module: Grand Battles": a Corps Commander's seat (2nd edition rules, 8 players). Our own words.
+lesson: gb-02
+course: gb
+title: A Corps Commander
+rules: Using the module: Grand Battles
+seed: 3
+player: BOTTOM
+options: PLAYERS:8
+seat: C
+hand: BOTTOM PROBE_LEFT ATTACK_CENTER SCOUT_RIGHT BAYONET_CHARGE PROBE_CENTER RECON_IN_FORCE
+hand: BOTTOM:L ATTACK_LEFT FIRE_AND_HOLD
+hand: BOTTOM:C PROBE_CENTER ASSAULT_CENTER
+hand: BOTTOM:R PROBE_RIGHT ATTACK_LEFT
+hand: TOP PROBE_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+hand: TOP:L PROBE_LEFT ATTACK_LEFT
+hand: TOP:C PROBE_CENTER ATTACK_CENTER
+hand: TOP:R PROBE_RIGHT ATTACK_RIGHT
+rack: PROBE_RIGHT ASSAULT_CENTER ATTACK_LEFT FIRE_AND_HOLD SCOUT_CENTER
+tactician: BOTTOM
+tactician: TOP
+pre: PLAY_CARD|PROBE_LEFT
+pre: CHOOSE_CARD|PROBE_RIGHT
+scenario:
+name: Grand Battle lesson 2 — A Corps Commander
+board: 26 11
+side: TOP British BRITISH cards=5 commander=Wellington
+side: BOTTOM French FRENCH cards=6 first commander=Napoleon
+corps: TOP RIGHT cards=2
+corps: TOP CENTER cards=2
+corps: TOP LEFT cards=2
+corps: BOTTOM LEFT cards=2
+corps: BOTTOM CENTER cards=2
+corps: BOTTOM RIGHT cards=2
+banners: 12
+terrain: HILL 13,5
+terrain: FOREST 5,7 21,6
+unit: BOTTOM FRENCH LN 2,10
+unit: BOTTOM FRENCH LN 5,10
+unit: BOTTOM FRENCH LC 7,11
+unit: BOTTOM FRENCH LN 11,10
+unit: BOTTOM FRENCH LN 14,10
+unit: BOTTOM FRENCH LT 13,9
+unit: BOTTOM FRENCH FA 12,11
+unit: BOTTOM FRENCH LN 19,10
+unit: BOTTOM FRENCH LN 22,10
+unit: BOTTOM FRENCH HC 24,11
+leader: BOTTOM FRENCH Ney 11,10
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 6,3
+unit: TOP BRITISH LN 12,3
+unit: TOP BRITISH LN 14,3
+unit: TOP BRITISH FA 13,2
+unit: TOP BRITISH LC 20,3
+unit: TOP BRITISH LN 23,3
+leader: TOP BRITISH Picton 12,3
+end
+
+step:
+point: name:coach.hand
+say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+say: of your own.
+
+step:
+say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+say: that half.
+todo: Click one of your own cards to play it, then choose its half.
+do: CHOOSE_CARD|PROBE_CENTER or CHOOSE_CARD|ASSAULT_CENTER
+do: ORDER_SECTION|HALF:0 or ORDER_SECTION|HALF:1
+done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+done: cards were played first; then yours.
+
+step:
+say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+todo: Order the units you want in your half, then press <b>Done ordering</b>.
+free: ORDER or UNORDER or ORDERS_DONE
+until: not deciding ORDER
+solve: ORDER|@11,10
+solve: ORDERS_DONE
+
+step:
+point: key:ui.panel.seatReady
+say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+say: same with theirs, and the Commander in Chief ends the phase.
+todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+free: MOVE
+free: SETTING|BOTTOM|READY|C when moves 1
+until: ready
+solve: MOVE|@11,10|11,9
+solve: SETTING|BOTTOM|READY|C
+done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+
+step:
+say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+
+try:
+from: pre
+say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+goal: ready
+hint: Click one of your own cards, then choose a half.
+hint: Done ordering, move a unit, then Finished.
+success: That is a Corps Commander's turn at a Grand Battle.

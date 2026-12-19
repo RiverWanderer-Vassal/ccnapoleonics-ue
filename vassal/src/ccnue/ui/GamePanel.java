@@ -1318,7 +1318,7 @@ public final class GamePanel extends JPanel {
   /** Team play, once a game: the Commander's Guide opens by itself when the game starts. */
   String guideShownFor;
   void guideOnce(Game g) {
-    if (!CommandersGuide.applies(g) || g.historySize() == 0 || c.replayingLog()) return;
+    if (!CommandersGuide.applies(g) || g.historySize() == 0 || c.replayingLog() || c instanceof LessonWindow) return;   // a lesson opens it when its step says so
     String key = g.scenario.code + "|" + g.encodedHistory().get(0);
     if (key.equals(guideShownFor) || java.awt.GraphicsEnvironment.isHeadless()) return;
     guideShownFor = key;
@@ -2054,7 +2054,10 @@ public final class GamePanel extends JPanel {
         }
         for (String o : d.options) {
           int keep = Integer.parseInt(o);
-          button(I18n.t("ui.panel.assignKeep", I18n.card(d.cards.get(keep)), I18n.card(d.cards.get(1 - keep))), () -> act(new Action(Action.Type.ASSIGN, o)), false);
+          // short enough for both buttons to sit after the sentence in a narrow window (the tutorial's, beside its coach);
+          // the sentence and the tooltip say who gets the other card
+          button(I18n.t("ui.panel.assignPlay", I18n.card(d.cards.get(keep)), I18n.card(d.cards.get(1 - keep))), () -> act(new Action(Action.Type.ASSIGN, o)), false)
+            .setToolTipText(Tip.wrap(I18n.t("ui.panel.assignKeep", I18n.card(d.cards.get(keep)), I18n.card(d.cards.get(1 - keep)))));
         }
         break;
       case ORDER_SECTION:

@@ -1,3 +1,28 @@
+0.1.439 (19 Dec 2026) - Tutorial: Using the module for EPIC with 4 to 8 players, and for Grand Battles
+- Help › Tutorial has a new course, "Using the module: EPIC with 4 to 8 players" (Mark, 19 Dec 2026: lessons for the
+  other game formats), five lessons, each with a Try it yourself; each puts you in a seat of your own:
+  1. Setting up a team game: in the scenario browser, the EPIC battles, Players (4, 6 or 8), CIC commands, your Seat,
+     Real-time, Join a game…, the Commander's Guide and More… › Seats.
+  2. The Commander in Chief (4 players): two cards, Visit... to log the one commander you talk with, handing one card
+     to your sub-commander, orders for a seat nobody holds, and Finish movement.
+  3. The sub-commander (4 players): the Commander in Chief's hand shows only its backs, your card's orders, your own
+     units only, then Finished: over to the Commander in Chief.
+  4. Six players: a commander for each section: the card's section names its commander, your own section's card
+     stays with you, and the initiative roll of a commander with no card.
+  5. Eight players: a Corps Commander: your own Tactician cards, your initiative roll and units, and Finished.
+- And a course "Using the module: Grand Battles" (2nd edition rules, 8 players), two lessons with a Try it yourself:
+  1. The Commander in Chief: two cards for two Corps Commanders, the third playing one of his own cards (a Center
+     card in the half he chooses), every card's orders, and Finish movement.
+  2. A Corps Commander: your own hand, your own card and its half, your orders and units, Finished; what the first
+     edition changes. The courses list no longer shows "Grand Battles (2nd edition) (coming)".
+- EPIC with 4 players: the two buttons that hand out the cards read "Play <card>, give <card>" (the tooltip still says
+  "... to the sub-commander"), so both fit beside the question in a narrower window; the second was cut off beside the
+  tutorial's coach.
+- Lessons can now put the player in a seat (Commander in Chief, sub-commander or a Corps Commander), give one seat its
+  own Tactician or Command cards, and play the fellow commanders' part; the Commander's Guide no longer opens by
+  itself in a lesson.
+- Built on 0.1.438.
+
 0.1.438 (19 Dec 2026) - Tutorial: lessons in the rule book's order
 - "Using the module": Cards and orders is lesson 5 again and Moving your units follows it (Mark, 19 Dec 2026: the
   order of the lessons "should follow the logical flow of the rule book"; his focus on movement was about what the

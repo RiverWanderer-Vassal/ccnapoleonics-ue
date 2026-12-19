@@ -1,0 +1,91 @@
+# Course "EPIC with 4 to 8 players": the sub-commander's seat (4 players). Our own words.
+lesson: team-03
+course: team
+title: The sub-commander
+rules: Using the module: EPIC with 4 to 8 players
+seed: 3
+player: BOTTOM
+options: PLAYERS:4
+seat: SUB
+hand: BOTTOM PROBE_LEFT ATTACK_CENTER SCOUT_RIGHT BAYONET_CHARGE PROBE_CENTER RECON_IN_FORCE
+hand: TOP PROBE_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+rack: PROBE_RIGHT ASSAULT_CENTER ATTACK_LEFT
+pre: PLAY_CARD|PROBE_LEFT
+pre: CHOOSE_CARD|PROBE_RIGHT
+pre: ASSIGN|0
+pre: ORDER|@2,10
+pre: ORDER|@4,10
+pre: ORDERS_DONE
+scenario:
+name: Team lesson 3 — The sub-commander
+board: 20 11
+side: TOP British BRITISH cards=5 commander=Wellington
+side: BOTTOM French FRENCH cards=6 first commander=Napoleon
+banners: 10
+terrain: HILL 10,5
+terrain: FOREST 4,7 17,6
+terrain: TOWN 14,8
+unit: BOTTOM FRENCH LN 2,10
+unit: BOTTOM FRENCH LN 4,10
+unit: BOTTOM FRENCH LC 5,11
+unit: BOTTOM FRENCH LN 9,10
+unit: BOTTOM FRENCH LN 11,10
+unit: BOTTOM FRENCH LT 10,9
+unit: BOTTOM FRENCH FA 10,11
+unit: BOTTOM FRENCH LN 16,10
+unit: BOTTOM FRENCH LN 18,10
+unit: BOTTOM FRENCH HC 17,11
+leader: BOTTOM FRENCH Ney 9,10
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 5,3
+unit: TOP BRITISH LN 9,3
+unit: TOP BRITISH LN 11,3
+unit: TOP BRITISH FA 10,2
+unit: TOP BRITISH LC 16,3
+unit: TOP BRITISH LN 18,3
+leader: TOP BRITISH Picton 9,3
+end
+
+step:
+point: name:coach.hand
+say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
+say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
+say: Right Flank</b>: the battle log says so.
+
+step:
+say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
+say: back. Then press <b>Done ordering</b>.
+todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
+free: ORDER or UNORDER
+free: ORDERS_DONE when orders 4
+until: orders 4 and not deciding ORDER
+solve: ORDER|@16,10
+solve: ORDER|@18,10
+solve: ORDERS_DONE
+
+step:
+point: key:ui.panel.seatReady
+say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
+say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
+say: in Chief</b>. Only the Commander in Chief ends the phase.
+todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+free: MOVE
+free: SETTING|BOTTOM|READY|SUB when moves 1
+until: ready
+solve: MOVE|@16,10|16,9
+solve: SETTING|BOTTOM|READY|SUB
+done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
+
+step:
+say: In battle it is the same: you battle with your own units and press <b>Finished</b>; the Commander in Chief ends
+say: the phase. On the enemy's turn the Commander in Chief gives the side's answers, a retreat or a Tactician card for
+say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
+
+try:
+from: pre
+say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
+say: you have finished.
+goal: orders 4 and ready
+hint: Click two lit units in your Right Flank, then Done ordering.
+hint: Pick up one of them, click a lit hex, then press Finished.
+success: That is a sub-commander's turn: your card, your units, then Finished.

@@ -1,0 +1,95 @@
+# Course "EPIC with 4 to 8 players": eight players, a Corps Commander's seat. Our own words.
+lesson: team-05
+course: team
+title: Eight players: a Corps Commander
+rules: Using the module: EPIC with 4 to 8 players
+seed: 5
+player: BOTTOM
+options: PLAYERS:8
+seat: C
+hand: BOTTOM PROBE_LEFT ATTACK_CENTER SCOUT_RIGHT BAYONET_CHARGE PROBE_CENTER RECON_IN_FORCE
+hand: TOP PROBE_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+rack: PROBE_RIGHT ASSAULT_CENTER ATTACK_LEFT
+tactician: BOTTOM:C FIRST_STRIKE
+tactician: TOP
+pre: PLAY_CARD|PROBE_LEFT|SEC:LEFT
+pre: CHOOSE_CARD|PROBE_RIGHT|SEC:RIGHT
+pre: ORDER|@2,10
+pre: ORDER|@4,10
+pre: ORDERS_DONE
+pre: ORDER|@16,10
+pre: ORDER|@18,10
+pre: ORDERS_DONE
+scenario:
+name: Team lesson 5 — A Corps Commander's turn
+board: 20 11
+side: TOP British BRITISH cards=5 commander=Wellington
+side: BOTTOM French FRENCH cards=6 first commander=Napoleon
+banners: 10
+terrain: HILL 10,5
+terrain: FOREST 4,7 17,6
+terrain: TOWN 14,8
+unit: BOTTOM FRENCH LN 2,10
+unit: BOTTOM FRENCH LN 4,10
+unit: BOTTOM FRENCH LC 5,11
+unit: BOTTOM FRENCH LN 9,10
+unit: BOTTOM FRENCH LN 11,10
+unit: BOTTOM FRENCH LT 10,9
+unit: BOTTOM FRENCH FA 10,11
+unit: BOTTOM FRENCH LN 16,10
+unit: BOTTOM FRENCH LN 18,10
+unit: BOTTOM FRENCH HC 17,11
+leader: BOTTOM FRENCH Ney 9,10
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 5,3
+unit: TOP BRITISH LN 9,3
+unit: TOP BRITISH LN 11,3
+unit: TOP BRITISH FA 10,2
+unit: TOP BRITISH LC 16,3
+unit: TOP BRITISH LN 18,3
+leader: TOP BRITISH Picton 9,3
+end
+
+step:
+point: name:coach.hand
+say: With <b>8 players</b> each section has a Corps Commander and the Commander in Chief only chooses and hands out the
+say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
+say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
+
+step:
+point: key:ui.panel.respond.INIT_ROLL
+say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
+say: their orders. You got none, so you may roll for <b>initiative</b>.
+do: RESPOND|INIT_ROLL
+say: Roll, then order the units the dice give you, in your Center.
+todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+free: SELECT_PIECE or DECLINE
+until: not deciding SELECT_PIECE
+solve: SELECT_PIECE|@10,11
+solve: SELECT_PIECE|@9,10
+
+step:
+point: key:ui.panel.seatReady
+say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
+say: press <b>Finished: over to the Commander in Chief</b>.
+todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
+free: MOVE
+free: SETTING|BOTTOM|READY|C when moves 1
+until: ready
+solve: MOVE|@9,10|9,9
+solve: SETTING|BOTTOM|READY|C
+done: The log says you have finished; the Commander in Chief ends the movement once all have.
+
+step:
+say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
+say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
+say: the Commander in Chief closes it.
+
+try:
+from: pre
+say: Your initiative again (the dice will differ): roll, order the units the dice give you, move one, and press
+say: <b>Finished</b>.
+goal: ready
+hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
+hint: Move a unit, then press Finished.
+success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.

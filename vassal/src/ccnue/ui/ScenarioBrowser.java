@@ -785,7 +785,8 @@ public final class ScenarioBrowser extends JPanel {
     confirmRolls.addActionListener(e -> confirmRollsSet = true);
     for (JPanel r0 : new JPanel[] { row(competitive), row(new JLabel("  "), sub(), touchMove), row(confirmRolls), row(manualStart) }) { r0.setAlignmentX(0f); comp.add(r0); }
     playersChoice.setToolTipText(Tip.wrap(I18n.t("ui.browser.playersTip")));
-    playersChoice.addActionListener(e -> playersChanged());
+    playersChoice.addActionListener(e -> { playersChanged(); Coach.signal("browser.players"); });
+    playersChoice.setName("coach.browser.playerCount"); cicSection.setName("coach.browser.cicSection"); seatChoice.setName("coach.browser.seat");   // the team play course's anchors
     // Grand Battles: the 2- and 4-player formats are Community variants; say so in the list (Mark, 9 Nov 2026)
     { javax.swing.ListCellRenderer<? super String> base = playersChoice.getRenderer();
       playersChoice.setRenderer((list, value, index, sel, focus) -> {
@@ -800,7 +801,7 @@ public final class ScenarioBrowser extends JPanel {
     playersRow = row(new JLabel(I18n.t("ui.browser.players")), playersChoice, cicSectionLabel, cicSection, gbFormatLabel, gbFormat);
     JPanel seatRow = row(seatLabel, seatChoice, historical);
     historical.setOpaque(false); historical.setToolTipText(Tip.wrap(I18n.t("ui.browser.historicalTip")));
-    seatChoice.addActionListener(e -> seatView());
+    seatChoice.addActionListener(e -> { seatView(); Coach.signal("browser.seat"); });
     opponent.setToolTipText(Tip.wrap(I18n.t("ui.browser.opponentTip"))); opponentLabel.setToolTipText(opponent.getToolTipText());
     opponentRow = row(opponentLabel, opponent);
     { ButtonGroup wg = new ButtonGroup(); JPanel seg = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); seg.setOpaque(false);

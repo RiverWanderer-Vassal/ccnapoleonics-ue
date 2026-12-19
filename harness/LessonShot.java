@@ -32,6 +32,11 @@ public final class LessonShot {
           if (w.lg.inTry()) break;
           int guard = 0;
           while (!w.lg.canNext() && guard++ < 50) {
+            if (w.lg.line >= w.lg.current().lines.size()) {   // a practice step: its solve lines (pictured before them with "Nfree")
+              if (want.contains(si + "free")) snap(w, a[0] + "/" + lesson.id + "_step" + si + "_free.png");
+              for (String sv : w.lg.current().solve) w.act(ccnue.engine.Action.decode(w.lg.resolve(sv)));
+              break;
+            }
             Lesson.Line ln = w.lg.current().lines.get(w.lg.line); ccnue.engine.Action pick = null;
             for (ccnue.engine.Action c : w.lg.candidates()) { for (String p : ln.alternatives) if (Lesson.matches(c.core(), w.lg.resolve(p))) pick = c; if (pick != null) break; }
             w.act(pick);

@@ -21,9 +21,13 @@ import java.util.*;
  * seed: 7
  * player: BOTTOM                  the side the player plays (the other side's answers are scripted)
  * options: DECK:BASE              start options (optional)
- * hand: BOTTOM PROBE_CENTER ...   the cards a side holds at the start
+ * hand: BOTTOM PROBE_CENTER ...   the cards a side holds at the start (BOTTOM:L: a Grand Battle Corps Commander's own)
  * rack: PROBE_LEFT SCOUT_RIGHT ... (EPIC) the Courier Rack's cards at the start, in place of the five dealt
- * tactician: BOTTOM FIRST_STRIKE  (GMT deck) the Tactician cards a side holds at the start, in place of those dealt
+ * tactician: BOTTOM FIRST_STRIKE  (GMT deck) the Tactician cards a side holds at the start, in place of those dealt;
+ *                                 BOTTOM:C for one seat's own cards (team play with 6 and 8 players)
+ * seat: CIC                       (team play, options PLAYERS:4 to 8) the seat the player holds: CIC (the default, every
+ *                                 seat of the side, as when nobody else holds them), SUB, L, C or R. Also in a step or
+ *                                 the try, for that step or the try only
  * pre: PLAY_CARD|ATTACK_CENTER    actions applied before the first step (in order)
  * scenario:                       the battlefield in the game's scenario format, up to "end"
  * ...
@@ -63,7 +67,7 @@ import java.util.*;
  * </pre>
  */
 public final class Lesson {
-  public String id = "", course = "", title = "", rules = "", player = "BOTTOM", scenario = "", where = "battlefield";
+  public String id = "", course = "", title = "", rules = "", player = "BOTTOM", scenario = "", where = "battlefield", seat = "CIC";
   public long seed = 1;
   public final List<String> options = new ArrayList<>(), pre = new ArrayList<>();
   public final Map<String, List<String>> hands = new LinkedHashMap<>();
@@ -86,6 +90,8 @@ public final class Lesson {
   }
   public static final class Step {
     public String say = "", light = "", done = "", point = "", open = "";
+    /** Team play: the seat the player holds in this step (null: the lesson's). */
+    public String seat;
     /** What to do in the module, shown in green while the step waits for it (Mark, 19 Dec 2026: "Do it in the module:
      *  this step goes on by itself once you have" was "kind of unhelpful"). Empty: the general line. */
     public String todo = "";
@@ -103,6 +109,8 @@ public final class Lesson {
   }
   public static final class Try {
     public String from = "here", say = "", goal = "none", success = "", point = "";
+    /** Team play: the seat the player holds in the try (null: the lesson's). */
+    public String seat;
     /** The player's turns the try lasts (the other side plays its turns between them by the fixed, passive policy). */
     public int turns = 1;
     public final List<String> solve = new ArrayList<>(), hints = new ArrayList<>();
@@ -133,6 +141,7 @@ public final class Lesson {
           case "hint": tr.hints.add(v); break;
           case "turns": tr.turns = Math.max(1, Integer.parseInt(v)); break;
           case "point": tr.point = v; break;
+          case "seat": tr.seat = v; break;
           case "success": tr.success = join(tr.success, v); break;
           default:
         }
@@ -147,6 +156,7 @@ public final class Lesson {
           case "check": st.checks.add(v); break;
           case "point": st.point = v; break;
           case "open": st.open = v; break;
+          case "seat": st.seat = v; break;
           case "free": { int w = v.indexOf(" when "); st.free.add(new Free(Arrays.asList((w < 0 ? v : v.substring(0, w)).trim().split("\\s+or\\s+")), w < 0 ? "" : v.substring(w + 6).trim())); break; }
           case "until": st.until = v; break;
           case "solve": st.solve.add(v); break;
@@ -175,6 +185,7 @@ public final class Lesson {
         case "rack": l.rack = new ArrayList<>(Arrays.asList(v.split("\\s+"))); break;
         case "tactician": { String[] w = v.split("\\s+"); l.tacticians.put(w[0], new ArrayList<>(Arrays.asList(w).subList(1, w.length))); break; }
         case "where": l.where = v; break;
+        case "seat": l.seat = v; break;
         default:
       }
     }

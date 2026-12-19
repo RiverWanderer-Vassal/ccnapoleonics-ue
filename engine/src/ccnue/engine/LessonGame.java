@@ -97,8 +97,9 @@ public final class LessonGame {
     Game g = new Game(Scenario.parse(lesson.scenario), dice);
     g.noRestore = true;
     g.start(new TreeSet<>(lesson.options));
-    for (Map.Entry<String, List<String>> e : lesson.hands.entrySet()) {
-      List<Card> h = g.hands.get(Side.valueOf(e.getKey())); h.clear();
+    for (Map.Entry<String, List<String>> e : lesson.hands.entrySet()) {   // "BOTTOM", or "BOTTOM:L" for a Grand Battle Corps Commander's own hand
+      String[] k = e.getKey().split(":");
+      List<Card> h = k.length > 1 ? GrandBattle.hand(g, Side.valueOf(k[0]), k[1]) : g.hands.get(Side.valueOf(k[0])); h.clear();
       for (String c : e.getValue()) h.add(Card.valueOf(c));
     }
     if (lesson.rack != null) {   // EPIC: the Courier Rack as the lesson sets it, and the log line that dealt it says so
@@ -108,10 +109,12 @@ public final class LessonGame {
         Text.PLAIN.set(Boolean.TRUE); try { g.log.set(i, Text.EN.render(g, m)); } finally { Text.PLAIN.set(Boolean.FALSE); }
       }
     }
-    for (Map.Entry<String, List<String>> e : lesson.tacticians.entrySet()) {
-      Side s = Side.valueOf(e.getKey()); if (g.tacHands.get(s) == null) continue;
-      g.tacHands.get(s).clear(); g.tacOwner.get(s).clear();
-      for (String c : e.getValue()) g.addTac(s, Tactician.valueOf(c), null);
+    Set<Side> cleared = EnumSet.noneOf(Side.class);
+    for (Map.Entry<String, List<String>> e : lesson.tacticians.entrySet()) {   // "BOTTOM" or, team play with private hands, "BOTTOM:C" (that seat's cards)
+      String[] k = e.getKey().split(":");
+      Side s = Side.valueOf(k[0]); if (g.tacHands.get(s) == null) continue;
+      if (cleared.add(s)) { g.tacHands.get(s).clear(); g.tacOwner.get(s).clear(); }
+      for (String c : e.getValue()) g.addTac(s, Tactician.valueOf(c), k.length > 1 ? k[1] : null);
     }
     if (g.decision() != null && g.decision().kind == Decision.Kind.PLAY_CARD) g.cardDecision();   // the hand offered is the lesson's
     return g;
@@ -147,6 +150,23 @@ public final class LessonGame {
 
   public boolean inTry() { return step >= lesson.steps.size(); }
   public Lesson.Step current() { return inTry() ? null : lesson.steps.get(step); }
+  /** Team play: the seat the player holds now (the step's, the try's, or the lesson's; "CIC" by default). */
+  public String seat() {
+    String s = inTry() ? (lesson.tryIt == null ? null : lesson.tryIt.seat) : current().seat;
+    return s != null ? s : lesson.seat;
+  }
+  /** Team play: does the decision now fall to the player's seat? (As Commander in Chief he answers for every seat; as
+   *  another commander only for his own, the lesson making the Commander in Chief's choices.) */
+  public boolean seatAnswers() {
+    if (game == null || game.players() < 4 || "CIC".equals(seat()) || game.decision() == null) return true;
+    String need = game.seatNow(); return "ANY".equals(need) || need.equals(seat());
+  }
+  /** Team play: may the player, in the seat he holds now, move or battle with this piece? (The Commander in Chief plays
+   *  every seat nobody holds, as in a game.) */
+  public boolean seatActs(Piece p) {
+    if (game == null || game.players() < 4 || "CIC".equals(seat()) || p == null) return true;
+    return p.side == player && (seat().equals(game.seatOfPiece(p)) || game.sectionNear(seat(), p.hex, p.side));
+  }
   /** The lesson's own actions at the start of a line ("auto"), and the other side's answers, until the player is asked. */
   void enterStep() { stepDone = false; line = 0; made = 0; waitsSeen.clear(); taken.clear(); advanceAutos(); }
   /** Every wait line of the step seen. */
@@ -203,6 +223,7 @@ public final class LessonGame {
   /** The player's action: checked against the step (refused with the step's text as the hint), or free in the try. */
   public Result act(Action a) {
     if (game == null || game.decision() == null || game.decision().side != player) { hint = ""; return Result.REFUSED; }
+    if (!seatAnswers() && a.type != Action.Type.SETTING) { hint = ""; return Result.REFUSED; }   // team play: another commander's decision
     if (inTry()) {
       if (!trying) { hint = ""; return Result.REFUSED; }
       remember();
@@ -296,6 +317,7 @@ public final class LessonGame {
   void answerOthers(boolean keepPhase) {
     for (int guard = 0; guard < 200 && game != null; guard++) {
       Decision d = game.decision();
+      if (d != null && d.side == player && !seatAnswers() && game.phase() != Game.Phase.OVER) { try { apply(fellow(game)); } catch (RuntimeException e) { apply(new Action(Action.Type.ORDERS_DONE)); } continue; }   // team play: a fellow commander's (or the Commander in Chief's) decision
       if (d == null || d.side == null || d.side == player || game.phase() == Game.Phase.OVER) return;
       if (keepPhase && (d.kind == Decision.Kind.PLAY_CARD || d.kind == Decision.Kind.ORDER || d.kind == Decision.Kind.MOVE || d.kind == Decision.Kind.COMBAT)) return;
       if (keepPhase && (d.kind == Decision.Kind.ORDER_SECTION || (d.kind == Decision.Kind.CHOOSE_CARD && d.msg != null && "prompt.rackCard".equals(d.msg.key)))) return;   // EPIC: the second card and the sections are the lesson's too
@@ -303,6 +325,18 @@ public final class LessonGame {
       if (inTry() && d.kind == Decision.Kind.PLAY_CARD) { if (turnsLeft <= 1) return; turnsLeft--; }   // the other side's turn: the try's turn is over, unless it lasts more turns
       apply(answer(game));
     }
+  }
+  /** Team play: what the player's fellow commanders do when a decision falls to a seat that is not his: a card's orders
+   *  given to its first units, a card or half chosen as the fixed policy would. */
+  static Action fellow(Game g) {
+    Decision d = g.decision();
+    if (d.kind == Decision.Kind.ORDER) {
+      int given = 0; for (int id : d.pieces) if (g.piece(id).ordered) given++;
+      if (d.max > 0 || given < 2) for (int id : d.pieces) if (!g.piece(id).ordered && !g.piece(id).isLeader()) return new Action(Action.Type.ORDER, String.valueOf(id));
+      return new Action(Action.Type.ORDERS_DONE);
+    }
+    if (d.kind == Decision.Kind.CHOOSE_CARD && !d.cards.isEmpty()) return new Action(Action.Type.CHOOSE_CARD, d.cards.get(0).name());
+    return answer(g);
   }
   static Action answer(Game g) {
     Decision d = g.decision();
@@ -391,6 +425,9 @@ public final class LessonGame {
       case "cards": { Card[] ep = game.epicCards(); int n = 0; if (ep != null) for (Card x : ep) if (x != null) n++; return n >= Integer.parseInt(w[1]); }   // EPIC: Command cards played this turn
       case "placed": { Card[] ep = game.epicCards(); if (ep == null) return false; for (int i = 0; i < ep.length; i++) if (ep[i] != null && ep[i].name().equals(w[1]) && w[2].equals(game.epicPlace(i))) return true; return false; }   // EPIC: placed CARD SECTION
       case "tachand": return game.tacticianHand(player).size() <= Integer.parseInt(w[1]);   // the player holds N Tactician cards or fewer
+      case "handedout": { if (game.epicSeat == null) return false; for (String x : game.epicSeat) if (x != null && !"CIC".equals(x)) return true; return false; }   // team play: a card of this turn went to another commander
+      case "visited": return game.visitedThisTurn(player);   // team play: the Commander in Chief logged his one visit this turn
+      case "ready": { for (int i = game.historySize() - 1; i >= 0 && i >= game.historySize() - 40; i--) { String h = game.encodedHistory().get(i); if (h.startsWith("SETTING|" + player.name() + "|READY|")) return true; if (h.startsWith("PLAY_CARD")) break; } return false; }   // a commander reported "Finished" this turn
       case "rackfirst": return game.epicRackFirst != null || game.epicRackWasFirst;   // EPIC: this turn's Courier Rack card was taken before the hand card
       case "moves": { int n = 0; for (Piece p : game.pieces()) if (p.side == player && !p.gone && !p.isLeader() && p.moved > 0) n++; return n >= Integer.parseInt(w[1]); }   // units that have moved this turn
       case "marched": { int n = 0; for (Piece p : game.pieces()) if (p.side == player && !p.gone && p.march) n++; return n >= Integer.parseInt(w[1]); }   // EPIC: units ordered to March Move
@@ -436,7 +473,18 @@ public final class LessonGame {
       case SELECT_PIECE: for (int id : d.pieces) l.add(new Action(Action.Type.SELECT_PIECE, String.valueOf(id))); if (d.canDecline) l.add(new Action(Action.Type.DECLINE)); break;
       case SELECT_HEX: for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.SELECT_HEX, h.toString())); break;
       case ORDER_SECTION: for (String o : d.options) l.add(new Action(Action.Type.ORDER_SECTION, o)); break;
+      case ASSIGN: for (String o : d.options) l.add(new Action(Action.Type.ASSIGN, o)); break;
       default: l.add(answer(game));
+    }
+    // team play: the Commander in Chief's one visit a turn (Commander's Guide), while he chooses or hands out the cards
+    if ("CIC".equals(seat()) && game.players() > 2 && d.side == game.active() && !game.visitedThisTurn(d.side) && !game.option(Game.HISTORICAL_COMMAND)
+        && (d.kind == Decision.Kind.PLAY_CARD || d.kind == Decision.Kind.CHOOSE_CARD || d.kind == Decision.Kind.ASSIGN))
+      for (String x : game.visitSeats()) l.add(new Action(Action.Type.SETTING, d.side.name(), "VISIT", x));
+    // team play: a commander below the Commander in Chief acts with his own units and reports "Finished"; the CIC ends the phase
+    if (!"CIC".equals(seat()) && game.players() >= 4 && (d.kind == Decision.Kind.MOVE || d.kind == Decision.Kind.COMBAT)) {
+      l.removeIf(a -> a.type == Action.Type.MOVES_DONE || a.type == Action.Type.COMBAT_DONE
+          || ((a.type == Action.Type.MOVE || a.type == Action.Type.ATTACK) && !seatActs(game.piece(Integer.parseInt(a.arg(0))))));
+      l.add(new Action(Action.Type.SETTING, player.name(), "READY", seat()));
     }
     return l;
   }

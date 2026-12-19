@@ -1,0 +1,108 @@
+# Course "EPIC with 4 to 8 players": six players, Corps Commanders by section, the initiative roll. Our own words.
+lesson: team-04
+course: team
+title: Six players: a commander for each section
+rules: Using the module: EPIC with 4 to 8 players
+seed: 6
+player: BOTTOM
+options: PLAYERS:6
+seat: CIC
+hand: BOTTOM PROBE_LEFT ATTACK_CENTER SCOUT_RIGHT BAYONET_CHARGE PROBE_CENTER RECON_IN_FORCE
+hand: TOP PROBE_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+rack: PROBE_RIGHT ASSAULT_CENTER ATTACK_LEFT
+tactician: BOTTOM
+tactician: TOP
+scenario:
+name: Team lesson 4 — A commander for each section
+board: 20 11
+side: TOP British BRITISH cards=5 commander=Wellington
+side: BOTTOM French FRENCH cards=6 first commander=Napoleon
+banners: 10
+terrain: HILL 10,5
+terrain: FOREST 4,7 17,6
+terrain: TOWN 14,8
+unit: BOTTOM FRENCH LN 2,10
+unit: BOTTOM FRENCH LN 4,10
+unit: BOTTOM FRENCH LC 5,11
+unit: BOTTOM FRENCH LN 9,10
+unit: BOTTOM FRENCH LN 11,10
+unit: BOTTOM FRENCH LT 10,9
+unit: BOTTOM FRENCH FA 10,11
+unit: BOTTOM FRENCH LN 16,10
+unit: BOTTOM FRENCH LN 18,10
+unit: BOTTOM FRENCH HC 17,11
+leader: BOTTOM FRENCH Ney 9,10
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 5,3
+unit: TOP BRITISH LN 9,3
+unit: TOP BRITISH LN 11,3
+unit: TOP BRITISH FA 10,2
+unit: TOP BRITISH LC 16,3
+unit: TOP BRITISH LN 18,3
+leader: TOP BRITISH Picton 9,3
+end
+
+step:
+light: SECTIONS
+say: With <b>6 players</b> each section has its own commander. You are the French <b>Commander in Chief</b> and
+say: command the <b>Center</b> yourself; a <b>Left</b> and a <b>Right Corps Commander</b> command the flanks. Each
+say: commander orders, moves and battles only in his own section.
+
+step:
+point: name:coach.hand
+say: You still choose the two cards. The section a card orders names the commander who gets it, so there is nothing
+say: more to hand out. Play <b>Probe Left Flank</b>.
+do: PLAY_CARD|PROBE_LEFT
+done: It goes to the Left Corps Commander.
+
+step:
+point: name:coach.rack
+say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
+say: goes to the commander of the section you give with it.
+do: CHOOSE_CARD|ASSAULT_CENTER
+done: The log says who has each card.
+
+step:
+say: The Left Corps Commander's seat is empty here, so you give his orders too. Then Assault Center orders all four
+say: units of your Center for you: confirm them.
+todo: Order <b>2</b> units in the Left Flank and press <b>Done ordering</b>; then press <b>Done ordering</b> again for
+todo: the Center.
+free: ORDER or UNORDER
+free: ORDERS_DONE when orders 2
+until: not deciding ORDER
+solve: ORDER|@2,10
+solve: ORDER|@4,10
+solve: ORDERS_DONE
+solve: ORDERS_DONE
+
+step:
+point: key:ui.panel.respond.INIT_ROLL
+say: The Right Corps Commander got no card this turn. He may act on his own <b>initiative</b>: two dice, each symbol
+say: rolled orders one of his units of that kind (a Flag, a March Move; a Saber, a unit next to the enemy to melee).
+do: RESPOND|INIT_ROLL
+say: Roll, then click the units the dice order, in the Right Flank; a unit not wanted can be left out with the button.
+todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+free: SELECT_PIECE or DECLINE
+until: not deciding SELECT_PIECE
+solve: SELECT_PIECE|@16,10
+solve: SELECT_PIECE|@17,11
+
+step:
+point: key:ui.panel.finishMovement
+say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
+say: move. End the phase with <b>Finish movement</b>.
+todo: Move at least one unit, then press <b>Finish movement</b>.
+free: MOVE
+free: MOVES_DONE when moves 1
+until: not deciding MOVE
+solve: MOVE|@16,10|16,9
+solve: MOVES_DONE
+done: The turn ends. The British team plays the same way.
+
+try:
+from: here
+say: Your turn as Commander in Chief: play two cards so that a Corps Commander gets one, order, and move.
+goal: handedout and moves 1
+hint: A Section card goes to the commander of that section; your own section's card stays with you.
+hint: A commander with no card may roll for initiative: let him.
+success: You can run a six-player table: cards to the sections' commanders, and initiative where no card went.
