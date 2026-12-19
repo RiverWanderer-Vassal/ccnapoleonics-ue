@@ -84,8 +84,14 @@ public final class ScenarioBrowser extends JPanel {
    * Group the list by game box / designer (official scenarios under their GMT box, everyone else's under the designer),
    * campaign, year or armies.
    */
-  final JComboBox<String> groupBy = new JComboBox<>(new String[] { I18n.t("ui.browser.by.boxDesigner"), I18n.t("ui.browser.by.campaign"), I18n.t("ui.browser.by.year"),
-      I18n.t("ui.browser.by.army") });
+  final JComboBox<String> groupBy = new JComboBox<>(DAYS.isEmpty() ? new String[] { I18n.t("ui.browser.by.boxDesigner"), I18n.t("ui.browser.by.campaign"), I18n.t("ui.browser.by.year"),
+      I18n.t("ui.browser.by.army") } : new String[] { I18n.t("ui.browser.by.boxDesigner"), I18n.t("ui.browser.by.campaign"), I18n.t("ui.browser.by.year"),
+      I18n.t("ui.browser.by.army"), I18n.t("ui.browser.by.day") });
+  /** The alpha's 12 days of Christmas (Mark, 19 Dec 2026: "Categorise catalogue by day of christmas"): scenario code to its
+   *  day (0 Christmas Eve, 1 to 12), set by the module from its ccnue/alpha-days.txt; empty in every other build. */
+  public static final Map<String, Integer> DAYS = new LinkedHashMap<>();
+  /** The date each day opens (day 0 = 24 Dec), for its heading. */
+  public static final Map<Integer, String> DAY_DATES = new HashMap<>();
   /** The scenario's page on commandsandcolors.net: a small button with the site's logo (Mark, 11 Nov 2026), named on hover. */
   final JButton online = new LogoButton();
   /** Filters: battlefield format (Standard, EPIC, Grand Battles) and game length by banners (Mark, 4 Nov 2026). */
@@ -951,6 +957,7 @@ public final class ScenarioBrowser extends JPanel {
     // the game set-up preferences, as starting values for this game
     gmtRules.setSelected(defaultGmtRules); competitive.setSelected(defaultCompetitive); touchMove.setSelected(defaultTouchMove);
     historical.setSelected(defaultHistorical); fanToo.setSelected(defaultCommunity);
+    if (!DAYS.isEmpty() && SESSION_TREE == null) { groupBy.setSelectedIndex(4); fanToo.setSelected(true); }   // the alpha opens on its days
     deckChanged();
     restoring = SESSION_TREE != null;
     rebuild();
@@ -2001,7 +2008,7 @@ public final class ScenarioBrowser extends JPanel {
     DefaultMutableTreeNode first = null;
     List<Scenario> sorted = new ArrayList<>(all);
     int by = groupBy.getSelectedIndex();
-    sorted.sort(Comparator.comparing((Scenario s) -> groupKey(s, by)).thenComparing(s -> by == 2 ? s.date : s.code));
+    sorted.sort(Comparator.comparing((Scenario s) -> groupKey(s, by)).thenComparing(s -> by == 2 ? s.date : by == 4 ? String.format("%03d", new ArrayList<>(DAYS.keySet()).indexOf(s.code)) : s.code));
     for (Scenario s : sorted) {
       String[] c = s.catalogue();   // commandsandcolors.net: author, box, category, armies, special-rule tags, title
       String hay = (s.code + " " + s.name + " " + name(s) + " " + s.date + " " + date(s) + " " + s.commander.values() + " " + s.collection + " " + s.campaign + " " + s.designer + " " + s.sideName.values()
@@ -2042,6 +2049,7 @@ public final class ScenarioBrowser extends JPanel {
     switch (by) {
       case 1: return s.campaign.isEmpty() ? "~" : s.campaign;
       case 2: return s.year() == 0 ? "~" : String.valueOf(s.year());
+      case 4: { Integer d = DAYS.get(s.code); return d == null ? "~" : String.format("%02d", d); }
       case 3: {   // French v the Allies' armies (main army first); with no French, the two sides alphabetically
         Side fr = s.frenchSide();
         if (fr != null) return "0|" + armyList(s.armies(fr)) + I18n.t("ui.browser.versus") + armyList(s.armies(fr.other()));
@@ -2060,6 +2068,8 @@ public final class ScenarioBrowser extends JPanel {
   static String groupLabel(String k, int by) {
     if (by == 0) return k.startsWith("0") ? k.substring(1) : k.startsWith("2") ? "★ " + k.substring(1) : "✎ " + k.substring(1);
     if (by == 3 && k.length() > 2 && k.charAt(1) == '|') return k.substring(2);
+    if (by == 4 && !k.equals("~")) { int d = parse(k); String date = DAY_DATES.getOrDefault(d, "");
+      return d == 0 ? I18n.t("ui.browser.day0", date) : d == 12 ? I18n.t("ui.browser.day12", date) : I18n.t("ui.browser.dayN", d, date); }
     return k.equals("~") ? I18n.t("ui.browser.other") : k;
   }
 

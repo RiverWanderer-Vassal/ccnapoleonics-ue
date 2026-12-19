@@ -19,7 +19,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd); V=${VASSAL_LIB:-$("$(dirname "$0")/vassa
 VER=${1:-0.0.0}; GUEST=""; [ "$2" = "--guest" ] && GUEST=1; PUB=""; [ "$2" = "--public" ] && PUB=1
 # the alpha build (Mark, 19 Dec 2026: "Only the limited scenarios are there and they are encrypted"): the full build with
 # only the scenarios of tools/alpha/<wave>.txt, locked by tools/alpha/lock.py (keys: ALPHA_KEYS_FILE, private), no source
-ALPHA=""; [ "$2" = "--alpha" ] && { ALPHA=1; ALPHA_WAVES=${ALPHA_WAVES:-w0}; ALPHA_KEYS_FILE=${ALPHA_KEYS_FILE:-$HOME/.config/ccue/alpha-keys.json}; [ -f "$ALPHA_KEYS_FILE" ] || { echo "no alpha keys at $ALPHA_KEYS_FILE (set ALPHA_KEYS_FILE)"; exit 1; }; }
+ALPHA=""; DAYS=""; [ "$2" = "--alpha-days" ] && { DAYS=1; set -- "$1" --alpha; }   # the 12 days of Christmas: no scenario in the module (tools/alpha/days.py)
+[ "$2" = "--alpha" ] && { ALPHA=1; ALPHA_WAVES=${ALPHA_WAVES:-w0}; ALPHA_KEYS_FILE=${ALPHA_KEYS_FILE:-$HOME/.config/ccue/alpha-keys.json}; [ -f "$ALPHA_KEYS_FILE" ] || { echo "no alpha keys at $ALPHA_KEYS_FILE (set ALPHA_KEYS_FILE)"; exit 1; }; }
 OUT=CCNapoleonicsUltimate.vmod; [ -n "$GUEST" ] && OUT=CCNapoleonicsUltimate-Guest.vmod; [ -n "$PUB" ] && OUT=CCNapoleonicsUltimate-Public.vmod; [ -n "$ALPHA" ] && OUT=CCNapoleonicsUltimate-Alpha.vmod
 # the public build "for v4 players" or "for v5 players" (Mark, 23 Nov 2026: "downloaded and catalogued as such but ...
 # execute as a module of one unified name"): --public --style V4|V5. The same module (name, room, saves) with the first
@@ -66,7 +67,8 @@ if [ -n "$GUEST" ]; then
   for c in HeuristicBot LookaheadBot TurnPlanner Ismcts LearnedScore RandomPlayer SeatBots BattlePlan EvalFeatures; do rm -f $ROOT/build/vmod/ccnue/engine/$c.class $ROOT/build/vmod/ccnue/engine/$c\$*.class; done
   for c in Lookahead Fit Features Match Cases Record Candidate Guard Search TrainingData AiReply RulesSoak; do rm -f $ROOT/build/vmod/ccue/ai/$c.class $ROOT/build/vmod/ccue/ai/$c\$*.class; done
 fi
-[ -n "$ALPHA" ] && python3 $ROOT/tools/alpha/lock.py $ROOT/build/vmod "$ALPHA_KEYS_FILE" "$ROOT/build/mod:$V/*" $ALPHA_WAVES
+if [ -n "$DAYS" ]; then rm -rf $ROOT/build/alpha-days; python3 $ROOT/tools/alpha/days.py $ROOT/build/vmod "$ALPHA_KEYS_FILE" "$ROOT/build/mod:$V/*" $ROOT/tools/alpha/days.txt $ROOT/build/alpha-days || exit 1
+elif [ -n "$ALPHA" ]; then python3 $ROOT/tools/alpha/lock.py $ROOT/build/vmod "$ALPHA_KEYS_FILE" "$ROOT/build/mod:$V/*" $ALPHA_WAVES; fi
 # the public build: what it leaves out (the computer players, their plans, the figures and the computer players' avatars, the source)
 PUB_GONE='^ccnue/plans/|^ccnue/engine/(HeuristicBot|LookaheadBot|TurnPlanner|Ismcts|LearnedScore|RandomPlayer|SeatBots|BattlePlan|EvalFeatures)[.$]|^ccue/ai/(Lookahead|Fit|Features|Match|Cases|Record|Candidate|Guard|Search|TrainingData|AiReply|RulesSoak)[.$]|^src/|^art/fig_|^art/avatar_|^art/cdg_rules_'
 if [ -n "$PUB" ]; then
@@ -152,7 +154,8 @@ fi
 if [ -n "$ALPHA" ]; then   # the alpha: only its scenarios, every one locked; no source
   BAD=$(unzip -Z1 $ROOT/build/$OUT | grep -E '^src/|^ccnue/scenarios/.*\.txt$' | grep -vE '^ccnue/scenarios/index\.txt$' || true)
   [ -z "$BAD" ] || { echo "AN UNLOCKED SCENARIO OR SOURCE IN THE ALPHA, build refused:"; echo "$BAD" | head; rm -f $ROOT/build/$OUT; exit 1; }
-  echo "Alpha build: $(unzip -Z1 $ROOT/build/$OUT | grep -c '^ccnue/scenarios/.*\.enc$') locked scenario files, nothing unlocked, no source: OK"
+  if [ -n "$DAYS" ]; then echo "Alpha days build: no scenario in the module, no source: OK; $(ls $ROOT/build/alpha-days/*.enc | wc -l) locked files for R2 in build/alpha-days (upload.sh, ALPHA-days.json)"
+  else echo "Alpha build: $(unzip -Z1 $ROOT/build/$OUT | grep -c '^ccnue/scenarios/.*\.enc$') locked scenario files, nothing unlocked, no source: OK"; fi
   exit 0
 fi
 if [ -n "$GUEST" ]; then   # the Guest can set up nothing: no set-up class, no library, no computer player, no source
