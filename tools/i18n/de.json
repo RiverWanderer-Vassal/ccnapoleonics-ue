@@ -4178,6 +4178,7 @@
  "ui.coach.hintText": "<b>Hinweis:</b> {0}",
  "ui.coach.waiting": "Tun Sie es im Modul: Der Schritt geht von selbst weiter, sobald es geschehen ist.",
  "ui.coach.score": "Wertung: {0}   (Versuche: {1}, Hinweise: {2})",
+ "ui.coach.courseEpic": "Das Modul benutzen: EPIC mit 2 Spielern",
  "ui.log.v4.noSetup": "Kein _v4-Protokoll für diese Partie: {1} hat keinen Aufbau für Szenario {0}.",
  "ui.log.v4.failed": "Das _v4-Protokoll konnte nicht geschrieben werden: {0}",
  "ui.log.v4.written": "Protokoll für das CCN-v4-Modul geschrieben: {0}",

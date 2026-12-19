@@ -1,3 +1,21 @@
+0.1.436 (19 Dec 2026) - Tutorial: Using the module for EPIC with 2 players
+- Help › Tutorial has a new course, "Using the module: EPIC with 2 players" (Mark, 19 Dec 2026: "Priority is a module
+  tutorial for Epic 1 v 1"), five lessons on the wide EPIC battlefield, each with a Try it yourself:
+  1. Two cards a turn: the hand and the Courier Rack, a card from each, their orders one after the other, one movement
+     for all, and the Courier Rack filled up again when two cards are left.
+  2. Tactic cards and their section: a Tactic card lifted with its section buttons, from the hand and from the Courier
+     Rack; units ordered for you when a card can order them all; the Courier Rack card taken first.
+  3. March Moves: a three-star card's March Moves, and a Scout's two cards to keep one from.
+  4. Tactician cards: Superb Infantry Training played as the fire is declared; the end of turn window, Draw and end
+     turn, and the Default Action.
+  5. On the enemy's turn: the British turn played out, Hasty Square played against a cavalry charge, a Leader
+     casualty check, then your own turn.
+- The courses list no longer shows "EPIC (2nd edition) (coming)": the Army expansions, Generals, Marshals &
+  Tacticians and the Grand Battles courses are still to come.
+- Lessons can now set the Courier Rack and each side's Tactician cards, and their goals can ask for EPIC things (two
+  cards played, a card in a section, the Courier Rack card first, March Moves, units moved, Tactician cards played).
+- Built on 0.1.435.
+
 0.1.435 (19 Dec 2026) - Comments reported at once; Match tie-breaks together
 - Comment on the last action (F8, the speech-bubble button, More…): the comment is now reported at once on the issue
   tracker, with a picture of the battlefield, and the chat names its issue ("Comment [t3.2.57] reported: issue #123").

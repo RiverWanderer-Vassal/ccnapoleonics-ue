@@ -1,0 +1,94 @@
+# Course "EPIC with 2 players": Corps Command Stars and the March Move.
+lesson: epic-03
+course: epic
+title: March Moves
+rules: Using the module: EPIC with 2 players
+seed: 6
+player: BOTTOM
+hand: BOTTOM SCOUT_CENTER SCOUT_LEFT PROBE_RIGHT ATTACK_CENTER FIRE_AND_HOLD PROBE_LEFT
+hand: TOP PROBE_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+rack: ATTACK_RIGHT PROBE_CENTER ASSAULT_LEFT PROBE_RIGHT ATTACK_CENTER
+scenario:
+name: EPIC lesson 3 — March Moves
+board: 20 11
+side: TOP Russian RUSSIAN cards=5 commander=Kutuzov
+side: BOTTOM French FRENCH cards=6 first commander=Napoleon
+banners: 10
+terrain: HILL 10,4
+terrain: FOREST 3,6 17,6
+terrain: TOWN 13,7
+unit: BOTTOM FRENCH LN 2,10
+unit: BOTTOM FRENCH LN 4,10
+unit: BOTTOM FRENCH LT 3,9
+unit: BOTTOM FRENCH LC 5,11
+unit: BOTTOM FRENCH LN 8,10
+unit: BOTTOM FRENCH LN 10,10
+unit: BOTTOM FRENCH LN 12,10
+unit: BOTTOM FRENCH LT 9,9
+unit: BOTTOM FRENCH FA 11,11
+unit: BOTTOM FRENCH LN 16,10
+unit: BOTTOM FRENCH HC 18,11
+leader: BOTTOM FRENCH Davout 10,10
+unit: TOP RUSSIAN LN 3,3
+unit: TOP RUSSIAN LN 6,3
+unit: TOP RUSSIAN LN 9,3
+unit: TOP RUSSIAN LN 12,3
+unit: TOP RUSSIAN FA 10,2
+unit: TOP RUSSIAN COS 16,3
+unit: TOP RUSSIAN LN 18,3
+leader: TOP RUSSIAN Bagration 9,3
+end
+
+step:
+point: name:coach.hand
+say: Some Command cards carry three <b>Corps Command Stars</b>: the Scout cards, Élan, Leadership and the Take Command
+say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
+say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
+
+step:
+point: name:coach.hand
+say: Play <b>Scout Center</b> from your hand: click it, then click it again.
+do: PLAY_CARD|SCOUT_CENTER
+
+step:
+point: name:coach.rack
+say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
+do: CHOOSE_CARD|ATTACK_RIGHT
+done: Scout Center is ordered first, as it was played first.
+
+step:
+say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+do: ORDER|@9,9
+do: ORDERS_DONE
+
+step:
+say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
+say: Infantry units in your Center.
+do: SELECT_PIECE|@8,10 or SELECT_PIECE|@10,10 or SELECT_PIECE|@12,10 x3
+done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
+done: deck you then draw a Tactician card at the end of the turn instead.
+
+step:
+say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
+say: begun: move two of the marching Line Infantry units forward. They may move, but they will not battle this turn.
+do: MOVE|@8,10|* or MOVE|@10,10|* or MOVE|@12,10|* x2
+
+step:
+point: key:ui.panel.finishMovement
+say: Press <b>Finish movement</b>.
+do: MOVES_DONE
+done: Nothing is in reach, so the turn ends. Scout Center lets you draw two Command cards and keep one: the module
+done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
+
+step:
+say: Click the card you want to <b>keep</b>; the other is discarded.
+do: CHOOSE_CARD|*
+
+try:
+from: start
+say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
+say: units in your Left Flank. Take any Courier Rack card you like as the second card.
+goal: placed SCOUT_LEFT LEFT and marched 3
+hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
+hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
+success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.

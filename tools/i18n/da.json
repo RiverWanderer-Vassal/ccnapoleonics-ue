@@ -4178,6 +4178,7 @@
  "ui.coach.hintText": "<b>Tip:</b> {0}",
  "ui.coach.waiting": "Gør det i modulet: trinnet fortsætter af sig selv, når du har gjort det.",
  "ui.coach.score": "Point: {0}   (forsøg: {1}, tip: {2})",
+ "ui.coach.courseEpic": "Brug af modulet: EPIC med 2 spillere",
  "ui.log.v4.noSetup": "Ingen _v4-log for dette spil: {1} har ingen opstilling til scenarie {0}.",
  "ui.log.v4.failed": "_v4-loggen kunne ikke skrives: {0}",
  "ui.log.v4.written": "Log til CCN v4-modulet skrevet: {0}",

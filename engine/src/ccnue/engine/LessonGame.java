@@ -76,6 +76,18 @@ public final class LessonGame {
       List<Card> h = g.hands.get(Side.valueOf(e.getKey())); h.clear();
       for (String c : e.getValue()) h.add(Card.valueOf(c));
     }
+    if (lesson.rack != null) {   // EPIC: the Courier Rack as the lesson sets it, and the log line that dealt it says so
+      g.rack.clear(); for (String c : lesson.rack) g.rack.add(Card.valueOf(c));
+      for (int i = 0; i < g.logMsgs.size(); i++) if ("log.rackDealt".equals(g.logMsgs.get(i).key)) {
+        ccue.engine.Msg m = new ccue.engine.Msg("log.rackDealt", g.rack.size()); g.logMsgs.set(i, m);
+        Text.PLAIN.set(Boolean.TRUE); try { g.log.set(i, Text.EN.render(g, m)); } finally { Text.PLAIN.set(Boolean.FALSE); }
+      }
+    }
+    for (Map.Entry<String, List<String>> e : lesson.tacticians.entrySet()) {
+      Side s = Side.valueOf(e.getKey()); if (g.tacHands.get(s) == null) continue;
+      g.tacHands.get(s).clear(); g.tacOwner.get(s).clear();
+      for (String c : e.getValue()) g.addTac(s, Tactician.valueOf(c), null);
+    }
     if (g.decision() != null && g.decision().kind == Decision.Kind.PLAY_CARD) g.cardDecision();   // the hand offered is the lesson's
     return g;
   }
@@ -91,11 +103,13 @@ public final class LessonGame {
     }
     if (inTry() && applied.size() <= tryFrom) dice.switchTo(trySeed);
   }
-  /** "@x,y" (the unit that starts on x,y) and "@L x,y"-style "@Lx,y" (the Leader) as piece numbers. */
+  /** "@x,y" (the unit that starts on x,y) and "@L x,y"-style "@Lx,y" (the Leader) as piece numbers, also after a prefix
+   *  ("TAC:CARD:@x,y"). */
   public String resolve(String pattern) {
     StringBuilder b = new StringBuilder();
     for (String f : pattern.split("\\|", -1)) {
       if (b.length() > 0) b.append('|');
+      int k = f.indexOf(":@"); if (k > 0) { b.append(f, 0, k + 1); f = f.substring(k + 1); }   // "TAC:CARD:@x,y": a Tactician card on that piece
       if (f.startsWith("@L")) { Integer id = startIds.get("L " + f.substring(2)); b.append(id == null ? f : String.valueOf(id)); }
       else if (f.startsWith("@")) { Integer id = startIds.get(f.substring(1)); b.append(id == null ? f : String.valueOf(id)); }
       else b.append(f);
@@ -242,6 +256,7 @@ public final class LessonGame {
       Decision d = game.decision();
       if (d == null || d.side == null || d.side == player || game.phase() == Game.Phase.OVER) return;
       if (keepPhase && (d.kind == Decision.Kind.PLAY_CARD || d.kind == Decision.Kind.ORDER || d.kind == Decision.Kind.MOVE || d.kind == Decision.Kind.COMBAT)) return;
+      if (keepPhase && (d.kind == Decision.Kind.ORDER_SECTION || (d.kind == Decision.Kind.CHOOSE_CARD && d.msg != null && "prompt.rackCard".equals(d.msg.key)))) return;   // EPIC: the second card and the sections are the lesson's too
       if (keepPhase && d.kind == Decision.Kind.RESPOND && respondNext()) return;   // the lesson plays the other side's reply (First Strike, say)
       if (inTry() && d.kind == Decision.Kind.PLAY_CARD) { if (turnsLeft <= 1) return; turnsLeft--; }   // the other side's turn: the try's turn is over, unless it lasts more turns
       apply(answer(game));
@@ -295,7 +310,9 @@ public final class LessonGame {
    * the player's); "inrange N" (N of the player's ordered units have an enemy unit within their reach to battle);
    * "banners N" (the player's); "orders N" (pieces ordered); "at @x,y HEX" (the piece is on HEX); "moved @x,y" (it left
    * its starting hex, or is gone); "square @x,y" (in square); "intact @x,y" (no block lost); "turn" (the player's turn is
-   * over); "enemylost N" (the other side's blocks lost, all told); conditions joined with " and ".
+   * over); "enemylost N" (the other side's blocks lost, all told); EPIC: "cards N" (Command cards played this turn),
+   * "placed CARD SECTION" (that card played in LEFT, CENTER or RIGHT), "marched N" (units or Leaders ordered to March
+   * Move); "rackfirst" (the Courier Rack card taken before the hand card); "tachand N" (the player holds N Tactician cards or fewer); "moves N" (units moved this turn); conditions joined with " and ".
    */
   public boolean holds(String cond) {
     for (String c : cond.split("\\s+and\\s+")) if (!holds1(c.trim())) return false;
@@ -326,6 +343,12 @@ public final class LessonGame {
       case "intact": { Piece p = startPiece(w[1]); return p != null && !p.gone && p.hex != null && p.blocks >= p.type.blocks; }   // no block lost
       case "turn": return game.active() != player;   // the player's turn is over
       case "enemylost": { int n = 0; for (Piece p : game.pieces()) if (p.side != player && !p.isLeader() && p.type != null) n += p.gone || p.hex == null ? p.type.blocks : Math.max(0, p.type.blocks - p.blocks); return n >= Integer.parseInt(w[1]); }   // the other side's blocks lost
+      case "cards": { Card[] ep = game.epicCards(); int n = 0; if (ep != null) for (Card x : ep) if (x != null) n++; return n >= Integer.parseInt(w[1]); }   // EPIC: Command cards played this turn
+      case "placed": { Card[] ep = game.epicCards(); if (ep == null) return false; for (int i = 0; i < ep.length; i++) if (ep[i] != null && ep[i].name().equals(w[1]) && w[2].equals(game.epicPlace(i))) return true; return false; }   // EPIC: placed CARD SECTION
+      case "tachand": return game.tacticianHand(player).size() <= Integer.parseInt(w[1]);   // the player holds N Tactician cards or fewer
+      case "rackfirst": return game.epicRackFirst != null || game.epicRackWasFirst;   // EPIC: this turn's Courier Rack card was taken before the hand card
+      case "moves": { int n = 0; for (Piece p : game.pieces()) if (p.side == player && !p.gone && !p.isLeader() && p.moved > 0) n++; return n >= Integer.parseInt(w[1]); }   // units that have moved this turn
+      case "marched": { int n = 0; for (Piece p : game.pieces()) if (p.side == player && !p.gone && p.march) n++; return n >= Integer.parseInt(w[1]); }   // EPIC: units ordered to March Move
       case "orders": { int n = 0; for (Piece p : game.pieces()) if (p.side == player && !p.gone && p.ordered) n++; return n >= Integer.parseInt(w[1]); }
       default: throw new IllegalArgumentException("unknown condition: " + c);
     }
@@ -336,13 +359,22 @@ public final class LessonGame {
 
   // ---------------------------------------------------------------- tests: playing a lesson through
 
+  /** EPIC: the sections a card is played in, given with it as the module plays it (two or more), else none. */
+  List<Board.Flank> sections(Card c) { List<Board.Flank> l = game.epicSectionChoices(c); return l.size() >= 2 ? l : Collections.<Board.Flank>emptyList(); }
   /** The player's possible actions now (for the tests, which play each step through with the first that fits). */
   public List<Action> candidates() {
     List<Action> l = new ArrayList<>(); Decision d = game.decision(); if (d == null) return l;
     switch (d.kind) {
-      case PLAY_CARD: for (Card c : d.cards) l.add(new Action(Action.Type.PLAY_CARD, c.name())); break;
+      case PLAY_CARD:
+        for (Card c : d.cards) { l.add(new Action(Action.Type.PLAY_CARD, c.name())); for (Board.Flank f : sections(c)) l.add(new Action(Action.Type.PLAY_CARD, c.name(), "SEC:" + f.name())); }
+        for (Card c : new LinkedHashSet<>(game.rackFirstChoices())) {   // EPIC: the Courier Rack card first, its section with it
+          List<Board.Flank> fs = sections(c);
+          if (fs.isEmpty()) l.add(new Action(Action.Type.PLAY_CARD, c.name(), "RACK"));
+          for (Board.Flank f : fs) l.add(new Action(Action.Type.PLAY_CARD, c.name(), "RACK", "SEC:" + f.name()));
+        }
+        break;
       case ORDER: for (int id : d.pieces) l.add(new Action(game.piece(id).ordered ? Action.Type.UNORDER : Action.Type.ORDER, String.valueOf(id))); l.add(new Action(Action.Type.ORDERS_DONE)); break;
-      case MOVE: for (int id : d.pieces) for (Board.Hex h : game.reachable(game.piece(id)).keySet()) l.add(new Action(Action.Type.MOVE, String.valueOf(id), h.toString())); l.add(new Action(Action.Type.MOVES_DONE)); break;
+      case MOVE: for (int id : d.pieces) for (Board.Hex h : game.reachable(game.piece(id)).keySet()) l.add(new Action(Action.Type.MOVE, String.valueOf(id), h.toString())); for (String o : game.tacDuringMove(player)) l.add(new Action(Action.Type.RESPOND, o)); l.add(new Action(Action.Type.MOVES_DONE)); break;   // (a Tactician card on an ordered unit, played while moving)
       case COMBAT:
         for (int id : d.pieces) for (Board.Hex h : Combat.targets(game, game.piece(id))) {
           l.add(new Action(Action.Type.ATTACK, String.valueOf(id), h.toString()));
@@ -355,7 +387,7 @@ public final class LessonGame {
       case RETREAT: for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.RETREAT, h.toString())); break;
       case ADVANCE: for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.ADVANCE, h.toString())); if (d.canDecline) l.add(new Action(Action.Type.DECLINE)); break;
       case BONUS_ATTACK: for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.BONUS_ATTACK, h.toString())); l.add(new Action(Action.Type.DECLINE)); break;
-      case CHOOSE_CARD: for (Card c : d.cards) l.add(new Action(Action.Type.CHOOSE_CARD, c.name())); break;
+      case CHOOSE_CARD: for (Card c : d.cards) { List<Board.Flank> fs = d.msg != null && "prompt.rackCard".equals(d.msg.key) ? sections(c) : Collections.<Board.Flank>emptyList(); if (fs.isEmpty()) l.add(new Action(Action.Type.CHOOSE_CARD, c.name())); for (Board.Flank f : fs) l.add(new Action(Action.Type.CHOOSE_CARD, c.name(), "SEC:" + f.name())); } break;
       case SELECT_PIECE: for (int id : d.pieces) l.add(new Action(Action.Type.SELECT_PIECE, String.valueOf(id))); if (d.canDecline) l.add(new Action(Action.Type.DECLINE)); break;
       case SELECT_HEX: for (Board.Hex h : d.hexes) l.add(new Action(Action.Type.SELECT_HEX, h.toString())); break;
       case ORDER_SECTION: for (String o : d.options) l.add(new Action(Action.Type.ORDER_SECTION, o)); break;

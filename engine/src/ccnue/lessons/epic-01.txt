@@ -1,0 +1,113 @@
+# Course "EPIC with 2 players" (Mark, 19 Dec 2026: "Priority is a module tutorial for Epic 1 v 1"): the module's controls
+# for an EPIC battle, for a player who has done the "Using the module" course. Our own words.
+lesson: epic-01
+course: epic
+title: Two cards a turn
+rules: Using the module: EPIC with 2 players
+seed: 3
+player: BOTTOM
+hand: BOTTOM PROBE_LEFT ATTACK_CENTER SCOUT_RIGHT BAYONET_CHARGE PROBE_CENTER RECON_IN_FORCE
+hand: TOP PROBE_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+rack: PROBE_RIGHT ASSAULT_CENTER ATTACK_LEFT
+scenario:
+name: EPIC lesson 1 — Two cards a turn
+board: 20 11
+side: TOP British BRITISH cards=5 commander=Wellington
+side: BOTTOM French FRENCH cards=6 first commander=Napoleon
+banners: 10
+terrain: HILL 10,5
+terrain: FOREST 4,7 17,6
+terrain: TOWN 14,8
+unit: BOTTOM FRENCH LN 2,10
+unit: BOTTOM FRENCH LN 4,10
+unit: BOTTOM FRENCH LC 5,11
+unit: BOTTOM FRENCH LN 9,10
+unit: BOTTOM FRENCH LN 11,10
+unit: BOTTOM FRENCH LT 10,9
+unit: BOTTOM FRENCH FA 10,11
+unit: BOTTOM FRENCH LN 16,10
+unit: BOTTOM FRENCH LN 18,10
+unit: BOTTOM FRENCH HC 17,11
+leader: BOTTOM FRENCH Ney 9,10
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 5,3
+unit: TOP BRITISH LN 9,3
+unit: TOP BRITISH LN 11,3
+unit: TOP BRITISH FA 10,2
+unit: TOP BRITISH LC 16,3
+unit: TOP BRITISH LN 18,3
+leader: TOP BRITISH Picton 9,3
+end
+
+step:
+light: SECTIONS
+say: An EPIC battlefield is wider: 20 hexes across in place of 13, still in three <b>sections</b>, Left Flank, Center and
+say: Right Flank, seen from your side. Everything in the "Using the module" course works the same way here: this course
+say: shows what EPIC adds.
+
+step:
+point: name:coach.hand
+say: Your <b>hand</b>, at your end of the bar above the battlefield. As Commander in Chief you hold more cards than in a
+say: standard game. Hover over a card to read it.
+
+step:
+point: name:coach.rack
+say: In the middle, the <b>Courier Rack</b>: Command cards face up, shared by both players. Each turn you play
+say: <b>two</b> cards, one from your hand and one from the Courier Rack.
+
+step:
+point: name:coach.hand
+say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
+say: the battlefield does the same.)
+do: PLAY_CARD|PROBE_LEFT
+done: Probe Left Flank goes to your Left Flank. Now the second card.
+
+step:
+point: name:coach.rack
+say: The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
+say: <b>Probe Right Flank</b>: one click takes it.
+do: CHOOSE_CARD|PROBE_RIGHT
+done: Two cards, each ordering in its own section.
+
+step:
+say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
+say: order are lit. Click
+say: <b>2</b> units in your Left Flank to order them.
+do: ORDER|@2,10 or ORDER|@4,10 or ORDER|@5,11 x2
+
+step:
+point: key:ui.panel.doneOrdering
+say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
+do: ORDERS_DONE
+
+step:
+say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
+do: ORDER|@16,10 or ORDER|@18,10 or ORDER|@17,11 x2
+
+step:
+point: key:ui.panel.doneOrdering
+say: Press <b>Done ordering</b> again. Movement begins, for every unit either card ordered.
+do: ORDERS_DONE
+
+step:
+say: All four ordered units move in the same movement phase, as in a standard game. Move one of them in your Left
+say: Flank and one in your Right Flank.
+do: MOVE|@2,10|* or MOVE|@4,10|* or MOVE|@5,11|*
+do: MOVE|@16,10|* or MOVE|@18,10|* or MOVE|@17,11|*
+done: Moved. A wrong move? <b>◀ Back</b>, above the battlefield, sets this step back to its start.
+
+step:
+point: key:ui.panel.finishMovement
+say: Press <b>Finish movement</b>. No enemy is in reach, so there are no battles and your turn ends: you draw a card
+say: for your hand, and the Courier Rack is filled up to five cards again, as it is whenever only two are left on it.
+do: MOVES_DONE
+done: The British turn follows, played the same way: a card from their hand and one from the same Courier Rack.
+
+try:
+from: here
+say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
+say: order their units and move at least two of them.
+goal: cards 2 and moves 2
+hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
+hint: Done ordering after each card's orders; then move the lit units.
+success: That is an EPIC turn: two cards, their orders one after the other, then one movement for all.

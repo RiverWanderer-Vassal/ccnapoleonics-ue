@@ -4178,6 +4178,7 @@
  "ui.coach.hintText": "<b>Podpowiedź:</b> {0}",
  "ui.coach.waiting": "Zrób to w module: krok sam przejdzie dalej, gdy to zrobisz.",
  "ui.coach.score": "Wynik: {0}   (próby: {1}, podpowiedzi: {2})",
+ "ui.coach.courseEpic": "Korzystanie z modułu: EPIC dla 2 graczy",
  "ui.log.v4.noSetup": "Brak dziennika _v4 dla tej gry: {1} nie ma rozstawienia scenariusza {0}.",
  "ui.log.v4.failed": "Nie udało się zapisać dziennika _v4: {0}",
  "ui.log.v4.written": "Zapisano dziennik dla modułu CCN v4: {0}",

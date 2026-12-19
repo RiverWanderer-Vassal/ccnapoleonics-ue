@@ -4178,6 +4178,7 @@
  "ui.coach.hintText": "<b>Indice :</b> {0}",
  "ui.coach.waiting": "Faites-le dans le module : l’étape continue d’elle-même dès que c’est fait.",
  "ui.coach.score": "Score : {0}   (essais : {1}, indices : {2})",
+ "ui.coach.courseEpic": "Utiliser le module : EPIC à 2 joueurs",
  "ui.log.v4.noSetup": "Pas de journal _v4 pour cette partie : {1} n'a pas de mise en place pour le scénario {0}.",
  "ui.log.v4.failed": "Le journal _v4 n'a pas pu être écrit : {0}",
  "ui.log.v4.written": "Journal pour le module CCN v4 écrit : {0}",

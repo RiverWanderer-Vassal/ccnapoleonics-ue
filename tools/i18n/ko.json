@@ -4178,6 +4178,7 @@
  "ui.coach.hintText": "<b>힌트:</b> {0}",
  "ui.coach.waiting": "모듈에서 직접 해 보세요. 하고 나면 이 단계가 저절로 넘어갑니다.",
  "ui.coach.score": "점수: {0}   (시도: {1}, 힌트: {2})",
+ "ui.coach.courseEpic": "모듈 사용법: 2인용 EPIC",
  "ui.log.v4.noSetup": "이 게임의 _v4 기록 없음: {1}에 시나리오 {0}의 배치가 없습니다.",
  "ui.log.v4.failed": "_v4 기록을 쓰지 못했습니다: {0}",
  "ui.log.v4.written": "CCN v4 모듈용 기록을 썼습니다: {0}",
