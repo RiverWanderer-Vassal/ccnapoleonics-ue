@@ -1,13 +1,13 @@
 Commands & Colors: Napoleonics - Ultimate Edition for Vassal (CCN UE), the rules-enforced Vassal module. This file is a source for the "using the module" notebook: questions about the module itself (menus, buttons, options, online play, the computer player, films and reports). Questions about the game's rules belong to the rules notebook.
 
-# Commands & Colors: Napoleonics - Ultimate Edition for Vassal 0.1.437: module description and reuse guide
+# Commands & Colors: Napoleonics - Ultimate Edition for Vassal 0.1.438: module description and reuse guide
 
 Generated from the source at packaging (19 Dec 2026, cc-ue-core claude/three-levels (5851a08)). It travels with the release: `CCNapoleonicsUltimate.vmod`, its Guest/public builds, the version stub and the private source bundle. Part 1 says what the module is; Part 2 says how to reuse what it is made of.
 
 ## Part 1. The module
 
 - **Name:** Commands & Colors: Napoleonics - Ultimate Edition for Vassal (in the Vassal library; outside Vassal, "Commands & Colors: Napoleonics - Ultimate Edition for Vassal for Vassal")
-- **Version:** 0.1.437; **library description:** Taking Napoleonics fun to another level!
+- **Version:** 0.1.438; **library description:** Taking Napoleonics fun to another level!
 - **Vassal:** written for 3.8.0 and later; package `ccnue` (game) on `ccue` (shared core, cc-ue-core claude/three-levels (5851a08))
 
 A fully rules-enforced Vassal module for Richard Borg's Commands & Colors: Napoleonics (GMT Games), "CCN UE": the first of the Ultimate Edition modules, and the one whose architecture the others share through the core (`ccue`). The module plays the rules for the players: it offers only legal orders, moves and battles, rolls and resolves combat, retreats, squares, national rules and Tactician cards, and keeps the game record.
@@ -22,32 +22,13 @@ A fully rules-enforced Vassal module for Richard Borg's Commands & Colors: Napol
 - `tools/package.sh <ver> --public --style V4|V5`: the same public build "for v4 players" / "for v5 players" (CCNapoleonicsUltimate-v4.vmod, -v5.vmod): its first opening takes that style without asking; same name and room.
 - `tools/package.sh <ver> --public`: the public build, build/CCNapoleonicsUltimate-Public.vmod (Mark, 23 Nov 2026, "I take the recommendation"): the same code, name and version WITHOUT the computer players, their battle plans, the figures' art and the source; it sets up and plays every game, and finds itself public by the missing bot class (CCNUEModule.PUBLIC: no computer opponent, no visual extras beyond v5's sounds).
 
-### What is new in 0.1.437
+### What is new in 0.1.438
 
 ```
-0.1.437 (19 Dec 2026) - Tutorial: lessons that let you do what they say; movement first
-- Review of the "Using the module" course (Mark, 19 Dec 2026: "reads as a free-form set of abilities - but the actual
-  abilities seem to be constrained by the lesson code ... focus on getting the user up to speed on the movement
-  controls"). A lesson step took only the one action it listed, so "a second click takes an order back" and the like
-  were refused. Steps may now be practice steps: any action of their kind is taken, as often as you like, and the step
-  is done once its goal holds.
-- New lesson 5, "Moving your units", before cards and orders: pick a unit up, place it on a lit hex, change your mind,
-  the move made when the next unit is picked up, a move taken back, then all three units and Finish movement. In these
-  lessons and in every Try it yourself a move now waits on its new hex, still picked up, exactly as in a game (lessons
-  made each move at once).
-- New lesson 6, "Cards and orders": play the card, order any lit unit, take an order back, give all three orders, move
-  an order from one unit to another, and the click-through. Its Try it yourself takes any card.
-- Back, the left curly arrow (bottom right) and Ctrl/Cmd+Z take back your last action in a lesson, as in a game. They
-  used to start the whole step again, and a Try it yourself with them, which cost a star in the practice exercises.
-- In a game too: with a move waiting on its new hex, Back takes that move back first, as the Undo arrow already did
-  (it passed over it and took back the move before).
-- Every step that asks for something says what to click, in green.
-- Corrected: the Undo arrow is at the bottom right, not "top left"; F5 does not finish movement (a double-click on the
-  unit just moved does); the retreat hexes lit in "Battles, dice and retreats" were not the ones offered; its last
-  step pointed at a Finish combat button that was no longer on screen; an attack set up but not rolled is taken back
-  with Cancel the attack.
-- EPIC with 2 players: its order and movement steps are practice steps too (any unit of the section, in any order,
-  orders taken back), and "Back sets this step back to its start" now reads as it works.
+0.1.438 (19 Dec 2026) - Tutorial: lessons in the rule book's order
+- "Using the module": Cards and orders is lesson 5 again and Moving your units follows it (Mark, 19 Dec 2026: the
+  order of the lessons "should follow the logical flow of the rule book"; his focus on movement was about what the
+  movement lesson teaches, not where it comes). The movement lesson is unchanged but for its opening line.
 ```
 
 ### Materials in the module
