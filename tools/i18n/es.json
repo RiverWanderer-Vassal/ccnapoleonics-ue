@@ -943,7 +943,7 @@
  "res.retireHits": "{0|one:# impacto|other:# impactos} (solo símbolos de caballería)",
  "log.retire": "{0} se replegará y reorganizará. {1} tira {2|one:# dado|other:# dados}: {3} — {4|one:# impacto|other:# impactos}.",
  "log.formsSquare": "{0} forma cuadro (marcador {1}); una carta de mando al azar va al registro de cuadros.",
- "log.hastySpare": "{0} forma cuadro con la carta Cuadro apresurado bajo el marcador de repuesto {1} (sin carta ni casilla en el registro).",
+ "log.hastySpare": "{0} forma cuadro con la carta Cuadro apresurado bajo un marcador de repuesto (sin carta ni casilla en el registro).",
  "roll.squareFirst": "{0} (en cuadro) combate primero",
  "roll.strikesFirst": "{0} golpea primero",
  "log.squareFirst": "{0}, en cuadro, combate primero con {1|one:# dado|other:# dados}: {2} — {3|one:# impacto|other:# impactos}, {4|one:# bandera|other:# banderas}.",

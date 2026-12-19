@@ -137,7 +137,7 @@ public final class GamePanel extends JPanel {
   /** A square track slot with no card and its marker not on a unit (a Hasty Square takes a marker without a card). */
   static boolean freeSquareSlot(Game g, Side s, int i) {
     Card[] tr = g.squareTrack(s); if (i >= tr.length || tr[i] != null) return false;
-    for (Piece p : g.pieces()) if (p.side == s && !p.gone && (p.squareSlot == i + 1 || p.squareSlot == Game.HASTY_MARKER + i + 1)) return false;
+    for (Piece p : g.pieces()) if (p.side == s && !p.gone && p.squareSlot == i + 1) return false;
     return true;
   }
   /** The slot the side's next square takes (the engine's: the first free one), or -1. */

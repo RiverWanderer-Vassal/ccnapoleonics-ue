@@ -943,7 +943,7 @@
  "res.retireHits": "{0|one:# colpo|other:# colpi} (solo simboli cavalleria)",
  "log.retire": "{0} ripiegherà e si riordinerà. {1} tira {2|one:# dado|other:# dadi}: {3} — {4|one:# colpo|other:# colpi}.",
  "log.formsSquare": "{0} forma il quadrato (segnalino {1}); una carta Comando a caso va sul tracciato dei quadrati.",
- "log.hastySpare": "{0} forma il quadrato con la carta Quadrato affrettato sotto il segnalino di riserva {1} (nessuna carta né casella sul tracciato).",
+ "log.hastySpare": "{0} forma il quadrato con la carta Quadrato affrettato sotto un segnalino di riserva (nessuna carta né casella sul tracciato).",
  "roll.squareFirst": "{0} (in quadrato) combatte per prima",
  "roll.strikesFirst": "{0} colpisce per prima",
  "log.squareFirst": "{0}, in quadrato, combatte per prima con {1|one:# dado|other:# dadi}: {2} — {3|one:# colpo|other:# colpi}, {4|one:# bandiera|other:# bandiere}.",

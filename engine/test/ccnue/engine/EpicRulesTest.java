@@ -184,7 +184,7 @@ public class EpicRulesTest {
       inf.get(4).squareSlot = Game.HASTY_MARKER + k5;
       check(g.spareSquareMarker(Side.TOP) == 6 && g.squareTrack(Side.TOP).length == 4, "EPIC16: the next spare marker is 6, the track unchanged");
       inf.get(5).squareSlot = Game.HASTY_MARKER + 6;
-      check(g.spareSquareMarker(Side.TOP) == -1, "EPIC16: no marker left for a third Hasty Square");
+      check(g.spareSquareMarker(Side.TOP) == 0, "EPIC16: a third Hasty Square shows a blank marker, never limited");
       g.returnSquareCard(inf.get(4)); check(!inf.get(4).inSquare() && g.spareSquareMarker(Side.TOP) == 5, "EPIC16: leaving a Hasty Square frees its marker, no card involved");
       for (int k = 0; k < 4; k++) g.returnSquareCard(inf.get(k));
       inf.get(5).squareSlot = 0;
@@ -193,10 +193,10 @@ public class EpicRulesTest {
       check(places[1] == 4 && places[2] == 4 && places[4] == 3 && places[6] == 2 && places[7] == 2, "EPIC16: the track shrinks with the hand: " + Arrays.toString(places));
       check(g.spareSquareMarker(Side.TOP) == 3, "EPIC16: with 2 places, marker 3 is spare");
       Game b = game("S101"); toBattle(b);
-      check(b.squarePlaces(Side.TOP) == 4 && b.spareSquareMarker(Side.TOP) == 1, "base game: a Hasty Square takes an unused marker 1-4");
+      check(b.squarePlaces(Side.TOP) == 4 && b.spareSquareMarker(Side.TOP) == 0, "base game: a Hasty Square shows a blank marker (all four numbered ones belong to the track)");
       Piece bi = null; for (Piece p : b.pieces) if (p.side == Side.TOP && p.arm() == Arm.INFANTRY) { bi = p; break; }
-      bi.squareSlot = Game.HASTY_MARKER + 1;
-      check(b.freeSquareSlot(Side.TOP) == 1, "base game: its place is then taken (" + b.freeSquareSlot(Side.TOP) + ")");
+      bi.squareSlot = Game.HASTY_MARKER;
+      check(b.freeSquareSlot(Side.TOP) == 0, "base game: a Hasty Square takes no place on the track (" + b.freeSquareSlot(Side.TOP) + ")");
     }
     { // EPIC22 the bridge barricade
       Game g = game("EPIC22"); Hex br = g.scenario.barricadeHex;

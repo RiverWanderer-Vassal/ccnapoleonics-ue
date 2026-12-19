@@ -1772,7 +1772,7 @@ public final class Combat {
       Terrain t = g.board.terrain(inf.hex);
       if (t == Terrain.TOWN || t == Terrain.CHURCH || t == Terrain.MARSH) return false;
       if (g.board.hasFieldWorks(inf.hex) && g.board.fieldWorksBetween(inf.hex, cav.hex)) return false;
-      if (g.option(Game.SQ_SPARE) && !Inspired.on(g)) return g.spareSquareMarker(inf.side) >= 0;   // a spare marker, no place on the track
+      if (g.option(Game.SQ_SPARE) && !Inspired.on(g)) return true;   // any spare marker, never a place on the track
       return g.freeSquareSlot(inf.side) >= 0;
     }
     boolean canFormSquare(Game g, Piece inf, Piece cav) {
@@ -1903,7 +1903,7 @@ public final class Combat {
                   continue;
                 case HASTY_SQUARE: case BREAK_THE_SQUARE: {
                   if (Inspired.on(g)) { if (!du.inSquare()) spareSquare(g, du, a); else { a.tac = null; g.log("log.it.btsCancelled", Msg.p(a)); } break; }   // the modified card
-                  if (g.option(Game.SQ_SPARE)) { int k = g.spareSquareMarker(du.side); du.squareSlot = Game.HASTY_MARKER + k; g.log("log.hastySpare", Msg.p(du), k); break; }
+                  if (g.option(Game.SQ_SPARE)) { int k = g.spareSquareMarker(du.side); du.squareSlot = Game.HASTY_MARKER + k; g.log("log.hastySpare", Msg.p(du)); break; }
                   int i = g.freeSquareSlot(du.side); du.squareSlot = i + 1;
                   g.log("log.formsSquare", Msg.p(du), du.squareSlot); break;
                 }

@@ -2173,14 +2173,14 @@ public final class Game {
   public static final String SQ_1115 = "SQ_1115";
   /** An ordered unit in square may leave it under Fire and Hold too (squareToLeave). */
   public static final String SQ_FH = "SQ_FH";
-  /** Hasty Square on a spare square marker (Mark, 19 Dec 2026, Richard Borg's ruling): a Hasty Square takes no place on the
-   *  Square Track, only a square marker the track does not need (Epic: 5 and 6, and more as the track shrinks; any unused
-   *  marker will do). Medellín (squaremax + handloss): the Spanish track has as many places as the cap, one fewer than
+  /** Hasty Square on a spare square marker (Mark, 19 Dec 2026, Richard Borg's ruling): a Hasty Square never takes a place
+   *  on the Square Track and is never limited by it; any marker that can show a unit in square will do (shown with a
+   *  numbered marker the track does not use, else a blank one). Medellín (squaremax + handloss): the Spanish track has as many places as the cap, one fewer than
    *  the hand, so it shrinks with the hand towards 2. Games from 0.1.430. */
   public static final String SQ_SPARE = "SQ_SPARE";
   /** squareSlot of a unit in square under a spare marker for a Hasty Square: HASTY_MARKER + the marker's number. */
   public static final int HASTY_MARKER = 250;
-  public static boolean hastyMarker(Piece p) { return p.squareSlot > HASTY_MARKER && p.squareSlot < FlankMarch.DIE_SQUARE; }
+  public static boolean hastyMarker(Piece p) { return p.squareSlot >= HASTY_MARKER && p.squareSlot < FlankMarch.DIE_SQUARE; }
   /** Take Command (Mark, 17 Nov 2026, Rolica [t2.2.55]): an order the module moved to the Leader (TC_1115) goes back to a
    *  unit when the player orders another unit of the command. */
   public static final String TC_REVERT = "TC_REVERT";
@@ -3530,7 +3530,7 @@ public final class Game {
     if (option(SQ_SPARE) && trackSquares(s) >= places) return -1;   // a shrunken track (Medellín) may still hold squares past its end
     for (int i = 0; i < places; i++) {
       if (tr[i] != null) continue;
-      boolean used = false; for (Piece p : pieces) if (p.side == s && !p.gone && (p.squareSlot == i + 1 || p.squareSlot == HASTY_MARKER + i + 1)) used = true;
+      boolean used = false; for (Piece p : pieces) if (p.side == s && !p.gone && p.squareSlot == i + 1) used = true;
       if (!used) return i;
     }
     return -1;
@@ -3558,15 +3558,14 @@ public final class Game {
   }
   /** Square markers a side has: 1-4, and 5-6 in Epic and Grand Battles (or as many as its track has places). */
   int squareMarkers(Side s) { return Math.max(squareTrack.get(s).length, scenario.cols >= 20 ? 6 : 4); }
-  /** SQ_SPARE: the marker for a Hasty Square, -1 if none is spare. First one past the track's places, else any unused
-   *  marker whose place on the track is empty (that place is then taken until the square ends). */
+  /** SQ_SPARE: the number shown on a Hasty Square's marker: the first numbered marker past the track's places not on a
+   *  unit, else 0 (a blank marker). Never a place on the track, never a limit (Mark, 19 Dec 2026). */
   int spareSquareMarker(Side s) {
-    int places = squarePlaces(s), m = squareMarkers(s); Card[] tr = squareTrack.get(s);
+    int places = squarePlaces(s), m = squareMarkers(s);
     Set<Integer> used = new HashSet<>();
     for (Piece p : pieces) if (p.side == s && !p.gone) { if (p.squareSlot > 0 && p.squareSlot < 100) used.add(p.squareSlot); else if (hastyMarker(p)) used.add(p.squareSlot - HASTY_MARKER); }
     for (int k = places + 1; k <= m; k++) if (!used.contains(k)) return k;
-    for (int k = 1; k <= Math.min(places, m); k++) if (!used.contains(k) && tr[k - 1] == null) return k;
-    return -1;
+    return 0;
   }
 
   /** Building, walled garden or walled farm hexes (Garrison). */
