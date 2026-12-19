@@ -26,6 +26,7 @@ public final class GameFigures {
       f.banners[i] = g.banners(s);
       f.objective[i] = objectiveBanners(g, s);
       f.leaders[i] = leadersAndGuardLost(g, s);
+      f.guard[i] = guardLost(g, s);
       f.blocksLost[i] = blocksLost(start, g, s);
     }
     double[][] luck = luck(g);
@@ -61,6 +62,16 @@ public final class GameFigures {
     for (Piece p : g.pieces()) {
       if (p.side != s || !p.gone || p.exited || p.exitEnemy) continue;
       if (p.isLeader()) { if (!off.contains(p.id)) n++; continue; }
+      if (p.type == null || !p.type.traits.contains(Trait.GUARD) || p.type.arm == Arm.ARTILLERY) continue;
+      n += "OG".equals(p.type.code) ? 2 : 1;
+    }
+    return n;
+  }
+  /** Guard infantry or cavalry units lost (the Old Guard counts twice): the Guard part of {@link #leadersAndGuardLost}. */
+  public static int guardLost(Game g, Side s) {
+    int n = 0;
+    for (Piece p : g.pieces()) {
+      if (p.side != s || !p.gone || p.exited || p.exitEnemy || p.isLeader()) continue;
       if (p.type == null || !p.type.traits.contains(Trait.GUARD) || p.type.arm == Arm.ARTILLERY) continue;
       n += "OG".equals(p.type.code) ? 2 : 1;
     }

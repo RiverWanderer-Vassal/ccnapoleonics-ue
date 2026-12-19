@@ -90,10 +90,14 @@ public final class ViewOptions {
     EDGE_BANNERS("Victory Banners along the board edge (a block for each, hover for details)", true),
     EDGE_BANNER_STRENGTH("Victory Banners along the board edge: the strength of each block", true),
     LOG_INDEX("Battle log: the action index ([t3.2.57]: turn, phase, action) at the end of each action's first line", true),
-    MATCH_TB_LUCK("Match tie-break 1: luck ratio (the worse dice luck wins by more than 10 points)", true),
-    MATCH_TB_OBJECTIVES("Match tie-break 2: more objective banners (not Time Pressure)", true),
-    MATCH_TB_LEADERS("Match tie-break 3: fewer Leaders and Guard infantry or cavalry lost (Old Guard twice)", true),
-    MATCH_TB_BLOCKS("Match tie-break 4: fewer blocks lost", true),
+    // a Match's tie-breaks, together under one heading (More… › Game options › Match tie-breaks; Mark, 19 Dec 2026:
+    // "consolidate the tie breaks features")
+    MATCH_TB_LUCK("1. Dice luck: used only when the two players' luck differs by more than 10%; then the unluckier player wins", true),
+    MATCH_TB_OBJECTIVES("2. More objective banners (not Time Pressure)", true),
+    MATCH_TB_LEADERS("3. Fewer Leaders lost", true),
+    /** Guard lost counted with the Leaders (Mark, 19 Dec 2026: "Using guard as well as leaders should be a distinct option"). */
+    MATCH_TB_GUARD("Count Guard infantry and cavalry lost too (the Old Guard twice)", true),
+    MATCH_TB_BLOCKS("4. Fewer blocks lost", true),
     ACCESSIBLE_TEXT("Accessibility: full location descriptions (sections, boundary hexes)", HighContrast.on()),
     // Manual (#282 stage 3; Mark, 13 Nov 2026): its own Preferences tab and its own sub-menu in the game
     CLICK_O_MATIC("Manual: Click-o-Matic (click a unit to order it, again to mark it as attacker, then click the target; once more to cancel its order)", true),
@@ -104,7 +108,7 @@ public final class ViewOptions {
     /** The battlefield in its own window (#385): the window the next step needs comes to the front by itself. */
     BATTLE_FOLLOW("Battlefield in its own window: the window the next step needs comes to the front", false),
     /** Alpha test reports (Mark, 15 Nov 2026): at the end of each game, a report with all its logs to the public tracker. */
-    TEST_REPORTS("Alpha testing: at the end of each game, send a test report with its logs and comments to the issue tracker", true);
+    TEST_REPORTS("Alpha testing: offer a test report (logs and comments, to the issue tracker) when a game is closed", true);
     public final String label; public final boolean def;
     Opt(String l, boolean d) { label = l; def = d; }
     /** The label in the UI language ({@link #label} stays the English text for compatibility). */
@@ -139,7 +143,10 @@ public final class ViewOptions {
     PARENT.put(Opt.DICE_ON_BOARD, Opt.COMBAT_WINDOW); PARENT.put(Opt.RING_DICE, Opt.COMBAT_WINDOW);
     PARENT.put(Opt.CLOSEUP_FIGURES, Opt.BATTLE_CLOSEUP); PARENT.put(Opt.SOUND_KEY_ONLY, Opt.SOUND);
     PARENT.put(Opt.TILT_LABELS, Opt.TILT); PARENT.put(Opt.EDGE_BANNER_STRENGTH, Opt.EDGE_BANNERS);
+    PARENT.put(Opt.MATCH_TB_GUARD, Opt.MATCH_TB_LEADERS);
   }
+  /** A Match's tie-breaks, in the module's order (with the Guard's sub-option under the Leaders'). */
+  public static final List<Opt> MATCH_TIES = Collections.unmodifiableList(Arrays.asList(Opt.MATCH_TB_LUCK, Opt.MATCH_TB_OBJECTIVES, Opt.MATCH_TB_LEADERS, Opt.MATCH_TB_GUARD, Opt.MATCH_TB_BLOCKS));
   /** The group of a display preference, by its key (ccnue.&lt;OPT&gt;, or the key of a choice of several). */
   public static Group groupOfKey(String key) {
     String k = key == null ? "" : key.startsWith("ccnue.") ? key.substring(6) : key;
@@ -157,7 +164,7 @@ public final class ViewOptions {
   /** AUTO_LOG is no longer a choice: every game is logged (Mark, 5 Nov 2026); kept for -Dccnue.AUTO_LOG in tests. */
   /** Options about the game rather than the display (Preferences › Game set-up; in the game, More... › Game options). */
   public static final Set<Opt> GAME = EnumSet.of(Opt.QUICK_START, Opt.SOLO_SHOW_HANDS, Opt.PASS_AND_PLAY, Opt.SOLO_AUTO_DISCARD, Opt.SOLO_RANDOM_FIRST_STRIKE, Opt.AI_WHY, Opt.LOG_POINTERS, Opt.TEST_REPORTS,
-      Opt.MATCH_TB_LUCK, Opt.MATCH_TB_OBJECTIVES, Opt.MATCH_TB_LEADERS, Opt.MATCH_TB_BLOCKS);
+      Opt.MATCH_TB_LUCK, Opt.MATCH_TB_OBJECTIVES, Opt.MATCH_TB_LEADERS, Opt.MATCH_TB_GUARD, Opt.MATCH_TB_BLOCKS);
   /** Manual's own options (#282): Preferences › Manual, and More… › Manual in the game; never in the game record. */
   public static final Set<Opt> MANUAL = EnumSet.of(Opt.CLICK_O_MATIC, Opt.MANUAL_HINTS, Opt.MANUAL_HOVER, Opt.MANUAL_CORRECTION);
   private static final EnumMap<Opt, Boolean> vals = new EnumMap<>(Opt.class);

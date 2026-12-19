@@ -62,7 +62,9 @@ final class TestReports {
     if (g == null || g.historySize() < 2 || m.replayingLog()) return;
     String key = key(g);
     if (TestReportPrompt.actedIn(key)) return;   // cheap after the first
-    TestReportPrompt.acted(HOST, key, title(m, g, key), BugReports.scenario(), AutoLog.current);
+    // marked whatever the preference, so a crash (or Vassal dying) can always offer its report (Mark, 19 Dec 2026)
+    crashing = true;
+    try { TestReportPrompt.acted(HOST, key, title(m, g, key), BugReports.scenario(), AutoLog.current); } finally { crashing = false; }
   }
 
   /** The game is closing (File › Close, another game or log, Vassal quitting), its logs written: offer its report when
@@ -73,6 +75,7 @@ final class TestReports {
     Game g = m.game;
     if (g == null || m.replayingLog()) return;
     if (g.historySize() < 2) { TestReportPrompt.forget(HOST, key(g)); return; }
+    if (!HOST.wanted()) { TestReportPrompt.forget(HOST, key(g)); return; }   // no report at a close: the marker (kept for a crash) goes
     closingLog = log;   // the automatic log has just ended: its files are found by its name
     try { TestReportPrompt.offer(HOST, g.phase() == Game.Phase.OVER ? TestReportPrompt.Reason.OVER : TestReportPrompt.Reason.CLOSED, null); } finally { closingLog = null; }
   }
@@ -83,15 +86,21 @@ final class TestReports {
   static boolean crashed(Throwable thrown) {
     CCNUEModule m = CCNUEModule.getInstance();
     if (m == null || m.game == null) return false;
-    return TestReportPrompt.offer(HOST, TestReportPrompt.Reason.CRASH, thrown);
+    // a crash's report is always offered, whatever the Alpha testing preference says (Mark, 19 Dec 2026: "A report of a
+    // crash should always be offered"); the preference is for the report at a game's close
+    crashing = true;
+    try { return TestReportPrompt.offer(HOST, TestReportPrompt.Reason.CRASH, thrown); } finally { crashing = false; }
   }
+  /** While a crash's report is being offered (or a game marked as played, so that it can be): wanted whatever the preference. */
+  private static boolean crashing;
 
   private static boolean startedUp;
   /** Once a session, when the module is open: a game Vassal closed under last time is offered now. */
   static void startUp() {
     if (startedUp) return;
     startedUp = true;
-    TestReportPrompt.startUp(HOST);
+    crashing = true;   // a game Vassal closed under last time is a crash: offered whatever the preference (Mark, 19 Dec 2026)
+    try { TestReportPrompt.startUp(HOST); } finally { crashing = false; }
   }
 
   /** What core's test-report prompt needs from CCN UE. */
@@ -100,7 +109,7 @@ final class TestReports {
     @Override public boolean wanted() {
       CCNUEModule m = CCNUEModule.getInstance();
       // every player at the table may report (Mark, 16 Nov 2026); once one has, no one else is asked (Mark, 6 Dec 2026)
-      return !"off".equalsIgnoreCase(System.getProperty("ccnue.testReports", "")) && ViewOptions.on(ViewOptions.Opt.TEST_REPORTS) && m != null && !m.isObserver();
+      return !"off".equalsIgnoreCase(System.getProperty("ccnue.testReports", "")) && (crashing || ViewOptions.on(ViewOptions.Opt.TEST_REPORTS)) && m != null && !m.isObserver();
     }
     @Override public TestReportPrompt.Draft draft(TestReportPrompt.Reason why) {
       CCNUEModule m = CCNUEModule.getInstance();

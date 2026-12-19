@@ -6,6 +6,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Collections;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -36,39 +37,52 @@ final class EarlierModules {
     { "Commands & Colors: Napoleonics Epic & Grand Battles", "EPIC_V4" },
   };
 
-  private static volatile CompletableFuture<V5Export.Target> search;
+  private static volatile CompletableFuture<Set<V5Export.Target>> search;
 
   /** Starts the search in the background (once); call early, so the answer is there when the Quick setup opens. */
   static void start() {
     if (search != null) return;
     synchronized (EarlierModules.class) {
       if (search != null) return;
-      search = CompletableFuture.supplyAsync(EarlierModules::find);
+      search = CompletableFuture.supplyAsync(EarlierModules::findAll);
     }
   }
 
-  /** The classic module found, or null (none, or the search not done within {@code waitMs}). */
+  /** The classic module found (one opened here first), or null (none, or the search not done within {@code waitMs}). */
   static V5Export.Target found(long waitMs) {
+    Set<V5Export.Target> all = foundAll(waitMs);
+    return all.isEmpty() ? null : all.iterator().next();
+  }
+  /** Every classic module found (opened here first, then the library's), empty if none or the search not done in time. */
+  static Set<V5Export.Target> foundAll(long waitMs) {
     start();
-    try { return search.get(waitMs, TimeUnit.MILLISECONDS); } catch (Exception e) { return null; }
+    try { return search.get(waitMs, TimeUnit.MILLISECONDS); } catch (Exception e) { return Collections.emptySet(); }
   }
+  /** A v4 player (Mark, 19 Dec 2026: "default to v4 if v4 standard module is found but no standard v5 module"): the
+   *  standard v4 module found, the v5 module not (Epic v4 is neither). */
+  static boolean v4NotV5(Set<V5Export.Target> all) { return all.contains(V5Export.Target.V4) && !all.contains(V5Export.Target.V5); }
 
-  static V5Export.Target find() {
+  static V5Export.Target find() { Set<V5Export.Target> all = findAll(); return all.isEmpty() ? null : all.iterator().next(); }
+  static Set<V5Export.Target> findAll() {
+    Set<V5Export.Target> all = new LinkedHashSet<>();
     try {
-      V5Export.Target t = fromPrefsFiles(VASSAL.Info.getPrefsDir());
-      return t != null ? t : fromLibrary(libraryModules());
-    } catch (Exception | LinkageError e) { return null; }
+      all.addAll(fromPrefsFiles(VASSAL.Info.getPrefsDir()));
+      all.addAll(fromLibrary(libraryModules()));
+    } catch (Exception | LinkageError e) { /* what was found so far */ }
+    return all;
   }
 
-  /** A classic module that has its own preferences file (it has been opened on this computer), or null. */
-  static V5Export.Target fromPrefsFiles(File dir) {
-    if (dir == null) return null;
-    for (String[] n : NAMES) if (new File(dir, VASSAL.preferences.Prefs.sanitize(n[0])).isFile()) return V5Export.Target.valueOf(n[1]);
-    return null;
+  /** The classic modules that have their own preferences file (opened on this computer), in NAMES order. */
+  static Set<V5Export.Target> fromPrefsFiles(File dir) {
+    Set<V5Export.Target> all = new LinkedHashSet<>();
+    if (dir == null) return all;
+    for (String[] n : NAMES) if (new File(dir, VASSAL.preferences.Prefs.sanitize(n[0])).isFile()) all.add(V5Export.Target.valueOf(n[1]));
+    return all;
   }
 
-  /** The first classic module among these .vmod files (likely names first), or null. */
-  static V5Export.Target fromLibrary(List<File> files) {
+  /** The classic modules among these .vmod files (likely names first). */
+  static Set<V5Export.Target> fromLibrary(List<File> files) {
+    Set<V5Export.Target> all = new LinkedHashSet<>();
     List<File> likely = new ArrayList<>(), rest = new ArrayList<>();
     for (File f : files) {
       String n = f.getName().toLowerCase(Locale.ROOT);
@@ -81,10 +95,10 @@ final class EarlierModules {
       try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(f)) {
         if (z.getEntry("ccnue/vassal/CCNUEModule.class") != null) continue;   // this module itself, any build
         V5Export.Target t = V5Export.Target.of(z);
-        if (t != null) return t;
+        if (t != null) all.add(t);
       } catch (Exception e) { /* not a readable module: the next */ }
     }
-    return null;
+    return all;
   }
 
   /** The .vmod files in Vassal's module library (the Module Manager's list), read only. */

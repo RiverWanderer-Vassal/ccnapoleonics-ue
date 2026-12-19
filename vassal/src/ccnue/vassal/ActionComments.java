@@ -42,6 +42,8 @@ final class ActionComments {
   /** A comment line in the chat: name, kind, action (may be absent), text, index. */
   static final Pattern LINE = ccue.vassal.ActionComments.LINE;
   static final int ACTION_CHARS = ccue.vassal.ActionComments.ACTION_CHARS;
+  /** The public tracker the report service opens issues in. */
+  static final String ISSUES = "https://github.com/RiverWanderer-Vassal/vassal-module-issues";
 
   /** The comment window (event thread). */
   static void show(CCNUEModule m) {
@@ -61,7 +63,15 @@ final class ActionComments {
     JPanel mid = new JPanel(new BorderLayout(0, 6)); mid.add(kp, BorderLayout.NORTH); mid.add(new JScrollPane(text), BorderLayout.CENTER);
     p.add(mid, BorderLayout.CENTER);
     JLabel note = new JLabel("<html><div style='width:360px;color:#666'>" + esc(I18n.t("ui.comment.note")) + "</div></html>");
-    p.add(note, BorderLayout.SOUTH);
+    // reported at once by default (Mark, 19 Dec 2026: "should report immediately by default, deselectable via a check box
+    // (unless there's no connection to github, when the option is unchecked and greyed out) and the Issue number be
+    // recorded in chat"): ticked, unless the report service can't be reached (checked as the window opens)
+    JCheckBox now = new JCheckBox(I18n.t("ui.comment.reportNow"), reachable != Boolean.FALSE);
+    now.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.comment.reportNowTip")));
+    if (reachable == Boolean.FALSE) offline(now);
+    checkRelay(now);
+    JPanel south = new JPanel(new BorderLayout(0, 4)); south.add(now, BorderLayout.NORTH); south.add(note, BorderLayout.CENTER);
+    p.add(south, BorderLayout.SOUTH);
     JOptionPane op = new JOptionPane(p, JOptionPane.PLAIN_MESSAGE, JOptionPane.OK_CANCEL_OPTION, null,
         new Object[] { I18n.t("ui.comment.send"), I18n.t("ui.comment.cancel") }, null);
     Window owner = SwingUtilities.getWindowAncestor(m.holder);
@@ -78,7 +88,80 @@ final class ActionComments {
     if (!I18n.t("ui.comment.send").equals(v)) return;
     String said = text.getText().trim().replaceAll("\\s*\\n\\s*", " / ");
     if (said.isEmpty()) return;
-    post(line(KINDS[Math.max(0, kind.getSelectedIndex())], english, said, idx));
+    String k = KINDS[Math.max(0, kind.getSelectedIndex())];
+    post(line(k, english, said, idx));
+    if (now.isSelected() && now.isEnabled()) report(m, g, k, english, said, idx);
+  }
+
+  // ---------------------------------------------------------------- reported at once (Mark, 19 Dec 2026)
+
+  /** Could the report service be reached at the last check (null: not checked yet)? Reports go only through it (the
+   *  module never talks to GitHub itself: cc-ue-core docs/reporting.md), so "no connection to GitHub" is this. */
+  static volatile Boolean reachable;
+  private static volatile long checkedAt;
+  /** Asks the report service in the background (at most every 30 s); greys and unticks the box when it can't be reached. */
+  static void checkRelay(JCheckBox box) {
+    if (System.currentTimeMillis() - checkedAt < 30_000 && reachable != null) return;
+    Thread t = new Thread(() -> {
+      boolean ok;
+      try { ccue.vassal.ReportRelay.reported(TestReports.RELAY_MODULE, "000000"); ok = true; }
+      catch (ccue.vassal.ReportRelay.Failed f) { ok = f.status != 0; }   // an answer of any kind: it is there
+      reachable = ok; checkedAt = System.currentTimeMillis();
+      final boolean up = ok;
+      SwingUtilities.invokeLater(() -> { if (!up) offline(box); else if (!box.isEnabled()) { box.setEnabled(true); box.setSelected(true); box.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.comment.reportNowTip"))); } });
+    }, "comment report check");
+    t.setDaemon(true); t.start();
+  }
+  static void offline(JCheckBox box) { box.setSelected(false); box.setEnabled(false); box.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.comment.offline"))); }
+
+  /** The words of a comment's issue: the relay's feedback, from "In a game", with where it was made. */
+  static java.util.Map<String, String> fields(String scenario, String gameKey, String kind, String action, String text, String idx, String environment) {
+    java.util.Map<String, String> f = ccue.vassal.ReportRelay.fields();
+    f.put("feedback", text);
+    f.put("area", "In a game");
+    f.put("category", "Comment: " + ("bot".equals(kind) ? "Computer Opponent" : kind));
+    StringBuilder w = new StringBuilder(scenario == null ? "" : scenario);
+    if (gameKey != null) w.append(w.length() > 0 ? ", " : "").append("game #").append(gameKey);
+    if (idx != null) w.append(w.length() > 0 ? ", " : "").append("[").append(idx).append("]");
+    if (action != null) w.append(w.length() > 0 ? ", " : "").append("after: ").append(shorten(action, ACTION_CHARS));
+    f.put("where", w.toString());
+    f.put("environment", environment);
+    String home = System.getProperty("user.home");
+    if (home != null && home.length() > 1) f.replaceAll((x, v) -> v == null ? null : v.replace(home, "~"));   // the tracker is public
+    return f;
+  }
+  /** The issue's title: "[CCN UE 0.1.432] Comment (rules) [t3.2.57]: first words". */
+  static String title(String kind, String text, String idx) {
+    String first = text.split("\\R", 2)[0].trim();
+    return "[" + BugReports.MODULE + " " + CCNUEModule.VERSION + "] Comment (" + ("bot".equals(kind) ? "Computer Opponent" : kind) + ")"
+        + (idx == null ? "" : " [" + idx + "]") + ": " + shorten(first, 80);
+  }
+  /** The chat line naming the comment's issue, in English as the comment's own line (never a #comment line itself). */
+  static String issueLine(int issue, String url, String idx) { return "Comment" + (idx == null ? "" : " [" + idx + "]") + " reported: issue #" + issue + " " + url; }
+
+  /** Sends the comment as an issue in the background, with a picture of the battlefield; the chat names the issue. */
+  static void report(CCNUEModule m, Game g, String kind, String action, String text, String idx) {
+    String key; try { key = TestReports.key(g); } catch (RuntimeException e) { key = null; }
+    java.util.Map<String, String> f = fields(BugReports.scenario(), key, kind, action, text, idx, BugReports.environment());
+    String title = title(kind, text, idx);
+    List<ccue.vassal.ReportRelay.Attachment> files = new ArrayList<>();
+    try {
+      java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+      javax.imageio.ImageIO.write(m.flow.picture(g), "jpg", b);
+      if (b.size() > 0 && b.size() <= 2_000_000) files.add(new ccue.vassal.ReportRelay.Attachment("battlefield.jpg", b.toByteArray()));
+    } catch (Exception | Error e) { /* no picture: the words go on their own */ }
+    String email = ccue.vassal.Feedback.rememberedEmail();
+    Thread t = new Thread(() -> {
+      ccue.vassal.ReportRelay.Result r = null; String why = null;
+      try { r = ccue.vassal.ReportRelay.send(TestReports.RELAY_MODULE, "feedback", title, f, email, files); }
+      catch (ccue.vassal.ReportRelay.Failed x) { why = x.status == 0 ? x.getMessage() : x.status + ": " + x.getMessage(); if (x.status == 0) reachable = false; }
+      final ccue.vassal.ReportRelay.Result res = r; final String err = why;
+      SwingUtilities.invokeLater(() -> {
+        if (res != null) post(issueLine(res.issue, res.url != null ? res.url : ISSUES + "/issues/" + res.issue, idx));
+        else { GameModule gm = GameModule.getGameModule(); if (gm != null) gm.warn(I18n.t("ui.comment.notSent", err)); }
+      });
+    }, "comment report");
+    t.setDaemon(true); t.start();
   }
 
   /** The chat line for a comment (without the player's name, which VASSAL's chat puts in front). */
