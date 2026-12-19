@@ -943,6 +943,7 @@
  "res.retireHits": "{0|one:# hit|other:# hits} (cavalry symbols only)",
  "log.retire": "{0} will Retire and Reform. {1} rolls {2|one:# die|other:# dice}: {3} — {4|one:# hit|other:# hits}.",
  "log.formsSquare": "{0} forms square (marker {1}); a random Command card goes to the square track.",
+ "log.hastySpare": "{0} forms square with Hasty Square under a spare marker (no card, no place on the track).",
  "roll.squareFirst": "{0} (square) battles first",
  "roll.strikesFirst": "{0} strikes first",
  "log.squareFirst": "{0} in square battles first with {1|one:# die|other:# dice}: {2} — {3|one:# hit|other:# hits}, {4|one:# flag|other:# flags}.",

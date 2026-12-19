@@ -4107,7 +4107,7 @@ public final class BoardCanvas extends JComponent {
   static BufferedImage squareCounter(Game gm, Piece u) {
     if (u == null || !u.inSquare()) return null;
     Nation lead = gm == null ? u.nation : gm.scenario.sideNation.getOrDefault(u.side, u.nation);
-    BufferedImage sq = squareMarker(lead, u.squareSlot >= 300 ? Math.min(4, u.squareSlot - 300) : u.squareSlot >= 200 ? 0 : u.squareSlot >= 100 ? Math.min(4, u.squareSlot - 100) : u.squareSlot);
+    BufferedImage sq = squareMarker(lead, u.squareSlot >= 300 ? Math.min(4, u.squareSlot - 300) : Game.hastyMarker(u) ? u.squareSlot - Game.HASTY_MARKER : u.squareSlot >= 200 ? 0 : u.squareSlot >= 100 ? Math.min(4, u.squareSlot - 100) : u.squareSlot);
     if (u.squareSlot >= 100 && u.squareSlot < 200) { BufferedImage bm = Art.get("counter_BM.png"); if (bm != null) sq = bm; }
     return sq;
   }

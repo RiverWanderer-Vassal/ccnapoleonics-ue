@@ -141,7 +141,7 @@ public final class GamePanel extends JPanel {
     return true;
   }
   /** The slot the side's next square takes (the engine's: the first free one), or -1. */
-  static int nextSquareSlot(Game g, Side s) { int n = g.squareTrack(s).length; for (int i = 0; i < n; i++) if (freeSquareSlot(g, s, i)) return i; return -1; }
+  static int nextSquareSlot(Game g, Side s) { return g.nextSquarePlace(s); }
   /** The hand window's Square Action icon: the side's own square marker, its lead army's colours, numbered for the
    *  square it would form next (Mark, 6 Dec 2026: "use side's main nation's square marker in the Square Action button
    *  (hand window)"); null without a game, so the caller keeps its generic icon. */

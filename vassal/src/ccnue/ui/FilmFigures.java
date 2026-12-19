@@ -31,7 +31,7 @@ public final class FilmFigures {
       switch (m.key) {
         case "log.turn": if (o != null) turns[ix(o)]++; break;
         case "log.playsFirstStrike": if (o != null) fs[ix(o)]++; break;
-        case "log.formsSquare": if (p != null) squares[ix(p.side)]++; break;
+        case "log.formsSquare": case "log.hastySpare": if (p != null) squares[ix(p.side)]++; break;
         case "log.meleeAttackCA": case "log.bonusAttackCA": if (p != null) ca[ix(p.side)]++; break;
         case "log.ignoresFlags": if (p != null) ignored[ix(p.side)] += m.args.length > 1 && m.args[1] instanceof Integer ? (Integer) m.args[1] : 1; break;
         case "log.retreatsTo": case "log.retiresTo": case "log.retreatsOntoLeader": case "log.retiresOntoLeader": if (p != null) retreats[ix(p.side)]++; break;

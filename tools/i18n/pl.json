@@ -943,6 +943,7 @@
  "res.retireHits": "{0|one:# trafienie|few:# trafienia|many:# trafień|other:# trafień} (tylko symbole kawalerii)",
  "log.retire": "{0} wykona wycofanie i przegrupowanie. {1} rzuca {2|one:# kością|few:# kośćmi|many:# kośćmi|other:# kośćmi}: {3} — {4|one:# trafienie|few:# trafienia|many:# trafień|other:# trafień}.",
  "log.formsSquare": "{0} formuje czworobok (znacznik {1}); losowa karta rozkazu trafia na tor czworoboków.",
+ "log.hastySpare": "{0} formuje czworobok kartą Pospieszny czworobok pod zapasowym znacznikiem (bez karty i miejsca na torze).",
  "roll.squareFirst": "{0} (w czworoboku) walczy jako pierwsza",
  "roll.strikesFirst": "{0} uderza jako pierwsza",
  "log.squareFirst": "{0} w czworoboku walczy jako pierwsza, rzucając {1|one:# kością|few:# kośćmi|many:# kośćmi|other:# kośćmi}: {2} — {3|one:# trafienie|few:# trafienia|many:# trafień|other:# trafień}, {4|one:# flaga|few:# flagi|many:# flag|other:# flag}.",

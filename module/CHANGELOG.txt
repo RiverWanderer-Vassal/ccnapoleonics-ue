@@ -1,3 +1,15 @@
+0.1.431 (19 Dec 2026) - Hasty Square never limited by the Square Track
+- Correction to 0.1.430 (Mark, 19 Dec 2026): a Hasty Square may always be played, whatever the Square Track holds; its
+  marker is any spare one (numbered if the track does not use that number, else blank) and never takes a place.
+
+0.1.430 (19 Dec 2026) - Hasty Square on a spare marker; Medellín's Spanish square track
+- Hasty Square never takes a place on the Square Track and is never limited by it: the unit goes into square under
+  any spare marker (a numbered one the track does not use, such as 5 or 6 in Epic, else a blank one). Before, it took
+  the next free place, as a Command card would, and could not be played when the track was full (Mark, 19 Dec 2026,
+  Richard Borg's ruling). New games; saved games play on as they were.
+- Medellín: the Spanish Square Track shows 4 places, the scenario's limit, not 5, and loses a place each time the
+  Spanish hand loses a card, down to 2. A Hasty Square is still possible with four Spanish squares formed by cards.
+
 0.1.429 (19 Dec 2026) - Square markers on the ground
 - A unit in square shows its square marker under the unit, never over the blocks or figures: in the clearest spot of
   its hex nearest the upper left, as far in sight as the hex allows.

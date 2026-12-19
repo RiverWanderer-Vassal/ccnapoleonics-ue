@@ -1772,6 +1772,7 @@ public final class Combat {
       Terrain t = g.board.terrain(inf.hex);
       if (t == Terrain.TOWN || t == Terrain.CHURCH || t == Terrain.MARSH) return false;
       if (g.board.hasFieldWorks(inf.hex) && g.board.fieldWorksBetween(inf.hex, cav.hex)) return false;
+      if (g.option(Game.SQ_SPARE) && !Inspired.on(g)) return true;   // any spare marker, never a place on the track
       return g.freeSquareSlot(inf.side) >= 0;
     }
     boolean canFormSquare(Game g, Piece inf, Piece cav) {
@@ -1786,7 +1787,7 @@ public final class Combat {
       else if (g.solo == null && g.hands.get(inf.side).size() <= (TwoBoards.on(g) ? 1 : Epic.on(g) ? (g.option(SQUARE_KEEPS_CARD) ? 1 : 0) : 2)) return false;   // EPIC: a square even with one card in hand (new games, Mark's ruling of 6 Nov 2026: not the last card); McGilchrist two players: he keeps one
       if (g.board.hasFieldWorks(inf.hex) && g.board.fieldWorksBetween(inf.hex, cav.hex)) return false;
       Integer max = g.scenario.squareMax.get(inf.side);
-      if (max != null && g.cardSquares(inf.side) >= max) return false;   // EPIC16: the Spanish, four Command cards at a time
+      if (max != null && !g.option(Game.SQ_SPARE) && g.cardSquares(inf.side) >= max) return false;   // EPIC16: the Spanish, four Command cards at a time (SQ_SPARE: the track's places)
       return g.freeSquareSlot(inf.side) >= 0;
     }
 
@@ -1902,6 +1903,7 @@ public final class Combat {
                   continue;
                 case HASTY_SQUARE: case BREAK_THE_SQUARE: {
                   if (Inspired.on(g)) { if (!du.inSquare()) spareSquare(g, du, a); else { a.tac = null; g.log("log.it.btsCancelled", Msg.p(a)); } break; }   // the modified card
+                  if (g.option(Game.SQ_SPARE)) { int k = g.spareSquareMarker(du.side); du.squareSlot = Game.HASTY_MARKER + k; g.log("log.hastySpare", Msg.p(du)); break; }
                   int i = g.freeSquareSlot(du.side); du.squareSlot = i + 1;
                   g.log("log.formsSquare", Msg.p(du), du.squareSlot); break;
                 }

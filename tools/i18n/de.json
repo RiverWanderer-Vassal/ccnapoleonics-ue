@@ -943,6 +943,7 @@
  "res.retireHits": "{0|one:# Treffer|other:# Treffer} (nur Kavalleriesymbole)",
  "log.retire": "{0} wird ausweichen und sich neu formieren. {1} würfelt mit {2|one:# Würfel|other:# Würfeln}: {3} — {4|one:# Treffer|other:# Treffer}.",
  "log.formsSquare": "{0} bildet ein Karree (Marker {1}); eine zufällige Kommandokarte kommt auf die Karree-Leiste.",
+ "log.hastySpare": "{0} bildet mit der Karte Hastiges Karree ein Karree unter einem Ersatzmarker (keine Karte, kein Platz auf der Leiste).",
  "roll.squareFirst": "{0} (Karree) kämpft zuerst",
  "roll.strikesFirst": "{0} schlägt zuerst",
  "log.squareFirst": "{0} im Karree kämpft zuerst mit {1|one:# Würfel|other:# Würfeln}: {2} — {3|one:# Treffer|other:# Treffer}, {4|one:# Flagge|other:# Flaggen}.",

@@ -445,7 +445,7 @@ public final class Game {
   public void start(Set<String> options) { apply(startAction(options)); }
   /** The action that starts a game with these options (the host may give it a seed before applying it). */
   public static Action startAction(Set<String> options) {
-    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SCEN_1214); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); o.add(Epic.GU_ORDERS_ONLY); o.add(Epic.GU_FIRST); o.add(Epic.ONE_PASS); o.add(Epic.ONE_PASS_ALL); }   // rule handling that changed: new games use the new way, saved games replay as they were
+    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SCEN_1214); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); o.add(Epic.GU_ORDERS_ONLY); o.add(Epic.GU_FIRST); o.add(Epic.ONE_PASS); o.add(Epic.ONE_PASS_ALL); o.add(SQ_SPARE); }   // rule handling that changed: new games use the new way, saved games replay as they were
     List<String> a = new ArrayList<>(); a.add("START"); a.addAll(o);
     return new Action(Action.Type.CONCEDE, a.toArray(new String[0]));
   }
@@ -727,7 +727,12 @@ public final class Game {
    *  Take Command card naming its section, multi-section cards) or when it is not played that way. */
   public List<Flank> epicSectionChoices(Card c) { return Epic.sectionChoices(this, c); }
   public List<Card> discardPile() { return Collections.unmodifiableList(discard); }
-  public Card[] squareTrack(Side s) { return squareTrack.get(s).clone(); }
+  public Card[] squareTrack(Side s) {
+    Card[] tr = squareTrack.get(s); if (!option(SQ_SPARE)) return tr.clone();
+    int n = squarePlaces(s);   // SQ_SPARE: the places the track has now, and any past them still holding a square
+    for (int i = n; i < tr.length; i++) { if (tr[i] != null) n = i + 1; for (Piece p : pieces) if (p.side == s && !p.gone && p.squareSlot == i + 1) n = i + 1; }
+    return Arrays.copyOf(tr, n);
+  }
   /** Grand Battles and the four-player two-board game: the seat whose hand gave the card on square slot {@code slot}
    *  (0-based; "CIC" for the Commander in Chief's), or null (the side's one hand). */
   public String squareOwner(Side s, int slot) { return squareOwner.get(s + ":" + slot); }
@@ -991,7 +996,7 @@ public final class Game {
    * replay as they were played. Options that only act at the start of a game do nothing once it has begun.
    */
   public static final List<String> UPGRADABLE = Collections.unmodifiableList(Arrays.asList(Tactics.TAC_TIMING, Tactics.TAC_TIMING2, Tactics.CFR_HEXES,
-      Combat.FALLBACK_STAY, Combat.FW_HALT, Tactics.CT_LAST, Combat.SQUARE_KEEPS_CARD, "ICONIC", "OBJ_HELD_START", Epic.ELAN_FIRST, "GU_ROLL", Combat.ROCKETS, Orders.ELAN_WILD, Combat.RU_MI_DOWN, Combat.CARDS_2611, Game.CA_COPY, Combat.LEADER_ONE, Combat.FW_TERRAIN, Overrides.PLACE_MOVES, Tactics.LIS_MOVE, Game.SHAKEDOWN_1110, Game.RULES_1110B, Game.SHAKEDOWN_1110C, Game.TC_1110, Game.ANSWERS_1110, Game.ANSWERS_1110B, Game.SCEN_1110, Game.IW_PRUSSIAN, Game.SCEN_1113, Game.SCEN_1114, Game.SCEN_1115, Game.SCEN_1116, Game.SCEN_1117, Game.SCEN_1118, Game.SCEN_1123, Game.SCEN_1123B, Game.SCEN_1123C, Game.FIX_1111, Game.FIX_1111B, Game.IFL_ENGINE, Game.IFL_HOLD, Game.FIX_1111C, Game.ANSWERS_1112, Game.VB_REOCCUPY, Game.TC_1115, Game.SQ_1115, Game.HTL_NEEDED, Game.FALLBACK_ONCE, Game.BLOCKED_IGNORE, Game.CT_OTHER_COPY, Game.STOP_HALT, Game.LBO_ORDERING, Game.FALLBACK_AFTER, Game.ONE_BATTLE, Game.SHORT_IGNORE, Game.MANUAL_ALL, Game.REACT_FIT, Game.SQ_FH, Game.TC_REVERT, Game.TAC_ENABLES, Game.MR_ANY_ORDER, Game.MANUAL_TOOLS, Game.MAJ_MORE, Game.CFR_ONE_LEADER, Game.TC_CHOICE, Game.OWN_STRENGTH, Game.REVIEW_1118, Game.FW_OUT, Game.FW_FRONT, Game.ROLL_FIRST, Game.GAR_FLAGS, Game.GAR_RETREAT, Game.LBO_CONVERT, Game.BB_NOCONFIRM, Game.ARR_FIRSTHEX, Game.IMP_KEEP, Game.ARR_MOVED, Epic.ELAN_FIRST_CA, GrandBattle.LEADERSHIP_SEC, Game.IIL_GROUND, Game.IIL_LIGHT, Epic.GU_ORDERS_ONLY, Epic.GU_FIRST, Epic.ONE_PASS, Epic.ONE_PASS_ALL));
+      Combat.FALLBACK_STAY, Combat.FW_HALT, Tactics.CT_LAST, Combat.SQUARE_KEEPS_CARD, "ICONIC", "OBJ_HELD_START", Epic.ELAN_FIRST, "GU_ROLL", Combat.ROCKETS, Orders.ELAN_WILD, Combat.RU_MI_DOWN, Combat.CARDS_2611, Game.CA_COPY, Combat.LEADER_ONE, Combat.FW_TERRAIN, Overrides.PLACE_MOVES, Tactics.LIS_MOVE, Game.SHAKEDOWN_1110, Game.RULES_1110B, Game.SHAKEDOWN_1110C, Game.TC_1110, Game.ANSWERS_1110, Game.ANSWERS_1110B, Game.SCEN_1110, Game.IW_PRUSSIAN, Game.SCEN_1113, Game.SCEN_1114, Game.SCEN_1115, Game.SCEN_1116, Game.SCEN_1117, Game.SCEN_1118, Game.SCEN_1123, Game.SCEN_1123B, Game.SCEN_1123C, Game.FIX_1111, Game.FIX_1111B, Game.IFL_ENGINE, Game.IFL_HOLD, Game.FIX_1111C, Game.ANSWERS_1112, Game.VB_REOCCUPY, Game.TC_1115, Game.SQ_1115, Game.HTL_NEEDED, Game.FALLBACK_ONCE, Game.BLOCKED_IGNORE, Game.CT_OTHER_COPY, Game.STOP_HALT, Game.LBO_ORDERING, Game.FALLBACK_AFTER, Game.ONE_BATTLE, Game.SHORT_IGNORE, Game.MANUAL_ALL, Game.REACT_FIT, Game.SQ_FH, Game.TC_REVERT, Game.TAC_ENABLES, Game.MR_ANY_ORDER, Game.MANUAL_TOOLS, Game.MAJ_MORE, Game.CFR_ONE_LEADER, Game.TC_CHOICE, Game.OWN_STRENGTH, Game.REVIEW_1118, Game.FW_OUT, Game.FW_FRONT, Game.ROLL_FIRST, Game.GAR_FLAGS, Game.GAR_RETREAT, Game.LBO_CONVERT, Game.BB_NOCONFIRM, Game.ARR_FIRSTHEX, Game.IMP_KEEP, Game.ARR_MOVED, Epic.ELAN_FIRST_CA, GrandBattle.LEADERSHIP_SEC, Game.IIL_GROUND, Game.IIL_LIGHT, Epic.GU_ORDERS_ONLY, Epic.GU_FIRST, Epic.ONE_PASS, Epic.ONE_PASS_ALL, Game.SQ_SPARE));
   /** The newer rule handling this game does not have yet (empty for games started on the current version). */
   public List<String> missingUpgrades() { List<String> l = new ArrayList<>(); if (turn > 0) for (String o : UPGRADABLE) if (!options.contains(o)) l.add(o); return l; }
   /** Tactician cards played in place (the UI's hand): see Tactics.inPlace / inPlaceWindow. */
@@ -2168,6 +2173,14 @@ public final class Game {
   public static final String SQ_1115 = "SQ_1115";
   /** An ordered unit in square may leave it under Fire and Hold too (squareToLeave). */
   public static final String SQ_FH = "SQ_FH";
+  /** Hasty Square on a spare square marker (Mark, 19 Dec 2026, Richard Borg's ruling): a Hasty Square never takes a place
+   *  on the Square Track and is never limited by it; any marker that can show a unit in square will do (shown with a
+   *  numbered marker the track does not use, else a blank one). Medellín (squaremax + handloss): the Spanish track has as many places as the cap, one fewer than
+   *  the hand, so it shrinks with the hand towards 2. Games from 0.1.430. */
+  public static final String SQ_SPARE = "SQ_SPARE";
+  /** squareSlot of a unit in square under a spare marker for a Hasty Square: HASTY_MARKER + the marker's number. */
+  public static final int HASTY_MARKER = 250;
+  public static boolean hastyMarker(Piece p) { return p.squareSlot >= HASTY_MARKER && p.squareSlot < FlankMarch.DIE_SQUARE; }
   /** Take Command (Mark, 17 Nov 2026, Rolica [t2.2.55]): an order the module moved to the Leader (TC_1115) goes back to a
    *  unit when the player orders another unit of the command. */
   public static final String TC_REVERT = "TC_REVERT";
@@ -3513,13 +3526,46 @@ public final class Game {
   }
   /** A square slot with no card and no square counter in use (Hasty Square places a counter without a card); -1 if none. */
   int freeSquareSlot(Side s) {
-    Card[] tr = squareTrack.get(s);
-    for (int i = 0; i < tr.length; i++) {
+    Card[] tr = squareTrack.get(s); int places = squarePlaces(s);
+    if (option(SQ_SPARE) && trackSquares(s) >= places) return -1;   // a shrunken track (Medellín) may still hold squares past its end
+    for (int i = 0; i < places; i++) {
       if (tr[i] != null) continue;
       boolean used = false; for (Piece p : pieces) if (p.side == s && !p.gone && p.squareSlot == i + 1) used = true;
       if (!used) return i;
     }
     return -1;
+  }
+  /** The track place the side's next square by a Command card takes, or -1 (for the UI). */
+  public int nextSquarePlace(Side s) { return freeSquareSlot(s); }
+  /** Units in square on the side's Square Track (its card there, or lost to Medellín's hand loss). */
+  int trackSquares(Side s) {
+    int n = 0; Card[] tr = squareTrack.get(s);
+    for (int i = 0; i < tr.length; i++) { boolean used = tr[i] != null; for (Piece p : pieces) if (p.side == s && !p.gone && p.squareSlot == i + 1) used = true; if (used) n++; }
+    return n;
+  }
+  /** Places on the side's Square Track now. SQ_SPARE: a squaremax caps it, and with handloss it is one fewer than the
+   *  hand as the hand shrinks (Medellín: 4, then down to 2). Otherwise the whole track. */
+  public int squarePlaces(Side s) {
+    int n = squareTrack.get(s).length;
+    if (!option(SQ_SPARE)) return n;
+    Integer max = scenario.squareMax.get(s); if (max != null) n = Math.min(n, max);
+    int[] hl = scenario.handLoss.get(s);
+    if (hl != null) {
+      int hand = Solo.cdg(this) ? solo.level(this, s) : scenario.cards.get(s) - handLost.getOrDefault(s, 0);
+      n = Math.min(n, Math.max(hl[1], hand) - 1);
+    }
+    return Math.max(0, n);
+  }
+  /** Square markers a side has: 1-4, and 5-6 in Epic and Grand Battles (or as many as its track has places). */
+  int squareMarkers(Side s) { return Math.max(squareTrack.get(s).length, scenario.cols >= 20 ? 6 : 4); }
+  /** SQ_SPARE: the number shown on a Hasty Square's marker: the first numbered marker past the track's places not on a
+   *  unit, else 0 (a blank marker). Never a place on the track, never a limit (Mark, 19 Dec 2026). */
+  int spareSquareMarker(Side s) {
+    int places = squarePlaces(s), m = squareMarkers(s);
+    Set<Integer> used = new HashSet<>();
+    for (Piece p : pieces) if (p.side == s && !p.gone) { if (p.squareSlot > 0 && p.squareSlot < 100) used.add(p.squareSlot); else if (hastyMarker(p)) used.add(p.squareSlot - HASTY_MARKER); }
+    for (int k = places + 1; k <= m; k++) if (!used.contains(k)) return k;
+    return 0;
   }
 
   /** Building, walled garden or walled farm hexes (Garrison). */

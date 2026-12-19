@@ -943,6 +943,7 @@
  "res.retireHits": "{0|other:#命中}（騎兵シンボルのみ）",
  "log.retire": "{0}は後退再編を行う。{1}はダイスを{2|other:#個}振った：{3} — {4|other:#命中}。",
  "log.formsSquare": "{0}は方陣を組んだ（マーカー{1}）。命令カード1枚が無作為に方陣トラックに置かれる。",
+ "log.hastySpare": "{0}は急造方陣で予備マーカーの方陣を組んだ（カードなし、トラックの枠も使わない）。",
  "roll.squareFirst": "{0}（方陣）が先に戦闘",
  "roll.strikesFirst": "{0}が先制攻撃",
  "log.squareFirst": "方陣を組んだ{0}がダイス{1|other:#個}で先に戦闘した：{2} — {3|other:#命中}、{4|other:旗#}。",

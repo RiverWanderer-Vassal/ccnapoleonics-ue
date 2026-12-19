@@ -943,6 +943,7 @@
  "res.retireHits": "{0|one:# treffer|other:# treffers} (alleen cavaleriesymbolen)",
  "log.retire": "{0} zal uitwijken en hergroeperen. {1} gooit {2|one:# dobbelsteen|other:# dobbelstenen}: {3} — {4|one:# treffer|other:# treffers}.",
  "log.formsSquare": "{0} vormt een carré (fiche {1}); een willekeurige bevelkaart gaat naar het carréspoor.",
+ "log.hastySpare": "{0} vormt met de kaart Haastig carré een carré onder een reservefiche (geen kaart, geen plaats op het spoor).",
  "roll.squareFirst": "{0} (carré) vecht eerst",
  "roll.strikesFirst": "{0} slaat eerst toe",
  "log.squareFirst": "{0} in carré vecht eerst met {1|one:# dobbelsteen|other:# dobbelstenen}: {2} — {3|one:# treffer|other:# treffers}, {4|one:# vlag|other:# vlaggen}.",

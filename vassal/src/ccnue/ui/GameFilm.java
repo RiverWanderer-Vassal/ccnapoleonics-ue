@@ -225,6 +225,7 @@ public final class GameFilm {
     CALLOUTS.put("log.leaderHit", new String[] { "ui.film.call.leaderLost", "red", "after" });
     CALLOUTS.put("log.leaderSurvives", new String[] { "ui.film.call.leaderSafe", "gold", "after" });
     CALLOUTS.put("log.formsSquare", new String[] { "ui.film.call.square", "gold", "before" });
+    CALLOUTS.put("log.hastySpare", new String[] { "ui.film.call.square", "gold", "before" });
     CALLOUTS.put("log.fmSquare", new String[] { "ui.film.call.square", "gold", "before" });
     CALLOUTS.put("log.playsFirstStrike", new String[] { "ui.film.call.firstStrike", "gold", "before" });
     CALLOUTS.put("log.strikesFirst", new String[] { "ui.film.call.firstStrike", "gold", "before" });   // a Tactician's First Strike, Canister, Coup de Main

@@ -943,6 +943,7 @@
  "res.retireHits": "{0|one:# træffer|other:# træffere} (kun kavalerisymboler)",
  "log.retire": "{0} vil trække sig tilbage og omgruppere. {1} slår {2|one:# terning|other:# terninger}: {3} — {4|one:# træffer|other:# træffere}.",
  "log.formsSquare": "{0} danner karré (markør {1}); et tilfældigt kommandokort lægges på karrésporet.",
+ "log.hastySpare": "{0} danner karré med Hastig karré-kortet under en ekstra markør (intet kort, ingen plads på sporet).",
  "roll.squareFirst": "{0} (karré) kæmper først",
  "roll.strikesFirst": "{0} slår først",
  "log.squareFirst": "{0} i karré kæmper først med {1|one:# terning|other:# terninger}: {2} — {3|one:# træffer|other:# træffere}, {4|one:# flag|other:# flag}.",

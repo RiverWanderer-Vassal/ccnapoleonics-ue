@@ -943,6 +943,7 @@
  "res.retireHits": "{0|one:# touche|other:# touches} (symboles cavalerie uniquement)",
  "log.retire": "{0} va se replier et se reformer. {1} lance {2|one:# dé|other:# dés} : {3} — {4|one:# touche|other:# touches}.",
  "log.formsSquare": "{0} forme le carré (marqueur {1}) ; une carte de commandement tirée au hasard va sur la piste des carrés.",
+ "log.hastySpare": "{0} forme le carré avec la carte Carré précipité sous un marqueur supplémentaire (ni carte ni case sur la piste).",
  "roll.squareFirst": "{0} (en carré) combat en premier",
  "roll.strikesFirst": "{0} frappe en premier",
  "log.squareFirst": "{0}, en carré, combat en premier avec {1|one:# dé|other:# dés} : {2} — {3|one:# touche|other:# touches}, {4|one:# drapeau|other:# drapeaux}.",
