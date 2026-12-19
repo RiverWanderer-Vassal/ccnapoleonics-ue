@@ -1,3 +1,26 @@
+0.1.440 (19 Dec 2026) - Tutorial: Using the module for Generals, Marshals & Tacticians; getting help and telling us
+- Help › Tutorial has a new course, "Using the module: Generals, Marshals & Tacticians" (Mark, 19 Dec 2026: "Do gm&t
+  next"; "It is prereq for epic and gb"), listed before the EPIC and Grand Battles courses, which take it as read; five
+  lessons in the order of the expansion's rule book, each with a Try it yourself:
+  1. Playing with Generals, Marshals & Tacticians: the scenario browser's Command deck list (90 or 75 cards), what the
+     deck brings, and each side's starting Tactician cards.
+  2. Garrisons and the Grand Battery: leaving a Garrison in a town, and two batteries firing as one.
+  3. Take Command cards: the Leader first, then a chain of up to 3 linked hexes, in any section.
+  4. Tactician cards on your turn: a card on an ordered unit after the orders, a card as a unit battles, one card a
+     unit, and which Command cards draw a Tactician card at the end of the turn.
+  5. The enemy's turn and the Default Action: First Strike against a charge, then a Leader moved up to 3 hexes for a
+     discarded card. The courses list no longer shows "Generals, Marshals & Tacticians (coming)".
+- The EPIC course's lesson 4 is now "Tactician cards in EPIC": what EPIC adds (Corps Command Stars left unused draw a
+  Tactician card), and no longer teaches the cards themselves.
+- The "Using the module" course ends with a new lesson, "Getting help, and telling us" (Mark, 19 Dec 2026: "a lesson in
+  getting help, submitting issues and suggestions and reporting game results"): Help › Rules and Help › Ask AI, F8
+  comments reported at once, Help › Report an issue…, Help › Submit and the Feedback… buttons, the test report offered
+  as a game closes, and Report a game. Lesson 8 no longer covers reporting an issue; lesson 9 leads on to the new one.
+- Lessons can wait for the scenario browser's Command deck list, Help › Ask AI, Report an issue… and Submit, check an
+  action made ("did"), and count the Tactician cards held ("tacheld"); a lesson's Grand Battery is offered like any
+  attack.
+- Built on 0.1.439.
+
 0.1.439 (19 Dec 2026) - Tutorial: Using the module for EPIC with 4 to 8 players, and for Grand Battles
 - Help › Tutorial has a new course, "Using the module: EPIC with 4 to 8 players" (Mark, 19 Dec 2026: lessons for the
   other game formats), five lessons, each with a Try it yourself; each puts you in a seat of your own:

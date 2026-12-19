@@ -49,7 +49,7 @@ done: The module stops: you hold a card that may be played on an ordered unit no
 step:
 point: name:coach.hand
 say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
-say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>Let it pass</b> would keep
+say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
 say: it for later.)
 do: RESPOND|TAC:INFANTRY_FORWARD_LEADER:@6,7
 done: The card lies on the unit for the rest of the turn.

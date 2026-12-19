@@ -46,7 +46,7 @@ step:
 point: name:coach.hand
 say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, so its Tactician cards are played just as
 say: that course shows: the module stops at each moment one of yours may be played. EPIC adds more ways to <b>draw</b>
-say: them. You hold one now, <b>Hasty Square</b>: watch the count under <b>Tacticians</b> in your hand.
+say: them. You hold one now, <b>Hasty Square</b>: watch how many you hold by the end of the turn.
 
 step:
 say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
