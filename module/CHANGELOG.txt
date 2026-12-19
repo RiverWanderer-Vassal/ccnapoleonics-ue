@@ -1,3 +1,12 @@
+0.1.432 (19 Dec 2026) - Vassal veterans found by their earlier module
+- Quick setup, "Have you played Commands & Colors before?": on a computer that already has a classic CCN module
+  (v4, Epic v4 or v5), the answer starts on "I've played it on Vassal" (Mark, 19 Dec 2026). The module looks first for
+  the classic module's own preferences in Vassal's preferences folder (it has been opened there), then through Vassal's
+  module library, opening only each module's small moduledata entry. It looks once, in the background at start-up, so
+  the Quick setup does not wait. Only the starting answer changes; the board's look stays as chosen.
+- Making a v4 or v5 log now also finds the v4 or v5 module in Vassal's module library when none was chosen (it read
+  the library list under the wrong name).
+
 0.1.431 (19 Dec 2026) - Hasty Square never limited by the Square Track
 - Correction to 0.1.430 (Mark, 19 Dec 2026): a Hasty Square may always be played, whatever the Square Track holds; its
   marker is any spare one (numbered if the track does not use that number, else blank) and never takes a place.

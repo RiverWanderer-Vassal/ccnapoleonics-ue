@@ -455,11 +455,7 @@ final class AutoLog {
     if (chosen != null) return chosen.isFile() ? chosen : null;
     File best = null; String bestVer = null;
     try {
-      String list = VASSAL.preferences.Prefs.getGlobalPrefs().getStoredValue("modules");
-      if (list == null) return null;
-      VASSAL.tools.SequenceEncoder.Decoder sd = new VASSAL.tools.SequenceEncoder.Decoder(list, ',');
-      while (sd.hasMoreTokens()) {
-        File f = new File(sd.nextToken());
+      for (File f : EarlierModules.libraryModules()) {   // the Module Manager's list ("Modules": "modules" alone found nothing)
         String ver = legacyVersion(f, want);
         if (ver != null && (bestVer == null || compareVersions(ver, bestVer) > 0)) { best = f; bestVer = ver; }
       }
@@ -483,11 +479,7 @@ final class AutoLog {
     if (v5Chosen != null) return v5Chosen.isFile() ? v5Chosen : null;
     File best = null; String bestVer = null;
     try {
-      String list = VASSAL.preferences.Prefs.getGlobalPrefs().getStoredValue("modules");
-      if (list == null) return null;
-      VASSAL.tools.SequenceEncoder.Decoder sd = new VASSAL.tools.SequenceEncoder.Decoder(list, ',');
-      while (sd.hasMoreTokens()) {
-        File f = new File(sd.nextToken());
+      for (File f : EarlierModules.libraryModules()) {   // the Module Manager's list ("Modules": "modules" alone found nothing)
         String ver = v5Version(f);
         if (ver != null && (bestVer == null || compareVersions(ver, bestVer) > 0)) { best = f; bestVer = ver; }
       }
