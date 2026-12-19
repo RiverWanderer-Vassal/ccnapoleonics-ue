@@ -1,3 +1,12 @@
+0.1.442 (20 Dec 2026) - Alpha test build: a sample of scenarios, locked until the tester signs in
+- A new build, CCNapoleonicsUltimate-Alpha.vmod (tools/package.sh <ver> --alpha), carries only the alpha sample
+  (Mark, 19 Dec 2026: five base game scenarios and the Vimeiro Epic): Roliça, Vimeiro, Corunna, Bussaco, Salamanca
+  and Epic Vimeiro. No other scenario is in the file.
+- The sample's scenario files are encrypted (AES-256-GCM, one key per wave). The keys come from the Fair Play server
+  after Discord sign-in, for everyone, an invited group (invite code) or named testers, and are kept for offline play.
+  Tools › Alpha access… signs in, enters an invite code or checks again; it opens by itself at start when no key is held.
+- Core v0.102.0 (AlphaContent, AlphaAccess). Full builds are unchanged.
+
 0.1.441 (19 Dec 2026) - Tutorial: Using the module for the Army expansions and Grand Battles first edition
 - Help › Tutorial has a new course, "Using the module: Army expansions", listed after the practice exercises and before
   Generals, Marshals & Tacticians, in the order the expansions came out; four lessons, each with a Try it yourself:

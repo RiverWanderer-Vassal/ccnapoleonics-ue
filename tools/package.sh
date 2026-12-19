@@ -17,7 +17,10 @@
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd); V=${VASSAL_LIB:-$("$(dirname "$0")/vassal-lib.sh")}
 VER=${1:-0.0.0}; GUEST=""; [ "$2" = "--guest" ] && GUEST=1; PUB=""; [ "$2" = "--public" ] && PUB=1
-OUT=CCNapoleonicsUltimate.vmod; [ -n "$GUEST" ] && OUT=CCNapoleonicsUltimate-Guest.vmod; [ -n "$PUB" ] && OUT=CCNapoleonicsUltimate-Public.vmod
+# the alpha build (Mark, 19 Dec 2026: "Only the limited scenarios are there and they are encrypted"): the full build with
+# only the scenarios of tools/alpha/<wave>.txt, locked by tools/alpha/lock.py (keys: ALPHA_KEYS_FILE, private), no source
+ALPHA=""; [ "$2" = "--alpha" ] && { ALPHA=1; ALPHA_WAVES=${ALPHA_WAVES:-w0}; ALPHA_KEYS_FILE=${ALPHA_KEYS_FILE:-$HOME/.config/ccue/alpha-keys.json}; [ -f "$ALPHA_KEYS_FILE" ] || { echo "no alpha keys at $ALPHA_KEYS_FILE (set ALPHA_KEYS_FILE)"; exit 1; }; }
+OUT=CCNapoleonicsUltimate.vmod; [ -n "$GUEST" ] && OUT=CCNapoleonicsUltimate-Guest.vmod; [ -n "$PUB" ] && OUT=CCNapoleonicsUltimate-Public.vmod; [ -n "$ALPHA" ] && OUT=CCNapoleonicsUltimate-Alpha.vmod
 # the public build "for v4 players" or "for v5 players" (Mark, 23 Nov 2026: "downloaded and catalogued as such but ...
 # execute as a module of one unified name"): --public --style V4|V5. The same module (name, room, saves) with the first
 # opening's style question answered (ccnue/style-preset.txt); the library lists it by its own name, as the Guest
@@ -63,6 +66,7 @@ if [ -n "$GUEST" ]; then
   for c in HeuristicBot LookaheadBot TurnPlanner Ismcts LearnedScore RandomPlayer SeatBots BattlePlan EvalFeatures; do rm -f $ROOT/build/vmod/ccnue/engine/$c.class $ROOT/build/vmod/ccnue/engine/$c\$*.class; done
   for c in Lookahead Fit Features Match Cases Record Candidate Guard Search TrainingData AiReply RulesSoak; do rm -f $ROOT/build/vmod/ccue/ai/$c.class $ROOT/build/vmod/ccue/ai/$c\$*.class; done
 fi
+[ -n "$ALPHA" ] && python3 $ROOT/tools/alpha/lock.py $ROOT/build/vmod "$ALPHA_KEYS_FILE" "$ROOT/build/mod:$V/*" $ALPHA_WAVES
 # the public build: what it leaves out (the computer players, their plans, the figures and the computer players' avatars, the source)
 PUB_GONE='^ccnue/plans/|^ccnue/engine/(HeuristicBot|LookaheadBot|TurnPlanner|Ismcts|LearnedScore|RandomPlayer|SeatBots|BattlePlan|EvalFeatures)[.$]|^ccue/ai/(Lookahead|Fit|Features|Match|Cases|Record|Candidate|Guard|Search|TrainingData|AiReply|RulesSoak)[.$]|^src/|^art/fig_|^art/avatar_|^art/cdg_rules_'
 if [ -n "$PUB" ]; then
@@ -104,6 +108,8 @@ elif [ -n "$PUB" ]; then
     GN=""; for L in en da de es fr it ja ko nl pl zh; do GN="$GN  <name lang=\"$L\">$LBL</name>\n"; done
     sed -i "s|^\(  <name>[^<]*</name>\)\$|\1\n${GN%\\n}|" $ROOT/build/vmod/moduledata
   fi
+elif [ -n "$ALPHA" ]; then
+  SRC=""   # no source in the alpha (the code is public on GitHub; the module stays small)
 else
   mkdir -p $ROOT/build/vmod/src && (cd $ROOT && tar cf - engine/src core vassal/src engine/test module harness $(ls tools/*.py tools/*.sh tools/i18n/*.py tools/scen/*.py tools/rules/*.py 2>/dev/null)) | (cd $ROOT/build/vmod/src && tar xf -)   # the code only (the tools' data stays in the repository)
   SRC=src
@@ -130,17 +136,23 @@ if command -v xvfb-run >/dev/null 2>&1; then
   rm -rf "$LH"
   # the board never runs ahead of the game (core standard, cause before effect, 14 Dec 2026): random games through every
   # intake (the module's step queue: bursts, a log, the computer player, clicks), dice on the battlefield, real time
-  if [ -z "$GUEST$PUB" ] && [ "${SKIP_VISUAL_SYNC:-}" != 1 ]; then
+  if [ -z "$GUEST$PUB$ALPHA" ] && [ "${SKIP_VISUAL_SYNC:-}" != 1 ]; then
     VS=$(mktemp -d); javac -nowarn -cp "$ROOT/build/mod:$V/*" -d $VS $ROOT/harness/VisualSyncCheck.java 2>&1 | grep -v "Picked up" || true
     VSR=$(cd $ROOT && timeout 900 xvfb-run -a java -Dccnue.art=art -cp "$VS:$ROOT/build/mod:$V/*" ccnue.ui.VisualSyncCheck 20 2>&1 | grep -E "^(INTAKES|VISUAL SYNC|FAIL)")
     echo "$VSR"; rm -rf "$VS"
     echo "$VSR" | grep -q "VISUAL SYNC OK" || { echo "THE BOARD RAN AHEAD OF THE GAME (harness/VisualSyncCheck), build refused"; rm -f $ROOT/build/$OUT; exit 1; }
-  elif [ -z "$GUEST$PUB" ]; then echo "VISUAL SYNC CHECK SKIPPED (SKIP_VISUAL_SYNC=1): say so in the PR"; fi
+  elif [ -z "$GUEST$PUB$ALPHA" ]; then echo "VISUAL SYNC CHECK SKIPPED (SKIP_VISUAL_SYNC=1): say so in the PR"; fi
 fi
 if [ -n "$PUB" ]; then   # the public build: no computer player, no figures, no source
   BAD=$(unzip -Z1 $ROOT/build/$OUT | grep -E "$PUB_GONE" || true)
   [ -z "$BAD" ] || { echo "COMPUTER PLAYER, FIGURES OR SOURCE IN THE PUBLIC BUILD, build refused:"; echo "$BAD" | head; rm -f $ROOT/build/$OUT; exit 1; }
   echo "Public build: no computer players, no figures, no source: OK"
+  exit 0
+fi
+if [ -n "$ALPHA" ]; then   # the alpha: only its scenarios, every one locked; no source
+  BAD=$(unzip -Z1 $ROOT/build/$OUT | grep -E '^src/|^ccnue/scenarios/.*\.txt$' | grep -vE '^ccnue/scenarios/index\.txt$' || true)
+  [ -z "$BAD" ] || { echo "AN UNLOCKED SCENARIO OR SOURCE IN THE ALPHA, build refused:"; echo "$BAD" | head; rm -f $ROOT/build/$OUT; exit 1; }
+  echo "Alpha build: $(unzip -Z1 $ROOT/build/$OUT | grep -c '^ccnue/scenarios/.*\.enc$') locked scenario files, nothing unlocked, no source: OK"
   exit 0
 fi
 if [ -n "$GUEST" ]; then   # the Guest can set up nothing: no set-up class, no library, no computer player, no source
