@@ -1,3 +1,16 @@
+0.1.433 (19 Dec 2026) - Comments reported at once; Match tie-breaks together
+- Comment on the last action (F8, the speech-bubble button, More…): the comment is now reported at once on the issue
+  tracker, with a picture of the battlefield, and the chat names its issue ("Comment [t3.2.57] reported: issue #123").
+  A tick box in the window, on by default, leaves it in the chat and the game's test report only; with no connection
+  to the issue tracker the box is unticked and greyed (Mark, 19 Dec 2026).
+- More… › Game options: the Match tie-breaks are together in one sub-menu, Match tie-breaks, in the order they are
+  tried, and under one heading in Preferences › Game set-up. Dice luck now says that it is used only when the two
+  players' luck differs by more than 10%. Counting the Guard with the Leaders is a choice of its own, under "3. Fewer
+  Leaders lost" (on, as before). A Match whose first game was played on an earlier version reads as before.
+- More…: Ask an AI… is gone from the menu (Help › Ask AI stays).
+- A crash's report is always offered, whatever Preferences › Game set-up › Alpha testing says; that tick now covers
+  only the report offered when a game is closed.
+
 0.1.432 (19 Dec 2026) - Vassal veterans found by their earlier module
 - Quick setup, "Have you played Commands & Colors before?": on a computer that already has a classic CCN module
   (v4, Epic v4 or v5), the answer starts on "I've played it on Vassal" (Mark, 19 Dec 2026). The module looks first for

@@ -88,7 +88,7 @@ public class GameFlowCheck {
     check(res.banners[0] == res.banners[1] ? res.decidedBy != null || res.winner < 0 : res.winner == (res.banners[0] > res.banners[1] ? 0 : 1) && res.decidedBy == null, "Match winner " + res.winner + (res.decidedBy == null ? " on banners" : " by " + res.decidedBy));
 
     // ---- the game-over table follows the Match window's order (Mark, 11 Nov 2026): banners, then luck, objective, Leaders, blocks
-    { List<String> labels = new ArrayList<>(); for (ccnue.ui.EndDialog.Row r : GameFlow.scoreRows(f1, 10)) labels.add(r.label);
+    { List<String> labels = new ArrayList<>(); for (ccnue.ui.EndDialog.Row r : GameFlow.scoreRows(f1, 10, true)) labels.add(r.label);
       check(labels.equals(Arrays.asList(ccnue.ui.I18n.t("ui.flow.row.banners", 10), ccnue.ui.I18n.t("ui.flow.row.luck"), ccnue.ui.I18n.t("ui.flow.row.objective"), ccnue.ui.I18n.t("ui.flow.row.leaders"), ccnue.ui.I18n.t("ui.flow.row.blocks"))), "game-over rows in the Match order: " + labels); }
 
     // ---- the tie-breaks, one by one (made-up figures: level on banners)
@@ -107,6 +107,14 @@ public class GameFlowCheck {
     Figures hx = fig(5, 5, 1, 1, 3, 2, 20, 20, 30, 30, 30, 30);   // player A lost 3 (Old Guard twice), B 2
     MatchScore.Result hr = MatchScore.decide(hx, y, EnumSet.allOf(Tie.class));
     check(hr.decidedBy == Tie.LEADERS && hr.winner == 1, "tie 3: fewer Leaders and Guard lost wins");
+    // the Guard counted with the Leaders, or not: its own choice (Mark, 19 Dec 2026)
+    Figures gx = fig(5, 5, 1, 1, 3, 2, 20, 20, 30, 30, 30, 30); gx.guard[0] = 2;   // over both games A lost 3 Leaders and the Old Guard (2), B 4 Leaders
+    MatchScore.Result gw = MatchScore.decide(gx, y, EnumSet.allOf(Tie.class), true), gn = MatchScore.decide(gx, y, EnumSet.allOf(Tie.class), false);
+    check(gw.decidedBy == Tie.LEADERS && gw.winner == 1, "tie 3 with the Guard: A lost 5, B 4: B wins");
+    check(gn.decidedBy == Tie.LEADERS && gn.winner == 0 && gn.lost(0) == 3 && gn.lost(1) == 4, "tie 3 without the Guard: A lost 3 Leaders, B 4: A wins");
+    { Figures e = Figures.decode(gx.encode()); check(e.guard[0] == 2 && e.leaders[0] == 3, "the Guard's figure is kept in a Match's record"); }
+    { String old14 = gx.encode().replaceFirst(",\\d+,\\d+$", ""); Figures e = Figures.decode(old14);
+      check(e.guard[0] == 0 && e.leaders[0] == 3 && MatchScore.decide(e, y, EnumSet.allOf(Tie.class), false).winner == 1, "a game 1 recorded before the Guard's choice: Leaders and Guard as before"); }
     Figures bx = fig(5, 5, 1, 1, 2, 2, 18, 20, 30, 30, 30, 30);
     MatchScore.Result br = MatchScore.decide(bx, y, EnumSet.allOf(Tie.class));
     check(br.decidedBy == Tie.BLOCKS && br.winner == 0, "tie 4: fewer blocks lost wins");
@@ -131,6 +139,7 @@ public class GameFlowCheck {
         int before = GameFigures.leadersAndGuardLost(og, s);
         oldGuard.gone = true; if (leader != null) leader.gone = true;
         check(GameFigures.leadersAndGuardLost(og, s) == before + 2 + (leader == null ? 0 : 1), "Old Guard counts twice, a Leader once (" + og.scenario.code + ")");
+        check(GameFigures.guardLost(og, s) >= 2 && GameFigures.leadersAndGuardLost(og, s) - GameFigures.guardLost(og, s) >= (leader == null ? 0 : 1), "the Guard's part: the Old Guard twice, Leaders apart");
         oldGuard.exited = true;
         check(GameFigures.leadersAndGuardLost(og, s) == before + (leader == null ? 0 : 1), "a unit that left the battlefield is not lost");
       } else check(false, "no Old Guard on the battlefield in " + og.scenario.code);

@@ -110,7 +110,7 @@ Any chat AI can play a side, or advise, with no API key and no cost beyond your 
 
 **Mark's steps (in the module):**
 1. Start a game (solo, hot-seat, or against nobody: you play both sides and let the AI decide for one).
-2. When the AI's side has a decision (a card to play, usually), open **More… › Ask an AI…**.
+2. When the AI's side has a decision (a card to play, usually), open the Ask an AI window (`ccnue.ui.AskAiWindow.show`, as `harness/AskAiCheck` does: it left the More… menu on 19 Dec 2026, Mark: "remove ask an AI from this menu").
 3. Type the AI's name in **AI (for the log)** (e.g. "Claude", "ChatGPT", "Gemini"). It is remembered.
 4. Leave **Include the primer** ticked the first time in a game (it is unticked after), and press **Copy for the AI**.
 5. Open the AI's chat in your browser (claude.ai, chatgpt.com, gemini.google.com, chat.deepseek.com), paste (Cmd+V) and send.

@@ -180,7 +180,7 @@ final class GameFlow {
     String[] cols = { "<html><center>" + esc(who[0]) + "<br><span style='font-weight:normal'>" + esc(I18n.t("ui.flow.match.sides", I18n.side(g, Side.TOP), I18n.side(g, Side.BOTTOM))) + "</span></center></html>",
         "<html><center>" + esc(who[1]) + "<br><span style='font-weight:normal'>" + esc(I18n.t("ui.flow.match.sides", I18n.side(g, Side.BOTTOM), I18n.side(g, Side.TOP))) + "</span></center></html>" };
     return new EndDialog.Model() {
-      MatchScore.Result r() { return MatchScore.decide(g1, g2, ties()); }
+      MatchScore.Result r() { return MatchScore.decide(g1, g2, ties(), ViewOptions.on(ViewOptions.Opt.MATCH_TB_GUARD)); }
       @Override public String title() { return I18n.t("ui.flow.match.title"); }
       @Override public String heading() { MatchScore.Result r = r(); return r.winner < 0 ? I18n.t("ui.flow.match.draw") : I18n.t("ui.flow.match.wins", who[r.winner]); }
       @Override public String sub() {
@@ -203,10 +203,11 @@ final class GameFlow {
           switch (t) {
             case LUCK: a = pct(r.luck(0)); b = pct(r.luck(1)); break;
             case OBJECTIVES: a = "" + r.objective[0]; b = "" + r.objective[1]; break;
-            case LEADERS: a = "" + r.leaders[0]; b = "" + r.leaders[1]; break;
+            case LEADERS: a = "" + r.lost(0); b = "" + r.lost(1); break;
             default: a = "" + r.blocksLost[0]; b = "" + r.blocksLost[1];
           }
-          l.add(new EndDialog.Row(I18n.t("ui.flow.tie." + t.name()), a, b, ViewOptions.on(opt(t)), r.decidedBy == t, I18n.t("ui.flow.tieTip." + t.name())));
+          String k = t == Tie.LEADERS && !r.withGuard ? "LEADERS_ONLY" : t.name();   // the Guard counted or not (its own choice, Mark 19 Dec 2026)
+          l.add(new EndDialog.Row(I18n.t("ui.flow.tie." + k), a, b, ViewOptions.on(opt(t)), r.decidedBy == t, I18n.t("ui.flow.tieTip." + k)));
         }
         return l;
       }
