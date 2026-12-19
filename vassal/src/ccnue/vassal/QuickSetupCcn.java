@@ -61,9 +61,9 @@ final class QuickSetupCcn implements QuickSetupGame {
     // tours are not part of it (core v0.44.2; Mark, 24 Nov 2026: tours on for everyone, off from the tour card)
     p.experience = !on(Opt.QUICK_START) ? Profile.Experience.NEW : !on("ccnue.SHOW_INTRO", true) ? Profile.Experience.VASSAL : Profile.Experience.BOARD_GAME;
     int dbl = index("ccnue.DOUBLE_CLICK");
-    boolean full = on(Opt.AUTO_END_ORDERS);
+    // three levels (core v0.101.0; Mark, 19 Dec 2026, Assisted dropped): "double-click always" reads as Full auto
     p.automation = !on(Opt.SOLO_AUTO_DISCARD) || !on(Opt.TAC_IN_PLACE) || dbl == DBL_NONE ? Profile.Automation.HANDS_ON
-        : dbl == DBL_ALWAYS ? (full ? Profile.Automation.FULL : Profile.Automation.ASSISTED) : Profile.Automation.STANDARD;
+        : dbl == DBL_ALWAYS || on(Opt.AUTO_END_ORDERS) ? Profile.Automation.FULL : Profile.Automation.STANDARD;
     int hover = index("ccnue.HOVER_PIECES");
     p.help = !on(Opt.ORDER_HINTS) && !on(Opt.DICE_PREVIEW) ? Profile.BoardHelp.CLEAN
         : hover == HOVER_SUMMARY || !on(Opt.MOVE_SIGNS) || !on(Opt.ARROWS) ? Profile.BoardHelp.LIGHT : Profile.BoardHelp.FULL;
@@ -111,7 +111,7 @@ final class QuickSetupCcn implements QuickSetupGame {
     if (p.automation != was.automation) switch (p.automation) {   // battle back is never automatic (Mark, 22 Nov 2026)
       case HANDS_ON: set(Opt.SOLO_AUTO_DISCARD, false); choose("ccnue.DOUBLE_CLICK", DBL_NONE); set(Opt.TAC_IN_PLACE, false); set(Opt.AUTO_END_ORDERS, false); break;
       case STANDARD: set(Opt.SOLO_AUTO_DISCARD, Opt.SOLO_AUTO_DISCARD.def); choose("ccnue.DOUBLE_CLICK", DBL_UNDOABLE); set(Opt.TAC_IN_PLACE, Opt.TAC_IN_PLACE.def); set(Opt.AUTO_END_ORDERS, false); break;
-      case ASSISTED: case FULL: set(Opt.SOLO_AUTO_DISCARD, true); choose("ccnue.DOUBLE_CLICK", DBL_ALWAYS); set(Opt.TAC_IN_PLACE, true); set(Opt.AUTO_END_ORDERS, p.automation == Profile.Automation.FULL); break;
+      case FULL: set(Opt.SOLO_AUTO_DISCARD, true); choose("ccnue.DOUBLE_CLICK", DBL_ALWAYS); set(Opt.TAC_IN_PLACE, true); set(Opt.AUTO_END_ORDERS, true); break;   // double-click asks before an irrevocable step
     }
     if (p.help != was.help) {
       boolean full = p.help == Profile.BoardHelp.FULL, clean = p.help == Profile.BoardHelp.CLEAN;

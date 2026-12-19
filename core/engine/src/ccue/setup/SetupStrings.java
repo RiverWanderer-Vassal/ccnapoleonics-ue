@@ -51,8 +51,7 @@ public final class SetupStrings {
       { "setup.automation.head", "How much should the module do for you?" },
       { "setup.automation.HANDS_ON", "Hands on" }, { "setup.automation.HANDS_ON.text", "The rules are checked, but you take every discard and phase step yourself." },
       { "setup.automation.STANDARD", "Standard" }, { "setup.automation.STANDARD.text", "The usual: the steps with only one answer are taken for you, and you are asked when a step would waste orders." },
-      { "setup.automation.ASSISTED", "Assisted" }, { "setup.automation.ASSISTED.text", "Cards discard themselves, double-click ends a phase, Tactician cards play from the hand." },
-      { "setup.automation.FULL", "Full auto" }, { "setup.automation.FULL.text", "As Assisted, and a phase ends by itself when nothing is left to do. Battle back is always yours to choose." },
+      { "setup.automation.FULL", "Full auto" }, { "setup.automation.FULL.text", "As Standard, and a phase ends by itself when nothing is left to do; double-click asks before ending a phase that cannot be taken back. Battle back is always yours to choose." },
 
       { "setup.help.head", "How much help on the board?" },
       { "setup.help.FULL", "Full" }, { "setup.help.FULL.text", "Rings on units that can act, dice counts on targets, Stop and No Battle signs, arrows, full hover cards." },
@@ -62,7 +61,7 @@ public final class SetupStrings {
       { "setup.show.head", "How much show?" },
       { "setup.show.CINEMATIC", "Cinematic" }, { "setup.show.CINEMATIC.text", "Dice thrown onto the table with the deciding dice ringed, combat animation, moves animated hex by hex." },
       { "setup.show.STANDARD", "Standard" }, { "setup.show.STANDARD.text", "The usual: dice on the table, combat animation, moves animated." },
-      { "setup.show.BRISK", "Brisk" }, { "setup.show.BRISK.text", "Dice in the tray, moves go straight there." },
+      { "setup.show.BRISK", "Brisk" }, { "setup.show.BRISK.text", "Dice roll in the tray; each unit is placed straight on its new hex, with no march along the way." },
       { "setup.show.NONE", "None" }, { "setup.show.NONE.text", "No animation at all: results appear at once." },
       { "setup.sound", "Sound:" },
       { "setup.sound.ON", "On" }, { "setup.sound.KEY_MOMENTS", "Key moments" }, { "setup.sound.OFF", "Off" },
@@ -70,7 +69,7 @@ public final class SetupStrings {
 
       { "setup.units.head", "How would you like the units drawn?" },
       { "setup.units.BLOCKS", "Blocks" }, { "setup.units.BLOCKS.text", "Wooden blocks with the unit''s label, as in the box." },
-      { "setup.units.FIGURES", "Figures" }, { "setup.units.FIGURES.text", "Painted figures on bases in each side''s colour." },
+      { "setup.units.FIGURES", "Figures" }, { "setup.units.FIGURES.text", "Painted soldiers, horses and guns stand in each hex in place of the blocks." },
       { "setup.units.LABELS", "Labels" }, { "setup.units.LABELS.text", "Blocks with a tag above them, as in the v4 module." },
 
       { "setup.screen.head", "Where do you usually play?" },
