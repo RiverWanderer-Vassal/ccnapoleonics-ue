@@ -308,17 +308,7 @@ Rules: Using the module
 - Turn rules off… is Manual: for fixing something by hand, as at the table.
 - Look around as long as you like: hover over the units and terrain, zoom, open the menus. Then press Finish.
 
-## Lesson module-05 (module course): Moving your units
-Rules: Using the module
-- A Command card is played and three of your units are ordered: the 2 Line Infantry units in the middle and the Light Cavalry to their right. This lesson is about moving them. (Cards and orders come in the next lesson.)
-- Click an ordered unit to pick it up: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
-- Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
-- A move is made when you pick up the next unit, or finish movement. The Light Cavalry may move up to 3 hexes: its lit hexes show exactly where.
-- To take your last action back, press ◀ Back, among the action buttons, or the left curly arrow at the bottom right (Ctrl/Cmd + Z does the same). The cavalry goes back where it stood.
-- Now move all three ordered units wherever you like. Then press Finish movement. A double-click on the unit you just moved does the same.
-- Once more, without the coach: move all three ordered units, then finish movement.
-
-## Lesson module-05b (module course): Cards and orders
+## Lesson module-05 (module course): Cards and orders
 Rules: Using the module
 - A turn begins with a Command card. (The rules course explains each card: this course is about the module's controls.)
 - Click a lit unit to order it.
@@ -327,6 +317,16 @@ Rules: Using the module
 - With every order given you can still change your mind: an order can be moved from one unit to another.
 - Now the click-through: with every order given, a click on one of your ordered units ends the ordering and picks that unit up, ready to move.
 - Your turn again: play any card you like, give all its orders, and end the ordering.
+
+## Lesson module-05b (module course): Moving your units
+Rules: Using the module
+- As in the lesson before, Attack Center is played and three of your units are ordered: the 2 Line Infantry units in the middle and the Light Cavalry to their right. This lesson is about moving them.
+- Click an ordered unit to pick it up: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
+- Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
+- A move is made when you pick up the next unit, or finish movement. The Light Cavalry may move up to 3 hexes: its lit hexes show exactly where.
+- To take your last action back, press ◀ Back, among the action buttons, or the left curly arrow at the bottom right (Ctrl/Cmd + Z does the same). The cavalry goes back where it stood.
+- Now move all three ordered units wherever you like. Then press Finish movement. A double-click on the unit you just moved does the same.
+- Once more, without the coach: move all three ordered units, then finish movement.
 
 ## Lesson module-06 (module course): Battles, dice and retreats
 Rules: Using the module
