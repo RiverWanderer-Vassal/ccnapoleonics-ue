@@ -38,38 +38,44 @@ say: The line above the battlefield always says what to do next.
 
 step:
 point: name:coach.hand
-say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its card shows how it moves and battles.
+say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its pop-up shows how it moves and battles.
 wait: hover
+todo: Move the pointer over any block on the battlefield and keep it still for a moment.
 done: Hovering works on units, Leaders, terrain, cards and objectives. How much it shows is a Display choice.
 
 step:
 point: region:map.zoomIn
 say: The buttons down the right edge of the battlefield are the <b>map buttons</b>. Zoom in with <b>+</b> (or Ctrl/Cmd + scroll wheel; drag the battlefield to move it).
 wait: map.zoomIn
+todo: Click <b>+</b>, the top button down the right edge of the battlefield.
 done: Zoomed in.
 
 step:
 point: region:map.fit
 say: The third button shows the <b>whole battlefield</b> again.
 wait: map.fit
-done: The one below it puts the battlefield in a window of its own, for a second screen.
+todo: Click the third button down the right edge of the battlefield.
+done: The one below it puts the battlefield in a window of its own, for a second screen. To bring it back, click <b>Put it back here</b> in the main window.
 
 step:
 point: region:map.los
 say: The eye is the <b>line of sight</b> tool: click it, then drag from one hex to another. The line is blue where the view is clear and red where it is blocked. Try it.
 wait: map.los
+todo: Click the eye button down the right edge of the battlefield, then drag from one hex to another.
 done: Click the eye again to put it away.
 
 step:
 point: key:ui.panel.display
-say: <b>Display…</b> holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, hover cards, animations, sounds. Open it and have a look.
+say: <b>Display…</b> holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, the pop-ups, animations, sounds. Open it and have a look.
 wait: click:key:ui.panel.display
-done: A choice made here is for this game; the defaults for new games are in Preferences.
+todo: Click <b>Display…</b>, under the battle log on the right.
+done: A choice made here is for this game; the defaults for new games are this module's own settings, in {settings}.
 
 step:
 point: key:ui.panel.more
 say: <b>More…</b> holds the rest: the player aids, the game's options, the battlefield in its own window, and more.
 wait: click:key:ui.panel.more
+todo: Click <b>More…</b>, under the battle log on the right.
 
 step:
 point: name:coach.undo name:coach.redo name:coach.rulesOff

@@ -1,17 +1,26 @@
 0.1.433 (19 Dec 2026) - Three automation levels; Quick setup answers in one order
 - Quick setup, "How much should the module do for you?": three answers, Hands on, Standard and Full auto. Assisted is
   gone (Mark, 19 Dec 2026: "I not sure that Standard and Assisted are much different"); a player who had it now reads
-  as Full auto, and his settings are kept as they were.
+  as Full auto, and their settings are kept as they were.
 - Double-click "Next phase" (Full auto) never ends a phase that cannot be taken back without asking first: where ending
   the phase would roll dice or draw a card, it asks "End this phase?", and Cancel leaves the game as it was (Mark,
   19 Dec 2026: "I'm not sure I want a mode where double click ends the phase irrevocably"). In Display and Settings it
   now reads "Next phase (asks first if final)". Ending the orders is unchanged.
 - Every Quick setup page lists its answers in one order, closest to the board game first and most help last: units
-  v4 counters, Blocks, Figures; board help Clean board, Light, Full; show None, Brisk, Standard, Cinematic; sound Off,
+  v4 counters, Blocks, Figures; board help Clean board, Light, Full; show Brisk, Standard, Cinematic; sound Off,
   Key moments, On. The starred answers are unchanged.
-- Clearer words: Brisk reads "Dice roll in the tray; each unit is placed straight on its new hex, with no march along
-  the way."; Figures says what is seen: painted soldiers, horses and guns in each hex, a line in the army's colour
-  beneath them and the strength in a small disc.
+- Show has no "None" any more, and Brisk is light on any computer: dice roll in the tray, results appear at once with
+  no combat animation, and each unit is placed straight on its new hex (Mark, 19 Dec 2026). A player who had None now
+  reads as Brisk.
+- Figures says what is seen: painted soldiers, horses and guns in each hex, a line in the army's colour beneath them
+  and the strength in a small disc.
+- The "Using the module" lessons say the defaults for new games are this module's own settings, in Settings (Cmd+,)
+  on a Mac from macOS 13, Preferences (Cmd+,) on older Macs, File › Preferences elsewhere; not "Vassal's Preferences".
+- What hovering shows is a "pop-up", never a "card" (a card is a Command or Tactician card): Quick setup, the lessons,
+  the units tour and the Manual options (Mark, 19 Dec 2026).
+- "Using the module" lessons: every step that waits for you says in green exactly what to click and where, in place of
+  "Do it in the module: this step goes on by itself once you have"; the whole-battlefield step says how to put a
+  battlefield in its own window back (Put it back here, in the main window).
 - Core v0.101.0 (pre-release branch, released 20 Dec).
 
 0.1.432 (19 Dec 2026) - Vassal veterans found by their earlier module

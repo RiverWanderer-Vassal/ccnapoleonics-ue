@@ -21,7 +21,9 @@ public final class DoubleClickConfirmCheck {
     int tried = 0, askedCancel = 0, askedOk = 0, silent = 0, fails = 0, played = 0;
     List<String> scens = Scenario.builtIn();
     Random pick = new Random(19122026L);
-    for (int gi = 0; gi < games; gi++) {
+    int from = a.length > 1 ? Integer.parseInt(a[1]) : 0;
+    for (int s0 = 0; s0 < from; s0++) pick.nextInt(scens.size());
+    for (int gi = from; gi < from + games; gi++) {
       String text = scens.get(pick.nextInt(scens.size()));
       Game g0; try { g0 = new Game(Scenario.parse(text), new Random(gi)); g0.start(Collections.emptySet()); } catch (RuntimeException e) { continue; }
       played++;

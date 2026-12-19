@@ -124,7 +124,10 @@ public final class LessonWindow implements Controller {
       stepNo.setText(I18n.t("ui.lessons.step", lg.step + 1, lg.lesson.steps.size()));
       b.append(st.say);
       if (lg.stepDone && !st.done.isEmpty()) b.append("<p style='color:#2e6b2e'><b>").append(st.done).append("</b></p>");
-      if (!st.waits.isEmpty() && !lg.stepDone) b.append("<p style='color:#6b5a37'><i>").append(I18n.t("ui.coach.waiting")).append("</i></p>");
+      if (!st.waits.isEmpty() && !lg.stepDone) {
+        if (!st.todo.isEmpty()) b.append("<p style='color:#2e6b2e'><b>").append(st.todo).append("</b></p>");   // what to do, and where
+        else b.append("<p style='color:#6b5a37'><i>").append(I18n.t("ui.coach.waiting")).append("</i></p>");
+      }
       if (panel != null) panel.lessonSpec = st.light;
     } else {
       Lesson.Try t = lg.lesson.tryIt;

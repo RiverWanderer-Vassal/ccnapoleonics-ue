@@ -27,7 +27,9 @@ public final class Profile {
    * the board game first, most help last): the pages show these answers in this order, as Automation's. */
   public enum BoardHelp { CLEAN, LIGHT, FULL }
   // Units: the plainest first (Mark, 19 Dec 2026: "v4 is the most retrograde")
-  public enum Show { NONE, BRISK, STANDARD, CINEMATIC }
+  /** No "None" answer (Mark, 19 Dec 2026, "then what is the point on none"): Brisk is light, with no animation that light
+   *  graphics turns off, so it is the slow computer's answer. A stored NONE reads as BRISK. */
+  public enum Show { BRISK, STANDARD, CINEMATIC }
   public enum Sound { OFF, KEY_MOMENTS, ON }
   public enum Units { LABELS, BLOCKS, FIGURES }
   public enum Opponent { ONLINE, EMAIL, COMPUTER, SOLO }
@@ -82,7 +84,7 @@ public final class Profile {
     try {
       switch (f) {
         case "experience": experience = Experience.valueOf(v); break; case "earlier": earlier = Earlier.valueOf(v); break; case "style": style = Style.valueOf(v); break; case "automation": automation = "ASSISTED".equals(v) ? Automation.FULL : Automation.valueOf(v); break;
-        case "help": help = BoardHelp.valueOf(v); break; case "show": show = Show.valueOf(v); break; case "sound": sound = Sound.valueOf(v); break;
+        case "help": help = BoardHelp.valueOf(v); break; case "show": show = "NONE".equals(v) ? Show.BRISK : Show.valueOf(v); break; case "sound": sound = Sound.valueOf(v); break;
         case "units": units = Units.valueOf(v); break; case "screen": screen = Screen.valueOf(v); break; case "opponent": opponent = Opponent.valueOf(v); break;
         case "soloMode": soloMode = SoloMode.valueOf(v); break;
         case "displayName": displayName = v.trim(); break; case "ccnNet": ccnNet = v.trim(); break; case "bgg": bgg = v.trim(); break;
