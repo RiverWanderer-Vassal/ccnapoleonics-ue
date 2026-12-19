@@ -68,11 +68,11 @@ public final class LessonTest {
     LessonGame lg = new LessonGame(l);
     for (int si = 0; si < l.steps.size(); si++) {
       Lesson.Step st = l.steps.get(si);
-      int guard = 0;
+      int guard = 0, solved = 0;   // (a step may make its do: lines first, then practise)
       while (!lg.canNext()) {
         if (++guard > 50) return "step " + (si + 1) + " never done (decision " + (lg.game == null ? "none" : lg.game.decision()) + ")";
         if (lg.line >= st.lines.size() && st.isFree() && !lg.holds(st.until)) {   // a practice step: its way through
-          if (guard > 1) return "step " + (si + 1) + ": its solve lines do not reach \"" + st.until + "\"";
+          if (++solved > 1) return "step " + (si + 1) + ": its solve lines do not reach \"" + st.until + "\" (decision " + lg.game.decision() + ")";
           for (String sv : st.solve) { Action sa = Action.decode(lg.resolve(sv)); if (lg.act(sa) == LessonGame.Result.REFUSED) return "step " + (si + 1) + ": refused " + sv; }
           // and Back takes each of its actions back, one at a time, to where the step began
           int n = st.solve.size(), h0 = lg.game.historySize();

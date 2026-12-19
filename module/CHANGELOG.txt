@@ -1,3 +1,21 @@
+0.1.438 (19 Dec 2026) - Tutorial: Using the module for EPIC with 4 to 8 players
+- Help › Tutorial has a new course, "Using the module: EPIC with 4 to 8 players" (Mark, 19 Dec 2026: lessons for the
+  other game formats), five lessons, each with a Try it yourself; each puts you in a seat of your own:
+  1. Setting up a team game: in the scenario browser, the EPIC battles, Players (4, 6 or 8), CIC commands, your Seat,
+     Real-time, Join a game…, the Commander's Guide and More… › Seats.
+  2. The Commander in Chief (4 players): two cards, Visit... to log the one commander you talk with, handing one card
+     to your sub-commander, orders for a seat nobody holds, and Finish movement.
+  3. The sub-commander (4 players): the Commander in Chief's hand shows only its backs, your card's orders, your own
+     units only, then Finished: over to the Commander in Chief.
+  4. Six players: a commander for each section: the card's section names its commander, your own section's card
+     stays with you, and the initiative roll of a commander with no card.
+  5. Eight players: a Corps Commander: your own Tactician cards, your initiative roll and units, and Finished.
+- EPIC with 4 players: the two buttons that hand out the cards read "Play <card>, give <card>" (the tooltip still says
+  "... to the sub-commander"), so both fit beside the question in a narrower window; the second was cut off beside the
+  tutorial's coach.
+- Lessons can now put the player in a seat (Commander in Chief, sub-commander or a Corps Commander) and give one seat
+  its own Tactician cards; the Commander's Guide no longer opens by itself in a lesson.
+
 0.1.437 (19 Dec 2026) - Tutorial: lessons that let you do what they say; movement first
 - Review of the "Using the module" course (Mark, 19 Dec 2026: "reads as a free-form set of abilities - but the actual
   abilities seem to be constrained by the lesson code ... focus on getting the user up to speed on the movement

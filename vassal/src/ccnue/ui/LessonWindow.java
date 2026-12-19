@@ -157,10 +157,16 @@ public final class LessonWindow implements Controller {
 
   // ---------------------------------------------------------------- Controller
   @Override public Game game() { return lg.game; }
-  @Override public boolean canAct(Side s) { return s == lg.player; }
+  @Override public boolean canAct(Side s) { return s == lg.player && (lg.game == null || lg.game.decision() == null || s != lg.game.decision().side || lg.seatAnswers()); }
   @Override public Side viewSide() { return lg.player; }
   @Override public Side playerSide() { return lg.player; }
   @Override public boolean isHotSeat() { return false; }
+  // team play (the "EPIC with 4 to 8 players" course): the seat the step gives the player; as Commander in Chief he
+  // plays every seat, as in a game where nobody holds the others
+  @Override public boolean isCic() { return "CIC".equals(lg.seat()); }
+  @Override public String mySeatName() { return lg.seat(); }
+  @Override public boolean holdsSeat(Side s, String seat) { return s == lg.player && ("CIC".equals(lg.seat()) || seat.equals(lg.seat())); }
+  @Override public boolean canActPiece(ccnue.engine.Piece p) { return lg.seatActs(p); }
   @Override public boolean soloScreen() { return true; }
   @Override public boolean tourWanted() { return false; }
   /** In the courses about the module's controls (not the rules course), a practice step and the Try it yourself move as
@@ -215,7 +221,7 @@ public final class LessonWindow implements Controller {
 
   /**
    * The Tutorial (the intro screen's button): the courses and their lessons, each ticked once finished. Using the module,
-   * the base game, the practice exercises and EPIC with 2 players have lessons so far; the others are listed as coming
+   * the base game, the practice exercises, EPIC with 2 players and EPIC with 4 to 8 players have lessons so far; the others are listed as coming
    * (Mark, 12 Nov 2026: base game, each army
    * expansion, Generals Marshals & Tacticians, EPIC 2nd edition, Grand Battles 1st and 2nd editions).
    */
@@ -232,7 +238,7 @@ public final class LessonWindow implements Controller {
     // Using the module first (Mark, 30 Nov 2026: "walk a newbie through how to use the module"), then the rules, then
     // the practice exercises
     // ... and the module's controls for EPIC with 2 players (Mark, 19 Dec 2026: "Priority is a module tutorial for Epic 1 v 1")
-    String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" }, { "epic", "ui.coach.courseEpic" } };
+    String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" }, { "epic", "ui.coach.courseEpic" }, { "team", "ui.coach.courseTeam" } };
     Set<String> heads = new HashSet<>();
     for (String[] c : courses) {
       boolean any = false; for (Lesson l : all) if (l.course.equals(c[0])) any = true;

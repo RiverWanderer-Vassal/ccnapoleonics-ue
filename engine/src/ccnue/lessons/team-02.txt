@@ -1,0 +1,108 @@
+# Course "EPIC with 4 to 8 players": the Commander in Chief's controls (4 players). Our own words.
+lesson: team-02
+course: team
+title: The Commander in Chief
+rules: Using the module: EPIC with 4 to 8 players
+seed: 3
+player: BOTTOM
+options: PLAYERS:4
+seat: CIC
+hand: BOTTOM PROBE_LEFT ATTACK_CENTER SCOUT_RIGHT BAYONET_CHARGE PROBE_CENTER RECON_IN_FORCE
+hand: TOP PROBE_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+rack: PROBE_RIGHT ASSAULT_CENTER ATTACK_LEFT
+scenario:
+name: Team lesson 2 — The Commander in Chief
+board: 20 11
+side: TOP British BRITISH cards=5 commander=Wellington
+side: BOTTOM French FRENCH cards=6 first commander=Napoleon
+banners: 10
+terrain: HILL 10,5
+terrain: FOREST 4,7 17,6
+terrain: TOWN 14,8
+unit: BOTTOM FRENCH LN 2,10
+unit: BOTTOM FRENCH LN 4,10
+unit: BOTTOM FRENCH LC 5,11
+unit: BOTTOM FRENCH LN 9,10
+unit: BOTTOM FRENCH LN 11,10
+unit: BOTTOM FRENCH LT 10,9
+unit: BOTTOM FRENCH FA 10,11
+unit: BOTTOM FRENCH LN 16,10
+unit: BOTTOM FRENCH LN 18,10
+unit: BOTTOM FRENCH HC 17,11
+leader: BOTTOM FRENCH Ney 9,10
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 5,3
+unit: TOP BRITISH LN 9,3
+unit: TOP BRITISH LN 11,3
+unit: TOP BRITISH FA 10,2
+unit: TOP BRITISH LC 16,3
+unit: TOP BRITISH LN 18,3
+leader: TOP BRITISH Picton 9,3
+end
+
+step:
+point: name:coach.hand
+say: A game for 4 players: each side has a Commander in Chief and a sub-commander. You are the French <b>Commander in
+say: Chief</b>. The hand is yours alone: your sub-commander sees only the backs of your cards. The Courier Rack is
+say: shared, as with 2 players.
+
+step:
+point: name:coach.hand
+say: You play two cards, exactly as with 2 players. Play <b>Probe Left Flank</b> from your hand.
+do: PLAY_CARD|PROBE_LEFT
+done: Now the second card.
+
+step:
+point: name:coach.rack
+say: Take <b>Probe Right Flank</b> from the Courier Rack.
+do: CHOOSE_CARD|PROBE_RIGHT
+
+step:
+point: key:ui.panel.visit
+say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
+say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
+say: their cards came without a word. Press it and choose your sub-commander.
+do: SETTING|BOTTOM|VISIT|SUB
+done: The log says you rode to your Corps Commander this turn.
+
+step:
+say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
+say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
+todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+do: ASSIGN|0 or ASSIGN|1
+done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
+
+step:
+say: Each card is ordered by its holder, yours first. A seat nobody holds is played by the Commander in Chief, as here:
+say: you also give your sub-commander's orders. A second click on a unit takes its order back.
+todo: Order <b>2</b> units for each card, pressing <b>Done ordering</b> after each card.
+free: ORDER or UNORDER
+free: ORDERS_DONE when orders 2
+until: orders 4 and not deciding ORDER
+solve: ORDER|@2,10
+solve: ORDER|@4,10
+solve: ORDERS_DONE
+solve: ORDER|@16,10
+solve: ORDER|@18,10
+solve: ORDERS_DONE
+
+step:
+point: key:ui.panel.finishMovement
+say: Movement is for every seat at once, each commander with his own units. Your sub-commander presses
+say: <b>Finished</b> when his units have moved; the Commander in Chief ends the phase with <b>Finish movement</b>.
+todo: Move a unit in each flank, then press <b>Finish movement</b>.
+free: MOVE
+free: MOVES_DONE when moves 2
+until: not deciding MOVE
+solve: MOVE|@2,10|2,9
+solve: MOVE|@16,10|16,9
+solve: MOVES_DONE
+done: No enemy is in reach, so the turn ends. The British team plays its turn the same way.
+
+try:
+from: here
+say: Your turn as Commander in Chief: play two cards, hand one to your sub-commander, then order and move.
+goal: handedout and moves 1
+hint: A hand card first (two clicks), then a lit card on the Courier Rack.
+hint: Then the two buttons: which card you play, which you give.
+success: That is the Commander in Chief's turn: choose two cards, give one away, and end each phase.
