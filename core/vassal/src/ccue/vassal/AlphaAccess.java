@@ -48,6 +48,17 @@ public final class AlphaAccess {
       { "ui.alpha.signInButton", "Sign in with Discord…" },
       { "ui.alpha.refresh", "Refresh" },
       { "ui.alpha.restart", "New scenarios are open: they show in the scenario browser the next time you open it." },
+      { "ui.alpha.daysTitle", "The 12 days of Christmas" },
+      { "ui.alpha.day0", "Christmas Eve ({0}): the tutorial" },
+      { "ui.alpha.dayN", "Day {0} ({1}): {2} scenario(s)" },
+      { "ui.alpha.stateDone", "done" },
+      { "ui.alpha.stateLessons", "open: {0} of {1} lessons done (Help › Tutorial, \"Using the module\")" },
+      { "ui.alpha.stateGames", "open: finish {0} game(s) to open the next day ({1} so far)" },
+      { "ui.alpha.stateDate", "opens {0}" },
+      { "ui.alpha.stateAfter", "opens when the day before is done" },
+      { "ui.alpha.daysSignedIn", "Signed in as {0}." },
+      { "ui.alpha.daysOffline", "The server could not be asked ({0}): this is the calendar as last heard." },
+      { "ui.alpha.daysRule", "Play with Fair Play dice: a finished game counts for both players once the server has its dice." },
     };
     for (String[] e : s) EN.put(e[0], e[1]);
   }
@@ -59,6 +70,9 @@ public final class AlphaAccess {
     if (en == null) return v != null ? v : key;
     return args.length == 0 ? en.replace("''", "'") : java.text.MessageFormat.format(en, args);
   }
+
+  /** The 12 days of Christmas, when the module runs that alpha (set by the module before the first call), else null. */
+  public static volatile AlphaDays days;
 
   private static String secret() { return AccountIdentity.serviceSecret(AccountIdentity.get().current()); }
 
@@ -72,9 +86,13 @@ public final class AlphaAccess {
       try { AccountIdentity.get().refresh(DiceService.url); } catch (Throwable e) { LOG.log(Level.FINE, "sign-in check", e); }
       boolean ch = false;
       java.util.List<String> before = ac.waves();
-      try { ac.refresh(DiceService.url, module, secret()); } catch (Throwable e) { LOG.log(Level.FINE, "alpha keys at start", e); }
+      AlphaDays d = days;
+      try { if (d != null) d.sync(DiceService.url, secret()); else ac.refresh(DiceService.url, module, secret()); } catch (Throwable e) { LOG.log(Level.FINE, "alpha keys at start", e); }
       ch = !before.equals(ac.waves());
-      final boolean any = !ac.waves().isEmpty(), c = ch;
+      // the days alpha opens its window while the tutorial step is not done (it says what to do); the waves alpha
+      // while nothing is open
+      AlphaDays.Status st = d == null ? null : d.last();
+      final boolean any = d == null ? !ac.waves().isEmpty() : st != null && !st.steps.isEmpty() && st.steps.get(0).done, c = ch;
       SwingUtilities.invokeLater(() -> {
         if (c && changed != null) changed.run();
         if (!any) window(module, near, s, changed);
@@ -102,29 +120,49 @@ public final class AlphaAccess {
         try { AccountIdentity.get().refresh(url); } catch (Throwable e) { LOG.log(Level.FINE, "sign-in check", e); }
         AlphaContent.Answer a = call.call();
         java.util.List<String> w = ac.waves();
-        text = w.isEmpty() ? t(s, "ui.alpha.none") : t(s, "ui.alpha.open", w.size(), String.join(", ", w), a.name == null ? "?" : a.name);
+        AlphaDays d = days;
+        text = d != null && d.last() != null ? calendar(s, d.last(), t(s, "ui.alpha.daysSignedIn", d.last().name == null ? "?" : d.last().name))
+            : w.isEmpty() ? t(s, "ui.alpha.none") : t(s, "ui.alpha.open", w.size(), String.join(", ", w), a.name == null ? "?" : a.name);
       } catch (DiceService.Refused r) {
         text = r.status == 401 ? t(s, "ui.alpha.signIn") : r.banned() ? t(s, "ui.alpha.banned") : r.status == 403 ? t(s, "ui.alpha.notReleased")
             : r.status == 404 ? t(s, "ui.alpha.badCode") : t(s, "ui.alpha.failed", r.getMessage());
       } catch (Exception e) {
         java.util.List<String> w = ac.waves();
-        text = w.isEmpty() ? t(s, "ui.alpha.failed", String.valueOf(e.getMessage())) : t(s, "ui.alpha.openOffline", w.size(), String.join(", ", w), String.valueOf(e.getMessage()));
+        AlphaDays d = days;
+        if (d != null && d.last() != null) text = calendar(s, d.last(), t(s, "ui.alpha.daysOffline", String.valueOf(e.getMessage())));
+        else text = w.isEmpty() ? t(s, "ui.alpha.failed", String.valueOf(e.getMessage())) : t(s, "ui.alpha.openOffline", w.size(), String.join(", ", w), String.valueOf(e.getMessage()));
       }
-      final String fin = "<html><body style='width:440px'>" + esc(text) + "</body></html>";
+      final String fin = text.startsWith("<html>") ? text : "<html><body style='width:440px'>" + esc(text) + "</body></html>";
       SwingUtilities.invokeLater(() -> status.setText(fin));
     }, "ccue-alpha").start();
-    Runnable load = () -> ask.accept(() -> ac.refresh(url, module, secret()));
+    Runnable load = () -> ask.accept(() -> { AlphaDays d = days; if (d == null) return ac.refresh(url, module, secret());
+      AlphaDays.Status st = d.sync(url, secret()); return new AlphaContent.Answer(st.keys, st.name); });
     refresh.addActionListener(e -> { status.setText(t(s, "ui.alpha.checking")); load.run(); });
     join.addActionListener(e -> {
       String v = code.getText();
       if (v == null || v.trim().isEmpty()) return;
       status.setText(t(s, "ui.alpha.checking"));
-      ask.accept(() -> { AlphaContent.Answer a = AlphaContent.join(url, module, secret(), v); ac.replace(a.keys); return a; });
+      ask.accept(() -> { AlphaContent.Answer a = AlphaContent.join(url, module, secret(), v); ac.replace(a.keys);
+        AlphaDays d = days; if (d != null) { AlphaDays.Status st = d.sync(url, secret()); return new AlphaContent.Answer(st.keys, st.name); } return a; });
     });
     sign.addActionListener(e -> FairPlaySignIn.window(p, s, load));
     load.run();
-    JOptionPane.showMessageDialog(near, p, t(s, "ui.alpha.title"), JOptionPane.PLAIN_MESSAGE);
+    JOptionPane.showMessageDialog(near, p, days != null ? t(s, "ui.alpha.daysTitle") : t(s, "ui.alpha.title"), JOptionPane.PLAIN_MESSAGE);
     if (!before.equals(ac.waves()) && changed != null) changed.run();
+  }
+  /** The calendar as an HTML list: each day, its date and where this player stands. */
+  static String calendar(Strings s, AlphaDays.Status st, String head) {
+    StringBuilder b = new StringBuilder("<html><body style='width:480px'>").append(esc(head)).append("<br>").append(esc(t(s, "ui.alpha.daysRule"))).append("<table cellpadding='2'>");
+    for (int i = 0; i < st.steps.size(); i++) {
+      AlphaDays.Step x = st.steps.get(i);
+      String name = i == 0 ? t(s, "ui.alpha.day0", x.opens) : t(s, "ui.alpha.dayN", i, x.opens, x.scenarios.size());
+      String state = x.done ? t(s, "ui.alpha.stateDone") : x.open ? ("lessons".equals(x.kind) ? t(s, "ui.alpha.stateLessons", x.have, x.need) : t(s, "ui.alpha.stateGames", x.need, x.have))
+          : i > st.today ? t(s, "ui.alpha.stateDate", x.opens) : t(s, "ui.alpha.stateAfter");
+      String colour = x.done ? "#2e6b2e" : x.open ? "#1f4f8f" : "#777777";
+      b.append("<tr><td>").append(x.done ? "✓" : x.open ? "▶" : "·").append("</td><td><b>").append(esc(name)).append("</b></td><td style='color:")
+       .append(colour).append("'>").append(esc(state)).append("</td></tr>");
+    }
+    return b.append("</table></body></html>").toString();
   }
   private static String esc(String x) { return x.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"); }
 }

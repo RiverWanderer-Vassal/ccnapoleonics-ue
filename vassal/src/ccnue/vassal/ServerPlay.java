@@ -210,7 +210,7 @@ final class ServerPlay {
     wanted = false;
     final Game g = m.game; final Side me = m.mySide();
     if (g == null || me == null || m.aiSide() != null) return;   // never with a bot
-    final String scen = m.scenarioName; final List<String> history = g.encodedHistory();
+    final String scen = CCNUEModule.serviceLabel(g, m.scenarioName); final List<String> history = g.encodedHistory();
     final double days = askMoveTimer();
     new Thread(() -> {
       try {

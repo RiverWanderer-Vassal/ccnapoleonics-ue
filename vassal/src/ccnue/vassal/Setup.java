@@ -45,15 +45,16 @@ final class Setup implements CCNUEModule.SetupHook {
     String lvl = null; for (String o : options) if (o.equals("AI:STANDARD") || o.equals("AI:STRONGER") || o.equals("AI:BERNABOT")) lvl = o.substring(3);
     if (lvl != null) {
       options = new TreeSet<>(options); options.removeIf(z -> z.startsWith("AI:"));
-      if (sides) { options.add("AI:" + m.mySide().other().name() + ":" + lvl + ":" + CCNUEModule.VERSION); tryService = false; }
+      // in the alpha the bot's game rolls on the service too, so a finished one counts toward the next day (Mark, 19 Dec 2026)
+      if (sides) { options.add("AI:" + m.mySide().other().name() + ":" + lvl + ":" + CCNUEModule.VERSION); tryService = tryService && CCNUEModule.alpha(); }
     }
     // a game started solo stays solo (Mark, 4 Nov 2026): recorded at the start, logged, and no side can be taken later
     if (!sides && !m.observer() && !options.contains("SOLO")) { options = new TreeSet<>(options); options.add("SOLO"); }
-    if (tryService && (sides || options.contains("SECURE_DICE"))) {   // register the game, then the opening deal comes from the service too
+    if (tryService && (sides || options.contains("SECURE_DICE") || CCNUEModule.alpha())) {   // register the game, then the opening deal comes from the service too
       Set<String> o = new TreeSet<>(options); o.remove("SECURE_DICE");
       m.serviceBusy = true; m.panelFlash(I18n.t("ui.module.serviceWaiting"));
       // the scenario only, never the player's name (privacy notice, cc-ue-core docs/privacy.md, #488)
-      String label = m.scenarioName == null ? "CCN UE" : m.scenarioName;
+      String label = CCNUEModule.serviceLabel(g, m.scenarioName);
       CCNUEModule.fairPlayStarted();
       new Thread(() -> {
         String gid = null; Exception err = null;

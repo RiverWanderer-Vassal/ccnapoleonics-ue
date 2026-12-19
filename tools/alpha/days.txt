@@ -1,0 +1,19 @@
+# The 12 days of Christmas alpha (Mark, 19 Dec 2026). tools/package.sh <ver> --alpha-days; tools/alpha/days.py.
+# start: Christmas Eve (day 0). Day 0: the tutorial lessons that open Day 1 (the "Using the module" course).
+# Days 1-12: the scenarios each opens, in expansion order (British 17, Spanish, Russian, Austrian, Prussian 15 each,
+# 3 GMT each, the rest Community, all against the French; Epic Vimeiro on New Year's Day).
+# Roliça (B001, written into the code) opens with the tutorial on Christmas Eve: the lessons need a battle in the browser.
+start 2026-12-24
+0 module-01 module-02 module-03 module-04 module-05 module-05b module-06 module-07 module-08 module-09 module-10
+1 B007
+2 B004 B010
+3 GG00 LC01 PD01
+4 WO01 PM03 EA01 KB01
+5 MM05 PD03 PD04 PM02 PM04
+6 WO02 WO03 S101 S102 S103 JH01
+7 PM01 PF04 PF05 PF07 WO04 PF01 PF08
+8 EPIC02 KB02 MD08 JM01 NC03 R201 R202 R203
+9 MM16 BH02 ML01 PS06 BH14 KP02 KP03 PF03 PS01
+10 BH09 GG01 KP01 A301 A302 A303 MM11 MB02 YK01 BH01
+11 BH03 BH11 DM01 GG07 MB03 SS01 TC01 MD12 P401 P402 P403
+12 MB01 BH04 BH08 BH05 BH06 BH07 BH10 BH12 BH13 BH15 MD23 MM14

@@ -95,10 +95,67 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     return alphaBuild;
   }
+  /** The 12 days of Christmas alpha (Mark, 19 Dec 2026): its calendar (core AlphaDays), when the build carries
+   *  ccnue/alpha-days.txt ("<day> <code>..." lines; day 0 the tutorial's lesson ids), else null. Read once. */
+  private static ccue.vassal.AlphaDays alphaDays; private static boolean alphaDaysRead;
+  static synchronized ccue.vassal.AlphaDays alphaDays() {
+    if (!alphaDaysRead) { alphaDaysRead = true;
+      String t = null;
+      try (InputStream in = GameModule.getGameModule().getDataArchive().getInputStream("ccnue/alpha-days.txt")) { t = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8); } catch (Exception e) { t = null; }
+      if (t != null) {
+        alphaDays = new ccue.vassal.AlphaDays("CCNue", ccue.vassal.AlphaDays.cacheDir("CCNue"), ccue.vassal.AlphaContent.get());
+        ccue.vassal.AlphaAccess.days = alphaDays;
+        java.time.LocalDate start = null;
+        ccnue.ui.ScenarioBrowser.DAYS.put("B001", 0);   // Roliça opens with the tutorial (its lessons need a battle in the browser)
+        for (String line : t.split("\\R")) {
+          line = line.replaceAll("#.*", "").trim(); if (line.isEmpty()) continue;
+          String[] w = line.split("\\s+");
+          if (w[0].equals("start")) { start = java.time.LocalDate.parse(w[1]); continue; }
+          int d; try { d = Integer.parseInt(w[0]); } catch (NumberFormatException e) { continue; }
+          if (start != null) ccnue.ui.ScenarioBrowser.DAY_DATES.put(d, start.plusDays(d).format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ENGLISH)));
+          if (d == 0) { for (int i = 1; i < w.length; i++) ALPHA_LESSONS.add(w[i]); continue; }
+          for (int i = 1; i < w.length; i++) ccnue.ui.ScenarioBrowser.DAYS.put(w[i], d);
+        }
+      }
+    }
+    return alphaDays;
+  }
+  /** The tutorial lessons that open Day 1 (the alpha's day 0). */
+  static final Set<String> ALPHA_LESSONS = new LinkedHashSet<>();
+  /** A lesson finished: told to the service in the days alpha (off the event thread). */
+  static void alphaLessonDone(String id) {
+    ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null;
+    if (d == null || !ALPHA_LESSONS.contains(id)) return;
+    new Thread(() -> { try { d.lessonDone(ccue.vassal.DiceService.url, ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()), id);
+        SwingUtilities.invokeLater(() -> { CCNUEModule m = getInstance(); if (m != null) m.alphaRefreshed(); }); }
+      catch (Exception e) { java.util.logging.Logger.getLogger("ccnue.alpha").log(java.util.logging.Level.FINE, "lesson progress", e); } }, "ccnue-alpha-lesson").start();
+  }
+  /** The games already told to the service this session. */
+  private final Set<String> alphaGamesTold = new HashSet<>();
+  /** A finished game with Fair Play dice: told to the service in the days alpha, once (off the event thread). */
+  void alphaGameDone() {
+    ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null;
+    if (d == null || game == null || game.phase() != Game.Phase.OVER || replayingLog()) return;
+    String gid = game.diceGame(), code = game.scenario.code;
+    if (gid == null || !alphaGamesTold.add(gid)) return;
+    String result = game.winner() == null ? "" : String.valueOf(game.winner());
+    new Thread(() -> { try { d.gameDone(ccue.vassal.DiceService.url, ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()), code, gid, result);
+        SwingUtilities.invokeLater(this::alphaRefreshed); }
+      catch (Exception e) { java.util.logging.Logger.getLogger("ccnue.alpha").log(java.util.logging.Level.INFO, "game progress", e); } }, "ccnue-alpha-game").start();
+  }
+  /** New steps may be open: the library is read again, so the browser shows them at once. */
+  void alphaRefreshed() { reloadScenarios(); }
+  /** The label a new Fair Play game carries: the scenario's name; in the alpha led by "[<code>]", which the service
+   *  checks before a finished game counts toward the next day. Never a player's name (privacy notice, #488). */
+  static String serviceLabel(Game g, String name) {
+    String n = name == null ? "CCN UE" : name;
+    return alpha() && g != null && g.scenario != null ? "[" + g.scenario.code + "] " + n : n;
+  }
   /** Tools › Alpha access… (core AlphaAccess). */
   void alphaAccess() { ccue.vassal.AlphaAccess.window("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged); }
   /** New keys: the browser lists the newly opened scenarios. */
-  void alphaChanged() { try { GameModule.getGameModule().warn(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.restart")); } catch (RuntimeException e) { } }
+  void alphaChanged() { if (alphaDays() != null) { reloadScenarios(); return; }
+    try { GameModule.getGameModule().warn(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.restart")); } catch (RuntimeException e) { } }
   private boolean alphaChecked;
   /** The public build (Mark, 23 Nov 2026, "I take the recommendation": vassalengine.org): `tools/package.sh <ver> --public`
    *  leaves the computer players out of the file, so it is found as the Guest is, by loading a class. No computer
@@ -124,7 +181,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.442";
+  public static final String VERSION = "0.1.443";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -142,10 +199,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** The module's scenarios, then (Full module only) the player's own from Documents/CCNUE Scenarios (UserScenarios). */
   static List<String> allTexts() {
     if (guest()) return new ArrayList<>();   // the Guest Module has no library: every game carries its own scenario text (CCN6V)
-    List<String> l = new ArrayList<>(Scenario.builtIn()); if (canMakeScenarios()) l.addAll(UserScenarios.texts()); return l;
+    List<String> l = new ArrayList<>(Scenario.builtIn()); if (canMakeScenarios()) l.addAll(UserScenarios.texts());
+    // the days alpha: Roliça (written into the code) only once its day is open to this player, like the rest
+    if (alpha() && alphaDays() != null && ccue.vassal.AlphaContent.get().key("s0") == null) l.remove(Scenario.ROLICA);
+    return l;
   }
   /** Save scenario and New scenario (Mark, 20 Nov 2026): the Full module only, never a Guest build. */
-  static boolean canMakeScenarios() { return !guest(); }
+  static boolean canMakeScenarios() { return !guest() && !alpha(); }   // never in the alpha (Mark, 19 Dec 2026: "The scenario builder should be disabled in this release")
   /** Read the scenarios again (after Save scenario). */
   static synchronized void reloadScenarios() { SCENARIOS.clear(); scenarios(); }
   static String keyOf(String text) { for (Map.Entry<String, String> e : scenarios().entrySet()) if (e.getValue().equals(text)) return e.getKey(); return null; }
@@ -284,7 +344,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // the alpha build: its scenarios travel locked (<name>.enc), opened with the keys the service gave this player (core
     // AlphaContent; Mark, 19 Dec 2026: "Only the limited scenarios are there and they are encrypted")
     // and only from the module file: never the class path, which on a developer's machine holds every scenario open
-    if (alpha()) Scenario.loader = ccue.vassal.AlphaContent.get().wrap(name -> { try { return GameModule.getGameModule().getDataArchive().getInputStream(name); } catch (IOException e) { return null; } });
+    if (alpha()) { java.util.function.Function<String, InputStream> arch = name -> { try { return GameModule.getGameModule().getDataArchive().getInputStream(name); } catch (IOException e) { return null; } };
+      Scenario.loader = alphaDays() != null ? alphaDays().wrap(arch) : ccue.vassal.AlphaContent.get().wrap(arch); }
     Text.setOverrides(lang -> {
       File f = new File(VASSAL.Info.getConfDir(), "ccnue/ccnue_" + lang + ".properties");
       try { return f.exists() ? new FileInputStream(f) : null; } catch (IOException e) { return null; }
@@ -1612,7 +1673,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Set<String> done = new TreeSet<>();
     String v = lessonsDonePref == null ? null : lessonsDonePref.getValueString();
     if (v != null) for (String x : v.split(",")) if (!x.trim().isEmpty()) done.add(x.trim());
-    LessonWindow.showCourses(GameModule.getGameModule().getPlayerWindow(), done, id -> { done.add(id); if (lessonsDonePref != null) lessonsDonePref.setValue(String.join(",", done)); }, course,
+    LessonWindow.showCourses(GameModule.getGameModule().getPlayerWindow(), done, id -> { done.add(id); if (lessonsDonePref != null) lessonsDonePref.setValue(String.join(",", done)); alphaLessonDone(id); }, course,
         course == null ? null : () -> { if (offerFirstBattle()) showFirstBattle(); });   // from Start here: back to it, the step ticked
   }
   /** What's new: this version's change log entry, then the earlier ones newest first (CHANGELOG.txt in the module), or null. */
@@ -3821,7 +3882,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   void registerThenRoll(Action x) {
     List<String> h0 = game.encodedHistory(); registerTriedFor = h0.isEmpty() ? "" : h0.get(0); serviceBusy = true; panelFlash(I18n.t("ui.module.serviceWaiting"));
     final boolean wasAssuming = assuming;
-    String label = scenarioName == null ? "CCN UE" : scenarioName;
+    String label = serviceLabel(game, scenarioName);
     new Thread(() -> {
       String gid = null; Exception err = null; try { gid = DiceService.newGame(label); } catch (Exception e) { err = e; }
       final String g = gid; final Exception fail = err;
@@ -4457,7 +4518,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     public String text(String key, Object... args) { return I18n.has(key) ? I18n.t(key, args) : null; }
   };
   @Override public ccue.ui.BotStepBar.Host botSteps() { return PUBLIC || !ScenarioBrowser.computerOpponent ? null : botStepHost; }
-  @Override public void gameOverDialog() { if (game != null && game.phase() == Game.Phase.OVER) flow.showOver(); }
+  @Override public void gameOverDialog() { if (game != null && game.phase() == Game.Phase.OVER) { alphaGameDone(); flow.showOver(); } }
   @Override public boolean matchOver() { Object[] mt = game == null ? null : ccnue.results.MatchScore.parse(game.options()); return mt != null && mt[2] != null && game.phase() == Game.Phase.OVER; }
   @Override public void matchDialog() { flow.showMatch(); }
   @Override public boolean canRestart() { return !guest() && game != null && game.historySize() > 0 && !replayingLog() && !observer() && pendingOptions == null; }
