@@ -2619,7 +2619,7 @@ public final class GamePanel extends JPanel {
   static final String SUB = "\u2003\u2514 ";
   /** More… › Game options › Match tie-breaks (Mark, 19 Dec 2026: "consolidate the tie breaks features"): the tie-breaks of
    *  a Match level on banners, in the order they are tried, the Guard's choice under the Leaders' (greyed while it is off). */
-  static JMenu tieBreakMenu() {
+  public static JMenu tieBreakMenu() {
     JMenu tb = new JMenu(I18n.t("ui.match.tieMenu")); tb.setToolTipText(Tip.wrap(I18n.t("ui.match.tieMenuTip")));
     java.util.Map<ViewOptions.Opt, JCheckBoxMenuItem> items = new java.util.EnumMap<>(ViewOptions.Opt.class);
     for (ViewOptions.Opt o : ViewOptions.MATCH_TIES) {
