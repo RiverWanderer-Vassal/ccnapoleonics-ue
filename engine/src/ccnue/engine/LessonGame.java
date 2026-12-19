@@ -97,8 +97,9 @@ public final class LessonGame {
     Game g = new Game(Scenario.parse(lesson.scenario), dice);
     g.noRestore = true;
     g.start(new TreeSet<>(lesson.options));
-    for (Map.Entry<String, List<String>> e : lesson.hands.entrySet()) {
-      List<Card> h = g.hands.get(Side.valueOf(e.getKey())); h.clear();
+    for (Map.Entry<String, List<String>> e : lesson.hands.entrySet()) {   // "BOTTOM", or "BOTTOM:L" for a Grand Battle Corps Commander's own hand
+      String[] k = e.getKey().split(":");
+      List<Card> h = k.length > 1 ? GrandBattle.hand(g, Side.valueOf(k[0]), k[1]) : g.hands.get(Side.valueOf(k[0])); h.clear();
       for (String c : e.getValue()) h.add(Card.valueOf(c));
     }
     if (lesson.rack != null) {   // EPIC: the Courier Rack as the lesson sets it, and the log line that dealt it says so
@@ -316,6 +317,7 @@ public final class LessonGame {
   void answerOthers(boolean keepPhase) {
     for (int guard = 0; guard < 200 && game != null; guard++) {
       Decision d = game.decision();
+      if (d != null && d.side == player && !seatAnswers() && game.phase() != Game.Phase.OVER) { try { apply(fellow(game)); } catch (RuntimeException e) { apply(new Action(Action.Type.ORDERS_DONE)); } continue; }   // team play: a fellow commander's (or the Commander in Chief's) decision
       if (d == null || d.side == null || d.side == player || game.phase() == Game.Phase.OVER) return;
       if (keepPhase && (d.kind == Decision.Kind.PLAY_CARD || d.kind == Decision.Kind.ORDER || d.kind == Decision.Kind.MOVE || d.kind == Decision.Kind.COMBAT)) return;
       if (keepPhase && (d.kind == Decision.Kind.ORDER_SECTION || (d.kind == Decision.Kind.CHOOSE_CARD && d.msg != null && "prompt.rackCard".equals(d.msg.key)))) return;   // EPIC: the second card and the sections are the lesson's too
@@ -323,6 +325,18 @@ public final class LessonGame {
       if (inTry() && d.kind == Decision.Kind.PLAY_CARD) { if (turnsLeft <= 1) return; turnsLeft--; }   // the other side's turn: the try's turn is over, unless it lasts more turns
       apply(answer(game));
     }
+  }
+  /** Team play: what the player's fellow commanders do when a decision falls to a seat that is not his: a card's orders
+   *  given to its first units, a card or half chosen as the fixed policy would. */
+  static Action fellow(Game g) {
+    Decision d = g.decision();
+    if (d.kind == Decision.Kind.ORDER) {
+      int given = 0; for (int id : d.pieces) if (g.piece(id).ordered) given++;
+      if (d.max > 0 || given < 2) for (int id : d.pieces) if (!g.piece(id).ordered && !g.piece(id).isLeader()) return new Action(Action.Type.ORDER, String.valueOf(id));
+      return new Action(Action.Type.ORDERS_DONE);
+    }
+    if (d.kind == Decision.Kind.CHOOSE_CARD && !d.cards.isEmpty()) return new Action(Action.Type.CHOOSE_CARD, d.cards.get(0).name());
+    return answer(g);
   }
   static Action answer(Game g) {
     Decision d = g.decision();

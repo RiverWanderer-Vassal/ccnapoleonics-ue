@@ -21,7 +21,7 @@ import java.util.*;
  * seed: 7
  * player: BOTTOM                  the side the player plays (the other side's answers are scripted)
  * options: DECK:BASE              start options (optional)
- * hand: BOTTOM PROBE_CENTER ...   the cards a side holds at the start
+ * hand: BOTTOM PROBE_CENTER ...   the cards a side holds at the start (BOTTOM:L: a Grand Battle Corps Commander's own)
  * rack: PROBE_LEFT SCOUT_RIGHT ... (EPIC) the Courier Rack's cards at the start, in place of the five dealt
  * tactician: BOTTOM FIRST_STRIKE  (GMT deck) the Tactician cards a side holds at the start, in place of those dealt;
  *                                 BOTTOM:C for one seat's own cards (team play with 6 and 8 players)

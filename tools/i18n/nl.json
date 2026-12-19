@@ -4181,6 +4181,7 @@
  "ui.coach.score": "Score: {0}   (pogingen: {1}, tips: {2})",
  "ui.coach.courseEpic": "De module gebruiken: EPIC met 2 spelers",
  "ui.coach.courseTeam": "De module gebruiken: EPIC met 4 tot 8 spelers",
+ "ui.coach.courseGb": "De module gebruiken: Grand Battles",
  "ui.log.v4.noSetup": "Geen _v4-log voor dit spel: {1} heeft geen opstelling voor scenario {0}.",
  "ui.log.v4.failed": "Het _v4-log kon niet worden geschreven: {0}",
  "ui.log.v4.written": "Log voor de CCN v4-module geschreven: {0}",
