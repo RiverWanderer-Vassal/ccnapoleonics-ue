@@ -1,0 +1,87 @@
+# Course "Using the module: Generals, Marshals & Tacticians": cards on the enemy's turn, and the Default Action. Our own words.
+lesson: gmt-05
+course: gmt
+title: The enemy's turn and the Default Action
+rules: Using the module: Generals, Marshals & Tacticians
+seed: 24
+player: BOTTOM
+options: DECK:GMT90
+hand: BOTTOM PROBE_CENTER ATTACK_LEFT PROBE_RIGHT SCOUT_LEFT
+hand: TOP PROBE_CENTER PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+tactician: BOTTOM FIRST_STRIKE SAPPERS CAVALRY_FORWARD BATTLE_BACK_BONUS
+tactician: TOP
+scenario:
+name: GM&T lesson 5 — The enemy's turn and the Default Action
+board: 13 9
+side: TOP British BRITISH cards=4 first commander=Wellington
+side: BOTTOM French FRENCH cards=4 commander=Napoleon
+banners: 6
+terrain: HILL 3,4
+terrain: FOREST 11,4
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,7
+unit: BOTTOM FRENCH LN 7,7
+unit: BOTTOM FRENCH FA 6,8
+unit: BOTTOM FRENCH LN 11,8
+leader: BOTTOM FRENCH Ney 2,8
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH HC 6,5
+unit: TOP BRITISH LN 8,3
+unit: TOP BRITISH LC 11,2
+leader: TOP BRITISH Uxbridge 6,5
+end
+
+step:
+say: The British move first. Tactician cards are not only for your own turn: some are played on the enemy's, as an
+say: answer to what he does. Press <b>Next</b> to watch the British turn.
+
+step:
+point: name:coach.hand
+auto: PLAY_CARD|PROBE_CENTER
+auto: ORDERS_DONE
+auto: MOVE|@6,5|6,6
+auto: MOVES_DONE
+auto: ATTACK|@6,5|7,7
+say: The British Heavy Cavalry, with Uxbridge, charges your Line Infantry. Before their dice the module stops and offers
+say: your answers: <b>Form square</b>, <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click
+say: <b>First Strike</b> in your hand: your Line Infantry battles first.
+do: RESPOND|TAC:FIRST_STRIKE
+done: Your unit rolls first; whatever is left of the cavalry battles after it.
+
+step:
+say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
+say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
+do: RESPOND|LEADER_CHECK
+free: RESPOND
+free: LEADER_RETREAT or RETREAT or IGNORE_FLAGS
+until: deciding PLAY_CARD
+solve: RETREAT|7,9
+
+step:
+say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
+do: PLAY_CARD|PROBE_RIGHT
+do: MOVE|@11,8|*
+done: Its only unit has moved and nothing is in reach, so the module ends movement and combat for you, and the end of
+done: turn window opens: you hold a Tactician card.
+
+step:
+point: key:ui.panel.defaultActionBtn
+say: Every Tactician card has a <b>Default Action</b>: after all combat, instead of what the card says, you may discard
+say: it to move one Leader up to <b>3 hexes</b> (terrain still counts). Ney is far from the fighting: press
+say: <b>Default Action…</b>, click <b>Sappers</b> in your hand, then click <b>Ney</b>.
+do: RESPOND|DEFAULT:SAPPERS:@L2,8
+done: The hexes Ney may reach are lit.
+
+step:
+say: Click the lit hex you want Ney in.
+do: SELECT_HEX|*
+done: Sappers is discarded, Ney has moved, and your turn ends.
+
+try:
+from: here
+say: The British move again, then it is your turn. Answer their attacks as you like, play your turn, and at its end use a
+say: Tactician card's <b>Default Action</b> to move a Leader.
+goal: did RESPOND|DEFAULT:*
+hint: First Strike may be kept for later: Stand and fight keeps it in your hand.
+hint: After your combat, press Default Action…, click a Tactician card, click Ney, then a lit hex.
+success: Tactician cards give you moments on both turns, and a Leader move whenever a card is not worth playing.

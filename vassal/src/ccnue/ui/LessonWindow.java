@@ -221,7 +221,7 @@ public final class LessonWindow implements Controller {
 
   /**
    * The Tutorial (the intro screen's button): the courses and their lessons, each ticked once finished. Using the module,
-   * the base game, the practice exercises, EPIC with 2 and with 4 to 8 players and Grand Battles (2nd edition) have lessons so far; the others are listed as coming
+   * the base game, the practice exercises, Generals, Marshals & Tacticians (before EPIC and Grand Battles, which take it as read; Mark, 19 Dec 2026), EPIC with 2 and with 4 to 8 players and Grand Battles (2nd edition) have lessons so far; the others are listed as coming
    * (Mark, 12 Nov 2026: base game, each army
    * expansion, Generals Marshals & Tacticians, EPIC 2nd edition, Grand Battles 1st and 2nd editions).
    */
@@ -238,7 +238,7 @@ public final class LessonWindow implements Controller {
     // Using the module first (Mark, 30 Nov 2026: "walk a newbie through how to use the module"), then the rules, then
     // the practice exercises
     // ... and the module's controls for EPIC with 2 players (Mark, 19 Dec 2026: "Priority is a module tutorial for Epic 1 v 1")
-    String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" }, { "epic", "ui.coach.courseEpic" }, { "team", "ui.coach.courseTeam" }, { "gb", "ui.coach.courseGb" } };
+    String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" }, { "gmt", "ui.coach.courseGmt" }, { "epic", "ui.coach.courseEpic" }, { "team", "ui.coach.courseTeam" }, { "gb", "ui.coach.courseGb" } };
     Set<String> heads = new HashSet<>();
     for (String[] c : courses) {
       boolean any = false; for (Lesson l : all) if (l.course.equals(c[0])) any = true;
@@ -246,7 +246,7 @@ public final class LessonWindow implements Controller {
       m.addElement(I18n.t(c[1])); heads.add(I18n.t(c[1]));
       for (Lesson l : all) if (l.course.equals(c[0])) m.addElement(l);
     }
-    for (String c : new String[] { "ui.lessons.courseArmies", "ui.lessons.courseGmt", "ui.lessons.courseGb1" }) m.addElement(I18n.t("ui.lessons.courseSoon", I18n.t(c)));
+    for (String c : new String[] { "ui.lessons.courseArmies", "ui.lessons.courseGb1" }) m.addElement(I18n.t("ui.lessons.courseSoon", I18n.t(c)));
     JList<Object> list = new JList<>(m);
     int[] n = { 0 };
     boolean[] listClosed = { false };   // the list's own Close (it is not yet displayable when a course starts at once)

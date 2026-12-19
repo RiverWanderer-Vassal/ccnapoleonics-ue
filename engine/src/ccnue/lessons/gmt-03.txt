@@ -1,0 +1,84 @@
+# Course "Using the module: Generals, Marshals & Tacticians": the Take Command cards. Our own words.
+lesson: gmt-03
+course: gmt
+title: Take Command cards
+rules: Using the module: Generals, Marshals & Tacticians
+seed: 22
+player: BOTTOM
+options: DECK:GMT90
+hand: BOTTOM TAKE_COMMAND_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_CENTER
+hand: TOP PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+tactician: BOTTOM
+tactician: TOP
+scenario:
+name: GM&T lesson 3 — Take Command cards
+board: 13 9
+side: TOP Russian RUSSIAN cards=4 commander=Bagration
+side: BOTTOM French FRENCH cards=4 first commander=Napoleon
+banners: 6
+terrain: HILL 3,4
+terrain: FOREST 11,4
+terrain: TOWN 7,4
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LT 4,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,7
+unit: BOTTOM FRENCH HC 6,8
+unit: BOTTOM FRENCH FA 7,8
+unit: BOTTOM FRENCH LN 11,8
+leader: BOTTOM FRENCH Ney 6,7
+unit: TOP RUSSIAN LN 3,3
+unit: TOP RUSSIAN LN 6,4
+unit: TOP RUSSIAN LN 9,3
+unit: TOP RUSSIAN COS 11,2
+end
+
+step:
+point: name:coach.hand
+say: The Generals, Marshals &amp; Tacticians deck adds six <b>Take Command</b> cards. Each orders one <b>Leader</b> and the
+say: units in up to <b>3</b> hexes linked to him: each ordered hex next to the Leader or to another ordered hex. A unit the
+say: Leader is with is ordered with him. Take Command Center needs a Leader in the Center; the linked units may stand in
+say: any section. Play <b>Take Command Center</b>.
+do: PLAY_CARD|TAKE_COMMAND_CENTER
+
+step:
+say: Start with the Leader: click <b>Ney</b>. The Line Infantry he is with is ordered with him, and the units he may
+say: take into his command light up.
+do: ORDER|@L6,7
+done: Ney and his Line Infantry are ordered. Their hex is not one of the 3.
+
+step:
+say: Now build the chain, one hex at a time: order the <b>Heavy Cavalry</b> beside Ney, the <b>Line Infantry</b> to his
+say: left, and the <b>Light Infantry</b> next to it, which stands in your Left Flank. After each click, look at what is
+say: lit: only units linked to the chain are.
+do: ORDER|@6,8 or ORDER|@5,8 or ORDER|@4,8 x3
+done: Three hexes: the command is full, and nothing more is lit.
+
+step:
+point: key:ui.panel.doneOrdering
+say: Try to order the <b>Foot Artillery</b> on the right: the module refuses it and says why. Then press
+say: <b>Done ordering</b>.
+free: ORDER
+do: ORDERS_DONE
+
+step:
+say: Move as usual. Ney may stay with his Line Infantry or ride away from it: the unit stays ordered only while he is with
+say: it. Move at least two of your units forward, then press <b>Finish movement</b>.
+free: MOVE
+free: MOVES_DONE when moves 2
+until: not deciding MOVE
+solve: MOVE|@5,8|5,7
+solve: MOVE|@6,8|6,6
+solve: MOVES_DONE
+
+try:
+from: start
+say: Play Take Command Center again, and this time order <b>Ney</b> with the Foot Artillery on the right in the chain.
+goal: ordered @L6,7 and ordered @7,8
+hint: Click Ney first. The artillery is not next to him: order a unit between them first.
+hint: The Heavy Cavalry beside Ney is next to the artillery too.
+solve: PLAY_CARD|TAKE_COMMAND_CENTER
+solve: ORDER|@L6,7
+solve: ORDER|@6,8
+solve: ORDER|@7,8
+success: Take Command puts a Leader at the head of his own little corps.

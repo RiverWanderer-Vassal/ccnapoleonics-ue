@@ -108,7 +108,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.439";
+  public static final String VERSION = "0.1.440";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -1110,7 +1110,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     return solo != null ? solo : g.rulesKey();
   }
   /** The line Ask AI copies: game, format, scenario, and whose turn and phase it is. */
-  String aiContext() { return aiContext(game); }
+  String aiContext() { ccnue.ui.Coach.signal("askai.open"); return aiContext(game); }   // asked as the menu item is chosen: the module tutorial's signal
   static String aiContext(Game g) {
     if (g == null || g.scenario == null) return I18n.t("ui.askNb.contextNone");
     String f = aiFormat(g);

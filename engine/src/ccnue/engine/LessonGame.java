@@ -400,6 +400,12 @@ public final class LessonGame {
     String[] w = c.split("\\s+");
     switch (w[0]) {
       case "none": return true;
+      case "did": {   // an action of the player's since the try (or the step) began fits the pattern: did ATTACK|*|*|* (a Grand Battery)
+        int from = trying ? tryFrom : stepFrom.isEmpty() ? 0 : stepFrom.get(Math.min(step, stepFrom.size() - 1));
+        String p = resolve(w[1]);
+        for (int i = Math.max(0, from); i < applied.size(); i++) if (Lesson.matches(applied.get(i).core(), p)) return true;
+        return false;
+      }
       case "seen": { String p = resolveWait.apply(w[1]); for (String s : trySeen) if (Lesson.signalMatches(s, p)) return true; return false; }   // the module gave that signal during the try
       default: if (game == null) return false;
     }
@@ -424,6 +430,7 @@ public final class LessonGame {
       case "enemylost": { int n = 0; for (Piece p : game.pieces()) if (p.side != player && !p.isLeader() && p.type != null) n += p.gone || p.hex == null ? p.type.blocks : Math.max(0, p.type.blocks - p.blocks); return n >= Integer.parseInt(w[1]); }   // the other side's blocks lost
       case "cards": { Card[] ep = game.epicCards(); int n = 0; if (ep != null) for (Card x : ep) if (x != null) n++; return n >= Integer.parseInt(w[1]); }   // EPIC: Command cards played this turn
       case "placed": { Card[] ep = game.epicCards(); if (ep == null) return false; for (int i = 0; i < ep.length; i++) if (ep[i] != null && ep[i].name().equals(w[1]) && w[2].equals(game.epicPlace(i))) return true; return false; }   // EPIC: placed CARD SECTION
+      case "tacheld": return game.tacticianHand(player).size() >= Integer.parseInt(w[1]);   // the player holds N Tactician cards or more
       case "tachand": return game.tacticianHand(player).size() <= Integer.parseInt(w[1]);   // the player holds N Tactician cards or fewer
       case "handedout": { if (game.epicSeat == null) return false; for (String x : game.epicSeat) if (x != null && !"CIC".equals(x)) return true; return false; }   // team play: a card of this turn went to another commander
       case "visited": return game.visitedThisTurn(player);   // team play: the Commander in Chief logged his one visit this turn
@@ -462,6 +469,9 @@ public final class LessonGame {
           l.add(new Action(Action.Type.ATTACK, String.valueOf(id), h.toString()));
           List<Integer> cac = Board.distance(game.piece(id).hex, h) == 1 ? Combat.combinedArmsCandidates(game, game.piece(id), h) : Collections.emptyList();
           for (int c : cac) l.add(new Action(Action.Type.ATTACK, String.valueOf(id), h.toString(), String.valueOf(c)));   // Combined Arms
+          if (cac.isEmpty() && Board.distance(game.piece(id).hex, h) > 1)   // a Grand Battery: each battery that may join, one at a time
+            for (int c : Combat.grandBatteryCandidates(game, game.piece(id), h))
+              if (Combat.validGrandBattery(game, game.piece(id), h, Collections.singletonList(c))) l.add(new Action(Action.Type.ATTACK, String.valueOf(id), h.toString(), String.valueOf(c)));
         }
         l.add(new Action(Action.Type.COMBAT_DONE)); break;
       case RESPOND: case BATTLE_BACK: for (String o : d.options) l.add(new Action(Action.Type.RESPOND, o)); break;

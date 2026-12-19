@@ -1,0 +1,77 @@
+# Course "Using the module: Generals, Marshals & Tacticians" (Mark, 19 Dec 2026: lessons for the other expansions; the
+# GM&T course comes before EPIC and Grand Battles, which take it as read). Garrisons and the Grand Battery. Our own words.
+lesson: gmt-02
+course: gmt
+title: Garrisons and the Grand Battery
+rules: Using the module: Generals, Marshals & Tacticians
+seed: 21
+player: BOTTOM
+options: DECK:GMT90
+hand: BOTTOM ATTACK_CENTER PROBE_LEFT PROBE_RIGHT SCOUT_CENTER
+hand: TOP PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+tactician: BOTTOM
+tactician: TOP
+scenario:
+name: GM&T lesson 2 — Garrisons and the Grand Battery
+board: 13 9
+side: TOP British BRITISH cards=4 commander=Wellington
+side: BOTTOM French FRENCH cards=4 first commander=Napoleon
+banners: 6
+terrain: TOWN 6,7
+terrain: HILL 3,4
+terrain: FOREST 11,4
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 6,7
+unit: BOTTOM FRENCH FA 7,8
+unit: BOTTOM FRENCH FA 8,8
+unit: BOTTOM FRENCH LN 11,8
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 7,5
+unit: TOP BRITISH LN 9,3
+unit: TOP BRITISH LC 11,2
+end
+
+step:
+say: With the <b>Generals, Marshals &amp; Tacticians</b> deck, two rules of that expansion are always in force: the
+say: <b>Garrison</b> and the <b>Grand Battery</b> (the battle log says so as the game begins). This lesson shows both.
+say: Play <b>Attack Center</b>: your Center has just three units, so the module orders all of them for you.
+do: PLAY_CARD|ATTACK_CENTER
+done: The Line Infantry in the town and both Foot Artillery batteries are ordered.
+
+step:
+say: Your Line Infantry stands in a <b>town</b>, where it began the turn. Move it <b>1 hex</b> forward out of the town,
+say: to the left, clear of the batteries' line of fire.
+do: MOVE|@6,7|5,6 or MOVE|@6,7|6,6
+done: As it leaves the town, the module asks whether it leaves a Garrison behind.
+
+step:
+say: A <b>Garrison</b> is one block of infantry, from the blocks not in the battle, that holds the building: it never
+say: moves, battles with 1 die, and still counts for any objective there. The unit that leaves it loses no block. Press
+say: <b>Leave a Garrison</b>. (<b>Finish movement</b> would leave none, and end your movement.)
+do: RESPOND|GARRISON
+done: The Garrison holds the town. A friendly unit that moves in later takes its place.
+
+step:
+point: key:ui.panel.finishMovement
+say: The batteries stay where they are: press <b>Finish movement</b>.
+do: MOVES_DONE
+
+step:
+say: Two or more ordered batteries in hexes next to each other may fire together as a <b>Grand Battery</b>, all their
+say: dice in one roll at one target. Click one battery: the other is ringed in gold. Click it to add it to the Grand
+say: Battery (the panel counts the dice), then click the British Line Infantry ahead of them.
+do: ATTACK|@7,8|7,5|@8,8 or ATTACK|@8,8|7,5|@7,8
+done: One roll for both batteries. A battery that moved, or one on a hill behind a friendly unit, cannot join.
+
+try:
+from: start
+say: Play the turn again: leave a Garrison in the town and fire the two batteries together as a Grand Battery.
+goal: did RESPOND|GARRISON and did ATTACK|*|*|*
+hint: Attack Center orders all three of your Center units. Move the Line Infantry out of the town and press Leave a Garrison.
+hint: Click one battery, then the other battery ringed in gold, then the British unit.
+solve: PLAY_CARD|ATTACK_CENTER
+solve: MOVE|@6,7|5,6
+solve: RESPOND|GARRISON
+solve: MOVES_DONE
+solve: ATTACK|@8,8|7,5|@7,8
+success: Garrisons hold the buildings you leave, and a Grand Battery puts all your guns into one roll.

@@ -1,0 +1,100 @@
+# Course "Using the module: Generals, Marshals & Tacticians": Tactician cards on your own turn. Our own words.
+lesson: gmt-04
+course: gmt
+title: Tactician cards on your turn
+rules: Using the module: Generals, Marshals & Tacticians
+seed: 23
+player: BOTTOM
+options: DECK:GMT90
+hand: BOTTOM PROBE_CENTER SCOUT_CENTER PROBE_LEFT ATTACK_RIGHT
+hand: TOP PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+tactician: BOTTOM INFANTRY_FORWARD_LEADER ARTILLERY_COMBAT_BONUS CAVALRY_FORWARD
+tactician: TOP
+scenario:
+name: GM&T lesson 4 — Tactician cards on your turn
+board: 13 9
+side: TOP British BRITISH cards=4 commander=Wellington
+side: BOTTOM French FRENCH cards=4 first commander=Napoleon
+banners: 6
+terrain: HILL 3,4
+terrain: FOREST 11,4
+unit: BOTTOM FRENCH LN 2,8
+unit: BOTTOM FRENCH LN 5,8
+unit: BOTTOM FRENCH LN 6,7
+unit: BOTTOM FRENCH FA 7,8
+unit: BOTTOM FRENCH HC 10,8
+unit: BOTTOM FRENCH LN 11,8
+leader: BOTTOM FRENCH Ney 6,7
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 6,4
+unit: TOP BRITISH LN 8,4
+unit: TOP BRITISH LC 11,2
+end
+
+step:
+point: name:coach.hand
+say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
+say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
+say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
+say: You may play as many as you like in a turn, but only one on any unit or Leader.
+
+step:
+say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
+say: ordering</b>.
+do: PLAY_CARD|PROBE_CENTER
+do: ORDER|@6,7 or ORDER|@7,8 x2
+do: ORDERS_DONE
+done: The module stops: you hold a card that may be played on an ordered unit now.
+
+step:
+point: name:coach.hand
+say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
+say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
+say: it for later.)
+do: RESPOND|TAC:INFANTRY_FORWARD_LEADER:@6,7
+done: The card lies on the unit for the rest of the turn.
+
+step:
+say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
+say: movement</b>: the artillery stays where it is.
+do: MOVE|@6,7|6,5 or MOVE|@6,7|5,5 or MOVE|@6,7|7,5
+do: MOVES_DONE
+
+step:
+say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
+say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
+say: rolls 1 more die.
+do: ATTACK|@7,8|8,4
+do: RESPOND|TAC:ARTILLERY_COMBAT_BONUS:@7,8
+
+step:
+say: Now battle with the Line Infantry, and take the ground if you win it.
+free: ATTACK
+free: ADVANCE or DECLINE
+free: COMBAT_DONE
+until: deciding RESPOND
+solve: ATTACK|@6,7|6,4
+
+step:
+point: key:ui.panel.respond.TAC_END_TURN
+say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
+say: shows what it is for). Press <b>Draw and end turn</b>.
+do: RESPOND|PASS
+done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
+done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
+
+try:
+from: start
+say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
+say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
+goal: did PLAY_CARD|SCOUT_CENTER and did RESPOND|TAC:INFANTRY_FORWARD_LEADER:* and did RESPOND|PASS
+hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
+hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
+solve: PLAY_CARD|SCOUT_CENTER
+solve: ORDER|@6,7
+solve: ORDERS_DONE
+solve: RESPOND|TAC:INFANTRY_FORWARD_LEADER:@6,7
+solve: MOVE|@6,7|6,5
+solve: COMBAT_DONE
+solve: RESPOND|PASS
+success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.

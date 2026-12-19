@@ -59,7 +59,8 @@ import java.util.*;
  * say: text
  * todo: text                       (what to do in the module, in green while the step waits)
  * goal: CONDITION                 the game decides (none: just look around, then Finish); "seen SIGNAL" holds once the
- *                                 module has given that signal during the try
+ *                                 module has given that signal during the try; "did ACTION" once the player has made an
+ *                                 action that fits (since the try, or the step, began: did ATTACK|*|*|* is a Grand Battery)
  * hint: text                      (exercises) a hint, shown one at a time when asked for
  * turns: N                        (exercises) the try lasts N of the player's turns (default 1)
  * solve: ACTION                   (tests only) a way to the goal
