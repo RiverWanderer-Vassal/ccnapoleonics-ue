@@ -877,7 +877,8 @@ public final class ScenarioBrowser extends JPanel {
       tile.setOpaque(false); tile.add(c); tile.add(thumb); tile.add(name); swapTiles[i] = tile;
     }
     deckChoice.setSelectedIndex(Math.max(0, Math.min(2, defaultDeck))); faceChoice.setSelectedIndex(Math.max(0, Math.min(1, defaultFaces)));
-    deckChoice.addActionListener(e -> deckChanged()); faceChoice.addActionListener(e -> deckChanged());
+    deckChoice.addActionListener(e -> { deckChanged(); Coach.signal("browser.deck"); }); deckChoice.setName("coach.browser.deck");   // the GM&T course's anchor
+    faceChoice.addActionListener(e -> deckChanged());
     // the face's meaning, wrapped to the box (Mark, 11 Nov 2026: "'As published' truncates"), then the changed cards on
     // the line under it: the meaning says what they are, so they have no heading of their own ("Updated cards (redundant?)")
     JPanel infoRow = new JPanel(new BorderLayout()); infoRow.setOpaque(false); infoRow.setBorder(new EmptyBorder(0, 14, 0, 6)); infoRow.add(faceInfo);

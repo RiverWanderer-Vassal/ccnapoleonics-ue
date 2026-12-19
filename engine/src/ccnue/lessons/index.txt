@@ -8,6 +8,7 @@ module-06
 module-07
 module-08
 module-09
+module-10
 base-01
 base-02
 base-03
@@ -33,6 +34,11 @@ practice-05
 practice-06
 practice-07
 practice-08
+gmt-01
+gmt-02
+gmt-03
+gmt-04
+gmt-05
 epic-01
 epic-02
 epic-03

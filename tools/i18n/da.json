@@ -4182,6 +4182,7 @@
  "ui.coach.courseEpic": "Brug af modulet: EPIC med 2 spillere",
  "ui.coach.courseTeam": "Brug af modulet: EPIC med 4 til 8 spillere",
  "ui.coach.courseGb": "Brug af modulet: Grand Battles",
+ "ui.coach.courseGmt": "Brug af modulet: Generals, Marshals & Tacticians",
  "ui.log.v4.noSetup": "Ingen _v4-log for dette spil: {1} har ingen opstilling til scenarie {0}.",
  "ui.log.v4.failed": "_v4-loggen kunne ikke skrives: {0}",
  "ui.log.v4.written": "Log til CCN v4-modulet skrevet: {0}",

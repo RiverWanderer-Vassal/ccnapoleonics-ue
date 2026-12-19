@@ -1,101 +1,93 @@
-# Course "EPIC with 2 players": Tactician cards (EPIC is always played with the Generals, Marshals & Tacticians deck).
+# Course "EPIC with 2 players": what EPIC adds to the Tactician cards (the Generals, Marshals & Tacticians course comes
+# first and teaches the cards themselves; Mark, 19 Dec 2026: "It is prereq for epic and gb").
 lesson: epic-04
 course: epic
-title: Tactician cards
+title: Tactician cards in EPIC
 rules: Using the module: EPIC with 2 players
 seed: 7
 player: BOTTOM
-hand: BOTTOM PROBE_CENTER ATTACK_LEFT SCOUT_RIGHT RECON_IN_FORCE BOMBARD
-hand: TOP PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT SCOUT_LEFT
-rack: PROBE_LEFT PROBE_RIGHT ASSAULT_CENTER
-tactician: BOTTOM SUPERB_INFANTRY_TRAINING HASTY_SQUARE
+hand: BOTTOM SCOUT_CENTER SCOUT_LEFT PROBE_RIGHT ATTACK_CENTER FIRE_AND_HOLD PROBE_LEFT
+hand: TOP PROBE_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+rack: ATTACK_RIGHT PROBE_CENTER ASSAULT_LEFT PROBE_RIGHT ATTACK_CENTER
+tactician: BOTTOM HASTY_SQUARE
 tactician: TOP
 scenario:
-name: EPIC lesson 4 — Tactician cards
+name: EPIC lesson 4 — Tactician cards in EPIC
 board: 20 11
-side: TOP British BRITISH cards=5 commander=Wellington
-side: BOTTOM French FRENCH cards=5 first commander=Napoleon
+side: TOP Russian RUSSIAN cards=5 commander=Kutuzov
+side: BOTTOM French FRENCH cards=6 first commander=Napoleon
 banners: 10
-terrain: HILL 4,5
-terrain: FOREST 15,6
-terrain: TOWN 7,6
+terrain: HILL 10,4
+terrain: FOREST 3,6 17,6
+terrain: TOWN 13,7
 unit: BOTTOM FRENCH LN 2,10
 unit: BOTTOM FRENCH LN 4,10
+unit: BOTTOM FRENCH LT 3,9
 unit: BOTTOM FRENCH LC 5,11
 unit: BOTTOM FRENCH LN 8,10
+unit: BOTTOM FRENCH LN 10,10
 unit: BOTTOM FRENCH LN 12,10
-unit: BOTTOM FRENCH FA 10,11
+unit: BOTTOM FRENCH LT 9,9
+unit: BOTTOM FRENCH FA 11,11
 unit: BOTTOM FRENCH LN 16,10
-unit: BOTTOM FRENCH HC 17,11
-leader: BOTTOM FRENCH Soult 12,10
-unit: TOP BRITISH LN 3,3
-unit: TOP BRITISH LN 5,3
-unit: TOP BRITISH LN 7,7
-unit: TOP BRITISH LN 13,7
-unit: TOP BRITISH FA 10,3
-unit: TOP BRITISH LC 16,3
-unit: TOP BRITISH LN 18,3
-leader: TOP BRITISH Hill 13,7
+unit: BOTTOM FRENCH HC 18,11
+leader: BOTTOM FRENCH Davout 10,10
+unit: TOP RUSSIAN LN 3,3
+unit: TOP RUSSIAN LN 6,3
+unit: TOP RUSSIAN LN 9,3
+unit: TOP RUSSIAN LN 12,3
+unit: TOP RUSSIAN FA 10,2
+unit: TOP RUSSIAN COS 16,3
+unit: TOP RUSSIAN LN 18,3
+leader: TOP RUSSIAN Bagration 9,3
 end
 
 step:
 point: name:coach.hand
-say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, and its <b>Tactician cards</b>: yours sit
-say: in your hand beside your Command cards. You draw them when a card or the rules say so. Each card says when it may be
-say: played: on your turn, in a battle, or on the enemy's turn. Hover over one to read it.
+say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, so its Tactician cards are played just as
+say: that course shows: the module stops at each moment one of yours may be played. EPIC adds more ways to <b>draw</b>
+say: them. You hold one now, <b>Hasty Square</b>: watch the count under <b>Tacticians</b> in your hand.
 
 step:
-say: First the Command cards: play <b>Probe Center</b> from your hand and take <b>Probe Right Flank</b> from the
-say: Courier Rack.
-do: PLAY_CARD|PROBE_CENTER
-do: CHOOSE_CARD|PROBE_RIGHT
-
-step:
-say: Probe Center: order the <b>2 Line Infantry</b> units in your Center, then press <b>Done ordering</b>. Probe Right
-say: Flank then orders both units in your Right Flank by itself.
-do: ORDER|@8,10 or ORDER|@12,10 x2
+say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
+say: 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+do: PLAY_CARD|SCOUT_CENTER
+do: CHOOSE_CARD|ATTACK_RIGHT
+do: ORDER|@9,9
 do: ORDERS_DONE
+done: The module asks for the units to March Move with the card's Corps Command Stars.
 
 step:
-say: Move the Line Infantry unit <i>without</i> the Leader 1 hex forward, then press <b>Finish movement</b>.
-do: MOVE|@8,10|8,9 or MOVE|@8,10|7,9
-do: MOVES_DONE
+point: key:ui.panel.done
+say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
+say: the end of the turn.
+do: DECLINE
+done: The battle log notes the unused stars.
 
 step:
-say: Fire at the British Line Infantry 2 hexes ahead: click your unit that moved, then the enemy unit.
-do: ATTACK|@8,10|*
-
-step:
-point: name:coach.hand
-say: Before the dice, the module stops: you hold a Tactician card for this battle. <b>Superb Infantry Training</b> lets
-say: an infantry unit that moved fire with all its dice, not half. Click the card in your hand: it goes on the firing
-say: unit. (In a game, <b>No Tactician card</b> would roll without it, and the card would stay in your hand.)
-do: RESPOND|TAC:SUPERB_INFANTRY_TRAINING:@8,10
-done: Played, and the dice are rolled in full.
+say: Move as you like, then finish movement and combat.
+free: MOVE
+free: MOVES_DONE
+free: ATTACK
+free: COMBAT_DONE
+until: deciding RESPOND
+solve: MOVES_DONE
 
 step:
 point: key:ui.panel.respond.TAC_END_TURN
-say: No other unit can fire, so combat is over and the turn ends. You still hold <b>Hasty Square</b>, so the module
-say: offers the end of turn window: any Tactician card may be discarded there to move a Leader up to 3 hexes (the
-say: <b>Default Action</b>). Hasty Square is worth keeping for the British turn: press <b>Draw and end turn</b>.
+say: The end of turn window, as in any game with Tactician cards: keep Hasty Square and press <b>Draw and end turn</b>.
 do: RESPOND|PASS
-done: You draw your Command card and the British turn begins. Hasty Square stays in your hand: if the British attack
-done: one of your infantry units, the module offers it before their dice are rolled.
+done: Two Tactician cards come in: one for the Scout card, one for the unused stars. (With Élan both sides draw one.)
+
+step:
+say: Scout Center also draws two Command cards: click the one to <b>keep</b>.
+do: CHOOSE_CARD|*
 
 try:
 from: start
-say: Play the turn again, and this time move and fire with the Line Infantry unit <i>with</i> the Leader, with
-say: Superb Infantry Training on it.
-goal: tachand 1
-hint: Probe Center and Probe Right Flank, then order both Center Line Infantry units.
-hint: Move the unit with the Leader 1 hex, finish movement, fire, then click Superb Infantry Training when the module asks.
-solve: PLAY_CARD|PROBE_CENTER
-solve: CHOOSE_CARD|PROBE_RIGHT
-solve: ORDER|@8,10
-solve: ORDER|@12,10
-solve: ORDERS_DONE
-solve: MOVE|@12,10|12,9
-solve: MOVES_DONE
-solve: ATTACK|@12,10|13,7
-solve: RESPOND|TAC:SUPERB_INFANTRY_TRAINING:@12,10
-success: Tactician cards add a lot to EPIC: watch the module's prompts for the moments yours may be played.
+say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
+say: holding <b>3</b> Tactician cards.
+goal: tacheld 3
+hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
+hint: Finish movement and combat, then press Draw and end turn.
+success: In EPIC, a star you do not need for a march is a Tactician card in hand.

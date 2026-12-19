@@ -73,7 +73,7 @@ public final class LessonTest {
         if (++guard > 50) return "step " + (si + 1) + " never done (decision " + (lg.game == null ? "none" : lg.game.decision()) + ")";
         if (lg.line >= st.lines.size() && st.isFree() && !lg.holds(st.until)) {   // a practice step: its way through
           if (++solved > 1) return "step " + (si + 1) + ": its solve lines do not reach \"" + st.until + "\" (decision " + lg.game.decision() + ")";
-          for (String sv : st.solve) { Action sa = Action.decode(lg.resolve(sv)); if (lg.act(sa) == LessonGame.Result.REFUSED) return "step " + (si + 1) + ": refused " + sv; }
+          for (String sv : st.solve) { Action sa = Action.decode(lg.resolve(sv)); try { if (lg.act(sa) == LessonGame.Result.REFUSED) return "step " + (si + 1) + ": refused " + sv; } catch (RuntimeException e) { return "step " + (si + 1) + ": " + sv + " fails (" + e.getMessage() + ", decision " + lg.game.decision() + ")"; } }
           // and Back takes each of its actions back, one at a time, to where the step began
           int n = st.solve.size(), h0 = lg.game.historySize();
           if (n > 0 && lg.canUndo()) {

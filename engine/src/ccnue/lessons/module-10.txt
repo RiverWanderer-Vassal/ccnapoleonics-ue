@@ -1,0 +1,47 @@
+# Course "Using the module" (Mark, 19 Dec 2026: "include a lesson in getting help, submitting issues and suggestions and
+# reporting game results"). Our own words.
+lesson: module-10
+course: module
+title: Getting help, and telling us
+rules: Using the module
+where: module
+
+step:
+open: front
+say: Stuck on a rule, or on the module? <b>Help › Rules</b> opens GMT's rule books, and <b>Help › Ask AI</b> opens an AI
+say: notebook in your browser (a Google account is needed): <b>Ask about the rules…</b> knows the rules of the game you are
+say: playing, <b>Ask about using this module…</b> knows this module. Each copies a line saying what you are playing:
+say: paste it ahead of your question.
+wait: askai.open or rules.open
+todo: Open <b>Help › Ask AI › Ask about using this module…</b> (or Help › Rules, if you have no Google account).
+
+step:
+say: Something looks wrong in a game? Press <b>F8</b>, or the speech bubble among the map buttons: write what is wrong
+say: with the action just made. The comment goes into the chat with the action's place in the game and, with its box
+say: ticked, is <b>reported at once</b> on the module's public issue tracker: the issue's number comes back into the
+say: chat. A chat line that begins with <b>#</b> is a comment too, kept with the game's log.
+
+step:
+say: <b>Help › Report an issue…</b> works at any time, in a game or not: say what happened, and tick what goes with it
+say: (this game's log, a saved game, the debug details, a picture of the screen). No GitHub account is needed.
+wait: report.issue
+todo: Open <b>Help › Report an issue…</b> and look at what it can send. Close it without sending.
+
+step:
+point: key:ui.feedback.button
+say: Ideas are welcome too. <b>Help › Submit</b> sends a scenario of your own, a variation (an optional rule) or a
+say: <b>feature request</b>. The <b>Feedback…</b> button, in this window and in the scenario browser, tells us what is
+say: unclear, wrong or missing in what you are looking at.
+
+step:
+say: When you close a game, finished or not, the module offers to send a <b>test report</b>: the result, the logs and
+say: every comment, so each game can be checked and replayed. Press <b>Send</b>, with a line on how it went if you like:
+say: one report a game is enough, so once one player has sent it, the other is not asked. To share a finished battle
+say: with other players, <b>Report a game</b> on the Start Screen makes a battle report with pictures.
+
+try:
+say: Open <b>Help › Submit</b> and choose <b>A feature request…</b>: close it without sending if you have nothing to
+say: ask for yet. Then press <b>Finish</b>.
+goal: seen report.submit
+hint: Submit is in the Help menu, below Rules and Ask AI.
+success: Thank you: every report and idea makes the module better. Try the Practice exercises next, or the rules course if you are new to the game.

@@ -21,9 +21,6 @@ wait: report.open
 todo: Click <b>Report a game</b>, lit in the window.
 done: Choose a finished game to report, or close it for now.
 
-step:
-say: Found something wrong, or have an idea? <b>Help › Report an issue</b> sends it to the module's developers with the details they need. In a game, the speech bubble among the map buttons comments on the last action, and the comment is kept with the game's log.
-
 try:
 say: Open <b>Report a game</b> once more, then press <b>Finish</b>.
 point: key:start.report

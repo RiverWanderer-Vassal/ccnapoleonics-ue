@@ -4182,6 +4182,7 @@
  "ui.coach.courseEpic": "Usare il modulo: EPIC a 2 giocatori",
  "ui.coach.courseTeam": "Usare il modulo: EPIC da 4 a 8 giocatori",
  "ui.coach.courseGb": "Usare il modulo: Grand Battles",
+ "ui.coach.courseGmt": "Usare il modulo: Generals, Marshals & Tacticians",
  "ui.log.v4.noSetup": "Nessun registro _v4 per questa partita: {1} non ha lo schieramento dello scenario {0}.",
  "ui.log.v4.failed": "Impossibile scrivere il registro _v4: {0}",
  "ui.log.v4.written": "Registro per il modulo CCN v4 scritto: {0}",
