@@ -4560,5 +4560,14 @@
  "film.progress.leftMin": "about {0} minutes left",
  "film.progress.leftOne": "about a minute left",
  "film.progress.leftLess": "less than a minute left",
- "film.progress.stop": "Stop"
+ "film.progress.stop": "Stop",
+ "setup.look.head": "How would you like to play?",
+ "setup.look.UE": "Ultimate Edition",
+ "setup.look.UE.text": "The module does the admin: dice, hits and retreats worked out, full help on the board, dice thrown on the table, units as blocks.",
+ "setup.look.UE.slow": "The module does the admin: dice, hits and retreats worked out, full help on the board, units as blocks. Kept light for this computer: dice in the tray, no animation.",
+ "setup.look.V4": "Like {0}",
+ "setup.look.V4.text": "At the board game's pace: you drag the pieces and give each command, a clean board, dice in the tray, units as counters, in the classic Vassal layout. The rules are still checked.",
+ "setup.look.CUSTOM": "Customise…",
+ "setup.look.CUSTOM.text": "Choose each part yourself on the next pages: play style, automation, board help, show and sound, and how the units are drawn.",
+ "setup.field.look": "How to play"
 }

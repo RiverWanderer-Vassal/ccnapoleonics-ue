@@ -4560,5 +4560,14 @@
  "film.progress.leftMin": "nog ongeveer {0} minuten",
  "film.progress.leftOne": "nog ongeveer een minuut",
  "film.progress.leftLess": "nog minder dan een minuut",
- "film.progress.stop": "Stop"
+ "film.progress.stop": "Stop",
+ "setup.look.head": "Hoe wilt u spelen?",
+ "setup.look.UE": "Ultimate Edition",
+ "setup.look.UE.text": "De module doet de administratie: dobbelstenen, treffers en terugtochten uitgewerkt, volledige hulp op het bord, dobbelstenen op tafel gegooid, eenheden als blokken.",
+ "setup.look.UE.slow": "De module doet de administratie: dobbelstenen, treffers en terugtochten uitgewerkt, volledige hulp op het bord, eenheden als blokken. Licht gehouden voor deze computer: dobbelstenen in de bak, geen animatie.",
+ "setup.look.V4": "Zoals {0}",
+ "setup.look.V4.text": "In het tempo van het bordspel: u sleept de stukken en geeft elk bevel, een rustig bord, dobbelstenen in de bak, eenheden als fiches, in de klassieke Vassal-indeling. De regels worden nog steeds gecontroleerd.",
+ "setup.look.CUSTOM": "Aanpassen…",
+ "setup.look.CUSTOM.text": "Kies op de volgende pagina's elk onderdeel zelf: speelstijl, automatisering, hulp op het bord, vertoning en geluid, en hoe de eenheden getekend worden.",
+ "setup.field.look": "Speelwijze"
 }

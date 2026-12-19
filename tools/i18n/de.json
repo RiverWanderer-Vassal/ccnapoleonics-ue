@@ -4560,5 +4560,14 @@
  "film.progress.leftMin": "noch etwa {0} Minuten",
  "film.progress.leftOne": "noch etwa eine Minute",
  "film.progress.leftLess": "noch weniger als eine Minute",
- "film.progress.stop": "Stopp"
+ "film.progress.stop": "Stopp",
+ "setup.look.head": "Wie möchten Sie spielen?",
+ "setup.look.UE": "Ultimate Edition",
+ "setup.look.UE.text": "Das Modul erledigt die Verwaltung: Würfel, Treffer und Rückzüge werden ausgewertet, volle Hilfe auf dem Spielbrett, Würfel auf den Tisch geworfen, Einheiten als Blöcke.",
+ "setup.look.UE.slow": "Das Modul erledigt die Verwaltung: Würfel, Treffer und Rückzüge werden ausgewertet, volle Hilfe auf dem Spielbrett, Einheiten als Blöcke. Für diesen Computer leicht gehalten: Würfel in der Schale, keine Animation.",
+ "setup.look.V4": "Wie {0}",
+ "setup.look.V4.text": "Im Tempo des Brettspiels: Sie ziehen die Figuren und geben jeden Befehl, ein aufgeräumtes Spielbrett, Würfel in der Schale, Einheiten als Spielsteine, im klassischen Vassal-Layout. Die Regeln werden weiterhin geprüft.",
+ "setup.look.CUSTOM": "Anpassen…",
+ "setup.look.CUSTOM.text": "Wählen Sie auf den nächsten Seiten jeden Teil selbst: Spielstil, Automatik, Hilfe auf dem Spielbrett, Darstellung und Ton sowie die Darstellung der Einheiten.",
+ "setup.field.look": "Spielweise"
 }

@@ -57,7 +57,15 @@ public final class QuickSetupCheck {
     JDialog q2 = null; for (int i = 0; i < 20 && q2 == null; i++) { Thread.sleep(300); q2 = setup(); }
     log.println("CHECK Quick setup… opens it again: " + (q2 != null));
     final JDialog d2 = q2;
+    boolean customClicked = false;
     for (int i = 0; i < 20; i++) {
+      Component custom = ccue.ui.QuickSetup.named(d2.getContentPane(), "setup.look.CUSTOM");
+      if (custom != null && custom.isShowing() && !customClicked) {   // the look page (core v0.101.0): Customise opens the five pages
+        customClicked = true;
+        log.println("CHECK look page: " + labels(d2));
+        OnlineCheck.shot(out + "/qs_look.png");
+        SwingUtilities.invokeAndWait(((AbstractButton) custom)::doClick); Thread.sleep(300);
+      }
       Component clean = ccue.ui.QuickSetup.named(d2.getContentPane(), "setup.help.CLEAN");
       if (clean != null && clean.isShowing()) { SwingUtilities.invokeAndWait(((AbstractButton) clean)::doClick); Thread.sleep(300); OnlineCheck.shot(out + "/qs_clean.png"); }
       Component table = ccue.ui.QuickSetup.named(d2.getContentPane(), "setup.style.TABLE");
@@ -90,6 +98,21 @@ public final class QuickSetupCheck {
     log.println("CHECK v4 applied: pieces " + gm.getPrefs().getValue("ccnue.PIECES") + ", double-click " + gm.getPrefs().getValue("ccnue.DOUBLE_CLICK") + ", tour " + gm.getPrefs().getValue("ccnue.TOUR_MODE"));
     log.println("CHECK solo play applied: " + gm.getPrefs().getValue("ccnue.DEFAULT_SOLO_MODE") + ", side " + gm.getPrefs().getValue("ccnue.DEFAULT_SIDE"));
     log.println("CHECK name in games: " + CCNUEModule.localName());
+    // Like the v4 module (core v0.101.0; Mark, 19 Dec 2026): one answer gives the v4 style and its settings
+    gm.getPrefs().setValue("ccnue.STYLE_CODE", "NEW");
+    List<Component> all3 = new ArrayList<>(); OnlineCheck.walk(m.frontCard, all3);
+    for (Component c : all3) if (c instanceof JButton && again.equals(((JButton) c).getText())) { JButton b = (JButton) c; SwingUtilities.invokeAndWait(b::doClick); }
+    JDialog q3 = null; for (int i = 0; i < 20 && q3 == null; i++) { Thread.sleep(300); q3 = setup(); }
+    final JDialog d3 = q3; boolean v4Clicked = false;
+    for (int i = 0; d3 != null && i < 20 && d3.isVisible(); i++) {
+      Component v4 = ccue.ui.QuickSetup.named(d3.getContentPane(), "setup.look.V4");
+      if (v4 != null && v4.isShowing() && !v4Clicked) { v4Clicked = true; SwingUtilities.invokeAndWait(((AbstractButton) v4)::doClick); Thread.sleep(300); OnlineCheck.shot(out + "/qs_look_v4.png"); log.println("CHECK v4 look page: " + labels(d3)); }
+      if (ccue.ui.QuickSetup.named(d3.getContentPane(), "setup.summary.look") != null) OnlineCheck.shot(out + "/qs_summary_v4.png");
+      JButton next = (JButton) ccue.ui.QuickSetup.named(d3.getContentPane(), "setup.next");
+      SwingUtilities.invokeAndWait(next::doClick); Thread.sleep(400);
+    }
+    Thread.sleep(2500);
+    log.println("CHECK Like the v4 module applied: clicked " + v4Clicked + ", style " + gm.getPrefs().getValue("ccnue.STYLE_CODE") + ", pieces " + gm.getPrefs().getValue("ccnue.PIECES") + ", TABLE_PACE " + gm.getPrefs().getValue("ccnue.TABLE_PACE") + ", dice " + gm.getPrefs().getValue("ccnue.DICE_ANIMATION_2") + ", read back " + new QuickSetupCcn(m).current().get("style") + "/" + new QuickSetupCcn(m).current().get("automation") + "/" + new QuickSetupCcn(m).current().get("help") + "/" + new QuickSetupCcn(m).current().get("show"));
     log.println("DONE"); Thread.sleep(500); Runtime.getRuntime().halt(0);
   }
   static JDialog setup() {

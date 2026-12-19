@@ -1,3 +1,18 @@
+0.1.434 (19 Dec 2026) - Quick setup: one "How would you like to play?" page
+- Quick setup asks "How would you like to play?" after your experience: Like the v4 module (at the board game's pace,
+  Hands on, a clean board, dice in the tray, v4 counters, the classic Vassal layout), Ultimate Edition (starred: the
+  module does the admin, full help, dice on the table, blocks) or Customise…, which alone shows the play style,
+  automation, board help, show and sound, and units pages. Most players now answer six questions, not eleven (Mark,
+  19 Dec 2026).
+- On a computer that has the standard v4 module and not the v5 module, Like the v4 module is chosen at first; the star
+  stays on Ultimate Edition (Mark: "default to v4 if v4 standard module is found but no standard v5 module, but keep
+  the recommendation on UE"). Choosing Like the v4 module switches to the v4 look from the next opening; Ultimate
+  Edition from the v4 or v5 look switches back to the new look.
+- On a computer judged slow (light graphics), Standard and Cinematic show and Figures are greyed, with a tooltip
+  saying why and where to switch light graphics off in Settings; Brisk is the starred answer there, and Ultimate
+  Edition says it is kept light (Mark: "complete no-nos for a low end machine should be greyed out").
+- Core v0.101.0 (pre-release branch, released 20 Dec).
+
 0.1.433 (19 Dec 2026) - Three automation levels; Quick setup answers in one order
 - Quick setup, "How much should the module do for you?": three answers, Hands on, Standard and Full auto. Assisted is
   gone (Mark, 19 Dec 2026: "I not sure that Standard and Assisted are much different"); a player who had it now reads

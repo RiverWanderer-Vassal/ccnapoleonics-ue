@@ -4560,5 +4560,14 @@
  "film.progress.leftMin": "circa {0} minuti rimanenti",
  "film.progress.leftOne": "circa un minuto rimanente",
  "film.progress.leftLess": "meno di un minuto rimanente",
- "film.progress.stop": "Ferma"
+ "film.progress.stop": "Ferma",
+ "setup.look.head": "Come vorresti giocare?",
+ "setup.look.UE": "Ultimate Edition",
+ "setup.look.UE.text": "Il modulo si occupa della gestione: dadi, colpi e ritirate calcolati, aiuto completo sul tabellone, dadi lanciati sul tavolo, unità come blocchi.",
+ "setup.look.UE.slow": "Il modulo si occupa della gestione: dadi, colpi e ritirate calcolati, aiuto completo sul tabellone, unità come blocchi. Leggero per questo computer: dadi nel vassoio, nessuna animazione.",
+ "setup.look.V4": "Come {0}",
+ "setup.look.V4.text": "Al ritmo del gioco da tavolo: trascini i pezzi e dai ogni comando, tabellone pulito, dadi nel vassoio, unità come segnalini, nella disposizione classica di Vassal. Le regole sono sempre verificate.",
+ "setup.look.CUSTOM": "Personalizza…",
+ "setup.look.CUSTOM.text": "Scegli tu ogni parte nelle pagine seguenti: stile di gioco, automazione, aiuto sul tabellone, spettacolo e suono, e come sono disegnate le unità.",
+ "setup.field.look": "Modo di giocare"
 }

@@ -43,6 +43,12 @@ public final class SetupStrings {
       { "setup.experience.RULES_FREE", "I''ve played on Vassal and prefer {0}" }, { "setup.experience.RULES_FREE.text", "Played both? Choose the one you like playing. The next pages start at the most hands-on level, with unit labels where the game has them." },
       { "setup.experience.ASSISTED", "I''ve played on Vassal and prefer {0}" }, { "setup.experience.ASSISTED.text", "Played both? Choose the one you like playing. The next pages start at the most hands-on level, where you click through each step the module works out." },
 
+      { "setup.look.head", "How would you like to play?" },
+      { "setup.look.UE", "Ultimate Edition" }, { "setup.look.UE.text", "The module does the admin: dice, hits and retreats worked out, full help on the board, dice thrown on the table, units as blocks." },
+      { "setup.look.V4", "Like {0}" }, { "setup.look.V4.text", "At the board game's pace: you drag the pieces and give each command, a clean board, dice in the tray, units as counters, in the classic Vassal layout. The rules are still checked." },
+      { "setup.look.CUSTOM", "Customise…" }, { "setup.look.CUSTOM.text", "Choose each part yourself on the next pages: play style, automation, board help, show and sound, and how the units are drawn." },
+      { "setup.look.UE.slow", "The module does the admin: dice, hits and retreats worked out, full help on the board, units as blocks. Kept light for this computer: dice in the tray, no animation." },
+      { "setup.field.look", "How to play" },
       { "setup.style.head", "How do you like to play?" },
       { "setup.style.ADMIN", "Let the module do the admin" }, { "setup.style.ADMIN.text", "It works out dice, hits, retreats and the bookkeeping, quickly and completely, and asks only for your decisions." },
       { "setup.style.TABLE", "At the board game''s pace" }, { "setup.style.TABLE.text", "You drag the pieces, give each command and do the sums, and talk it through in chat, as round a table. The rules are still checked." },

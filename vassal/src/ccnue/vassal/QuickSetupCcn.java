@@ -102,6 +102,13 @@ final class QuickSetupCcn implements QuickSetupGame {
       style = p.earlier == Profile.Earlier.RULES_FREE ? 0 : 1;
       if (style != CCNUEModule.storedStyle()) m.setStyle(style); else style = -1;
     }
+    // the look page (core v0.101.0; Mark, 19 Dec 2026): Like the v4 module is the v4 style (its classic layout and
+    // counters); Ultimate Edition from the v4 or v5 style is the new look. Customise leaves the style as it is.
+    Profile.Look wasLook = was.lookOf(ccue.ui.GraphicsPower.light(), this::offers);
+    if (p.look != wasLook && p.look != Profile.Look.CUSTOM && !CCNUEModule.guest()) {
+      int want = p.look == Profile.Look.V4 ? 0 : 2, now = style >= 0 ? style : CCNUEModule.storedStyle();
+      if (p.look == Profile.Look.V4 ? now != 0 : now < 2) { m.setStyle(want); style = want; }
+    }
     if (p.experience != was.experience || p.earlier != was.earlier) switch (p.experience) {   // (a v4 / v5 answer changed: its tours too)
       case NEW: set(Opt.QUICK_START, false); prefs().setValue("ccnue.SHOW_INTRO", true); break;
       case BOARD_GAME: set(Opt.QUICK_START, true); prefs().setValue("ccnue.SHOW_INTRO", true); break;
@@ -175,6 +182,11 @@ final class QuickSetupCcn implements QuickSetupGame {
   /** The earlier modules (core v0.44.0; Mark, 24 Nov 2026): v4 (rules free) and v5 (assisted). */
   @Override public String earlierModule(Profile.Earlier e) {
     return e == Profile.Earlier.RULES_FREE ? ccnue.ui.I18n.t("setup.earlier.RULES_FREE") : e == Profile.Earlier.ASSISTED ? ccnue.ui.I18n.t("setup.earlier.ASSISTED") : null;
+  }
+  /** Like the v4 module preselected (Mark, 19 Dec 2026: "default to v4 if v4 standard module is found but no standard v5
+   *  module, but keep the recommendation on UE"); only on a computer that has never answered the Quick setup. */
+  @Override public boolean prefersV4Look() {
+    return !CCNUEModule.guest() && (m.quickSetup == null || !m.quickSetup.answered()) && EarlierModules.v4NotV5(EarlierModules.foundAll(1500));
   }
   @Override public boolean offersKeyMoments() { return true; }
   @Override public boolean offersScreen() { return true; }

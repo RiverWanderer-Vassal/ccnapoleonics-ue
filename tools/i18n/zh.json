@@ -4560,5 +4560,14 @@
  "film.progress.leftMin": "约剩 {0} 分钟",
  "film.progress.leftOne": "约剩 1 分钟",
  "film.progress.leftLess": "不到 1 分钟",
- "film.progress.stop": "停止"
+ "film.progress.stop": "停止",
+ "setup.look.head": "您想怎样玩？",
+ "setup.look.UE": "Ultimate Edition",
+ "setup.look.UE.text": "由模块处理事务：自动结算骰子、命中和撤退，棋盘上提供全部提示，骰子掷在桌面上，单位以方块显示。",
+ "setup.look.UE.slow": "由模块处理事务：自动结算骰子、命中和撤退，棋盘上提供全部提示，单位以方块显示。为这台电脑保持轻量：骰子在骰盘中，无动画。",
+ "setup.look.V4": "像{0}一样",
+ "setup.look.V4.text": "按桌游的节奏：您拖动棋子并下达每个命令，棋盘简洁，骰子在骰盘中，单位以算子显示，采用经典 Vassal 布局。规则仍会检查。",
+ "setup.look.CUSTOM": "自定义…",
+ "setup.look.CUSTOM.text": "在后面的页面中自行选择每一项：游戏风格、自动化、棋盘提示、演出与声音，以及单位的显示方式。",
+ "setup.field.look": "游戏方式"
 }
