@@ -4183,6 +4183,7 @@
  "ui.coach.courseTeam": "Cómo usar el módulo: EPIC con 4 a 8 jugadores",
  "ui.coach.courseGb": "Cómo usar el módulo: Grand Battles",
  "ui.coach.courseGmt": "Cómo usar el módulo: Generals, Marshals & Tacticians",
+ "ui.coach.courseArmies": "Cómo usar el módulo: Expansiones de ejércitos",
  "ui.log.v4.noSetup": "No hay registro _v4 de esta partida: {1} no tiene despliegue para el escenario {0}.",
  "ui.log.v4.failed": "No se pudo escribir el registro _v4: {0}",
  "ui.log.v4.written": "Registro para el módulo CCN v4 escrito: {0}",

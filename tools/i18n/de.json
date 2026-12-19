@@ -4183,6 +4183,7 @@
  "ui.coach.courseTeam": "Das Modul benutzen: EPIC mit 4 bis 8 Spielern",
  "ui.coach.courseGb": "Das Modul benutzen: Grand Battles",
  "ui.coach.courseGmt": "Das Modul benutzen: Generals, Marshals & Tacticians",
+ "ui.coach.courseArmies": "Das Modul benutzen: Armee-Erweiterungen",
  "ui.log.v4.noSetup": "Kein _v4-Protokoll für diese Partie: {1} hat keinen Aufbau für Szenario {0}.",
  "ui.log.v4.failed": "Das _v4-Protokoll konnte nicht geschrieben werden: {0}",
  "ui.log.v4.written": "Protokoll für das CCN-v4-Modul geschrieben: {0}",

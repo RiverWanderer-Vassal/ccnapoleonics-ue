@@ -237,8 +237,9 @@ public final class LessonWindow implements Controller {
     DefaultListModel<Object> m = new DefaultListModel<>();
     // Using the module first (Mark, 30 Nov 2026: "walk a newbie through how to use the module"), then the rules, then
     // the practice exercises
-    // ... and the module's controls for EPIC with 2 players (Mark, 19 Dec 2026: "Priority is a module tutorial for Epic 1 v 1")
-    String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" }, { "gmt", "ui.coach.courseGmt" }, { "epic", "ui.coach.courseEpic" }, { "team", "ui.coach.courseTeam" }, { "gb", "ui.coach.courseGb" } };
+    // ... and the module's controls for EPIC with 2 players (Mark, 19 Dec 2026: "Priority is a module tutorial for Epic 1 v 1"),
+    // in the rule books' order: the Army expansions, GM&T (a prerequisite for EPIC and Grand Battles), EPIC, team play, Grand Battles
+    String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" }, { "armies", "ui.coach.courseArmies" }, { "gmt", "ui.coach.courseGmt" }, { "epic", "ui.coach.courseEpic" }, { "team", "ui.coach.courseTeam" }, { "gb", "ui.coach.courseGb" } };
     Set<String> heads = new HashSet<>();
     for (String[] c : courses) {
       boolean any = false; for (Lesson l : all) if (l.course.equals(c[0])) any = true;
@@ -246,7 +247,6 @@ public final class LessonWindow implements Controller {
       m.addElement(I18n.t(c[1])); heads.add(I18n.t(c[1]));
       for (Lesson l : all) if (l.course.equals(c[0])) m.addElement(l);
     }
-    for (String c : new String[] { "ui.lessons.courseArmies", "ui.lessons.courseGb1" }) m.addElement(I18n.t("ui.lessons.courseSoon", I18n.t(c)));
     JList<Object> list = new JList<>(m);
     int[] n = { 0 };
     boolean[] listClosed = { false };   // the list's own Close (it is not yet displayable when a course starts at once)

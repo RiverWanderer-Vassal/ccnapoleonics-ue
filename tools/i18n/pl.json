@@ -4183,6 +4183,7 @@
  "ui.coach.courseTeam": "Korzystanie z modułu: EPIC dla 4 do 8 graczy",
  "ui.coach.courseGb": "Korzystanie z modułu: Grand Battles",
  "ui.coach.courseGmt": "Korzystanie z modułu: Generals, Marshals & Tacticians",
+ "ui.coach.courseArmies": "Korzystanie z modułu: Dodatki armii",
  "ui.log.v4.noSetup": "Brak dziennika _v4 dla tej gry: {1} nie ma rozstawienia scenariusza {0}.",
  "ui.log.v4.failed": "Nie udało się zapisać dziennika _v4: {0}",
  "ui.log.v4.written": "Zapisano dziennik dla modułu CCN v4: {0}",

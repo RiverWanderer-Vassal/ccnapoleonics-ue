@@ -1,0 +1,55 @@
+# Course "Using the module: Army expansions": the Prussian Army: Iron Will counters. Our own words.
+lesson: army-04
+course: armies
+title: The Prussians: Iron Will
+rules: Using the module: Army expansions
+seed: 34
+player: BOTTOM
+hand: BOTTOM PROBE_CENTER ATTACK_LEFT PROBE_RIGHT SCOUT_LEFT
+hand: TOP PROBE_CENTER PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+pre: PLAY_CARD|PROBE_CENTER
+pre: MOVE|@6,5|6,6
+pre: MOVE|@7,5|7,6
+pre: ATTACK|@6,5|7,7
+scenario:
+name: Army lesson 4 — Iron Will
+board: 13 9
+side: TOP French FRENCH cards=4 first commander=Bernadotte
+side: BOTTOM Prussian PRUSSIAN cards=4 commander=Blücher
+ironwill: BOTTOM 3
+banners: 6
+terrain: HILL 3,4
+terrain: FOREST 11,4
+unit: BOTTOM PRUSSIAN LN 2,8
+unit: BOTTOM PRUSSIAN LN 5,7
+unit: BOTTOM PRUSSIAN LN 7,7
+unit: BOTTOM PRUSSIAN FA 6,8
+unit: BOTTOM PRUSSIAN LC 11,8
+unit: TOP FRENCH LN 3,3
+unit: TOP FRENCH LN 6,5
+unit: TOP FRENCH LN 7,5
+unit: TOP FRENCH LC 11,2
+end
+
+step:
+say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
+say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
+say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+do: RESPOND|NONE
+
+step:
+say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
+do: IGNORE_FLAGS|1
+done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
+
+step:
+say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
+do: RESPOND|BB:YES
+
+try:
+from: pre
+say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
+say: back and keeps the counters.
+goal: deciding PLAY_CARD
+hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
+success: Iron Will: the Prussians hold where others fall back.

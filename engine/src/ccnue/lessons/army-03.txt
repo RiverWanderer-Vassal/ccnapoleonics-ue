@@ -1,0 +1,73 @@
+# Course "Using the module: Army expansions": the Austrian Army: Battalion Mass. Our own words.
+lesson: army-03
+course: armies
+title: The Austrians: Battalion Mass
+rules: Using the module: Army expansions
+seed: 33
+player: BOTTOM
+hand: BOTTOM PROBE_CENTER ATTACK_LEFT PROBE_RIGHT SCOUT_LEFT
+hand: TOP PROBE_CENTER PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+pre: PLAY_CARD|PROBE_CENTER
+pre: MOVE|@6,5|6,6
+pre: MOVES_DONE
+pre: ATTACK|@6,5|7,7
+scenario:
+name: Army lesson 3 — Battalion Mass
+board: 13 9
+side: TOP French FRENCH cards=4 first commander=Murat
+side: BOTTOM Austrian AUSTRIAN cards=4 commander=Charles
+battalionmass: BOTTOM
+banners: 6
+terrain: HILL 3,4
+terrain: FOREST 11,4
+unit: BOTTOM AUSTRIAN LN 2,8
+unit: BOTTOM AUSTRIAN LN 5,7
+unit: BOTTOM AUSTRIAN LN 7,7
+unit: BOTTOM AUSTRIAN FA 6,8
+unit: BOTTOM AUSTRIAN LC 11,8
+unit: TOP FRENCH LN 3,3
+unit: TOP FRENCH HC 6,5
+unit: TOP FRENCH LN 8,3
+unit: TOP FRENCH LC 11,2
+end
+
+step:
+say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+say: place of a Command card from the hand.
+say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+say: there. Press <b>Form square</b>.
+do: RESPOND|SQUARE
+done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+
+step:
+say: Play out the charge: the module asks only what it must, such as a die to click.
+free: RESPOND
+free: IGNORE_FLAGS
+free: RETREAT
+until: deciding PLAY_CARD
+solve: RESPOND|CONTINUE
+
+step:
+say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+say: ordering</b>.
+do: PLAY_CARD|PROBE_CENTER
+do: ORDER|@7,7 or ORDER|@5,7 x2
+do: ORDERS_DONE
+
+step:
+say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+say: battle the cavalry.
+do: MOVES_DONE
+do: ATTACK|@7,7|6,6
+done: A unit in square battles with fewer dice, but it holds.
+
+try:
+from: pre
+say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+goal: did RESPOND|SQUARE and did ATTACK|@7,7|* and did ATTACK|@5,7|*
+hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.

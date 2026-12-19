@@ -1,3 +1,16 @@
+0.1.441 (19 Dec 2026) - Tutorial: Using the module for the Army expansions and Grand Battles first edition
+- Help › Tutorial has a new course, "Using the module: Army expansions", listed after the practice exercises and before
+  Generals, Marshals & Tacticians, in the order the expansions came out; four lessons, each with a Try it yourself:
+  1. The Spanish: Guerrilla counters, answering an enemy card, and a new counter taken with a Scout card.
+  2. The Russians: Mother Russia before the first turn, using each die and choosing its unit or hex.
+  3. The Austrians: forming square with a Battalion Mass counter in place of a Command card, and why a unit
+     cannot leave square while enemy cavalry is next to it.
+  4. The Prussians: Iron Will counters spent to ignore a flag, then battle back.
+- The Grand Battles course has a third lesson, "The first edition": with the first edition rules a
+  Corps Commander given a card by the Commander in Chief may play one of his own in its place.
+- The courses list no longer shows the "(coming)" lines: every expansion and format now has its course.
+- Lessons: a practice step can now offer taking a unit out of square (it was missing from the actions a step tries).
+
 0.1.440 (19 Dec 2026) - Tutorial: Using the module for Generals, Marshals & Tacticians; getting help and telling us
 - Help › Tutorial has a new course, "Using the module: Generals, Marshals & Tacticians" (Mark, 19 Dec 2026: "Do gm&t
   next"; "It is prereq for epic and gb"), listed before the EPIC and Grand Battles courses, which take it as read; five
