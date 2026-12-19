@@ -42,6 +42,7 @@ public final class LessonWindow implements Controller {
   }
   final JLabel head = new JLabel(), stepNo = new JLabel();
   final JEditorPane text = new JEditorPane("text/html", "");
+  final JButton back = button(I18n.t("ui.lessons.back"));
   final JButton next = button(I18n.t("ui.lessons.next")), restartStep = button(I18n.t("ui.lessons.restartStep")), restartLesson = button(I18n.t("ui.lessons.restartLesson")),
     tryAgain = button(I18n.t("ui.lessons.tryAgain")), finish = button(I18n.t("ui.lessons.finish")), close = button(I18n.t("ui.lessons.close"));
   /** The try's outcome on show: 0 under way, 1 the goal met, 2 the turn over without it. */
@@ -66,11 +67,12 @@ public final class LessonWindow implements Controller {
     JPanel buttons = new JPanel(); buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS)); buttons.setOpaque(false);   // hidden buttons take no room
     // Feedback… (cc-ue-core Feedback; Mark, 23 Nov 2026: "in tutorials ... have the comment button for feedback - via github issues")
     JButton feedback = ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, this::where);
-    for (JButton b : new JButton[] { next, hintBtn, tryAgain, finish, restartStep, restartLesson, close, feedback }) {
+    for (JButton b : new JButton[] { next, hintBtn, tryAgain, finish, back, restartStep, restartLesson, close, feedback }) {
       b.setAlignmentX(Component.LEFT_ALIGNMENT); b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30)); buttons.add(b); buttons.add(Box.createVerticalStrut(6));
     }
     coach.add(top, BorderLayout.NORTH); coach.add(sp, BorderLayout.CENTER); coach.add(buttons, BorderLayout.SOUTH);
     next.addActionListener(e -> { lg.next(); outcome = 0; refresh(); });
+    back.addActionListener(e -> { lg.back(); outcome = 0; hintsShown.clear(); refresh(); });
     restartStep.addActionListener(e -> { lg.restartStep(); outcome = 0; refresh(); });
     restartLesson.addActionListener(e -> { lg.restartLesson(); outcome = 0; refresh(); });
     tryAgain.addActionListener(e -> { lg.startTry(); outcome = 0; refresh(); });
@@ -143,6 +145,7 @@ public final class LessonWindow implements Controller {
     boolean noGoal = tryShown && (lg.lesson.tryIt == null || "none".equals(lg.lesson.tryIt.goal));
     next.setVisible(!tryShown); ccue.ui.FrontDoor.available(next, lg.canNext(), null);
     restartStep.setVisible(!tryShown);
+    back.setVisible(lg.canBack());   // every step after the first, and the try (Mark, 19 Dec 2026)
     tryAgain.setVisible(tryShown && !noGoal); ccue.ui.FrontDoor.available(tryAgain, outcome != 0 || lg.trying, null);
     finish.setVisible(tryShown); ccue.ui.FrontDoor.available(finish, noGoal || outcome != 0, null);
     if (lg.game == null) { restartStep.setVisible(false); tryAgain.setVisible(false); ccue.ui.FrontDoor.available(finish, noGoal || outcome == 1, null); }   // the module course: nothing to set back

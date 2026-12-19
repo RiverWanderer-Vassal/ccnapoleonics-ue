@@ -2710,6 +2710,7 @@
  "ui.lessons.step": "第 {0}/{1} 步",
  "ui.lessons.try": "自己试试",
  "ui.lessons.next": "下一步 ▶",
+ "ui.lessons.back": "◀ 返回",
  "ui.lessons.restartStep": "重做本步",
  "ui.lessons.restartLesson": "重做本课",
  "ui.lessons.tryAgain": "再试一次",

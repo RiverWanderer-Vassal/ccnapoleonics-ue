@@ -2710,6 +2710,7 @@
  "ui.lessons.step": "Stap {0} van {1}",
  "ui.lessons.try": "Probeer het zelf",
  "ui.lessons.next": "Volgende ▶",
+ "ui.lessons.back": "◀ Terug",
  "ui.lessons.restartStep": "Stap opnieuw",
  "ui.lessons.restartLesson": "Les opnieuw",
  "ui.lessons.tryAgain": "Opnieuw proberen",

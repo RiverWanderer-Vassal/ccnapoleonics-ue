@@ -21,6 +21,8 @@
 - "Using the module" lessons: every step that waits for you says in green exactly what to click and where, in place of
   "Do it in the module: this step goes on by itself once you have"; the whole-battlefield step says how to put a
   battlefield in its own window back (Put it back here, in the main window).
+- Lessons have a Back button on every step after the first, and on the last page (Mark, 19 Dec 2026): it goes to the
+  step before, set out as it began.
 - Core v0.101.0 (pre-release branch, released 20 Dec).
 
 0.1.432 (19 Dec 2026) - Vassal veterans found by their earlier module

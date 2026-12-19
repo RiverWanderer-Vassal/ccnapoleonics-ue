@@ -2710,6 +2710,7 @@
  "ui.lessons.step": "단계 {0}/{1}",
  "ui.lessons.try": "직접 해 보기",
  "ui.lessons.next": "다음 ▶",
+ "ui.lessons.back": "◀ 뒤로",
  "ui.lessons.restartStep": "이 단계 다시",
  "ui.lessons.restartLesson": "레슨 다시",
  "ui.lessons.tryAgain": "다시 시도",

@@ -2710,6 +2710,7 @@
  "ui.lessons.step": "Trin {0} af {1}",
  "ui.lessons.try": "Prøv selv",
  "ui.lessons.next": "Næste ▶",
+ "ui.lessons.back": "◀ Tilbage",
  "ui.lessons.restartStep": "Start trinnet forfra",
  "ui.lessons.restartLesson": "Start lektionen forfra",
  "ui.lessons.tryAgain": "Prøv igen",

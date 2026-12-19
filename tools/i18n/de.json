@@ -2710,6 +2710,7 @@
  "ui.lessons.step": "Schritt {0} von {1}",
  "ui.lessons.try": "Selbst ausprobieren",
  "ui.lessons.next": "Weiter ▶",
+ "ui.lessons.back": "◀ Zurück",
  "ui.lessons.restartStep": "Schritt neu beginnen",
  "ui.lessons.restartLesson": "Lektion neu beginnen",
  "ui.lessons.tryAgain": "Noch einmal",
