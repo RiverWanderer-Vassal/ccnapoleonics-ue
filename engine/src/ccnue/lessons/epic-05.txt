@@ -1,0 +1,73 @@
+# Course "EPIC with 2 players": the enemy's turn (its two cards shown, a Tactician card played off-turn).
+lesson: epic-05
+course: epic
+title: On the enemy's turn
+rules: Using the module: EPIC with 2 players
+seed: 8
+player: BOTTOM
+hand: BOTTOM PROBE_CENTER ATTACK_LEFT SCOUT_RIGHT RECON_IN_FORCE BOMBARD
+hand: TOP PROBE_CENTER PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT SCOUT_LEFT
+rack: PROBE_LEFT SCOUT_CENTER ASSAULT_RIGHT FIRE_AND_HOLD ATTACK_CENTER
+tactician: BOTTOM HASTY_SQUARE FIRST_STRIKE
+tactician: TOP
+scenario:
+name: EPIC lesson 5 — On the enemy's turn
+board: 20 11
+side: TOP British BRITISH cards=5 first commander=Wellington
+side: BOTTOM French FRENCH cards=5 commander=Napoleon
+banners: 10
+terrain: HILL 4,5
+terrain: FOREST 15,6
+terrain: TOWN 7,6
+unit: BOTTOM FRENCH LN 2,10
+unit: BOTTOM FRENCH LN 4,10
+unit: BOTTOM FRENCH LN 9,9
+unit: BOTTOM FRENCH LN 11,10
+unit: BOTTOM FRENCH FA 10,11
+unit: BOTTOM FRENCH LN 16,10
+unit: BOTTOM FRENCH HC 17,11
+leader: BOTTOM FRENCH Soult 11,10
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 5,3
+unit: TOP BRITISH HC 9,7
+unit: TOP BRITISH LN 12,4
+unit: TOP BRITISH FA 11,3
+unit: TOP BRITISH LC 16,3
+unit: TOP BRITISH LN 18,3
+leader: TOP BRITISH Uxbridge 9,7
+end
+
+step:
+say: The British move first. On their turn, the two cards they play show in the <b>In play</b> box beside the
+say: battlefield, and the battle log says where each one went. Press <b>Next</b> to watch their turn.
+
+step:
+point: name:coach.hand
+auto: PLAY_CARD|PROBE_CENTER
+auto: CHOOSE_CARD|PROBE_LEFT
+auto: ORDER|@9,7
+auto: ORDERS_DONE
+auto: MOVE|@9,7|9,8
+auto: MOVES_DONE
+auto: ATTACK|@9,7|9,9
+say: The British played Probe Center and Probe Left Flank, and their Heavy Cavalry charges your Line Infantry. Before
+say: their dice, the module asks how you answer: <b>Form square</b> (a Command card from your hand goes onto your Square
+say: Track), <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click <b>Hasty Square</b> in your
+say: hand: the unit forms square without giving up a Command card.
+do: RESPOND|TAC:HASTY_SQUARE
+done: In square, your unit battles first, and the cavalry rolls fewer dice. (<b>Skip pauses…</b> stands and fights
+done: without stopping at moments like this one, to keep a long battle moving.)
+
+step:
+say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
+say: click the die on the Leader).
+do: RESPOND|LEADER_CHECK
+done: Uxbridge survives. The cavalry's dice follow, and the British turn ends: your turn.
+
+try:
+from: here
+say: Your turn. The British Heavy Cavalry is still next to your square: play your two cards and hit it again.
+goal: enemylost 2
+hint: Probe Center orders your Center: the square and the artillery behind it may battle.
+hint: The Foot Artillery can fire at the cavalry; the unit in square battles with 1 die.
+success: That is the rhythm of an EPIC battle: two cards each turn, and the enemy's turn has its own moments for you.

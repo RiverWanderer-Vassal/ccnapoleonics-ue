@@ -4171,6 +4171,7 @@
  "ui.coach.hintText": "<b>Suggerimento:</b> {0}",
  "ui.coach.waiting": "Fallo nel modulo: il passo prosegue da solo appena l’hai fatto.",
  "ui.coach.score": "Punteggio: {0}   (tentativi: {1}, suggerimenti: {2})",
+ "ui.coach.courseEpic": "Usare il modulo: EPIC a 2 giocatori",
  "ui.log.v4.noSetup": "Nessun registro _v4 per questa partita: {1} non ha lo schieramento dello scenario {0}.",
  "ui.log.v4.failed": "Impossibile scrivere il registro _v4: {0}",
  "ui.log.v4.written": "Registro per il modulo CCN v4 scritto: {0}",

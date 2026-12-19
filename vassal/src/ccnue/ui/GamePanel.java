@@ -449,7 +449,7 @@ public final class GamePanel extends JPanel {
     for (JButton b : new JButton[] { undo, redo }) { b.setMargin(new Insets(2, 4, 2, 4)); b.setFocusable(false); }
     undo.getAccessibleContext().setAccessibleName(I18n.t("ui.undo.name")); redo.getAccessibleContext().setAccessibleName(I18n.t("ui.redo.name"));
     redo.setEnabled(false);
-    undo.setName("coach.undo"); redo.setName("coach.redo"); rulesBtn.setName("coach.rulesOff"); hand.setName("coach.hand"); bandHand.setName("coach.hand"); rowBottom.setName("coach.hand");   // the module tutorial's anchors (Coach)
+    undo.setName("coach.undo"); redo.setName("coach.redo"); rulesBtn.setName("coach.rulesOff"); hand.setName("coach.hand"); bandHand.setName("coach.hand"); rowBottom.setName("coach.hand"); bandRack.setName("coach.rack");   // the module tutorial's anchors (Coach; the Courier Rack for the EPIC course)
     flip.addActionListener(e -> { if (c.isObserver() || (c.replayingLog() && c.playerSide() == null)) { board.setFlipped(!board.flipped); refresh(); } });
     // Display (Mark, 5 Nov 2026): its own button, apart from More...; every choice is for this game only
     JButton roll = new ccue.ui.ReadableButton(I18n.t("ui.panel.display"));

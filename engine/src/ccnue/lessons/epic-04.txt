@@ -1,0 +1,101 @@
+# Course "EPIC with 2 players": Tactician cards (EPIC is always played with the Generals, Marshals & Tacticians deck).
+lesson: epic-04
+course: epic
+title: Tactician cards
+rules: Using the module: EPIC with 2 players
+seed: 7
+player: BOTTOM
+hand: BOTTOM PROBE_CENTER ATTACK_LEFT SCOUT_RIGHT RECON_IN_FORCE BOMBARD
+hand: TOP PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT SCOUT_LEFT
+rack: PROBE_LEFT PROBE_RIGHT ASSAULT_CENTER
+tactician: BOTTOM SUPERB_INFANTRY_TRAINING HASTY_SQUARE
+tactician: TOP
+scenario:
+name: EPIC lesson 4 — Tactician cards
+board: 20 11
+side: TOP British BRITISH cards=5 commander=Wellington
+side: BOTTOM French FRENCH cards=5 first commander=Napoleon
+banners: 10
+terrain: HILL 4,5
+terrain: FOREST 15,6
+terrain: TOWN 7,6
+unit: BOTTOM FRENCH LN 2,10
+unit: BOTTOM FRENCH LN 4,10
+unit: BOTTOM FRENCH LC 5,11
+unit: BOTTOM FRENCH LN 8,10
+unit: BOTTOM FRENCH LN 12,10
+unit: BOTTOM FRENCH FA 10,11
+unit: BOTTOM FRENCH LN 16,10
+unit: BOTTOM FRENCH HC 17,11
+leader: BOTTOM FRENCH Soult 12,10
+unit: TOP BRITISH LN 3,3
+unit: TOP BRITISH LN 5,3
+unit: TOP BRITISH LN 7,7
+unit: TOP BRITISH LN 13,7
+unit: TOP BRITISH FA 10,3
+unit: TOP BRITISH LC 16,3
+unit: TOP BRITISH LN 18,3
+leader: TOP BRITISH Hill 13,7
+end
+
+step:
+point: name:coach.hand
+say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, and its <b>Tactician cards</b>: yours sit
+say: in your hand beside your Command cards. You draw them when a card or the rules say so. Each card says when it may be
+say: played: on your turn, in a battle, or on the enemy's turn. Hover over one to read it.
+
+step:
+say: First the Command cards: play <b>Probe Center</b> from your hand and take <b>Probe Right Flank</b> from the
+say: Courier Rack.
+do: PLAY_CARD|PROBE_CENTER
+do: CHOOSE_CARD|PROBE_RIGHT
+
+step:
+say: Probe Center: order the <b>2 Line Infantry</b> units in your Center, then press <b>Done ordering</b>. Probe Right
+say: Flank then orders both units in your Right Flank by itself.
+do: ORDER|@8,10 or ORDER|@12,10 x2
+do: ORDERS_DONE
+
+step:
+say: Move the Line Infantry unit <i>without</i> the Leader 1 hex forward, then press <b>Finish movement</b>.
+do: MOVE|@8,10|8,9 or MOVE|@8,10|7,9
+do: MOVES_DONE
+
+step:
+say: Fire at the British Line Infantry 2 hexes ahead: click your unit that moved, then the enemy unit.
+do: ATTACK|@8,10|*
+
+step:
+point: name:coach.hand
+say: Before the dice, the module stops: you hold a Tactician card for this battle. <b>Superb Infantry Training</b> lets
+say: an infantry unit that moved fire with all its dice, not half. Click the card in your hand: it goes on the firing
+say: unit. (<b>No Tactician card</b> rolls without it, and the card stays in your hand.)
+do: RESPOND|TAC:SUPERB_INFANTRY_TRAINING:@8,10
+done: Played, and the dice are rolled in full.
+
+step:
+point: key:ui.panel.respond.TAC_END_TURN
+say: No other unit can fire, so combat is over and the turn ends. You still hold <b>Hasty Square</b>, so the module
+say: offers the end of turn window: any Tactician card may be discarded there to move a Leader up to 3 hexes (the
+say: <b>Default Action</b>). Hasty Square is worth keeping for the British turn: press <b>Draw and end turn</b>.
+do: RESPOND|PASS
+done: You draw your Command card and the British turn begins. Hasty Square stays in your hand: if the British attack
+done: one of your infantry units, the module offers it before their dice are rolled.
+
+try:
+from: start
+say: Play the turn again, and this time move and fire with the Line Infantry unit <i>with</i> the Leader, with
+say: Superb Infantry Training on it.
+goal: tachand 1
+hint: Probe Center and Probe Right Flank, then order both Center Line Infantry units.
+hint: Move the unit with the Leader 1 hex, finish movement, fire, then click Superb Infantry Training when the module asks.
+solve: PLAY_CARD|PROBE_CENTER
+solve: CHOOSE_CARD|PROBE_RIGHT
+solve: ORDER|@8,10
+solve: ORDER|@12,10
+solve: ORDERS_DONE
+solve: MOVE|@12,10|12,9
+solve: MOVES_DONE
+solve: ATTACK|@12,10|13,7
+solve: RESPOND|TAC:SUPERB_INFANTRY_TRAINING:@12,10
+success: Tactician cards add a lot to EPIC: watch the module's prompts for the moments yours may be played.

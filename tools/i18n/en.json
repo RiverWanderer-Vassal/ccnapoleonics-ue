@@ -4171,6 +4171,7 @@
  "ui.coach.hintText": "<b>Hint:</b> {0}",
  "ui.coach.waiting": "Do it in the module: this step goes on by itself once you have.",
  "ui.coach.score": "Score: {0}   (tries: {1}, hints: {2})",
+ "ui.coach.courseEpic": "Using the module: EPIC with 2 players",
  "ui.log.v4.noSetup": "No _v4 log for this game: {1} has no set-up for scenario {0}.",
  "ui.log.v4.failed": "The _v4 log could not be written: {0}",
  "ui.log.v4.written": "Log for the CCN v4 module written: {0}",

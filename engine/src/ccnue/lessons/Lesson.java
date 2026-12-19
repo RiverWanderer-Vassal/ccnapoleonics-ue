@@ -22,6 +22,8 @@ import java.util.*;
  * player: BOTTOM                  the side the player plays (the other side's answers are scripted)
  * options: DECK:BASE              start options (optional)
  * hand: BOTTOM PROBE_CENTER ...   the cards a side holds at the start
+ * rack: PROBE_LEFT SCOUT_RIGHT ... (EPIC) the Courier Rack's cards at the start, in place of the five dealt
+ * tactician: BOTTOM FIRST_STRIKE  (GMT deck) the Tactician cards a side holds at the start, in place of those dealt
  * pre: PLAY_CARD|ATTACK_CENTER    actions applied before the first step (in order)
  * scenario:                       the battlefield in the game's scenario format, up to "end"
  * ...
@@ -59,6 +61,10 @@ public final class Lesson {
   public long seed = 1;
   public final List<String> options = new ArrayList<>(), pre = new ArrayList<>();
   public final Map<String, List<String>> hands = new LinkedHashMap<>();
+  /** EPIC: the Courier Rack's cards at the start (null: as dealt). */
+  public List<String> rack;
+  /** The Tactician cards each side holds at the start, by side (a side not named keeps those dealt). */
+  public final Map<String, List<String>> tacticians = new LinkedHashMap<>();
   public final List<Step> steps = new ArrayList<>();
   public Try tryIt;
 
@@ -146,6 +152,8 @@ public final class Lesson {
         case "options": l.options.addAll(Arrays.asList(v.split("\\s+"))); break;
         case "hand": { String[] w = v.split("\\s+"); l.hands.put(w[0], new ArrayList<>(Arrays.asList(w).subList(1, w.length))); break; }
         case "pre": l.pre.add(v); break;
+        case "rack": l.rack = new ArrayList<>(Arrays.asList(v.split("\\s+"))); break;
+        case "tactician": { String[] w = v.split("\\s+"); l.tacticians.put(w[0], new ArrayList<>(Arrays.asList(w).subList(1, w.length))); break; }
         case "where": l.where = v; break;
         default:
       }
@@ -158,7 +166,8 @@ public final class Lesson {
   static String settings(String v) { return v.contains("{settings}") ? v.replace("{settings}", ccue.setup.Settings.where()) : v; }
   static String join(String a, String b) { return a.isEmpty() ? b : a + " " + b; }
 
-  /** Does an action's text (fields joined by '|') match a pattern? '*' matches any one field; a trailing "|*" any rest. */
+  /** Does an action's text (fields joined by '|') match a pattern? '*' matches any one field, a field ending ":*" any
+   *  field it begins (a Tactician card on any unit: "RESPOND|TAC:SUPERB_INFANTRY_TRAINING:*"); a trailing "|*" any rest. */
   public static boolean matches(String action, String pattern) {
     String[] a = action.split("\\|", -1), p = pattern.split("\\|", -1);
     boolean rest = p.length > 0 && p[p.length - 1].equals("**");
@@ -167,7 +176,7 @@ public final class Lesson {
     boolean arms = !rest && a.length > p.length && p.length >= 2 && (a[0].equals("ATTACK") || a[0].equals("BONUS_ATTACK")) && a[0].equals(p[0]);
     int n = rest ? p.length - 1 : p.length;
     if (rest || arms ? a.length < n : a.length != n) return false;
-    for (int i = 0; i < n; i++) if (!p[i].equals("*") && !p[i].equals(a[i])) return false;
+    for (int i = 0; i < n; i++) if (!p[i].equals("*") && !p[i].equals(a[i]) && !(p[i].endsWith(":*") && a[i].startsWith(p[i].substring(0, p[i].length() - 1)))) return false;   // "TAC:CARD:*": any unit
     return true;
   }
 

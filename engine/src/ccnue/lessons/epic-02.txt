@@ -1,0 +1,88 @@
+# Course "EPIC with 2 players": Tactic cards take their section as they are played; the Courier Rack card may come first.
+lesson: epic-02
+course: epic
+title: Tactic cards and their section
+rules: Using the module: EPIC with 2 players
+seed: 5
+player: BOTTOM
+hand: BOTTOM BAYONET_CHARGE PROBE_LEFT ATTACK_RIGHT SCOUT_CENTER FORCE_MARCH RECON_IN_FORCE
+hand: TOP PROBE_CENTER PROBE_LEFT PROBE_RIGHT ATTACK_LEFT ATTACK_RIGHT
+rack: CAVALRY_CHARGE PROBE_CENTER ATTACK_LEFT SCOUT_RIGHT ASSAULT_CENTER
+scenario:
+name: EPIC lesson 2 — Tactic cards and their section
+board: 20 11
+side: TOP Austrian AUSTRIAN cards=5 commander=Charles
+side: BOTTOM French FRENCH cards=6 first commander=Napoleon
+banners: 10
+terrain: HILL 11,5
+terrain: FOREST 5,6 15,7
+terrain: TOWN 8,7
+unit: BOTTOM FRENCH LN 3,10
+unit: BOTTOM FRENCH LT 4,9
+unit: BOTTOM FRENCH LC 2,11
+unit: BOTTOM FRENCH LN 8,10
+unit: BOTTOM FRENCH LN 10,10
+unit: BOTTOM FRENCH LN 12,10
+unit: BOTTOM FRENCH FA 11,11
+unit: BOTTOM FRENCH LN 16,10
+unit: BOTTOM FRENCH HC 17,11
+unit: BOTTOM FRENCH LC 19,10
+leader: BOTTOM FRENCH Lannes 10,10
+unit: TOP AUSTRIAN LN 3,3
+unit: TOP AUSTRIAN LN 6,3
+unit: TOP AUSTRIAN LN 9,3
+unit: TOP AUSTRIAN LN 12,3
+unit: TOP AUSTRIAN FA 11,2
+unit: TOP AUSTRIAN HC 16,3
+unit: TOP AUSTRIAN LN 18,3
+leader: TOP AUSTRIAN Hohenzollern 9,3
+end
+
+step:
+point: name:coach.hand
+say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
+say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
+say: <b>Center</b> button.
+do: PLAY_CARD|BAYONET_CHARGE|SEC:CENTER
+done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
+
+step:
+point: name:coach.rack
+say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
+say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
+say: <b>Right Flank</b> button.
+do: CHOOSE_CARD|CAVALRY_CHARGE|SEC:RIGHT
+done: Two Tactic cards, each in its own section.
+
+step:
+say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
+say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
+say: straight on: the ordered units are marked, and movement has begun.
+
+step:
+say: Move one of the Line Infantry units and the Heavy Cavalry forward.
+do: MOVE|@8,10|* or MOVE|@10,10|* or MOVE|@12,10|*
+do: MOVE|@17,11|*
+
+step:
+point: key:ui.panel.finishMovement
+say: Press <b>Finish movement</b>.
+do: MOVES_DONE
+done: The turn ends, and the Austrians play theirs.
+
+step:
+point: name:coach.rack
+say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
+say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
+say: from your hand. The module lights only the hand cards that may go with it.
+
+try:
+from: start
+say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
+say: <b>Left Flank</b>, then play a card from your hand.
+goal: rackfirst and placed CAVALRY_CHARGE LEFT and cards 2
+hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
+hint: Then click a lit card in your hand twice to play it.
+solve: PLAY_CARD|CAVALRY_CHARGE|RACK|SEC:LEFT
+solve: PLAY_CARD|ATTACK_RIGHT
+success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.

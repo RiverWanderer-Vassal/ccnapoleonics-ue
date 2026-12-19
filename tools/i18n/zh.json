@@ -4171,6 +4171,7 @@
  "ui.coach.hintText": "<b>提示：</b>{0}",
  "ui.coach.waiting": "请在模块中实际操作：完成后此步骤会自动继续。",
  "ui.coach.score": "得分：{0}　（尝试：{1}，提示：{2}）",
+ "ui.coach.courseEpic": "使用本模块：双人EPIC",
  "ui.log.v4.noSetup": "本局没有 _v4 日志：{1} 中没有剧本 {0} 的布置。",
  "ui.log.v4.failed": "无法写出 _v4 日志：{0}",
  "ui.log.v4.written": "已写出 CCN v4 模组用日志：{0}",

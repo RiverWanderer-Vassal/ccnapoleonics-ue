@@ -32,3 +32,8 @@ practice-05
 practice-06
 practice-07
 practice-08
+epic-01
+epic-02
+epic-03
+epic-04
+epic-05
