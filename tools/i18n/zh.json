@@ -943,6 +943,7 @@
  "res.retireHits": "{0|other:#次命中}（仅计骑兵符号）",
  "log.retire": "{0}将后撤重整。{1}掷{2|other:#颗骰子}：{3} — {4|other:#次命中}。",
  "log.formsSquare": "{0}结成方阵（标记{1}）；随机一张命令卡放到方阵记录条上。",
+ "log.hastySpare": "{0}以仓促方阵用备用标记{1}结成方阵（无卡，不占记录条位置）。",
  "roll.squareFirst": "{0}（方阵）先行战斗",
  "roll.strikesFirst": "{0}先发制人",
  "log.squareFirst": "结成方阵的{0}以{1|other:#颗骰子}先行战斗：{2} — {3|other:#次命中}，{4|other:#面旗}。",

@@ -171,6 +171,33 @@ public class EpicRulesTest {
       check(after[1] == 6 && after[2] == 5 && after[3] == 5 && after[4] == 4 && after[6] == 3 && after[7] == 3, "EPIC16: a card lost at the 2nd, 4th and 6th banner lost, never below 3: " + Arrays.toString(after));
       check(g.scenario.squareMax.get(Side.TOP) == 4, "EPIC16: four Spanish squares at a time");
     }
+    { // SQ_SPARE (Mark, 19 Dec 2026): Medellín's Spanish track has 4 places, shrinking with the hand towards 2; Hasty Square on a spare marker
+      Game g = game("EPIC16"); toBattle(g);
+      check(g.option(Game.SQ_SPARE), "SQ_SPARE on in a new game");
+      check(g.squarePlaces(Side.TOP) == 4 && g.squareTrack(Side.TOP).length == 4, "EPIC16: the Spanish track shows 4 places (" + g.squareTrack(Side.TOP).length + ")");
+      check(g.squarePlaces(Side.BOTTOM) == 4, "EPIC16: the French track, 5 cards less one (" + g.squarePlaces(Side.BOTTOM) + ")");
+      check(g.spareSquareMarker(Side.TOP) == 5, "EPIC16: a Hasty Square takes spare marker 5 (" + g.spareSquareMarker(Side.TOP) + ")");
+      List<Piece> inf = new ArrayList<>(); for (Piece p : g.pieces) if (p.side == Side.TOP && !p.gone && p.arm() == Arm.INFANTRY && !p.inSquare()) inf.add(p);
+      for (int k = 0; k < 4; k++) { int i = g.freeSquareSlot(Side.TOP); check(i == k, "EPIC16: square " + (k + 1) + " takes place " + (k + 1) + " (" + i + ")"); g.squareTrack.get(Side.TOP)[i] = g.hands.get(Side.TOP).remove(0); inf.get(k).squareSlot = i + 1; }
+      check(g.freeSquareSlot(Side.TOP) == -1, "EPIC16: no fifth square by a Command card");
+      int k5 = g.spareSquareMarker(Side.TOP); check(k5 == 5, "EPIC16: Hasty Square still possible, marker 5 (" + k5 + ")");
+      inf.get(4).squareSlot = Game.HASTY_MARKER + k5;
+      check(g.spareSquareMarker(Side.TOP) == 6 && g.squareTrack(Side.TOP).length == 4, "EPIC16: the next spare marker is 6, the track unchanged");
+      inf.get(5).squareSlot = Game.HASTY_MARKER + 6;
+      check(g.spareSquareMarker(Side.TOP) == -1, "EPIC16: no marker left for a third Hasty Square");
+      g.returnSquareCard(inf.get(4)); check(!inf.get(4).inSquare() && g.spareSquareMarker(Side.TOP) == 5, "EPIC16: leaving a Hasty Square frees its marker, no card involved");
+      for (int k = 0; k < 4; k++) g.returnSquareCard(inf.get(k));
+      inf.get(5).squareSlot = 0;
+      int[] places = new int[8];
+      for (int b = 1; b <= 7; b++) { g.gainBanner(Side.BOTTOM, ccue.engine.Msg.of("why.exited", b)); places[b] = g.squarePlaces(Side.TOP); }
+      check(places[1] == 4 && places[2] == 4 && places[4] == 3 && places[6] == 2 && places[7] == 2, "EPIC16: the track shrinks with the hand: " + Arrays.toString(places));
+      check(g.spareSquareMarker(Side.TOP) == 3, "EPIC16: with 2 places, marker 3 is spare");
+      Game b = game("S101"); toBattle(b);
+      check(b.squarePlaces(Side.TOP) == 4 && b.spareSquareMarker(Side.TOP) == 1, "base game: a Hasty Square takes an unused marker 1-4");
+      Piece bi = null; for (Piece p : b.pieces) if (p.side == Side.TOP && p.arm() == Arm.INFANTRY) { bi = p; break; }
+      bi.squareSlot = Game.HASTY_MARKER + 1;
+      check(b.freeSquareSlot(Side.TOP) == 1, "base game: its place is then taken (" + b.freeSquareSlot(Side.TOP) + ")");
+    }
     { // EPIC22 the bridge barricade
       Game g = game("EPIC22"); Hex br = g.scenario.barricadeHex;
       Piece fr = of(g, Side.BOTTOM, Arm.INFANTRY), pr = of(g, Side.TOP, Arm.INFANTRY);

@@ -110,7 +110,7 @@ public final class Sounds {
         else if (!ViewOptions.on(ViewOptions.Opt.MOVE_ANIM)) delay = once(done, "v5_click", delay, 0);   // otherwise the click comes as the block lands
       }
       else if (!battle || !fig && !fireOrHits(k)) {   // blocks: board-game sounds only (with the close-up, all but the fire and its hits)
-        if (k.equals("log.formsSquare")) delay = once(done, "v5_fliplo", delay, 0);
+        if ((k.equals("log.formsSquare") || k.equals("log.hastySpare"))) delay = once(done, "v5_fliplo", delay, 0);
         else if (k.startsWith("log.loses")) { int n = m.args.length > 1 && m.args[1] instanceof Integer ? (Integer) m.args[1] : 1; delay = once(done, "v5_" + Math.min(3, Math.max(1, n)) + "hits", delay, hitsGap(delay)); }
         // banners won or lost: the side bar's call once the cause has been shown (GamePanel.watchBanners)
         else if (k.equals("log.winsWith")) delay = once(done, "v5_1bell", delay, 300);
@@ -128,7 +128,7 @@ public final class Sounds {
       else if (k.startsWith("log.meleeAttack") || k.startsWith("log.bonusAttack")) { if (arm == Arm.CAVALRY) delay = once(done, "gallop", delay, 0); }
       else if (k.equals("log.meleeRoll") || k.equals("log.battlesBack") || k.equals("log.retire") || k.equals("log.rollsAgainstLeader") || k.equals("log.chargeIfCharged")) { String sn = meleeSound(g, m); delay = once(done, sn, delay, 300, sn.startsWith("musket") ? 0f : diceGain(dice)); }
       else if (k.startsWith("log.squareFirst") || k.equals("log.strikesFirst")) delay = once(done, k.startsWith("log.squareFirst") ? musket(dice) : meleeSound(g, m), delay, 300, k.startsWith("log.squareFirst") ? volleyGain(dice) : diceGain(dice));
-      else if (k.equals("log.formsSquare")) delay = once(done, "v5_fliplo", delay, 0);
+      else if ((k.equals("log.formsSquare") || k.equals("log.hastySpare"))) delay = once(done, "v5_fliplo", delay, 0);
       else if (k.startsWith("log.loses")) { int n = m.args.length > 1 && m.args[1] instanceof Integer ? (Integer) m.args[1] : 1; delay = once(done, "v5_" + Math.min(3, Math.max(1, n)) + "hits", delay, hitsGap(delay)); }
       else if (k.equals("log.gainsBanner")) { Msg why = m.args.length > 3 && m.args[3] instanceof Msg ? (Msg) m.args[3] : null; if (why != null && why.key.startsWith("why.")) delay = once(done, "collapse", delay, 200); }   // the banner's own call comes from the side bar
       else if (k.equals("log.winsWith")) delay = once(done, "bugle", delay, 300);
