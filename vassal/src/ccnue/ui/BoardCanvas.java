@@ -3724,6 +3724,7 @@ public final class BoardCanvas extends JComponent {
       }
       if (u == null && l == null) continue;
       Point2D p = centre(h);
+      planeBase = tilting() ? g0 : null;
       if (tilting()) {   // tilted: this hex's pieces stand up, placed and sized as the board is where they stand
         Point2D mv0 = movingAt(u != null ? u.id : l.id);
         g = (Graphics2D) g0.create(); g.transform(tilt.upright(mv0 != null ? mv0 : p));
@@ -4056,6 +4057,8 @@ public final class BoardCanvas extends JComponent {
     int fk = 0, bi = 0;
     double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, groundTwoUp(u, n), faceWidth(im) / ART_PX_PER_MM, unitWithLeader, fileMore(u), fileSpread(u)) : null;
     double sc0 = sc;
+    if (ground != null && u.inSquare()) ground = backForSquare(ground, faceWidth(im) / ART_PX_PER_MM, f.length);
+    squareDrawn = u.inSquare() && im != null && f.length > 0 && paintSquareUnder(g, u, p, f, ground, im, sc0, spreadX, spreadY, blockIm, boxH);
     for (double[] o : f) {
       double bx = p.getX() + o[0] * R * spreadX, by = p.getY() + o[1] * R * spreadY;
       if (ground != null) {   // tilted: each block stands on its own place on the ground of its hex (Mark, 18 Dec 2026)
@@ -4079,7 +4082,7 @@ public final class BoardCanvas extends JComponent {
       } else { g.setColor(sideColor(u.side)); g.fill(new Rectangle2D.Double(bx - 14, by - 14, 28, 28)); noteBox(u.id, bx - 14, by - 14, 28, 28); }
     }
     g.setComposite(old);
-    paintUnitMarkers(g, u, p);
+    try { paintUnitMarkers(g, u, p); } finally { squareDrawn = false; }
     if (ViewOptions.on(Opt.LABELS) && !figures && labelsShown()) paintV4Label(g, u, p);
     // strength pip (not on the chooser's preview: Mark, 4 Nov 2026); always with Labels (#323)
     if ((ViewOptions.on(Opt.STRENGTH) || ViewOptions.on(Opt.LABELS)) && panel != null && labelsShown()) {
@@ -4126,9 +4129,97 @@ public final class BoardCanvas extends JComponent {
     g.drawImage(sh, x, y, sz, sz, null);
     g.setComposite(c);
   }
+  /** A unit in square, tilted: its blocks (and Leader) stand as far back in the hex as they fit, leaving the ground in
+   *  front for the square counter (a copy: the layouts are cached). */
+  static double[][] backForSquare(double[][] ground, double w, int n) {
+    double side = ART_DEPTH_X / ART_PX_PER_MM, rr = R - GROUND_MARGIN_MM * UNITS_PER_MM / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6), best = 0;
+    for (double dy = -0.5; dy >= -20; dy -= 0.5) {
+      boolean in = true;
+      for (int i = 0; i < ground.length && in; i++) {
+        double[] o = ground[i]; double ww = i >= n ? 22 : w;
+        for (double x : new double[] { o[0] - ww / 2, o[0] + ww / 2 }) for (double y : new double[] { o[1] + dy - BLOCK_DEPTH_MM, o[1] + dy }) {
+          double bx = (x + (y < o[1] + dy || x > o[0] ? side : 0)) * UNITS_PER_MM, by = y * UNITS_PER_MM;
+          if (Math.abs(bx) > half || Math.abs(bx) / SQ3 + Math.abs(by) > rr) in = false;
+        }
+      }
+      if (!in) break;
+      best = dy;
+    }
+    double[][] out = new double[ground.length][];
+    for (int i = 0; i < ground.length; i++) out[i] = new double[] { ground[i][0], ground[i][1] + best };
+    return out;
+  }
+  /** The square counter was drawn under this unit, on the ground (paintSquareUnder), so paintUnitMarkers leaves it out. */
+  boolean squareDrawn;
+  /** paintPieces' own Graphics while tilted, for drawing on the board's plane from inside a hex's upright drawing. */
+  Graphics2D planeBase;
+  /** The square counter's size on the board (units: 44, about 18 mm). */
+  static final double SQUARE_SZ = 44;
+  /**
+   * The square counter under the unit, flat on the ground in a clear spot of its hex (Mark, 19 Dec 2026: "square tokens
+   * should underlay figures, and be placed 'on the board' in perspective mode. shift the marker into a clear area within
+   * the infantry unit's hex where space allows"): drawn before the blocks or figures, on the board's plane when tilted, as
+   * near its old place at the hex's upper left as leaves it whole in sight (tilted, not behind a block, which hides the
+   * ground behind it). False when no spot is clear: it then goes over the unit at the upper left as before.
+   */
+  boolean paintSquareUnder(Graphics2D g, Piece u, Point2D p, double[][] f, double[][] ground, BufferedImage im, double sc, double spreadX, double spreadY, BufferedImage blockIm, double boxH) {
+    BufferedImage sq = squareCounter(g(), u);
+    if (sq == null) return false;
+    double half = SQUARE_SZ / 2, c30 = Math.cos(Math.PI / 6);
+    // candidate spots inside the hex, each scored by how much of the counter shows (the rest under the blocks or figures,
+    // or, tilted, on ground a block hides), then by nearness to where it would sit beside the unit's front at the left
+    List<double[]> hide = new ArrayList<>();   // regions that hide the counter, in board units from the hex centre
+    double tx, ty;
+    if (ground != null) {   // tilted blocks: each block's footprint and the ground behind it, as far back as it stands tall
+      double side = ART_DEPTH_X / ART_PX_PER_MM, w = faceWidth(im) / ART_PX_PER_MM, minX = 1e9, frontY = -1e9;
+      for (int i = 0; i < ground.length; i++) {
+        double[] o = ground[i]; double ww = i >= f.length ? 22 : w;   // an attached Leader's block is the last entry
+        hide.add(new double[] { (o[0] - ww / 2) * UNITS_PER_MM, (o[1] - BLOCK_DEPTH_MM - ww) * UNITS_PER_MM, (o[0] + ww / 2 + side) * UNITS_PER_MM, o[1] * UNITS_PER_MM });
+        if (i < f.length) { minX = Math.min(minX, o[0] - ww / 2); frontY = Math.max(frontY, o[1]); }
+      }
+      tx = minX * UNITS_PER_MM - half - 2; ty = frontY * UNITS_PER_MM - half;
+    } else {   // flat, or figures: every block or figure picture
+      for (double[] o : f) {
+        double bx = o[0] * R * spreadX, by = o[1] * R * spreadY, iw = im.getWidth() * sc, ih = im.getHeight() * sc;
+        if (!Double.isNaN(boxH)) by += (boxH - ih) / 2;
+        hide.add(new double[] { bx - iw / 2 + 2, by - ih / 2 + 2, bx + iw / 2 - 2, by + ih / 2 - 2 });
+      }
+      if (unitWithLeader) { Point2D ls = leaderSpot(p, u); double lh = 22 * UNITS_PER_MM / 2; hide.add(new double[] { ls.getX() - p.getX() - lh, ls.getY() - p.getY() - lh, ls.getX() - p.getX() + lh, ls.getY() - p.getY() + lh }); }
+      tx = -R + half; ty = -R * 0.72 + half;
+    }
+    double rr = R - 2 / c30, hx = rr * c30, best = -1e18;
+    double[] spot = null;
+    for (double cy = -R; cy <= R; cy += 2)
+      for (double cx = -R; cx <= R; cx += 2) {
+        boolean in = true;
+        for (double x : new double[] { cx - half, cx + half }) for (double y : new double[] { cy - half, cy + half })
+          if (Math.abs(x) > hx || Math.abs(x) / SQ3 + Math.abs(y) > rr) in = false;
+        if (!in) continue;
+        int shown = 0;
+        for (int a = 0; a < 7; a++) for (int b = 0; b < 7; b++) {
+          double x = cx - half + SQUARE_SZ * (a + 0.5) / 7, y = cy - half + SQUARE_SZ * (b + 0.5) / 7;
+          boolean hid = false;
+          for (double[] h : hide) if (x > h[0] && x < h[2] && y > h[1] && y < h[3]) { hid = true; break; }
+          if (!hid) shown += b < 2 ? 3 : 1;   // the top, with SQUARE and its number, counts most
+        }
+        double score = shown * 1000 - Math.hypot(cx - tx, cy - ty);
+        if (score > best) { best = score; spot = new double[] { cx, cy }; }
+      }
+    if (spot == null) return false;
+    boolean plane = tilting() && planeBase != null && !panelPaint;
+    Graphics2D gq = plane ? new ProjectingGraphics((Graphics2D) planeBase.create(), tilt, ProjectingGraphics.Mode.PLANE) : (Graphics2D) g.create();
+    try {
+      gq.setComposite(g.getComposite());
+      gq.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+      int sz = (int) SQUARE_SZ, x = (int) Math.round(p.getX() + spot[0] - half), y = (int) Math.round(p.getY() + spot[1] - half);
+      counterShadow(gq, sq, x + 3, y + 3, sz, 90);   // the counter's own shape (round for Battalion Mass)
+      gq.drawImage(sq, x, y, sz, sz, null);
+    } finally { gq.dispose(); }
+    return true;
+  }
   /** The markers on a unit: square, Garrison, Hungarian +1, Paper Strength, La Garde Recule's banner. */
   void paintUnitMarkers(Graphics2D g, Piece u, Point2D p) {
-    if (u.inSquare()) {   // the GMT square counter, at the hex's upper left, over the blocks' edge, with a shadow so it reads on any ground
+    if (u.inSquare() && !squareDrawn) {   // the GMT square counter, at the hex's upper left, over the blocks' edge, with a shadow so it reads on any ground
       // the lead army's counters for the whole side (Mark, 5 Nov 2026: the Portuguese have none of their own; British here)
       BufferedImage sq = squareCounter(g(), u);
       if (sq != null) {
@@ -5089,7 +5180,7 @@ public final class BoardCanvas extends JComponent {
       } else {
         if (!figures && attached && leaderOf != null && leaderGround != null && groundStanding()) {   // tilted: on the ground behind his unit
           BufferedImage ui = slim(Art.get("mini_" + artName(leaderOf) + ".png"));
-          double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), groundTwoUp(leaderOf, Math.max(1, Math.min(shownBlocks(leaderOf), 6))), faceWidth(ui) / ART_PX_PER_MM, true, fileMore(leaderOf), fileSpread(leaderOf));
+          double[][] gf = ui == null ? null : groundForm(Math.max(1, Math.min(shownBlocks(leaderOf), 6)), groundTwoUp(leaderOf, Math.max(1, Math.min(shownBlocks(leaderOf), 6))), faceWidth(ui) / ART_PX_PER_MM, true, fileMore(leaderOf), fileSpread(leaderOf)); if (gf != null && leaderOf.inSquare()) gf = backForSquare(gf, faceWidth(ui) / ART_PX_PER_MM, gf.length - 1);
           if (gf != null) {
             double[] st = standOn(leaderGround, gf[gf.length - 1], im, sc); sc = st[2]; iw = im.getWidth() * sc; ih = im.getHeight() * sc;
             p = new Point2D.Double(st[0], st[1] + 4); leaderStoodAt = p; leaderBeside = !groundTwoUp(leaderOf, Math.max(1, Math.min(shownBlocks(leaderOf), 6))); leaderScale = sc;
