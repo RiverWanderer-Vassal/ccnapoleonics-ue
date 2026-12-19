@@ -1,6 +1,236 @@
 Commands & Colors: Napoleonics - Ultimate Edition for Vassal (CCN UE), the rules-enforced Vassal module. This file is a source for the "using the module" notebook: questions about the module itself (menus, buttons, options, online play, the computer player, films and reports). Questions about the game's rules belong to the rules notebook.
 
-0.1.412 (18 Dec 2026) - Help › Ask AI
+0.1.437 (19 Dec 2026) - Tutorial: lessons that let you do what they say; movement first
+- Review of the "Using the module" course (Mark, 19 Dec 2026: "reads as a free-form set of abilities - but the actual
+  abilities seem to be constrained by the lesson code ... focus on getting the user up to speed on the movement
+  controls"). A lesson step took only the one action it listed, so "a second click takes an order back" and the like
+  were refused. Steps may now be practice steps: any action of their kind is taken, as often as you like, and the step
+  is done once its goal holds.
+- New lesson 5, "Moving your units", before cards and orders: pick a unit up, place it on a lit hex, change your mind,
+  the move made when the next unit is picked up, a move taken back, then all three units and Finish movement. In these
+  lessons and in every Try it yourself a move now waits on its new hex, still picked up, exactly as in a game (lessons
+  made each move at once).
+- New lesson 6, "Cards and orders": play the card, order any lit unit, take an order back, give all three orders, move
+  an order from one unit to another, and the click-through. Its Try it yourself takes any card.
+- Back, the left curly arrow (bottom right) and Ctrl/Cmd+Z take back your last action in a lesson, as in a game. They
+  used to start the whole step again, and a Try it yourself with them, which cost a star in the practice exercises.
+- In a game too: with a move waiting on its new hex, Back takes that move back first, as the Undo arrow already did
+  (it passed over it and took back the move before).
+- Every step that asks for something says what to click, in green.
+- Corrected: the Undo arrow is at the bottom right, not "top left"; F5 does not finish movement (a double-click on the
+  unit just moved does); the retreat hexes lit in "Battles, dice and retreats" were not the ones offered; its last
+  step pointed at a Finish combat button that was no longer on screen; an attack set up but not rolled is taken back
+  with Cancel the attack.
+- EPIC with 2 players: its order and movement steps are practice steps too (any unit of the section, in any order,
+  orders taken back), and "Back sets this step back to its start" now reads as it works.
+
+0.1.436 (19 Dec 2026) - Tutorial: Using the module for EPIC with 2 players
+- Help › Tutorial has a new course, "Using the module: EPIC with 2 players" (Mark, 19 Dec 2026: "Priority is a module
+  tutorial for Epic 1 v 1"), five lessons on the wide EPIC battlefield, each with a Try it yourself:
+  1. Two cards a turn: the hand and the Courier Rack, a card from each, their orders one after the other, one movement
+     for all, and the Courier Rack filled up again when two cards are left.
+  2. Tactic cards and their section: a Tactic card lifted with its section buttons, from the hand and from the Courier
+     Rack; units ordered for you when a card can order them all; the Courier Rack card taken first.
+  3. March Moves: a three-star card's March Moves, and a Scout's two cards to keep one from.
+  4. Tactician cards: Superb Infantry Training played as the fire is declared; the end of turn window, Draw and end
+     turn, and the Default Action.
+  5. On the enemy's turn: the British turn played out, Hasty Square played against a cavalry charge, a Leader
+     casualty check, then your own turn.
+- The courses list no longer shows "EPIC (2nd edition) (coming)": the Army expansions, Generals, Marshals &
+  Tacticians and the Grand Battles courses are still to come.
+- Lessons can now set the Courier Rack and each side's Tactician cards, and their goals can ask for EPIC things (two
+  cards played, a card in a section, the Courier Rack card first, March Moves, units moved, Tactician cards played).
+- Built on 0.1.435.
+
+0.1.435 (19 Dec 2026) - Comments reported at once; Match tie-breaks together
+- Comment on the last action (F8, the speech-bubble button, More…): the comment is now reported at once on the issue
+  tracker, with a picture of the battlefield, and the chat names its issue ("Comment [t3.2.57] reported: issue #123").
+  A tick box in the window, on by default, leaves it in the chat and the game's test report only; with no connection
+  to the issue tracker the box is unticked and greyed (Mark, 19 Dec 2026).
+- More… › Game options: the Match tie-breaks are together in one sub-menu, Match tie-breaks, in the order they are
+  tried, and under one heading in Preferences › Game set-up. Dice luck now says that it is used only when the two
+  players' luck differs by more than 10%. Counting the Guard with the Leaders is a choice of its own, under "3. Fewer
+  Leaders lost" (on, as before). A Match whose first game was played on an earlier version reads as before.
+- More…: Ask an AI… is gone from the menu (Help › Ask AI stays).
+- A crash's report is always offered, whatever Preferences › Game set-up › Alpha testing says; that tick now covers
+  only the report offered when a game is closed.
+
+0.1.434 (19 Dec 2026) - Quick setup: one "How would you like to play?" page
+- Quick setup asks "How would you like to play?" after your experience: Like the v4 module (at the board game's pace,
+  Hands on, a clean board, dice in the tray, v4 counters, the classic Vassal layout), Ultimate Edition (starred: the
+  module does the admin, full help, dice on the table, blocks) or Customise…, which alone shows the play style,
+  automation, board help, show and sound, and units pages. Most players now answer six questions, not eleven (Mark,
+  19 Dec 2026).
+- On a computer that has the standard v4 module and not the v5 module, Like the v4 module is chosen at first; the star
+  stays on Ultimate Edition (Mark: "default to v4 if v4 standard module is found but no standard v5 module, but keep
+  the recommendation on UE"). Choosing Like the v4 module switches to the v4 look from the next opening; Ultimate
+  Edition from the v4 or v5 look switches back to the new look.
+- On a computer judged slow (light graphics), Standard and Cinematic show and Figures are greyed, with a tooltip
+  saying why and where to switch light graphics off in Settings; Brisk is the starred answer there, and Ultimate
+  Edition says it is kept light (Mark: "complete no-nos for a low end machine should be greyed out").
+- Core v0.101.0 (pre-release branch, released 20 Dec).
+
+0.1.433 (19 Dec 2026) - Three automation levels; Quick setup answers in one order
+- Quick setup, "How much should the module do for you?": three answers, Hands on, Standard and Full auto. Assisted is
+  gone (Mark, 19 Dec 2026: "I not sure that Standard and Assisted are much different"); a player who had it now reads
+  as Full auto, and their settings are kept as they were.
+- Double-click "Next phase" (Full auto) never ends a phase that cannot be taken back without asking first: where ending
+  the phase would roll dice or draw a card, it asks "End this phase?", and Cancel leaves the game as it was (Mark,
+  19 Dec 2026: "I'm not sure I want a mode where double click ends the phase irrevocably"). In Display and Settings it
+  now reads "Next phase (asks first if final)". Ending the orders is unchanged.
+- Every Quick setup page lists its answers in one order, closest to the board game first and most help last: units
+  v4 counters, Blocks, Figures; board help Clean board, Light, Full; show Brisk, Standard, Cinematic; sound Off,
+  Key moments, On. The starred answers are unchanged.
+- Show has no "None" any more, and Brisk is light on any computer: dice roll in the tray, results appear at once with
+  no combat animation, and each unit is placed straight on its new hex (Mark, 19 Dec 2026). A player who had None now
+  reads as Brisk.
+- Figures says what is seen: painted soldiers, horses and guns in each hex, a line in the army's colour beneath them
+  and the strength in a small disc.
+- The "Using the module" lessons say the defaults for new games are this module's own settings, in Settings (Cmd+,)
+  on a Mac from macOS 13, Preferences (Cmd+,) on older Macs, File › Preferences elsewhere; not "Vassal's Preferences".
+- What hovering shows is a "pop-up", never a "card" (a card is a Command or Tactician card): Quick setup, the lessons,
+  the units tour and the Manual options (Mark, 19 Dec 2026).
+- "Using the module" lessons: every step that waits for you says in green exactly what to click and where, in place of
+  "Do it in the module: this step goes on by itself once you have"; the whole-battlefield step says how to put a
+  battlefield in its own window back (Put it back here, in the main window).
+- Lessons have a Back button on every step after the first, and on the last page (Mark, 19 Dec 2026): it goes to the
+  step before, set out as it began.
+- Core v0.101.0 (pre-release branch, released 20 Dec).
+
+0.1.432 (19 Dec 2026) - Vassal veterans found by their earlier module
+- Quick setup, "Have you played Commands & Colors before?": on a computer that already has a classic CCN module
+  (v4, Epic v4 or v5), the answer starts on "I've played it on Vassal" (Mark, 19 Dec 2026). The module looks first for
+  the classic module's own preferences in Vassal's preferences folder (it has been opened there), then through Vassal's
+  module library, opening only each module's small moduledata entry. It looks once, in the background at start-up, so
+  the Quick setup does not wait. Only the starting answer changes; the board's look stays as chosen.
+- Making a v4 or v5 log now also finds the v4 or v5 module in Vassal's module library when none was chosen (it read
+  the library list under the wrong name).
+
+0.1.431 (19 Dec 2026) - Hasty Square never limited by the Square Track
+- Correction to 0.1.430 (Mark, 19 Dec 2026): a Hasty Square may always be played, whatever the Square Track holds; its
+  marker is any spare one (numbered if the track does not use that number, else blank) and never takes a place.
+
+0.1.430 (19 Dec 2026) - Hasty Square on a spare marker; Medellín's Spanish square track
+- Hasty Square never takes a place on the Square Track and is never limited by it: the unit goes into square under
+  any spare marker (a numbered one the track does not use, such as 5 or 6 in Epic, else a blank one). Before, it took
+  the next free place, as a Command card would, and could not be played when the track was full (Mark, 19 Dec 2026,
+  Richard Borg's ruling). New games; saved games play on as they were.
+- Medellín: the Spanish Square Track shows 4 places, the scenario's limit, not 5, and loses a place each time the
+  Spanish hand loses a card, down to 2. A Hasty Square is still possible with four Spanish squares formed by cards.
+
+0.1.429 (19 Dec 2026) - Square markers on the ground
+- A unit in square shows its square marker under the unit, never over the blocks or figures: in the clearest spot of
+  its hex nearest the upper left, as far in sight as the hex allows.
+- Tilted 3D battlefield: the marker lies flat on the board, in perspective. A unit in square stands as far back in its
+  hex as it fits, so the marker lies whole in sight on the ground in front of it.
+
+0.1.428 (18 Dec 2026) - v4 logs name the v4 module used
+- Making a v4 or Epic v4 log (Tools › "Make a v4 log of a game…", and the _v4 log written at a game's end) now says
+  which module it was played in, with its version and file, e.g. "Played in Commands & Colors: Napoleonics Epic &
+  Grand Battles, version 4.0.8 (CCNapoEpic4.vmod)." (Mark, 18 Dec 2026).
+
+0.1.427 (18 Dec 2026) - Films: a clearer progress window, the right-hand army mirrored
+- While a film is made, its window is titled "Making Video for Vassal: <battle>", and the words sit above the bar, not
+  on it: the opening titles and tour, "Turn 12 of 14" as the battle is filmed, the result and credits, then "Adding the
+  music and sound…", with "about 2 minutes left" once the pace is known and "Game 1 of 2" first in a match. No more
+  "step 874 of 880". Closing the window stops the film, as Stop does.
+- Epic and Grand Battle films: the army on the right of the top bar is laid out as the mirror of the left one, its
+  commander's portrait at the far right, its names right-aligned beside it (the player before the commander), then its
+  cards, square track and Victory Banners towards the middle.
+
+0.1.426 (18 Dec 2026) - Epic _v4 log: no gap on the banner track
+- An Epic game's _v4 log no longer leaves a banner slot empty when a unit and its Leader fall in the same step (Mark,
+  18 Dec 2026: "eliminated leader skips a vb slot"; Medellín: Trias, Albuquerque and Lasalle). Epic v4's banner
+  tracks are closed up after every step, in the order the banners were won, as the classic v4 log already was.
+
+0.1.425 (18 Dec 2026) - Make video: no GMT view
+- Make video no longer offers the GMT view (GMT's setup-sheet look is not suited to films). Films always show Vassal's
+  painted battlefield, flat unless "Tilted 3D view" is ticked, with Blocks as the pieces unless another is chosen.
+
+0.1.424 (18 Dec 2026) - Field works hover card, as on the Terrain chart
+- The hover card of a hex with field works names it as the tile is printed, with its number of sides ("Hill with
+  3-sided Field Works"); the line of compass points is gone (the tile shows the sides).
+- Clear, Hill, Orchard and the like: the field works' stop rule sits beside the terrain's own movement ("Move: None;
+  across the field works: must stop entering or leaving"), and the dice table gives the values across the field works,
+  Into and Out, with a footnote: they apply only when battling across a field works hexside; otherwise the terrain's
+  own effects apply (see it on the Terrain chart).
+- Town, Church and Forest with field works keep their own combat table; the card says the field works change only
+  movement (out across them: must stop) and flags (infantry and artillery ignore 1 flag when battled across them).
+- Squares, as the chart's note 7: no square here, except infantry attacked by cavalry across a side without field works.
+- The terrain tile on the hover card is drawn whole at once (the Hill + Field Works tile could show cut off at the
+  bottom).
+
+0.1.423 (18 Dec 2026) - Tilted cavalry: one spacing, two columns for big units
+- Tilted 3D battlefield: cavalry of 2, 3 or 4 blocks all stand with the same step between blocks, the one a unit of 4
+  with its Leader can take inside the hex.
+- Cavalry of 5 or 6 blocks stand in two columns, the rows close behind each other, the Leader behind at the left.
+
+0.1.422 (18 Dec 2026) - Tilted blocks: inside their hex, cavalry in echelon
+- Tilted 3D battlefield: every block, its side and top included, now stands inside its own hex; a wide unit such as two
+  files of infantry moves a little left instead of reaching into the hex beside it.
+- Cavalry stand in echelon: each block behind steps well to the right of the one in front, so about twice as much of its
+  face and label shows, as far as the hex allows. An attached Leader stands at least a row back, at the left, with the
+  front blocks passing across his front.
+
+0.1.421 (18 Dec 2026) - Each Corps Commander's hands in Grand Battles
+- Grand Battles: the side bars now show each commander's own hands, tagged CiC, L, C and R: the Commander in Chief's
+  Command size, and each Corps Commander's Command size and Tactician cards (before, one Tactician count for the whole
+  side and no Corps Commander Command size at all). Hover over a count for it in words. EPIC games with a Tactician hand
+  for each commander show them the same way.
+- Classic Vassal look: under the Commander in Chief's counters, a row for each Corps Commander with his green (Command)
+  and red (Tactician) counters.
+- On a crowded side bar the commanders' counts take the status line; the status stays in the bar's hover.
+- (0.1.419 was a dev build of this change without 0.1.420.)
+
+0.1.420 (18 Dec 2026) - Light graphics no longer bars a capable computer
+- Mark's 8-core 5K iMac had been judged too slow for the heavy graphics (Mark, 18 Dec 2026: "why would my imac ... have
+  been barred from heavier graphic options?"). Two faults in 0.1.396's test, both fixed:
+  - the start-up drawing was timed at the screen's own pixel count (a 5K screen is four times a laptop's), drawn in
+    memory by the processor, while the real screen is drawn by the graphics chip. It is now timed at the 13" laptop's
+    battlefield size on every computer;
+  - frames that drew the whole board again (each zoom step of the battle close-up, a board zoomed past the picture size,
+    the 3D view) counted as slow frames. Only frames that move pieces over the kept board picture count now.
+- A slow verdict saved by 0.1.396 is forgotten, so every computer is judged afresh. Preferences › Game Display ›
+  Graphics: Full still overrides any verdict.
+
+0.1.418 (18 Dec 2026) - Tilted blocks: more of each rear cavalry label, shorter shadows
+- Tilted 3D battlefield: in a cavalry file each block behind stands about 2 mm further right, so more of its face and
+  label shows beside the block in front (artillery as before).
+- Block shadows fall a little less steeply and not so far: a shadow reaches the foot of the label on the block behind
+  and stops there.
+
+0.1.417 (18 Dec 2026) - Leader beside his cavalry or artillery, tilted
+- Tilted 3D battlefield: a Leader attached to cavalry or artillery now stands one row back and to the left of the
+  front block, so most of his block shows beside the file instead of hiding behind it, his name over his own block.
+  With infantry he still stands behind the two files.
+
+0.1.416 (18 Dec 2026) - Blocks with gaps and shadows on the tilted battlefield
+From the GMT box photograph (Mark, 18 Dec 2026):
+- Tilted 3D battlefield: every block now stands on its own place on the ground of its hex, so a unit's blocks stay
+  inside their hex (the front blocks no longer stand over the hex in front, or the board's edge).
+- Each block casts a crisp shadow to the right and towards the rear, on the ground and a little on the block behind.
+  Shadows are drawn in the tilted view only; the flat view has none.
+- Infantry stand in two files with clear ground between them, and each block behind shows a strip of its face and
+  label beside the block in front.
+- Also in this build (merged earlier, not yet released): solo role, taking one seat of a 4-, 6- or 8-player EPIC or
+  Grand Battle game against the computer.
+
+0.1.415 (18 Dec 2026) - Readable tour cards
+- Scenario browser, Units, Leaders and Terrain tours: the player aid card beside the battlefield is never shrunk below
+  its own size any more, so its text stays readable (Grand Battles shrank it to fit the narrow gap beside their wide
+  map). Where the gap is wider it is enlarged, up to 1.6 times, and drawn sharper. Where there is no room at all it lies
+  over the edge of the battlefield and can still be dragged aside.
+- Also in this build (merged earlier, not yet released): BernaBot plays each commander on the computer's side in EPIC
+  at 6 or 8 players.
+
+0.1.414 (18 Dec 2026) - Terrain inventory hover: the piece, its name, how many
+- Game pieces list: hovering over a terrain tile, field works or bridge now shows only the piece, its official tile
+  name and how many there are. It no longer shows one hex's place name or terrain effects, which can differ from hex
+  to hex (rivers).
+- The river tiles take their official names in English: River Straight, River Bend, River End, River Fork, River
+  Junction, Ford on a Bend, Bridge on a Bend.
+
+0.1.413 (18 Dec 2026) - Help › Ask AI
 - Help › Ask AI › Ask about the rules… opens an AI notebook on the rules (Gemini Notebook, formerly NotebookLM; a
   Google account is needed) in the browser. It opens the notebook for the game being played where there is one (Epic,
   Grand Battles, a solitaire system), else the main Commands & Colors: Napoleonics notebook.
@@ -8,6 +238,10 @@ Commands & Colors: Napoleonics - Ultimate Edition for Vassal (CCN UE), the rules
 - Both copy a line saying what is being played (format, scenario, whose turn, which phase), to paste ahead of the
   question so the AI knows the situation.
 - The notebook links are read from an online list, so a notebook can be added or replaced without a new module.
+
+0.1.412 (18 Dec 2026) - Bridge picture with its river
+- Game pieces list: with field works and bridges listed apart, the bridge's picture now shows a short stretch of its
+  river either side, fading out, so it reads as a bridge at a glance.
 
 0.1.411 (18 Dec 2026) - River names on the water, Field Works listed apart
 - GMT set-up sheet: river, stream and canal names are white text on their own water again, in every scenario. Only

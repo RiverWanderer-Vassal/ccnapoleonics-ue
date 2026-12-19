@@ -9,7 +9,7 @@ Rules: Rule book (6th printing), pages 2–6
 - The dotted section lines divide the battlefield into three sections: Left Flank, Center and Right Flank, from your side of the battlefield.
 - Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
 - These are your units. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
-- Hover over any unit to see its card: its movement and the battle dice it rolls.
+- Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
 - These are the British units you face.
 - Line Infantry (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
 - Light Cavalry (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
@@ -167,6 +167,99 @@ Rules: Rule book (6th printing), pages 6–16
 - The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.
 - Play a card, order, move and battle as you choose. Eliminate the weakened British Line Infantry.
 
+## Lesson epic-01 (epic course): Two cards a turn
+Rules: Using the module: EPIC with 2 players
+- An EPIC battlefield is wider: 20 hexes across in place of 13, still in three sections, Left Flank, Center and
+- Right Flank, seen from your side. Everything in the "Using the module" course works the same way here: this course
+- shows what EPIC adds.
+- Your hand, at your end of the bar above the battlefield. As Commander in Chief you hold more cards than in a
+- standard game. Hover over a card to read it.
+- In the middle, the Courier Rack: Command cards face up, shared by both players. Each turn you play
+- two cards, one from your hand and one from the Courier Rack.
+- Start with your hand: click Probe Left Flank to lift it, then click it again to play it. (Dragging it onto
+- the battlefield does the same.)
+- The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
+- Probe Right Flank: one click takes it.
+- The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
+- order are lit. Click
+- 2 units in your Left Flank to order them. A second click on a unit takes its order back.
+- Press Done ordering, or click one of the units you ordered. The second card's units light up next.
+- Now Probe Right Flank: order 2 units in your Right Flank.
+- Press Done ordering again. Movement begins, for every unit either card ordered.
+- All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
+- and its move is made when you pick up the next unit or finish movement. ◀ Back, among the action buttons, or
+- the left curly arrow at the bottom right takes back your last action.
+- Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
+- order their units and move at least two of them.
+
+## Lesson epic-02 (epic course): Tactic cards and their section
+Rules: Using the module: EPIC with 2 players
+- Bayonet Charge is a Tactic card: it names no section, so you choose one as you play it. Click it:
+- it lifts, with a button for each section across its foot (hover over a button for its name). Click the
+- Center button.
+- A Tactic card on the Courier Rack is played the same way. Click Cavalry Charge: it lifts with its section
+- buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
+- Right Flank button.
+- Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
+- Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
+- straight on: the ordered units are marked, and movement has begun.
+- Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
+- Finish movement.
+- One more way to play: the Courier Rack card may come first. At the start of a turn, click a card on the
+- Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
+- from your hand. The module lights only the hand cards that may go with it.
+- Start this turn again, the other way round: take Cavalry Charge from the Courier Rack first, for your
+- Left Flank, then play a card from your hand.
+
+## Lesson epic-03 (epic course): March Moves
+Rules: Using the module: EPIC with 2 players
+- Some Command cards carry three Corps Command Stars: the Scout cards, Élan, Leadership and the Take Command
+- cards. Besides its own orders, such a card lets you order up to 3 more units or Leaders in its section to
+- March Move: they move as usual, but may not battle, and none may start next to the enemy.
+- Play Scout Center from your hand: click it, then click it again.
+- Take Attack Right Flank from the Courier Rack: one click.
+- Scout Center orders 1 unit: click the Light Infantry in your Center, then press Done ordering.
+- Now the stars. The module asks for the March Move units: the ones that may go are lit. Click 3 of the Line
+- Infantry units in your Center.
+- Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
+- begun: move at least two of your ordered units forward, then press Finish movement. The marching units may
+- move, but they will not battle this turn.
+- Click the card you want to keep; the other is discarded.
+- Start the turn again with Scout Left Flank from your hand: order 1 unit with it, then March Move 3
+- units in your Left Flank. Take any Courier Rack card you like as the second card.
+
+## Lesson epic-04 (epic course): Tactician cards
+Rules: Using the module: EPIC with 2 players
+- EPIC is always played with the Generals, Marshals &amp; Tacticians deck, and its Tactician cards: yours sit
+- in your hand beside your Command cards. You draw them when a card or the rules say so. Each card says when it may be
+- played: on your turn, in a battle, or on the enemy's turn. Hover over one to read it.
+- First the Command cards: play Probe Center from your hand and take Probe Right Flank from the
+- Courier Rack.
+- Probe Center: order the 2 Line Infantry units in your Center, then press Done ordering. Probe Right
+- Flank then orders both units in your Right Flank by itself.
+- Move the Line Infantry unit without the Leader 1 hex forward, then press Finish movement.
+- Fire at the British Line Infantry 2 hexes ahead: click your unit that moved, then the enemy unit.
+- Before the dice, the module stops: you hold a Tactician card for this battle. Superb Infantry Training lets
+- an infantry unit that moved fire with all its dice, not half. Click the card in your hand: it goes on the firing
+- unit. (In a game, No Tactician card would roll without it, and the card would stay in your hand.)
+- No other unit can fire, so combat is over and the turn ends. You still hold Hasty Square, so the module
+- offers the end of turn window: any Tactician card may be discarded there to move a Leader up to 3 hexes (the
+- Default Action). Hasty Square is worth keeping for the British turn: press Draw and end turn.
+- Play the turn again, and this time move and fire with the Line Infantry unit with the Leader, with
+- Superb Infantry Training on it.
+
+## Lesson epic-05 (epic course): On the enemy's turn
+Rules: Using the module: EPIC with 2 players
+- The British move first. On their turn, the two cards they play show in the In play box beside the
+- battlefield, and the battle log says where each one went. Press Next to watch their turn.
+- The British played Probe Center and Probe Left Flank, and their Heavy Cavalry charges your Line Infantry. Before
+- their dice, the module asks how you answer: Form square (a Command card from your hand goes onto your Square
+- Track), Stand and fight, or a Tactician card you hold for this moment. Click Hasty Square in your
+- hand: the unit forms square without giving up a Command card.
+- Your square's die hit the cavalry, and Uxbridge is with it: roll his Leader casualty check (the button, or
+- click the die on the Leader).
+- Your turn. The British Heavy Cavalry is still next to your square: play your two cards and hit it again.
+
 ## Lesson module-01 (module course): The Start Screen
 Rules: Using the module
 - Welcome to Commands &amp; Colors: Napoleonics, Ultimate Edition. This short course shows you around the module itself: how to start a battle, find your way on the battlefield, and keep, report and share your games.
@@ -197,7 +290,7 @@ Rules: Using the module
 - Hands on: you do every step yourself; the module only stops what the rules forbid. Standard: the module does the obvious book-keeping, such as hits and retreats with only one way to go. Assisted and Full auto: more of the routine is done for you, so the game moves at the pace of your decisions.
 - There is also Manual: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 - The Quick setup asks how you like to play and sets the module up to suit you: your name, how much the module does, how the battlefield looks and sounds. Open it now.
-- You can change everything later. In a game, Display… holds every look option for that game, and More… the rest. The defaults for new games are in Vassal's Preferences.
+- You can change everything later. In a game, Display… holds every look option for that game, and More… the rest. The defaults for new games are this module's own settings, in {settings}.
 - Turn rules off…, in a game, switches to Manual for a moment (to fix something by hand, say) and back again. Online, your opponent is asked first.
 - Run the Quick setup through to the end, then press Finish.
 
@@ -205,26 +298,35 @@ Rules: Using the module
 Rules: Using the module
 - This is a game window, with a small practice battlefield. You command the French at the bottom; the British are at the top. The battlefield is the large area in the middle.
 - The line above the battlefield always says what to do next.
-- Your Command cards are in your hand. Hover over any unit on the battlefield: its card shows how it moves and battles.
+- Your Command cards are in your hand. Hover over any unit on the battlefield: its pop-up shows how it moves and battles.
 - The buttons down the right edge of the battlefield are the map buttons. Zoom in with + (or Ctrl/Cmd + scroll wheel; drag the battlefield to move it).
 - The third button shows the whole battlefield again.
 - The eye is the line of sight tool: click it, then drag from one hex to another. The line is blue where the view is clear and red where it is blocked. Try it.
-- Display… holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, hover cards, animations, sounds. Open it and have a look.
+- Display… holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, the pop-ups, animations, sounds. Open it and have a look.
 - More… holds the rest: the player aids, the game's options, the battlefield in its own window, and more.
-- The arrows take back a step and put it back (Undo also with Ctrl/Cmd + Z). Online, a step that showed new information, such as a dice roll or a card drawn, can't be taken back.
+- The curly arrows at the bottom right: the left one takes back your last action (Ctrl/Cmd + Z does the same, and so does ◀ Back among the action buttons); the right one puts it back. An action that showed new information, such as a dice roll or a card drawn, can't be taken back. You will use them in the next lesson.
 - Turn rules off… is Manual: for fixing something by hand, as at the table.
 - Look around as long as you like: hover over the units and terrain, zoom, open the menus. Then press Finish.
 
-## Lesson module-05 (module course): Cards, orders and moves
+## Lesson module-05 (module course): Moving your units
 Rules: Using the module
-- A turn begins with a Command card. Play Attack Center: drag it from your hand onto the battlefield, or click it. (The rules course explains each card: this course is about the module's controls.)
-- Click units to order them: order the 2 Line Infantry units in the Center, either side of the Leader, and the Light Cavalry on the section line. A second click takes an order back.
-- Now the click-through: with every order given, simply click one of your ordered units. Ordering ends and that unit is picked up, ready to move. (Pressing Done ordering, or double-clicking an ordered unit, does the same.)
-- Clicking an unordered unit instead swaps an order onto it.
-- The hexes your unit may move to are lit. Click one, or drag the unit there. Move a Line Infantry unit 1 hex forward.
-- Move the Light Cavalry: it may move up to 3 hexes, and the lit hexes show exactly where.
-- Press Finish movement. F5 also goes on to the next step, all through the game (Shift+F5 with the Classic Vassal keys).
-- Your turn again: play a card, order 3 units and move all 3 of them.
+- A Command card is played and three of your units are ordered: the 2 Line Infantry units in the middle and the Light Cavalry to their right. This lesson is about moving them. (Cards and orders come in the next lesson.)
+- Click an ordered unit to pick it up: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
+- Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
+- A move is made when you pick up the next unit, or finish movement. The Light Cavalry may move up to 3 hexes: its lit hexes show exactly where.
+- To take your last action back, press ◀ Back, among the action buttons, or the left curly arrow at the bottom right (Ctrl/Cmd + Z does the same). The cavalry goes back where it stood.
+- Now move all three ordered units wherever you like. Then press Finish movement. A double-click on the unit you just moved does the same.
+- Once more, without the coach: move all three ordered units, then finish movement.
+
+## Lesson module-05b (module course): Cards and orders
+Rules: Using the module
+- A turn begins with a Command card. (The rules course explains each card: this course is about the module's controls.)
+- Click a lit unit to order it.
+- A second click on an ordered unit takes its order back.
+- Attack Center gives 3 orders in the Center. A unit on a section line counts for both sections, so the Light Cavalry may be ordered too.
+- With every order given you can still change your mind: an order can be moved from one unit to another.
+- Now the click-through: with every order given, a click on one of your ordered units ends the ordering and picks that unit up, ready to move.
+- Your turn again: play any card you like, give all its orders, and end the ordering.
 
 ## Lesson module-06 (module course): Battles, dice and retreats
 Rules: Using the module
@@ -236,7 +338,7 @@ Rules: Using the module
 - Attack with your Light Cavalry and roll.
 - Press Continue for the battle back.
 - A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
-- When nothing is left to battle, combat ends by itself and so does your turn; otherwise press Finish combat.
+- Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press Finish combat.
 - Battle again with all three units, and remove at least 2 British blocks in all.
 
 ## Lesson module-07 (module course): Rules and player aids
@@ -245,7 +347,7 @@ Rules: Using the module
 - Open Help › Rules and choose any rule book.
 - The Player Aids (also in the Help menu) are the reference cards: each army's units, the Terrain Effects chart and the Combat Tables. Open them.
 - In a game, the Scenario tour button repeats the battle's tour (objectives, special rules, the units and terrain on the battlefield), and More… › Player Aids opens the aids as well.
-- A scenario's own special rules are also in the hover card of each objective and in the tour.
+- A scenario's own special rules are also in the pop-up of each objective and in the tour.
 - Open a rule book and the player aids once more, then press Finish.
 
 ## Lesson module-08 (module course): Saving, logs and reports
