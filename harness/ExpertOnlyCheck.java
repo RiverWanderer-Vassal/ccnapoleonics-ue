@@ -46,7 +46,7 @@ public final class ExpertOnlyCheck {
       gm.getPrefs().setValue(QuickSetupCcn.key(Opt.BATTLE_CLOSEUP), true); gm.getPrefs().setValue(QuickSetupCcn.key(Opt.CLOSEUP_FIGURES), true);
       for (Runnable r : m.prefsApply) r.run();
       for (Profile.Show s : Profile.Show.values()) {
-        Profile p = q.current(); p.show = s == q.current().show ? Profile.Show.NONE : s; q.apply(p); p = q.current(); p.show = s; q.apply(p);
+        Profile p = q.current(); p.show = s == q.current().show ? (s == Profile.Show.BRISK ? Profile.Show.CINEMATIC : Profile.Show.BRISK) : s; q.apply(p); p = q.current(); p.show = s; q.apply(p);
         check("by hand, kept at show " + s, ViewOptions.on(Opt.BATTLE_CLOSEUP) && ViewOptions.on(Opt.CLOSEUP_FIGURES));
       }
     });

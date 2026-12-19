@@ -49,7 +49,7 @@ done: Each die showing the target's unit symbol (infantry here) scores 1 hit, an
 step:
 say: Now the Foot Artillery. Your own units block its line of sight to the British Line Infantry, but the British Heavy Cavalry is in range and in sight: fire at it. Artillery rolls fewer battle dice at longer range.
 do: ATTACK|@7,9|*
-done: Hover over a unit at any time: its card shows the battle dice it rolls.
+done: Hover over a unit at any time: its pop-up shows the battle dice it rolls.
 
 step:
 say: Last, the Light Infantry: it moved too, so it rolls for half its blocks, but Light Infantry adds 1 die in ranged combat, as its army's reference card shows. The number on the target counts it.

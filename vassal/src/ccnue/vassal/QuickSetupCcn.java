@@ -61,16 +61,15 @@ final class QuickSetupCcn implements QuickSetupGame {
     // tours are not part of it (core v0.44.2; Mark, 24 Nov 2026: tours on for everyone, off from the tour card)
     p.experience = !on(Opt.QUICK_START) ? Profile.Experience.NEW : !on("ccnue.SHOW_INTRO", true) ? Profile.Experience.VASSAL : Profile.Experience.BOARD_GAME;
     int dbl = index("ccnue.DOUBLE_CLICK");
-    boolean full = on(Opt.AUTO_END_ORDERS);
+    // three levels (core v0.101.0; Mark, 19 Dec 2026, Assisted dropped): "double-click always" reads as Full auto
     p.automation = !on(Opt.SOLO_AUTO_DISCARD) || !on(Opt.TAC_IN_PLACE) || dbl == DBL_NONE ? Profile.Automation.HANDS_ON
-        : dbl == DBL_ALWAYS ? (full ? Profile.Automation.FULL : Profile.Automation.ASSISTED) : Profile.Automation.STANDARD;
+        : dbl == DBL_ALWAYS || on(Opt.AUTO_END_ORDERS) ? Profile.Automation.FULL : Profile.Automation.STANDARD;
     int hover = index("ccnue.HOVER_PIECES");
     p.help = !on(Opt.ORDER_HINTS) && !on(Opt.DICE_PREVIEW) ? Profile.BoardHelp.CLEAN
         : hover == HOVER_SUMMARY || !on(Opt.MOVE_SIGNS) || !on(Opt.ARROWS) ? Profile.BoardHelp.LIGHT : Profile.BoardHelp.FULL;
     boolean table = index("ccnue.DICE_ANIMATION_2") != DICE_TRAY;
     // the battle close-up and its figures play no part (Mark, 16 Dec 2026: switched on by hand only, never by a level)
-    p.show = !on(Opt.ANIMATION) && !on(Opt.MOVE_ANIM) ? Profile.Show.NONE
-        : !on(Opt.MOVE_ANIM) || !table ? Profile.Show.BRISK
+    p.show = !on(Opt.MOVE_ANIM) || !on(Opt.ANIMATION) || !table ? Profile.Show.BRISK   // (None dropped, core v0.101.0)
         : on(Opt.RING_DICE) ? Profile.Show.CINEMATIC : Profile.Show.STANDARD;
     p.sound = !on(Opt.SOUND) ? Profile.Sound.OFF : on(Opt.SOUND_KEY_ONLY) ? Profile.Sound.KEY_MOMENTS : Profile.Sound.ON;
     String mode = pieceMode();   // by name: the list differs by build and look (no Figures in the public build; v5's counters)
@@ -111,7 +110,7 @@ final class QuickSetupCcn implements QuickSetupGame {
     if (p.automation != was.automation) switch (p.automation) {   // battle back is never automatic (Mark, 22 Nov 2026)
       case HANDS_ON: set(Opt.SOLO_AUTO_DISCARD, false); choose("ccnue.DOUBLE_CLICK", DBL_NONE); set(Opt.TAC_IN_PLACE, false); set(Opt.AUTO_END_ORDERS, false); break;
       case STANDARD: set(Opt.SOLO_AUTO_DISCARD, Opt.SOLO_AUTO_DISCARD.def); choose("ccnue.DOUBLE_CLICK", DBL_UNDOABLE); set(Opt.TAC_IN_PLACE, Opt.TAC_IN_PLACE.def); set(Opt.AUTO_END_ORDERS, false); break;
-      case ASSISTED: case FULL: set(Opt.SOLO_AUTO_DISCARD, true); choose("ccnue.DOUBLE_CLICK", DBL_ALWAYS); set(Opt.TAC_IN_PLACE, true); set(Opt.AUTO_END_ORDERS, p.automation == Profile.Automation.FULL); break;
+      case FULL: set(Opt.SOLO_AUTO_DISCARD, true); choose("ccnue.DOUBLE_CLICK", DBL_ALWAYS); set(Opt.TAC_IN_PLACE, true); set(Opt.AUTO_END_ORDERS, true); break;   // double-click asks before an irrevocable step
     }
     if (p.help != was.help) {
       boolean full = p.help == Profile.BoardHelp.FULL, clean = p.help == Profile.BoardHelp.CLEAN;
@@ -133,12 +132,14 @@ final class QuickSetupCcn implements QuickSetupGame {
       if (table) ccue.ui.ChatPlace.suggest(ccue.ui.ChatPlace.Place.RIGHT);   // played through the chat: a column beside the battlefield, unless the player chose a place (core v0.46.0)
     }
     if (p.show != was.show) {
-      boolean none = p.show == Profile.Show.NONE, brisk = p.show == Profile.Show.BRISK;
+      // Brisk is light (core v0.101.0; Mark, 19 Dec 2026): nothing light graphics turns off (ViewOptions.HEAVY), the
+      // results window kept
+      boolean brisk = p.show == Profile.Show.BRISK;
       // never the battle close-up or its figures: those are switched on by hand only (Mark, 16 Dec 2026: "these settings
       // should only be enabled manually in a kind of expert mode"; core standard "Zoom and figures are switched on by hand")
-      choose("ccnue.DICE_ANIMATION_2", none || brisk ? DICE_TRAY : DICE_TABLE);
-      set(Opt.ANIMATION, !none); set(Opt.COMBAT_WINDOW, !none);
-      set(Opt.MOVE_ANIM, !none && !brisk);
+      choose("ccnue.DICE_ANIMATION_2", brisk ? DICE_TRAY : DICE_TABLE);
+      set(Opt.ANIMATION, !brisk); set(Opt.COMBAT_WINDOW, true);
+      set(Opt.MOVE_ANIM, !brisk);
       set(Opt.RING_DICE, p.show == Profile.Show.CINEMATIC);
     }
     if (p.sound != was.sound) { set(Opt.SOUND, p.sound != Profile.Sound.OFF); set(Opt.SOUND_KEY_ONLY, p.sound == Profile.Sound.KEY_MOMENTS); }   // the module's own sound; VASSAL's mute is never touched
