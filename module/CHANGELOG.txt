@@ -1,3 +1,7 @@
+0.1.444 (20 Dec 2026) - Alpha: Day 3 plays Sahagun in place of The Lost Battle
+- Mark, 19 Dec 2026: "substitute something else (fan) for GG00". Day 3 now opens CK01 Sahagun (Conrad Kinch, British v
+  French, 1808), the most played British v French Community scenario not already on the calendar.
+
 0.1.443 (20 Dec 2026) - Alpha: the 12 days of Christmas
 - The alpha build (tools/package.sh <ver> --alpha-days) follows Mark's plan of 19 Dec 2026: "start with module and
   module/testing intro/tutorial only (say xmas eve) then 1,2,3 etc games per day for the 12 days. For those who
