@@ -34,6 +34,10 @@ practice-05
 practice-06
 practice-07
 practice-08
+army-01
+army-02
+army-03
+army-04
 gmt-01
 gmt-02
 gmt-03
@@ -51,3 +55,4 @@ team-04
 team-05
 gb-01
 gb-02
+gb-03

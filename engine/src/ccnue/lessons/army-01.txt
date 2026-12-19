@@ -1,0 +1,78 @@
+# Course "Using the module: Army expansions" (Mark, 19 Dec 2026: lessons for the other expansions). The Spanish Army:
+# Guerrilla counters. Our own words.
+lesson: army-01
+course: armies
+title: The Spanish: Guerrilla counters
+rules: Using the module: Army expansions
+seed: 31
+player: BOTTOM
+hand: BOTTOM PROBE_CENTER SCOUT_LEFT PROBE_RIGHT ATTACK_LEFT
+hand: TOP PROBE_CENTER PROBE_LEFT ATTACK_RIGHT SCOUT_CENTER
+pre: PLAY_CARD|PROBE_CENTER
+scenario:
+name: Army lesson 1 — Guerrilla counters
+board: 13 9
+side: TOP French FRENCH cards=4 first commander=Dupont
+side: BOTTOM Spanish SPANISH cards=4 commander=Castaños
+guerrilla: BOTTOM 2 3
+banners: 6
+terrain: HILL 7,4
+terrain: FOREST 3,5
+terrain: TOWN 10,6
+unit: BOTTOM SPANISH LN 2,8
+unit: BOTTOM SPANISH LN 5,8
+unit: BOTTOM SPANISH LN 7,7
+unit: BOTTOM SPANISH LT 4,7
+unit: BOTTOM SPANISH FA 6,8
+unit: BOTTOM SPANISH LC 10,8
+unit: TOP FRENCH LN 3,3
+unit: TOP FRENCH LN 6,3
+unit: TOP FRENCH LN 7,3
+unit: TOP FRENCH HC 9,2
+unit: TOP FRENCH FA 6,2
+end
+
+step:
+say: Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
+say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
+say: other counters (hover over one to see it large).
+say: The French move first, and have played <b>Probe Center</b>. Before any unit is ordered, the module asks whether you
+say: answer it with a Guerrilla counter. Press <b>Guerrilla Action</b>. (<b>Let it pass</b> keeps the counter.)
+do: RESPOND|GUERRILLA
+done: The French roll 1 die against it: a sabre foils the Guerrilla Action and the card is carried out; anything else
+done: stops it, so the card orders nothing and the French turn is over. Either way the counter is spent.
+
+step:
+say: The die stopped the French card: their turn is over, and yours begins. Play <b>Scout Left Flank</b>, order the
+say: <b>Light Infantry</b> in your Left Flank, and press <b>Done ordering</b>.
+do: PLAY_CARD|SCOUT_LEFT
+do: ORDER|@4,7
+do: ORDERS_DONE
+
+step:
+say: Move the Light Infantry forward if you like, then finish movement and combat.
+free: MOVE
+free: MOVES_DONE
+free: ATTACK
+free: COMBAT_DONE
+free: RETREAT or ADVANCE or DECLINE
+until: deciding RESPOND
+solve: MOVES_DONE
+
+step:
+say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
+say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
+do: RESPOND|GUERRILLA
+done: You hold two counters again: the battle log says so.
+
+step:
+say: The French have played their next card, and the module asks again: answer it as you like.
+do: RESPOND|GUERRILLA or RESPOND|PASS
+
+try:
+from: pre
+say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
+goal: did RESPOND|PASS and did RESPOND|GUERRILLA
+hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
+hint: A sabre on the French die foils the Guerrilla Action, and the counter is spent.
+success: The Spanish fight on two fronts: their battle line and the guerrillas behind the French.

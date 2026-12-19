@@ -463,7 +463,9 @@ public final class LessonGame {
         }
         break;
       case ORDER: for (int id : d.pieces) l.add(new Action(game.piece(id).ordered ? Action.Type.UNORDER : Action.Type.ORDER, String.valueOf(id))); l.add(new Action(Action.Type.ORDERS_DONE)); break;
-      case MOVE: for (int id : d.pieces) for (Board.Hex h : game.reachable(game.piece(id)).keySet()) l.add(new Action(Action.Type.MOVE, String.valueOf(id), h.toString())); for (String o : game.tacDuringMove(player)) l.add(new Action(Action.Type.RESPOND, o)); l.add(new Action(Action.Type.MOVES_DONE)); break;   // (a Tactician card on an ordered unit, played while moving)
+      case MOVE: for (int id : d.pieces) for (Board.Hex h : game.reachable(game.piece(id)).keySet()) l.add(new Action(Action.Type.MOVE, String.valueOf(id), h.toString()));
+        for (Piece p : game.pieces()) if (!p.gone && p.hex != null && p.side == d.side && p.inSquare() && p.ordered && p.moved == 0 && !p.moveDone && game.mayLeaveSquare(p)) l.add(new Action(Action.Type.MOVE, String.valueOf(p.id), "unsquare"));   // a click on an ordered unit in square: out of square
+        for (String o : game.tacDuringMove(player)) l.add(new Action(Action.Type.RESPOND, o)); l.add(new Action(Action.Type.MOVES_DONE)); break;   // (a Tactician card on an ordered unit, played while moving)
       case COMBAT:
         for (int id : d.pieces) for (Board.Hex h : Combat.targets(game, game.piece(id))) {
           l.add(new Action(Action.Type.ATTACK, String.valueOf(id), h.toString()));

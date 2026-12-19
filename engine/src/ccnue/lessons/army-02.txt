@@ -1,0 +1,66 @@
+# Course "Using the module: Army expansions": the Russian Army: Mother Russia. Our own words.
+lesson: army-02
+course: armies
+title: The Russians: Mother Russia
+rules: Using the module: Army expansions
+seed: 32
+player: BOTTOM
+scenario:
+name: Army lesson 2 — Mother Russia
+board: 13 9
+side: TOP French FRENCH cards=4 commander=Davout
+side: BOTTOM Russian RUSSIAN cards=4 first commander=Bagration
+motherrussia: BOTTOM INFANTRY CAVALRY ARTILLERY SABRE FLAG
+banners: 6
+terrain: HILL 7,4
+terrain: FOREST 3,5
+terrain: TOWN 10,6
+unit: BOTTOM RUSSIAN LN 2,8
+unit: BOTTOM RUSSIAN LN 5,8
+unit: BOTTOM RUSSIAN LN 7,7
+unit: BOTTOM RUSSIAN LT 4,7
+unit: BOTTOM RUSSIAN FA 6,8
+unit: BOTTOM RUSSIAN LC 10,8
+unit: TOP FRENCH LN 3,3
+unit: TOP FRENCH LN 6,3
+unit: TOP FRENCH LN 7,3
+unit: TOP FRENCH HC 9,2
+unit: TOP FRENCH FA 6,2
+end
+
+step:
+say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
+say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
+say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit a block at paper strength: press
+say: <b>Infantry die</b>.
+do: RESPOND|MRD_INFANTRY
+
+step:
+say: The Line Infantry units that may take the block are lit: click one. The paper-strength block counts in battle and
+say: is lost first, but it is worth no Victory Banner.
+do: SELECT_PIECE|*
+
+step:
+say: An <b>Artillery</b> die gives a battery a block: press <b>Artillery die</b>, then click your Foot Artillery.
+do: RESPOND|MRD_ARTILLERY
+do: SELECT_PIECE|@6,8
+
+step:
+say: A <b>Flag</b> die is yours to choose. A <b>Cavalry</b> die would put a <b>Cossack</b> unit in an empty hex next to a
+say: Russian unit, and a <b>Sabre</b> fortifies a hex with field works. Press <b>Flag die</b>, choose <b>Cossack unit</b>,
+say: then click one of the lit hexes.
+do: RESPOND|MRD_FLAG
+do: RESPOND|MR_CAVALRY
+do: SELECT_HEX|*
+
+step:
+say: One die is left, another Infantry die, so the module asks for its unit at once: click a Line Infantry unit.
+do: SELECT_PIECE|*
+done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
+
+try:
+from: start
+say: Roll Mother Russia again (fresh dice) and use every die.
+goal: deciding PLAY_CARD
+hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
+success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
