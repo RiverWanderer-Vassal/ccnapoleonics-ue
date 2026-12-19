@@ -34,6 +34,12 @@ import java.util.*;
  * do: PATTERN [or PATTERN] [xN]   an action the player must make (in order); '*' matches any field; "@x,y" is the piece
  *                                 that starts on that hex; xN: N times
  * auto: ACTION                    an action the lesson makes itself at that point
+ * free: KIND [or KIND] [when CONDITION]   a practice step (Mark, 19 Dec 2026: the script read as free-form but the step
+ *                                 took one action only): any action of these kinds is taken, as often as the player
+ *                                 likes, and taken back with Back; a kind is an action's type ("ORDER", "MOVE") or a
+ *                                 pattern as for do:. "when": only once that condition holds. Several free: lines add up
+ * until: CONDITION                the practice step is done while this holds (Next is offered; the player may go on)
+ * solve: ACTION                   (tests only) a way through a practice step
  * done: text                      shown when the step's actions are made, with Next
  * point: ANCHOR [ANCHOR...]       (module course) what to light in the module's own windows: "key:i18n.key" (a button,
  *                                 menu or label with that text), "text:Words", "name:component", "region:map.zoomIn"
@@ -73,6 +79,11 @@ public final class Lesson {
     public final boolean auto; public final List<String> alternatives; public final int count;
     Line(boolean auto, List<String> alternatives, int count) { this.auto = auto; this.alternatives = alternatives; this.count = count; }
   }
+  /** A kind of action a practice step takes: its patterns, and the condition under which it is taken (empty: always). */
+  public static final class Free {
+    public final List<String> alternatives; public final String when;
+    Free(List<String> alternatives, String when) { this.alternatives = alternatives; this.when = when; }
+  }
   public static final class Step {
     public String say = "", light = "", done = "", point = "", open = "";
     /** What to do in the module, shown in green while the step waits for it (Mark, 19 Dec 2026: "Do it in the module:
@@ -82,7 +93,13 @@ public final class Lesson {
     public final List<String> checks = new ArrayList<>();
     /** Signals the step waits for, each a list of alternatives (all lines must be seen, in any order). */
     public final List<List<String>> waits = new ArrayList<>();
-    public boolean isRead() { return lines.isEmpty() && waits.isEmpty(); }
+    /** A practice step: the kinds of action it takes (any number of them, in any order), and the condition that ends it. */
+    public final List<Free> free = new ArrayList<>();
+    public String until = "none";
+    /** (tests only) a way through a practice step. */
+    public final List<String> solve = new ArrayList<>();
+    public boolean isFree() { return !free.isEmpty(); }
+    public boolean isRead() { return lines.isEmpty() && waits.isEmpty() && free.isEmpty(); }
   }
   public static final class Try {
     public String from = "here", say = "", goal = "none", success = "", point = "";
@@ -130,6 +147,9 @@ public final class Lesson {
           case "check": st.checks.add(v); break;
           case "point": st.point = v; break;
           case "open": st.open = v; break;
+          case "free": { int w = v.indexOf(" when "); st.free.add(new Free(Arrays.asList((w < 0 ? v : v.substring(0, w)).trim().split("\\s+or\\s+")), w < 0 ? "" : v.substring(w + 6).trim())); break; }
+          case "until": st.until = v; break;
+          case "solve": st.solve.add(v); break;
           case "wait": st.waits.add(Arrays.asList(v.split("\\s+or\\s+"))); break;
           case "do": case "auto": {
             int n = 1; String p = v;
@@ -169,6 +189,7 @@ public final class Lesson {
   /** Does an action's text (fields joined by '|') match a pattern? '*' matches any one field, a field ending ":*" any
    *  field it begins (a Tactician card on any unit: "RESPOND|TAC:SUPERB_INFANTRY_TRAINING:*"); a trailing "|*" any rest. */
   public static boolean matches(String action, String pattern) {
+    if (pattern.indexOf('|') < 0 && !pattern.equals("*")) return action.equals(pattern) || action.startsWith(pattern + "|");   // a bare type: any action of it
     String[] a = action.split("\\|", -1), p = pattern.split("\\|", -1);
     boolean rest = p.length > 0 && p[p.length - 1].equals("**");
     // an attack may add Combined Arms artillery (its ids after the target): an attack the step asks for still fits

@@ -2720,6 +2720,7 @@
  "ui.lessons.notThisTime": "Not this time: the turn is over. Try again, or finish the lesson.",
  "ui.lessons.notNow": "In this lesson: {0}",
  "ui.lessons.pressNext": "Press Next to go on.",
+ "ui.lessons.nothingBack": "Nothing to take back in this step.",
  "ui.intro.tutorialTip": "Learn to play, and to use the module, one short lesson at a time.",
  "ui.intro.learn": "Learn",
  "ui.intro.learnTip": "The Tutorial (short lessons on the battlefield) and the How-to-play video",

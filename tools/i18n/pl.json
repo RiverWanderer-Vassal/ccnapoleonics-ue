@@ -2720,6 +2720,7 @@
  "ui.lessons.notThisTime": "Nie tym razem: tura się skończyła. Spróbuj ponownie lub zakończ lekcję.",
  "ui.lessons.notNow": "W tej lekcji: {0}",
  "ui.lessons.pressNext": "Naciśnij Dalej, aby kontynuować.",
+ "ui.lessons.nothingBack": "W tym kroku nie ma nic do cofnięcia.",
  "ui.intro.tutorialTip": "Naucz się grać i obsługiwać moduł, krótka lekcja po lekcji.",
  "ui.intro.learn": "Nauka",
  "ui.intro.learnTip": "Samouczek (krótkie lekcje na polu bitwy) i film o tym, jak grać",

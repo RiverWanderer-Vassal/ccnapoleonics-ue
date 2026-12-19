@@ -126,6 +126,7 @@ public final class LessonWindow implements Controller {
       stepNo.setText(I18n.t("ui.lessons.step", lg.step + 1, lg.lesson.steps.size()));
       b.append(st.say);
       if (lg.stepDone && !st.done.isEmpty()) b.append("<p style='color:#2e6b2e'><b>").append(st.done).append("</b></p>");
+      if (!lg.stepDone && !st.todo.isEmpty() && st.waits.isEmpty()) b.append("<p style='color:#2e6b2e'><b>").append(st.todo).append("</b></p>");   // any step that asks for something says what, and where (0.1.437)
       if (!st.waits.isEmpty() && !lg.stepDone) {
         if (!st.todo.isEmpty()) b.append("<p style='color:#2e6b2e'><b>").append(st.todo).append("</b></p>");   // what to do, and where
         else b.append("<p style='color:#6b5a37'><i>").append(I18n.t("ui.coach.waiting")).append("</i></p>");
@@ -162,7 +163,15 @@ public final class LessonWindow implements Controller {
   @Override public boolean isHotSeat() { return false; }
   @Override public boolean soloScreen() { return true; }
   @Override public boolean tourWanted() { return false; }
-  @Override public boolean tentativeMoves() { return false; }
+  /** In the courses about the module's controls (not the rules course), a practice step and the Try it yourself move as
+   *  a game does: the unit stands on its new hex, still picked up, and the move is made when the next unit is picked or
+   *  movement is finished (Mark, 19 Dec 2026: "getting the user up to speed on the movement controls"). A step that asks
+   *  for one move makes it at once. */
+  @Override public boolean tentativeMoves() {
+    if ("base".equals(lg.lesson.course)) return false;
+    Lesson.Step st = lg.current();
+    return lg.inTry() || (st != null && st.isFree());
+  }
   javax.swing.Timer refusedLater;
   @Override public void act(Action a) {
     LessonGame.Result r = lg.act(a);
@@ -192,8 +201,14 @@ public final class LessonWindow implements Controller {
     String s = "\u2605\u2605\u2605".substring(0, stars) + "\u2606\u2606\u2606".substring(stars);
     return I18n.t("ui.coach.score", s, lg.tries, lg.hintsShown);
   }
-  /** Undo: the step (or the try) starts again. */
-  @Override public void requestUndo() { lg.restartStep(); outcome = 0; refresh(); }
+  /** Undo (Back, the left arrow, Ctrl/Cmd+Z): the player's last action in this step or try is taken back, as in a game
+   *  (Mark, 19 Dec 2026; until 0.1.437 the whole step or try started again). */
+  @Override public void requestUndo() {
+    if (!lg.undo()) { if (panel != null) panel.flash(I18n.t("ui.lessons.nothingBack")); return; }
+    outcome = 0; refresh(); Coach.signal("undo");
+  }
+  @Override public boolean canUndo() { return lg.canUndo(); }
+  @Override public int undoFloor() { return lg.undoFloor(); }
   @Override public void requestOverride(Action a) { }
 
   // ---------------------------------------------------------------- the course list

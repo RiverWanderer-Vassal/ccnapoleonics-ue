@@ -41,6 +41,31 @@ public final class LessonGame {
   public int tries, hintsShown;
   /** The try's turns still to come, this one included. */
   public int turnsLeft = 1;
+  /**
+   * The player's actions in this step (or try) that can be taken back, oldest first: where the lesson stood before each
+   * (applied.size(), the game's history, the line, how often it was made, the try's turns left). Back, the Undo arrow
+   * and Ctrl/Cmd+Z take back the last one, as in a game (Mark, 19 Dec 2026: they restarted the whole step, and a try
+   * with them, at the cost of a star); never past a roll or a card drawn, and never into the step before.
+   */
+  final Deque<int[]> taken = new ArrayDeque<>();
+  void remember() { taken.addLast(new int[] { applied.size(), game.historySize(), line, made, turnsLeft }); }
+  /** The player's last action can be taken back. */
+  public boolean canUndo() { return game != null && !taken.isEmpty() && !game.lastStepRevealed() && (!inTry() || trying); }
+  /** The shortest history Back and Reset may go to (the game's history as this step, or try, began for the player). */
+  public int undoFloor() { return game == null ? 0 : canUndo() ? taken.peekFirst()[1] : game.historySize(); }
+  /** Take back the player's last action (and the answers it brought). False when there is none to take back. */
+  public boolean undo() {
+    if (!canUndo()) return false;
+    int[] t = taken.removeLast();
+    rebuild(t[0]); line = t[2]; made = t[3]; turnsLeft = t[4];
+    if (!inTry()) settle();
+    return true;
+  }
+  /** The step's actions are made, its waits seen and, for a practice step, its condition holds. */
+  void settle() {
+    Lesson.Step st = current(); if (st == null) return;
+    stepDone = line >= st.lines.size() && waitsMet() && (!st.isFree() || holds(st.until));
+  }
 
   /** The lessons in the module (ccnue/lessons/index.txt, in order), by course; none if the files are missing. */
   public static List<Lesson> library() {
@@ -123,7 +148,7 @@ public final class LessonGame {
   public boolean inTry() { return step >= lesson.steps.size(); }
   public Lesson.Step current() { return inTry() ? null : lesson.steps.get(step); }
   /** The lesson's own actions at the start of a line ("auto"), and the other side's answers, until the player is asked. */
-  void enterStep() { stepDone = false; line = 0; made = 0; waitsSeen.clear(); advanceAutos(); }
+  void enterStep() { stepDone = false; line = 0; made = 0; waitsSeen.clear(); taken.clear(); advanceAutos(); }
   /** Every wait line of the step seen. */
   boolean waitsMet() { Lesson.Step st = current(); return st == null || waitsSeen.size() >= st.waits.size(); }
   /**
@@ -146,8 +171,8 @@ public final class LessonGame {
       if (hit) break;
     }
     if (!hit) return Result.REFUSED;
-    if (line >= st.lines.size() && waitsMet()) { stepDone = true; return Result.STEP_DONE; }
-    return Result.ACCEPTED;
+    settle();
+    return stepDone ? Result.STEP_DONE : Result.ACCEPTED;
   }
   /** A hint of the try's, the next one (null when there are no more). */
   public String nextHint() {
@@ -166,7 +191,7 @@ public final class LessonGame {
       line++;
       answerOthers(autoNext(st));
     }
-    if (line >= st.lines.size() && waitsMet()) stepDone = true;
+    settle();
   }
   /** An action applied; one the engine refuses leaves the lesson as it was (rebuilt), and the refusal is passed on. */
   void apply(Action a) {
@@ -180,19 +205,34 @@ public final class LessonGame {
     if (game == null || game.decision() == null || game.decision().side != player) { hint = ""; return Result.REFUSED; }
     if (inTry()) {
       if (!trying) { hint = ""; return Result.REFUSED; }
-      apply(a); answerOthers();
+      remember();
+      try { apply(a); } catch (RuntimeException e) { taken.removeLast(); throw e; }
+      answerOthers();
       if (goalMet()) { trying = false; return Result.TRY_SUCCESS; }
       if (tryOver()) { trying = false; return Result.TRY_OVER; }
       return Result.ACCEPTED;
     }
     Lesson.Step st = current();
-    if (stepDone || st.isRead()) { hint = "next"; return Result.REFUSED; }
-    if (line >= st.lines.size()) { hint = st.say; return Result.REFUSED; }   // its actions made: it waits for something in the module
-    Lesson.Line ln = st.lines.get(line);
     String core = a.core(); boolean ok = false;
+    String ask = st.todo.isEmpty() ? st.say : st.todo;   // what the step asks for, said when something else is tried
+    if (st.isFree() && line >= st.lines.size()) {
+      // a practice step: any action of its kinds, as often as the player likes, also once its condition holds (an
+      // order swapped, a unit moved again), so the module answers as it does in a game
+      for (Lesson.Free f : st.free) for (String p : f.alternatives) if (Lesson.matches(core, resolve(p)) && (f.when.isEmpty() || holds(f.when))) ok = true;
+      if (!ok) { hint = stepDone ? "next" : ask; return Result.REFUSED; }
+      remember();
+      try { apply(a); } catch (RuntimeException e) { taken.removeLast(); throw e; }
+      answerOthers(true);   // the other side's answers, never its turn
+      settle();
+      return stepDone ? Result.STEP_DONE : Result.ACCEPTED;
+    }
+    if (stepDone || st.isRead()) { hint = "next"; return Result.REFUSED; }
+    if (line >= st.lines.size()) { hint = ask; return Result.REFUSED; }   // its actions made: it waits for something in the module
+    Lesson.Line ln = st.lines.get(line);
     for (String p : ln.alternatives) if (Lesson.matches(core, resolve(p))) ok = true;
-    if (!ok) { hint = st.say; return Result.REFUSED; }
-    apply(a);
+    if (!ok) { hint = ask; return Result.REFUSED; }
+    remember();
+    try { apply(a); } catch (RuntimeException e) { taken.removeLast(); throw e; }
     if (++made >= ln.count) { line++; made = 0; }
     advanceAutos();
     return stepDone ? Result.STEP_DONE : Result.ACCEPTED;
@@ -200,6 +240,8 @@ public final class LessonGame {
   /** Next: on to the next step (or the try). */
   public void next() {
     if (inTry()) return;
+    // a practice step leaves the other side's turn unplayed; before the try it is played, as after a scripted step
+    if (game != null && step + 1 >= lesson.steps.size() && current().isFree()) answerOthers(false);
     step++; stepFrom.add(applied.size());
     if (inTry()) startTry(); else enterStep();
   }
@@ -213,7 +255,7 @@ public final class LessonGame {
     if (t == null) { trying = false; return; }
     if (!tryFixed) { tryFrom = "start".equals(t.from) || "pre".equals(t.from) ? 0 : applied.size(); tryFixed = true; }
     trySeed = TRY_SEEDS.nextLong();   // fresh dice each time the try is begun
-    tries++; trySeen.clear(); turnsLeft = t.turns;
+    tries++; trySeen.clear(); turnsLeft = t.turns; taken.clear();
     rebuild(tryFrom); answerOthers();
     trying = !"none".equals(t.goal);
   }
@@ -310,7 +352,8 @@ public final class LessonGame {
    * the player's); "inrange N" (N of the player's ordered units have an enemy unit within their reach to battle);
    * "banners N" (the player's); "orders N" (pieces ordered); "at @x,y HEX" (the piece is on HEX); "moved @x,y" (it left
    * its starting hex, or is gone); "square @x,y" (in square); "intact @x,y" (no block lost); "turn" (the player's turn is
-   * over); "enemylost N" (the other side's blocks lost, all told); EPIC: "cards N" (Command cards played this turn),
+   * over); "deciding KIND" (the player is asked for a decision of that kind: MOVE, COMBAT...); "not CONDITION";
+   * "enemylost N" (the other side's blocks lost, all told); EPIC: "cards N" (Command cards played this turn),
    * "placed CARD SECTION" (that card played in LEFT, CENTER or RIGHT), "marched N" (units or Leaders ordered to March
    * Move); "rackfirst" (the Courier Rack card taken before the hand card); "tachand N" (the player holds N Tactician cards or fewer); "moves N" (units moved this turn); conditions joined with " and ".
    */
@@ -319,6 +362,7 @@ public final class LessonGame {
     return true;
   }
   boolean holds1(String c) {
+    if (c.startsWith("not ")) return !holds1(c.substring(4).trim());
     String[] w = c.split("\\s+");
     switch (w[0]) {
       case "none": return true;
@@ -341,6 +385,7 @@ public final class LessonGame {
       case "moved": { Piece p = startPiece(w[1]); return p != null && (p.gone || p.hex == null || !p.hex.equals(Board.parse(w[1].replace("@L", "").replace("@", "")))); }   // left its starting hex
       case "square": { Piece p = startPiece(w[1]); return p != null && !p.gone && p.inSquare(); }
       case "intact": { Piece p = startPiece(w[1]); return p != null && !p.gone && p.hex != null && p.blocks >= p.type.blocks; }   // no block lost
+      case "deciding": { Decision d = game.decision(); return d != null && d.side == player && d.kind.name().equals(w[1]); }   // the player is asked for that kind of decision
       case "turn": return game.active() != player;   // the player's turn is over
       case "enemylost": { int n = 0; for (Piece p : game.pieces()) if (p.side != player && !p.isLeader() && p.type != null) n += p.gone || p.hex == null ? p.type.blocks : Math.max(0, p.type.blocks - p.blocks); return n >= Integer.parseInt(w[1]); }   // the other side's blocks lost
       case "cards": { Card[] ep = game.epicCards(); int n = 0; if (ep != null) for (Card x : ep) if (x != null) n++; return n >= Integer.parseInt(w[1]); }   // EPIC: Command cards played this turn

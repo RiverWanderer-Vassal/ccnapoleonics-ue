@@ -2720,6 +2720,7 @@
  "ui.lessons.notThisTime": "Non questa volta: il turno è finito. Riprova o termina la lezione.",
  "ui.lessons.notNow": "In questa lezione: {0}",
  "ui.lessons.pressNext": "Premi Avanti per continuare.",
+ "ui.lessons.nothingBack": "Niente da annullare in questo passaggio.",
  "ui.intro.tutorialTip": "Impara a giocare e a usare il modulo, una breve lezione alla volta.",
  "ui.intro.learn": "Impara",
  "ui.intro.learnTip": "Il tutorial (brevi lezioni sul campo di battaglia) e il video su come si gioca",

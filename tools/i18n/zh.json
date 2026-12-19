@@ -2720,6 +2720,7 @@
  "ui.lessons.notThisTime": "这次没成功：回合已结束。再试一次，或完成本课。",
  "ui.lessons.notNow": "本课中：{0}",
  "ui.lessons.pressNext": "按“下一步”继续。",
+ "ui.lessons.nothingBack": "此步骤中没有可撤销的操作。",
  "ui.intro.tutorialTip": "一节节短课，学习游戏玩法和模块用法。",
  "ui.intro.learn": "学习",
  "ui.intro.learnTip": "教程（战场上的简短课程）和玩法视频",

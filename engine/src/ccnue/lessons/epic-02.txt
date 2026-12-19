@@ -60,14 +60,15 @@ say: Right Flank has 2. When a card can order every unit it may, the module give
 say: straight on: the ordered units are marked, and movement has begun.
 
 step:
-say: Move one of the Line Infantry units and the Heavy Cavalry forward.
-do: MOVE|@8,10|* or MOVE|@10,10|* or MOVE|@12,10|*
-do: MOVE|@17,11|*
-
-step:
 point: key:ui.panel.finishMovement
-say: Press <b>Finish movement</b>.
-do: MOVES_DONE
+say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
+say: <b>Finish movement</b>.
+free: MOVE
+free: MOVES_DONE when moves 2 and moved @17,11
+until: not deciding MOVE
+solve: MOVE|@8,10|8,9
+solve: MOVE|@17,11|17,10
+solve: MOVES_DONE
 done: The turn ends, and the Austrians play theirs.
 
 step:

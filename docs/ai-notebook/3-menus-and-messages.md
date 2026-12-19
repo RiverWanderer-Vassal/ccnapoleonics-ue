@@ -170,6 +170,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0} rolls {1|one:# die|other:# dice} against {2}: {3}. [log.rollsAgainstLeader]
 - {0} will Retire and Reform. {1} rolls {2|one:# die|other:# dice}: {3} — {4|one:# hit|other:# hits}. [log.retire]
 - {0} forms square (marker {1}); a random Command card goes to the square track. [log.formsSquare]
+- {0} forms square with Hasty Square under a spare marker (no card, no place on the track). [log.hastySpare]
 - {0} in square battles first with {1|one:# die|other:# dice}: {2} — {3|one:# hit|other:# hits}, {4|one:# flag|other:# flags}. [log.squareFirst]
 - {0} in square battles first with {1|one:# die|other:# dice}: {2} — {3|one:# hit|other:# hits}, {4|one:# flag|other:# flags} (bounce). [log.squareFirstBounce]
 - {0} battles first with {1|one:# die|other:# dice} ({5}): {2} — {3|one:# hit|other:# hits}, {4|one:# flag|other:# flags}. [log.strikesFirst]
@@ -1147,6 +1148,14 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Nothing done in this phase yet: take back the previous phase's steps, as far as allowed, so it starts again. [ui.panel.resetPrevTip]
 - Can't go back: dice were rolled, a card drawn or the other side answered since then. [ui.panel.backLimit]
 - The last turn's dice stay until you roll for the timeline. [ui.panel.timelineAfterDice]
+- {0} {1}: Command size {2} [ui.panel.seatCnt.cmd]
+- {0} {1}: Tactician cards in hand {2} [ui.panel.seatCnt.tac]
+- CiC [ui.panel.seatCnt.tag.CIC]
+- L [ui.panel.seatCnt.tag.L]
+- C [ui.panel.seatCnt.tag.C]
+- R [ui.panel.seatCnt.tag.R]
+- Sub [ui.panel.seatCnt.tag.SUB]
+- Pru [ui.panel.seatCnt.tag.PRU]
 
 ## ui.dsp
 
@@ -1690,6 +1699,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0} is using version {1} of the module; you have {2}. The rules can differ between versions, so your two screens may not agree about the game. Ask {0} to update to {2} before you play on. [ui.module.versionOlderThem]
 - {0} is using version {1} of the module; you have {2}, an older one. The rules can differ between versions, so your two screens may not agree about the game. Update to {1} before you play on. [ui.module.versionOlderMe]
 - Cannot undo: your attack is declared and your opponent is deciding how to answer it. [ui.module.undoAttackDeclared]
+- Your fellow commanders are still finishing. The phase ends as soon as they are done. [ui.module.matesFinishing]
 
 ## ui.opt
 
@@ -1725,19 +1735,19 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Dice thrown onto the battlefield (instead of the dice tray) [ui.opt.DICE_ON_BOARD]
 - Choices beside the unit (reactions, battle back, flags, take ground) [ui.opt.CHOICE_BUBBLE]
 - Battle log: the action index ([t3.2.57]: turn, phase, action) at the end of each action's first line [ui.opt.LOG_INDEX]
-- Match tie-break 1: luck ratio (the worse dice luck wins by more than 10 points) [ui.opt.MATCH_TB_LUCK]
-- Match tie-break 2: more objective banners (not Time Pressure) [ui.opt.MATCH_TB_OBJECTIVES]
-- Match tie-break 3: fewer Leaders and Guard infantry or cavalry lost (Old Guard twice) [ui.opt.MATCH_TB_LEADERS]
-- Match tie-break 4: fewer blocks lost [ui.opt.MATCH_TB_BLOCKS]
+- 1. Dice luck: used only when the two players' luck differs by more than 10%; then the unluckier player wins [ui.opt.MATCH_TB_LUCK]
+- 2. More objective banners (not Time Pressure) [ui.opt.MATCH_TB_OBJECTIVES]
+- 3. Fewer Leaders lost [ui.opt.MATCH_TB_LEADERS]
+- 4. Fewer blocks lost [ui.opt.MATCH_TB_BLOCKS]
 - Solo and against the computer: auto discard (each Command card played is held a moment, then goes to the In Play area by itself, in the order played; no click) [ui.opt.SOLO_AUTO_DISCARD]
 - Ring the dice that take effect [ui.opt.RING_DICE]
 - Labels above the blocks (as in the v4 module) [ui.opt.LABELS]
 - Click-o-Matic: click a unit to order it, again to mark it as the attacker (then click the target), once more to cancel its order [ui.opt.CLICK_O_MATIC]
 - Hints in Manual (the legal-hex outlines, the rings on units that can act, the dice on targets) [ui.opt.MANUAL_HINTS]
-- Hover card over units in Manual [ui.opt.MANUAL_HOVER]
-- Correction mode (no hints, no hover card, no Click-o-Matic: clicks select only) [ui.opt.MANUAL_CORRECTION]
+- Pop-up over units in Manual [ui.opt.MANUAL_HOVER]
+- Correction mode (no hints, no pop-up, no Click-o-Matic: clicks select only) [ui.opt.MANUAL_CORRECTION]
 - Battlefield in its own window: the window the next step needs comes to the front [ui.opt.BATTLE_FOLLOW]
-- Alpha testing: offer a test report (logs and comments, to the issue tracker) when a game is closed or crashes [ui.opt.TEST_REPORTS]
+- Alpha testing: offer a test report (logs and comments, to the issue tracker) when a game is closed (a crash's report is always offered) [ui.opt.TEST_REPORTS]
 - Battle close-up (each attack zoomed in, with sound) [ui.opt.BATTLE_CLOSEUP]
 - Confirmed rolls [ui.opt.CONFIRM_ROLLS]
 - Show the other player's pointer flashes when stepping through a log [ui.opt.LOG_POINTERS]
@@ -1755,6 +1765,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Hover: objective markers [ui.opt.HOVER_OBJ]
 - In figures (off: your pieces as shown) [ui.opt.CLOSEUP_FIGURES]
 - Pass and play: hide each side's cards until its player takes the computer (two people, both sides, one computer) [ui.opt.PASS_AND_PLAY]
+- Count Guard infantry and cavalry lost too (the Old Guard twice) [ui.opt.MATCH_TB_GUARD]
 
 ## log.iconic
 
@@ -1845,7 +1856,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Objectives {0} of {1}: [ui.tour.objGroup]
 - The dotted lines divide the battlefield into three sections. A Section Command card orders units only in its section; Left and Right are as each player sees them (here, from the bottom). [ui.tour.t.sections]
 - The Grand Battle battlefield has six sections, two to each Corps Commander; the coloured shading shows the three pairs (Left, Centre, Right, from the bottom). [ui.tour.t.sectionsGrand]
-- Hover over a unit for its card: what it rolls now and how far it moves. Its blocks (or the number on its badge, with figures) are its strength. Click a unit's lower strip to pin its card on the battlefield. [ui.tour.t.units]
+- Hover over a unit for its pop-up: what it rolls now and how far it moves. Its blocks (or the number on its badge, with figures) are its strength. Click a unit's lower strip to pin its pop-up on the battlefield. [ui.tour.t.units]
 - The Leaders are lit. A Leader in the same hex as a unit is attached to it and goes with it. [ui.tour.t.leaders]
 - The objectives are outlined in blue; each group comes next, one at a time. Hover over an objective's banner marker to see what it is worth and who holds it. [ui.tour.t.objectives]
 - That is the battle. Tour the {0|one:# unit type|other:# unit types} on the battlefield, or the {1|one:# kind of terrain|other:# kinds of terrain}? [ui.tour.t.end]
@@ -1991,14 +2002,6 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Blocks line of sight [ui.aid.blocksLos]
 - No square here [ui.aid.noSquare]
 - Field Works [ui.aid.fieldWorks]
-- east [ui.aid.dir.E]
-- north-east [ui.aid.dir.NE]
-- north-west [ui.aid.dir.NW]
-- west [ui.aid.dir.W]
-- south-west [ui.aid.dir.SW]
-- south-east [ui.aid.dir.SE]
-- Field works on the {0} hexside(s). [ui.aid.fieldWorksSides]
-- Through a field works hexside: must stop entering or leaving; battling in: Inf −1, Cav −2, Art 0; out: Cav −2; infantry and artillery here ignore 1 flag; no square against cavalry attacking through it. [ui.aid.fieldWorksRules]
 - Units here may ignore 1 flag. [ui.aid.ignoreFlag]
 - M = melee only. [ui.aid.meleeOnly]
 - Impassable for artillery. [ui.aid.artImpassable]
@@ -2039,6 +2042,15 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - An order in your order phase takes it out of square, unless enemy cavalry is next to it. [ui.aid.sq.out]
 - Exit: {0} units may leave the battlefield from here ({1|one:the only exit hex|other:one of # exit hexes}). The special rules say what an exit is worth. [ui.aid.exitHex]
 - Trained (Late War card): retreats 1 hex for each flag; no die lost for moving. [ui.aid.trained]
+- Across the field works* [ui.aid.fwAcrossHead]
+- across the field works: must stop entering or leaving [ui.aid.fwMoveAcross]
+- out across the field works: must stop [ui.aid.fwMoveOut]
+- The field works do not change the {0}'s combat effects. [ui.aid.fwSameCombat]
+- Infantry and artillery here ignore 1 flag.* [ui.aid.fwFlagStar]
+- Infantry and artillery here ignore 1 flag when battled across the field works. [ui.aid.fwFlagAcross]
+- No square here, except infantry attacked by cavalry across a side without field works. [ui.aid.fwSquare]
+- * Only when battling across a field works hexside, into or out of this hex. Otherwise the {0}'s own effects apply: see {1} on the Terrain chart. [ui.aid.fwAcrossNote]
+- * Only when battling across a field works hexside, into or out of this hex. Otherwise it is open ground: see {0} on the Terrain chart. [ui.aid.fwAcrossNoteClear]
 
 ## ui.board
 
@@ -2989,8 +3001,10 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 ## ui.dblclick
 
 - Off [ui.dblclick.NONE]
-- Next phase [ui.dblclick.ALWAYS]
+- Next phase (asks first if final) [ui.dblclick.ALWAYS]
 - Next phase (if undoable) [ui.dblclick.UNDOABLE]
+- End this phase? What comes next (dice or a card) cannot be taken back. [ui.dblclick.confirm]
+- Next phase [ui.dblclick.confirmTitle]
 
 ## logb
 
@@ -3168,16 +3182,16 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Terrain ({0} tiles) [ui.pieces.terrain]
 - {0} × {1} [ui.pieces.count]
 - Field works (hexsides) [ui.pieces.fieldWorks]
-- River, straight [ui.pieces.tile.River]
-- River bend [ui.pieces.tile.RiverBend]
-- River end [ui.pieces.tile.RiverEnd]
-- River junction [ui.pieces.tile.RiverY]
-- River junction (right) [ui.pieces.tile.RiverYRight]
-- River fork [ui.pieces.tile.RiverFork]
+- River Straight [ui.pieces.tile.River]
+- River Bend [ui.pieces.tile.RiverBend]
+- River End [ui.pieces.tile.RiverEnd]
+- River Junction [ui.pieces.tile.RiverY]
+- River Junction (right) [ui.pieces.tile.RiverYRight]
+- River Fork [ui.pieces.tile.RiverFork]
 - Ford [ui.pieces.tile.RiverFord]
-- Ford on a bend [ui.pieces.tile.RiverBendFord]
+- Ford on a Bend [ui.pieces.tile.RiverBendFord]
 - Bridge [ui.pieces.tile.RiverBridge]
-- Bridge on a bend [ui.pieces.tile.RiverBendBridge]
+- Bridge on a Bend [ui.pieces.tile.RiverBendBridge]
 - {0} Leaders ({1}) [ui.pieces.leadersOf]
 - Markers [ui.pieces.markers]
 - Iron Will [ui.pieces.ironWill]
@@ -3287,14 +3301,16 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Game {0} banners [ui.flow.match.game]
 - Victory Banners in all [ui.flow.match.total]
 - When the banners are level, the tie-breaks decide in this order. Untick one to leave it out (also in Preferences › Game Setup). [ui.flow.match.note]
-- 1. Luck ratio: the worse luck wins (gap over 10 points) [ui.flow.tie.LUCK]
+- 1. Dice luck (only when it differs by more than 10%): the unluckier player wins [ui.flow.tie.LUCK]
 - 2. Objective banners (not Time Pressure): more wins [ui.flow.tie.OBJECTIVES]
 - 3. Leaders and Guard infantry or cavalry lost (Old Guard twice): fewer wins [ui.flow.tie.LEADERS]
 - 4. Blocks lost: fewer wins [ui.flow.tie.BLOCKS]
-- Each player's hits rolled divided by the hits expected, over both games. If one is more than 10 points below the other (e.g. 92% against 105%), the player with the worse luck wins. [ui.flow.tieTip.LUCK]
+- 3. Leaders lost: fewer wins [ui.flow.tie.LEADERS_ONLY]
+- Each player's hits rolled divided by the hits expected, over both games. This tie-break is used only when the two differ by more than 10% (e.g. 92% against 105%); then the player with the worse luck wins. [ui.flow.tieTip.LUCK]
 - Banners gained for objectives over both games; Time Pressure banners (Scout card) do not count. [ui.flow.tieTip.OBJECTIVES]
 - Leaders and Guard infantry or cavalry units eliminated over both games; the Old Guard counts twice. Units that left the battlefield are not lost. [ui.flow.tieTip.LEADERS]
 - Blocks lost over both games, eliminated units included. [ui.flow.tieTip.BLOCKS]
+- Leaders lost over both games, to battle dice or a Leader casualty check. The Guard is not counted (its own tick in Match tie-breaks). [ui.flow.tieTip.LEADERS_ONLY]
 - Restart the game [ui.flow.restart]
 - Start this scenario again from the beginning, same sides and options (asks the other player first when online). [ui.flow.restartTip]
 - Restart with sides swapped [ui.flow.restartSwap]
@@ -3363,6 +3379,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Step {0} of {1} [ui.lessons.step]
 - Try it yourself [ui.lessons.try]
 - Next ▶ [ui.lessons.next]
+- ◀ Back [ui.lessons.back]
 - Restart this step [ui.lessons.restartStep]
 - Restart the lesson [ui.lessons.restartLesson]
 - Try again [ui.lessons.tryAgain]
@@ -3370,6 +3387,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Not this time: the turn is over. Try again, or finish the lesson. [ui.lessons.notThisTime]
 - In this lesson: {0} [ui.lessons.notNow]
 - Press Next to go on. [ui.lessons.pressNext]
+- Nothing to take back in this step. [ui.lessons.nothingBack]
 
 ## army.Allies
 
@@ -3581,7 +3599,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 ## ui.comment
 
 - Comment on the last action… [ui.comment.menu]
-- Writes a comment on the action just made into the chat, for everyone, the game's log and its test report. [ui.comment.menuTip]
+- Writes a comment on the action just made into the chat, for everyone, and reports it at once on the issue tracker (you can untick that). [ui.comment.menuTip]
 - Comment on the last action [ui.comment.title]
 - Last action: {0} [ui.comment.after]
 - No action has been made yet: the comment is on the game as it stands. [ui.comment.noAction]
@@ -3589,6 +3607,10 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - It goes into the chat for everyone, with the action's index, and into this game's test report. Ctrl/Cmd+Enter sends. [ui.comment.note]
 - Send [ui.comment.send]
 - Cancel [ui.comment.cancel]
+- Report it now on the issue tracker (its issue number goes into the chat) [ui.comment.reportNow]
+- Sends the comment at once as an issue on the modules' public issue tracker, with a picture of the battlefield; its number goes into the chat. Untick it to leave the comment in the chat and the game's test report only. [ui.comment.reportNowTip]
+- No connection to the issue tracker just now: the comment goes into the chat and this game's test report. [ui.comment.offline]
+- The comment is in the chat, but it could not be reported now ({0}): it goes with this game's test report. [ui.comment.notSent]
 - A bug [ui.comment.kind.bug]
 - The rules [ui.comment.kind.rules]
 - The display [ui.comment.kind.display]
@@ -3936,12 +3958,10 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - How much should the module do for you? [setup.automation.head]
 - Hands on [setup.automation.HANDS_ON]
 - Standard [setup.automation.STANDARD]
-- Assisted [setup.automation.ASSISTED]
 - Full auto [setup.automation.FULL]
 - The rules are checked, but you discard, end each phase and play Tactician cards from the prompts yourself. [setup.automation.HANDS_ON.text]
 - The usual: cards discard themselves against the computer, double-click ends a phase when it can be undone, Tactician cards play from the hand. [setup.automation.STANDARD.text]
-- As Standard, and double-click always ends a phase. [setup.automation.ASSISTED.text]
-- As Assisted, and ordering ends by itself once every order is given (Undo takes it back). Battle back is always yours to choose. [setup.automation.FULL.text]
+- As Standard, and double-click always ends a phase, asking first when that cannot be undone; ordering ends by itself once every order is given (Undo takes it back). Battle back is always yours to choose. [setup.automation.FULL.text]
 
 ## setup.help
 
@@ -3949,9 +3969,9 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Full [setup.help.FULL]
 - Light [setup.help.LIGHT]
 - Clean board [setup.help.CLEAN]
-- Rings on units that can act, dice counts on targets, Stop and No Battle signs, arrows, full hover cards. [setup.help.FULL.text]
-- Rings and dice counts only; hover cards show a summary. [setup.help.LIGHT.text]
-- No hints and no hover cards: the board as on the table. [setup.help.CLEAN.text]
+- Rings on units that can act, dice counts on targets, Stop and No Battle signs, arrows, full pop-ups when you hover. [setup.help.FULL.text]
+- Rings and dice counts only; the pop-ups when you hover show a summary. [setup.help.LIGHT.text]
+- No hints and no pop-ups: the board as on the table. [setup.help.CLEAN.text]
 
 ## setup.show
 
@@ -3959,11 +3979,9 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Cinematic [setup.show.CINEMATIC]
 - Standard [setup.show.STANDARD]
 - Brisk [setup.show.BRISK]
-- None [setup.show.NONE]
 - Dice thrown onto the table with the deciding dice ringed, combat animation, moves animated hex by hex. [setup.show.CINEMATIC.text]
 - The usual: dice on the table, combat animation, moves animated. [setup.show.STANDARD.text]
-- Dice in the tray, moves go straight there. [setup.show.BRISK.text]
-- No animation at all: results appear at once. [setup.show.NONE.text]
+- Light on any computer: dice roll in the tray, results appear at once with no combat animation, and each unit is placed straight on its new hex. [setup.show.BRISK.text]
 
 ## setup.sound
 
@@ -3979,7 +3997,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Figures [setup.units.FIGURES]
 - v4 counters [setup.units.LABELS]
 - Wooden blocks with the unit's label, as in the box. [setup.units.BLOCKS.text]
-- Painted figures on bases in each side's colour. [setup.units.FIGURES.text]
+- Painted soldiers, horses and guns stand in each hex, with a line in the army's colour beneath them and the unit's strength in a small disc. [setup.units.FIGURES.text]
 - One counter for each unit, as in the v4 module: the unit's picture, its mnemonic above and its strength in a white circle. [setup.units.LABELS.text]
 
 ## setup.opponent
@@ -4033,6 +4051,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Earlier module [setup.field.earlier]
 - Play style [setup.field.style]
 - Where you play [setup.field.screen]
+- How to play [setup.field.look]
 
 ## setup.pref
 
@@ -5029,6 +5048,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Hint: {0} [ui.coach.hintText]
 - Do it in the module: this step goes on by itself once you have. [ui.coach.waiting]
 - Score: {0} (tries: {1}, hints: {2}) [ui.coach.score]
+- Using the module: EPIC with 2 players [ui.coach.courseEpic]
 
 ## ui.tacWhy
 
@@ -5127,6 +5147,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - The v4 log could not be made: {0} [ui.v4log.failed]
 - {0} is not a CCN UE game log. [ui.v4log.notUe]
 - No CCN Epic v4 module was found. Choose your CCN Epic v4 module under Preferences, Game System. [ui.v4log.noEpicModule]
+- Played in {0}, version {1} ({2}). [ui.v4log.module]
 
 ## ui.testPrompt
 
@@ -5387,3 +5408,36 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Epic, {0} players [ui.askNb.fmt.epic]
 - Grand Battle, {0} players [ui.askNb.fmt.gb]
 - solitaire [ui.askNb.fmt.solo]
+
+## film.progress
+
+- Making Video for Vassal: {0} [film.progress.title]
+- Making Video for Vassal [film.progress.titleNone]
+- Setting up the battlefield… [film.progress.starting]
+- The opening titles and the battlefield tour [film.progress.titles]
+- Filming the battle [film.progress.battle]
+- Turn {0} of {1} [film.progress.turn]
+- The result and the credits [film.progress.ending]
+- Adding the music and sound… [film.progress.sound]
+- Joining the two games into one film… [film.progress.joining]
+- Game {0} of {1} [film.progress.game]
+- about {0} minutes left [film.progress.leftMin]
+- about a minute left [film.progress.leftOne]
+- less than a minute left [film.progress.leftLess]
+- Stop [film.progress.stop]
+
+## ui.match
+
+- Match tie-breaks [ui.match.tieMenu]
+- When the two games of a Match end level on Victory Banners, these decide it, in this order. Untick any you don't use. [ui.match.tieMenuTip]
+
+## setup.look
+
+- How would you like to play? [setup.look.head]
+- Ultimate Edition [setup.look.UE]
+- The module does the admin: dice, hits and retreats worked out, full help on the board, dice thrown on the table, units as blocks. [setup.look.UE.text]
+- The module does the admin: dice, hits and retreats worked out, full help on the board, units as blocks. Kept light for this computer: dice in the tray, no animation. [setup.look.UE.slow]
+- Like {0} [setup.look.V4]
+- At the board game's pace: you drag the pieces and give each command, a clean board, dice in the tray, units as counters, in the classic Vassal layout. The rules are still checked. [setup.look.V4.text]
+- Customise… [setup.look.CUSTOM]
+- Choose each part yourself on the next pages: play style, automation, board help, show and sound, and how the units are drawn. [setup.look.CUSTOM.text]

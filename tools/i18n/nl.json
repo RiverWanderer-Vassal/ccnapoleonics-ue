@@ -2720,6 +2720,7 @@
  "ui.lessons.notThisTime": "Deze keer niet: de beurt is voorbij. Probeer opnieuw of rond de les af.",
  "ui.lessons.notNow": "In deze les: {0}",
  "ui.lessons.pressNext": "Druk op Volgende om verder te gaan.",
+ "ui.lessons.nothingBack": "In deze stap valt niets terug te nemen.",
  "ui.intro.tutorialTip": "Leer spelen en de module gebruiken, één korte les tegelijk.",
  "ui.intro.learn": "Leren",
  "ui.intro.learnTip": "De tutorial (korte lessen op het slagveld) en de video over hoe je speelt",

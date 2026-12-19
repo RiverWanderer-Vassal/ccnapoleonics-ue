@@ -72,8 +72,11 @@ done: Two cards, each ordering in its own section.
 step:
 say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
 say: order are lit. Click
-say: <b>2</b> units in your Left Flank to order them.
-do: ORDER|@2,10 or ORDER|@4,10 or ORDER|@5,11 x2
+say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
+free: ORDER or UNORDER
+until: orders 2
+solve: ORDER|@2,10
+solve: ORDER|@4,10
 
 step:
 point: key:ui.panel.doneOrdering
@@ -82,7 +85,10 @@ do: ORDERS_DONE
 
 step:
 say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
-do: ORDER|@16,10 or ORDER|@18,10 or ORDER|@17,11 x2
+free: ORDER or UNORDER
+until: orders 4
+solve: ORDER|@16,10
+solve: ORDER|@18,10
 
 step:
 point: key:ui.panel.doneOrdering
@@ -90,19 +96,20 @@ say: Press <b>Done ordering</b> again. Movement begins, for every unit either ca
 do: ORDERS_DONE
 
 step:
-say: All four ordered units move in the same movement phase, as in a standard game. Move one of them in your Left
-say: Flank and one in your Right Flank.
-do: MOVE|@2,10|* or MOVE|@4,10|* or MOVE|@5,11|*
-do: MOVE|@16,10|* or MOVE|@18,10|* or MOVE|@17,11|*
-done: Moved. A wrong move? <b>◀ Back</b>, above the battlefield, sets this step back to its start.
-
-step:
 point: key:ui.panel.finishMovement
-say: Press <b>Finish movement</b>. No enemy is in reach, so there are no battles and your turn ends: you draw a card
-say: for your hand, and the Courier Rack is filled up to five cards again, as it is whenever only two are left on it.
-do: MOVES_DONE
-done: The British turn follows, played the same way: a card from their hand and one from the same Courier Rack.
-
+say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
+say: and its move is made when you pick up the next unit or finish movement. <b>◀ Back</b>, among the action buttons, or
+say: the left curly arrow at the bottom right takes back your last action.
+todo: Move at least one unit in your Left Flank and one in your Right Flank, then press <b>Finish movement</b>.
+free: MOVE
+free: MOVES_DONE when moves 2
+until: not deciding MOVE
+solve: MOVE|@2,10|2,9
+solve: MOVE|@16,10|16,9
+solve: MOVES_DONE
+done: No enemy is in reach, so there are no battles and your turn ends: you draw a card for your hand, and the Courier
+done: Rack is filled up to five cards again, as it is whenever only two are left on it. The British turn follows, played
+done: the same way: a card from their hand and one from the same Courier Rack.
 try:
 from: here
 say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then

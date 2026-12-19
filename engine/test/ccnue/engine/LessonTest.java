@@ -71,6 +71,20 @@ public final class LessonTest {
       int guard = 0;
       while (!lg.canNext()) {
         if (++guard > 50) return "step " + (si + 1) + " never done (decision " + (lg.game == null ? "none" : lg.game.decision()) + ")";
+        if (lg.line >= st.lines.size() && st.isFree() && !lg.holds(st.until)) {   // a practice step: its way through
+          if (guard > 1) return "step " + (si + 1) + ": its solve lines do not reach \"" + st.until + "\"";
+          for (String sv : st.solve) { Action sa = Action.decode(lg.resolve(sv)); if (lg.act(sa) == LessonGame.Result.REFUSED) return "step " + (si + 1) + ": refused " + sv; }
+          // and Back takes each of its actions back, one at a time, to where the step began
+          int n = st.solve.size(), h0 = lg.game.historySize();
+          if (n > 0 && lg.canUndo()) {
+            List<Action> again = new ArrayList<>(); int undone = 0;
+            while (lg.canUndo()) { lg.undo(); undone++; }
+            if (undone != n) return "step " + (si + 1) + ": " + undone + " of " + n + " actions taken back";
+            for (String sv : st.solve) if (lg.act(Action.decode(lg.resolve(sv))) == LessonGame.Result.REFUSED) return "step " + (si + 1) + ": refused after Back " + sv;
+            if (lg.game.historySize() != h0) return "step " + (si + 1) + ": not the same after Back";
+          }
+          continue;
+        }
         if (lg.line >= st.lines.size()) {   // its actions made: the module's signals it waits for, as the UI would give them
           boolean any = false;
           for (int i = 0; i < st.waits.size(); i++) if (!lg.waitsSeen.contains(i)) { String p = st.waits.get(i).get(0); if (lg.signal(p.endsWith("*") ? p.substring(0, p.length() - 1) + "x" : p) != LessonGame.Result.REFUSED) any = true; }
