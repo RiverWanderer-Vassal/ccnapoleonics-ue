@@ -4561,5 +4561,14 @@
  "film.progress.leftMin": "quedan unos {0} minutos",
  "film.progress.leftOne": "queda un minuto aproximadamente",
  "film.progress.leftLess": "queda menos de un minuto",
- "film.progress.stop": "Detener"
+ "film.progress.stop": "Detener",
+ "setup.look.head": "¿Cómo le gustaría jugar?",
+ "setup.look.UE": "Ultimate Edition",
+ "setup.look.UE.text": "El módulo se ocupa de la gestión: dados, impactos y retiradas resueltos, ayuda completa en el tablero, dados lanzados sobre la mesa, unidades como bloques.",
+ "setup.look.UE.slow": "El módulo se ocupa de la gestión: dados, impactos y retiradas resueltos, ayuda completa en el tablero, unidades como bloques. Ligero para este ordenador: dados en la bandeja, sin animación.",
+ "setup.look.V4": "Como {0}",
+ "setup.look.V4.text": "Al ritmo del juego de tablero: usted arrastra las piezas y da cada orden, tablero despejado, dados en la bandeja, unidades como fichas, con la disposición clásica de Vassal. Las reglas se siguen comprobando.",
+ "setup.look.CUSTOM": "Personalizar…",
+ "setup.look.CUSTOM.text": "Elija cada parte usted mismo en las páginas siguientes: estilo de juego, automatización, ayuda en el tablero, espectáculo y sonido, y cómo se dibujan las unidades.",
+ "setup.field.look": "Forma de jugar"
 }

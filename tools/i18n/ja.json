@@ -4561,5 +4561,14 @@
  "film.progress.leftMin": "残り約{0}分",
  "film.progress.leftOne": "残り約1分",
  "film.progress.leftLess": "残り1分未満",
- "film.progress.stop": "停止"
+ "film.progress.stop": "停止",
+ "setup.look.head": "どのように遊びますか？",
+ "setup.look.UE": "Ultimate Edition",
+ "setup.look.UE.text": "管理はモジュールが行います：ダイス、命中、退却を処理し、盤上の補助はすべて表示、ダイスはテーブルに投げ、ユニットはブロックで表示。",
+ "setup.look.UE.slow": "管理はモジュールが行います：ダイス、命中、退却を処理し、盤上の補助はすべて表示、ユニットはブロックで表示。このコンピューター向けに軽量化：ダイスはトレイ、アニメーションなし。",
+ "setup.look.V4": "{0}と同じ",
+ "setup.look.V4.text": "ボードゲームのペースで：駒をドラッグして各命令を出し、すっきりした盤面、ダイスはトレイ、ユニットはカウンター、従来のVassalレイアウト。ルールは引き続きチェックされます。",
+ "setup.look.CUSTOM": "カスタマイズ…",
+ "setup.look.CUSTOM.text": "次のページで各項目を自分で選びます：プレイスタイル、自動化、盤上の補助、演出とサウンド、ユニットの表示方法。",
+ "setup.field.look": "遊び方"
 }
