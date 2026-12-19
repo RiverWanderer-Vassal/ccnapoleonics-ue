@@ -1,3 +1,20 @@
+0.1.443 (20 Dec 2026) - Alpha: the 12 days of Christmas
+- The alpha build (tools/package.sh <ver> --alpha-days) follows Mark's plan of 19 Dec 2026: "start with module and
+  module/testing intro/tutorial only (say xmas eve) then 1,2,3 etc games per day for the 12 days. For those who
+  complete the previous strp."
+- No scenario travels in the module. Christmas Eve (24 Dec) opens the "Using the module" course and Roliça (its
+  lessons need a battle in the browser); Day 1 to Day 12 (25 Dec to 5 Jan) open 1 to 12 games, 78 in all, in
+  expansion order: British 17, Spanish, Russian, Austrian and Prussian 15 each, 3 GMT scenarios per army and the rest
+  Community, all against the French; Epic Vimeiro on Day 8 (New Year's Day). The list is tools/alpha/days.txt.
+- Each day's files are encrypted with that day's key and downloaded from the Fair Play server (0.6.21) once the day
+  has come and the tester has finished the step before: every lesson of the course, then one finished game of the
+  day before. A game counts only when the server's secure dice show it, so alpha games always roll on the server,
+  Bernabot games too (Mark's choice), and are labelled with their scenario code.
+- Tools > Alpha access... shows the calendar ("The 12 days of Christmas"). The scenario browser groups the library by
+  day of Christmas (Mark: "Categorise catalogue by day of christmas"), in all 11 languages.
+- The scenario builder is off in the alpha (Mark: "The scenario builder should be disabled in this release").
+- Core v0.103.0 (AlphaDays). Check: harness/AlphaDaysCheck in real Vassal against a local server.
+
 0.1.442 (20 Dec 2026) - Alpha test build: a sample of scenarios, locked until the tester signs in
 - A new build, CCNapoleonicsUltimate-Alpha.vmod (tools/package.sh <ver> --alpha), carries only the alpha sample
   (Mark, 19 Dec 2026: five base game scenarios and the Vimeiro Epic): Roliça, Vimeiro, Corunna, Bussaco, Salamanca
