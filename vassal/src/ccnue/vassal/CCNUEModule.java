@@ -667,6 +667,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     // the Quick setup (core v0.40.0, Mark 22 Nov 2026): its answers (hidden) and the player's names on this tab
     quickSetup = ccue.vassal.QuickSetupLink.install("ccnue", SYSTEM_TAB, I18n::t);
+    // not answered yet: look for a classic CCN module in the background, for the Quick setup's Experience answer (Mark, 19 Dec 2026)
+    if (quickSetup != null && !quickSetup.answered() && !guest() && !java.awt.GraphicsEnvironment.isHeadless()) EarlierModules.start();
     { // the Fair Play service's address (Mark, 5 Nov 2026: kept, so it can be changed should the service move; left as it is)
       VASSAL.configure.StringConfigurer du = new VASSAL.configure.StringConfigurer("ccnue.DICE_URL", I18n.t("ui.prefs.fairPlayUrl"), DiceService.HOME);
       opt(gm, SYSTEM_TAB, du, DiceService.HOME);
@@ -1518,7 +1520,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     return done;
   }
   boolean knowsBoardGame() {
-    try { return new QuickSetupCcn(this).current().experience == ccue.setup.Profile.Experience.BOARD_GAME; } catch (RuntimeException e) { return false; }
+    try { return new QuickSetupCcn(this).read().experience == ccue.setup.Profile.Experience.BOARD_GAME; } catch (RuntimeException e) { return false; }
   }
   void showFirstBattle() {
     FirstBattle.Host h = new FirstBattle.Host();

@@ -43,7 +43,19 @@ final class QuickSetupCcn implements QuickSetupGame {
   static final int SOLO_STANDARD = 0, SOLO_PO3 = 1, SOLO_CDG = 2;
   static final int SIDE_SOLO = 0, SIDE_RANDOM = 3, OPP_HUMAN = 0, OPP_BERNABOT = 1, WHERE_ONLINE = 0, WHERE_EMAIL = 2;
 
+  /** The answers the Quick setup opens on: the preferences read back, and on a computer that has never answered it, "I've
+   *  played it on Vassal" when a classic CCN module (v4, Epic v4 or v5) is found there (Mark, 19 Dec 2026). The look is
+   *  left as chosen at the first opening: the suggestion moves only the Experience answer. */
   @Override public Profile current() {
+    Profile p = read();
+    if (p.experience == Profile.Experience.BOARD_GAME && CCNUEModule.storedStyle() == 2 && !CCNUEModule.guest()
+        && (m.quickSetup == null || !m.quickSetup.answered()) && EarlierModules.found(1500) != null)
+      p.experience = Profile.Experience.VASSAL;   // (earlier stays ANY: no change of look at Apply)
+    return p;
+  }
+
+  /** The levels the preferences show now, with no suggestion (what Apply compares the answers with). */
+  Profile read() {
     Profile p = m.quickSetup == null ? new Profile() : m.quickSetup.stored();
     // the levels the preferences show now (a player may have changed them in Preferences since)
     // tours are not part of it (core v0.44.2; Mark, 24 Nov 2026: tours on for everyone, off from the tour card)
@@ -83,7 +95,7 @@ final class QuickSetupCcn implements QuickSetupGame {
   }
 
   @Override public void apply(Profile p) {
-    Profile was = current();
+    Profile was = read();
     // the style first (its bundle sets counters, dice and banners), so the answers below win: I prefer the v4 / v5 module
     // takes that look (from the next opening, with the restart note); another answer leaves the style as it is
     int style = -1;
