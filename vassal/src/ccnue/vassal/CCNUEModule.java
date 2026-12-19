@@ -84,6 +84,22 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     catch (ClassNotFoundException | LinkageError e) { return false; }
   }
   static boolean guest() { return GUEST; }
+  /** The alpha build (`tools/package.sh <ver> --alpha`; Mark, 19 Dec 2026): only the alpha's scenarios, locked, opened by
+   *  keys the Fair Play service gives testers it is released to (Tools › Alpha access…). Found by its ccnue/alpha.txt. */
+  private static Boolean alphaBuild;
+  static boolean alpha() {
+    if (alphaBuild == null) {
+      boolean a = false;
+      try (InputStream in = GameModule.getGameModule().getDataArchive().getInputStream("ccnue/alpha.txt")) { a = in != null; } catch (Exception e) { a = false; }
+      alphaBuild = a;
+    }
+    return alphaBuild;
+  }
+  /** Tools › Alpha access… (core AlphaAccess). */
+  void alphaAccess() { ccue.vassal.AlphaAccess.window("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged); }
+  /** New keys: the browser lists the newly opened scenarios. */
+  void alphaChanged() { try { GameModule.getGameModule().warn(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.restart")); } catch (RuntimeException e) { } }
+  private boolean alphaChecked;
   /** The public build (Mark, 23 Nov 2026, "I take the recommendation": vassalengine.org): `tools/package.sh <ver> --public`
    *  leaves the computer players out of the file, so it is found as the Guest is, by loading a class. No computer
    *  opponent (a full build's game against one opens with that seat empty), and none of the visual extras beyond v5's
@@ -265,6 +281,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Text.setResourceLoader(name -> { try { return GameModule.getGameModule().getDataArchive().getInputStream(name); } catch (IOException e) { return null; } });
     java.util.function.Function<String, InputStream> cp = Scenario.loader;
     Scenario.loader = name -> { try { return GameModule.getGameModule().getDataArchive().getInputStream(name); } catch (IOException e) { return cp.apply(name); } };
+    // the alpha build: its scenarios travel locked (<name>.enc), opened with the keys the service gave this player (core
+    // AlphaContent; Mark, 19 Dec 2026: "Only the limited scenarios are there and they are encrypted")
+    if (alpha()) Scenario.loader = ccue.vassal.AlphaContent.get().wrap(Scenario.loader);
     Text.setOverrides(lang -> {
       File f = new File(VASSAL.Info.getConfDir(), "ccnue/ccnue_" + lang + ".properties");
       try { return f.exists() ? new FileInputStream(f) : null; } catch (IOException e) { return null; }
@@ -1027,6 +1046,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       for (int i = 0; i < tools.getItemCount(); i++) if (tools.getItem(i) != null && st("start.title").equals(tools.getItem(i).getText())) return;
       List<JMenuItem> mine = new ArrayList<>();
       JMenuItem start = new JMenuItem(st("start.title")); start.setToolTipText(Tip.wrap(st("start.toolbarTip"))); start.addActionListener(e -> showFront()); mine.add(start);
+      if (alpha()) { JMenuItem al = new JMenuItem(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.menu")); al.setToolTipText(Tip.wrap(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.menuTip"))); al.addActionListener(e -> alphaAccess()); mine.add(al); }
       if (!guest() && !PUBLIC) { JMenuItem asNew = new JMenuItem(I18n.t("ui.first.preview")); asNew.setToolTipText(Tip.wrap(I18n.t("ui.first.previewTip"))); asNew.addActionListener(e -> previewFirstBattle()); mine.add(asNew); }
       { JMenuItem held = new JMenuItem(I18n.t("ui.server.menu")); held.setToolTipText(Tip.wrap(I18n.t("ui.server.menuTip"))); held.addActionListener(e -> server.choose(GameModule.getGameModule().getPlayerWindow())); mine.add(held);
         JMenuItem notes = new JMenuItem(I18n.t("ui.discord.menu")); notes.setToolTipText(Tip.wrap(I18n.t("ui.discord.menuTip"))); notes.addActionListener(e -> server.discordNotes(GameModule.getGameModule().getPlayerWindow())); mine.add(notes); }
@@ -1427,6 +1447,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     checkForUpdate();
     checkServerGames();
+    if (alpha() && !alphaChecked && !GraphicsEnvironment.isHeadless()) { alphaChecked = true;
+      ccue.vassal.AlphaAccess.checkAtStart("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged); }
   }
   /** Games on the server waiting for this player: asked when the Start Screen or the browser shows (at most every two
    *  minutes); the Start Screen is redrawn with them, and the first time a session the chat says so too. */

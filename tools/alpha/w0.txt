@@ -1,0 +1,8 @@
+# The alpha sample (Mark, 19 Dec 2026: "5 base game scenarios plus vimeiro epic only"): wave w0.
+# The four Start here first battles must be here (ccnue.ui.FirstBattle.STARTERS); B003 Vimeiro pairs with the Epic.
+B001
+B003
+B004
+B007
+B010
+EPIC02
