@@ -124,7 +124,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.441";
+  public static final String VERSION = "0.1.442";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -283,7 +283,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Scenario.loader = name -> { try { return GameModule.getGameModule().getDataArchive().getInputStream(name); } catch (IOException e) { return cp.apply(name); } };
     // the alpha build: its scenarios travel locked (<name>.enc), opened with the keys the service gave this player (core
     // AlphaContent; Mark, 19 Dec 2026: "Only the limited scenarios are there and they are encrypted")
-    if (alpha()) Scenario.loader = ccue.vassal.AlphaContent.get().wrap(Scenario.loader);
+    // and only from the module file: never the class path, which on a developer's machine holds every scenario open
+    if (alpha()) Scenario.loader = ccue.vassal.AlphaContent.get().wrap(name -> { try { return GameModule.getGameModule().getDataArchive().getInputStream(name); } catch (IOException e) { return null; } });
     Text.setOverrides(lang -> {
       File f = new File(VASSAL.Info.getConfDir(), "ccnue/ccnue_" + lang + ".properties");
       try { return f.exists() ? new FileInputStream(f) : null; } catch (IOException e) { return null; }
