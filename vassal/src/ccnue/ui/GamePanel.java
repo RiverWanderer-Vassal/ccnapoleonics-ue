@@ -611,12 +611,11 @@ public final class GamePanel extends JPanel {
         bw.setAccelerator(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F6, v4Keys() ? InputEvent.SHIFT_DOWN_MASK : 0)); bw.setToolTipText(Tip.wrap(I18n.t("ui.battleWin.menuTip")));
         bw.addActionListener(ev -> battleWin.toggle()); m.add(bw); }
       if (ccue.ui.ChatPlace.installed()) m.add(ccue.ui.ChatPlace.submenu());   // where the chat sits (core v0.46.0; was Chat in its own window, Corunna, 16 Nov 2026, Nick)
-      if (extras && c.game() != null && c.game().historySize() > 0) {   // paste mode for outside AIs (#391; cc-ue-core docs/ai-seat.md 4b)
-        JMenuItem ai = new JMenuItem(I18n.t("ui.askAi.menu")); ai.setToolTipText(Tip.wrap(I18n.t("ui.askAi.menuTip")));
-        ai.addActionListener(ev -> AskAiWindow.show(this)); m.add(ai); }
+      // (no Ask an AI… here: Mark, 19 Dec 2026, "remove ask an AI from this menu"; Help › Ask AI stays)
       JMenu opts = new JMenu(I18n.t("ui.panel.gameOptions"));   // the game's own options (solo hands, logging), for this game
       opts.setToolTipText(Tip.wrap(I18n.t("ui.panel.optsSession")));
-      for (ViewOptions.Opt o : ViewOptions.GAME) { if (o == ViewOptions.Opt.QUICK_START || ViewOptions.locked(o)) continue; JCheckBoxMenuItem it = new JCheckBoxMenuItem(o.text(), o == ViewOptions.Opt.LOG_POINTERS && !ViewOptions.chosen(o) ? !c.otherPlayerConnected() : ViewOptions.on(o)); /* log pointers until chosen: on for a game by email (Mark, 22 Nov 2026) */ it.addActionListener(ev -> ViewOptions.setQuiet(o, it.isSelected())); opts.add(it); }
+      for (ViewOptions.Opt o : ViewOptions.GAME) { if (o == ViewOptions.Opt.QUICK_START || ViewOptions.locked(o) || ViewOptions.MATCH_TIES.contains(o)) continue; JCheckBoxMenuItem it = new JCheckBoxMenuItem(o.text(), o == ViewOptions.Opt.LOG_POINTERS && !ViewOptions.chosen(o) ? !c.otherPlayerConnected() : ViewOptions.on(o)); /* log pointers until chosen: on for a game by email (Mark, 22 Nov 2026) */ it.addActionListener(ev -> ViewOptions.setQuiet(o, it.isSelected())); opts.add(it); }
+      opts.add(tieBreakMenu());
       m.add(opts);
       // GMT's rule book for this game's format (EPIC, Grand Battles), on GMT's website (Fan Creation Policy, 12 Dec 2026)
       if (c.game() != null && RuleBook.urls(c.game()) != null) { JMenuItem rb = new JMenuItem(I18n.t("ui.rules.title")); rb.setToolTipText(Tip.wrap(I18n.t("ui.rules.tip"))); rb.addActionListener(ev -> RuleBook.show(this, c.game())); m.add(rb); }
@@ -2618,6 +2617,24 @@ public final class GamePanel extends JPanel {
   /** A sub-option's indent in the Display menu (Mark, 14 Dec 2026: "sub options aren't clearly marked as such"): the
    *  branch mark Preferences uses, set in by an em space. */
   static final String SUB = "\u2003\u2514 ";
+  /** More… › Game options › Match tie-breaks (Mark, 19 Dec 2026: "consolidate the tie breaks features"): the tie-breaks of
+   *  a Match level on banners, in the order they are tried, the Guard's choice under the Leaders' (greyed while it is off). */
+  public static JMenu tieBreakMenu() {
+    JMenu tb = new JMenu(I18n.t("ui.match.tieMenu")); tb.setToolTipText(Tip.wrap(I18n.t("ui.match.tieMenuTip")));
+    java.util.Map<ViewOptions.Opt, JCheckBoxMenuItem> items = new java.util.EnumMap<>(ViewOptions.Opt.class);
+    for (ViewOptions.Opt o : ViewOptions.MATCH_TIES) {
+      if (ViewOptions.locked(o)) continue;
+      ViewOptions.Opt parent = ViewOptions.PARENT.get(o);
+      JCheckBoxMenuItem it = new JCheckBoxMenuItem((parent != null ? SUB : "") + o.text(), ViewOptions.on(o));
+      if (parent != null) it.setEnabled(ViewOptions.on(parent));
+      it.addActionListener(ev -> {
+        ViewOptions.setQuiet(o, it.isSelected());   // for this session, as the other game options here
+        for (java.util.Map.Entry<ViewOptions.Opt, JCheckBoxMenuItem> e : items.entrySet()) { ViewOptions.Opt pa = ViewOptions.PARENT.get(e.getKey()); if (pa == o) e.getValue().setEnabled(it.isSelected()); }
+      });
+      items.put(o, it); tb.add(it);
+    }
+    return tb;
+  }
   public static boolean tablePace() { return extras && ViewOptions.on(ViewOptions.Opt.TABLE_PACE); }
   static { I18n.noCounts = GamePanel::noCounts; I18n.tablePace = GamePanel::tablePace; }
   /** The override key (Ctrl, Cmd on a Mac) held now: the ribbon's other counts lit, as rolls outside the rules. */
