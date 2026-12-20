@@ -1026,14 +1026,19 @@ public final class ScenarioBrowser extends JPanel {
   /** The First battle path (FirstBattle; Mark, 13 Dec 2026): the next browser opens on this starter scenario with no
    *  filter, a side at random and Bernabot as the opponent, here; the player presses Start Game. Taken once. */
   static String firstBattle;
-  public static void presetFirstBattle(String code) { firstBattle = code; }
+  public static void presetFirstBattle(String code) { firstBattle = code; firstBattleChooseOnly = false; }
+  /** The 12 Days window's Play button (alpha): the next browser opens on this scenario, the rest as the player left it. */
+  public static void presetScenario(String code) { firstBattle = code; firstBattleChooseOnly = true; }
+  static boolean firstBattleChooseOnly;
   void applyFirstBattle() {
     String code = firstBattle; firstBattle = null;
     if (code == null) return;
+    boolean only = firstBattleChooseOnly; firstBattleChooseOnly = false;
     search.setText(""); formatFilter.setSelectedIndex(0); lengthFilter.setSelectedIndex(0); balanceFilter.setSelectedIndex(0); setRuleFilter("", false);
     selected = null; SESSION_SCENARIO = code; restoring = true; rebuild(); restoring = false;
     TreePath p = tree.getSelectionPath();
     if (p != null) { tree.expandPath(p.getParentPath()); tree.scrollPathToVisible(p); }
+    if (only) { updateStart(); return; }
     JRadioButton r = sideButtons.get(RANDOM);
     if (r != null && r.isEnabled() && !r.isSelected()) r.doClick();
     if (opponentAllowed() && opponent.getItemCount() > 1) opponent.setSelectedIndex(1);

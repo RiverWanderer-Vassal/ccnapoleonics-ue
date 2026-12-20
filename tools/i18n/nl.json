@@ -4589,5 +4589,6 @@
  "setup.look.V4.text": "In het tempo van het bordspel: u sleept de stukken en geeft elk bevel, een rustig bord, dobbelstenen in de bak, eenheden als fiches, in de klassieke Vassal-indeling. De regels worden nog steeds gecontroleerd.",
  "setup.look.CUSTOM": "Aanpassen…",
  "setup.look.CUSTOM.text": "Kies op de volgende pagina's elk onderdeel zelf: speelstijl, automatisering, hulp op het bord, vertoning en geluid, en hoe de eenheden getekend worden.",
- "setup.field.look": "Speelwijze"
+ "setup.field.look": "Speelwijze",
+ "ui.alpha.ccnTitle": "12 dagen C&C Napoleonics op Vassal"
 }

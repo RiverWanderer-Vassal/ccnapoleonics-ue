@@ -34,10 +34,10 @@ import java.util.function.Function;
 public final class AlphaDays {
   /** One step of the calendar, as the service last told this player. */
   public static final class Step {
-    public final String id, opens, kind; public final boolean open, done; public final int need, have;
+    public final String id, opens, at, kind; public final boolean open, done; public final int need, have;
     public final List<String> lessons, scenarios, played;
     Step(Map<String, Object> m) {
-      id = s(m.get("id")); opens = s(m.get("opens")); kind = s(m.get("kind"));
+      id = s(m.get("id")); opens = s(m.get("opens")); at = m.get("at") == null ? null : s(m.get("at")); kind = s(m.get("kind"));
       open = Boolean.TRUE.equals(m.get("open")); done = Boolean.TRUE.equals(m.get("done"));
       need = n(m.get("need")); have = n(m.get("have"));
       lessons = l(m.get("lessons")); scenarios = l(m.get("scenarios")); played = l(m.get("played"));
