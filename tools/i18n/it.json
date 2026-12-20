@@ -4611,5 +4611,22 @@
  "ui.translate.shown": "Il testo mostrato ora:",
  "ui.translate.suggested": "Come dovrebbe essere:",
  "ui.translate.needBoth": "Compila entrambi: il testo mostrato ora e come dovrebbe essere.",
- "ui.translate.note": "Altro (facoltativo):"
+ "ui.translate.note": "Altro (facoltativo):",
+ "ui.v4host.button": "Ospita una partita v4…",
+ "ui.v4host.tip": "Apre, senza mostrarla, una stanza del modulo classico CCN v4.2.11 sul server Vassal, vi schiera la battaglia come fa v4 e prende la tua parte, pronta perché entri un giocatore v4. Una prova del gioco dal vivo con v4.",
+ "ui.v4host.title": "Ospita una partita v4",
+ "ui.v4host.battle": "Battaglia:",
+ "ui.v4host.side": "La tua parte:",
+ "ui.v4host.deck": "Mazzo Comando:",
+ "ui.v4host.deckBase": "Gioco base (70 carte Comando)",
+ "ui.v4host.deck75": "Mazzo GMT (75 carte Comando) e carte Tattico",
+ "ui.v4host.deck90": "Mazzo GMT (90 carte Comando) e carte Tattico",
+ "ui.v4host.room": "Nome della stanza:",
+ "ui.v4host.intro": "I giocatori v4 vedono in questa stanza una normale partita v4, con te dalla tua parte. Entrando prendono l'altra parte e pescano le proprie carte.",
+ "ui.v4host.none": "Nessuna battaglia di questo modulo ha uno schieramento nel tuo modulo v4.",
+ "ui.v4host.opening": "Apertura della stanza \"{0}\" e schieramento della battaglia…",
+ "ui.v4host.open": "La stanza \"{0}\" è aperta e la battaglia è schierata. In attesa di un giocatore v4…",
+ "ui.v4host.arrived": "Nella stanza \"{0}\": {1}.",
+ "ui.v4host.stop": "Chiudi la stanza",
+ "ui.v4host.failed": "Impossibile ospitare la partita: {0}"
 }

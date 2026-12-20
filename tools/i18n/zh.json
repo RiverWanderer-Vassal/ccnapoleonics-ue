@@ -4611,5 +4611,22 @@
  "ui.translate.shown": "现在显示的文字：",
  "ui.translate.suggested": "正确的说法：",
  "ui.translate.needBoth": "请两项都填写：现在显示的文字，以及正确的说法。",
- "ui.translate.note": "其他（可选）："
+ "ui.translate.note": "其他（可选）：",
+ "ui.v4host.button": "主持 v4 对局…",
+ "ui.v4host.tip": "在 Vassal 服务器上悄悄打开经典 CCN v4.2.11 模组的房间，按 v4 的方式布置战役并替你就座，等待 v4 玩家加入。这是与 v4 实时对战的测试。",
+ "ui.v4host.title": "主持 v4 对局",
+ "ui.v4host.battle": "战役：",
+ "ui.v4host.side": "你的一方：",
+ "ui.v4host.deck": "命令牌堆：",
+ "ui.v4host.deckBase": "基础游戏（70 张命令牌）",
+ "ui.v4host.deck75": "GMT 牌堆（75 张命令牌）和战术家牌",
+ "ui.v4host.deck90": "GMT 牌堆（90 张命令牌）和战术家牌",
+ "ui.v4host.room": "房间名称：",
+ "ui.v4host.intro": "v4 玩家在这个房间里看到的是一局普通的 v4 对局，你坐在自己的一方。他们加入时坐到另一方并自己抽牌。",
+ "ui.v4host.none": "本模组的战役在你的 v4 模组中都没有布置。",
+ "ui.v4host.opening": "正在打开房间“{0}”并布置战役…",
+ "ui.v4host.open": "房间“{0}”已打开，战役已布置好。正在等待 v4 玩家加入…",
+ "ui.v4host.arrived": "房间“{0}”中：{1}。",
+ "ui.v4host.stop": "关闭房间",
+ "ui.v4host.failed": "无法主持对局：{0}"
 }

@@ -4611,5 +4611,22 @@
  "ui.translate.shown": "De tekst zoals die nu wordt getoond:",
  "ui.translate.suggested": "Hoe hij zou moeten luiden:",
  "ui.translate.needBoth": "Vul beide in: de tekst zoals die nu wordt getoond, en hoe hij zou moeten luiden.",
- "ui.translate.note": "Nog iets anders (optioneel):"
+ "ui.translate.note": "Nog iets anders (optioneel):",
+ "ui.v4host.button": "Een v4-spel openen…",
+ "ui.v4host.tip": "Opent onzichtbaar een kamer van de klassieke CCN v4.2.11-module op de Vassal-server, zet de slag daar op zoals v4 dat doet en neemt jouw kant, klaar voor een v4-speler. Een test van live spelen met v4.",
+ "ui.v4host.title": "Een v4-spel openen",
+ "ui.v4host.battle": "Slag:",
+ "ui.v4host.side": "Jouw kant:",
+ "ui.v4host.deck": "Commandostapel:",
+ "ui.v4host.deckBase": "Basisspel (70 commandokaarten)",
+ "ui.v4host.deck75": "GMT-stapel (75 commandokaarten) en tacticuskaarten",
+ "ui.v4host.deck90": "GMT-stapel (90 commandokaarten) en tacticuskaarten",
+ "ui.v4host.room": "Naam van de kamer:",
+ "ui.v4host.intro": "v4-spelers zien in deze kamer een gewoon v4-spel, met jou aan jouw kant. Ze nemen bij binnenkomst de andere kant en trekken hun eigen kaarten.",
+ "ui.v4host.none": "Geen enkele slag van deze module heeft een opstelling in jouw v4-module.",
+ "ui.v4host.opening": "De kamer \"{0}\" wordt geopend en de slag opgezet…",
+ "ui.v4host.open": "De kamer \"{0}\" is open en de slag staat opgesteld. Wachten op een v4-speler…",
+ "ui.v4host.arrived": "In de kamer \"{0}\": {1}.",
+ "ui.v4host.stop": "Kamer sluiten",
+ "ui.v4host.failed": "Het spel kon niet worden geopend: {0}"
 }

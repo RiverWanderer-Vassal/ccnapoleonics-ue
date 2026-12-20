@@ -4611,5 +4611,22 @@
  "ui.translate.shown": "Tekst wyświetlany teraz:",
  "ui.translate.suggested": "Jak powinien brzmieć:",
  "ui.translate.needBoth": "Wypełnij oba pola: tekst wyświetlany teraz i jak powinien brzmieć.",
- "ui.translate.note": "Coś jeszcze (opcjonalnie):"
+ "ui.translate.note": "Coś jeszcze (opcjonalnie):",
+ "ui.v4host.button": "Otwórz grę v4…",
+ "ui.v4host.tip": "Otwiera niewidocznie pokój klasycznego modułu CCN v4.2.11 na serwerze Vassal, rozstawia tam bitwę tak jak v4 i zajmuje twoją stronę, gotowy na gracza v4. Test gry na żywo z v4.",
+ "ui.v4host.title": "Otwórz grę v4",
+ "ui.v4host.battle": "Bitwa:",
+ "ui.v4host.side": "Twoja strona:",
+ "ui.v4host.deck": "Talia Rozkazów:",
+ "ui.v4host.deckBase": "Gra podstawowa (70 kart Rozkazów)",
+ "ui.v4host.deck75": "Talia GMT (75 kart Rozkazów) i karty Taktyka",
+ "ui.v4host.deck90": "Talia GMT (90 kart Rozkazów) i karty Taktyka",
+ "ui.v4host.room": "Nazwa pokoju:",
+ "ui.v4host.intro": "Gracze v4 widzą w tym pokoju zwykłą grę v4, z tobą po twojej stronie. Wchodząc, zajmują drugą stronę i dobierają własne karty.",
+ "ui.v4host.none": "Żadna bitwa tego modułu nie ma rozstawienia w twoim module v4.",
+ "ui.v4host.opening": "Otwieranie pokoju „{0}” i rozstawianie bitwy…",
+ "ui.v4host.open": "Pokój „{0}” jest otwarty, a bitwa rozstawiona. Czekam na gracza v4…",
+ "ui.v4host.arrived": "W pokoju „{0}”: {1}.",
+ "ui.v4host.stop": "Zamknij pokój",
+ "ui.v4host.failed": "Nie udało się otworzyć gry: {0}"
 }
