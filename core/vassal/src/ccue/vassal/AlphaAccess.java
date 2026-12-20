@@ -127,6 +127,8 @@ public final class AlphaAccess {
     String title();
     /** A picture for the banner (the game's box cover), or null. */
     Image banner();
+    /** The game's own banner for the top of the window (replacing the drawn one), or null. */
+    default javax.swing.JComponent bannerPanel() { return null; }
     /** A battle's name from its code, or null. */
     String scenarioName(String code);
     /** Opens the first step's course (its first lesson not yet done). */

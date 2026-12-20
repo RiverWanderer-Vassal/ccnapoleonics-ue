@@ -11,3 +11,9 @@ Commands & Colors: Napoleonics - UE: credits (licence terms: LICENSE.txt)
   - BernaBot's avatar (the computer opponent): François Kinson, Jean-Baptiste Jules Bernadotte, Prince de Ponte-Corvo, roi de Suède, Maréchal de France (1818), with a cog added for the automaton. https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Jules_Bernadotte,_Prince_de_Ponte-Corvo,_roi_de_Su%C3%A8de,_Mar%C3%A9chal_de_France_(1763-1844).jpg
   - Wellington: Francisco Goya, Portrait of the Duke of Wellington (1812-1814). https://commons.wikimedia.org/wiki/File:Francisco_Goya_-_Portrait_of_the_Duke_of_Wellington.jpg
   - Delaborde: Jean-Antoine Pinchon, Le general Henri-Francois Delaborde (1812). https://commons.wikimedia.org/wiki/File:Le_g%C3%A9n%C3%A9ral_Henri-Fran%C3%A7ois_Delaborde.jpg
+- The 12 Days of Christmas banner (alpha builds only):
+  - Napoleon: Robert Lefèvre, Portrait de Napoléon Ier en uniforme de colonel des chasseurs de la Garde (1809, Musée Carnavalet), public domain. https://commons.wikimedia.org/wiki/File:Robert_Lef%C3%A8vre_-_Portrait_de_Napol%C3%A9on_Ier_(1769-1821),_en_uniforme_de_colonel_des_chasseurs_de_la_Garde_-_P1068_-_Mus%C3%A9e_Carnavalet.jpg
+  - Santa hat: Vanessa Kay, "Santa S Helper", CC BY 3.0 (https://creativecommons.org/licenses/by/3.0), cut out and repainted. https://commons.wikimedia.org/wiki/File:Santa_S_Helper_(54135682).jpeg
+  - Beard: Santa Claus, Library of Congress (LCCN 95504975), public domain. https://commons.wikimedia.org/wiki/File:Santa_Claus_LCCN95504975.jpg
+  - Sack cloth: Hessian 230 (Rico Cilliers and colormass via Poly Haven), CC0. The boxes in the sack are GMT Games' box covers; the "Napoleonics" lettering is GMT's.
+  - Lettering: Caladea by Carolina Giovagnoli and Andrés Torresi (Huerta Tipográfica), SIL Open Font License 1.1 (art/alpha12_caladea_OFL.txt).

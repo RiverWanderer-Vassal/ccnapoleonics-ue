@@ -55,7 +55,9 @@ final class AlphaDaysWindow {
     dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     JPanel root = new JPanel(new BorderLayout());
     root.setBackground(GREEN);
-    root.add(new Banner(title(), t("ui.alpha.d.tagline"), host == null ? null : host.banner()), BorderLayout.NORTH);
+    JComponent own = null;
+    try { own = host == null ? null : host.bannerPanel(); } catch (RuntimeException e) { LOG.log(Level.FINE, "game banner", e); }
+    root.add(own != null ? own : new Banner(title(), t("ui.alpha.d.tagline"), host == null ? null : host.banner()), BorderLayout.NORTH);
 
     body = new Track(); body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS)); body.setBackground(GREEN);
     body.setBorder(new EmptyBorder(10, 14, 10, 14));

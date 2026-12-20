@@ -113,7 +113,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         for (String line : t.split("\\R")) {
           line = line.replaceAll("#.*", "").trim(); if (line.isEmpty()) continue;
           String[] w = line.split("\\s+");
-          if (w[0].equals("start")) { start = java.time.LocalDate.parse(w[1]); continue; }
+          if (w[0].equals("start")) { start = java.time.LocalDate.parse(w[1]); ALPHA_START = start; continue; }
           int d; try { d = Integer.parseInt(w[0]); } catch (NumberFormatException e) { continue; }
           if (start != null) ccnue.ui.ScenarioBrowser.DAY_DATES.put(d, start.plusDays(d).format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ENGLISH)));
           if (d == 0) { for (int i = 1; i < w.length; i++) ALPHA_LESSONS.add(w[i]); continue; }
@@ -127,6 +127,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static final class AlphaDaysHost implements ccue.vassal.AlphaAccess.DaysHost {
     public String title() { return I18n.t("ui.alpha.ccnTitle"); }
     public java.awt.Image banner() { return ccnue.ui.GmtBoxes.cover("box_base"); }
+    @Override public javax.swing.JComponent bannerPanel() { return ccnue.ui.ChristmasBanner.create(ALPHA_START); }
     public String scenarioName(String code) {
       String n = alphaScenarioName(code);
       return code.startsWith("EPIC") && !n.toLowerCase(java.util.Locale.ROOT).startsWith("epic") ? "Epic " + n : n;
@@ -153,6 +154,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     String s = n.replaceFirst("^\\S+\\s+", "").replaceFirst("\\s*\\([^()]*\\d{4}\\)\\s*$", "").trim();
     return s.isEmpty() ? n : s;
   }
+  /** The days alpha's first day (alpha-days.txt "start"), or null. */
+  static volatile java.time.LocalDate ALPHA_START;
   /** The tutorial lessons that open Day 1 (the alpha's day 0). */
   static final Set<String> ALPHA_LESSONS = new LinkedHashSet<>();
   /** A lesson finished: told to the service in the days alpha (off the event thread). */

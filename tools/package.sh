@@ -37,6 +37,7 @@ fi
 # the official "May Ignore" mark (Mark, 1 Dec 2026), cut from the French Army Reference Card page that build_aids.py wrote
 [ -f "$ROOT/art/ui_ignore_flag.png" ] || python3 "$ROOT/tools/make_ignore_flag.py" "$ROOT/art/aid_FRENCH-1.png" "$ROOT/art" || { echo "art/ui_ignore_flag.png missing: run tools/make_ignore_flag.py art/aid_FRENCH-1.png art"; exit 1; }
 # the films' opening music and ending sound, played on the CC0 VSCO-2 CE samples by tools/make_film_music.py (Mark, 2 Dec 2026)
+[ -z "$DAYS" ] || [ -f "$ROOT/art/alpha12_bust.jpg" ] || { echo "art/alpha12_*.png missing: run tools/make_alpha12_art.py <iCloud CCUE/CCN/src/12days-art/build> art"; exit 1; }
 [ -f "$ROOT/art/sqtrack_slot_6.png" ] || { echo "art/sqtrack_slot_*.png missing: run tools/make_square_track.py <CCN_Rulebook_6th-Printing.pdf> art"; exit 1; }
 [ -f "$ROOT/art/film_end.wav" ] || { echo "art/film_*.wav missing: run tools/make_film_music.py <VSCO-2-CE samples> art (the CC0 library: github.com/sgossner/VSCO-2-CE)"; exit 1; }
 rm -rf $ROOT/build/mod $ROOT/build/vmod && mkdir -p $ROOT/build/mod $ROOT/build/vmod/images
@@ -84,6 +85,7 @@ cp $ROOT/art/* $ROOT/build/vmod/art/
 cp $ROOT/art_extra/* $ROOT/build/vmod/art/ 2>/dev/null || true
 for x in wav mp3 ogg; do mv $ROOT/build/vmod/art/*.$x $ROOT/build/vmod/sounds/ 2>/dev/null || true; done
 [ -n "$PUB" ] && rm -f $ROOT/build/vmod/art/fig_* $ROOT/build/vmod/art/avatar_*
+[ -z "$DAYS" ] && rm -f $ROOT/build/vmod/art/alpha12_*   # the 12 Days banner ships only in the days alpha
 [ -n "$GUEST" ] && rm -f $ROOT/build/vmod/art/box_*   # no box covers in the Guest (data only: GmtBoxes stays)
 # no GMT rule book, playbook or CDG Solo System PDF in any build (GMT's Fan Creation Policy; Mark, 12 Dec 2026): Help ›
 # Rules opens GMT's published copies
