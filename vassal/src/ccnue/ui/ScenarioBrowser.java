@@ -90,6 +90,14 @@ public final class ScenarioBrowser extends JPanel {
   /** The alpha's 12 days of Christmas (Mark, 19 Dec 2026: "Categorise catalogue by day of christmas"): scenario code to its
    *  day (0 Christmas Eve, 1 to 12), set by the module from its ccnue/alpha-days.txt; empty in every other build. */
   public static final Map<String, Integer> DAYS = new LinkedHashMap<>();
+  /** Whether a day of the 12 days is open to this player (Mark, 20 Dec 2026: "Can't we just have the start (and any other
+   *  game opening options) disabled for scenarios that are locked?"): a battle of a day not open yet is listed and shown
+   *  in full, filters and all, but cannot be started. Set by the module from the service's calendar. */
+  public static java.util.function.IntPredicate dayOpen = d -> true;
+  /** A 12 days battle whose day has not opened for this player: shown, not started. */
+  public static boolean notYet(String code) { Integer d = code == null ? null : DAYS.get(code); return d != null && !dayOpen.test(d); }
+  /** "Day 3 (27 Dec)" for a battle of the 12 days. */
+  static String dayText(int d) { return I18n.t("ui.browser.dayN", d, DAY_DATES.getOrDefault(d, "")); }
   /** The date each day opens (day 0 = 24 Dec), for its heading. */
   public static final Map<Integer, String> DAY_DATES = new HashMap<>();
   /** The scenario's page on commandsandcolors.net: a small button with the site's logo (Mark, 11 Nov 2026), named on hover. */
@@ -395,6 +403,8 @@ public final class ScenarioBrowser extends JPanel {
   /** In the server's Main Room with Where not Online: said where it can be seen, with the way out (Mark, 14 Nov 2026:
    *  "unable to do anything"), not only in Start Game's hover. */
   final JPanel lobbyNote = new JPanel(new BorderLayout(6, 0));
+  /** Above Start, for a 12 days battle before its day: when it opens. */
+  final JLabel dayNote = new JLabel();
   /** The Fair Play note under Start Game (privacy notice, cc-ue-core docs/privacy.md, #488): shown for a game against a
    *  person until one Fair Play game has been started on this computer. Set by the module. */
   public static java.util.function.BooleanSupplier fairPlayNote = () -> false;
@@ -406,9 +416,12 @@ public final class ScenarioBrowser extends JPanel {
   /** Start Game: a scenario picked, and not in the Main Room (greyed with the reason). */
   void updateStart() {
     boolean lobby = inMainRoom.getAsBoolean() && !whereOnline.isSelected();   // Where: Online makes the game's room itself
-    start.setEnabled(selected != null && !lobby);
-    start.setToolTipText(lobby ? Tip.wrap(I18n.t("ui.browser.mainRoom")) : null);
-    if (lobbyNote.isVisible() != lobby) { lobbyNote.setVisible(lobby); revalidate(); repaint(); }
+    boolean early = selected != null && notYet(selected.code);   // a 12 days battle before its day: look, don't start
+    start.setEnabled(selected != null && !lobby && !early);
+    String earlyText = early ? I18n.t("ui.browser.lockedDetail", dayText(DAYS.get(selected.code))) : null;
+    start.setToolTipText(early ? Tip.wrap(earlyText) : lobby ? Tip.wrap(I18n.t("ui.browser.mainRoom")) : null);
+    dayNote.setText(early ? "<html>\uD83D\uDD12 " + esc(earlyText) + "</html>" : "");
+    if (lobbyNote.isVisible() != lobby || dayNote.isVisible() != early) { lobbyNote.setVisible(lobby); dayNote.setVisible(early); revalidate(); repaint(); }
     fairNoteView();
   }
   /** Mark, 4 Nov 2026: one tick for the Generals, Marshals & Tacticians rules, with Grand Battery and Garrison under it
@@ -641,7 +654,7 @@ public final class ScenarioBrowser extends JPanel {
     search.setToolTipText(Tip.wrap(I18n.t("ui.browser.searchTip")));
     search.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
       public void insertUpdate(javax.swing.event.DocumentEvent e) { rebuild(); Coach.signal("browser.search"); }
-      public void removeUpdate(javax.swing.event.DocumentEvent e) { rebuild(); }
+      public void removeUpdate(javax.swing.event.DocumentEvent e) { rebuild(); clearSignal(); }
       public void changedUpdate(javax.swing.event.DocumentEvent e) { rebuild(); }
     });
     JLabel[] lbl = { new JLabel(I18n.t("ui.browser.search")), new JLabel(I18n.t("ui.browser.groupBy")), new JLabel(I18n.t("ui.browser.fmt")), new JLabel(I18n.t("ui.browser.len")), new JLabel(I18n.t("ui.browser.bal")) };
@@ -658,10 +671,10 @@ public final class ScenarioBrowser extends JPanel {
     JPanel lp = new JPanel(new BorderLayout(4, 0)); lp.setOpaque(false); lp.add(lbl[3], BorderLayout.WEST); lp.add(lengthFilter);
     JPanel bp = new JPanel(new BorderLayout(4, 0)); bp.setOpaque(false); bp.add(lbl[4], BorderLayout.WEST); bp.add(balanceFilter);
     balanceFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.balTip", ccnue.engine.Balance.MIN_GAMES)));
-    balanceFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); });
+    balanceFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); });
     balanceFilter.setName("coach.browser.balance");
     formatFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.fmtTip"))); lengthFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.lenTip")));
-    formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); }); lengthFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); });
+    formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); }); lengthFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); });
     search.setName("coach.browser.search"); tree.setName("coach.browser.list"); lengthFilter.setName("coach.browser.length");   // the module tutorial's anchors
     // the format as four segments (All / Standard / Epic / Grand), kept in step with the list's filter
     JPanel fseg = new JPanel(new GridLayout(1, 0, 0, 0)); fseg.setOpaque(false); ButtonGroup fg = new ButtonGroup();
@@ -962,6 +975,8 @@ public final class ScenarioBrowser extends JPanel {
       waitingButton = new java.lang.ref.WeakReference<>(wb); showWaiting(wb);
       JPanel north = new JPanel(new BorderLayout(0, 6)); north.setOpaque(false);
       north.add(lobbyNote, BorderLayout.CENTER); north.add(wb, BorderLayout.SOUTH);
+      dayNote.setForeground(new Color(0x8a2a1a)); dayNote.setFont(dayNote.getFont().deriveFont(Font.BOLD, 12f)); dayNote.setVisible(false);
+      north.add(dayNote, BorderLayout.NORTH);
       foot.add(north, BorderLayout.NORTH);
     }
     { // the Fair Play note, with its Privacy link (#488; core's PrivacyNotice.note)
@@ -1204,11 +1219,12 @@ public final class ScenarioBrowser extends JPanel {
         row.setPreferredSize(new Dimension(Math.max(160, w - x0 - 2), 26));
         return row;
       }
-      code.setText(s.code); name.setText(name(s) + (s.official ? "" : " ✎")); year.setText(s.year() > 0 ? String.valueOf(s.year()) : "");
+      boolean early = notYet(s.code);   // a 12 days battle before its day: listed with a lock, greyed
+      code.setText(s.code); name.setText((early ? "\uD83D\uDD12 " : "") + name(s) + (s.official ? "" : " ✎")); year.setText(s.year() > 0 ? String.valueOf(s.year()) : "");
       code.setFont(t.getFont().deriveFont(11f)); year.setFont(code.getFont());
-      name.setFont(t.getFont().deriveFont(sel ? Font.BOLD : Font.PLAIN));
+      name.setFont(t.getFont().deriveFont(sel ? Font.BOLD : early ? Font.ITALIC : Font.PLAIN));
       row.setOpaque(sel); row.setBackground(PICK);
-      Color fg = sel ? Color.WHITE : INK, small = sel ? new Color(0xdfe6f5) : BROWN;
+      Color fg = sel ? Color.WHITE : early ? new Color(0x8a8070) : INK, small = sel ? new Color(0xdfe6f5) : BROWN;
       name.setForeground(fg); code.setForeground(small); year.setForeground(small);
       // the row runs to the list's right edge, so the years line up
       int w = t.getParent() instanceof JViewport ? t.getParent().getWidth() : t.getWidth(); if (w < 100) w = 314;
@@ -1845,8 +1861,13 @@ public final class ScenarioBrowser extends JPanel {
   /** The browser on screen now, if any (for the pre-game bar's Display, Mark 9 Dec 2026). */
   static java.lang.ref.WeakReference<ScenarioBrowser> latest = new java.lang.ref.WeakReference<>(null);
   /** The module tutorial (issue #136): the filters back to All and a battle chosen, so the tours under the preview work. */
+  /** "browser.clear" for the lessons: the search box empty and every filter back on All. */
+  void clearSignal() {
+    if (search.getText().isEmpty() && formatFilter.getSelectedIndex() == 0 && lengthFilter.getSelectedIndex() == 0 && balanceFilter.getSelectedIndex() == 0 && ruleFilter.isEmpty()) Coach.signal("browser.clear");
+  }
   public static void tutorialReset() {
     ScenarioBrowser b = latest.get(); if (b == null) return;
+    if (!b.search.getText().isEmpty()) b.search.setText("");   // no search left over either
     boolean f = b.formatFilter.getSelectedIndex() != 0 || b.lengthFilter.getSelectedIndex() != 0 || b.balanceFilter.getSelectedIndex() != 0 || !b.ruleFilter.isEmpty();
     if (f) { b.formatFilter.setSelectedIndex(0); b.lengthFilter.setSelectedIndex(0); b.balanceFilter.setSelectedIndex(0); b.setRuleFilter("", false); b.rebuild(); }
     if (b.selected == null) {

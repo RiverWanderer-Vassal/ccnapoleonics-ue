@@ -114,7 +114,8 @@ elif [ -n "$ALPHA" ]; then
   SRC=""   # no source in the alpha (the code is public on GitHub; the module stays small)
   # Mark, 20 Dec 2026: "The module name should have (alpha) and description needs to be 12 Days of Christmas Testing".
   # As the Guest: a localized <name> per Vassal language; the plain <name> stays the full module's, so saves, logs and rooms match
-  DESC="Ultimate Edition - alpha"; [ -n "$DAYS" ] && DESC="12 Days of Christmas Testing"
+  # Mark, 20 Dec 2026 (later): "description - 12 Days of Christmas Napoleonics fun!"
+  DESC="Ultimate Edition - alpha"; [ -n "$DAYS" ] && DESC="12 Days of Christmas Napoleonics fun!"
   sed -i.bak "s|<description>[^<]*</description>|<description>$DESC</description>|" $ROOT/build/vmod/moduledata && rm -f $ROOT/build/vmod/moduledata.bak
   GN=""; for L in en da de es fr it ja ko nl pl zh; do GN="$GN  <name lang=\"$L\">Commands \&amp; Colors: Napoleonics - Ultimate Edition for Vassal (alpha)</name>\n"; done
   sed -i "s|^\(  <name>[^<]*</name>\)\$|\1\n${GN%\\n}|" $ROOT/build/vmod/moduledata

@@ -236,15 +236,15 @@ public final class Coach {
     w.setContentPane(new JComponent() {
       @Override protected void paintComponent(Graphics g0) {
         Graphics2D g = (Graphics2D) g0.create();
-        if (!translucent) { g.setColor(ccue.ui.TourHighlight.BLUE); g.fillRect(0, 0, getWidth(), getHeight()); g.dispose(); return; }   // no translucency: plain blue bars
+        if (!translucent) { g.setColor(RING); g.fillRect(0, 0, getWidth(), getHeight()); g.dispose(); return; }   // no translucency: plain red bars
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         double t = (System.currentTimeMillis() - litSince) / 900.0;
         int a = 150 + (int) (105 * (0.5 + 0.5 * Math.sin(t * Math.PI)));
         Point o = getLocationOnScreen();
         for (Rectangle r : litAt) {
-          int x = r.x - o.x - PAD + 3, y = r.y - o.y - PAD + 3, ww = r.width + 2 * PAD - 6, h = r.height + 2 * PAD - 6;
-          g.setStroke(new BasicStroke(6f)); g.setColor(new Color(255, 255, 255, a / 2)); g.drawRoundRect(x, y, ww, h, 14, 14);
-          g.setStroke(new BasicStroke(3.5f)); g.setColor(withAlpha(ccue.ui.TourHighlight.BLUE, a)); g.drawRoundRect(x, y, ww, h, 14, 14);
+          int x = r.x - o.x - PAD + 4, y = r.y - o.y - PAD + 4, ww = r.width + 2 * PAD - 8, h = r.height + 2 * PAD - 8;
+          g.setStroke(new BasicStroke(8f)); g.setColor(new Color(255, 255, 255, a / 2)); g.drawRoundRect(x, y, ww, h, 14, 14);
+          g.setStroke(new BasicStroke(5f)); g.setColor(withAlpha(RING, a)); g.drawRoundRect(x, y, ww, h, 14, 14);
         }
         g.dispose();
       }
@@ -266,17 +266,29 @@ public final class Coach {
   /** The coach moves to the other side of the screen when it stands over what a step points at (Mark, 13 Dec 2026: the
    *  scenario browser's Play as and Opponent were under it on a laptop screen). */
   static void stepAside(List<Rectangle> rs) {
-    Window c = coachWindow; if (c == null || !c.isShowing()) return;
+    Window c = coachWindow; if (c == null || !c.isShowing()) { home = null; return; }
     Rectangle cb = c.getBounds(); boolean over = false;
     for (Rectangle r : rs) if (cb.intersects(r)) over = true;
-    if (!over) return;
+    if (!over) { home = cb.getLocation(); return; }
+    // back where it stood before it was dragged over the light (Mark, 20 Dec 2026: "return the dragged window ... to its
+    // starting position, not just some fixed position miles away"), if that is clear
+    if (home != null && !home.equals(cb.getLocation())) {
+      Rectangle back = new Rectangle(home.x, home.y, cb.width, cb.height); boolean clear = true;
+      for (Rectangle r : rs) if (back.intersects(r)) clear = false;
+      if (clear) { c.setLocation(home); return; }
+    }
     Rectangle scr = c.getGraphicsConfiguration().getBounds();
     int x = cb.x + cb.width / 2 > scr.x + scr.width / 2 ? scr.x + 12 : scr.x + scr.width - cb.width - 12;
     Rectangle to = new Rectangle(x, cb.y, cb.width, cb.height);
     for (Rectangle r : rs) if (to.intersects(r)) return;   // nowhere clear: it stays
     c.setLocation(x, cb.y);
   }
-  static final int PAD = 6;
+  /** Where the coach last stood clear of the light. */
+  static Point home;
+  /** The lesson's light round a button or panel: red, to catch the eye (Mark, 20 Dec 2026: "I'm not convinced that the
+   *  blue is the best colour to draw attention"); the battlefield's tour highlights stay medium blue (TourHighlight). */
+  static final Color RING = new Color(0xd32f2f);
+  static final int PAD = 8;
   /** Whether the light can be drawn with soft edges (per-pixel translucency); else the ring is plain blue. */
   static boolean translucent;
   static Color withAlpha(Color c, int a) { return new Color(c.getRed(), c.getGreen(), c.getBlue(), Math.max(0, Math.min(255, a))); }

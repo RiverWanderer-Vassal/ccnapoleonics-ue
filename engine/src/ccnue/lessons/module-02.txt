@@ -19,14 +19,28 @@ point: name:coach.browser.search
 say: To find a battle quickly, type part of its name, its code, a year or a commander in the <b>Search</b> box: try <i>Rolica</i>.
 wait: browser.search
 todo: Click in the <b>Search</b> box above the list and type <i>Rolica</i>.
-done: The list now shows only the battles that match. Clear the box to see them all again.
+done: The list now shows only the battles that match.
+
+step:
+point: name:coach.browser.search
+say: A search stays until you clear it, and while it is there the list hides every other battle. Clear the <b>Search</b> box now.
+wait: browser.clear
+todo: Delete the text in the <b>Search</b> box.
+done: Every battle is listed again.
 
 step:
 point: name:coach.browser.format name:coach.browser.length
 say: The <b>All / Standard / EPIC / Grand Battles</b> bar and the <b>Length</b> and <b>Balance</b> filters narrow the list: the format, how long a battle usually lasts, and how even it is. Choose a length.
 wait: browser.filter
 todo: Above the list, click <b>Length</b> and choose any length.
-done: Filters and search work together. Set them back to <i>All</i> when you are done.
+done: Filters and search work together.
+
+step:
+point: name:coach.browser.length
+say: Like a search, a filter stays until you set it back. Set <b>Length</b> back to <i>All</i>.
+wait: browser.clear
+todo: Click <b>Length</b> and choose <i>All</i>.
+done: Every battle is listed again. If the list ever looks short, check the Search box and the filters.
 
 step:
 open: browser.reset

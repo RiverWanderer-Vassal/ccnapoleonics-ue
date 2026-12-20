@@ -22,7 +22,7 @@ import java.util.function.Function;
  * The 12 days of Christmas alpha (Mark, 19 Dec 2026: "start with module and module/testing intro/tutorial only (say xmas
  * eve) then 1,2,3 etc games per day for the 12 days. For those who complete the previous step"). The module holds no
  * scenarios: each step's files live encrypted on the Fair Play service (Cloudflare R2), and the service opens a step on
- * its date for a player who completed the step before. This keeps the player's calendar, downloads the open steps' files
+ * its date for a player who completed the step before. This keeps the player's calendar, downloads the steps' files
  * into a cache beside Vassal's preferences (still encrypted: {@link AlphaContent} opens them with the step's key), and
  * reports progress: a tutorial lesson done, or a finished game played with Fair Play dice (the service checks it against
  * its own record of that game).
@@ -59,6 +59,8 @@ public final class AlphaDays {
       for (Map.Entry<String, Object> e : obj(m.get("keys")).entrySet()) if (String.valueOf(e.getValue()).matches("[0-9a-f]{64}")) k.put(e.getKey(), s(e.getValue()));
       keys = Collections.unmodifiableMap(k);
     }
+    /** Whether the step of that day (0 for the first) is open to this player: its battles may start. */
+    public boolean open(int day) { return day >= 0 && day < steps.size() && steps.get(day).open; }
     /** The first step that is not open yet, or null. */
     public Step next() { for (Step s : steps) if (!s.open) return s; return null; }
     /** The last open step not done yet (the one to finish to move on), or null. */
@@ -94,7 +96,7 @@ public final class AlphaDays {
     });
   }
 
-  /** Asks the service for the calendar, keeps its keys and downloads the open steps' files not held yet. */
+  /** Asks the service for the calendar, keeps its keys and downloads the steps' files not held yet. */
   public Status sync(String url, String secret) throws Exception { return take(url, secret, post(url, "/alpha/status", body(secret, null))); }
   /** A tutorial lesson done (its id), then as {@link #sync}. */
   public Status lessonDone(String url, String secret, String lesson) throws Exception {
@@ -113,7 +115,9 @@ public final class AlphaDays {
     File tmp = new File(dir, "status.json.tmp"); Files.write(tmp.toPath(), json.getBytes(StandardCharsets.UTF_8));
     Files.move(tmp.toPath(), new File(dir, "status.json").toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
     last = st;
-    for (Step s : st.steps) if (s.open) for (String code : s.scenarios) for (String n : new String[] { code + ".txt", code + ".notes.txt" }) {
+    // every step whose key came (from service 0.6.28 all of them: the battles show in full before their day; the module
+    // starts only an open step's battles, see Status.open)
+    for (Step s : st.steps) if (s.open || st.keys.containsKey(s.id)) for (String code : s.scenarios) for (String n : new String[] { code + ".txt", code + ".notes.txt" }) {
       File f = new File(dir, n + ".enc");
       if (f.isFile() && f.length() > 0) continue;
       byte[] b;

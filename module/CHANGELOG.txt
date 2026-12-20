@@ -1,3 +1,18 @@
+0.1.450 (20 Dec 2026) - Alpha: every 12 days battle shown in full before its day; lessons light in red
+- Mark, 20 Dec 2026: "do we have to hide the scenario details in the browser? Can't we just have the start (and any
+  other game opening options) disabled for scenarios that are locked?" A battle whose day has not opened for you is
+  listed (with a lock) and shown in full: battlefield, armies, special rules, tours, and every filter finds it (Mark:
+  "no battle shows when Epic is selected"). Start the battle is greyed with a line above it saying the day it opens.
+  Needs the games server's update (0.6.28); before it, the locked battles show as before.
+- The "Choosing a scenario" lesson has you clear the search and set Length back to All before moving on, and a lesson
+  that opens the browser starts with no search or filter left over (Mark: "I was still filtering on Rolica when I moved
+  on to try the next lesson").
+- A lesson's light round a button or panel is red, thicker and pulsing (Mark: "I'm not convinced that the blue is the
+  best colour to draw attention"); the battlefield's tour highlights stay medium blue (red there means a target).
+- The lesson window, dragged over what a step lights, goes back to where it stood, not across the screen (Mark:
+  "return the dragged window ... to its starting position, not just some fixed position miles away").
+- The alpha's description in Vassal: "12 Days of Christmas Napoleonics fun!".
+
 0.1.449 (20 Dec 2026) - The training path; the alpha opens without the Start Screen
 - Mark, 20 Dec 2026: "I want players to be competent. Maybe the tutorial needs to be phased... first test could be blue
   deck. once that is completed, players get option to complete tactician deck training and use that option in games";

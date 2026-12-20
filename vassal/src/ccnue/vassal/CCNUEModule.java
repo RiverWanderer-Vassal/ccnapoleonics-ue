@@ -106,6 +106,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         alphaDays = new ccue.vassal.AlphaDays("CCNue", ccue.vassal.AlphaDays.cacheDir("CCNue"), ccue.vassal.AlphaContent.get());
         ccue.vassal.AlphaAccess.days = alphaDays;
         ccue.vassal.AlphaAccess.daysHost = new AlphaDaysHost();
+        ccue.vassal.AlphaDays ad = alphaDays;   // a day's battles start once the service says it is open to this player
+        ccnue.ui.ScenarioBrowser.dayOpen = d -> { ccue.vassal.AlphaDays.Status st = ad.last(); return st != null && st.open(d); };
         java.time.LocalDate start = null;
         ccnue.ui.ScenarioBrowser.DAYS.put("B001", 0);   // Roliça opens with the tutorial (its lessons need a battle in the browser)
         for (String line : t.split("\\R")) {
@@ -1696,8 +1698,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     LessonWindow.opener = what -> {
       switch (what) {
         case "front": showFront(); break;
-        case "browser": browseFromFront(); break;
-        case "browser.reset": browseFromFront(); SwingUtilities.invokeLater(ccnue.ui.ScenarioBrowser::tutorialReset); break;
+        // a lesson's browser starts with no search or filter left from before (Mark, 20 Dec 2026: "I was still filtering
+        // on Rolica when I moved on to try the next lesson")
+        case "browser": case "browser.reset": browseFromFront(); SwingUtilities.invokeLater(ccnue.ui.ScenarioBrowser::tutorialReset); break;
         case "setup": showQuickSetup(false); break;
         case "about": showAboutPage(); break;
         case "game": if (game != null) show("game"); break;
@@ -2912,12 +2915,22 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
 
   void startNew(String scen) { startNew(scen, Collections.emptySet()); }
+  /** A 12 days battle whose day has not opened for this player (scenario key): said, and not set out. */
+  boolean alphaNotYet(String scen) {
+    String t = scenarios().get(scen); if (t == null || ccnue.ui.ScenarioBrowser.DAYS.isEmpty()) return false;
+    String code; try { code = Scenario.parse(t).code; } catch (RuntimeException e) { return false; }
+    if (!ccnue.ui.ScenarioBrowser.notYet(code)) return false;
+    Integer d = ccnue.ui.ScenarioBrowser.DAYS.get(code);
+    panelFlash(I18n.t("ui.browser.lockedDetail", I18n.t("ui.browser.dayN", d, ccnue.ui.ScenarioBrowser.DAY_DATES.getOrDefault(d, ""))));
+    return true;
+  }
   /** Options chosen in the browser for a game set out for its tour and not yet started. */
   Set<String> pendingOptions;
   /** An old game to put on the battlefield when this one starts (File › Convert a v4 or v5.1 game…). */
   LegacyImport.Pending pendingConvert;
   void startNew(String scen, Set<String> options) {
     if (scen == null) return;
+    if (alphaNotYet(scen)) return;
     pendingConvert = null;
     if (setup == null) { panelFlash(I18n.t("ui.guest.cannotStart")); return; }   // the Guest Module sets out nothing
     setup.startNew(scen, options);
@@ -3012,6 +3025,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public void startGame() {
     LOG.info("CCNue: Start game pressed (game " + (game == null ? "none" : game.historySize() + " actions") + ", options " + (pendingOptions == null ? "none" : "set") + ", side " + mySide() + ", busy " + serviceBusy + ")");
     if (game == null || game.historySize() > 0 || pendingOptions == null || serviceBusy || guest()) return;
+    if (game.scenario != null && ccnue.ui.ScenarioBrowser.notYet(game.scenario.code)) { panelFlash(I18n.t("ui.browser.lockedDetail", I18n.t("ui.browser.dayN", ccnue.ui.ScenarioBrowser.DAYS.get(game.scenario.code), ccnue.ui.ScenarioBrowser.DAY_DATES.getOrDefault(ccnue.ui.ScenarioBrowser.DAYS.get(game.scenario.code), "")))); return; }
     Set<String> o = pendingOptions; pendingOptions = null;
     if (v4Welcome && o.contains(ccnue.engine.Game.CONFIRM_ROLLS)) { o = new TreeSet<>(o); o.add(ccnue.engine.Game.CONFIRM_LIGHT); }   // the answer just given: light confirmations from this game
     beginGame(game, o);
