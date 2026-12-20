@@ -185,7 +185,7 @@ public final class ChristmasBanner extends JComponent {
     return row;
   }
   static void howTo(Component near, String lang, String name) {
-    String how = ccnue.engine.Text.of(lang).t("ui.alpha.langHow");
+    String how = ccnue.engine.Text.of(lang).t("ui.alpha.langHow", ccue.setup.Settings.where());   // Settings (Cmd+,) on newer Macs
     JTextArea ta = new JTextArea(how, 0, 34); ta.setLineWrap(true); ta.setWrapStyleWord(true); ta.setEditable(false); ta.setOpaque(false);
     ta.setFont(UIManager.getFont("Label.font")); ta.setBorder(null); ta.setSize(380, 10);
     JOptionPane.showMessageDialog(near, ta, name, JOptionPane.INFORMATION_MESSAGE);

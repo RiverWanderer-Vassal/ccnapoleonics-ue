@@ -627,6 +627,7 @@ public final class ScenarioBrowser extends JPanel {
     if (!DAYS.isEmpty()) {
       Set<String> have = new HashSet<>(); for (Scenario x : all) have.add(x.code);
       Map<String, String[]> cat = Scenario.catalogueAll();
+      Map<String, AlphaDigest.Entry> dig = digests();
       for (Map.Entry<String, Integer> e : DAYS.entrySet()) {
         if (have.contains(e.getKey())) continue;
         String code = e.getKey(); String[] row = cat.get(code.matches("[A-Z]\\d{3}") ? code.substring(1) : code);
@@ -636,7 +637,9 @@ public final class ScenarioBrowser extends JPanel {
         String date = m.find() ? m.group(1) : ""; int year = date.isEmpty() ? 0 : Integer.parseInt(date.substring(date.length() - 4));
         boolean official = row != null && row.length > 9 && row[9].contains("GMT");
         if (code.startsWith("EPIC") && !nm.toLowerCase(Locale.ROOT).startsWith("epic")) nm = "Epic " + nm;
-        locked.add(new Locked(code, nm.isEmpty() ? code : nm, date, year, e.getValue(), official));
+        AlphaDigest.Entry de = dig.get(code);
+        if (de != null) { ARMIES.put(de.s, de.armies); RuleTypes.CACHE.put(de.s, Collections.unmodifiableSet(de.types)); }
+        locked.add(new Locked(code, nm.isEmpty() ? code : nm, date, year, e.getValue(), official, de == null ? null : de.s));
       }
     }
     setBackground(new Color(0xf3ecd6));
@@ -2063,7 +2066,19 @@ public final class ScenarioBrowser extends JPanel {
    *  in the browser"): its catalogue name and date, its day; it can be looked at, not started. */
   static final class Locked {
     final String code, name, date; final int year, day; final boolean official;
-    Locked(String code, String name, String date, int year, int day, boolean official) { this.code = code; this.name = name; this.date = date; this.year = year; this.day = day; this.official = official; }
+    /** Its heading, armies and rule types from ccnue/alpha-digest.txt ({@link AlphaDigest}), so the filters and every
+     *  grouping find it as they find an open battle; null in a module without the digest. */
+    final Scenario meta;
+    Locked(String code, String name, String date, int year, int day, boolean official, Scenario meta) { this.code = code; this.name = name; this.date = date; this.year = year; this.day = day; this.official = official; this.meta = meta; }
+  }
+  /** The armies of a locked battle's heading-only scenario (it has no units to count). */
+  static final Map<Scenario, EnumMap<Side, List<Types.Nation>>> ARMIES = Collections.synchronizedMap(new WeakHashMap<>());
+  static List<Types.Nation> armies(Scenario s, Side sd) { EnumMap<Side, List<Types.Nation>> a = ARMIES.get(s); return a != null && a.containsKey(sd) ? a.get(sd) : s.armies(sd); }
+  static Side frenchSide(Scenario s) { for (Side sd : Side.values()) if (armies(s, sd).contains(Types.Nation.FRENCH)) return sd; return null; }
+  static Map<String, AlphaDigest.Entry> digests() {
+    try (java.io.InputStream in = Scenario.loader.apply("ccnue/alpha-digest.txt")) {
+      return AlphaDigest.read(in == null ? null : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+    } catch (Exception e) { return new HashMap<>(); }
   }
   final List<Locked> locked = new ArrayList<>();
   /** The tour buttons' row (hidden while a locked battle is shown). */
@@ -2101,6 +2116,8 @@ public final class ScenarioBrowser extends JPanel {
   static final class Item {
     final Scenario s; final Locked l; Item(Scenario s) { this.s = s; this.l = null; } Item(Locked l) { this.s = null; this.l = l; }
     String code() { return s != null ? s.code : l.code; }
+    /** The scenario its filters and grouping read: the battle, or a locked one's heading. */
+    Scenario scen() { return s != null ? s : l.meta; }
     @Override public String toString() { if (l != null) return l.code + " – " + l.name + (l.year > 0 ? " (" + l.year + ")" : ""); return (s.code.isEmpty() ? "" : s.code + " – ") + name(s) + (s.year() > 0 ? " (" + s.year() + ")" : "") + (s.official ? "" : " ✎"); }
   }
 
@@ -2112,14 +2129,21 @@ public final class ScenarioBrowser extends JPanel {
     String keepCode = selected != null && !restoring ? selected.code : SESSION_SCENARIO;
     DefaultMutableTreeNode root = new DefaultMutableTreeNode(I18n.t("ui.browser.scenarios"));
     Map<String, DefaultMutableTreeNode> groups = new LinkedHashMap<>();
-    DefaultMutableTreeNode first = null;
-    List<Scenario> sorted = new ArrayList<>(all);
+    DefaultMutableTreeNode first = null, firstAny = null;
     int by = groupBy.getSelectedIndex();
-    sorted.sort(Comparator.comparing((Scenario s) -> groupKey(s, by)).thenComparing(s -> by == 2 ? s.date : by == 4 ? String.format("%03d", new ArrayList<>(DAYS.keySet()).indexOf(s.code)) : s.code));
-    for (Scenario s : sorted) {
+    // the 12 days battles not yet open to this player go through the same search, filters and grouping, by their
+    // heading from ccnue/alpha-digest.txt (Mark, 20 Dec 2026: "other scenarios are not listing in filters eg.. Epic")
+    List<Item> items = new ArrayList<>();
+    for (Scenario s : all) items.add(new Item(s));
+    for (Locked lk : locked) if (lk.meta != null) items.add(new Item(lk));
+    List<String> order = new ArrayList<>(DAYS.keySet());
+    items.sort(Comparator.comparing((Item i) -> groupKey(i.scen(), by)).thenComparing(i -> by == 2 ? i.scen().date : by == 4 ? String.format("%03d", order.indexOf(i.code())) : i.code()));
+    for (Item it : items) {
+      Scenario s = it.scen();
       String[] c = s.catalogue();   // commandsandcolors.net: author, box, category, armies, special-rule tags, title
       String hay = (s.code + " " + s.name + " " + name(s) + " " + s.date + " " + date(s) + " " + s.commander.values() + " " + s.collection + " " + s.campaign + " " + s.designer + " " + s.sideName.values()
-          + (c == null ? "" : " " + c[1] + " " + c[8] + " " + c[9] + " " + c[10] + " " + c[11] + " " + c[12] + " " + c[14] + " " + c[16]) + " " + String.join(" ", s.specialRules)).toLowerCase(Locale.ROOT);
+          + (c == null ? "" : " " + c[1] + " " + c[8] + " " + c[9] + " " + c[10] + " " + c[11] + " " + c[12] + " " + c[14] + " " + c[16]) + " " + String.join(" ", s.specialRules)
+          + (it.l == null ? "" : " " + it.l.name + " " + it.l.date)).toLowerCase(Locale.ROOT);
       if (!q.isEmpty() && !hay.contains(q)) continue;
       if (!s.official && !fanToo.isSelected()) continue;
       if (formatFilter.getSelectedIndex() > 0 && format(s) != formatFilter.getSelectedIndex()) continue;
@@ -2127,14 +2151,17 @@ public final class ScenarioBrowser extends JPanel {
       if (balanceFilter.getSelectedIndex() > 0 && ccnue.engine.Balance.of(s).ordinal() + 1 != balanceFilter.getSelectedIndex()) continue;
       if (!RuleTypes.matches(s, ruleFilter)) continue;
       DefaultMutableTreeNode g = groups.computeIfAbsent(groupKey(s, by), k -> { DefaultMutableTreeNode n = new DefaultMutableTreeNode(groupLabel(k, by)); root.add(n); return n; });
-      DefaultMutableTreeNode leaf = new DefaultMutableTreeNode(new Item(s));
+      DefaultMutableTreeNode leaf = new DefaultMutableTreeNode(it);
       g.add(leaf);
-      if (first == null) first = leaf;
+      if (first == null && it.s != null) first = leaf;
+      if (firstAny == null) firstAny = leaf;
     }
-    // the 12 days not yet open to this player, listed in their days (only with the day grouping and no other filter)
+    if (first == null) first = firstAny;   // only locked battles match: the first of them is shown
+    // a module without the digest: the 12 days not yet open listed in their days (only with the day grouping and no
+    // other filter)
     if (by == 4 && formatFilter.getSelectedIndex() == 0 && lengthFilter.getSelectedIndex() == 0 && balanceFilter.getSelectedIndex() == 0 && ruleFilter.isEmpty()) {
-      List<String> order = new ArrayList<>(DAYS.keySet());
       for (Locked lk : locked) {
+        if (lk.meta != null) continue;
         if (!q.isEmpty() && !(lk.code + " " + lk.name + " " + lk.date).toLowerCase(Locale.ROOT).contains(q)) continue;
         String k = String.format("%02d", lk.day);
         DefaultMutableTreeNode g = groups.computeIfAbsent(k, x -> new DefaultMutableTreeNode(groupLabel(x, by)));
@@ -2174,9 +2201,9 @@ public final class ScenarioBrowser extends JPanel {
       case 2: return s.year() == 0 ? "~" : String.valueOf(s.year());
       case 4: { Integer d = DAYS.get(s.code); return d == null ? "~" : String.format("%02d", d); }
       case 3: {   // French v the Allies' armies (main army first); with no French, the two sides alphabetically
-        Side fr = s.frenchSide();
-        if (fr != null) return "0|" + armyList(s.armies(fr)) + I18n.t("ui.browser.versus") + armyList(s.armies(fr.other()));
-        List<String> a = new ArrayList<>(); for (Side sd : Side.values()) a.add(armyList(s.armies(sd))); Collections.sort(a);
+        Side fr = frenchSide(s);
+        if (fr != null) return "0|" + armyList(armies(s, fr)) + I18n.t("ui.browser.versus") + armyList(armies(s, fr.other()));
+        List<String> a = new ArrayList<>(); for (Side sd : Side.values()) a.add(armyList(armies(s, sd))); Collections.sort(a);
         return "1|" + String.join(I18n.t("ui.browser.versus"), a);
       }
       default:

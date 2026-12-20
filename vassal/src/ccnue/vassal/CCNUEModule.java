@@ -217,7 +217,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.451";
+  public static final String VERSION = "0.1.452";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -1368,10 +1368,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   ccue.vassal.QuickSetupLink quickSetup;
   /** Opens the Quick setup; the About page follows whether it is applied or skipped (Mark, 22 Nov 2026). */
   void showQuickSetup(boolean intro) {
-    if (quickSetup == null) { showFront(); return; }
+    if (quickSetup == null) { frontOrBrowser(); return; }
     java.awt.image.BufferedImage pic = null;
     try (InputStream in = GameModule.getGameModule().getDataArchive().getInputStream("images/about.png")) { pic = javax.imageio.ImageIO.read(in); } catch (IOException | RuntimeException e) { }
-    quickSetup.open(GameModule.getGameModule().getPlayerWindow(), new QuickSetupCcn(this), k -> I18n.t(k), pic, p -> SwingUtilities.invokeLater(this::showFront));
+    quickSetup.open(GameModule.getGameModule().getPlayerWindow(), new QuickSetupCcn(this), k -> I18n.t(k), pic, p -> SwingUtilities.invokeLater(this::frontOrBrowser));
   }
   /**
    * The Guest welcome (core GuestIntro v0.75.0; Mark, 3 Dec 2026: "an intro to the module for the guest users. fire it
@@ -1421,7 +1421,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // the 12 days alpha opens on the browser and its 12 Days window (Mark, 20 Dec 2026: "the start screen is an unneeded
     // distraction"); the Quick setup still comes first on a new install
     boolean show = (on || fresh || setup || guest()) && !(alpha() && alphaDays() != null && !setup);   // the Guest: its welcome every time (core GuestIntro)
-    Runnable open = setup ? () -> showQuickSetup(true) : guest() ? () -> showGuestWelcome(this::showFront) : this::showFront;
+    Runnable open = setup ? () -> showQuickSetup(true) : guest() ? () -> showGuestWelcome(this::showFront) : this::frontOrBrowser;
     // never left on the empty card: should the Start Screen fail to open, the scenario browser shows instead
     Runnable door = () -> { try { open.run(); } catch (RuntimeException | LinkageError e) { e.printStackTrace(); show("start"); } };   // (showStart and showGuestStart have made the card)
     // the alpha's notice first, once (Mark, 16 Nov 2026: accept to play, or quit); then the Quick setup on a new install,
@@ -1452,7 +1452,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** A game arriving (opened, or from the server) leaves the Start Screen. */
   void closeFrontDoor() { if (frontCard != null && frontCard.isShowing()) show(game != null ? "game" : startCard != null ? "start" : "empty"); }
   /** Help › About and the Mac's About open the slim About; the start-up path opens the Start Screen. */
-  void showAbout(boolean intro) { if (intro) showFront(); else showAboutPage(); }
+  void showAbout(boolean intro) { if (intro && !noStartScreen()) showFront(); else showAboutPage(); }
+  /** The 12 days alpha shows no Start Screen by itself (Mark, 20 Dec 2026: "for 12 days, I don't want to see the normal
+   *  start screen"): the module opens on the scenario browser, whose ‹ Start Screen button still leads there. */
+  boolean noStartScreen() { return alpha() && alphaDays() != null; }
+  /** Where the module goes by itself (after the Quick setup, at start-up): the Start Screen, or in the 12 days alpha the
+   *  scenario browser. */
+  void frontOrBrowser() { if (!noStartScreen()) showFront(); else if (game == null && startCard != null) show("start"); else browseFromFront(); }
   java.awt.image.BufferedImage aboutPicture() {
     // the stream closed once read (ImageIO.read does not close it): an archive stream left open holds the module file's
     // read lock, and VASSAL's quit then waited for ever to close the module (the exit hang, Rolica playtest, 13 Nov 2026)
@@ -2261,7 +2267,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       c.stop();
       for (java.awt.Window w : java.awt.Window.getWindows()) if (w.isShowing() && w instanceof java.awt.Dialog && ((java.awt.Dialog) w).isModal()) { LOG.info("CCNue: start-up: \"" + ((java.awt.Dialog) w).getTitle() + "\" is up; the Start Screen follows it"); return; }
       LOG.warn("CCNue: start-up: the window was still empty after " + (System.currentTimeMillis() - t0) + " ms; showing the Start Screen");
-      try { if (startCard == null) showStart(); else showFront(); } catch (RuntimeException | LinkageError ex) { LOG.error("CCNue: start-up: Start Screen failed", ex); show("start"); }
+      try { if (startCard == null) showStart(); else frontOrBrowser(); } catch (RuntimeException | LinkageError ex) { LOG.error("CCNue: start-up: Start Screen failed", ex); show("start"); }
     });
     c.start();
   }

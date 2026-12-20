@@ -42,7 +42,7 @@ final class RuleTypes {
   static final String[][] OBJ = { { "temporary", "OBJ_TEMPORARY" }, { "permanent", "OBJ_PERMANENT" }, { "majority", "OBJ_MAJORITY" },
       { "group", "OBJ_GROUP" }, { "turnstart", "OBJ_TURN_START" }, { "clear", "OBJ_CLEAR" }, { "eachclear", "OBJ_CLEAR" } };
 
-  private static final Map<Scenario, Set<String>> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
+  static final Map<Scenario, Set<String>> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
   /** The rule types of a scenario (its keys), in the order of its text. */
   static Set<String> of(Scenario s) {
     Set<String> c = CACHE.get(s); if (c != null) return c;

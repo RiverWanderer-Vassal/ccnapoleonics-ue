@@ -5,7 +5,8 @@ module/testing intro/tutorial only (say xmas eve) then 1,2,3 etc games per day f
 the previous step"). The module holds no scenario: this takes every scenario file out of <vmod>/ccnue/scenarios, and
 locks each day's (its .txt and .notes.txt) with that day's key into <out dir> for the Fair Play service's R2 storage
 (core ccue.vassal.AlphaDays downloads them). In the module: index.txt and catalogue.tsv cut to the days' scenarios (so
-the browser can name them), ccnue/alpha.txt, and ccnue/alpha-days.txt (the calendar, for the browser's "Day of
+the browser can name them), ccnue/alpha-digest.txt (each one's heading, armies and rule types, for the browser's
+filters), ccnue/alpha.txt, and ccnue/alpha-days.txt (the calendar, for the browser's "Day of
 Christmas" grouping). In <out dir>: the locked files, upload.sh (wrangler r2 object put, each file) and ALPHA-days.json
 (the service's ALPHA.CCNue.days). Keys missing from the keys file (s0, d1..d12) are made and written back to it.
   days.py <vmod dir> <keys json> <java classpath with core> <days.txt> <out dir>
@@ -48,6 +49,9 @@ for c in codes:
                         os.path.join(out, f + ".enc")], check=True)
         locked.append(f + ".enc")
 if missing: sys.exit("missing scenario files: " + ", ".join(missing))
+# the browser's filters and groupings find a locked battle by its heading, armies and rule types (ccnue.ui.AlphaDigest;
+# Mark, 20 Dec 2026: "other scenarios are not listing in filters eg.. Epic"): no battlefield, set-up or rule text
+subprocess.run(["java", "-cp", cp, "ccnue.ui.AlphaDigest", sc, os.path.join(vmod, "ccnue", "alpha-digest.txt")] + codes, check=True)
 for f in os.listdir(sc):
     if f.endswith(".txt") and f != "index.txt": os.remove(os.path.join(sc, f))
 open(os.path.join(sc, "index.txt"), "w").write("\n".join(codes) + "\n")
