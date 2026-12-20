@@ -3036,6 +3036,7 @@
  "ui.report.copy": "Kopiér oplysninger",
  "ui.report.cancel": "Annuller",
  "ui.report.prepareFailed": "Ikke alle filer kunne klargøres: {0}",
+ "ui.report.kindTranslation": "En oversættelse er forkert (tekst vist på dit sprog)",
  "ui.box.base": "Grundspil",
  "ui.box.head": "Commands & Colors: Napoleonics fra GMT Games. Klik på en æske for at åbne dens side hos GMT.",
  "ui.box.open": "{0}: åbn dens side hos GMT Games",
@@ -3284,6 +3285,7 @@
  "ui.feedback.kind.display": "Visningen",
  "ui.feedback.kind.idea": "En idé",
  "ui.feedback.kind.other": "Noget andet",
+ "ui.feedback.kind.translation": "En oversættelse er forkert",
  "ui.prefs.diceMode": "Terninger",
  "ui.prefs.diceLegacy": "v4: terningbånd, ingen antal vist",
  "ui.prefs.diceModerated": "v5: én Slå-knap, antal vist",
@@ -4603,5 +4605,10 @@
  "ui.train.introFull": "Disse lektioner lærer dig det, slaget bruger. Tag dem først, eller spil nu:",
  "ui.train.take": "Tag lektionerne",
  "ui.train.anyway": "Spil alligevel",
- "ui.train.later": "Ikke nu"
+ "ui.train.later": "Ikke nu",
+ "ui.translate.intro": "Kopiér teksten nøjagtigt, som modulet viser den, og skriv så, hvordan den burde lyde. Sprog:",
+ "ui.translate.shown": "Teksten, som den vises nu:",
+ "ui.translate.suggested": "Sådan burde den lyde:",
+ "ui.translate.needBoth": "Udfyld begge: teksten, som den vises nu, og hvordan den burde lyde.",
+ "ui.translate.note": "Andet (valgfrit):"
 }

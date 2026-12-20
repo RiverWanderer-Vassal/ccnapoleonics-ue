@@ -3036,6 +3036,7 @@
  "ui.report.copy": "复制详情",
  "ui.report.cancel": "取消",
  "ui.report.prepareFailed": "部分文件无法准备：{0}",
+ "ui.report.kindTranslation": "翻译有误（以你的语言显示的文字）",
  "ui.box.base": "基础游戏",
  "ui.box.head": "GMT Games 出品的 Commands & Colors: Napoleonics。点击盒子即可打开它在 GMT 的页面。",
  "ui.box.open": "{0}：打开它在 GMT Games 的页面",
@@ -3284,6 +3285,7 @@
  "ui.feedback.kind.display": "显示",
  "ui.feedback.kind.idea": "建议",
  "ui.feedback.kind.other": "其他",
+ "ui.feedback.kind.translation": "翻译有误",
  "ui.prefs.diceMode": "骰子",
  "ui.prefs.diceLegacy": "v4：骰子栏，不显示骰子数",
  "ui.prefs.diceModerated": "v5：单个掷骰按钮，显示骰子数",
@@ -4603,5 +4605,10 @@
  "ui.train.introFull": "这些课程讲解这场战役用到的内容。可以先学，也可以现在就玩：",
  "ui.train.take": "去上课",
  "ui.train.anyway": "仍然开始",
- "ui.train.later": "以后再说"
+ "ui.train.later": "以后再说",
+ "ui.translate.intro": "请完全按照模块显示的样子复制文字，然后写出正确的说法。语言：",
+ "ui.translate.shown": "现在显示的文字：",
+ "ui.translate.suggested": "正确的说法：",
+ "ui.translate.needBoth": "请两项都填写：现在显示的文字，以及正确的说法。",
+ "ui.translate.note": "其他（可选）："
 }

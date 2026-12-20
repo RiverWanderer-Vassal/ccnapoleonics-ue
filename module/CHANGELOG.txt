@@ -1,3 +1,12 @@
+0.1.453 (20 Dec 2026) - Alpha: the 12 Days window first; every battle comes; wrong translations reported
+- The 12 Days of Christmas window opens first at every start of the alpha (Mark: "the is what should open
+  proceedings"), not only while the Christmas Eve lessons are unfinished.
+- A battle file that fails to download no longer stops the others, and the browser refreshes as files arrive (Mark:
+  "some scenarios are in the catalogue others still get the green screen treatment").
+- Feedback… and Help › Report an issue… have "A translation is wrong": the words exactly as shown, how they should
+  read, and the language, which the tracker checks by itself (the module text found, what fills in kept); the meaning
+  is checked at triage (Mark, 20 Dec 2026). Core v0.109.1.
+
 0.1.452 (20 Dec 2026) - Alpha: plainer wording, no Start Screen, every filter finds the 12 days
 - The 12 days alpha never opens the Start Screen by itself (Mark: "for 12 days, I don't want to see the normal start
   screen"): after the Quick setup, at start-up and from About it goes to the scenario browser. Its ‹ Start Screen

@@ -117,17 +117,28 @@ public final class AlphaDays {
     last = st;
     // every step whose key came (from service 0.6.28 all of them: the battles show in full before their day; the module
     // starts only an open step's battles, see Status.open)
+    // one file that fails is tried again next time; the others still come (Mark, 20 Dec 2026: "some scenarios are in
+    // the catalogue others still get the green screen treatment")
+    int got = 0; Exception first = null;
     for (Step s : st.steps) if (s.open || st.keys.containsKey(s.id)) for (String code : s.scenarios) for (String n : new String[] { code + ".txt", code + ".notes.txt" }) {
       File f = new File(dir, n + ".enc");
       if (f.isFile() && f.length() > 0) continue;
       byte[] b;
-      try { b = file(url, secret, n); } catch (DiceService.Refused r) { if (r.status == 404) continue; throw r; }
+      try { b = file(url, secret, n); }
+      catch (DiceService.Refused r) { if (r.status == 404) continue; if (r.status == 401 || r.status == 403) throw r; if (first == null) first = r; continue; }
+      catch (Exception e) { if (first == null) first = e; continue; }
       File t = new File(dir, n + ".enc.tmp"); Files.write(t.toPath(), b);
       Files.move(t.toPath(), f.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+      got++;
     }
+    downloaded = got; failed = first;
     return st;
   }
 
+  /** Files the last sync downloaded (the game refreshes its list when any came), and the first that failed, or null. */
+  private volatile int downloaded; private volatile Exception failed;
+  public int downloaded() { return downloaded; }
+  public Exception failed() { return failed; }
   private byte[] file(String url, String secret, String name) throws Exception {
     HttpResponse<byte[]> res = HTTP.send(req(url, "/alpha/file", body(secret, "\"name\":" + q(name))), HttpResponse.BodyHandlers.ofByteArray());
     if (res.statusCode() != 200) throw new DiceService.Refused(res.statusCode(), error(new String(res.body(), StandardCharsets.UTF_8), res.statusCode()));

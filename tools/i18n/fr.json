@@ -3036,6 +3036,7 @@
  "ui.report.copy": "Copier les détails",
  "ui.report.cancel": "Annuler",
  "ui.report.prepareFailed": "Tous les fichiers n'ont pas pu être préparés : {0}",
+ "ui.report.kindTranslation": "Une traduction est fausse (texte affiché dans votre langue)",
  "ui.box.base": "Jeu de base",
  "ui.box.head": "Commands & Colors: Napoleonics, chez GMT Games. Cliquez sur une boîte pour ouvrir sa page chez GMT.",
  "ui.box.open": "{0} : ouvrir sa page chez GMT Games",
@@ -3284,6 +3285,7 @@
  "ui.feedback.kind.display": "L'affichage",
  "ui.feedback.kind.idea": "Une idée",
  "ui.feedback.kind.other": "Autre chose",
+ "ui.feedback.kind.translation": "Une traduction est fausse",
  "ui.prefs.diceMode": "Dés",
  "ui.prefs.diceLegacy": "v4 : ruban de dés, aucun nombre de dés affiché",
  "ui.prefs.diceModerated": "v5 : un bouton Lancer, nombre de dés affiché",
@@ -4603,5 +4605,10 @@
  "ui.train.introFull": "Ces leçons enseignent ce qu'utilise cette bataille. Suivez-les d'abord, ou jouez maintenant :",
  "ui.train.take": "Suivre les leçons",
  "ui.train.anyway": "Jouer quand même",
- "ui.train.later": "Pas maintenant"
+ "ui.train.later": "Pas maintenant",
+ "ui.translate.intro": "Copiez le texte exactement tel que le module l'affiche, puis écrivez ce qu'il devrait dire. Langue :",
+ "ui.translate.shown": "Le texte affiché maintenant :",
+ "ui.translate.suggested": "Ce qu'il devrait dire :",
+ "ui.translate.needBoth": "Remplissez les deux : le texte affiché maintenant, et ce qu'il devrait dire.",
+ "ui.translate.note": "Autre chose (facultatif) :"
 }

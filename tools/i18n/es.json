@@ -3036,6 +3036,7 @@
  "ui.report.copy": "Copiar datos",
  "ui.report.cancel": "Cancelar",
  "ui.report.prepareFailed": "No se pudieron preparar todos los archivos: {0}",
+ "ui.report.kindTranslation": "Una traducción es incorrecta (texto mostrado en tu idioma)",
  "ui.box.base": "Juego básico",
  "ui.box.head": "Commands & Colors: Napoleonics, de GMT Games. Haz clic en una caja para abrir su página en GMT.",
  "ui.box.open": "{0}: abrir su página en GMT Games",
@@ -3284,6 +3285,7 @@
  "ui.feedback.kind.display": "La visualización",
  "ui.feedback.kind.idea": "Una idea",
  "ui.feedback.kind.other": "Otra cosa",
+ "ui.feedback.kind.translation": "Una traducción es incorrecta",
  "ui.prefs.diceMode": "Dados",
  "ui.prefs.diceLegacy": "v4: cinta de dados, sin número de dados",
  "ui.prefs.diceModerated": "v5: un botón Tirar, con número de dados",
@@ -4603,5 +4605,10 @@
  "ui.train.introFull": "Estas lecciones enseñan lo que usa esta batalla. Hazlas antes o juega ya:",
  "ui.train.take": "Hacer las lecciones",
  "ui.train.anyway": "Jugar igualmente",
- "ui.train.later": "Ahora no"
+ "ui.train.later": "Ahora no",
+ "ui.translate.intro": "Copia el texto tal como lo muestra el módulo y luego escribe cómo debería decir. Idioma:",
+ "ui.translate.shown": "El texto que se muestra ahora:",
+ "ui.translate.suggested": "Cómo debería decir:",
+ "ui.translate.needBoth": "Rellena los dos: el texto que se muestra ahora y cómo debería decir.",
+ "ui.translate.note": "Algo más (opcional):"
 }
