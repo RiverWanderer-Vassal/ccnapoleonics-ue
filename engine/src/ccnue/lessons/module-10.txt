@@ -7,7 +7,7 @@ rules: Using the module
 where: module
 
 step:
-open: front
+open: browser
 say: Stuck on a rule, or on the module? <b>Help › Rules</b> opens GMT's rule books, and <b>Help › Ask AI</b> opens an AI
 say: notebook in your browser (a Google account is needed): <b>Ask about the rules…</b> knows the rules of the game you are
 say: playing, <b>Ask about using this module…</b> knows this module. Each copies a line saying what you are playing:
@@ -37,7 +37,9 @@ step:
 say: When you close a game, finished or not, the module offers to send a <b>test report</b>: the result, the logs and
 say: every comment, so each game can be checked and replayed. Press <b>Send</b>, with a line on how it went if you like:
 say: one report a game is enough, so once one player has sent it, the other is not asked. To share a finished battle
-say: with other players, <b>Report a game</b> on the Start Screen makes a battle report with pictures.
+say: with other players, <b>Report a game</b> on the Start Screen makes a battle report with pictures. The Start Screen
+say: normally opens when the module starts (not in the 12 Days of Christmas trial): from the scenario browser, the
+say: <b>‹ Start Screen</b> button at its top left takes you there.
 
 try:
 say: Open <b>Help › Submit</b> and choose <b>A feature request…</b>: close it without sending if you have nothing to
