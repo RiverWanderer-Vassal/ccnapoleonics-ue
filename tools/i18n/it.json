@@ -3036,6 +3036,7 @@
  "ui.report.copy": "Copia i dettagli",
  "ui.report.cancel": "Annulla",
  "ui.report.prepareFailed": "Non è stato possibile preparare tutti i file: {0}",
+ "ui.report.kindTranslation": "Una traduzione è sbagliata (testo mostrato nella tua lingua)",
  "ui.box.base": "Gioco base",
  "ui.box.head": "Commands & Colors: Napoleonics di GMT Games. Fai clic su una scatola per aprire la sua pagina su GMT.",
  "ui.box.open": "{0}: apri la sua pagina su GMT Games",
@@ -3284,6 +3285,7 @@
  "ui.feedback.kind.display": "La visualizzazione",
  "ui.feedback.kind.idea": "Un'idea",
  "ui.feedback.kind.other": "Altro",
+ "ui.feedback.kind.translation": "Una traduzione è sbagliata",
  "ui.prefs.diceMode": "Dadi",
  "ui.prefs.diceLegacy": "v4: barra dei dadi, nessun numero di dadi",
  "ui.prefs.diceModerated": "v5: un pulsante Tira, numero di dadi mostrato",
@@ -4603,5 +4605,10 @@
  "ui.train.introFull": "Queste lezioni insegnano ciò che usa questa battaglia. Seguile prima, o gioca ora:",
  "ui.train.take": "Segui le lezioni",
  "ui.train.anyway": "Gioca comunque",
- "ui.train.later": "Non ora"
+ "ui.train.later": "Non ora",
+ "ui.translate.intro": "Copia il testo esattamente come lo mostra il modulo, poi scrivi come dovrebbe essere. Lingua:",
+ "ui.translate.shown": "Il testo mostrato ora:",
+ "ui.translate.suggested": "Come dovrebbe essere:",
+ "ui.translate.needBoth": "Compila entrambi: il testo mostrato ora e come dovrebbe essere.",
+ "ui.translate.note": "Altro (facoltativo):"
 }

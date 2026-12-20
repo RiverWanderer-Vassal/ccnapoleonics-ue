@@ -138,7 +138,7 @@ final class AlphaDaysWindow {
         st = days.last(); note = st != null ? t("ui.alpha.d.offline") : t("ui.alpha.d.offlineNone");
       }
       final AlphaDays.Status fs = st; final String fn = note; final boolean fo = out;
-      final boolean ch = !before.equals(waves());
+      final boolean ch = !before.equals(waves()) || days.downloaded() > 0;
       SwingUtilities.invokeLater(() -> {
         signedOut = fo;
         if (ch && changed != null) changed.run();

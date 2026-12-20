@@ -3036,6 +3036,7 @@
  "ui.report.copy": "Angaben kopieren",
  "ui.report.cancel": "Abbrechen",
  "ui.report.prepareFailed": "Nicht alle Dateien konnten vorbereitet werden: {0}",
+ "ui.report.kindTranslation": "Eine Übersetzung ist falsch (Text in deiner Sprache)",
  "ui.box.base": "Grundspiel",
  "ui.box.head": "Commands & Colors: Napoleonics von GMT Games. Klicke auf eine Schachtel, um ihre Seite bei GMT zu öffnen.",
  "ui.box.open": "{0}: Seite bei GMT Games öffnen",
@@ -3284,6 +3285,7 @@
  "ui.feedback.kind.display": "Die Anzeige",
  "ui.feedback.kind.idea": "Eine Idee",
  "ui.feedback.kind.other": "Etwas anderes",
+ "ui.feedback.kind.translation": "Eine Übersetzung ist falsch",
  "ui.prefs.diceMode": "Würfel",
  "ui.prefs.diceLegacy": "v4: Würfelleiste, keine Würfelzahlen",
  "ui.prefs.diceModerated": "v5: eine Würfeln-Schaltfläche, Würfelzahlen angezeigt",
@@ -4603,5 +4605,10 @@
  "ui.train.introFull": "Diese Lektionen lehren, was diese Schlacht nutzt. Nimm sie zuerst oder spiele jetzt:",
  "ui.train.take": "Lektionen nehmen",
  "ui.train.anyway": "Trotzdem spielen",
- "ui.train.later": "Nicht jetzt"
+ "ui.train.later": "Nicht jetzt",
+ "ui.translate.intro": "Kopiere den Text genau so, wie das Modul ihn zeigt, und schreibe dann, wie er lauten sollte. Sprache:",
+ "ui.translate.shown": "Der Text, wie er jetzt angezeigt wird:",
+ "ui.translate.suggested": "So sollte er lauten:",
+ "ui.translate.needBoth": "Bitte fülle beides aus: den Text, wie er jetzt angezeigt wird, und wie er lauten sollte.",
+ "ui.translate.note": "Sonst noch etwas (optional):"
 }

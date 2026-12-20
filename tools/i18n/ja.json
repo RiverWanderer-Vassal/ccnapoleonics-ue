@@ -3036,6 +3036,7 @@
  "ui.report.copy": "詳細をコピー",
  "ui.report.cancel": "キャンセル",
  "ui.report.prepareFailed": "一部のファイルを準備できませんでした：{0}",
+ "ui.report.kindTranslation": "翻訳が間違っている（あなたの言語で表示される文）",
  "ui.box.base": "基本ゲーム",
  "ui.box.head": "GMT Games の Commands & Colors: Napoleonics。箱をクリックすると GMT のページが開きます。",
  "ui.box.open": "{0}：GMT Games のページを開く",
@@ -3284,6 +3285,7 @@
  "ui.feedback.kind.display": "表示",
  "ui.feedback.kind.idea": "アイデア",
  "ui.feedback.kind.other": "その他",
+ "ui.feedback.kind.translation": "翻訳が間違っている",
  "ui.prefs.diceMode": "ダイス",
  "ui.prefs.diceLegacy": "v4：ダイスリボン、ダイス数は表示しない",
  "ui.prefs.diceModerated": "v5：「振る」ボタン1つ、ダイス数を表示",
@@ -4603,5 +4605,10 @@
  "ui.train.introFull": "これらのレッスンでこの戦いで使う内容を学べます。先に受けるか、今すぐプレイできます：",
  "ui.train.take": "レッスンを受ける",
  "ui.train.anyway": "このままプレイ",
- "ui.train.later": "今はしない"
+ "ui.train.later": "今はしない",
+ "ui.translate.intro": "モジュールに表示されているとおりに文をコピーし、正しい文を書いてください。言語：",
+ "ui.translate.shown": "現在表示されている文：",
+ "ui.translate.suggested": "正しい文：",
+ "ui.translate.needBoth": "両方を入力してください：現在表示されている文と、正しい文。",
+ "ui.translate.note": "その他（任意）："
 }

@@ -3036,6 +3036,7 @@
  "ui.report.copy": "Copy details",
  "ui.report.cancel": "Cancel",
  "ui.report.prepareFailed": "The files could not all be prepared: {0}",
+ "ui.report.kindTranslation": "A translation is wrong (words shown in your language)",
  "ui.box.base": "Base Game",
  "ui.box.head": "Commands & Colors: Napoleonics from GMT Games. Click a box to open its page at GMT.",
  "ui.box.open": "{0}: open its page at GMT Games",
@@ -3284,6 +3285,7 @@
  "ui.feedback.kind.display": "The display",
  "ui.feedback.kind.idea": "An idea",
  "ui.feedback.kind.other": "Something else",
+ "ui.feedback.kind.translation": "A translation is wrong",
  "ui.prefs.diceMode": "Dice",
  "ui.prefs.diceLegacy": "v4: dice ribbon, no dice counts shown",
  "ui.prefs.diceModerated": "v5: one Roll button, dice counts shown",
@@ -4603,5 +4605,10 @@
  "ui.train.introFull": "These lessons teach what this battle uses. Take them first, or play now:",
  "ui.train.take": "Take the lessons",
  "ui.train.anyway": "Play anyway",
- "ui.train.later": "Not now"
+ "ui.train.later": "Not now",
+ "ui.translate.intro": "Copy the words exactly as the module shows them, then write how they should read. Language:",
+ "ui.translate.shown": "The words shown now:",
+ "ui.translate.suggested": "How they should read:",
+ "ui.translate.needBoth": "Please fill in both: the words shown now, and how they should read.",
+ "ui.translate.note": "Anything else (optional):"
 }

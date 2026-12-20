@@ -3036,6 +3036,7 @@
  "ui.report.copy": "Gegevens kopiëren",
  "ui.report.cancel": "Annuleren",
  "ui.report.prepareFailed": "Niet alle bestanden konden worden klaargezet: {0}",
+ "ui.report.kindTranslation": "Een vertaling klopt niet (tekst in jouw taal)",
  "ui.box.base": "Basisspel",
  "ui.box.head": "Commands & Colors: Napoleonics van GMT Games. Klik op een doos om de pagina bij GMT te openen.",
  "ui.box.open": "{0}: open de pagina bij GMT Games",
@@ -3284,6 +3285,7 @@
  "ui.feedback.kind.display": "De weergave",
  "ui.feedback.kind.idea": "Een idee",
  "ui.feedback.kind.other": "Iets anders",
+ "ui.feedback.kind.translation": "Een vertaling klopt niet",
  "ui.prefs.diceMode": "Dobbelstenen",
  "ui.prefs.diceLegacy": "v4: dobbelsteenbalk, geen aantallen getoond",
  "ui.prefs.diceModerated": "v5: één Gooi-knop, aantallen getoond",
@@ -4603,5 +4605,10 @@
  "ui.train.introFull": "Deze lessen leren wat deze veldslag gebruikt. Volg ze eerst, of speel nu:",
  "ui.train.take": "Lessen volgen",
  "ui.train.anyway": "Toch spelen",
- "ui.train.later": "Niet nu"
+ "ui.train.later": "Niet nu",
+ "ui.translate.intro": "Kopieer de tekst precies zoals de module hem toont en schrijf daarna hoe hij zou moeten luiden. Taal:",
+ "ui.translate.shown": "De tekst zoals die nu wordt getoond:",
+ "ui.translate.suggested": "Hoe hij zou moeten luiden:",
+ "ui.translate.needBoth": "Vul beide in: de tekst zoals die nu wordt getoond, en hoe hij zou moeten luiden.",
+ "ui.translate.note": "Nog iets anders (optioneel):"
 }
