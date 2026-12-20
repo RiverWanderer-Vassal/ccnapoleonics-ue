@@ -19,14 +19,28 @@ point: name:coach.browser.search
 say: To find a battle quickly, type part of its name, its code, a year or a commander in the <b>Search</b> box: try <i>Rolica</i>.
 wait: browser.search
 todo: Click in the <b>Search</b> box above the list and type <i>Rolica</i>.
-done: The list now shows only the battles that match. Clear the box to see them all again.
+done: The list now shows only the battles that match.
+
+step:
+point: name:coach.browser.search
+say: A search stays until you clear it, and while it is there the list hides every other battle. Clear the <b>Search</b> box now.
+wait: browser.clear
+todo: Delete the text in the <b>Search</b> box.
+done: Every battle is listed again.
 
 step:
 point: name:coach.browser.format name:coach.browser.length
 say: The <b>All / Standard / EPIC / Grand Battles</b> bar and the <b>Length</b> and <b>Balance</b> filters narrow the list: the format, how long a battle usually lasts, and how even it is. Choose a length.
 wait: browser.filter
 todo: Above the list, click <b>Length</b> and choose any length.
-done: Filters and search work together. Set them back to <i>All</i> when you are done.
+done: Filters and search work together.
+
+step:
+point: name:coach.browser.length
+say: Like a search, a filter stays until you set it back. Set <b>Length</b> back to <i>Any</i>.
+wait: browser.clear
+todo: Click <b>Length</b> and choose <i>Any</i>.
+done: Every battle is listed again. If the list ever looks short, check the Search box and the filters.
 
 step:
 open: browser.reset
@@ -38,7 +52,7 @@ done: The same tours are offered when a game starts.
 
 step:
 point: name:coach.browser.players
-say: <b>Players</b> chooses your side: one army, or both (playing solo). When you play one side alone, <b>Opponent</b> chooses who plays the other: the computer, or another person.
+say: Under <b>Players</b>, choose your side: one army, or both (playing solo). When you play one side alone, use the <b>Opponent</b> list to choose who plays the other side: the computer, or another person.
 
 step:
 point: key:ui.browser.manualStart
@@ -49,9 +63,9 @@ point: key:ui.browser.start
 say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
 
 try:
-say: Find the battle of <b>Vimeiro</b> (search for it) and take its <b>Objectives</b> tour. Then press <b>Finish</b>.
+say: Find the battle of <b>Bussaco</b> (search for it) and take its <b>Objectives</b> tour. Then press <b>Finish</b>.
 point: name:coach.browser.search key:ui.browser.tours.objectives
 goal: seen browser.search and seen click:key:ui.browser.tours.objectives
-hint: Type <i>Vim</i> in the Search box, then click the battle in the list.
+hint: Type <i>Bus</i> in the Search box, then click the battle in the list.
 hint: The <b>Objectives</b> button is under the preview.
 success: You can find any battle and see what makes it special before you play it.
