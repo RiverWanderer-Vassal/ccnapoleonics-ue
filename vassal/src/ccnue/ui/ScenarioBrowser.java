@@ -685,7 +685,7 @@ public final class ScenarioBrowser extends JPanel {
     balanceFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); });
     balanceFilter.setName("coach.browser.balance");
     formatFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.fmtTip"))); lengthFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.lenTip")));
-    formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); }); lengthFilter.addActionListener(e -> { rebuild(); Coach.signal(lengthFilter.getSelectedIndex() == 0 ? "browser.lengthAny" : "browser.filter"); clearSignal(); });
+    formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); }); lengthFilter.addActionListener(e -> { rebuild(); if (lengthFilter.getSelectedIndex() == 0) Coach.signal("browser.lengthAny"); else { Coach.signal("browser.filter"); Coach.signal("browser.length"); } clearSignal(); });
     search.setName("coach.browser.search"); tree.setName("coach.browser.list"); lengthFilter.setName("coach.browser.length");   // the module tutorial's anchors
     // the format as four segments (All / Standard / Epic / Grand), kept in step with the list's filter
     JPanel fseg = new JPanel(new GridLayout(1, 0, 0, 0)); fseg.setOpaque(false); ButtonGroup fg = new ButtonGroup();
@@ -716,8 +716,11 @@ public final class ScenarioBrowser extends JPanel {
     tree.addTreeSelectionListener(e -> {
       Object o = e.getPath().getLastPathComponent();
       Object u = o instanceof DefaultMutableTreeNode ? ((DefaultMutableTreeNode) o).getUserObject() : null;
-      if (u instanceof Item && ((Item) u).l != null) { selectLocked(((Item) u).l); Coach.signal("browser.select"); }
-      else if (u instanceof Item) { select(((Item) u).s); Coach.signal("browser.select"); }   // the module tutorial
+      // the tutorial hears of the player's own choice only, not of the list choosing a battle itself (a lesson's reset)
+      java.awt.AWTEvent ev0 = java.awt.EventQueue.getCurrentEvent();
+      boolean own = ev0 instanceof java.awt.event.MouseEvent || ev0 instanceof java.awt.event.KeyEvent;
+      if (u instanceof Item && ((Item) u).l != null) { selectLocked(((Item) u).l); if (own) Coach.signal("browser.select"); }
+      else if (u instanceof Item) { select(((Item) u).s); if (own) Coach.signal("browser.select"); }   // the module tutorial
     });
     // a group opened is enough for the tutorial's first step (Mark, 20 Dec 2026: "too pedantic. I opened, I am good to go")
     tree.addTreeExpansionListener(new javax.swing.event.TreeExpansionListener() {
@@ -1885,6 +1888,7 @@ public final class ScenarioBrowser extends JPanel {
   }
   public static void tutorialReset() {
     ScenarioBrowser b = latest.get(); if (b == null) return;
+    if (b.tourStep >= 0) b.tour(-1);   // a tour still running ends (its buttons come back)
     if (!b.search.getText().isEmpty()) b.search.setText("");   // no search left over either
     boolean f = b.formatFilter.getSelectedIndex() != 0 || b.lengthFilter.getSelectedIndex() != 0 || b.balanceFilter.getSelectedIndex() != 0 || !b.ruleFilter.isEmpty();
     if (f) { b.formatFilter.setSelectedIndex(0); b.lengthFilter.setSelectedIndex(0); b.balanceFilter.setSelectedIndex(0); b.setRuleFilter("", false); b.rebuild(); }

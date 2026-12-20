@@ -45,14 +45,14 @@ step:
 say: Click an ordered unit to <b>pick it up</b>: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
 todo: Click the Line Infantry unit on the left of the pair, then click a lit hex.
 free: MOVE
-wait: move.shown
+wait: move.shown or move.changed
 done: The unit stands on its new hex, still picked up: its move is not made yet.
 
 step:
 say: Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
 todo: Click a different lit hex for the same unit.
 free: MOVE
-wait: move.changed
+wait: move.changed or move.shown
 done: You may do this as often as you like until the move is made.
 
 step:
@@ -64,7 +64,7 @@ done: The Line Infantry's move is made. The cavalry is still picked up.
 
 step:
 say: To take your last action back, press <b>◀ Back</b>, among the action buttons, or the <b>left curly arrow</b> at the bottom right (Ctrl/Cmd + Z does the same). The cavalry goes back where it stood.
-todo: Press <b>◀ Back</b> or the left curly arrow. (If no unit is waiting on a new hex, move one first.)
+todo: Press <b>◀ Back</b> or the left curly arrow. (If <b>◀ Back</b> is grey, pick up a unit and click a lit hex first.)
 free: MOVE
 wait: undo
 done: Each press takes back one more action, as far back as the last dice roll or card drawn: those stay. The right curly arrow puts an action back.

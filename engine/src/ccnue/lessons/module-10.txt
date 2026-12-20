@@ -46,4 +46,4 @@ say: Open <b>Help › Submit</b> and choose <b>A feature request…</b>: close i
 say: ask for yet. Then press <b>Finish</b>.
 goal: seen report.submit
 hint: Submit is in the Help menu, below Rules and Ask AI.
-success: Thank you: every report and idea makes the module better. Try the Practice exercises next, or the rules course if you are new to the game.
+success: Thank you: every report and idea makes the module better. In the 12 Days trial that is the Christmas Eve training done: the <b>12 Days of Christmas</b> window shows what opens next. Otherwise, try the Practice exercises next, or the rules course if you are new to the game.
