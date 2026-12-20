@@ -100,13 +100,13 @@ public final class AlphaAccess {
   static final String PRIVACY_HEAD = "The 12 days alpha";
   static final String PRIVACY = "To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (the battle and the result, checked against the game's secure dice). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.";
   /** The developer's file (Mark, 20 Dec 2026: "a hidden file that a developer establishes in the module's parent
-   *  folder, and is not part of the distributed build"): with {@code .ccue-developer} beside the .vmod, a days alpha
+   *  folder, and is not part of the distributed build"): with {@code ccue-developer.txt} beside the .vmod, a days alpha
    *  offers Have a code? (signed in). It only shows the button: the service still checks every code. */
-  public static final String DEVELOPER_FILE = ".ccue-developer";
+  public static final String DEVELOPER_FILE = "ccue-developer.txt";   // a plain file (Mark: it need not be hidden; v0.106.4)
   public static boolean developer() {
     try {
       java.nio.file.Path m = java.nio.file.Paths.get(VASSAL.build.GameModule.getGameModule().getDataArchive().getName()).toAbsolutePath().getParent();
-      return m != null && java.nio.file.Files.exists(m.resolve(DEVELOPER_FILE));
+      return m != null && (java.nio.file.Files.exists(m.resolve(DEVELOPER_FILE)) || java.nio.file.Files.exists(m.resolve(".ccue-developer")));
     } catch (Throwable e) { return Boolean.getBoolean("ccue.developer"); }
   }
   public static String t(Strings strings, String key, Object... args) {

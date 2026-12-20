@@ -5,7 +5,7 @@
   lessons finished, alpha games played) and that it is deleted by 6 April 2027 (Mark: "please keep track of the
   deletion deadlines"). 11 languages (core v0.106.0).
 - Mark: "Have a code?" "should not even appear until the account is logged in"; tooltip "Developer access"; shown only
-  with a hidden file `.ccue-developer` beside the .vmod, never part of the build (core v0.106.1 to v0.106.3). The
+  with a file `ccue-developer.txt` beside the .vmod, never part of the build (core v0.106.1 to v0.106.4). The
   server still checks every code.
 
 0.1.446 (20 Dec 2026) - Alpha: the "12 Days of C&C Napoleonics on Vassal" window

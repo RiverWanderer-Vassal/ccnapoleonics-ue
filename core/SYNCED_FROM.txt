@@ -1,1 +1,1 @@
-cc-ue-core v0.106.3 (892db4e): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
+cc-ue-core v0.106.4 (41a226c): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
