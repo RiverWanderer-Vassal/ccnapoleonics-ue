@@ -61,6 +61,7 @@ public final class AlphaAccess {
       { "ui.alpha.daysOffline", "The server could not be asked ({0}): this is the calendar as last heard." },
       { "ui.alpha.introDays", "<html><body style='width:440px'>This is an open alpha test build. Sign in with Discord to take part: its scenarios open day by day for every tester signed in.</body></html>" },
       { "ui.alpha.haveCode", "Have a code?" },
+      { "ui.alpha.haveCodeTip", "Developer access" },
       { "ui.alpha.daysRule", "A game counts once it is played to the end: then it counts for both players, against a friend or Bernabot." },
       { "ui.alpha.d.tagline", "Christmas Eve to Twelfth Night: a new day of battles every day" },
       { "ui.alpha.d.close", "Close" },
@@ -69,7 +70,7 @@ public final class AlphaAccess {
       { "ui.alpha.d.signInFirst", "Sign in with Discord to take part." },
       { "ui.alpha.d.notSignedIn", "Not signed in." },
       { "ui.alpha.d.notYet", "The alpha has not opened for this Discord account yet." },
-      { "ui.alpha.d.headSignIn", "Sign in with Discord to join the 12 days: your progress is kept with your account." },
+      { "ui.alpha.d.headSignIn", "Sign in with Discord to join the 12 days: your account keeps your progress on any computer, and each day opens once you have finished the one before." },
       { "ui.alpha.d.headCourse", "Your first step: the \"Using the module\" course. {0} of {1} lessons done; finish them all to open Day 1." },
       { "ui.alpha.d.startCourse", "Start the course" },
       { "ui.alpha.d.headGames", "Finish a game of Day {0} to open Day {2}: {1} to go." },
@@ -93,6 +94,20 @@ public final class AlphaAccess {
       { "ui.alpha.d.inMinutes", "in {0} min" },
     };
     for (String[] e : s) EN.put(e[0], e[1]);
+  }
+  /** Help › Privacy's section for the 12 days alpha (Mark, 20 Dec 2026: "somewhere, I assume we mention privacy and
+   *  discord needs?"); added while a days alpha runs ({@link AlphaDays}). */
+  static final String PRIVACY_HEAD = "The 12 days alpha";
+  static final String PRIVACY = "To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (the battle and the result, checked against the game's secure dice). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027.";
+  /** The developer's file (Mark, 20 Dec 2026: "a hidden file that a developer establishes in the module's parent
+   *  folder, and is not part of the distributed build"): with {@code .ccue-developer} beside the .vmod, a days alpha
+   *  offers Have a code? (signed in). It only shows the button: the service still checks every code. */
+  public static final String DEVELOPER_FILE = ".ccue-developer";
+  public static boolean developer() {
+    try {
+      java.nio.file.Path m = java.nio.file.Paths.get(VASSAL.build.GameModule.getGameModule().getDataArchive().getName()).toAbsolutePath().getParent();
+      return m != null && java.nio.file.Files.exists(m.resolve(DEVELOPER_FILE));
+    } catch (Throwable e) { return Boolean.getBoolean("ccue.developer"); }
   }
   public static String t(Strings strings, String key, Object... args) {
     String v = null;
@@ -163,8 +178,9 @@ public final class AlphaAccess {
     JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); row2.add(new JLabel(t(s, "ui.alpha.code"))); row2.add(code); row2.add(join);
     // The days alpha is open to everyone signed in (Mark, 20 Dec 2026: "Why still the code???"): the invite code box
     // waits behind "Have a code?" (for a maintainer's dry run or an invited group).
-    if (days != null) {
-      ReadableButton have = new ReadableButton(t(s, "ui.alpha.haveCode"));
+    if (days != null) row2.setVisible(false);
+    if (days != null && developer()) {
+      ReadableButton have = new ReadableButton(t(s, "ui.alpha.haveCode")); have.setToolTipText(t(s, "ui.alpha.haveCodeTip"));
       row1.add(have); row2.setVisible(false);
       have.addActionListener(e -> { row2.setVisible(true); have.setVisible(false); java.awt.Window w = SwingUtilities.getWindowAncestor(p); if (w != null) w.pack(); code.requestFocusInWindow(); });
     }
