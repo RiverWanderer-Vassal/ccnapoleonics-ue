@@ -180,8 +180,27 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         SwingUtilities.invokeLater(this::alphaRefreshed); }
       catch (Exception e) { java.util.logging.Logger.getLogger("ccnue.alpha").log(java.util.logging.Level.INFO, "game progress", e); } }, "ccnue-alpha-game").start();
   }
-  /** New steps may be open: the library is read again, so the browser shows them at once. */
-  void alphaRefreshed() { reloadScenarios(); }
+  /** New steps may be open, or keys gone: the library is read again and a browser already built is built afresh, so it
+   *  shows them at once (Mark, 20 Dec 2026: battles of days not open yet were listed in full from files and keys
+   *  held before server 0.6.29, until Vassal was restarted). */
+  void alphaRefreshed() { alphaPurge(); reloadScenarios(); rebuildBrowser(); }
+  /** The cached files of the steps not open to this player and with no key: not held before their day (they come
+   *  again when it opens; Mark, 20 Dec 2026: "I trust that file is not a playable scenario"). */
+  static void alphaPurge() {
+    ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
+    if (st == null) return;
+    java.io.File dir = ccue.vassal.AlphaDays.cacheDir("CCNue");
+    for (ccue.vassal.AlphaDays.Step s : st.steps) if (!s.open && !st.keys.containsKey(s.id))
+      for (String c : s.scenarios) for (String n : new String[] { c + ".txt.enc", c + ".notes.txt.enc" }) { java.io.File f = new java.io.File(dir, n); if (f.isFile() && !f.delete()) f.deleteOnExit(); }
+  }
+  /** Set while the browser is built again in place (no intro, no server-games check, the same card kept on show). */
+  private boolean rebuilding;
+  /** The browser built again from the library as it is now, when one was built and no game is on. */
+  void rebuildBrowser() {
+    if (game != null || startCard == null || guest()) return;
+    rebuilding = true;
+    try { showStart(); } catch (RuntimeException e) { LOG.error("CCNue: browser rebuild failed", e); } finally { rebuilding = false; }
+  }
   /** The label a new Fair Play game carries: the scenario's name; in the alpha led by "[<code>]", which the service
    *  checks before a finished game counts toward the next day. Never a player's name (privacy notice, #488). */
   static String serviceLabel(Game g, String name) {
@@ -191,7 +210,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Tools › Alpha access… (core AlphaAccess). */
   void alphaAccess() { ccue.vassal.AlphaAccess.window("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged); }
   /** New keys: the browser lists the newly opened scenarios. */
-  void alphaChanged() { if (alphaDays() != null) { reloadScenarios(); return; }
+  void alphaChanged() { if (alphaDays() != null) { alphaRefreshed(); return; }
     try { GameModule.getGameModule().warn(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.restart")); } catch (RuntimeException e) { } }
   private boolean alphaChecked;
   /** The public build (Mark, 23 Nov 2026, "I take the recommendation": vassalengine.org): `tools/package.sh <ver> --public`
@@ -3186,7 +3205,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   void showStart() {
     if (guest()) { showGuestStart(); return; }
-    checkServerGames();   // the Start Screen may be skipped (Start at the scenario browser): the chat still says so
+    if (!rebuilding) checkServerGames();   // the Start Screen may be skipped (Start at the scenario browser): the chat still says so
     if (startCard != null) holder.remove(startCard);
     startCard = new JPanel(new GridBagLayout());
     startCard.setBackground(new Color(0x2f3b2a));
@@ -3216,6 +3235,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     holder.add(startCard, "start");
     // the start-up page is the front door (#352 revised, Mark 14 Nov 2026): nothing opens behind it, and the browser
     // comes when it closes
+    if (rebuilding) { if ("start".equals(shownCard)) show("start"); else { holder.revalidate(); holder.repaint(); } return; }
     show(maybeShowIntro() ? "empty" : "start");
   }
   /** The card the window shows now (not the empty one). */

@@ -1,3 +1,9 @@
+0.1.456 (20 Dec 2026) - Alpha: browser follows the keys
+- When the 12 Days keys change (a day opens, or keys held before server 0.6.29 are taken back), the scenario browser is
+  built again at once, so a battle of a day not open yet no longer shows in full until Vassal restarts (Mark: "every
+  scenario down to here is fully included. why?").
+- Files of a day not open to this player are deleted from the computer's cache; they come again when the day opens.
+
 0.1.455 (20 Dec 2026) - Alpha: locked battles named
 - A 12 days battle not open yet is listed with its own name, date and year, and marked as GMT's or Community, from
   the module's heading of it (Mark: "even official scenarios should have battle names etc"): S101-S103, P401-P403 and
