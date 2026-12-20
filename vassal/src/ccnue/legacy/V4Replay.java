@@ -42,6 +42,12 @@ public final class V4Replay {
     public final List<String> turnLines = new ArrayList<>();
     public final Map<String, Integer> reasons = new TreeMap<>();
     public Game game;
+    /** Each UE piece's v4 counter id (the bridge drives the counters of the game it was given). */
+    public final Map<Integer, String> v4ids = new HashMap<>();
+    /** Live: a side's Command hand is short at the log's end (draws still to come). */
+    public boolean drawsDue;
+    /** The log's last step read. */
+    public int steps;
     public String summary() {
       if (problem != null) return file + ": " + problem;
       return String.format("%s [%s]: %d turns, %d clean (%.0f%%), %d corrected, %d skipped, " + unread + " unread; rolls %d/%d used, %d set aside, %d dice not in the log",
@@ -91,6 +97,8 @@ public final class V4Replay {
   boolean open, stopped;
   /** An open turn: the history's length before the last step applied, and the turn's number then. */
   int lastStep, turnAt;
+  /** The bridge: the game's history so far, known up to the log's step knownStep. */
+  List<String> known; int knownStep;
   Side french;
   final List<Turn> turns = new ArrayList<>();
   final Map<String, Integer> ue = new HashMap<>();   // v4 id -> UE piece id
@@ -604,8 +612,9 @@ public final class V4Replay {
     french = sc.frenchSide() != null ? sc.frenchSide() : Side.BOTTOM;
     ue.putAll(conv.ids); for (Map.Entry<String, Integer> e : conv.ids.entrySet()) v4.put(e.getValue(), e.getKey());
     cut();
-    if (turns.isEmpty()) { res.problem = "no turns found"; return; }
-    g = new Game(sc, new Random(0));
+    res.v4ids.putAll(v4); res.steps = log.steps;
+    if (turns.isEmpty() && !live) { res.problem = "no turns found"; return; }
+    g = known != null ? Game.replay(sc, known) : new Game(sc, new Random(0));
     g.steerDie = () -> {
       if (rollLeft == 0) { unlogged++; return miss(); }   // this throw's log roll has no more dice: a miss, never the next roll's
       Face f = dice.pollFirst(); if (f == null) { unlogged++; f = miss(); } else take();
@@ -621,8 +630,21 @@ public final class V4Replay {
     g.steerCard = () -> wantCards.pollFirst();
     g.steerTac = () -> { Tactician w = wantTacs.pollFirst(); if (System.getProperty("v4.tacdbg") != null) System.out.println("      steerTac " + w + " left " + wantTacs); return w; };
     g.steerHandCard = hand -> { for (Iterator<Card> it = handPicks.iterator(); it.hasNext(); ) { Card c = it.next(); if (hand.contains(c)) { it.remove(); return c; } } return null; };
+    if (known != null) {   // the game so far is given (the live bridge): only the turns begun after its last step are read
+      for (Turn t : turns) {
+        if (t.from <= knownStep) continue;
+        if (g.phase() == Game.Phase.OVER) break;
+        cur = t;
+        open = t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue());
+        if (!open) res.turns++;
+        playTurn(t);
+      }
+      res.drawsDue = drawsDue();
+      res.game = g;
+      return;
+    }
     // the deal, as the log dealt it: the hands just before the first card (the engine deals TOP, then BOTTOM)
-    int before = turns.get(0).from - 1;
+    int before = turns.isEmpty() ? log.steps : turns.get(0).from - 1;
     for (Side s : Side.values()) for (String c : log.handAt(v4side(s), before)) if (c.startsWith("C:")) { Card k = card(c.substring(2)); if (k != null) wantCards.add(k); }
     {   // (a side the log deals fewer Tactician cards than the scenario gives: a card the log never shows fills its place,
         // so the next side's cards still go to it; the opening's hand fix takes the filler back)
@@ -654,6 +676,7 @@ public final class V4Replay {
     }
     for (Turn t : turns) for (Roll r : t.rolls) { res.rollsLog++; if (r.used) res.rollsUsed++; if (r.aside) res.rollsAside++; }
     res.unloggedDice = unlogged;
+    res.drawsDue = live && drawsDue();
     res.game = g;
   }
   String v4side(Side s) { return s == french ? "French" : "Allies"; }
@@ -1979,10 +2002,13 @@ public final class V4Replay {
 
   public static Result run(File f) { return run(f, false); }
   /** As above; live: a log that stops inside a turn is read only as far as it goes (the bridge's live reading). */
-  public static Result run(File f, boolean live) {
+  public static Result run(File f, boolean live) { return run(f, live, null, 0); }
+  /** Live, going on from a game already known up to the log's step knownStep (the bridge: the UE player's own turns as
+   *  UE played them); the turns begun after it read on top of it. */
+  public static Result run(File f, boolean live, List<String> known, int knownStep) {
     V4Turns t;
     try { t = V4Turns.read(f); } catch (Exception e) { Result r = new Result(); r.file = f.getName(); r.problem = "cannot read: " + e; return r; }
-    V4Replay x = new V4Replay(t); x.res.file = f.getName(); x.fileFor = f.getPath(); x.live = live;
+    V4Replay x = new V4Replay(t); x.res.file = f.getName(); x.fileFor = f.getPath(); x.live = live; x.known = known; x.knownStep = knownStep;
     try { x.play(Scenario.builtIn()); }
     catch (RuntimeException e) { x.res.problem = "failed: " + e; StackTraceElement[] st = e.getStackTrace(); for (int i = 0; i < Math.min(6, st.length); i++) x.res.problem += "\n    at " + st[i]; }
     return x.res;
