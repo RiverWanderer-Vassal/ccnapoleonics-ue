@@ -1695,6 +1695,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       switch (what) {
         case "front": showFront(); break;
         case "browser": browseFromFront(); break;
+        case "browser.reset": browseFromFront(); SwingUtilities.invokeLater(ccnue.ui.ScenarioBrowser::tutorialReset); break;
         case "setup": showQuickSetup(false); break;
         case "about": showAboutPage(); break;
         case "game": if (game != null) show("game"); break;

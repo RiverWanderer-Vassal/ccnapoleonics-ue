@@ -116,7 +116,21 @@ public final class Coach {
     for (Window w : Window.getWindows()) {
       if (!w.isShowing() || isGlow(w)) continue;
       Component c = find(w, name, want);
-      if (c != null) { lastWindow = w; Point p = c.getLocationOnScreen(); return new Rectangle(p.x, p.y, c.getWidth(), c.getHeight()); }
+      if (c != null) {
+        // only the part that can be seen (Mark, 20 Dec 2026, issue #136: the light stood where the Objectives button was
+        // scrolled or clipped out of sight): inside its scroll pane, its window and the screen; first scrolled to it
+        Rectangle vis = new Rectangle(0, 0, c.getWidth(), c.getHeight());
+        if (c instanceof JComponent) {
+          JComponent jc = (JComponent) c;
+          if (jc.getVisibleRect().width < c.getWidth() || jc.getVisibleRect().height < c.getHeight()) jc.scrollRectToVisible(new Rectangle(0, 0, c.getWidth(), c.getHeight()));
+          vis = jc.getVisibleRect();
+        }
+        Point p = c.getLocationOnScreen();
+        Rectangle r = new Rectangle(p.x + vis.x, p.y + vis.y, vis.width, vis.height).intersection(w.getBounds());
+        try { r = r.intersection(w.getGraphicsConfiguration().getBounds()); } catch (RuntimeException ex) { }
+        if (r.width < 4 || r.height < 4) continue;   // out of sight: not lit here (the step offers Next instead)
+        lastWindow = w; return r;
+      }
     }
     return null;
   }
