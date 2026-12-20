@@ -1,3 +1,10 @@
+0.1.452 (20 Dec 2026) - Alpha: plainer wording
+- Play in your language names the module's own Settings (Settings (Cmd+,) on newer Macs, Preferences (Cmd+,) on older
+  ones, File › Preferences elsewhere), not "Vassal's Preferences" (Mark: "it is the module preferences - and where are
+  they located? hint. i'm on a mac"). Each language also gives General › Language in English, as Vassal shows it then.
+- Help › Privacy, the 12 days alpha: the server keeps "which battle, and who won", with no mention of dice (Mark: "noone
+  will understand what dice have to do with anything here").
+
 0.1.451 (20 Dec 2026) - Alpha: the 12 Days of Christmas banner
 - The 12 Days window opens with Mark's banner: Lefèvre's 1809 Napoleon in a Santa hat and beard, "12 Days of Christmas
   Napoleonics, Ultimate Edition for Vassal", the module trial's dates, a red sack of the game's boxes with Vassal's
