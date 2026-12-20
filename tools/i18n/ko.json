@@ -4595,5 +4595,11 @@
  "setup.look.CUSTOM": "사용자 지정…",
  "setup.look.CUSTOM.text": "다음 페이지에서 각 항목을 직접 고릅니다: 플레이 스타일, 자동화, 보드 도움말, 연출과 소리, 유닛 표시 방식.",
  "setup.field.look": "플레이 방식",
- "ui.alpha.ccnTitle": "Vassal에서 즐기는 C&C Napoleonics 12일"
+ "ui.alpha.ccnTitle": "Vassal에서 즐기는 C&C Napoleonics 12일",
+ "ui.train.title": "먼저 강좌",
+ "ui.train.intro": "이 전투는 알파에서 먼저 배우는 내용을 사용합니다. 이 강좌를 마친 뒤 시작하세요:",
+ "ui.train.introFull": "이 강좌들은 이 전투에서 쓰는 내용을 가르칩니다. 먼저 듣거나 지금 플레이하세요:",
+ "ui.train.take": "강좌 듣기",
+ "ui.train.anyway": "그래도 플레이",
+ "ui.train.later": "나중에"
 }

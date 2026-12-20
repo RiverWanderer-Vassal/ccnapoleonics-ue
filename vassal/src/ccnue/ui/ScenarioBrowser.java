@@ -484,6 +484,8 @@ public final class ScenarioBrowser extends JPanel {
   static final String[] SWAPPABLE = { "SHORT_SUPPLY", "TACTICIAN_SHORT_SUPPLY", "CALL_FORWARD_RESERVES" };
   final JCheckBox[] swaps = { new JCheckBox(I18n.t("ui.browser.swap.SHORT_SUPPLY")), new JCheckBox(I18n.t("ui.browser.swap.TACTICIAN_SHORT_SUPPLY")), new JCheckBox(I18n.t("ui.browser.swap.CALL_FORWARD_RESERVES")) };
   boolean gmtChosen() { return deckChoice.getSelectedIndex() > 0; }
+  /** The GMT deck chosen (the training path: its lessons first). */
+  public boolean gmtDeckChosen() { return gmtChosen(); }
   final JLabel[] swapThumbs = new JLabel[3], swapNames = new JLabel[3]; final JPanel[] swapTiles = new JPanel[3];
   /** The Updated cards heading row, and the line below it that takes the cards when there are two or more. */
   JPanel swapRow, swapLine; JLabel swapHead;

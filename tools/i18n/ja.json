@@ -4595,5 +4595,11 @@
  "setup.look.CUSTOM": "カスタマイズ…",
  "setup.look.CUSTOM.text": "次のページで各項目を自分で選びます：プレイスタイル、自動化、盤上の補助、演出とサウンド、ユニットの表示方法。",
  "setup.field.look": "遊び方",
- "ui.alpha.ccnTitle": "Vassal で C&C Napoleonics の12日間"
+ "ui.alpha.ccnTitle": "Vassal で C&C Napoleonics の12日間",
+ "ui.train.title": "まずレッスン",
+ "ui.train.intro": "この戦いでは、アルファ版で先に学ぶ内容を使います。これらのレッスンを終えてから開始してください：",
+ "ui.train.introFull": "これらのレッスンでこの戦いで使う内容を学べます。先に受けるか、今すぐプレイできます：",
+ "ui.train.take": "レッスンを受ける",
+ "ui.train.anyway": "このままプレイ",
+ "ui.train.later": "今はしない"
 }
