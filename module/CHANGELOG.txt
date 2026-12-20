@@ -1,3 +1,7 @@
+0.1.463 (20 Dec 2026) - Alpha: the introduction shows the v4 look
+- "The 12 Days of Christmas" introduction says how to play with the classic v4 module's look: Quick setup's "Like the
+  v4 module", and how to reach Quick setup again from the browser (Mark: "Introducing v4 mode too").
+
 0.1.462 (20 Dec 2026) - Tutorial: the Christmas Eve lessons flow
 From an independent review of the Christmas Eve lessons (Mark: "the tutorial step 2-5 need to flow more easily ...
 get this working as a slick introduction to the module"):
