@@ -1,3 +1,8 @@
+0.1.455 (20 Dec 2026) - Alpha: locked battles named
+- A 12 days battle not open yet is listed with its own name, date and year, and marked as GMT's or Community, from
+  the module's heading of it (Mark: "even official scenarios should have battle names etc"): S101-S103, P401-P403 and
+  the other expansion battles no longer show only their code, and MD12 reads "Eggmühl (Day 2, ...)".
+
 0.1.454 (20 Dec 2026) - Alpha: nothing playable before its day; the Christmas Eve introduction
 - A battle's file and key come only when its day opens for the player (games server 0.6.29; Mark: "I trust that file
   is not a playable scenario once the encryption is cracked"). Before then the browser's search, filters and

@@ -57,7 +57,7 @@ for f in os.listdir(sc):
 open(os.path.join(sc, "index.txt"), "w").write("\n".join(codes) + "\n")
 cat = os.path.join(sc, "catalogue.tsv")
 if os.path.exists(cat):
-    def key(code): return code[1:] if len(code) == 4 and code[0] == "B" and code[1:].isdigit() else code
+    def key(code): return code[1:] if len(code) == 4 and code[0].isalpha() and code[0].isupper() and code[1:].isdigit() else code   # as Scenario.catalogue(): B001 -> 001, S101 -> 101
     ks = {key(c) for c in codes + ["B001"]}   # Roliça, the tutorial's battle (in the code)
     lines = [l for l in open(cat, encoding="utf-8") if l.startswith("#") or l.split("\t", 1)[0] in ks]
     open(cat, "w", encoding="utf-8").writelines(lines)
