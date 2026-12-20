@@ -1,4 +1,6 @@
-0.1.456 (20 Dec 2026) - Alpha: browser follows the keys
+0.1.456 (20 Dec 2026) - Alpha: the 12 Days window at start; browser follows the keys
+- The 12 Days window opens at every start again, over the browser (Mark: "it is the main dashboard for the user during
+  this exercise"): from 0.1.452 the trial opened on the browser, and the window was asked for only from the Start Screen.
 - When the 12 Days keys change (a day opens, or keys held before server 0.6.29 are taken back), the scenario browser is
   built again at once, so a battle of a day not open yet no longer shows in full until Vassal restarts (Mark: "every
   scenario down to here is fully included. why?").

@@ -237,7 +237,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.455";
+  public static final String VERSION = "0.1.456";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -1478,7 +1478,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   boolean noStartScreen() { return alpha() && alphaDays() != null; }
   /** Where the module goes by itself (after the Quick setup, at start-up): the Start Screen, or in the 12 days alpha the
    *  scenario browser. */
-  void frontOrBrowser() { if (!noStartScreen()) showFront(); else if (game == null && startCard != null) show("start"); else browseFromFront(); }
+  void frontOrBrowser() { if (!noStartScreen()) showFront(); else { if (game == null && startCard != null) show("start"); else browseFromFront(); alphaAtStart(); } }
   java.awt.image.BufferedImage aboutPicture() {
     // the stream closed once read (ImageIO.read does not close it): an archive stream left open holds the module file's
     // read lock, and VASSAL's quit then waited for ever to close the module (the exit hang, Rolica playtest, 13 Nov 2026)
@@ -1573,8 +1573,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     checkForUpdate();
     checkServerGames();
-    if (alpha() && !alphaChecked && !GraphicsEnvironment.isHeadless()) { alphaChecked = true;
-      ccue.vassal.AlphaAccess.checkAtStart("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged); }
+    alphaAtStart();
+  }
+  /** The alpha's check at start, once a session, from the first page shown: in the 12 Days trial the 12 Days window,
+   *  which opens proceedings at every start (Mark, 20 Dec 2026: "it is the main dashboard for the user during this
+   *  exercise"; 0.1.452 to 0.1.455 asked it only from the Start Screen, which the trial no longer shows). */
+  void alphaAtStart() {
+    if (!alpha() || alphaChecked || GraphicsEnvironment.isHeadless()) return;
+    alphaChecked = true; alphaDays();   // the days calendar known to core before it asks
+    ccue.vassal.AlphaAccess.checkAtStart("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged);
   }
   /** Games on the server waiting for this player: asked when the Start Screen or the browser shows (at most every two
    *  minutes); the Start Screen is redrawn with them, and the first time a session the chat says so too. */
@@ -3237,6 +3244,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // comes when it closes
     if (rebuilding) { if ("start".equals(shownCard)) show("start"); else { holder.revalidate(); holder.repaint(); } return; }
     show(maybeShowIntro() ? "empty" : "start");
+    if (noStartScreen()) alphaAtStart();   // the browser is the trial's first page: the 12 Days window over it
   }
   /** The card the window shows now (not the empty one). */
   String shownCard;
