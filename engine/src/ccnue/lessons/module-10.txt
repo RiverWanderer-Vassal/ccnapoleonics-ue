@@ -41,6 +41,16 @@ say: with other players, <b>Report a game</b> on the Start Screen makes a battle
 say: normally opens when the module starts (not in the 12 Days of Christmas trial): from the scenario browser, the
 say: <b>‹ Start Screen</b> button at its top left takes you there.
 
+# the classic v4 look, as an example at the end only (Mark, 20 Dec 2026: "only as an example at the end. I would like
+# them to try the new UI too")
+step:
+point: key:start.back
+say: One last thing, now that you have tried the new way of playing. Players of the classic <b>v4 module</b> can keep
+say: the look they know: the <b>Quick setup</b> offers <b>Like the v4 module</b>, with units as counters you drag, dice
+say: in the tray and the classic Vassal layout, and the rules still checked. Give the new screens a few games first,
+say: please: that is what we most want to hear about. To change at any time, click <b>‹ Start Screen</b> at the
+say: browser's top left, then <b>Quick setup…</b>.
+
 try:
 say: Open <b>Help › Submit</b> and choose <b>A feature request…</b>: close it without sending if you have nothing to
 say: ask for yet. Then press <b>Finish</b>.

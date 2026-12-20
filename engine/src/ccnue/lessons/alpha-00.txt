@@ -27,14 +27,6 @@ say: all. A battle whose day has not opened for you shows only its name, date, a
 say: tours and <b>Start</b> come when its day opens. To see everything the browser can show, look at a battle that is
 say: open, such as Roliça.
 
-# the classic v4 look (Mark, 20 Dec 2026: "Introducing v4 mode too")
-step:
-point: key:start.back
-say: Played the classic <b>v4 module</b>? The <b>Quick setup</b> offers <b>Like the v4 module</b>: you drag the pieces
-say: and give each command yourself, with units as counters, dice in the tray and the classic Vassal layout, and the
-say: rules still checked. It asks when the module is first opened. To
-say: change your answer at any time, click <b>‹ Start Screen</b> at the browser's top left, then <b>Quick setup…</b>.
-
 step:
 say: The <b>12 Days of Christmas</b> window opens first each time you start the module. It shows your calendar: what
 say: is open, what you have done and what opens next. <b>Tools › Alpha access…</b> opens it again at any time. It
