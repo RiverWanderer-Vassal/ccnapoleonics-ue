@@ -716,8 +716,15 @@ public final class ScenarioBrowser extends JPanel {
     tree.addTreeSelectionListener(e -> {
       Object o = e.getPath().getLastPathComponent();
       Object u = o instanceof DefaultMutableTreeNode ? ((DefaultMutableTreeNode) o).getUserObject() : null;
-      if (u instanceof Item && ((Item) u).l != null) selectLocked(((Item) u).l);
+      if (u instanceof Item && ((Item) u).l != null) { selectLocked(((Item) u).l); Coach.signal("browser.select"); }
       else if (u instanceof Item) { select(((Item) u).s); Coach.signal("browser.select"); }   // the module tutorial
+    });
+    // a group opened is enough for the tutorial's first step (Mark, 20 Dec 2026: "too pedantic. I opened, I am good to go")
+    tree.addTreeExpansionListener(new javax.swing.event.TreeExpansionListener() {
+      @Override public void treeExpanded(javax.swing.event.TreeExpansionEvent e) {   // the player's own click or key, not the list opening a group itself
+        java.awt.AWTEvent ev = java.awt.EventQueue.getCurrentEvent();
+        if (tree.isShowing() && (ev instanceof java.awt.event.MouseEvent || ev instanceof java.awt.event.KeyEvent)) Coach.signal("browser.open"); }
+      @Override public void treeCollapsed(javax.swing.event.TreeExpansionEvent e) { }
     });
     tree.addMouseListener(new java.awt.event.MouseAdapter() {
       @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2 && selected != null) start.doClick(); }
