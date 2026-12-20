@@ -60,6 +60,34 @@ public final class V4Room {
     for (int i = 0; i < 150 && !server.isConnected(); i++) Thread.sleep(200);
     if (!server.isConnected()) throw new IOException("could not connect to the Vassal server");
     say("connected");
+    String host = System.getProperty("v4room.host");   // a scenario's code: this player opens the room and sets the game up
+    if (host != null) host(p, server, roomName, host); else join(p, server, roomName);
+    say("synched");
+    V4Live live = new V4Live(gm, out);
+    live.begin();
+    if (host != null) {
+      ownCommands(gm, live);   // from here on, what this player does goes into the room's log too
+      p.hostOpeningHand();
+      lock(p, server, false);   // ready: the v4 player may come in
+    }
+    if (!Boolean.getBoolean("v4room.noRestore")) new V4Restore(gm, live).begin();   // an undone card draw or dice roll is put back
+    live.snapshot(); say("log 0");
+    int seen = 0, kept = live.kept.size(); String others = "";
+    while (!Files.exists(stop)) {
+      Thread.sleep(1000);
+      int k = (Integer) p.onEdt(() -> live.kept.size());
+      if (live.incoming != seen || k != kept) { seen = live.incoming; kept = k; live.snapshot(); say("log " + seen); }
+      String now = others(server);
+      if (!now.equals(others)) { others = now; say("players " + now); }   // who else is in the room (the v4 player arriving)
+      if (!server.isConnected()) { say("disconnected"); break; }
+    }
+    live.end();
+    p.onEdt(() -> { server.setConnected(false); return null; });   // leaves the room cleanly: never two of one player
+  }
+
+  /** Joins a room another player opened, and takes the game its owner sends. */
+  static void join(V4Play p, ChatServerConnection server, String roomName) throws Exception {
+    GameModule gm = p.gm;
     Room room = null;
     for (int i = 0; i < 300 && room == null; i++) {   // up to a minute for the room list (and for the room to be opened)
       Thread.sleep(200);
@@ -101,19 +129,67 @@ public final class V4Room {
     }
     if (!(Boolean) p.onEdt(() -> gm.getGameState().isGameStarted()))
       throw new IOException(arriving[0] != 0 ? "the room's game did not finish loading in 10 minutes" : "the room's owner sent no game (heard " + heard[0] + " messages)");
-    say("synched");
-    V4Live live = new V4Live(gm, out);
-    live.begin();
-    if (!Boolean.getBoolean("v4room.noRestore")) new V4Restore(gm, live).begin();   // an undone card draw or dice roll is put back
-    live.snapshot(); say("log 0");
-    int seen = 0;
-    while (!Files.exists(stop)) {
-      Thread.sleep(1000);
-      if (live.incoming != seen) { seen = live.incoming; live.snapshot(); say("log " + seen); }
-      if (!server.isConnected()) { say("disconnected"); break; }
-    }
-    live.end();
-    p.onEdt(() -> { server.setConnected(false); return null; });   // leaves the room cleanly: never two of one player
+  }
+
+  /**
+   * Opens the room and sets the game up in it, as a v4 player hosting a game does (Mark's plan, 9 Dec 2026: UE hosts and
+   * starts the v4 game): the room first (connecting puts a client in the Main Room, which closes its game), then the
+   * scenario from v4's own New Game menu, this player's seat through v4's side wizard, the deck on v4's set-up screen.
+   * The v4 player who joins is sent the game by Vassal, takes the other side and draws their own hand.
+   */
+  static void host(V4Play p, ChatServerConnection server, String roomName, String code) throws Exception {
+    String deck = System.getProperty("v4room.deck");
+    if (deck != null && !deck.isEmpty()) p.deckWanted = deck;
+    p.hostScenario(code, p.wizardSide, p.playerName.get(Side.BOTTOM));
+    p.wizardFallback = null;
+    p.onEdt(() -> { server.setRoom(new VASSAL.chat.SimpleRoom(roomName)); return null; });
+    for (int i = 0; i < 100; i++) { Thread.sleep(200); Room r = server.getRoom(); if (r != null && r.getName().trim().equalsIgnoreCase(roomName.trim())) break; }
+    Room r = server.getRoom();
+    if (r == null || !r.getName().trim().equalsIgnoreCase(roomName.trim())) throw new IOException("could not open the room \"" + roomName + "\"");
+    if (r.getPlayerList().size() > 1) throw new IOException("a room named \"" + roomName + "\" is already open");
+    say("opened " + r.getName());
+    // locked while the game is set up: a player who came in now would be sent a game not yet there (a local test:
+    // the deck choice missing, so v4 refused their opening draw with "Deck not set up.")
+    lock(p, server, true);
+    p.loadSetup();
+    p.chooseDeck();
+    say("hosting " + code);
+  }
+
+  /** Locks or unlocks this player's own room (Vassal's room lock: nobody else can come in while it is locked). */
+  static void lock(V4Play p, ChatServerConnection server, boolean on) throws Exception {
+    p.onEdt(() -> {
+      ChatServerConnection c = server instanceof VASSAL.chat.HybridClient ? ((VASSAL.chat.HybridClient) server).getDelegate() : server;
+      Room r = server.getRoom();
+      if (c instanceof VASSAL.chat.LockableChatServerConnection && r instanceof VASSAL.chat.node.NodeRoom && ((VASSAL.chat.node.NodeRoom) r).isLocked() != on)
+        ((VASSAL.chat.LockableChatServerConnection) c).lockRoom((VASSAL.chat.node.NodeRoom) r);
+      return null;
+    });
+    say(on ? "locked" : "unlocked");
+  }
+
+  /** What the hidden player itself does (its cards, chat lines) is kept in the room's log too, beside what the room
+   *  forwards: Vassal's logger is given a stand-in that notes each of its own commands first. A command the room forwarded
+   *  is logged by Vassal's own decoder as well, so those are left to V4Live's listener. */
+  static void ownCommands(GameModule gm, V4Live live) throws Exception {
+    java.lang.reflect.Field f = GameModule.class.getDeclaredField("logger"); f.setAccessible(true);
+    VASSAL.command.Logger was = (VASSAL.command.Logger) f.get(gm);
+    f.set(gm, (VASSAL.command.Logger) c -> {
+      boolean forwarded = false;
+      for (StackTraceElement e : new Throwable().getStackTrace()) if (e.getClassName().startsWith("VASSAL.chat.CommandDecoder")) { forwarded = true; break; }
+      if (!forwarded) live.own(c);
+      if (was != null) was.log(c);
+    });
+  }
+
+  /** The other players in this player's room, by name. */
+  static String others(ChatServerConnection server) {
+    Room r = server.getRoom(); if (r == null) return "";
+    VASSAL.chat.Player me = server.getUserInfo();
+    java.util.List<String> l = new java.util.ArrayList<>();
+    for (VASSAL.chat.Player x : r.getPlayerList()) if (x != null && (me == null || !x.equals(me))) l.add(x.getName());
+    java.util.Collections.sort(l);
+    return String.join(", ", l);
   }
   static void say(String s) { System.out.println("V4ROOM " + s); System.out.flush(); }
 }

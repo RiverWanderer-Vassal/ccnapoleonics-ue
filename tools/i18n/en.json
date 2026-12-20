@@ -4611,5 +4611,22 @@
  "ui.translate.shown": "The words shown now:",
  "ui.translate.suggested": "How they should read:",
  "ui.translate.needBoth": "Please fill in both: the words shown now, and how they should read.",
- "ui.translate.note": "Anything else (optional):"
+ "ui.translate.note": "Anything else (optional):",
+ "ui.v4host.button": "Host a v4 game…",
+ "ui.v4host.tip": "Opens a room of the classic CCN v4.2.11 module on the Vassal server, out of sight, sets the battle up there as v4 does and takes your side, ready for a v4 player to join. A test of live play with v4.",
+ "ui.v4host.title": "Host a v4 game",
+ "ui.v4host.battle": "Battle:",
+ "ui.v4host.side": "Your side:",
+ "ui.v4host.deck": "Command deck:",
+ "ui.v4host.deckBase": "Base game (70 Command cards)",
+ "ui.v4host.deck75": "GMT deck (75 Command cards) and Tactician cards",
+ "ui.v4host.deck90": "GMT deck (90 Command cards) and Tactician cards",
+ "ui.v4host.room": "Room name:",
+ "ui.v4host.intro": "v4 players see an ordinary v4 game in this room, with you at your side. They take the other side and draw their own cards when they join.",
+ "ui.v4host.none": "None of this module's battles has a set-up in your v4 module.",
+ "ui.v4host.opening": "Opening the room \"{0}\" and setting the battle up…",
+ "ui.v4host.open": "The room \"{0}\" is open and the battle is set up. Waiting for a v4 player to join…",
+ "ui.v4host.arrived": "In the room \"{0}\": {1}.",
+ "ui.v4host.stop": "Close the room",
+ "ui.v4host.failed": "Could not host the game: {0}"
 }

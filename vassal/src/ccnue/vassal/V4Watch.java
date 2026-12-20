@@ -43,12 +43,25 @@ final class V4Watch {
     final JDialog win; final JTextArea status = area(2), notes = area(14);
     Path home, out, stop; Process proc; volatile boolean done;
     volatile int seenLog = -1;
+    /** Hosting: the room is open to v4 players; a v4 player is in it (until the first turn is read, the status says so). */
+    volatile boolean open, arrived;
+    final ccue.ui.ReadableButton halt;
+
+    /** Hosting: the battle's scenario code and the deck ("BASE", "GMT75", "GMT90"); null when watching a room. */
+    String hostCode, hostDeck;
+
+    /** Hosts a v4 game: opens the room, sets the battle up in v4 and takes the player's side, then watches as below. */
+    static Run host(Component owner, File v4, String room, String side, String code, String deck) {
+      Run r = new Run(owner, v4, room, side); r.hostCode = code; r.hostDeck = deck;
+      r.status.setText(I18n.t("ui.v4host.opening", room)); r.halt.setText(I18n.t("ui.v4host.stop"));
+      return r;
+    }
 
     Run(Component owner, File v4, String room, String side) {
       this.owner = owner; this.v4 = v4; this.room = room; this.side = side;
       Window w = owner instanceof Window ? (Window) owner : owner == null ? null : SwingUtilities.getWindowAncestor(owner);
       win = new JDialog(w, I18n.t("ui.v4room.title") + " — " + room, Dialog.ModalityType.MODELESS);
-      ccue.ui.ReadableButton halt = new ccue.ui.ReadableButton(I18n.t("ui.v4room.stop"));
+      halt = new ccue.ui.ReadableButton(I18n.t("ui.v4room.stop"));
       halt.addActionListener(e -> stop());
       JPanel c = new JPanel(new BorderLayout(0, 8)); c.setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
       c.add(status, BorderLayout.NORTH);
@@ -92,6 +105,7 @@ final class V4Watch {
           try { Files.setPosixFilePermissions(sf, java.nio.file.attribute.PosixFilePermissions.fromString("rw-------")); } catch (UnsupportedOperationException | IOException ignored) { }
           props.add("-Dv4room.secretFile=" + sf);
         }
+        if (hostCode != null) { props.add("-Dv4room.host=" + hostCode); if (hostDeck != null) props.add("-Dv4room.deck=" + hostDeck); }
         String alt = System.getProperty("ccnue.v4room.server");   // a private server ("host:port"), for tests
         if (alt != null) props.add("-Dv4room.server=" + alt);
         List<String> cmd = V4Launch.child(home, ue, "ccnue.vassal.V4Room", props, v4.toString(), player, room, out.toString(), stop.toString());
@@ -104,7 +118,9 @@ final class V4Watch {
             if (l.startsWith("V4ROOM joined ")) show(I18n.t("ui.v4room.joined", room));
             else if (l.startsWith("V4ROOM FAILED ")) fail = l.substring(14);
             else if (l.startsWith("V4ROOM loading")) show(I18n.t("ui.v4room.loading", room));
-            else if (l.startsWith("V4ROOM synched")) show(I18n.t("ui.v4room.waiting", room));
+            else if (l.startsWith("V4ROOM synched") && hostCode == null) show(I18n.t("ui.v4room.waiting", room));
+            else if (l.startsWith("V4ROOM unlocked")) { open = true; show(I18n.t("ui.v4host.open", room)); }
+            else if (l.startsWith("V4ROOM players ") && hostCode != null) { String who = l.substring(15).trim(); arrived = !who.isEmpty(); show(who.isEmpty() ? I18n.t("ui.v4host.open", room) : I18n.t("ui.v4host.arrived", room, who)); }
             else if (l.startsWith("V4ROOM log ")) read();
           }
         }
@@ -122,6 +138,7 @@ final class V4Watch {
         V4Replay.Result r = V4Replay.run(copy.toFile());
         StringBuilder b = new StringBuilder();
         for (String n : r.notes) { String s = note(r, n); if (s != null) b.append(s).append('\n'); }
+        if (hostCode != null && r.turns == 0) return;   // hosting, nothing played yet: the status says who is in the room
         String head = I18n.t("ui.v4room.watching", room, r.turns, r.clean);
         String body = b.length() == 0 ? I18n.t("ui.v4room.none") : b.toString();
         SwingUtilities.invokeLater(() -> { status.setText(head); notes.setText(body); notes.setCaretPosition(0); });
@@ -176,7 +193,7 @@ final class V4Watch {
       if (home != null) V4Launch.deleteTree(home.toFile());
       final String why = fail, where = saved;
       SwingUtilities.invokeLater(() -> {
-        if (why != null) status.setText(I18n.t("ui.v4room.failed", why));
+        if (why != null) status.setText(I18n.t(hostCode != null ? "ui.v4host.failed" : "ui.v4room.failed", why));
         else if (where != null) status.setText(I18n.t("ui.v4room.saved", where));
         if (!win.isVisible()) return;
         win.toFront();

@@ -111,12 +111,7 @@ public class V4Play {
     sc = Scenario.parse(ccnue.results.CcnResults.scenarioText(log.scenarioRef));
     g = new Game(sc, new Random(0));
     g.applyRecorded(Action.decode(log.history.get(0)));
-    for (Side s : Side.values()) {
-      boolean french = false;
-      for (Piece p : g.pieces()) if (p.side == s && p.nation == Nation.FRENCH) french = true;
-      v4side.put(s, french ? "French" : "Allies");
-    }
-    if (v4side.get(Side.TOP).equals(v4side.get(Side.BOTTOM))) v4side.put(Side.TOP, "Allies");
+    v4sides();
     // the players: the UE log's seats (PLAYER <id> <name> <side>)
     String text = GameLog.decode(ueLog);
     for (String part : text.split("\u001b")) {
@@ -136,6 +131,45 @@ public class V4Play {
       playerId.put(s, "ue-" + v4side.get(s).toLowerCase(Locale.ROOT));
     }
     note("UE game " + sc.code + ", " + log.history.size() + " actions; " + v4side.get(Side.BOTTOM) + ": " + playerName.get(Side.BOTTOM) + ", " + v4side.get(Side.TOP) + ": " + playerName.get(Side.TOP));
+  }
+
+  /** Each UE side's v4 side: the side with French units is v4's "French", the other "Allies". */
+  void v4sides() {
+    for (Side s : Side.values()) {
+      boolean french = false;
+      for (Piece p : g.pieces()) if (p.side == s && p.nation == Nation.FRENCH) french = true;
+      v4side.put(s, french ? "French" : "Allies");
+    }
+    if (v4side.get(Side.TOP).equals(v4side.get(Side.BOTTOM))) v4side.put(Side.TOP, "Allies");
+  }
+
+  /** Hosting a v4 room (live bridge): the UE player's own side, the only seat this player takes; null when replaying a log. */
+  Side hostSide;
+  /** Hosting: the deck to choose on v4's set-up screen ("BASE", "GMT75", "GMT90"); null: the UE game's. */
+  String deckWanted;
+
+  /** Hosting a v4 room: the scenario's set-up and its sides, read from UE's own copy of the scenario (no UE log). */
+  void hostScenario(String code, String v4sideWanted, String name) {
+    sc = Scenario.parse(ccnue.results.CcnResults.scenarioText(code));
+    g = new Game(sc, new Random());
+    v4sides();
+    // started with the deck chosen, so the hand sizes (Tactician cards with the GMT deck) are the scenario's
+    String deck = deckWanted == null ? null : "GMT75".equals(deckWanted) ? "DECK:GMT75" : "GMT90".equals(deckWanted) ? "DECK:GMT90" : null;
+    g.start(deck == null ? Collections.emptySet() : Collections.singleton(deck));
+    hostSide = v4sideWanted.equals(v4side.get(Side.TOP)) ? Side.TOP : Side.BOTTOM;
+    for (Side s : Side.values()) { playerName.put(s, s == hostSide ? name : v4side.get(s) + " player"); playerId.put(s, s == hostSide ? secret : "ue-" + v4side.get(s).toLowerCase(Locale.ROOT)); }
+  }
+
+  /** Hosting: the UE player's opening hand, drawn with v4's own buttons and v4's own shuffle (the room's game is the
+   *  truth; the v4 player draws their own hand on joining, as v4 players do). */
+  void hostOpeningHand() throws Exception {
+    Side s = hostSide;
+    as(s); showHand(s);
+    int n = g.hand(s).size(), t = g.tacticianHand(s).size();
+    if (n > 0) press(handMap(s), "Draw Command Card x" + n);
+    if (t > 0) press(handMap(s), "Draw Tactician Card x" + t);
+    waitQuiet(1000);
+    note("drew the opening hand of " + v4side.get(s) + ": " + n + " Command cards" + (t > 0 ? ", " + t + " Tactician cards" : ""));
   }
 
   // ====================================================================================================================
@@ -292,8 +326,9 @@ public class V4Play {
     String name;
     try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(v4mod.toFile())) { name = ccnue.legacy.V5Export.setupName(z, sc.code); }
     if (name == null) throw new IOException("v4 has no set-up for " + sc.code);
-    as(sc.first != null ? sc.first : Side.BOTTOM);   // the first seat is taken through v4's own side wizard
-    wizardSide = v4side.get(sc.first != null ? sc.first : Side.BOTTOM);
+    Side seat = hostSide != null ? hostSide : sc.first != null ? sc.first : Side.BOTTOM;
+    as(seat);   // the first seat (a host's only seat) is taken through v4's own side wizard
+    wizardSide = v4side.get(seat);
     // a new game from v4's own menu of scenarios (File > New Game), as a player starts one: v4 then takes the game as
     // its own version's (opening the .vsav instead leaves it "incompatible", its commands locked)
     VASSAL.build.module.PredefinedSetup ps = null;
@@ -308,7 +343,7 @@ public class V4Play {
     waitQuiet(1000);
     name = ps.getAttributeValueString(VASSAL.build.module.PredefinedSetup.NAME) + " (" + name + ")";
     note("loaded the set-up " + name);
-    onEdt(() -> { honors(); return null; });
+    if (hostSide == null) onEdt(() -> { honors(); return null; });   // a hosted v4 game keeps v4's own set-up as it is
     matchPieces();
   }
 
@@ -354,8 +389,9 @@ public class V4Play {
   }
 
   void chooseDeck() throws Exception {
-    String item = DECK_ITEM["GMT75".equals(g.deckName()) ? 1 : "GMT90".equals(g.deckName()) ? 2 : 0];
-    as(sc.first != null ? sc.first : Side.BOTTOM);
+    String deck = deckWanted != null ? deckWanted : g.deckName();
+    String item = DECK_ITEM["GMT75".equals(deck) ? 1 : "GMT90".equals(deck) ? 2 : 0];
+    as(hostSide != null ? hostSide : sc.first != null ? sc.first : Side.BOTTOM);
     GamePiece sw = null;
     for (GamePiece p : pieces(map(MAIN))) for (KeyCommand k : keys(p)) if (item.equals(k.getName())) sw = p;
     if (sw == null) throw new IOException("v4's set-up screen has no \"" + item + "\"");
