@@ -135,7 +135,7 @@ final class V4Watch {
         if (!Files.isRegularFile(out)) return;   // nothing played since joining: Vassal writes no log until the first move
         Path copy = home.resolve("read.vlog");
         Files.copy(out, copy, StandardCopyOption.REPLACE_EXISTING);
-        V4Replay.Result r = V4Replay.run(copy.toFile());
+        V4Replay.Result r = V4Replay.run(copy.toFile(), true);   // live: the turn being played is read only as far as it has gone
         StringBuilder b = new StringBuilder();
         for (String n : r.notes) { String s = note(r, n); if (s != null) b.append(s).append('\n'); }
         if (hostCode != null && r.turns == 0) return;   // hosting, nothing played yet: the status says who is in the room
