@@ -665,7 +665,7 @@ public final class ScenarioBrowser extends JPanel {
     search.setToolTipText(Tip.wrap(I18n.t("ui.browser.searchTip")));
     search.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
       public void insertUpdate(javax.swing.event.DocumentEvent e) { rebuild(); Coach.signal("browser.search"); }
-      public void removeUpdate(javax.swing.event.DocumentEvent e) { rebuild(); clearSignal(); }
+      public void removeUpdate(javax.swing.event.DocumentEvent e) { rebuild(); if (search.getText().isEmpty()) Coach.signal("browser.searchClear"); clearSignal(); }
       public void changedUpdate(javax.swing.event.DocumentEvent e) { rebuild(); }
     });
     JLabel[] lbl = { new JLabel(I18n.t("ui.browser.search")), new JLabel(I18n.t("ui.browser.groupBy")), new JLabel(I18n.t("ui.browser.fmt")), new JLabel(I18n.t("ui.browser.len")), new JLabel(I18n.t("ui.browser.bal")) };
@@ -685,7 +685,7 @@ public final class ScenarioBrowser extends JPanel {
     balanceFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); });
     balanceFilter.setName("coach.browser.balance");
     formatFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.fmtTip"))); lengthFilter.setToolTipText(Tip.wrap(I18n.t("ui.browser.lenTip")));
-    formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); }); lengthFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); });
+    formatFilter.addActionListener(e -> { rebuild(); Coach.signal("browser.filter"); clearSignal(); }); lengthFilter.addActionListener(e -> { rebuild(); Coach.signal(lengthFilter.getSelectedIndex() == 0 ? "browser.lengthAny" : "browser.filter"); clearSignal(); });
     search.setName("coach.browser.search"); tree.setName("coach.browser.list"); lengthFilter.setName("coach.browser.length");   // the module tutorial's anchors
     // the format as four segments (All / Standard / Epic / Grand), kept in step with the list's filter
     JPanel fseg = new JPanel(new GridLayout(1, 0, 0, 0)); fseg.setOpaque(false); ButtonGroup fg = new ButtonGroup();
