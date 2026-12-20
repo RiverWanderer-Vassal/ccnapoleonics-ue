@@ -639,7 +639,14 @@ public final class ScenarioBrowser extends JPanel {
         if (code.startsWith("EPIC") && !nm.toLowerCase(Locale.ROOT).startsWith("epic")) nm = "Epic " + nm;
         AlphaDigest.Entry de = dig.get(code);
         if (de != null) { ARMIES.put(de.s, de.armies); RuleTypes.CACHE.put(de.s, Collections.unmodifiableSet(de.types)); }
-        if (de != null && row == null) official = de.s.official;
+        // the battle's own heading first (Mark, 20 Dec 2026: "even official scenarios should have battle names etc"): the
+        // module's name and date (translated as for an open battle), its box; the catalogue only without a digest
+        if (de != null) {
+          official = de.s.official;
+          String dn = name(de.s); if (dn != null && !dn.trim().isEmpty()) nm = dn.trim();
+          if (code.startsWith("EPIC") && !nm.toLowerCase(Locale.ROOT).startsWith("epic")) nm = "Epic " + nm;
+          String dd = date(de.s); if (dd != null && !dd.trim().isEmpty()) { date = dd.trim(); year = de.s.year() > 0 ? de.s.year() : year; }
+        }
         locked.add(new Locked(code, nm.isEmpty() ? code : nm, date, year, e.getValue(), official, de == null ? null : de.s));
       }
     }
