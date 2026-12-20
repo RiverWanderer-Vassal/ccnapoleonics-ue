@@ -284,8 +284,10 @@ public final class LessonWindow implements Controller {
     list.setSelectionModel(new DefaultListSelectionModel() {
       @Override public void setSelectionInterval(int a, int b) { if (m.getElementAt(b) instanceof Lesson) super.setSelectionInterval(a, b); }
     });
-    for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && !done.contains(((Lesson) m.get(i)).id) && (course == null || ((Lesson) m.get(i)).course.equals(course))) { list.setSelectedIndex(i); break; }
-    if (course != null && list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && ((Lesson) m.get(i)).course.equals(course)) { list.setSelectedIndex(i); break; }
+    // a course, or a list of lessons ("module-02,module-05": the training path's next lessons, Training)
+    java.util.function.Predicate<Lesson> in = course == null ? l -> true : course.contains(",") ? l -> Arrays.asList(course.split(",")).contains(l.id) : l -> l.course.equals(course);
+    for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && !done.contains(((Lesson) m.get(i)).id) && in.test((Lesson) m.get(i))) { list.setSelectedIndex(i); break; }
+    if (course != null && list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && in.test((Lesson) m.get(i))) { list.setSelectedIndex(i); break; }
     if (list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson) { list.setSelectedIndex(i); break; }
     JButton start = new ccue.ui.ReadableButton(I18n.t("ui.lessons.start")), close = new ccue.ui.ReadableButton(I18n.t("ui.lessons.close"));
     Runnable go = () -> {
@@ -295,7 +297,7 @@ public final class LessonWindow implements Controller {
         done.add(id); if (markDone != null) markDone.accept(id);
         // finished: the list moves on to the next lesson (Mark, 13 Nov 2026: "bump the lesson number on")
         int at = -1; for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && ((Lesson) m.get(i)).id.equals(id)) at = i;
-        for (int i = at + 1; at >= 0 && i < m.size(); i++) if (m.get(i) instanceof Lesson) { list.setSelectedIndex(i); list.ensureIndexIsVisible(i); break; }
+        for (int i = at + 1; at >= 0 && i < m.size(); i++) if (m.get(i) instanceof Lesson && (course == null || !course.contains(",") || (in.test((Lesson) m.get(i)) && !done.contains(((Lesson) m.get(i)).id)))) { list.setSelectedIndex(i); list.ensureIndexIsVisible(i); break; }
         list.repaint();
       });
       // the list steps aside while a lesson runs (it sat over the Start Screen the module course points at) and comes

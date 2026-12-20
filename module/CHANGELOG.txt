@@ -1,3 +1,16 @@
+0.1.449 (20 Dec 2026) - The training path; the alpha opens without the Start Screen
+- Mark, 20 Dec 2026: "I want players to be competent. Maybe the tutorial needs to be phased... first test could be blue
+  deck. once that is completed, players get option to complete tactician deck training and use that option in games";
+  "the same training programme that will eventually be deployed ... in the full release". The training path
+  (ccnue.ui.Training): five core lessons first (Choosing a scenario, Cards and orders, Moving your units, Battles,
+  Getting help). Then a battle asks for the lessons of what it uses before it starts: the Generals, Marshals &
+  Tacticians lessons for the GMT deck (and EPIC, which always uses it), the Spanish, Russian, Austrian or Prussian
+  lesson for that army's first battle, and the EPIC or Grand Battles lessons. "Take the lessons" opens them in order. In
+  the alpha they must be done; a full build also offers "Play anyway".
+- The 12 days alpha: Christmas Eve asks for the five core lessons (was all eleven), and the 12 Days window's Start the
+  course opens them. The alpha opens on the scenario browser and the 12 Days window, not the Start Screen ("an
+  unneeded distraction"); Tools still has it.
+
 0.1.448 (20 Dec 2026) - Alpha: the tutorial never stops on a button it can't show; every 12 days battle in the browser
 - Mark, 20 Dec 2026 (issue #136, "Choosing a scenario", step 4): "highlights a button that is somewhere else or simply
   not available (though it should be!)". The coach now lights only the part of a button that can be seen, scrolls it

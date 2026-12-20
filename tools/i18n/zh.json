@@ -4595,5 +4595,11 @@
  "setup.look.CUSTOM": "自定义…",
  "setup.look.CUSTOM.text": "在后面的页面中自行选择每一项：游戏风格、自动化、棋盘提示、演出与声音，以及单位的显示方式。",
  "setup.field.look": "游戏方式",
- "ui.alpha.ccnTitle": "Vassal 上的 C&C Napoleonics 12 天"
+ "ui.alpha.ccnTitle": "Vassal 上的 C&C Napoleonics 12 天",
+ "ui.train.title": "先上课",
+ "ui.train.intro": "这场战役用到 Alpha 测试先教的内容。请先完成这些课程，再开始：",
+ "ui.train.introFull": "这些课程讲解这场战役用到的内容。可以先学，也可以现在就玩：",
+ "ui.train.take": "去上课",
+ "ui.train.anyway": "仍然开始",
+ "ui.train.later": "以后再说"
 }

@@ -4595,5 +4595,11 @@
  "setup.look.CUSTOM": "Customise…",
  "setup.look.CUSTOM.text": "Choose each part yourself on the next pages: play style, automation, board help, show and sound, and how the units are drawn.",
  "setup.field.look": "How to play",
- "ui.alpha.ccnTitle": "12 Days of C&C Napoleonics on Vassal"
+ "ui.alpha.ccnTitle": "12 Days of C&C Napoleonics on Vassal",
+ "ui.train.title": "Lessons first",
+ "ui.train.intro": "This battle uses things the alpha teaches first. Take these lessons, then start it:",
+ "ui.train.introFull": "These lessons teach what this battle uses. Take them first, or play now:",
+ "ui.train.take": "Take the lessons",
+ "ui.train.anyway": "Play anyway",
+ "ui.train.later": "Not now"
 }

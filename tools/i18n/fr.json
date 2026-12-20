@@ -4595,5 +4595,11 @@
  "setup.look.CUSTOM": "Personnaliser…",
  "setup.look.CUSTOM.text": "Choisissez chaque élément vous-même dans les pages suivantes : style de jeu, automatisation, aide sur le plateau, spectacle et son, et l'apparence des unités.",
  "setup.field.look": "Façon de jouer",
- "ui.alpha.ccnTitle": "12 jours de C&C Napoleonics sur Vassal"
+ "ui.alpha.ccnTitle": "12 jours de C&C Napoleonics sur Vassal",
+ "ui.train.title": "D'abord les leçons",
+ "ui.train.intro": "Cette bataille utilise ce que l'alpha enseigne d'abord. Suivez ces leçons, puis lancez-la :",
+ "ui.train.introFull": "Ces leçons enseignent ce qu'utilise cette bataille. Suivez-les d'abord, ou jouez maintenant :",
+ "ui.train.take": "Suivre les leçons",
+ "ui.train.anyway": "Jouer quand même",
+ "ui.train.later": "Pas maintenant"
 }

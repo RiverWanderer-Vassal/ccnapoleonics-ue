@@ -129,7 +129,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       String n = alphaScenarioName(code);
       return code.startsWith("EPIC") && !n.toLowerCase(java.util.Locale.ROOT).startsWith("epic") ? "Epic " + n : n;
     }
-    public void openCourse() { CCNUEModule m = getInstance(); if (m != null) m.showTutorial("module"); }
+    public void openCourse() { CCNUEModule m = getInstance(); if (m != null) m.showTutorial(String.join(",", ALPHA_LESSONS.isEmpty() ? ccnue.ui.Training.CORE : ALPHA_LESSONS)); }
     public void play(String code) {
       CCNUEModule m = getInstance(); if (m == null) return;
       ccnue.ui.ScenarioBrowser.presetScenario(code); m.browseFromFront();
@@ -212,7 +212,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.448";
+  public static final String VERSION = "0.1.449";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -1413,7 +1413,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (firstNewPref != null && (firstNewPref.getValueString() == null || firstNewPref.getValueString().isEmpty()))
       firstNewPref.setValue(seen == null || seen.isEmpty() ? "new" : "old");
     if (introSeenPref != null) introSeenPref.setValue(VERSION);
-    boolean show = on || fresh || setup || guest();   // the Guest: its welcome every time (core GuestIntro)
+    // the 12 days alpha opens on the browser and its 12 Days window (Mark, 20 Dec 2026: "the start screen is an unneeded
+    // distraction"); the Quick setup still comes first on a new install
+    boolean show = (on || fresh || setup || guest()) && !(alpha() && alphaDays() != null && !setup);   // the Guest: its welcome every time (core GuestIntro)
     Runnable open = setup ? () -> showQuickSetup(true) : guest() ? () -> showGuestWelcome(this::showFront) : this::showFront;
     // never left on the empty card: should the Start Screen fail to open, the scenario browser shows instead
     Runnable door = () -> { try { open.run(); } catch (RuntimeException | LinkageError e) { e.printStackTrace(); show("start"); } };   // (showStart and showGuestStart have made the card)
@@ -1707,6 +1709,33 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (v != null) for (String x : v.split(",")) if (!x.trim().isEmpty()) done.add(x.trim());
     LessonWindow.showCourses(GameModule.getGameModule().getPlayerWindow(), done, id -> { done.add(id); if (lessonsDonePref != null) lessonsDonePref.setValue(String.join(",", done)); alphaLessonDone(id); }, course,
         course == null ? null : () -> { if (offerFirstBattle()) showFirstBattle(); });   // from Start here: back to it, the step ticked
+  }
+  /**
+   * The training path (Mark, 20 Dec 2026; ccnue.ui.Training): a battle that uses what the player has not yet learned
+   * (the GMT deck, an army's own rules, EPIC or Grand Battles) offers those lessons first. The alpha asks for them; a
+   * full build lets the player play anyway. True: start the battle.
+   */
+  boolean trainedFor(String text, ScenarioBrowser b) {
+    if (guest() || GraphicsEnvironment.isHeadless()) return true;
+    Scenario sc; try { sc = Scenario.parse(text); } catch (RuntimeException e) { return true; }
+    java.util.List<String> miss = ccnue.ui.Training.missing(sc, b != null && b.gmtDeckChosen(), lessonsDone());
+    if (miss.isEmpty()) return true;
+    boolean must = alpha();
+    StringBuilder html = new StringBuilder("<html><body style='width:420px'><p>").append(I18n.t(must ? "ui.train.intro" : "ui.train.introFull")).append("</p><ul>");
+    for (String id : miss) html.append("<li>").append(ccnue.ui.Training.title(id).replace("&", "&amp;").replace("<", "&lt;")).append("</li>");
+    html.append("</ul></body></html>");
+    JDialog d = new JDialog(GameModule.getGameModule().getPlayerWindow(), I18n.t("ui.train.title"), java.awt.Dialog.ModalityType.APPLICATION_MODAL);
+    JPanel p = new JPanel(new BorderLayout(10, 10)); p.setBorder(BorderFactory.createEmptyBorder(14, 16, 12, 16));
+    p.add(new JLabel(html.toString()), BorderLayout.CENTER);
+    JPanel bs = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+    int[] pick = { 0 };
+    JButton take = new ccue.ui.ReadableButton(I18n.t("ui.train.take")), anyway = new ccue.ui.ReadableButton(I18n.t("ui.train.anyway")), later = new ccue.ui.ReadableButton(I18n.t("ui.train.later"));
+    take.addActionListener(e -> { pick[0] = 1; d.dispose(); }); anyway.addActionListener(e -> { pick[0] = 2; d.dispose(); }); later.addActionListener(e -> d.dispose());
+    bs.add(take); if (!must) bs.add(anyway); bs.add(later);
+    p.add(bs, BorderLayout.SOUTH); d.setContentPane(p); d.getRootPane().setDefaultButton(take);
+    d.pack(); d.setLocationRelativeTo(GameModule.getGameModule().getPlayerWindow()); d.setVisible(true);
+    if (pick[0] == 1) SwingUtilities.invokeLater(() -> showTutorial(String.join(",", miss)));
+    return pick[0] == 2;
   }
   /** What's new: this version's change log entry, then the earlier ones newest first (CHANGELOG.txt in the module), or null. */
   String whatsNew() {
@@ -3140,6 +3169,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ScenarioBrowser[] ref = new ScenarioBrowser[1];
     ScenarioBrowser b = new ScenarioBrowser(new ArrayList<>(scenarios().values()), currentChoice(), takenChoices(), VERSION,
         (text, side) -> {
+          if (!trainedFor(text, ref[0])) return;   // the training path: the lessons this battle uses come first (ccnue.ui.Training)
           GameState gs = GameModule.getGameModule().getGameState();
           if (!gs.isGameStarted()) gs.setup(true);   // shown after a game was closed: VASSAL's new game first, so it is logged and saved
           claimSide(side, false); startNew(keyOf(text), ref[0].chosenOptions());

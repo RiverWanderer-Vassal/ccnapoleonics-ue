@@ -1,10 +1,11 @@
 # The 12 days of Christmas alpha (Mark, 19 Dec 2026). tools/package.sh <ver> --alpha-days; tools/alpha/days.py.
-# start: Christmas Eve (day 0). Day 0: the tutorial lessons that open Day 1 (the "Using the module" course).
+# start: Christmas Eve (day 0). Day 0: the core lessons that open Day 1 (ccnue.ui.Training.CORE; Mark, 20 Dec 2026: phased training,
+# each later battle asks for the lessons it uses: GM&T for the GMT deck and EPIC, each army's lesson, EPIC/Grand Battles).
 # Days 1-12: the scenarios each opens, in expansion order (British 17, Spanish, Russian, Austrian, Prussian 15 each,
 # 3 GMT each, the rest Community, all against the French; Epic Vimeiro on New Year's Day).
 # Roliça (B001, written into the code) opens with the tutorial on Christmas Eve: the lessons need a battle in the browser.
 start 2026-12-24
-0 module-01 module-02 module-03 module-04 module-05 module-05b module-06 module-07 module-08 module-09 module-10
+0 module-02 module-05 module-05b module-06 module-10
 1 B007
 2 B004 B010
 3 CK01 LC01 PD01
