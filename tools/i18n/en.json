@@ -4191,6 +4191,7 @@
  "ui.coach.courseGb": "Using the module: Grand Battles",
  "ui.coach.courseGmt": "Using the module: Generals, Marshals & Tacticians",
  "ui.coach.courseArmies": "Using the module: Army expansions",
+ "ui.coach.nextBlocked": "The next step needs something you have changed or hidden since: put it back to go on.",
  "ui.log.v4.noSetup": "No _v4 log for this game: {1} has no set-up for scenario {0}.",
  "ui.log.v4.failed": "The _v4 log could not be written: {0}",
  "ui.log.v4.written": "Log for the CCN v4 module written: {0}",

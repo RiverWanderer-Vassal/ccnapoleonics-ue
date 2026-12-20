@@ -134,6 +134,26 @@ public final class Coach {
     }
     return null;
   }
+  /** Whether an anchor is on the screen now, visible and usable, without scrolling anything to it (a lesson's next step:
+   *  can it go on). Regions count as found while showing. */
+  public static boolean usable(String spec, UnaryOperator<String> words) {
+    if (spec == null || spec.isEmpty()) return false;
+    if (spec.startsWith("region:")) { Supplier<Rectangle> r = REGIONS.get(spec.substring(7)); return r != null && r.get() != null; }
+    String name = spec.startsWith("name:") ? spec.substring(5) : null;
+    String text = spec.startsWith("text:") ? spec.substring(5).replace('_', ' ') : spec.startsWith("key:") ? words.apply(spec.substring(4)) : null;
+    if (name == null && text == null) return false;
+    String want = norm(text);
+    for (Window w : Window.getWindows()) {
+      if (!w.isShowing() || isGlow(w)) continue;
+      Component c = find(w, name, want);
+      if (c == null) continue;
+      if (c instanceof Tab) return true;
+      if (!c.isEnabled()) continue;
+      Rectangle v = c instanceof JComponent ? ((JComponent) c).getVisibleRect() : new Rectangle(0, 0, c.getWidth(), c.getHeight());
+      if (v.width >= 4 && v.height >= 4) return true;
+    }
+    return false;
+  }
   static String norm(String t) {
     String x = plain(t).toLowerCase(Locale.ROOT);
     while (x.endsWith("…") || x.endsWith("...")) x = x.substring(0, x.length() - (x.endsWith("...") ? 3 : 1)).trim();

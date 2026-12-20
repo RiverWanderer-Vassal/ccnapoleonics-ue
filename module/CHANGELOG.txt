@@ -1,3 +1,9 @@
+0.1.459 (20 Dec 2026) - Tutorial: a step stays done unless the next part can't go on
+- A lesson step's Next, once offered, is held again only while something you changed since stops the next part going
+  on: what the next step points at was there when the step was done and is now hidden, scrolled away or greyed out.
+  Its tooltip says so; put it back and Next comes back (Mark: "unless the change the user does prevents progress in
+  the next part of the lesson"). A next step that sets itself up (opens the browser afresh, say) never holds it.
+
 0.1.458 (20 Dec 2026) - Tutorial: a step stays done
 - In every lesson, once a step's Next is offered it stays offered until you move on, whatever you change after (Mark:
   "make this a general rule for this type of lesson").

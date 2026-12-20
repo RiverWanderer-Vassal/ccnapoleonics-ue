@@ -4191,6 +4191,7 @@
  "ui.coach.courseGb": "Usare il modulo: Grand Battles",
  "ui.coach.courseGmt": "Usare il modulo: Generals, Marshals & Tacticians",
  "ui.coach.courseArmies": "Usare il modulo: Espansioni degli eserciti",
+ "ui.coach.nextBlocked": "Il passo successivo ha bisogno di qualcosa che hai cambiato o nascosto nel frattempo: rimettilo com'era per continuare.",
  "ui.log.v4.noSetup": "Nessun registro _v4 per questa partita: {1} non ha lo schieramento dello scenario {0}.",
  "ui.log.v4.failed": "Impossibile scrivere il registro _v4: {0}",
  "ui.log.v4.written": "Registro per il modulo CCN v4 scritto: {0}",
