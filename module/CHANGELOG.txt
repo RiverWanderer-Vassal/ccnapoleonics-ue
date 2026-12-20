@@ -1,4 +1,10 @@
-0.1.452 (20 Dec 2026) - Alpha: plainer wording
+0.1.452 (20 Dec 2026) - Alpha: plainer wording, no Start Screen, every filter finds the 12 days
+- The 12 days alpha never opens the Start Screen by itself (Mark: "for 12 days, I don't want to see the normal start
+  screen"): after the Quick setup, at start-up and from About it goes to the scenario browser. Its ‹ Start Screen
+  button still leads there, and the lesson "Getting help, and telling us" now opens on the browser and says so.
+- Every search, filter and grouping of the browser finds the 12 days battles not open yet (Mark: "other scenarios are
+  not listing in filters eg.. Epic"): the module carries each one's heading, armies and rule types (no battlefield,
+  set-up or rule text), so Epic, length, balance, rule types and the other groupings list them, locked, as before.
 - Play in your language names the module's own Settings (Settings (Cmd+,) on newer Macs, Preferences (Cmd+,) on older
   ones, File › Preferences elsewhere), not "Vassal's Preferences" (Mark: "it is the module preferences - and where are
   they located? hint. i'm on a mac"). Each language also gives General › Language in English, as Vassal shows it then.
