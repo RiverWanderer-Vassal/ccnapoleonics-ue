@@ -4589,5 +4589,6 @@
  "setup.look.V4.text": "Al ritmo del juego de tablero: usted arrastra las piezas y da cada orden, tablero despejado, dados en la bandeja, unidades como fichas, con la disposición clásica de Vassal. Las reglas se siguen comprobando.",
  "setup.look.CUSTOM": "Personalizar…",
  "setup.look.CUSTOM.text": "Elija cada parte usted mismo en las páginas siguientes: estilo de juego, automatización, ayuda en el tablero, espectáculo y sonido, y cómo se dibujan las unidades.",
- "setup.field.look": "Forma de jugar"
+ "setup.field.look": "Forma de jugar",
+ "ui.alpha.ccnTitle": "12 días de C&C Napoleonics en Vassal"
 }

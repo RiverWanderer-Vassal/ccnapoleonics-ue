@@ -1,3 +1,14 @@
+0.1.446 (20 Dec 2026) - Alpha: the "12 Days of C&C Napoleonics on Vassal" window
+- Mark, 20 Dec 2026: the Alpha access window was "broken and fairly confusing"; "jazz it up with a Christmas themed
+  C&C Nap look". Tools > Alpha access... is now "12 Days of C&C Napoleonics on Vassal" (core v0.105.0): a Christmas
+  banner with the base game's box, a card that says what to do next with one button (Sign in, Start the course, Play
+  <battle>), and a tile for each day with its battles by name: open battles are buttons that open the scenario
+  browser on that battle, later days list theirs and the local time they open. The window scrolls and keeps its
+  buttons on any screen, and never mentions the dice service (Mark: it is internal).
+- Mark: "The module name should have (alpha) and description needs to be 12 Days of Christmas Testing". Vassal lists
+  the alpha as "Commands & Colors: Napoleonics - Ultimate Edition for Vassal (alpha)", described as "12 Days of
+  Christmas Testing" (its saves, logs and game rooms still match the full module's).
+
 0.1.445 (20 Dec 2026) - Alpha: open to everyone, no invite code in sight
 - Mark, 20 Dec 2026: "Why still the code???". The 12 days alpha is open to every tester signed in with Discord (Fair
   Play server 0.6.24), so Tools > Alpha access... says so and keeps the invite code box behind "Have a code?" (core

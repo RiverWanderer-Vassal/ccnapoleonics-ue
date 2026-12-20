@@ -3,6 +3,7 @@ package ccue.vassal;
 import ccue.ui.ReadableButton;
 import ccue.ui.Strings;
 import java.awt.Component;
+import java.awt.Image;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -60,7 +61,36 @@ public final class AlphaAccess {
       { "ui.alpha.daysOffline", "The server could not be asked ({0}): this is the calendar as last heard." },
       { "ui.alpha.introDays", "<html><body style='width:440px'>This is an open alpha test build. Sign in with Discord to take part: its scenarios open day by day for every tester signed in.</body></html>" },
       { "ui.alpha.haveCode", "Have a code?" },
-      { "ui.alpha.daysRule", "Play with Fair Play dice: a finished game counts for both players once the server has its dice." },
+      { "ui.alpha.daysRule", "A game counts once it is played to the end: then it counts for both players, against a friend or Bernabot." },
+      { "ui.alpha.d.tagline", "Christmas Eve to Twelfth Night: a new day of battles every day" },
+      { "ui.alpha.d.close", "Close" },
+      { "ui.alpha.d.offline", "Offline: this is the calendar as last seen. It updates when the server can be reached." },
+      { "ui.alpha.d.offlineNone", "The server can't be reached just now. Check your internet connection, then press Refresh." },
+      { "ui.alpha.d.signInFirst", "Sign in with Discord to take part." },
+      { "ui.alpha.d.notSignedIn", "Not signed in." },
+      { "ui.alpha.d.notYet", "The alpha has not opened for this Discord account yet." },
+      { "ui.alpha.d.headSignIn", "Sign in with Discord to join the 12 days: your progress is kept with your account." },
+      { "ui.alpha.d.headCourse", "Your first step: the \"Using the module\" course. {0} of {1} lessons done; finish them all to open Day 1." },
+      { "ui.alpha.d.startCourse", "Start the course" },
+      { "ui.alpha.d.headGames", "Finish a game of Day {0} to open Day {2}: {1} to go." },
+      { "ui.alpha.d.play", "Play {0}" },
+      { "ui.alpha.d.playTip", "Open {0} in the scenario browser" },
+      { "ui.alpha.d.headWait", "All done for now. {0} opens {1} ({2})." },
+      { "ui.alpha.d.headWaitDone", "All done for now. {0} opens when the day before is done." },
+      { "ui.alpha.d.headAllDone", "All twelve days done. Thank you for testing!" },
+      { "ui.alpha.d.eve", "Christmas Eve" },
+      { "ui.alpha.d.day", "Day {0}" },
+      { "ui.alpha.d.dayDate", "Day {0} · {1}" },
+      { "ui.alpha.d.stateDone", "Done" },
+      { "ui.alpha.d.stateLessons", "Open: {0} of {1} lessons done" },
+      { "ui.alpha.d.stateGames", "Open: finish {0} more game to open the next day" },
+      { "ui.alpha.d.stateOpens", "Opens {0}" },
+      { "ui.alpha.d.stateAfter", "Opens when the day before is done" },
+      { "ui.alpha.d.course", "The \"Using the module\" course ({0} lessons) and Roliça" },
+      { "ui.alpha.d.soon", "any moment now" },
+      { "ui.alpha.d.inDays", "in {0} d {1} h" },
+      { "ui.alpha.d.inHours", "in {0} h {1} min" },
+      { "ui.alpha.d.inMinutes", "in {0} min" },
     };
     for (String[] e : s) EN.put(e[0], e[1]);
   }
@@ -76,7 +106,23 @@ public final class AlphaAccess {
   /** The 12 days of Christmas, when the module runs that alpha (set by the module before the first call), else null. */
   public static volatile AlphaDays days;
 
-  private static String secret() { return AccountIdentity.serviceSecret(AccountIdentity.get().current()); }
+  /** What the game gives the days window: its title and picture, battle names, and the two actions it offers. */
+  public interface DaysHost {
+    /** The window's title, such as "12 Days of C&C Napoleonics on Vassal" (null: ui.alpha.daysTitle). */
+    String title();
+    /** A picture for the banner (the game's box cover), or null. */
+    Image banner();
+    /** A battle's name from its code, or null. */
+    String scenarioName(String code);
+    /** Opens the first step's course (its first lesson not yet done). */
+    void openCourse();
+    /** Opens the scenario browser on this battle. */
+    void play(String code);
+  }
+  /** The game's side of the days window (set with {@link #days}), or null. */
+  public static volatile DaysHost daysHost;
+
+  static String secret() { return AccountIdentity.serviceSecret(AccountIdentity.get().current()); }
 
   /**
    * At start (off the event thread): refreshes the keys; when this computer then holds none, opens the window once on
@@ -104,6 +150,7 @@ public final class AlphaAccess {
 
   /** Tools › Alpha access…: modal. */
   public static void window(String module, Component near, Strings s, Runnable changed) {
+    if (days != null) { new AlphaDaysWindow(module, near, s, days, daysHost, changed).show(); return; }
     final String url = DiceService.url;
     final AlphaContent ac = AlphaContent.get();
     JPanel p = new JPanel(new GridBagLayout());

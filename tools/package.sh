@@ -112,6 +112,12 @@ elif [ -n "$PUB" ]; then
   fi
 elif [ -n "$ALPHA" ]; then
   SRC=""   # no source in the alpha (the code is public on GitHub; the module stays small)
+  # Mark, 20 Dec 2026: "The module name should have (alpha) and description needs to be 12 Days of Christmas Testing".
+  # As the Guest: a localized <name> per Vassal language; the plain <name> stays the full module's, so saves, logs and rooms match
+  DESC="Ultimate Edition - alpha"; [ -n "$DAYS" ] && DESC="12 Days of Christmas Testing"
+  sed -i.bak "s|<description>[^<]*</description>|<description>$DESC</description>|" $ROOT/build/vmod/moduledata && rm -f $ROOT/build/vmod/moduledata.bak
+  GN=""; for L in en da de es fr it ja ko nl pl zh; do GN="$GN  <name lang=\"$L\">Commands \&amp; Colors: Napoleonics - Ultimate Edition for Vassal (alpha)</name>\n"; done
+  sed -i "s|^\(  <name>[^<]*</name>\)\$|\1\n${GN%\\n}|" $ROOT/build/vmod/moduledata
 else
   mkdir -p $ROOT/build/vmod/src && (cd $ROOT && tar cf - engine/src core vassal/src engine/test module harness $(ls tools/*.py tools/*.sh tools/i18n/*.py tools/scen/*.py tools/rules/*.py 2>/dev/null)) | (cd $ROOT/build/vmod/src && tar xf -)   # the code only (the tools' data stays in the repository)
   SRC=src

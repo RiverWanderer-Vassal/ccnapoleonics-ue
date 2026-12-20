@@ -4589,5 +4589,6 @@
  "setup.look.V4.text": "보드게임의 속도로: 말을 끌어 옮기고 모든 명령을 직접 내리며, 깔끔한 보드, 트레이의 주사위, 카운터로 표시한 유닛, 기존 Vassal 배치. 규칙은 계속 확인됩니다.",
  "setup.look.CUSTOM": "사용자 지정…",
  "setup.look.CUSTOM.text": "다음 페이지에서 각 항목을 직접 고릅니다: 플레이 스타일, 자동화, 보드 도움말, 연출과 소리, 유닛 표시 방식.",
- "setup.field.look": "플레이 방식"
+ "setup.field.look": "플레이 방식",
+ "ui.alpha.ccnTitle": "Vassal에서 즐기는 C&C Napoleonics 12일"
 }

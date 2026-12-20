@@ -4589,5 +4589,6 @@
  "setup.look.V4.text": "At the board game's pace: you drag the pieces and give each command, a clean board, dice in the tray, units as counters, in the classic Vassal layout. The rules are still checked.",
  "setup.look.CUSTOM": "Customise…",
  "setup.look.CUSTOM.text": "Choose each part yourself on the next pages: play style, automation, board help, show and sound, and how the units are drawn.",
- "setup.field.look": "How to play"
+ "setup.field.look": "How to play",
+ "ui.alpha.ccnTitle": "12 Days of C&C Napoleonics on Vassal"
 }

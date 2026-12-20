@@ -4589,5 +4589,6 @@
  "setup.look.V4.text": "Au rythme du jeu de plateau : vous faites glisser les pièces et donnez chaque commande, plateau dégagé, dés dans le plateau à dés, unités en pions, dans la disposition Vassal classique. Les règles sont toujours vérifiées.",
  "setup.look.CUSTOM": "Personnaliser…",
  "setup.look.CUSTOM.text": "Choisissez chaque élément vous-même dans les pages suivantes : style de jeu, automatisation, aide sur le plateau, spectacle et son, et l'apparence des unités.",
- "setup.field.look": "Façon de jouer"
+ "setup.field.look": "Façon de jouer",
+ "ui.alpha.ccnTitle": "12 jours de C&C Napoleonics sur Vassal"
 }

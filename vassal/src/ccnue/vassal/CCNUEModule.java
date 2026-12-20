@@ -105,6 +105,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       if (t != null) {
         alphaDays = new ccue.vassal.AlphaDays("CCNue", ccue.vassal.AlphaDays.cacheDir("CCNue"), ccue.vassal.AlphaContent.get());
         ccue.vassal.AlphaAccess.days = alphaDays;
+        ccue.vassal.AlphaAccess.daysHost = new AlphaDaysHost();
         java.time.LocalDate start = null;
         ccnue.ui.ScenarioBrowser.DAYS.put("B001", 0);   // Roliça opens with the tutorial (its lessons need a battle in the browser)
         for (String line : t.split("\\R")) {
@@ -119,6 +120,36 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       }
     }
     return alphaDays;
+  }
+  /** The 12 Days window's CCN parts (core AlphaDaysWindow): title, the box cover, battle names, and its buttons. */
+  static final class AlphaDaysHost implements ccue.vassal.AlphaAccess.DaysHost {
+    public String title() { return I18n.t("ui.alpha.ccnTitle"); }
+    public java.awt.Image banner() { return ccnue.ui.GmtBoxes.cover("box_base"); }
+    public String scenarioName(String code) {
+      String n = alphaScenarioName(code);
+      return code.startsWith("EPIC") && !n.toLowerCase(java.util.Locale.ROOT).startsWith("epic") ? "Epic " + n : n;
+    }
+    public void openCourse() { CCNUEModule m = getInstance(); if (m != null) m.showTutorial("module"); }
+    public void play(String code) {
+      CCNUEModule m = getInstance(); if (m == null) return;
+      ccnue.ui.ScenarioBrowser.presetScenario(code); m.browseFromFront();
+    }
+  }
+  /** A battle's short name for the 12 Days window: from the scenario when this player has it, else from the catalogue. */
+  static synchronized String alphaScenarioName(String code) {
+    if (ALPHA_NAMES.isEmpty()) for (String t : allTexts()) {
+      try { Scenario sc = Scenario.parse(t); if (!sc.name.isEmpty()) ALPHA_NAMES.putIfAbsent(sc.code, sc.name); } catch (RuntimeException e) { }
+    }
+    String have = ALPHA_NAMES.get(code); if (have != null) return have;
+    String k = code.matches("[A-Z]\\d{3}") ? code.substring(1) : code;
+    String[] row = Scenario.catalogueAll().get(k);
+    return row == null || row.length < 2 ? code : catalogueShortName(row[1]);
+  }
+  private static final Map<String, String> ALPHA_NAMES = new HashMap<>();
+  /** "001 Roliça (French First Position) (17 August 1808)" → "Roliça (French First Position)". */
+  static String catalogueShortName(String n) {
+    String s = n.replaceFirst("^\\S+\\s+", "").replaceFirst("\\s*\\([^()]*\\d{4}\\)\\s*$", "").trim();
+    return s.isEmpty() ? n : s;
   }
   /** The tutorial lessons that open Day 1 (the alpha's day 0). */
   static final Set<String> ALPHA_LESSONS = new LinkedHashSet<>();
@@ -181,7 +212,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.445";
+  public static final String VERSION = "0.1.446";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -207,7 +238,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Save scenario and New scenario (Mark, 20 Nov 2026): the Full module only, never a Guest build. */
   static boolean canMakeScenarios() { return !guest() && !alpha(); }   // never in the alpha (Mark, 19 Dec 2026: "The scenario builder should be disabled in this release")
   /** Read the scenarios again (after Save scenario). */
-  static synchronized void reloadScenarios() { SCENARIOS.clear(); scenarios(); }
+  static synchronized void reloadScenarios() { SCENARIOS.clear(); synchronized (CCNUEModule.class) { ALPHA_NAMES.clear(); } scenarios(); }
   static String keyOf(String text) { for (Map.Entry<String, String> e : scenarios().entrySet()) if (e.getValue().equals(text)) return e.getKey(); return null; }
 
   private static CCNUEModule instance;

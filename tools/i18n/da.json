@@ -4589,5 +4589,6 @@
  "setup.look.V4.text": "I brætspillets tempo: du trækker brikkerne og giver hver ordre, et rent bræt, terninger i bakken, enheder som brikker, i det klassiske Vassal-layout. Reglerne kontrolleres stadig.",
  "setup.look.CUSTOM": "Tilpas…",
  "setup.look.CUSTOM.text": "Vælg selv hver del på de næste sider: spillestil, automatik, hjælp på brættet, effekter og lyd, og hvordan enhederne tegnes.",
- "setup.field.look": "Spillemåde"
+ "setup.field.look": "Spillemåde",
+ "ui.alpha.ccnTitle": "12 dage med C&C Napoleonics på Vassal"
 }

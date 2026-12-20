@@ -33,7 +33,7 @@ public final class GmtBoxes {
 
   /** A box's cover by its number (0 the Base Game, 1-7 the expansions), or null in a build without them. */
   static BufferedImage cover(int box) { return cover(BOXES[Math.max(0, Math.min(box, BOXES.length - 1))][0]); }
-  static BufferedImage cover(String art) { BufferedImage b = Art.get(art + ".jpg"); return b != null ? b : Art.get(art + ".png"); }
+  public static BufferedImage cover(String art) { BufferedImage b = Art.get(art + ".jpg"); return b != null ? b : Art.get(art + ".png"); }
 
   public static List<ccue.ui.Boxes.Box> all() {
     List<ccue.ui.Boxes.Box> l = new ArrayList<>();

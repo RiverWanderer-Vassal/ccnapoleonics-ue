@@ -4589,5 +4589,6 @@
  "setup.look.V4.text": "Im Tempo des Brettspiels: Sie ziehen die Figuren und geben jeden Befehl, ein aufgeräumtes Spielbrett, Würfel in der Schale, Einheiten als Spielsteine, im klassischen Vassal-Layout. Die Regeln werden weiterhin geprüft.",
  "setup.look.CUSTOM": "Anpassen…",
  "setup.look.CUSTOM.text": "Wählen Sie auf den nächsten Seiten jeden Teil selbst: Spielstil, Automatik, Hilfe auf dem Spielbrett, Darstellung und Ton sowie die Darstellung der Einheiten.",
- "setup.field.look": "Spielweise"
+ "setup.field.look": "Spielweise",
+ "ui.alpha.ccnTitle": "12 Tage C&C Napoleonics auf Vassal"
 }

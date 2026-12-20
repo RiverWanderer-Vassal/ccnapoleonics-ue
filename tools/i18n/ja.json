@@ -4589,5 +4589,6 @@
  "setup.look.V4.text": "ボードゲームのペースで：駒をドラッグして各命令を出し、すっきりした盤面、ダイスはトレイ、ユニットはカウンター、従来のVassalレイアウト。ルールは引き続きチェックされます。",
  "setup.look.CUSTOM": "カスタマイズ…",
  "setup.look.CUSTOM.text": "次のページで各項目を自分で選びます：プレイスタイル、自動化、盤上の補助、演出とサウンド、ユニットの表示方法。",
- "setup.field.look": "遊び方"
+ "setup.field.look": "遊び方",
+ "ui.alpha.ccnTitle": "Vassal で C&C Napoleonics の12日間"
 }

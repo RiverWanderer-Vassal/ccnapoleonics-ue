@@ -4589,5 +4589,6 @@
  "setup.look.V4.text": "按桌游的节奏：您拖动棋子并下达每个命令，棋盘简洁，骰子在骰盘中，单位以算子显示，采用经典 Vassal 布局。规则仍会检查。",
  "setup.look.CUSTOM": "自定义…",
  "setup.look.CUSTOM.text": "在后面的页面中自行选择每一项：游戏风格、自动化、棋盘提示、演出与声音，以及单位的显示方式。",
- "setup.field.look": "游戏方式"
+ "setup.field.look": "游戏方式",
+ "ui.alpha.ccnTitle": "Vassal 上的 C&C Napoleonics 12 天"
 }
