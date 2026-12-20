@@ -1,3 +1,8 @@
+0.1.445 (20 Dec 2026) - Alpha: open to everyone, no invite code in sight
+- Mark, 20 Dec 2026: "Why still the code???". The 12 days alpha is open to every tester signed in with Discord (Fair
+  Play server 0.6.24), so Tools > Alpha access... says so and keeps the invite code box behind "Have a code?" (core
+  v0.104.0).
+
 0.1.444 (20 Dec 2026) - Alpha: Day 3 and Day 7 scenarios changed
 - Mark, 19 Dec 2026: "substitute something else (fan) for GG00". Day 3 now opens CK01 Sahagun (Conrad Kinch, British v
   French, 1808), the most played British v French Community scenario not already on the calendar.

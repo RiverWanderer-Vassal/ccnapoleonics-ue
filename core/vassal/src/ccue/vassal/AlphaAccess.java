@@ -58,6 +58,8 @@ public final class AlphaAccess {
       { "ui.alpha.stateAfter", "opens when the day before is done" },
       { "ui.alpha.daysSignedIn", "Signed in as {0}." },
       { "ui.alpha.daysOffline", "The server could not be asked ({0}): this is the calendar as last heard." },
+      { "ui.alpha.introDays", "<html><body style='width:440px'>This is an open alpha test build. Sign in with Discord to take part: its scenarios open day by day for every tester signed in.</body></html>" },
+      { "ui.alpha.haveCode", "Have a code?" },
       { "ui.alpha.daysRule", "Play with Fair Play dice: a finished game counts for both players once the server has its dice." },
     };
     for (String[] e : s) EN.put(e[0], e[1]);
@@ -112,7 +114,14 @@ public final class AlphaAccess {
     ReadableButton join = new ReadableButton(t(s, "ui.alpha.join")), sign = new ReadableButton(t(s, "ui.alpha.signInButton")), refresh = new ReadableButton(t(s, "ui.alpha.refresh"));
     JPanel row1 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); row1.add(sign); row1.add(refresh);
     JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); row2.add(new JLabel(t(s, "ui.alpha.code"))); row2.add(code); row2.add(join);
-    p.add(new JLabel(t(s, "ui.alpha.intro")), c); c.gridy++; p.add(status, c); c.gridy++; p.add(row1, c); c.gridy++; p.add(row2, c);
+    // The days alpha is open to everyone signed in (Mark, 20 Dec 2026: "Why still the code???"): the invite code box
+    // waits behind "Have a code?" (for a maintainer's dry run or an invited group).
+    if (days != null) {
+      ReadableButton have = new ReadableButton(t(s, "ui.alpha.haveCode"));
+      row1.add(have); row2.setVisible(false);
+      have.addActionListener(e -> { row2.setVisible(true); have.setVisible(false); java.awt.Window w = SwingUtilities.getWindowAncestor(p); if (w != null) w.pack(); code.requestFocusInWindow(); });
+    }
+    p.add(new JLabel(t(s, days != null ? "ui.alpha.introDays" : "ui.alpha.intro")), c); c.gridy++; p.add(status, c); c.gridy++; p.add(row1, c); c.gridy++; p.add(row2, c);
     final java.util.List<String> before = ac.waves();
     java.util.function.Consumer<java.util.concurrent.Callable<AlphaContent.Answer>> ask = call -> new Thread(() -> {
       String text;
