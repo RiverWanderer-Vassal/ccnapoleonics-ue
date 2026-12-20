@@ -112,6 +112,24 @@ public final class LessonWindow implements Controller {
     return lg.lesson.id + " " + lg.lesson.title + ": " + at;
   }
 
+  /** A step that waits on something it points at, which cannot be found on the screen for 3 seconds (hidden, scrolled
+   *  out of sight, off the screen): Next is offered, so the lesson never stops there (Mark, 20 Dec 2026, issue #136: "this
+   *  part of the tutorial is not working - highlights a button that is somewhere else or simply not available"). */
+  boolean unreachable; int reachFor = -1; long unseenSince; javax.swing.Timer reach;
+  void watchReach(Lesson.Step st, boolean tryShown) {
+    boolean watch = !tryShown && st != null && !st.waits.isEmpty() && !lg.stepDone && !st.point.isEmpty();
+    if (reachFor != lg.step || !watch) { reachFor = lg.step; unreachable = false; unseenSince = 0; }
+    if (!watch) { if (reach != null) reach.stop(); return; }
+    if (reach == null) reach = new javax.swing.Timer(500, e -> {
+      Lesson.Step s = lg.current();
+      if (s == null || lg.inTry() || lg.stepDone || unreachable || !win.isShowing()) return;
+      if (Coach.litNow().length > 0) { unseenSince = 0; return; }
+      long now = System.currentTimeMillis();
+      if (unseenSince == 0) { unseenSince = now; return; }
+      if (now - unseenSince >= 3000) { unreachable = true; ccue.ui.FrontDoor.available(next, true, null); next.setToolTipText(I18n.t("ui.coach.unreachable")); }
+    });
+    reach.start();
+  }
   /** The step whose "open:" was last done (each step opens its window once, as it begins). */
   int openedFor = -1;
   void refresh() {
@@ -144,7 +162,8 @@ public final class LessonWindow implements Controller {
     }
     text.setText(b.append("</body></html>").toString()); text.setCaretPosition(0);
     boolean noGoal = tryShown && (lg.lesson.tryIt == null || "none".equals(lg.lesson.tryIt.goal));
-    next.setVisible(!tryShown); ccue.ui.FrontDoor.available(next, lg.canNext(), null);
+    next.setVisible(!tryShown); ccue.ui.FrontDoor.available(next, lg.canNext() || unreachable, null);
+    watchReach(st, tryShown);
     restartStep.setVisible(!tryShown);
     back.setVisible(lg.canBack());   // every step after the first, and the try (Mark, 19 Dec 2026)
     tryAgain.setVisible(tryShown && !noGoal); ccue.ui.FrontDoor.available(tryAgain, outcome != 0 || lg.trying, null);

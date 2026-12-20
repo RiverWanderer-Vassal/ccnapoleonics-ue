@@ -1,3 +1,14 @@
+0.1.448 (20 Dec 2026) - Alpha: the tutorial never stops on a button it can't show; every 12 days battle in the browser
+- Mark, 20 Dec 2026 (issue #136, "Choosing a scenario", step 4): "highlights a button that is somewhere else or simply
+  not available (though it should be!)". The coach now lights only the part of a button that can be seen, scrolls it
+  into view first, and when what a step waits on can't be found on the screen for 3 seconds, Next is offered (with a
+  tip saying why). Step 4 puts the filters back to All and chooses a battle first, so its Objectives tour always works
+  (a Length chosen in step 3 could leave the list empty in the alpha). Step 1 no longer names the Base Game box (the
+  alpha lists battles by day).
+- Mark (issue #137): "all the proposed scenarios for the 12 days [should be] listed, even though only released games
+  can be started". The alpha's browser lists every battle of the 12 days in its day: those not open yet are shown with
+  a lock, their name, date and the day they open, and can't be started.
+
 0.1.447 (20 Dec 2026) - Alpha: why Discord, privacy, and the code box for developers only
 - Mark, 20 Dec 2026: "somewhere, I assume we mention privacy and discord needs ?". The 12 Days window's sign-in card says
   why Discord (your progress on any computer; each day opens once the one before is finished), its foot has a Privacy

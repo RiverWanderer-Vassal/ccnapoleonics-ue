@@ -8,10 +8,10 @@ where: module
 step:
 open: browser
 point: name:coach.browser.list
-say: This is the <b>scenario browser</b>. The list on the left holds every battle, grouped by box: the base game, each expansion, then the Community scenarios.
-say: Open a box with the small triangle beside its name, then click a scenario in it.
+say: This is the <b>scenario browser</b>. The list on the left holds every battle, in groups: by box (the base game, each expansion, then the Community scenarios), or as the <b>Group by</b> choice above it sets.
+say: Open a group with the small triangle beside its name, then click a scenario in it.
 wait: browser.select
-todo: In the list on the left, click the small triangle beside <b>Base Game</b>, then click any scenario under it.
+todo: In the list on the left, click the small triangle beside a group, then click any scenario under it.
 done: Its battlefield is shown in the preview, with the armies, the Victory Banners needed and the special rules beside it.
 
 step:
@@ -29,6 +29,7 @@ todo: Above the list, click <b>Length</b> and choose any length.
 done: Filters and search work together. Set them back to <i>All</i> when you are done.
 
 step:
+open: browser.reset
 point: key:ui.browser.tours.objectives
 say: The tour buttons under the preview light the battle on the preview, one thing at a time: <b>Objectives</b> (the Victory Banner objectives and special rules), <b>Units</b>, <b>Leaders</b> and <b>Terrain</b>. It is a good habit before any new battle. Press <b>Objectives</b> now.
 wait: click:key:ui.browser.tours.objectives

@@ -609,6 +609,21 @@ public final class ScenarioBrowser extends JPanel {
     super(new BorderLayout(10, 10));
     latest = new java.lang.ref.WeakReference<>(this);
     for (String t : scenarioTexts) all.add(Scenario.parse(t));
+    if (!DAYS.isEmpty()) {
+      Set<String> have = new HashSet<>(); for (Scenario x : all) have.add(x.code);
+      Map<String, String[]> cat = Scenario.catalogueAll();
+      for (Map.Entry<String, Integer> e : DAYS.entrySet()) {
+        if (have.contains(e.getKey())) continue;
+        String code = e.getKey(); String[] row = cat.get(code.matches("[A-Z]\\d{3}") ? code.substring(1) : code);
+        String full = row == null || row.length < 2 ? code : row[1];
+        String nm = full.replaceFirst("^\\S+\\s+", "").replaceFirst("\\s*\\([^()]*\\d{4}\\)\\s*$", "").trim();
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\(([^()]*(\\d{4}))\\)\\s*$").matcher(full);
+        String date = m.find() ? m.group(1) : ""; int year = date.isEmpty() ? 0 : Integer.parseInt(date.substring(date.length() - 4));
+        boolean official = row != null && row.length > 9 && row[9].contains("GMT");
+        if (code.startsWith("EPIC") && !nm.toLowerCase(Locale.ROOT).startsWith("epic")) nm = "Epic " + nm;
+        locked.add(new Locked(code, nm.isEmpty() ? code : nm, date, year, e.getValue(), official));
+      }
+    }
     setBackground(new Color(0xf3ecd6));
     setBorder(new CompoundBorder(new LineBorder(new Color(0x8c7a52), 3), new EmptyBorder(12, 14, 12, 14)));
 
@@ -675,7 +690,8 @@ public final class ScenarioBrowser extends JPanel {
     tree.addTreeSelectionListener(e -> {
       Object o = e.getPath().getLastPathComponent();
       Object u = o instanceof DefaultMutableTreeNode ? ((DefaultMutableTreeNode) o).getUserObject() : null;
-      if (u instanceof Item) { select(((Item) u).s); Coach.signal("browser.select"); }   // the module tutorial
+      if (u instanceof Item && ((Item) u).l != null) selectLocked(((Item) u).l);
+      else if (u instanceof Item) { select(((Item) u).s); Coach.signal("browser.select"); }   // the module tutorial
     });
     tree.addMouseListener(new java.awt.event.MouseAdapter() {
       @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2 && selected != null) start.doClick(); }
@@ -731,7 +747,7 @@ public final class ScenarioBrowser extends JPanel {
     notesButton.addActionListener(e -> { if (previewGame != null) BattleNotes.toggle(this, previewGame); });
     // the tour's Back / Next / End take the place of the buttons that started it (Mark, 5 Nov 2026: the controls appeared
     // at the other side of the screen), and the keys step it too
-    JPanel ob = new JPanel(new WrapLayout(FlowLayout.LEFT, 4, 4)); ob.setOpaque(false);
+    ob = new JPanel(new WrapLayout(FlowLayout.LEFT, 4, 4)); ob.setOpaque(false);
     // a little narrower than other buttons, so the Tutorial, the four tours and the battle notes fit one row at 1440 wide
     for (JButton x : new JButton[] { tutorialButton, tourButton, unitsTour, leadersTour, terrainTour, notesButton, tourBack, tourNext, tourClose }) x.setBorder(new EmptyBorder(6, 9, 6, 9));
     ob.add(tutorialButton); ob.add(tourButton); ob.add(unitsTour); ob.add(leadersTour); ob.add(terrainTour); ob.add(tourBack); ob.add(tourNext); ob.add(tourClose); ob.add(notesButton);
@@ -1175,7 +1191,17 @@ public final class ScenarioBrowser extends JPanel {
         group.setFont(t.getFont().deriveFont(Font.BOLD, 11f)); group.setForeground(BROWN);
         return group;
       }
-      Scenario s = ((Item) u).s;
+      Scenario s = ((Item) u).s; Locked lk = ((Item) u).l;
+      if (lk != null) {
+        code.setText(lk.code); name.setText("\uD83D\uDD12 " + lk.name + (lk.official ? "" : " \u270e")); year.setText(lk.year > 0 ? String.valueOf(lk.year) : "");
+        code.setFont(t.getFont().deriveFont(11f)); year.setFont(code.getFont()); name.setFont(t.getFont().deriveFont(sel ? Font.BOLD : Font.ITALIC));
+        row.setOpaque(sel); row.setBackground(PICK);
+        Color fg = sel ? Color.WHITE : new Color(0x8a8070); name.setForeground(fg); code.setForeground(fg); year.setForeground(fg);
+        int w = t.getParent() instanceof JViewport ? t.getParent().getWidth() : t.getWidth(); if (w < 100) w = 314;
+        int x0 = (value instanceof DefaultMutableTreeNode ? ((DefaultMutableTreeNode) value).getLevel() : 2) * 20;
+        row.setPreferredSize(new Dimension(Math.max(160, w - x0 - 2), 26));
+        return row;
+      }
       code.setText(s.code); name.setText(name(s) + (s.official ? "" : " ✎")); year.setText(s.year() > 0 ? String.valueOf(s.year()) : "");
       code.setFont(t.getFont().deriveFont(11f)); year.setFont(code.getFont());
       name.setFont(t.getFont().deriveFont(sel ? Font.BOLD : Font.PLAIN));
@@ -1816,6 +1842,19 @@ public final class ScenarioBrowser extends JPanel {
   boolean previewFigures = ViewOptions.on(ViewOptions.Opt.FIGURES);
   /** The browser on screen now, if any (for the pre-game bar's Display, Mark 9 Dec 2026). */
   static java.lang.ref.WeakReference<ScenarioBrowser> latest = new java.lang.ref.WeakReference<>(null);
+  /** The module tutorial (issue #136): the filters back to All and a battle chosen, so the tours under the preview work. */
+  public static void tutorialReset() {
+    ScenarioBrowser b = latest.get(); if (b == null) return;
+    boolean f = b.formatFilter.getSelectedIndex() != 0 || b.lengthFilter.getSelectedIndex() != 0 || b.balanceFilter.getSelectedIndex() != 0 || !b.ruleFilter.isEmpty();
+    if (f) { b.formatFilter.setSelectedIndex(0); b.lengthFilter.setSelectedIndex(0); b.balanceFilter.setSelectedIndex(0); b.setRuleFilter("", false); b.rebuild(); }
+    if (b.selected == null) {
+      javax.swing.tree.TreeModel m = b.tree.getModel(); Object root = m.getRoot();
+      for (int i = 0; i < m.getChildCount(root); i++) { Object g = m.getChild(root, i);
+        for (int k = 0; k < m.getChildCount(g); k++) { Object leaf = m.getChild(g, k);
+          Object u = leaf instanceof DefaultMutableTreeNode ? ((DefaultMutableTreeNode) leaf).getUserObject() : null;
+          if (u instanceof Item && ((Item) u).s != null) { TreePath p = new TreePath(((DefaultMutableTreeNode) leaf).getPath()); b.tree.expandPath(p.getParentPath()); b.tree.setSelectionPath(p); b.tree.scrollPathToVisible(p); return; } } }
+    }
+  }
   /** The look was changed off the battlefield (pieces, style): the browser's map is drawn again as now chosen. */
   public static void lookChanged() {
     ScenarioBrowser b = latest.get();
@@ -1997,9 +2036,49 @@ public final class ScenarioBrowser extends JPanel {
   /** A variant ticked or cleared: the same battlefield, redrawn (zoom and position kept). */
   void variantsChanged() { if (selected != null) showPreview(); }
 
+  /** A 12 days scenario that has not opened for this player (Mark, 20 Dec 2026, issue #137: "all should be viewable
+   *  in the browser"): its catalogue name and date, its day; it can be looked at, not started. */
+  static final class Locked {
+    final String code, name, date; final int year, day; final boolean official;
+    Locked(String code, String name, String date, int year, int day, boolean official) { this.code = code; this.name = name; this.date = date; this.year = year; this.day = day; this.official = official; }
+  }
+  final List<Locked> locked = new ArrayList<>();
+  /** The tour buttons' row (hidden while a locked battle is shown). */
+  JPanel ob;
+  /** A 12 days battle not open yet: its name, date and the day it opens on the preview; nothing to start or tour. */
+  void selectLocked(Locked lk) {
+    selected = null; if (tourStep >= 0) tour(-1); ob.setVisible(false);
+    int w = Math.max(640, preview.getWidth()), h = Math.max(400, preview.getHeight());
+    BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+    Graphics2D g = im.createGraphics();
+    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+    g.setPaint(new GradientPaint(0, 0, new Color(0x1f5130), 0, h, new Color(0x0f2d1a))); g.fillRect(0, 0, w, h);
+    g.setColor(new Color(0xd8b25a)); g.setStroke(new BasicStroke(3f)); g.drawRect(12, 12, w - 24, h - 24);
+    String day = DAY_DATES.containsKey(lk.day) ? I18n.t("ui.browser.dayN", lk.day, DAY_DATES.get(lk.day)) : I18n.t("ui.browser.dayN", lk.day, "");
+    String[] lines = { "\uD83D\uDD12", lk.name, lk.date, I18n.t("ui.browser.lockedOpens", day) };
+    float[] size = { 48f, 30f, 18f, 20f }; Color[] col = { new Color(0xf3ecd6), new Color(0xf3d77a), new Color(0xf3ecd6), new Color(0xf3ecd6) };
+    int y = h / 2 - 90;
+    for (int i = 0; i < lines.length; i++) {
+      if (lines[i] == null || lines[i].isEmpty()) continue;
+      g.setFont(new Font(Font.SERIF, i == 1 ? Font.BOLD : Font.PLAIN, (int) size[i])); g.setColor(col[i]);
+      FontMetrics fm = g.getFontMetrics(); int tw = fm.stringWidth(lines[i]); y += fm.getHeight();
+      g.drawString(lines[i], (w - tw) / 2, y);
+    }
+    g.dispose();
+    preview.setImage(im);
+    heading.setText("<html><span style='font-size:17pt'><b>\uD83D\uDD12 " + esc(lk.name) + "</b></span>" + (lk.date.isEmpty() ? "" : " &nbsp;" + esc(lk.date))
+        + "<br><span style='color:#5a4c33'>" + esc(day) + " · " + I18n.t(lk.official ? "ui.browser.official" : "ui.browser.fanMade") + "</span></html>");
+    heading.setToolTipText(lk.name);
+    detailsBody = esc(I18n.t("ui.browser.lockedDetail", day)); showDetails();
+    ((CardLayout) previewCards.getLayout()).show(previewCards, "map");
+    sideCards.removeAll(); sideCards.revalidate(); sideCards.repaint();
+    updateStart();
+  }
+  static String esc(String x) { return x == null ? "" : x.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"); }
   static final class Item {
-    final Scenario s; Item(Scenario s) { this.s = s; }
-    @Override public String toString() { return (s.code.isEmpty() ? "" : s.code + " – ") + name(s) + (s.year() > 0 ? " (" + s.year() + ")" : "") + (s.official ? "" : " ✎"); }
+    final Scenario s; final Locked l; Item(Scenario s) { this.s = s; this.l = null; } Item(Locked l) { this.s = null; this.l = l; }
+    String code() { return s != null ? s.code : l.code; }
+    @Override public String toString() { if (l != null) return l.code + " – " + l.name + (l.year > 0 ? " (" + l.year + ")" : ""); return (s.code.isEmpty() ? "" : s.code + " – ") + name(s) + (s.year() > 0 ? " (" + s.year() + ")" : "") + (s.official ? "" : " ✎"); }
   }
 
   void rebuild() {
@@ -2029,12 +2108,28 @@ public final class ScenarioBrowser extends JPanel {
       g.add(leaf);
       if (first == null) first = leaf;
     }
+    // the 12 days not yet open to this player, listed in their days (only with the day grouping and no other filter)
+    if (by == 4 && formatFilter.getSelectedIndex() == 0 && lengthFilter.getSelectedIndex() == 0 && balanceFilter.getSelectedIndex() == 0 && ruleFilter.isEmpty()) {
+      List<String> order = new ArrayList<>(DAYS.keySet());
+      for (Locked lk : locked) {
+        if (!q.isEmpty() && !(lk.code + " " + lk.name + " " + lk.date).toLowerCase(Locale.ROOT).contains(q)) continue;
+        String k = String.format("%02d", lk.day);
+        DefaultMutableTreeNode g = groups.computeIfAbsent(k, x -> new DefaultMutableTreeNode(groupLabel(x, by)));
+        int at = g.getChildCount();
+        for (int i = 0; i < g.getChildCount(); i++) { Object u = ((DefaultMutableTreeNode) g.getChildAt(i)).getUserObject();
+          if (u instanceof Item && order.indexOf(((Item) u).code()) > order.indexOf(lk.code)) { at = i; break; } }
+        g.insert(new DefaultMutableTreeNode(new Item(lk)), at);
+      }
+      root.removeAllChildren();   // the days in their order (a day with only locked battles was added last)
+      List<String> keys = new ArrayList<>(groups.keySet()); Collections.sort(keys);
+      for (String k : keys) root.add(groups.get(k));
+    }
     tree.setModel(new DefaultTreeModel(root));
     DefaultMutableTreeNode pick = first;
     for (int i = 0; i < root.getChildCount(); i++) {
       DefaultMutableTreeNode g = (DefaultMutableTreeNode) root.getChildAt(i);
       if (!q.isEmpty() || !ruleFilter.isEmpty() || keepOpen.contains(String.valueOf(g.getUserObject()))) tree.expandPath(new TreePath(g.getPath()));
-      for (int k = 0; k < g.getChildCount(); k++) { Object u = ((DefaultMutableTreeNode) g.getChildAt(k)).getUserObject(); if (keepCode != null && u instanceof Item && keepCode.equals(((Item) u).s.code)) pick = (DefaultMutableTreeNode) g.getChildAt(k); }
+      for (int k = 0; k < g.getChildCount(); k++) { Object u = ((DefaultMutableTreeNode) g.getChildAt(k)).getUserObject(); if (keepCode != null && u instanceof Item && keepCode.equals(((Item) u).code())) pick = (DefaultMutableTreeNode) g.getChildAt(k); }
     }
     if (pick != null) { tree.setExpandsSelectedPaths(false); tree.setSelectionPath(new TreePath(pick.getPath())); tree.setExpandsSelectedPaths(true); }
     else { selected = null; preview.setImage(null); details.setText("<html>" + I18n.t("ui.browser.noMatch") + "</html>"); updateStart(); }
@@ -2080,7 +2175,7 @@ public final class ScenarioBrowser extends JPanel {
 
   static int parse(String x) { try { return Integer.parseInt(x.trim()); } catch (Exception e) { return 0; } }
   void select(Scenario s) {
-    selected = s; updateStart();
+    selected = s; updateStart(); if (ob != null && !ob.isVisible()) ob.setVisible(true);
     if (tourStep >= 0) tour(-1);
     // Mark, 12 Nov 2026: "when opening a scenario in the browser, always reset the view to GMT, blocks showing": each
     // scenario opens on GMT's setup sheet with its pieces on it, drawn as blocks, whatever the last one was left on
