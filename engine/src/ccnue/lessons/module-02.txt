@@ -24,7 +24,7 @@ done: The list now shows only the battles that match.
 step:
 point: name:coach.browser.search
 say: A search stays until you clear it, and while it is there the list hides every other battle. Clear the <b>Search</b> box now.
-wait: browser.clear
+wait: browser.searchClear or browser.clear
 todo: Delete the text in the <b>Search</b> box.
 done: Every battle is listed again.
 
@@ -38,7 +38,7 @@ done: Filters and search work together.
 step:
 point: name:coach.browser.length
 say: Like a search, a filter stays until you set it back. Set <b>Length</b> back to <i>Any</i>.
-wait: browser.clear
+wait: browser.lengthAny or browser.clear
 todo: Click <b>Length</b> and choose <i>Any</i>.
 done: Every battle is listed again. If the list ever looks short, check the Search box and the filters.
 
@@ -63,9 +63,9 @@ point: key:ui.browser.start
 say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
 
 try:
-say: Find the battle of <b>Bussaco</b> (search for it) and take its <b>Objectives</b> tour. Then press <b>Finish</b>.
+say: Find the battle of <b>Roliça</b> (search for it) and take its <b>Objectives</b> tour. Then press <b>Finish</b>.
 point: name:coach.browser.search key:ui.browser.tours.objectives
 goal: seen browser.search and seen click:key:ui.browser.tours.objectives
-hint: Type <i>Bus</i> in the Search box, then click the battle in the list.
+hint: Type <i>Rol</i> in the Search box, then click the battle in the list.
 hint: The <b>Objectives</b> button is under the preview.
 success: You can find any battle and see what makes it special before you play it.

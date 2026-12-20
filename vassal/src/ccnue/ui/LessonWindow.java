@@ -72,9 +72,9 @@ public final class LessonWindow implements Controller {
     }
     coach.add(top, BorderLayout.NORTH); coach.add(sp, BorderLayout.CENTER); coach.add(buttons, BorderLayout.SOUTH);
     next.addActionListener(e -> { lg.next(); outcome = 0; refresh(); });
-    back.addActionListener(e -> { lg.back(); outcome = 0; hintsShown.clear(); refresh(); });
-    restartStep.addActionListener(e -> { lg.restartStep(); outcome = 0; refresh(); });
-    restartLesson.addActionListener(e -> { lg.restartLesson(); outcome = 0; refresh(); });
+    back.addActionListener(e -> { nextFor = -1; lg.back(); outcome = 0; hintsShown.clear(); refresh(); });
+    restartStep.addActionListener(e -> { nextFor = -1; lg.restartStep(); outcome = 0; refresh(); });
+    restartLesson.addActionListener(e -> { nextFor = -1; lg.restartLesson(); outcome = 0; refresh(); });
     tryAgain.addActionListener(e -> { lg.startTry(); outcome = 0; refresh(); });
     finish.addActionListener(e -> { if (onFinished != null) onFinished.accept(l.id); win.dispose(); });
     close.addActionListener(e -> win.dispose());
@@ -130,6 +130,8 @@ public final class LessonWindow implements Controller {
     });
     reach.start();
   }
+  /** The step whose Next has been offered (it stays offered until the step changes). */
+  int nextFor = -1;
   /** The step whose "open:" was last done (each step opens its window once, as it begins). */
   int openedFor = -1;
   void refresh() {
@@ -162,7 +164,10 @@ public final class LessonWindow implements Controller {
     }
     text.setText(b.append("</body></html>").toString()); text.setCaretPosition(0);
     boolean noGoal = tryShown && (lg.lesson.tryIt == null || "none".equals(lg.lesson.tryIt.goal));
-    next.setVisible(!tryShown); ccue.ui.FrontDoor.available(next, lg.canNext() || unreachable, null);
+    // once a step's Next is offered it stays offered, whatever the player changes after (Mark, 20 Dec 2026: "make this a
+    // general rule for this type of lesson")
+    if (!tryShown && (lg.canNext() || unreachable)) nextFor = lg.step;
+    next.setVisible(!tryShown); ccue.ui.FrontDoor.available(next, !tryShown && nextFor == lg.step, null);
     watchReach(st, tryShown);
     restartStep.setVisible(!tryShown);
     back.setVisible(lg.canBack());   // every step after the first, and the try (Mark, 19 Dec 2026)
