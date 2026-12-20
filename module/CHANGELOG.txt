@@ -1,3 +1,19 @@
+0.1.462 (20 Dec 2026) - Tutorial: the Christmas Eve lessons flow
+From an independent review of the Christmas Eve lessons (Mark: "the tutorial step 2-5 need to flow more easily ...
+get this working as a slick introduction to the module"):
+- Every lesson counts as done the moment its try succeeds, on the battlefield lessons too.
+- Cards and orders: a second order in the "order a unit" step is refused, so the next step (take it back) can always be
+  done; the click-through works in every lesson whatever the display option says; Full auto's own end of ordering no
+  longer jumps ahead in a lesson. The try says when the module orders a card's units for you.
+- Moving your units: Finish movement pressed too early no longer makes the waiting move, which left the step stuck;
+  changing a move's hex or picking up the next unit both complete those steps; Back's step says how to make it live.
+- Choosing a scenario: the first step no longer completes by itself, its words fit the trial (grouped by day, Roliça
+  open, a locked battle's card); the filter step asks for Length alone; the tour left running is ended before the
+  next steps; the try says to type Rol.
+- A step that only reads never holds Next back.
+- In the 12 Days trial each lesson goes straight on to the next one, without the list in between; the last one points
+  to the 12 Days window.
+
 0.1.461 (20 Dec 2026) - Alpha: lessons always counted
 - A lesson counts as done as soon as its "Try it yourself" succeeds, even if its window is closed instead of Finished
   (Mark: "I did movement lesson but it didn't catch on that I'd completed it").

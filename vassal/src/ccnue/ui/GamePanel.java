@@ -2087,7 +2087,11 @@ public final class GamePanel extends JPanel {
           button(I18n.t("ui.panel.seatReady"), () -> { board.commitPending(); board.selected = null; act(new Action(Action.Type.SETTING, d.side.name(), "READY", c.mySeatName())); }, true);
           break;
         }
-        button(I18n.t("ui.panel.finishMovement"), () -> { board.commitPending(); board.selected = null; if (c.game().decision() != null && c.game().decision().kind == Kind.MOVE) act(new Action(Action.Type.MOVES_DONE)); }, true).setToolTipText(Tip.wrap(I18n.t("ui.panel.finishMovementTip")));
+        button(I18n.t("ui.panel.finishMovement"), () -> {
+          // a lesson that is not ready to end movement says what it wants, and the move picked up stays undecided (the
+          // Christmas Eve review, 20 Dec 2026: committing it first left the step with nothing to take back)
+          if (!c.accepts(new Action(Action.Type.MOVES_DONE))) { act(new Action(Action.Type.MOVES_DONE)); return; }
+          board.commitPending(); board.selected = null; if (c.game().decision() != null && c.game().decision().kind == Kind.MOVE) act(new Action(Action.Type.MOVES_DONE)); }, true).setToolTipText(Tip.wrap(I18n.t("ui.panel.finishMovementTip")));
         break;
       case COMBAT:
         if (board.pendingTarget != null && board.selected != null) {
@@ -5535,7 +5539,7 @@ public final class GamePanel extends JPanel {
    */
   int autoEndedOrders = -1;
   void autoEndOrders() {
-    Game g = c.game(); if (g == null || c.replayingLog() || !ViewOptions.on(ViewOptions.Opt.AUTO_END_ORDERS)) return;
+    Game g = c.game(); if (g == null || c.replayingLog() || !ViewOptions.on(ViewOptions.Opt.AUTO_END_ORDERS) || c instanceof LessonWindow) return;   // a lesson ends the ordering when its step says
     if (!ordersAllGiven(g, g.decision()) || g.historySize() <= autoEndedOrders) { if (g.historySize() < autoEndedOrders) autoEndedOrders = g.historySize(); return; }
     autoEndedOrders = g.historySize();
     final int step = g.historySize(); final long since = Clock.now();

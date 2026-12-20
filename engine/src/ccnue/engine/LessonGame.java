@@ -258,6 +258,24 @@ public final class LessonGame {
     advanceAutos();
     return stepDone ? Result.STEP_DONE : Result.ACCEPTED;
   }
+  /** Whether {@link #act} would take this action now, without taking it. */
+  public boolean wouldAccept(Action a) { return wouldAccept(a, false); }
+  /** As {@link #wouldAccept(Action)}; anyWhen: a practice step's kind counts whatever its "when" condition (an action
+   *  the step takes once the player has done more, as Finish movement after the waiting move is made). */
+  public boolean wouldAccept(Action a, boolean anyWhen) {
+    if (game == null || game.decision() == null || game.decision().side != player) return false;
+    if (!seatAnswers() && a.type != Action.Type.SETTING) return false;
+    if (inTry()) return trying;
+    Lesson.Step st = current(); if (st == null) return false;
+    String core = a.core();
+    if (st.isFree() && line >= st.lines.size()) {
+      for (Lesson.Free f : st.free) for (String p : f.alternatives) if (Lesson.matches(core, resolve(p)) && (anyWhen || f.when.isEmpty() || holds(f.when))) return true;
+      return false;
+    }
+    if (stepDone || st.isRead() || line >= st.lines.size()) return false;
+    for (String p : st.lines.get(line).alternatives) if (Lesson.matches(core, resolve(p))) return true;
+    return false;
+  }
   /** Next: on to the next step (or the try). */
   public void next() {
     if (inTry()) return;

@@ -44,7 +44,8 @@ done: The card is played. The units it may order are lit.
 step:
 say: Click a lit unit to <b>order</b> it.
 todo: Click any lit unit.
-free: ORDER or UNORDER
+free: ORDER when not orders 1
+free: UNORDER
 until: orders 1
 solve: ORDER|@5,8
 done: Ordered: the unit is marked.
@@ -52,7 +53,7 @@ done: Ordered: the unit is marked.
 step:
 say: A second click on an ordered unit takes its order back.
 todo: Click the unit you ordered once more.
-free: ORDER or UNORDER
+free: UNORDER
 until: not orders 1
 solve: UNORDER|@5,8
 done: The order is free again.
@@ -83,7 +84,7 @@ done: Movement has begun. The next lesson is about moving your units.
 
 try:
 from: start
-say: Your turn again: play any card you like, give all its orders, and end the ordering.
+say: Your turn again: play any card you like, give all its orders, and end the ordering. (When a card can order every unit it reaches, the module orders them for you.)
 goal: deciding MOVE
 hint: Each card says how many units it orders and in which section. The lit units are the ones it may order.
 hint: With the orders given, click an ordered unit, or press <b>Done ordering</b>.

@@ -15,6 +15,10 @@ public interface Controller {
   Side viewSide();
   /** Apply a local action and send it to the other players. Throws IllegalArgumentException if illegal. */
   void act(Action a);
+  /** Whether a click on an ordered unit ends the ordering and picks it up (display option CLICK_THROUGH; lessons: always). */
+  default boolean clickThrough() { return ccnue.ui.ViewOptions.on(ccnue.ui.ViewOptions.Opt.CLICK_THROUGH); }
+  /** Whether this action could be taken here (a lesson step may not take it at all); games: always. */
+  default boolean accepts(ccnue.engine.Action a) { return true; }
   /** The avatar of the player of this side, or null (the computer opponent's: BernaBot's is Bernadotte as an automaton). */
   default java.awt.image.BufferedImage avatar(Side s) { return null; }
   /** A flare (Alt or Option + click, as in VASSAL): shown here at once and sent to the other players (never logged). */

@@ -7283,7 +7283,7 @@ public final class BoardCanvas extends JComponent {
   /** Every order given: a click on an ordered piece ends the ordering and picks it up to move; on an unordered piece,
    *  a swap (its order from the next ordered piece clicked; the same piece again leaves the orders as they are). */
   boolean fullOrdersClick(Game gm, Decision d, Piece p) {
-    if (!ViewOptions.on(Opt.CLICK_THROUGH) || p == null || p.side != d.side || !c.canActPiece(p)) return false;
+    if (!c.clickThrough() || p == null || p.side != d.side || !c.canActPiece(p)) return false;
     if (orderSwap != null) {
       Piece nw = gm.piece(orderSwap); orderSwap = null;
       if (nw == null || p.id == nw.id || !p.ordered) { if (panel != null) panel.flash(I18n.t("ui.board.swapKept")); repaint(); return true; }
@@ -7317,7 +7317,7 @@ public final class BoardCanvas extends JComponent {
    *  attack is set up (or made) as the same click would in the combat phase. The units that have not moved and could not
    *  battle from where they stand are outlined first; a second click on the enemy goes on anyway. */
   boolean enemyClick(Game gm, Decision d, Hex h, MouseEvent e) {
-    if (!ViewOptions.on(Opt.CLICK_THROUGH) || e == null || !c.canAct(d.side)) return false;
+    if (!c.clickThrough() || e == null || !c.canAct(d.side)) return false;
     Piece en = gm.unitAt(h); if (en == null) en = gm.leaderAt(h);   // a Leader alone can be battled too
     if (en == null || en.side == d.side) return false;
     Integer prefer = pendingId != null ? pendingId : selected != null ? selected : moveDiceUnit;

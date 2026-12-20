@@ -134,6 +134,10 @@ public final class LessonWindow implements Controller {
   }
   private boolean reported;
   /** The lesson done: told once (the list ticks it; in the 12 Days trial the server hears of it). */
+  /** The lessons teach the click-through, so it is on in them whatever the display option says. */
+  @Override public boolean clickThrough() { return true; }
+  /** Whether the lesson would take this action now (Finish movement does not commit a move the step would then strand). */
+  @Override public boolean accepts(Action a) { return lg.wouldAccept(a, true); }
   void reportDone() { if (reported || onFinished == null) return; reported = true; onFinished.accept(lg.lesson.id); }
   /** The step whose Next has been offered (it stays offered until the step changes, unless nextBlocked). */
   int nextFor = -1;
@@ -157,7 +161,7 @@ public final class LessonWindow implements Controller {
   /** Whether the next part needs nothing on the screen, or something it points at is there and usable now. */
   boolean nextUsable() {
     String point;
-    if (lg.step + 1 < lg.lesson.steps.size()) { Lesson.Step n = lg.lesson.steps.get(lg.step + 1); if (!n.open.isEmpty()) return true; point = n.point; }
+    if (lg.step + 1 < lg.lesson.steps.size()) { Lesson.Step n = lg.lesson.steps.get(lg.step + 1); if (!n.open.isEmpty() || n.isRead()) return true; point = n.point; }   // a step that only reads cannot be stopped
     else point = lg.lesson.tryIt == null ? "" : lg.lesson.tryIt.point;
     if (point == null || point.trim().isEmpty()) return true;
     for (String sp : point.trim().split("\\s+")) if (Coach.usable(sp, LessonWindow::words)) return true;
@@ -250,7 +254,7 @@ public final class LessonWindow implements Controller {
         refusedLater.setRepeats(false); refusedLater.start();
         break;
       }
-      case TRY_SUCCESS: outcome = 1; break;
+      case TRY_SUCCESS: outcome = 1; reportDone(); break;   // counted at once, Finish pressed or not
       case TRY_OVER: outcome = 2; break;
       default:
     }
@@ -327,11 +331,12 @@ public final class LessonWindow implements Controller {
     if (course != null && list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && in.test((Lesson) m.get(i))) { list.setSelectedIndex(i); break; }
     if (list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson) { list.setSelectedIndex(i); break; }
     JButton start = new ccue.ui.ReadableButton(I18n.t("ui.lessons.start")), close = new ccue.ui.ReadableButton(I18n.t("ui.lessons.close"));
+    Runnable[] goRef = new Runnable[1]; boolean[] justDone = { false };
     Runnable go = () -> {
       Object v = list.getSelectedValue(); if (!(v instanceof Lesson)) return;
       if (ccue.ui.OneWindow.front("ccn.lesson")) return;   // one lesson at a time: the open one comes to the front
       LessonWindow lw = new LessonWindow(owner, (Lesson) v, id -> {
-        done.add(id); if (markDone != null) markDone.accept(id);
+        done.add(id); if (markDone != null) markDone.accept(id); justDone[0] = true;
         // finished: the list moves on to the next lesson (Mark, 13 Nov 2026: "bump the lesson number on")
         int at = -1; for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && ((Lesson) m.get(i)).id.equals(id)) at = i;
         for (int i = at + 1; at >= 0 && i < m.size(); i++) if (m.get(i) instanceof Lesson && (course == null || !course.contains(",") || (in.test((Lesson) m.get(i)) && !done.contains(((Lesson) m.get(i)).id)))) { list.setSelectedIndex(i); list.ensureIndexIsVisible(i); break; }
@@ -340,11 +345,20 @@ public final class LessonWindow implements Controller {
       // the list steps aside while a lesson runs (it sat over the Start Screen the module course points at) and comes
       // back when the lesson closes, on the next lesson (Mark, 13 Dec 2026)
       lw.win.addWindowListener(new java.awt.event.WindowAdapter() {
-        @Override public void windowClosed(java.awt.event.WindowEvent e) { if (!listClosed[0]) { d.setVisible(true); d.toFront(); start.requestFocusInWindow(); } }
+        @Override public void windowClosed(java.awt.event.WindowEvent e) {
+          if (listClosed[0]) return;
+          // a course of set lessons (the 12 Days trial's Christmas Eve): a lesson done goes straight on to the next one not
+          // done, without the list in between (the Christmas Eve review, 20 Dec 2026: "get this working as a slick introduction")
+          boolean chain = justDone[0] && course != null && course.contains(",") && list.getSelectedValue() instanceof Lesson && !done.contains(((Lesson) list.getSelectedValue()).id);
+          justDone[0] = false;
+          if (chain) { SwingUtilities.invokeLater(goRef[0]); return; }
+          d.setVisible(true); d.toFront(); start.requestFocusInWindow();
+        }
       });
       d.setVisible(false);
       lw.show();
     };
+    goRef[0] = go;
     start.addActionListener(e -> go.run()); close.addActionListener(e -> d.dispose());
     list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) go.run(); } });
     ccue.ui.FrontDoor.available(start, !all.isEmpty(), null);
