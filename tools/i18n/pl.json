@@ -4597,7 +4597,7 @@
  "setup.field.look": "Sposób gry",
  "ui.alpha.ccnTitle": "12 dni świąt Napoleonics",
  "ui.alpha.langs": "Graj w swoim języku:",
- "ui.alpha.langHow": "Aby grać po polsku: otwórz Preferencje Vassala, przejdź do Główne › Język, wybierz Polski i uruchom Vassal ponownie. Zgłoszenia problemów prosimy pisać po angielsku.",
+ "ui.alpha.langHow": "Aby grać po polsku: otwórz {0} modułu, przejdź do Główne › Język (General › Language), wybierz Polski i uruchom Vassal ponownie. Zgłoszenia problemów prosimy pisać po angielsku.",
  "ui.train.title": "Najpierw lekcje",
  "ui.train.intro": "Ta bitwa korzysta z tego, czego alfa uczy najpierw. Ukończ te lekcje, a potem ją rozpocznij:",
  "ui.train.introFull": "Te lekcje uczą tego, czego używa ta bitwa. Ukończ je najpierw lub graj teraz:",

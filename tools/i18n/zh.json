@@ -4597,7 +4597,7 @@
  "setup.field.look": "游戏方式",
  "ui.alpha.ccnTitle": "圣诞十二天 Napoleonics",
  "ui.alpha.langs": "用你的语言玩：",
- "ui.alpha.langHow": "用中文玩：打开 Vassal 的“设置”，在“一般” › “语言”中选择中文，然后重新启动 Vassal。问题报告请用英文填写。",
+ "ui.alpha.langHow": "用中文玩：打开模块的 {0}，在“一般” › “语言”（General › Language）中选择中文，然后重新启动 Vassal。问题报告请用英文填写。",
  "ui.train.title": "先上课",
  "ui.train.intro": "这场战役用到 Alpha 测试先教的内容。请先完成这些课程，再开始：",
  "ui.train.introFull": "这些课程讲解这场战役用到的内容。可以先学，也可以现在就玩：",
