@@ -1,3 +1,8 @@
+0.1.464 (20 Dec 2026) - Alpha: the v4 look comes at the end of the introduction
+- The classic v4 look (Quick setup's "Like the v4 module") is now an example at the end of the Christmas Eve lessons,
+  in "Getting help, and telling us", after testers have tried the new screens, not in the first lesson (Mark: "only as
+  an example at the end. I would like them to try the new UI too").
+
 0.1.463 (20 Dec 2026) - Alpha: the introduction shows the v4 look
 - "The 12 Days of Christmas" introduction says how to play with the classic v4 module's look: Quick setup's "Like the
   v4 module", and how to reach Quick setup again from the browser (Mark: "Introducing v4 mode too").
