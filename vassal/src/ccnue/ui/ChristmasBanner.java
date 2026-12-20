@@ -172,7 +172,8 @@ public final class ChristmasBanner extends JComponent {
 
   /** "Play in your language:" and each language, which says how to switch Vassal to it, in that language. */
   static JComponent languages() {
-    JPanel row = new JPanel(new FlowLayout(FlowLayout.CENTER, 9, 4)); row.setBackground(new Color(0x245c3e));
+    // wraps to a second line in a narrow window, never cut off (Mark, 20 Dec 2026: "always wrap text or extend the window")
+    JPanel row = new JPanel(new ccue.ui.BrowserLook.WrapLayout(FlowLayout.CENTER, 9, 4)); row.setBackground(new Color(0x245c3e));
     row.setBorder(new EmptyBorder(1, 8, 2, 8));
     JLabel head = new JLabel(I18n.t("ui.alpha.langs")); head.setForeground(new Color(0xf6efdc)); row.add(head);
     for (String[] l : LANGS) {

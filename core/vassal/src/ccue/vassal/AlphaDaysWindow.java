@@ -38,7 +38,9 @@ final class AlphaDaysWindow {
 
   private final String module; private final Component near; private final ccue.ui.Strings s; private final AlphaDays days;
   private final AlphaAccess.DaysHost host; private final Runnable changed;
-  private JDialog dialog; private JPanel body; private JLabel footer;
+  private JDialog dialog; private JPanel body; private JLabel footer; private JScrollPane sp; private JPanel buttons, who;
+  /** What render drew last, drawn again when the window's width changes (every text wraps to the width it has). */
+  private AlphaDays.Status shown; private String shownNote; private int shownW = -1; private javax.swing.Timer reflow;
   private ReadableButton sign, codeLink; private JPanel codeRow;
   private volatile boolean signedOut;
   private final boolean developer = AlphaAccess.developer();
@@ -61,14 +63,14 @@ final class AlphaDaysWindow {
 
     body = new Track(); body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS)); body.setBackground(GREEN);
     body.setBorder(new EmptyBorder(10, 14, 10, 14));
-    JScrollPane sp = new JScrollPane(body, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    sp = new JScrollPane(body, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
     sp.setBorder(null); sp.getViewport().setBackground(GREEN); sp.getVerticalScrollBar().setUnitIncrement(18);
     root.add(sp, BorderLayout.CENTER);
 
     // the foot: who is signed in, and the buttons, always in view
     JPanel foot = new JPanel(new BorderLayout(8, 4)); foot.setBackground(GREEN_2); foot.setBorder(new EmptyBorder(8, 14, 8, 14));
     footer = new JLabel(" "); footer.setForeground(CREAM);
-    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0)); buttons.setOpaque(false);
+    buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0)); buttons.setOpaque(false);
     sign = new ReadableButton(t("ui.alpha.signInButton"));
     ReadableButton refresh = new ReadableButton(t("ui.alpha.refresh")), close = new ReadableButton(t("ui.alpha.d.close"));
     codeLink = new ReadableButton(t("ui.alpha.haveCode")); codeLink.setToolTipText(t("ui.alpha.haveCodeTip"));
@@ -77,7 +79,7 @@ final class AlphaDaysWindow {
     JLabel cl = new JLabel(t("ui.alpha.code")); cl.setForeground(CREAM);
     JTextField code = new JTextField(18); ReadableButton join = new ReadableButton(t("ui.alpha.join"));
     codeRow.add(cl); codeRow.add(code); codeRow.add(join);
-    JPanel who = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); who.setOpaque(false);
+    who = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); who.setOpaque(false);
     who.add(footer); who.add(Box.createHorizontalStrut(10)); who.add(ccue.ui.PrivacyNotice.link(k -> s == null ? k : s.t(k), CREAM));
     foot.add(who, BorderLayout.CENTER); foot.add(buttons, BorderLayout.EAST); foot.add(codeRow, BorderLayout.SOUTH);
     root.add(foot, BorderLayout.SOUTH);
@@ -93,7 +95,14 @@ final class AlphaDaysWindow {
     Rectangle scr = owner != null && owner.getGraphicsConfiguration() != null ? owner.getGraphicsConfiguration().getBounds()
         : GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
     dialog.setSize(Math.min(980, scr.width - 40), Math.min(820, scr.height - 60));
-    dialog.setMinimumSize(new Dimension(640, 480));
+    dialog.setMinimumSize(new Dimension(Math.max(640, buttons.getPreferredSize().width + 260), 480));
+    // text wraps to the width the window has, never under a button or cut off (Mark, 20 Dec 2026: "always wrap text or
+    // extend the window. never obscure text with a button or vice-versa"): drawn again when the width changes
+    reflow = new javax.swing.Timer(120, e -> { if (dialog.isDisplayable() && viewW() != shownW) render(shown, shownNote); });
+    reflow.setRepeats(false);
+    sp.getViewport().addComponentListener(new java.awt.event.ComponentAdapter() {
+      @Override public void componentResized(java.awt.event.ComponentEvent e) { reflow.restart(); }
+    });
     dialog.setLocationRelativeTo(owner);
     AlphaDays.Status st = days.last();
     render(st, st == null ? t("ui.alpha.checking") : null);
@@ -110,9 +119,20 @@ final class AlphaDaysWindow {
     public boolean getScrollableTracksViewportHeight() { return false; }
   }
   /** The width a tile's text wraps at, from the window's width. */
-  private int textW() { int w = dialog == null || dialog.getWidth() <= 0 ? 940 : dialog.getWidth(); return Math.max(150, (w - 60) / 3 - 80); }
-  private int wideW() { int w = dialog == null || dialog.getWidth() <= 0 ? 940 : dialog.getWidth(); return Math.max(300, w - 300); }
-  private String wrap(String x, int w) { return "<html><body style='width:" + w + "px'>" + esc(x) + "</body></html>"; }
+  /** The list's width: the scroll pane's view once laid out, else the window's less its scroll bar. */
+  private int viewW() {
+    int v = sp == null ? 0 : sp.getViewport().getWidth();
+    if (v > 0) return v;
+    int w = dialog == null || dialog.getWidth() <= 0 ? 940 : dialog.getWidth();
+    return w - 16 - 20;
+  }
+  /** Inside the list's margins. */
+  private int bodyW() { return Math.max(200, viewW() - 28 - 4); }
+  /** Inside a day tile (three to a row, 10 apart; border and padding 13 a side). */
+  private int textW() { return Math.max(100, (bodyW() - 20) / 3 - 26 - 6); }
+  /** Swing lays an HTML body of CSS width w out about 4/3 w screen pixels wide (CSS pixels taken as points): w for a room of px. */
+  private static int css(int px) { return Math.max(60, px * 3 / 4 - 2); }
+  private String wrap(String x, int w) { return "<html><body style='width:" + css(w) + "px'>" + esc(x) + "</body></html>"; }
 
   private static List<String> waves() { try { return AlphaContent.get().waves(); } catch (RuntimeException e) { return new ArrayList<>(); } }
 
@@ -149,6 +169,7 @@ final class AlphaDaysWindow {
 
   /** Draws the next-step card and the day tiles from {@code st} (null: not signed in or nothing heard yet). */
   private void render(AlphaDays.Status st, String note) {
+    shown = st; shownNote = note; shownW = viewW();
     body.removeAll();
     body.add(nextCard(st, note));
     body.add(Box.createVerticalStrut(12));
@@ -159,11 +180,12 @@ final class AlphaDaysWindow {
         row.add(tile(st, i)); n++;
       }
       while (row != null && n % 3 != 0) { JPanel f = new JPanel(); f.setOpaque(false); row.add(f); n++; }
-      JLabel rule = new JLabel(wrap(t("ui.alpha.daysRule"), wideW() + 200));
+      JLabel rule = new JLabel(wrap(t("ui.alpha.daysRule"), bodyW()));
       rule.setForeground(CREAM); rule.setAlignmentX(0f); body.add(rule);
     }
     String who = st != null && st.name != null ? t("ui.alpha.daysSignedIn", st.name) : signedOut ? t("ui.alpha.d.notSignedIn") : " ";
-    footer.setText(who);
+    int room = Math.max(120, viewW() + 16 - 28 - buttons.getPreferredSize().width - 8 - (this.who.getComponentCount() > 2 ? this.who.getComponent(2).getPreferredSize().width + 10 : 0) - 10);
+    footer.setText(wrap(who, room));
     sign.setVisible(st == null || st.name == null);
     // Have a code? only once signed in (Mark, 20 Dec 2026: "it should not even appear until the account is logged in")
     boolean in = st != null && st.name != null && !signedOut && developer;   // and only for a developer (AlphaAccess.developer)
@@ -177,19 +199,20 @@ final class AlphaDaysWindow {
     JPanel c = new JPanel(new BorderLayout(12, 6)); c.setBackground(CREAM); c.setAlignmentX(0f);
     c.setBorder(new CompoundBorder(new LineBorder(RED, 3, true), new EmptyBorder(12, 14, 12, 14)));
     String head, text = note; JButton act = null;
+    int inner = bodyW() - 6 - 28, goMax = Math.max(160, inner * 2 / 5);   // the card's border and padding; a button at most two fifths
     AlphaDays.Step cur = st == null ? null : st.current();
     if (st == null) {
       head = signedOut ? t("ui.alpha.d.headSignIn") : t("ui.alpha.checking");
-      if (signedOut) { act = go(t("ui.alpha.signInButton")); act.addActionListener(e -> FairPlaySignIn.window(dialog, s, () -> load(null))); }
+      if (signedOut) { act = go(goMax, t("ui.alpha.signInButton")); act.addActionListener(e -> FairPlaySignIn.window(dialog, s, () -> load(null))); }
     } else if (cur != null && "lessons".equals(cur.kind)) {
       head = t("ui.alpha.d.headCourse", cur.have, cur.need);
-      if (host != null) { act = go(t("ui.alpha.d.startCourse")); act.addActionListener(e -> { dialog.dispose(); host.openCourse(); }); }
+      if (host != null) { act = go(goMax, t("ui.alpha.d.startCourse")); act.addActionListener(e -> { dialog.dispose(); host.openCourse(); }); }
     } else if (cur != null) {
       int d = st.steps.indexOf(cur);
       head = t("ui.alpha.d.headGames", d, cur.need - cur.have, d + 1 < st.steps.size() ? d + 1 : d);
       String pick = null; for (String x : cur.scenarios) if (!cur.played.contains(x)) { pick = x; break; }
       if (pick == null && !cur.scenarios.isEmpty()) pick = cur.scenarios.get(0);
-      if (host != null && pick != null) { final String p = pick; act = go(t("ui.alpha.d.play", name(p))); act.addActionListener(e -> { dialog.dispose(); host.play(p); }); }
+      if (host != null && pick != null) { final String p = pick; act = go(goMax, t("ui.alpha.d.play", name(p))); act.addActionListener(e -> { dialog.dispose(); host.play(p); }); }
     } else {
       AlphaDays.Step nx = st.next();
       if (nx == null) head = t("ui.alpha.d.headAllDone");
@@ -198,7 +221,8 @@ final class AlphaDaysWindow {
         head = when == null ? t("ui.alpha.d.headWaitDone", dayName(st, d)) : t("ui.alpha.d.headWait", dayName(st, d), when, countdown(nx));
       }
     }
-    JLabel h = new JLabel("<html><body style='width:" + wideW() + "px'><b>" + esc(head) + "</b>" + (text == null ? "" : "<br><span style='color:#6a6152'>" + esc(text) + "</span>") + "</body></html>");
+    int textRoom = inner - (act == null ? 0 : act.getPreferredSize().width + 12);
+    JLabel h = new JLabel("<html><body style='width:" + css(textRoom) + "px'><b>" + esc(head) + "</b>" + (text == null ? "" : "<br><span style='color:#6a6152'>" + esc(text) + "</span>") + "</body></html>");
     h.setForeground(INK); h.setFont(h.getFont().deriveFont(15f));
     c.add(h, BorderLayout.CENTER);
     if (act != null) { JPanel w = new JPanel(new GridBagLayout()); w.setOpaque(false); w.add(act); c.add(w, BorderLayout.EAST); }
@@ -223,11 +247,11 @@ final class AlphaDaysWindow {
     p.add(sl); p.add(Box.createVerticalStrut(6));
     if ("lessons".equals(x.kind)) {
       JLabel l = new JLabel(wrap(t("ui.alpha.d.course", x.lessons.size()), textW())); l.setForeground(INK); p.add(l);
-      if (x.open && !x.done && host != null) { JButton b = link(t("ui.alpha.d.startCourse")); b.addActionListener(e -> { dialog.dispose(); host.openCourse(); }); p.add(b); }
+      if (x.open && !x.done && host != null) { JButton b = link(t("ui.alpha.d.startCourse"), textW()); b.addActionListener(e -> { dialog.dispose(); host.openCourse(); }); p.add(b); }
     } else for (String code : x.scenarios) {
       String label = (x.played.contains(code) ? "✓ " : "") + name(code);
-      if (x.open && host != null) { JButton b = link(label); b.setToolTipText(t("ui.alpha.d.playTip", name(code))); b.addActionListener(e -> { dialog.dispose(); host.play(code); }); p.add(b); }
-      else { JLabel l = new JLabel(label); l.setForeground(x.open ? INK : GREY); l.setFont(l.getFont().deriveFont(12f)); p.add(l); }
+      if (x.open && host != null) { JButton b = link(label, textW()); b.setToolTipText(t("ui.alpha.d.playTip", name(code))); b.addActionListener(e -> { dialog.dispose(); host.play(code); }); p.add(b); }
+      else { JLabel l = new JLabel(wrap(label, textW())); l.setForeground(x.open ? INK : GREY); l.setFont(l.getFont().deriveFont(12f)); p.add(l); }
     }
     p.add(Box.createVerticalGlue());
     return p;
@@ -260,7 +284,8 @@ final class AlphaDaysWindow {
   }
 
   /** The card's button: a green "Go" face with a gold edge (greyed, it reads as every ReadableButton). */
-  private static JButton go(String text) {
+  private static JButton go(int maxW, String text) {
+    java.util.List<String> lines = new ArrayList<>();
     ReadableButton b = new ReadableButton(text) {
       @Override protected void paintComponent(Graphics g) {
         if (!isEnabled()) { super.paintComponent(g); return; }
@@ -269,18 +294,29 @@ final class AlphaDaysWindow {
         g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 12, 12);
         g2.setColor(GOLD); g2.setStroke(new BasicStroke(2f)); g2.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, 12, 12);
         g2.setFont(getFont()); FontMetrics fm = g2.getFontMetrics(); g2.setColor(Color.WHITE);
-        g2.drawString(getText(), (getWidth() - fm.stringWidth(getText())) / 2, (getHeight() - fm.getHeight()) / 2 + fm.getAscent());
+        int y = (getHeight() - fm.getHeight() * lines.size()) / 2 + fm.getAscent();
+        for (String ln : lines) { g2.drawString(ln, (getWidth() - fm.stringWidth(ln)) / 2, y); y += fm.getHeight(); }
         g2.dispose();
       }
     };
     b.setFont(b.getFont().deriveFont(Font.BOLD, 14f)); b.setContentAreaFilled(false); b.setBorderPainted(false); b.setFocusPainted(false);
     b.setRolloverEnabled(true); b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-    Dimension d = b.getPreferredSize(); b.setPreferredSize(new Dimension(d.width + 28, Math.max(36, d.height + 10)));
+    // the label in lines that fit maxW (Mark, 20 Dec 2026: "always wrap text or extend the window")
+    FontMetrics fm = b.getFontMetrics(b.getFont()); int room = maxW - 28, widest = 0;
+    StringBuilder ln = new StringBuilder();
+    for (String w : text.split(" ")) {
+      String tryLn = ln.length() == 0 ? w : ln + " " + w;
+      if (ln.length() > 0 && fm.stringWidth(tryLn) > room) { lines.add(ln.toString()); ln = new StringBuilder(w); } else ln = new StringBuilder(tryLn);
+    }
+    if (ln.length() > 0) lines.add(ln.toString());
+    for (String l : lines) widest = Math.max(widest, fm.stringWidth(l));
+    b.setPreferredSize(new Dimension(widest + 28 + 16, Math.max(36, fm.getHeight() * lines.size() + 16)));
+    if (lines.size() > 1) b.setToolTipText(text);
     return b;
   }
   /** A battle in an open day: a link-like button ("▶ Bussaco"). */
-  private static JButton link(String text) {
-    ReadableButton b = new ReadableButton("▶ " + text);
+  private static JButton link(String text, int w) {
+    ReadableButton b = new ReadableButton("<html><body style='width:" + css(w - 4) + "px'>▶ " + esc(text) + "</body></html>");
     b.setContentAreaFilled(false); b.setBorderPainted(false); b.setFocusPainted(false); b.setOpaque(false);
     b.setForeground(GREEN_2); b.setHorizontalAlignment(SwingConstants.LEFT); b.setMargin(new Insets(1, 0, 1, 0));
     b.setFont(b.getFont().deriveFont(12f)); b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); b.setAlignmentX(0f);
