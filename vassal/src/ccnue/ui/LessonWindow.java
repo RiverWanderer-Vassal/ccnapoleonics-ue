@@ -87,7 +87,7 @@ public final class LessonWindow implements Controller {
       if (r != LessonGame.Result.REFUSED) refresh();
     });
     win.addWindowListener(new java.awt.event.WindowAdapter() {
-      @Override public void windowClosed(java.awt.event.WindowEvent e) { if (unlisten != null) unlisten.run(); unlisten = null; Coach.clear(); }
+      @Override public void windowClosed(java.awt.event.WindowEvent e) { if (nextWatch != null) nextWatch.stop(); if (unlisten != null) unlisten.run(); unlisten = null; Coach.clear(); }
     });
     JPanel root = new JPanel(new BorderLayout()); if (panel != null) root.add(panel, BorderLayout.CENTER); root.add(coach, BorderLayout.EAST);
     win.setContentPane(root);
@@ -126,12 +126,38 @@ public final class LessonWindow implements Controller {
       if (Coach.litNow().length > 0) { unseenSince = 0; return; }
       long now = System.currentTimeMillis();
       if (unseenSince == 0) { unseenSince = now; return; }
-      if (now - unseenSince >= 3000) { unreachable = true; ccue.ui.FrontDoor.available(next, true, null); next.setToolTipText(I18n.t("ui.coach.unreachable")); }
+      if (now - unseenSince >= 3000) { unreachable = true; if (nextFor != lg.step) { nextFor = lg.step; nextSeen = nextUsable(); } updateNext(false); }
     });
     reach.start();
   }
-  /** The step whose Next has been offered (it stays offered until the step changes). */
+  /** The step whose Next has been offered (it stays offered until the step changes, unless nextBlocked). */
   int nextFor = -1;
+  /** Whether the next part's anchor could be used when this step's Next was first offered. */
+  Boolean nextSeen;
+  javax.swing.Timer nextWatch;
+  /** Next offered, or held while the next part cannot go on (checked twice a second while the step is done). */
+  void updateNext(boolean tryShown) {
+    boolean blocked = !tryShown && nextFor == lg.step && nextBlocked();
+    ccue.ui.FrontDoor.available(next, !tryShown && nextFor == lg.step && !blocked, null);
+    next.setToolTipText(blocked ? I18n.t("ui.coach.nextBlocked") : unreachable ? I18n.t("ui.coach.unreachable") : null);
+    if (nextWatch == null) nextWatch = new javax.swing.Timer(500, e -> { if (win.isShowing() && !lg.inTry() && nextFor == lg.step) updateNext(false); });
+    if (!tryShown && nextFor == lg.step) nextWatch.start(); else nextWatch.stop();
+  }
+  /**
+   * The next part cannot go on as things are: it sets nothing up itself (no "open:"), it points at the module, none of
+   * what it points at can be used now, and something of it could when this step was done (so it is the player's change
+   * since, not a part that only shows later).
+   */
+  boolean nextBlocked() { return Boolean.TRUE.equals(nextSeen) && !nextUsable(); }
+  /** Whether the next part needs nothing on the screen, or something it points at is there and usable now. */
+  boolean nextUsable() {
+    String point;
+    if (lg.step + 1 < lg.lesson.steps.size()) { Lesson.Step n = lg.lesson.steps.get(lg.step + 1); if (!n.open.isEmpty()) return true; point = n.point; }
+    else point = lg.lesson.tryIt == null ? "" : lg.lesson.tryIt.point;
+    if (point == null || point.trim().isEmpty()) return true;
+    for (String sp : point.trim().split("\\s+")) if (Coach.usable(sp, LessonWindow::words)) return true;
+    return false;
+  }
   /** The step whose "open:" was last done (each step opens its window once, as it begins). */
   int openedFor = -1;
   void refresh() {
@@ -165,9 +191,10 @@ public final class LessonWindow implements Controller {
     text.setText(b.append("</body></html>").toString()); text.setCaretPosition(0);
     boolean noGoal = tryShown && (lg.lesson.tryIt == null || "none".equals(lg.lesson.tryIt.goal));
     // once a step's Next is offered it stays offered, whatever the player changes after (Mark, 20 Dec 2026: "make this a
-    // general rule for this type of lesson")
-    if (!tryShown && (lg.canNext() || unreachable)) nextFor = lg.step;
-    next.setVisible(!tryShown); ccue.ui.FrontDoor.available(next, !tryShown && nextFor == lg.step, null);
+    // general rule for this type of lesson"), unless the change stops the next part going on ("modify the general rule -
+    // unless the change the user does prevents progress in the next part of the lesson"): see nextBlocked
+    if (!tryShown && (lg.canNext() || unreachable) && nextFor != lg.step) { nextFor = lg.step; nextSeen = nextUsable(); }
+    next.setVisible(!tryShown); updateNext(tryShown);
     watchReach(st, tryShown);
     restartStep.setVisible(!tryShown);
     back.setVisible(lg.canBack());   // every step after the first, and the try (Mark, 19 Dec 2026)

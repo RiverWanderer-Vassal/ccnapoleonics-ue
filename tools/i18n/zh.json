@@ -4191,6 +4191,7 @@
  "ui.coach.courseGb": "使用本模块：Grand Battles",
  "ui.coach.courseGmt": "使用本模块：Generals, Marshals & Tacticians",
  "ui.coach.courseArmies": "使用本模块：军队扩展",
+ "ui.coach.nextBlocked": "下一步需要你之后更改或隐藏的内容：将其恢复即可继续。",
  "ui.log.v4.noSetup": "本局没有 _v4 日志：{1} 中没有剧本 {0} 的布置。",
  "ui.log.v4.failed": "无法写出 _v4 日志：{0}",
  "ui.log.v4.written": "已写出 CCN v4 模组用日志：{0}",

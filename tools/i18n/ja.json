@@ -4191,6 +4191,7 @@
  "ui.coach.courseGb": "モジュールの使い方：Grand Battles",
  "ui.coach.courseGmt": "モジュールの使い方：Generals, Marshals & Tacticians",
  "ui.coach.courseArmies": "モジュールの使い方：軍拡張",
+ "ui.coach.nextBlocked": "次のステップには、その後に変更したか隠したものが必要です。元に戻すと先に進めます。",
  "ui.log.v4.noSetup": "このゲームの _v4 ログはありません：{1} にシナリオ {0} の配置がありません。",
  "ui.log.v4.failed": "_v4 ログを書き出せませんでした：{0}",
  "ui.log.v4.written": "CCN v4 モジュール用のログを書き出しました：{0}",
