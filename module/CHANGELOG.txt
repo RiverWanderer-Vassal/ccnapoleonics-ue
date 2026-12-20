@@ -11,6 +11,11 @@
   best colour to draw attention"); the battlefield's tour highlights stay medium blue (red there means a target).
 - The lesson window, dragged over what a step lights, goes back to where it stood, not across the screen (Mark:
   "return the dragged window ... to its starting position, not just some fixed position miles away").
+- "Choosing a scenario" could not be finished in the alpha (issue #139): its last exercise asked for Vimeiro, which the
+  alpha has only as Epic Vimeiro on Day 8, shown without its tours. It now asks for Bussaco (Day 1, and in every build).
+  The lessons were checked for any other battle named that a build might not have: none. Length's setting is called
+  "Any", and the lesson says so.
+- The Players step says plainly that you choose your opponent with the Opponent list (issue #138).
 - The alpha's description in Vassal: "12 Days of Christmas Napoleonics fun!".
 
 0.1.449 (20 Dec 2026) - The training path; the alpha opens without the Start Screen
