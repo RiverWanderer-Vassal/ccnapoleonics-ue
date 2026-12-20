@@ -726,10 +726,21 @@ public class V4Play {
   // the game
 
   void replay() throws Exception {
-    int msgSeen = g.logMsgs().size(), rollSeen = g.rolls.size();
+    seen();
     int stop = Integer.getInteger("v4play.stop", log.history.size());
-    for (step = 1; step < Math.min(stop, log.history.size()); step++) {
-      Action act = Action.decode(log.history.get(step));
+    for (step = 1; step < Math.min(stop, log.history.size()); step++) mirror(Action.decode(log.history.get(step)));
+    step = -1;
+    checkBoard("the end");
+  }
+
+  /** The UE game's log lines and rolls already done in v4 (the next action's are those after them). */
+  int msgSeen, rollSeen;
+  /** Everything the UE game holds so far counts as done in v4 (a game taken over from the turn reader: the live bridge). */
+  void seen() { msgSeen = g.logMsgs().size(); rollSeen = g.rolls.size(); }
+
+  /** One UE action, with its recorded dice and draws, applied to the UE game and done in v4 as a v4 player does it. */
+  void mirror(Action act) throws Exception {
+    {
       Side activeBefore = g.active(); int turnBefore = g.turnNumber();
       Map<Side, List<Card>> handsBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) handsBefore.put(s, new ArrayList<>(g.hand(s)));
       Map<Side, Card[]> trackBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) trackBefore.put(s, g.squareTrack(s));
@@ -739,7 +750,7 @@ public class V4Play {
       Map<Side, Integer> bannersBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) bannersBefore.put(s, g.banners(s));
       g.applyRecorded(act);
       exitBanners.clear(); for (Side s : Side.values()) exitBanners.put(s, g.banners(s) - bannersBefore.get(s));
-      Side actor = g.stepActor(step); if (actor == null) actor = activeBefore;
+      Side actor = g.stepActor(g.historySize() - 1); if (actor == null) actor = activeBefore;
       boolean turnEnded = g.turnNumber() != turnBefore || g.active() != activeBefore;
 
       // 0. an override (agreed by both players before UE sends it): its reason as the player's chat line, so a reader of
@@ -813,8 +824,6 @@ public class V4Play {
       else handChanges(handsBefore, act);
       chatDebug();
     }
-    step = -1;
-    checkBoard("the end");
   }
 
   /** Epic: this turn's cards from the hand and the Courier Rack, played once both and their sections are known (EpicPlay). */
