@@ -165,7 +165,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (d == null || !ALPHA_LESSONS.contains(id)) return;
     new Thread(() -> { try { d.lessonDone(ccue.vassal.DiceService.url, ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()), id);
         SwingUtilities.invokeLater(() -> { CCNUEModule m = getInstance(); if (m != null) m.alphaRefreshed(); }); }
-      catch (Exception e) { java.util.logging.Logger.getLogger("ccnue.alpha").log(java.util.logging.Level.FINE, "lesson progress", e); } }, "ccnue-alpha-lesson").start();
+      catch (Exception e) { LOG.info("CCNue: alpha: lesson " + id + " not counted yet (told again at the next start): " + e); } }, "ccnue-alpha-lesson").start();
   }
   /** The games already told to the service this session. */
   private final Set<String> alphaGamesTold = new HashSet<>();
@@ -1580,8 +1580,21 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    *  exercise"; 0.1.452 to 0.1.455 asked it only from the Start Screen, which the trial no longer shows). */
   void alphaAtStart() {
     if (!alpha() || alphaChecked || GraphicsEnvironment.isHeadless()) return;
-    alphaChecked = true; alphaDays();   // the days calendar known to core before it asks
-    ccue.vassal.AlphaAccess.checkAtStart("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged);
+    alphaChecked = true; ccue.vassal.AlphaDays d = alphaDays();   // the days calendar known to core before it asks
+    Runnable open = () -> ccue.vassal.AlphaAccess.checkAtStart("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged);
+    // the trial's lessons done on this computer but not counted by the server (sent while offline, or from an earlier
+    // build) are told again first, so the 12 Days window shows them (Mark, 20 Dec 2026: "I did movement lesson but it
+    // didn't catch on that I'd completed it")
+    java.util.List<String> again = new java.util.ArrayList<>();
+    ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
+    boolean counted = st != null && !st.steps.isEmpty() && st.steps.get(0).done;
+    if (d != null && !counted) for (String id : lessonsDone()) if (ALPHA_LESSONS.contains(id)) again.add(id);
+    if (again.isEmpty()) { open.run(); return; }
+    new Thread(() -> {
+      for (String id : again) try { d.lessonDone(ccue.vassal.DiceService.url, ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()), id); }
+        catch (Exception e) { LOG.info("CCNue: alpha: lesson " + id + " not told again: " + e.getMessage()); if (e instanceof ccue.vassal.DiceService.Refused) break; }
+      SwingUtilities.invokeLater(open);
+    }, "ccnue-alpha-lessons").start();
   }
   /** Games on the server waiting for this player: asked when the Start Screen or the browser shows (at most every two
    *  minutes); the Start Screen is redrawn with them, and the first time a session the chat says so too. */

@@ -76,14 +76,16 @@ public final class LessonWindow implements Controller {
     restartStep.addActionListener(e -> { nextFor = -1; lg.restartStep(); outcome = 0; refresh(); });
     restartLesson.addActionListener(e -> { nextFor = -1; lg.restartLesson(); outcome = 0; refresh(); });
     tryAgain.addActionListener(e -> { lg.startTry(); outcome = 0; refresh(); });
-    finish.addActionListener(e -> { if (onFinished != null) onFinished.accept(l.id); win.dispose(); });
+    finish.addActionListener(e -> { reportDone(); win.dispose(); });
     close.addActionListener(e -> win.dispose());
     hintBtn.addActionListener(e -> { String h = lg.nextHint(); if (h != null) hintsShown.add(h); refresh(); });
     // the module's own windows: what the player does there comes back as signals (Coach), lit anchors follow the steps
     unlisten = Coach.listen(s -> {
       if (!win.isDisplayable()) return;
       LessonGame.Result r = lg.signal(s);
-      if (r == LessonGame.Result.TRY_SUCCESS) outcome = 1;
+      // the try achieved: the lesson counts as done at once, even if the window is closed rather than Finished (Mark,
+      // 20 Dec 2026: "I did movement lesson but it didn't catch on that I'd completed it")
+      if (r == LessonGame.Result.TRY_SUCCESS) { outcome = 1; reportDone(); }
       if (r != LessonGame.Result.REFUSED) refresh();
     });
     win.addWindowListener(new java.awt.event.WindowAdapter() {
@@ -130,6 +132,9 @@ public final class LessonWindow implements Controller {
     });
     reach.start();
   }
+  private boolean reported;
+  /** The lesson done: told once (the list ticks it; in the 12 Days trial the server hears of it). */
+  void reportDone() { if (reported || onFinished == null) return; reported = true; onFinished.accept(lg.lesson.id); }
   /** The step whose Next has been offered (it stays offered until the step changes, unless nextBlocked). */
   int nextFor = -1;
   /** Whether the next part's anchor could be used when this step's Next was first offered. */
