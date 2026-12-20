@@ -267,6 +267,25 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static String keyOf(String text) { for (Map.Entry<String, String> e : scenarios().entrySet()) if (e.getValue().equals(text)) return e.getKey(); return null; }
 
   private static CCNUEModule instance;
+  /** The live bridge (a game against a v4 player through UE's hidden v4 player, V4Bridge): where this player's steps
+   *  go instead of the server; null otherwise. */
+  static volatile java.util.function.Consumer<String> bridgeOut;
+
+  /** The live bridge: the game as read from the v4 room (the scenario's text, the whole history), this player's side. */
+  static void bridgeState(String code, String text, List<String> history, String v4side) {
+    CCNUEModule m = instance; if (m == null) return;
+    m.carried.put(code, text);
+    m.keepCarried = true;
+    try { m.loadState(code, history); } finally { m.keepCarried = false; }
+    if (m.game != null && v4side != null) m.claimSide(v4side, false);   // the roster's side names are v4's ("French", "Allies")
+  }
+  /** The live bridge: one step of the v4 player's, as read from the v4 room. */
+  static void bridgeAct(String enc, Side from) {
+    CCNUEModule m = instance; if (m == null || m.game == null) return;
+    ActionCmd c = new ActionCmd(from == null ? "" : from.name(), enc);
+    try { GameModule.getGameModule().getLogger().log(c); } catch (RuntimeException ignored) { }
+    m.receive(c);
+  }
   String scenarioName;
   /** Play by email held on the server (ServerPlay; Mark, 7 Dec 2026). */
   final ServerPlay server = new ServerPlay(this);
@@ -3919,6 +3938,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
     if (aiSide() != null) { actLocal(a); return; }   // against the computer: every roll here
+    if (bridgeOut != null) { actLocal(a); return; }   // against a v4 player (the live bridge): rolled here, as v4 rolls
     // legal, and does it roll or draw? Answered on a quick copy (Game.quickCopy, a fraction of a millisecond). Where the
     // game cannot be copied now (a procedure under way) or the copy refuses, the answer needs a replay of the whole game
     // (a second or more late in a Grand Battle), made on a worker (core standard "Use every core; nothing slow on the
@@ -4078,7 +4098,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     clearRedo();   // a new action: what was undone can't be redone
     String sd = d == null || d.side == null ? "" : d.side.name();
     if (assuming) { assuming = false; sd += "*"; }   // an answer assumed for the opponent (play by email)
-    GameModule.getGameModule().sendAndLog(new ActionCmd(sd, a.encode()));
+    if (bridgeOut != null) {   // the live bridge: to the hidden v4 player, who does it in v4; logged here only
+      try { GameModule.getGameModule().getLogger().log(new ActionCmd(sd, a.encode())); } catch (RuntimeException ignored) { }
+      bridgeOut.accept((sd.endsWith("*") ? "*" : "") + a.encode());
+    } else GameModule.getGameModule().sendAndLog(new ActionCmd(sd, a.encode()));
     timesNow();
     sync.sent();   // its fingerprints follow it (#362)
     server.sent(sd);   // a game held on the server (play by email): the room gets it too
@@ -4146,6 +4169,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       Game copy = game.trial(Action.decode(a.core()));   // legal? (a quick copy, Game.trial)
       boolean random = copy.lastStepRevealed();
       assuming = true;
+      if (bridgeOut != null) { actLocal(a); return; }   // the live bridge: an answer given for the v4 player
       if (random && game.diceGame() == null && !registerTried()) { registerThenRoll(Action.decode(a.core())); return; }
       if (random && game.diceGame() != null) { serviceRoll(Action.decode(a.core()), null); return; }
       if (random) { unsecuredByAgreement(Action.decode(a.core())); if (assuming) assuming = false; return; }

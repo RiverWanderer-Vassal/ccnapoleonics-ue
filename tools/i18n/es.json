@@ -4628,5 +4628,6 @@
  "ui.v4host.open": "La sala \"{0}\" está abierta y la batalla desplegada. Esperando a que entre un jugador de v4…",
  "ui.v4host.arrived": "En la sala \"{0}\": {1}.",
  "ui.v4host.stop": "Cerrar la sala",
- "ui.v4host.failed": "No se pudo abrir la partida: {0}"
+ "ui.v4host.failed": "No se pudo abrir la partida: {0}",
+ "ui.v4host.playing": "La batalla en la sala \"{0}\" ha comenzado: juégala en este tablero. El jugador v4 ve tus movimientos en v4 y sus movimientos llegan a este tablero."
 }

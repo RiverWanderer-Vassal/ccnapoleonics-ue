@@ -72,11 +72,28 @@ public final class V4Room {
     }
     if (!Boolean.getBoolean("v4room.noRestore")) new V4Restore(gm, live).begin();   // an undone card draw or dice roll is put back
     live.snapshot(); say("log 0");
+    // the live bridge (hosting): UE's own steps come in on the input, the v4 player's go out to UE (V4Bridge)
+    V4Bridge bridge = host != null && Boolean.getBoolean("v4room.bridge") ? new V4Bridge(p, live, out, p.hostSide) : null;
+    if (bridge != null) p.bridgeSide = p.hostSide;
+    java.util.concurrent.BlockingQueue<String> input = new java.util.concurrent.LinkedBlockingQueue<>();
+    if (bridge != null) {
+      Thread t = new Thread(() -> {
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { for (String l; (l = r.readLine()) != null; ) input.add(l); }
+        catch (IOException ignored) { }
+      }, "v4bridge-input");
+      t.setDaemon(true); t.start();
+    }
     int seen = 0, kept = live.kept.size(); String others = "";
     while (!Files.exists(stop)) {
-      Thread.sleep(1000);
+      String line = input.poll(1, java.util.concurrent.TimeUnit.SECONDS);
+      if (line != null && bridge != null) { bridge.input(line); continue; }   // the UE player's steps first, one after another
       int k = (Integer) p.onEdt(() -> live.kept.size());
-      if (live.incoming != seen || k != kept) { seen = live.incoming; kept = k; live.snapshot(); say("log " + seen); }
+      if (live.incoming != seen || k != kept) {
+        seen = live.incoming; kept = k;
+        if (bridge != null) bridge.tick(); else live.snapshot();
+        say("log " + seen);
+      } else if (bridge != null && !bridge.started) bridge.tick();
+      else if (bridge != null) p.discardPlayed();
       String now = others(server);
       if (!now.equals(others)) { others = now; say("players " + now); }   // who else is in the room (the v4 player arriving)
       if (!server.isConnected()) { say("disconnected"); break; }
