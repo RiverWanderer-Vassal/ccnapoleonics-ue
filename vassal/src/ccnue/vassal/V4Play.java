@@ -381,8 +381,11 @@ public class V4Play {
 
   Side me;
   /** Acts as that side's player from here on (Vassal's user id, name and side). */
+  /** In a live room (the bridge): the only side this player holds; it never acts as the other player. */
+  Side bridgeSide;
   void as(Side s) {
     if (s == me) return;
+    if (bridgeSide != null && s != bridgeSide) { if (me == bridgeSide) return; s = bridgeSide; }
     me = s;
     GameModule.setUserId(playerId.get(s)); GameModule.setTempUserId(playerId.get(s));
     GameModule.getGameModule().getPrefs().setValue(GameModule.REAL_NAME, playerName.get(s));
@@ -625,6 +628,7 @@ public class V4Play {
   /** Tactician cards drawn at the turn's end that the turn-end buttons did not deal: the hand's "Draw Tactician Card x1". */
   void tacticianDrawsLeft(Map<Side, List<Tactician>> before) throws Exception {
     for (Side s : Side.values()) {
+      if (bridgeSide != null && s != bridgeSide) continue;   // the v4 player draws their own
       for (Tactician t : tacMissing(s)) {
         as(s); showHand(s);
         steerDraw(tacDeck, Collections.singletonList(t.title));
@@ -731,6 +735,29 @@ public class V4Play {
     for (step = 1; step < Math.min(stop, log.history.size()); step++) mirror(Action.decode(log.history.get(step)));
     step = -1;
     checkBoard("the end");
+  }
+
+  /** The live bridge: the game as the turn reader read it from the room's v4 log becomes this player's game; the v4
+   *  board shows it already (the v4 player made those steps), so nothing is done in v4. */
+  void adopt(Game read, Map<Integer, String> ids) {
+    g = read;
+    if (ids != null && !ids.isEmpty()) { v4.clear(); v4.putAll(ids); }
+    shownHex.clear(); shownBlocks.clear(); shownGone.clear(); shownOrdered.clear();
+    for (Piece q : g.pieces()) {
+      if (q.gone || q.hex == null) { shownGone.add(q.id); shownBlocks.put(q.id, 0); continue; }
+      shownHex.put(q.id, q.hex); shownBlocks.put(q.id, q.blocks);
+      if (q.ordered) shownOrdered.add(q.id);
+    }
+    seen();
+  }
+  /** The live bridge: a step the v4 player made (read from the room's log) applied to this player's game only. */
+  void followed(Action a) {
+    g.applyRecorded(a);
+    for (Piece q : g.pieces()) {
+      if (q.gone || q.hex == null) { shownGone.add(q.id); shownBlocks.put(q.id, 0); continue; }
+      shownHex.put(q.id, q.hex); shownBlocks.put(q.id, q.blocks);
+    }
+    seen();
   }
 
   /** The UE game's log lines and rolls already done in v4 (the next action's are those after them). */
@@ -841,8 +868,48 @@ public class V4Play {
     key(card, "Play");
     as(s.other());
     GamePiece played = gm.getGameState().getPieceForId(card.getId());
-    if (keyNamed(played, "Discard") != null) key(played, "Discard"); else problem("the played " + gone.get(0).title + " has no Discard");
+    if (keyNamed(played, "Discard") != null) key(played, "Discard"); else if (bridgeSide == null) problem("the played " + gone.get(0).title + " has no Discard");
     as(s);
+  }
+
+  /** In a live room: the other player's played Command card, on the table, discarded as a v4 opponent does (v4 lets a
+   *  player end the turn only once the card played is discarded, and only the opponent may discard it). */
+  final Set<String> seenOnTable = new HashSet<>();
+  void discardPlayed() throws Exception {
+    if (bridgeSide == null) return;
+    as(bridgeSide);
+    List<GamePiece> l = new ArrayList<>();
+    onEdt(() -> {
+      for (GamePiece p : pieces(map(MAIN))) {
+        if (p.getParent() instanceof Deck || !commandCard(p)) continue;
+        // played from the other player's hand (v4's FromSide): a Scout's cards on the table come from the deck
+        String from = String.valueOf(p.getProperty("FromSide"));
+        if (from.isEmpty() || from.equals("null") || from.equals(v4side.get(bridgeSide))) continue;
+        if (keyNamed(p, "Discard") != null) l.add(p);
+        else if (seenOnTable.add(p.getId())) note("on the table, not discardable here: " + name(p) + " keys " + describeKeys(p) + " FromSide=" + p.getProperty("FromSide") + " playerSide=" + gm.getProperty("playerSide") + "/" + gm.getProperty("PlayerSide"));
+      }
+      return null;
+    });
+    for (GamePiece p : l) { key(p, "Discard"); note("discarded the other player's " + name(p)); }
+  }
+  /** A Command card (by its name: v4's card pieces). */
+  static boolean commandCard(GamePiece p) {
+    String n = norm(name(p)); if (n.isEmpty()) return false;
+    for (ccnue.engine.Card c : ccnue.engine.Card.values()) if (norm(c.title).equals(n)) return true;
+    return false;
+  }
+  /** In a live room: the turn's card still on the table, waiting for the other player to discard it (up to two minutes). */
+  void awaitDiscard() throws Exception {
+    if (bridgeSide == null || turnCard == null) return;
+    for (int i = 0; i < 240; i++) {
+      boolean on = (Boolean) onEdt(() -> {
+        for (GamePiece p : pieces(map(MAIN))) if (!(p.getParent() instanceof Deck) && commandCard(p) && norm(name(p)).equals(norm(turnCard.title)) && v4side.get(bridgeSide).equals(String.valueOf(p.getProperty("FromSide")))) return true;
+        return false;
+      });
+      if (!on) return;
+      Thread.sleep(500);
+    }
+    problem("the other player has not discarded " + turnCard.title);
   }
 
   void syncOrders(Side actor) throws Exception {
@@ -1092,6 +1159,7 @@ public class V4Play {
   void endTurn(Side s, Map<Side, List<Card>> before, List<Card> discardBefore, Action act, Map<Side, List<Tactician>> tacBefore) throws Exception {
     List<Card> gained = minus(g.hand(s), before.get(s));
     List<Tactician> tacGained = tacMissing(s);
+    awaitDiscard();
     as(s);
     showHand(s);
     String tc = turnCard == null ? "" : norm(turnCard.title);
@@ -1122,7 +1190,7 @@ public class V4Play {
     }
     // the other side's draws: a First Strike's replacement
     Side o = s.other(); List<Card> og = minus(g.hand(o), before.get(o));
-    for (Card c : og) { as(o); showHand(o); steerDraw(Collections.singletonList(c.title)); press(handMap(o), "Draw Command Card x1"); checkSteered("the draw of " + v4side.get(o)); }
+    if (bridgeSide == null || o == bridgeSide) for (Card c : og) { as(o); showHand(o); steerDraw(Collections.singletonList(c.title)); press(handMap(o), "Draw Command Card x1"); checkSteered("the draw of " + v4side.get(o)); }
     tacticianDrawsLeft(tacBefore);
     turnCard = null;
     shownOrdered.clear();

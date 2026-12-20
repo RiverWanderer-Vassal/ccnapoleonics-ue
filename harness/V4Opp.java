@@ -1,0 +1,129 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
+package ccnue.vassal;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+
+import VASSAL.build.GameModule;
+import VASSAL.chat.ChatServerConnection;
+import ccnue.engine.*;
+import ccue.engine.Side;
+
+/**
+ * Live bridge test: a scripted v4 player. A plain v4.2.11 client (driven through V4Play, so with v4's own controls only)
+ * joins the room UE's hidden player hosts on a private server, takes its side, draws its own hand, and then plays its
+ * side's steps at random when told ("PLAY"), keeping its own copy of the game ("STATE &lt;file&gt;" from the bridge,
+ * "ACT &lt;action&gt;" for the UE player's steps). Lines: "V4OPP ready", "V4OPP did &lt;action&gt;", "V4OPP done",
+ * "V4OPP diff &lt;what&gt;". Run by harness/BridgeDrive.
+ *   java -Duser.home=&lt;tmp&gt; -cp "&lt;out&gt;:build/mod:$V/*" ccnue.vassal.V4Opp &lt;v4 .vmod&gt; &lt;room&gt; &lt;host:port&gt; &lt;v4 side&gt; &lt;scenario code&gt; [seed]
+ */
+public class V4Opp {
+  static void say(String s) { System.out.println("V4OPP " + s); System.out.flush(); }
+
+  public static void main(String[] a) throws Exception {
+    int code = 0;
+    try { run(a); } catch (Throwable t) { say("FAILED " + t); t.printStackTrace(System.out); code = 1; }
+    System.out.flush(); Runtime.getRuntime().halt(code);
+  }
+
+  static void run(String[] a) throws Exception {
+    Path v4mod = Paths.get(a[0]); String room = a[1], server = a[2], side = a[3], code = a[4];
+    Random rnd = new Random(a.length > 5 ? Long.parseLong(a[5]) : 7);
+    Path tmp = Files.createTempDirectory("v4opp");
+    V4Play p = new V4Play(null, v4mod, tmp.resolve("opp.vlog"), System.out);
+    String name = "v4 opponent";
+    p.secret = "v4opp-" + Long.toHexString(System.nanoTime());
+    p.hostScenario(code, side, name);
+    p.wizardSide = side; p.wizardFallback = null;
+    p.startVassal();
+    GameModule gm = p.gm;
+    p.onEdt(() -> { gm.getPrefs().setValue(GameModule.REAL_NAME, name); gm.getPrefs().setValue(GameModule.SECRET_NAME, p.secret); return null; });
+    ChatServerConnection sc = (ChatServerConnection) gm.getServer();
+    Properties sp = new Properties(); sp.setProperty("type", "private");
+    sp.setProperty("nodeHost", server.substring(0, server.lastIndexOf(':'))); sp.setProperty("nodePort", server.substring(server.lastIndexOf(':') + 1));
+    p.onEdt(() -> { ((VASSAL.chat.HybridClient) sc).setDelegate(VASSAL.chat.ChatServerFactory.build(sp)); ((VASSAL.chat.HybridClient) sc).getDelegate().setConnected(true); return null; });
+    for (int i = 0; i < 150 && !sc.isConnected(); i++) Thread.sleep(200);
+    if (!sc.isConnected()) throw new IOException("could not connect");
+    V4Room.join(p, sc, room);
+    p.bridgeSide = p.hostSide;
+    p.as(p.hostSide);
+    p.hostOpeningHand();
+    say("ready");
+    java.util.concurrent.BlockingQueue<String> q = new java.util.concurrent.LinkedBlockingQueue<>();
+    Thread rd = new Thread(() -> { try (BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { for (String l; (l = in.readLine()) != null; ) q.add(l); } catch (IOException ignored) { } q.add("EOF"); });
+    rd.setDaemon(true); rd.start();
+    boolean matched = false;
+    while (true) {
+      String line = q.poll(1, java.util.concurrent.TimeUnit.SECONDS);
+      if (line == null) { p.discardPlayed(); continue; }   // idle: the other player's played card discarded, as a v4 player does
+      if (line.equals("EOF")) break;
+      try {
+        if (line.startsWith("STATE ")) {
+          Game g = load(Paths.get(line.substring(6).trim()));
+          if (matched) for (String d : diff(p.g, g)) say("diff " + d);
+          p.g = g;
+          if (!matched) { p.v4.clear(); p.onEdt(() -> { p.matchPieces(); return null; }); matched = true; }
+          p.adopt(g, null);
+          say("adopted " + g.historySize());
+        } else if (line.startsWith("ACT ")) {
+          String e = line.substring(4).trim(); if (e.startsWith("*")) e = e.substring(1);
+          p.followed(Action.decode(e));
+        } else if (line.equals("PLAY")) {
+          for (int k = 0; k < 200; k++) {
+            Decision d = p.g.decision();
+            if (d == null || d.side != p.hostSide || p.g.phase() == Game.Phase.OVER) break;
+            Action rec = choose(p.g, rnd);
+            if (rec == null) { say("no move at " + d.kind); break; }
+            p.step = p.g.historySize();
+            p.mirror(rec);
+            p.waitQuiet(300);
+            say("did " + rec.encode());
+          }
+          say("done");
+        }
+      } catch (Exception | Error e) { say("error " + e); e.printStackTrace(System.out); say("done"); }
+    }
+  }
+
+  /** A random legal step, with the dice and draws it makes recorded. */
+  static Action choose(Game g, Random rnd) {
+    for (int t = 0; t < 20; t++) {
+      Action x = RandomPlayer.choose(g, new Random(rnd.nextLong()));
+      if (x == null) return null;
+      Game c = Game.replay(g.scenario, g.encodedHistory(), new Random(rnd.nextLong()));
+      try { c.apply(x); } catch (RuntimeException e) { continue; }
+      List<String> h = c.encodedHistory();
+      return Action.decode(h.get(h.size() - 1));
+    }
+    return null;
+  }
+
+  static Game load(Path f) throws IOException {
+    String text = null; List<String> h = new ArrayList<>();
+    for (String l : Files.readAllLines(f, StandardCharsets.UTF_8)) {
+      if (l.startsWith("TEXT ")) text = new String(Base64.getDecoder().decode(l.substring(5)), StandardCharsets.UTF_8);
+      else if (l.startsWith("H ")) h.add(l.substring(2));
+    }
+    return Game.replay(Scenario.parse(text), h);
+  }
+
+  /** What two copies of a game disagree on: units, hands, banners, whose turn. */
+  static List<String> diff(Game a, Game b) {
+    List<String> l = new ArrayList<>();
+    if (a == null) return l;
+    if (a.turnNumber() != b.turnNumber() || a.active() != b.active()) l.add("turn " + a.turnNumber() + a.active() + " vs " + b.turnNumber() + b.active());
+    Map<Integer, Piece> bp = new HashMap<>(); for (Piece q : b.pieces()) bp.put(q.id, q);
+    for (Piece q : a.pieces()) {
+      Piece r = bp.get(q.id); if (r == null) { l.add("piece " + q.id + " missing"); continue; }
+      if (!Objects.equals(q.hex, r.hex) || q.blocks != r.blocks || q.gone != r.gone) l.add(q.label() + " " + q.hex + "/" + q.blocks + (q.gone ? " gone" : "") + " vs " + r.hex + "/" + r.blocks + (r.gone ? " gone" : ""));
+    }
+    for (Side s : Side.values()) {
+      List<Card> x = new ArrayList<>(a.hand(s)), y = new ArrayList<>(b.hand(s)); Collections.sort(x); Collections.sort(y);
+      if (!x.equals(y)) l.add("hand " + s + " " + x + " vs " + y);
+      if (a.banners(s) != b.banners(s)) l.add("banners " + s + " " + a.banners(s) + " vs " + b.banners(s));
+    }
+    return l;
+  }
+}

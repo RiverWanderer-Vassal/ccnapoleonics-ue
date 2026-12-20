@@ -48,6 +48,13 @@ public final class V4Replay {
     public boolean drawsDue;
     /** The log's last step read. */
     public int steps;
+    /** The bridge: what the reading waits for ("ue <decision>": the UE player; "v4 <decision>": the v4 player), or null. */
+    public String waiting;
+    /** The bridge: UE answers taken from the queue. */
+    public int queueUsed;
+    /** The bridge: the history at the start of the last turn read, the log's step just before it, and the UE answers
+     *  taken before it (the next reading goes on from there). */
+    public List<String> turnStart; public int turnStartStep, turnStartQueue;
     public String summary() {
       if (problem != null) return file + ": " + problem;
       return String.format("%s [%s]: %d turns, %d clean (%.0f%%), %d corrected, %d skipped, " + unread + " unread; rolls %d/%d used, %d set aside, %d dice not in the log",
@@ -99,6 +106,9 @@ public final class V4Replay {
   int lastStep, turnAt;
   /** The bridge: the game's history so far, known up to the log's step knownStep. */
   List<String> known; int knownStep;
+  /** The bridge: the UE player's side, whose answers are the UE player's own (queued, never read from the log), and the
+   *  queue (an answer the UE player gave for the v4 player, "Answer for them", starts with "*"). */
+  Side ueSide; final Deque<String> ueQueue = new ArrayDeque<>();
   Side french;
   final List<Turn> turns = new ArrayList<>();
   final Map<String, Integer> ue = new HashMap<>();   // v4 id -> UE piece id
@@ -631,9 +641,12 @@ public final class V4Replay {
     g.steerTac = () -> { Tactician w = wantTacs.pollFirst(); if (System.getProperty("v4.tacdbg") != null) System.out.println("      steerTac " + w + " left " + wantTacs); return w; };
     g.steerHandCard = hand -> { for (Iterator<Card> it = handPicks.iterator(); it.hasNext(); ) { Card c = it.next(); if (hand.contains(c)) { it.remove(); return c; } } return null; };
     if (known != null) {   // the game so far is given (the live bridge): only the turns begun after its last step are read
+      res.turnStart = new ArrayList<>(known); res.turnStartStep = knownStep; res.turnStartQueue = 0;
+      int prevTo = knownStep;
       for (Turn t : turns) {
         if (t.from <= knownStep) continue;
-        if (g.phase() == Game.Phase.OVER) break;
+        if (g.phase() == Game.Phase.OVER || res.waiting != null) break;
+        res.turnStart = g.encodedHistory(); res.turnStartStep = prevTo; res.turnStartQueue = res.queueUsed; prevTo = t.to;
         cur = t;
         open = t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue());
         if (!open) res.turns++;
@@ -667,7 +680,11 @@ public final class V4Replay {
     syncUnits(before, "opening");
     boolean dealt = false; for (Side sd : Side.values()) dealt |= !g.hand(sd).isEmpty();
     if (dealt) { wantCards.clear(); wantTacs.clear(); syncHands(before); }
+    res.turnStart = g.encodedHistory(); res.turnStartStep = turns.isEmpty() ? log.steps : turns.get(0).from - 1;
+    int prevTo = res.turnStartStep;
     for (Turn t : turns) {
+      if (live && g.phase() != Game.Phase.OVER) { res.turnStart = g.encodedHistory(); res.turnStartStep = prevTo; }
+      prevTo = t.to;
       if (g.phase() == Game.Phase.OVER) { note("the game is over in UE (banners " + g.banners(Side.TOP) + "-" + g.banners(Side.BOTTOM) + ") with " + (turns.size() - turns.indexOf(t)) + " turns of the log left"); res.unread += turns.size() - turns.indexOf(t); break; }
       cur = t;
       open = live && t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue());
@@ -824,7 +841,11 @@ public final class V4Replay {
     elanTacs.clear();
     wantCards.addAll(own); wantCards.addAll(other); wantCards.addAll(late);
     boolean ok = true;
-    if (t.card == null && open) ok = false;   // the turn has only begun: its card is not on the table yet
+    if (ueSide != null && t.side == ueSide) {   // the bridge: the UE player's own turn, as UE played it (the card first)
+      Decision dc = g.decision();
+      if (dc != null && dc.kind == Decision.Kind.PLAY_CARD && dc.side == ueSide) ok = fromQueue(t, dc);
+    }
+    else if (t.card == null && open) ok = false;   // the turn has only begun: its card is not on the table yet
     else if (t.card == null) { note("no Command card played in the log"); ok = false; }
     else {
       if (!g.hand(t.side).contains(t.card)) { handFix(t.side, t.card); }
@@ -890,6 +911,17 @@ public final class V4Replay {
     while (g.phase() != Game.Phase.OVER && g.active() == t.side && guard++ < 600) {
       Decision d = g.decision(); if (d == null) break;
       if (d.kind == Decision.Kind.PLAY_CARD) break;
+      if (ueSide != null) {   // the bridge: the UE player's own answers from the queue; the v4 player's only on the log's evidence
+        String head = ueQueue.peekFirst();
+        boolean mine = d.side == ueSide, forThem = head != null && head.startsWith("*");
+        if (mine || forThem) {
+          if (mine && forThem) { res.waiting = "ue " + d.kind; stopped = true; break; }
+          if (!fromQueue(t, d)) { ok = false; break; }
+          if (res.waiting != null) break;
+          continue;
+        }
+        if (open && !evidence(t, d)) { res.waiting = "v4 " + d.kind; stopped = true; break; }
+      }
       if (open && horizon(t, d)) { stopped = true; break; }
       Action a = choose(t, d, refused);
       if (a == null) a = passive(d);
@@ -913,6 +945,40 @@ public final class V4Replay {
   }
   static final String TRACE = System.getProperty("v4.trace");
   int glogSeen;   // e.g. French3
+  /** The bridge: the queue's next answer applied as UE recorded it (its own dice and draws); waits when there is none. */
+  boolean fromQueue(Turn t, Decision d) {
+    String head = ueQueue.peekFirst();
+    if (head == null) { res.waiting = "ue " + d.kind; stopped = true; return true; }
+    Action q;
+    try { q = Action.decode(head.startsWith("*") ? head.substring(1) : head); } catch (RuntimeException e) { note("bridge: unreadable UE answer " + head); res.waiting = "refused"; return false; }
+    if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
+    try { g.applyRecorded(q); }
+    catch (RuntimeException e) { note("bridge: UE answer " + q.encode() + " refused: " + e.getMessage()); res.waiting = "refused"; return false; }
+    ueQueue.pollFirst(); res.queueUsed++;
+    if ((q.type == Action.Type.ATTACK || q.type == Action.Type.BONUS_ATTACK) && t.side == ueSide) {
+      // the fight the hidden player made of it in v4: the v4 player's dice in it (battle back) steer the engine
+      while (fightIx < t.fights.size() && t.fights.get(fightIx).attackRoll != null && t.fights.get(fightIx).attackRoll.used) fightIx++;
+      if (fightIx < t.fights.size()) { Fight f = t.fights.get(fightIx); startFight(f, fightIx); fightIx++; }
+    }
+    return true;
+  }
+  /** The bridge, an open turn: the log already shows the v4 player's answer to this decision (else the reading waits). */
+  boolean evidence(Turn t, Decision d) {
+    if (ended(t)) return true;
+    Fight f = fight;
+    boolean later = f != null && t.fights.indexOf(f) < t.fights.size() - 1;
+    if (later || f == null) return true;
+    Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
+    boolean movedOn = u != null && u.hex != null && !u.hex.equals(logHex(u, log.steps));
+    switch (d.kind) {
+      case BATTLE_BACK: return f.battleBack != null;
+      case LEADER_CHECK: return nextCheck(t, d.side) != null;
+      case RETREAT: case LEADER_RETREAT: case ADVANCE: return movedOn;
+      case IGNORE_FLAGS: return movedOn;
+      case RESPOND: return f.defenderTac != null || f.attackRoll != null && f.attackRoll.side != d.side;
+      default: return true;
+    }
+  }
   /** An open turn: whether this decision waits on a part of the turn the log has not reached yet. */
   boolean horizon(Turn t, Decision d) {
     Game.Phase ph = g.phase();
@@ -1611,6 +1677,7 @@ public final class V4Replay {
     // after), each read left to right; Leader casualty checks are put first when the engine asks for one
     // (Charge if Charged: the two rolls are simultaneous, the engine throws the attacker's first, whoever the log has first)
     if ("TAC:CHARGE_IF_CHARGED".equals(f.defenderTac)) for (Roll r : f.rolls) if (!r.check && r.side == g.active()) { load(r); fightDice += r.ev.faces.size(); break; }
+    if (ueSide != null) for (Roll r : f.rolls) if (r.side == ueSide) r.used = true;   // the bridge: UE's dice come with its own answers
     for (Roll r : f.rolls) if (!r.check && !r.used) { load(r); fightDice += r.ev.faces.size(); }
     // a short throw topped up with the opponent's agreement in chat (Mark, 6 Dec 2026: the missing dice are rolled only
     // if both players agree): the added dice belong to the attacker's throw
@@ -2005,10 +2072,12 @@ public final class V4Replay {
   public static Result run(File f, boolean live) { return run(f, live, null, 0); }
   /** Live, going on from a game already known up to the log's step knownStep (the bridge: the UE player's own turns as
    *  UE played them); the turns begun after it read on top of it. */
-  public static Result run(File f, boolean live, List<String> known, int knownStep) {
+  public static Result run(File f, boolean live, List<String> known, int knownStep) { return run(f, live, known, knownStep, null, null); }
+  /** The bridge: as above, the UE player holding ueSide, whose answers are queued (see ueQueue). */
+  public static Result run(File f, boolean live, List<String> known, int knownStep, Side ueSide, List<String> queue) {
     V4Turns t;
     try { t = V4Turns.read(f); } catch (Exception e) { Result r = new Result(); r.file = f.getName(); r.problem = "cannot read: " + e; return r; }
-    V4Replay x = new V4Replay(t); x.res.file = f.getName(); x.fileFor = f.getPath(); x.live = live; x.known = known; x.knownStep = knownStep;
+    V4Replay x = new V4Replay(t); x.res.file = f.getName(); x.fileFor = f.getPath(); x.live = live; x.known = known; x.knownStep = knownStep; x.ueSide = ueSide; if (queue != null) x.ueQueue.addAll(queue);
     try { x.play(Scenario.builtIn()); }
     catch (RuntimeException e) { x.res.problem = "failed: " + e; StackTraceElement[] st = e.getStackTrace(); for (int i = 0; i < Math.min(6, st.length); i++) x.res.problem += "\n    at " + st[i]; }
     return x.res;

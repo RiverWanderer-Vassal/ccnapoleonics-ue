@@ -47,6 +47,22 @@ final class V4Watch {
     volatile boolean open, arrived;
     final ccue.ui.ReadableButton halt;
 
+    /** Hosting: the game is played on UE's own board against the v4 player (the live bridge); off with
+     *  -Dccnue.v4bridge=false (then UE only watches the room it hosts). */
+    final boolean bridging = !"false".equals(System.getProperty("ccnue.v4bridge"));
+    /** The live bridge: the game read from the v4 room, onto UE's board. */
+    void bridgeState(Path f) {
+      try {
+        String code = null, text = null; List<String> h = new ArrayList<>();
+        for (String x : Files.readAllLines(f, StandardCharsets.UTF_8)) {
+          if (x.startsWith("SCENARIO ")) code = x.substring(9).trim();
+          else if (x.startsWith("TEXT ")) text = new String(Base64.getDecoder().decode(x.substring(5)), StandardCharsets.UTF_8);
+          else if (x.startsWith("H ")) h.add(x.substring(2));
+        }
+        final String c = code, t = text;
+        SwingUtilities.invokeLater(() -> { CCNUEModule.bridgeState(c, t, h, side); show(I18n.t("ui.v4host.playing", room)); });
+      } catch (IOException e) { show(I18n.t("ui.v4host.failed", String.valueOf(e.getMessage()))); }
+    }
     /** Hosting: the battle's scenario code and the deck ("BASE", "GMT75", "GMT90"); null when watching a room. */
     String hostCode, hostDeck;
 
@@ -106,12 +122,17 @@ final class V4Watch {
           props.add("-Dv4room.secretFile=" + sf);
         }
         if (hostCode != null) { props.add("-Dv4room.host=" + hostCode); if (hostDeck != null) props.add("-Dv4room.deck=" + hostDeck); }
+        if (hostCode != null && bridging) props.add("-Dv4room.bridge=true");
         String alt = System.getProperty("ccnue.v4room.server");   // a private server ("host:port"), for tests
         if (alt != null) props.add("-Dv4room.server=" + alt);
         List<String> cmd = V4Launch.child(home, ue, "ccnue.vassal.V4Room", props, v4.toString(), player, room, out.toString(), stop.toString());
         ProcessBuilder pb = new ProcessBuilder(cmd).redirectErrorStream(true);
         pb.environment().put("APPDATA", home.resolve("AppData").toString());
         proc = pb.start();
+        if (hostCode != null && bridging) {   // this player's steps go to the hidden v4 player, who does them in v4
+          PrintWriter toChild = new PrintWriter(new OutputStreamWriter(proc.getOutputStream(), StandardCharsets.UTF_8), true);
+          CCNUEModule.bridgeOut = enc -> { synchronized (toChild) { toChild.println("ACT " + enc); } };
+        }
         Runtime.getRuntime().addShutdownHook(new Thread(() -> { if (proc.isAlive()) proc.destroy(); }));
         try (BufferedReader in = new BufferedReader(new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
           for (String l; (l = in.readLine()) != null; ) {
@@ -121,7 +142,10 @@ final class V4Watch {
             else if (l.startsWith("V4ROOM synched") && hostCode == null) show(I18n.t("ui.v4room.waiting", room));
             else if (l.startsWith("V4ROOM unlocked")) { open = true; show(I18n.t("ui.v4host.open", room)); }
             else if (l.startsWith("V4ROOM players ") && hostCode != null) { String who = l.substring(15).trim(); arrived = !who.isEmpty(); show(who.isEmpty() ? I18n.t("ui.v4host.open", room) : I18n.t("ui.v4host.arrived", room, who)); }
-            else if (l.startsWith("V4ROOM log ")) read();
+            else if (l.startsWith("V4ROOM state ") && bridging) bridgeState(Paths.get(l.substring(13).trim()));
+            else if (l.startsWith("V4ROOM act ") && bridging) { String x = l.substring(11).trim(); SwingUtilities.invokeLater(() -> CCNUEModule.bridgeAct(x, null)); }
+            else if (l.startsWith("V4ROOM note ") && bridging) { String n = note(null, l.substring(12).trim()); if (n != null) SwingUtilities.invokeLater(() -> { notes.append(n + "\n"); }); }
+            else if (l.startsWith("V4ROOM log ") && !bridging) read();
           }
         }
         proc.waitFor();
@@ -180,6 +204,7 @@ final class V4Watch {
 
     void finish(String fail) {
       done = true;
+      if (hostCode != null && bridging) CCNUEModule.bridgeOut = null;
       String saved = null;
       try {
         if (out != null && Files.isRegularFile(out)) {

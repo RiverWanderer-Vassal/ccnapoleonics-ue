@@ -4628,5 +4628,6 @@
  "ui.v4host.open": "Der Raum \"{0}\" ist offen und die Schlacht aufgebaut. Warten auf einen v4-Spieler…",
  "ui.v4host.arrived": "Im Raum \"{0}\": {1}.",
  "ui.v4host.stop": "Raum schließen",
- "ui.v4host.failed": "Das Spiel konnte nicht eröffnet werden: {0}"
+ "ui.v4host.failed": "Das Spiel konnte nicht eröffnet werden: {0}",
+ "ui.v4host.playing": "Die Schlacht im Raum \"{0}\" hat begonnen: Spiele sie auf diesem Schlachtfeld. Der v4-Spieler sieht deine Züge in v4, und die Züge des v4-Spielers kommen auf dieses Schlachtfeld."
 }

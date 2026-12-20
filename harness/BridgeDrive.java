@@ -1,0 +1,133 @@
+// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
+package ccnue.vassal;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.*;
+
+import ccnue.engine.*;
+import ccue.engine.Side;
+
+/**
+ * Live bridge test, end to end on a private Vassal server: UE's hidden player hosts the v4 game and bridges it
+ * (V4Room -Dv4room.bridge=true), a scripted v4 player (V4Opp) joins and plays its side at random, and this driver plays
+ * the UE player's side at random through the bridge's input, as UE would. After each of the v4 player's turns the v4
+ * player's own copy of the game is compared with the game the bridge read from the room's log.
+ *   java -cp "&lt;out&gt;:build/mod:$V/*" ccnue.vassal.BridgeDrive &lt;v4 .vmod&gt; &lt;work dir&gt; &lt;scenario code&gt; &lt;UE's v4 side&gt; &lt;steps&gt; [seed]
+ * Needs xvfb-run on the path (each Vassal runs under its own).
+ */
+public class BridgeDrive {
+  static final String V = System.getProperty("vassal.lib", "/home/claude/vassal/VASSAL-3.8.1/lib");
+  static final String CP = System.getProperty("java.class.path");
+
+  static final class Proc {
+    final Process pr; final BlockingQueue<String> lines = new LinkedBlockingQueue<>(); final PrintWriter in; final String tag;
+    Proc(String tag, List<String> cmd, Path log) throws IOException {
+      this.tag = tag;
+      pr = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+      in = new PrintWriter(new OutputStreamWriter(pr.getOutputStream(), StandardCharsets.UTF_8), true);
+      PrintWriter lw = new PrintWriter(Files.newBufferedWriter(log), true);
+      Thread t = new Thread(() -> {
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(pr.getInputStream(), StandardCharsets.UTF_8))) {
+          for (String l; (l = r.readLine()) != null; ) { lw.println(l); if (l.startsWith("V4ROOM") || l.startsWith("V4OPP") || l.startsWith("PROBLEM")) lines.add(l); }
+        } catch (IOException ignored) { }
+      });
+      t.setDaemon(true); t.start();
+    }
+    void send(String s) { in.println(s); }
+    /** The next line starting with one of the prefixes (others are printed), or null after the time. */
+    String await(long ms, String... pre) throws InterruptedException {
+      long end = System.currentTimeMillis() + ms;
+      while (System.currentTimeMillis() < end) {
+        String l = lines.poll(200, TimeUnit.MILLISECONDS); if (l == null) continue;
+        for (String p : pre) if (l.startsWith(p)) return l;
+        echo(tag, l);
+      }
+      return null;
+    }
+  }
+  static void echo(String tag, String l) {
+    if (l.contains(" log ") || l.endsWith(" log 0")) return;
+    System.out.println("  [" + tag + "] " + l);
+  }
+  static List<String> java(Path home, String main, String... args) {
+    List<String> c = new ArrayList<>(Arrays.asList("xvfb-run", "-a", "java", "-Xss64m", "-Xmx1500m", "-Duser.home=" + home));
+    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
+    c.add("-cp"); c.add(CP); c.add(main); c.addAll(Arrays.asList(args));
+    return c;
+  }
+
+  public static void main(String[] a) throws Exception {
+    Path v4 = Paths.get(a[0]), w = Paths.get(a[1]); String code = a[2], ueV4 = a[3]; int steps = Integer.parseInt(a[4]);
+    Random rnd = new Random(a.length > 5 ? Long.parseLong(a[5]) : 11);
+    String oppV4 = ueV4.equals("French") ? "Allies" : "French";
+    Files.createDirectories(w.resolve("srv")); Files.createDirectories(w.resolve("hs")); Files.createDirectories(w.resolve("ho"));
+    int port = 5096; String room = "Bridge test";
+    Process srv = new ProcessBuilder("java", "-Duser.home=" + w.resolve("srv"), "-cp", V + "/*", "VASSAL.chat.node.Server", "-port", "" + port, "-URL", "null").redirectErrorStream(true).redirectOutput(w.resolve("server.log").toFile()).start();
+    Thread.sleep(3000);
+    int code0 = 1;
+    Proc host = null, opp = null;
+    try {
+      System.setProperty("x.v4room.host", code); System.setProperty("x.v4room.side", ueV4); System.setProperty("x.v4room.server", "localhost:" + port); System.setProperty("x.v4room.bridge", "true");
+      host = new Proc("host", java(w.resolve("hs"), "ccnue.vassal.V4Room", v4.toString(), "UE tester", room, w.resolve("room.vlog").toString(), w.resolve("stop").toString()), w.resolve("host.log"));
+      if (host.await(240_000, "V4ROOM unlocked") == null) throw new IllegalStateException("host never opened the room");
+      for (String k : new String[] { "v4room.host", "v4room.side", "v4room.bridge" }) System.clearProperty("x." + k);
+      opp = new Proc("opp", java(w.resolve("ho"), "ccnue.vassal.V4Opp", v4.toString(), room, "localhost:" + port, oppV4, code, "" + rnd.nextLong()), w.resolve("opp.log"));
+      if (opp.await(300_000, "V4OPP ready") == null) throw new IllegalStateException("v4 player never got ready");
+      String st = host.await(120_000, "V4ROOM state");
+      if (st == null) throw new IllegalStateException("the bridge never started");
+      Game u = V4Opp.load(Paths.get(st.substring("V4ROOM state ".length())));
+      Side ue = null; for (Side s : Side.values()) { boolean fr = false; for (Piece q : u.pieces()) if (q.side == s && q.nation == Types.Nation.FRENCH) fr = true; if (fr == ueV4.equals("French")) ue = s; }
+      System.out.println("bridge started: " + u.historySize() + " steps, UE is " + ue + " (" + ueV4 + ")");
+      opp.send(st.replace("V4ROOM state", "STATE"));
+      opp.await(60_000, "V4OPP adopted");
+      int done = 0, oppTurns = 0, diffs = 0, notes = 0, stuck = 0;
+      while (done < steps && u.phase() != Game.Phase.OVER) {
+        Decision d = u.decision(); if (d == null) break;
+        if (d.side == ue) {
+          Action rec = V4Opp.choose(u, rnd);
+          if (rec == null) { System.out.println("UE: no move at " + d.kind); break; }
+          host.send("ACT " + rec.encode()); opp.send("ACT " + rec.encode());
+          u.applyRecorded(rec); done++;
+          System.out.println("UE  " + rec.encode());
+          Thread.sleep(400);
+          continue;
+        }
+        // the v4 player's steps: its own, then the bridge reads them from the room's log
+        opp.send("PLAY");
+        for (String l; (l = opp.await(300_000, "V4OPP done", "V4OPP did")) != null && !l.startsWith("V4OPP done"); ) { System.out.println("v4  " + l.substring(10)); done++; }
+        long end = System.currentTimeMillis() + 120_000;
+        while (System.currentTimeMillis() < end) {
+          Decision e = u.decision();
+          if (e == null || e.side == ue || u.phase() == Game.Phase.OVER) break;
+          String l = host.await(2_000, "V4ROOM act", "V4ROOM state", "V4ROOM note", "V4ROOM waiting");
+          if (l == null) continue;
+          if (l.startsWith("V4ROOM act ")) u.applyRecorded(Action.decode(l.substring(11)));
+          else if (l.startsWith("V4ROOM state ")) { u = V4Opp.load(Paths.get(l.substring(13))); System.out.println("  bridge sent the whole game (" + u.historySize() + ")"); }
+          else if (l.startsWith("V4ROOM note ")) { notes++; System.out.println("  NOTE " + l.substring(12)); }
+          else if (l.startsWith("V4ROOM waiting")) System.out.println("  " + l);
+        }
+        Decision e = u.decision();
+        if (e != null && e.side != ue && u.phase() != Game.Phase.OVER) { System.out.println("STUCK waiting for the bridge at " + e.kind + " " + e.side); stuck++; break; }
+        // the v4 player's copy against the bridge's reading
+        Path f = w.resolve("u-" + (++oppTurns) + ".txt");
+        StringBuilder b = new StringBuilder("SCENARIO " + u.scenario.code + "\nTEXT " + Base64.getEncoder().encodeToString(u.scenario.source.getBytes(StandardCharsets.UTF_8)) + "\n");
+        for (String x : u.encodedHistory()) b.append("H ").append(x).append('\n');
+        Files.write(f, b.toString().getBytes(StandardCharsets.UTF_8));
+        opp.send("STATE " + f);
+        for (String l; (l = opp.await(60_000, "V4OPP diff", "V4OPP adopted")) != null && !l.startsWith("V4OPP adopted"); ) { diffs++; System.out.println("  DIFF " + l.substring(11)); }
+      }
+      System.out.println("RESULT steps " + done + " v4 turns " + oppTurns + " diffs " + diffs + " notes " + notes + " stuck " + stuck + " | T" + u.turnNumber() + " " + u.phase());
+      code0 = diffs == 0 && notes == 0 && stuck == 0 ? 0 : 2;
+    } finally {
+      Files.write(w.resolve("stop"), new byte[0]);
+      Thread.sleep(4000);
+      if (opp != null) opp.pr.destroyForcibly();
+      if (host != null) host.pr.destroyForcibly();
+      srv.destroyForcibly();
+    }
+    System.exit(code0);
+  }
+}
