@@ -132,7 +132,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       String n = alphaScenarioName(code);
       return code.startsWith("EPIC") && !n.toLowerCase(java.util.Locale.ROOT).startsWith("epic") ? "Epic " + n : n;
     }
-    public void openCourse() { CCNUEModule m = getInstance(); if (m != null) m.showTutorial(String.join(",", ALPHA_LESSONS.isEmpty() ? ccnue.ui.Training.CORE : ALPHA_LESSONS)); }
+    // the trial's own introduction first (lesson alpha-00; Mark, 20 Dec 2026), not one of the lessons the server counts
+    public void openCourse() { CCNUEModule m = getInstance(); if (m != null) m.showTutorial("alpha-00," + String.join(",", ALPHA_LESSONS.isEmpty() ? ccnue.ui.Training.CORE : ALPHA_LESSONS)); }
     public void play(String code) {
       CCNUEModule m = getInstance(); if (m == null) return;
       ccnue.ui.ScenarioBrowser.presetScenario(code); m.browseFromFront();

@@ -1,0 +1,56 @@
+# The 12 Days of Christmas trial: how it works and how to tell us what you find (Mark, 20 Dec 2026: "the intro to the
+# 12 days (ie christmas eve) should explain this along with any other particulars, such as how the 12 days works and
+# how to report observations"). Shown first on Christmas Eve, in the alpha only (course "alpha" is in no course list).
+# Our own words.
+lesson: alpha-00
+course: alpha
+title: The 12 Days of Christmas
+rules: Using the module
+where: module
+
+step:
+open: browser
+say: Welcome to the <b>12 Days of Christmas</b> trial of the module. Over twelve days the battles open a few at a time:
+say: one on Christmas Day, two on the second day, and so on to twelve on Twelfth Night, 78 in all. Christmas Eve is for
+say: these lessons.
+
+step:
+say: Each day opens at midnight in Lapland, which is 10 pm the evening before in the UK. A day opens for you once its
+say: date has come <b>and</b> you have finished at least one battle of the day before (Christmas Day needs only the
+say: Christmas Eve lessons). Battles count when played with the module's secure dice, as they are by default. Missed a
+say: day? You can catch up at your own pace: each battle you finish opens the next day, as long as its date has come.
+
+step:
+point: name:coach.browser.list
+say: The browser lists every battle of the 12 days, grouped by day. Search, the filters and every grouping find them
+say: all. A battle whose day has not opened for you shows only its name, date, armies and the day it opens: its map,
+say: tours and <b>Start</b> come when its day opens. To see everything the browser can show, look at a battle that is
+say: open, such as Roliça.
+
+step:
+say: The <b>12 Days of Christmas</b> window opens first each time you start the module. It shows your calendar: what
+say: is open, what you have done and what opens next. <b>Tools › Alpha access…</b> opens it again at any time. It
+say: needs you signed in with Discord, so the server knows whose progress it is (deleted by 6 April 2027).
+
+step:
+say: Before a battle that uses something new (the Tactician cards, another army's rules, an Epic battlefield) the
+say: module asks you to take the short lesson for it first. That is the training path the full release will have too.
+
+step:
+say: <b>Please tell us what you find.</b> In a game, press <b>F8</b> to write a comment on the action just made: it
+say: is reported at once. The <b>Feedback…</b> button, here in the browser and in every lesson, tells us what is
+say: unclear, wrong or missing in what you are looking at. <b>Help › Report an issue…</b> works at any time, and when
+say: you close a game the module offers to send a <b>test report</b> with its log. No GitHub account is needed.
+
+step:
+say: Playing in another language? If a word or sentence is wrong, choose <b>A translation is wrong</b> in Feedback…
+say: or Report an issue…: copy the words exactly as shown and write how they should read. Everything else, please, in
+say: English: the reports are read in English.
+
+try:
+say: Type <i>Epic</i> in the browser's <b>Search</b> box to find the Epic battles of the 12 days, then press
+say: <b>Finish</b>. The next lessons show you round the browser, the battlefield and your first battle.
+point: name:coach.browser.search
+goal: seen browser.search
+hint: The Search box is at the top of the list on the left.
+success: That's the trial in a nutshell. Enjoy the 12 days, and thank you for testing.

@@ -639,6 +639,7 @@ public final class ScenarioBrowser extends JPanel {
         if (code.startsWith("EPIC") && !nm.toLowerCase(Locale.ROOT).startsWith("epic")) nm = "Epic " + nm;
         AlphaDigest.Entry de = dig.get(code);
         if (de != null) { ARMIES.put(de.s, de.armies); RuleTypes.CACHE.put(de.s, Collections.unmodifiableSet(de.types)); }
+        if (de != null && row == null) official = de.s.official;
         locked.add(new Locked(code, nm.isEmpty() ? code : nm, date, year, e.getValue(), official, de == null ? null : de.s));
       }
     }
@@ -2086,6 +2087,10 @@ public final class ScenarioBrowser extends JPanel {
   /** A 12 days battle not open yet: its name, date and the day it opens on the preview; nothing to start or tour. */
   void selectLocked(Locked lk) {
     selected = null; if (tourStep >= 0) tour(-1); ob.setVisible(false);
+    // nothing on the card answers the pointer (Mark, 20 Dec 2026: "let's also not have mouseover working through the
+    // green screen"): no hover cards of the battle shown before, no map buttons
+    preview.probe = null; preview.hoverHex = null; previewGame = null; Magnifier.hide(); mapButtons.setVisible(false);
+    if (listOn) { listOn = false; listZoom.setVisible(false); }
     int w = Math.max(640, preview.getWidth()), h = Math.max(400, preview.getHeight());
     BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
     Graphics2D g = im.createGraphics();
@@ -2093,13 +2098,24 @@ public final class ScenarioBrowser extends JPanel {
     g.setPaint(new GradientPaint(0, 0, new Color(0x1f5130), 0, h, new Color(0x0f2d1a))); g.fillRect(0, 0, w, h);
     g.setColor(new Color(0xd8b25a)); g.setStroke(new BasicStroke(3f)); g.drawRect(12, 12, w - 24, h - 24);
     String day = DAY_DATES.containsKey(lk.day) ? I18n.t("ui.browser.dayN", lk.day, DAY_DATES.get(lk.day)) : I18n.t("ui.browser.dayN", lk.day, "");
-    String[] lines = { "\uD83D\uDD12", lk.name, lk.date, I18n.t("ui.browser.lockedOpens", day) };
-    float[] size = { 48f, 30f, 18f, 20f }; Color[] col = { new Color(0xf3ecd6), new Color(0xf3d77a), new Color(0xf3ecd6), new Color(0xf3ecd6) };
-    int y = h / 2 - 90;
+    // the basic card (Mark, 20 Dec 2026: "search will work and basic display, for the full range, use the active
+    // scenarios"): with its heading from the digest, the armies, the format and banners, and the box
+    Scenario m = lk.meta; String armies = "", kind = "", box = "";
+    if (m != null) {
+      Side fr = frenchSide(m);
+      armies = fr != null ? armyList(armies(m, fr.other())) + I18n.t("ui.browser.versus") + armyList(armies(m, fr)) : armyList(armies(m, Side.TOP)) + I18n.t("ui.browser.versus") + armyList(armies(m, Side.BOTTOM));
+      String[] fk = { "", "ui.browser.fmt.standard", "ui.browser.fmt.epic", "ui.browser.fmt.grand" };
+      kind = I18n.t(fk[format(m)]) + (m.banners > 0 ? "  ·  " + I18n.t("ui.browser.victory", m.banners).replaceAll("<[^>]+>", "").replaceFirst("^[^:：]*[:：]\\s*", "") : "");
+      box = m.collection;
+    }
+    String[] lines = { "\uD83D\uDD12", lk.name, lk.date, armies, kind, box, I18n.t("ui.browser.lockedOpens", day) };
+    float[] size = { 48f, 30f, 18f, 19f, 17f, 16f, 20f }; Color cream = new Color(0xf3ecd6);
+    Color[] col = { cream, new Color(0xf3d77a), cream, cream, cream, new Color(0xd8c89c), new Color(0xf3d77a) };
+    int y = h / 2 - (m != null ? 150 : 90);
     for (int i = 0; i < lines.length; i++) {
       if (lines[i] == null || lines[i].isEmpty()) continue;
-      g.setFont(new Font(Font.SERIF, i == 1 ? Font.BOLD : Font.PLAIN, (int) size[i])); g.setColor(col[i]);
-      FontMetrics fm = g.getFontMetrics(); int tw = fm.stringWidth(lines[i]); y += fm.getHeight();
+      g.setFont(new Font(Font.SERIF, i == 1 ? Font.BOLD : i == 5 ? Font.ITALIC : Font.PLAIN, (int) size[i])); g.setColor(col[i]);
+      FontMetrics fm = g.getFontMetrics(); int tw = fm.stringWidth(lines[i]); y += fm.getHeight() + (i == 6 ? 14 : 0);
       g.drawString(lines[i], (w - tw) / 2, y);
     }
     g.dispose();
@@ -2107,7 +2123,10 @@ public final class ScenarioBrowser extends JPanel {
     heading.setText("<html><span style='font-size:17pt'><b>\uD83D\uDD12 " + esc(lk.name) + "</b></span>" + (lk.date.isEmpty() ? "" : " &nbsp;" + esc(lk.date))
         + "<br><span style='color:#5a4c33'>" + esc(day) + " · " + I18n.t(lk.official ? "ui.browser.official" : "ui.browser.fanMade") + "</span></html>");
     heading.setToolTipText(lk.name);
-    detailsBody = esc(I18n.t("ui.browser.lockedDetail", day)); showDetails();
+    StringBuilder rules = new StringBuilder();
+    if (m != null) for (String k : RuleTypes.of(m)) rules.append(rules.length() == 0 ? "" : ", ").append(esc(RuleTypes.label(k)));
+    detailsBody = esc(I18n.t("ui.browser.lockedDetail", day)) + (rules.length() == 0 ? "" : "<br><br>" + rules);
+    showDetails();
     ((CardLayout) previewCards.getLayout()).show(previewCards, "map");
     sideCards.removeAll(); sideCards.revalidate(); sideCards.repaint();
     updateStart();
@@ -2230,7 +2249,7 @@ public final class ScenarioBrowser extends JPanel {
     // Mark, 12 Nov 2026: "when opening a scenario in the browser, always reset the view to GMT, blocks showing": each
     // scenario opens on GMT's setup sheet with its pieces on it, drawn as blocks, whatever the last one was left on
     view = 1; preview.sheet = true; listOn = false; terrainOnly = false; previewFigures = false; Magnifier.hide();
-    listZoom.setVisible(false); mapButtons.repaint();
+    listZoom.setVisible(false); mapButtons.setVisible(true); mapButtons.repaint();
     String[] cat = s.catalogue(); online.setEnabled(cat != null && !cat[2].isEmpty());
     // a scenario fixed to the base (blue) deck (Mark, 8 Nov 2026: GG00 The Lost Battle): that deck, no GMT expansion rules,
     // no Community options; any other scenario brings the defaults back

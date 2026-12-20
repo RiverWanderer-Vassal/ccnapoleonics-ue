@@ -1,3 +1,13 @@
+0.1.454 (20 Dec 2026) - Alpha: nothing playable before its day; the Christmas Eve introduction
+- A battle's file and key come only when its day opens for the player (games server 0.6.29; Mark: "I trust that file
+  is not a playable scenario once the encryption is cracked"). Before then the browser's search, filters and
+  groupings still find it, and it shows a basic card: name, date, armies, format, Victory Banners, box, its special
+  rule types and the day it opens (Mark: "search will work and basic display, for the full range, use the active
+  scenarios"). Nothing on the card answers the pointer: no hover cards, magnifier or map buttons.
+- Christmas Eve opens with a new lesson, "The 12 Days of Christmas": how the days open (Lapland midnight, one finished
+  battle of the day before, catching up), what a locked battle shows, the 12 Days window, the lessons a battle asks
+  for, and how to tell us what you find (F8, Feedback…, Report an issue…, test reports, A translation is wrong).
+
 0.1.453 (20 Dec 2026) - Alpha: the 12 Days window first; every battle comes; wrong translations reported
 - The 12 Days of Christmas window opens first at every start of the alpha (Mark: "the is what should open
   proceedings"), not only while the Christmas Eve lessons are unfinished.
