@@ -71,6 +71,7 @@ public final class AlphaDays {
   /** For a module ({@code Fair.SERVICE_MODULE}), its files cached in {@code dir}, opened by {@code content}'s keys. */
   public AlphaDays(String module, File dir, AlphaContent content) {
     this.module = module; this.dir = dir; this.content = content;
+    ccue.ui.PrivacyNotice.addSection("ui.privacy.alphaHead", "ui.privacy.alpha", AlphaAccess.PRIVACY_HEAD, AlphaAccess.PRIVACY);
     try { File f = new File(dir, "status.json"); if (f.isFile()) last = new Status(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8)); }
     catch (Exception ignored) { }
   }

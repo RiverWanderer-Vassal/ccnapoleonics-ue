@@ -1,3 +1,13 @@
+0.1.447 (20 Dec 2026) - Alpha: why Discord, privacy, and the code box for developers only
+- Mark, 20 Dec 2026: "somewhere, I assume we mention privacy and discord needs ?". The 12 Days window's sign-in card says
+  why Discord (your progress on any computer; each day opens once the one before is finished), its foot has a Privacy
+  link, and Help > Privacy has a section "The 12 days alpha": what the server keeps (Discord account number and name,
+  lessons finished, alpha games played) and that it is deleted by 6 April 2027 (Mark: "please keep track of the
+  deletion deadlines"). 11 languages (core v0.106.0).
+- Mark: "Have a code?" "should not even appear until the account is logged in"; tooltip "Developer access"; shown only
+  with a file `ccue-developer.txt` beside the .vmod, never part of the build (core v0.106.1 to v0.106.4). The
+  server still checks every code.
+
 0.1.446 (20 Dec 2026) - Alpha: the "12 Days of C&C Napoleonics on Vassal" window
 - Mark, 20 Dec 2026: the Alpha access window was "broken and fairly confusing"; "jazz it up with a Christmas themed
   C&C Nap look". Tools > Alpha access... is now "12 Days of C&C Napoleonics on Vassal" (core v0.105.0): a Christmas

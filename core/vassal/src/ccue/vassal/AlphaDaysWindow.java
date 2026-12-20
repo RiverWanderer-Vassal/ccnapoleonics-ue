@@ -41,6 +41,7 @@ final class AlphaDaysWindow {
   private JDialog dialog; private JPanel body; private JLabel footer;
   private ReadableButton sign, codeLink; private JPanel codeRow;
   private volatile boolean signedOut;
+  private final boolean developer = AlphaAccess.developer();
 
   AlphaDaysWindow(String module, Component near, ccue.ui.Strings s, AlphaDays days, AlphaAccess.DaysHost host, Runnable changed) {
     this.module = module; this.near = near; this.s = s; this.days = days; this.host = host; this.changed = changed;
@@ -68,13 +69,15 @@ final class AlphaDaysWindow {
     JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0)); buttons.setOpaque(false);
     sign = new ReadableButton(t("ui.alpha.signInButton"));
     ReadableButton refresh = new ReadableButton(t("ui.alpha.refresh")), close = new ReadableButton(t("ui.alpha.d.close"));
-    codeLink = new ReadableButton(t("ui.alpha.haveCode"));
+    codeLink = new ReadableButton(t("ui.alpha.haveCode")); codeLink.setToolTipText(t("ui.alpha.haveCodeTip"));
     buttons.add(codeLink); buttons.add(sign); buttons.add(refresh); buttons.add(close);
     codeRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); codeRow.setOpaque(false); codeRow.setVisible(false);
     JLabel cl = new JLabel(t("ui.alpha.code")); cl.setForeground(CREAM);
     JTextField code = new JTextField(18); ReadableButton join = new ReadableButton(t("ui.alpha.join"));
     codeRow.add(cl); codeRow.add(code); codeRow.add(join);
-    foot.add(footer, BorderLayout.CENTER); foot.add(buttons, BorderLayout.EAST); foot.add(codeRow, BorderLayout.SOUTH);
+    JPanel who = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); who.setOpaque(false);
+    who.add(footer); who.add(Box.createHorizontalStrut(10)); who.add(ccue.ui.PrivacyNotice.link(k -> s == null ? k : s.t(k), CREAM));
+    foot.add(who, BorderLayout.CENTER); foot.add(buttons, BorderLayout.EAST); foot.add(codeRow, BorderLayout.SOUTH);
     root.add(foot, BorderLayout.SOUTH);
 
     codeLink.addActionListener(e -> { codeRow.setVisible(true); codeLink.setVisible(false); dialog.validate(); code.requestFocusInWindow(); });
@@ -160,6 +163,10 @@ final class AlphaDaysWindow {
     String who = st != null && st.name != null ? t("ui.alpha.daysSignedIn", st.name) : signedOut ? t("ui.alpha.d.notSignedIn") : " ";
     footer.setText(who);
     sign.setVisible(st == null || st.name == null);
+    // Have a code? only once signed in (Mark, 20 Dec 2026: "it should not even appear until the account is logged in")
+    boolean in = st != null && st.name != null && !signedOut && developer;   // and only for a developer (AlphaAccess.developer)
+    if (!in) codeRow.setVisible(false);
+    codeLink.setVisible(in && !codeRow.isVisible());
     body.revalidate(); body.repaint();
   }
 
