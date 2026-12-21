@@ -66,7 +66,6 @@ public class V4Opp {
           p.g = g;
           if (!matched) { p.v4.clear(); p.onEdt(() -> { p.matchPieces(); return null; }); matched = true; }
           p.adopt(g, null);
-          if (matched) p.ownLosses();   // the UE player's hits on its pieces: its own to take in v4
           say("adopted " + g.historySize());
         } else if (line.startsWith("ACT ")) {
           String e = line.substring(4).trim(); if (e.startsWith("*")) e = e.substring(1);
