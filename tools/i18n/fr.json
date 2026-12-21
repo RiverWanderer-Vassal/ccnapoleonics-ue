@@ -4641,5 +4641,12 @@
  "ui.v4host.waitHits": "En attente que le joueur v4 prenne les touches dans v4. Votre étape suivante reprend dès que c'est fait.",
  "ui.v4host.rejoin": "Revenir avec votre partie",
  "ui.v4host.rejoinTip": "Rejoint cette salle avec la partie v4 de votre plateau : la partie de la salle vient du Vassal du joueur v4, est comparée à la vôtre (toute différence donne une note de règles), et le jeu continue.",
- "ui.v4host.rejoining": "Retour dans la salle « {0} » : reprise de la partie…"
+ "ui.v4host.rejoining": "Retour dans la salle « {0} » : reprise de la partie…",
+ "ui.v4host.play": "Jouer dans ce salon",
+ "ui.v4host.playTip": "Rejoint la partie v4 qu'un joueur v4 a mise en place dans ce salon, du côté choisi à côté de \"Votre camp dans v4\" (il doit être libre). La bataille arrive sur votre plateau depuis la partie du salon ; piochez vos cartes quand vous êtes prêt, comme le font les joueurs v4.",
+ "ui.v4host.joining": "Connexion à la partie du salon \"{0}\"…",
+ "ui.v4host.inRoom": "Dans le salon \"{0}\" en tant que {1}. Appuyez sur Piocher vos cartes quand vous êtes prêt.",
+ "ui.v4host.joinFailed": "Impossible de rejoindre la partie : {0}",
+ "ui.v4host.seatTaken": "le camp {0} est déjà pris dans ce salon. Choisissez l'autre camp, ou demandez au joueur v4 de le libérer.",
+ "ui.v4host.notBattle": "la partie du salon n'est pas une bataille que ce module connaît."
 }

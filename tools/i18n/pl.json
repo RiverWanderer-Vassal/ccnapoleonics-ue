@@ -4641,5 +4641,12 @@
  "ui.v4host.waitHits": "Czekam, aż gracz v4 przyjmie trafienia w v4. Twój następny krok ruszy, gdy to zrobi.",
  "ui.v4host.rejoin": "Wróć ze swoją grą",
  "ui.v4host.rejoinTip": "Ponownie dołącza do tego pokoju z grą v4 z twojej planszy: gra pokoju przychodzi z Vassala gracza v4, jest porównywana z twoją (każda różnica to uwaga o zasadach) i gra toczy się dalej.",
- "ui.v4host.rejoining": "Powrót do pokoju „{0}”: pobieranie gry…"
+ "ui.v4host.rejoining": "Powrót do pokoju „{0}”: pobieranie gry…",
+ "ui.v4host.play": "Graj w tym pokoju",
+ "ui.v4host.playTip": "Dołącza do gry v4, którą gracz v4 przygotował w tym pokoju, po stronie wybranej obok \"Twoja strona w v4\" (musi być wolna). Bitwa trafia na twoją planszę z gry pokoju; dobierz karty, gdy będziesz gotów, jak robią to gracze v4.",
+ "ui.v4host.joining": "Dołączanie do gry w pokoju \"{0}\"…",
+ "ui.v4host.inRoom": "W pokoju \"{0}\" jako {1}. Naciśnij Dobierz karty, gdy będziesz gotów.",
+ "ui.v4host.joinFailed": "Nie udało się dołączyć do gry: {0}",
+ "ui.v4host.seatTaken": "strona {0} jest już zajęta w tym pokoju. Wybierz drugą stronę albo poproś gracza v4, by ją zwolnił.",
+ "ui.v4host.notBattle": "gra w pokoju nie jest bitwą znaną temu modułowi."
 }

@@ -91,7 +91,14 @@ final class V4Watch {
       r.status.setText(I18n.t("ui.v4host.rejoining", room)); r.halt.setText(I18n.t("ui.v4host.stop"));
       return r;
     }
-    boolean bridged() { return (hostCode != null || rejoinFile != null) && bridging; }
+    /** Playing in a room a v4 player opened, at the side chosen (its game set up by them). */
+    boolean play;
+    static Run play(Component owner, File v4, String room, String side) {
+      Run r = new Run(owner, v4, room, side); r.play = true;
+      r.status.setText(I18n.t("ui.v4host.joining", room)); r.halt.setText(I18n.t("ui.v4host.stop"));
+      return r;
+    }
+    boolean bridged() { return (hostCode != null || rejoinFile != null || play) && bridging; }
 
     static Run host(Component owner, File v4, String room, String side, String code, String deck) {
       Run r = new Run(owner, v4, room, side); r.hostCode = code; r.hostDeck = deck;
@@ -152,6 +159,7 @@ final class V4Watch {
         if (hostCode != null) { props.add("-Dv4room.host=" + hostCode); if (hostDeck != null) props.add("-Dv4room.deck=" + hostDeck); }
         if (bridged()) props.add("-Dv4room.bridge=true");
         if (rejoinFile != null) { props.add("-Dv4room.rejoin=" + rejoinFile); props.add("-Dv4room.code=" + rejoinCode); }
+        if (play) props.add("-Dv4room.play=true");
         String alt = System.getProperty("ccnue.v4room.server");   // a private server ("host:port"), for tests
         if (alt != null) props.add("-Dv4room.server=" + alt);
         List<String> cmd = V4Launch.child(home, ue, "ccnue.vassal.V4Room", props, v4.toString(), player, room, out.toString(), stop.toString());
@@ -169,9 +177,10 @@ final class V4Watch {
           for (String l; (l = in.readLine()) != null; ) {
             java.util.function.Consumer<String> tp = tap; if (tp != null) tp.accept(l);
             if (l.startsWith("V4ROOM joined ")) show(I18n.t("ui.v4room.joined", room));
-            else if (l.startsWith("V4ROOM FAILED ")) fail = l.substring(14);
+            else if (l.startsWith("V4ROOM FAILED ")) { fail = l.substring(14); if (fail.contains("SEAT_TAKEN")) fail = I18n.t("ui.v4host.seatTaken", side); else if (fail.contains("NOT_A_BATTLE")) fail = I18n.t("ui.v4host.notBattle"); }
             else if (l.startsWith("V4ROOM loading")) show(I18n.t("ui.v4room.loading", room));
-            else if (l.startsWith("V4ROOM synched") && hostCode == null && rejoinFile == null) show(I18n.t("ui.v4room.waiting", room));
+            else if (l.startsWith("V4ROOM synched") && hostCode == null && rejoinFile == null && !play) show(I18n.t("ui.v4room.waiting", room));
+            else if (l.startsWith("V4ROOM seated ") && play) { show(I18n.t("ui.v4host.inRoom", room, side)); SwingUtilities.invokeLater(() -> draw.setEnabled(!drew)); }   // the v4 player is there: they opened the room
             else if (l.startsWith("V4ROOM unlocked")) { open = true; show(I18n.t("ui.v4host.open", room)); }
             else if (l.startsWith("V4ROOM players ") && hostCode != null) { String who = l.substring(15).trim(); arrived = !who.isEmpty(); show(who.isEmpty() ? I18n.t("ui.v4host.open", room) : I18n.t("ui.v4host.arrived", room, who) + (bridging && !drew ? " " + I18n.t("ui.v4host.drawNow") : ""));
               boolean on = arrived && !drew; SwingUtilities.invokeLater(() -> draw.setEnabled(on)); }
@@ -253,7 +262,7 @@ final class V4Watch {
       if (home != null) V4Launch.deleteTree(home.toFile());
       final String why = fail, where = saved;
       SwingUtilities.invokeLater(() -> {
-        if (why != null) status.setText(I18n.t(hostCode != null || rejoinFile != null ? "ui.v4host.failed" : "ui.v4room.failed", why));
+        if (why != null) status.setText(I18n.t(play ? "ui.v4host.joinFailed" : hostCode != null || rejoinFile != null ? "ui.v4host.failed" : "ui.v4room.failed", why));
         else if (where != null) status.setText(I18n.t("ui.v4room.saved", where));
         if (why != null && !win.isVisible()) win.setVisible(true);   // hidden while playing: back with what went wrong
         if (!win.isVisible()) return;

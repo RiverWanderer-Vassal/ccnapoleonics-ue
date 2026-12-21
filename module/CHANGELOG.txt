@@ -1,3 +1,10 @@
+0.1.472 (21 Dec 2026) - Play in a v4 player's room
+- Join › Legacy (v4) › "Play in this room": select a room a v4 player opened, choose your side beside "Your side in
+  v4" and press it. UE takes that side in the room's v4 game (it must be free), reads the battle and the Command deck
+  from it and puts the battle on your board; press Draw your cards in the room window when you are ready, as when you
+  host, and play at boardgame pace as before. Before, UE could only watch such a room (Mark's live test: the v4 player
+  hosted, and "Watch" showed no battle). "Watch" still only reads the game and lists Rules notes.
+
 0.1.471 (21 Dec 2026) - 12 Days banner: Napoleonics opens Find a copy
 - In the 12 Days of Christmas window, the "Napoleonics" lettering opens the module's Find a copy page (GMT's page and
   the other sellers: BoardGamePrices, GeekMarket, eBay) instead of going straight to GMT's page (Mark).

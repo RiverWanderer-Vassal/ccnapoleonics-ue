@@ -4641,5 +4641,12 @@
  "ui.v4host.waitHits": "Esperando a que el jugador de v4 aplique los impactos en v4. Tu siguiente paso sigue cuando lo haya hecho.",
  "ui.v4host.rejoin": "Volver con tu partida",
  "ui.v4host.rejoinTip": "Vuelve a entrar en esta sala con la partida v4 de tu tablero: la partida de la sala llega del Vassal del jugador v4, se compara con la tuya (cualquier diferencia es una nota de reglas) y el juego sigue.",
- "ui.v4host.rejoining": "Volviendo a la sala \"{0}\": tomando la partida de ella…"
+ "ui.v4host.rejoining": "Volviendo a la sala \"{0}\": tomando la partida de ella…",
+ "ui.v4host.play": "Jugar en esta sala",
+ "ui.v4host.playTip": "Se une a la partida v4 que un jugador v4 ha preparado en esta sala, en el bando elegido junto a \"Tu bando en v4\" (debe estar libre). La batalla llega a tu tablero desde la partida de la sala; roba tus cartas cuando estés listo, como hacen los jugadores de v4.",
+ "ui.v4host.joining": "Uniéndose a la partida de la sala \"{0}\"…",
+ "ui.v4host.inRoom": "En la sala \"{0}\" como {1}. Pulsa Robar tus cartas cuando estés listo.",
+ "ui.v4host.joinFailed": "No se pudo unir a la partida: {0}",
+ "ui.v4host.seatTaken": "el bando {0} ya está ocupado en esta sala. Elige el otro bando o pide al jugador de v4 que lo deje libre.",
+ "ui.v4host.notBattle": "la partida de la sala no es una batalla que este módulo conozca."
 }

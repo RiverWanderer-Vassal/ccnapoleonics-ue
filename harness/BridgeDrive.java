@@ -54,8 +54,9 @@ public class BridgeDrive {
   }
   static List<String> java(Path home, String main, String... args) {
     List<String> c = new ArrayList<>(Arrays.asList("xvfb-run", "-a", "java", "-Xss64m", "-Xmx1500m", "-Duser.home=" + home));
-    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server", "v4room.rejoin", "v4room.code", "v4room.secretFile" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
+    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server", "v4room.rejoin", "v4room.code", "v4room.secretFile", "v4room.play" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
     if (System.getProperty("v4opp.ssEnemy") != null) c.add("-Dv4opp.ssEnemy=1");
+    if (System.getProperty("x.v4opp.host") != null) c.add("-Dv4opp.host=1");
     c.add("-cp"); c.add(CP); c.add(main); c.addAll(Arrays.asList(args));
     return c;
   }
@@ -79,12 +80,24 @@ public class BridgeDrive {
         System.setProperty("x.ccnue.v4room.server", "localhost:" + port);
         host = new Proc("host", java(w.resolve("hs"), "ccnue.vassal.UeSide", ueMod, v4.toString(), room, code, ueV4, w.resolve("ueside.log").toString()), w.resolve("host.log"));
         System.clearProperty("x.ccnue.v4room.server");
-      } else
+      } else if (!Boolean.getBoolean("bridge.v4hosts"))
       host = new Proc("host", java(w.resolve("hs"), "ccnue.vassal.V4Room", v4.toString(), "UE tester", room, w.resolve("room.vlog").toString(), w.resolve("stop").toString()), w.resolve("host.log"));
+      if (Boolean.getBoolean("bridge.v4hosts")) {   // the v4 player opens the room; UE plays in it (Play in this room)
+        for (String k : new String[] { "v4room.host" }) System.clearProperty("x." + k);
+        System.setProperty("x.v4opp.host", "1");
+        opp = new Proc("opp", java(w.resolve("ho"), "ccnue.vassal.V4Opp", v4.toString(), room, "localhost:" + port, oppV4, code, "" + rnd.nextLong()), w.resolve("opp.log"));
+        System.clearProperty("x.v4opp.host");
+        if (opp.await(300_000, "V4OPP ready") == null) throw new IllegalStateException("v4 player never got ready");
+        System.setProperty("x.v4room.play", "true");
+        host = new Proc("host", java(w.resolve("hs"), "ccnue.vassal.V4Room", v4.toString(), "UE tester", room, w.resolve("room.vlog").toString(), w.resolve("stop").toString()), w.resolve("host.log"));
+        if (host.await(300_000, "V4ROOM seated") == null) throw new IllegalStateException("UE never took its seat in the v4 player's room");
+        for (String k : new String[] { "v4room.side", "v4room.bridge", "v4room.play" }) System.clearProperty("x." + k);
+      } else {
       if (host.await(240_000, "V4ROOM unlocked") == null) throw new IllegalStateException("host never opened the room");
       for (String k : new String[] { "v4room.host", "v4room.side", "v4room.bridge" }) System.clearProperty("x." + k);
       opp = new Proc("opp", java(w.resolve("ho"), "ccnue.vassal.V4Opp", v4.toString(), room, "localhost:" + port, oppV4, code, "" + rnd.nextLong()), w.resolve("opp.log"));
       if (opp.await(300_000, "V4OPP ready") == null) throw new IllegalStateException("v4 player never got ready");
+      }
       host.send("DRAW");   // the UE player draws with the v4 player in the room
       String st = host.await(120_000, "V4ROOM state");
       if (st == null) throw new IllegalStateException("the bridge never started");

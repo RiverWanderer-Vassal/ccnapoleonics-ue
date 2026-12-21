@@ -69,6 +69,21 @@ public final class V4Room {
     say("synched");
     V4Live live = new V4Live(gm, out);
     live.begin();
+    // playing in a room a v4 player opened (Mark, 21 Dec 2026): this player's seat is the side asked for, and the battle
+    // and deck are the room's own, read from its game
+    boolean play = Boolean.getBoolean("v4room.play");
+    if (play) {
+      Object mine = p.onEdt(() -> VASSAL.build.module.PlayerRoster.getMySide());
+      if (mine == null || !p.wizardSide.equals(String.valueOf(mine))) throw new IOException("SEAT_TAKEN " + p.wizardSide + " (" + mine + ")");
+      live.snapshot();
+      Path first = out.resolveSibling("first.vlog"); Files.copy(out, first, StandardCopyOption.REPLACE_EXISTING);
+      ccnue.legacy.V4Replay.Result r0 = Files.isRegularFile(first) ? ccnue.legacy.V4Replay.run(first.toFile(), true) : null;
+      if (r0 == null || r0.game == null || r0.game.scenario == null || r0.game.scenario.code == null) throw new IOException("NOT_A_BATTLE");
+      p.deckWanted = r0.game.deckName();
+      p.hostScenario(r0.game.scenario.code, p.wizardSide, name);
+      ownCommands(gm, live);
+      say("seated " + p.wizardSide + " " + r0.game.scenario.code);
+    }
     if (host != null) {
       ownCommands(gm, live);   // from here on, what this player does goes into the room's log too
       // the UE player's hand is drawn when they press Draw, with the v4 player in the room (Mark, 21 Dec 2026: "the v4
@@ -80,7 +95,7 @@ public final class V4Room {
     if (!Boolean.getBoolean("v4room.noRestore")) new V4Restore(gm, live).begin();   // an undone card draw or dice roll is put back
     live.snapshot(); say("log 0");
     // the live bridge (hosting): UE's own steps come in on the input, the v4 player's go out to UE (V4Bridge)
-    V4Bridge bridge = (host != null || rejoin != null) && Boolean.getBoolean("v4room.bridge") ? new V4Bridge(p, live, out, p.hostSide) : null;
+    V4Bridge bridge = (host != null || rejoin != null || play) && Boolean.getBoolean("v4room.bridge") ? new V4Bridge(p, live, out, p.hostSide) : null;
     if (bridge != null) p.bridgeSide = p.hostSide;
     if (bridge != null && rejoin != null) bridge.rejoin(Paths.get(rejoin));
     java.util.concurrent.BlockingQueue<String> input = new java.util.concurrent.LinkedBlockingQueue<>();
@@ -95,7 +110,7 @@ public final class V4Room {
     while (!Files.exists(stop)) {
       String line = input.poll(1, java.util.concurrent.TimeUnit.SECONDS);
       if (line != null && bridge != null && line.equals("DRAW")) {   // the UE player's Draw: their opening hand, drawn in v4
-        if (!drawn) { drawn = true; p.hostOpeningHand(); }
+        if (!drawn && !bridge.started) { drawn = true; p.hostOpeningHand(); }   // (a hand already drawn in the room's game: none again)
         say("drawn"); continue;
       }
       if (line != null && bridge != null) { bridge.input(line); continue; }   // the UE player's steps first, one after another

@@ -4641,5 +4641,12 @@
  "ui.v4host.waitHits": "Waiting for the v4 player to take the hits in v4. Your next step goes on once they have.",
  "ui.v4host.rejoin": "Rejoin with your game",
  "ui.v4host.rejoinTip": "Joins this room again with the v4 game on your board: the room's game comes in from the v4 player's Vassal, is checked against yours (any difference is a Rules note), and play goes on.",
- "ui.v4host.rejoining": "Rejoining the room \"{0}\": taking the game from it…"
+ "ui.v4host.rejoining": "Rejoining the room \"{0}\": taking the game from it…",
+ "ui.v4host.play": "Play in this room",
+ "ui.v4host.playTip": "Joins the v4 game a v4 player has set up in this room, at the side chosen beside \"Your side in v4\" (it must be free). The battle comes to your board from the room's game; draw your cards when you are ready, as v4 players do.",
+ "ui.v4host.joining": "Joining the game in the room \"{0}\"…",
+ "ui.v4host.inRoom": "In the room \"{0}\" as {1}. Press Draw your cards when you are ready.",
+ "ui.v4host.joinFailed": "Could not join the game: {0}",
+ "ui.v4host.seatTaken": "the {0} side is already taken in this room. Choose the other side, or ask the v4 player to free it.",
+ "ui.v4host.notBattle": "the room's game is not a battle this module knows."
 }
