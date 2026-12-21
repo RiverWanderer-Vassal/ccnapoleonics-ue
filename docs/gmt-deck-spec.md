@@ -72,7 +72,7 @@ Cavalry Leader (2: when a melee is announced; cavalry with attached Leader +1 di
 - Leader Orders a Fall Back, Superb Infantry Training, Leader Unit Reform and Break the Square: the redrawn faces
   **supersede** the old ones (same intention, clearer wording). Always the new face.
 - Short Supply (base Command card and Tactician card) and Call Forward Reserves: designer-approved **alternatives**.
-  A variant at setup, **Updated Design** (default) or **Classic**, and each of these cards can be swapped individually.
+  A variant at setup, **Classic** (default from 0.1.468; Mark, 21 Dec 2026: until an official announcement) or **Updated Design**, and each of these cards can be swapped individually.
 - The engine follows the wording of the face in use; the rules text, prompts and card image come from that face.
 
 ## Card wording clarifications (Mark, 2 Nov 2026: newer card faces)

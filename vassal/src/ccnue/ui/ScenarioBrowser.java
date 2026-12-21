@@ -476,7 +476,7 @@ public final class ScenarioBrowser extends JPanel {
   }
   /** The Command deck: base (blue), or the Generals, Marshals & Tacticians green deck (90 or 75) with the Tactician deck. */
   /** The deck and card faces the chooser starts with (Preferences › Game Defaults): indexes into the two lists. */
-  public static int defaultDeck, defaultFaces;
+  public static int defaultDeck, defaultFaces = 1;   // Classic (Mark, 21 Dec 2026)
   /** What a new game starts with (Preferences › Game set-up, Mark 5 Nov 2026); the chooser may change any of it for
    *  that game, and nothing chosen here goes back to the preferences. */
   public static boolean defaultGmtRules, defaultCompetitive, defaultTouchMove, defaultHistorical, defaultCommunity = true;

@@ -661,12 +661,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       String[] decks = { I18n.t("ui.browser.deck.base"), I18n.t("ui.browser.deck.gmt90"), I18n.t("ui.browser.deck.gmt75") };
       String[] faces = { I18n.t("ui.browser.faces.updated"), I18n.t("ui.browser.faces.classic") };
       VASSAL.configure.StringEnumConfigurer dd = new VASSAL.configure.StringEnumConfigurer("ccnue.DEFAULT_DECK", I18n.t("ui.prefs.defaultDeck"), decks);
-      VASSAL.configure.StringEnumConfigurer df = new VASSAL.configure.StringEnumConfigurer("ccnue.DEFAULT_FACES", I18n.t("ui.prefs.defaultFaces"), faces);
+      // Classic faces by default for everyone (Mark, 21 Dec 2026: "classic should be the default for the overall UE module,
+      // at least until an official announcement"): a new key, so a player who kept the old default (Updated Design) starts
+      // on Classic too; ccnue.DEFAULT_FACES is no longer read
+      VASSAL.configure.StringEnumConfigurer df = new VASSAL.configure.StringEnumConfigurer("ccnue.CARD_FACES", I18n.t("ui.prefs.defaultFaces"), faces);
       VASSAL.configure.BooleanConfigurer gr = new SubOption("ccnue.DEFAULT_GMT_RULES", I18n.t("ui.prefs.gmtRulesBase"));
-      dd.setValue(decks[0]); df.setValue(faces[0]);
-      opt(gm, PREFS_TAB, dd, decks[0]); opt(gm, PREFS_TAB, gr, Boolean.FALSE); opt(gm, PREFS_TAB, df, faces[0]);
+      dd.setValue(decks[0]); df.setValue(faces[1]);
+      opt(gm, PREFS_TAB, dd, decks[0]); opt(gm, PREFS_TAB, gr, Boolean.FALSE); opt(gm, PREFS_TAB, df, faces[1]);
       subOf(gr, dd, () -> decks[0].equals(dd.getValueString()));   // the GMT decks always play the GMT rules
-      Runnable apply = () -> { ScenarioBrowser.defaultDeck = Math.max(0, Arrays.asList(decks).indexOf(dd.getValueString())); ScenarioBrowser.defaultFaces = Math.max(0, Arrays.asList(faces).indexOf(df.getValueString()));
+      Runnable apply = () -> { ScenarioBrowser.defaultDeck = Math.max(0, Arrays.asList(decks).indexOf(dd.getValueString())); { int fi = Arrays.asList(faces).indexOf(df.getValueString()); ScenarioBrowser.defaultFaces = fi < 0 ? 1 : fi; }
         ScenarioBrowser.defaultGmtRules = Boolean.TRUE.equals(gr.booleanValue()); };
       apply.run(); prefsApply.add(apply);
     }
