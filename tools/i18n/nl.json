@@ -4629,7 +4629,7 @@
  "ui.v4host.opening": "De kamer \"{0}\" wordt geopend en de slag opgezet…",
  "ui.v4host.open": "De kamer \"{0}\" is open en de slag staat opgesteld. Wachten op een v4-speler…",
  "ui.v4host.arrived": "In de kamer \"{0}\": {1}.",
- "ui.v4host.stop": "Kamer sluiten",
+ "ui.v4host.stop": "Kamer verlaten",
  "ui.v4host.failed": "Het spel kon niet worden geopend: {0}",
  "ui.v4host.playing": "De slag in de kamer \"{0}\" is begonnen: speel hem op dit slagveld. De v4-speler ziet je zetten in v4, en de zetten van de v4-speler komen op dit slagveld.",
  "ui.v4host.waitingDraw": "De slag staat opgesteld in de kamer \"{0}\". Zodra de v4-speler in de kamer is, druk je op Trek je kaarten in het kamervenster; de slag begint als jullie allebei getrokken hebben.",

@@ -4629,7 +4629,7 @@
  "ui.v4host.opening": "Opening the room \"{0}\" and setting the battle up…",
  "ui.v4host.open": "The room \"{0}\" is open and the battle is set up. Waiting for a v4 player to join…",
  "ui.v4host.arrived": "In the room \"{0}\": {1}.",
- "ui.v4host.stop": "Close the room",
+ "ui.v4host.stop": "Leave the room",
  "ui.v4host.failed": "Could not host the game: {0}",
  "ui.v4host.playing": "The battle in the room \"{0}\" has begun: play it on this board. The v4 player sees your moves in v4, and their moves come to this board.",
  "ui.v4host.waitingDraw": "The battle is set out in the room \"{0}\". When the v4 player is in the room, press Draw your cards in the room window; the battle begins once you have both drawn.",

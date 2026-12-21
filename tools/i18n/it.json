@@ -4629,7 +4629,7 @@
  "ui.v4host.opening": "Apertura della stanza \"{0}\" e schieramento della battaglia…",
  "ui.v4host.open": "La stanza \"{0}\" è aperta e la battaglia è schierata. In attesa di un giocatore v4…",
  "ui.v4host.arrived": "Nella stanza \"{0}\": {1}.",
- "ui.v4host.stop": "Chiudi la stanza",
+ "ui.v4host.stop": "Esci dalla stanza",
  "ui.v4host.failed": "Impossibile ospitare la partita: {0}",
  "ui.v4host.playing": "La battaglia nella stanza \"{0}\" è iniziata: giocala su questo campo di battaglia. Il giocatore v4 vede le tue mosse in v4 e le sue mosse arrivano su questo campo di battaglia.",
  "ui.v4host.waitingDraw": "La battaglia è schierata nella stanza \"{0}\". Quando il giocatore v4 è nella stanza, premi Pesca le tue carte nella finestra della stanza; la battaglia comincia quando avete pescato entrambi.",

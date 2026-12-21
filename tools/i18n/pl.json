@@ -4629,7 +4629,7 @@
  "ui.v4host.opening": "Otwieranie pokoju „{0}” i rozstawianie bitwy…",
  "ui.v4host.open": "Pokój „{0}” jest otwarty, a bitwa rozstawiona. Czekam na gracza v4…",
  "ui.v4host.arrived": "W pokoju „{0}”: {1}.",
- "ui.v4host.stop": "Zamknij pokój",
+ "ui.v4host.stop": "Opuść pokój",
  "ui.v4host.failed": "Nie udało się otworzyć gry: {0}",
  "ui.v4host.playing": "Bitwa w pokoju \"{0}\" się rozpoczęła: rozgrywaj ją na tym polu bitwy. Gracz v4 widzi twoje ruchy w v4, a jego ruchy trafiają na to pole bitwy.",
  "ui.v4host.waitingDraw": "Bitwa jest rozstawiona w pokoju „{0}”. Gdy gracz v4 będzie w pokoju, naciśnij Dobierz karty w oknie pokoju; bitwa zacznie się, gdy obaj dobierzecie.",

@@ -1310,6 +1310,7 @@ public class V4Play {
     int bad = 0;
     for (Piece p : g.pieces()) {
       String id = v4.get(p.id); if (id == null) continue;
+      if (theirs(p)) continue;   // the live bridge: the other player shows their own pieces, in their own time
       GamePiece v = byId(id);
       if (v == null && p.gone && shownGone.contains(p.id) && p.type != null && p.type.is(Types.Trait.GARRISON)) continue;   // v4 deletes a Garrison marker when it goes
       if (v == null) { problem(when + ": v4 lost the counter of " + p.label()); bad++; continue; }

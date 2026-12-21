@@ -1019,7 +1019,9 @@ public final class V4Replay {
       case BATTLE_BACK: return f.battleBack != null;
       case LEADER_CHECK: return nextCheck(t, d.side) != null;
       case RETREAT: case LEADER_RETREAT: case ADVANCE: return movedOn;
-      case IGNORE_FLAGS: { if (movedOn) return true; for (V4Turns.Ev e : f.evs) if (e.kind == V4Turns.Kind.IGNORE && sideOf(e.side) == d.side) return true; return false; }   // moved, or v4's "ignore N flags"
+      case IGNORE_FLAGS: { if (movedOn) return true;
+        // a retreat it could not make: the v4 player took the block it costs (or the unit went) and it stayed
+        if (u != null && !u.isLeader() && u.hex != null) { int ls = logStrength(u, log.steps); if (logHex(u, log.steps) == null || ls >= 0 && ls < u.blocks) return true; } for (V4Turns.Ev e : f.evs) if (e.kind == V4Turns.Kind.IGNORE && sideOf(e.side) == d.side) return true; return false; }   // moved, or v4's "ignore N flags"
       case RESPOND: return f.defenderTac != null || f.attackRoll != null && f.attackRoll.side != d.side;
       default: return true;
     }
@@ -1954,6 +1956,9 @@ public final class V4Replay {
     for (Map.Entry<String, Integer> e : todo) {
       V4Turns.Unit lu = log.units.get(e.getKey()); if (lu == null) continue;
       Piece p = g.piece(e.getValue());
+      // the live bridge: the UE player's own units are UE's to show in v4 (UE takes their hits and moves them there once
+      // the reading has the v4 player's step: Mark, 21 Dec 2026), so the log is behind on them, never ahead
+      if (live && ueSide != null && opening == null && p.side == ueSide) continue;
       int[] a = lu.at(s); if (a == null) continue;
       Hex want = a[0] == 0 ? null : Board.hex(a[0], a[1]);
       boolean gone = want == null || (!p.isLeader() && a[2] <= 0);
