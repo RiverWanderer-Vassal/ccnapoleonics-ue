@@ -46,6 +46,10 @@ final class V4Watch {
     /** Hosting: the room is open to v4 players; a v4 player is in it (until the first turn is read, the status says so). */
     volatile boolean open, arrived;
     final ccue.ui.ReadableButton halt;
+    /** Hosting with the bridge: the UE player draws their opening hand in v4 once the v4 player is in the room (Mark,
+     *  21 Dec 2026: v4 players are used to being present when the draw is made). */
+    final ccue.ui.ReadableButton draw = new ccue.ui.ReadableButton(I18n.t("ui.v4host.draw"));
+    volatile java.util.function.Consumer<String> toChild; volatile boolean drew;
 
     /** Hosting: the game is played on UE's own board against the v4 player (the live bridge); off with
      *  -Dccnue.v4bridge=false (then UE only watches the room it hosts). */
@@ -53,7 +57,9 @@ final class V4Watch {
     /** For tests (harness/UeSide): every line the hidden v4 player writes. */
     static volatile java.util.function.Consumer<String> tap;
     /** The live bridge: the game read from the v4 room, onto UE's board. */
-    void bridgeState(Path f) {
+    /** The game shown (preview: the battle set out, the v4 player not in or not drawn yet; else the game under way, the
+     *  room window then out of sight: Mark, 21 Dec 2026, "show the game immediately … once v4 joins, remove that little window"). */
+    void bridgeState(Path f, boolean preview) {
       try {
         String code = null, text = null; List<String> h = new ArrayList<>();
         for (String x : Files.readAllLines(f, StandardCharsets.UTF_8)) {
@@ -62,11 +68,18 @@ final class V4Watch {
           else if (x.startsWith("H ")) h.add(x.substring(2));
         }
         final String c = code, t = text;
-        SwingUtilities.invokeLater(() -> { CCNUEModule.bridgeState(c, t, h, side); show(I18n.t("ui.v4host.playing", room)); });
+        SwingUtilities.invokeLater(() -> {
+          boolean first = !shown; shown = true;
+          CCNUEModule.bridgeState(c, t, h, side);
+          if (preview) { GameModule.getGameModule().warn(I18n.t("ui.v4host.waitingDraw", room)); win.setVisible(true); win.toFront(); }   // the room window keeps its Draw button until the battle begins
+          else { show(I18n.t("ui.v4host.playing", room)); win.setVisible(false); if (!begun) { begun = true; GameModule.getGameModule().warn(I18n.t("ui.v4host.playing", room)); } }
+        });
       } catch (IOException e) { show(I18n.t("ui.v4host.failed", String.valueOf(e.getMessage()))); }
     }
     /** Hosting: the battle's scenario code and the deck ("BASE", "GMT75", "GMT90"); null when watching a room. */
     String hostCode, hostDeck;
+    /** The live bridge: the battle shown on UE's board yet; the game begun (both hands drawn). */
+    boolean shown, begun;
 
     /** Hosts a v4 game: opens the room, sets the battle up in v4 and takes the player's side, then watches as below. */
     static Run host(Component owner, File v4, String room, String side, String code, String deck) {
@@ -89,7 +102,9 @@ final class V4Watch {
         File dir = new File(AutoLog.defaultBase(), "v4 rooms"); dir.mkdirs();
         try { java.awt.Desktop.getDesktop().open(dir); } catch (Exception x) { show(dir.toString()); }
       });
-      JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0)); south.add(logs); south.add(halt); c.add(south, BorderLayout.SOUTH);
+      JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0)); south.add(logs); south.add(draw); south.add(halt); c.add(south, BorderLayout.SOUTH);
+      draw.setVisible(false); draw.setEnabled(false); draw.setToolTipText(I18n.t("ui.v4host.drawTip"));
+      draw.addActionListener(e -> { java.util.function.Consumer<String> o = toChild; if (o != null) { draw.setEnabled(false); drew = true; o.accept("DRAW"); } });
       win.setContentPane(c); win.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
       win.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosing(java.awt.event.WindowEvent e) { stop(); } });
       win.pack(); win.setLocationRelativeTo(w);
@@ -134,6 +149,8 @@ final class V4Watch {
         if (hostCode != null && bridging) {   // this player's steps go to the hidden v4 player, who does them in v4
           PrintWriter toChild = new PrintWriter(new OutputStreamWriter(proc.getOutputStream(), StandardCharsets.UTF_8), true);
           CCNUEModule.bridgeOut = enc -> { synchronized (toChild) { toChild.println("ACT " + enc); } };
+          this.toChild = l -> { synchronized (toChild) { toChild.println(l); } };
+          SwingUtilities.invokeLater(() -> { draw.setVisible(true); win.pack(); });
         }
         Runtime.getRuntime().addShutdownHook(new Thread(() -> { if (proc.isAlive()) proc.destroy(); }));
         try (BufferedReader in = new BufferedReader(new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
@@ -144,10 +161,13 @@ final class V4Watch {
             else if (l.startsWith("V4ROOM loading")) show(I18n.t("ui.v4room.loading", room));
             else if (l.startsWith("V4ROOM synched") && hostCode == null) show(I18n.t("ui.v4room.waiting", room));
             else if (l.startsWith("V4ROOM unlocked")) { open = true; show(I18n.t("ui.v4host.open", room)); }
-            else if (l.startsWith("V4ROOM players ") && hostCode != null) { String who = l.substring(15).trim(); arrived = !who.isEmpty(); show(who.isEmpty() ? I18n.t("ui.v4host.open", room) : I18n.t("ui.v4host.arrived", room, who)); }
-            else if (l.startsWith("V4ROOM state ") && bridging) bridgeState(Paths.get(l.substring(13).trim()));
+            else if (l.startsWith("V4ROOM players ") && hostCode != null) { String who = l.substring(15).trim(); arrived = !who.isEmpty(); show(who.isEmpty() ? I18n.t("ui.v4host.open", room) : I18n.t("ui.v4host.arrived", room, who) + (bridging && !drew ? " " + I18n.t("ui.v4host.drawNow") : ""));
+              boolean on = arrived && !drew; SwingUtilities.invokeLater(() -> draw.setEnabled(on)); }
+            else if (l.startsWith("V4ROOM preview ") && bridging) { CCNUEModule.bridgeWaiting = true; bridgeState(Paths.get(l.substring(15).trim()), true); }
+            else if (l.startsWith("V4ROOM state ") && bridging) { CCNUEModule.bridgeWaiting = false; bridgeState(Paths.get(l.substring(13).trim()), false); }
+            else if (l.startsWith("V4ROOM hits ") && bridging) CCNUEModule.bridgeHits = !l.substring(12).trim().equals("0");
             else if (l.startsWith("V4ROOM act ") && bridging) { String x = l.substring(11).trim(); SwingUtilities.invokeLater(() -> CCNUEModule.bridgeAct(x, null)); }
-            else if (l.startsWith("V4ROOM note ") && bridging) { String n = note(null, l.substring(12).trim()); if (n != null) SwingUtilities.invokeLater(() -> { notes.append(n + "\n"); }); }
+            else if (l.startsWith("V4ROOM note ") && bridging) { String n = note(null, l.substring(12).trim()); if (n != null) SwingUtilities.invokeLater(() -> { notes.append(n + "\n"); GameModule.getGameModule().warn(n); }); }   // (the room window is out of sight while playing: the game's chat has it)
             else if (l.startsWith("V4ROOM log ") && !bridging) read();
           }
         }
@@ -207,7 +227,7 @@ final class V4Watch {
 
     void finish(String fail) {
       done = true;
-      if (hostCode != null && bridging) CCNUEModule.bridgeOut = null;
+      if (hostCode != null && bridging) { CCNUEModule.bridgeOut = null; CCNUEModule.bridgeHits = false; }
       String saved = null;
       try {
         if (out != null && Files.isRegularFile(out)) {
@@ -223,6 +243,7 @@ final class V4Watch {
       SwingUtilities.invokeLater(() -> {
         if (why != null) status.setText(I18n.t(hostCode != null ? "ui.v4host.failed" : "ui.v4room.failed", why));
         else if (where != null) status.setText(I18n.t("ui.v4room.saved", where));
+        if (why != null && !win.isVisible()) win.setVisible(true);   // hidden while playing: back with what went wrong
         if (!win.isVisible()) return;
         win.toFront();
       });

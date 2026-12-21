@@ -2489,6 +2489,7 @@
  "ui.panel.respond.CDG_FLIP_E": "Descubrir la casilla E",
  "ui.panel.respond.MERGE_YES": "Unir unidades",
  "ui.panel.respond.MERGE_NO": "No",
+ "ui.panel.respond.END_TURN": "Terminar turno (robar)",
  "ui.panel.iflPickUnit": "Líder de infantería adelante: toma la unidad de infantería con su líder para moverla y juega la carta sobre ella.",
  "ui.panel.iflStill": "{0} aún puede jugarse sobre {1}, que acaba de moverse: haz clic en la carta (o arrástrala sobre la unidad) y sigue moviendo y combatiendo.",
  "ui.panel.lboStays": "{0} recibió orden por Órdenes adicionales del líder (o una regla especial) y la conserva: no se le puede retirar. Se toma para mover cuando acaben las órdenes.",
@@ -3634,6 +3635,7 @@
  "prompt.merge": "{0}: ¿unir dos unidades mermadas del mismo tipo antes de jugar una carta?",
  "prompt.mergeUnit": "{0}: elige la unidad que se une a otra (sale del campo de batalla).",
  "prompt.mergeInto": "Elige la unidad a la que se une {0}.",
+ "prompt.endTurnHold": "{0}: tus combates han terminado. Cuando el jugador de v4 haya hecho sus retiradas y bajas, termina tu turno para robar tu carta.",
  "log.onTheMove": "{0} ordena {1} en movimiento.",
  "log.optOtmMarch": "Regla opcional en vigor: las órdenes «en movimiento» se juegan como Marchas.",
  "opt.OTM_MARCH.tip": "Las órdenes «en movimiento» del mapa Breakthrough (cartas de Ataque 1 unidad, de Sondeo y Exploración 2, en cualquier parte del campo) siguen las reglas de Marcha de EPIC: no se puede ordenar una unidad adyacente al enemigo, ni puede mover adyacente a él. Desactivada: como dice el escenario, mueven con normalidad pero no pueden combatir.",
@@ -4627,7 +4629,13 @@
  "ui.v4host.opening": "Abriendo la sala \"{0}\" y desplegando la batalla…",
  "ui.v4host.open": "La sala \"{0}\" está abierta y la batalla desplegada. Esperando a que entre un jugador de v4…",
  "ui.v4host.arrived": "En la sala \"{0}\": {1}.",
- "ui.v4host.stop": "Cerrar la sala",
+ "ui.v4host.stop": "Salir de la sala",
  "ui.v4host.failed": "No se pudo abrir la partida: {0}",
- "ui.v4host.playing": "La batalla en la sala \"{0}\" ha comenzado: juégala en este tablero. El jugador v4 ve tus movimientos en v4 y sus movimientos llegan a este tablero."
+ "ui.v4host.playing": "La batalla en la sala \"{0}\" ha comenzado: juégala en este tablero. El jugador v4 ve tus movimientos en v4 y sus movimientos llegan a este tablero.",
+ "ui.v4host.waitingDraw": "La batalla está desplegada en la sala \"{0}\". Cuando el jugador de v4 esté en la sala, pulsa Robar tus cartas en la ventana de la sala; la batalla empieza cuando los dos hayáis robado.",
+ "ui.v4host.notYet": "Espera al jugador de v4: cuando esté en la sala, pulsa Robar tus cartas en la ventana de la sala. La batalla empieza cuando los dos hayáis robado.",
+ "ui.v4host.draw": "Robar tus cartas",
+ "ui.v4host.drawTip": "Roba tu mano inicial en v4, como roba un jugador de v4 en la mesa con el rival presente. Disponible cuando hay un jugador de v4 en la sala.",
+ "ui.v4host.drawNow": "Pulsa Robar tus cartas cuando estés listo.",
+ "ui.v4host.waitHits": "Esperando a que el jugador de v4 aplique los impactos en v4. Tu siguiente paso sigue cuando lo haya hecho."
 }

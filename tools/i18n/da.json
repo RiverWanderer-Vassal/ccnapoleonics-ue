@@ -2489,6 +2489,7 @@
  "ui.panel.respond.CDG_FLIP_E": "Vend felt E",
  "ui.panel.respond.MERGE_YES": "Slå enheder sammen",
  "ui.panel.respond.MERGE_NO": "Nej",
+ "ui.panel.respond.END_TURN": "Afslut tur (træk)",
  "ui.panel.iflPickUnit": "Infanterileder frem: tag infanterienheden med dens fører op for at flytte den, og spil så kortet på den.",
  "ui.panel.iflStill": "{0} kan stadig spilles på {1}, som lige har flyttet: klik på kortet (eller træk det hen på enheden), og flyt så videre og kæmp.",
  "ui.panel.lboStays": "{0} blev beordret af Lederens ekstra ordre (eller en særregel) og forbliver beordret: ordren kan ikke trækkes tilbage. Den samles op til bevægelse, når ordregivningen slutter.",
@@ -3634,6 +3635,7 @@
  "prompt.merge": "{0}: slå to svækkede enheder af samme type sammen, før et kort spilles?",
  "prompt.mergeUnit": "{0}: vælg den enhed, der slutter sig til en anden (den forlader slagmarken).",
  "prompt.mergeInto": "Vælg den enhed, {0} slutter sig til.",
+ "prompt.endTurnHold": "{0}: dine kampe er slut. Når v4-spilleren er færdig med sine tilbagetog og tab, så afslut din tur for at trække dit kort.",
  "log.onTheMove": "{0} beordrer {1} i bevægelse.",
  "log.optOtmMarch": "Valgfri regel i kraft: \"i bevægelse\"-ordrer spilles som March Moves.",
  "opt.OTM_MARCH.tip": "Breakthrough-kortets \"i bevægelse\"-ordrer (Angrebskort 1 enhed, Sonderings- og Spejderkort 2, hvor som helst på slagmarken) følger EPIC-reglerne for March Move: en enhed ved siden af fjenden kan ikke beordres, og den må ikke flytte ved siden af fjenden. Fra: som scenariet siger, flytter de normalt men må ikke kæmpe.",
@@ -4627,7 +4629,13 @@
  "ui.v4host.opening": "Åbner rummet \"{0}\" og stiller slaget op…",
  "ui.v4host.open": "Rummet \"{0}\" er åbent, og slaget er stillet op. Venter på at en v4-spiller kommer ind…",
  "ui.v4host.arrived": "I rummet \"{0}\": {1}.",
- "ui.v4host.stop": "Luk rummet",
+ "ui.v4host.stop": "Forlad rummet",
  "ui.v4host.failed": "Kunne ikke være vært for spillet: {0}",
- "ui.v4host.playing": "Slaget i rummet \"{0}\" er begyndt: spil det på denne slagmark. v4-spilleren ser dine træk i v4, og deres træk kommer til denne slagmark."
+ "ui.v4host.playing": "Slaget i rummet \"{0}\" er begyndt: spil det på denne slagmark. v4-spilleren ser dine træk i v4, og deres træk kommer til denne slagmark.",
+ "ui.v4host.waitingDraw": "Slaget er stillet op i rummet \"{0}\". Når v4-spilleren er i rummet, så tryk Træk dine kort i rumvinduet; slaget begynder, når I begge har trukket.",
+ "ui.v4host.notYet": "Vent på v4-spilleren: når de er i rummet, så tryk Træk dine kort i rumvinduet. Slaget begynder, når I begge har trukket.",
+ "ui.v4host.draw": "Træk dine kort",
+ "ui.v4host.drawTip": "Trækker din starthånd i v4, som en v4-spiller trækker ved bordet med modstanderen til stede. Kan bruges, når en v4-spiller er i rummet.",
+ "ui.v4host.drawNow": "Tryk Træk dine kort, når du er klar.",
+ "ui.v4host.waitHits": "Venter på, at v4-spilleren tager træffene i v4. Dit næste træk fortsætter, når de har gjort det."
 }

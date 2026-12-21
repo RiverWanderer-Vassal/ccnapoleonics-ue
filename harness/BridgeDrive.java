@@ -83,6 +83,7 @@ public class BridgeDrive {
       for (String k : new String[] { "v4room.host", "v4room.side", "v4room.bridge" }) System.clearProperty("x." + k);
       opp = new Proc("opp", java(w.resolve("ho"), "ccnue.vassal.V4Opp", v4.toString(), room, "localhost:" + port, oppV4, code, "" + rnd.nextLong()), w.resolve("opp.log"));
       if (opp.await(300_000, "V4OPP ready") == null) throw new IllegalStateException("v4 player never got ready");
+      host.send("DRAW");   // the UE player draws with the v4 player in the room
       String st = host.await(120_000, "V4ROOM state");
       if (st == null) throw new IllegalStateException("the bridge never started");
       Game u = V4Opp.load(Paths.get(st.substring("V4ROOM state ".length())));

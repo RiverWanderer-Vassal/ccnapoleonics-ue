@@ -50,6 +50,9 @@ public final class V4Replay {
     public int steps;
     /** The bridge: what the reading waits for ("ue <decision>": the UE player; "v4 <decision>": the v4 player), or null. */
     public String waiting;
+    /** Live: the v4 player's attack rolled fewer dice than the rules give and the log has not gone past it: the dice
+     *  to ask for in chat ("<roll step>|<unit>|<dice due>|<rolled>|<why>"), null otherwise (Mark, 21 Dec 2026). */
+    public String askDice;
     /** The bridge: UE answers taken from the queue. */
     public int queueUsed;
     /** The bridge: the history at the start of the last turn read, the log's step just before it, and the UE answers
@@ -512,6 +515,29 @@ public final class V4Replay {
     for (Face x : new Face[] { Face.ARTILLERY, Face.CAVALRY, Face.INFANTRY }) if (!arms.contains(x.name())) return x;
     return null;
   }
+  /** Live: the v4 player's last attack rolled short, nothing after it yet: the reading waits for the missing dice, which
+   *  UE asks for in v4's chat (Mark, 21 Dec 2026); a top-up after that request is agreed, and play going on without it
+   *  leaves the missing dice as misses. */
+  boolean shortWait(Turn t, Fight f) {
+    if (!live || ueSide == null || t.side == ueSide || f == null || f.attackRoll == null || f.attack == null || f.target == null || ended(t)) return false;
+    if (t.fights.indexOf(f) != t.fights.size() - 1) return false;
+    for (Roll r : f.rolls) if (r != f.attackRoll && !r.check && r.side == f.attackRoll.side && r.ev.step > f.attackRoll.ev.step) return false;
+    for (V4Turns.Ev e : log.talk) {   // the v4 player answered in chat (the roll stands as it is, or a top-up refused)
+      if (e.text == null || e.step <= f.attackRoll.ev.step) continue;
+      java.util.regex.Matcher m = PCHAT.matcher(e.text.trim());
+      if (m.matches() && sideOf(m.group(2)) == t.side && !m.group(3).trim().isEmpty()) return false;
+    }
+    Piece a = at(f.attack.hex, t.side);
+    if (a == null || a.isLeader()) return false;
+    try {
+      java.util.List<Object> why = new java.util.ArrayList<>(); int n = ccnue.engine.Combat.diceWhy(g, a, f.target.hex, why);
+      int got = f.attackRoll.ev.faces.size();
+      if (n <= got) return false;
+      String w = why.stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(", "));
+      res.askDice = f.attackRoll.ev.step + "|" + a.label() + "|" + n + "|" + got + "|" + w;
+      return true;
+    } catch (RuntimeException e) { return false; }
+  }
   /** The rule for a short roll, with the dice the unit rolls here and why (Mark, 9 Dec 2026: notes must be specific). */
   String underWhy(Piece a, Fight f) {
     String plain = "a unit rolls more dice here than the log shows; the missing dice count as misses";
@@ -685,6 +711,7 @@ public final class V4Replay {
       // (the bridge test, 21 Dec 2026)
       Action st = Game.startAction(conv.options);
       List<String> args = new ArrayList<>(st.args); args.remove("AUTO_IGNORE"); args.remove("SHORT_IGNORE");
+      args.add(Game.HOLD_END);   // and a turn ends with its player's End Turn, as in v4 (Mark, 21 Dec 2026)
       g.apply(new Action(Action.Type.CONCEDE, args.toArray(new String[0])));
     } else g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
     // pre-battle steps (Mother Russia and the like): answered as passively as the rules allow
@@ -937,6 +964,7 @@ public final class V4Replay {
         // roll the UE player's answer is no reaction (one UE sent is taken with it); the dice are the log's
         if (mine && d.kind == Decision.Kind.RESPOND && t.side != ueSide && d.options.contains("NONE") && fight != null && fight.attackRoll != null
             && !reaction(head, d)) {
+          if (open && shortWait(t, fight)) { res.waiting = "v4 dice"; stopped = true; break; }   // the missing dice first
           if (head != null && head.startsWith("RESPOND|NONE")) { ueQueue.pollFirst(); res.queueUsed++; }   // (a later answer, battle back, waits its turn)
           if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
           if (!tryApply(new Action(Action.Type.RESPOND, "NONE"))) { ok = false; break; }
@@ -1018,7 +1046,9 @@ public final class V4Replay {
       case BATTLE_BACK: return f.battleBack != null;
       case LEADER_CHECK: return nextCheck(t, d.side) != null;
       case RETREAT: case LEADER_RETREAT: case ADVANCE: return movedOn;
-      case IGNORE_FLAGS: { if (movedOn) return true; for (V4Turns.Ev e : f.evs) if (e.kind == V4Turns.Kind.IGNORE && sideOf(e.side) == d.side) return true; return false; }   // moved, or v4's "ignore N flags"
+      case IGNORE_FLAGS: { if (movedOn) return true;
+        // a retreat it could not make: the v4 player took the block it costs (or the unit went) and it stayed
+        if (u != null && !u.isLeader() && u.hex != null) { int ls = logStrength(u, log.steps); if (logHex(u, log.steps) == null || ls >= 0 && ls < u.blocks) return true; } for (V4Turns.Ev e : f.evs) if (e.kind == V4Turns.Kind.IGNORE && sideOf(e.side) == d.side) return true; return false; }   // moved, or v4's "ignore N flags"
       case RESPOND: return f.defenderTac != null || f.attackRoll != null && f.attackRoll.side != d.side;
       default: return true;
     }
@@ -1026,6 +1056,7 @@ public final class V4Replay {
   /** An open turn: whether this decision waits on a part of the turn the log has not reached yet. */
   boolean horizon(Turn t, Decision d) {
     Game.Phase ph = g.phase();
+    if (d.kind == Decision.Kind.RESPOND && d.options.contains("END_TURN")) return !ended(t);   // the player's End Turn, once the log has it
     if (d.kind == Decision.Kind.SELECT_HEX && d.side != t.side) {   // the other player's answer in the turn (Short Supply's way back): once the log has the unit moved
       Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
       if (u != null) { Hex w = logHex(u, log.steps); return u.hex == null || w == null || w.equals(u.hex); }
@@ -1034,6 +1065,7 @@ public final class V4Replay {
     }
     if ((ph == Game.Phase.ORDER || ph == Game.Phase.MOVE) && t.fights.isEmpty()) return true;   // still moving: no fight marked yet
     if (d.kind == Decision.Kind.COMBAT && fightIx >= doneFights(t)) return true;                // the next fight is not over in the log yet
+    if (d.kind == Decision.Kind.COMBAT && fightIx < t.fights.size() && shortWait(t, t.fights.get(fightIx))) { res.waiting = "v4 dice"; return true; }
     if (d.kind == Decision.Kind.BONUS_ATTACK && fightIx >= doneFights(t)) return true;
     if (ph == Game.Phase.END) return true;                                                      // the turn's end has not come
     if (d.kind == Decision.Kind.LEADER_CHECK && nextCheck(t, d.side) == null && (fight == null || t.fights.indexOf(fight) >= t.fights.size() - 1))
@@ -1793,6 +1825,7 @@ public final class V4Replay {
     return first;
   }
   Action respond(Turn t, Decision d) {
+    if (d.options.contains("END_TURN")) return new Action(Action.Type.RESPOND, "END_TURN");   // (HOLD_END: the log's End Turn)
     Fight f = fight;
     // Capable Tactician: the card the log takes back from the Tactician discards
     boolean takes = false; for (String o : d.options) takes |= o.startsWith("TAKE:");
@@ -1951,6 +1984,9 @@ public final class V4Replay {
     for (Map.Entry<String, Integer> e : todo) {
       V4Turns.Unit lu = log.units.get(e.getKey()); if (lu == null) continue;
       Piece p = g.piece(e.getValue());
+      // the live bridge: the UE player's own units are UE's to show in v4 (UE takes their hits and moves them there once
+      // the reading has the v4 player's step: Mark, 21 Dec 2026), so the log is behind on them, never ahead
+      if (live && ueSide != null && opening == null && p.side == ueSide) continue;
       int[] a = lu.at(s); if (a == null) continue;
       Hex want = a[0] == 0 ? null : Board.hex(a[0], a[1]);
       boolean gone = want == null || (!p.isLeader() && a[2] <= 0);

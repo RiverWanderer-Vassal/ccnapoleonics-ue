@@ -2489,6 +2489,7 @@
  "ui.panel.respond.CDG_FLIP_E": "翻开E格",
  "ui.panel.respond.MERGE_YES": "合并单位",
  "ui.panel.respond.MERGE_NO": "不合并",
+ "ui.panel.respond.END_TURN": "结束回合（抽牌）",
  "ui.panel.iflPickUnit": "步兵将领前进：先选中带有指挥官的步兵单位进行移动，再对它打出此卡。",
  "ui.panel.iflStill": "{0} 仍可对刚刚移动的 {1} 打出：点击此卡（或把它拖到该单位上），然后继续移动并战斗。",
  "ui.panel.lboStays": "{0}由将领额外命令（或特殊规则）受命，命令保持，不能撤回。命令结束后将被选中移动。",
@@ -3634,6 +3635,7 @@
  "prompt.merge": "{0}：出牌前合并两个同类型的削弱单位吗？",
  "prompt.mergeUnit": "{0}：选择并入其他单位的单位（它离开战场）。",
  "prompt.mergeInto": "选择{0}并入的单位。",
+ "prompt.endTurnHold": "{0}：你的战斗已结束。待 v4 玩家完成撤退和损失后，结束你的回合并抽牌。",
  "log.onTheMove": "{0} 命令 {1} 行进中。",
  "log.optOtmMarch": "可选规则生效：“行进中”命令按行军进行。",
  "opt.OTM_MARCH.tip": "Breakthrough 地图的“行进中”命令（进攻卡 1 个单位，试探与侦察卡 2 个，战场任意位置）按 EPIC 行军规则进行：与敌相邻的单位不能被命令，也不能移动到与敌相邻。关闭：按剧本，正常移动但不能战斗。",
@@ -4627,7 +4629,13 @@
  "ui.v4host.opening": "正在打开房间“{0}”并布置战役…",
  "ui.v4host.open": "房间“{0}”已打开，战役已布置好。正在等待 v4 玩家加入…",
  "ui.v4host.arrived": "房间“{0}”中：{1}。",
- "ui.v4host.stop": "关闭房间",
+ "ui.v4host.stop": "离开房间",
  "ui.v4host.failed": "无法主持对局：{0}",
- "ui.v4host.playing": "房间“{0}”中的战斗已经开始：请在此战场上进行。v4 玩家在 v4 中看到你的行动，他们的行动会显示在此战场上。"
+ "ui.v4host.playing": "房间“{0}”中的战斗已经开始：请在此战场上进行。v4 玩家在 v4 中看到你的行动，他们的行动会显示在此战场上。",
+ "ui.v4host.waitingDraw": "战役已在房间“{0}”中布置好。v4 玩家进入房间后，请在房间窗口中按“抽牌”；双方都抽牌后战役开始。",
+ "ui.v4host.notYet": "请等待 v4 玩家：对方进入房间后，请在房间窗口中按“抽牌”。双方都抽牌后战役开始。",
+ "ui.v4host.draw": "抽牌",
+ "ui.v4host.drawTip": "在 v4 中抽取你的起始手牌，就像 v4 玩家在对手在场时于桌边抽牌一样。房间里有 v4 玩家时可用。",
+ "ui.v4host.drawNow": "准备好后请按“抽牌”。",
+ "ui.v4host.waitHits": "正在等待v4玩家在v4中承受命中。完成后你的下一步才会继续。"
 }

@@ -2489,6 +2489,7 @@
  "ui.panel.respond.CDG_FLIP_E": "Feld E aufdecken",
  "ui.panel.respond.MERGE_YES": "Einheiten vereinen",
  "ui.panel.respond.MERGE_NO": "Nein",
+ "ui.panel.respond.END_TURN": "Zug beenden (ziehen)",
  "ui.panel.iflPickUnit": "Infanterieführer vor: nimm die Infanterieeinheit mit ihrem Anführer zum Bewegen auf und spiele dann die Karte auf sie.",
  "ui.panel.iflStill": "{0} kann noch auf {1} gespielt werden, die gerade gezogen ist: klicke auf die Karte (oder ziehe sie auf die Einheit), dann weiterziehen und kämpfen.",
  "ui.panel.lboStays": "{0} erhielt den Befehl durch Zusätzlicher Befehl des Anführers (oder eine Sonderregel) und behält ihn: er kann nicht zurückgenommen werden. Die Einheit wird zum Bewegen aufgenommen, sobald die Befehle erteilt sind.",
@@ -3634,6 +3635,7 @@
  "prompt.merge": "{0}: zwei geschwächte Einheiten gleicher Art vereinen, bevor eine Karte gespielt wird?",
  "prompt.mergeUnit": "{0}: wähle die Einheit, die sich einer anderen anschließt (sie verlässt das Schlachtfeld).",
  "prompt.mergeInto": "Wähle die Einheit, der sich {0} anschließt.",
+ "prompt.endTurnHold": "{0}: deine Kämpfe sind vorbei. Wenn der v4-Spieler seine Rückzüge und Verluste erledigt hat, beende deinen Zug, um deine Karte zu ziehen.",
  "log.onTheMove": "{0} befiehlt {1} in Bewegung.",
  "log.optOtmMarch": "Optionale Regel in Kraft: Befehle „in Bewegung“ werden als Marsch gespielt.",
  "opt.OTM_MARCH.tip": "Die Befehle „in Bewegung“ der Breakthrough-Karte (Angriffskarten 1 Einheit, Erkundungs- und Aufklärungskarten 2, irgendwo auf dem Schlachtfeld) folgen den EPIC-Regeln für den Marsch: eine Einheit neben dem Feind kann nicht befohlen werden und darf nicht neben den Feind ziehen. Aus: wie im Szenario, sie ziehen normal, dürfen aber nicht kämpfen.",
@@ -4627,7 +4629,13 @@
  "ui.v4host.opening": "Der Raum \"{0}\" wird geöffnet und die Schlacht aufgebaut…",
  "ui.v4host.open": "Der Raum \"{0}\" ist offen und die Schlacht aufgebaut. Warten auf einen v4-Spieler…",
  "ui.v4host.arrived": "Im Raum \"{0}\": {1}.",
- "ui.v4host.stop": "Raum schließen",
+ "ui.v4host.stop": "Raum verlassen",
  "ui.v4host.failed": "Das Spiel konnte nicht eröffnet werden: {0}",
- "ui.v4host.playing": "Die Schlacht im Raum \"{0}\" hat begonnen: Spiele sie auf diesem Schlachtfeld. Der v4-Spieler sieht deine Züge in v4, und die Züge des v4-Spielers kommen auf dieses Schlachtfeld."
+ "ui.v4host.playing": "Die Schlacht im Raum \"{0}\" hat begonnen: Spiele sie auf diesem Schlachtfeld. Der v4-Spieler sieht deine Züge in v4, und die Züge des v4-Spielers kommen auf dieses Schlachtfeld.",
+ "ui.v4host.waitingDraw": "Die Schlacht ist im Raum \"{0}\" aufgebaut. Sobald der v4-Spieler im Raum ist, drücke Karten ziehen im Raumfenster; die Schlacht beginnt, wenn ihr beide gezogen habt.",
+ "ui.v4host.notYet": "Warte auf den v4-Spieler: sobald er im Raum ist, drücke Karten ziehen im Raumfenster. Die Schlacht beginnt, wenn ihr beide gezogen habt.",
+ "ui.v4host.draw": "Karten ziehen",
+ "ui.v4host.drawTip": "Zieht deine Starthand in v4, wie ein v4-Spieler am Tisch zieht, während der Gegner dabei ist. Aktiv, sobald ein v4-Spieler im Raum ist.",
+ "ui.v4host.drawNow": "Drücke Karten ziehen, wenn du bereit bist.",
+ "ui.v4host.waitHits": "Warte, bis der v4-Spieler die Treffer in v4 nimmt. Dein nächster Schritt geht weiter, sobald er das getan hat."
 }

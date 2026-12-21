@@ -2489,6 +2489,7 @@
  "ui.panel.respond.CDG_FLIP_E": "Turn up slot E",
  "ui.panel.respond.MERGE_YES": "Join units",
  "ui.panel.respond.MERGE_NO": "No",
+ "ui.panel.respond.END_TURN": "End turn (draw)",
  "ui.panel.iflPickUnit": "Infantry Forward Leader: pick up the Infantry unit with its Leader to move, then play the card on it.",
  "ui.panel.iflStill": "{0} can still be played on {1}, which has just moved: click the card (or drag it onto the unit), then move on and battle.",
  "ui.panel.lboStays": "{0} was ordered by Leader Bonus Orders (or a special rule) and stays ordered: it can't be unordered. It is picked up to move when the ordering ends.",
@@ -3634,6 +3635,7 @@
  "prompt.merge": "{0}: join two weakened units of the same type before playing a card?",
  "prompt.mergeUnit": "{0}: choose the unit that joins another (it leaves the battlefield).",
  "prompt.mergeInto": "Choose the unit {0} joins.",
+ "prompt.endTurnHold": "{0}: your fights are over. When the v4 player has finished their retreats and hits, end your turn to draw your card.",
  "log.onTheMove": "{0} orders {1} on the move.",
  "log.optOtmMarch": "Optional rule in force: \"on the move\" orders are played as March Moves.",
  "opt.OTM_MARCH.tip": "The Breakthrough map's \"on the move\" orders (Attack cards 1 unit, Probe and Scout cards 2, anywhere on the battlefield) follow the EPIC March Move rules: a unit next to the enemy cannot be ordered, and it may not move next to the enemy. Off: as the scenario says, they move as normal but may not battle.",
@@ -4627,7 +4629,13 @@
  "ui.v4host.opening": "Opening the room \"{0}\" and setting the battle up…",
  "ui.v4host.open": "The room \"{0}\" is open and the battle is set up. Waiting for a v4 player to join…",
  "ui.v4host.arrived": "In the room \"{0}\": {1}.",
- "ui.v4host.stop": "Close the room",
+ "ui.v4host.stop": "Leave the room",
  "ui.v4host.failed": "Could not host the game: {0}",
- "ui.v4host.playing": "The battle in the room \"{0}\" has begun: play it on this board. The v4 player sees your moves in v4, and their moves come to this board."
+ "ui.v4host.playing": "The battle in the room \"{0}\" has begun: play it on this board. The v4 player sees your moves in v4, and their moves come to this board.",
+ "ui.v4host.waitingDraw": "The battle is set out in the room \"{0}\". When the v4 player is in the room, press Draw your cards in the room window; the battle begins once you have both drawn.",
+ "ui.v4host.notYet": "Wait for the v4 player: once they are in the room, press Draw your cards in the room window. The battle begins when you have both drawn.",
+ "ui.v4host.draw": "Draw your cards",
+ "ui.v4host.drawTip": "Draws your opening hand in v4, as a v4 player draws at the table with the opponent present. On once a v4 player is in the room.",
+ "ui.v4host.drawNow": "Press Draw your cards when you are ready.",
+ "ui.v4host.waitHits": "Waiting for the v4 player to take the hits in v4. Your next step goes on once they have."
 }

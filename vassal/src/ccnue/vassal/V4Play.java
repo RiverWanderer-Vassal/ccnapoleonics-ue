@@ -680,6 +680,7 @@ public class V4Play {
    *  went to the Prussian banners through v4's Leader Hit). */
   void leaderOff(Piece p) throws Exception {
     if (p == null || v4.get(p.id) == null || shownGone.contains(p.id)) return;
+    if (theirs(p)) { shownGone.add(p.id); shownBlocks.put(p.id, 0); return; }
     GamePiece v = byId(v4.get(p.id));
     GamePiece slot = null;
     for (GamePiece q : slots(v4side.get(p.side), false)) if (slot == null && occupant(q) == null) slot = q;
@@ -749,14 +750,29 @@ public class V4Play {
   void adopt(Game read, Map<Integer, String> ids) {
     g = read;
     if (ids != null && !ids.isEmpty()) { v4.clear(); v4.putAll(ids); }
+    // the live bridge: this player's own pieces stay as v4 shows them (each player takes their own hits, Mark 21 Dec
+    // 2026): ownLosses() then does what the other player's steps did to them
+    Map<Integer, Hex> keepHex = new HashMap<>(); Map<Integer, Integer> keepBlocks = new HashMap<>(); Set<Integer> keepGone = new HashSet<>();
+    if (bridgeSide != null) for (Piece q : g.pieces()) if (q.side == bridgeSide && shownBlocks.containsKey(q.id)) {
+      if (shownHex.containsKey(q.id)) keepHex.put(q.id, shownHex.get(q.id));
+      keepBlocks.put(q.id, shownBlocks.get(q.id)); if (shownGone.contains(q.id)) keepGone.add(q.id);
+    }
     shownHex.clear(); shownBlocks.clear(); shownGone.clear(); shownOrdered.clear();
     for (Piece q : g.pieces()) {
+      if (keepBlocks.containsKey(q.id)) {
+        shownBlocks.put(q.id, keepBlocks.get(q.id)); if (keepGone.contains(q.id)) shownGone.add(q.id);
+        if (keepHex.containsKey(q.id)) shownHex.put(q.id, keepHex.get(q.id));
+        if (q.ordered) shownOrdered.add(q.id);
+        continue;
+      }
       if (q.gone || q.hex == null) { shownGone.add(q.id); shownBlocks.put(q.id, 0); continue; }
       shownHex.put(q.id, q.hex); shownBlocks.put(q.id, q.blocks);
       if (q.ordered) shownOrdered.add(q.id);
     }
     seen();
   }
+  /** The live bridge: this player's own losses (and moves) from the other player's steps, done in v4 as its owner does. */
+  void ownLosses() throws Exception { if (bridgeSide != null) syncBoard(g.active()); }
   /** The live bridge: a step the v4 player made (read from the room's log) applied to this player's game only. */
   void followed(Action a) throws Exception {
     Side activeBefore = g.active(); int turnBefore = g.turnNumber();
@@ -766,9 +782,13 @@ public class V4Play {
     tacDiscardBefore = new ArrayList<>(g.tacticianDiscard());
     g.applyRecorded(a);
     for (Piece q : g.pieces()) {
+      // the live bridge: each player takes the hits on their own pieces (Mark, 21 Dec 2026), so this player's own
+      // losses from the other player's step are done below with v4's own commands
+      if (bridgeSide != null && q.side == bridgeSide && v4.containsKey(q.id)) continue;
       if (q.gone || q.hex == null) { shownGone.add(q.id); shownBlocks.put(q.id, 0); continue; }
       shownHex.put(q.id, q.hex); shownBlocks.put(q.id, q.blocks);
     }
+    if (bridgeSide != null) syncBoard(activeBefore);
     seen();
     // the other player's step ended this player's turn (their retreat after the turn's last attack): v4's End Turn is
     // this player's own, as a v4 player presses it (the bridge test, 21 Dec 2026: pressed by the other player, v4 drew
@@ -968,6 +988,7 @@ public class V4Play {
     as(r.side);
     int n = r.faces.size();
     if (r.title != null && r.title.key.equals("roll.leaderCheck")) {   // v4's Combat Tools > Leader Check rolls for the exposed leader
+      hitsTaken(r.targetId);
       for (Types.Face f : r.faces) rng.queue.add(face(f));
       leaderCheck(r);
       checkSteered("the Leader Check " + r.faces);
@@ -979,6 +1000,58 @@ public class V4Play {
     checkSteered("the roll " + r.faces);
   }
 
+  /** The live bridge: a Leader Check on the other player's leader waits until they have taken their hits in its hex in
+   *  v4, as a v4 player waits before rolling it (each player takes their own hits: Mark, 21 Dec 2026). */
+  static final long HITS_WAIT_MS = Long.getLong("v4room.hitsWaitMs", 120000);
+  void hitsTaken(int leaderId) throws Exception {
+    Piece l = null; for (Piece q : g.pieces()) if (q.id == leaderId) l = q;
+    if (!theirs(l) || v4.get(leaderId) == null) return;
+    final Piece leader = l;
+    long until = System.currentTimeMillis() + HITS_WAIT_MS;
+    while (System.currentTimeMillis() < until) {
+      Boolean ok = (Boolean) onEdt(() -> {
+        GamePiece lv = byId(v4.get(leader.id));
+        if (lv == null || lv.getMap() == null) return true;
+        Point at = lv.getPosition();
+        for (Piece q : g.pieces()) {
+          if (q.id == leader.id || q.side != leader.side || v4.get(q.id) == null) continue;
+          GamePiece v = byId(v4.get(q.id));
+          if (v == null || v.getMap() != lv.getMap() || Math.abs(v.getPosition().x - at.x) > 5 || Math.abs(v.getPosition().y - at.y) > 5) continue;
+          if (q.gone || q.hex == null) return false;   // still on v4's board, eliminated in UE
+          Object st = v.getProperty("Strength");
+          if (st != null && !String.valueOf(q.blocks).equals(String.valueOf(st))) return false;
+        }
+        return true;
+      });
+      if (Boolean.TRUE.equals(ok)) return;
+      Thread.sleep(250);
+    }
+    debug("the Leader Check went ahead without the other player's hits");
+  }
+  /** The live bridge: where the other player's units stood before this player's step (an eliminated unit's hex). */
+  final Map<Integer, Hex> theirHex = new HashMap<>();
+  void noteTheirHexes() { for (Piece q : g.pieces()) if (theirs(q) && q.hex != null && !q.gone) theirHex.put(q.id, q.hex); }
+  /** The live bridge: the other player's units whose hits from this player's dice they have not yet taken in v4 (the
+   *  owner removes the blocks, which keeps the players in step: Mark, 21 Dec 2026). */
+  int hitsPending() throws Exception {
+    return (Integer) onEdt(() -> {
+      int n = 0;
+      for (Piece q : g.pieces()) {
+        if (!theirs(q) || q.isLeader() || v4.get(q.id) == null) continue;
+        GamePiece v = byId(v4.get(q.id));
+        if (v == null || v.getMap() != map(MAIN)) continue;
+        if (q.gone || q.hex == null) {
+          Hex was = theirHex.get(q.id); if (was == null) continue;
+          int[] at = px(was.c, was.r); Point vp = v.getPosition();
+          if (Math.abs(vp.x - at[0]) < 5 && Math.abs(vp.y - at[1]) < 5) n++;
+          continue;
+        }
+        Object st = v.getProperty("Strength");
+        try { if (st != null && Integer.parseInt(String.valueOf(st).trim()) > q.blocks) n++; } catch (NumberFormatException ignored) { }
+      }
+      return n;
+    });
+  }
   /** v4's Leader Check (its Combat Tools menu item). */
   void leaderCheck(Combat.Roll r) throws Exception { pressText("Leader Check"); }
 
@@ -1019,8 +1092,14 @@ public class V4Play {
     onEdt(() -> { k.apply(); return null; });
   }
 
+  /** The live bridge: a piece of the v4 player's, which they handle themselves on v4's board (their hits, retreats and
+   *  losses: Mark, 21 Dec 2026, "I would leave it to the v4 player to move their own pieces … as is applying their own
+   *  hits"); the hidden player only notes what UE's game shows for it. */
+  boolean theirs(Piece p) { return bridgeSide != null && p != null && p.side != bridgeSide; }
+
   void hits(Piece p, int n) throws Exception {
     if (p == null || v4.get(p.id) == null) { problem("hits on a piece v4 does not have"); return; }
+    if (theirs(p)) { int left = Math.max(0, shownBlocks.getOrDefault(p.id, 1) - n); shownBlocks.put(p.id, left); if (left == 0) shownGone.add(p.id); return; }
     as(p.side);
     for (int i = 0; i < n; i++) {
       GamePiece v = byId(v4.get(p.id));
@@ -1036,6 +1115,7 @@ public class V4Play {
     if (p == null || v4.get(p.id) == null) return;
     Hex from = shownHex.get(p.id);
     if (from == null || from.equals(to)) return;
+    if (theirs(p)) { shownHex.put(p.id, to); return; }
     as(p.side);
     List<Integer> group = new ArrayList<>(); group.add(p.id);
     for (Piece q : g.pieces()) if (q != p && q.isLeader() && q.side == p.side && from.equals(shownHex.get(q.id)) && to.equals(q.hex) && !shownGone.contains(q.id)) group.add(q.id);
@@ -1092,7 +1172,7 @@ public class V4Play {
   void syncBoard(Side actor) throws Exception {
     // arrivals
     for (Piece p : g.pieces()) {
-      if (p.gone || p.hex == null || v4.containsKey(p.id)) continue;
+      if (p.gone || p.hex == null || v4.containsKey(p.id) || theirs(p)) continue;   // the other player brings on their own
       if (p.type != null && p.type.is(Types.Trait.GARRISON)) { if (garrisonMissed.add(p.id)) problem("no v4 Garrison marker for the " + p.label() + " at " + p.hex); continue; }
       GamePiece v = arrival(p);
       if (v == null) { problem("no v4 counter for the arriving " + p.label()); continue; }
@@ -1109,6 +1189,7 @@ public class V4Play {
       if (!v4.containsKey(p.id) || shownGone.contains(p.id)) continue;
       int shown = shownBlocks.getOrDefault(p.id, p.blocks);
       int want = p.gone ? 0 : p.blocks;
+      if (theirs(p)) { if (want != shown) { shownBlocks.put(p.id, want); if (want == 0) shownGone.add(p.id); } continue; }
       if (p.gone && p.exited && !p.isLeader() && exitBanners.getOrDefault(p.side, 0) > 0) { exitBanners.merge(p.side, -1, Integer::sum); offBoard(p); continue; }
       if (p.gone && (p.exited || p.hex != null && !p.isLeader() && p.blocks > 0)) { problem(p.label() + " left the battlefield (not driven yet)"); shownGone.add(p.id); continue; }
       if (want < shown) hits(p, shown - want);
@@ -1121,6 +1202,7 @@ public class V4Play {
       if (p.gone || p.hex == null || !v4.containsKey(p.id) || shownGone.contains(p.id)) continue;
       Hex from = shownHex.get(p.id);
       if (p.hex.equals(from)) continue;
+      if (theirs(p)) { shownHex.put(p.id, p.hex); continue; }
       if (from != null && from.equals(held) && p.side == g.decision().side) continue;   // its Garrison choice comes first
       groups.computeIfAbsent(p.side + "|" + from + "|" + p.hex, k -> new ArrayList<>()).add(p.id);
     }
@@ -1252,6 +1334,7 @@ public class V4Play {
     int bad = 0;
     for (Piece p : g.pieces()) {
       String id = v4.get(p.id); if (id == null) continue;
+      if (theirs(p)) continue;   // the live bridge: the other player shows their own pieces, in their own time
       GamePiece v = byId(id);
       if (v == null && p.gone && shownGone.contains(p.id) && p.type != null && p.type.is(Types.Trait.GARRISON)) continue;   // v4 deletes a Garrison marker when it goes
       if (v == null) { problem(when + ": v4 lost the counter of " + p.label()); bad++; continue; }

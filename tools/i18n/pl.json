@@ -2489,6 +2489,7 @@
  "ui.panel.respond.CDG_FLIP_E": "Odkryj pole E",
  "ui.panel.respond.MERGE_YES": "Połącz jednostki",
  "ui.panel.respond.MERGE_NO": "Nie",
+ "ui.panel.respond.END_TURN": "Zakończ turę (dobierz)",
  "ui.panel.iflPickUnit": "Dowódca piechoty naprzód: wybierz do ruchu jednostkę piechoty z dowódcą, a potem zagraj na nią kartę.",
  "ui.panel.iflStill": "{0} można jeszcze zagrać na {1}, która właśnie się ruszyła: kliknij kartę (albo przeciągnij ją na jednostkę), potem kontynuuj ruch i walcz.",
  "ui.panel.lboStays": "{0} otrzymał rozkaz z Dodatkowego rozkazu dowódcy (lub reguły specjalnej) i go zachowuje: nie można go cofnąć. Zostanie podniesiony do ruchu, gdy wydawanie rozkazów się skończy.",
@@ -3634,6 +3635,7 @@
  "prompt.merge": "{0}: połączyć dwie osłabione jednostki tego samego typu przed zagraniem karty?",
  "prompt.mergeUnit": "{0}: wybierz jednostkę, która dołącza do innej (opuszcza pole bitwy).",
  "prompt.mergeInto": "Wybierz jednostkę, do której dołącza {0}.",
+ "prompt.endTurnHold": "{0}: twoje walki się skończyły. Gdy gracz v4 wykona odwroty i straty, zakończ turę, aby dobrać kartę.",
  "log.onTheMove": "{0} wydaje rozkaz ruchu: {1}.",
  "log.optOtmMarch": "Obowiązuje zasada opcjonalna: rozkazy „w ruchu” rozgrywa się jako marsz.",
  "opt.OTM_MARCH.tip": "Rozkazy „w ruchu” z mapy Breakthrough (karty Ataku 1 jednostka, Rozpoznania i Zwiadu 2, w dowolnym miejscu pola bitwy) podlegają zasadom marszu z EPIC: jednostce obok wroga nie można wydać rozkazu i nie może ona wejść obok wroga. Wyłączone: zgodnie ze scenariuszem ruszają się normalnie, ale nie mogą walczyć.",
@@ -4627,7 +4629,13 @@
  "ui.v4host.opening": "Otwieranie pokoju „{0}” i rozstawianie bitwy…",
  "ui.v4host.open": "Pokój „{0}” jest otwarty, a bitwa rozstawiona. Czekam na gracza v4…",
  "ui.v4host.arrived": "W pokoju „{0}”: {1}.",
- "ui.v4host.stop": "Zamknij pokój",
+ "ui.v4host.stop": "Opuść pokój",
  "ui.v4host.failed": "Nie udało się otworzyć gry: {0}",
- "ui.v4host.playing": "Bitwa w pokoju \"{0}\" się rozpoczęła: rozgrywaj ją na tym polu bitwy. Gracz v4 widzi twoje ruchy w v4, a jego ruchy trafiają na to pole bitwy."
+ "ui.v4host.playing": "Bitwa w pokoju \"{0}\" się rozpoczęła: rozgrywaj ją na tym polu bitwy. Gracz v4 widzi twoje ruchy w v4, a jego ruchy trafiają na to pole bitwy.",
+ "ui.v4host.waitingDraw": "Bitwa jest rozstawiona w pokoju „{0}”. Gdy gracz v4 będzie w pokoju, naciśnij Dobierz karty w oknie pokoju; bitwa zacznie się, gdy obaj dobierzecie.",
+ "ui.v4host.notYet": "Poczekaj na gracza v4: gdy będzie w pokoju, naciśnij Dobierz karty w oknie pokoju. Bitwa zacznie się, gdy obaj dobierzecie.",
+ "ui.v4host.draw": "Dobierz karty",
+ "ui.v4host.drawTip": "Dobiera twoją rękę początkową w v4, tak jak gracz v4 dobiera przy stole w obecności przeciwnika. Dostępne, gdy gracz v4 jest w pokoju.",
+ "ui.v4host.drawNow": "Naciśnij Dobierz karty, gdy będziesz gotów.",
+ "ui.v4host.waitHits": "Czekam, aż gracz v4 przyjmie trafienia w v4. Twój następny krok ruszy, gdy to zrobi."
 }

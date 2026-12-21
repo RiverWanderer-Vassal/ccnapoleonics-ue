@@ -38,13 +38,18 @@ public final class UeSide {
     CCNUEModule m = CCNUEModule.getInstance();
     if (m == null) { say("UESIDE FAILED no UE module"); Runtime.getRuntime().halt(2); }
     V4Watch.Run.tap = UeSide::say;
-    SwingUtilities.invokeAndWait(() -> V4Watch.Run.host(gm.getPlayerWindow(), new File(v4), room, side, code, null).start());
+    V4Watch.Run[] run = new V4Watch.Run[1];
+    SwingUtilities.invokeAndWait(() -> { run[0] = V4Watch.Run.host(gm.getPlayerWindow(), new File(v4), room, side, code, null); run[0].start(); });
     say("UESIDE hosting");
     BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
     for (String l; (l = in.readLine()) != null; ) {
       try {
-        if (l.startsWith("ACT ")) {
+        if (l.equals("DRAW")) {   // the room window's Draw your cards
+          for (int t = 0; t < 100 && !(run[0].draw.isEnabled()); t++) Thread.sleep(200);
+          SwingUtilities.invokeAndWait(() -> run[0].draw.doClick());
+        } else if (l.startsWith("ACT ")) {
           Action x = Action.decode(l.substring(4));
+          for (int t = 0; t < 900 && CCNUEModule.bridgeHits; t++) Thread.sleep(200);   // the v4 player takes their hits first
           String[] r = new String[1];
           SwingUtilities.invokeAndWait(() -> {
             int h = m.game.historySize();

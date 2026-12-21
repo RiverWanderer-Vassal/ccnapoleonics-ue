@@ -67,7 +67,9 @@ public final class V4Room {
     live.begin();
     if (host != null) {
       ownCommands(gm, live);   // from here on, what this player does goes into the room's log too
-      p.hostOpeningHand();
+      // the UE player's hand is drawn when they press Draw, with the v4 player in the room (Mark, 21 Dec 2026: "the v4
+      // player is used to being present when the draw is made"); without the bridge (a watched room) at once, as before
+      if (!Boolean.getBoolean("v4room.bridge")) p.hostOpeningHand();
       lock(p, server, false);   // ready: the v4 player may come in
     }
     if (!Boolean.getBoolean("v4room.noRestore")) new V4Restore(gm, live).begin();   // an undone card draw or dice roll is put back
@@ -83,9 +85,13 @@ public final class V4Room {
       }, "v4bridge-input");
       t.setDaemon(true); t.start();
     }
-    int seen = 0, kept = live.kept.size(); String others = "";
+    int seen = 0, kept = live.kept.size(); String others = ""; boolean drawn = false;
     while (!Files.exists(stop)) {
       String line = input.poll(1, java.util.concurrent.TimeUnit.SECONDS);
+      if (line != null && bridge != null && line.equals("DRAW")) {   // the UE player's Draw: their opening hand, drawn in v4
+        if (!drawn) { drawn = true; p.hostOpeningHand(); }
+        say("drawn"); continue;
+      }
       if (line != null && bridge != null) { bridge.input(line); continue; }   // the UE player's steps first, one after another
       int k = (Integer) p.onEdt(() -> live.kept.size());
       if (live.incoming != seen || k != kept) {

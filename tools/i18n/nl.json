@@ -2489,6 +2489,7 @@
  "ui.panel.respond.CDG_FLIP_E": "Vak E omdraaien",
  "ui.panel.respond.MERGE_YES": "Eenheden samenvoegen",
  "ui.panel.respond.MERGE_NO": "Nee",
+ "ui.panel.respond.END_TURN": "Beurt beëindigen (trekken)",
  "ui.panel.iflPickUnit": "Infanterieaanvoerder voorwaarts: pak de infanterie-eenheid met haar leider op om te bewegen en speel dan de kaart erop.",
  "ui.panel.iflStill": "{0} kan nog gespeeld worden op {1}, die net bewogen heeft: klik op de kaart (of sleep hem op de eenheid) en beweeg dan verder en vecht.",
  "ui.panel.lboStays": "{0} kreeg een bevel door Extra bevel van de aanvoerder (of een speciale regel) en houdt het: het kan niet worden ingetrokken. De eenheid wordt opgepakt om te bewegen zodra de bevelen klaar zijn.",
@@ -3634,6 +3635,7 @@
  "prompt.merge": "{0}: twee verzwakte eenheden van één soort samenvoegen voordat je een kaart speelt?",
  "prompt.mergeUnit": "{0}: kies de eenheid die zich bij een andere voegt (ze verlaat het slagveld).",
  "prompt.mergeInto": "Kies de eenheid waarbij {0} zich voegt.",
+ "prompt.endTurnHold": "{0}: je gevechten zijn voorbij. Als de v4-speler zijn terugtochten en verliezen heeft gedaan, beëindig je je beurt om je kaart te trekken.",
  "log.onTheMove": "{0} geeft {1} een bevel in beweging.",
  "log.optOtmMarch": "Optionele regel van kracht: bevelen \"in beweging\" worden als Mars gespeeld.",
  "opt.OTM_MARCH.tip": "De bevelen \"in beweging\" van de Breakthrough-kaart (Aanvalskaarten 1 eenheid, Verkennings- en Patrouillekaarten 2, overal op het slagveld) volgen de EPIC-regels voor Mars: een eenheid naast de vijand kan geen bevel krijgen en mag niet naast de vijand bewegen. Uit: zoals het scenario zegt, ze bewegen normaal maar mogen niet vechten.",
@@ -4627,7 +4629,13 @@
  "ui.v4host.opening": "De kamer \"{0}\" wordt geopend en de slag opgezet…",
  "ui.v4host.open": "De kamer \"{0}\" is open en de slag staat opgesteld. Wachten op een v4-speler…",
  "ui.v4host.arrived": "In de kamer \"{0}\": {1}.",
- "ui.v4host.stop": "Kamer sluiten",
+ "ui.v4host.stop": "Kamer verlaten",
  "ui.v4host.failed": "Het spel kon niet worden geopend: {0}",
- "ui.v4host.playing": "De slag in de kamer \"{0}\" is begonnen: speel hem op dit slagveld. De v4-speler ziet je zetten in v4, en de zetten van de v4-speler komen op dit slagveld."
+ "ui.v4host.playing": "De slag in de kamer \"{0}\" is begonnen: speel hem op dit slagveld. De v4-speler ziet je zetten in v4, en de zetten van de v4-speler komen op dit slagveld.",
+ "ui.v4host.waitingDraw": "De slag staat opgesteld in de kamer \"{0}\". Zodra de v4-speler in de kamer is, druk je op Trek je kaarten in het kamervenster; de slag begint als jullie allebei getrokken hebben.",
+ "ui.v4host.notYet": "Wacht op de v4-speler: zodra hij in de kamer is, druk je op Trek je kaarten in het kamervenster. De slag begint als jullie allebei getrokken hebben.",
+ "ui.v4host.draw": "Trek je kaarten",
+ "ui.v4host.drawTip": "Trekt je openingshand in v4, zoals een v4-speler aan tafel trekt met de tegenstander erbij. Aan zodra er een v4-speler in de kamer is.",
+ "ui.v4host.drawNow": "Druk op Trek je kaarten als je klaar bent.",
+ "ui.v4host.waitHits": "Wachten tot de v4-speler de treffers in v4 neemt. Je volgende stap gaat verder zodra dat gebeurd is."
 }

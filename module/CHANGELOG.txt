@@ -1,3 +1,26 @@
+0.1.466 (21 Dec 2026) - Hosting a v4 game: the battle at once, your own draw
+- Host a v4 game… now puts the battle on UE's board as soon as it is set up in v4 (Mark: "Can we have UE show the game
+  immediately on starting?"). The board's views (hovers, Objectives, Units, battle notes) work while you wait.
+- No automatic draw: your opening hand is drawn in v4 when you press "Draw your cards" in the room window, which works
+  only once a v4 player is in the room (Mark: "the v4 player is used to being present when the draw is made"). Game
+  steps wait, with a short note, until both of you have drawn.
+- The room window goes once the battle begins ("once v4 joins, remove that little window"); Rules notes from the
+  room now come in the game's chat, and the window comes back only if the room fails.
+- v4's pause before the turn-end draw: when your fights are over you press "End turn (draw)" yourself, so the v4
+  player can still take back a retreat in v4 without taking back your card draw (Mark, 21 Dec 2026).
+- The v4 player plays their own pieces as in any v4 game: no "Assume" in v4 games, and each player moves their own
+  retreats and rolls their own dice, Leader Casualty Checks included. The owner removes the blocks, as at the table
+  (Mark: "a way of keeping the players in step and acknowledging the effect"): UE removes yours in v4 once the v4
+  player's roll has shown, and the v4 player removes theirs in v4; until they have, your next step waits ("Waiting
+  for the v4 player to take the hits"), and a Leader Casualty Check on their leader waits for it too.
+- No more automatic flag answers for the v4 player: UE waits until they retreat or use v4's "ignore N flags". The one
+  pause kept is v4's own: a few seconds for First Strike before your dice are rolled, and after your attack, when the
+  v4 player has taken their hits and v4's board stays quiet without a battle back, play goes on (said in v4's chat).
+- A short roll by the v4 player is not just counted as misses: UE asks for the missing dice in v4's chat (saying how
+  many dice the attack rolls and why) and waits for them; dice they then add count, and if they answer in chat or
+  play on without them, the missing dice count as misses with a Rules note, as before (Mark, 21 Dec 2026).
+- The room window's button is now "Leave the room" (Mark: a Vassal room is not closed, it lasts while anyone is in it).
+
 0.1.465 (21 Dec 2026) - Play a v4 player from UE (live test build)
 - Join › Legacy (v4) › "Host a v4 game…": UE opens a v4 room for a battle with a v4 set-up, sets the battle up in v4
   (deck, sides, opening hands) and waits; a player with the classic v4.2.11 module joins the room as usual.

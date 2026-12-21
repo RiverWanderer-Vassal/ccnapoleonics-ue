@@ -31,6 +31,8 @@ final class V4Bridge {
   /** The game UE holds. */
   List<String> ueHist;
   boolean started;
+  /** The battle has been shown to UE before the v4 player drew (V4ROOM preview). */
+  boolean previewed;
   final Set<String> saidNotes = new HashSet<>();
   int reads;
 
@@ -42,8 +44,12 @@ final class V4Bridge {
   /** The game begins once both hands are drawn: the dealt game is sent to UE. False while the v4 player is still drawing. */
   boolean start() throws Exception {
     V4Replay.Result r = read(null, 0);
-    if (r == null || r.game == null || r.drawsDue) return false;
-    for (Side s : Side.values()) if (r.game.hand(s).isEmpty()) return false;
+    if (r == null || r.game == null) return false;
+    boolean drawn = !r.drawsDue; for (Side s : Side.values()) if (r.game.hand(s).isEmpty()) drawn = false;
+    if (!drawn) {   // the battle set out in v4, the v4 player still to come or to draw: UE shows it at once (Mark, 21 Dec 2026)
+      if (!previewed) { previewed = true; state(r.game.encodedHistory(), r.game, "preview"); }
+      return false;
+    }
     // the reading goes on from the start of the last turn begun (the v4 player may have played a card already)
     List<String> h = r.game.encodedHistory();
     known = r.turnStart != null ? r.turnStart : h; knownStep = r.turnStart != null ? r.turnStartStep : r.steps; queue.clear();
@@ -90,7 +96,7 @@ final class V4Bridge {
     }
     try {
       // (an answer the UE player gave for the v4 player is done in v4 too: the v4 player left it to them)
-      p.step = p.g.historySize(); p.mirror(a); p.waitQuiet(300);
+      p.noteTheirHexes(); p.step = p.g.historySize(); p.mirror(a); p.waitQuiet(300);
     } catch (RuntimeException e) {
       V4Room.say("bridge refused " + enc + ": " + e.getMessage());
       return;
@@ -98,29 +104,42 @@ final class V4Bridge {
     ueHist.add(a.encode());
     queue.add(forThem ? "*" + a.encode() : a.encode());
     V4Room.say("done " + ueHist.size());   // done in v4
+    pending();
+  }
+  /** Hits of UE's dice the v4 player has still to take in v4: UE's next step waits for them ("V4ROOM hits n"). */
+  int pendingSaid = 0;
+  void pending() throws Exception {
+    int n = p.hitsPending();
+    if (n != pendingSaid) { pendingSaid = n; V4Room.say("hits " + n); }
   }
 
   /** How long the v4 player has to react to an attack (First Strike and the like) before it is made without a reaction,
    *  as a v4 attacker rolls once the defender has had a moment (ms; -Dv4room.reactMs). */
   static final long REACT_MS = Long.getLong("v4room.reactMs", 8000);
-  /** How long a v4 unit that took flags may stay put before it is taken as ignoring every flag it may (ms; -Dv4room.flagsMs). */
-  static final long FLAGS_MS = Long.getLong("v4room.flagsMs", 15000);
   long reactSince; int reactAt = -1;
+  /** Battle back: how long v4's board must be quiet, with no roll back, before play goes on (-Dv4room.bbMs). */
+  static final long BB_MS = Long.getLong("v4room.bbMs", 15000);
+  long logMoved;
+  String askedDice;
   /** Nothing new in the room: an attack the v4 player has let pass is made without a reaction. */
   void idle() throws Exception {
     if (!started) return;
     flush();
+    pending();
     Game g = p.g; ccnue.engine.Decision d = g.decision();
-    // the v4 player's answer in the UE player's turn that v4 shows only by nothing happening: no reaction to an attack,
-    // and flags the unit stays put for (every flag it may ignore ignored, as on v4's board; v4's "ignore N flags"
-    // command, when they use it, is read before this)
+    // no reaction to the UE player's attack: as a v4 attacker rolls once the defender has had a moment for First Strike.
+    // (The v4 player's other answers, flags included, come only from what they do in v4: Mark, 21 Dec 2026.)
     boolean react = d != null && d.kind == ccnue.engine.Decision.Kind.RESPOND && d.options.contains("NONE");
-    boolean flags = d != null && d.kind == ccnue.engine.Decision.Kind.IGNORE_FLAGS;
-    if (d == null || d.side == ue || !(react || flags) || g.active() != ue) { reactAt = -1; return; }
+    // no battle back: a v4 defender who has taken their hits and not rolled back lets the attacker go on, so once v4's
+    // board has been quiet for a while the UE player's turn goes on (said in v4's chat)
+    boolean bb = d != null && d.kind == ccnue.engine.Decision.Kind.BATTLE_BACK && d.options.contains("BB:NO");
+    if (d == null || d.side == ue || !react && !bb || g.active() != ue) { reactAt = -1; return; }
     if (reactAt != g.historySize()) { reactAt = g.historySize(); reactSince = System.currentTimeMillis(); return; }
-    if (System.currentTimeMillis() - reactSince < (flags ? FLAGS_MS : REACT_MS)) return;
+    long now = System.currentTimeMillis();
+    if (now - reactSince < REACT_MS || bb && (now - reactSince < BB_MS || now - logMoved < BB_MS)) return;
     Game c = Game.replay(g.scenario, g.encodedHistory(), new java.security.SecureRandom());
-    c.apply(react ? new Action(Action.Type.RESPOND, "NONE") : new Action(Action.Type.IGNORE_FLAGS, String.valueOf(d.max)));
+    if (bb) { Side who = d.side; p.onEdt(() -> { p.say(ue, "no battle back from " + p.v4side.get(who) + ": play goes on"); return null; }); }
+    c.apply(new Action(Action.Type.RESPOND, bb ? "BB:NO" : "NONE"));
     List<String> h = c.encodedHistory(); String enc = h.get(h.size() - 1);
     reactAt = -1;
     V4Room.say("act " + enc);   // UE has it too
@@ -129,6 +148,7 @@ final class V4Bridge {
 
   /** The room's log moved on: read it, and send UE what the v4 player did. */
   void tick() throws Exception {
+    logMoved = System.currentTimeMillis();
     if (!started) { start(); return; }
     V4Replay.Result r = read(known, knownStep);
     if (r == null || r.game == null) return;
@@ -155,9 +175,17 @@ final class V4Bridge {
     } else {
       Game g = Game.replay(r.game.scenario, h);
       adopt(r, h);
+      p.ownLosses();   // the v4 player's hits on UE's pieces: UE's own to take in v4
       state(h, g);
     }
     if (r.waiting != null) V4Room.say("waiting " + r.waiting);
+    if (r.askDice != null && !r.askDice.equals(askedDice)) {   // a short roll: the missing dice asked for in v4's chat
+      askedDice = r.askDice;
+      String[] x = r.askDice.split("\\|", -1); int due = Integer.parseInt(x[2]), got = Integer.parseInt(x[3]), k = due - got;
+      String text = "the " + x[1] + " rolls " + due + " dice here" + (x[4].isEmpty() ? "" : " (" + x[4] + ")") + " and " + got + (got == 1 ? " was" : " were") + " rolled: please roll the " + (k == 1 ? "missing die" : k + " missing dice");
+      p.onEdt(() -> { p.say(ue, text); return null; });
+      V4Room.say("note bridge: asked for " + k + " missing dice");
+    }
     for (String n : r.notes) if ((n.contains("Rules note") || n.contains("bridge:") || n.contains("refused")) && saidNotes.add(n)) V4Room.say("note " + n);
   }
 
@@ -181,14 +209,15 @@ final class V4Bridge {
   }
 
   /** The whole game for UE: the scenario's text, then the history, one step a line. */
-  void state(List<String> h, Game g) throws IOException {
+  void state(List<String> h, Game g) throws IOException { state(h, g, "state"); }
+  void state(List<String> h, Game g, String kind) throws IOException {
     Path f = work.resolve("state-" + (++reads) + ".txt");
     StringBuilder b = new StringBuilder();
     b.append("SCENARIO ").append(g.scenario.code).append('\n');
     b.append("TEXT ").append(Base64.getEncoder().encodeToString(g.scenario.source.getBytes(StandardCharsets.UTF_8))).append('\n');
     for (String x : h) b.append("H ").append(x).append('\n');
     Files.write(f, b.toString().getBytes(StandardCharsets.UTF_8));
-    V4Room.say("state " + f);
+    V4Room.say(kind + " " + f);
   }
 
   V4Replay.Result read(List<String> k, int step) throws Exception {
