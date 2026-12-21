@@ -1,3 +1,8 @@
+0.1.473 (21 Dec 2026) - 12 Days: the v4 connection for developers
+- In the 12 Days of Christmas alpha, Join's "Legacy (v4)" tab (Rejoin, Play in this room, Host a v4 game, Watch) is
+  shown only to a developer: an account that entered a developer code under Have a code? in the 12 Days window
+  (Mark, so he can test the v4 connector alongside the 12 days). Testers never see it. The full module is unchanged.
+
 0.1.472 (21 Dec 2026) - Play in a v4 player's room
 - Join › Legacy (v4) › "Play in this room": select a room a v4 player opened, choose your side beside "Your side in
   v4" and press it. UE takes that side in the room's v4 game (it must be free), reads the battle and the Command deck
