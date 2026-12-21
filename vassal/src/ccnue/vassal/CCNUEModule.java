@@ -109,7 +109,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         ccue.vassal.AlphaDays ad = alphaDays;   // a day's battles start once the service says it is open to this player
         ccnue.ui.ScenarioBrowser.dayOpen = d -> { ccue.vassal.AlphaDays.Status st = ad.last(); return st != null && st.open(d); };
         java.time.LocalDate start = null;
-        ccnue.ui.ScenarioBrowser.DAYS.put("B001", 0);   // Roliça opens with the tutorial (its lessons need a battle in the browser)
+        // Roliça (in the code) is listed from Christmas Eve for the lessons, and starts on its day like the rest (Mark, 21 Dec
+        // 2026: "Christmas Eve being tutorial only! no scenarios")
         for (String line : t.split("\\R")) {
           line = line.replaceAll("#.*", "").trim(); if (line.isEmpty()) continue;
           String[] w = line.split("\\s+");
@@ -117,7 +118,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           int d; try { d = Integer.parseInt(w[0]); } catch (NumberFormatException e) { continue; }
           if (start != null) ccnue.ui.ScenarioBrowser.DAY_DATES.put(d, start.plusDays(d).format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ENGLISH)));
           if (d == 0) { for (int i = 1; i < w.length; i++) ALPHA_LESSONS.add(w[i]); continue; }
-          for (int i = 1; i < w.length; i++) ccnue.ui.ScenarioBrowser.DAYS.put(w[i], d);
+          List<String> dayLessons = new ArrayList<>();   // "@lesson": what the day brings, asked for before its battles
+          for (int i = 1; i < w.length; i++) if (w[i].startsWith("@")) dayLessons.add(w[i].substring(1));
+          for (int i = 1; i < w.length; i++) if (!w[i].startsWith("@")) { ccnue.ui.ScenarioBrowser.DAYS.put(w[i], d); if (!dayLessons.isEmpty()) ALPHA_DAY_LESSONS.put(w[i], dayLessons); }
         }
       }
     }
@@ -159,6 +162,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static volatile java.time.LocalDate ALPHA_START;
   /** The tutorial lessons that open Day 1 (the alpha's day 0). */
   static final Set<String> ALPHA_LESSONS = new LinkedHashSet<>();
+  /** The days alpha: each battle's day lessons ("@lesson" on its day in alpha-days.txt: the variants of Days 9-12). */
+  static final Map<String, List<String>> ALPHA_DAY_LESSONS = new HashMap<>();
   /** A lesson finished: told to the service in the days alpha (off the event thread). */
   static void alphaLessonDone(String id) {
     ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null;
@@ -1813,7 +1818,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   boolean trainedFor(String text, ScenarioBrowser b) {
     if (guest() || GraphicsEnvironment.isHeadless()) return true;
     Scenario sc; try { sc = Scenario.parse(text); } catch (RuntimeException e) { return true; }
-    java.util.List<String> miss = ccnue.ui.Training.missing(sc, b != null && b.gmtDeckChosen(), lessonsDone());
+    Set<String> opts = new TreeSet<>(); if (b != null) { opts.addAll(b.chosenOptions()); if (b.updatedFacesChosen()) opts.add("UPDATED_FACES"); }
+    java.util.List<String> miss = ccnue.ui.Training.missing(sc, b != null && b.gmtDeckChosen(), opts,
+        alphaDays() == null ? java.util.Collections.emptyList() : ALPHA_DAY_LESSONS.getOrDefault(sc.code, java.util.Collections.emptyList()), lessonsDone());
     if (miss.isEmpty()) return true;
     boolean must = alpha();
     StringBuilder html = new StringBuilder("<html><body style='width:420px'><p>").append(I18n.t(must ? "ui.train.intro" : "ui.train.introFull")).append("</p><ul>");

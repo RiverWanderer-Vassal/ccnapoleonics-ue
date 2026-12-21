@@ -4194,6 +4194,7 @@
  "ui.coach.courseGmt": "De module gebruiken: Generals, Marshals & Tacticians",
  "ui.coach.courseArmies": "De module gebruiken: Legeruitbreidingen",
  "ui.coach.nextBlocked": "De volgende stap heeft iets nodig dat je sindsdien hebt veranderd of verborgen: zet het terug om verder te gaan.",
+ "ui.coach.courseVariants": "De module gebruiken: Varianten en opties",
  "ui.log.v4.noSetup": "Geen _v4-log voor dit spel: {1} heeft geen opstelling voor scenario {0}.",
  "ui.log.v4.failed": "Het _v4-log kon niet worden geschreven: {0}",
  "ui.log.v4.written": "Log voor de CCN v4-module geschreven: {0}",

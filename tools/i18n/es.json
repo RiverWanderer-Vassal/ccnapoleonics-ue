@@ -4194,6 +4194,7 @@
  "ui.coach.courseGmt": "Cómo usar el módulo: Generals, Marshals & Tacticians",
  "ui.coach.courseArmies": "Cómo usar el módulo: Expansiones de ejércitos",
  "ui.coach.nextBlocked": "El siguiente paso necesita algo que has cambiado u ocultado desde entonces: vuelve a ponerlo para continuar.",
+ "ui.coach.courseVariants": "Cómo usar el módulo: Variantes y opciones",
  "ui.log.v4.noSetup": "No hay registro _v4 de esta partida: {1} no tiene despliegue para el escenario {0}.",
  "ui.log.v4.failed": "No se pudo escribir el registro _v4: {0}",
  "ui.log.v4.written": "Registro para el módulo CCN v4 escrito: {0}",

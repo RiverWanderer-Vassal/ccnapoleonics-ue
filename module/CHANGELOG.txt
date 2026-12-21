@@ -1,3 +1,17 @@
+0.1.468 (21 Dec 2026) - The 12 Days of Christmas, reworked; Classic card faces by default
+- The 12 Days alpha is smaller (Mark: "far too big for players to engage within the time frame"): Christmas Eve is
+  lessons only; Days 1-8 open one game box a day (Base Game, the expansions in turn, EPIC with a standard battle and an
+  Epic, the Grand Battles with an Epic and a Grand Battle), each with a Community battle for the same army; Days 9-12
+  bring a Community battle from every designer and the variants, from the most official to the least: the designer's
+  updated card faces, the Late War and Suvorov army variants, robust squares and Inspired Tacticians v6. 41 battles.
+- Roliça shows in full from Christmas Eve for the lessons, and starts on Christmas Day.
+- New course "Using the module: Variants and options": the designer's updated cards, the army variants, robust squares
+  and Inspired Tacticians v6 (Leaders of Honor, on the battlefield). A battle played with one of them asks for its
+  lesson first; in the alpha, each variant day's battles ask for that day's lesson.
+- Classic card faces are the default everywhere (Mark: "classic should be the default for the overall UE module, at
+  least until an official announcement"); Updated Design and Custom stay a choice. Everyone starts on Classic again.
+- The army variants start off for each battle chosen, instead of staying ticked from the battle before.
+
 0.1.467 (21 Dec 2026) - Rejoin a v4 room with your game
 - Join › Legacy (v4) › "Rejoin with your game": after leaving the room of a v4 game played on UE's board (or losing
   the connection), select the room and rejoin. As on any Vassal join, the room's game comes in from the v4 player's

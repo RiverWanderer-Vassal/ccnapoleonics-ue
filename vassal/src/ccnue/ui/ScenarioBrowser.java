@@ -499,6 +499,12 @@ public final class ScenarioBrowser extends JPanel {
   boolean gmtChosen() { return deckChoice.getSelectedIndex() > 0; }
   /** The GMT deck chosen (the training path: its lessons first). */
   public boolean gmtDeckChosen() { return gmtChosen(); }
+  /** Whether any card shows the designer's updated face in the game set up (Updated Design, or Custom with a card ticked). */
+  public boolean updatedFacesChosen() {
+    int f = faceChoice.getSelectedIndex(); if (f == 0) return true; if (f != 2) return false;
+    for (int i = 0; i < swaps.length; i++) if (swapTiles[i] != null && swapTiles[i].isVisible() && swaps[i].isSelected()) return true;
+    return false;
+  }
   final JLabel[] swapThumbs = new JLabel[3], swapNames = new JLabel[3]; final JPanel[] swapTiles = new JPanel[3];
   /** The Updated cards heading row, and the line below it that takes the cards when there are two or more. */
   JPanel swapRow, swapLine; JLabel swapHead;
@@ -879,11 +885,12 @@ public final class ScenarioBrowser extends JPanel {
     gmtRules.addActionListener(e -> deckChanged()); competitive.addActionListener(e -> deckChanged());
     JPanel vars = row(new JLabel(I18n.t("ui.browser.variants"))), varBoxes = row(new JLabel("  "));
     // the army variants are Community rules too: they sit in the same list (Mark, 8 Nov 2026), shown where the army is in the battle
-    for (JCheckBox v : new JCheckBox[] { lateWar, suvorov }) { v.setOpaque(false); v.setToolTipText(Tip.wrap(I18n.t("ui.browser.variantTip"))); v.addActionListener(e -> { variantsChanged(); communityLabel(); }); }
+    for (JCheckBox v : new JCheckBox[] { lateWar, suvorov }) { v.setOpaque(false); v.setToolTipText(Tip.wrap(I18n.t("ui.browser.variantTip"))); v.addActionListener(e -> { variantsChanged(); communityLabel(); if (v.isSelected()) Coach.signal("browser.variant"); }); }
     communityList.setLayout(new BoxLayout(communityList, BoxLayout.Y_AXIS)); communityList.setBorder(new EmptyBorder(4, 6, 4, 6));
     communityPopup.add(communityList);
     communityButton.setToolTipText(Tip.wrap(I18n.t("ui.browser.communityRulesTip")));
-    communityButton.addActionListener(e -> communityPopup.show(communityButton, 0, communityButton.getHeight()));
+    communityButton.addActionListener(e -> { communityPopup.show(communityButton, 0, communityButton.getHeight()); Coach.signal("browser.community"); });
+    communityButton.setName("coach.browser.community");   // the variant lessons' anchor
     vars.add(communityButton);   // beside the row's label, where there is room
     gbRow = row(new JLabel("  "), editionLabel, edition); gbSubs = row(new JLabel("  "), sub(), ed1Dice);   // EPIC and Grand Battles: the edition and its options
     gbRow.setVisible(false); gbSubs.setVisible(false);
@@ -936,7 +943,8 @@ public final class ScenarioBrowser extends JPanel {
     }
     deckChoice.setSelectedIndex(Math.max(0, Math.min(2, defaultDeck))); faceChoice.setSelectedIndex(Math.max(0, Math.min(1, defaultFaces)));
     deckChoice.addActionListener(e -> { deckChanged(); Coach.signal("browser.deck"); }); deckChoice.setName("coach.browser.deck");   // the GM&T course's anchor
-    faceChoice.addActionListener(e -> deckChanged());
+    faceChoice.addActionListener(e -> { deckChanged(); if (faceChoice.getSelectedIndex() != 1) Coach.signal("browser.faces"); });
+    faceChoice.setName("coach.browser.faces");   // the card faces lesson's anchor
     // the face's meaning, wrapped to the box (Mark, 11 Nov 2026: "'As published' truncates"), then the changed cards on
     // the line under it: the meaning says what they are, so they have no heading of their own ("Updated cards (redundant?)")
     JPanel infoRow = new JPanel(new BorderLayout()); infoRow.setOpaque(false); infoRow.setBorder(new EmptyBorder(0, 14, 0, 6)); infoRow.add(faceInfo);
@@ -2306,6 +2314,7 @@ public final class ScenarioBrowser extends JPanel {
         String tip = Overrides.optKey(k) + ".tip"; if (I18n.has(tip)) b.setToolTipText(Tip.wrap(I18n.t(tip)));
         scenBoxes.add(b); byKey.put(k, b);
         if ("FM_PRUSSIAN_PLAYER".equals(k)) b.addActionListener(e -> playersChanged());   // the Prussian seat comes and goes
+        b.addActionListener(e -> { if (b.isSelected()) Coach.signal("browser.opt." + k); });   // the lessons (e.g. browser.opt.IT6)
         if (parent == null) scenRow.add(b);
         else {
           JCheckBox pb = byKey.get(parent); scenSubs.add(sub()); scenSubs.add(b);
@@ -2317,6 +2326,8 @@ public final class ScenarioBrowser extends JPanel {
     // offered when the battle has units the variant changes, on either side and as possible reinforcements too, not only
     // when it is a side's own army (Mark, 22 Nov 2026: E603's Allies are Austrian but half their units are Russian, and
     // Suvorov was not offered; Suvorov changes Russian Line, Light and Militia Infantry, and otherwise does nothing)
+    // each battle starts with the variants off (Mark, 21 Dec 2026: the variants "should be off by default")
+    lateWar.setSelected(false); suvorov.setSelected(false);
     lateWar.setEnabled(s.fields(Types.Nation.SPANISH, LATE_WAR_TYPES));
     suvorov.setEnabled(s.fields(Types.Nation.RUSSIAN, SUVOROV_TYPES));
     communityBoxes.clear(); communityList.removeAll();
@@ -2326,7 +2337,7 @@ public final class ScenarioBrowser extends JPanel {
     for (String k : comm) {
       JCheckBox b = new JCheckBox(I18n.t(Overrides.optKey(k))); b.setActionCommand(k); b.setOpaque(false);
       String tip = Overrides.optKey(k) + ".tip"; if (I18n.has(tip)) b.setToolTipText(Tip.wrap(I18n.t(tip)));
-      b.addActionListener(e -> communityLabel());
+      b.addActionListener(e -> { communityLabel(); if (b.isSelected()) Coach.signal("browser.opt." + k); });
       communityBoxes.add(b); communityList.add(b);
     }
     // the army variants that apply to this battle, at the foot of the list

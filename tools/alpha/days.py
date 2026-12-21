@@ -17,14 +17,15 @@ vmod, keys_file, cp, days_file, out = sys.argv[1:6]
 store = json.load(open(keys_file)) if os.path.exists(keys_file) else {}
 keys = store.setdefault("CCNue", {})
 sc = os.path.join(vmod, "ccnue", "scenarios")
-start, lessons, days = None, [], {}
+start, lessons, days, day_lessons = None, [], {}, {}
 for line in open(days_file, encoding="utf-8"):
     line = line.split("#", 1)[0].strip()
     if not line: continue
     w = line.split()
     if w[0] == "start": start = w[1]; continue
     if w[0] == "0": lessons = w[1:]; continue
-    days[int(w[0])] = w[1:]
+    days[int(w[0])] = [x for x in w[1:] if not x.startswith("@")]   # "@lesson": the day's lessons (the module's Training)
+    day_lessons[int(w[0])] = [x[1:] for x in w[1:] if x.startswith("@")]
 if not start or not lessons or sorted(days) != list(range(1, 13)): sys.exit("days.txt needs start, day 0 lessons and days 1-12")
 codes = [c for d in sorted(days) for c in days[d]]
 if len(set(codes)) != len(codes): sys.exit("a scenario is on two days")
@@ -43,7 +44,7 @@ for c in codes:
     for f in (c + ".txt", c + ".notes.txt"):
         p = os.path.join(sc, f)
         if not os.path.exists(p):
-            if f.endswith(".notes.txt"): continue
+            if f.endswith(".notes.txt") or c == "B001": continue   # Roliça is written into the code (Scenario.ROLICA)
             missing.append(f); continue
         subprocess.run(["java", "-cp", cp, "ccue.vassal.AlphaContent", "encrypt", keys[step_of[c]], step_of[c], "ccnue/scenarios/" + f, p,
                         os.path.join(out, f + ".enc")], check=True)
@@ -51,14 +52,14 @@ for c in codes:
 if missing: sys.exit("missing scenario files: " + ", ".join(missing))
 # the browser's filters and groupings find a locked battle by its heading, armies and rule types (ccnue.ui.AlphaDigest;
 # Mark, 20 Dec 2026: "other scenarios are not listing in filters eg.. Epic"): no battlefield, set-up or rule text
-subprocess.run(["java", "-cp", cp, "ccnue.ui.AlphaDigest", sc, os.path.join(vmod, "ccnue", "alpha-digest.txt")] + codes, check=True)
+subprocess.run(["java", "-cp", cp, "ccnue.ui.AlphaDigest", sc, os.path.join(vmod, "ccnue", "alpha-digest.txt")] + [c for c in codes if c != "B001"], check=True)   # Roliça: in the code
 for f in os.listdir(sc):
     if f.endswith(".txt") and f != "index.txt": os.remove(os.path.join(sc, f))
 open(os.path.join(sc, "index.txt"), "w").write("\n".join(codes) + "\n")
 cat = os.path.join(sc, "catalogue.tsv")
 if os.path.exists(cat):
     def key(code): return code[1:] if len(code) == 4 and code[0].isalpha() and code[0].isupper() and code[1:].isdigit() else code   # as Scenario.catalogue(): B001 -> 001, S101 -> 101
-    ks = {key(c) for c in codes + ["B001"]}   # Roliça, the tutorial's battle (in the code)
+    ks = {key(c) for c in codes + ["B001"]}   # Roliça (in the code): the tutorial's battle, listed from Christmas Eve
     lines = [l for l in open(cat, encoding="utf-8") if l.startswith("#") or l.split("\t", 1)[0] in ks]
     open(cat, "w", encoding="utf-8").writelines(lines)
 plans = os.path.join(vmod, "ccnue", "plans")
@@ -67,7 +68,7 @@ if os.path.isdir(plans):
         if f.split("-")[0] not in step_of: os.remove(os.path.join(plans, f))
 open(os.path.join(vmod, "ccnue", "alpha.txt"), "w").write("CCNue alpha: the 12 days of Christmas\n")
 with open(os.path.join(vmod, "ccnue", "alpha-days.txt"), "w", encoding="utf-8") as f:
-    f.write(f"start {start}\n0 {' '.join(lessons)}\n" + "".join(f"{d} {' '.join(days[d])}\n" for d in sorted(days)))
+    f.write(f"start {start}\n0 {' '.join(lessons)}\n" + "".join(f"{d} {' '.join(['@' + x for x in day_lessons.get(d, [])] + days[d])}\n" for d in sorted(days)))
 cfg = {"start": start, "who": {"everyone": False, "groups": ["testers"], "discord": []}, "gate": 1, "minRolls": 10,
        "steps": [{"id": "s0", "lessons": lessons}] + [{"id": f"d{d}", "scenarios": days[d]} for d in sorted(days)]}
 json.dump(cfg, open(os.path.join(out, "ALPHA-days.json"), "w"), indent=1)

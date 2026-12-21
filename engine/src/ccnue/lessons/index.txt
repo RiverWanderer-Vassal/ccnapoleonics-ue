@@ -57,3 +57,7 @@ team-05
 gb-01
 gb-02
 gb-03
+faces-01
+var-01
+squares-01
+it6-01
