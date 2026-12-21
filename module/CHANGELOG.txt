@@ -1,3 +1,13 @@
+0.1.478 (22 Dec 2026) - 12 Days: Join a game from the calendar
+- The 12 Days of Christmas window has a "Join a game" button beside Refresh: it opens the module's Join, to join
+  another player's game without going through the scenario browser (Mark: "I think we'll need a join button here").
+- The game boxes at the top of Santa's sack in the 12 Days banner open Find a copy (GMT and the other sellers), as
+  the "Napoleonics" lettering does (Mark).
+- Christmas Eve's tile names only the lessons (Christmas Eve has no battle), and Roliça is spelled as GMT spells it on
+  Day 1 too. The scenario search ignores accents: Rolica finds Roliça, Lutzen finds Lützen (core v0.111.0).
+- The banner's portrait is repainted (Mark): the Santa hat sits on his head in the painting's light, and a fuller
+  painted beard and moustache frame his face without hiding his mouth (art from tools/make_alpha12_art.py).
+
 0.1.477 (21 Dec 2026) - 12 Days: early testers, every lesson in the days' order, lesson fixes from the server
 - Early testers (Mark): with the early testers' code (Have a code?, until noon 23 Dec UK time) Christmas Eve's lessons
   open at once, and Christmas Day's battles once they are done; after that the code ends and the real calendar applies.

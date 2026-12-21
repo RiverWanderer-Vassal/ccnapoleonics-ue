@@ -95,6 +95,8 @@ public final class ScenarioBrowser extends JPanel {
    *  in full, filters and all, but cannot be started. Set by the module from the service's calendar. */
   public static java.util.function.IntPredicate dayOpen = d -> true;
   /** A 12 days battle whose day has not opened for this player: shown, not started. */
+  /** Accents dropped for the search (Rolica finds Roliça, Lutzen finds Lützen). */
+  static String fold(String s) { return java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}+", ""); }
   public static boolean notYet(String code) { Integer d = code == null ? null : DAYS.get(code); return d != null && !dayOpen.test(d); }
   /** "Day 3 (27 Dec)" for a battle of the 12 days. */
   static String dayText(int d) { return I18n.t("ui.browser.dayN", d, DAY_DATES.getOrDefault(d, "")); }
@@ -2168,7 +2170,7 @@ public final class ScenarioBrowser extends JPanel {
   }
 
   void rebuild() {
-    String q = search.getText().trim().toLowerCase(Locale.ROOT);
+    String q = fold(search.getText().trim().toLowerCase(Locale.ROOT));
     // the groups to open: those open now, or those of the last visit this session; at the first visit, none
     // (Mark, 10 Nov 2026: the list starts with its groups closed); while searching, all, so the matches show
     Set<String> keepOpen = tree.getModel() != null && tree.getModel().getRoot() instanceof DefaultMutableTreeNode && !restoring ? openGroups() : SESSION_TREE != null ? SESSION_TREE : Collections.<String>emptySet();
@@ -2190,7 +2192,7 @@ public final class ScenarioBrowser extends JPanel {
       String hay = (s.code + " " + s.name + " " + name(s) + " " + s.date + " " + date(s) + " " + s.commander.values() + " " + s.collection + " " + s.campaign + " " + s.designer + " " + s.sideName.values()
           + (c == null ? "" : " " + c[1] + " " + c[8] + " " + c[9] + " " + c[10] + " " + c[11] + " " + c[12] + " " + c[14] + " " + c[16]) + " " + String.join(" ", s.specialRules)
           + (it.l == null ? "" : " " + it.l.name + " " + it.l.date)).toLowerCase(Locale.ROOT);
-      if (!q.isEmpty() && !hay.contains(q)) continue;
+      if (!q.isEmpty() && !fold(hay).contains(q)) continue;
       if (!s.official && !fanToo.isSelected()) continue;
       if (formatFilter.getSelectedIndex() > 0 && format(s) != formatFilter.getSelectedIndex()) continue;
       if (lengthFilter.getSelectedIndex() > 0 && length(s) != lengthFilter.getSelectedIndex()) continue;

@@ -87,7 +87,8 @@ public final class AlphaAccess {
       { "ui.alpha.d.stateGames", "Open: finish {0} more game to open the next day" },
       { "ui.alpha.d.stateOpens", "Opens {0}" },
       { "ui.alpha.d.stateAfter", "Opens when the day before is done" },
-      { "ui.alpha.d.course", "The \"Using the module\" course ({0} lessons) and Roliça" },
+      { "ui.alpha.d.course", "The \"Using the module\" course ({0} lessons)" },
+      { "ui.alpha.d.join", "Join a game" },
       { "ui.alpha.d.soon", "any moment now" },
       { "ui.alpha.d.inDays", "in {0} d {1} h" },
       { "ui.alpha.d.inHours", "in {0} h {1} min" },
@@ -135,6 +136,10 @@ public final class AlphaAccess {
     void openCourse();
     /** Opens the scenario browser on this battle. */
     void play(String code);
+    /** Joins another player's game (the game's own Join), or null for no Join button (v0.111.0). */
+    default Runnable join() { return null; }
+    /** The Join button's words in the game's language, or null for ui.alpha.d.join. */
+    default String joinLabel() { return null; }
   }
   /** The game's side of the days window (set with {@link #days}), or null. */
   public static volatile DaysHost daysHost;

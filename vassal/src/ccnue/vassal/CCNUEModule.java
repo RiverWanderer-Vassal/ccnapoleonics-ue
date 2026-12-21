@@ -207,6 +207,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     // the trial's own introduction first (lesson alpha-00; Mark, 20 Dec 2026), not one of the lessons the server counts
     public void openCourse() { CCNUEModule m = getInstance(); if (m != null) m.showTutorial("alpha-00," + String.join(",", ALPHA_LESSONS.isEmpty() ? ccnue.ui.Training.CORE : ALPHA_LESSONS)); }
+    // Join a game from the calendar (Mark, 21 Dec 2026: "I think we'll need a join button here")
+    @Override public Runnable join() { return () -> { CCNUEModule m = getInstance(); if (m != null) m.joinGame(); }; }
+    @Override public String joinLabel() { return I18n.t("ui.join.title"); }
     public void play(String code) {
       CCNUEModule m = getInstance(); if (m == null) return;
       ccnue.ui.ScenarioBrowser.presetScenario(code); m.browseFromFront();

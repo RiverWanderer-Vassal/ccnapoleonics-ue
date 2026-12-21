@@ -158,6 +158,9 @@ public final class ChristmasBanner extends JComponent {
 
     double hh = DH - 24, ww = sack.getWidth() * hh / sack.getHeight();
     g.drawImage(sack, (int) (DW - ww - 8), 12, (int) ww, (int) hh, null);
+    // the game boxes at the top of the sack open Find a copy (Mark, 21 Dec 2026: "I was expecting a link to the "find a
+    // copy" panel here (on the boxes)")
+    links.add(new Object[]{new Rectangle2D.Double(DW - ww - 8 + ww * 0.08, 12, ww * 0.84, hh * 0.32), FIND});
     if (logo != null) {
       Composite c = g.getComposite(); g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.92f));
       g.drawImage(logo, 1063, 243, 58, 58, null); g.setComposite(c);

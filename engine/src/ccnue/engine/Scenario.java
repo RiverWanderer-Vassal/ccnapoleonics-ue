@@ -1246,7 +1246,7 @@ public final class Scenario {
       "campaign: Peninsular War 1808\n" +
       "designer: Richard Borg\n" +
       "official: yes\n" +
-      "name: Rolica (French First Position)\n" +
+      "name: Roliça (French First Position)\n" +
       "date: 17 August 1808\n" +
       "board: 13 9\n" +
       "side: TOP British BRITISH cards=6 first commander=Wellesley portrait=ldr_ENG_Wellington.png historical=hist_ENG_Wellington.jpg\n" +
