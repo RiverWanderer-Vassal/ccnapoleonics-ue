@@ -299,7 +299,7 @@ public final class LessonWindow implements Controller {
     // the practice exercises
     // ... and the module's controls for EPIC with 2 players (Mark, 19 Dec 2026: "Priority is a module tutorial for Epic 1 v 1"),
     // in the rule books' order: the Army expansions, GM&T (a prerequisite for EPIC and Grand Battles), EPIC, team play, Grand Battles
-    String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" }, { "armies", "ui.coach.courseArmies" }, { "gmt", "ui.coach.courseGmt" }, { "epic", "ui.coach.courseEpic" }, { "team", "ui.coach.courseTeam" }, { "gb", "ui.coach.courseGb" } };
+    String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" }, { "armies", "ui.coach.courseArmies" }, { "gmt", "ui.coach.courseGmt" }, { "epic", "ui.coach.courseEpic" }, { "team", "ui.coach.courseTeam" }, { "gb", "ui.coach.courseGb" }, { "variants", "ui.coach.courseVariants" } };
     Set<String> heads = new HashSet<>();
     for (String[] c : courses) {
       boolean any = false; for (Lesson l : all) if (l.course.equals(c[0])) any = true;

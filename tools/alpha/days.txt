@@ -1,20 +1,22 @@
-# The 12 days of Christmas alpha (Mark, 19 Dec 2026). tools/package.sh <ver> --alpha-days; tools/alpha/days.py.
-# start: Christmas Eve (day 0). Day 0: the core lessons that open Day 1 (ccnue.ui.Training.CORE; Mark, 20 Dec 2026: phased training,
-# each later battle asks for the lessons it uses: GM&T for the GMT deck and EPIC, each army's lesson, EPIC/Grand Battles).
-# Days 1-12: the scenarios each opens, in expansion order (British 17, Spanish, Russian, Austrian, Prussian 15 each,
-# 3 GMT each, the rest Community, all against the French; Epic Vimeiro on New Year's Day).
-# Roliça (B001, written into the code) opens with the tutorial on Christmas Eve: the lessons need a battle in the browser.
+# The 12 days of Christmas alpha (Mark, 19 Dec 2026; reworked 21 Dec 2026: "far too big for players to engage within the
+# time frame"). tools/package.sh <ver> --alpha-days; tools/alpha/days.py.
+# Christmas Eve (day 0): lessons only, no battle (Roliça is listed for the lessons but starts on Day 1).
+# Days 1-8: one game box a day (Base Game, Expansions 1-5; Expansion 6 a standard battle + an Epic; Expansion 7 an Epic +
+# a Grand Battle) and one Community battle with the same army. Days 9-12: Community battles, one for each designer, and
+# the variants from the most official to the least: the designer's updated card faces (Richard Borg), the Community army
+# variants (Spanish Late War, Russian Suvorov), robust squares (Mark Benson's battle notes), Inspired Tacticians v6. Every Community designer once; Michael Dippel (the most prolific) a second.
+# "@lesson" on a day: the lessons for what the day brings, asked for before any of its battles (ccnue.ui.Training).
 start 2026-12-24
 0 module-02 module-05 module-05b module-06 module-10
-1 B007
-2 B004 B010
-3 CK01 LC01 PD01
-4 WO01 PM03 EA01 KB01
-5 MM05 PD03 PD04 PM02 PM04
-6 WO02 WO03 S101 S102 S103 JH01
-7 PM01 PF04 JM02 PF07 WO04 PD02 EA02
-8 EPIC02 KB02 MD08 JM01 NC03 R201 R202 R203
-9 MM16 BH02 ML01 PS06 BH14 KP02 KP03 PF03 PS01
-10 BH09 GG01 KP01 A301 A302 A303 MM11 MB02 YK01 BH01
-11 BH03 BH11 DM01 GG07 MB03 SS01 TC01 MD12 P401 P402 P403
-12 MB01 BH04 BH08 BH05 BH06 BH07 BH10 BH12 BH13 BH15 MD23 MM14
+1 B001 LC01
+2 S107 FG01
+3 R214 MD07
+4 A303 MM06
+5 P414 BH04
+6 M502 PD03
+7 E605 EPIC02 JM02
+8 EPIC16 GB07 AC02
+9 @faces-01 PS04 ML01 TC01 PD02 EA01
+10 @var-01 PF04 KP02 WO04 PM04 CK01
+11 @squares-01 KB01 YK01 SS01 DM01 AK01
+12 @it6-01 EPIC21 MB02 JH01 HR01 MD20

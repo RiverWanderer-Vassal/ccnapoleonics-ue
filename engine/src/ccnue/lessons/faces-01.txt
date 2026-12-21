@@ -1,0 +1,31 @@
+# Course "Variants and options": the designer's updated card faces (Mark, 21 Dec 2026: "designer updates ... I just meant
+# the card face changes"; Classic is the module's default "at least until an official announcement"). Our own words.
+lesson: faces-01
+course: variants
+title: The designer's updated cards
+rules: Using the module: variants and options
+where: module
+
+step:
+open: browser
+say: Richard Borg, the game's designer, has suggested updated wording for two cards: <b>Short Supply</b> (the Command
+say: card, and the Tactician card in Generals, Marshals &amp; Tacticians) and <b>Call Forward Reserves</b>. The module
+say: plays the cards as published, <b>Classic</b>, unless you choose otherwise. Choose any battle in the list.
+wait: browser.select
+todo: Click a battle in the list.
+
+step:
+point: name:coach.browser.faces
+say: The <b>Card faces</b> list, in the Cards box, chooses: <b>Classic</b>, <b>Updated Design</b> (both cards
+say: updated) or <b>Custom</b> (tick the cards you want updated). Hover over a card's picture to read either face. The
+say: rules follow the face in use, in the game and in the bot's play.
+wait: browser.faces
+todo: Choose <b>Updated Design</b> in the Card faces list.
+
+try:
+say: Choose <b>Custom</b>, tick only <b>Short Supply</b>, then press <b>Finish</b>. Set the list back to Classic
+say: whenever you like: each battle starts with the faces in the module's Settings.
+point: name:coach.browser.faces
+goal: seen browser.faces
+hint: The Card faces list is under the Command deck list, in the Cards box.
+success: You can play the designer's updated cards in any battle.

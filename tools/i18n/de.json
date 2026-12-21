@@ -4194,6 +4194,7 @@
  "ui.coach.courseGmt": "Das Modul benutzen: Generals, Marshals & Tacticians",
  "ui.coach.courseArmies": "Das Modul benutzen: Armee-Erweiterungen",
  "ui.coach.nextBlocked": "Der nächste Schritt braucht etwas, das du seitdem geändert oder ausgeblendet hast: stelle es wieder her, um weiterzumachen.",
+ "ui.coach.courseVariants": "Das Modul benutzen: Varianten und Optionen",
  "ui.log.v4.noSetup": "Kein _v4-Protokoll für diese Partie: {1} hat keinen Aufbau für Szenario {0}.",
  "ui.log.v4.failed": "Das _v4-Protokoll konnte nicht geschrieben werden: {0}",
  "ui.log.v4.written": "Protokoll für das CCN-v4-Modul geschrieben: {0}",

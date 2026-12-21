@@ -10,9 +10,10 @@ where: module
 
 step:
 open: browser
-say: Welcome to the <b>12 Days of Christmas</b> trial of the module. Over twelve days the battles open a few at a time:
-say: one on Christmas Day, two on the second day, and so on to twelve on Twelfth Night, 78 in all. Christmas Eve is for
-say: these lessons.
+say: Welcome to the <b>12 Days of Christmas</b> trial of the module. Christmas Eve is for these lessons. Then, from
+say: Christmas Day, each day opens a game box: the Base Game, each expansion in turn, EPIC and the Grand Battles, each
+say: with a Community battle for the same army. From the ninth day, Community battles from every designer, and the
+say: variants: the designer's updated cards, the army variants, robust squares and Inspired Tacticians.
 
 step:
 say: Each day opens at midnight in Lapland, which is 10 pm the evening before in the UK. A day opens for you once its
@@ -24,8 +25,8 @@ step:
 point: name:coach.browser.list
 say: The browser lists every battle of the 12 days, grouped by day. Search, the filters and every grouping find them
 say: all. A battle whose day has not opened for you shows only its name, date, armies and the day it opens: its map,
-say: tours and <b>Start</b> come when its day opens. To see everything the browser can show, look at a battle that is
-say: open, such as Roliça.
+say: tours and <b>Start</b> come when its day opens. <b>Roliça</b>, Christmas Day's battle, shows in full from
+say: tonight, so the lessons have a battle to look at: you can start it on Christmas Day.
 
 step:
 say: The <b>12 Days of Christmas</b> window opens first each time you start the module. It shows your calendar: what
@@ -33,8 +34,9 @@ say: is open, what you have done and what opens next. <b>Tools › Alpha access�
 say: needs you signed in with Discord, so the server knows whose progress it is (deleted by 6 April 2027).
 
 step:
-say: Before a battle that uses something new (the Tactician cards, another army's rules, an Epic battlefield) the
-say: module asks you to take the short lesson for it first. That is the training path the full release will have too.
+say: Before a battle that uses something new (the Tactician cards, another army's rules, an Epic battlefield, a
+say: variant) the module asks you to take the short lesson for it first. That is the training path the full release
+say: will have too.
 
 step:
 say: <b>Please tell us what you find.</b> In a game, press <b>F8</b> to write a comment on the action just made: it

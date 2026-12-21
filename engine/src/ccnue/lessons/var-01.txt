@@ -1,0 +1,31 @@
+# Course "Variants and options": the Community army variants, Spanish Late War and Russian Suvorov (Mark, 21 Dec 2026:
+# "show case ... SUV & LW variants"; off by default). Our own words.
+lesson: var-01
+course: variants
+title: Army variants: Late War Spanish and Suvorov Russians
+rules: Using the module: variants and options
+where: module
+
+step:
+open: browser
+say: Two Community <b>army variants</b> change some of an army's units: the <b>Spanish Late War</b> army, for the
+say: better trained Spanish units of the later war, and the <b>Russian Suvorov</b> army, for Russian infantry trained
+say: in Suvorov's way. The variant's unit values are used, and its player aid replaces the official one. Choose a battle
+say: with Spanish or Russian units, such as Alcañiz or Polotsk.
+wait: browser.select
+todo: Click a battle with Spanish or Russian units.
+
+step:
+point: name:coach.browser.community
+say: The variants are with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. A
+say: variant is offered only where its army is in the battle, and each battle starts with it off.
+wait: browser.community
+todo: Open <b>Community rules…</b> in the Rules box.
+
+try:
+say: Tick the army variant this battle offers, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+say: own reference card.
+point: name:coach.browser.community
+goal: seen browser.variant
+hint: Open Community rules… in the Rules box: the variants are at the foot of the list. Choose a battle with Spanish or Russian units if none is offered.
+success: Late War and Suvorov: tick one for any battle where that army fights.

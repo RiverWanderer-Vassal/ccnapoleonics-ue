@@ -1,0 +1,29 @@
+# Course "Variants and options": robust squares, "Squares hold against cavalry" (SQUARE_ADJ, Mark Benson's battle notes;
+# Mark, 21 Dec 2026: "show case ... robust squares"; off by default). Our own words.
+lesson: squares-01
+course: variants
+title: Robust squares
+rules: Using the module: variants and options
+where: module
+
+step:
+open: browser
+say: In the published rules a square is a desperate measure. Mark Benson's battle notes make squares more robust:
+say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
+say: cavalry, Combined Arms included. Choose any battle in the list.
+wait: browser.select
+todo: Click a battle in the list.
+
+step:
+point: name:coach.browser.community
+say: It is one of the <b>Community rules</b>, in the battle's <b>Rules</b> box, and off unless you tick it. Hover over
+say: each rule in the list to read it.
+wait: browser.community
+todo: Open <b>Community rules…</b> in the Rules box.
+
+try:
+say: Tick <b>Squares hold against cavalry</b>, then press <b>Finish</b>.
+point: name:coach.browser.community
+goal: seen browser.opt.SQUARE_ADJ
+hint: Open Community rules… in the Rules box: Squares hold against cavalry is in the list.
+success: Robust squares: tick them for any battle with cavalry to face.
