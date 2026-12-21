@@ -30,6 +30,8 @@ import javax.swing.border.EmptyBorder;
  */
 public final class ChristmasBanner extends JComponent {
   static final int DW = 1200, DH = 340;
+  /** Not a web address: the Find a copy window. */
+  static final String FIND = "find:";
   static final String GMT_BASE = "https://www.gmtgames.com/p-1251-commands-colors-napoleonics.aspx",
       GMT_HOME = "https://www.gmtgames.com/", VASSAL_HOME = "https://vassalengine.org/",
       MODULE_PAGE = "https://vassalengine.org/library/projects/Commands__Colors_Napoleonics";
@@ -55,7 +57,7 @@ public final class ChristmasBanner extends JComponent {
     setToolTipText("");
     MouseAdapter m = new MouseAdapter() {
       @Override public void mouseMoved(MouseEvent e) { setCursor(Cursor.getPredefinedCursor(link(e.getPoint()) != null ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR)); }
-      @Override public void mouseClicked(MouseEvent e) { String u = link(e.getPoint()); if (u != null) open(u); }
+      @Override public void mouseClicked(MouseEvent e) { String u = link(e.getPoint()); if (FIND.equals(u)) GmtBoxes.show(ChristmasBanner.this); else if (u != null) open(u); }
     };
     addMouseListener(m); addMouseMotionListener(m);
   }
@@ -91,7 +93,7 @@ public final class ChristmasBanner extends JComponent {
     return null;
   }
   @Override public String getToolTipText(MouseEvent e) {
-    String u = link(e.getPoint()); if (u != null) return u;
+    String u = link(e.getPoint()); if (FIND.equals(u)) return I18n.t("ui.box.find"); if (u != null) return u;
     double s = scale(), x = (e.getX() - ox()) / s, y = e.getY() / s;
     return bustBox.contains(x, y) ? "<html>Robert Lefèvre, Napoleon in the uniform of a colonel of the Chasseurs of the Guard (1809), public domain.<br>"
         + "Santa hat after a photograph by Vanessa Kay (CC BY 3.0); beard after a Library of Congress Santa (public domain).</html>" : null;
@@ -133,7 +135,9 @@ public final class ChristmasBanner extends JComponent {
     double w1 = g.getFontMetrics().getStringBounds(t1, g).getWidth();
     double sh = 70, sw = script.getWidth() * sh / script.getHeight(), sx = x0 + w1 + 10, sy = 108 - sh * 0.64;
     g.drawImage(script, (int) sx, (int) sy, (int) sw, (int) sh, null);
-    links.add(new Object[]{new Rectangle2D.Double(sx, sy, sw, sh), GMT_BASE});
+    // the module's Find a copy, with GMT's and the other sellers' links (Mark, 21 Dec 2026: "the page with the buy links
+    // from 3rd party sites as well. I mean that one")
+    links.add(new Object[]{new Rectangle2D.Double(sx, sy, sw, sh), FIND});
 
     g.setFont(bold.deriveFont(26f)); g.setColor(CREAM); g.drawString("Ultimate Edition for Vassal", x0, 152);
 
