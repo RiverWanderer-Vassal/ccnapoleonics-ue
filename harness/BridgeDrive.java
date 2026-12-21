@@ -89,10 +89,11 @@ public class BridgeDrive {
         if (d.side == ue) {
           Action rec = V4Opp.choose(u, rnd);
           if (rec == null) { System.out.println("UE: no move at " + d.kind); break; }
-          host.send("ACT " + rec.encode()); opp.send("ACT " + rec.encode());
+          host.send("ACT " + rec.encode());
           u.applyRecorded(rec); done++;
           System.out.println("UE  " + rec.encode());
           if (host.await(180_000, "V4ROOM done", "V4ROOM bridge refused") == null) System.out.println("  (no answer from the bridge)");
+          opp.send("ACT " + rec.encode());   // the v4 player sees the step once it is done in v4 (a battle back's hits before its End Turn)
           continue;
         }
         // the v4 player's steps: its own, then the bridge reads them from the room's log
