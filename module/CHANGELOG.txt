@@ -16,6 +16,9 @@
 - No more automatic flag answers for the v4 player: UE waits until they retreat or use v4's "ignore N flags". The one
   pause kept is v4's own: a few seconds for First Strike before your dice are rolled, and after your attack, when the
   v4 player has taken their hits and v4's board stays quiet without a battle back, play goes on (said in v4's chat).
+- A short roll by the v4 player is not just counted as misses: UE asks for the missing dice in v4's chat (saying how
+  many dice the attack rolls and why) and waits for them; dice they then add count, and if they answer in chat or
+  play on without them, the missing dice count as misses with a Rules note, as before (Mark, 21 Dec 2026).
 - The room window's button is now "Leave the room" (Mark: a Vassal room is not closed, it lasts while anyone is in it).
 
 0.1.465 (21 Dec 2026) - Play a v4 player from UE (live test build)

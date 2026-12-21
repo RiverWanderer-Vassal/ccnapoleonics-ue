@@ -120,6 +120,7 @@ final class V4Bridge {
   /** Battle back: how long v4's board must be quiet, with no roll back, before play goes on (-Dv4room.bbMs). */
   static final long BB_MS = Long.getLong("v4room.bbMs", 15000);
   long logMoved;
+  String askedDice;
   /** Nothing new in the room: an attack the v4 player has let pass is made without a reaction. */
   void idle() throws Exception {
     if (!started) return;
@@ -178,6 +179,13 @@ final class V4Bridge {
       state(h, g);
     }
     if (r.waiting != null) V4Room.say("waiting " + r.waiting);
+    if (r.askDice != null && !r.askDice.equals(askedDice)) {   // a short roll: the missing dice asked for in v4's chat
+      askedDice = r.askDice;
+      String[] x = r.askDice.split("\\|", -1); int due = Integer.parseInt(x[2]), got = Integer.parseInt(x[3]), k = due - got;
+      String text = "the " + x[1] + " rolls " + due + " dice here" + (x[4].isEmpty() ? "" : " (" + x[4] + ")") + " and " + got + (got == 1 ? " was" : " were") + " rolled: please roll the " + (k == 1 ? "missing die" : k + " missing dice");
+      p.onEdt(() -> { p.say(ue, text); return null; });
+      V4Room.say("note bridge: asked for " + k + " missing dice");
+    }
     for (String n : r.notes) if ((n.contains("Rules note") || n.contains("bridge:") || n.contains("refused")) && saidNotes.add(n)) V4Room.say("note " + n);
   }
 

@@ -50,6 +50,9 @@ public final class V4Replay {
     public int steps;
     /** The bridge: what the reading waits for ("ue <decision>": the UE player; "v4 <decision>": the v4 player), or null. */
     public String waiting;
+    /** Live: the v4 player's attack rolled fewer dice than the rules give and the log has not gone past it: the dice
+     *  to ask for in chat ("<roll step>|<unit>|<dice due>|<rolled>|<why>"), null otherwise (Mark, 21 Dec 2026). */
+    public String askDice;
     /** The bridge: UE answers taken from the queue. */
     public int queueUsed;
     /** The bridge: the history at the start of the last turn read, the log's step just before it, and the UE answers
@@ -512,6 +515,29 @@ public final class V4Replay {
     for (Face x : new Face[] { Face.ARTILLERY, Face.CAVALRY, Face.INFANTRY }) if (!arms.contains(x.name())) return x;
     return null;
   }
+  /** Live: the v4 player's last attack rolled short, nothing after it yet: the reading waits for the missing dice, which
+   *  UE asks for in v4's chat (Mark, 21 Dec 2026); a top-up after that request is agreed, and play going on without it
+   *  leaves the missing dice as misses. */
+  boolean shortWait(Turn t, Fight f) {
+    if (!live || ueSide == null || t.side == ueSide || f == null || f.attackRoll == null || f.attack == null || f.target == null || ended(t)) return false;
+    if (t.fights.indexOf(f) != t.fights.size() - 1) return false;
+    for (Roll r : f.rolls) if (r != f.attackRoll && !r.check && r.side == f.attackRoll.side && r.ev.step > f.attackRoll.ev.step) return false;
+    for (V4Turns.Ev e : log.talk) {   // the v4 player answered in chat (the roll stands as it is, or a top-up refused)
+      if (e.text == null || e.step <= f.attackRoll.ev.step) continue;
+      java.util.regex.Matcher m = PCHAT.matcher(e.text.trim());
+      if (m.matches() && sideOf(m.group(2)) == t.side && !m.group(3).trim().isEmpty()) return false;
+    }
+    Piece a = at(f.attack.hex, t.side);
+    if (a == null || a.isLeader()) return false;
+    try {
+      java.util.List<Object> why = new java.util.ArrayList<>(); int n = ccnue.engine.Combat.diceWhy(g, a, f.target.hex, why);
+      int got = f.attackRoll.ev.faces.size();
+      if (n <= got) return false;
+      String w = why.stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(", "));
+      res.askDice = f.attackRoll.ev.step + "|" + a.label() + "|" + n + "|" + got + "|" + w;
+      return true;
+    } catch (RuntimeException e) { return false; }
+  }
   /** The rule for a short roll, with the dice the unit rolls here and why (Mark, 9 Dec 2026: notes must be specific). */
   String underWhy(Piece a, Fight f) {
     String plain = "a unit rolls more dice here than the log shows; the missing dice count as misses";
@@ -938,6 +964,7 @@ public final class V4Replay {
         // roll the UE player's answer is no reaction (one UE sent is taken with it); the dice are the log's
         if (mine && d.kind == Decision.Kind.RESPOND && t.side != ueSide && d.options.contains("NONE") && fight != null && fight.attackRoll != null
             && !reaction(head, d)) {
+          if (open && shortWait(t, fight)) { res.waiting = "v4 dice"; stopped = true; break; }   // the missing dice first
           if (head != null && head.startsWith("RESPOND|NONE")) { ueQueue.pollFirst(); res.queueUsed++; }   // (a later answer, battle back, waits its turn)
           if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
           if (!tryApply(new Action(Action.Type.RESPOND, "NONE"))) { ok = false; break; }
@@ -1038,6 +1065,7 @@ public final class V4Replay {
     }
     if ((ph == Game.Phase.ORDER || ph == Game.Phase.MOVE) && t.fights.isEmpty()) return true;   // still moving: no fight marked yet
     if (d.kind == Decision.Kind.COMBAT && fightIx >= doneFights(t)) return true;                // the next fight is not over in the log yet
+    if (d.kind == Decision.Kind.COMBAT && fightIx < t.fights.size() && shortWait(t, t.fights.get(fightIx))) { res.waiting = "v4 dice"; return true; }
     if (d.kind == Decision.Kind.BONUS_ATTACK && fightIx >= doneFights(t)) return true;
     if (ph == Game.Phase.END) return true;                                                      // the turn's end has not come
     if (d.kind == Decision.Kind.LEADER_CHECK && nextCheck(t, d.side) == null && (fight == null || t.fights.indexOf(fight) >= t.fights.size() - 1))
