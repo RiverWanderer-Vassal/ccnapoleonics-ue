@@ -1,3 +1,8 @@
+0.1.474 (21 Dec 2026) - Double-click a v4 room to play in it
+- Join › Legacy (v4): double-clicking a room now plays in it (Play in this room), with the side chosen beside "Your side
+  in v4"; before, it started Watch, which puts no battle on the board (Mark's test of the alpha: "ain't happening").
+  Watch is still its own button.
+
 0.1.473 (21 Dec 2026) - 12 Days: the v4 connection for developers
 - In the 12 Days of Christmas alpha, Join's "Legacy (v4)" tab (Rejoin, Play in this room, Host a v4 game, Watch) is
   shown only to a developer: an account that entered a developer code under Have a code? in the 12 Days window
