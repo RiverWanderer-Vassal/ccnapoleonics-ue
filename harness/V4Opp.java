@@ -47,7 +47,7 @@ public class V4Opp {
     for (int i = 0; i < 150 && !sc.isConnected(); i++) Thread.sleep(200);
     if (!sc.isConnected()) throw new IOException("could not connect");
     V4Room.join(p, sc, room);
-    p.bridgeSide = p.hostSide;
+    p.bridgeSide = p.hostSide; p0side = p.hostSide;
     p.as(p.hostSide);
     p.hostOpeningHand();
     say("ready");
@@ -71,6 +71,13 @@ public class V4Opp {
           String e = line.substring(4).trim(); if (e.startsWith("*")) e = e.substring(1);
           p.followed(Action.decode(e));
         } else if (line.equals("PLAY")) {
+          // a new turn of its own: v4 must have the other player's End Turn first (a v4 player sees it come)
+          if (p.g.active() == p.hostSide && p.g.decision() != null && p.g.decision().kind == Decision.Kind.PLAY_CARD)
+            for (int w = 0; w < 50; w++) {
+              Object act = p.onEdt(() -> { VASSAL.build.module.properties.MutableProperty mp = VASSAL.build.module.properties.MutableProperty.Util.findMutableProperty("gActiveSide", Collections.singletonList(GameModule.getGameModule())); return mp == null ? null : mp.getPropertyValue(); });
+              if (act == null || p.v4side.get(p.hostSide).equals(act)) break;
+              Thread.sleep(200);
+            }
           for (int k = 0; k < 200; k++) {
             Decision d = p.g.decision();
             if (d != null && d.side != p.hostSide && d.kind == Decision.Kind.RESPOND && d.options.contains("NONE") && p.g.active() == p.hostSide) {
@@ -124,6 +131,7 @@ public class V4Opp {
   }
 
   /** What two copies of a game disagree on: units, hands, banners, whose turn. */
+  static Side p0side;
   static List<String> diff(Game a, Game b) {
     List<String> l = new ArrayList<>();
     if (a == null) return l;
@@ -134,6 +142,7 @@ public class V4Opp {
       if (!Objects.equals(q.hex, r.hex) || q.blocks != r.blocks || q.gone != r.gone) l.add(q.label() + " " + q.hex + "/" + q.blocks + (q.gone ? " gone" : "") + " vs " + r.hex + "/" + r.blocks + (r.gone ? " gone" : ""));
     }
     for (Side s : Side.values()) {
+      if (s != p0side) continue;   // the other player's hand: not the v4 player's to know (its copy draws with its own seeds)
       List<Card> x = new ArrayList<>(a.hand(s)), y = new ArrayList<>(b.hand(s)); Collections.sort(x); Collections.sort(y);
       if (!x.equals(y)) l.add("hand " + s + " " + x + " vs " + y);
       if (a.banners(s) != b.banners(s)) l.add("banners " + s + " " + a.banners(s) + " vs " + b.banners(s));

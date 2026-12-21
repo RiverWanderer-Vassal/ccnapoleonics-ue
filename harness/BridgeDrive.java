@@ -113,6 +113,7 @@ public class BridgeDrive {
           Decision e = u.decision();
           if (e == null || u.phase() == Game.Phase.OVER) break;
           if (e.side == ue && u.historySize() >= h0 + did) break;   // (all the v4 player did passed on first)
+          if (did == 0 && u.historySize() > h0) break;   // the v4 player let the attack come: the bridge's no reaction, then its turn again
           // an answer that ended the UE player's turn: on once the bridge shows the v4 player's own turn begun
           if (turnover && u.historySize() >= h0 + did && e.kind == Decision.Kind.PLAY_CARD && u.active() == e.side) break;
           String l = host.await(2_000, "V4ROOM act", "V4ROOM state", "V4ROOM note", "V4ROOM waiting");
@@ -123,13 +124,13 @@ public class BridgeDrive {
           else if (l.startsWith("V4ROOM waiting")) System.out.println("  " + l);
         }
         Decision e = u.decision();
-        if (e != null && e.side != ue && u.phase() != Game.Phase.OVER && !(turnover && e.kind == Decision.Kind.PLAY_CARD)) { System.out.println("STUCK waiting for the bridge at " + e.kind + " " + e.side); stuck++; break; }
+        if (e != null && e.side != ue && u.phase() != Game.Phase.OVER && !(turnover && e.kind == Decision.Kind.PLAY_CARD) && !(did == 0 && u.historySize() > h0)) { System.out.println("STUCK waiting for the bridge at " + e.kind + " " + e.side); stuck++; break; }
         // the v4 player's copy against the bridge's reading
         Path f = w.resolve("u-" + (++oppTurns) + ".txt");
         StringBuilder b = new StringBuilder("SCENARIO " + u.scenario.code + "\nTEXT " + Base64.getEncoder().encodeToString(u.scenario.source.getBytes(StandardCharsets.UTF_8)) + "\n");
         for (String x : u.encodedHistory()) b.append("H ").append(x).append('\n');
         Files.write(f, b.toString().getBytes(StandardCharsets.UTF_8));
-        opp.send("STATE " + f);
+        opp.send((did == 0 ? "SYNC " : "STATE ") + f);   // (nothing of its own to compare: the bridge's no reaction it has not seen)
         for (String l; (l = opp.await(60_000, "V4OPP diff", "V4OPP adopted")) != null && !l.startsWith("V4OPP adopted"); ) { diffs++; System.out.println("  DIFF " + l.substring(11)); }
       }
       System.out.println("RESULT steps " + done + " v4 turns " + oppTurns + " diffs " + diffs + " notes " + notes + " stuck " + stuck + " | T" + u.turnNumber() + " " + u.phase());

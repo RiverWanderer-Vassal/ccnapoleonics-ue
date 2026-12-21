@@ -383,6 +383,13 @@ public class V4Play {
   /** Acts as that side's player from here on (Vassal's user id, name and side). */
   /** In a live room (the bridge): the only side this player holds; it never acts as the other player. */
   Side bridgeSide;
+  /** v4's own idea of whose turn it is (its global property gActiveSide), or null. */
+  String v4Active() throws Exception {
+    return (String) onEdt(() -> {
+      VASSAL.build.module.properties.MutableProperty mp = VASSAL.build.module.properties.MutableProperty.Util.findMutableProperty("gActiveSide", Collections.singletonList(GameModule.getGameModule()));
+      Object v = mp == null ? null : mp.getPropertyValue(); return v == null ? null : v.toString();
+    });
+  }
   void as(Side s) {
     if (s == me) return;
     if (bridgeSide != null && s != bridgeSide) { if (me == bridgeSide) return; s = bridgeSide; }
