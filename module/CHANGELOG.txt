@@ -1,3 +1,12 @@
+0.1.477 (21 Dec 2026) - 12 Days: early testers, every lesson in the days' order, lesson fixes from the server
+- Early testers (Mark): with the early testers' code (Have a code?, until noon 23 Dec UK time) Christmas Eve's lessons
+  open at once, and Christmas Day's battles once they are done; after that the code ends and the real calendar applies.
+- With a code (early testers, developers), Help › Tutorial lists every lesson in the order the 12 Days bring them:
+  Christmas Eve, then each day's new lessons, then the rest under their courses. Each lesson's battle can be looked at
+  before its day; it still starts only on its day.
+- The lessons' texts come from the server when they have changed (one small file, asked once a start), so a wording
+  or step fix during the 12 Days needs no new module. A text that does not read falls back to the module's own.
+
 0.1.476 (21 Dec 2026) - End turn before the draw; Short Supply mark goes on time
 - Every new game: when a turn's play is over, its player presses End turn (draw) before the card is drawn. Until then
   Back can still take back the last step (a Short Supply placement, a move), which a card draw never allows. The computer

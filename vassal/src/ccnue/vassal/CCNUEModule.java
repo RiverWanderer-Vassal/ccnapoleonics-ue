@@ -104,6 +104,68 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
     return st != null && st.json != null && st.json.matches("(?s).*\"developer\"\\s*:\\s*true.*");
   }
+  /** In the 12 Days alpha, whether the service gives this player every lesson in the days' order: a code holder (early
+   *  testers, Mark, developers; Mark, 21 Dec 2026: "an unrestricted release of all the tutorials, also accessible to
+   *  testers, including me on my existing code"). */
+  static boolean alphaTutorials() {
+    ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
+    return st != null && st.json != null && st.json.matches("(?s).*\"tutorials\"\\s*:\\s*true.*");
+  }
+  /** The lessons as the 12 Days bring them: Christmas Eve's, then each day's new ones (what its battles ask for, as the
+   *  training path asks for them before a battle starts). */
+  static List<Map.Entry<String, List<String>>> alphaDayPlan() {
+    List<Map.Entry<String, List<String>>> out = new ArrayList<>();
+    List<String> eve = new ArrayList<>(); eve.add("alpha-00"); eve.addAll(ALPHA_LESSONS.isEmpty() ? ccnue.ui.Training.CORE : ALPHA_LESSONS);
+    out.add(new java.util.AbstractMap.SimpleEntry<>(I18n.t("ui.browser.day0", ccnue.ui.ScenarioBrowser.DAY_DATES.getOrDefault(0, "")), eve));
+    Map<String, Scenario> byCode = new HashMap<>();
+    for (String t : allTexts()) try { Scenario sc = Scenario.parse(t); byCode.putIfAbsent(sc.code, sc); } catch (RuntimeException e) { }
+    Map<Integer, List<String>> days = new TreeMap<>();
+    for (Map.Entry<String, Integer> e : ccnue.ui.ScenarioBrowser.DAYS.entrySet()) {
+      List<String> dl = ALPHA_DAY_LESSONS.getOrDefault(e.getKey(), java.util.Collections.emptyList());
+      Scenario sc = byCode.get(e.getKey());
+      List<String> ids = sc == null ? dl : ccnue.ui.Training.needed(sc, false, java.util.Collections.emptySet(), dl);
+      List<String> day = days.computeIfAbsent(e.getValue(), k -> new ArrayList<>());
+      for (String id : ids) if (!day.contains(id)) day.add(id);
+    }
+    for (Map.Entry<Integer, List<String>> e : days.entrySet())
+      out.add(new java.util.AbstractMap.SimpleEntry<>(I18n.t("ui.browser.dayN", e.getKey(), ccnue.ui.ScenarioBrowser.DAY_DATES.getOrDefault(e.getKey(), "")), e.getValue()));
+    return out;
+  }
+  /** The lessons' texts from the server (Mark, 21 Dec 2026: "put wording and step fixes on the server, as long as my
+   *  cost-free use is not put at risk"): one small zip, asked for once a start and only fetched when it changed. */
+  static final String LESSONS_ZIP = "lessons.zip";
+  static void alphaLessonsFromCache() {
+    java.io.File f = new java.io.File(ccue.vassal.AlphaDays.cacheDir("CCNue"), LESSONS_ZIP);
+    if (!f.isFile()) return;
+    Map<String, String> texts = new HashMap<>();
+    try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(f)) {
+      for (java.util.Enumeration<? extends java.util.zip.ZipEntry> en = z.entries(); en.hasMoreElements(); ) {
+        java.util.zip.ZipEntry e = en.nextElement(); String n = e.getName().replaceAll("^.*/", "");
+        if (e.isDirectory() || !n.matches("[A-Za-z0-9_-]+\\.txt") || e.getSize() > 200_000) continue;
+        try (InputStream in = z.getInputStream(e)) { texts.put("ccnue/lessons/" + n, new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)); }
+      }
+    } catch (Exception e) { LOG.info("CCNue: alpha: lessons from the server not read: " + e.getMessage()); return; }
+    if (!texts.isEmpty()) ccnue.engine.LessonGame.override = texts::get;
+  }
+  /** Asks the server for newer lesson texts (off the event thread). */
+  static void alphaLessonsFetch() {
+    try {
+      java.io.File dir = ccue.vassal.AlphaDays.cacheDir("CCNue"), f = new java.io.File(dir, LESSONS_ZIP);
+      String have = "";
+      if (f.isFile()) { java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256"); for (byte b : md.digest(java.nio.file.Files.readAllBytes(f.toPath()))) have += String.format("%02x", b); }
+      String secret = ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current());
+      String body = "{\"module\":\"CCNue\",\"secret\":\"" + secret + "\",\"have\":\"" + have + "\"}";
+      java.net.http.HttpResponse<byte[]> r = java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(5)).build().send(
+          java.net.http.HttpRequest.newBuilder(java.net.URI.create(ccue.vassal.DiceService.url.replaceAll("/+$", "") + "/alpha/lessons"))
+              .timeout(java.time.Duration.ofSeconds(15)).header("content-type", "application/json").POST(java.net.http.HttpRequest.BodyPublishers.ofString(body)).build(),
+          java.net.http.HttpResponse.BodyHandlers.ofByteArray());
+      if (r.statusCode() != 200 || r.body() == null || r.body().length == 0 || r.body().length > 5_000_000) return;
+      dir.mkdirs(); java.io.File tmp = new java.io.File(dir, LESSONS_ZIP + ".new");
+      java.nio.file.Files.write(tmp.toPath(), r.body());
+      java.nio.file.Files.move(tmp.toPath(), f.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+      alphaLessonsFromCache();
+    } catch (Exception e) { LOG.info("CCNue: alpha: lessons not fetched: " + e.getMessage()); }
+  }
   static synchronized ccue.vassal.AlphaDays alphaDays() {
     if (!alphaDaysRead) { alphaDaysRead = true;
       String t = null;
@@ -112,6 +174,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         alphaDays = new ccue.vassal.AlphaDays("CCNue", ccue.vassal.AlphaDays.cacheDir("CCNue"), ccue.vassal.AlphaContent.get());
         ccue.vassal.AlphaAccess.days = alphaDays;
         ccue.vassal.AlphaAccess.daysHost = new AlphaDaysHost();
+        ccnue.ui.LessonWindow.dayPlan = () -> alphaTutorials() ? alphaDayPlan() : null;
+        alphaLessonsFromCache();
         ccue.vassal.AlphaDays ad = alphaDays;   // a day's battles start once the service says it is open to this player
         ccnue.ui.ScenarioBrowser.dayOpen = d -> { ccue.vassal.AlphaDays.Status st = ad.last(); return st != null && st.open(d); };
         java.time.LocalDate start = null;
@@ -1635,6 +1699,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   void alphaAtStart() {
     if (!alpha() || alphaChecked || GraphicsEnvironment.isHeadless()) return;
     alphaChecked = true; ccue.vassal.AlphaDays d = alphaDays();   // the days calendar known to core before it asks
+    new Thread(CCNUEModule::alphaLessonsFetch, "ccnue-alpha-lesson-texts").start();
     Runnable open = () -> ccue.vassal.AlphaAccess.checkAtStart("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged);
     // the trial's lessons done on this computer but not counted by the server (sent while offline, or from an earlier
     // build) are told again first, so the 12 Days window shows them (Mark, 20 Dec 2026: "I did movement lesson but it

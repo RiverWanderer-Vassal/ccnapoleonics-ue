@@ -289,6 +289,10 @@ public final class LessonWindow implements Controller {
   /** The same, starting the first lesson not yet done of {@code course} ("module", "base") at once when it is given: the
    *  Start here window's steps go straight into their course (Mark, 13 Dec 2026: "make sure it flows smoothly"), and
    *  {@code back} runs when the list is closed (back to Start here, with the step ticked). */
+  /** The 12 Days order (Mark, 21 Dec 2026: "an unrestricted release of all the tutorials ... accessible in the order in
+   *  which the 12 days programme will sequence them"): each day's heading with the lessons it brings, or null (the
+   *  courses as usual). The lessons in no day follow under their courses. */
+  public static volatile java.util.function.Supplier<List<Map.Entry<String, List<String>>>> dayPlan;
   public static void showCourses(Window owner, Set<String> done, Consumer<String> markDone, String course, Runnable back) {
     if (course == null && ccue.ui.OneWindow.front("ccn.lessons")) return;   // one window of each kind (core standards)
     Window was = ccue.ui.OneWindow.get("ccn.lessons"); if (was != null) was.dispose();
@@ -301,11 +305,20 @@ public final class LessonWindow implements Controller {
     // in the rule books' order: the Army expansions, GM&T (a prerequisite for EPIC and Grand Battles), EPIC, team play, Grand Battles
     String[][] courses = { { "module", "ui.coach.courseModule" }, { "base", "ui.lessons.courseBase" }, { "practice", "ui.coach.coursePractice" }, { "armies", "ui.coach.courseArmies" }, { "gmt", "ui.coach.courseGmt" }, { "epic", "ui.coach.courseEpic" }, { "team", "ui.coach.courseTeam" }, { "gb", "ui.coach.courseGb" }, { "variants", "ui.coach.courseVariants" } };
     Set<String> heads = new HashSet<>();
+    Set<String> listed = new HashSet<>();
+    java.util.function.Supplier<List<Map.Entry<String, List<String>>>> dp = dayPlan;
+    List<Map.Entry<String, List<String>>> plan = dp == null ? null : dp.get();
+    if (plan != null) for (Map.Entry<String, List<String>> day : plan) {
+      List<Lesson> ls = new ArrayList<>();
+      for (String id : day.getValue()) for (Lesson l : all) if (l.id.equals(id) && listed.add(id)) ls.add(l);
+      if (ls.isEmpty()) continue;
+      m.addElement(day.getKey()); heads.add(day.getKey()); for (Lesson l : ls) m.addElement(l);
+    }
     for (String[] c : courses) {
-      boolean any = false; for (Lesson l : all) if (l.course.equals(c[0])) any = true;
+      boolean any = false; for (Lesson l : all) if (l.course.equals(c[0]) && !listed.contains(l.id)) any = true;
       if (!any) continue;
       m.addElement(I18n.t(c[1])); heads.add(I18n.t(c[1]));
-      for (Lesson l : all) if (l.course.equals(c[0])) m.addElement(l);
+      for (Lesson l : all) if (l.course.equals(c[0]) && !listed.contains(l.id)) m.addElement(l);
     }
     JList<Object> list = new JList<>(m);
     int[] n = { 0 };

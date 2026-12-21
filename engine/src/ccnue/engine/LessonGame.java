@@ -68,12 +68,26 @@ public final class LessonGame {
   }
 
   /** The lessons in the module (ccnue/lessons/index.txt, in order), by course; none if the files are missing. */
+  /** Lesson texts that replace the module's (the 12 Days alpha's lessons from the server, Mark, 21 Dec 2026: "put wording
+   *  and step fixes on the server"): the text for a name such as "ccnue/lessons/module-02.txt", or null for the module's. */
+  public static volatile java.util.function.Function<String, String> override;
+  static String text(String name) {
+    java.util.function.Function<String, String> o = override;
+    String t = null; try { t = o == null ? null : o.apply(name); } catch (RuntimeException e) { t = null; }
+    return t != null ? t : Scenario.resource(name);
+  }
   public static List<Lesson> library() {
     List<Lesson> l = new ArrayList<>();
-    String idx = Scenario.resource("ccnue/lessons/index.txt");
+    String idx = text("ccnue/lessons/index.txt");
     for (String id : idx == null ? new String[0] : idx.split("\\s+")) {
       if (id.isEmpty() || id.startsWith("#")) continue;
-      String t = Scenario.resource("ccnue/lessons/" + id + ".txt"); if (t != null) l.add(Lesson.parse(t.replace("Preferences", ccue.setup.Settings.name())));
+      String t = text("ccnue/lessons/" + id + ".txt");
+      Lesson x = null;
+      if (t != null) try { x = Lesson.parse(t.replace("Preferences", ccue.setup.Settings.name())); } catch (RuntimeException e) { x = null; }
+      if (x == null || !id.equals(x.id)) {   // a server text that does not read as this lesson: the module's own
+        String m = Scenario.resource("ccnue/lessons/" + id + ".txt"); x = m == null ? null : Lesson.parse(m.replace("Preferences", ccue.setup.Settings.name()));
+      }
+      if (x != null) l.add(x);
     }
     return l;
   }

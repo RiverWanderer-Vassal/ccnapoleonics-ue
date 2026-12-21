@@ -76,4 +76,18 @@ with open(os.path.join(out, "upload.sh"), "w") as f:
     f.write("#!/bin/bash\n# Puts the alpha's locked files in R2 (run in fairplay-service, wrangler signed in). R2_TARGET='--local --persist-to X' for a dev server.\n"
             "set -e; D=$(cd \"$(dirname \"$0\")\" && pwd)\n")
     for n in locked: f.write(f'npx wrangler r2 object put "commandsandcolors-reports/alpha/CCNue/{n}" --file "$D/{n}" ${{R2_TARGET:---remote}}\n')
+# The lessons' texts for the server (Mark, 21 Dec 2026: "put wording and step fixes on the server"): lessons.zip, read by
+# the module in place of its own (CCNUEModule.alphaLessonsFetch); lessons.sh puts only it in R2 (a lesson fix after release:
+# edit engine/src/ccnue/lessons, rebuild, run lessons.sh)
+import zipfile
+ldir = os.path.join(vmod, "ccnue", "lessons")
+with zipfile.ZipFile(os.path.join(out, "lessons.zip"), "w", zipfile.ZIP_DEFLATED) as z:
+    for n in sorted(os.listdir(ldir)):
+        if n.endswith(".txt"):
+            zi = zipfile.ZipInfo(n, (2026, 12, 21, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(zi, open(os.path.join(ldir, n), "rb").read())
+put = 'npx wrangler r2 object put "commandsandcolors-reports/alpha/CCNue/lessons.zip" --file "$D/lessons.zip" ${R2_TARGET:---remote}\n'
+with open(os.path.join(out, "upload.sh"), "a") as f: f.write(put)
+with open(os.path.join(out, "lessons.sh"), "w") as f:
+    f.write("#!/bin/bash\n# Puts only the lessons' texts in R2 (run in fairplay-service, wrangler signed in).\nset -e; D=$(cd \"$(dirname \"$0\")\" && pwd)\n" + put)
 print(f"alpha days: {len(codes)} scenarios over 12 days, {len(locked)} locked files in {out}; none in the module")
