@@ -780,7 +780,7 @@ public class V4Play {
     List<Card> discardBefore = new ArrayList<>(g.discardPile());
     Map<Side, List<Tactician>> tacBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) tacBefore.put(s, new ArrayList<>(g.tacticianHand(s)));
     tacDiscardBefore = new ArrayList<>(g.tacticianDiscard());
-    g.applyRecorded(a);
+    scoutPair = scoutPair(); g.applyRecorded(a);
     for (Piece q : g.pieces()) {
       // the live bridge: each player takes the hits on their own pieces (Mark, 21 Dec 2026), so this player's own
       // losses from the other player's step are done below with v4's own commands
@@ -813,6 +813,7 @@ public class V4Play {
       Map<Side, List<Tactician>> tacBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) tacBefore.put(s, new ArrayList<>(g.tacticianHand(s)));
       tacDiscardBefore = new ArrayList<>(g.tacticianDiscard()); tacDefault.clear();
       Map<Side, Integer> bannersBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) bannersBefore.put(s, g.banners(s));
+      scoutPair = scoutPair(); String promptBefore = g.decision() == null || g.decision().msg == null ? null : g.decision().msg.key;
       g.applyRecorded(act);
       exitBanners.clear(); for (Side s : Side.values()) exitBanners.put(s, g.banners(s) - bannersBefore.get(s));
       Side actor = g.stepActor(g.historySize() - 1); if (actor == null) actor = activeBefore;
@@ -837,6 +838,14 @@ public class V4Play {
       }
       // 3. an attack: the Attacker and Target counters
       if (act.type == Action.Type.ATTACK || act.type == Action.Type.BONUS_ATTACK) markers(actor, act);
+      // 3a. the live bridge: Short Supply's unit named with the Target counter, as a v4 player does, since its owner moves
+      // it back (each player moves their own pieces: Mark, 21 Dec 2026)
+      if (bridgeSide != null) {
+        Integer ss = null;
+        if (act.type == Action.Type.SELECT_PIECE && "prompt.shortSupply".equals(promptBefore)) ss = act.intArg(0);
+        else if (act.type == Action.Type.RESPOND && String.valueOf(act.arg(0)).startsWith("TAC:SHORT_SUPPLY:")) ss = Integer.parseInt(act.arg(0).split(":")[2].split("@")[0]);
+        if (ss != null) targetOn(actor, ss);
+      }
       // 3b. a Tactician card played as the answer (Leader Orders a Fall Back): on the table before the dice it brings,
       // as UE played it (Mark's Halle 1741a5: v4 showed it after the dice)
       if (act.type == Action.Type.RESPOND && String.valueOf(act.arg(0)).startsWith("TAC:")) playTacsNow(tacBefore);
@@ -962,6 +971,15 @@ public class V4Play {
       key(art, "Add to Attack");
     }
     if (DEBUG) for (GamePiece p : pieces(map(MAIN))) if (isArmy(p) && Math.abs(p.getPosition().x - tp[0]) < 5 && Math.abs(p.getPosition().y - tp[1]) < 5) debug("target " + name(p) + " MarkerLevel=" + p.getProperty("MarkerLevel") + " gTargetLoc=" + gm.getProperty("gTargetLoc") + " gAttackClass=" + gm.getProperty("gAttackClass"));
+  }
+  /** The Target counter on a unit (Short Supply's), as a v4 player names it. */
+  void targetOn(Side actor, int id) throws Exception {
+    Hex h = shownHex.get(id); if (h == null) { Piece q = g.piece(id); h = q.hex; } if (h == null) return;
+    as(actor);
+    GamePiece t = marker("Target"); if (t == null) t = freshMarker("Target", targetY);
+    if (t == null) { problem("v4's Target counter is missing"); return; }
+    int[] tp = px(h.c, h.r);
+    move(Collections.singletonList(t), map(MAIN), new Point(tp[0], tp[1]));
   }
   /**
    * A new Attacker or Target counter from v4's palette, put at its home on the table, as a v4 player drags one out when
@@ -1215,6 +1233,9 @@ public class V4Play {
   }
 
   Card turnCard;   // the Command card played this turn
+  /** The two cards of a Scout's choice, while it is open (taken before the step that answers it). */
+  List<Card> scoutPair;
+  List<Card> scoutPair() { Decision d = g.decision(); return d != null && d.kind == Decision.Kind.CHOOSE_CARD && d.cards.size() == 2 ? new ArrayList<>(d.cards) : null; }
   static List<Card> minus(List<Card> a, List<Card> b) { List<Card> l = new ArrayList<>(a); for (Card c : b) l.remove(c); return l; }
 
   /** The turn's end: v4's End Turn buttons, drawing the cards the UE game drew (Scout: two to the table, one kept; Élan:
@@ -1226,7 +1247,12 @@ public class V4Play {
     showHand(s);
     String tc = turnCard == null ? "" : norm(turnCard.title);
     if (tc.startsWith("scout") && gained.size() == 1) {
-      List<Card> other = minus(g.discardPile(), discardBefore); other.remove(turnCard);
+      // the two cards come from the Scout's choice itself: the discard pile can't tell them apart from the played card when
+      // both are the same card (two Scout Center cards), or when the played card was discarded at an earlier step (End
+      // turn (draw), boardgame pace)
+      List<Card> other;
+      if (scoutPair != null && scoutPair.contains(gained.get(0))) { other = new ArrayList<>(scoutPair); other.remove(gained.get(0)); }
+      else { other = minus(g.discardPile(), discardBefore); if (discardBefore.size() < g.discardPile().size() - 1) other.remove(turnCard); }
       List<String> two = new ArrayList<>(names(gained)); if (other.size() == 1) two.add(other.get(0).title);
       else problem("the Scout's other card is not in the UE discard pile (" + other + ")");
       for (String n : two) steerDraw(Collections.singletonList(n));

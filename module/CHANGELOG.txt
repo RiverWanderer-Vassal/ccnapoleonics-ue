@@ -1,3 +1,11 @@
+0.1.469 (21 Dec 2026) - v4 games: Scout draws and Short Supply
+- A Scout played by you in a v4 game no longer reports "the Scout's other card is not in the UE discard pile": the two
+  cards now come from the Scout's own choice, so a second Scout card among them, or the End turn (draw) pause, no
+  longer hides the card you put back. v4 draws the same two cards and you keep the same one.
+- Short Supply in a v4 game, at boardgame pace (each player moves their own pieces): the unit is named with v4's
+  Target counter. When you play it, UE puts the Target counter on the v4 unit for its owner to move back; when the v4
+  player plays it on one of your units, UE waits for their Target counter on it and then asks you where it goes (before,
+  UE waited for the unit to move, and the game stalled).
 0.1.468 (21 Dec 2026) - The 12 Days of Christmas, reworked; Classic card faces by default
 - The 12 Days alpha is smaller (Mark: "far too big for players to engage within the time frame"): Christmas Eve is
   lessons only; Days 1-8 open one game box a day (Base Game, the expansions in turn, EPIC with a standard battle and an

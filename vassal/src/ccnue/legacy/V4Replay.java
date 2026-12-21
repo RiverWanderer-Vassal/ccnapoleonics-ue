@@ -1072,6 +1072,7 @@ public final class V4Replay {
   boolean horizon(Turn t, Decision d) {
     Game.Phase ph = g.phase();
     if (d.kind == Decision.Kind.RESPOND && d.options.contains("END_TURN")) return !ended(t);   // the player's End Turn, once the log has it
+    if (ssUnnamed(t, d)) { res.waiting = "v4 Short Supply"; return true; }
     if (d.kind == Decision.Kind.SELECT_HEX && d.side != t.side) {   // the other player's answer in the turn (Short Supply's way back): once the log has the unit moved
       Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
       if (u != null) { Hex w = logHex(u, log.steps); return u.hex == null || w == null || w.equals(u.hex); }
@@ -1283,6 +1284,7 @@ public final class V4Replay {
         return null;
       }
       case SELECT_PIECE: {   // the piece the log moves (or changes) next
+        if (d.msg != null && "prompt.shortSupply".equals(d.msg.key)) { Integer id = ssMarked(t, d); if (id != null) return new Action(Action.Type.SELECT_PIECE, String.valueOf(id)); }
         if (d.msg != null && "prompt.rally".equals(d.msg.key)) {   // Rally: a block to the unit the log gives most blocks back to, before the first fight
           int at = t.fights.isEmpty() ? t.endAct : t.fights.get(0).from - 1;
           int best = -1, bw = 0;
@@ -1315,6 +1317,23 @@ public final class V4Replay {
   final Set<V4Turns.CardMove> usedDefaults = new HashSet<>();
   /** The step up to which a retreat, an advance or a flag choice is read: the next fight's start, or the turn's end. */
   /** The hexes of the side's own units the log marked ("targets" its own unit) just after playing the card of option prefix pre. */
+  /** Short Supply: the unit the v4 player put the Target counter on after playing the card (the live bridge: the owner
+   *  moves it back, so the log names it before it moves). */
+  Integer ssMarked(Turn t, Decision d) {
+    if (t.cardStep < 0) return null;
+    for (V4Turns.Ev x : t.evs) if (x.kind == V4Turns.Kind.TARGET && x.step > t.cardStep && x.step <= t.cardStep + 6 && x.what != null) {
+      Hex h = named(x, t); if (h == null) h = x.hex; if (h == null) continue;
+      for (int id : d.pieces) if (h.equals(g.piece(id).hex)) return id;
+    }
+    return null;
+  }
+  /** Short Supply in the live bridge: the v4 player has not named the unit yet (no Target counter on it, none moved). */
+  boolean ssUnnamed(Turn t, Decision d) {
+    if (d.kind != Decision.Kind.SELECT_PIECE || d.msg == null || !"prompt.shortSupply".equals(d.msg.key) || ueSide == null || d.side == ueSide) return false;
+    if (ssMarked(t, d) != null) return false;
+    for (int id : d.pieces) { Piece p = g.piece(id); Hex w = logHex(p, after(t)); if (p.hex != null && w != null && !w.equals(p.hex)) return false; }
+    return true;
+  }
   List<Hex> cardMarks(Turn t, String pre) {
     List<Hex> out = new ArrayList<>();
     String[] f = pre.split(":"); if (f.length < 2) return out;
