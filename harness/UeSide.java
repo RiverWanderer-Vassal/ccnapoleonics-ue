@@ -49,6 +49,7 @@ public final class UeSide {
           SwingUtilities.invokeAndWait(() -> run[0].draw.doClick());
         } else if (l.startsWith("ACT ")) {
           Action x = Action.decode(l.substring(4));
+          for (int t = 0; t < 900 && CCNUEModule.bridgeHits; t++) Thread.sleep(200);   // the v4 player takes their hits first
           String[] r = new String[1];
           SwingUtilities.invokeAndWait(() -> {
             int h = m.game.historySize();

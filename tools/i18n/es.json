@@ -4636,5 +4636,6 @@
  "ui.v4host.notYet": "Espera al jugador de v4: cuando esté en la sala, pulsa Robar tus cartas en la ventana de la sala. La batalla empieza cuando los dos hayáis robado.",
  "ui.v4host.draw": "Robar tus cartas",
  "ui.v4host.drawTip": "Roba tu mano inicial en v4, como roba un jugador de v4 en la mesa con el rival presente. Disponible cuando hay un jugador de v4 en la sala.",
- "ui.v4host.drawNow": "Pulsa Robar tus cartas cuando estés listo."
+ "ui.v4host.drawNow": "Pulsa Robar tus cartas cuando estés listo.",
+ "ui.v4host.waitHits": "Esperando a que el jugador de v4 aplique los impactos en v4. Tu siguiente paso sigue cuando lo haya hecho."
 }

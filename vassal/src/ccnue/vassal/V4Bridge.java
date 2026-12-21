@@ -96,7 +96,7 @@ final class V4Bridge {
     }
     try {
       // (an answer the UE player gave for the v4 player is done in v4 too: the v4 player left it to them)
-      p.step = p.g.historySize(); p.mirror(a); p.waitQuiet(300);
+      p.noteTheirHexes(); p.step = p.g.historySize(); p.mirror(a); p.waitQuiet(300);
     } catch (RuntimeException e) {
       V4Room.say("bridge refused " + enc + ": " + e.getMessage());
       return;
@@ -104,6 +104,13 @@ final class V4Bridge {
     ueHist.add(a.encode());
     queue.add(forThem ? "*" + a.encode() : a.encode());
     V4Room.say("done " + ueHist.size());   // done in v4
+    pending();
+  }
+  /** Hits of UE's dice the v4 player has still to take in v4: UE's next step waits for them ("V4ROOM hits n"). */
+  int pendingSaid = 0;
+  void pending() throws Exception {
+    int n = p.hitsPending();
+    if (n != pendingSaid) { pendingSaid = n; V4Room.say("hits " + n); }
   }
 
   /** How long the v4 player has to react to an attack (First Strike and the like) before it is made without a reaction,
@@ -117,6 +124,7 @@ final class V4Bridge {
   void idle() throws Exception {
     if (!started) return;
     flush();
+    pending();
     Game g = p.g; ccnue.engine.Decision d = g.decision();
     // no reaction to the UE player's attack: as a v4 attacker rolls once the defender has had a moment for First Strike.
     // (The v4 player's other answers, flags included, come only from what they do in v4: Mark, 21 Dec 2026.)

@@ -1028,6 +1028,30 @@ public class V4Play {
     }
     debug("the Leader Check went ahead without the other player's hits");
   }
+  /** The live bridge: where the other player's units stood before this player's step (an eliminated unit's hex). */
+  final Map<Integer, Hex> theirHex = new HashMap<>();
+  void noteTheirHexes() { for (Piece q : g.pieces()) if (theirs(q) && q.hex != null && !q.gone) theirHex.put(q.id, q.hex); }
+  /** The live bridge: the other player's units whose hits from this player's dice they have not yet taken in v4 (the
+   *  owner removes the blocks, which keeps the players in step: Mark, 21 Dec 2026). */
+  int hitsPending() throws Exception {
+    return (Integer) onEdt(() -> {
+      int n = 0;
+      for (Piece q : g.pieces()) {
+        if (!theirs(q) || q.isLeader() || v4.get(q.id) == null) continue;
+        GamePiece v = byId(v4.get(q.id));
+        if (v == null || v.getMap() != map(MAIN)) continue;
+        if (q.gone || q.hex == null) {
+          Hex was = theirHex.get(q.id); if (was == null) continue;
+          int[] at = px(was.c, was.r); Point vp = v.getPosition();
+          if (Math.abs(vp.x - at[0]) < 5 && Math.abs(vp.y - at[1]) < 5) n++;
+          continue;
+        }
+        Object st = v.getProperty("Strength");
+        try { if (st != null && Integer.parseInt(String.valueOf(st).trim()) > q.blocks) n++; } catch (NumberFormatException ignored) { }
+      }
+      return n;
+    });
+  }
   /** v4's Leader Check (its Combat Tools menu item). */
   void leaderCheck(Combat.Roll r) throws Exception { pressText("Leader Check"); }
 

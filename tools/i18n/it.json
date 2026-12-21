@@ -4636,5 +4636,6 @@
  "ui.v4host.notYet": "Attendi il giocatore v4: quando è nella stanza, premi Pesca le tue carte nella finestra della stanza. La battaglia comincia quando avete pescato entrambi.",
  "ui.v4host.draw": "Pesca le tue carte",
  "ui.v4host.drawTip": "Pesca la tua mano iniziale in v4, come pesca un giocatore v4 al tavolo con l'avversario presente. Attivo quando un giocatore v4 è nella stanza.",
- "ui.v4host.drawNow": "Premi Pesca le tue carte quando sei pronto."
+ "ui.v4host.drawNow": "Premi Pesca le tue carte quando sei pronto.",
+ "ui.v4host.waitHits": "In attesa che il giocatore v4 applichi i colpi in v4. Il tuo prossimo passo prosegue appena l'ha fatto."
 }

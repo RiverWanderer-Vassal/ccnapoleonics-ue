@@ -4636,5 +4636,6 @@
  "ui.v4host.notYet": "Warte auf den v4-Spieler: sobald er im Raum ist, drücke Karten ziehen im Raumfenster. Die Schlacht beginnt, wenn ihr beide gezogen habt.",
  "ui.v4host.draw": "Karten ziehen",
  "ui.v4host.drawTip": "Zieht deine Starthand in v4, wie ein v4-Spieler am Tisch zieht, während der Gegner dabei ist. Aktiv, sobald ein v4-Spieler im Raum ist.",
- "ui.v4host.drawNow": "Drücke Karten ziehen, wenn du bereit bist."
+ "ui.v4host.drawNow": "Drücke Karten ziehen, wenn du bereit bist.",
+ "ui.v4host.waitHits": "Warte, bis der v4-Spieler die Treffer in v4 nimmt. Dein nächster Schritt geht weiter, sobald er das getan hat."
 }

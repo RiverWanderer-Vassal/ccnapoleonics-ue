@@ -165,6 +165,7 @@ final class V4Watch {
               boolean on = arrived && !drew; SwingUtilities.invokeLater(() -> draw.setEnabled(on)); }
             else if (l.startsWith("V4ROOM preview ") && bridging) { CCNUEModule.bridgeWaiting = true; bridgeState(Paths.get(l.substring(15).trim()), true); }
             else if (l.startsWith("V4ROOM state ") && bridging) { CCNUEModule.bridgeWaiting = false; bridgeState(Paths.get(l.substring(13).trim()), false); }
+            else if (l.startsWith("V4ROOM hits ") && bridging) CCNUEModule.bridgeHits = !l.substring(12).trim().equals("0");
             else if (l.startsWith("V4ROOM act ") && bridging) { String x = l.substring(11).trim(); SwingUtilities.invokeLater(() -> CCNUEModule.bridgeAct(x, null)); }
             else if (l.startsWith("V4ROOM note ") && bridging) { String n = note(null, l.substring(12).trim()); if (n != null) SwingUtilities.invokeLater(() -> { notes.append(n + "\n"); GameModule.getGameModule().warn(n); }); }   // (the room window is out of sight while playing: the game's chat has it)
             else if (l.startsWith("V4ROOM log ") && !bridging) read();
@@ -226,7 +227,7 @@ final class V4Watch {
 
     void finish(String fail) {
       done = true;
-      if (hostCode != null && bridging) CCNUEModule.bridgeOut = null;
+      if (hostCode != null && bridging) { CCNUEModule.bridgeOut = null; CCNUEModule.bridgeHits = false; }
       String saved = null;
       try {
         if (out != null && Files.isRegularFile(out)) {
