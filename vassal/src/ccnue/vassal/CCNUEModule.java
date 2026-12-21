@@ -4092,8 +4092,16 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
 
   /** Apply here and send to everyone (randomness, if any, made by this client: unsecured). */
+  /** The live bridge: the history size at which no reaction to the v4 player's attack was last passed on. */
+  int bridgeNoneAt = -1;
   void actLocal(Action a) {
     Decision d = game.decision();
+    if (bridgeOut != null && a.type == Action.Type.RESPOND && "NONE".equals(a.arg(0)) && d != null && d.side != null && game.active() != d.side) {
+      // no reaction to the v4 player's attack: the dice are theirs, rolled in v4, and come back with the step as read
+      // from the room (so it is not made here, where it would roll its own)
+      if (bridgeNoneAt != game.historySize()) { bridgeNoneAt = game.historySize(); bridgeOut.accept(a.encode()); }
+      return;
+    }
     game.apply(a); // throws if illegal; on success a carries its recorded dice/draws
     clearRedo();   // a new action: what was undone can't be redone
     String sd = d == null || d.side == null ? "" : d.side.name();
