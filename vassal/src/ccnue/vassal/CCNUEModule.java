@@ -283,6 +283,23 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     try { m.loadState(code, history); } finally { m.keepCarried = false; }
     if (m.game != null && v4side != null) m.claimSide(v4side, false);   // the roster's side names are v4's ("French", "Allies")
   }
+  /** Rejoining a v4 room (Mark, 21 Dec 2026): the game on the board is a v4 game (played through the bridge, now out of
+   *  its room) and this player holds a side in it: {scenario code, v4 side name}, else null. */
+  static String[] rejoinable() {
+    CCNUEModule m = instance;
+    if (m == null || m.game == null || bridgeOut != null || !m.game.option(Game.HOLD_END) || m.game.phase() == Game.Phase.OVER) return null;
+    Side s = m.mySide(); if (s == null) return null;
+    return new String[] { m.game.scenario.code, m.rosterName(s) };
+  }
+  /** The game on the board as a state file for the hidden v4 player (the scenario's text and the history). */
+  static void writeState(java.nio.file.Path f) throws IOException {
+    CCNUEModule m = instance; if (m == null || m.game == null) throw new IOException("no game");
+    StringBuilder b = new StringBuilder();
+    b.append("SCENARIO ").append(m.game.scenario.code).append('\n');
+    b.append("TEXT ").append(Base64.getEncoder().encodeToString(m.game.scenario.source.getBytes(java.nio.charset.StandardCharsets.UTF_8))).append('\n');
+    for (String x : m.game.encodedHistory()) b.append("H ").append(x).append('\n');
+    java.nio.file.Files.write(f, b.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+  }
   /** The live bridge: one step of the v4 player's, as read from the v4 room. */
   static void bridgeAct(String enc, Side from) {
     CCNUEModule m = instance; if (m == null || m.game == null) return;

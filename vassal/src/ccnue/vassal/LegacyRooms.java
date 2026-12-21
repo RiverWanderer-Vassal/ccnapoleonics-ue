@@ -76,6 +76,23 @@ final class LegacyRooms {
       close.run();
       V4Watch.Run.host(owner, v4, h.room, h.side, h.code, h.deck).start();
     });
+    // rejoining the room of the v4 game on the board (Mark, 21 Dec 2026: "A resync is what is needed")
+    JButton rejoin = new ccue.ui.ReadableButton(I18n.t("ui.v4host.rejoin"));
+    rejoin.setToolTipText(Tip.wrap(I18n.t("ui.v4host.rejoinTip")));
+    rejoin.setVisible(CCNUEModule.rejoinable() != null);
+    rejoin.addActionListener(e -> {
+      String room = typed.getText().trim();
+      if (room.isEmpty() && list.getSelectedValue() != null) room = list.getSelectedValue().name;
+      if (room.isEmpty()) return;
+      String[] r = CCNUEModule.rejoinable(); if (r == null) return;
+      File v4 = v4Module();
+      if (v4 == null) { V4Launch.message(owner, I18n.t("ui.v4log.noModule"), true); return; }
+      java.nio.file.Path game;
+      try { game = java.nio.file.Files.createTempDirectory("ccnue-rejoin").resolve("game.txt"); CCNUEModule.writeState(game); }
+      catch (java.io.IOException ex) { V4Launch.message(owner, I18n.t("ui.v4host.failed", String.valueOf(ex.getMessage())), true); return; }
+      close.run();
+      V4Watch.Run.rejoin(owner, v4, room, r[1], r[0], game).start();
+    });
     watch.addActionListener(e -> go.run()); shut.addActionListener(e -> close.run());
     list.addListSelectionListener(e -> { if (!e.getValueIsAdjusting() && list.getSelectedValue() != null) typed.setText(""); });
     list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) go.run(); } });
@@ -104,7 +121,7 @@ final class LegacyRooms {
     JPanel south = new JPanel(new BorderLayout(0, 6));
     JPanel ask = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
     ask.add(new JLabel(I18n.t("ui.joinLegacy.other"))); ask.add(typed); ask.add(new JLabel(I18n.t("ui.v4room.side"))); ask.add(side);
-    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT)); buttons.add(host); buttons.add(watch); buttons.add(shut);
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT)); buttons.add(rejoin); buttons.add(host); buttons.add(watch); buttons.add(shut);
     south.add(ask, BorderLayout.NORTH); south.add(buttons, BorderLayout.SOUTH);
     p.add(south, BorderLayout.SOUTH);
     p.addHierarchyListener(e -> { if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.DISPLAYABILITY_CHANGED) != 0 && !p.isDisplayable()) t.stop(); });

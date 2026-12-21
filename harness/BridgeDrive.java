@@ -54,7 +54,7 @@ public class BridgeDrive {
   }
   static List<String> java(Path home, String main, String... args) {
     List<String> c = new ArrayList<>(Arrays.asList("xvfb-run", "-a", "java", "-Xss64m", "-Xmx1500m", "-Duser.home=" + home));
-    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
+    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server", "v4room.rejoin", "v4room.code", "v4room.secretFile" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
     c.add("-cp"); c.add(CP); c.add(main); c.addAll(Arrays.asList(args));
     return c;
   }
@@ -70,6 +70,7 @@ public class BridgeDrive {
     int code0 = 1;
     Proc host = null, opp = null;
     try {
+      Files.write(w.resolve("secret"), "bridge-test-secret".getBytes(StandardCharsets.UTF_8)); System.setProperty("x.v4room.secretFile", w.resolve("secret").toString());
       System.setProperty("x.v4room.host", code); System.setProperty("x.v4room.side", ueV4); System.setProperty("x.v4room.server", "localhost:" + port); System.setProperty("x.v4room.bridge", "true");
       String ueMod = System.getProperty("bridge.ue");   // the UE module itself hosts, in a real UE window (harness/UeSide)
       if (ueMod != null) {
@@ -92,8 +93,32 @@ public class BridgeDrive {
       opp.send(st.replace("V4ROOM state", "STATE"));
       opp.await(60_000, "V4OPP adopted");
       int done = 0, oppTurns = 0, diffs = 0, notes = 0, stuck = 0, uediffs = 0;
+      int rejoinAt = Integer.getInteger("bridge.rejoinAt", 0); boolean rejoined = false;
       while (done < steps && u.phase() != Game.Phase.OVER) {
         Decision d = u.decision(); if (d == null) break;
+        if (d.side == ue && rejoinAt > 0 && done >= rejoinAt && !rejoined && ueMod == null) {
+          // the UE player leaves the room and rejoins with their game (-Dbridge.rejoinAt=<step>): a resync
+          rejoined = true;
+          System.out.println("  REJOIN: leaving the room at step " + done + " (" + d.kind + ")");
+          Files.write(w.resolve("stop"), new byte[0]);
+          host.pr.waitFor(90, TimeUnit.SECONDS); if (host.pr.isAlive()) host.pr.destroy();
+          Files.deleteIfExists(w.resolve("stop"));
+          Path gf = w.resolve("rejoin.txt");
+          StringBuilder gb = new StringBuilder("SCENARIO " + u.scenario.code + "\nTEXT " + Base64.getEncoder().encodeToString(u.scenario.source.getBytes(StandardCharsets.UTF_8)) + "\n");
+          for (String x : u.encodedHistory()) gb.append("H ").append(x).append('\n');
+          Files.write(gf, gb.toString().getBytes(StandardCharsets.UTF_8));
+          System.setProperty("x.v4room.side", ueV4); System.setProperty("x.v4room.server", "localhost:" + port); System.setProperty("x.v4room.bridge", "true");
+          System.setProperty("x.v4room.rejoin", gf.toString()); System.setProperty("x.v4room.code", code);
+          Files.createDirectories(w.resolve("hs2")); Files.write(w.resolve("secret"), "bridge-test-secret".getBytes(StandardCharsets.UTF_8));
+          host = new Proc("host", java(w.resolve("hs2"), "ccnue.vassal.V4Room", v4.toString(), "UE tester", room, w.resolve("room2.vlog").toString(), w.resolve("stop").toString()), w.resolve("host2.log"));
+          for (String k : new String[] { "v4room.side", "v4room.bridge", "v4room.rejoin", "v4room.code" }) System.clearProperty("x." + k);
+          for (String l; (l = host.await(300_000, "V4ROOM bridge rejoined", "V4ROOM note", "V4ROOM FAILED")) != null; ) {
+            System.out.println("  REJOIN: " + l);
+            if (l.startsWith("V4ROOM note")) { notes++; continue; }
+            break;
+          }
+          continue;
+        }
         if (d.side == ue) {
           Action rec = V4Opp.choose(u, rnd);
           if (rec == null) { System.out.println("UE: no move at " + d.kind); break; }

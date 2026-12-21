@@ -60,6 +60,29 @@ final class V4Bridge {
     return true;
   }
 
+  /** Rejoining (Mark, 21 Dec 2026: "A resync is what is needed"): the room's game has come in from the v4 player's
+   *  Vassal; the UE player's game (a state file) is set against it, the counters matched by place, any difference a
+   *  Rules note, and the reading goes on from the room's log as it starts now. */
+  void rejoin(Path f) throws Exception {
+    String text = null; List<String> h = new ArrayList<>();
+    for (String x : Files.readAllLines(f, StandardCharsets.UTF_8)) {
+      if (x.startsWith("TEXT ")) text = new String(Base64.getDecoder().decode(x.substring(5)), StandardCharsets.UTF_8);
+      else if (x.startsWith("H ")) h.add(x.substring(2));
+    }
+    Game g = Game.replay(ccnue.engine.Scenario.parse(text), h);
+    p.as(ue);
+    p.g = g; p.v4.clear();
+    p.onEdt(() -> { p.matchPieces(); return null; });
+    p.adopt(g, null);
+    @SuppressWarnings("unchecked") List<String> diffs = (List<String>) p.onEdt(() -> p.rejoinDiffs());
+    for (String x : diffs) V4Room.say("note Rules note: on rejoining, the room's game differs from yours: " + x);
+    p.seen();
+    known = new ArrayList<>(h); knownStep = 0; queue.clear(); ueHist = new ArrayList<>(h);
+    previewed = true; started = true;
+    state(h, g);
+    V4Room.say("bridge rejoined " + h.size());
+  }
+
   /** UE's steps held while v4 still waits for the v4 player's End Turn (UE's game moved on with the answer that ended
    *  their turn; v4 has the turn over only once they press it, the bridge test 21 Dec 2026). */
   final Deque<String> held = new ArrayDeque<>();

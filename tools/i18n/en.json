@@ -4637,5 +4637,8 @@
  "ui.v4host.draw": "Draw your cards",
  "ui.v4host.drawTip": "Draws your opening hand in v4, as a v4 player draws at the table with the opponent present. On once a v4 player is in the room.",
  "ui.v4host.drawNow": "Press Draw your cards when you are ready.",
- "ui.v4host.waitHits": "Waiting for the v4 player to take the hits in v4. Your next step goes on once they have."
+ "ui.v4host.waitHits": "Waiting for the v4 player to take the hits in v4. Your next step goes on once they have.",
+ "ui.v4host.rejoin": "Rejoin with your game",
+ "ui.v4host.rejoinTip": "Joins this room again with the v4 game on your board: the room's game comes in from the v4 player's Vassal, is checked against yours (any difference is a Rules note), and play goes on.",
+ "ui.v4host.rejoining": "Rejoining the room \"{0}\": taking the game from it…"
 }
