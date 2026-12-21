@@ -92,7 +92,7 @@ public class BridgeDrive {
           host.send("ACT " + rec.encode()); opp.send("ACT " + rec.encode());
           u.applyRecorded(rec); done++;
           System.out.println("UE  " + rec.encode());
-          Thread.sleep(400);
+          if (host.await(180_000, "V4ROOM done", "V4ROOM bridge refused") == null) System.out.println("  (no answer from the bridge)");
           continue;
         }
         // the v4 player's steps: its own, then the bridge reads them from the room's log
@@ -124,8 +124,7 @@ public class BridgeDrive {
     } finally {
       Files.write(w.resolve("stop"), new byte[0]);
       Thread.sleep(4000);
-      if (opp != null) opp.pr.destroyForcibly();
-      if (host != null) host.pr.destroyForcibly();
+      for (Proc x : new Proc[] { opp, host }) if (x != null) { x.pr.descendants().forEach(ProcessHandle::destroyForcibly); x.pr.destroyForcibly(); }
       srv.destroyForcibly();
     }
     System.exit(code0);

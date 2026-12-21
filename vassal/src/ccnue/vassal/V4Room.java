@@ -93,7 +93,7 @@ public final class V4Room {
         if (bridge != null) bridge.tick(); else live.snapshot();
         say("log " + seen);
       } else if (bridge != null && !bridge.started) bridge.tick();
-      else if (bridge != null) p.discardPlayed();
+      else if (bridge != null) bridge.idle();
       String now = others(server);
       if (!now.equals(others)) { others = now; say("players " + now); }   // who else is in the room (the v4 player arriving)
       if (!server.isConnected()) { say("disconnected"); break; }
@@ -168,7 +168,19 @@ public final class V4Room {
     // locked while the game is set up: a player who came in now would be sent a game not yet there (a local test:
     // the deck choice missing, so v4 refused their opening draw with "Deck not set up.")
     lock(p, server, true);
-    p.loadSetup();
+    // the server makes this player the room's owner a moment later (and again once the lock is through); until then Vassal refuses a new game in it ("New Game
+    // Not Allowed": seen in local tests on a busy machine)
+    ChatServerConnection direct = server instanceof VASSAL.chat.HybridClient ? ((VASSAL.chat.HybridClient) server).getDelegate() : server;
+    boolean owner = !(direct instanceof VASSAL.chat.node.NodeClient);
+    for (int i = 0; i < 150 && !owner; i++) { Thread.sleep(200); owner = (Boolean) p.onEdt(() -> ((VASSAL.chat.node.NodeClient) direct).isOwner()); }
+    if (!owner) throw new IOException("the server did not make this player the owner of the room \"" + roomName + "\"");
+    Thread.sleep(1000);
+    try { p.loadSetup(); }
+    catch (IOException e) {   // refused once all the same (the owner known a moment late): once more
+      say("set-up refused, trying again: " + e.getMessage());
+      Thread.sleep(3000);
+      p.loadSetup();
+    }
     p.chooseDeck();
     say("hosting " + code);
   }

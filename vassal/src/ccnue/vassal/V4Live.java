@@ -83,11 +83,23 @@ public final class V4Live {
       try (java.io.OutputStream o = VASSAL.build.module.GameState.compressSavedGame(new java.io.BufferedOutputStream(zw.write(VASSAL.build.module.GameState.SAVEFILE_ZIP_ENTRY)))) {
         o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
       }
-      new VASSAL.build.module.metadata.SaveMetaData().save(zw);
+      metaData().save(zw);
     }
     try { java.nio.file.Files.move(tmp.toPath(), out, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE); }
     catch (java.io.IOException | UnsupportedOperationException e) { java.nio.file.Files.move(tmp.toPath(), out, java.nio.file.StandardCopyOption.REPLACE_EXISTING); }
     return out;
+  }
+
+  /** The log's metadata without Vassal's "Enter File Comments" box (asked when the module's option is on; a hidden
+   *  player has nobody to answer it, and the box held the room log a turn behind). The option is put back at once. */
+  static VASSAL.build.module.metadata.SaveMetaData metaData() throws Exception {
+    return (VASSAL.build.module.metadata.SaveMetaData) onEdt(() -> {
+      VASSAL.preferences.Prefs prefs = VASSAL.build.GameModule.getGameModule().getPrefs();
+      Object was = prefs.getValue("promptLogComment");
+      if (Boolean.TRUE.equals(was)) prefs.getOption("promptLogComment").setValue(Boolean.FALSE);
+      try { return new VASSAL.build.module.metadata.SaveMetaData(); }
+      finally { if (Boolean.TRUE.equals(was)) prefs.getOption("promptLogComment").setValue(was); }
+    });
   }
 
   static Object get(Object o, String f) throws Exception { java.lang.reflect.Field x = o.getClass().getDeclaredField(f); x.setAccessible(true); return x.get(o); }

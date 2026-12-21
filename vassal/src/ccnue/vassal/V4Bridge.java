@@ -62,24 +62,51 @@ final class V4Bridge {
     boolean forThem = enc.startsWith("*");
     Action a = Action.decode(forThem ? enc.substring(1) : enc);
     try {
-      if (forThem) p.followed(a);
-      else { p.step = p.g.historySize(); p.mirror(a); p.waitQuiet(300); }
+      // (an answer the UE player gave for the v4 player is done in v4 too: the v4 player left it to them)
+      p.step = p.g.historySize(); p.mirror(a); p.waitQuiet(300);
     } catch (RuntimeException e) {
       V4Room.say("bridge refused " + enc + ": " + e.getMessage());
       return;
     }
     ueHist.add(a.encode());
     queue.add(forThem ? "*" + a.encode() : a.encode());
+    V4Room.say("done " + ueHist.size());   // done in v4
+  }
+
+  /** How long the v4 player has to react to an attack (First Strike and the like) before it is made without a reaction,
+   *  as a v4 attacker rolls once the defender has had a moment (ms; -Dv4room.reactMs). */
+  static final long REACT_MS = Long.getLong("v4room.reactMs", 8000);
+  long reactSince; int reactAt = -1;
+  /** Nothing new in the room: an attack the v4 player has let pass is made without a reaction. */
+  void idle() throws Exception {
+    if (!started) return;
+    Game g = p.g; ccnue.engine.Decision d = g.decision();
+    if (d == null || d.side == ue || d.kind != ccnue.engine.Decision.Kind.RESPOND || !d.options.contains("NONE") || g.active() != ue) { reactAt = -1; return; }
+    if (reactAt != g.historySize()) { reactAt = g.historySize(); reactSince = System.currentTimeMillis(); return; }
+    if (System.currentTimeMillis() - reactSince < REACT_MS) return;
+    Game c = Game.replay(g.scenario, g.encodedHistory(), new java.security.SecureRandom());
+    c.apply(new Action(Action.Type.RESPOND, "NONE"));
+    List<String> h = c.encodedHistory(); String enc = h.get(h.size() - 1);
+    reactAt = -1;
+    V4Room.say("act " + enc);   // UE has it too
+    input("ACT *" + enc);
   }
 
   /** The room's log moved on: read it, and send UE what the v4 player did. */
   void tick() throws Exception {
-    p.discardPlayed();   // the v4 player's played card, as their opponent does in v4
     if (!started) { start(); return; }
     V4Replay.Result r = read(known, knownStep);
     if (r == null || r.game == null) return;
     List<String> h = new ArrayList<>(r.game.encodedHistory());
-    if (r.queueUsed < queue.size()) h.addAll(queue.subList(r.queueUsed, queue.size()));   // UE's steps the log has not caught up with
+    if (r.queueUsed < queue.size()) {   // UE's steps the log has not caught up with
+      List<String> left = new ArrayList<>(); for (String x : queue.subList(r.queueUsed, queue.size())) left.add(x.startsWith("*") ? x.substring(1) : x);
+      List<String> with = new ArrayList<>(h); with.addAll(left);
+      try { Game.replay(r.game.scenario, with); h = with; }
+      catch (RuntimeException e) {   // the reading went past them another way: what the log shows stands
+        V4Room.say("note bridge: UE steps left unread (" + left.size() + ", from " + left.get(0) + "): " + e.getMessage() + "; waiting " + r.waiting + "; " + String.join(" / ", r.turnLines.subList(Math.max(0, r.turnLines.size() - 2), r.turnLines.size())));
+        dump(r);
+      }
+    }
     // the next read goes on from the start of the last turn read
     if (r.turnStart != null && r.turnStartStep > knownStep) {
       known = r.turnStart; knownStep = r.turnStartStep;
@@ -97,6 +124,19 @@ final class V4Bridge {
     }
     if (r.waiting != null) V4Room.say("waiting " + r.waiting);
     for (String n : r.notes) if ((n.contains("Rules note") || n.contains("bridge:") || n.contains("refused")) && saidNotes.add(n)) V4Room.say("note " + n);
+  }
+
+  /** What a reading went wrong on, for the tests: the known game, its step, the queue, the reader's notes. */
+  void dump(V4Replay.Result r) {
+    try {
+      StringBuilder b = new StringBuilder("knownStep " + knownStep + "\n");
+      for (String x : known) b.append("K ").append(x).append('\n');
+      for (String x : queue) b.append("Q ").append(x).append('\n');
+      for (String x : r.notes) b.append("N ").append(x).append('\n');
+      Path f = work.resolve("dump-" + (++reads) + ".txt"); Files.write(f, b.toString().getBytes(StandardCharsets.UTF_8));
+      Files.copy(out, work.resolve("dump-" + reads + ".vlog"), StandardCopyOption.REPLACE_EXISTING);
+      V4Room.say("note bridge: dump " + f);
+    } catch (Exception ignored) { }
   }
 
   void adopt(V4Replay.Result r, List<String> h) {

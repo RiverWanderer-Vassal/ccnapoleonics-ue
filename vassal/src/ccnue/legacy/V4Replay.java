@@ -674,7 +674,15 @@ public final class V4Replay {
         if (n > 0) for (int i = n; i < sc.tactician.getOrDefault(s, 0) && !fill.isEmpty(); i++) wantTacs.add(fill.pollFirst());
       }
     }
-    g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
+    if (live) {
+      // a live game (the bridge, the watcher): flags a unit could ignore are always the player's own question, as in v4.
+      // A game read from a log asks them (the log answers); the UE player's game, replaying the same history without the
+      // log, would otherwise skip them (AUTO_IGNORE, SHORT_IGNORE: games not steered by a log) and the two games part
+      // (the bridge test, 21 Dec 2026)
+      Action st = Game.startAction(conv.options);
+      List<String> args = new ArrayList<>(st.args); args.remove("AUTO_IGNORE"); args.remove("SHORT_IGNORE");
+      g.apply(new Action(Action.Type.CONCEDE, args.toArray(new String[0])));
+    } else g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
     // pre-battle steps (Mother Russia and the like): answered as passively as the rules allow
     for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = passive(g.decision()); if (a == null || !tryApply(a)) break; }
     syncUnits(before, "opening");
@@ -709,7 +717,13 @@ public final class V4Replay {
   }
   static boolean ended(Turn t) { for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.END && t.v4side.equals(e.side)) return true; return false; }
   /** An open turn's fights that are over in the log: all but the last one begun, which may still be rolling. */
-  int doneFights(Turn t) { return open ? Math.max(0, t.fights.size() - 1) : t.fights.size(); }
+  int doneFights(Turn t) {
+    if (open && ueSide != null) {   // the bridge: a fight is read once its attack is rolled (the rest waits on evidence)
+      int n = 0; for (Fight f : t.fights) { if (f.attackRoll == null) break; n++; }
+      return n;
+    }
+    return open ? Math.max(0, t.fights.size() - 1) : t.fights.size();
+  }
   /** The log as it stood just before the first Command card was played (a log may open on an empty battlefield and set
    *  the scenario up in its first steps: the logs the UE module makes for v4). */
   VassalSave startSave() {
@@ -952,9 +966,19 @@ public final class V4Replay {
     Action q;
     try { q = Action.decode(head.startsWith("*") ? head.substring(1) : head); } catch (RuntimeException e) { note("bridge: unreadable UE answer " + head); res.waiting = "refused"; return false; }
     if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
+    // a UE step carries its own dice and draws (its seed): the log's dice never steer it (an Élan or Rally roll made as
+    // the card is played was read as misses: the bridge test, 21 Dec 2026)
+    // (every steer off: a game steered at all takes no seed, Game.rand)
+    java.util.function.Supplier<Face> sd = g.steerDie; java.util.function.IntConsumer sr = g.steerRoll;
+    java.util.function.Supplier<Card> sc = g.steerCard; java.util.function.Supplier<Tactician> st = g.steerTac;
+    java.util.function.Function<List<Card>, Card> sh = g.steerHandCard;
+    g.steerDie = null; g.steerRoll = null; g.steerCard = null; g.steerTac = null; g.steerHandCard = null;
     try { g.applyRecorded(q); }
     catch (RuntimeException e) { note("bridge: UE answer " + q.encode() + " refused: " + e.getMessage()); res.waiting = "refused"; return false; }
+    finally { g.steerDie = sd; g.steerRoll = sr; g.steerCard = sc; g.steerTac = st; g.steerHandCard = sh; }
     ueQueue.pollFirst(); res.queueUsed++;
+    if (q.type == Action.Type.PLAY_CARD && t.side == ueSide)   // the card's own rolls (Élan, Rally) are in the log too, as v4 made them
+      for (Roll r : t.rolls) if (!r.check && !r.used && r.side == ueSide && r.ev.step < t.moveEnd && !inFight(t, r)) r.used = true;
     if ((q.type == Action.Type.ATTACK || q.type == Action.Type.BONUS_ATTACK) && t.side == ueSide) {
       // the fight the hidden player made of it in v4: the v4 player's dice in it (battle back) steer the engine
       while (fightIx < t.fights.size() && t.fights.get(fightIx).attackRoll != null && t.fights.get(fightIx).attackRoll.used) fightIx++;
