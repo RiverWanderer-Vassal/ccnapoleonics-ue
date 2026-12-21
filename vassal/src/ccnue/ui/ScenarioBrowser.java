@@ -894,7 +894,8 @@ public final class ScenarioBrowser extends JPanel {
     vars.add(communityButton);   // beside the row's label, where there is room
     gbRow = row(new JLabel("  "), editionLabel, edition); gbSubs = row(new JLabel("  "), sub(), ed1Dice);   // EPIC and Grand Battles: the edition and its options
     gbRow.setVisible(false); gbSubs.setVisible(false);
-    scenRow = row(new JLabel("  ")); scenRow.setVisible(false); scenSubs = row(new JLabel("  ")); scenSubs.setVisible(false);
+    scenRow = row(new JLabel("  ")); scenRow.setVisible(false); scenRow.setName("coach.browser.scenOptions");   // the scenario options lesson's anchor
+    scenSubs = row(new JLabel("  ")); scenSubs.setVisible(false);
     varBoxes.setVisible(false);
     JPanel rules = group(I18n.t("ui.browser.grp.rules"), opts, optBoxes, optSubs, scenRow, scenSubs, gbRow, gbSubs, vars);
     // the deck and the card faces: the GMT deck brings the Tactician cards, Grand Battery and Garrison

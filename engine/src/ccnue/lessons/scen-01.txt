@@ -1,0 +1,31 @@
+# Course "Variants and options": a battle's own optional rules, from its designer's battle notes (Mark, 21 Dec 2026:
+# "Would be useful to include a scenario option example"; such options are standard features and stay optional).
+# Lützen (Brad Hurst) and its French Conscripts, Day 5 of the 12 Days. Our own words.
+lesson: scen-01
+course: variants
+title: A battle's own optional rules
+rules: Using the module: variants and options
+where: module
+
+step:
+open: browser
+say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+say: type <i>BH04</i> (its code) in the Search box and click it.
+wait: browser.select
+todo: Search for <i>BH04</i> and click Lützen in the list.
+
+step:
+point: name:coach.browser.scenOptions
+say: A battle's own options sit in its <b>Rules</b> box, on their own row. Lützen has <b>French Conscripts
+say: (advanced)</b>: before the battle the French choose four Line Infantry units to be Conscripts, with no extra melee
+say: die against infantry and a retreat of 2 hexes a flag. Hover over the option to read it. The battle notes (Battle
+say: notes &amp; history) say what each option is for.
+
+try:
+say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+say: off unless both players want it.
+point: name:coach.browser.scenOptions
+goal: seen browser.opt.BH04_CONSCRIPTS
+hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+success: A battle's own options: always off until you choose them.
