@@ -34,12 +34,27 @@ public final class V4Replay {
   public static final class Result {
     public String file = "", scenario = "", problem;
     public int turns, clean, corrected, skipped, unread;
+    /** Live reading: the log stops inside a turn ("T<n> <side>"), read only as far as the log goes; null otherwise. */
+    public String openTurn;
     public int rollsLog, rollsUsed, rollsAside, unloggedDice;
     public final List<String> notes = new ArrayList<>();
     /** Each turn: "T<n> <side>: clean" or the corrections it needed. */
     public final List<String> turnLines = new ArrayList<>();
     public final Map<String, Integer> reasons = new TreeMap<>();
     public Game game;
+    /** Each UE piece's v4 counter id (the bridge drives the counters of the game it was given). */
+    public final Map<Integer, String> v4ids = new HashMap<>();
+    /** Live: a side's Command hand is short at the log's end (draws still to come). */
+    public boolean drawsDue;
+    /** The log's last step read. */
+    public int steps;
+    /** The bridge: what the reading waits for ("ue <decision>": the UE player; "v4 <decision>": the v4 player), or null. */
+    public String waiting;
+    /** The bridge: UE answers taken from the queue. */
+    public int queueUsed;
+    /** The bridge: the history at the start of the last turn read, the log's step just before it, and the UE answers
+     *  taken before it (the next reading goes on from there). */
+    public List<String> turnStart; public int turnStartStep, turnStartQueue;
     public String summary() {
       if (problem != null) return file + ": " + problem;
       return String.format("%s [%s]: %d turns, %d clean (%.0f%%), %d corrected, %d skipped, " + unread + " unread; rolls %d/%d used, %d set aside, %d dice not in the log",
@@ -78,6 +93,22 @@ public final class V4Replay {
 
   final V4Turns log;
   final Result res = new Result();
+  /**
+   * Live reading (the bridge, Mark's plan 9 Dec 2026): a log that stops inside a turn is a game still being played, not
+   * a turn left unfinished. That turn is read only as far as the log goes: its moves once its first fight is marked (the
+   * move phase is over then), its fights up to the last one begun (that one may still be rolling), and nothing is
+   * judged at its end, which has not come. Off: the log's last turn is played to its end as a finished log's is.
+   */
+  boolean live;
+  /** The turn being read is the open last turn of a live log; the reading stopped where the log stops. */
+  boolean open, stopped;
+  /** An open turn: the history's length before the last step applied, and the turn's number then. */
+  int lastStep, turnAt;
+  /** The bridge: the game's history so far, known up to the log's step knownStep. */
+  List<String> known; int knownStep;
+  /** The bridge: the UE player's side, whose answers are the UE player's own (queued, never read from the log), and the
+   *  queue (an answer the UE player gave for the v4 player, "Answer for them", starts with "*"). */
+  Side ueSide; final Deque<String> ueQueue = new ArrayDeque<>();
   Side french;
   final List<Turn> turns = new ArrayList<>();
   final Map<String, Integer> ue = new HashMap<>();   // v4 id -> UE piece id
@@ -145,7 +176,9 @@ public final class V4Replay {
         boolean withdrawn = false;
         if (otherCard && spans.isEmpty()) {
           V4Turns.Ev p = null; boolean rolled = false;
-          for (V4Turns.Ev x : ev) { if (x.step < s0 || x.step > end) continue; if (p == null && sd.equals(x.side) && cmdPlay(x) != null) p = x; if (x.kind == V4Turns.Kind.ROLL) rolled = true; }
+          // (a turn its player ended is no withdrawn card, whatever the hand holds: the card drawn at its end may be
+          // another copy of the one played, the bridge test 21 Dec 2026)
+          for (V4Turns.Ev x : ev) { if (x.step < s0 || x.step > end) continue; if (p == null && sd.equals(x.side) && cmdPlay(x) != null) p = x; if (x.kind == V4Turns.Kind.ROLL || x.kind == V4Turns.Kind.END && sd.equals(x.side)) rolled = true; }
           withdrawn = p != null && !rolled && log.handAt(sd, end).contains("C:" + p.what);
         }
         if (!withdrawn) { spans.add(new int[] { s0, end }); sides.add(sd); numbers.add(count.merge(sd, 1, Integer::sum)); s0 = e.step; }
@@ -306,7 +339,9 @@ public final class V4Replay {
         Set<Roll> inFight = new HashSet<>(); for (Fight y : t.fights) inFight.addAll(y.rolls);
         for (Roll r : t.rolls) if (!r.check && !inFight.contains(r) && r.ev.step < x.from && r.ev.step >= x.from - 4) x.rolls.add(r);
       }
-      t.fights.removeIf(x -> x.rolls.isEmpty() && !x.square);   // a fight given up, unless the target formed square for it (then it was fought: its dice all missed)
+      // (live: the last fight of the log's last turn is still being fought, its dice to come: the bridge test, 21 Dec 2026)
+      final Fight going = live && k == spans.size() - 1 && !t.fights.isEmpty() ? t.fights.get(t.fights.size() - 1) : null;
+      t.fights.removeIf(x -> x.rolls.isEmpty() && !x.square && x != going);   // a fight given up, unless the target formed square for it (then it was fought: its dice all missed)
       // the cards a fight's sides played are played in that fight, not as the turn's spare cards
       for (Fight x : t.fights) for (String o : new String[] { x.defenderTac, x.attackerTac }) if (o != null && o.startsWith("TAC:")) {
         for (Iterator<Object[]> it = t.tacs.iterator(); it.hasNext(); ) { Object[] y = it.next(); if (("TAC:" + ((Tactician) y[1]).name()).equals(o)) { it.remove(); break; } }
@@ -591,8 +626,9 @@ public final class V4Replay {
     french = sc.frenchSide() != null ? sc.frenchSide() : Side.BOTTOM;
     ue.putAll(conv.ids); for (Map.Entry<String, Integer> e : conv.ids.entrySet()) v4.put(e.getValue(), e.getKey());
     cut();
-    if (turns.isEmpty()) { res.problem = "no turns found"; return; }
-    g = new Game(sc, new Random(0));
+    res.v4ids.putAll(v4); res.steps = log.steps;
+    if (turns.isEmpty() && !live) { res.problem = "no turns found"; return; }
+    g = known != null ? Game.replay(sc, known) : new Game(sc, new Random(0));
     g.steerDie = () -> {
       if (rollLeft == 0) { unlogged++; return miss(); }   // this throw's log roll has no more dice: a miss, never the next roll's
       Face f = dice.pollFirst(); if (f == null) { unlogged++; f = miss(); } else take();
@@ -608,8 +644,24 @@ public final class V4Replay {
     g.steerCard = () -> wantCards.pollFirst();
     g.steerTac = () -> { Tactician w = wantTacs.pollFirst(); if (System.getProperty("v4.tacdbg") != null) System.out.println("      steerTac " + w + " left " + wantTacs); return w; };
     g.steerHandCard = hand -> { for (Iterator<Card> it = handPicks.iterator(); it.hasNext(); ) { Card c = it.next(); if (hand.contains(c)) { it.remove(); return c; } } return null; };
+    if (known != null) {   // the game so far is given (the live bridge): only the turns begun after its last step are read
+      res.turnStart = new ArrayList<>(known); res.turnStartStep = knownStep; res.turnStartQueue = 0;
+      int prevTo = knownStep;
+      for (Turn t : turns) {
+        if (t.from <= knownStep) continue;
+        if (g.phase() == Game.Phase.OVER || res.waiting != null) break;
+        res.turnStart = g.encodedHistory(); res.turnStartStep = prevTo; res.turnStartQueue = res.queueUsed; prevTo = t.to;
+        cur = t;
+        open = t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue());
+        if (!open) res.turns++;
+        playTurn(t);
+      }
+      res.drawsDue = drawsDue();
+      res.game = g;
+      return;
+    }
     // the deal, as the log dealt it: the hands just before the first card (the engine deals TOP, then BOTTOM)
-    int before = turns.get(0).from - 1;
+    int before = turns.isEmpty() ? log.steps : turns.get(0).from - 1;
     for (Side s : Side.values()) for (String c : log.handAt(v4side(s), before)) if (c.startsWith("C:")) { Card k = card(c.substring(2)); if (k != null) wantCards.add(k); }
     {   // (a side the log deals fewer Tactician cards than the scenario gives: a card the log never shows fills its place,
         // so the next side's cards still go to it; the opening's hand fix takes the filler back)
@@ -626,22 +678,56 @@ public final class V4Replay {
         if (n > 0) for (int i = n; i < sc.tactician.getOrDefault(s, 0) && !fill.isEmpty(); i++) wantTacs.add(fill.pollFirst());
       }
     }
-    g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
+    if (live) {
+      // a live game (the bridge, the watcher): flags a unit could ignore are always the player's own question, as in v4.
+      // A game read from a log asks them (the log answers); the UE player's game, replaying the same history without the
+      // log, would otherwise skip them (AUTO_IGNORE, SHORT_IGNORE: games not steered by a log) and the two games part
+      // (the bridge test, 21 Dec 2026)
+      Action st = Game.startAction(conv.options);
+      List<String> args = new ArrayList<>(st.args); args.remove("AUTO_IGNORE"); args.remove("SHORT_IGNORE");
+      g.apply(new Action(Action.Type.CONCEDE, args.toArray(new String[0])));
+    } else g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
     // pre-battle steps (Mother Russia and the like): answered as passively as the rules allow
     for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = passive(g.decision()); if (a == null || !tryApply(a)) break; }
     syncUnits(before, "opening");
     boolean dealt = false; for (Side sd : Side.values()) dealt |= !g.hand(sd).isEmpty();
     if (dealt) { wantCards.clear(); wantTacs.clear(); syncHands(before); }
+    res.turnStart = g.encodedHistory(); res.turnStartStep = turns.isEmpty() ? log.steps : turns.get(0).from - 1;
+    int prevTo = res.turnStartStep;
     for (Turn t : turns) {
+      if (live && g.phase() != Game.Phase.OVER) { res.turnStart = g.encodedHistory(); res.turnStartStep = prevTo; }
+      prevTo = t.to;
       if (g.phase() == Game.Phase.OVER) { note("the game is over in UE (banners " + g.banners(Side.TOP) + "-" + g.banners(Side.BOTTOM) + ") with " + (turns.size() - turns.indexOf(t)) + " turns of the log left"); res.unread += turns.size() - turns.indexOf(t); break; }
-      cur = t; res.turns++;
+      cur = t;
+      open = live && t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue());
+      if (!open) res.turns++;
       playTurn(t);
     }
     for (Turn t : turns) for (Roll r : t.rolls) { res.rollsLog++; if (r.used) res.rollsUsed++; if (r.aside) res.rollsAside++; }
     res.unloggedDice = unlogged;
+    res.drawsDue = live && drawsDue();
     res.game = g;
   }
   String v4side(Side s) { return s == french ? "French" : "Allies"; }
+  /** Whether the log has the turn's own End Turn. */
+  /** At the log's end a side's Command hand is short: the turn's draws (End Turn, First Strike's replacement) are still to come. */
+  boolean drawsDue() {
+    int end = Integer.MAX_VALUE - 1;
+    for (Side sd : Side.values()) {
+      int n = 0; for (String w : log.handAt(v4side(sd), end)) if (w.startsWith("C:")) n++;
+      if (legalHand(sd) > 0 && n < legalHand(sd)) return true;
+    }
+    return false;
+  }
+  static boolean ended(Turn t) { for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.END && t.v4side.equals(e.side)) return true; return false; }
+  /** An open turn's fights that are over in the log: all but the last one begun, which may still be rolling. */
+  int doneFights(Turn t) {
+    if (open && ueSide != null) {   // the bridge: a fight is read once its attack is rolled (the rest waits on evidence)
+      int n = 0; for (Fight f : t.fights) { if (f.attackRoll == null) break; n++; }
+      return n;
+    }
+    return open ? Math.max(0, t.fights.size() - 1) : t.fights.size();
+  }
   /** The log as it stood just before the first Command card was played (a log may open on an empty battlefield and set
    *  the scenario up in its first steps: the logs the UE module makes for v4). */
   VassalSave startSave() {
@@ -773,14 +859,36 @@ public final class V4Replay {
     elanTacs.clear();
     wantCards.addAll(own); wantCards.addAll(other); wantCards.addAll(late);
     boolean ok = true;
-    if (t.card == null) { note("no Command card played in the log"); ok = false; }
+    if (ueSide != null && t.side == ueSide) {   // the bridge: the UE player's own turn, as UE played it (the card first)
+      Decision dc = g.decision();
+      if (dc != null && dc.kind == Decision.Kind.PLAY_CARD && dc.side == ueSide) ok = fromQueue(t, dc);
+    }
+    else if (t.card == null && open) ok = false;   // the turn has only begun: its card is not on the table yet
+    else if (t.card == null) { note("no Command card played in the log"); ok = false; }
     else {
       if (!g.hand(t.side).contains(t.card)) { handFix(t.side, t.card); }
       // rolls the side made before its first fight (Elan's and Rally's rolls, made as the card is played): the first dice
       for (Roll r : t.rolls) if (!r.check && !r.used && !t.preRolls.contains(r) && r.side == t.side && r.ev.step < t.moveEnd && !inFight(t, r)) load(r);
       if (!tryApply(new Action(Action.Type.PLAY_CARD, t.card.name()))) ok = false;
     }
+    int before = g.encodedHistory().size(); lastStep = before; turnAt = g.turnNumber();
     if (ok) ok = drive(t);
+    // (the bridge, the UE player's own turn: its end is the hidden player's to make, once the reading has it)
+    if (open && g.phase() != Game.Phase.OVER && (g.active() != t.side || g.turnNumber() != turnAt) && !(ueSide != null && t.side == ueSide)) {
+      // the turn ended by itself (no fight left to make): its end is the player's own, still to come in the log (his End
+      // Turn, the cards he draws), so the game is taken back to just before the step that ended it
+      List<String> h = g.encodedHistory();
+      int keep = lastStep;
+      if (keep < before) keep = before;
+      Game back = Game.replay(g.scenario, h.subList(0, keep));
+      if (back != null) { g = back; stopped = true; }
+    }
+    if (open) {   // read as far as the log goes: nothing more is judged until the turn goes on
+      clearDice();
+      res.openTurn = "T" + t.number + " " + t.v4side;
+      res.turnLines.add("T" + t.number + " " + t.v4side + " " + (t.card == null ? "?" : t.card.title) + ": open (" + (stopped ? "read to the log's last checkpoint" : "read") + ")");
+      return;
+    }
     // fights the log rolls dice for that the rules never offered (the turn's combat was over): why not
     for (Fight f : t.fights) if (f.attackRoll != null && !f.attackRoll.used && fightIx <= t.fights.indexOf(f)) {
       Hex ah = f.attack.hex, th = f.target == null ? null : f.target.hex;
@@ -822,10 +930,32 @@ public final class V4Replay {
     while (g.phase() != Game.Phase.OVER && g.active() == t.side && guard++ < 600) {
       Decision d = g.decision(); if (d == null) break;
       if (d.kind == Decision.Kind.PLAY_CARD) break;
+      if (ueSide != null) {   // the bridge: the UE player's own answers from the queue; the v4 player's only on the log's evidence
+        String head = ueQueue.peekFirst();
+        boolean mine = d.side == ueSide, forThem = head != null && head.startsWith("*");
+        // the v4 player's attack on a UE unit: a v4 attacker rolls without waiting for a reaction, so once the log has the
+        // roll the UE player's answer is no reaction (one UE sent is taken with it); the dice are the log's
+        if (mine && d.kind == Decision.Kind.RESPOND && t.side != ueSide && d.options.contains("NONE") && fight != null && fight.attackRoll != null
+            && !reaction(head, d)) {
+          if (head != null && head.startsWith("RESPOND|NONE")) { ueQueue.pollFirst(); res.queueUsed++; }   // (a later answer, battle back, waits its turn)
+          if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
+          if (!tryApply(new Action(Action.Type.RESPOND, "NONE"))) { ok = false; break; }
+          continue;
+        }
+        if (mine || forThem) {
+          if (mine && forThem) { res.waiting = "ue " + d.kind; stopped = true; break; }
+          if (!fromQueue(t, d)) { ok = false; break; }
+          if (res.waiting != null) break;
+          continue;
+        }
+        if (open && !evidence(t, d)) { res.waiting = "v4 " + d.kind; stopped = true; break; }
+      }
+      if (open && horizon(t, d)) { stopped = true; break; }
       Action a = choose(t, d, refused);
       if (a == null) a = passive(d);
       if (a == null) { note("no answer to " + d); return false; }
       int left = dice.size();
+      if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
       boolean applied = tryApply(a);
       if (TRACE != null && TRACE.equals(t.v4side + t.number)) System.out.println("    " + d.kind + " " + d.side + " " + d.pieces + " " + d.options + " " + d.hexes + " -> " + a.encode() + (applied ? "" : " REFUSED") + " dice " + left + "->" + dice.size() + (System.getProperty("v4.segs") != null ? " q" + dice + " segs" + segs.stream().map(Arrays::toString).collect(java.util.stream.Collectors.joining()) : "") + " T" + g.tacticianHand(Side.TOP) + " D" + g.tacticianDiscard());
       if (TRACE != null && TRACE.equals(t.v4side + t.number) && System.getProperty("v4.glog") != null) { List<String> gl = g.log(); for (int i = glogSeen; i < gl.size(); i++) System.out.println("        | " + gl.get(i)); glogSeen = gl.size(); }
@@ -843,6 +973,73 @@ public final class V4Replay {
   }
   static final String TRACE = System.getProperty("v4.trace");
   int glogSeen;   // e.g. French3
+  /** The bridge: the queue's next answer applied as UE recorded it (its own dice and draws); waits when there is none. */
+  boolean fromQueue(Turn t, Decision d) {
+    String head = ueQueue.peekFirst();
+    if (head == null) { res.waiting = "ue " + d.kind; stopped = true; return true; }
+    Action q;
+    try { q = Action.decode(head.startsWith("*") ? head.substring(1) : head); } catch (RuntimeException e) { note("bridge: unreadable UE answer " + head); res.waiting = "refused"; return false; }
+    if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
+    // a UE step carries its own dice and draws (its seed): the log's dice never steer it (an Élan or Rally roll made as
+    // the card is played was read as misses: the bridge test, 21 Dec 2026)
+    // (every steer off: a game steered at all takes no seed, Game.rand)
+    java.util.function.Supplier<Face> sd = g.steerDie; java.util.function.IntConsumer sr = g.steerRoll;
+    java.util.function.Supplier<Card> sc = g.steerCard; java.util.function.Supplier<Tactician> st = g.steerTac;
+    java.util.function.Function<List<Card>, Card> sh = g.steerHandCard;
+    g.steerDie = null; g.steerRoll = null; g.steerCard = null; g.steerTac = null; g.steerHandCard = null;
+    try { g.applyRecorded(q); }
+    catch (RuntimeException e) { note("bridge: UE answer " + q.encode() + " refused: " + e.getMessage()); res.waiting = "refused"; return false; }
+    finally { g.steerDie = sd; g.steerRoll = sr; g.steerCard = sc; g.steerTac = st; g.steerHandCard = sh; }
+    ueQueue.pollFirst(); res.queueUsed++;
+    if (q.type == Action.Type.PLAY_CARD && t.side == ueSide)   // the card's own rolls (Élan, Rally) are in the log too, as v4 made them
+      for (Roll r : t.rolls) if (!r.check && !r.used && r.side == ueSide && r.ev.step < t.moveEnd && !inFight(t, r)) r.used = true;
+    if ((q.type == Action.Type.ATTACK || q.type == Action.Type.BONUS_ATTACK) && t.side == ueSide) {
+      // the fight the hidden player made of it in v4: the v4 player's dice in it (battle back) steer the engine
+      while (fightIx < t.fights.size() && t.fights.get(fightIx).attackRoll != null && t.fights.get(fightIx).attackRoll.used) fightIx++;
+      if (fightIx < t.fights.size()) { Fight f = t.fights.get(fightIx); startFight(f, fightIx); fightIx++; }
+    }
+    return true;
+  }
+  /** The UE player's next step is a reaction to this attack (First Strike, a square, a Tactician card), not no reaction. */
+  static boolean reaction(String head, Decision d) {
+    if (head == null || !head.startsWith("RESPOND|")) return false;
+    String r = Action.decode(head.startsWith("*") ? head.substring(1) : head).arg(0);
+    return r != null && !r.startsWith("NONE") && d.options.contains(r);
+  }
+  /** The bridge, an open turn: the log already shows the v4 player's answer to this decision (else the reading waits). */
+  boolean evidence(Turn t, Decision d) {
+    if (ended(t)) return true;
+    Fight f = fight;
+    boolean later = f != null && t.fights.indexOf(f) < t.fights.size() - 1;
+    if (later || f == null) return true;
+    Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
+    boolean movedOn = u != null && u.hex != null && !u.hex.equals(logHex(u, log.steps));
+    switch (d.kind) {
+      case BATTLE_BACK: return f.battleBack != null;
+      case LEADER_CHECK: return nextCheck(t, d.side) != null;
+      case RETREAT: case LEADER_RETREAT: case ADVANCE: return movedOn;
+      case IGNORE_FLAGS: { if (movedOn) return true; for (V4Turns.Ev e : f.evs) if (e.kind == V4Turns.Kind.IGNORE && sideOf(e.side) == d.side) return true; return false; }   // moved, or v4's "ignore N flags"
+      case RESPOND: return f.defenderTac != null || f.attackRoll != null && f.attackRoll.side != d.side;
+      default: return true;
+    }
+  }
+  /** An open turn: whether this decision waits on a part of the turn the log has not reached yet. */
+  boolean horizon(Turn t, Decision d) {
+    Game.Phase ph = g.phase();
+    if (d.kind == Decision.Kind.SELECT_HEX && d.side != t.side) {   // the other player's answer in the turn (Short Supply's way back): once the log has the unit moved
+      Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
+      if (u != null) { Hex w = logHex(u, log.steps); return u.hex == null || w == null || w.equals(u.hex); }
+      for (Piece p : g.pieces()) { Hex w = p.hex == null || p.side != d.side ? null : logHex(p, log.steps); if (w != null && !w.equals(p.hex) && d.hexes.contains(w)) return false; }
+      return true;
+    }
+    if ((ph == Game.Phase.ORDER || ph == Game.Phase.MOVE) && t.fights.isEmpty()) return true;   // still moving: no fight marked yet
+    if (d.kind == Decision.Kind.COMBAT && fightIx >= doneFights(t)) return true;                // the next fight is not over in the log yet
+    if (d.kind == Decision.Kind.BONUS_ATTACK && fightIx >= doneFights(t)) return true;
+    if (ph == Game.Phase.END) return true;                                                      // the turn's end has not come
+    if (d.kind == Decision.Kind.LEADER_CHECK && nextCheck(t, d.side) == null && (fight == null || t.fights.indexOf(fight) >= t.fights.size() - 1))
+      return true;                                                                              // a casualty check the log has not rolled yet
+    return false;
+  }
 
   static boolean inFight(Turn t, Roll r) { for (Fight f : t.fights) if (f.rolls.contains(r)) return true; return false; }
   /** End the turn by the rules when the log's steps ran out: every remaining phase passed. */
@@ -1530,6 +1727,7 @@ public final class V4Replay {
     // after), each read left to right; Leader casualty checks are put first when the engine asks for one
     // (Charge if Charged: the two rolls are simultaneous, the engine throws the attacker's first, whoever the log has first)
     if ("TAC:CHARGE_IF_CHARGED".equals(f.defenderTac)) for (Roll r : f.rolls) if (!r.check && r.side == g.active()) { load(r); fightDice += r.ev.faces.size(); break; }
+    if (ueSide != null) for (Roll r : f.rolls) if (r.side == ueSide) r.used = true;   // the bridge: UE's dice come with its own answers
     for (Roll r : f.rolls) if (!r.check && !r.used) { load(r); fightDice += r.ev.faces.size(); }
     // a short throw topped up with the opponent's agreement in chat (Mark, 6 Dec 2026: the missing dice are rolled only
     // if both players agree): the added dice belong to the attacker's throw
@@ -1919,10 +2117,17 @@ public final class V4Replay {
 
   // ------------------------------------------------------------------ a run over files
 
-  public static Result run(File f) {
+  public static Result run(File f) { return run(f, false); }
+  /** As above; live: a log that stops inside a turn is read only as far as it goes (the bridge's live reading). */
+  public static Result run(File f, boolean live) { return run(f, live, null, 0); }
+  /** Live, going on from a game already known up to the log's step knownStep (the bridge: the UE player's own turns as
+   *  UE played them); the turns begun after it read on top of it. */
+  public static Result run(File f, boolean live, List<String> known, int knownStep) { return run(f, live, known, knownStep, null, null); }
+  /** The bridge: as above, the UE player holding ueSide, whose answers are queued (see ueQueue). */
+  public static Result run(File f, boolean live, List<String> known, int knownStep, Side ueSide, List<String> queue) {
     V4Turns t;
     try { t = V4Turns.read(f); } catch (Exception e) { Result r = new Result(); r.file = f.getName(); r.problem = "cannot read: " + e; return r; }
-    V4Replay x = new V4Replay(t); x.res.file = f.getName(); x.fileFor = f.getPath();
+    V4Replay x = new V4Replay(t); x.res.file = f.getName(); x.fileFor = f.getPath(); x.live = live; x.known = known; x.knownStep = knownStep; x.ueSide = ueSide; if (queue != null) x.ueQueue.addAll(queue);
     try { x.play(Scenario.builtIn()); }
     catch (RuntimeException e) { x.res.problem = "failed: " + e; StackTraceElement[] st = e.getStackTrace(); for (int i = 0; i < Math.min(6, st.length); i++) x.res.problem += "\n    at " + st[i]; }
     return x.res;

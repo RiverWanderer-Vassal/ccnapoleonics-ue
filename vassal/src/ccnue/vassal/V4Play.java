@@ -111,12 +111,7 @@ public class V4Play {
     sc = Scenario.parse(ccnue.results.CcnResults.scenarioText(log.scenarioRef));
     g = new Game(sc, new Random(0));
     g.applyRecorded(Action.decode(log.history.get(0)));
-    for (Side s : Side.values()) {
-      boolean french = false;
-      for (Piece p : g.pieces()) if (p.side == s && p.nation == Nation.FRENCH) french = true;
-      v4side.put(s, french ? "French" : "Allies");
-    }
-    if (v4side.get(Side.TOP).equals(v4side.get(Side.BOTTOM))) v4side.put(Side.TOP, "Allies");
+    v4sides();
     // the players: the UE log's seats (PLAYER <id> <name> <side>)
     String text = GameLog.decode(ueLog);
     for (String part : text.split("\u001b")) {
@@ -136,6 +131,45 @@ public class V4Play {
       playerId.put(s, "ue-" + v4side.get(s).toLowerCase(Locale.ROOT));
     }
     note("UE game " + sc.code + ", " + log.history.size() + " actions; " + v4side.get(Side.BOTTOM) + ": " + playerName.get(Side.BOTTOM) + ", " + v4side.get(Side.TOP) + ": " + playerName.get(Side.TOP));
+  }
+
+  /** Each UE side's v4 side: the side with French units is v4's "French", the other "Allies". */
+  void v4sides() {
+    for (Side s : Side.values()) {
+      boolean french = false;
+      for (Piece p : g.pieces()) if (p.side == s && p.nation == Nation.FRENCH) french = true;
+      v4side.put(s, french ? "French" : "Allies");
+    }
+    if (v4side.get(Side.TOP).equals(v4side.get(Side.BOTTOM))) v4side.put(Side.TOP, "Allies");
+  }
+
+  /** Hosting a v4 room (live bridge): the UE player's own side, the only seat this player takes; null when replaying a log. */
+  Side hostSide;
+  /** Hosting: the deck to choose on v4's set-up screen ("BASE", "GMT75", "GMT90"); null: the UE game's. */
+  String deckWanted;
+
+  /** Hosting a v4 room: the scenario's set-up and its sides, read from UE's own copy of the scenario (no UE log). */
+  void hostScenario(String code, String v4sideWanted, String name) {
+    sc = Scenario.parse(ccnue.results.CcnResults.scenarioText(code));
+    g = new Game(sc, new Random());
+    v4sides();
+    // started with the deck chosen, so the hand sizes (Tactician cards with the GMT deck) are the scenario's
+    String deck = deckWanted == null ? null : "GMT75".equals(deckWanted) ? "DECK:GMT75" : "GMT90".equals(deckWanted) ? "DECK:GMT90" : null;
+    g.start(deck == null ? Collections.emptySet() : Collections.singleton(deck));
+    hostSide = v4sideWanted.equals(v4side.get(Side.TOP)) ? Side.TOP : Side.BOTTOM;
+    for (Side s : Side.values()) { playerName.put(s, s == hostSide ? name : v4side.get(s) + " player"); playerId.put(s, s == hostSide ? secret : "ue-" + v4side.get(s).toLowerCase(Locale.ROOT)); }
+  }
+
+  /** Hosting: the UE player's opening hand, drawn with v4's own buttons and v4's own shuffle (the room's game is the
+   *  truth; the v4 player draws their own hand on joining, as v4 players do). */
+  void hostOpeningHand() throws Exception {
+    Side s = hostSide;
+    as(s); showHand(s);
+    int n = g.hand(s).size(), t = g.tacticianHand(s).size();
+    if (n > 0) press(handMap(s), "Draw Command Card x" + n);
+    if (t > 0) press(handMap(s), "Draw Tactician Card x" + t);
+    waitQuiet(1000);
+    note("drew the opening hand of " + v4side.get(s) + ": " + n + " Command cards" + (t > 0 ? ", " + t + " Tactician cards" : ""));
   }
 
   // ====================================================================================================================
@@ -292,8 +326,9 @@ public class V4Play {
     String name;
     try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(v4mod.toFile())) { name = ccnue.legacy.V5Export.setupName(z, sc.code); }
     if (name == null) throw new IOException("v4 has no set-up for " + sc.code);
-    as(sc.first != null ? sc.first : Side.BOTTOM);   // the first seat is taken through v4's own side wizard
-    wizardSide = v4side.get(sc.first != null ? sc.first : Side.BOTTOM);
+    Side seat = hostSide != null ? hostSide : sc.first != null ? sc.first : Side.BOTTOM;
+    as(seat);   // the first seat (a host's only seat) is taken through v4's own side wizard
+    wizardSide = v4side.get(seat);
     // a new game from v4's own menu of scenarios (File > New Game), as a player starts one: v4 then takes the game as
     // its own version's (opening the .vsav instead leaves it "incompatible", its commands locked)
     VASSAL.build.module.PredefinedSetup ps = null;
@@ -308,7 +343,7 @@ public class V4Play {
     waitQuiet(1000);
     name = ps.getAttributeValueString(VASSAL.build.module.PredefinedSetup.NAME) + " (" + name + ")";
     note("loaded the set-up " + name);
-    onEdt(() -> { honors(); return null; });
+    if (hostSide == null) onEdt(() -> { honors(); return null; });   // a hosted v4 game keeps v4's own set-up as it is
     matchPieces();
   }
 
@@ -346,16 +381,27 @@ public class V4Play {
 
   Side me;
   /** Acts as that side's player from here on (Vassal's user id, name and side). */
+  /** In a live room (the bridge): the only side this player holds; it never acts as the other player. */
+  Side bridgeSide;
+  /** v4's own idea of whose turn it is (its global property gActiveSide), or null. */
+  String v4Active() throws Exception {
+    return (String) onEdt(() -> {
+      VASSAL.build.module.properties.MutableProperty mp = VASSAL.build.module.properties.MutableProperty.Util.findMutableProperty("gActiveSide", Collections.singletonList(GameModule.getGameModule()));
+      Object v = mp == null ? null : mp.getPropertyValue(); return v == null ? null : v.toString();
+    });
+  }
   void as(Side s) {
     if (s == me) return;
+    if (bridgeSide != null && s != bridgeSide) { if (me == bridgeSide) return; s = bridgeSide; }
     me = s;
     GameModule.setUserId(playerId.get(s)); GameModule.setTempUserId(playerId.get(s));
     GameModule.getGameModule().getPrefs().setValue(GameModule.REAL_NAME, playerName.get(s));
   }
 
   void chooseDeck() throws Exception {
-    String item = DECK_ITEM["GMT75".equals(g.deckName()) ? 1 : "GMT90".equals(g.deckName()) ? 2 : 0];
-    as(sc.first != null ? sc.first : Side.BOTTOM);
+    String deck = deckWanted != null ? deckWanted : g.deckName();
+    String item = DECK_ITEM["GMT75".equals(deck) ? 1 : "GMT90".equals(deck) ? 2 : 0];
+    as(hostSide != null ? hostSide : sc.first != null ? sc.first : Side.BOTTOM);
     GamePiece sw = null;
     for (GamePiece p : pieces(map(MAIN))) for (KeyCommand k : keys(p)) if (item.equals(k.getName())) sw = p;
     if (sw == null) throw new IOException("v4's set-up screen has no \"" + item + "\"");
@@ -589,6 +635,7 @@ public class V4Play {
   /** Tactician cards drawn at the turn's end that the turn-end buttons did not deal: the hand's "Draw Tactician Card x1". */
   void tacticianDrawsLeft(Map<Side, List<Tactician>> before) throws Exception {
     for (Side s : Side.values()) {
+      if (bridgeSide != null && s != bridgeSide) continue;   // the v4 player draws their own
       for (Tactician t : tacMissing(s)) {
         as(s); showHand(s);
         steerDraw(tacDeck, Collections.singletonList(t.title));
@@ -690,10 +737,55 @@ public class V4Play {
   // the game
 
   void replay() throws Exception {
-    int msgSeen = g.logMsgs().size(), rollSeen = g.rolls.size();
+    seen();
     int stop = Integer.getInteger("v4play.stop", log.history.size());
-    for (step = 1; step < Math.min(stop, log.history.size()); step++) {
-      Action act = Action.decode(log.history.get(step));
+    for (step = 1; step < Math.min(stop, log.history.size()); step++) mirror(Action.decode(log.history.get(step)));
+    step = -1;
+    checkBoard("the end");
+  }
+
+  /** The live bridge: the game as the turn reader read it from the room's v4 log becomes this player's game; the v4
+   *  board shows it already (the v4 player made those steps), so nothing is done in v4. */
+  void adopt(Game read, Map<Integer, String> ids) {
+    g = read;
+    if (ids != null && !ids.isEmpty()) { v4.clear(); v4.putAll(ids); }
+    shownHex.clear(); shownBlocks.clear(); shownGone.clear(); shownOrdered.clear();
+    for (Piece q : g.pieces()) {
+      if (q.gone || q.hex == null) { shownGone.add(q.id); shownBlocks.put(q.id, 0); continue; }
+      shownHex.put(q.id, q.hex); shownBlocks.put(q.id, q.blocks);
+      if (q.ordered) shownOrdered.add(q.id);
+    }
+    seen();
+  }
+  /** The live bridge: a step the v4 player made (read from the room's log) applied to this player's game only. */
+  void followed(Action a) throws Exception {
+    Side activeBefore = g.active(); int turnBefore = g.turnNumber();
+    Map<Side, List<Card>> handsBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) handsBefore.put(s, new ArrayList<>(g.hand(s)));
+    List<Card> discardBefore = new ArrayList<>(g.discardPile());
+    Map<Side, List<Tactician>> tacBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) tacBefore.put(s, new ArrayList<>(g.tacticianHand(s)));
+    tacDiscardBefore = new ArrayList<>(g.tacticianDiscard());
+    g.applyRecorded(a);
+    for (Piece q : g.pieces()) {
+      if (q.gone || q.hex == null) { shownGone.add(q.id); shownBlocks.put(q.id, 0); continue; }
+      shownHex.put(q.id, q.hex); shownBlocks.put(q.id, q.blocks);
+    }
+    seen();
+    // the other player's step ended this player's turn (their retreat after the turn's last attack): v4's End Turn is
+    // this player's own, as a v4 player presses it (the bridge test, 21 Dec 2026: pressed by the other player, v4 drew
+    // the card into the hand masked by them, and its owner could not play it)
+    boolean turnEnded = g.turnNumber() != turnBefore || g.active() != activeBefore;
+    if (turnEnded && bridgeSide != null && activeBefore == bridgeSide) endTurn(activeBefore, handsBefore, discardBefore, a, tacBefore);
+    else if (turnEnded) { turnCard = null; shownOrdered.clear(); }
+  }
+
+  /** The UE game's log lines and rolls already done in v4 (the next action's are those after them). */
+  int msgSeen, rollSeen;
+  /** Everything the UE game holds so far counts as done in v4 (a game taken over from the turn reader: the live bridge). */
+  void seen() { msgSeen = g.logMsgs().size(); rollSeen = g.rolls.size(); }
+
+  /** One UE action, with its recorded dice and draws, applied to the UE game and done in v4 as a v4 player does it. */
+  void mirror(Action act) throws Exception {
+    {
       Side activeBefore = g.active(); int turnBefore = g.turnNumber();
       Map<Side, List<Card>> handsBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) handsBefore.put(s, new ArrayList<>(g.hand(s)));
       Map<Side, Card[]> trackBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) trackBefore.put(s, g.squareTrack(s));
@@ -703,7 +795,7 @@ public class V4Play {
       Map<Side, Integer> bannersBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) bannersBefore.put(s, g.banners(s));
       g.applyRecorded(act);
       exitBanners.clear(); for (Side s : Side.values()) exitBanners.put(s, g.banners(s) - bannersBefore.get(s));
-      Side actor = g.stepActor(step); if (actor == null) actor = activeBefore;
+      Side actor = g.stepActor(g.historySize() - 1); if (actor == null) actor = activeBefore;
       boolean turnEnded = g.turnNumber() != turnBefore || g.active() != activeBefore;
 
       // 0. an override (agreed by both players before UE sends it): its reason as the player's chat line, so a reader of
@@ -773,12 +865,12 @@ public class V4Play {
         handChanges(Collections.singletonMap(who, handsBefore.get(who)), act);
         for (Card c : minus(handsBefore.get(who), g.hand(who))) handsBefore.get(who).remove(c);   // only what left the hand: a turn-end draw (after First Strike) still counts
       }
-      if (turnEnded) endTurn(activeBefore, handsBefore, discardBefore, act, tacBefore);
+      // (in the bridge the v4 player ends their own turn, with v4's End Turn: never this player for them)
+      if (turnEnded && (bridgeSide == null || activeBefore == bridgeSide)) endTurn(activeBefore, handsBefore, discardBefore, act, tacBefore);
+      else if (turnEnded) { turnCard = null; shownOrdered.clear(); }
       else handChanges(handsBefore, act);
       chatDebug();
     }
-    step = -1;
-    checkBoard("the end");
   }
 
   /** Epic: this turn's cards from the hand and the Courier Rack, played once both and their sections are known (EpicPlay). */
@@ -791,12 +883,12 @@ public class V4Play {
     if (gone.size() != 1) { problem("a card play that took " + gone.size() + " cards from the hand"); return; }
     turnCard = gone.get(0);
     as(s);
-    GamePiece card = cardIn(handMap(s), gone.get(0));
+    GamePiece card = cardIn(handMap(s), gone.get(0), "Play");
     if (card == null) { problem("no " + gone.get(0).title + " in v4's " + v4side.get(s) + " Hand"); return; }
     key(card, "Play");
     as(s.other());
     GamePiece played = gm.getGameState().getPieceForId(card.getId());
-    if (keyNamed(played, "Discard") != null) key(played, "Discard"); else problem("the played " + gone.get(0).title + " has no Discard");
+    if (keyNamed(played, "Discard") != null) key(played, "Discard"); else if (bridgeSide == null) problem("the played " + gone.get(0).title + " has no Discard");
     as(s);
   }
 
@@ -917,6 +1009,7 @@ public class V4Play {
   /** The defender says how many flags it ignores (v4's "ignore N flag(s)", a chat-only command). */
   void ignoreFlags(Piece p, int n) throws Exception {
     if (p == null || n < 1 || n > 6) return;
+    if (bridgeSide != null && p.side != bridgeSide) return;   // the live bridge: the v4 player's unit stayed put, which says it in v4
     as(p.side);
     VASSAL.build.module.map.MassKeyCommand hit = null;
     for (VASSAL.build.module.map.MassKeyCommand k : gm.getAllDescendantComponentsOf(VASSAL.build.module.map.MassKeyCommand.class))
@@ -1077,7 +1170,7 @@ public class V4Play {
     }
     // the other side's draws: a First Strike's replacement
     Side o = s.other(); List<Card> og = minus(g.hand(o), before.get(o));
-    for (Card c : og) { as(o); showHand(o); steerDraw(Collections.singletonList(c.title)); press(handMap(o), "Draw Command Card x1"); checkSteered("the draw of " + v4side.get(o)); }
+    if (bridgeSide == null || o == bridgeSide) for (Card c : og) { as(o); showHand(o); steerDraw(Collections.singletonList(c.title)); press(handMap(o), "Draw Command Card x1"); checkSteered("the draw of " + v4side.get(o)); }
     tacticianDrawsLeft(tacBefore);
     turnCard = null;
     shownOrdered.clear();
@@ -1198,6 +1291,11 @@ public class V4Play {
     for (GamePiece p : pieces(m)) if (norm(name(p)).equals(norm(c.title))) return p;
     return null;
   }
+  /** The card, a copy that offers this command first (two copies in a hand: one may be masked). */
+  GamePiece cardIn(VASSAL.build.module.Map m, Card c, String key) {
+    for (GamePiece p : pieces(m)) if (norm(name(p)).equals(norm(c.title)) && keyNamed(p, key) != null) return p;
+    return cardIn(m, c);
+  }
 
   /** Steers v4's next draw from the Command deck to deal these cards, in this order. */
   void steerDraw(List<String> wanted) { steerDraw(cmdDeck, wanted); }
@@ -1289,7 +1387,16 @@ public class V4Play {
   /** A piece's menu command, as a player choosing it from the piece's menu. */
   void key(GamePiece p, String n) throws Exception {
     KeyCommand k = keyNamed(p, n);
-    if (k == null) { problem(name(p) + " has no \"" + n + "\""); return; }
+    if (k == null) {
+      StringBuilder pr = new StringBuilder();
+      for (String q : new String[] { "FromSide", "DeckName", "Obscured", "ObscuredToOthers", "noPlay", "handSide", "playerSide", "CurrentMap", "CurrentZone" })
+        pr.append(q).append('=').append(onEdt(() -> p.getProperty(q))).append(' ');
+      VASSAL.counters.Obscurable ob = (VASSAL.counters.Obscurable) Decorator.getDecorator(p, VASSAL.counters.Obscurable.class);
+      if (ob != null) { java.lang.reflect.Field f = VASSAL.counters.Obscurable.class.getDeclaredField("obscuredBy"); f.setAccessible(true); pr.append("obscuredBy=").append(f.get(ob)).append(' '); }
+      pr.append("mySide=").append(VASSAL.build.module.PlayerRoster.getMySide()).append(' ');
+      problem(name(p) + " has no \"" + n + "\" (" + describeKeys(p) + pr.toString().trim() + ")");
+      return;
+    }
     onEdt(() -> { Command c = p.keyEvent(k.getKeyStroke()); send(c); return null; });
   }
   void move(List<GamePiece> ps, VASSAL.build.module.Map to, Point at) throws Exception {

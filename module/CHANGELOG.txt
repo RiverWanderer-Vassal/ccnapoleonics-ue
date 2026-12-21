@@ -1,3 +1,15 @@
+0.1.465 (21 Dec 2026) - Play a v4 player from UE (live test build)
+- Join › Legacy (v4) › "Host a v4 game…": UE opens a v4 room for a battle with a v4 set-up, sets the battle up in v4
+  (deck, sides, opening hands) and waits; a player with the classic v4.2.11 module joins the room as usual.
+- The game is then played on UE's own board: your steps are done in v4 by UE's hidden v4 player with v4's own buttons
+  and keys, and the v4 player's are read from the room as they come (the v4 game is the truth; dice always stand).
+  The v4 player sees an ordinary v4 game. Each player ends only their own turn; an attack the v4 player lets pass, and a
+  unit that stays put under flags (or v4's "ignore N flags"), are read as v4 shows them; Short Supply's way back too.
+- Rules notes for anything v4 allowed that the rules don't appear in the room window, as when watching a room.
+- Fixes found by the end-to-end tests (a private Vassal server, UE's module against a scripted v4 player, both sides,
+  400 steps): the host waits to own the room before setting up; no "Enter File Comments" box on the room log; your
+  steps carry their own dice; flag questions are always asked in v4 games; no rule settings sent to v4.
+
 0.1.464 (20 Dec 2026) - Alpha: the v4 look comes at the end of the introduction
 - The classic v4 look (Quick setup's "Like the v4 module") is now an example at the end of the Christmas Eve lessons,
   in "Getting help, and telling us", after testers have tried the new screens, not in the first lesson (Mark: "only as

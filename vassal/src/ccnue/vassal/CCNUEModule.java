@@ -237,7 +237,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.464";
+  public static final String VERSION = "0.1.465";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -267,6 +267,25 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static String keyOf(String text) { for (Map.Entry<String, String> e : scenarios().entrySet()) if (e.getValue().equals(text)) return e.getKey(); return null; }
 
   private static CCNUEModule instance;
+  /** The live bridge (a game against a v4 player through UE's hidden v4 player, V4Bridge): where this player's steps
+   *  go instead of the server; null otherwise. */
+  static volatile java.util.function.Consumer<String> bridgeOut;
+
+  /** The live bridge: the game as read from the v4 room (the scenario's text, the whole history), this player's side. */
+  static void bridgeState(String code, String text, List<String> history, String v4side) {
+    CCNUEModule m = instance; if (m == null) return;
+    m.carried.put(code, text);
+    m.keepCarried = true;
+    try { m.loadState(code, history); } finally { m.keepCarried = false; }
+    if (m.game != null && v4side != null) m.claimSide(v4side, false);   // the roster's side names are v4's ("French", "Allies")
+  }
+  /** The live bridge: one step of the v4 player's, as read from the v4 room. */
+  static void bridgeAct(String enc, Side from) {
+    CCNUEModule m = instance; if (m == null || m.game == null) return;
+    ActionCmd c = new ActionCmd(from == null ? "" : from.name(), enc);
+    try { GameModule.getGameModule().getLogger().log(c); } catch (RuntimeException ignored) { }
+    m.receive(c);
+  }
   String scenarioName;
   /** Play by email held on the server (ServerPlay; Mark, 7 Dec 2026). */
   final ServerPlay server = new ServerPlay(this);
@@ -3911,6 +3930,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // play by email (Mark, 27 Nov 2026: "answering for absent opponent is the main vassal advantage for PBEM too"): a
     // retreat chosen on the battlefield for the absent opponent goes as an answer assumed for them
     if (d != null && !canAct(d.side) && answersFor(d) && (a.type == Action.Type.RETREAT || a.type == Action.Type.LEADER_RETREAT)) { assume(a); return; }
+    // against a v4 player (the live bridge) the game's rule handling is the reading's: v4 has no standing choices, and
+    // one here (the newer rule handling taken on a player's turn, an automatic answer) would part the two games
+    if (a.type == Action.Type.SETTING && bridgeOut != null) return;
     if (a.type == Action.Type.SETTING && (mySide() == null || mySide().name().equals(a.arg(0)))) { actLocal(a); return; }   // a player's own standing choice
     boolean otherGeneral = d != null && !canAct(d.side) && (a.type == Action.Type.ORDER || a.type == Action.Type.UNORDER) && otherGeneralOrder(a);
     if (a.type != Action.Type.OVERRIDE && !otherGeneral && (d == null || !canAct(d.side))) throw new IllegalArgumentException(I18n.t("ui.module.notYourDecision"));
@@ -3919,6 +3941,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
     if (aiSide() != null) { actLocal(a); return; }   // against the computer: every roll here
+    if (bridgeOut != null) { actLocal(a); return; }   // against a v4 player (the live bridge): rolled here, as v4 rolls
     // legal, and does it roll or draw? Answered on a quick copy (Game.quickCopy, a fraction of a millisecond). Where the
     // game cannot be copied now (a procedure under way) or the copy refuses, the answer needs a replay of the whole game
     // (a second or more late in a Grand Battle), made on a worker (core standard "Use every core; nothing slow on the
@@ -4072,13 +4095,24 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
 
   /** Apply here and send to everyone (randomness, if any, made by this client: unsecured). */
+  /** The live bridge: the history size at which no reaction to the v4 player's attack was last passed on. */
+  int bridgeNoneAt = -1;
   void actLocal(Action a) {
     Decision d = game.decision();
+    if (bridgeOut != null && a.type == Action.Type.RESPOND && "NONE".equals(a.arg(0)) && d != null && d.side != null && game.active() != d.side) {
+      // no reaction to the v4 player's attack: the dice are theirs, rolled in v4, and come back with the step as read
+      // from the room (so it is not made here, where it would roll its own)
+      if (bridgeNoneAt != game.historySize()) { bridgeNoneAt = game.historySize(); bridgeOut.accept(a.encode()); }
+      return;
+    }
     game.apply(a); // throws if illegal; on success a carries its recorded dice/draws
     clearRedo();   // a new action: what was undone can't be redone
     String sd = d == null || d.side == null ? "" : d.side.name();
     if (assuming) { assuming = false; sd += "*"; }   // an answer assumed for the opponent (play by email)
-    GameModule.getGameModule().sendAndLog(new ActionCmd(sd, a.encode()));
+    if (bridgeOut != null) {   // the live bridge: to the hidden v4 player, who does it in v4; logged here only
+      try { GameModule.getGameModule().getLogger().log(new ActionCmd(sd, a.encode())); } catch (RuntimeException ignored) { }
+      bridgeOut.accept((sd.endsWith("*") ? "*" : "") + a.encode());
+    } else GameModule.getGameModule().sendAndLog(new ActionCmd(sd, a.encode()));
     timesNow();
     sync.sent();   // its fingerprints follow it (#362)
     server.sent(sd);   // a game held on the server (play by email): the room gets it too
@@ -4146,6 +4180,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       Game copy = game.trial(Action.decode(a.core()));   // legal? (a quick copy, Game.trial)
       boolean random = copy.lastStepRevealed();
       assuming = true;
+      if (bridgeOut != null) { actLocal(a); return; }   // the live bridge: an answer given for the v4 player
       if (random && game.diceGame() == null && !registerTried()) { registerThenRoll(Action.decode(a.core())); return; }
       if (random && game.diceGame() != null) { serviceRoll(Action.decode(a.core()), null); return; }
       if (random) { unsecuredByAgreement(Action.decode(a.core())); if (assuming) assuming = false; return; }

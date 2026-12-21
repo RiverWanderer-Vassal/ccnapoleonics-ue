@@ -66,6 +66,16 @@ final class LegacyRooms {
       close.run();
       new V4Watch.Run(owner, v4, room, String.valueOf(side.getSelectedItem())).start();
     };
+    JButton host = new ccue.ui.ReadableButton(I18n.t("ui.v4host.button"));
+    host.setToolTipText(Tip.wrap(I18n.t("ui.v4host.tip")));
+    host.addActionListener(e -> {
+      File v4 = v4Module();
+      if (v4 == null) { V4Launch.message(owner, I18n.t("ui.v4log.noModule"), true); return; }
+      Hosting h = askHost(owner, v4);
+      if (h == null) return;
+      close.run();
+      V4Watch.Run.host(owner, v4, h.room, h.side, h.code, h.deck).start();
+    });
     watch.addActionListener(e -> go.run()); shut.addActionListener(e -> close.run());
     list.addListSelectionListener(e -> { if (!e.getValueIsAdjusting() && list.getSelectedValue() != null) typed.setText(""); });
     list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) go.run(); } });
@@ -94,11 +104,88 @@ final class LegacyRooms {
     JPanel south = new JPanel(new BorderLayout(0, 6));
     JPanel ask = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
     ask.add(new JLabel(I18n.t("ui.joinLegacy.other"))); ask.add(typed); ask.add(new JLabel(I18n.t("ui.v4room.side"))); ask.add(side);
-    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT)); buttons.add(watch); buttons.add(shut);
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT)); buttons.add(host); buttons.add(watch); buttons.add(shut);
     south.add(ask, BorderLayout.NORTH); south.add(buttons, BorderLayout.SOUTH);
     p.add(south, BorderLayout.SOUTH);
     p.addHierarchyListener(e -> { if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.DISPLAYABILITY_CHANGED) != 0 && !p.isDisplayable()) t.stop(); });
     return p;
+  }
+
+  /** A v4 game to host: the battle, the player's v4 side ("French" or "Allies"), the deck and the room's name. */
+  static final class Hosting {
+    final String code, side, deck, room;
+    Hosting(String code, String side, String deck, String room) { this.code = code; this.side = side; this.deck = deck; this.room = room; }
+  }
+
+  /** A battle this module and the v4 module both have, as the choice lists it. */
+  static final class Battle {
+    final ccnue.engine.Scenario sc; final String[] sides = new String[2], v4 = new String[2];
+    Battle(ccnue.engine.Scenario sc) {
+      this.sc = sc;
+      ccnue.engine.Game g = new ccnue.engine.Game(sc, new java.util.Random(0));
+      ccue.engine.Side[] order = { ccue.engine.Side.BOTTOM, ccue.engine.Side.TOP };
+      for (int i = 0; i < 2; i++) {
+        boolean french = false;
+        for (ccnue.engine.Piece p : g.pieces()) if (p.side == order[i] && p.nation == ccnue.engine.Types.Nation.FRENCH) french = true;
+        sides[i] = g.sideName(order[i]); v4[i] = french ? "French" : "Allies";
+      }
+      if (v4[0].equals(v4[1])) v4[1] = "French".equals(v4[0]) ? "Allies" : "French";   // as the hidden v4 player seats them (V4Play.v4sides)
+    }
+    @Override public String toString() { return sc.code + "  " + sc.name; }
+  }
+
+  /** The battles that have a set-up in this v4 module (its New Game menu), in this module's order. */
+  static List<Battle> battles(File v4) {
+    List<Battle> out = new ArrayList<>();
+    try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(v4)) {
+      for (String text : ccnue.engine.Scenario.builtIn()) {
+        try {
+          ccnue.engine.Scenario sc = ccnue.engine.Scenario.parse(text);
+          if (sc.code.isEmpty() || ccnue.legacy.V5Export.setupName(z, sc.code) == null) continue;
+          if (sc.code.startsWith("EPIC") || sc.code.startsWith("GB")) continue;   // Epic v4 is its own module (a later phase)
+          out.add(new Battle(sc));
+        } catch (RuntimeException ignored) { /* a battle UE cannot set up here is left out */ }
+      }
+    } catch (java.io.IOException e) { return out; }
+    return out;
+  }
+
+  /** Asks which battle to host, the player's side, the deck and the room's name; null if cancelled. */
+  static Hosting askHost(Component owner, File v4) {
+    List<Battle> bs = battles(v4);
+    if (bs.isEmpty()) { V4Launch.message(owner, I18n.t("ui.v4host.none"), true); return null; }
+    JComboBox<Battle> battle = new JComboBox<>(bs.toArray(new Battle[0]));
+    battle.setMaximumRowCount(20);
+    JComboBox<String> side = new JComboBox<>();
+    String[] deckCodes = { "BASE", "GMT75", "GMT90" };
+    JComboBox<String> deck = new JComboBox<>(new String[] { I18n.t("ui.v4host.deckBase"), I18n.t("ui.v4host.deck75"), I18n.t("ui.v4host.deck90") });
+    JTextField room = new JTextField(24);
+    Runnable fill = () -> {
+      Battle b = (Battle) battle.getSelectedItem(); if (b == null) return;
+      int keep = Math.max(0, side.getSelectedIndex());
+      side.removeAllItems(); side.addItem(b.sides[0]); side.addItem(b.sides[1]); side.setSelectedIndex(keep);
+      room.setText(b.sc.name);
+      String d = "BASE";
+      try { ccnue.engine.Game g = new ccnue.engine.Game(b.sc, new java.util.Random(0)); d = g.deckName(); } catch (RuntimeException ignored) { }
+      deck.setSelectedIndex(java.util.Arrays.asList(deckCodes).indexOf(d));
+    };
+    battle.addActionListener(e -> fill.run()); fill.run();
+    JPanel p = new JPanel(new java.awt.GridBagLayout());
+    java.awt.GridBagConstraints c = new java.awt.GridBagConstraints();
+    c.insets = new java.awt.Insets(4, 4, 4, 4); c.anchor = java.awt.GridBagConstraints.WEST; c.fill = java.awt.GridBagConstraints.HORIZONTAL;
+    String[] labels = { "ui.v4host.battle", "ui.v4host.side", "ui.v4host.deck", "ui.v4host.room" };
+    JComponent[] fields = { battle, side, deck, room };
+    for (int i = 0; i < labels.length; i++) {
+      c.gridy = i; c.gridx = 0; c.weightx = 0; p.add(new JLabel(I18n.t(labels[i])), c);
+      c.gridx = 1; c.weightx = 1; p.add(fields[i], c);
+    }
+    c.gridy = labels.length; c.gridx = 0; c.gridwidth = 2;
+    p.add(new JLabel("<html><body style='width:420px'>" + I18n.t("ui.v4host.intro") + "</body></html>"), c);
+    if (JOptionPane.showConfirmDialog(owner, p, I18n.t("ui.v4host.title"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) return null;
+    Battle b = (Battle) battle.getSelectedItem();
+    String name = room.getText().trim();
+    if (b == null || name.isEmpty()) return null;
+    return new Hosting(b.sc.code, b.v4[Math.max(0, side.getSelectedIndex())], deckCodes[Math.max(0, deck.getSelectedIndex())], name);
   }
 
   /** The open rooms of a module on the Vassal server (its public status list; the lobby left out), busiest first. */
