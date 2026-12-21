@@ -110,6 +110,16 @@ public class V4Opp {
 
   /** A random legal step, with the dice and draws it makes recorded. */
   static Action choose(Game g, Random rnd) {
+    // -Dv4opp.ssEnemy: Short Supply played whenever in hand, always on an enemy unit (the test of the owner moving it back)
+    if (System.getProperty("v4opp.ssEnemy") != null) {
+      Decision d = g.decision();
+      if (d != null && d.kind == Decision.Kind.PLAY_CARD && g.hand(d.side).contains(Card.SHORT_SUPPLY)) {
+        Game c = Game.replay(g.scenario, g.encodedHistory(), new Random(rnd.nextLong()));
+        try { c.apply(new Action(Action.Type.PLAY_CARD, "SHORT_SUPPLY")); List<String> h = c.encodedHistory(); return Action.decode(h.get(h.size() - 1)); } catch (RuntimeException e) { }
+      }
+      if (d != null && d.kind == Decision.Kind.SELECT_PIECE && d.msg != null && "prompt.shortSupply".equals(d.msg.key))
+        for (int id : d.pieces) if (g.piece(id).side != d.side) return new Action(Action.Type.SELECT_PIECE, String.valueOf(id));
+    }
     for (int t = 0; t < 20; t++) {
       Action x = RandomPlayer.choose(g, new Random(rnd.nextLong()));
       if (x == null) return null;

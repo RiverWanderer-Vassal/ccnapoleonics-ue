@@ -1964,11 +1964,11 @@ public final class Combat {
             // decides to battle back, after the attacker's melee, its hits and any retreat
             List<String> bbb = bb && dice(g, du, du.hex, a.hex, true, false, null) > 0 ? battleBackCards(g, du) : Collections.emptyList();
             boolean confirmBb = g.option(Game.CONFIRM_ROLLS);   // Confirmed rolls: the defender sets up and confirms his battle back
-            boolean ask = confirmBb || (g.option(REACT_PAUSE) && g.bbTurn.getOrDefault(du.side, -1) != g.turn);
+            boolean ask = confirmBb || g.option(Game.HOLD_END) || (g.option(REACT_PAUSE) && g.bbTurn.getOrDefault(du.side, -1) != g.turn);
             if (bb && dice(g, du, du.hex, a.hex, true, false, null) > 0 && (ask || !bbb.isEmpty())) {
               stage = 61;   // battle back is the defender's choice
               Decision d = g.dec(Kind.BATTLE_BACK, du.side, "prompt.battleBack", Msg.p(du), Msg.p(a), dice(g, du, du.hex, a.hex, true, false, null));
-              d.options.add("BB:YES"); for (String o : bbb) d.options.add("BB:" + o); d.options.add("BB:NO"); if (g.option(REACT_PAUSE) && !confirmBb) d.options.add("BB:TURN");
+              d.options.add("BB:YES"); for (String o : bbb) d.options.add("BB:" + o); d.options.add("BB:NO"); if (g.option(REACT_PAUSE) && !confirmBb && !g.option(Game.HOLD_END)) d.options.add("BB:TURN");   // (boardgame pace with a v4 player: each battle back answered, and rolled, by its player)
               d.pieces.add(du.id); d.hexes.add(a.hex);
               return d;
             }

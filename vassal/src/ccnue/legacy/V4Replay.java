@@ -974,7 +974,7 @@ public final class V4Replay {
       if (d.kind == Decision.Kind.PLAY_CARD) break;
       if (ueSide != null) {   // the bridge: the UE player's own answers from the queue; the v4 player's only on the log's evidence
         String head = ueQueue.peekFirst();
-        boolean mine = d.side == ueSide, forThem = head != null && head.startsWith("*");
+        boolean mine = d.side == ueSide, forThem = head != null && head.startsWith("*") && fitsThem(head, d);
         // the v4 player's attack on a UE unit: a v4 attacker rolls without waiting for a reaction, so once the log has the
         // roll the UE player's answer is no reaction (one UE sent is taken with it); the dice are the log's
         if (mine && d.kind == Decision.Kind.RESPOND && t.side != ueSide && d.options.contains("NONE") && fight != null && fight.attackRoll != null
@@ -1073,6 +1073,7 @@ public final class V4Replay {
     Game.Phase ph = g.phase();
     if (d.kind == Decision.Kind.RESPOND && d.options.contains("END_TURN")) return !ended(t);   // the player's End Turn, once the log has it
     if (ssUnnamed(t, d)) { res.waiting = "v4 Short Supply"; return true; }
+    if (ueSide != null && d.kind == Decision.Kind.SELECT_PIECE && d.msg != null && "prompt.shortSupply".equals(d.msg.key) && ssMarked(t, d) != null) return false;   // named: its owner answers next
     if (d.kind == Decision.Kind.SELECT_HEX && d.side != t.side) {   // the other player's answer in the turn (Short Supply's way back): once the log has the unit moved
       Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
       if (u != null) { Hex w = logHex(u, log.steps); return u.hex == null || w == null || w.equals(u.hex); }
@@ -1317,13 +1318,20 @@ public final class V4Replay {
   final Set<V4Turns.CardMove> usedDefaults = new HashSet<>();
   /** The step up to which a retreat, an advance or a flag choice is read: the next fight's start, or the turn's end. */
   /** The hexes of the side's own units the log marked ("targets" its own unit) just after playing the card of option prefix pre. */
+  /** A UE answer for the v4 player ("*...": the room's own no reaction, no battle back) fits only the decision it answers:
+   *  a no battle back queued while the log still has the flags to answer waits for the battle back (the bridge test, 21
+   *  Dec 2026: taken as the flags' answer, it was refused and the unit retreated instead of ignoring the flag). */
+  static boolean fitsThem(String head, Decision d) {
+    if (head.startsWith("*RESPOND|BB:")) return d.kind == Decision.Kind.BATTLE_BACK;
+    if (head.startsWith("*RESPOND|")) return d.kind == Decision.Kind.RESPOND;
+    return true;
+  }
   /** Short Supply: the unit the v4 player put the Target counter on after playing the card (the live bridge: the owner
    *  moves it back, so the log names it before it moves). */
   Integer ssMarked(Turn t, Decision d) {
     if (t.cardStep < 0) return null;
     for (V4Turns.Ev x : t.evs) if (x.kind == V4Turns.Kind.TARGET && x.step > t.cardStep && x.step <= t.cardStep + 6 && x.what != null) {
-      Hex h = named(x, t); if (h == null) h = x.hex; if (h == null) continue;
-      for (int id : d.pieces) if (h.equals(g.piece(id).hex)) return id;
+      for (Hex h : new Hex[] { x.hex, named(x, t) }) if (h != null) for (int id : d.pieces) if (h.equals(g.piece(id).hex)) return id;
     }
     return null;
   }
