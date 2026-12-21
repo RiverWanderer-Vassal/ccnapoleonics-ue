@@ -6,6 +6,10 @@
   Target counter. When you play it, UE puts the Target counter on the v4 unit for its owner to move back; when the v4
   player plays it on one of your units, UE waits for their Target counter on it and then asks you where it goes (before,
   UE waited for the unit to move, and the game stalled).
+- A v4 player's flag answer is read as given: UE's own "no battle back" for them (after the quiet pause) no longer
+  stands in for their answer to the flags, which made their unit retreat instead of ignoring a flag.
+- In v4 games every battle back is asked and rolled by its own player: "Battle back for the rest of the turn" is not
+  offered (the v4 player's side was rolling those dice).
 0.1.468 (21 Dec 2026) - The 12 Days of Christmas, reworked; Classic card faces by default
 - The 12 Days alpha is smaller (Mark: "far too big for players to engage within the time frame"): Christmas Eve is
   lessons only; Days 1-8 open one game box a day (Base Game, the expansions in turn, EPIC with a standard battle and an
