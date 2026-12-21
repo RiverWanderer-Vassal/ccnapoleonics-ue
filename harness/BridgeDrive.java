@@ -31,7 +31,7 @@ public class BridgeDrive {
       PrintWriter lw = new PrintWriter(Files.newBufferedWriter(log), true);
       Thread t = new Thread(() -> {
         try (BufferedReader r = new BufferedReader(new InputStreamReader(pr.getInputStream(), StandardCharsets.UTF_8))) {
-          for (String l; (l = r.readLine()) != null; ) { lw.println(l); if (l.startsWith("V4ROOM") || l.startsWith("V4OPP") || l.startsWith("PROBLEM")) lines.add(l); }
+          for (String l; (l = r.readLine()) != null; ) { lw.println(l); if (l.startsWith("V4ROOM") || l.startsWith("V4OPP") || l.startsWith("PROBLEM") || l.startsWith("UESIDE")) lines.add(l); }
         } catch (IOException ignored) { }
       });
       t.setDaemon(true); t.start();
@@ -54,7 +54,7 @@ public class BridgeDrive {
   }
   static List<String> java(Path home, String main, String... args) {
     List<String> c = new ArrayList<>(Arrays.asList("xvfb-run", "-a", "java", "-Xss64m", "-Xmx1500m", "-Duser.home=" + home));
-    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
+    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
     c.add("-cp"); c.add(CP); c.add(main); c.addAll(Arrays.asList(args));
     return c;
   }
@@ -64,13 +64,20 @@ public class BridgeDrive {
     Random rnd = new Random(a.length > 5 ? Long.parseLong(a[5]) : 11);
     String oppV4 = ueV4.equals("French") ? "Allies" : "French";
     Files.createDirectories(w.resolve("srv")); Files.createDirectories(w.resolve("hs")); Files.createDirectories(w.resolve("ho"));
-    int port = 5096; String room = "Bridge test";
+    int port = Integer.getInteger("bridge.port", 5096); String room = "Bridge test";
     Process srv = new ProcessBuilder("java", "-Duser.home=" + w.resolve("srv"), "-cp", V + "/*", "VASSAL.chat.node.Server", "-port", "" + port, "-URL", "null").redirectErrorStream(true).redirectOutput(w.resolve("server.log").toFile()).start();
     Thread.sleep(3000);
     int code0 = 1;
     Proc host = null, opp = null;
     try {
       System.setProperty("x.v4room.host", code); System.setProperty("x.v4room.side", ueV4); System.setProperty("x.v4room.server", "localhost:" + port); System.setProperty("x.v4room.bridge", "true");
+      String ueMod = System.getProperty("bridge.ue");   // the UE module itself hosts, in a real UE window (harness/UeSide)
+      if (ueMod != null) {
+        for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge" }) System.clearProperty("x." + k);
+        System.setProperty("x.ccnue.v4room.server", "localhost:" + port);
+        host = new Proc("host", java(w.resolve("hs"), "ccnue.vassal.UeSide", ueMod, v4.toString(), room, code, ueV4, w.resolve("ueside.log").toString()), w.resolve("host.log"));
+        System.clearProperty("x.ccnue.v4room.server");
+      } else
       host = new Proc("host", java(w.resolve("hs"), "ccnue.vassal.V4Room", v4.toString(), "UE tester", room, w.resolve("room.vlog").toString(), w.resolve("stop").toString()), w.resolve("host.log"));
       if (host.await(240_000, "V4ROOM unlocked") == null) throw new IllegalStateException("host never opened the room");
       for (String k : new String[] { "v4room.host", "v4room.side", "v4room.bridge" }) System.clearProperty("x." + k);
@@ -83,13 +90,18 @@ public class BridgeDrive {
       System.out.println("bridge started: " + u.historySize() + " steps, UE is " + ue + " (" + ueV4 + ")");
       opp.send(st.replace("V4ROOM state", "STATE"));
       opp.await(60_000, "V4OPP adopted");
-      int done = 0, oppTurns = 0, diffs = 0, notes = 0, stuck = 0;
+      int done = 0, oppTurns = 0, diffs = 0, notes = 0, stuck = 0, uediffs = 0;
       while (done < steps && u.phase() != Game.Phase.OVER) {
         Decision d = u.decision(); if (d == null) break;
         if (d.side == ue) {
           Action rec = V4Opp.choose(u, rnd);
           if (rec == null) { System.out.println("UE: no move at " + d.kind); break; }
           host.send("ACT " + rec.encode());
+          if (ueMod != null) {   // the module rolls its own dice: its step as recorded
+            String r = host.await(60_000, "UESIDE did", "UESIDE held", "UESIDE refused");
+            if (r == null || r.startsWith("UESIDE refused")) { System.out.println("UE module refused " + rec.encode() + ": " + r); stuck++; break; }
+            if (r.startsWith("UESIDE did ")) rec = Action.decode(r.substring(11));
+          }
           u.applyRecorded(rec); done++;
           System.out.println("UE  " + rec.encode());
           if (host.await(180_000, "V4ROOM done", "V4ROOM bridge refused") == null) System.out.println("  (no answer from the bridge)");
@@ -133,9 +145,14 @@ public class BridgeDrive {
         Files.write(f, b.toString().getBytes(StandardCharsets.UTF_8));
         opp.send((did == 0 ? "SYNC " : "STATE ") + f);   // (nothing of its own to compare: the bridge's no reaction it has not seen)
         for (String l; (l = opp.await(60_000, "V4OPP diff", "V4OPP adopted")) != null && !l.startsWith("V4OPP adopted"); ) { diffs++; System.out.println("  DIFF " + l.substring(11)); }
+        if (ueMod != null) {   // the UE module's own game against the bridge's reading
+          host.send("CHECK " + f);
+          String r = host.await(60_000, "UESIDE same", "UESIDE differs");
+          if (r == null || !r.startsWith("UESIDE same")) { uediffs++; System.out.println("  UE " + r); }
+        }
       }
-      System.out.println("RESULT steps " + done + " v4 turns " + oppTurns + " diffs " + diffs + " notes " + notes + " stuck " + stuck + " | T" + u.turnNumber() + " " + u.phase());
-      code0 = diffs == 0 && notes == 0 && stuck == 0 ? 0 : 2;
+      System.out.println("RESULT steps " + done + " v4 turns " + oppTurns + " diffs " + diffs + " notes " + notes + " stuck " + stuck + (ueMod != null ? " module differs " + uediffs : "") + " | T" + u.turnNumber() + " " + u.phase());
+      code0 = diffs == 0 && notes == 0 && stuck == 0 && uediffs == 0 ? 0 : 2;
     } finally {
       Files.write(w.resolve("stop"), new byte[0]);
       Thread.sleep(4000);

@@ -1026,6 +1026,12 @@ public final class V4Replay {
   /** An open turn: whether this decision waits on a part of the turn the log has not reached yet. */
   boolean horizon(Turn t, Decision d) {
     Game.Phase ph = g.phase();
+    if (d.kind == Decision.Kind.SELECT_HEX && d.side != t.side) {   // the other player's answer in the turn (Short Supply's way back): once the log has the unit moved
+      Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
+      if (u != null) { Hex w = logHex(u, log.steps); return u.hex == null || w == null || w.equals(u.hex); }
+      for (Piece p : g.pieces()) { Hex w = p.hex == null || p.side != d.side ? null : logHex(p, log.steps); if (w != null && !w.equals(p.hex) && d.hexes.contains(w)) return false; }
+      return true;
+    }
     if ((ph == Game.Phase.ORDER || ph == Game.Phase.MOVE) && t.fights.isEmpty()) return true;   // still moving: no fight marked yet
     if (d.kind == Decision.Kind.COMBAT && fightIx >= doneFights(t)) return true;                // the next fight is not over in the log yet
     if (d.kind == Decision.Kind.BONUS_ATTACK && fightIx >= doneFights(t)) return true;
