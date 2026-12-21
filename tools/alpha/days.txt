@@ -5,6 +5,7 @@
 # a Grand Battle) and one Community battle with the same army. Days 9-12: Community battles, one for each designer, and
 # the variants from the most official to the least: the designer's updated card faces (Richard Borg), the Community army
 # variants (Spanish Late War, Russian Suvorov), robust squares (Mark Benson's battle notes), Inspired Tacticians v6. Every Community designer once; Michael Dippel (the most prolific) a second.
+# Day 5 also shows a battle's own optional rule (Lützen's French Conscripts; Mark, 21 Dec 2026).
 # "@lesson" on a day: the lessons for what the day brings, asked for before any of its battles (ccnue.ui.Training).
 start 2026-12-24
 0 module-02 module-05 module-05b module-06 module-10
@@ -12,7 +13,7 @@ start 2026-12-24
 2 S107 FG01
 3 R214 MD07
 4 A303 MM06
-5 P414 BH04
+5 @scen-01 P414 BH04
 6 M502 PD03
 7 E605 EPIC02 JM02
 8 EPIC16 GB07 AC02
