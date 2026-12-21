@@ -3636,6 +3636,7 @@
  "prompt.mergeUnit": "{0} : choisissez l'unité qui en rejoint une autre (elle quitte le champ de bataille).",
  "prompt.mergeInto": "Choisissez l'unité que {0} rejoint.",
  "prompt.endTurnHold": "{0} : vos combats sont terminés. Quand le joueur v4 a fait ses retraites et ses pertes, terminez votre tour pour piocher votre carte.",
+ "prompt.endTurnConfirm": "{0} : votre tour est fini. Terminez-le pour piocher ; d'ici là, ◀ Retour peut encore annuler votre dernière étape.",
  "log.onTheMove": "{0} ordonne {1} en mouvement.",
  "log.optOtmMarch": "Règle optionnelle en vigueur : les ordres « en mouvement » se jouent comme des marches.",
  "opt.OTM_MARCH.tip": "Les ordres « en mouvement » de la carte Breakthrough (cartes d'Attaque 1 unité, de Sondage et d'Éclaireur 2, n'importe où sur le champ de bataille) suivent les règles de marche EPIC : une unité au contact de l'ennemi ne peut pas être ordonnée et ne peut pas se déplacer au contact de l'ennemi. Désactivée : comme le dit le scénario, elles se déplacent normalement mais ne peuvent pas combattre.",

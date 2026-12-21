@@ -1100,6 +1100,7 @@ public final class HeuristicBot {
       for (String x : o) if (!x.equals("HTL_WAIT")) { reason = "holds the line before the Leader check"; return new Action(Action.Type.RESPOND, x); }
       reason = "waits for the Leader check"; return new Action(Action.Type.RESPOND, "HTL_WAIT");
     }
+    if (o.size() == 1 && o.get(0).equals("END_TURN")) { reason = "ends its turn"; return new Action(Action.Type.RESPOND, "END_TURN"); }   // END_CONFIRM / HOLD_END
     if (o.size() == 1 && o.get(0).equals("REINF_ROLL")) { reason = "makes the reinforcement roll"; return new Action(Action.Type.RESPOND, "REINF_ROLL"); }   // M509 Lindenau
     if (o.size() == 1 && o.get(0).equals("TIMELINE_ROLL")) { reason = "rolls for the reinforcement timeline"; return new Action(Action.Type.RESPOND, "TIMELINE_ROLL"); }   // GG02, MD15
     if (o.contains("FM_SQ_SKIP")) return flankSquare(g, d);

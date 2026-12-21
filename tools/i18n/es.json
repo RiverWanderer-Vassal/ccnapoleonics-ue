@@ -3636,6 +3636,7 @@
  "prompt.mergeUnit": "{0}: elige la unidad que se une a otra (sale del campo de batalla).",
  "prompt.mergeInto": "Elige la unidad a la que se une {0}.",
  "prompt.endTurnHold": "{0}: tus combates han terminado. Cuando el jugador de v4 haya hecho sus retiradas y bajas, termina tu turno para robar tu carta.",
+ "prompt.endTurnConfirm": "{0}: tu turno ha terminado. Termínalo para robar; hasta entonces ◀ Atrás aún puede deshacer tu último paso.",
  "log.onTheMove": "{0} ordena {1} en movimiento.",
  "log.optOtmMarch": "Regla opcional en vigor: las órdenes «en movimiento» se juegan como Marchas.",
  "opt.OTM_MARCH.tip": "Las órdenes «en movimiento» del mapa Breakthrough (cartas de Ataque 1 unidad, de Sondeo y Exploración 2, en cualquier parte del campo) siguen las reglas de Marcha de EPIC: no se puede ordenar una unidad adyacente al enemigo, ni puede mover adyacente a él. Desactivada: como dice el escenario, mueven con normalidad pero no pueden combatir.",

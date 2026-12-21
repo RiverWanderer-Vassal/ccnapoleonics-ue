@@ -3636,6 +3636,7 @@
  "prompt.mergeUnit": "{0}: vælg den enhed, der slutter sig til en anden (den forlader slagmarken).",
  "prompt.mergeInto": "Vælg den enhed, {0} slutter sig til.",
  "prompt.endTurnHold": "{0}: dine kampe er slut. Når v4-spilleren er færdig med sine tilbagetog og tab, så afslut din tur for at trække dit kort.",
+ "prompt.endTurnConfirm": "{0}: din tur er færdig. Afslut den for at trække; indtil da kan ◀ Tilbage stadig tage dit sidste skridt tilbage.",
  "log.onTheMove": "{0} beordrer {1} i bevægelse.",
  "log.optOtmMarch": "Valgfri regel i kraft: \"i bevægelse\"-ordrer spilles som March Moves.",
  "opt.OTM_MARCH.tip": "Breakthrough-kortets \"i bevægelse\"-ordrer (Angrebskort 1 enhed, Sonderings- og Spejderkort 2, hvor som helst på slagmarken) følger EPIC-reglerne for March Move: en enhed ved siden af fjenden kan ikke beordres, og den må ikke flytte ved siden af fjenden. Fra: som scenariet siger, flytter de normalt men må ikke kæmpe.",

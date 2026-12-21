@@ -3636,6 +3636,7 @@
  "prompt.mergeUnit": "{0}: wybierz jednostkę, która dołącza do innej (opuszcza pole bitwy).",
  "prompt.mergeInto": "Wybierz jednostkę, do której dołącza {0}.",
  "prompt.endTurnHold": "{0}: twoje walki się skończyły. Gdy gracz v4 wykona odwroty i straty, zakończ turę, aby dobrać kartę.",
+ "prompt.endTurnConfirm": "{0}: twoja tura jest skończona. Zakończ ją, aby dobrać; do tego czasu ◀ Wstecz może jeszcze cofnąć twój ostatni krok.",
  "log.onTheMove": "{0} wydaje rozkaz ruchu: {1}.",
  "log.optOtmMarch": "Obowiązuje zasada opcjonalna: rozkazy „w ruchu” rozgrywa się jako marsz.",
  "opt.OTM_MARCH.tip": "Rozkazy „w ruchu” z mapy Breakthrough (karty Ataku 1 jednostka, Rozpoznania i Zwiadu 2, w dowolnym miejscu pola bitwy) podlegają zasadom marszu z EPIC: jednostce obok wroga nie można wydać rozkazu i nie może ona wejść obok wroga. Wyłączone: zgodnie ze scenariuszem ruszają się normalnie, ale nie mogą walczyć.",
