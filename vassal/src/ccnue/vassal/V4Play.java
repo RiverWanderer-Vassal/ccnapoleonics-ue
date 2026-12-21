@@ -863,53 +863,13 @@ public class V4Play {
     if (gone.size() != 1) { problem("a card play that took " + gone.size() + " cards from the hand"); return; }
     turnCard = gone.get(0);
     as(s);
-    GamePiece card = cardIn(handMap(s), gone.get(0));
+    GamePiece card = cardIn(handMap(s), gone.get(0), "Play");
     if (card == null) { problem("no " + gone.get(0).title + " in v4's " + v4side.get(s) + " Hand"); return; }
     key(card, "Play");
     as(s.other());
     GamePiece played = gm.getGameState().getPieceForId(card.getId());
     if (keyNamed(played, "Discard") != null) key(played, "Discard"); else if (bridgeSide == null) problem("the played " + gone.get(0).title + " has no Discard");
     as(s);
-  }
-
-  /** In a live room: the other player's played Command card, on the table, discarded as a v4 opponent does (v4 lets a
-   *  player end the turn only once the card played is discarded, and only the opponent may discard it). */
-  final Set<String> seenOnTable = new HashSet<>();
-  void discardPlayed() throws Exception {
-    if (bridgeSide == null) return;
-    as(bridgeSide);
-    List<GamePiece> l = new ArrayList<>();
-    onEdt(() -> {
-      for (GamePiece p : pieces(map(MAIN))) {
-        if (p.getParent() instanceof Deck || !commandCard(p)) continue;
-        // played from the other player's hand (v4's FromSide): a Scout's cards on the table come from the deck
-        String from = String.valueOf(p.getProperty("FromSide"));
-        if (from.isEmpty() || from.equals("null") || from.equals(v4side.get(bridgeSide))) continue;
-        if (keyNamed(p, "Discard") != null) l.add(p);
-        else if (seenOnTable.add(p.getId())) note("on the table, not discardable here: " + name(p) + " keys " + describeKeys(p) + " FromSide=" + p.getProperty("FromSide") + " playerSide=" + gm.getProperty("playerSide") + "/" + gm.getProperty("PlayerSide"));
-      }
-      return null;
-    });
-    for (GamePiece p : l) { key(p, "Discard"); note("discarded the other player's " + name(p)); }
-  }
-  /** A Command card (by its name: v4's card pieces). */
-  static boolean commandCard(GamePiece p) {
-    String n = norm(name(p)); if (n.isEmpty()) return false;
-    for (ccnue.engine.Card c : ccnue.engine.Card.values()) if (norm(c.title).equals(n)) return true;
-    return false;
-  }
-  /** In a live room: the turn's card still on the table, waiting for the other player to discard it (up to two minutes). */
-  void awaitDiscard() throws Exception {
-    if (bridgeSide == null || turnCard == null) return;
-    for (int i = 0; i < 240; i++) {
-      boolean on = (Boolean) onEdt(() -> {
-        for (GamePiece p : pieces(map(MAIN))) if (!(p.getParent() instanceof Deck) && commandCard(p) && norm(name(p)).equals(norm(turnCard.title)) && v4side.get(bridgeSide).equals(String.valueOf(p.getProperty("FromSide")))) return true;
-        return false;
-      });
-      if (!on) return;
-      Thread.sleep(500);
-    }
-    problem("the other player has not discarded " + turnCard.title);
   }
 
   void syncOrders(Side actor) throws Exception {
@@ -1159,7 +1119,6 @@ public class V4Play {
   void endTurn(Side s, Map<Side, List<Card>> before, List<Card> discardBefore, Action act, Map<Side, List<Tactician>> tacBefore) throws Exception {
     List<Card> gained = minus(g.hand(s), before.get(s));
     List<Tactician> tacGained = tacMissing(s);
-    awaitDiscard();
     as(s);
     showHand(s);
     String tc = turnCard == null ? "" : norm(turnCard.title);
@@ -1311,6 +1270,11 @@ public class V4Play {
     for (GamePiece p : pieces(m)) if (norm(name(p)).equals(norm(c.title))) return p;
     return null;
   }
+  /** The card, a copy that offers this command first (two copies in a hand: one may be masked). */
+  GamePiece cardIn(VASSAL.build.module.Map m, Card c, String key) {
+    for (GamePiece p : pieces(m)) if (norm(name(p)).equals(norm(c.title)) && keyNamed(p, key) != null) return p;
+    return cardIn(m, c);
+  }
 
   /** Steers v4's next draw from the Command deck to deal these cards, in this order. */
   void steerDraw(List<String> wanted) { steerDraw(cmdDeck, wanted); }
@@ -1402,7 +1366,16 @@ public class V4Play {
   /** A piece's menu command, as a player choosing it from the piece's menu. */
   void key(GamePiece p, String n) throws Exception {
     KeyCommand k = keyNamed(p, n);
-    if (k == null) { problem(name(p) + " has no \"" + n + "\""); return; }
+    if (k == null) {
+      StringBuilder pr = new StringBuilder();
+      for (String q : new String[] { "FromSide", "DeckName", "Obscured", "ObscuredToOthers", "noPlay", "handSide", "playerSide", "CurrentMap", "CurrentZone" })
+        pr.append(q).append('=').append(onEdt(() -> p.getProperty(q))).append(' ');
+      VASSAL.counters.Obscurable ob = (VASSAL.counters.Obscurable) Decorator.getDecorator(p, VASSAL.counters.Obscurable.class);
+      if (ob != null) { java.lang.reflect.Field f = VASSAL.counters.Obscurable.class.getDeclaredField("obscuredBy"); f.setAccessible(true); pr.append("obscuredBy=").append(f.get(ob)).append(' '); }
+      pr.append("mySide=").append(VASSAL.build.module.PlayerRoster.getMySide()).append(' ');
+      problem(name(p) + " has no \"" + n + "\" (" + describeKeys(p) + pr.toString().trim() + ")");
+      return;
+    }
     onEdt(() -> { Command c = p.keyEvent(k.getKeyStroke()); send(c); return null; });
   }
   void move(List<GamePiece> ps, VASSAL.build.module.Map to, Point at) throws Exception {

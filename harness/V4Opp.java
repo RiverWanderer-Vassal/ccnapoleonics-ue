@@ -57,7 +57,7 @@ public class V4Opp {
     boolean matched = false;
     while (true) {
       String line = q.poll(1, java.util.concurrent.TimeUnit.SECONDS);
-      if (line == null) { p.discardPlayed(); continue; }   // idle: the other player's played card discarded, as a v4 player does
+      if (line == null) continue;
       if (line.equals("EOF")) break;
       try {
         if (line.startsWith("STATE ")) {
@@ -74,6 +74,7 @@ public class V4Opp {
           for (int k = 0; k < 200; k++) {
             Decision d = p.g.decision();
             if (d == null || d.side != p.hostSide || p.g.phase() == Game.Phase.OVER) break;
+            if (d.kind == Decision.Kind.RESPOND && d.options.contains("NONE")) break;   // no reaction: a v4 player just lets the attack come
             Action rec = choose(p.g, rnd);
             if (rec == null) { say("no move at " + d.kind); break; }
             p.step = p.g.historySize();
@@ -92,6 +93,7 @@ public class V4Opp {
     for (int t = 0; t < 20; t++) {
       Action x = RandomPlayer.choose(g, new Random(rnd.nextLong()));
       if (x == null) return null;
+      if (x.type == Action.Type.PLAY_CARD && "FIRST_STRIKE".equals(x.arg(0)) && t < 19) continue;   // its turn-less play: the v4 reader takes First Strike as a reply only
       Game c = Game.replay(g.scenario, g.encodedHistory(), new Random(rnd.nextLong()));
       try { c.apply(x); } catch (RuntimeException e) { continue; }
       List<String> h = c.encodedHistory();
