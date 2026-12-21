@@ -48,6 +48,9 @@ final class Setup implements CCNUEModule.SetupHook {
       // in the alpha the bot's game rolls on the service too, so a finished one counts toward the next day (Mark, 19 Dec 2026)
       if (sides) { options.add("AI:" + m.mySide().other().name() + ":" + lvl + ":" + CCNUEModule.VERSION); tryService = tryService && CCNUEModule.alpha(); }
     }
+    // the turn's player ends each turn with a press before the card draw, so Back can still take back its last step
+    // (Mark, 21 Dec 2026; Game.END_CONFIRM): every game started here from 0.1.476
+    if (!options.contains(Game.END_CONFIRM)) { options = new TreeSet<>(options); options.add(Game.END_CONFIRM); }
     // a game started solo stays solo (Mark, 4 Nov 2026): recorded at the start, logged, and no side can be taken later
     if (!sides && !m.observer() && !options.contains("SOLO")) { options = new TreeSet<>(options); options.add("SOLO"); }
     if (tryService && (sides || options.contains("SECURE_DICE") || CCNUEModule.alpha())) {   // register the game, then the opening deal comes from the service too

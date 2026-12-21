@@ -427,15 +427,27 @@ public final class BoardCanvas extends JComponent {
     g.setColor(new Color(255, 200, 40, a / 3)); g.fill(hx); g.setColor(new Color(255, 200, 40, a)); g.draw(hx);
     g.setStroke(was);
   }
-  /** Units placed by Short Supply, marked until their side's next turn is over: id to {the turn number that turn ends with}. */
+  /** Units placed by Short Supply, marked for a while (supplyGone): id to {the turn it was placed in, 1 for the Tactician
+   *  card, 1 while it was placed in the steps the board showed last}. */
   final Map<Integer, int[]> supplyMark = new HashMap<>();
+  /** How long a Short Supply mark stays (Mark, 21 Dec 2026): the Command card's (base game) until the turn it was played
+   *  in is over; the Tactician card's (played before ordering) until ordering starts, i.e. once a step after its own has
+   *  come with the order, move or fight stage on. The Tactician card bars no unit from battling, so nothing is left to
+   *  show; the Command card's own unit may not battle that turn (Combat: Piece.shortSupplied), shown on its hover card. */
+  static boolean supplyGone(Game gm, int[] v) {
+    if (gm.phase() == Game.Phase.OVER) return false;
+    if (gm.turnNumber() > v[0]) return true;
+    if (v[1] == 0 || v[2] != 0) return false;
+    Decision d = gm.decision();
+    return gm.phase() == Game.Phase.MOVE || gm.phase() == Game.Phase.COMBAT || gm.phase() == Game.Phase.END || (d != null && d.kind == Kind.ORDER);
+  }
   /** The amber ring and "Short Supply" tag over each unit Short Supply placed (see animateMoves). */
   void paintSupplyMarks(Graphics2D g) {
     Game gm = g(); if (gm == null || supplyMark.isEmpty()) return;
     Stroke was = g.getStroke();
     for (Map.Entry<Integer, int[]> me : supplyMark.entrySet()) {
       Piece p = gm.piece(me.getKey()); if (p == null || p.gone || p.hex == null) continue;
-      if (gm.phase() != Game.Phase.OVER && gm.turnNumber() > me.getValue()[0]) continue;   // gone with its turn, before the next refresh clears it
+      if (supplyGone(gm, me.getValue())) continue;   // gone with its turn (or ordering), before the next refresh clears it
       Point2D c = centre(p.hex);
       g.setStroke(new BasicStroke(4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 10f, new float[] { 10f, 7f }, 0f));
       g.setColor(new Color(240, 160, 20, 230)); g.draw(hexPath(c, R - 4));
@@ -715,6 +727,8 @@ public final class BoardCanvas extends JComponent {
     // placed, not moved
     List<Msg> lg = gm.logMsgs(); boolean supply = false; List<Integer> suppliedIds = new ArrayList<>(), forcedIds = new ArrayList<>();
     List<Integer> suppliedTurnsAgo = new ArrayList<>();   // how many turns have begun since each was placed (a jump ahead covers several)
+    List<Boolean> suppliedTac = new ArrayList<>();   // placed by the Tactician card (else the Command card, a scenario rule or the CDG bot)
+    for (int[] v : supplyMark.values()) v[2] = 0;   // placed before these steps
     if (placeLogSeen > lg.size() || (!small && hs < lastPosHistory)) supplyMark.clear();   // an undo or a load: marks as the game now stands
     for (int i = Math.max(0, placeLogSeen < 0 || placeLogSeen > lg.size() ? lg.size() : placeLogSeen); i < lg.size(); i++) {
       if (lg.get(i).key.equals("log.retreatOnlyWay") && lg.get(i).args.length > 0) {   // a retreat with one way open: announced first
@@ -726,29 +740,30 @@ public final class BoardCanvas extends JComponent {
         Object a0 = lg.get(i).args.length > 0 ? lg.get(i).args[0] : null;
         int before = suppliedIds.size();
         if (a0 instanceof Msg.Ref) suppliedIds.add(((Msg.Ref) a0).id()); else if (a0 instanceof Msg.P) suppliedIds.add(((Msg.P) a0).id);
-        if (suppliedIds.size() > before) { int ago = 0; for (int j = i + 1; j < lg.size(); j++) if (lg.get(j).key.equals("log.turn")) ago++; suppliedTurnsAgo.add(ago); }
+        if (suppliedIds.size() > before) { int ago = 0; for (int j = i + 1; j < lg.size(); j++) if (lg.get(j).key.equals("log.turn")) ago++; suppliedTurnsAgo.add(ago); suppliedTac.add(lg.get(i).key.startsWith("log.tacMoved")); }
       }
     }
     placeLogSeen = lg.size();
     // Short Supply played on your unit (Mark, Rolica v Bernabot, 1 Dec 2026 [t7.2.145]: "I saw no hint as to which unit
     // Short Supply was played on"): the computer's or the other player's card came with the turn's end in one batch of
     // steps, too many for the flash. The unit placed now flashes however many steps came at once, and keeps an amber
-    // ring and a "Short Supply" tag until its own side's next turn is over.
+    // ring and a "Short Supply" tag: the Command card's until that turn is over, the Tactician card's until ordering
+    // starts (Mark, 21 Dec 2026: "should disappear once the turn finishes (base game) or as the ordering phase starts
+    // (Tactician deck game)"; before, both stayed until the unit's own side's next turn was over).
     // The mark keeps the turn its own side's turn ends with, not a watch for that side becoming active: a film that skips
     // turns ahead (a highlights interlude) never saw the side's turn come and go, and the mark stayed on for the rest of
     // the film (Mark, 2 Dec 2026, of MD15: "you have left Short Supply labels in place after the turn").
     for (int n = 0; n < suppliedIds.size(); n++) {
       Integer id = suppliedIds.get(n);
       Piece p = gm.piece(id); if (p == null || p.gone || p.hex == null) continue;
-      int ago = suppliedTurnsAgo.get(n), then = gm.turnNumber() - ago;   // the turn it was placed in, and whose it was (turns alternate)
-      Side whose = ago % 2 == 0 ? gm.active() : gm.active().other();
-      supplyMark.put(id, new int[] { then + (whose == p.side ? 0 : 1) });
+      int ago = suppliedTurnsAgo.get(n), then = gm.turnNumber() - ago;   // the turn it was placed in
+      supplyMark.put(id, new int[] { then, suppliedTac.get(n) ? 1 : 0, 1 });
       Hex was = lastPos.get(id);
       if (!small && was != null && !was.equals(p.hex)) { placing.put(id, new Object[] { was, p.hex, Clock.now() }); placeTimer.start(); }
     }
     supplyMark.entrySet().removeIf(e -> {
       Piece p = gm.piece(e.getKey()); if (p == null || p.gone || p.hex == null) return true;
-      return gm.phase() != Game.Phase.OVER && gm.turnNumber() > e.getValue()[0];   // its own turn has come and gone
+      return supplyGone(gm, e.getValue());
     });
     boolean placed = small && ("prompt.tacHex.RESERVES".equals(lastDecKey) || supply);
     if (placed) {
@@ -6151,7 +6166,7 @@ public final class BoardCanvas extends JComponent {
   /** The unit's National Unit Reference row, plus its current state, attached Leader and card effects. */
   static String aidHtml(Game gm, Piece u) {
     List<String> state = new ArrayList<>();
-    if (u.ordered) state.add(I18n.t("ui.board.aid.ordered") + orderedBy(gm, u) + (u.march ? I18n.t("ui.board.stateMarch") : "") + (u.moved > 0 ? I18n.t("ui.board.stateMoved", u.moved) : "") + (u.battled ? I18n.t("ui.board.stateBattled") : u.noBattle ? I18n.t("ui.board.stateMayNotBattle") : ""));
+    if (u.ordered) state.add(I18n.t("ui.board.aid.ordered") + orderedBy(gm, u) + (u.march ? I18n.t("ui.board.stateMarch") : "") + (u.moved > 0 ? I18n.t("ui.board.stateMoved", u.moved) : "") + (u.battled ? I18n.t("ui.board.stateBattled") : u.noBattle || u.shortSupplied ? I18n.t("ui.board.stateMayNotBattle") : ""));
     if (gm.isSpent(u)) state.add(I18n.t("ui.board.aid.finished"));
     Card c = gm.effectiveCard();
     if (u.ordered && c != null && !c.section) state.add(I18n.t("ui.board.aid.cardInEffect", I18n.card(c)));
@@ -6186,7 +6201,7 @@ public final class BoardCanvas extends JComponent {
     Piece u = gm.unitAt(at), l = gm.leaderAt(at);
     if (u != null) {
       sb.append(MiniAid.unit(gm, shown(u), squares));   // its strength as the board shows it
-      if (u.ordered) sb.append("<br><font size=2>").append(I18n.t(staysOrdered(gm, u) ? "ui.board.hover.orderedStays" : "ui.board.hover.ordered")).append(orderedBy(gm, u)).append(u.march ? I18n.t("ui.board.stateMarch") : "").append(u.moved > 0 ? I18n.t("ui.board.stateMoved", u.moved) : "").append(u.battled ? I18n.t("ui.board.stateBattled") : "").append(u.noBattle ? I18n.t("ui.board.stateMayNotBattle") : "").append("</font>");
+      if (u.ordered) sb.append("<br><font size=2>").append(I18n.t(staysOrdered(gm, u) ? "ui.board.hover.orderedStays" : "ui.board.hover.ordered")).append(orderedBy(gm, u)).append(u.march ? I18n.t("ui.board.stateMarch") : "").append(u.moved > 0 ? I18n.t("ui.board.stateMoved", u.moved) : "").append(u.battled ? I18n.t("ui.board.stateBattled") : "").append(u.noBattle || u.shortSupplied ? I18n.t("ui.board.stateMayNotBattle") : "").append("</font>");
     } else if (l != null) sb.append("<br>").append(I18n.t("ui.board.hover.leaderAlone", I18n.piece(gm, l))).append(l.ordered ? I18n.t("ui.board.hover.leaderOrdered") + orderedBy(gm, l) : "");
     // the Tactician card(s) the unit or Leader has had this turn: no other card of that side may go on it (#177); a
     // unit's own card in effect is already in its notes (MiniAid)

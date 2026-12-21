@@ -1956,7 +1956,12 @@ public final class Game {
    *  button does, so the other player can still take back an answer (a retreat) before the card is drawn (Mark,
    *  21 Dec 2026: "we need to retain V4's pause"). */
   public static final String HOLD_END = "HOLD_END";
-  /** HOLD_END: this turn's player has ended it. */
+  /** Every game started from the module from 0.1.476 (Mark, 21 Dec 2026: "the step prior to end turn (card draws) should
+   *  not automatically proceed to the card draw, but needs button confirmation ... so that undo is possible"): the turn's
+   *  player ends it (RESPOND END_TURN) before anything is drawn, as HOLD_END does for v4 games. Not asked when the
+   *  Tactician end-of-turn window ("Draw and end turn") has just asked, nor in a catch-up. Saved games replay as they were. */
+  public static final String END_CONFIRM = "END_CONFIRM";
+  /** HOLD_END / END_CONFIRM: this turn's player has ended it. */
   boolean endHeld;
   void endTurn() {
     overrideHold = false;
@@ -1966,8 +1971,9 @@ public final class Game {
       // REVIEW_1118 (Exp 5 pp. 8-9, Capable Tactician): after Élan the Tactician decks are reshuffled before the player
       // draws, so the end-of-turn cards (Capable Tactician) see empty discards; the Command decks reshuffle below as before
       if (option(REVIEW_1118) && played != null && endCard() == Card.ELAN && gmtDeck()) { tacDeck.addAll(tacDiscard); tacDiscard.clear(); marks.put("ELANTAC:" + turn, 1); }
-      if (Tactics.open(this, Tactics.Window.END_TURN, active)) { pendingAfterWindow = 3; return; }
+      if (Tactics.open(this, Tactics.Window.END_TURN, active)) { pendingAfterWindow = 3; endHeld = true; return; }   // (its "Draw and end turn" is the END_CONFIRM press)
     }
+    if (option(END_CONFIRM) && !endHeld && !catchUp && phase != Phase.OVER) { Proc p = new HoldEndProc(); procs.clear(); push(p); decision = p.run(this); return; }
     phase = Phase.END; procs.clear();
     if (catchUp) { endCatchUp(); return; }
     // choices before anything is drawn: a Scout card's Guerrilla counter (EPIC), the sub-commander's Scout (two boards, four players)
@@ -3637,7 +3643,7 @@ public final class Game {
     boolean done;
     @Override public Decision run(Game g) {
       if (done) return null;
-      Decision d = g.dec(Kind.RESPOND, g.active, "prompt.endTurnHold", g.active);
+      Decision d = g.dec(Kind.RESPOND, g.active, g.option(HOLD_END) ? "prompt.endTurnHold" : "prompt.endTurnConfirm", g.active);
       d.options.add("END_TURN");
       return d;
     }

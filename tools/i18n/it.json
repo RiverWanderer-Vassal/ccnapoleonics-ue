@@ -3636,6 +3636,7 @@
  "prompt.mergeUnit": "{0}: scegli l'unità che si unisce a un'altra (lascia il campo di battaglia).",
  "prompt.mergeInto": "Scegli l'unità a cui si unisce {0}.",
  "prompt.endTurnHold": "{0}: i tuoi combattimenti sono finiti. Quando il giocatore v4 ha fatto le sue ritirate e perdite, termina il turno per pescare la tua carta.",
+ "prompt.endTurnConfirm": "{0}: il tuo turno è finito. Terminalo per pescare; fino ad allora ◀ Indietro può ancora annullare il tuo ultimo passo.",
  "log.onTheMove": "{0} ordina {1} in movimento.",
  "log.optOtmMarch": "Regola opzionale in vigore: gli ordini «in movimento» si giocano come Marce.",
  "opt.OTM_MARCH.tip": "Gli ordini «in movimento» della mappa Breakthrough (carte Attacco 1 unità, Sondaggio ed Esplorazione 2, ovunque sul campo) seguono le regole EPIC della Marcia: un'unità adiacente al nemico non può essere ordinata e non può muovere adiacente al nemico. Disattivata: come dice lo scenario, muovono normalmente ma non possono combattere.",

@@ -3636,6 +3636,7 @@
  "prompt.mergeUnit": "{0}: kies de eenheid die zich bij een andere voegt (ze verlaat het slagveld).",
  "prompt.mergeInto": "Kies de eenheid waarbij {0} zich voegt.",
  "prompt.endTurnHold": "{0}: je gevechten zijn voorbij. Als de v4-speler zijn terugtochten en verliezen heeft gedaan, beëindig je je beurt om je kaart te trekken.",
+ "prompt.endTurnConfirm": "{0}: je beurt is klaar. Beëindig hem om te trekken; tot dan kan ◀ Terug je laatste stap nog terugnemen.",
  "log.onTheMove": "{0} geeft {1} een bevel in beweging.",
  "log.optOtmMarch": "Optionele regel van kracht: bevelen \"in beweging\" worden als Mars gespeeld.",
  "opt.OTM_MARCH.tip": "De bevelen \"in beweging\" van de Breakthrough-kaart (Aanvalskaarten 1 eenheid, Verkennings- en Patrouillekaarten 2, overal op het slagveld) volgen de EPIC-regels voor Mars: een eenheid naast de vijand kan geen bevel krijgen en mag niet naast de vijand bewegen. Uit: zoals het scenario zegt, ze bewegen normaal maar mogen niet vechten.",
