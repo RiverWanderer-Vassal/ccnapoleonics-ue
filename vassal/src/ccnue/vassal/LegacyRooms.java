@@ -35,6 +35,8 @@ final class LegacyRooms {
   /** The sets offered: v4 when a v4 module is chosen in Preferences or in Vassal's module library. */
   static List<Set> offered() {
     List<Set> l = new ArrayList<>();
+    // the 12 days alpha: only for a developer, known by the code they entered (Mark, 21 Dec 2026)
+    if (CCNUEModule.alpha() && !CCNUEModule.alphaDeveloper()) return l;
     if (v4Module() != null) l.add(Set.V4);
     return l;
   }

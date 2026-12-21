@@ -98,6 +98,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** The 12 days of Christmas alpha (Mark, 19 Dec 2026): its calendar (core AlphaDays), when the build carries
    *  ccnue/alpha-days.txt ("<day> <code>..." lines; day 0 the tutorial's lesson ids), else null. Read once. */
   private static ccue.vassal.AlphaDays alphaDays; private static boolean alphaDaysRead;
+  /** In the 12 days alpha, whether the service names this player a developer: a member of a developers' group, joined
+   *  with its code (Have a code?; Mark, 21 Dec 2026: the v4 connection "only for developers identified by code entry"). */
+  static boolean alphaDeveloper() {
+    ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
+    return st != null && st.json != null && st.json.matches("(?s).*\"developer\"\\s*:\\s*true.*");
+  }
   static synchronized ccue.vassal.AlphaDays alphaDays() {
     if (!alphaDaysRead) { alphaDaysRead = true;
       String t = null;
