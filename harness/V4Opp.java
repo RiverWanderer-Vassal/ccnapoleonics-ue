@@ -60,9 +60,9 @@ public class V4Opp {
       if (line == null) continue;
       if (line.equals("EOF")) break;
       try {
-        if (line.startsWith("STATE ")) {
-          Game g = load(Paths.get(line.substring(6).trim()));
-          if (matched) for (String d : diff(p.g, g)) say("diff " + d);
+        if (line.startsWith("STATE ") || line.startsWith("SYNC ")) {   // SYNC: the game as the bridge has it, not compared
+          Game g = load(Paths.get(line.substring(line.indexOf(' ') + 1).trim()));
+          if (matched && line.startsWith("STATE ")) for (String d : diff(p.g, g)) say("diff " + d);
           p.g = g;
           if (!matched) { p.v4.clear(); p.onEdt(() -> { p.matchPieces(); return null; }); matched = true; }
           p.adopt(g, null);
@@ -73,14 +73,26 @@ public class V4Opp {
         } else if (line.equals("PLAY")) {
           for (int k = 0; k < 200; k++) {
             Decision d = p.g.decision();
+            if (d != null && d.side != p.hostSide && d.kind == Decision.Kind.RESPOND && d.options.contains("NONE") && p.g.active() == p.hostSide) {
+              // its own attack: a v4 attacker rolls at once, without waiting for a reaction (the UE side's no reaction, with the dice)
+              Game c = Game.replay(p.g.scenario, p.g.encodedHistory(), new Random(rnd.nextLong()));
+              c.apply(new Action(Action.Type.RESPOND, "NONE"));
+              List<String> hh = c.encodedHistory(); Action rec = Action.decode(hh.get(hh.size() - 1));
+              p.step = p.g.historySize(); p.mirror(rec); p.waitQuiet(300);
+              say("did " + rec.encode());
+              continue;
+            }
             if (d == null || d.side != p.hostSide || p.g.phase() == Game.Phase.OVER) break;
             if (d.kind == Decision.Kind.RESPOND && d.options.contains("NONE")) break;   // no reaction: a v4 player just lets the attack come
             Action rec = choose(p.g, rnd);
             if (rec == null) { say("no move at " + d.kind); break; }
+            Side activeWas = p.g.active(); int turnWas = p.g.turnNumber();
             p.step = p.g.historySize();
             p.mirror(rec);
             p.waitQuiet(300);
             say("did " + rec.encode());
+            // an answer that ended the other player's turn: their End Turn comes first (a v4 player waits for it)
+            if (activeWas != p.hostSide && (p.g.active() != activeWas || p.g.turnNumber() != turnWas)) { say("turnover"); break; }
           }
           say("done");
         }

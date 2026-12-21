@@ -96,12 +96,25 @@ public class BridgeDrive {
           continue;
         }
         // the v4 player's steps: its own, then the bridge reads them from the room's log
+        int h0 = u.historySize(), did = 0; boolean turnover = false;
+        // steps the bridge made for the v4 player (no reaction to an attack) are in v4 for the v4 player to see: its copy first
+        Path sy = w.resolve("sync.txt");
+        StringBuilder sb = new StringBuilder("SCENARIO " + u.scenario.code + "\nTEXT " + Base64.getEncoder().encodeToString(u.scenario.source.getBytes(StandardCharsets.UTF_8)) + "\n");
+        for (String x : u.encodedHistory()) sb.append("H ").append(x).append('\n');
+        Files.write(sy, sb.toString().getBytes(StandardCharsets.UTF_8));
+        opp.send("SYNC " + sy); opp.await(60_000, "V4OPP adopted");
         opp.send("PLAY");
-        for (String l; (l = opp.await(300_000, "V4OPP done", "V4OPP did")) != null && !l.startsWith("V4OPP done"); ) { System.out.println("v4  " + l.substring(10)); done++; }
+        for (String l; (l = opp.await(300_000, "V4OPP done", "V4OPP did", "V4OPP turnover")) != null && !l.startsWith("V4OPP done"); ) {
+          if (l.startsWith("V4OPP turnover")) { turnover = true; continue; }
+          System.out.println("v4  " + l.substring(10)); done++; did++;
+        }
         long end = System.currentTimeMillis() + 120_000;
         while (System.currentTimeMillis() < end) {
           Decision e = u.decision();
-          if (e == null || e.side == ue || u.phase() == Game.Phase.OVER) break;
+          if (e == null || u.phase() == Game.Phase.OVER) break;
+          if (e.side == ue && u.historySize() >= h0 + did) break;   // (all the v4 player did passed on first)
+          // an answer that ended the UE player's turn: on once the bridge shows the v4 player's own turn begun
+          if (turnover && u.historySize() >= h0 + did && e.kind == Decision.Kind.PLAY_CARD && u.active() == e.side) break;
           String l = host.await(2_000, "V4ROOM act", "V4ROOM state", "V4ROOM note", "V4ROOM waiting");
           if (l == null) continue;
           if (l.startsWith("V4ROOM act ")) u.applyRecorded(Action.decode(l.substring(11)));
@@ -110,7 +123,7 @@ public class BridgeDrive {
           else if (l.startsWith("V4ROOM waiting")) System.out.println("  " + l);
         }
         Decision e = u.decision();
-        if (e != null && e.side != ue && u.phase() != Game.Phase.OVER) { System.out.println("STUCK waiting for the bridge at " + e.kind + " " + e.side); stuck++; break; }
+        if (e != null && e.side != ue && u.phase() != Game.Phase.OVER && !(turnover && e.kind == Decision.Kind.PLAY_CARD)) { System.out.println("STUCK waiting for the bridge at " + e.kind + " " + e.side); stuck++; break; }
         // the v4 player's copy against the bridge's reading
         Path f = w.resolve("u-" + (++oppTurns) + ".txt");
         StringBuilder b = new StringBuilder("SCENARIO " + u.scenario.code + "\nTEXT " + Base64.getEncoder().encodeToString(u.scenario.source.getBytes(StandardCharsets.UTF_8)) + "\n");

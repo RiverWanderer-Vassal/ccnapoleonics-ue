@@ -751,13 +751,24 @@ public class V4Play {
     seen();
   }
   /** The live bridge: a step the v4 player made (read from the room's log) applied to this player's game only. */
-  void followed(Action a) {
+  void followed(Action a) throws Exception {
+    Side activeBefore = g.active(); int turnBefore = g.turnNumber();
+    Map<Side, List<Card>> handsBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) handsBefore.put(s, new ArrayList<>(g.hand(s)));
+    List<Card> discardBefore = new ArrayList<>(g.discardPile());
+    Map<Side, List<Tactician>> tacBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) tacBefore.put(s, new ArrayList<>(g.tacticianHand(s)));
+    tacDiscardBefore = new ArrayList<>(g.tacticianDiscard());
     g.applyRecorded(a);
     for (Piece q : g.pieces()) {
       if (q.gone || q.hex == null) { shownGone.add(q.id); shownBlocks.put(q.id, 0); continue; }
       shownHex.put(q.id, q.hex); shownBlocks.put(q.id, q.blocks);
     }
     seen();
+    // the other player's step ended this player's turn (their retreat after the turn's last attack): v4's End Turn is
+    // this player's own, as a v4 player presses it (the bridge test, 21 Dec 2026: pressed by the other player, v4 drew
+    // the card into the hand masked by them, and its owner could not play it)
+    boolean turnEnded = g.turnNumber() != turnBefore || g.active() != activeBefore;
+    if (turnEnded && bridgeSide != null && activeBefore == bridgeSide) endTurn(activeBefore, handsBefore, discardBefore, a, tacBefore);
+    else if (turnEnded) { turnCard = null; shownOrdered.clear(); }
   }
 
   /** The UE game's log lines and rolls already done in v4 (the next action's are those after them). */
@@ -847,7 +858,9 @@ public class V4Play {
         handChanges(Collections.singletonMap(who, handsBefore.get(who)), act);
         for (Card c : minus(handsBefore.get(who), g.hand(who))) handsBefore.get(who).remove(c);   // only what left the hand: a turn-end draw (after First Strike) still counts
       }
-      if (turnEnded) endTurn(activeBefore, handsBefore, discardBefore, act, tacBefore);
+      // (in the bridge the v4 player ends their own turn, with v4's End Turn: never this player for them)
+      if (turnEnded && (bridgeSide == null || activeBefore == bridgeSide)) endTurn(activeBefore, handsBefore, discardBefore, act, tacBefore);
+      else if (turnEnded) { turnCard = null; shownOrdered.clear(); }
       else handChanges(handsBefore, act);
       chatDebug();
     }

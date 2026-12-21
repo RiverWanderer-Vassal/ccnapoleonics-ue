@@ -61,6 +61,13 @@ final class V4Bridge {
     if (!started) { V4Room.say("bridge refused (not started) " + enc); return; }
     boolean forThem = enc.startsWith("*");
     Action a = Action.decode(forThem ? enc.substring(1) : enc);
+    if (!forThem && a.type == Action.Type.RESPOND && "NONE".equals(a.arg(0)) && p.g.active() != ue) {
+      // no reaction to the v4 player's attack: nothing to do in v4 (the v4 player rolls); the reading takes it with
+      // the v4 player's dice
+      queue.add(a.encode());
+      V4Room.say("done " + ueHist.size());
+      return;
+    }
     try {
       // (an answer the UE player gave for the v4 player is done in v4 too: the v4 player left it to them)
       p.step = p.g.historySize(); p.mirror(a); p.waitQuiet(300);
