@@ -1,3 +1,12 @@
+0.1.475 (21 Dec 2026) - Join a v4 game under way
+- Join › Legacy (v4) › Play in this room, on a game already under way (Mark's test reports #146, #148): the game goes on
+  from where the room's game stands: the side on turn, the Command card already on the table (the opponent's Command
+  shows as hand + 1), the hands, discard pile and banners. Before, it began again at the first turn with "your move".
+  No Draw is asked for, and Draw never deals a second hand in v4.
+- Before the battle begins (cards not yet drawn) it is nobody's move: no "your move" prompt.
+- Leave the room needs one press (#147): the window goes at once and the chat says you left and where the log is saved.
+- The room window opens at the top right of the module window, off the battlefield.
+
 0.1.474 (21 Dec 2026) - Double-click a v4 room to play in it
 - Join › Legacy (v4): double-clicking a room now plays in it (Play in this room), with the side chosen beside "Your side
   in v4"; before, it started Watch, which puts no battle on the board (Mark's test of the alpha: "ain't happening").

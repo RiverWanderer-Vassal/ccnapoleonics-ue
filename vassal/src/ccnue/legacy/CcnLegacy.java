@@ -58,6 +58,9 @@ public final class CcnLegacy {
     public final Set<String> options = new TreeSet<>();
     public String payload = "";
     public Side active; public int turn = 1;
+    /** The game was dealt (cards in the hands), and the Command card the side on turn had played when it was saved (its
+     *  turn part played), else null: a live room joined while a turn is under way (Mark's test report, 21 Dec 2026). */
+    public boolean dealt, allDealt; public Card midCard;
     public final List<String> report = new ArrayList<>(), problems = new ArrayList<>();
     public int units, matched;
     public String source = "";
@@ -386,9 +389,10 @@ public final class CcnLegacy {
     if (!played.isEmpty()) { disc.addAll(played); r.report.add(I18n.t("ui.legacy.r.played", played.size())); }   // on the table: discarded
     if (playedCard != null) {
       Card pc = cardBy.get(norm(playedCard));
-      if (pc != null && disc.remove(pc.name())) { hand.get(r.active).add(pc.name()); r.report.add(I18n.t("ui.legacy.r.midTurn", sc.sideName.get(r.active), pc.title)); }
+      if (pc != null && disc.remove(pc.name())) { r.midCard = pc; hand.get(r.active).add(pc.name()); r.report.add(I18n.t("ui.legacy.r.midTurn", sc.sideName.get(r.active), pc.title)); }
     }
     boolean dealt = false; for (Side sd : Side.values()) dealt |= !hand.get(sd).isEmpty() || !tac.get(sd).isEmpty();
+    r.dealt = dealt; r.allDealt = true; for (Side sd : Side.values()) if (hand.get(sd).isEmpty() && tac.get(sd).isEmpty()) r.allDealt = false;
     if (!dealt) r.report.add(I18n.t("ui.legacy.r.notDealt"));
     for (Side sd : dealt ? Side.values() : new Side[0]) {
       pay.append('H').append(sd.name()).append('=').append(String.join(",", hand.get(sd))).append(';');

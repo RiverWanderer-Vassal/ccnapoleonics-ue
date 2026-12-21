@@ -4648,5 +4648,7 @@
  "ui.v4host.inRoom": "In de ruimte \"{0}\" als {1}. Druk op Trek je kaarten als je klaar bent.",
  "ui.v4host.joinFailed": "Kon niet meedoen aan het spel: {0}",
  "ui.v4host.seatTaken": "de kant {0} is in deze ruimte al bezet. Kies de andere kant, of vraag de v4-speler om hem vrij te maken.",
- "ui.v4host.notBattle": "het spel van de ruimte is geen slag die deze module kent."
+ "ui.v4host.notBattle": "het spel van de ruimte is geen slag die deze module kent.",
+ "ui.v4host.inRoomDealt": "In de kamer \"{0}\" als {1}. Het spel daar is al bezig: het gaat verder waar het staat.",
+ "ui.v4host.left": "Je hebt de v4-kamer \"{0}\" verlaten."
 }

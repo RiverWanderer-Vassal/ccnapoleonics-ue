@@ -126,6 +126,10 @@ final class V4Watch {
       win.setContentPane(c); win.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
       win.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosing(java.awt.event.WindowEvent e) { stop(); } });
       win.pack(); win.setLocationRelativeTo(w);
+      if (w != null && w.isShowing()) {   // in the window's top right corner, off the middle of the battlefield (Mark's test, 21 Dec 2026)
+        java.awt.Rectangle r = w.getBounds();
+        win.setLocation(Math.max(r.x, r.x + r.width - win.getWidth() - 24), r.y + 64);
+      }
       status.setText(I18n.t("ui.v4room.connecting"));
     }
 
@@ -180,6 +184,7 @@ final class V4Watch {
             else if (l.startsWith("V4ROOM FAILED ")) { fail = l.substring(14); if (fail.contains("SEAT_TAKEN")) fail = I18n.t("ui.v4host.seatTaken", side); else if (fail.contains("NOT_A_BATTLE")) fail = I18n.t("ui.v4host.notBattle"); }
             else if (l.startsWith("V4ROOM loading")) show(I18n.t("ui.v4room.loading", room));
             else if (l.startsWith("V4ROOM synched") && hostCode == null && rejoinFile == null && !play) show(I18n.t("ui.v4room.waiting", room));
+            else if (l.startsWith("V4ROOM seated ") && play && l.trim().endsWith(" dealt")) { drew = true; show(I18n.t("ui.v4host.inRoomDealt", room, side)); SwingUtilities.invokeLater(() -> { draw.setVisible(false); win.pack(); }); }   // a game under way: it goes on from where it stands, no Draw (Mark's test, 21 Dec 2026)
             else if (l.startsWith("V4ROOM seated ") && play) { show(I18n.t("ui.v4host.inRoom", room, side)); SwingUtilities.invokeLater(() -> draw.setEnabled(!drew)); }   // the v4 player is there: they opened the room
             else if (l.startsWith("V4ROOM unlocked")) { open = true; show(I18n.t("ui.v4host.open", room)); }
             else if (l.startsWith("V4ROOM players ") && hostCode != null) { String who = l.substring(15).trim(); arrived = !who.isEmpty(); show(who.isEmpty() ? I18n.t("ui.v4host.open", room) : I18n.t("ui.v4host.arrived", room, who) + (bridging && !drew ? " " + I18n.t("ui.v4host.drawNow") : ""));
@@ -240,10 +245,17 @@ final class V4Watch {
 
     void show(String s) { SwingUtilities.invokeLater(() -> status.setText(s)); }
 
+    /** Leave the room pressed: one press is enough (Mark's test report, 21 Dec 2026: "I should not have to press the Leave
+     *  Room button twice"); the window goes at once, the leaving and the saved log are said in the chat. */
+    boolean leaving;
     void stop() {
       if (done) { win.dispose(); return; }
       try { if (stop != null) Files.write(stop, new byte[0]); } catch (IOException ignored) { }
-      if (proc == null) { done = true; win.dispose(); }
+      if (proc == null) { done = true; win.dispose(); return; }
+      if (!leaving && (bridged() || shown)) {
+        leaving = true; halt.setEnabled(false); win.setVisible(false);
+        GameModule.getGameModule().warn(I18n.t("ui.v4host.left", room));
+      }
     }
 
     void finish(String fail) {
@@ -264,6 +276,7 @@ final class V4Watch {
       SwingUtilities.invokeLater(() -> {
         if (why != null) status.setText(I18n.t(play ? "ui.v4host.joinFailed" : hostCode != null || rejoinFile != null ? "ui.v4host.failed" : "ui.v4room.failed", why));
         else if (where != null) status.setText(I18n.t("ui.v4room.saved", where));
+        if (leaving && why == null) { if (where != null) GameModule.getGameModule().warn(I18n.t("ui.v4room.saved", where)); win.dispose(); return; }
         if (why != null && !win.isVisible()) win.setVisible(true);   // hidden while playing: back with what went wrong
         if (!win.isVisible()) return;
         win.toFront();

@@ -663,8 +663,15 @@ public final class V4Replay {
     ue.putAll(conv.ids); for (Map.Entry<String, Integer> e : conv.ids.entrySet()) v4.put(e.getValue(), e.getKey());
     if (known != null && knownStep == 0) {   // rejoining: the log begins inside the known game's turn
       Game kg = Game.replay(sc, known); Decision kd = kg.decision();
-      if (kd != null && kd.kind != Decision.Kind.PLAY_CARD && kg.phase() != Game.Phase.OVER) midSide = v4side(kg.active());
+      if (kd != null && kd.kind != Decision.Kind.PLAY_CARD && kg.phase() != Game.Phase.OVER) { midSide = v4side(kg.active()); joinV4 = midSide; }
     }
+    // a room joined while a turn is under way (the bridge's first reading of a room the v4 player opened and played in):
+    // the turn goes on from its card, already on the table, as the room's game has it (Mark's test report, 21 Dec 2026:
+    // "it's the opponent's turn and they need to end their turn - but it says 'my move'")
+    // (both hands drawn: a game under way; a room where only the v4 player has drawn begins as usual, with the UE player's Draw)
+    Side joinSide = live && known == null && conv.allDealt && conv.active != null ? conv.active : null;
+    joinCard = joinSide != null ? conv.midCard : null;
+    if (joinCard != null) { midSide = v4side(joinSide); joinV4 = midSide; }
     cut();
     res.v4ids.putAll(v4); res.steps = log.steps;
     if (turns.isEmpty() && !live) { res.problem = "no turns found"; return; }
@@ -730,6 +737,18 @@ public final class V4Replay {
     } else g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
     // pre-battle steps (Mother Russia and the like): answered as passively as the rules allow
     for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = passive(g.decision()); if (a == null || !tryApply(a)) break; }
+    // a room's game under way: the position brought over whole, as the room's game has it (units, banners, hands, the
+    // discard pile and so the draw deck, the side on turn), so the cards drawn from here on are cards v4's deck holds
+    if (joinSide != null && !tryApply(override("CONVERT", "v4", conv.payload))) note("joined: the room's position could not be brought over");
+    if (joinSide != null) {   // the side on turn in the room's game, and the card it has played
+      Decision jd = g.decision();
+      if (jd != null && jd.kind == Decision.Kind.PLAY_CARD && g.active() != joinSide) tryApply(override("PHASE", "TURN", joinSide.name()));
+      jd = g.decision();
+      if (joinCard != null && jd != null && jd.kind == Decision.Kind.PLAY_CARD && g.active() == joinSide) {
+        if (!g.hand(joinSide).contains(joinCard)) handFix(joinSide, joinCard);   // (the brought-over hand has it back already)
+        if (!tryApply(new Action(Action.Type.PLAY_CARD, joinCard.name()))) note("joined: the card " + joinCard.title + " could not be played");
+      }
+    }
     syncUnits(before, "opening");
     boolean dealt = false; for (Side sd : Side.values()) dealt |= !g.hand(sd).isEmpty();
     if (dealt) { wantCards.clear(); wantTacs.clear(); syncHands(before); }
@@ -752,10 +771,15 @@ public final class V4Replay {
   String v4side(Side s) { return s == french ? "French" : "Allies"; }
   /** Whether the log has the turn's own End Turn. */
   /** At the log's end a side's Command hand is short: the turn's draws (End Turn, First Strike's replacement) are still to come. */
+  /** The card on the table when the room was joined, and its side (v4's), else null. */
+  Card joinCard; String joinV4;
   boolean drawsDue() {
     int end = Integer.MAX_VALUE - 1;
+    // (the side whose card was on the table when the room was joined holds it until its turn ends)
+    boolean joinOpen = joinV4 != null; if (joinOpen) for (V4Turns.Ev e : log.events) if (e.kind == V4Turns.Kind.END && joinV4.equals(e.side)) joinOpen = false;
     for (Side sd : Side.values()) {
       int n = 0; for (String w : log.handAt(v4side(sd), end)) if (w.startsWith("C:")) n++;
+      if (joinOpen && v4side(sd).equals(joinV4)) n++;
       if (legalHand(sd) > 0 && n < legalHand(sd)) return true;
     }
     return false;
