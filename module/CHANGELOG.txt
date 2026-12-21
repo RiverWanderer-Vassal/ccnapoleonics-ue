@@ -1,8 +1,10 @@
-0.1.466 (21 Dec 2026) - Hosting a v4 game: the battle at once
-- Host a v4 game… now puts the battle on UE's board as soon as it is set up in v4, with your hand; play waits (a short
-  note says so) until a v4 player has joined and drawn their Command cards (Mark: "Can we have UE show the game
-  immediately on starting?").
-- The small room window goes once the battle begins ("once v4 joins, remove that little window"); Rules notes from the
+0.1.466 (21 Dec 2026) - Hosting a v4 game: the battle at once, your own draw
+- Host a v4 game… now puts the battle on UE's board as soon as it is set up in v4 (Mark: "Can we have UE show the game
+  immediately on starting?"). The board's views (hovers, Objectives, Units, battle notes) work while you wait.
+- No automatic draw: your opening hand is drawn in v4 when you press "Draw your cards" in the room window, which works
+  only once a v4 player is in the room (Mark: "the v4 player is used to being present when the draw is made"). Game
+  steps wait, with a short note, until both of you have drawn.
+- The room window goes once the battle begins ("once v4 joins, remove that little window"); Rules notes from the
   room now come in the game's chat, and the window comes back only if the room fails.
 
 0.1.465 (21 Dec 2026) - Play a v4 player from UE (live test build)

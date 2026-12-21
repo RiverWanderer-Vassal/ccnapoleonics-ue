@@ -47,7 +47,7 @@ final class V4Bridge {
     if (r == null || r.game == null) return false;
     boolean drawn = !r.drawsDue; for (Side s : Side.values()) if (r.game.hand(s).isEmpty()) drawn = false;
     if (!drawn) {   // the battle set out in v4, the v4 player still to come or to draw: UE shows it at once (Mark, 21 Dec 2026)
-      if (!previewed && !r.game.hand(ue).isEmpty()) { previewed = true; state(r.game.encodedHistory(), r.game, "preview"); }
+      if (!previewed) { previewed = true; state(r.game.encodedHistory(), r.game, "preview"); }
       return false;
     }
     // the reading goes on from the start of the last turn begun (the v4 player may have played a card already)

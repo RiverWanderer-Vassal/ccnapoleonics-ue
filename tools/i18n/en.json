@@ -4630,6 +4630,9 @@
  "ui.v4host.stop": "Close the room",
  "ui.v4host.failed": "Could not host the game: {0}",
  "ui.v4host.playing": "The battle in the room \"{0}\" has begun: play it on this board. The v4 player sees your moves in v4, and their moves come to this board.",
- "ui.v4host.waitingDraw": "The battle is set out in the room \"{0}\". It begins once a v4 player has joined and drawn their Command cards.",
- "ui.v4host.notYet": "Wait for the v4 player: the battle begins once they have joined and drawn their Command cards."
+ "ui.v4host.waitingDraw": "The battle is set out in the room \"{0}\". When the v4 player is in the room, press Draw your cards in the room window; the battle begins once you have both drawn.",
+ "ui.v4host.notYet": "Wait for the v4 player: once they are in the room, press Draw your cards in the room window. The battle begins when you have both drawn.",
+ "ui.v4host.draw": "Draw your cards",
+ "ui.v4host.drawTip": "Draws your opening hand in v4, as a v4 player draws at the table with the opponent present. On once a v4 player is in the room.",
+ "ui.v4host.drawNow": "Press Draw your cards when you are ready."
 }

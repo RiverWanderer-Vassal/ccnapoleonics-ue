@@ -4630,6 +4630,9 @@
  "ui.v4host.stop": "Luk rummet",
  "ui.v4host.failed": "Kunne ikke være vært for spillet: {0}",
  "ui.v4host.playing": "Slaget i rummet \"{0}\" er begyndt: spil det på denne slagmark. v4-spilleren ser dine træk i v4, og deres træk kommer til denne slagmark.",
- "ui.v4host.waitingDraw": "Slaget er stillet op i rummet \"{0}\". Det begynder, når en v4-spiller er kommet ind og har trukket sine kommandokort.",
- "ui.v4host.notYet": "Vent på v4-spilleren: slaget begynder, når de er kommet ind og har trukket deres kommandokort."
+ "ui.v4host.waitingDraw": "Slaget er stillet op i rummet \"{0}\". Når v4-spilleren er i rummet, så tryk Træk dine kort i rumvinduet; slaget begynder, når I begge har trukket.",
+ "ui.v4host.notYet": "Vent på v4-spilleren: når de er i rummet, så tryk Træk dine kort i rumvinduet. Slaget begynder, når I begge har trukket.",
+ "ui.v4host.draw": "Træk dine kort",
+ "ui.v4host.drawTip": "Trækker din starthånd i v4, som en v4-spiller trækker ved bordet med modstanderen til stede. Kan bruges, når en v4-spiller er i rummet.",
+ "ui.v4host.drawNow": "Tryk Træk dine kort, når du er klar."
 }
