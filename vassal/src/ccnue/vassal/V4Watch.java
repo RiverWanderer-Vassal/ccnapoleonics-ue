@@ -50,6 +50,8 @@ final class V4Watch {
     /** Hosting: the game is played on UE's own board against the v4 player (the live bridge); off with
      *  -Dccnue.v4bridge=false (then UE only watches the room it hosts). */
     final boolean bridging = !"false".equals(System.getProperty("ccnue.v4bridge"));
+    /** For tests (harness/UeSide): every line the hidden v4 player writes. */
+    static volatile java.util.function.Consumer<String> tap;
     /** The live bridge: the game read from the v4 room, onto UE's board. */
     void bridgeState(Path f) {
       try {
@@ -136,6 +138,7 @@ final class V4Watch {
         Runtime.getRuntime().addShutdownHook(new Thread(() -> { if (proc.isAlive()) proc.destroy(); }));
         try (BufferedReader in = new BufferedReader(new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
           for (String l; (l = in.readLine()) != null; ) {
+            java.util.function.Consumer<String> tp = tap; if (tp != null) tp.accept(l);
             if (l.startsWith("V4ROOM joined ")) show(I18n.t("ui.v4room.joined", room));
             else if (l.startsWith("V4ROOM FAILED ")) fail = l.substring(14);
             else if (l.startsWith("V4ROOM loading")) show(I18n.t("ui.v4room.loading", room));

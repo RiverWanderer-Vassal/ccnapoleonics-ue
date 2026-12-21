@@ -3930,6 +3930,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // play by email (Mark, 27 Nov 2026: "answering for absent opponent is the main vassal advantage for PBEM too"): a
     // retreat chosen on the battlefield for the absent opponent goes as an answer assumed for them
     if (d != null && !canAct(d.side) && answersFor(d) && (a.type == Action.Type.RETREAT || a.type == Action.Type.LEADER_RETREAT)) { assume(a); return; }
+    // against a v4 player (the live bridge) the game's rule handling is the reading's: v4 has no standing choices, and
+    // one here (the newer rule handling taken on a player's turn, an automatic answer) would part the two games
+    if (a.type == Action.Type.SETTING && bridgeOut != null) return;
     if (a.type == Action.Type.SETTING && (mySide() == null || mySide().name().equals(a.arg(0)))) { actLocal(a); return; }   // a player's own standing choice
     boolean otherGeneral = d != null && !canAct(d.side) && (a.type == Action.Type.ORDER || a.type == Action.Type.UNORDER) && otherGeneralOrder(a);
     if (a.type != Action.Type.OVERRIDE && !otherGeneral && (d == null || !canAct(d.side))) throw new IllegalArgumentException(I18n.t("ui.module.notYourDecision"));
