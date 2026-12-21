@@ -164,6 +164,7 @@ public class V4Play {
    *  truth; the v4 player draws their own hand on joining, as v4 players do). */
   void hostOpeningHand() throws Exception {
     Side s = hostSide;
+    if (handHeld(s)) { note("the hand of " + v4side.get(s) + " is already drawn in the room's game: no cards drawn"); return; }   // (a game under way: never a second hand)
     as(s); showHand(s);
     int n = g.hand(s).size(), t = g.tacticianHand(s).size();
     if (n > 0) press(handMap(s), "Draw Command Card x" + n);
@@ -733,6 +734,10 @@ public class V4Play {
     pressTool("Show/Hide " + v4side.get(s) + " Hand");
   }
   VASSAL.build.module.Map handMap(Side s) { return map(v4side.get(s) + " Hand"); }
+  /** Whether the side's v4 hand holds cards already (a room's game under way). */
+  boolean handHeld(Side s) throws Exception {
+    return (Boolean) onEdt(() -> { VASSAL.build.module.Map m = handMap(s); if (m == null) return false; for (GamePiece x : pieces(m)) if (x.getProperty("Cardtype") != null) return true; return false; });
+  }
 
   // ====================================================================================================================
   // the game

@@ -4648,5 +4648,7 @@
  "ui.v4host.inRoom": "Nella stanza \"{0}\" come {1}. Premi Pesca le tue carte quando sei pronto.",
  "ui.v4host.joinFailed": "Impossibile entrare nella partita: {0}",
  "ui.v4host.seatTaken": "la parte {0} è già occupata in questa stanza. Scegli l'altra parte o chiedi al giocatore v4 di liberarla.",
- "ui.v4host.notBattle": "la partita della stanza non è una battaglia che questo modulo conosce."
+ "ui.v4host.notBattle": "la partita della stanza non è una battaglia che questo modulo conosce.",
+ "ui.v4host.inRoomDealt": "Nella stanza \"{0}\" come {1}. La partita è già in corso: prosegue da dove si trova.",
+ "ui.v4host.left": "Hai lasciato la stanza v4 \"{0}\"."
 }

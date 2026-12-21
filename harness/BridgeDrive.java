@@ -148,6 +148,40 @@ public class BridgeDrive {
           opp.send("ACT " + rec.encode());   // the v4 player sees the step once it is done in v4 (a battle back's hits before its End Turn)
           continue;
         }
+        int joinMidAt = Integer.getInteger("bridge.joinMidAt", 0);
+        if (joinMidAt > 0 && done >= joinMidAt && !rejoined && ueMod == null && d.kind == Decision.Kind.PLAY_CARD) {
+          // the UE player leaves; the v4 player plays its card; the UE player comes back with Play in this room, with no game
+          // of its own: the room's game, under way, read from where it stands (Mark's test report, 21 Dec 2026)
+          rejoined = true;
+          System.out.println("  JOINMID: leaving the room at step " + done);
+          Files.write(w.resolve("stop"), new byte[0]);
+          host.pr.waitFor(90, TimeUnit.SECONDS); if (host.pr.isAlive()) host.pr.destroy();
+          Files.deleteIfExists(w.resolve("stop"));
+          Path sy0 = w.resolve("sync0.txt");
+          StringBuilder s0 = new StringBuilder("SCENARIO " + u.scenario.code + "\nTEXT " + Base64.getEncoder().encodeToString(u.scenario.source.getBytes(StandardCharsets.UTF_8)) + "\n");
+          for (String x : u.encodedHistory()) s0.append("H ").append(x).append('\n');
+          Files.write(sy0, s0.toString().getBytes(StandardCharsets.UTF_8));
+          opp.send("SYNC " + sy0); opp.await(60_000, "V4OPP adopted");
+          int part = Integer.getInteger("bridge.joinMidSteps", 2);
+          opp.send("PLAY " + part);
+          for (String l; (l = opp.await(300_000, "V4OPP done", "V4OPP did")) != null && !l.startsWith("V4OPP done"); ) { System.out.println("v4  (UE away) " + l.substring(10)); done++; }
+          System.setProperty("x.v4room.side", ueV4); System.setProperty("x.v4room.server", "localhost:" + port); System.setProperty("x.v4room.bridge", "true"); System.setProperty("x.v4room.play", "true");
+          Files.createDirectories(w.resolve("hs2")); Files.write(w.resolve("secret"), "bridge-test-secret".getBytes(StandardCharsets.UTF_8));
+          host = new Proc("host", java(w.resolve("hs2"), "ccnue.vassal.V4Room", v4.toString(), "UE tester", room, w.resolve("room2.vlog").toString(), w.resolve("stop").toString()), w.resolve("host2.log"));
+          for (String k : new String[] { "v4room.side", "v4room.bridge", "v4room.play" }) System.clearProperty("x." + k);
+          String se = host.await(300_000, "V4ROOM seated", "V4ROOM FAILED");
+          System.out.println("  JOINMID: " + se);
+          if (se == null || !se.trim().endsWith(" dealt")) { System.out.println("PROBLEM joining mid-game: not seen as a game under way"); stuck++; break; }
+          String st2 = host.await(120_000, "V4ROOM state", "V4ROOM preview");
+          if (st2 == null || !st2.startsWith("V4ROOM state")) { System.out.println("PROBLEM joining mid-game: the bridge never started (" + st2 + ")"); stuck++; break; }
+          Game was = u;
+          u = V4Opp.load(Paths.get(st2.substring("V4ROOM state ".length())));
+          Decision jd = u.decision();
+          System.out.println("  JOINMID: bridge started at " + u.historySize() + " steps, " + u.active() + " " + u.phase() + " " + (jd == null ? null : jd.kind + " " + jd.side) + "; hands " + u.hand(Side.TOP).size() + "/" + u.hand(Side.BOTTOM).size());
+          if (u.active() == ue || jd == null || jd.kind == Decision.Kind.PLAY_CARD) { System.out.println("PROBLEM joining mid-game: the v4 player's turn is not under way in UE"); stuck++; break; }
+          opp.send("REMATCH"); opp.await(30_000, "V4OPP rematch");
+          continue;
+        }
         // the v4 player's steps: its own, then the bridge reads them from the room's log
         int h0 = u.historySize(), did = 0; boolean turnover = false;
         // steps the bridge made for the v4 player (no reaction to an attack) are in v4 for the v4 player to see: its copy first

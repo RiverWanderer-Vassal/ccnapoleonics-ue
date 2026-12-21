@@ -3931,6 +3931,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   @Override public boolean canAct(Side s) {
     if (game == null || s == null || observer() || ReviewGame.on()) return false;   // a review game (#464): both sides watch
+    if (bridgeOut != null && bridgeWaiting) return false;   // a v4 room, the cards not drawn yet: nobody's move (Mark's test, 21 Dec 2026)
     if (soloGame() && mySide() != null) return false;   // a solo game: a side taken later only watches
     Side m = mySide();
     if (m == null) return !seatsHeldByOthers() && !seatQuestion;   // solo / hot-seat: every seat (not while others hold the sides: watching)

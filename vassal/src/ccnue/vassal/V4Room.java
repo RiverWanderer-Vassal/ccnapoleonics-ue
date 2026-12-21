@@ -82,7 +82,8 @@ public final class V4Room {
       p.deckWanted = r0.game.deckName();
       p.hostScenario(r0.game.scenario.code, p.wizardSide, name);
       ownCommands(gm, live);
-      say("seated " + p.wizardSide + " " + r0.game.scenario.code);
+      // (a game under way, this side's hand already drawn: it goes on from where it stands, no Draw: Mark's test, 21 Dec 2026)
+      say("seated " + p.wizardSide + " " + r0.game.scenario.code + (p.handHeld(p.hostSide) ? " dealt" : ""));
     }
     if (host != null) {
       ownCommands(gm, live);   // from here on, what this player does goes into the room's log too

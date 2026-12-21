@@ -4648,5 +4648,7 @@
  "ui.v4host.inRoom": "I rummet \"{0}\" som {1}. Tryk på Træk dine kort, når du er klar.",
  "ui.v4host.joinFailed": "Kunne ikke deltage i spillet: {0}",
  "ui.v4host.seatTaken": "siden {0} er allerede taget i dette rum. Vælg den anden side, eller bed v4-spilleren om at frigive den.",
- "ui.v4host.notBattle": "rummets spil er ikke et slag, som dette modul kender."
+ "ui.v4host.notBattle": "rummets spil er ikke et slag, som dette modul kender.",
+ "ui.v4host.inRoomDealt": "I rummet \"{0}\" som {1}. Spillet der er i gang: det fortsætter, hvor det står.",
+ "ui.v4host.left": "Du forlod v4-rummet \"{0}\"."
 }

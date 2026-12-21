@@ -61,6 +61,7 @@ public class V4Opp {
       if (line == null) continue;
       if (line.equals("EOF")) break;
       try {
+        if (line.equals("REMATCH")) { matched = false; say("rematch"); continue; }   // the bridge's game begun afresh (UE joined a game under way): pieces matched again by place
         if (line.startsWith("STATE ") || line.startsWith("SYNC ")) {   // SYNC: the game as the bridge has it, not compared
           Game g = load(Paths.get(line.substring(line.indexOf(' ') + 1).trim()));
           if (matched && line.startsWith("STATE ")) for (String d : diff(p.g, g)) say("diff " + d);
@@ -72,7 +73,8 @@ public class V4Opp {
         } else if (line.startsWith("ACT ")) {
           String e = line.substring(4).trim(); if (e.startsWith("*")) e = e.substring(1);
           p.followed(Action.decode(e));
-        } else if (line.equals("PLAY")) {
+        } else if (line.equals("PLAY") || line.startsWith("PLAY ")) {   // PLAY n: n steps only (a turn left part played)
+          int limit = line.length() > 5 ? Integer.parseInt(line.substring(5).trim()) : 200;
           // a new turn of its own: v4 must have the other player's End Turn first (a v4 player sees it come)
           if (p.g.active() == p.hostSide && p.g.decision() != null && p.g.decision().kind == Decision.Kind.PLAY_CARD)
             for (int w = 0; w < 50; w++) {
@@ -80,7 +82,7 @@ public class V4Opp {
               if (act == null || p.v4side.get(p.hostSide).equals(act)) break;
               Thread.sleep(200);
             }
-          for (int k = 0; k < 200; k++) {
+          for (int k = 0; k < limit; k++) {
             Decision d = p.g.decision();
             if (d != null && d.side != p.hostSide && d.kind == Decision.Kind.RESPOND && d.options.contains("NONE") && p.g.active() == p.hostSide) {
               // its own attack: a v4 attacker rolls at once, without waiting for a reaction (the UE side's no reaction, with the dice)

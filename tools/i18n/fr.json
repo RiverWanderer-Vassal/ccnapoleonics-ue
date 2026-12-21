@@ -4648,5 +4648,7 @@
  "ui.v4host.inRoom": "Dans le salon \"{0}\" en tant que {1}. Appuyez sur Piocher vos cartes quand vous êtes prêt.",
  "ui.v4host.joinFailed": "Impossible de rejoindre la partie : {0}",
  "ui.v4host.seatTaken": "le camp {0} est déjà pris dans ce salon. Choisissez l'autre camp, ou demandez au joueur v4 de le libérer.",
- "ui.v4host.notBattle": "la partie du salon n'est pas une bataille que ce module connaît."
+ "ui.v4host.notBattle": "la partie du salon n'est pas une bataille que ce module connaît.",
+ "ui.v4host.inRoomDealt": "Dans la salle « {0} » comme {1}. La partie y est en cours : elle reprend là où elle en est.",
+ "ui.v4host.left": "Vous avez quitté la salle v4 « {0} »."
 }
