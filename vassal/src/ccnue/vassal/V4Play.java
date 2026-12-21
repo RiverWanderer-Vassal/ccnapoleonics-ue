@@ -1009,6 +1009,7 @@ public class V4Play {
   /** The defender says how many flags it ignores (v4's "ignore N flag(s)", a chat-only command). */
   void ignoreFlags(Piece p, int n) throws Exception {
     if (p == null || n < 1 || n > 6) return;
+    if (bridgeSide != null && p.side != bridgeSide) return;   // the live bridge: the v4 player's unit stayed put, which says it in v4
     as(p.side);
     VASSAL.build.module.map.MassKeyCommand hit = null;
     for (VASSAL.build.module.map.MassKeyCommand k : gm.getAllDescendantComponentsOf(VASSAL.build.module.map.MassKeyCommand.class))
