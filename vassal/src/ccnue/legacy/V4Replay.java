@@ -668,7 +668,8 @@ public final class V4Replay {
     // a room joined while a turn is under way (the bridge's first reading of a room the v4 player opened and played in):
     // the turn goes on from its card, already on the table, as the room's game has it (Mark's test report, 21 Dec 2026:
     // "it's the opponent's turn and they need to end their turn - but it says 'my move'")
-    Side joinSide = live && known == null && conv.dealt && conv.active != null ? conv.active : null;
+    // (both hands drawn: a game under way; a room where only the v4 player has drawn begins as usual, with the UE player's Draw)
+    Side joinSide = live && known == null && conv.allDealt && conv.active != null ? conv.active : null;
     joinCard = joinSide != null ? conv.midCard : null;
     if (joinCard != null) { midSide = v4side(joinSide); joinV4 = midSide; }
     cut();
