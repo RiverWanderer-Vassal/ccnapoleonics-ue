@@ -4637,5 +4637,8 @@
  "ui.v4host.draw": "Robar tus cartas",
  "ui.v4host.drawTip": "Roba tu mano inicial en v4, como roba un jugador de v4 en la mesa con el rival presente. Disponible cuando hay un jugador de v4 en la sala.",
  "ui.v4host.drawNow": "Pulsa Robar tus cartas cuando estés listo.",
- "ui.v4host.waitHits": "Esperando a que el jugador de v4 aplique los impactos en v4. Tu siguiente paso sigue cuando lo haya hecho."
+ "ui.v4host.waitHits": "Esperando a que el jugador de v4 aplique los impactos en v4. Tu siguiente paso sigue cuando lo haya hecho.",
+ "ui.v4host.rejoin": "Volver con tu partida",
+ "ui.v4host.rejoinTip": "Vuelve a entrar en esta sala con la partida v4 de tu tablero: la partida de la sala llega del Vassal del jugador v4, se compara con la tuya (cualquier diferencia es una nota de reglas) y el juego sigue.",
+ "ui.v4host.rejoining": "Volviendo a la sala \"{0}\": tomando la partida de ella…"
 }

@@ -4637,5 +4637,8 @@
  "ui.v4host.draw": "Karten ziehen",
  "ui.v4host.drawTip": "Zieht deine Starthand in v4, wie ein v4-Spieler am Tisch zieht, während der Gegner dabei ist. Aktiv, sobald ein v4-Spieler im Raum ist.",
  "ui.v4host.drawNow": "Drücke Karten ziehen, wenn du bereit bist.",
- "ui.v4host.waitHits": "Warte, bis der v4-Spieler die Treffer in v4 nimmt. Dein nächster Schritt geht weiter, sobald er das getan hat."
+ "ui.v4host.waitHits": "Warte, bis der v4-Spieler die Treffer in v4 nimmt. Dein nächster Schritt geht weiter, sobald er das getan hat.",
+ "ui.v4host.rejoin": "Mit deinem Spiel zurückkehren",
+ "ui.v4host.rejoinTip": "Betritt diesen Raum erneut mit dem v4-Spiel auf deinem Brett: Das Spiel des Raums kommt vom Vassal des v4-Spielers, wird mit deinem abgeglichen (jeder Unterschied wird ein Regelhinweis) und das Spiel geht weiter.",
+ "ui.v4host.rejoining": "Kehre in den Raum \"{0}\" zurück: übernehme das Spiel von dort…"
 }

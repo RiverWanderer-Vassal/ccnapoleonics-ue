@@ -44,6 +44,10 @@ public final class V4Room {
       finally { Files.deleteIfExists(f); }
     }
     p.wizardSide = System.getProperty("v4room.side", "Allies");   // the v4 side UE's player takes when the room's game arrives
+    // rejoining a v4 game UE was playing (Mark, 21 Dec 2026: "A resync is what is needed"): the room's game as the other
+    // player's Vassal sends it, set against the UE player's game (a state file: the scenario and the history)
+    String rejoin = System.getProperty("v4room.rejoin");
+    if (rejoin != null) { p.hostScenario(System.getProperty("v4room.code"), p.wizardSide, name); p.wizardFallback = null; }
     p.wizardFallback = "<observer>";
     p.startVassal();
     GameModule gm = p.gm;
@@ -72,11 +76,13 @@ public final class V4Room {
       if (!Boolean.getBoolean("v4room.bridge")) p.hostOpeningHand();
       lock(p, server, false);   // ready: the v4 player may come in
     }
+    if (rejoin != null) ownCommands(gm, live);
     if (!Boolean.getBoolean("v4room.noRestore")) new V4Restore(gm, live).begin();   // an undone card draw or dice roll is put back
     live.snapshot(); say("log 0");
     // the live bridge (hosting): UE's own steps come in on the input, the v4 player's go out to UE (V4Bridge)
-    V4Bridge bridge = host != null && Boolean.getBoolean("v4room.bridge") ? new V4Bridge(p, live, out, p.hostSide) : null;
+    V4Bridge bridge = (host != null || rejoin != null) && Boolean.getBoolean("v4room.bridge") ? new V4Bridge(p, live, out, p.hostSide) : null;
     if (bridge != null) p.bridgeSide = p.hostSide;
+    if (bridge != null && rejoin != null) bridge.rejoin(Paths.get(rejoin));
     java.util.concurrent.BlockingQueue<String> input = new java.util.concurrent.LinkedBlockingQueue<>();
     if (bridge != null) {
       Thread t = new Thread(() -> {

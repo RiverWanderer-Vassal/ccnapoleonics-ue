@@ -86,6 +86,8 @@ public final class V4Replay {
   /** One player's turn of the log. */
   static final class Turn {
     int number, from, to, endAct, cardStep = -1; Side side; String v4side;
+    /** Rejoining: the turn was under way (its card played) when the log began. */
+    boolean mid;
     Card card; final List<Object[]> tacs = new ArrayList<>();   // [Side, Tactician] played in the turn
     final List<Fight> fights = new ArrayList<>();
     final List<Roll> rolls = new ArrayList<>(), preRolls = new ArrayList<>();
@@ -146,6 +148,8 @@ public final class V4Replay {
 
   /** The log cut into turns (v4.2 logs mostly have no "*** Side Turn n ***" line: a turn ends at the side's "ends turn"). */
   boolean implicitFirst;
+  /** Rejoining (the bridge, the log begun just now from the room's game): the side whose turn was under way then, else null. */
+  String midSide;
   void cut() {
     List<V4Turns.Ev> ev = log.events;
     // the turns: from the first Command card played; a side's turn ends at its "ends turn" line (or, where that is missing,
@@ -155,7 +159,11 @@ public final class V4Replay {
     Map<String, Integer> count = new HashMap<>(); Map<Integer, Integer> ends = new HashMap<>();
     // the log begins inside the other side's turn (saved and logged from there): its "ends turn" before the first card
     // played starts the log with that turn, its card the one the log shows discarded
-    for (V4Turns.Ev e : ev) {
+    if (midSide != null) {   // rejoining inside a turn: the log opens with the rest of it
+      spans.add(new int[] { 1, -1 }); sides.add(midSide); numbers.add(count.merge(midSide, 1, Integer::sum)); implicitFirst = true;
+      for (V4Turns.Ev e : ev) { if (cmdPlay(e) != null && cmdPlay(e) != Card.FIRST_STRIKE) break; if (e.kind == V4Turns.Kind.END && midSide.equals(e.side)) { ends.put(0, e.step); break; } }
+    }
+    else for (V4Turns.Ev e : ev) {
       if (cmdPlay(e) != null && cmdPlay(e) != Card.FIRST_STRIKE) break;
       if (e.kind == V4Turns.Kind.END && e.side != null) {
         boolean card = false; for (V4Turns.Ev x : ev) { if (x.step > e.step) break; if (x.kind == V4Turns.Kind.DISCARD && card(x.what) != null) card = true; }
@@ -188,14 +196,16 @@ public final class V4Replay {
         sd = sd.equals("French") ? "Allies" : "French";
       }
     }
-    if (sd == null) return;
-    if (s0 <= log.steps) { spans.add(new int[] { s0, log.steps }); sides.add(sd); numbers.add(count.merge(sd, 1, Integer::sum)); }
+    if (sd == null && midSide != null) spans.get(0)[1] = log.steps;   // nothing after the turn under way yet
+    else if (sd == null) return;
+    if (sd != null && s0 <= log.steps) { spans.add(new int[] { s0, log.steps }); sides.add(sd); numbers.add(count.merge(sd, 1, Integer::sum)); }
     for (int k = 0; k < spans.size(); k++) {
       Turn t = new Turn(); t.from = spans.get(k)[0]; t.to = spans.get(k)[1]; t.v4side = sides.get(k); t.side = sideOf(t.v4side); t.number = numbers.get(k);
       t.endAct = ends.getOrDefault(k, t.to);
       for (V4Turns.Ev e : ev) if (e.step >= t.from && e.step <= t.to) t.evs.add(e);
       // the card: the first Command card the side played; Tactician cards played are kept in order
-      if (k == 0 && implicitFirst) for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.DISCARD && card(e.what) != null) { t.card = card(e.what); break; }
+      if (k == 0 && midSide != null) t.mid = true;
+      else if (k == 0 && implicitFirst) for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.DISCARD && card(e.what) != null) { t.card = card(e.what); break; }
       V4Turns.Ev cardEv = null;
       for (V4Turns.Ev e : t.evs) if (t.v4side.equals(e.side) && cmdPlay(e) != null && e.step <= t.endAct) {
         if (t.card == null) { t.card = cmdPlay(e); cardEv = e; t.cardStep = e.step; continue; }
@@ -651,6 +661,10 @@ public final class V4Replay {
     note("options " + conv.options);
     french = sc.frenchSide() != null ? sc.frenchSide() : Side.BOTTOM;
     ue.putAll(conv.ids); for (Map.Entry<String, Integer> e : conv.ids.entrySet()) v4.put(e.getValue(), e.getKey());
+    if (known != null && knownStep == 0) {   // rejoining: the log begins inside the known game's turn
+      Game kg = Game.replay(sc, known); Decision kd = kg.decision();
+      if (kd != null && kd.kind != Decision.Kind.PLAY_CARD && kg.phase() != Game.Phase.OVER) midSide = v4side(kg.active());
+    }
     cut();
     res.v4ids.putAll(v4); res.steps = log.steps;
     if (turns.isEmpty() && !live) { res.problem = "no turns found"; return; }
@@ -835,7 +849,7 @@ public final class V4Replay {
   void playTurn(Turn t) {
     int corr0 = corrections, unl0 = unlogged, note0 = res.notes.size(); excessTurn = excess; msgTurn = g.logMsgs().size(); wasOrdered.clear(); underFights.clear(); for (Side sd : Side.values()) trackTurn.put(sd, Arrays.asList(g.squareTrack(sd)));
     // steps the turn opens with before its card (a reply still owed, a start-of-turn choice): answered from the log
-    for (int k = 0; k < 30 && g.phase() != Game.Phase.OVER; k++) {
+    for (int k = 0; k < 30 && g.phase() != Game.Phase.OVER && !t.mid; k++) {
       Decision d0 = g.decision(); if (d0 == null || d0.kind == Decision.Kind.PLAY_CARD) break;
       if (TRACE != null && TRACE.equals(t.v4side + t.number)) System.out.println("    (before card) " + d0.kind + " " + d0.side + " " + d0.options);
       if (dice.isEmpty()) for (Roll r : t.preRolls) if (!r.used && (r.side == d0.side || r.side == null)) { load(r); break; }
@@ -854,7 +868,7 @@ public final class V4Replay {
         : "the players take turns: after the " + sideLabel(t.side) + " turn it is the " + sideLabel(other) + " player's turn";
       if (tryApply(override("PHASE", "TURN", t.side.name()))) { correction(reason, null); d = g.decision(); }
     }
-    if (d == null || d.kind != Decision.Kind.PLAY_CARD || g.active() != t.side) {
+    if (!t.mid && (d == null || d.kind != Decision.Kind.PLAY_CARD || g.active() != t.side)) {
       note("the game waits for " + (d == null ? "nothing" : d.kind + " by " + d.side) + ", not " + t.side + "'s card: turn skipped");
       res.skipped++; syncUnits(t.to, "turn skipped"); syncHands(t.to); res.turnLines.add("T" + t.number + " " + t.v4side + ": skipped"); return;
     }
@@ -886,7 +900,8 @@ public final class V4Replay {
     elanTacs.clear();
     wantCards.addAll(own); wantCards.addAll(other); wantCards.addAll(late);
     boolean ok = true;
-    if (ueSide != null && t.side == ueSide) {   // the bridge: the UE player's own turn, as UE played it (the card first)
+    if (t.mid) { }   // rejoined inside the turn: its card was played before the log began
+    else if (ueSide != null && t.side == ueSide) {   // the bridge: the UE player's own turn, as UE played it (the card first)
       Decision dc = g.decision();
       if (dc != null && dc.kind == Decision.Kind.PLAY_CARD && dc.side == ueSide) ok = fromQueue(t, dc);
     }

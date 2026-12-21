@@ -1,3 +1,10 @@
+0.1.467 (21 Dec 2026) - Rejoin a v4 room with your game
+- Join › Legacy (v4) › "Rejoin with your game": after leaving the room of a v4 game played on UE's board (or losing
+  the connection), select the room and rejoin. As on any Vassal join, the room's game comes in from the v4 player's
+  Vassal; UE checks it against your game (any difference is a Rules note in the chat, in words) and play goes on
+  where it stood, also in the middle of a turn (Mark: "A resync is what is needed").
+- Watching a v4 room reads its game again: the window no longer stays on "Waiting for the first move".
+
 0.1.466 (21 Dec 2026) - Hosting a v4 game: the battle at once, your own draw
 - Host a v4 game… now puts the battle on UE's board as soon as it is set up in v4 (Mark: "Can we have UE show the game
   immediately on starting?"). The board's views (hovers, Objectives, Units, battle notes) work while you wait.

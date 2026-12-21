@@ -4637,5 +4637,8 @@
  "ui.v4host.draw": "Dobierz karty",
  "ui.v4host.drawTip": "Dobiera twoją rękę początkową w v4, tak jak gracz v4 dobiera przy stole w obecności przeciwnika. Dostępne, gdy gracz v4 jest w pokoju.",
  "ui.v4host.drawNow": "Naciśnij Dobierz karty, gdy będziesz gotów.",
- "ui.v4host.waitHits": "Czekam, aż gracz v4 przyjmie trafienia w v4. Twój następny krok ruszy, gdy to zrobi."
+ "ui.v4host.waitHits": "Czekam, aż gracz v4 przyjmie trafienia w v4. Twój następny krok ruszy, gdy to zrobi.",
+ "ui.v4host.rejoin": "Wróć ze swoją grą",
+ "ui.v4host.rejoinTip": "Ponownie dołącza do tego pokoju z grą v4 z twojej planszy: gra pokoju przychodzi z Vassala gracza v4, jest porównywana z twoją (każda różnica to uwaga o zasadach) i gra toczy się dalej.",
+ "ui.v4host.rejoining": "Powrót do pokoju „{0}”: pobieranie gry…"
 }

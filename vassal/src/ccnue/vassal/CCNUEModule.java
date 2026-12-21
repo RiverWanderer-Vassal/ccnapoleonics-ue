@@ -237,7 +237,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.466";
+  public static final String VERSION = "0.1.467";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -282,6 +282,23 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     m.keepCarried = true;
     try { m.loadState(code, history); } finally { m.keepCarried = false; }
     if (m.game != null && v4side != null) m.claimSide(v4side, false);   // the roster's side names are v4's ("French", "Allies")
+  }
+  /** Rejoining a v4 room (Mark, 21 Dec 2026): the game on the board is a v4 game (played through the bridge, now out of
+   *  its room) and this player holds a side in it: {scenario code, v4 side name}, else null. */
+  static String[] rejoinable() {
+    CCNUEModule m = instance;
+    if (m == null || m.game == null || bridgeOut != null || !m.game.option(Game.HOLD_END) || m.game.phase() == Game.Phase.OVER) return null;
+    Side s = m.mySide(); if (s == null) return null;
+    return new String[] { m.game.scenario.code, m.rosterName(s) };
+  }
+  /** The game on the board as a state file for the hidden v4 player (the scenario's text and the history). */
+  static void writeState(java.nio.file.Path f) throws IOException {
+    CCNUEModule m = instance; if (m == null || m.game == null) throw new IOException("no game");
+    StringBuilder b = new StringBuilder();
+    b.append("SCENARIO ").append(m.game.scenario.code).append('\n');
+    b.append("TEXT ").append(Base64.getEncoder().encodeToString(m.game.scenario.source.getBytes(java.nio.charset.StandardCharsets.UTF_8))).append('\n');
+    for (String x : m.game.encodedHistory()) b.append("H ").append(x).append('\n');
+    java.nio.file.Files.write(f, b.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
   }
   /** The live bridge: one step of the v4 player's, as read from the v4 room. */
   static void bridgeAct(String enc, Side from) {

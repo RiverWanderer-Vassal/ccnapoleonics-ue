@@ -1325,6 +1325,23 @@ public class V4Play {
   // ====================================================================================================================
   // checks: the v4 board against the UE game
 
+  /** Rejoining a room: where the room's v4 board and the UE game differ, in words (no hex references). */
+  List<String> rejoinDiffs() {
+    List<String> l = new ArrayList<>();
+    for (Piece p : g.pieces()) {
+      String id = v4.get(p.id);
+      boolean onBoard = !p.gone && p.hex != null;
+      if (id == null) { if (onBoard) l.add("the " + p.label() + " has no counter on the room's battlefield"); continue; }
+      GamePiece v = byId(id);
+      if (v == null || v.getMap() != map(MAIN)) { if (onBoard) l.add("the " + p.label() + " is not on the room's battlefield"); continue; }
+      if (!onBoard) continue;
+      int[] want = px(p.hex.c, p.hex.r); Point at = v.getPosition();
+      if (Math.abs(at.x - want[0]) > 5 || Math.abs(at.y - want[1]) > 5) { l.add("the " + p.label() + " stands elsewhere"); continue; }
+      Object st = v.getProperty("Strength");
+      if (!p.isLeader() && st != null && !String.valueOf(p.blocks).equals(String.valueOf(st).trim())) l.add("the " + p.label() + " has " + st + " blocks there, " + p.blocks + " in yours");
+    }
+    return l;
+  }
   void checkBoard(String when) {
     if (Boolean.getBoolean("v4play.dump")) {
       StringBuilder b = new StringBuilder("DUMP track " + when + ":");

@@ -4637,5 +4637,8 @@
  "ui.v4host.draw": "抽牌",
  "ui.v4host.drawTip": "在 v4 中抽取你的起始手牌，就像 v4 玩家在对手在场时于桌边抽牌一样。房间里有 v4 玩家时可用。",
  "ui.v4host.drawNow": "准备好后请按“抽牌”。",
- "ui.v4host.waitHits": "正在等待v4玩家在v4中承受命中。完成后你的下一步才会继续。"
+ "ui.v4host.waitHits": "正在等待v4玩家在v4中承受命中。完成后你的下一步才会继续。",
+ "ui.v4host.rejoin": "用你的对局重新加入",
+ "ui.v4host.rejoinTip": "用你棋盘上的v4对局重新加入此房间：房间的对局从v4玩家的Vassal传来，与你的对局核对（任何差异都会成为规则提示），然后继续游戏。",
+ "ui.v4host.rejoining": "正在重新加入房间“{0}”：正在获取对局…"
 }
