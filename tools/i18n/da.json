@@ -4641,5 +4641,12 @@
  "ui.v4host.waitHits": "Venter på, at v4-spilleren tager træffene i v4. Dit næste træk fortsætter, når de har gjort det.",
  "ui.v4host.rejoin": "Genindtræd med dit spil",
  "ui.v4host.rejoinTip": "Går ind i rummet igen med v4-spillet på dit bræt: rummets spil kommer fra v4-spillerens Vassal, kontrolleres mod dit (enhver forskel bliver en regelnote), og spillet fortsætter.",
- "ui.v4host.rejoining": "Genindtræder i rummet \"{0}\": henter spillet derfra…"
+ "ui.v4host.rejoining": "Genindtræder i rummet \"{0}\": henter spillet derfra…",
+ "ui.v4host.play": "Spil i dette rum",
+ "ui.v4host.playTip": "Deltager i det v4-spil, som en v4-spiller har sat op i dette rum, på den side der er valgt ved \"Din side i v4\" (den skal være ledig). Slaget kommer til dit bræt fra rummets spil; træk dine kort, når du er klar, som v4-spillere gør.",
+ "ui.v4host.joining": "Deltager i spillet i rummet \"{0}\"…",
+ "ui.v4host.inRoom": "I rummet \"{0}\" som {1}. Tryk på Træk dine kort, når du er klar.",
+ "ui.v4host.joinFailed": "Kunne ikke deltage i spillet: {0}",
+ "ui.v4host.seatTaken": "siden {0} er allerede taget i dette rum. Vælg den anden side, eller bed v4-spilleren om at frigive den.",
+ "ui.v4host.notBattle": "rummets spil er ikke et slag, som dette modul kender."
 }

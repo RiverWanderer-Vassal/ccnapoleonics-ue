@@ -46,7 +46,8 @@ public class V4Opp {
     p.onEdt(() -> { ((VASSAL.chat.HybridClient) sc).setDelegate(VASSAL.chat.ChatServerFactory.build(sp)); ((VASSAL.chat.HybridClient) sc).getDelegate().setConnected(true); return null; });
     for (int i = 0; i < 150 && !sc.isConnected(); i++) Thread.sleep(200);
     if (!sc.isConnected()) throw new IOException("could not connect");
-    V4Room.join(p, sc, room);
+    if (System.getProperty("v4opp.host") != null) { V4Room.host(p, sc, room, code); V4Room.lock(p, sc, false); }   // the v4 player opens the room and sets the battle up (UE plays in it)
+    else V4Room.join(p, sc, room);
     p.bridgeSide = p.hostSide; p0side = p.hostSide;
     p.as(p.hostSide);
     p.hostOpeningHand();

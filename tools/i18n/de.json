@@ -4641,5 +4641,12 @@
  "ui.v4host.waitHits": "Warte, bis der v4-Spieler die Treffer in v4 nimmt. Dein nächster Schritt geht weiter, sobald er das getan hat.",
  "ui.v4host.rejoin": "Mit deinem Spiel zurückkehren",
  "ui.v4host.rejoinTip": "Betritt diesen Raum erneut mit dem v4-Spiel auf deinem Brett: Das Spiel des Raums kommt vom Vassal des v4-Spielers, wird mit deinem abgeglichen (jeder Unterschied wird ein Regelhinweis) und das Spiel geht weiter.",
- "ui.v4host.rejoining": "Kehre in den Raum \"{0}\" zurück: übernehme das Spiel von dort…"
+ "ui.v4host.rejoining": "Kehre in den Raum \"{0}\" zurück: übernehme das Spiel von dort…",
+ "ui.v4host.play": "In diesem Raum spielen",
+ "ui.v4host.playTip": "Tritt dem v4-Spiel bei, das ein v4-Spieler in diesem Raum aufgebaut hat, auf der neben \"Deine Seite in v4\" gewählten Seite (sie muss frei sein). Die Schlacht kommt aus dem Spiel des Raums auf dein Brett; zieh deine Karten, wenn du bereit bist, wie v4-Spieler es tun.",
+ "ui.v4host.joining": "Trete dem Spiel im Raum \"{0}\" bei…",
+ "ui.v4host.inRoom": "Im Raum \"{0}\" als {1}. Drücke Karten ziehen, wenn du bereit bist.",
+ "ui.v4host.joinFailed": "Konnte dem Spiel nicht beitreten: {0}",
+ "ui.v4host.seatTaken": "die Seite {0} ist in diesem Raum schon besetzt. Wähle die andere Seite oder bitte den v4-Spieler, sie freizugeben.",
+ "ui.v4host.notBattle": "das Spiel des Raums ist keine Schlacht, die dieses Modul kennt."
 }
