@@ -176,7 +176,9 @@ public final class V4Replay {
         boolean withdrawn = false;
         if (otherCard && spans.isEmpty()) {
           V4Turns.Ev p = null; boolean rolled = false;
-          for (V4Turns.Ev x : ev) { if (x.step < s0 || x.step > end) continue; if (p == null && sd.equals(x.side) && cmdPlay(x) != null) p = x; if (x.kind == V4Turns.Kind.ROLL) rolled = true; }
+          // (a turn its player ended is no withdrawn card, whatever the hand holds: the card drawn at its end may be
+          // another copy of the one played, the bridge test 21 Dec 2026)
+          for (V4Turns.Ev x : ev) { if (x.step < s0 || x.step > end) continue; if (p == null && sd.equals(x.side) && cmdPlay(x) != null) p = x; if (x.kind == V4Turns.Kind.ROLL || x.kind == V4Turns.Kind.END && sd.equals(x.side)) rolled = true; }
           withdrawn = p != null && !rolled && log.handAt(sd, end).contains("C:" + p.what);
         }
         if (!withdrawn) { spans.add(new int[] { s0, end }); sides.add(sd); numbers.add(count.merge(sd, 1, Integer::sum)); s0 = e.step; }
@@ -871,7 +873,8 @@ public final class V4Replay {
     }
     int before = g.encodedHistory().size(); lastStep = before; turnAt = g.turnNumber();
     if (ok) ok = drive(t);
-    if (open && g.phase() != Game.Phase.OVER && (g.active() != t.side || g.turnNumber() != turnAt)) {
+    // (the bridge, the UE player's own turn: its end is the hidden player's to make, once the reading has it)
+    if (open && g.phase() != Game.Phase.OVER && (g.active() != t.side || g.turnNumber() != turnAt) && !(ueSide != null && t.side == ueSide)) {
       // the turn ended by itself (no fight left to make): its end is the player's own, still to come in the log (his End
       // Turn, the cards he draws), so the game is taken back to just before the step that ended it
       List<String> h = g.encodedHistory();

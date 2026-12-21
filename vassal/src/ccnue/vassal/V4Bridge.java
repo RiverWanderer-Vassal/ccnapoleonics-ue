@@ -54,9 +54,29 @@ final class V4Bridge {
     return true;
   }
 
+  /** UE's steps held while v4 still waits for the v4 player's End Turn (UE's game moved on with the answer that ended
+   *  their turn; v4 has the turn over only once they press it, the bridge test 21 Dec 2026). */
+  final Deque<String> held = new ArrayDeque<>();
+  boolean v4TurnOpen() throws Exception {
+    if (p.g.active() != ue) return false;
+    String a = p.v4Active();
+    return a != null && !a.isEmpty() && !a.equals(p.v4side.get(ue));
+  }
+  /** Held steps go on once v4's turn has come round. */
+  void flush() throws Exception {
+    while (!held.isEmpty() && !v4TurnOpen()) act(held.pollFirst());
+  }
+
   /** One line from UE. */
   void input(String line) throws Exception {
     if (!line.startsWith("ACT ")) return;
+    if (started && (!held.isEmpty() || v4TurnOpen())) {
+      if (held.isEmpty()) V4Room.say("waiting v4 EndTurn");
+      held.add(line); return;
+    }
+    act(line);
+  }
+  void act(String line) throws Exception {
     String enc = line.substring(4).trim();
     if (!started) { V4Room.say("bridge refused (not started) " + enc); return; }
     boolean forThem = enc.startsWith("*");
@@ -87,6 +107,7 @@ final class V4Bridge {
   /** Nothing new in the room: an attack the v4 player has let pass is made without a reaction. */
   void idle() throws Exception {
     if (!started) return;
+    flush();
     Game g = p.g; ccnue.engine.Decision d = g.decision();
     if (d == null || d.side == ue || d.kind != ccnue.engine.Decision.Kind.RESPOND || !d.options.contains("NONE") || g.active() != ue) { reactAt = -1; return; }
     if (reactAt != g.historySize()) { reactAt = g.historySize(); reactSince = System.currentTimeMillis(); return; }
