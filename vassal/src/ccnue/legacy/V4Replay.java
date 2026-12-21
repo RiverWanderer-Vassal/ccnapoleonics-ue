@@ -337,7 +337,9 @@ public final class V4Replay {
         Set<Roll> inFight = new HashSet<>(); for (Fight y : t.fights) inFight.addAll(y.rolls);
         for (Roll r : t.rolls) if (!r.check && !inFight.contains(r) && r.ev.step < x.from && r.ev.step >= x.from - 4) x.rolls.add(r);
       }
-      t.fights.removeIf(x -> x.rolls.isEmpty() && !x.square);   // a fight given up, unless the target formed square for it (then it was fought: its dice all missed)
+      // (live: the last fight of the log's last turn is still being fought, its dice to come: the bridge test, 21 Dec 2026)
+      final Fight going = live && k == spans.size() - 1 && !t.fights.isEmpty() ? t.fights.get(t.fights.size() - 1) : null;
+      t.fights.removeIf(x -> x.rolls.isEmpty() && !x.square && x != going);   // a fight given up, unless the target formed square for it (then it was fought: its dice all missed)
       // the cards a fight's sides played are played in that fight, not as the turn's spare cards
       for (Fight x : t.fights) for (String o : new String[] { x.defenderTac, x.attackerTac }) if (o != null && o.startsWith("TAC:")) {
         for (Iterator<Object[]> it = t.tacs.iterator(); it.hasNext(); ) { Object[] y = it.next(); if (("TAC:" + ((Tactician) y[1]).name()).equals(o)) { it.remove(); break; } }
@@ -928,6 +930,15 @@ public final class V4Replay {
       if (ueSide != null) {   // the bridge: the UE player's own answers from the queue; the v4 player's only on the log's evidence
         String head = ueQueue.peekFirst();
         boolean mine = d.side == ueSide, forThem = head != null && head.startsWith("*");
+        // the v4 player's attack on a UE unit: a v4 attacker rolls without waiting for a reaction, so once the log has the
+        // roll the UE player's answer is no reaction (one UE sent is taken with it); the dice are the log's
+        if (mine && d.kind == Decision.Kind.RESPOND && t.side != ueSide && d.options.contains("NONE") && fight != null && fight.attackRoll != null
+            && !reaction(head, d)) {
+          if (head != null && head.startsWith("RESPOND|NONE")) { ueQueue.pollFirst(); res.queueUsed++; }   // (a later answer, battle back, waits its turn)
+          if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
+          if (!tryApply(new Action(Action.Type.RESPOND, "NONE"))) { ok = false; break; }
+          continue;
+        }
         if (mine || forThem) {
           if (mine && forThem) { res.waiting = "ue " + d.kind; stopped = true; break; }
           if (!fromQueue(t, d)) { ok = false; break; }
@@ -985,6 +996,12 @@ public final class V4Replay {
       if (fightIx < t.fights.size()) { Fight f = t.fights.get(fightIx); startFight(f, fightIx); fightIx++; }
     }
     return true;
+  }
+  /** The UE player's next step is a reaction to this attack (First Strike, a square, a Tactician card), not no reaction. */
+  static boolean reaction(String head, Decision d) {
+    if (head == null || !head.startsWith("RESPOND|")) return false;
+    String r = Action.decode(head.startsWith("*") ? head.substring(1) : head).arg(0);
+    return r != null && !r.startsWith("NONE") && d.options.contains(r);
   }
   /** The bridge, an open turn: the log already shows the v4 player's answer to this decision (else the reading waits). */
   boolean evidence(Turn t, Decision d) {
