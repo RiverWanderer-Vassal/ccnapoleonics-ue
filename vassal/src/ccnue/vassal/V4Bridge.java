@@ -103,17 +103,24 @@ final class V4Bridge {
   /** How long the v4 player has to react to an attack (First Strike and the like) before it is made without a reaction,
    *  as a v4 attacker rolls once the defender has had a moment (ms; -Dv4room.reactMs). */
   static final long REACT_MS = Long.getLong("v4room.reactMs", 8000);
+  /** How long a v4 unit that took flags may stay put before it is taken as ignoring every flag it may (ms; -Dv4room.flagsMs). */
+  static final long FLAGS_MS = Long.getLong("v4room.flagsMs", 15000);
   long reactSince; int reactAt = -1;
   /** Nothing new in the room: an attack the v4 player has let pass is made without a reaction. */
   void idle() throws Exception {
     if (!started) return;
     flush();
     Game g = p.g; ccnue.engine.Decision d = g.decision();
-    if (d == null || d.side == ue || d.kind != ccnue.engine.Decision.Kind.RESPOND || !d.options.contains("NONE") || g.active() != ue) { reactAt = -1; return; }
+    // the v4 player's answer in the UE player's turn that v4 shows only by nothing happening: no reaction to an attack,
+    // and flags the unit stays put for (every flag it may ignore ignored, as on v4's board; v4's "ignore N flags"
+    // command, when they use it, is read before this)
+    boolean react = d != null && d.kind == ccnue.engine.Decision.Kind.RESPOND && d.options.contains("NONE");
+    boolean flags = d != null && d.kind == ccnue.engine.Decision.Kind.IGNORE_FLAGS;
+    if (d == null || d.side == ue || !(react || flags) || g.active() != ue) { reactAt = -1; return; }
     if (reactAt != g.historySize()) { reactAt = g.historySize(); reactSince = System.currentTimeMillis(); return; }
-    if (System.currentTimeMillis() - reactSince < REACT_MS) return;
+    if (System.currentTimeMillis() - reactSince < (flags ? FLAGS_MS : REACT_MS)) return;
     Game c = Game.replay(g.scenario, g.encodedHistory(), new java.security.SecureRandom());
-    c.apply(new Action(Action.Type.RESPOND, "NONE"));
+    c.apply(react ? new Action(Action.Type.RESPOND, "NONE") : new Action(Action.Type.IGNORE_FLAGS, String.valueOf(d.max)));
     List<String> h = c.encodedHistory(); String enc = h.get(h.size() - 1);
     reactAt = -1;
     V4Room.say("act " + enc);   // UE has it too

@@ -1018,7 +1018,7 @@ public final class V4Replay {
       case BATTLE_BACK: return f.battleBack != null;
       case LEADER_CHECK: return nextCheck(t, d.side) != null;
       case RETREAT: case LEADER_RETREAT: case ADVANCE: return movedOn;
-      case IGNORE_FLAGS: return movedOn;
+      case IGNORE_FLAGS: { if (movedOn) return true; for (V4Turns.Ev e : f.evs) if (e.kind == V4Turns.Kind.IGNORE && sideOf(e.side) == d.side) return true; return false; }   // moved, or v4's "ignore N flags"
       case RESPOND: return f.defenderTac != null || f.attackRoll != null && f.attackRoll.side != d.side;
       default: return true;
     }
