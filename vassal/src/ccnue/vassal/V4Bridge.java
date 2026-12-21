@@ -109,24 +109,28 @@ final class V4Bridge {
   /** How long the v4 player has to react to an attack (First Strike and the like) before it is made without a reaction,
    *  as a v4 attacker rolls once the defender has had a moment (ms; -Dv4room.reactMs). */
   static final long REACT_MS = Long.getLong("v4room.reactMs", 8000);
-  /** How long a v4 unit that took flags may stay put before it is taken as ignoring every flag it may (ms; -Dv4room.flagsMs). */
-  static final long FLAGS_MS = Long.getLong("v4room.flagsMs", 15000);
   long reactSince; int reactAt = -1;
+  /** Battle back: how long v4's board must be quiet, with no roll back, before play goes on (-Dv4room.bbMs). */
+  static final long BB_MS = Long.getLong("v4room.bbMs", 15000);
+  long logMoved;
   /** Nothing new in the room: an attack the v4 player has let pass is made without a reaction. */
   void idle() throws Exception {
     if (!started) return;
     flush();
     Game g = p.g; ccnue.engine.Decision d = g.decision();
-    // the v4 player's answer in the UE player's turn that v4 shows only by nothing happening: no reaction to an attack,
-    // and flags the unit stays put for (every flag it may ignore ignored, as on v4's board; v4's "ignore N flags"
-    // command, when they use it, is read before this)
+    // no reaction to the UE player's attack: as a v4 attacker rolls once the defender has had a moment for First Strike.
+    // (The v4 player's other answers, flags included, come only from what they do in v4: Mark, 21 Dec 2026.)
     boolean react = d != null && d.kind == ccnue.engine.Decision.Kind.RESPOND && d.options.contains("NONE");
-    boolean flags = d != null && d.kind == ccnue.engine.Decision.Kind.IGNORE_FLAGS;
-    if (d == null || d.side == ue || !(react || flags) || g.active() != ue) { reactAt = -1; return; }
+    // no battle back: a v4 defender who has taken their hits and not rolled back lets the attacker go on, so once v4's
+    // board has been quiet for a while the UE player's turn goes on (said in v4's chat)
+    boolean bb = d != null && d.kind == ccnue.engine.Decision.Kind.BATTLE_BACK && d.options.contains("BB:NO");
+    if (d == null || d.side == ue || !react && !bb || g.active() != ue) { reactAt = -1; return; }
     if (reactAt != g.historySize()) { reactAt = g.historySize(); reactSince = System.currentTimeMillis(); return; }
-    if (System.currentTimeMillis() - reactSince < (flags ? FLAGS_MS : REACT_MS)) return;
+    long now = System.currentTimeMillis();
+    if (now - reactSince < REACT_MS || bb && (now - reactSince < BB_MS || now - logMoved < BB_MS)) return;
     Game c = Game.replay(g.scenario, g.encodedHistory(), new java.security.SecureRandom());
-    c.apply(react ? new Action(Action.Type.RESPOND, "NONE") : new Action(Action.Type.IGNORE_FLAGS, String.valueOf(d.max)));
+    if (bb) { Side who = d.side; p.onEdt(() -> { p.say(ue, "no battle back from " + p.v4side.get(who) + ": play goes on"); return null; }); }
+    c.apply(new Action(Action.Type.RESPOND, bb ? "BB:NO" : "NONE"));
     List<String> h = c.encodedHistory(); String enc = h.get(h.size() - 1);
     reactAt = -1;
     V4Room.say("act " + enc);   // UE has it too
@@ -135,6 +139,7 @@ final class V4Bridge {
 
   /** The room's log moved on: read it, and send UE what the v4 player did. */
   void tick() throws Exception {
+    logMoved = System.currentTimeMillis();
     if (!started) { start(); return; }
     V4Replay.Result r = read(known, knownStep);
     if (r == null || r.game == null) return;
@@ -161,6 +166,7 @@ final class V4Bridge {
     } else {
       Game g = Game.replay(r.game.scenario, h);
       adopt(r, h);
+      p.ownLosses();   // the v4 player's hits on UE's pieces: UE's own to take in v4
       state(h, g);
     }
     if (r.waiting != null) V4Room.say("waiting " + r.waiting);

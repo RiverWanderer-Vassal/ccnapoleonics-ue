@@ -237,7 +237,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.465";
+  public static final String VERSION = "0.1.466";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -4172,6 +4172,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public boolean answersFor(Decision d) {
     Side m = mySide();
     if (m == null || d == null || d.side == null || d.side == m || d.side == aiSide() || opponentPresent() || observer() || ReviewGame.on() || replayingLog()) return false;
+    if (bridgeOut != null) return false;   // a v4 player answers on v4's board, never assumed here (Mark, 21 Dec 2026)
     if (game.players() >= 4) return false;   // team play: the side's other seats answer
     return d.kind == Decision.Kind.RETREAT || d.kind == Decision.Kind.LEADER_RETREAT || d.kind == Decision.Kind.IGNORE_FLAGS && !d.hexes.isEmpty();
   }
@@ -4183,7 +4184,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       Game copy = game.trial(Action.decode(a.core()));   // legal? (a quick copy, Game.trial)
       boolean random = copy.lastStepRevealed();
       assuming = true;
-      if (bridgeOut != null) { actLocal(a); return; }   // the live bridge: an answer given for the v4 player
+      if (bridgeOut != null) { assuming = false; return; }   // the live bridge: the v4 player answers on v4's board
       if (random && game.diceGame() == null && !registerTried()) { registerThenRoll(Action.decode(a.core())); return; }
       if (random && game.diceGame() != null) { serviceRoll(Action.decode(a.core()), null); return; }
       if (random) { unsecuredByAgreement(Action.decode(a.core())); if (assuming) assuming = false; return; }

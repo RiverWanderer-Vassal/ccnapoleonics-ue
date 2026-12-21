@@ -685,6 +685,7 @@ public final class V4Replay {
       // (the bridge test, 21 Dec 2026)
       Action st = Game.startAction(conv.options);
       List<String> args = new ArrayList<>(st.args); args.remove("AUTO_IGNORE"); args.remove("SHORT_IGNORE");
+      args.add(Game.HOLD_END);   // and a turn ends with its player's End Turn, as in v4 (Mark, 21 Dec 2026)
       g.apply(new Action(Action.Type.CONCEDE, args.toArray(new String[0])));
     } else g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
     // pre-battle steps (Mother Russia and the like): answered as passively as the rules allow
@@ -1026,6 +1027,7 @@ public final class V4Replay {
   /** An open turn: whether this decision waits on a part of the turn the log has not reached yet. */
   boolean horizon(Turn t, Decision d) {
     Game.Phase ph = g.phase();
+    if (d.kind == Decision.Kind.RESPOND && d.options.contains("END_TURN")) return !ended(t);   // the player's End Turn, once the log has it
     if (d.kind == Decision.Kind.SELECT_HEX && d.side != t.side) {   // the other player's answer in the turn (Short Supply's way back): once the log has the unit moved
       Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
       if (u != null) { Hex w = logHex(u, log.steps); return u.hex == null || w == null || w.equals(u.hex); }
@@ -1793,6 +1795,7 @@ public final class V4Replay {
     return first;
   }
   Action respond(Turn t, Decision d) {
+    if (d.options.contains("END_TURN")) return new Action(Action.Type.RESPOND, "END_TURN");   // (HOLD_END: the log's End Turn)
     Fight f = fight;
     // Capable Tactician: the card the log takes back from the Tactician discards
     boolean takes = false; for (String o : d.options) takes |= o.startsWith("TAKE:");

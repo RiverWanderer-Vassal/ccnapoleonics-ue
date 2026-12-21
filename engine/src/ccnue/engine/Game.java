@@ -1128,7 +1128,7 @@ public final class Game {
     command = g.command; forceMarchFlank = g.forceMarchFlank; decision = g.decision; overrides = g.overrides; agreedDice = g.agreedDice;
     elanInf = g.elanInf; elanCav = g.elanCav; elanArt = g.elanArt; elanLdr = g.elanLdr; rallyLeft = g.rallyLeft;
     scoutDraw = g.scoutDraw; shortSupplyPiece = g.shortSupplyPiece; tcLeader = g.tcLeader;
-    tacBeforeDone = g.tacBeforeDone; tacAfterDone = g.tacAfterDone; tacEndDone = g.tacEndDone; pendingAfterWindow = g.pendingAfterWindow; it = g.it == null ? null : g.it.copy();
+    tacBeforeDone = g.tacBeforeDone; tacAfterDone = g.tacAfterDone; tacEndDone = g.tacEndDone; endHeld = g.endHeld; pendingAfterWindow = g.pendingAfterWindow; it = g.it == null ? null : g.it.copy();
     rack.clear(); rack.addAll(g.rack); epicCards = g.epicCards == null ? null : g.epicCards.clone(); epicSec = g.epicSec == null ? null : g.epicSec.clone();
     epicIdx = g.epicIdx; epicStage = g.epicStage; epicSecIdx = g.epicSecIdx;
     epicRackFirst = g.epicRackFirst; epicHandSec = g.epicHandSec; epicRackSec = g.epicRackSec; epicRackWasFirst = g.epicRackWasFirst;
@@ -1803,7 +1803,7 @@ public final class Game {
   private void turnStart(boolean resumed) {
     turnRollStart = battleRollStart = rolls.size();
     for (Piece p : pieces) p.resetTurn();
-    phase = Phase.CARD; played = effective = null; playedDiscarded = false; forceMarchFlank = null; shortSupplyPiece = null; tcLeader = null; tcAutoDetach = false; tacUsedOn.clear(); tacOn.clear(); tacBeforeDone = tacAfterDone = tacEndDone = false; barricadeAsked = false; otmOn = otmDone = false; otmLeft = 0; pendingAfterWindow = 0; Inspired.turnStart(this);
+    phase = Phase.CARD; played = effective = null; playedDiscarded = false; forceMarchFlank = null; shortSupplyPiece = null; tcLeader = null; tcAutoDetach = false; tacUsedOn.clear(); tacOn.clear(); tacBeforeDone = tacAfterDone = tacEndDone = false; endHeld = false; barricadeAsked = false; otmOn = otmDone = false; otmLeft = 0; pendingAfterWindow = 0; Inspired.turnStart(this);
     epicCards = null; epicSec = null; epicIdx = -1; epicStage = 0; epicSeat = null; seatIdx = 0; marchIdx = marchDoneFor = -1; marchLeft = 0; initDone = false; starsUnused.clear(); elanPre = null; epicOwn = null; epicCmd = null; epicHalf = null; epicBoard = null; guUsed = guAsked = scoutOne = subScoutDone = handGrowDone = turnEndDone = false; guAskedFor = -1; gbQueue.clear(); gbPlayed.clear(); gbSeat = null; epicRackFirst = null; epicHandSec = epicRackSec = null; epicRackWasFirst = false;
     // turn-start objectives
     turnStartRec = new StartRecord(this); overAtStart = false;
@@ -1952,8 +1952,15 @@ public final class Game {
     if (decision.pieces.isEmpty() && procs.isEmpty() && !overrideHold && lateOrderable().isEmpty()) { endTurn(); }   // no unit can battle: the turn ends (no line of its own: the next turn's line follows; Mark, 2 Dec 2026) (LATE_ORDERS: unless a spare order could be given)
   }
 
+  /** A game against a v4 player (the live bridge): the turn ends only when its player says so, as v4's End Turn
+   *  button does, so the other player can still take back an answer (a retreat) before the card is drawn (Mark,
+   *  21 Dec 2026: "we need to retain V4's pause"). */
+  public static final String HOLD_END = "HOLD_END";
+  /** HOLD_END: this turn's player has ended it. */
+  boolean endHeld;
   void endTurn() {
     overrideHold = false;
+    if (option(HOLD_END) && !endHeld && phase != Phase.OVER) { Proc p = new HoldEndProc(); procs.clear(); push(p); decision = p.run(this); return; }
     if (!tacEndDone && phase != Phase.OVER) {
       tacEndDone = true; procs.clear(); phase = Phase.END;
       // REVIEW_1118 (Exp 5 pp. 8-9, Capable Tactician): after Élan the Tactician decks are reshuffled before the player
@@ -3625,5 +3632,21 @@ public final class Game {
     default Proc rebind(Game g) { return this; }
   }
   void push(Proc p) { procs.push(p); }
+  /** HOLD_END: the turn's fights are over; its player ends it (RESPOND END_TURN), and only then is the card drawn. */
+  static final class HoldEndProc implements Proc {
+    boolean done;
+    @Override public Decision run(Game g) {
+      if (done) return null;
+      Decision d = g.dec(Kind.RESPOND, g.active, "prompt.endTurnHold", g.active);
+      d.options.add("END_TURN");
+      return d;
+    }
+    @Override public boolean accept(Game g, Action a) {
+      if (done || a.type != Action.Type.RESPOND || !"END_TURN".equals(a.arg(0))) return false;
+      done = true; g.endHeld = true;
+      g.endTurn();
+      return true;
+    }
+  }
   Action currentAction() { return current; }
 }
