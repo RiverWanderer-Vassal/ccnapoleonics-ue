@@ -1956,6 +1956,9 @@ public final class V4Replay {
     for (Map.Entry<String, Integer> e : todo) {
       V4Turns.Unit lu = log.units.get(e.getKey()); if (lu == null) continue;
       Piece p = g.piece(e.getValue());
+      // the live bridge: the UE player's own units are UE's to show in v4 (UE takes their hits and moves them there once
+      // the reading has the v4 player's step: Mark, 21 Dec 2026), so the log is behind on them, never ahead
+      if (live && ueSide != null && opening == null && p.side == ueSide) continue;
       int[] a = lu.at(s); if (a == null) continue;
       Hex want = a[0] == 0 ? null : Board.hex(a[0], a[1]);
       boolean gone = want == null || (!p.isLeader() && a[2] <= 0);

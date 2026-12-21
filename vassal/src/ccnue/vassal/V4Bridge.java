@@ -121,7 +121,7 @@ final class V4Bridge {
     // no reaction to the UE player's attack: as a v4 attacker rolls once the defender has had a moment for First Strike.
     // (The v4 player's other answers, flags included, come only from what they do in v4: Mark, 21 Dec 2026.)
     boolean react = d != null && d.kind == ccnue.engine.Decision.Kind.RESPOND && d.options.contains("NONE");
-    // no battle back: a v4 defender who has not rolled back lets the attacker go on, so once v4's
+    // no battle back: a v4 defender who has taken their hits and not rolled back lets the attacker go on, so once v4's
     // board has been quiet for a while the UE player's turn goes on (said in v4's chat)
     boolean bb = d != null && d.kind == ccnue.engine.Decision.Kind.BATTLE_BACK && d.options.contains("BB:NO");
     if (d == null || d.side == ue || !react && !bb || g.active() != ue) { reactAt = -1; return; }
@@ -166,6 +166,7 @@ final class V4Bridge {
     } else {
       Game g = Game.replay(r.game.scenario, h);
       adopt(r, h);
+      p.ownLosses();   // the v4 player's hits on UE's pieces: UE's own to take in v4
       state(h, g);
     }
     if (r.waiting != null) V4Room.say("waiting " + r.waiting);
