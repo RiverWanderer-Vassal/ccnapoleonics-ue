@@ -270,6 +270,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** The live bridge (a game against a v4 player through UE's hidden v4 player, V4Bridge): where this player's steps
    *  go instead of the server; null otherwise. */
   static volatile java.util.function.Consumer<String> bridgeOut;
+  /** The live bridge: the battle is on the board but the v4 player has not joined or drawn their cards yet. */
+  static volatile boolean bridgeWaiting;
 
   /** The live bridge: the game as read from the v4 room (the scenario's text, the whole history), this player's side. */
   static void bridgeState(String code, String text, List<String> history, String v4side) {
@@ -3922,6 +3924,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   @Override public void act(Action a) {
     showAll();   // never on a position missing a step already received
+    if (bridgeOut != null && bridgeWaiting) { panelFlash(I18n.t("ui.v4host.notYet")); return; }   // the v4 player still to come
     // an action made while the one before is still being checked on a worker waits its turn and is then checked
     // afresh, on the position it will meet (as CCA 0.1.137; nothing is dropped)
     if (checking || !queued.isEmpty() && !queueDraining) { queued.add(a); return; }

@@ -1,3 +1,10 @@
+0.1.466 (21 Dec 2026) - Hosting a v4 game: the battle at once
+- Host a v4 game… now puts the battle on UE's board as soon as it is set up in v4, with your hand; play waits (a short
+  note says so) until a v4 player has joined and drawn their Command cards (Mark: "Can we have UE show the game
+  immediately on starting?").
+- The small room window goes once the battle begins ("once v4 joins, remove that little window"); Rules notes from the
+  room now come in the game's chat, and the window comes back only if the room fails.
+
 0.1.465 (21 Dec 2026) - Play a v4 player from UE (live test build)
 - Join › Legacy (v4) › "Host a v4 game…": UE opens a v4 room for a battle with a v4 set-up, sets the battle up in v4
   (deck, sides, opening hands) and waits; a player with the classic v4.2.11 module joins the room as usual.

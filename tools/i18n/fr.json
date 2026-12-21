@@ -4629,5 +4629,7 @@
  "ui.v4host.arrived": "Dans la salle « {0} » : {1}.",
  "ui.v4host.stop": "Fermer la salle",
  "ui.v4host.failed": "Impossible d'ouvrir la partie : {0}",
- "ui.v4host.playing": "La bataille du salon \"{0}\" a commencé : jouez-la sur ce champ de bataille. Le joueur v4 voit vos coups dans v4, et ses coups arrivent sur ce champ de bataille."
+ "ui.v4host.playing": "La bataille du salon \"{0}\" a commencé : jouez-la sur ce champ de bataille. Le joueur v4 voit vos coups dans v4, et ses coups arrivent sur ce champ de bataille.",
+ "ui.v4host.waitingDraw": "La bataille est en place dans la salle « {0} ». Elle commence dès qu'un joueur v4 a rejoint et pioché ses cartes de commandement.",
+ "ui.v4host.notYet": "Attendez le joueur v4 : la bataille commence dès qu'il a rejoint et pioché ses cartes de commandement."
 }

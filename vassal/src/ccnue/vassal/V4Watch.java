@@ -53,7 +53,9 @@ final class V4Watch {
     /** For tests (harness/UeSide): every line the hidden v4 player writes. */
     static volatile java.util.function.Consumer<String> tap;
     /** The live bridge: the game read from the v4 room, onto UE's board. */
-    void bridgeState(Path f) {
+    /** The game shown (preview: the battle set out, the v4 player not in or not drawn yet; else the game under way, the
+     *  room window then out of sight: Mark, 21 Dec 2026, "show the game immediately … once v4 joins, remove that little window"). */
+    void bridgeState(Path f, boolean preview) {
       try {
         String code = null, text = null; List<String> h = new ArrayList<>();
         for (String x : Files.readAllLines(f, StandardCharsets.UTF_8)) {
@@ -62,11 +64,18 @@ final class V4Watch {
           else if (x.startsWith("H ")) h.add(x.substring(2));
         }
         final String c = code, t = text;
-        SwingUtilities.invokeLater(() -> { CCNUEModule.bridgeState(c, t, h, side); show(I18n.t("ui.v4host.playing", room)); });
+        SwingUtilities.invokeLater(() -> {
+          boolean first = !shown; shown = true;
+          CCNUEModule.bridgeState(c, t, h, side);
+          if (preview) { show(I18n.t("ui.v4host.open", room)); win.setVisible(false); GameModule.getGameModule().warn(I18n.t("ui.v4host.waitingDraw", room)); }
+          else { show(I18n.t("ui.v4host.playing", room)); win.setVisible(false); if (!begun) { begun = true; GameModule.getGameModule().warn(I18n.t("ui.v4host.playing", room)); } }
+        });
       } catch (IOException e) { show(I18n.t("ui.v4host.failed", String.valueOf(e.getMessage()))); }
     }
     /** Hosting: the battle's scenario code and the deck ("BASE", "GMT75", "GMT90"); null when watching a room. */
     String hostCode, hostDeck;
+    /** The live bridge: the battle shown on UE's board yet; the game begun (both hands drawn). */
+    boolean shown, begun;
 
     /** Hosts a v4 game: opens the room, sets the battle up in v4 and takes the player's side, then watches as below. */
     static Run host(Component owner, File v4, String room, String side, String code, String deck) {
@@ -145,9 +154,10 @@ final class V4Watch {
             else if (l.startsWith("V4ROOM synched") && hostCode == null) show(I18n.t("ui.v4room.waiting", room));
             else if (l.startsWith("V4ROOM unlocked")) { open = true; show(I18n.t("ui.v4host.open", room)); }
             else if (l.startsWith("V4ROOM players ") && hostCode != null) { String who = l.substring(15).trim(); arrived = !who.isEmpty(); show(who.isEmpty() ? I18n.t("ui.v4host.open", room) : I18n.t("ui.v4host.arrived", room, who)); }
-            else if (l.startsWith("V4ROOM state ") && bridging) bridgeState(Paths.get(l.substring(13).trim()));
+            else if (l.startsWith("V4ROOM preview ") && bridging) { CCNUEModule.bridgeWaiting = true; bridgeState(Paths.get(l.substring(15).trim()), true); }
+            else if (l.startsWith("V4ROOM state ") && bridging) { CCNUEModule.bridgeWaiting = false; bridgeState(Paths.get(l.substring(13).trim()), false); }
             else if (l.startsWith("V4ROOM act ") && bridging) { String x = l.substring(11).trim(); SwingUtilities.invokeLater(() -> CCNUEModule.bridgeAct(x, null)); }
-            else if (l.startsWith("V4ROOM note ") && bridging) { String n = note(null, l.substring(12).trim()); if (n != null) SwingUtilities.invokeLater(() -> { notes.append(n + "\n"); }); }
+            else if (l.startsWith("V4ROOM note ") && bridging) { String n = note(null, l.substring(12).trim()); if (n != null) SwingUtilities.invokeLater(() -> { notes.append(n + "\n"); GameModule.getGameModule().warn(n); }); }   // (the room window is out of sight while playing: the game's chat has it)
             else if (l.startsWith("V4ROOM log ") && !bridging) read();
           }
         }
@@ -223,6 +233,7 @@ final class V4Watch {
       SwingUtilities.invokeLater(() -> {
         if (why != null) status.setText(I18n.t(hostCode != null ? "ui.v4host.failed" : "ui.v4room.failed", why));
         else if (where != null) status.setText(I18n.t("ui.v4room.saved", where));
+        if (why != null && !win.isVisible()) win.setVisible(true);   // hidden while playing: back with what went wrong
         if (!win.isVisible()) return;
         win.toFront();
       });

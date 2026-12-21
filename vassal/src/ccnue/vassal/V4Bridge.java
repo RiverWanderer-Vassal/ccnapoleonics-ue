@@ -31,6 +31,8 @@ final class V4Bridge {
   /** The game UE holds. */
   List<String> ueHist;
   boolean started;
+  /** The battle has been shown to UE before the v4 player drew (V4ROOM preview). */
+  boolean previewed;
   final Set<String> saidNotes = new HashSet<>();
   int reads;
 
@@ -42,8 +44,12 @@ final class V4Bridge {
   /** The game begins once both hands are drawn: the dealt game is sent to UE. False while the v4 player is still drawing. */
   boolean start() throws Exception {
     V4Replay.Result r = read(null, 0);
-    if (r == null || r.game == null || r.drawsDue) return false;
-    for (Side s : Side.values()) if (r.game.hand(s).isEmpty()) return false;
+    if (r == null || r.game == null) return false;
+    boolean drawn = !r.drawsDue; for (Side s : Side.values()) if (r.game.hand(s).isEmpty()) drawn = false;
+    if (!drawn) {   // the battle set out in v4, the v4 player still to come or to draw: UE shows it at once (Mark, 21 Dec 2026)
+      if (!previewed && !r.game.hand(ue).isEmpty()) { previewed = true; state(r.game.encodedHistory(), r.game, "preview"); }
+      return false;
+    }
     // the reading goes on from the start of the last turn begun (the v4 player may have played a card already)
     List<String> h = r.game.encodedHistory();
     known = r.turnStart != null ? r.turnStart : h; knownStep = r.turnStart != null ? r.turnStartStep : r.steps; queue.clear();
@@ -181,14 +187,15 @@ final class V4Bridge {
   }
 
   /** The whole game for UE: the scenario's text, then the history, one step a line. */
-  void state(List<String> h, Game g) throws IOException {
+  void state(List<String> h, Game g) throws IOException { state(h, g, "state"); }
+  void state(List<String> h, Game g, String kind) throws IOException {
     Path f = work.resolve("state-" + (++reads) + ".txt");
     StringBuilder b = new StringBuilder();
     b.append("SCENARIO ").append(g.scenario.code).append('\n');
     b.append("TEXT ").append(Base64.getEncoder().encodeToString(g.scenario.source.getBytes(StandardCharsets.UTF_8))).append('\n');
     for (String x : h) b.append("H ").append(x).append('\n');
     Files.write(f, b.toString().getBytes(StandardCharsets.UTF_8));
-    V4Room.say("state " + f);
+    V4Room.say(kind + " " + f);
   }
 
   V4Replay.Result read(List<String> k, int step) throws Exception {

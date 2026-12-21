@@ -4629,5 +4629,7 @@
  "ui.v4host.arrived": "Nella stanza \"{0}\": {1}.",
  "ui.v4host.stop": "Chiudi la stanza",
  "ui.v4host.failed": "Impossibile ospitare la partita: {0}",
- "ui.v4host.playing": "La battaglia nella stanza \"{0}\" è iniziata: giocala su questo campo di battaglia. Il giocatore v4 vede le tue mosse in v4 e le sue mosse arrivano su questo campo di battaglia."
+ "ui.v4host.playing": "La battaglia nella stanza \"{0}\" è iniziata: giocala su questo campo di battaglia. Il giocatore v4 vede le tue mosse in v4 e le sue mosse arrivano su questo campo di battaglia.",
+ "ui.v4host.waitingDraw": "La battaglia è schierata nella stanza \"{0}\". Comincia quando un giocatore v4 è entrato e ha pescato le sue carte comando.",
+ "ui.v4host.notYet": "Attendi il giocatore v4: la battaglia comincia quando è entrato e ha pescato le sue carte comando."
 }

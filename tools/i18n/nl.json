@@ -4629,5 +4629,7 @@
  "ui.v4host.arrived": "In de kamer \"{0}\": {1}.",
  "ui.v4host.stop": "Kamer sluiten",
  "ui.v4host.failed": "Het spel kon niet worden geopend: {0}",
- "ui.v4host.playing": "De slag in de kamer \"{0}\" is begonnen: speel hem op dit slagveld. De v4-speler ziet je zetten in v4, en de zetten van de v4-speler komen op dit slagveld."
+ "ui.v4host.playing": "De slag in de kamer \"{0}\" is begonnen: speel hem op dit slagveld. De v4-speler ziet je zetten in v4, en de zetten van de v4-speler komen op dit slagveld.",
+ "ui.v4host.waitingDraw": "De slag staat opgesteld in de kamer \"{0}\". Hij begint zodra een v4-speler is binnengekomen en zijn bevelkaarten heeft getrokken.",
+ "ui.v4host.notYet": "Wacht op de v4-speler: de slag begint zodra hij is binnengekomen en zijn bevelkaarten heeft getrokken."
 }
