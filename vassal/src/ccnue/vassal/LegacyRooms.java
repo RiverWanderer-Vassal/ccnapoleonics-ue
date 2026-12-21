@@ -110,7 +110,7 @@ final class LegacyRooms {
     });
     watch.addActionListener(e -> go.run()); shut.addActionListener(e -> close.run());
     list.addListSelectionListener(e -> { if (!e.getValueIsAdjusting() && list.getSelectedValue() != null) typed.setText(""); });
-    list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) go.run(); } });
+    list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) play.doClick(); } });   // (a double-click plays: Mark twice landed in Watch, 21 Dec 2026)
 
     Runnable fill = () -> new Thread(() -> {
       List<Row> got = null;
