@@ -837,6 +837,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       Runnable ap = () -> ccue.ui.PromptAttention.setMode(ccue.ui.PromptAttention.Mode.valueOf(ak[Math.max(0, Arrays.asList(an).indexOf(ac.getValueString()))]));
       ap.run(); prefsApply.add(ap); ac.addPropertyChangeListener(e -> ap.run());
     }
+    // ---- the answers' side in the question strip (Mark, 22 Dec 2026: "a left hand mode that reverses the order to put the
+    // buttons from the left"): right by default; left puts the way on first at the left end
+    { final String[] sk = { "RIGHT", "LEFT" }; final String[] sn = new String[2];
+      for (int i = 0; i < 2; i++) sn[i] = I18n.t("ui.answers." + sk[i]);
+      VASSAL.configure.StringEnumConfigurer sc = new VASSAL.configure.StringEnumConfigurer("ccnue.ANSWERS_SIDE", I18n.t("ui.answers.pref"), sn);
+      sc.setValue(sn[0]); opt(gm, UI_TAB, sc, sn[0]);
+      Runnable ap = () -> ccnue.ui.GamePanel.setAnswersLeft(Arrays.asList(sn).indexOf(sc.getValueString()) == 1);
+      ap.run(); prefsApply.add(ap); sc.addPropertyChangeListener(e -> ap.run());
+    }
     // ---- Graphics (Mark, 17 Dec 2026: "can we disable some options, like the more intensive graphics on computers that
     // don't have the horsepower"; "not just allow - actually turn off and grey out the option to switch it on"; he chose
     // "Measure the drawing speed"; core GraphicsPower): Automatic (light on a computer measured as slow) / Full / Light

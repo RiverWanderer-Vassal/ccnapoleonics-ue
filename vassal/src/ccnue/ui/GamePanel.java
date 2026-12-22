@@ -99,8 +99,29 @@ public final class GamePanel extends JPanel {
    *  can't give something up by accident; a green one may still be pressed at once. */
   static final int COSTLY_GUARD_MS = 500;
   String slotKey; long slotGuardUntil; int twoLinesH;
-  /** The answers' box at the strip's right end, centred in its height. */
+  /** The answers' box at the strip's right end (or left end), centred in its height. */
   final JPanel answerBox = new JPanel(new GridBagLayout());
+  /** The step's tag's box: before the question. */
+  final JPanel tagBox = new JPanel(new GridBagLayout());
+  /** Left-handed (Mark, 22 Dec 2026: "How about a left hand mode that reverses the order to put the buttons from the
+   *  left?"): the answers at the strip's left end, the way on first, then the other answers, then the tag and question.
+   *  A module setting (Settings, "Answer buttons in the question strip"); right by default. */
+  static volatile boolean answersLeft;
+  static final java.util.Set<GamePanel> LIVE = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+  public static void setAnswersLeft(boolean left) {
+    if (answersLeft == left) return;
+    answersLeft = left;
+    SwingUtilities.invokeLater(() -> { for (GamePanel p : new ArrayList<>(LIVE)) { p.placeAnswers(); p.slotKey = null; if (p.c.game() != null) p.refresh(); } });
+  }
+  /** The answers, tag and question in the strip's order for the side chosen. */
+  void placeAnswers() {
+    if (!fixedSpot) return;
+    for (Component x : new Component[] { answerBox, tagBox, promptText }) { Container par = x.getParent(); if (par != null) par.remove(x); }
+    ((FlowLayout) promptButtons.getLayout()).setAlignment(answersLeft ? FlowLayout.LEFT : FlowLayout.RIGHT);
+    if (answersLeft) { prompt.add(answerBox, BorderLayout.WEST); promptRow.add(tagBox, BorderLayout.WEST); promptRow.add(promptText, BorderLayout.CENTER); }
+    else { prompt.add(tagBox, BorderLayout.WEST); promptRow.add(promptText, BorderLayout.CENTER); promptRow.add(answerBox, BorderLayout.EAST); }
+    prompt.revalidate(); prompt.repaint();
+  }
   /** The prompt; a two-phase tour step's second part slides in ({@link TourPhases}). */
   final TourPhases.RevealLabel promptText = new TourPhases.RevealLabel();
   final JPanel promptButtons = new JPanel(new FlowLayout(FlowLayout.LEFT, ccue.ui.PromptKit.GAP, 2));
@@ -378,13 +399,15 @@ public final class GamePanel extends JPanel {
     prompt.setBackground(PARCH); promptButtons.setOpaque(false);
     prompt.setBorder(new CompoundBorder(new MatteBorder(0, 0, 2, 0, new Color(0x8c7a52)), new EmptyBorder(5, 12, 5, 8)));
     promptRow.setOpaque(false);
-    if (fixedSpot) {   // the sentence takes the room left of the answers; the answers keep the right end
-      ((FlowLayout) promptButtons.getLayout()).setAlignment(FlowLayout.RIGHT); ((FlowLayout) promptButtons.getLayout()).setVgap(0);
+    tagBox.setOpaque(false); tagBox.add(promptTag);
+    if (fixedSpot) {   // the sentence takes the room beside the answers; the answers keep their end of the strip
+      ((FlowLayout) promptButtons.getLayout()).setVgap(0);
       answerBox.setOpaque(false); answerBox.add(promptButtons);
-      promptRow.add(promptText, BorderLayout.CENTER); promptRow.add(answerBox, BorderLayout.EAST);
-    } else { promptRow.add(promptText, BorderLayout.WEST); promptRow.add(promptButtons, BorderLayout.CENTER); }
-    JPanel tagBox = new JPanel(new GridBagLayout()); tagBox.setOpaque(false); tagBox.add(promptTag);
-    if (!classicLook) prompt.add(tagBox, BorderLayout.WEST);
+      placeAnswers(); LIVE.add(this);
+    } else {
+      promptRow.add(promptText, BorderLayout.WEST); promptRow.add(promptButtons, BorderLayout.CENTER);
+      if (!classicLook) prompt.add(tagBox, BorderLayout.WEST);
+    }
     prompt.add(promptRow, BorderLayout.CENTER);
     if (c.botSteps() != null) { botBar = new ccue.ui.BotStepBar(ccue.seat.BotSteps.SHARED, c.botSteps()); prompt.add(botBar, BorderLayout.SOUTH); }   // Pause, Next move, Auto (core v0.82.0)
     prompt.addComponentListener(new java.awt.event.ComponentAdapter() {   // re-wrap when the window width changes
@@ -1524,11 +1547,16 @@ public final class GamePanel extends JPanel {
     rest = rest.substring(colon + 1).trim();
     return rest.isEmpty() ? I18n.r(g, d.msg) : rest.substring(0, 1).toUpperCase(java.util.Locale.forLanguageTag(I18n.language())) + rest.substring(1);
   }
+  /** The button in the slot's place: last (answers on the right) or first (on the left); null if none. */
+  Component slotComponent() {
+    Component[] cs = promptButtons.getComponents();
+    return cs.length == 0 ? null : answersLeft ? cs[0] : cs[cs.length - 1];
+  }
   /** The way on's button at least the slot's width. */
   void fixSlotWidth() {
-    Component[] cs = promptButtons.getComponents();
-    if (cs.length == 0 || !(cs[cs.length - 1] instanceof JButton)) return;
-    JButton b = (JButton) cs[cs.length - 1]; ccue.ui.PromptKit.Role r = roleOf(b);
+    Component sc = slotComponent();
+    if (!(sc instanceof JButton)) return;
+    JButton b = (JButton) sc; ccue.ui.PromptKit.Role r = roleOf(b);
     if (r != ccue.ui.PromptKit.Role.GO && r != ccue.ui.PromptKit.Role.COSTLY) return;
     b.setPreferredSize(null);
     Dimension d = b.getPreferredSize();
@@ -1537,9 +1565,9 @@ public final class GamePanel extends JPanel {
   /** The way on last, in its slot; a red one that has just come into it waits a moment before it takes a press. */
   void fixSlot() {
     if (!fixedSpot) return;
-    Component[] cs = promptButtons.getComponents();
-    if (cs.length == 0 || !(cs[cs.length - 1] instanceof JButton)) { slotKey = null; return; }
-    JButton b = (JButton) cs[cs.length - 1];
+    Component sc = slotComponent();
+    if (!(sc instanceof JButton)) { slotKey = null; return; }
+    JButton b = (JButton) sc;
     ccue.ui.PromptKit.Role r = roleOf(b);
     if (r != ccue.ui.PromptKit.Role.GO && r != ccue.ui.PromptKit.Role.COSTLY) { slotKey = null; return; }
     fixSlotWidth();
@@ -2008,6 +2036,7 @@ public final class GamePanel extends JPanel {
     if (allButtons) {
       List<JButton> bs = new ArrayList<>(); for (Component x : cs) bs.add((JButton) x);
       List<JButton> o = fixedSpot ? slotOrdered(bs) : ccue.ui.PromptKit.ordered(bs);
+      if (fixedSpot && answersLeft) java.util.Collections.reverse(o);   // left-handed: the way on first
       if (!o.equals(bs)) { promptButtons.removeAll(); for (JButton b : o) promptButtons.add(b); }
     }
     fixSlot();
