@@ -62,7 +62,13 @@ public final class CommunityRules {
     return o;
   }
   /** The sets with an option this battle can use. */
-  static List<RuleSet> sets(Scenario s) { return having(options(s)); }
+  static List<RuleSet> sets(Scenario s) {
+    List<RuleSet> l = having(options(s));
+    // Squares hold fits any battle: named only beside the battle's other Community rules, so it first shows with the
+    // Spanish expansion's Late War (Mark, 22 Dec 2026: "show this with the first community rules (Spanish exp)")
+    if (l.size() == 1 && l.get(0).id.equals("squares")) l.clear();
+    return l;
+  }
   /** The sets with an option on in this game. */
   static List<RuleSet> inPlay(Game g) {
     Set<String> on = new LinkedHashSet<>(); if (g == null) return new ArrayList<>();
