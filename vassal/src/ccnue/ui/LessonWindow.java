@@ -25,6 +25,11 @@ public final class LessonWindow implements Controller {
   final JButton hintBtn = button(I18n.t("ui.coach.hint"));
   /** The hints shown in this try. */
   final List<String> hintsShown = new ArrayList<>();
+  /** Keeps a display option as the player's own setting for every game (a step's "keep:"): set by the module. */
+  public static java.util.function.BiConsumer<ViewOptions.Opt, Boolean> keeper;
+  /** The tick box of a step's "keep:" option: the battlefield shows it at once, and it is kept for every game. */
+  final JCheckBox keepBox = new JCheckBox();
+  ViewOptions.Opt keepOpt;
   /** What the module shows when a step asks for it ("open: start", "browser", "setup"...): set by the module. */
   public static Consumer<String> opener;
   /** Stops listening to the module's signals (the window closed). */
@@ -68,6 +73,15 @@ public final class LessonWindow implements Controller {
     // Feedback… (cc-ue-core Feedback; Mark, 23 Nov 2026: "in tutorials ... have the comment button for feedback - via github issues")
     JButton feedback = ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, this::where);
     feedbackKey(feedback);
+    keepBox.setOpaque(false); keepBox.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13)); keepBox.setVisible(false);
+    keepBox.setAlignmentX(Component.LEFT_ALIGNMENT); buttons.add(keepBox); buttons.add(Box.createVerticalStrut(6));
+    keepBox.addActionListener(e -> {
+      if (keepOpt == null) return;
+      boolean v = keepBox.isSelected(); ViewOptions.setQuiet(keepOpt, v);
+      if (keeper != null) keeper.accept(keepOpt, v);
+      if (panel != null) panel.refresh();
+      Coach.signal("option:" + keepOpt.name() + (v ? ":on" : ":off"));
+    });
     for (JButton b : new JButton[] { next, hintBtn, tryAgain, finish, back, restartStep, restartLesson, close, feedback }) {
       b.setAlignmentX(Component.LEFT_ALIGNMENT); b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30)); buttons.add(b); buttons.add(Box.createVerticalStrut(6));
     }
@@ -195,6 +209,10 @@ public final class LessonWindow implements Controller {
         else b.append("<p style='color:#6b5a37'><i>").append(I18n.t("ui.coach.waiting")).append("</i></p>");
       }
       if (panel != null) panel.lessonSpec = st.light;
+      keepOpt = null;
+      if (!st.keep.isEmpty()) try { keepOpt = ViewOptions.Opt.valueOf(st.keep.trim()); } catch (IllegalArgumentException ignored) { }
+      if (keepOpt != null) { keepBox.setText("<html><body style='width:215px'>" + I18n.t("ui.opt." + keepOpt.name()) + "</body></html>"); keepBox.setMaximumSize(new Dimension(Integer.MAX_VALUE, keepBox.getPreferredSize().height)); keepBox.setSelected(ViewOptions.on(keepOpt)); }
+      keepBox.setVisible(keepOpt != null);
     } else {
       Lesson.Try t = lg.lesson.tryIt;
       stepNo.setText(I18n.t("ui.lessons.try"));
@@ -204,6 +222,7 @@ public final class LessonWindow implements Controller {
       if (outcome == 1 && t != null && !t.hints.isEmpty()) b.append("<p style='color:#2e6b2e'>").append(score()).append("</p>");
       if (outcome == 2) b.append("<p style='color:#9a3412'><b>").append(I18n.t("ui.lessons.notThisTime")).append("</b></p>");
       if (panel != null) panel.lessonSpec = null;
+      keepOpt = null; keepBox.setVisible(false);
     }
     text.setText(b.append("</body></html>").toString()); text.setCaretPosition(0);
     boolean noGoal = tryShown && (lg.lesson.tryIt == null || "none".equals(lg.lesson.tryIt.goal));
