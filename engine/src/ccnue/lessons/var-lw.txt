@@ -1,0 +1,30 @@
+# Course "Variants and options": the Community Spanish Late War army (Mark, 21 Dec 2026: "show case ... SUV & LW
+# variants"; off by default). Suvorov has its own lesson, var-suv, for when the Russians come (Mark, 22 Dec 2026: "hold
+# mentiond of Suvorov until the Russian expansion!"). Our own words.
+lesson: var-lw
+course: variants
+title: Army variant: the Late War Spanish
+rules: Using the module: variants and options
+where: module
+
+step:
+open: browser
+say: The Community <b>Spanish Late War</b> army changes some Spanish units, for the better trained troops of the later
+say: war. Its own player aid replaces the official one. Choose a battle with Spanish units.
+wait: browser.select
+todo: Click a battle with Spanish units.
+
+step:
+point: name:coach.browser.community
+say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+say: where Spanish units fight, and each battle starts with it off.
+wait: browser.community
+todo: Open <b>Community rules…</b> in the Rules box.
+
+try:
+say: Tick <b>Spanish Late War</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+say: own reference card.
+point: name:coach.browser.community
+goal: seen browser.variant
+hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Spanish units if none is offered.
+success: Late War Spanish: tick it for any battle where the Spanish fight.

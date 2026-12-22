@@ -17,10 +17,8 @@ todo: Search for <i>BH04</i> and click Lützen in the list.
 
 step:
 point: name:coach.browser.scenOptions
-say: A battle's own options sit in its <b>Rules</b> box, on their own row. Lützen has <b>French Conscripts
-say: (advanced)</b>: before the battle the French choose four Line Infantry units to be Conscripts, with no extra melee
-say: die against infantry and a retreat of 2 hexes a flag. Hover over the option to read it. The battle notes (Battle
-say: notes &amp; history) say what each option is for.
+say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+say: to read it.
 
 try:
 say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it

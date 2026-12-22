@@ -30,8 +30,8 @@ end
 
 step:
 light: 7,8 8,5
-say: Your units are ordered and have moved: it is time to battle. Click your <b>Foot Artillery</b>. Every enemy unit it may battle shows a die with the number of dice it would roll. Click the British Line Infantry in front of your cavalry to set up the attack.
-say: Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
+say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
+say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
 do: ATTACK|@7,8|8,5
 do: RESPOND|READY
 done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.

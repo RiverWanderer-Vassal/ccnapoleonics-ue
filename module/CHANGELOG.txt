@@ -10,6 +10,22 @@
   copies (their end-of-turn actions as in standard games: Mark, 22 Dec 2026), Iron Will, Mother Russia counters and
   Cossacks, Garrisons, Iconic Commanders as the game's Scenario Options set them.
 - UE games export to Epic v4 logs (Tools), for the v4 player to replay.
+0.1.483 (22 Dec 2026) - 12 Days: F8 holds the clocks; Ctrl/Cmd+J comments; shorter lessons
+- F8 holds the clocks in every look, as in v4 and v5 (Mark: "F8 for hold the clock, like in v4 / v5"); the next action
+  starts them again against the side the game waits on. A comment on the last action is now Ctrl/Cmd+J (also the
+  speech bubble and More…; Shift+F8 still works), and Ctrl/Cmd+J opens Feedback… in the scenario browser and the
+  lessons (F8 needs Fn on many keyboards; Ctrl/Cmd+J is free in every C&C module, classic and UE).
+- Translation: the Feedback… and Report an issue… category is called just that, and is offered only when the module is
+  in another language (Mark: "English is definitive"). The report records the language by itself.
+- Shorter lesson wording (Mark: "check for similar over verbose lesson material"): the Christmas Eve lessons, the
+  designer's updated cards and a battle's own options; the lessons point to the buttons first and no longer mention
+  GitHub. The army variants lesson is split: Late War Spanish on Day 2, Suvorov Russians on Day 3 (Mark: "hold
+  mentiond of Suvorov until the Russian expansion!").
+- The designer's updated cards: Day 1 teaches the Short Supply Command card only; Day 6 (Generals, Marshals &
+  Tacticians) has a new lesson for the two updated Tactician cards and Custom (Mark: "In base game - do this for
+  Command card short Supply only. Revisit for exp 5").
+- Lesson texts from the server are used only when written for this version or later, so an older set never covers
+  the module's own.
 
 0.1.482 (22 Dec 2026) - 12 Days: variants on the day they start to matter
 - Each variant's lesson now comes on the day it starts to matter (Mark: "introduce variants along with the actual place
