@@ -45,6 +45,8 @@ public final class V4Turns {
   public static final class Ev {
     public final Kind kind; public final int step; public final String text;
     public String side, player, what; public int n, strength; public boolean bonus;
+    /** Epic v4: a card played from the Courier Rack, and where it was played (see place()), or a counter's section. */
+    public boolean rack; public String place;
     public final List<Face> faces = new ArrayList<>();
     /** ATTACK / TARGET: the hex the counter was put on in the same step (null if none). */
     public Hex hex;
@@ -60,11 +62,23 @@ public final class V4Turns {
     public final int step; public final String name, cardType, fromMap, fromDeck, toMap, toDeck;
     CardMove(int step, String name, String type, String fm, String fd, String tm, String td) { this.step = step; this.name = name; cardType = type; fromMap = fm; fromDeck = fd; toMap = tm; toDeck = td; }
     public boolean fromDrawDeck() { return fromDeck != null && !fromDeck.contains("Discard") && (fromDeck.contains("Deck") || fromDeck.contains("Draw")); }
-    public boolean toHand() { return toMap.endsWith(" Hand"); }
+    public boolean toHand() { return handSide(toMap) != null; }
+    public boolean fromHand() { return handSide(fromMap) != null; }
     @Override public String toString() { return step + " " + cardType + " " + name + ": " + fromMap + (fromDeck == null ? "" : "[" + fromDeck + "]") + " -> " + toMap + (toDeck == null ? "" : "[" + toDeck + "]"); }
   }
 
+  /** The side whose Commander's hand a map is ("French Hand"; Epic v4 4.0.4 "French Hand (C-i-C)"), else null. */
+  public static String handSide(String map) {
+    if (map == null) return null;
+    java.util.regex.Matcher m = HAND.matcher(map);
+    return m.matches() ? m.group(1) : null;
+  }
+  static final Pattern HAND = Pattern.compile("^(French|Allies) Hand(?: \\(C-i-C\\))?$");
+
   public final VassalSave save;
+  /** Epic v4 (its own board and its own chat lines: "(French C-i-C)", cards played to a section or from the Courier Rack). */
+  public final boolean epic;
+  final CcnLegacy.Grid grid;
   public final int steps;
   public final Map<String, Unit> units = new LinkedHashMap<>();
   public final List<Ev> events = new ArrayList<>();
@@ -74,7 +88,7 @@ public final class V4Turns {
   /** Player name -> side, as the chat names them. */
   public final Map<String, String> players = new LinkedHashMap<>();
 
-  private V4Turns(VassalSave s) { save = s; steps = s.stepCount(); }
+  private V4Turns(VassalSave s) { save = s; steps = s.stepCount(); epic = CcnLegacy.epic(s); grid = CcnLegacy.grid(s); }
 
   public static V4Turns read(File f) throws IOException {
     VassalSave s = VassalSave.read(f);
@@ -83,7 +97,6 @@ public final class V4Turns {
   /** The scenario identified from the log's opening position (before any step). */
   public static VassalSave opening(File f) throws IOException { return VassalSave.read(f); }
 
-  static final int COLS = 13, ROWS = 9;
 
   /** Where the counters stand (a counter left where it was, for the same hex again, makes no move). */
   private Hex lastTarget, lastAttacker;
@@ -103,7 +116,7 @@ public final class V4Turns {
       for (VassalSave.Piece p : save.pieces.values()) {
         String bn = p.basicName();
         if ((bn.equals("Attacker") || bn.equals("Target")) && MAIN.equals(p.map)) {
-          Hex h = CcnLegacy.hexAt(p.x, p.y, COLS, ROWS); int[] now = h == null ? new int[] { 0, 0 } : new int[] { h.c, h.r };
+          Hex h = grid.hexAt(p.x, p.y); int[] now = h == null ? new int[] { 0, 0 } : new int[] { h.c, h.r };
           int[] was = marker.put(p.id, now);
           if (h != null && (was == null || was[0] != now[0] || was[1] != now[1])) { placed.put(bn, h); if (bn.equals("Target")) { lastTarget = h; targetPut.put(i, h); } else { lastAttacker = h; attackerPut.put(i, h); } }
           continue;
@@ -120,7 +133,7 @@ public final class V4Turns {
         }
         Unit u = units.get(p.id);
         if (u == null) { CcnLegacy.Old o = CcnLegacy.unit(p); if (o == null) continue; u = new Unit(p.id, o); units.put(p.id, u); }
-        Hex h = MAIN.equals(p.map) ? CcnLegacy.hexAt(p.x, p.y, COLS, ROWS) : null;
+        Hex h = MAIN.equals(p.map) ? grid.hexAt(p.x, p.y) : null;
         int str = u.leader ? 1 : CcnLegacy.strength(p), sq = p.prop("SqMarker").matches("[1-9]\\d*") ? 1 : 0;
         int[] row = { i, h == null ? 0 : h.c, h == null ? 0 : h.r, str, sq };
         int[] last = u.track.isEmpty() ? null : u.track.get(u.track.size() - 1);
@@ -140,8 +153,8 @@ public final class V4Turns {
     for (List<Object[]> tr : cardTrack.values()) for (int k = 0; k + 2 < tr.size(); k++) {
       if (squares.contains((Integer) tr.get(k + 1)[0])) continue;
       String a = (String) tr.get(k)[1], b = (String) tr.get(k + 1)[1], c = (String) tr.get(k + 2)[1];
-      if (a.endsWith(" Hand|") && a.equals(c) && b.equals(MAIN + "|")) {
-        String side = a.substring(0, a.length() - " Hand|".length());
+      String side = handSide(a.substring(0, a.length() - 1));
+      if (side != null && a.equals(c) && b.equals(MAIN + "|")) {
         aside.add(new Object[] { side, tr.get(k + 2)[2], tr.get(k + 1)[0], tr.get(k + 2)[0] });
       }
     }
@@ -174,11 +187,12 @@ public final class V4Turns {
   }
   public int bannersAt(String side, int s) { TreeMap<Integer, Integer> m = banners.get(side); if (m == null) return -1; Map.Entry<Integer, Integer> e = m.floorEntry(s); return e == null ? -1 : e.getValue(); }
   private void snapshotHands(int i) {
-    Map<String, List<String>> h = new HashMap<>(); h.put("French", new ArrayList<>()); h.put("Allies", new ArrayList<>());
+    Map<String, List<String>> h = new HashMap<>(); h.put("French", new ArrayList<>()); h.put("Allies", new ArrayList<>()); h.put(RACK, new ArrayList<>());
     for (VassalSave.Piece p : save.pieces.values()) {
       String ct = p.prop("Cardtype"); if (!ct.equals("Command") && !ct.equals("Tactician")) continue;
-      if (p.map.equals("French Hand")) h.get("French").add(ct.charAt(0) + ":" + p.basicName());
-      else if (p.map.equals("Allies Hand")) h.get("Allies").add(ct.charAt(0) + ":" + p.basicName());
+      String hs = handSide(p.map);
+      if (hs != null) h.get(hs).add(ct.charAt(0) + ":" + p.basicName());
+      else if (RACK.equals(p.map)) h.get(RACK).add(ct.charAt(0) + ":" + p.basicName());
     }
     for (Map.Entry<String, List<String>> e : h.entrySet()) {
       Collections.sort(e.getValue());
@@ -186,6 +200,13 @@ public final class V4Turns {
       Map.Entry<Integer, List<String>> last = m.lastEntry();
       if (last == null || !last.getValue().equals(e.getValue())) m.put(i, e.getValue());
     }
+  }
+  /** Epic v4's Courier Rack (its map), kept with the hands. */
+  public static final String RACK = "Courier Rack";
+  /** Epic v4: the Courier Rack's cards once step s had been played ("C:Card name", sorted). */
+  public List<String> rackAt(int s) {
+    TreeMap<Integer, List<String>> m = hands.get(RACK); if (m == null) return Collections.emptyList();
+    Map.Entry<Integer, List<String>> e = m.floorEntry(s); return e == null ? Collections.emptyList() : e.getValue();
   }
   /** A side's hand once step s had been played: "C:Card name" and "T:Tactician name", sorted. */
   public List<String> handAt(String side, int s) {
@@ -199,10 +220,14 @@ public final class V4Turns {
 
   // ------------------------------------------------------------------ the chat lines
 
-  static final String SIDE = "\\((French|Allies|Solitaire)\\)";   // Solitaire: v4's seat for one player taking a side (or both) by himself
-  static final Pattern TURN = Pattern.compile("^\\*\\*\\* (French|Allies) Turn (\\d+) \\*\\*\\*$");
-  static final Pattern PLAY = Pattern.compile("^(.+?) plays (.+?) from (French|Allies) Hand$");
-  static final Pattern PLAY_COUNTER = Pattern.compile("^(.+?) plays (.+?) counter from (French|Allies) side$");
+  static final String SIDE = "\\((French|Allies|Solitaire)(?: C-i-C)?\\)";   // Epic v4: "(French C-i-C)" for the Commander-in-Chief's acts   // Solitaire: v4's seat for one player taking a side (or both) by himself
+  static final Pattern TURN = Pattern.compile("^(?:\\*\\*\\* )?(French|Allies) Turn (\\d+) \\*\\*\\*$");
+  /** Epic v4: where a card is played ("to Screen Left Section", "in front of Commander-In-Chief", "to Game Board"). */
+  static final String PLACE = "(?: to (Screen Left|Screen Right|Center) Section| (in front of Commander-In-Chief)| to (Game Board))?";
+  /** Epic v4: a card played from the Courier Rack ("Mark B (Allies C-i-C) plays Elan to Screen Right Section from Courier Rack"). */
+  static final Pattern PLAY = Pattern.compile("^(.+?) plays (.+?)" + PLACE + " from (French|Allies) Hand(?: \\(C-i-C\\))?$");
+  static final Pattern PLAY_RACK = Pattern.compile("^(.+? \\((French|Allies)(?: C-i-C)?\\)) plays (.+?)" + PLACE + " from Courier Rack$");
+  static final Pattern PLAY_COUNTER = Pattern.compile("^(.+?) plays (.+?) counter from (French|Allies) side(?: in screen (left|right|center) section)?$");
   static final Pattern ATTACK = Pattern.compile("^(.+?) " + SIDE + " attacks (in Bonus Combat )?from (.+?) \\[(\\d+)\\]");
   static final Pattern TARGET = Pattern.compile("^(.+?) " + SIDE + " targets (.+?)(?: \\[(\\d+)\\].*)?$");   // (a lone Leader: his name, no strength)
   static final Pattern ADD_CA = Pattern.compile("^(.+?) " + SIDE + " adds (.+?) \\[(\\d+)\\] to (?:Combined Arms|Grand Battery) attack");
@@ -229,8 +254,9 @@ public final class V4Turns {
       return;
     }
     if ((m = TURN.matcher(t)).matches()) { e = ev(Kind.TURN, step, t); e.side = m.group(1); onTurn = e.side; e.n = Integer.parseInt(m.group(2)); return; }
-    if ((m = PLAY_COUNTER.matcher(t)).matches()) { e = ev(Kind.PLAY_COUNTER, step, t); e.player = m.group(1); e.what = m.group(2); e.side = m.group(3); return; }
-    if ((m = PLAY.matcher(t)).matches()) { e = ev(Kind.PLAY, step, t); e.player = m.group(1); e.what = m.group(2); e.side = m.group(3); players.putIfAbsent(e.player, e.side); onTurn = e.side; soloSides.computeIfAbsent(e.player, k -> new HashSet<>()).add(e.side); return; }
+    if ((m = PLAY_COUNTER.matcher(t)).matches()) { e = ev(Kind.PLAY_COUNTER, step, t); e.player = m.group(1); e.what = m.group(2); e.side = m.group(3); e.place = m.group(4); return; }
+    if ((m = PLAY.matcher(t)).matches()) { e = ev(Kind.PLAY, step, t); e.player = m.group(1); e.what = m.group(2); e.place = place(m, 3); e.side = m.group(6); players.putIfAbsent(e.player, e.side); onTurn = e.side; soloSides.computeIfAbsent(e.player, k -> new HashSet<>()).add(e.side); return; }
+    if ((m = PLAY_RACK.matcher(t)).matches()) { e = ev(Kind.PLAY, step, t); e.player = m.group(1); e.side = m.group(2); e.what = m.group(3); e.place = place(m, 4); e.rack = true; players.putIfAbsent(e.player, e.side); onTurn = e.side; return; }
     if ((m = ATTACK.matcher(t)).find()) { e = ev(Kind.ATTACK, step, t); who(e, m); e.bonus = m.group(3) != null; e.what = m.group(4); e.strength = Integer.parseInt(m.group(5)); e.marked = placed.containsKey("Attacker"); e.hex = e.marked ? placed.get("Attacker") : lastAttacker; e.targetHex = lastTarget; return; }
     if ((m = TARGET.matcher(t)).find()) { e = ev(Kind.TARGET, step, t); who(e, m); e.what = m.group(3); e.strength = m.group(4) == null ? 0 : Integer.parseInt(m.group(4)); e.marked = placed.containsKey("Target"); e.hex = e.marked ? placed.get("Target") : lastTarget; return; }
     if ((m = ADD_CA.matcher(t)).find()) { e = ev(Kind.ADD_CA, step, t); who(e, m); e.what = m.group(3); e.strength = Integer.parseInt(m.group(4)); return; }
@@ -249,6 +275,13 @@ public final class V4Turns {
     if ((m = SQUARES.matcher(t)).find()) { e = ev(Kind.SQUARE, step, t); e.player = m.group(1); e.side = solo(m.group(1), m.group(2)); return; }   // (Battalion Mass: no card)
     if ((m = DISCARD.matcher(t)).matches()) { e = ev(Kind.DISCARD, step, t); e.player = m.group(1); e.what = m.group(2).replaceAll(" from (French|Allies) Hand.*$", ""); return; }
     e = ev(Kind.CHAT, step, t);
+  }
+  /** An Epic play's place: "LEFT"/"RIGHT" as the screen shows it ("SCREEN_LEFT", "SCREEN_RIGHT"), "CENTER", "CIC" or "BOARD". */
+  private static String place(Matcher m, int g) {
+    if (m.group(g) != null) return m.group(g).equals("Center") ? "CENTER" : m.group(g).equals("Screen Left") ? "SCREEN_LEFT" : "SCREEN_RIGHT";
+    if (m.group(g + 1) != null) return "CIC";
+    if (m.group(g + 2) != null) return "BOARD";
+    return null;
   }
   private void who(Ev e, Matcher m) { e.player = m.group(1); e.side = solo(m.group(1), m.group(2)); players.putIfAbsent(e.player, e.side); }
   /** The side on turn (the last turn line or card played). */
