@@ -4653,5 +4653,7 @@
  "ui.v4host.seatTaken": "el bando {0} ya está ocupado en esta sala. Elige el otro bando o pide al jugador de v4 que lo deje libre.",
  "ui.v4host.notBattle": "la partida de la sala no es una batalla que este módulo conozca.",
  "ui.v4host.inRoomDealt": "En la sala \"{0}\" como {1}. La partida allí ya está en marcha: sigue desde donde está.",
- "ui.v4host.left": "Has salido de la sala v4 \"{0}\"."
+ "ui.v4host.left": "Has salido de la sala v4 \"{0}\".",
+ "ui.v4host.preFirst": "Haz primero tus elecciones de Madre Rusia en el campo de batalla y luego pulsa Robar tus cartas.",
+ "ui.v4host.preDone": "Tus elecciones de Madre Rusia están hechas. Pulsa Robar tus cartas en la ventana de la sala: pasan a la partida v4 antes del reparto."
 }

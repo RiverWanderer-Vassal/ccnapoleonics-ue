@@ -70,7 +70,7 @@ final class V4Watch {
         final String c = code, t = text;
         SwingUtilities.invokeLater(() -> {
           boolean first = !shown; shown = true;
-          CCNUEModule.bridgeState(c, t, h, side);
+          CCNUEModule.bridgeState(c, t, h, side, preview);
           if (preview) { GameModule.getGameModule().warn(I18n.t("ui.v4host.waitingDraw", room)); win.setVisible(true); win.toFront(); }   // the room window keeps its Draw button until the battle begins
           else { show(I18n.t("ui.v4host.playing", room)); win.setVisible(false); if (!begun) { begun = true; GameModule.getGameModule().warn(I18n.t("ui.v4host.playing", room)); } }
         });
@@ -122,7 +122,16 @@ final class V4Watch {
       });
       JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0)); south.add(logs); south.add(draw); south.add(halt); c.add(south, BorderLayout.SOUTH);
       draw.setVisible(false); draw.setEnabled(false); draw.setToolTipText(I18n.t("ui.v4host.drawTip"));
-      draw.addActionListener(e -> { java.util.function.Consumer<String> o = toChild; if (o != null) { draw.setEnabled(false); drew = true; o.accept("DRAW"); } });
+      draw.addActionListener(e -> {
+        java.util.function.Consumer<String> o = toChild; if (o == null) return;
+        if (!CCNUEModule.preDone()) { show(I18n.t("ui.v4host.preFirst")); GameModule.getGameModule().warn(I18n.t("ui.v4host.preFirst")); return; }
+        if (CCNUEModule.bridgePre) {   // this player's Mother Russia, made on the board: into v4 before the deal
+          try { Path pf = Files.createTempFile("ccnue-pre", ".txt"); CCNUEModule.writeState(pf); o.accept("PRE " + pf); }
+          catch (IOException x) { show(I18n.t("ui.v4host.failed", String.valueOf(x.getMessage()))); return; }
+          CCNUEModule.bridgePre = false;
+        }
+        draw.setEnabled(false); drew = true; o.accept("DRAW");
+      });
       win.setContentPane(c); win.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
       win.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosing(java.awt.event.WindowEvent e) { stop(); } });
       win.pack(); win.setLocationRelativeTo(w);

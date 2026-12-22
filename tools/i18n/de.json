@@ -4653,5 +4653,7 @@
  "ui.v4host.seatTaken": "die Seite {0} ist in diesem Raum schon besetzt. Wähle die andere Seite oder bitte den v4-Spieler, sie freizugeben.",
  "ui.v4host.notBattle": "das Spiel des Raums ist keine Schlacht, die dieses Modul kennt.",
  "ui.v4host.inRoomDealt": "Im Raum \"{0}\" als {1}. Die Partie dort läuft schon: Sie geht weiter, wo sie steht.",
- "ui.v4host.left": "Du hast den v4-Raum \"{0}\" verlassen."
+ "ui.v4host.left": "Du hast den v4-Raum \"{0}\" verlassen.",
+ "ui.v4host.preFirst": "Triff zuerst deine Entscheidungen für Mütterchen Russland auf dem Schlachtfeld und drücke dann Karten ziehen.",
+ "ui.v4host.preDone": "Deine Entscheidungen für Mütterchen Russland sind getroffen. Drücke im Raumfenster Karten ziehen: Sie gehen vor dem Austeilen ins v4-Spiel."
 }

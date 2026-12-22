@@ -4653,5 +4653,7 @@
  "ui.v4host.seatTaken": "the {0} side is already taken in this room. Choose the other side, or ask the v4 player to free it.",
  "ui.v4host.notBattle": "the room's game is not a battle this module knows.",
  "ui.v4host.inRoomDealt": "In the room \"{0}\" as {1}. The game there is under way: it goes on from where it stands.",
- "ui.v4host.left": "You left the v4 room \"{0}\"."
+ "ui.v4host.left": "You left the v4 room \"{0}\".",
+ "ui.v4host.preFirst": "Make your Mother Russia choices on the battlefield first, then press Draw your cards.",
+ "ui.v4host.preDone": "Your Mother Russia choices are made. Press Draw your cards in the room window: they go into the v4 game before the deal."
 }

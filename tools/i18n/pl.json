@@ -4653,5 +4653,7 @@
  "ui.v4host.seatTaken": "strona {0} jest już zajęta w tym pokoju. Wybierz drugą stronę albo poproś gracza v4, by ją zwolnił.",
  "ui.v4host.notBattle": "gra w pokoju nie jest bitwą znaną temu modułowi.",
  "ui.v4host.inRoomDealt": "W pokoju „{0}” jako {1}. Gra już trwa: toczy się dalej od miejsca, w którym jest.",
- "ui.v4host.left": "Opuściłeś pokój v4 „{0}”."
+ "ui.v4host.left": "Opuściłeś pokój v4 „{0}”.",
+ "ui.v4host.preFirst": "Najpierw dokonaj wyborów Matki Rosji na polu bitwy, potem naciśnij Dobierz karty.",
+ "ui.v4host.preDone": "Wybory Matki Rosji są gotowe. Naciśnij Dobierz karty w oknie pokoju: trafią do gry v4 przed rozdaniem."
 }

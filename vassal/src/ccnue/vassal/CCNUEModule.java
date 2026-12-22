@@ -354,13 +354,38 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static volatile boolean bridgeHits;
 
   /** The live bridge: the game as read from the v4 room (the scenario's text, the whole history), this player's side. */
-  static void bridgeState(String code, String text, List<String> history, String v4side) {
+  static void bridgeState(String code, String text, List<String> history, String v4side) { bridgeState(code, text, history, v4side, false); }
+  /** Epic v4 room, before the deal: this player's own pre-battle steps (Mother Russia), made here on the battle as set out,
+   *  then sent to the hidden v4 player with the Draw (as an Epic v4 player rolls and places them before the deal). */
+  static volatile boolean bridgePre;
+  static void bridgeState(String code, String text, List<String> history, String v4side, boolean preview) {
     CCNUEModule m = instance; if (m == null) return;
+    if (preview && bridgePre && m.game != null && code.equals(m.game.scenario.code)) return;   // (the player's own Mother Russia under way: kept)
     m.carried.put(code, text);
     m.keepCarried = true;
     try { m.loadState(code, history); } finally { m.keepCarried = false; }
     if (m.game != null && v4side != null) m.claimSide(v4side, false);   // the roster's side names are v4's ("French", "Allies")
+    bridgePre = false;
+    if (preview && m.game != null && !history.isEmpty() && preFor(m.game, m.mySide())) {
+      // the reading's roll is no one's: this player's own, rolled afresh here (each player makes their own rolls)
+      String st = history.get(0); int cut = st.indexOf("|~"); if (cut > 0) st = st.substring(0, cut);
+      try {
+        Game g2 = new Game(m.game.scenario, new java.security.SecureRandom());
+        g2.apply(Action.decode(st));
+        m.keepCarried = true;
+        try { m.loadState(code, g2.encodedHistory()); } finally { m.keepCarried = false; }
+        if (v4side != null) m.claimSide(v4side, false);
+        bridgePre = preFor(m.game, m.mySide());
+      } catch (RuntimeException e) { bridgePre = false; }
+    }
   }
+  /** A pre-battle Mother Russia step of this side's, still to make. */
+  static boolean preFor(Game g, Side s) {
+    Decision d = g == null ? null : g.decision();
+    return s != null && d != null && d.side == s && d.msg != null && d.msg.key.startsWith("prompt.motherRussia");
+  }
+  /** The Draw: this player's pre-battle steps are all made (none was needed, or the last is done). */
+  static boolean preDone() { CCNUEModule m = instance; return !bridgePre || m == null || !preFor(m.game, m.mySide()); }
   /** Rejoining a v4 room (Mark, 21 Dec 2026): the game on the board is a v4 game (played through the bridge, now out of
    *  its room) and this player holds a side in it: {scenario code, v4 side name}, else null. */
   static String[] rejoinable() {
@@ -3999,7 +4024,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   @Override public boolean canAct(Side s) {
     if (game == null || s == null || observer() || ReviewGame.on()) return false;   // a review game (#464): both sides watch
-    if (bridgeOut != null && bridgeWaiting) return false;   // a v4 room, the cards not drawn yet: nobody's move (Mark's test, 21 Dec 2026)
+    if (bridgeOut != null && bridgeWaiting && !(bridgePre && preFor(game, s))) return false;   // a v4 room, the cards not drawn yet: nobody's move (Mark's test, 21 Dec 2026), but this player's own Mother Russia
     if (soloGame() && mySide() != null) return false;   // a solo game: a side taken later only watches
     Side m = mySide();
     if (m == null) return !seatsHeldByOthers() && !seatQuestion;   // solo / hot-seat: every seat (not while others hold the sides: watching)
@@ -4028,7 +4053,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   @Override public void act(Action a) {
     showAll();   // never on a position missing a step already received
-    if (bridgeOut != null && bridgeWaiting) { panelFlash(I18n.t("ui.v4host.notYet")); return; }   // the v4 player still to come
+    if (bridgeOut != null && bridgeWaiting && !(bridgePre && preFor(game, mySide()))) { panelFlash(I18n.t("ui.v4host.notYet")); return; }   // the v4 player still to come
     if (bridgeOut != null && bridgeHits) { panelFlash(I18n.t("ui.v4host.waitHits")); return; }   // "boardgame pace": in step with the v4 player
     // an action made while the one before is still being checked on a worker waits its turn and is then checked
     // afresh, on the position it will meet (as CCA 0.1.137; nothing is dropped)
@@ -4211,6 +4236,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       // no reaction to the v4 player's attack: the dice are theirs, rolled in v4, and come back with the step as read
       // from the room (so it is not made here, where it would roll its own)
       if (bridgeNoneAt != game.historySize()) { bridgeNoneAt = game.historySize(); bridgeOut.accept(a.encode()); }
+      return;
+    }
+    if (bridgeOut != null && bridgePre) {   // this player's Mother Russia before the deal: made here, sent with the Draw
+      game.apply(a); clearRedo();
+      if (panel != null) { if (SwingUtilities.isEventDispatchThread()) panel.refresh(); else SwingUtilities.invokeLater(panel::refresh); }
+      if (!preFor(game, mySide())) SwingUtilities.invokeLater(() -> GameModule.getGameModule().warn(I18n.t("ui.v4host.preDone")));
       return;
     }
     game.apply(a); // throws if illegal; on success a carries its recorded dice/draws
