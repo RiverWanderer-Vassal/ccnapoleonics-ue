@@ -1,3 +1,9 @@
+0.1.482 (22 Dec 2026) - 12 Days: variants on the day they start to matter
+- Each variant's lesson now comes on the day it starts to matter (Mark: "introduce variants along with the actual place
+  they start to matter.... eg. Designer update to short supply Command card is in base game (day 1) Inspired
+  Tacticians can wait untl the end"): the designer's updated cards and robust squares on Day 1, the Late War Spanish
+  and Suvorov Russians on Day 2; Inspired Tacticians stays on Day 12. Days 9-11 keep their Community battles.
+
 0.1.481 (22 Dec 2026) - 12 Days: each day's tile lists its lessons
 - Each day's tile in the 12 Days window lists the lessons that day brings, under its battles, a link each (Mark: "I
   do not see lessons available in the 12 days panel beyond christmas eve"; "for testing, i need to access them before
