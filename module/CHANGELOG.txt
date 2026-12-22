@@ -1,3 +1,11 @@
+0.1.485 (22 Dec 2026) - Bernabotte; the key designers' most played battles
+- The computer opponent is called Bernabotte, after Marshal Bernadotte (Mark: "I like Bernabotte"), in every language,
+  the scenario browser, Quick setup, Settings, Start here, the 12 Days window, Discord and the game folders' names.
+  Games, logs and saves from before carry on as they were: nothing reads the name back.
+- 12 Days: the key Community designers' most played battles (Mark: "show casing the most popular ... scenarios for key
+  designers"): Day 4 Jemappes (Mark McGilchrist) for Hohenlinden; Day 9 Fleurus (Guillaume Gleize) for Venta del Pozo;
+  Day 12 adds Waterloo Epic (Guillaume Gleize) beside Quatre Bras: 39 battles.
+
 0.1.484 (22 Dec 2026) - Play Epic v4 opponents
 - Join › Legacy (Epic v4): play an Epic v4 (4.0.8) player in a Vassal room the way you play a v4.2.11 player (Mark:
   "i will need an epicv4 interface. work on that."). Two-player Epic battles; Grand Battles come later. Host an Epic
