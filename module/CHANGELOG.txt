@@ -1,3 +1,16 @@
+0.1.484 (22 Dec 2026) - Play Epic v4 opponents
+- Join › Legacy (Epic v4): play an Epic v4 (4.0.8) player in a Vassal room the way you play a v4.2.11 player (Mark:
+  "i will need an epicv4 interface. work on that."). Two-player Epic battles; Grand Battles come later. Host an Epic
+  v4 game, play in an Epic v4 room someone else opened, or rejoin with your game. The hidden v4 player plays your steps
+  in the Epic v4 game; you see the v4 player's steps on the battlefield.
+- Before the deal, each side makes its own Mother Russia rolls and choices (the C&C.net FAQ: roll before drawing
+  Command cards): yours on the battlefield, then Draw your cards sends them into the v4 game; the v4 player's are read
+  from the room. Napoleon's deal discard (Iconic) is waited for before the first card.
+- Epic v4 games read from their logs: Courier Rack, two cards a turn, March Move stars, Élan's turn end, Counter-attack
+  copies (their end-of-turn actions as in standard games: Mark, 22 Dec 2026), Iron Will, Mother Russia counters and
+  Cossacks, Garrisons, Iconic Commanders as the game's Scenario Options set them.
+- UE games export to Epic v4 logs (Tools), for the v4 player to replay.
+
 0.1.482 (22 Dec 2026) - 12 Days: variants on the day they start to matter
 - Each variant's lesson now comes on the day it starts to matter (Mark: "introduce variants along with the actual place
   they start to matter.... eg. Designer update to short supply Command card is in base game (day 1) Inspired
