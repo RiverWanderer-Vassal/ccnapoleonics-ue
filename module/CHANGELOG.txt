@@ -1,3 +1,11 @@
+0.1.488 (22 Dec 2026) - Squares hold with the first Community rules; battles' own notes beside their rules
+- Squares hold against cavalry fits any battle, so it is named only beside a battle's other Community rules, and its
+  12 Days lesson moves to Day 2 with the Spanish Late War variant (Mark: "show this with the first community rules
+  (Spanish exp)").
+- The Community rules window shows a battle's own notes beside its Community rules (Borodino, Waterloo, Inspired
+  Tacticians): a Battle notes tab, and the battle's page on commandsandcolors.net from the player aid (Mark: "Scenarios
+  all have battle notes in the module and - last resort - on C&C .net").
+
 0.1.487 (22 Dec 2026) - Paper Strength marker; round counters at their true size
 - Paper Strength (Mark: "the PS block is just an extra block. The unit needs to be marked with a PS marker"): a Russian
   unit that gets its missing fourth block (Mother Russia, a Paper Strength upgrade, the scenario) has an ordinary block
@@ -21,9 +29,6 @@
   the Borodino Battle Notes 3.1, Dispatches, the Inspired Tacticians Quatre Bras taster; the Spanish Late War Army
   Reference Card). The Waterloo notes have the player aid only.
 - During a game: More… › Community rules… and a Community rules tab in the Player aids, for the rules in play.
-- Squares hold against cavalry fits any battle, so it is named only beside a battle's other Community rules, and its
-  12 Days lesson moves to Day 2 with the Spanish Late War variant (Mark: "show this with the first community rules
-  (Spanish exp)").
 - Lessons (merged as #149): "Make yourself at home" opens Cards and orders; a tick box in the coach keeps a display
   setting shown in a lesson (section lines, hover cards) as your own for every game; the alpha introduction is shorter.
 

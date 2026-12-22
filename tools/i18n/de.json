@@ -4694,6 +4694,7 @@
  "ui.crules.intro": "Community-Regeln stammen von Spielern, nicht von GMT Games. Sie gelten nur, wenn die Spieler sie wählen; sonst gelten die offiziellen Regeln.",
  "ui.crules.pagesFollow": "Die Originalregeln, wie ihr Autor sie veröffentlicht hat (auf Englisch), folgen in den Reitern oben.",
  "ui.crules.aidOnly": "Es gibt kein eigenes Regeldokument: Diese Spielhilfe ist die Regel.",
+ "ui.crules.battleNotes": "Die eigenen Notizen der Schlacht stehen im Reiter Schlachtnotizen neben diesem.",
  "ui.crules.set.grumblers": "The Grumblers (Alte Garde)",
  "ui.crules.set.borodino": "Borodino-Schlachtnotizen",
  "ui.crules.set.waterloo": "Waterloo-Schlachtnotizen",
