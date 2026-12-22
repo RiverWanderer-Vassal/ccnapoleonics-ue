@@ -63,14 +63,39 @@ public final class ChristmasBanner extends JComponent {
   }
 
   /** The banner with its language row, or null when this build has no banner art. start: the alpha's first day. */
-  public static JComponent create(LocalDate start) {
+  public static JComponent create(LocalDate start) { return create(start, null, null); }
+  /** As above, with "Anyone up for a game?" at the right of the language row while {@code askOn} says so (the service's
+   *  off switch; Mark, 22 Dec 2026: "we can always disable it if there are problems"). */
+  public static JComponent create(LocalDate start, java.util.function.Consumer<Component> ask, java.util.function.BooleanSupplier askOn) { return create(start, ask, askOn, null); }
+  /** As above, with a Lessons button that opens the lessons in the days' order (Mark, 22 Dec 2026: "I do not see lessons
+   *  available in the 12 days panel beyond christmas eve"). */
+  public static JComponent create(LocalDate start, java.util.function.Consumer<Component> ask, java.util.function.BooleanSupplier askOn, Runnable lessons) {
     BufferedImage bust = Art.get("alpha12_bust.jpg"), sack = Art.get("alpha12_sack.png"), script = Art.get("alpha12_napoleonics.png");
     if (bust == null || sack == null || script == null) return null;
     Font b = font("alpha12_caladea_bold.ttf", Font.SERIF, Font.BOLD), r = font("alpha12_caladea.ttf", Font.SERIF, Font.PLAIN),
         i = font("alpha12_caladea_italic.ttf", Font.SERIF, Font.ITALIC);
     JPanel p = new JPanel(new BorderLayout()); p.setBackground(new Color(0x163d2a));
     p.add(new ChristmasBanner(bust, sack, script, b, r, i, start), BorderLayout.CENTER);
-    p.add(languages(), BorderLayout.SOUTH);
+    if (ask == null) { p.add(languages(), BorderLayout.SOUTH); return p; }
+    JPanel bar = new JPanel(new BorderLayout()); bar.setBackground(new Color(0x245c3e));
+    bar.add(languages(), BorderLayout.CENTER);
+    JButton askB = new ccue.ui.ReadableButton(I18n.t("ui.lfg.button")); askB.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.lfg.tip")));
+    askB.addActionListener(e -> ask.accept(askB));
+    JPanel east = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 3)); east.setOpaque(false); east.add(askB);
+    JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0)); right.setOpaque(false);
+    if (lessons != null) {
+      JButton lb = new ccue.ui.ReadableButton(I18n.t("ui.alpha.lessons")); lb.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.alpha.lessonsTip")));
+      // the 12 Days window is modal: it closes first, as Join does, so the lessons can be used
+      lb.addActionListener(e -> { Window w = SwingUtilities.getWindowAncestor(lb); if (w != null) w.dispose(); SwingUtilities.invokeLater(lessons); });
+      JPanel lp = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 3)); lp.setOpaque(false); lp.add(lb); right.add(lp);
+    }
+    right.add(east);
+    bar.add(right, BorderLayout.EAST);
+    Runnable show = () -> { boolean v = askOn == null || askOn.getAsBoolean(); if (east.isVisible() != v) { east.setVisible(v); bar.revalidate(); } };
+    show.run();
+    Timer t = new Timer(2000, e -> show.run()); t.start();   // follows the service's answer as the window refreshes
+    p.addHierarchyListener(e -> { if (!p.isDisplayable()) t.stop(); });
+    p.add(bar, BorderLayout.SOUTH);
     return p;
   }
 
