@@ -26,7 +26,7 @@ public final class Training {
    *  elements"): GMT's Late War and Suvorov armies, the designer's updated card faces (Updated Design or Custom), robust
    *  squares, Inspired Tacticians v6. */
   static final Map<String, String> VARIANT = new LinkedHashMap<>();
-  static { VARIANT.put("LATE_WAR", "var-01"); VARIANT.put("SUVOROV", "var-01"); VARIANT.put("UPDATED_FACES", "faces-01"); VARIANT.put("SQUARE_ADJ", "squares-01"); VARIANT.put("IT6", "it6-01"); }
+  static { VARIANT.put("LATE_WAR", "var-lw"); VARIANT.put("SUVOROV", "var-suv"); VARIANT.put("UPDATED_FACES", "faces-01"); VARIANT.put("SQUARE_ADJ", "squares-01"); VARIANT.put("IT6", "it6-01"); }
 
   /** The lessons this battle asks for, in the order to take them (only lessons the module has). */
   public static List<String> needed(Scenario s, boolean gmtDeck) { return needed(s, gmtDeck, Collections.emptySet(), Collections.emptyList()); }

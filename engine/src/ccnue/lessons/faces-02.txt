@@ -1,0 +1,29 @@
+# Course "Variants and options": the designer's updated Tactician cards and the Custom choice, with Generals, Marshals &
+# Tacticians (Mark, 22 Dec 2026: "Revisit for exp 5, and cover the two updated tactician cards and the \"Custom\" option
+# there"). Our own words.
+lesson: faces-02
+course: variants
+title: The designer's updated Tactician cards
+rules: Using the module: variants and options
+where: module
+
+step:
+open: browser
+say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
+say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
+wait: browser.select
+todo: Click a battle in the list.
+
+step:
+point: name:coach.browser.faces
+say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
+say: you tick the ones you want. Hover over a card's picture to read either face.
+wait: browser.faces
+todo: Choose <b>Custom</b> in the Card faces list.
+
+try:
+say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
+point: name:coach.browser.faces
+goal: seen browser.faces
+hint: The Card faces list is under the Command deck list, in the Cards box.
+success: Classic, Updated Design or your own mix: the cards play as their faces say.

@@ -81,7 +81,13 @@ with open(os.path.join(out, "upload.sh"), "w") as f:
 # edit engine/src/ccnue/lessons, rebuild, run lessons.sh)
 import zipfile
 ldir = os.path.join(vmod, "ccnue", "lessons")
+# for.txt: the module version the texts were written for; an older zip never covers a newer module's own lessons
+# (CCNUEModule.alphaLessonsFromCache; Mark, 22 Dec 2026, shorter lesson wording in 0.1.483)
+import re as _re
+_mod = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "vassal", "src", "ccnue", "vassal", "CCNUEModule.java"), encoding="utf-8").read()
+_ver = _re.search(r'public static final String VERSION = "([^"]*)"', _mod).group(1)
 with zipfile.ZipFile(os.path.join(out, "lessons.zip"), "w", zipfile.ZIP_DEFLATED) as z:
+    zi = zipfile.ZipInfo("for.txt", (2026, 12, 21, 0, 0, 0)); z.writestr(zi, _ver + "\n")
     for n in sorted(os.listdir(ldir)):
         if n.endswith(".txt"):
             zi = zipfile.ZipInfo(n, (2026, 12, 21, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED

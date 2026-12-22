@@ -59,6 +59,8 @@ gb-02
 gb-03
 scen-01
 faces-01
-var-01
+faces-02
+var-lw
+var-suv
 squares-01
 it6-01

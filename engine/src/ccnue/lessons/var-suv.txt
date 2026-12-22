@@ -1,0 +1,29 @@
+# Course "Variants and options": the Community Russian Suvorov army, its own lesson for when the Russians come (Mark,
+# 22 Dec 2026: "hold mentiond of Suvorov until the Russian expansion!"). Our own words.
+lesson: var-suv
+course: variants
+title: Army variant: the Suvorov Russians
+rules: Using the module: variants and options
+where: module
+
+step:
+open: browser
+say: The Community <b>Russian Suvorov</b> army changes some Russian units, for infantry trained in Suvorov's way. Its
+say: own player aid replaces the official one. Choose a battle with Russian units.
+wait: browser.select
+todo: Click a battle with Russian units.
+
+step:
+point: name:coach.browser.community
+say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+say: where Russian units fight, and each battle starts with it off.
+wait: browser.community
+todo: Open <b>Community rules…</b> in the Rules box.
+
+try:
+say: Tick <b>Russian Suvorov</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+say: own reference card.
+point: name:coach.browser.community
+goal: seen browser.variant
+hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Russian units if none is offered.
+success: Suvorov Russians: tick it for any battle where the Russians fight.

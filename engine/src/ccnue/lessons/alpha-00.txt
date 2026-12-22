@@ -10,44 +10,34 @@ where: module
 
 step:
 open: browser
-say: Welcome to the <b>12 Days of Christmas</b> trial of the module. Christmas Eve is for these lessons. Then, from
-say: Christmas Day, each day opens a game box: the Base Game, each expansion in turn, EPIC and the Grand Battles, each
-say: with a Community battle for the same army. From the ninth day, Community battles from every designer, and the
-say: variants: the designer's updated cards, the army variants, robust squares and Inspired Tacticians.
+say: Welcome to the <b>12 Days of Christmas</b> trial. Christmas Eve is for these lessons. From Christmas Day, each
+say: day opens a game box, from the Base Game to the Grand Battles, with a Community battle for the same army. From
+say: the ninth day come Community battles from every designer.
 
 step:
-say: Each day opens at midnight in Lapland, which is 10 pm the evening before in the UK. A day opens for you once its
-say: date has come <b>and</b> you have finished at least one battle of the day before (Christmas Day needs only the
-say: Christmas Eve lessons). Battles count when played with the module's secure dice, as they are by default. Missed a
-say: day? You can catch up at your own pace: each battle you finish opens the next day, as long as its date has come.
+say: Each day opens at midnight in Lapland (10 pm the evening before in the UK), once you have finished a battle of
+say: the day before. Missed a day? Each battle you finish opens the next one, so you can catch up.
 
 step:
 point: name:coach.browser.list
-say: The browser lists every battle of the 12 days, grouped by day. Search, the filters and every grouping find them
-say: all. A battle whose day has not opened for you shows only its name, date, armies and the day it opens: its map,
-say: tours and <b>Start</b> come when its day opens. <b>Roliça</b>, Christmas Day's battle, shows in full from
-say: tonight, so the lessons have a battle to look at: you can start it on Christmas Day.
+say: The browser lists every battle of the 12 days, by day. A battle shows in full once its day opens. <b>Roliça</b>
+say: shows in full now, for the lessons, and starts on Christmas Day.
 
 step:
-say: The <b>12 Days of Christmas</b> window opens first each time you start the module. It shows your calendar: what
-say: is open, what you have done and what opens next. <b>Tools › Alpha access…</b> opens it again at any time. It
-say: needs you signed in with Discord, so the server knows whose progress it is (deleted by 6 April 2027).
+say: The <b>12 Days of Christmas</b> window opens when the module starts, with your calendar. <b>Tools › Alpha
+say: access…</b> opens it again. Sign in with Discord so your progress is kept (until 6 April 2027).
 
 step:
-say: Before a battle that uses something new (the Tactician cards, another army's rules, an Epic battlefield, a
-say: variant) the module asks you to take the short lesson for it first. That is the training path the full release
-say: will have too.
+say: Before a battle that uses something new, the module offers its short lesson first.
 
 step:
-say: <b>Please tell us what you find.</b> In a game, press <b>F8</b> to write a comment on the action just made: it
-say: is reported at once. The <b>Feedback…</b> button, here in the browser and in every lesson, tells us what is
-say: unclear, wrong or missing in what you are looking at. <b>Help › Report an issue…</b> works at any time, and when
-say: you close a game the module offers to send a <b>test report</b> with its log. No GitHub account is needed.
+say: <b>Please tell us what you find.</b> In a game, press the speech bubble, <b>Comment on the last action</b>
+say: [Ctrl/Cmd+J]. Anywhere else, press <b>Feedback…</b> [Ctrl/Cmd+J]. <b>Help › Report an issue…</b> works at any
+say: time, and when you close a game you can send us its log.
 
 step:
-say: Playing in another language? If a word or sentence is wrong, choose <b>A translation is wrong</b> in Feedback…
-say: or Report an issue…: copy the words exactly as shown and write how they should read. Everything else, please, in
-say: English: the reports are read in English.
+say: Playing in another language? If a translation is wrong, choose <b>Translation</b> in Feedback… or Report an
+say: issue…, copy the words as shown and write how they should read. Please write everything else in English.
 
 try:
 say: Type <i>Epic</i> in the browser's <b>Search</b> box to find the Epic battles of the 12 days, then press

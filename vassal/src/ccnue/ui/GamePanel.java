@@ -761,7 +761,7 @@ public final class GamePanel extends JPanel {
         m.add(dbg);
         if (comment != null && gm.historySize() > 0) {   // a comment on the action just made (Mark, 15 Nov 2026)
           JMenuItem cm = new JMenuItem(I18n.t("ui.comment.menu")); cm.setToolTipText(Tip.wrap(I18n.t("ui.comment.menuTip")));
-          cm.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F8, v4Keys() ? InputEvent.SHIFT_DOWN_MASK : 0));
+          cm.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_J, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
           cm.addActionListener(ev -> comment.run());
           m.add(cm);
         }
@@ -986,7 +986,7 @@ public final class GamePanel extends JPanel {
   /** The host's header for the debug details (VASSAL: module, VASSAL, Java and OS versions, scenario). */
   /** The host's issue report (VASSAL: the shared UE issue tracker's CCN UE form), given the debug details; null stand-alone. */
   public static java.util.function.Consumer<String> reportIssue;
-  /** Comment on the last action (F8, the battlefield's comment button, More…): set by the module. */
+  /** Comment on the last action (Ctrl/Cmd+J, the battlefield's comment button, More…): set by the module. */
   public static Runnable comment;
   public static java.util.function.Supplier<String> debugHeader = () -> "CCN UE (stand-alone)";
   /** Run after each refresh (the module keeps VASSAL's own Undo button in step with this one). */
@@ -1431,16 +1431,18 @@ public final class GamePanel extends JPanel {
     if (handOver != null && handOver.covered()) return false;   // pass and play: nothing under the cover
     if (tourStep >= 0 || e.getID() != KeyEvent.KEY_PRESSED || !isShowing() || c.game() == null || c.game().historySize() == 0) return false;
     Window w = SwingUtilities.getWindowAncestor(this);
-    // F8: a comment on the last action, from the main window or the battlefield's own (Mark, 15 Nov 2026)
-    // (the v4 profile: Shift+F8, and F8 says where the comment went: v4's F8 paused the clocks)
-    if (e.getKeyCode() == KeyEvent.VK_F8 && comment != null && (w != null && w.isFocused() || BattlefieldWindow.isActive())) {
-      int f8 = e.getModifiersEx() & (InputEvent.CTRL_DOWN_MASK | InputEvent.META_DOWN_MASK | InputEvent.ALT_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK);
-      if (v4Keys() && f8 == 0) {   // v4's F8: pause (or start) the clocks; a game without clocks says so
+    // F8 holds the clocks in every look, as v4 and v5 did; the next step starts them again against the side the game
+    // waits on (PlayerClocks). A comment on the last action is Ctrl/Cmd+J, the speech bubble or More… (Mark, 22 Dec 2026:
+    // "F8 for hold the clock, like in v4 / v5"; F8 needs Fn on many keyboards). Shift+F8 still comments, as it did in the v4 look.
+    if (comment != null && (w != null && w.isFocused() || BattlefieldWindow.isActive())) {
+      int mods = e.getModifiersEx() & (InputEvent.CTRL_DOWN_MASK | InputEvent.META_DOWN_MASK | InputEvent.ALT_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK);
+      if (e.getKeyCode() == KeyEvent.VK_F8 && mods == 0) {   // a game without clocks says so
         Side any = c.game().active() == null ? Side.BOTTOM : c.game().active();
         if (c.clockText(any) != null) { c.toggleClocks(); repaintBars(); } else note(I18n.t("ui.v4keys.f8"));
         return true;
       }
-      if (f8 == (v4Keys() ? InputEvent.SHIFT_DOWN_MASK : 0)) { SwingUtilities.invokeLater(comment); return true; }
+      if (e.getKeyCode() == KeyEvent.VK_F8 && mods == InputEvent.SHIFT_DOWN_MASK
+          || e.getKeyCode() == KeyEvent.VK_J && mods == Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()) { SwingUtilities.invokeLater(comment); return true; }
     }
     // Undo and Redo keys from any of the module's windows (the battlefield's, the hand's, VASSAL's own with its chat:
     // cc-ue-issues #18, #19), not from a modal dialog, and not while typing (an empty chat line passes Ctrl/Cmd+Z and
