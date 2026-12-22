@@ -52,6 +52,7 @@ public class EpicPlay extends V4Play {
     cols = g.board.cols; rows = g.board.rows;
     startVassal();
     loadSetup();
+    iconic();
     seats();
     join();
     nameTags();
@@ -61,6 +62,26 @@ public class EpicPlay extends V4Play {
     if (Boolean.getBoolean("v4play.dump")) dump();
     replay();
     finishLog();
+  }
+
+  /** Epic v4's Iconic Commanders (Scenario Options: Napoleon's extra card in the deal, Kutuzov's) set as the UE game
+   *  plays them, so v4 deals what UE dealt (a bot game without the option: v4's set-ups have Napoleon on). */
+  void iconic() throws Exception {
+    boolean on = g.option("ICONIC");
+    boolean nap = on && sc.iconic.containsValue("NAPOLEON"), kut = on && sc.iconic.containsValue("KUTUZOV");
+    debug("iconic: UE option " + on + ", Napoleon " + nap + ", Kutuzov " + kut);
+    onEdt(() -> {
+      for (String[] kv : new String[][] { { "isNapoleon", String.valueOf(nap) }, { "setupNapoleon", String.valueOf(nap) }, { "isKutusov", String.valueOf(kut) }, { "setupKutusov", String.valueOf(kut) } }) {
+        for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+          if (kv[0].equals(mp.getConfigureName()) && !kv[1].equals(String.valueOf(mp.getPropertyValue()))) { debug("v4 " + kv[0] + " " + mp.getPropertyValue() + " -> " + kv[1]); mp.setPropertyValue(kv[1]); }
+      }
+      // Epic v4 4.0.8's Raab set-up leaves its Mother Russia option blank, not "-" (none), which holds the deal for a
+      // Mother Russia roll no army makes: its players pick "-" in Scenario Options, as here
+      if (sc.motherRussia.isEmpty())
+        for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+          if ("setupMR".equals(mp.getConfigureName()) && String.valueOf(mp.getPropertyValue()).isEmpty()) { debug("v4 setupMR blank -> -"); mp.setPropertyValue("-"); }
+      return null;
+    });
   }
 
   /** Acting as a side's player also means v4's own idea of who is at the keyboard: its side-change actions (the
@@ -221,7 +242,16 @@ public class EpicPlay extends V4Play {
   List<Msg> stepMsgs = new ArrayList<>();
   List<Card> stepRackBefore = new ArrayList<>();
   boolean saidThisStep(String key) { for (Msg m : stepMsgs) if (m.key.equals(key)) return true; return false; }
-  boolean dealt, played;
+  boolean dealt, played, turnBegun;
+  final Map<Side, List<Card>> dealDiscards = new EnumMap<>(Side.class);
+  final List<Card> dealtExtra = new ArrayList<>();
+  /** A card discarded from the hand after the deal, with the card's own Discard. */
+  void discardDealt(Side s, Card c) throws Exception {
+    as(s); showHand(s);
+    GamePiece card = cardIn(handMap(s), c);
+    if (card == null || keyNamed(card, "Discard") == null) { problem("the deal's discard: no " + c.title + " to discard in v4's " + v4side.get(s) + " Hand" + (card == null ? "" : " (" + describeKeys(card) + ")")); return; }
+    key(card, "Discard"); waitQuiet(500);
+  }
   Card handCard, rackCard;
   String scoutPlace;   // the section of this turn's Scout card
   final Map<Side, List<Card>> rackTurn = new EnumMap<>(Side.class);
@@ -243,7 +273,7 @@ public class EpicPlay extends V4Play {
     Card[] cs = g.epicCards();
     if (played || cs == null || handCard == null) return;
     for (int i = 0; i < cs.length; i++) if (cs[i] == null || g.epicPlace(i) == null) return;   // a card or a section still to choose
-    played = true;
+    played = true; turnBegun = true;
     turnCard = handCard;
     List<Integer> order = new ArrayList<>(); for (int i = 0; i < cs.length; i++) if (cs[i] != null) order.add(i);
     if (g.rackTakenFirst() != null || (cs.length > 1 && cs[0] == rackCard && cs[1] != rackCard)) Collections.reverse(order);
@@ -280,15 +310,32 @@ public class EpicPlay extends V4Play {
   /** v4's deal, steered to the UE game's hands, Tactician cards and Courier Rack. */
   void deal() throws Exception {
     Side first = sc.first != null ? sc.first : Side.BOTTOM;
-    List<String> cmd = new ArrayList<>(names(g.rack())), tac = new ArrayList<>();   // v4 deals the Courier Rack first, then the Move First side
-    for (Side s : new Side[] { first, first.other() }) { cmd.addAll(names(g.hand(s))); tac.addAll(tacNames(g.tacticianHand(s))); }
+    List<String> cmd = new ArrayList<>(names(g.rack())), tac = new ArrayList<>();   // v4 deals the Courier Rack first
+    // (the cards discarded since the deal, before any card is played: the deal's discards, Napoleon's side's; UE may
+    // have made them already, in the step that dealt)
+    Side nap = null; for (Map.Entry<Side, String> e : sc.iconic.entrySet()) if ("NAPOLEON".equals(e.getValue())) nap = e.getKey();
+    if (nap != null) for (Card c : g.discardPile()) if (!dealDiscards.getOrDefault(nap, Collections.emptyList()).contains(c)) { dealtExtra.add(c); dealDiscards.computeIfAbsent(nap, k -> new ArrayList<>()).add(c); }
+    // (v4 deals the Allies' hand, then the French's, whoever moves first: DrawAllies, then DrawFrench; EPIC03, French first)
+    Side allies = "Allies".equals(v4side.get(Side.TOP)) ? Side.TOP : Side.BOTTOM;
+    for (Side s : new Side[] { allies, allies.other() }) { cmd.addAll(names(g.hand(s))); cmd.addAll(names(dealDiscards.getOrDefault(s, Collections.emptyList()))); tac.addAll(tacNames(g.tacticianHand(s))); }
     steerStream(cmdDeck, cmd); steerStream(tacDeck, tac);
     as(first); showHand(first);
     GamePiece t = tag(first);
+    if (t != null && keyNamed(t, "Deal Cards (2 Player Game)") == null) {
+      // (a set-up with Corps Commanders' tags as well: the side's tag that offers the deal)
+      for (GamePiece v : pieces(map(MAIN))) if (String.valueOf(v.getProperty("BasicName")).startsWith("side ") && v4side.get(first).equals(v.getProperty("Side"))) {
+        debug("tag " + v.getProperty("BasicName") + " @" + v.getPosition() + ": " + describeKeys(v) + " dSetup=" + v.getProperty("dSetup") + " dStart=" + v.getProperty("dStart") + " Side=" + v.getProperty("Side") + " gActiveSide=" + v.getProperty("gActiveSide") + " setting " + v.getProperty("gAlliesSettingUp") + "/" + v.getProperty("gFrenchSettingUp") + " counts " + v.getProperty("gAlliesCount") + "/" + v.getProperty("gFrenchCount") + "/" + v.getProperty("zHandCount"));
+        if (keyNamed(v, "Deal Cards (2 Player Game)") != null) { t = v; break; }
+      }
+    }
+    if (t != null && keyNamed(t, "Deal Cards (2 Player Game)") == null) twoPlayers();
     if (t == null || keyNamed(t, "Deal Cards (2 Player Game)") == null) { problem("v4 offers no Deal Cards (" + (t == null ? "no tag" : describeKeys(t)) + ")"); return; }
     key(t, "Deal Cards (2 Player Game)");
     waitQuiet(1500);
     checkStreams("the deal"); checkSteered("the deal");
+    // the card a side discards after the deal (Napoleon, Iconic: one more, then one discarded), as UE's player chose
+    for (Map.Entry<Side, List<Card>> e : dealDiscards.entrySet()) for (Card c : e.getValue()) discardDealt(e.getKey(), c);
+    dealDiscards.clear();
     if (DEBUG) onEdt(() -> {
       for (Side s : Side.values()) for (GamePiece p : pieces(handMap(s))) {
         String by = null; for (GamePiece q = p; q instanceof Decorator; q = ((Decorator) q).getInner()) if (q instanceof Obscurable) by = String.valueOf(get(q, "obscuredBy"));
@@ -296,6 +343,29 @@ public class EpicPlay extends V4Play {
       }
       return null; });
     checkHands(); checkRack();
+  }
+
+  /** A set-up for more players (Raab, Möckern, Friedland: Corps Commanders' hands): Epic v4's Player Count set to 2, as
+   *  a C-i-C does before the deal ("2 Players"; the deal offers "Deal Cards (2 Player Game)" only then). */
+  void twoPlayers() throws Exception {
+    GamePiece tg = tag(sc.first != null ? sc.first : Side.BOTTOM);
+    GamePiece pc = (GamePiece) onEdt(() -> {   // (each hand window has its own count: the one beside the deal's tag)
+      GamePiece any = null;
+      for (VASSAL.build.module.Map m : VASSAL.build.module.Map.getMapList()) for (GamePiece p : pieces(m)) if (keyNamed(p, "2 Players") != null) { if (tg != null && m == tg.getMap()) return p; if (any == null) any = p; }
+      return any;
+    });
+    debug("deal tag on " + (tg == null || tg.getMap() == null ? null : tg.getMap().getMapName() + " @" + tg.getPosition() + " zone " + tg.getProperty(VASSAL.counters.BasicPiece.CURRENT_ZONE)) + "; 2 Players on " + onEdt(() -> { StringBuilder b = new StringBuilder();
+      for (VASSAL.build.module.Map m : VASSAL.build.module.Map.getMapList()) for (GamePiece p : pieces(m)) if (keyNamed(p, "2 Players") != null) b.append(m.getMapName()).append(" @").append(p.getPosition()).append(" zone ").append(p.getProperty(VASSAL.counters.BasicPiece.CURRENT_ZONE)).append("; ");
+      for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+        if (mp.getConfigureName().equals("zHandCount")) b.append(" zHandCount in ").append((mp.getAncestor() instanceof VASSAL.build.module.map.boardPicker.board.mapgrid.Zone ? ((VASSAL.build.module.map.boardPicker.board.mapgrid.Zone) mp.getAncestor()).getName() : String.valueOf(mp.getAncestor()))).append('=').append(mp.getPropertyValue());
+      return b.toString(); }));
+    if (pc == null) { debug("no Player Count piece offers 2 Players"); return; }
+    key(pc, "2 Players");
+    waitQuiet(1000);
+    debug("player count set to 2: " + onEdt(() -> { StringBuilder b = new StringBuilder();
+      for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+        if (mp.getConfigureName().matches("zHandCount|gHandCount|gAlliesCount|gFrenchCount|gStarted")) b.append(mp.getConfigureName()).append('=').append(mp.getPropertyValue()).append(' ');
+      return b.toString(); }) + " keys " + describeKeys(pc));
   }
 
   /** Epic v4's Scout widget, when its Scout card offers a special choice (Medellín's Guerrilla counter in place of the
@@ -352,6 +422,11 @@ public class EpicPlay extends V4Play {
   /** A scenario rule's random loss of a Command card (Medellín: the Spanish hand shrinks as their units fall, UE's
    *  log.handLoss): the hand's Special Actions "Discard a Command card", steered to the UE game's card. */
   @Override boolean lostOther(Side s, Card c, Action act) throws Exception {
+    if (act.type == Action.Type.CHOOSE_CARD && !turnBegun) {   // the deal's discard (Napoleon, Iconic)
+      if (!dealt) { dealDiscards.computeIfAbsent(s, k -> new ArrayList<>()).add(c); return true; }   // (made once v4 has dealt)
+      if (dealtExtra.remove(c)) return true;   // (discarded in v4 with the deal)
+      discardDealt(s, c); return true;
+    }
     if (!saidThisStep("log.handLoss")) return false;
     as(s); showHand(s);
     VASSAL.build.module.DoActionButton discard = null;
@@ -446,6 +521,23 @@ public class EpicPlay extends V4Play {
   @Override void marchMark(Piece p, GamePiece v) throws Exception {
     boolean leader = p.isLeader();
     if (leader && !p.detachOrdered && g.unitAt(p.hex) != null) return;
+    // the card's own Corps Command Star, dropped on the unit (Epic v4 lays three stars by the card in its section and
+    // counts those still there at the turn's end: three left = the Card Draw option, a Tactician card in lieu)
+    String place = p.orderIdx >= 0 ? g.epicPlace(p.orderIdx) : null;
+    String sec = place == null || place.equals("CIC") ? null : screen(p.side, place);
+    GamePiece star = null; StringBuilder seen = new StringBuilder();
+    for (GamePiece q : pieces(map(MAIN))) if ("March Move marker".equals(name(q))) {
+      Object qs = q.getProperty("Section"); seen.append(qs).append(' ');
+      if (sec == null ? star == null : sec.equals(String.valueOf(qs))) star = q;
+    }
+    if (star != null) {
+      final String id = star.getId();
+      move(Collections.singletonList(star), map(MAIN), v.getPosition());
+      waitQuiet(200);
+      GamePiece left = byId(id);
+      debug("march move " + p.label() + ": star of " + sec + " (stars " + seen.toString().trim() + ") -> TCstate " + v.getProperty("TCstate_Level") + (left != null && left.getMap() != null ? ", star still down" : ""));
+      if (!"1".equals(String.valueOf(v.getProperty("TCstate_Level")))) return;
+    } else debug("march move " + p.label() + ": no star for " + sec + " (stars " + seen.toString().trim() + ")");
     for (KeyCommand k : keys(v)) {
       String n = k.getName(); if (n == null || !n.startsWith("March Move")) continue;
       if (n.contains("(Leader)") != leader) continue;
@@ -614,8 +706,14 @@ public class EpicPlay extends V4Play {
     cmd.addAll(names(rackGained));   // v4 refills the Courier Rack after the draws
     if (!cmd.isEmpty()) steerStream(cmdDeck, cmd);   // as one stream: v4 draws the rack's three after a single shuffle
     List<String> tac = new ArrayList<>(tacNames(tacGained)), otherTac = tacNames(tacMissing(s.other()));
-    if (!otherTac.isEmpty() && !tac.isEmpty()) {   // Élan deals both sides one: Epic v4 deals the turn's own draws, then the other side's, then this side's
-      String last = tac.remove(tac.size() - 1); tac.addAll(otherTac); tac.add(last);
+    if (!otherTac.isEmpty() && !tac.isEmpty()) {
+      // Élan deals both sides one: Epic v4 deals the cards' own Tactician draws (this side's Élan card first), then the
+      // other side's, then this side's draws in lieu of March Moves (its End of Turn: Draw1TacticianCardActions, then
+      // DrawInLieuOfMarchMoves; Raab, French Élan with the Card Draw option elsewhere)
+      int stars = 0; for (Msg m : stepMsgs) if ((m.key.equals("log.starsDrawSide") || m.key.equals("log.starsDraw")) && m.args.length > 0 && m.args[0] == s) stars++;
+      int cut = Math.max(0, tac.size() - stars);
+      List<String> after = new ArrayList<>(tac.subList(cut, tac.size()));
+      tac = new ArrayList<>(tac.subList(0, cut)); tac.addAll(otherTac); tac.addAll(after);
     } else tac.addAll(otherTac);
     if (!tac.isEmpty()) steerStream(tacDeck, tac);
     debug("turn end of " + v4side.get(s) + ": draws " + gained + " + " + tacGained + ", rack " + rackNow);

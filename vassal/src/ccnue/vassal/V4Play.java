@@ -537,7 +537,23 @@ public class V4Play {
         if (score > bestScore) { best = v; bestScore = score; }
       }
     }
+    if (best == null && !p.isLeader()) best = fromPalette(p, label);
     return best;
+  }
+  /** A unit v4 keeps only in its piece palette (Epic v4's Cossacks, which Mother Russia brings on: its "Place Cossack"
+   *  takes them from Units & Leaders): a new counter from the palette slot of that name, not yet on any map. */
+  GamePiece fromPalette(Piece p, String label) {
+    VASSAL.build.widget.PieceSlot best = null; int bestScore = 1;
+    for (VASSAL.build.widget.PieceSlot ps : gm.getAllDescendantComponentsOf(VASSAL.build.widget.PieceSlot.class)) {
+      String n = String.valueOf(ps.getConfigureName()).toLowerCase(Locale.ROOT).replaceAll("\\s*\\(.*", "");
+      if (!n.startsWith(String.valueOf(p.nation).toLowerCase(Locale.ROOT))) continue;
+      int score = n.equals(label) ? 3 : label.contains(n) || n.contains(label) ? 2 : 0;
+      if (score > bestScore) { best = ps; bestScore = score; }
+    }
+    if (best == null) return null;
+    GamePiece np = VASSAL.counters.PieceCloner.getInstance().clonePiece(best.getPiece());
+    debug("from v4's palette: " + best.getConfigureName() + " for the arriving " + p.label());
+    return np;
   }
 
   // ====================================================================================================================
@@ -1203,6 +1219,7 @@ public class V4Play {
       as(p.side);
       int[] px = px(p.hex.c, p.hex.r);
       move(Collections.singletonList(v), map(MAIN), new Point(px[0], px[1]));
+      if (v.getId() != null) v4.put(p.id, v.getId());   // (a counter new from the palette has its id once placed)
       shownHex.put(p.id, p.hex);
       Object st = v.getProperty("Strength");
       if (!p.isLeader() && st != null && !String.valueOf(p.blocks).equals(String.valueOf(st))) problem(p.label() + " arrives with " + p.blocks + " blocks, v4's counter has " + st);
@@ -1466,7 +1483,9 @@ public class V4Play {
     List<GamePiece> want = new ArrayList<>();
     for (String w : wanted) {
       GamePiece hit = null; for (GamePiece p : list) if (!want.contains(p) && norm(name(p)).equals(norm(w))) { hit = p; break; }
-      if (hit == null) { problem("v4's " + d.getDeckName() + " has no " + w + " to draw (" + list.size() + " cards in it)"); return; }
+      // not in the deck yet: a shuffle before the reshuffle that brings it (Élan), left unsteered; checkStreams and the
+      // hand checks still catch a real miss (core's V4Driver.plan does the same from its next release)
+      if (hit == null) { debug("v4's " + d.getDeckName() + " has no " + w + " to draw yet (" + list.size() + " cards in it): shuffle unsteered"); return; }
       want.add(hit);
     }
     int n = list.size(), k = want.size();
