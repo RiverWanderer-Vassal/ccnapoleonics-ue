@@ -10,6 +10,7 @@
   copies (their end-of-turn actions as in standard games: Mark, 22 Dec 2026), Iron Will, Mother Russia counters and
   Cossacks, Garrisons, Iconic Commanders as the game's Scenario Options set them.
 - UE games export to Epic v4 logs (Tools), for the v4 player to replay.
+
 0.1.483 (22 Dec 2026) - 12 Days: F8 holds the clocks; Ctrl/Cmd+J comments; shorter lessons
 - F8 holds the clocks in every look, as in v4 and v5 (Mark: "F8 for hold the clock, like in v4 / v5"); the next action
   starts them again against the side the game waits on. A comment on the last action is now Ctrl/Cmd+J (also the
