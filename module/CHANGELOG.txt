@@ -1,6 +1,6 @@
 0.1.494 (22 Dec 2026) - Lessons in your language; the answers in one fixed spot; the game's questions are hard to miss
 - Lessons in the module's language (Mark: "given that we are headlining multi-language support, lessons in the selected
-  language are pretty important"): all 30 lessons of the 12 Days in Danish, German, Spanish, French, Italian,
+  language are pretty important"): all 66 lessons in Danish, German, Spanish, French, Italian,
   Japanese, Korean, Dutch, Polish and Chinese. A lesson, or a line of one, not yet translated shows in English.
 - 110 texts that showed in English in every language are now translated: the 12 Days window, Discord sign-in,
   Report an issue and feedback, the computer opponent's step bar and the roll preview. The build now fails if a
@@ -8,6 +8,8 @@
 - Translations: game terms that could mislead are fixed in 10 languages (battle back no longer named after the
   Counter-Attack card, Tactician cards named by their translated titles in prompts, one name each for the Command and
   Scout cards).
+- German: Befehlskarte for the Command card everywhere (Mark).
+- Inspired Tacticians lesson: it names the button as it reads, No Tactician card.
 - The answers in one fixed spot (Updated look; Mark: "yes buttons should be in fixed locations"): the question strip
   runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
   button) always last, and the strip's height never changes in a game, so the battlefield never moves. A long question
