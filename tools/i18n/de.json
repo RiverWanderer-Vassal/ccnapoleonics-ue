@@ -2907,7 +2907,7 @@
  "ui.comment.send": "Senden",
  "ui.comment.cancel": "Abbrechen",
  "ui.comment.reportNow": "Jetzt im Issue-Tracker melden (die Issue-Nummer erscheint im Chat)",
- "ui.comment.reportNowTip": "Sendet den Kommentar sofort als Issue an den öffentlichen Issue-Tracker der Module, mit einem Bild des Schlachtfelds; die Nummer erscheint im Chat. Ohne Häkchen bleibt der Kommentar nur im Chat und im Testbericht der Partie.",
+ "ui.comment.reportNowTip": "Sendet den Kommentar sofort als Issue an den öffentlichen Issue-Tracker der Module, mit einem Bild des Schlachtfelds und den bisherigen Zügen der Partie; die Nummer erscheint im Chat. Ohne Häkchen bleibt der Kommentar nur im Chat und im Testbericht der Partie.",
  "ui.comment.offline": "Gerade keine Verbindung zum Issue-Tracker: der Kommentar kommt in den Chat und den Testbericht dieser Partie.",
  "ui.comment.notSent": "Der Kommentar steht im Chat, konnte aber gerade nicht gemeldet werden ({0}): er geht mit dem Testbericht dieser Partie.",
  "ui.comment.kind.bug": "Ein Fehler",

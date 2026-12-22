@@ -139,7 +139,7 @@ final class ActionComments {
   /** The chat line naming the comment's issue, in English as the comment's own line (never a #comment line itself). */
   static String issueLine(int issue, String url, String idx) { return "Comment" + (idx == null ? "" : " [" + idx + "]") + " reported: issue #" + issue + " " + url; }
 
-  /** Sends the comment as an issue in the background, with a picture of the battlefield; the chat names the issue. */
+  /** Sends the comment as an issue in the background, with a picture of the battlefield and the game's actions; the chat names the issue. */
   static void report(CCNUEModule m, Game g, String kind, String action, String text, String idx) {
     String key; try { key = TestReports.key(g); } catch (RuntimeException e) { key = null; }
     java.util.Map<String, String> f = fields(BugReports.scenario(), key, kind, action, text, idx, BugReports.environment());
@@ -150,6 +150,10 @@ final class ActionComments {
       javax.imageio.ImageIO.write(m.flow.picture(g), "jpg", b);
       if (b.size() > 0 && b.size() <= 2_000_000) files.add(new ccue.vassal.ReportRelay.Attachment("battlefield.jpg", b.toByteArray()));
     } catch (Exception | Error e) { /* no picture: the words go on their own */ }
+    // the game so far, as the debug details of a problem report (every action, for replay; #157: Mark expects reports to
+    // carry the game). A zip holding one module text file: the only shape the relay takes besides pictures.
+    try { byte[] z = debugZip(ccnue.ui.GamePanel.debugText(g)); if (z.length <= 5 << 20) files.add(new ccue.vassal.ReportRelay.Attachment(GAME_ZIP, z)); }
+    catch (Exception | Error e) { /* no game text: the words and picture go on their own */ }
     String email = ccue.vassal.Feedback.rememberedEmail();
     Thread t = new Thread(() -> {
       ccue.vassal.ReportRelay.Result r = null; String why = null;
@@ -162,6 +166,18 @@ final class ActionComments {
       });
     }, "comment report");
     t.setDaemon(true); t.start();
+  }
+
+  /** The comment report's game file: a zip with the debug details (module, decision, last log lines, every action). */
+  static final String GAME_ZIP = "Game actions.zip", DEBUG_ENTRY = "Debug details.txt";
+  static byte[] debugZip(String text) throws java.io.IOException {
+    java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+    try (java.util.zip.ZipOutputStream z = new java.util.zip.ZipOutputStream(b, java.nio.charset.StandardCharsets.UTF_8)) {
+      z.putNextEntry(new java.util.zip.ZipEntry(DEBUG_ENTRY));
+      z.write(text.replace(System.getProperty("user.home", "\u0000"), "~").getBytes(java.nio.charset.StandardCharsets.UTF_8));   // the tracker is public
+      z.closeEntry();
+    }
+    return b.toByteArray();
   }
 
   /** The chat line for a comment (without the player's name, which VASSAL's chat puts in front). */

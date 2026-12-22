@@ -2907,7 +2907,7 @@
  "ui.comment.send": "Enviar",
  "ui.comment.cancel": "Cancelar",
  "ui.comment.reportNow": "Notificarlo ahora en el gestor de incidencias (su número va al chat)",
- "ui.comment.reportNowTip": "Envía el comentario al momento como incidencia al gestor público de los módulos, con una imagen del campo de batalla; su número va al chat. Desmárcalo para dejar el comentario solo en el chat y en el informe de prueba.",
+ "ui.comment.reportNowTip": "Envía el comentario al momento como incidencia al gestor público de los módulos, con una imagen del campo de batalla y las jugadas de la partida hasta ahora; su número va al chat. Desmárcalo para dejar el comentario solo en el chat y en el informe de prueba.",
  "ui.comment.offline": "Ahora no hay conexión con el gestor de incidencias: el comentario va al chat y al informe de prueba de esta partida.",
  "ui.comment.notSent": "El comentario está en el chat, pero no se pudo notificar ahora ({0}): irá con el informe de prueba de esta partida.",
  "ui.comment.kind.bug": "Un error",

@@ -2907,7 +2907,7 @@
  "ui.comment.send": "Send",
  "ui.comment.cancel": "Annullér",
  "ui.comment.reportNow": "Rapportér den nu i fejlsporingen (sagsnummeret kommer i chatten)",
- "ui.comment.reportNowTip": "Sender kommentaren straks som en sag i modulernes offentlige fejlsporing, med et billede af slagmarken; nummeret kommer i chatten. Fjern fluebenet for kun at have kommentaren i chatten og spillets testrapport.",
+ "ui.comment.reportNowTip": "Sender kommentaren straks som en sag i modulernes offentlige fejlsporing, med et billede af slagmarken og spillets træk indtil nu; nummeret kommer i chatten. Fjern fluebenet for kun at have kommentaren i chatten og spillets testrapport.",
  "ui.comment.offline": "Ingen forbindelse til fejlsporingen lige nu: kommentaren kommer i chatten og dette spils testrapport.",
  "ui.comment.notSent": "Kommentaren er i chatten, men kunne ikke rapporteres nu ({0}): den følger med dette spils testrapport.",
  "ui.comment.kind.bug": "En fejl",
