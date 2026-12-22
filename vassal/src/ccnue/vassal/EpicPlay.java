@@ -2,6 +2,7 @@
 package ccnue.vassal;
 
 import ccnue.engine.*;
+import ccnue.engine.Board.Hex;
 import ccue.engine.Msg;
 import ccue.engine.Side;
 import java.awt.Point;
@@ -59,6 +60,7 @@ public class EpicPlay extends V4Play {
     markerHome();
     beginLog();
     setUpSides();
+    for (Combat.Roll r : g.rolls) if (r.title != null && r.title.key.equals("roll.motherRussia")) motherRussia(r);   // rolled in the opening step
     if (Boolean.getBoolean("v4play.dump")) dump();
     replay();
     finishLog();
@@ -157,6 +159,78 @@ public class EpicPlay extends V4Play {
       sendKey(t, "clickSetup");
     }
     chatDebug();
+  }
+
+  /** The pre-battle Mother Russia roll: Epic v4's "Mother Russia!" on the side's Paper Strength store (which holds the
+   *  deal until it is rolled); the blocks, Cossacks and field works it brings follow as the UE game placed them. */
+  final Set<Combat.Roll> mrDone = Collections.newSetFromMap(new IdentityHashMap<>());
+  void motherRussia(Combat.Roll r) throws Exception {
+    if (!mrDone.add(r)) return;
+    GamePiece store = null;
+    for (GamePiece p : pieces(map(MAIN))) if (keyNamed(p, "Mother Russia!") != null && (store == null || v4side.get(r.side).equals(p.getProperty("Side")))) store = p;
+    if (store == null || keyNamed(store, "Mother Russia!") == null) { problem("Epic v4 offers no Mother Russia roll for " + v4side.get(r.side) + (store == null ? "" : " (" + describeKeys(store) + ")")); return; }
+    as(r.side);
+    debug("Mother Russia store " + store.getProperty("BasicName") + " stock " + store.getProperty("stockCnt") + ", UE rolls " + r.faces);
+    for (Types.Face f : r.faces) rng.queue.add(face(f));
+    key(store, "Mother Russia!");
+    waitQuiet(800);
+    checkSteered("the Mother Russia roll " + r.faces);
+  }
+
+  /** A Mother Russia result, with Epic v4's own counters from the roll (each shows its die: RuLN3 infantry, RuFA3
+   *  artillery, CAV cavalry, XSW sabre, FLG flag, the flag being any of them): dropped on the unit for a block, on the
+   *  empty hex for a Cossack (a flag then takes its "Cossack" command), on the unit's hex for field works. */
+  void mrResult(Msg m) throws Exception {
+    Piece p = m.key.equals("log.motherRussiaWorks") ? null : piece(m.args[0]);
+    Side side = p != null ? p.side : (Side) m.args[0];
+    String want; Point at; GamePiece unit = null;
+    if (m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks")) {
+      Hex h = (Hex) m.args[1]; int[] px = px(h.c, h.r); at = new Point(px[0], px[1]);
+      want = m.key.equals("log.motherRussiaCossack") ? "CAV" : "XSW";
+    } else {
+      unit = v4.get(p.id) == null ? null : byId(v4.get(p.id));
+      if (unit == null) { problem("Mother Russia: no v4 counter for " + p.label()); return; }
+      at = unit.getPosition();
+      want = "1".equals(String.valueOf(unit.getProperty("ART"))) ? "RuFA3" : "RuLN3";
+    }
+    GamePiece counter = null;
+    for (GamePiece q : pieces(map(MAIN))) if ("Paper Strength counter".equals(name(q))) {
+      String cn = String.valueOf(q.getProperty("custom_Name"));
+      if (cn.equals(want)) { counter = q; break; }
+      if (cn.equals("FLG") && counter == null) counter = q;
+    }
+    if (counter == null) { problem("Mother Russia: no Epic v4 counter from the roll for " + (p != null ? p.label() : "the field works") + " (" + want + ")"); return; }
+    boolean flag = "FLG".equals(String.valueOf(counter.getProperty("custom_Name")));
+    String cid = counter.getId();
+    as(side);
+    Set<String> before = new HashSet<>(); for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null) before.add(q.getId());
+    move(Collections.singletonList(counter), map(MAIN), at);
+    waitQuiet(400);
+    GamePiece still = byId(cid);
+    if (still != null && still.getMap() != null && flag) {   // a flag: its command for the result
+      String k = want.equals("CAV") ? "Cossack" : want.equals("XSW") ? "Fieldworks" : "Paper Strength";
+      if (keyNamed(still, k) != null) { key(still, k); waitQuiet(400); }
+    }
+    still = byId(cid);
+    if (still != null && still.getMap() != null) problem("Mother Russia: Epic v4's " + counter.getProperty("custom_Name") + " counter stayed on the battlefield (" + describeKeys(still) + ")");
+    if (m.key.equals("log.motherRussiaCossack")) {
+      for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && name(q).contains("Cossack") && Math.abs(q.getPosition().x - at.x) < 20 && Math.abs(q.getPosition().y - at.y) < 20) {
+        v4.put(p.id, q.getId()); shownBlocks.put(p.id, p.blocks); shownHex.put(p.id, p.hex);
+        debug("Mother Russia: Cossack placed at " + at);
+      }
+      if (!v4.containsKey(p.id)) problem("Mother Russia: no Cossack unit came of Epic v4's counter at " + p.hex);
+    } else if (p != null) {
+      shownBlocks.put(p.id, p.blocks);
+      GamePiece now = byId(v4.get(p.id));
+      if (now == null || now.getMap() == null) {   // Epic v4 replaces the unit with its Mother Russia counter (one block more)
+        now = null;
+        for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && name(q).equals(name(unit)) && Math.abs(q.getPosition().x - at.x) < 5 && Math.abs(q.getPosition().y - at.y) < 5) now = q;
+        if (now == null) { problem("Mother Russia: " + p.label() + "'s Epic v4 counter went and none came in its place"); return; }
+        v4.put(p.id, now.getId());
+      }
+      Object st = now.getProperty("Strength");
+      debug("Mother Russia: " + p.label() + " now " + st + " in v4, " + p.blocks + " in UE" + (p.paperMarker ? " (marker)" : ""));
+    }
   }
 
   /** Epic v4's Dice Tray buttons: x1 to x16. */
@@ -293,10 +367,31 @@ public class EpicPlay extends V4Play {
     for (int i = 0; i < 20 && keyNamed(card, k) == null; i++) waitQuiet(250);   // v4 still settling the last card's play
     if (keyNamed(card, k) == null) for (KeyCommand kc : keys(card))   // Counter-attack copying a multi-section card: Epic v4 plays it to a C-i-C slot
       if (kc.getName() != null && (kc.getName().startsWith("Play to CiC") || kc.getName().startsWith("Play for CiC"))) { debug(c.title + ": " + kc.getName() + " for " + k); k = kc.getName(); break; }
+    if (keyNamed(card, k) == null && !"CIC".equals(place)) {
+      // no play command offered (a first-turn Counter-attack, nothing to copy: Epic v4 hides its plays): the player drags
+      // the card to the section's card zone, as here
+      Point at = zoneCentre("Cmd" + screen(s, place));
+      if (at == null) { problem(c.title + " in v4's " + m.getMapName() + " has no \"" + k + "\" and v4 has no card zone for " + place + " (" + describeKeys(card) + ")"); return; }
+      move(Collections.singletonList(card), map(MAIN), at);
+      waitQuiet(500);
+      debug("dragged " + c.title + " from " + m.getMapName() + " to " + place + " at " + at);
+      return;
+    }
     if (keyNamed(card, k) == null) { problem(c.title + " in v4's " + m.getMapName() + " has no \"" + k + "\" (" + describeKeys(card) + ")"); return; }
     key(card, k);
     waitQuiet(500);
     debug("played " + c.title + " from " + m.getMapName() + ": " + k);
+  }
+  /** The middle of a named zone of the main map's board (Epic v4's card zones, CmdLeft and so on). */
+  Point zoneCentre(String name) throws Exception {
+    return (Point) onEdt(() -> {
+      for (VASSAL.build.module.map.boardPicker.Board b : map(MAIN).getBoards()) {
+        if (!(b.getGrid() instanceof VASSAL.build.module.map.boardPicker.board.ZonedGrid)) continue;
+        for (VASSAL.build.module.map.boardPicker.board.mapgrid.Zone z : ((VASSAL.build.module.map.boardPicker.board.ZonedGrid) b.getGrid()).getZonesList())
+          if (name.equals(z.getName())) { java.awt.Rectangle r = z.getBounds(); return new Point((int) r.getCenterX(), (int) r.getCenterY()); }
+      }
+      return null;
+    });
   }
   /** v4's command for a section: its screen side (the top player's Left is the screen's right). */
   String playKey(Side s, String place) {
@@ -553,6 +648,7 @@ public class EpicPlay extends V4Play {
    *  its defence die with the counter's "Roll to Defend"; Epic v4 then removes the counter on a sabre or cancels the
    *  card. Without the separate roll option UE logs play and roll as one line: the counter goes down just before. */
   @Override void otherMsg(Msg m) throws Exception {
+    if (m.key.equals("log.motherRussiaBlock") || m.key.equals("log.motherRussiaMarker") || m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks")) { mrResult(m); return; }
     if (m.key.equals("log.guerrillaPlayed") && m.args.length > 1 && m.args[0] instanceof Side) guerrillaCounter((Side) m.args[0], m.args[1]);
   }
   GamePiece gaCounter; boolean gaStopped;
@@ -585,6 +681,7 @@ public class EpicPlay extends V4Play {
       if (lurDone.contains(r)) checkSteered("the Leader Unit Reform roll " + r.faces); else lurRoll = r;
       return;
     }
+    if (r.title != null && r.title.key.equals("roll.motherRussia")) { motherRussia(r); return; }
     if (r.title == null || !r.title.key.equals("roll.guerrilla")) { super.roll(r); return; }
     if (gaCounter == null || byId(gaCounter.getId()) == null) {
       Object target = null;   // the card, from the roll's own log line (play and roll in one line)
