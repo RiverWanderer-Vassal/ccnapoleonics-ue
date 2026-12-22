@@ -33,7 +33,7 @@ public final class V4Room {
   }
 
   void run(Path v4mod, String name, String roomName, Path out, Path stop) throws Exception {
-    V4Play p = new V4Play(null, v4mod, out, System.out);
+    V4Play p = V4Play.forModule(null, v4mod, out, System.out);   // (Epic v4's own player for an Epic v4 module)
     p.playerName.put(Side.BOTTOM, name); p.playerName.put(Side.TOP, name);
     // the player's own Vassal password (Mark, 8 Dec 2026: the legacy settings), so v4 knows them as the side they hold;
     // handed over in a private file that is read once and deleted, never on the command line or in any output
@@ -82,6 +82,7 @@ public final class V4Room {
       p.deckWanted = r0.game.deckName();
       p.hostScenario(r0.game.scenario.code, p.wizardSide, name);
       ownCommands(gm, live);
+      if (!p.handHeld(p.hostSide)) p.hostSeat();
       // (a game under way, this side's hand already drawn: it goes on from where it stands, no Draw: Mark's test, 21 Dec 2026)
       say("seated " + p.wizardSide + " " + r0.game.scenario.code + (p.handHeld(p.hostSide) ? " dealt" : ""));
     }
@@ -210,6 +211,7 @@ public final class V4Room {
       p.loadSetup();
     }
     p.chooseDeck();
+    p.hostSeat();
     say("hosting " + code);
   }
 

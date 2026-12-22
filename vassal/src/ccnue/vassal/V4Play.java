@@ -160,6 +160,19 @@ public class V4Play {
     for (Side s : Side.values()) { playerName.put(s, s == hostSide ? name : v4side.get(s) + " player"); playerId.put(s, s == hostSide ? secret : "ue-" + v4side.get(s).toLowerCase(Locale.ROOT)); }
   }
 
+  /** Hosting or joining a live room: this side sits down as a player of that module does (EpicPlay: its C-i-C's seat
+   *  and set-up); v4.2.11 needs nothing more than the seat. */
+  void hostSeat() throws Exception {}
+  /** The player for a v4 module: Epic v4's own (EpicPlay) or v4.2.11's. */
+  static V4Play forModule(Path ueLog, Path v4mod, Path out, PrintStream say) {
+    boolean epic = false;
+    try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(v4mod.toFile())) {
+      java.util.zip.ZipEntry e = z.getEntry("moduledata");
+      if (e != null) epic = ccnue.legacy.V5Export.Target.of(new String(z.getInputStream(e).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)) == ccnue.legacy.V5Export.Target.EPIC_V4;
+    } catch (IOException ignored) { }
+    return epic ? new EpicPlay(ueLog, v4mod, out, say) : new V4Play(ueLog, v4mod, out, say);
+  }
+
   /** Hosting: the UE player's opening hand, drawn with v4's own buttons and v4's own shuffle (the room's game is the
    *  truth; the v4 player draws their own hand on joining, as v4 players do). */
   void hostOpeningHand() throws Exception {

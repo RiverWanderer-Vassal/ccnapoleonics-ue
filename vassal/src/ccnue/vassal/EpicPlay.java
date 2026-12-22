@@ -372,7 +372,7 @@ public class EpicPlay extends V4Play {
     for (Msg m : stepMsgs) if (m.key.equals("log.starsUnused") && m.args.length > 1 && m.args[1] instanceof Card) starsUnusedBy.add((Card) m.args[1]);
     stepRackBefore = new ArrayList<>(rackBefore);
     msgsSeen = msgs.size();
-    if (deal && !dealt) { dealt = true; deal(); }
+    if (deal && !dealt) { dealt = true; if (bridgeSide == null) deal(); }   // (a live room: dealt in v4 by the side that moves first, hostOpeningHand)
     // the cards of this turn, as they leave the hand and the rack
     List<Card> fromHand = minus(handsBefore.get(actor), g.hand(actor)), fromRack = minus(rackBefore, g.rack());
     if (act.type == Action.Type.PLAY_CARD && fromHand.size() == 1) { turnCard = handCard = fromHand.get(0); turnStartHand = new ArrayList<>(handsBefore.get(actor)); }
@@ -471,19 +471,7 @@ public class EpicPlay extends V4Play {
     Side allies = "Allies".equals(v4side.get(Side.TOP)) ? Side.TOP : Side.BOTTOM;
     for (Side s : new Side[] { allies, allies.other() }) { cmd.addAll(names(g.hand(s))); cmd.addAll(names(dealDiscards.getOrDefault(s, Collections.emptyList()))); tac.addAll(tacNames(g.tacticianHand(s))); }
     steerStream(cmdDeck, cmd); steerStream(tacDeck, tac);
-    as(first); showHand(first);
-    GamePiece t = tag(first);
-    if (t != null && keyNamed(t, "Deal Cards (2 Player Game)") == null) {
-      // (a set-up with Corps Commanders' tags as well: the side's tag that offers the deal)
-      for (GamePiece v : pieces(map(MAIN))) if (String.valueOf(v.getProperty("BasicName")).startsWith("side ") && v4side.get(first).equals(v.getProperty("Side"))) {
-        debug("tag " + v.getProperty("BasicName") + " @" + v.getPosition() + ": " + describeKeys(v) + " dSetup=" + v.getProperty("dSetup") + " dStart=" + v.getProperty("dStart") + " Side=" + v.getProperty("Side") + " gActiveSide=" + v.getProperty("gActiveSide") + " setting " + v.getProperty("gAlliesSettingUp") + "/" + v.getProperty("gFrenchSettingUp") + " counts " + v.getProperty("gAlliesCount") + "/" + v.getProperty("gFrenchCount") + "/" + v.getProperty("zHandCount"));
-        if (keyNamed(v, "Deal Cards (2 Player Game)") != null) { t = v; break; }
-      }
-    }
-    if (t != null && keyNamed(t, "Deal Cards (2 Player Game)") == null) twoPlayers();
-    if (t == null || keyNamed(t, "Deal Cards (2 Player Game)") == null) { problem("v4 offers no Deal Cards (" + (t == null ? "no tag" : describeKeys(t)) + ")"); return; }
-    key(t, "Deal Cards (2 Player Game)");
-    waitQuiet(1500);
+    if (!pressDeal(first)) return;
     checkStreams("the deal"); checkSteered("the deal");
     // the card a side discards after the deal (Napoleon, Iconic: one more, then one discarded), as UE's player chose
     for (Map.Entry<Side, List<Card>> e : dealDiscards.entrySet()) for (Card c : e.getValue()) discardDealt(e.getKey(), c);
@@ -495,6 +483,63 @@ public class EpicPlay extends V4Play {
       }
       return null; });
     checkHands(); checkRack();
+  }
+  /** Epic v4's "Deal Cards (2 Player Game)", pressed by the side that moves first; false when v4 offers none. */
+  boolean pressDeal(Side first) throws Exception {
+    as(first); showHand(first);
+    GamePiece t = tag(first);
+    if (t != null && keyNamed(t, "Deal Cards (2 Player Game)") == null) {
+      // (a set-up with Corps Commanders' tags as well: the side's tag that offers the deal)
+      for (GamePiece v : pieces(map(MAIN))) if (String.valueOf(v.getProperty("BasicName")).startsWith("side ") && v4side.get(first).equals(v.getProperty("Side"))) {
+        debug("tag " + v.getProperty("BasicName") + " @" + v.getPosition() + ": " + describeKeys(v) + " dSetup=" + v.getProperty("dSetup") + " dStart=" + v.getProperty("dStart") + " Side=" + v.getProperty("Side") + " gActiveSide=" + v.getProperty("gActiveSide") + " setting " + v.getProperty("gAlliesSettingUp") + "/" + v.getProperty("gFrenchSettingUp") + " counts " + v.getProperty("gAlliesCount") + "/" + v.getProperty("gFrenchCount") + "/" + v.getProperty("zHandCount"));
+        if (keyNamed(v, "Deal Cards (2 Player Game)") != null) { t = v; break; }
+      }
+    }
+    if (t != null && keyNamed(t, "Deal Cards (2 Player Game)") == null) twoPlayers();
+    if (t == null || keyNamed(t, "Deal Cards (2 Player Game)") == null) { problem("v4 offers no Deal Cards (" + (t == null ? "no tag" : describeKeys(t)) + ")"); return false; }
+    key(t, "Deal Cards (2 Player Game)");
+    waitQuiet(1500);
+    return true;
+  }
+
+  // ====================================================================================================================
+  // a live Epic v4 room (the bridge): each player sits down, sets up and (the side that moves first) deals, as in v4
+
+  /** This side's C-i-C takes his seat as an Epic v4 player does on joining (v4's joinActions) and confirms the side's
+   *  set-up on its tag ("click to set up"). The room's game is the truth: v4's own Scenario Options stand. */
+  @Override void hostSeat() throws Exception {
+    Side s = hostSide; as(s);
+    onEdt(() -> { gm.fireKeyStroke(VASSAL.tools.NamedKeyStroke.of("joinActions")); return null; });
+    waitQuiet(800);
+    markerHome();
+    confirmSetup(s);
+    if (!sc.motherRussia.isEmpty()) note("Mother Russia is rolled in Epic v4 by each side's player");
+    note("took the seat of " + v4side.get(s) + " and set its side up");
+  }
+  /** The side's "click to set up" on its tag, while the tag still asks for it. */
+  void confirmSetup(Side s) throws Exception {
+    as(s);
+    GamePiece t = (GamePiece) onEdt(() -> tag(s));
+    Object d = t == null ? null : t.getProperty("dSetup");
+    if (d != null && String.valueOf(d).contains("SETUP")) sendKey(t, "clickSetup");
+    debug("set-up of " + v4side.get(s) + ": " + d + " -> " + (t == null ? null : t.getProperty("dSetup")));
+  }
+  /** Epic v4 has one deck, so no choice on a set-up screen. */
+  @Override void chooseDeck() { note("Epic v4 plays its own deck"); }
+  /** The deal: Epic v4 deals both hands and the Courier Rack at once, by the side that moves first, once both sides are
+   *  set up (the other player sits down and sets up first). */
+  @Override void hostOpeningHand() throws Exception {
+    Side first = sc.first != null ? sc.first : Side.BOTTOM;
+    if (handHeld(hostSide)) { note("the hands are already dealt in the room's game"); return; }
+    confirmSetup(hostSide);   // (a set-up confirmed before the other player came in may not have held)
+    if (hostSide != first) { note("the deal is the " + v4side.get(first) + " C-i-C's, in Epic v4"); return; }
+    for (int i = 0; i < 1200; i++) {   // (up to ten minutes for the other side's set-up)
+      GamePiece o = (GamePiece) onEdt(() -> tag(first.other()));
+      Object d = o == null ? null : o.getProperty("dSetup");
+      if (o != null && (d == null || !String.valueOf(d).contains("SETUP"))) break;
+      Thread.sleep(500);
+    }
+    if (pressDeal(first)) note("dealt the hands and the Courier Rack");
   }
 
   /** A set-up for more players (Raab, Möckern, Friedland: Corps Commanders' hands): Epic v4's Player Count set to 2, as

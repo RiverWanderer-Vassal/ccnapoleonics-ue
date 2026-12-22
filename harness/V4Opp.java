@@ -32,7 +32,7 @@ public class V4Opp {
     Path v4mod = Paths.get(a[0]); String room = a[1], server = a[2], side = a[3], code = a[4];
     Random rnd = new Random(a.length > 5 ? Long.parseLong(a[5]) : 7);
     Path tmp = Files.createTempDirectory("v4opp");
-    V4Play p = new V4Play(null, v4mod, tmp.resolve("opp.vlog"), System.out);
+    V4Play p = V4Play.forModule(null, v4mod, tmp.resolve("opp.vlog"), System.out);
     String name = "v4 opponent";
     p.secret = "v4opp-" + Long.toHexString(System.nanoTime());
     p.hostScenario(code, side, name);
@@ -47,7 +47,7 @@ public class V4Opp {
     for (int i = 0; i < 150 && !sc.isConnected(); i++) Thread.sleep(200);
     if (!sc.isConnected()) throw new IOException("could not connect");
     if (System.getProperty("v4opp.host") != null) { V4Room.host(p, sc, room, code); V4Room.lock(p, sc, false); }   // the v4 player opens the room and sets the battle up (UE plays in it)
-    else V4Room.join(p, sc, room);
+    else { V4Room.join(p, sc, room); p.as(p.hostSide); p.hostSeat(); }
     p.bridgeSide = p.hostSide; p0side = p.hostSide;
     p.as(p.hostSide);
     p.hostOpeningHand();
