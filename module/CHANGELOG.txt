@@ -1,3 +1,10 @@
+0.1.479 (22 Dec 2026) - 12 Days: Anyone up for a game?
+- "Anyone up for a game?" at the right of the bar under the 12 Days banner (Mark: "build it now, we can always
+  disable it if there are problems"): choose an open day's battle (or any), your side and a note, and the ask is posted
+  in #anyone-up-for-a-game on the Commands & Colors Discord server with your Discord name. It comes down after two
+  hours, when someone comes into the room of the game you host, when you take it down, or when you ask again. One ask
+  every five minutes. The server can switch it off at any time: the button then goes from the window.
+
 0.1.478 (22 Dec 2026) - 12 Days: Join a game from the calendar
 - The 12 Days of Christmas window has a "Join a game" button beside Refresh: it opens the module's Join, to join
   another player's game without going through the scenario browser (Mark: "I think we'll need a join button here").
