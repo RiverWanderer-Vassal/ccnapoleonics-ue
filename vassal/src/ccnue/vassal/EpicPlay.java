@@ -872,8 +872,8 @@ public class EpicPlay extends V4Play {
     List<String> tac = new ArrayList<>(tacNames(tacGained)), otherTac = tacNames(tacMissing(s.other()));
     if (!otherTac.isEmpty() && !tac.isEmpty()) {
       // Élan deals both sides one: Epic v4 deals the cards' own Tactician draws, then Élan's, the French's then the
-      // Allies' whoever played it (Raab: French Élan, French first; Eggmühl: Austrian Élan, French first), then this
-      // side's draws in lieu of March Moves (its End of Turn: Draw1TacticianCardActions, then DrawInLieuOfMarchMoves)
+      // Allies' whoever played it (Raab: French Élan, French first; Eggmühl: Austrian Élan, French first), after this
+      // side's draws in lieu of March Moves (its End of Turn: Draw1TacticianCardActions, DrawInLieuOfMarchMoves, then the close-out)
       int stars = 0; for (Msg m : stepMsgs) if ((m.key.equals("log.starsDrawSide") || m.key.equals("log.starsDraw")) && m.args.length > 0 && m.args[0] == s) stars++;
       int cut = Math.max(0, tac.size() - stars);
       List<String> own = new ArrayList<>(tac.subList(0, cut)), after = new ArrayList<>(tac.subList(cut, tac.size()));
@@ -886,8 +886,8 @@ public class EpicPlay extends V4Play {
       List<String> ownElan = new ArrayList<>(own.subList(pos, Math.min(own.size(), pos + otherTac.size())));
       List<String> icon = new ArrayList<>(own); for (String x : ownElan) icon.remove(x);
       tac = new ArrayList<>(icon);
+      tac.addAll(after);   // (End of Turn Phase 2: DrawInLieuOfMarchMoves, then EndTurnResets, whose close-out deals Élan's: Raab, 22 Dec 2026)
       if ("French".equals(v4side.get(s))) { tac.addAll(ownElan); tac.addAll(otherTac); } else { tac.addAll(otherTac); tac.addAll(ownElan); }
-      tac.addAll(after);
     } else tac.addAll(otherTac);
     for (int i = 0; i < zoneDrawLost && !tac.isEmpty() && otherTac.isEmpty(); i++) tac.remove(0);   // drawn below (tacticianDrawsLeft)
     if (!tac.isEmpty()) steerStream(tacDeck, tac);

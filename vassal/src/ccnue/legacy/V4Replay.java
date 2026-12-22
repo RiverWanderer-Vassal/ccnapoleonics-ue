@@ -495,7 +495,7 @@ public final class V4Replay {
   /** Applied if the engine takes it, silently refused if not. */
   boolean quiet(Action a) { try { g.apply(a); return true; } catch (RuntimeException e) { return false; } }
   boolean tryApply(Action a) {
-    if (System.getProperty("v4.watch") != null) { Piece w = g.piece(Integer.getInteger("v4.watch")); Hex before = w == null ? null : w.hex; Decision wd = g.decision(); String wk = wd == null ? "-" : wd.kind + " " + (wd.msg == null ? "" : wd.msg.key) + " " + wd.side + " " + wd.pieces; boolean ok = tryApply0(a); if (w != null && !java.util.Objects.equals(before, w.hex)) System.out.println("    WATCH #" + w.id + " " + before + " -> " + w.hex + " by " + a.encode() + " ok " + ok + " at " + wk); return ok; }
+    if (System.getProperty("v4.watch") != null) { Piece w = g.piece(Integer.getInteger("v4.watch")); Hex before = w == null ? null : w.hex; Decision wd = g.decision(); String wk = wd == null ? "-" : wd.kind + " " + (wd.msg == null ? "" : wd.msg.key) + " " + wd.side + " " + wd.pieces; boolean ok = tryApply0(a); if (w != null && !java.util.Objects.equals(before, w.hex)) System.out.println("    WATCH #" + w.id + " " + before + " -> " + w.hex + " by " + a.encode() + " ok " + ok + " at " + wk + " log " + (cur == null ? "" : logHex(w, cur.from - 1) + "/" + logHex(w, cur.moveEnd) + "/" + logHex(w, cur.to) + " T" + cur.v4side + cur.number)); return ok; }
     return tryApply0(a);
   }
   boolean tryApply0(Action a) {
@@ -669,7 +669,8 @@ public final class V4Replay {
     }
     // v4.2.x prints the Classic faces of Short Supply and Call Forward Reserves (an attached Leader goes with a short
     // supplied unit; reserves onto a hex with no terrain, next to a friendly Leader or onto a lone one): judged by them
-    if (!conv.options.contains("CLASSIC_CARDS")) conv.options.add("CLASSIC_CARDS");
+    // (Epic v4 4.0.7+ carries GMT's 2026 cards, with the updated faces: judged by those)
+    if (!log.epic && !conv.options.contains("CLASSIC_CARDS")) conv.options.add("CLASSIC_CARDS");
     // the optional Grand Battery rule (base deck), when the log forms one
     if (!conv.options.contains("GRAND_BATTERY")) for (V4Turns.Ev e : log.events) if (e.text != null && e.text.contains("to Grand Battery attack")) { conv.options.add("GRAND_BATTERY"); break; }
     note("options " + conv.options);
@@ -753,6 +754,9 @@ public final class V4Replay {
         if (n > 0) for (int i = n; i < sc.tactician.getOrDefault(s, 0) && !fill.isEmpty(); i++) wantTacs.add(fill.pollFirst());
       }
     }
+    // (Epic v4: Mother Russia's dice, rolled before the deal, and the paper blocks and Cossacks the log put down)
+    final int mrAt = before;
+    if (log.epic) for (V4Turns.Ev e : log.events) if (e.kind == V4Turns.Kind.ROLL && e.step <= mrAt && !e.faces.isEmpty() && (turns.isEmpty() || e.step < turns.get(0).from)) { dice.addAll(e.faces); segs.addLast(new int[] { e.faces.size(), 0 }); }
     if (live) {
       // a live game (the bridge, the watcher): flags a unit could ignore are always the player's own question, as in v4.
       // A game read from a log asks them (the log answers); the UE player's game, replaying the same history without the
@@ -764,7 +768,7 @@ public final class V4Replay {
       g.apply(new Action(Action.Type.CONCEDE, args.toArray(new String[0])));
     } else g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
     // pre-battle steps (Mother Russia and the like): answered as passively as the rules allow
-    for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = dealDiscard(g.decision()); if (a == null) a = guerrillaSection(g.decision()); if (a == null) a = passive(g.decision()); if (a == null || !tryApply(a)) break; }
+    for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = dealDiscard(g.decision()); if (a == null) a = motherRussia(g.decision(), mrAt); if (a == null) a = guerrillaSection(g.decision()); if (a == null) a = passive(g.decision()); if (a == null || !tryApply(a)) break; }
     if (dealStep > 0 && !turns.isEmpty()) before = turns.get(0).cardStep > 0 ? turns.get(0).cardStep - 1 : before;   // (the hands once the deal's discards are made)
     // a room's game under way: the position brought over whole, as the room's game has it (units, banners, hands, the
     // discard pile and so the draw deck, the side on turn), so the cards drawn from here on are cards v4's deck holds
@@ -1229,6 +1233,36 @@ public final class V4Replay {
     }
   }
   /** The answer that lets a step go by doing nothing. */
+  /** Mother Russia (Epic v4): the units the log gave a paper block (stronger in the log than in UE), the Cossack the log
+   *  put down (a cavalry unit where UE has none), as the log stands at step at. */
+  Action motherRussia(Decision d, int at) {
+    if (d.msg == null || !d.msg.key.startsWith("prompt.motherRussia")) return null;
+    Map<String, Boolean> need = new HashMap<>();
+    List<Piece> grown = new ArrayList<>();
+    for (Piece p : g.pieces()) {
+      if (p.side != d.side || p.isLeader() || p.hex == null || p.gone) continue;
+      int ls = logStrength(p, at); if (ls <= p.blocks) continue;
+      grown.add(p);
+      need.put(p.arm() == ccnue.engine.Types.Arm.ARTILLERY ? "ARTILLERY" : p.type.code.equals("LT") ? "LIGHT" : "INFANTRY", true);
+    }
+    Hex cossack = null;
+    for (V4Turns.Unit lu : log.units.values()) {
+      if (ue.containsKey(lu.id) || lu.leader) continue;
+      Hex h = lu.hexAt(at); if (h == null || g.unitAt(h) != null) continue;
+      if (d.kind == Decision.Kind.SELECT_HEX ? d.hexes.contains(h) : true) { cossack = h; need.put("CAVALRY", true); break; }
+    }
+    switch (d.kind) {
+      case SELECT_PIECE: for (Piece p : grown) if (d.pieces.contains(p.id)) return new Action(Action.Type.SELECT_PIECE, String.valueOf(p.id)); return null;
+      case SELECT_HEX: return cossack != null && d.msg.key.endsWith("CAVALRY") ? new Action(Action.Type.SELECT_HEX, cossack.toString()) : null;
+      case RESPOND:
+        for (String o : d.options) {
+          String k = o.startsWith("MRD_") ? o.substring(4) : o.startsWith("MR_") ? o.substring(3) : null; if (k == null) continue;
+          if (k.equals("INFANTRY") && (need.containsKey("INFANTRY") || need.containsKey("LIGHT")) || need.containsKey(k)) return new Action(Action.Type.RESPOND, o);
+        }
+        return null;
+      default: return null;
+    }
+  }
   Action passive(Decision d) {
     switch (d.kind) {
       case ORDER: return new Action(Action.Type.ORDERS_DONE);
@@ -1407,6 +1441,9 @@ public final class V4Replay {
         }
         Hex want = u == null ? null : logHex(u, g.phase() == Game.Phase.END ? t.to : after(t));   // (the turn's end: a Leader's default move, made as the turn ends)
         if (want != null && d.hexes.contains(want)) return new Action(Action.Type.SELECT_HEX, want.toString());
+        if (u != null && d.msg != null && "prompt.tacHex.RESERVES".equals(d.msg.key)) {   // Call Forward Reserves: where the log has the unit at the turn's end (Epic v4: put there late)
+          Hex late = logHex(u, t.to); if (late != null && d.hexes.contains(late)) return new Action(Action.Type.SELECT_HEX, late.toString());
+        }
         // a Leader the log moved and then put back where he stood (a move taken back, nothing revealed): the hex it tried
         // first; the turn's check puts him back as the players' own correction
         if (u != null && u.isLeader() && want != null && want.equals(u.hex)) {
@@ -1498,6 +1535,12 @@ public final class V4Replay {
     for (int id : d.pieces) { Piece p = g.piece(id); Hex w = logHex(p, after(t)); if (p.hex != null && w != null && !w.equals(p.hex)) return false; }
     return true;
   }
+  /** Epic v4: the side on turn dropped a Tactician card's marker on this unit in the turn's move phase. */
+  boolean tacMarked(Turn t, V4Turns.Unit u) {
+    for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY && tacOf(e) != null && sideOf(e.side) == t.side && e.step < t.moveEnd)
+      for (int[] mk : log.tacMarks) if (mk[0] > e.step && mk[0] <= e.step + 6) { Hex h = u.hexAt(mk[0]); if (h != null && h.c == mk[1] && h.r == mk[2]) return true; }
+    return false;
+  }
   List<Hex> cardMarks(Turn t, String pre) {
     List<Hex> out = new ArrayList<>();
     String[] f = pre.split(":"); if (f.length < 2) return out;
@@ -1506,6 +1549,9 @@ public final class V4Replay {
       for (V4Turns.Ev x : t.evs) if (x.kind == V4Turns.Kind.TARGET && x.step > e.step && x.step <= e.step + 3 && sideOf(x.side) == t.side && x.what != null) {
         Hex h = named(x, t); if (h == null) h = x.hex; if (h != null) out.add(h);
       }
+    // (Epic v4: the card's Tactician Card Marker dropped on the unit)
+    for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY && tc == tacOf(e) && sideOf(e.side) == t.side)
+      for (int[] mk : log.tacMarks) if (mk[0] > e.step && mk[0] <= e.step + 6) out.add(Board.hex(mk[1], mk[2]));
     return out;
   }
   /** The log moves the piece within three steps after playing the card of option prefix pre. */
@@ -1592,6 +1638,7 @@ public final class V4Replay {
       for (Piece q : g.pieces()) if (q.side == p.side && !q.isLeader() && q.hex != null && from.equals(logHex(q, t.from - 1)) && end.equals(logHex(q, t.moveEnd))) return 0;
       return 1;
     }
+    if (!attacked && !moved && !p.isLeader() && p.side == t.side && tacMarked(t, u)) return 1;   // (Epic v4: a Tactician card's marker on it, a card for an ordered unit)
     if (!attacked && !moved && !p.isLeader() && p.type != null && p.type.code.endsWith("A"))   // artillery in an unnamed Combined Arms attack
       for (Fight f : t.fights) if (f.cas.isEmpty() && f.attackRoll != null && f.attack.strength > 0 && f.attackRoll.ev.faces.size() > f.attack.strength + 1 && f.target != null && f.target.hex != null) {
         Hex h = u.hexAt(f.from); if (h != null && Board.distance(h, f.target.hex) <= 5 && !h.equals(f.attack.hex)) return 1;
@@ -1693,8 +1740,9 @@ public final class V4Replay {
   int epicShared(Piece p) {
     Card[] ec = g.epicCards(); if (ec == null || ec.length < 2 || p.hex == null) return 0;
     String a = g.epicPlace(0), b = g.epicPlace(1);
-    if (a == null || b == null || a.equals(b) || a.equals("CIC") || b.equals("CIC")) return 0;
+    if (a == null || b == null || a.equals(b) || (a.equals("CIC") && b.equals("CIC"))) return 0;
     EnumSet<Board.Flank> f = g.board.flanks(p.hex, p.side);
+    if (a.equals("CIC") || b.equals("CIC")) return f.contains(Board.Flank.valueOf(a.equals("CIC") ? b : a)) ? 1 : 0;   // a multi-section card and a section card: the section's units are the section card's too
     return f.contains(Board.Flank.valueOf(a)) && f.contains(Board.Flank.valueOf(b)) ? 1 : 0;
   }
   /** Epic, the first of two cards giving orders: a unit only the second card's section holds waits for that card. */
@@ -1703,7 +1751,7 @@ public final class V4Replay {
     String a = g.epicPlace(0), b = g.epicPlace(1);
     if (b == null || b.equals("CIC") || b.equals(a)) return false;
     EnumSet<Board.Flank> f = g.board.flanks(p.hex, p.side);
-    return f.contains(Board.Flank.valueOf(b)) && (a == null || a.equals("CIC") || !f.contains(Board.Flank.valueOf(a)));
+    return f.contains(Board.Flank.valueOf(b)) && a != null && !a.equals("CIC") && !f.contains(Board.Flank.valueOf(a));   // (a multi-section card orders anywhere: its share is the log's)
   }
   Action order0(Turn t, Decision d, Set<String> refused) {
     // Take Command: the Leader the log moves is ordered first (his order brings the units near him)
@@ -1715,7 +1763,8 @@ public final class V4Replay {
         if (!refused.contains(x.encode())) { tentative.add(x.encode()); return x; }
       }
       // no Leader the log moves on his own (he rode with a unit): the one nearest the units the log moves is ordered first
-      if (!leaderOrdered) {
+      boolean direct = false; for (int id : d.pieces) { Piece p = g.piece(id); if (!p.isLeader() && !p.ordered && wanted(t, p) > 0 && !marchMarked(t, p)) direct = true; }   // (Epic: a unit the card may order itself)
+      if (!leaderOrdered && !direct) {
         List<Piece> want = new ArrayList<>(); for (Piece p : g.pieces()) if (p.side == t.side && p.hex != null && !p.isLeader() && wanted(t, p) > 0) want.add(p);
         Piece best = null; int bd = Integer.MAX_VALUE;
         for (int id : d.pieces) { Piece l = g.piece(id); if (!l.isLeader() || l.ordered || l.hex == null) continue; int sum = 0; for (Piece w : want) sum += Board.distance(l.hex, w.hex); if (!want.isEmpty() && sum < bd) { bd = sum; best = l; } }
@@ -2083,6 +2132,10 @@ public final class V4Replay {
   }
   Action respond(Turn t, Decision d) {
     if (d.options.contains("END_TURN")) return new Action(Action.Type.RESPOND, "END_TURN");   // (HOLD_END: the log's End Turn)
+    if (d.options.contains("NO_QUARTER") && d.options.contains("NO_QUARTER_NO") && !d.pieces.isEmpty()) {   // Blücher's No Quarter: the log takes a block more off the unit after its retreat
+      Piece u = g.piece(d.pieces.get(0)); int str = u == null ? -1 : logStrength(u, after(t));
+      return new Action(Action.Type.RESPOND, u != null && (str == 0 && logHex(u, after(t)) == null || str >= 0 && str < u.blocks) ? "NO_QUARTER" : "NO_QUARTER_NO");
+    }
     Fight f = fight;
     // Capable Tactician: the card the log takes back from the Tactician discards
     boolean takes = false; for (String o : d.options) takes |= o.startsWith("TAKE:");
@@ -2165,7 +2218,9 @@ public final class V4Replay {
     }
     // the log's own count: "ignore n flags" by the unit's side in this fight
     if (fight != null) for (V4Turns.Ev e : fight.evs) if (e.kind == V4Turns.Kind.IGNORE && sideOf(e.side) == d.side) {
-      int n = Math.min(d.max, e.n); fight.evs.remove(e);
+      // (Epic v4 4.0.8: one "ignore 1 flag" line for each flag ignored)
+      int sum = 0; for (Iterator<V4Turns.Ev> it = fight.evs.iterator(); it.hasNext(); ) { V4Turns.Ev x = it.next(); if (x.kind == V4Turns.Kind.IGNORE && sideOf(x.side) == d.side) { sum += x.n; it.remove(); } }
+      int n = Math.min(d.max, sum);
       // ... unless the unit then retreats all the same (the end result stands: it took the flag)
       Hex to = u == null || u.hex == null ? null : logHex(u, afterRoll(t));
       if (to != null && !to.equals(u.hex) && n > 0) {   // it said it ignored every flag, yet it retreats: one flag taken

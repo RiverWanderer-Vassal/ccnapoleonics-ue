@@ -108,7 +108,10 @@ public final class V4Turns {
   public Hex attackerPutBetween(int from, int to) { Map.Entry<Integer, Hex> e = attackerPut.floorEntry(to); return e == null || e.getKey() < from ? null : e.getValue(); }
   /** Epic v4: March Move stars dropped on a unit (the star goes when it marks the unit): [step, c, r]. */
   public final List<int[]> marchMarks = new ArrayList<>();
+  /** Epic v4: Tactician Card Markers put on a unit (the marker goes when it marks the unit): [step, c, r]. */
+  public final List<int[]> tacMarks = new ArrayList<>();
   private void walk() {
+    Map<String, int[]> tcMarkers = new HashMap<>();  // Tactician Card Marker id -> [c, r] (0, 0 off the grid)
     Map<String, int[]> stars = new HashMap<>();      // March Move marker id -> [c, r] (0, 0 off the grid)
     Map<String, String> tcState = new HashMap<>();   // unit id -> TCstateSetting (2: marked by a star or a Tactician card)
     List<int[]> tcNew = new ArrayList<>();           // units marked in this step: [c, r]
@@ -126,6 +129,7 @@ public final class V4Turns {
           if (h != null && (was == null || was[0] != now[0] || was[1] != now[1])) { placed.put(bn, h); if (bn.equals("Target")) { lastTarget = h; targetPut.put(i, h); } else { lastAttacker = h; attackerPut.put(i, h); } }
           continue;
         }
+        if (bn.equals("Tactician Card Marker")) { Hex h = MAIN.equals(p.map) ? grid.hexAt(p.x, p.y) : null; tcMarkers.put(p.id, h == null ? new int[] { 0, 0 } : new int[] { h.c, h.r }); continue; }
         if (bn.equals("March Move marker")) { Hex h = MAIN.equals(p.map) ? grid.hexAt(p.x, p.y) : null; stars.put(p.id, h == null ? new int[] { 0, 0 } : new int[] { h.c, h.r }); continue; }
         String ct = p.prop("Cardtype");
         if (ct.equals("Command") || ct.equals("Tactician")) {
@@ -150,6 +154,11 @@ public final class V4Turns {
       for (String id : new ArrayList<>(units.keySet())) if (!save.pieces.containsKey(id)) {   // deleted (a unit taken off)
         Unit u = units.get(id); int[] last = u.track.isEmpty() ? null : u.track.get(u.track.size() - 1);
         if (last != null && (last[1] != 0 || last[3] != 0)) u.track.add(new int[] { i, 0, 0, 0, 0 });
+      }
+      for (Iterator<Map.Entry<String, int[]>> it = tcMarkers.entrySet().iterator(); it.hasNext(); ) {
+        Map.Entry<String, int[]> e = it.next(); if (save.pieces.containsKey(e.getKey())) continue;
+        if (e.getValue()[0] != 0) tacMarks.add(new int[] { i, e.getValue()[0], e.getValue()[1] });
+        it.remove();
       }
       int gone = 0;
       for (Iterator<Map.Entry<String, int[]>> it = stars.entrySet().iterator(); it.hasNext(); ) if (!save.pieces.containsKey(it.next().getKey())) { gone++; it.remove(); }
@@ -250,6 +259,8 @@ public final class V4Turns {
   static final Pattern END = Pattern.compile("^(.+?) " + SIDE + " ends turn");
   static final Pattern DISCARD = Pattern.compile("^(.+?) discards (.+?)$");
   static final Pattern CARD_ROLL = Pattern.compile("\\*\\*\\* Rolling (\\d+)d for (.+?) \\*\\*\\*");
+  /** Epic v4 4.0.8: a card that rolls and reports its own dice ("*** Leader Unit Reform *** X (French) rolls: ART, INF: 1 block rallied"). */
+  static final Pattern CARD_DICE = Pattern.compile("([A-Z][^*]+?) \\*\\*\\* (.+?) " + SIDE + " rolls: ([A-Z]{3}(?:, ?[A-Z]{3})*)");
   static final Pattern RETIRE = Pattern.compile("^(.+?) " + SIDE + ": (.+?) \\[(\\d+)\\] will Retire & Reform");
   static final Pattern SQUARES = Pattern.compile("^(.+?) " + SIDE + " Squares ");
   static final Pattern SQUARE = Pattern.compile("^(.+?) presents a random Command Card from (French|Allies) Hand to form square");
@@ -283,6 +294,13 @@ public final class V4Turns {
     if ((m = END.matcher(t)).find()) { e = ev(Kind.END, step, t); who(e, m); return; }
     if ((m = SQUARE.matcher(t)).find()) { e = ev(Kind.SQUARE, step, t); e.player = m.group(1); e.side = m.group(2); return; }
     if ((m = CARD_ROLL.matcher(t)).find()) { e = ev(Kind.CARD_ROLL, step, t); e.what = m.group(2); e.n = Integer.parseInt(m.group(1)); return; }   // a card's own roll (Leader Unit Reform's)
+    if ((m = CARD_DICE.matcher(t)).find()) {   // (Epic v4: the card's roll and its dice in one line)
+      e = ev(Kind.CARD_ROLL, step, t); e.what = m.group(1).trim();
+      Ev r = ev(Kind.ROLL, step, t); r.player = m.group(2); r.side = solo(m.group(2), m.group(3)); players.putIfAbsent(r.player, r.side);
+      for (String f : m.group(4).split(",")) { Face fc = face(f.trim()); if (fc != null) r.faces.add(fc); }
+      r.n = r.faces.size(); e.n = r.n;
+      return;
+    }
     if ((m = RETIRE.matcher(t)).find()) { e = ev(Kind.RETIRE, step, t); e.player = m.group(1); e.side = solo(m.group(1), m.group(2)); e.what = m.group(3); return; }
     if ((m = SQUARES.matcher(t)).find()) { e = ev(Kind.SQUARE, step, t); e.player = m.group(1); e.side = solo(m.group(1), m.group(2)); return; }   // (Battalion Mass: no card)
     if ((m = DISCARD.matcher(t)).matches()) { e = ev(Kind.DISCARD, step, t); e.player = m.group(1); e.what = m.group(2).replaceAll(" from (French|Allies) Hand.*$", ""); return; }
