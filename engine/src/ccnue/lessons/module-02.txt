@@ -30,7 +30,7 @@ done: Every battle is listed again.
 
 step:
 point: name:coach.browser.length
-say: The <b>All / Standard / EPIC / Grand Battles</b> bar and the <b>Length</b> and <b>Balance</b> filters narrow the list: the format, how long a battle usually lasts, and how even it is. Choose a length now.
+say: The format bar and the <b>Length</b> and <b>Balance</b> filters narrow the list. Choose a length.
 wait: browser.length
 todo: Above the list, click <b>Length</b> and choose any length.
 done: Filters and search work together.
@@ -45,7 +45,7 @@ done: Every battle is listed again. If the list ever looks short, check the Sear
 step:
 open: browser.reset
 point: key:ui.browser.tours.objectives
-say: The tour buttons under the preview light the battle on the preview, one thing at a time: <b>Objectives</b> (the Victory Banner objectives and special rules), <b>Units</b>, <b>Leaders</b> and <b>Terrain</b>. It is a good habit before any new battle. Press <b>Objectives</b> now.
+say: The tour buttons under the preview show the battle one thing at a time. Press <b>Objectives</b>.
 wait: click:key:ui.browser.tours.objectives
 todo: Under the preview, click <b>Objectives</b>.
 done: The same tours are offered when a game starts.
@@ -53,7 +53,7 @@ done: The same tours are offered when a game starts.
 step:
 open: browser.reset
 point: name:coach.browser.players
-say: Under <b>Players</b>, choose your side: one army, or both (playing solo). When you play one side alone, use the <b>Opponent</b> list to choose who plays the other side: the computer, or another person.
+say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
 
 step:
 point: key:ui.browser.manualStart

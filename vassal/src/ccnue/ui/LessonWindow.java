@@ -67,6 +67,7 @@ public final class LessonWindow implements Controller {
     JPanel buttons = new JPanel(); buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS)); buttons.setOpaque(false);   // hidden buttons take no room
     // Feedback… (cc-ue-core Feedback; Mark, 23 Nov 2026: "in tutorials ... have the comment button for feedback - via github issues")
     JButton feedback = ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, this::where);
+    feedbackKey(feedback);
     for (JButton b : new JButton[] { next, hintBtn, tryAgain, finish, back, restartStep, restartLesson, close, feedback }) {
       b.setAlignmentX(Component.LEFT_ALIGNMENT); b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30)); buttons.add(b); buttons.add(Box.createVerticalStrut(6));
     }
@@ -108,6 +109,13 @@ public final class LessonWindow implements Controller {
   }
   public void show() { ccue.ui.OneWindow.track("ccn.lesson", win); win.setVisible(true); }
 
+  /** Ctrl/Cmd+J presses a Feedback… button in its window, as it comments on the last action in a game (Mark, 22 Dec 2026:
+   *  "focus on the buttons with [F8] as a side mention"; F8 holds the clocks). */
+  public static void feedbackKey(javax.swing.AbstractButton b) {
+    KeyStroke k = KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_J, java.awt.Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
+    b.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(k, "ccue.feedback");
+    b.getActionMap().put("ccue.feedback", new AbstractAction() { @Override public void actionPerformed(java.awt.event.ActionEvent e) { if (b.isShowing() && b.isEnabled()) b.doClick(); } });
+  }
   /** Where the player is, for feedback: "L2 Infantry: step 4 of 9", or "…: try it yourself". */
   public String where() {
     String at = lg.inTry() ? "try it yourself" : "step " + (lg.step + 1) + " of " + lg.lesson.steps.size();
@@ -375,7 +383,7 @@ public final class LessonWindow implements Controller {
     start.addActionListener(e -> go.run()); close.addActionListener(e -> d.dispose());
     list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) go.run(); } });
     ccue.ui.FrontDoor.available(start, !all.isEmpty(), null);
-    JPanel bs = new JPanel(new FlowLayout(FlowLayout.RIGHT)); bs.add(ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, () -> "the list of lessons")); bs.add(start); bs.add(close);
+    JPanel bs = new JPanel(new FlowLayout(FlowLayout.RIGHT)); JButton fb = ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, () -> "the list of lessons"); feedbackKey(fb); bs.add(fb); bs.add(start); bs.add(close);
     JPanel p = new JPanel(new BorderLayout(0, 8)); p.setBorder(new EmptyBorder(10, 10, 10, 10));
     p.add(new JScrollPane(list), BorderLayout.CENTER); p.add(bs, BorderLayout.SOUTH);
     d.setContentPane(p); d.setSize(460, 520); d.setLocationRelativeTo(owner); ccue.ui.OneWindow.track("ccn.lessons", d);

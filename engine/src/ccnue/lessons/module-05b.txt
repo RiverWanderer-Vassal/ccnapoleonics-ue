@@ -39,7 +39,8 @@ leader: TOP BRITISH Wellesley 11,2
 end
 
 step:
-say: As in the lesson before, Attack Center is played and three of your units are <b>ordered</b>: the 2 Line Infantry units in the middle and the Light Cavalry to their right. This lesson is about moving them.
+say: Attack Center is played and three units are <b>ordered</b>: the 2 Line Infantry and the Light Cavalry. Now move
+say: them.
 
 step:
 say: Click an ordered unit to <b>pick it up</b>: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
@@ -63,7 +64,7 @@ wait: move.shown
 done: The Line Infantry's move is made. The cavalry is still picked up.
 
 step:
-say: To take your last action back, press <b>◀ Back</b>, among the action buttons, or the <b>left curly arrow</b> at the bottom right (Ctrl/Cmd + Z does the same). The cavalry goes back where it stood.
+say: Press <b>◀ Back</b> or the <b>left curly arrow</b> at the bottom right to take your last action back.
 todo: Press <b>◀ Back</b> or the left curly arrow. (If <b>◀ Back</b> is grey, pick up a unit and click a lit hex first.)
 free: MOVE
 wait: undo

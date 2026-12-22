@@ -810,6 +810,7 @@ public final class ScenarioBrowser extends JPanel {
     JButton feedback = new Flat(ccue.vassal.Feedback.t("ui.feedback.button")); feedback.setBorder(new EmptyBorder(6, 9, 6, 9));
     feedback.setToolTipText(Tip.wrap(ccue.vassal.Feedback.t("ui.feedback.buttonTip")));
     feedback.addActionListener(e -> ccue.vassal.Feedback.open(SwingUtilities.getWindowAncestor(feedback), ccue.vassal.Feedback.CATALOGUE, feedbackWhere()));
+    LessonWindow.feedbackKey(feedback);
     onlineAt.add(feedback); onlineAt.add(Box.createHorizontalStrut(10)); onlineAt.add(online); obRow.add(onlineAt, BorderLayout.EAST);   // brought in about 30% of its width from the edge (Mark, 11 Nov 2026)
     JPanel south = new JPanel(new BorderLayout(0, 6)); south.setOpaque(false); south.add(tourBar, BorderLayout.NORTH); south.add(obRow, BorderLayout.SOUTH);
     right.add(south, BorderLayout.SOUTH);

@@ -8,9 +8,8 @@ where: module
 
 step:
 open: browser
-say: Richard Borg, the game's designer, has suggested updated wording for two cards: <b>Short Supply</b> (the Command
-say: card, and the Tactician card in Generals, Marshals &amp; Tacticians) and <b>Call Forward Reserves</b>. The module
-say: plays the cards as published, <b>Classic</b>, unless you choose otherwise. Choose any battle in the list.
+say: Richard Borg, the designer, has proposed updates to two cards: <b>Short Supply</b> and <b>Call Forward
+say: Reserves</b>. The module plays them as published unless you choose otherwise. Choose any battle.
 wait: browser.select
 todo: Click a battle in the list.
 

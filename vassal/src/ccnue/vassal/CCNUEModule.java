@@ -139,6 +139,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (!f.isFile()) return;
     Map<String, String> texts = new HashMap<>();
     try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(f)) {
+      // texts written for an older module never cover this one's own (for.txt: the version they were written for)
+      java.util.zip.ZipEntry fe = z.getEntry("for.txt"); String forV = null;
+      if (fe != null) try (InputStream in = z.getInputStream(fe)) { forV = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim(); }
+      if (forV == null || versionBefore(forV, VERSION)) { LOG.info("CCNue: alpha: the server's lessons are for " + forV + ", older than " + VERSION + ": the module's own are used"); return; }
       for (java.util.Enumeration<? extends java.util.zip.ZipEntry> en = z.entries(); en.hasMoreElements(); ) {
         java.util.zip.ZipEntry e = en.nextElement(); String n = e.getName().replaceAll("^.*/", "");
         if (e.isDirectory() || !n.matches("[A-Za-z0-9_-]+\\.txt") || e.getSize() > 200_000) continue;
@@ -147,6 +151,16 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     } catch (Exception e) { LOG.info("CCNue: alpha: lessons from the server not read: " + e.getMessage()); return; }
     if (!texts.isEmpty()) ccnue.engine.LessonGame.override = texts::get;
   }
+  /** Whether version a ("0.1.480") comes before b. */
+  static boolean versionBefore(String a, String b) {
+    String[] x = a.split("\\."), y = b.split("\\.");
+    for (int i = 0; i < Math.max(x.length, y.length); i++) {
+      int p = i < x.length ? verPart(x[i]) : 0, q = i < y.length ? verPart(y[i]) : 0;
+      if (p != q) return p < q;
+    }
+    return false;
+  }
+  private static int verPart(String s) { try { return Integer.parseInt(s.replaceAll("\\D.*", "")); } catch (NumberFormatException e) { return 0; } }
   /** Asks the server for newer lesson texts (off the event thread). */
   // ---- "Anyone up for a game?" (Mark, 22 Dec 2026: "build it now, we can always disable it if there are problems"):
   // the service posts the ask in one channel of the games server; it comes down when someone joins this player's game
@@ -2928,7 +2942,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static int compareVersions(String a, String b) {
     String[] x = a.split("\\."), y = b.split("\\.");
     for (int i = 0; i < Math.max(x.length, y.length); i++) {
-      int p = i < x.length ? num(x[i]) : 0, q = i < y.length ? num(y[i]) : 0;
+      int p = i < x.length ? verPart(x[i]) : 0, q = i < y.length ? verPart(y[i]) : 0;
       if (p != q) return Integer.compare(p, q);
     }
     return 0;
