@@ -1,0 +1,61 @@
+# Lesson army-03 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Austrians: Battalion Mass
+66edb13f: 오스트리아군: 대대 밀집 대형
+
+# rules: Using the module: Army expansions
+1227c65a: 모듈 사용법: 군대 확장
+
+# say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+e0bea5a4: <b>오스트리아군</b>에는 <b>대대 밀집 대형</b>이 있습니다. 오스트리아 전열보병은 손패의 명령 카드 대신
+
+# say: place of a Command card from the hand.
+feb249ff: 대대 밀집 대형 마커로 방진을 형성합니다.
+
+# say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+fb645a1a: 프랑스군이 먼저 움직였습니다. 프랑스 중기병이 아군 전열보병에 돌격합니다. 프랑스군이 주사위를 굴리기 전에 모듈이
+
+# say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+2c3d263f: <b>방진 형성</b>을 제안합니다. 오스트리아 전열보병은 대대 밀집 대형 마커를 쓰므로 손패의 카드는 모두
+
+# say: there. Press <b>Form square</b>.
+edc029c0: 그대로 남습니다. <b>방진 형성</b>을 누르세요.
+
+# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+64162d09: 마커는 명령 카드가 갈 자리인 방진 트랙에 놓이며, 부대가 방진을 풀면
+
+# done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+2f5162d8: 돌아옵니다. 방진 상태의 부대가 먼저 응전하고, 기병은 주사위를 더 적게 굴립니다.
+
+# say: Play out the charge: the module asks only what it must, such as a die to click.
+cf0d4120: 돌격을 끝까지 진행하세요. 모듈은 클릭할 주사위처럼 꼭 필요한 것만 묻습니다.
+
+# say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+9dc92291: 당신의 턴입니다. <b>중앙 탐색</b>을 내고, 방진 상태의 부대와 그 옆의 전열보병에 명령한 뒤 <b>명령
+
+# say: ordering</b>.
+77fb2169: 완료</b>를 누르세요.
+
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: 명령받은 부대는 이동 단계에서 클릭하면 방진을 풀고, 마커가 돌아갑니다. 하지만 적 기병이 옆에 있는
+
+# say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+cc926402: 동안은 안 됩니다. 클릭하면 모듈이 알려 줍니다. <b>이동 종료</b>를 누른 다음, 방진 상태의 부대로
+
+# say: battle the cavalry.
+96ed6c23: 기병과 전투하세요.
+
+# done: A unit in square battles with fewer dice, but it holds.
+6043ad39: 방진 상태의 부대는 주사위를 더 적게 굴리지만 버팁니다.
+
+# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+11c0938d: 다시 대대 밀집 대형을 형성하고, 당신의 턴에 중앙의 두 부대로 기병과 전투하세요.
+
+# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+8e471553: 기병이 돌격하면 방진 형성을 누르세요. 당신의 턴에는 중앙 탐색으로 두 부대에 명령하세요.
+
+# hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+3d14d435: 다른 전열보병을 기병 옆으로 옮기고 이동을 끝낸 다음, 각 부대로 기병과 전투하세요.
+
+# success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.
+82b2c039: 대대 밀집 대형 덕분에 오스트리아 보병이 굳게 버티는 동안 손패는 가득 찬 채로 남습니다.

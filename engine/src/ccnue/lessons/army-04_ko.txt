@@ -1,0 +1,37 @@
+# Lesson army-04 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Prussians: Iron Will
+d582eaf7: 프로이센군: 강철 의지
+
+# rules: Using the module: Army expansions
+1227c65a: 모듈 사용법: 군대 확장
+
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
+2330b1ee: <b>프로이센군</b>은 <b>강철 의지</b> 마커를 가집니다(전장 옆, 다른 마커와 함께). 프로이센 부대를 상대로 깃발이
+
+# say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
+d8616eba: 나오면, 마커 1개를 쓸 때마다 깃발을 1개 더 무시합니다. 프랑스군이 먼저 움직입니다. 프랑스 전열보병이
+
+# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+c5ddfbd8: 아군 전열보병을 공격합니다. <b>맞서 싸우기</b>를 눌러 굴리게 하세요.
+
+# say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
+0fc64ee6: 깃발이 나왔습니다. 모듈이 아군 부대가 이를 무시할지 묻습니다. <b>강철 의지</b> 마커를 쓰는 버튼을 누르세요.
+
+# done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
+6add1a95: 아군 부대가 자리를 지키고 마커가 소모되었습니다. 마커 옆의 숫자가 줄어듭니다.
+
+# say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
+4016f399: 근접전 후 자리를 지킨 부대는 응전합니다. 프랑스군 부대 위의 주사위(또는 그 버튼)를 클릭하세요.
+
+# say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
+3cc5e688: 같은 공격을 새 주사위로 다시 합니다. 깃발이 나오면 강철 의지로 버틸지, 후퇴하고 마커를
+
+# say: back and keeps the counters.
+6ce8c74d: 아낄지 정하세요.
+
+# hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
+387093d9: 강철 의지 마커는 적고 돌아오지 않습니다. 꼭 버텨야 할 부대를 위해 아껴 두세요.
+
+# success: Iron Will: the Prussians hold where others fall back.
+33f2dc2e: 강철 의지: 다른 군대가 물러설 곳에서 프로이센군은 버팁니다.

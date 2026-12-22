@@ -7,79 +7,79 @@ a5a8f512: シナリオを選ぶ
 f7505ee2: モジュールの使い方
 
 # say: This is the <b>scenario browser</b>. The list on the left holds every battle, in groups (in the 12 Days trial, the days; <b>Group by</b> above the list changes that).
-6a76df3b: これが<b>シナリオブラウザ</b>。左のリストにはすべての戦闘がグループごとに並ぶ（12日間トライアルでは日ごと。リストの上の<b>グループ化</b>で変えられる）。
+6a76df3b: これが<b>シナリオブラウザ</b>です。左のリストにはすべての戦闘がグループごとに並びます（12日間トライアルでは日ごと。リストの上の<b>グループ化</b>で変えられます）。
 
 # say: Open a group with the small triangle beside its name, and click a battle in it to see it.
-b6d0fd8b: グループ名の横の小さな三角でグループを開き、中の戦闘をクリックすると内容が見られる。
+b6d0fd8b: グループ名の横の小さな三角でグループを開き、中の戦闘をクリックすると内容が見られます。
 
 # todo: In the list on the left, click the small triangle beside a group, then click a battle (<b>Roliça</b> shows in full).
-0b2698d5: 左のリストで、グループの横の小さな三角をクリックし、戦闘を1つクリックする（<b>Roliça</b>は全体が見られる）。
+0b2698d5: 左のリストで、グループの横の小さな三角をクリックし、戦闘を1つクリックしてください（<b>Roliça</b>は全体が見られます）。
 
 # done: A battle you can look at shows its battlefield in the preview, with the armies, the Victory Banners needed and the special rules. One not open yet shows a card with the day it opens.
-73dce541: 見られる戦闘は、プレビューに戦場、両軍、必要な勝利バナー数、特別ルールを表示する。まだ開いていない戦闘は、開く日を書いたカードを表示する。
+73dce541: 見られる戦闘は、プレビューに戦場、両軍、必要な勝利バナー数、特別ルールを表示します。まだ開いていない戦闘は、開く日を書いたカードを表示します。
 
 # say: To find a battle quickly, type part of its name, its code, a year or a commander in the <b>Search</b> box: try <i>Rolica</i>.
-4718a331: 戦闘をすばやく探すには、名前の一部、コード、年、指揮官名を<b>検索</b>ボックスに入力する。<i>Rolica</i>と入力してみよう。
+4718a331: 戦闘をすばやく探すには、名前の一部、コード、年、指揮官名を<b>検索</b>ボックスに入力します。<i>Rolica</i>と入力してみてください。
 
 # todo: Click in the <b>Search</b> box above the list and type <i>Rolica</i>.
-c569f526: リストの上の<b>検索</b>ボックスをクリックし、<i>Rolica</i>と入力する。
+c569f526: リストの上の<b>検索</b>ボックスをクリックし、<i>Rolica</i>と入力してください。
 
 # done: The list now shows only the battles that match.
-011746aa: リストには一致する戦闘だけが表示される。
+011746aa: リストには一致する戦闘だけが表示されます。
 
 # say: A search stays until you clear it, and while it is there the list hides every other battle. Clear the <b>Search</b> box now.
-55feeea1: 検索は消すまで残り、その間リストはほかの戦闘をすべて隠す。ここで<b>検索</b>ボックスを空にする。
+55feeea1: 検索は消すまで残り、その間リストはほかの戦闘をすべて隠します。ここで<b>検索</b>ボックスを空にしてください。
 
 # todo: Delete the text in the <b>Search</b> box.
-e696dbdd: <b>検索</b>ボックスの文字を消す。
+e696dbdd: <b>検索</b>ボックスの文字を消してください。
 
 # done: Every battle is listed again.
-c77aea83: すべての戦闘が再び表示された。
+c77aea83: すべての戦闘が再び表示されました。
 
 # say: The format bar and the <b>Length</b> and <b>Balance</b> filters narrow the list. Choose a length.
-ab290bf8: 形式バーと、<b>時間</b>・<b>バランス</b>のフィルターでリストを絞り込める。時間を1つ選ぶ。
+ab290bf8: 形式バーと、<b>時間</b>・<b>バランス</b>のフィルターでリストを絞り込めます。時間を1つ選んでください。
 
 # todo: Above the list, click <b>Length</b> and choose any length.
-f5217750: リストの上の<b>時間</b>をクリックし、好きな時間を選ぶ。
+f5217750: リストの上の<b>時間</b>をクリックし、好きな時間を選んでください。
 
 # done: Filters and search work together.
-b6c56717: フィルターと検索は組み合わせて働く。
+b6c56717: フィルターと検索は組み合わせて働きます。
 
 # say: Like a search, a filter stays until you set it back. Set <b>Length</b> back to <i>Any</i>.
-1115075e: 検索と同じく、フィルターも戻すまで残る。<b>時間</b>を<i>すべて</i>に戻す。
+1115075e: 検索と同じく、フィルターも戻すまで残ります。<b>時間</b>を<i>すべて</i>に戻してください。
 
 # todo: Click <b>Length</b> and choose <i>Any</i>.
-961ef7c0: <b>時間</b>をクリックし、<i>すべて</i>を選ぶ。
+961ef7c0: <b>時間</b>をクリックし、<i>すべて</i>を選んでください。
 
 # done: Every battle is listed again. If the list ever looks short, check the Search box and the filters.
-2385abf1: すべての戦闘が再び表示された。リストが短く見えたら、検索ボックスとフィルターを確かめる。
+2385abf1: すべての戦闘が再び表示されました。リストが短く見えたら、検索ボックスとフィルターを確かめてください。
 
 # say: The tour buttons under the preview show the battle one thing at a time. Press <b>Objectives</b>.
-efb41061: プレビューの下のツアーボタンは、戦闘を1項目ずつ見せる。<b>目標</b>を押す。
+efb41061: プレビューの下のツアーボタンは、戦闘を1項目ずつ見せます。<b>目標</b>を押してください。
 
 # todo: Under the preview, click <b>Objectives</b>.
-460399e3: プレビューの下の<b>目標</b>をクリックする。
+460399e3: プレビューの下の<b>目標</b>をクリックしてください。
 
 # done: The same tours are offered when a game starts.
-6866a214: 同じツアーはゲーム開始時にも表示される。
+6866a214: 同じツアーはゲーム開始時にも表示されます。
 
 # say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
-3dcc8148: <b>プレイヤー</b>で自分の陣営を選ぶ。両方を選べばソロプレイ。<b>対戦相手</b>で相手側を誰がプレイするかを選ぶ。
+3dcc8148: <b>プレイヤー</b>で自分の陣営を選びます。両方を選べばソロプレイです。<b>対戦相手</b>で相手側を誰がプレイするかを選びます。
 
 # say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
-4c5123cb: その下には戦闘の<b>選択ルール</b>とプレイ方法がある。<b>手動でプレイ</b>は最初からルール確認を切る。駒を動かすのもダイスを振るのも、テーブルと同じく自分で行う。
+4c5123cb: その下には戦闘の<b>選択ルール</b>とプレイ方法があります。<b>手動でプレイ</b>は最初からルール確認を切ります。駒を動かすのもダイスを振るのも、テーブルと同じく自分で行います。
 
 # say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
-478b4ef1: <b>ゲーム開始</b>で戦闘が配置され、カードが配られる。今は押さなくてよい。次のレッスンでは専用の小さな練習用戦場を使う。
+478b4ef1: <b>ゲーム開始</b>で戦闘が配置され、カードが配られます。今は押さなくて構いません。次のレッスンでは専用の小さな練習用戦場を使います。
 
 # say: Type <i>Rol</i> in the <b>Search</b> box: Roliça is the match. Then take its <b>Objectives</b> tour and press <b>Finish</b>.
-5b6ccb71: <b>検索</b>ボックスに<i>Rol</i>と入力すると、Roliçaが一致する。その<b>目標</b>ツアーを見て、<b>終了</b>を押す。
+5b6ccb71: <b>検索</b>ボックスに<i>Rol</i>と入力すると、Roliçaが一致します。その<b>目標</b>ツアーを見て、<b>終了</b>を押してください。
 
 # hint: Type <i>Rol</i> in the Search box, then click the battle in the list.
-75f3dbdb: 検索ボックスに<i>Rol</i>と入力し、リストの戦闘をクリックする。
+75f3dbdb: 検索ボックスに<i>Rol</i>と入力し、リストの戦闘をクリックしてください。
 
 # hint: The <b>Objectives</b> button is under the preview.
-914a1932: <b>目標</b>ボタンはプレビューの下にある。
+914a1932: <b>目標</b>ボタンはプレビューの下にあります。
 
 # success: You can find any battle and see what makes it special before you play it.
-ffd52987: これでどの戦闘も探せ、プレイ前にその特徴を確かめられる。
+ffd52987: これでどの戦闘も探せ、プレイ前にその特徴を確かめられます。

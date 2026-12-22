@@ -1,0 +1,37 @@
+# Lesson scen-01 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A battle's own optional rules
+c559130f: Las reglas opcionales propias de una batalla
+
+# rules: Using the module: variants and options
+ab02aa18: Cómo usar el módulo: Variantes y opciones
+
+# say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+d18fe221: Algunas batallas traen <b>reglas opcionales</b> propias, de las notas de batalla del diseñador: una regla avanzada, o
+
+# say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+43a799ef: una forma de dar a un jugador nuevo una partida más fácil. Están desactivadas salvo que las marques. Busca <b>Lützen</b>, de Brad Hurst:
+
+# say: type <i>BH04</i> (its code) in the Search box and click it.
+979ec8bc: escribe <i>BH04</i> (su código) en el cuadro Buscar y haz clic en ella.
+
+# todo: Search for <i>BH04</i> and click Lützen in the list.
+b50b788a: Busca <i>BH04</i> y haz clic en Lützen en la lista.
+
+# say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+b629e8ee: Las opciones propias de una batalla están en su recuadro <b>Reglas</b>. Lützen tiene <b>Reclutas franceses (avanzado)</b>: pasa el ratón sobre ella
+
+# say: to read it.
+cde311b5: para leerla.
+
+# say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+d5c71fd2: Marca <b>Reclutas franceses (avanzado)</b> y pulsa <b>Terminar</b>. Cuando juegues la batalla de verdad, déjala
+
+# say: off unless both players want it.
+546b9075: desactivada salvo que ambos jugadores la quieran.
+
+# hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+21dc66e4: Busca BH04 y haz clic en Lützen: la opción está en el recuadro Reglas, a la derecha.
+
+# success: A battle's own options: always off until you choose them.
+40883626: Las opciones propias de una batalla: siempre desactivadas hasta que las eliges.

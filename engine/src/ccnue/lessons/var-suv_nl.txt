@@ -1,0 +1,37 @@
+# Lesson var-suv in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Army variant: the Suvorov Russians
+6bacd47c: Legervariant: de Russen onder Soevorov
+
+# rules: Using the module: variants and options
+ab02aa18: De module gebruiken: varianten en opties
+
+# say: The Community <b>Russian Suvorov</b> army changes some Russian units, for infantry trained in Suvorov's way. Its
+fdcd8644: Het Community-leger <b>Russen onder Soevorov</b> verandert enkele Russische eenheden, voor infanterie die op Soevorovs manier is getraind. Een
+
+# say: own player aid replaces the official one. Choose a battle with Russian units.
+924d1782: eigen spelershulp vervangt de officiële. Kies een slag met Russische eenheden.
+
+# todo: Click a battle with Russian units.
+c9bd5f99: Klik op een slag met Russische eenheden.
+
+# say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+91c1c97c: Het staat bij de Community-regels, in het vak <b>Regels</b> van de slag: open <b>Community-regels…</b>. Het wordt alleen aangeboden
+
+# say: where Russian units fight, and each battle starts with it off.
+4c91a389: waar Russische eenheden vechten, en elke slag begint met de variant uit.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Open <b>Community-regels…</b> in het vak Regels.
+
+# say: Tick <b>Russian Suvorov</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+2f74c962: Vink <b>Russen onder Soevorov</b> aan en druk dan op <b>Afronden</b>. In het spel tonen de Spelershulpen de eigen
+
+# say: own reference card.
+05e93693: overzichtskaart van de variant.
+
+# hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Russian units if none is offered.
+3210d91e: Open Community-regels… in het vak Regels: de legervarianten staan onderaan de lijst. Kies een slag met Russische eenheden als er geen wordt aangeboden.
+
+# success: Suvorov Russians: tick it for any battle where the Russians fight.
+fdeb2d9c: Russen onder Soevorov: vink het aan voor elke slag waarin de Russen vechten.

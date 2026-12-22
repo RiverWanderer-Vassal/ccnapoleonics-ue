@@ -1,0 +1,61 @@
+# Lesson army-03 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Austrians: Battalion Mass
+66edb13f: Les Autrichiens : Masse de bataillon
+
+# rules: Using the module: Army expansions
+1227c65a: Utiliser le module : Extensions d’armée
+
+# say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+e0bea5a4: Les <b>Autrichiens</b> ont la <b>Masse de bataillon</b> : leur infanterie de ligne forme le carré avec un pion Masse de bataillon, à
+
+# say: place of a Command card from the hand.
+feb249ff: la place d'une carte de commandement de la main.
+
+# say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+fb645a1a: Les Français ont joué en premier : leur cavalerie lourde charge votre infanterie de ligne. Avant leurs dés, le module propose
+
+# say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+2c3d263f: <b>Former le carré</b> : pour l'infanterie de ligne autrichienne, cela prend un pion Masse de bataillon, et toutes les cartes de votre main y
+
+# say: there. Press <b>Form square</b>.
+edc029c0: restent. Appuyez sur <b>Former le carré</b>.
+
+# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+64162d09: Le pion se place sur votre piste des carrés, là où irait une carte de commandement ; il revient quand l'unité quitte le
+
+# done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+2f5162d8: carré. L'unité en carré riposte en premier, et la cavalerie lance moins de dés.
+
+# say: Play out the charge: the module asks only what it must, such as a die to click.
+cf0d4120: Jouez la charge : le module ne demande que le nécessaire, par exemple un dé sur lequel cliquer.
+
+# say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+9dc92291: À vous. Jouez <b>Sondage au centre</b>, donnez un ordre à l'unité en carré et à l'infanterie de ligne à côté, et appuyez sur <b>Ordres
+
+# say: ordering</b>.
+77fb2169: terminés</b>.
+
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: Une unité ayant reçu un ordre quitte le carré quand vous cliquez dessus pendant la phase de mouvement, et son pion revient. Mais pas tant que
+
+# say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+cc926402: de la cavalerie ennemie lui est adjacente : cliquez dessus, et le module vous le dit. Appuyez sur <b>Terminer le mouvement</b>, puis laissez le carré
+
+# say: battle the cavalry.
+96ed6c23: combattre la cavalerie.
+
+# done: A unit in square battles with fewer dice, but it holds.
+6043ad39: Une unité en carré combat avec moins de dés, mais elle tient.
+
+# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+11c0938d: Reformez la Masse de bataillon, et à votre tour combattez la cavalerie avec vos deux unités du centre.
+
+# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+8e471553: Appuyez sur Former le carré quand la cavalerie charge. À votre tour, donnez un ordre aux deux unités avec Sondage au centre.
+
+# hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+3d14d435: Placez l'autre infanterie de ligne à côté de la cavalerie, terminez le mouvement, puis combattez la cavalerie avec chaque unité.
+
+# success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.
+82b2c039: La Masse de bataillon garde la main autrichienne pleine tandis que son infanterie tient bon.

@@ -1,0 +1,58 @@
+# Lesson gb-03 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The first edition
+7f230cb8: 1. udgave
+
+# rules: Using the module: Grand Battles
+e026c82e: Brug af modulet: Grand Battles
+
+# say: This battle is played under the Grand Battles <b>first edition</b> rules: in the scenario browser, <b>Edition</b>
+1da17bd8: Dette slag spilles efter Grand Battles-reglerne i <b>1. udgave</b>: i scenariebrowseren vælger <b>Udgave</b>
+
+# say: chooses them before the game starts, and the log says so at the start. You are again the French <b>Centre Corps
+d3870a4d: dem, før spillet starter, og loggen siger det ved starten. Du er igen Frankrigs <b>centrets
+
+# say: Commander</b>, and this turn the Commander in Chief gave you <b>Scout Center</b> from the Courier Rack.
+c3094519: korpschef</b>, og denne tur gav den øverstkommanderende dig <b>Opklaring centrum</b> fra kurerholderen.
+
+# say: Under the first edition you may play one of <b>your own</b> cards in its place; his card is then discarded. Or keep
+5e16eda9: Efter 1. udgave må du spille et af <b>dine egne</b> kort i stedet; hans kort kasseres så. Eller behold
+
+# say: his card with <b>None of my own</b>. Your own card is worth taking when it orders more, like <b>Assault Center</b>.
+40e8cdd5: hans kort med <b>Intet af mine</b>. Dit eget kort er værd at tage, når det giver flere ordrer, som <b>Stormangreb centrum</b>.
+
+# todo: Click <b>Assault Center</b> in your own hand, then choose its half.
+48e72e55: Klik på <b>Stormangreb centrum</b> på din egen hånd, og vælg så dets halvdel.
+
+# done: The log says your card replaces the Commander in Chief's. A Corps Commander given no card, and with none of his own,
+d6b59cfe: Loggen siger, at dit kort erstatter den øverstkommanderendes. En korpschef, der ikke fik noget kort og ikke har nogen egne,
+
+# done: may roll the two initiative dice instead, as in the first edition rule book.
+5fc632f4: må i stedet slå de to initiativterninger, som i regelbogen til 1. udgave.
+
+# say: Order your units in that half, then press <b>Done ordering</b>.
+9b2e13da: Giv ordre til dine enheder i den halvdel, og tryk så på <b>Færdig med ordrer</b>.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Giv ordre til de enheder, du vil, i din halvdel, og tryk så på <b>Færdig med ordrer</b>.
+
+# say: Move your units, then press <b>Finished: over to the Commander in Chief</b>.
+8b93a73d: Ryk dine enheder, og tryk så på <b>Færdig: videre til den øverstkommanderende</b>.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Ryk mindst én af dine enheder, og tryk så på <b>Færdig: videre til den øverstkommanderende</b>.
+
+# done: That is the first edition's choice. Everything else you play as in the second edition lessons.
+06b8a2f1: Det er valget i 1. udgave. Alt andet spiller du som i lektionerne om 2. udgave.
+
+# say: This time keep the Commander in Chief's card or play your own, as you like: order, move a unit, then press <b>Finished</b>.
+fdaa1a1d: Behold denne gang den øverstkommanderendes kort, eller spil dit eget, som du vil: giv ordre, ryk en enhed, og tryk så på <b>Færdig</b>.
+
+# hint: Click one of your own cards to play it instead, or press None of my own to keep his.
+500e7c2c: Klik på et af dine egne kort for at spille det i stedet, eller tryk på Intet af mine for at beholde hans.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Færdig med ordrer, ryk en enhed, og så Færdig.
+
+# success: You know the first edition's own-card choice.
+7fb1c688: Du kender valget om eget kort i 1. udgave.

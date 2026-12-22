@@ -1,0 +1,88 @@
+# Lesson gb-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Commander in Chief
+246bb041: Naczelny wódz
+
+# rules: Using the module: Grand Battles
+e026c82e: Korzystanie z modułu: Grand Battles
+
+# say: A <b>Grand Battle</b> is fought on two EPIC boards side by side, 26 hexes across: three sections, each in two
+453be06b: <b>Grand Battle</b> rozgrywa się na dwóch planszach EPIC obok siebie, 26 heksów wszerz: trzy sekcje, każda w dwóch
+
+# say: halves, and a <b>Corps Commander</b> for each section. This course assumes the "EPIC with 4 to 8 players" course:
+af7cf11a: połowach, i <b>dowódca korpusu</b> dla każdej sekcji. Ten kurs zakłada znajomość kursu „EPIC dla 4 do 8 graczy”:
+
+# say: you are the French <b>Commander in Chief</b> at a table of 8 players.
+f5f52348: jesteś francuskim <b>naczelnym wodzem</b> przy stole 8 graczy.
+
+# say: Each Corps Commander holds <b>Command cards of his own</b> as well as yours: the bar above the battlefield counts
+4a037800: Każdy dowódca korpusu ma <b>własne karty rozkazu</b> oprócz twoich: pasek nad polem bitwy liczy je
+
+# say: them by seat. You play two cards a turn, one from your hand and one from the Courier Rack, and give them to two
+dfc1bcc5: według miejsc. Zagrywasz dwie karty na turę, jedną z ręki i jedną ze stojaka kurierskiego, i dajesz je dwóm
+
+# say: different Corps Commanders: the section given with a card names its commander. Play <b>Probe Left Flank</b>.
+0fbfb842: różnym dowódcom korpusów: sekcja podana z kartą wskazuje jej dowódcę. Zagraj <b>Sondowanie na lewym skrzydle</b>.
+
+# done: It goes to the Left Corps Commander, to order across both halves of his section.
+f051a0df: Trafia do dowódcy korpusu lewego skrzydła, by wydawał rozkazy w obu połowach swojej sekcji.
+
+# say: Take <b>Probe Right Flank</b> from the Courier Rack, for the Right Corps Commander.
+eba5f458: Weź <b>Sondowanie na prawym skrzydle</b> ze stojaka kurierskiego dla dowódcy korpusu prawego skrzydła.
+
+# say: The Centre Corps Commander got no card from you, so he plays <b>one of his own</b>. His seat is empty here, so you
+643251d2: Dowódca korpusu centrum nie dostał od ciebie karty, więc zagrywa <b>jedną z własnych</b>. Jego miejsce jest tu puste, więc
+
+# say: play it for him: the module shows his own cards.
+e23107d8: zagrywasz ją za niego: moduł pokazuje jego własne karty.
+
+# todo: Choose <b>Probe Center</b>, one of the Centre Corps Commander's own cards.
+5c3dac6e: Wybierz <b>Sondowanie w centrum</b>, jedną z własnych kart dowódcy korpusu centrum.
+
+# say: A Center card from a Corps Commander's own hand orders in <b>one half</b> of his section, the half he chooses. A
+849df2b2: Karta centrum z własnej ręki dowódcy korpusu wydaje rozkazy w <b>jednej połowie</b> jego sekcji, tej, którą wybierze. Jego
+
+# say: Left or Right card of his own orders in that half.
+5c509448: własna karta lewego lub prawego skrzydła wydaje rozkazy w tej połowie.
+
+# todo: Choose the half of the Center where Probe Center orders.
+f002b5dc: Wybierz połowę centrum, w której Sondowanie w centrum wydaje rozkazy.
+
+# done: The log says which card each commander plays and where.
+0adbf696: Dziennik podaje, którą kartę zagrywa każdy dowódca i gdzie.
+
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
+1fa38f64: Rozkazy z trzech kart wydaje się po kolei, każdą wydaje jej dowódca: tu wszystkie miejsca są twoje. Drugie kliknięcie
+
+# say: on a unit takes its order back.
+3f40f948: jednostki cofa jej rozkaz.
+
+# todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
+8e95673d: Wydaj rozkazy z każdej karty, naciskając <b>Zakończ rozkazy</b> po każdej z nich.
+
+# say: Movement is for every commander at once, each with his own units. The Commander in Chief ends the phase.
+321b5f79: Ruch jest dla wszystkich dowódców naraz, każdego z własnymi jednostkami. Fazę kończy naczelny wódz.
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: Przesuń co najmniej jedną jednostkę, a potem naciśnij <b>Zakończ ruch</b>.
+
+# done: No enemy is in reach, so the turn ends: you draw for your hand, the Courier Rack is filled up as needed, and the
+dd76601c: Żaden wróg nie jest w zasięgu, więc tura się kończy: dobierasz na rękę, stojak kurierski jest uzupełniany w razie potrzeby, a
+
+# done: Centre Corps Commander draws a card for the one of his own he played.
+9fb2ecc1: dowódca korpusu centrum dobiera kartę za zagraną własną.
+
+# say: Your turn as Commander in Chief: give two cards to two Corps Commanders; the third plays one of his own. Then order
+baca0815: Twoja tura jako naczelnego wodza: daj dwie karty dwóm dowódcom korpusów; trzeci zagrywa jedną z własnych. Potem wydaj rozkazy
+
+# say: and move.
+a477fc50: i wykonaj ruch.
+
+# hint: A Section card goes to the commander of that section; a Tactic card to the section you give with it.
+24a5e031: Karta sekcji trafia do dowódcy tej sekcji; karta taktyczna do sekcji, którą z nią podasz.
+
+# hint: The commander you gave nothing chooses one of his own cards, and its half if it is a Center card.
+7dcd719b: Dowódca, któremu nic nie dałeś, wybiera jedną z własnych kart i jej połowę, jeśli to karta centrum.
+
+# success: That is the Commander in Chief's turn at a Grand Battle.
+d25f7755: Tak wygląda tura naczelnego wodza w Grand Battle.

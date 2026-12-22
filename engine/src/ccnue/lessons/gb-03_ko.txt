@@ -1,0 +1,58 @@
+# Lesson gb-03 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The first edition
+7f230cb8: 1판
+
+# rules: Using the module: Grand Battles
+e026c82e: 모듈 사용법: Grand Battles
+
+# say: This battle is played under the Grand Battles <b>first edition</b> rules: in the scenario browser, <b>Edition</b>
+1da17bd8: 이 전투는 Grand Battles <b>1판</b> 규칙으로 플레이합니다. 시나리오 브라우저의 <b>판</b>에서
+
+# say: chooses them before the game starts, and the log says so at the start. You are again the French <b>Centre Corps
+d3870a4d: 게임 시작 전에 고르며, 시작할 때 기록에 나옵니다. 이번에도 당신은 프랑스군 <b>중앙
+
+# say: Commander</b>, and this turn the Commander in Chief gave you <b>Scout Center</b> from the Courier Rack.
+c3094519: 군단장</b>이고, 이번 턴에 총사령관이 전령 거치대에서 <b>중앙 정찰</b>을 주었습니다.
+
+# say: Under the first edition you may play one of <b>your own</b> cards in its place; his card is then discarded. Or keep
+5e16eda9: 1판에서는 그 대신 <b>자신의</b> 카드 한 장을 낼 수 있으며, 그러면 총사령관의 카드는 버려집니다. 또는
+
+# say: his card with <b>None of my own</b>. Your own card is worth taking when it orders more, like <b>Assault Center</b>.
+40e8cdd5: <b>내 카드 없음</b>으로 그의 카드를 그대로 쓸 수 있습니다. <b>중앙 강습</b>처럼 더 많이 명령하는 카드라면 자신의 카드가 낫습니다.
+
+# todo: Click <b>Assault Center</b> in your own hand, then choose its half.
+48e72e55: 자신의 손패에서 <b>중앙 강습</b>을 클릭한 다음 절반을 고르세요.
+
+# done: The log says your card replaces the Commander in Chief's. A Corps Commander given no card, and with none of his own,
+d6b59cfe: 기록에 당신의 카드가 총사령관의 카드를 대신한다고 나옵니다. 카드를 받지 못했고 자신의 카드도 없는 군단장은
+
+# done: may roll the two initiative dice instead, as in the first edition rule book.
+5fc632f4: 1판 규칙서처럼 대신 주도권 주사위 두 개를 굴릴 수 있습니다.
+
+# say: Order your units in that half, then press <b>Done ordering</b>.
+9b2e13da: 그 절반의 부대에 명령한 다음 <b>명령 완료</b>를 누르세요.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: 당신의 절반에서 원하는 부대에 명령한 다음 <b>명령 완료</b>를 누르세요.
+
+# say: Move your units, then press <b>Finished: over to the Commander in Chief</b>.
+8b93a73d: 부대를 옮긴 다음 <b>완료: 총사령관에게 넘김</b>을 누르세요.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: 부대를 하나 이상 옮긴 다음 <b>완료: 총사령관에게 넘김</b>을 누르세요.
+
+# done: That is the first edition's choice. Everything else you play as in the second edition lessons.
+06b8a2f1: 이것이 1판의 선택입니다. 나머지는 모두 2판 레슨에서처럼 플레이합니다.
+
+# say: This time keep the Commander in Chief's card or play your own, as you like: order, move a unit, then press <b>Finished</b>.
+fdaa1a1d: 이번에는 총사령관의 카드를 쓰든 자신의 카드를 내든 원하는 대로 하세요. 명령하고 부대를 하나 옮긴 다음 <b>완료</b>를 누르세요.
+
+# hint: Click one of your own cards to play it instead, or press None of my own to keep his.
+500e7c2c: 자신의 카드 하나를 클릭해 대신 내거나, 내 카드 없음을 눌러 그의 카드를 쓰세요.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: 명령 완료, 부대 이동, 그다음 완료.
+
+# success: You know the first edition's own-card choice.
+7fb1c688: 이제 1판의 자기 카드 선택을 알게 되었습니다.

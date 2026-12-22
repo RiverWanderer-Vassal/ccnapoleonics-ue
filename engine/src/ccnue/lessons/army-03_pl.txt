@@ -1,0 +1,61 @@
+# Lesson army-03 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Austrians: Battalion Mass
+66edb13f: Austriacy: Masa batalionowa
+
+# rules: Using the module: Army expansions
+1227c65a: Korzystanie z modułu: Dodatki armii
+
+# say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+e0bea5a4: <b>Austriacy</b> mają <b>Masę batalionową</b>: ich piechota liniowa formuje czworobok za pomocą żetonu Masy batalionowej
+
+# say: place of a Command card from the hand.
+feb249ff: zamiast karty rozkazu z ręki.
+
+# say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+fb645a1a: Francuzi ruszyli pierwsi: ich ciężka kawaleria szarżuje na twoją piechotę liniową. Przed ich rzutem moduł proponuje
+
+# say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+2c3d263f: <b>Sformuj czworobok</b>: austriackiej piechocie liniowej zabiera to żeton Masy batalionowej, a każda karta na ręce
+
+# say: there. Press <b>Form square</b>.
+edc029c0: zostaje. Naciśnij <b>Sformuj czworobok</b>.
+
+# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+64162d09: Żeton stoi na twoim torze czworoboków, tam gdzie trafiłaby karta rozkazu; wraca, gdy jednostka wyjdzie
+
+# done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+2f5162d8: z czworoboku. Jednostka w czworoboku wyprowadza kontruderzenie pierwsza, a kawaleria rzuca mniejszą liczbą kości.
+
+# say: Play out the charge: the module asks only what it must, such as a die to click.
+cf0d4120: Rozegraj szarżę: moduł pyta tylko o to, co musi, na przykład o kość do kliknięcia.
+
+# say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+9dc92291: Twoja tura. Zagraj <b>Sondowanie w centrum</b>, wydaj rozkaz jednostce w czworoboku i piechocie liniowej obok, i naciśnij <b>Zakończ
+
+# say: ordering</b>.
+77fb2169: rozkazy</b>.
+
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: Jednostka z rozkazem wychodzi z czworoboku, gdy klikniesz ją w fazie ruchu, a jej żeton wraca. Ale nie wtedy, gdy
+
+# say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+cc926402: obok stoi kawaleria wroga: kliknij ją, a moduł to powie. Naciśnij <b>Zakończ ruch</b>, a potem pozwól czworobokowi
+
+# say: battle the cavalry.
+96ed6c23: walczyć z kawalerią.
+
+# done: A unit in square battles with fewer dice, but it holds.
+6043ad39: Jednostka w czworoboku walczy mniejszą liczbą kości, ale trwa.
+
+# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+11c0938d: Znów utwórz Masę batalionową, a w swojej turze walcz z kawalerią obiema jednostkami z centrum.
+
+# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+8e471553: Naciśnij Sformuj czworobok, gdy kawaleria szarżuje. W swojej turze wydaj rozkaz obu jednostkom kartą Sondowanie w centrum.
+
+# hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+3d14d435: Przesuń drugą piechotę liniową obok kawalerii, zakończ ruch, a potem walcz z kawalerią każdą jednostką.
+
+# success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.
+82b2c039: Masa batalionowa utrzymuje pełną rękę Austriaków, gdy ich piechota stoi twardo.

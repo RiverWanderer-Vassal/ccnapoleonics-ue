@@ -1,0 +1,37 @@
+# Lesson var-lw in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Army variant: the Late War Spanish
+7a844d7d: Variante d'armée : les Espagnols fin de guerre
+
+# rules: Using the module: variants and options
+ab02aa18: Utiliser le module : Variantes et options
+
+# say: The Community <b>Spanish Late War</b> army changes some Spanish units, for the better trained troops of the later
+1526a8d0: L'armée Community <b>Espagnols fin de guerre</b> change certaines unités espagnoles, pour les troupes mieux entraînées de la fin
+
+# say: war. Its own player aid replaces the official one. Choose a battle with Spanish units.
+e5022d8f: de la guerre. Sa propre aide de jeu remplace l'aide officielle. Choisissez une bataille avec des unités espagnoles.
+
+# todo: Click a battle with Spanish units.
+c90811ba: Cliquez sur une bataille avec des unités espagnoles.
+
+# say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+91c1c97c: Elle figure dans les règles Community, dans la zone <b>Règles</b> de la bataille : ouvrez <b>Règles Community…</b>. Elle n'est proposée que
+
+# say: where Spanish units fight, and each battle starts with it off.
+2c4ce1cb: là où combattent des unités espagnoles, et chaque bataille commence sans elle.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Ouvrez <b>Règles Community…</b> dans la zone Règles.
+
+# say: Tick <b>Spanish Late War</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+8ac71158: Cochez <b>Espagnols fin de guerre</b>, puis appuyez sur <b>Terminer</b>. En partie, les Aides de jeu montrent la carte de référence
+
+# say: own reference card.
+05e93693: propre à la variante.
+
+# hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Spanish units if none is offered.
+85a04994: Ouvrez Règles Community… dans la zone Règles : les variantes d'armée sont en bas de la liste. Choisissez une bataille avec des unités espagnoles si aucune n'est proposée.
+
+# success: Late War Spanish: tick it for any battle where the Spanish fight.
+168de964: Espagnols fin de guerre : cochez-la pour toute bataille où les Espagnols combattent.

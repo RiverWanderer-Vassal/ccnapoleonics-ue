@@ -1,0 +1,73 @@
+# Lesson epic-03 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: March Moves
+528a9ce9: Les marches
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Utiliser le module : EPIC à 2 joueurs
+
+# say: Some Command cards carry three <b>Corps Command Stars</b>: the Scout cards, Élan, Leadership and the Take Command
+173a1ea3: Certaines cartes de commandement portent trois <b>étoiles de commandement de corps</b> : les cartes Éclaireurs, Élan, Meneurs d'hommes et les cartes
+
+# say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
+a94045c5: Prise de commandement. En plus de ses propres ordres, une telle carte vous permet de donner à au plus <b>3</b> autres unités ou chefs de sa section un ordre de
+
+# say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
+66dffbf0: <b>marche</b> : ils se déplacent comme d'habitude, mais ne peuvent pas combattre, et aucun ne peut commencer adjacent à l'ennemi.
+
+# say: Play <b>Scout Center</b> from your hand: click it, then click it again.
+aa75cd8b: Jouez <b>Éclaireurs au centre</b> depuis votre main : cliquez dessus, puis cliquez de nouveau.
+
+# say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
+cf64882c: Prenez <b>Attaque sur le flanc droit</b> dans le présentoir des courriers : un clic.
+
+# done: Scout Center is ordered first, as it was played first.
+e957af56: Éclaireurs au centre donne ses ordres en premier, puisqu'elle a été jouée en premier.
+
+# say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+d1374cbd: Éclaireurs au centre donne un ordre à 1 unité : cliquez sur l'<b>infanterie légère</b> de votre centre, puis appuyez sur <b>Ordres terminés</b>.
+
+# say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
+02ee8e40: Maintenant les étoiles. Le module demande les unités qui marchent : celles qui le peuvent sont éclairées. Cliquez sur <b>3</b> des unités
+
+# say: Infantry units in your Center.
+e43df9d3: d'infanterie de ligne de votre centre.
+
+# done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
+bdd94a70: Trois unités ont reçu l'ordre de marcher. Avec moins, appuyez sur <b>Terminé</b>. Ne faire marcher aucune unité est aussi permis : avec ce
+
+# done: deck you then draw a Tactician card at the end of the turn instead.
+db5d4373: paquet, vous piochez alors à la place une carte Tacticien à la fin du tour.
+
+# say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
+f816101c: Attaque sur le flanc droit peut donner un ordre aux deux unités de votre flanc droit, le module l'a donc fait pour vous. Le mouvement a
+
+# say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
+a40aacc7: commencé : avancez au moins deux de vos unités ayant reçu un ordre, puis appuyez sur <b>Terminer le mouvement</b>. Les unités qui marchent peuvent
+
+# say: move, but they will not battle this turn.
+3c8aa4b4: se déplacer, mais elles ne combattront pas ce tour-ci.
+
+# done: Nothing is in reach, so the turn ends. Scout Center lets you draw two Command cards and keep one: the module
+985cc03d: Rien n'est à portée, le tour se termine donc. Éclaireurs au centre vous fait piocher deux cartes de commandement et en garder une : le module
+
+# done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
+2699cfaf: demande laquelle. Une carte Éclaireurs fait aussi piocher une carte Tacticien : la leçon suivante en parle.
+
+# say: Click the card you want to <b>keep</b>; the other is discarded.
+25de0709: Cliquez sur la carte que vous voulez <b>garder</b> ; l'autre est défaussée.
+
+# say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
+b78143bf: Recommencez le tour avec <b>Éclaireurs sur le flanc gauche</b> depuis votre main : donnez un ordre à 1 unité avec elle, puis faites marcher <b>3</b>
+
+# say: units in your Left Flank. Take any Courier Rack card you like as the second card.
+c98787c6: unités de votre flanc gauche. Prenez la carte du présentoir des courriers de votre choix comme seconde carte.
+
+# hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
+ed11aab3: Jouez Éclaireurs sur le flanc gauche, puis cliquez sur une carte éclairée du présentoir des courriers.
+
+# hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
+5080c3a5: Donnez un ordre à une unité du flanc gauche, appuyez sur Ordres terminés, puis cliquez sur 3 unités éclairées pour la marche.
+
+# success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.
+d57b76e1: Les étoiles valent la peine : jusqu'à 3 unités de plus en mouvement chaque fois que vous jouez une carte à trois étoiles.

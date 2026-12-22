@@ -1,0 +1,64 @@
+# Lesson gmt-03 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Command cards
+25bf3d7b: 지휘권 장악 카드
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: 모듈 사용법: Generals, Marshals & Tacticians
+
+# say: The Generals, Marshals &amp; Tacticians deck adds six <b>Take Command</b> cards. Each orders one <b>Leader</b> and the
+55f51532: Generals, Marshals &amp; Tacticians 덱에는 <b>지휘권 장악</b> 카드 6장이 더해집니다. 각 카드는 <b>지휘관</b> 1명과
+
+# say: units in up to <b>3</b> hexes linked to him: each ordered hex next to the Leader or to another ordered hex. A unit the
+9430a397: 그에게 이어진 최대 <b>3</b>개 헥스의 부대에 명령합니다. 명령받는 각 헥스는 지휘관이나 다른 명령받은 헥스에 인접해야 합니다. 지휘관과
+
+# say: Leader is with is ordered with him. Take Command Center needs a Leader in the Center; the linked units may stand in
+11484abf: 함께 있는 부대는 그와 함께 명령받습니다. 지휘권 장악 (중앙)은 중앙에 지휘관이 있어야 하며, 이어진 부대는
+
+# say: any section. Play <b>Take Command Center</b>.
+fc04e835: 어느 구역에 있어도 됩니다. <b>지휘권 장악 (중앙)</b>을 내세요.
+
+# say: Start with the Leader: click <b>Ney</b>. The Line Infantry he is with is ordered with him, and the units he may
+7826b528: 지휘관부터 시작합니다. <b>Ney</b>를 클릭하세요. 그와 함께 있는 전열보병이 함께 명령받고, 그의 지휘에
+
+# say: take into his command light up.
+acf81bed: 넣을 수 있는 부대가 밝게 표시됩니다.
+
+# done: Ney and his Line Infantry are ordered. Their hex is not one of the 3.
+2f2608f6: Ney와 그의 전열보병이 명령받았습니다. 이 헥스는 3개에 포함되지 않습니다.
+
+# say: Now build the chain, one hex at a time: order the <b>Heavy Cavalry</b> beside Ney, the <b>Line Infantry</b> to his
+f4582ceb: 이제 한 헥스씩 사슬을 만드세요. Ney 옆의 <b>중기병</b>, 그의 왼쪽의 <b>전열보병</b>,
+
+# say: left, and the <b>Light Infantry</b> next to it, which stands in your Left Flank. After each click, look at what is
+ad70c82e: 그 옆의 좌익에 있는 <b>경보병</b>에 명령하세요. 클릭할 때마다 무엇이 밝게 표시되는지
+
+# say: lit: only units linked to the chain are.
+63246fe6: 보세요. 사슬에 이어진 부대만 밝게 표시됩니다.
+
+# done: Three hexes: the command is full, and nothing more is lit.
+d9eec295: 헥스 3개: 지휘가 가득 차서 더는 밝게 표시되지 않습니다.
+
+# say: Try to order the <b>Foot Artillery</b> on the right: the module refuses it and says why. Then press
+c5dd89c7: 오른쪽의 <b>도보 포병</b>에 명령해 보세요. 모듈이 거부하고 이유를 알려 줍니다. 그다음
+
+# say: <b>Done ordering</b>.
+6eefe3d0: <b>명령 완료</b>를 누르세요.
+
+# say: Move as usual. Ney may stay with his Line Infantry or ride away from it: the unit stays ordered only while he is with
+11e273b7: 평소처럼 이동하세요. Ney는 전열보병과 함께 있어도 되고 떠나도 됩니다. 그 부대는 Ney가 함께 있는 동안만 명령받은
+
+# say: it. Move at least two of your units forward, then press <b>Finish movement</b>.
+dc6ac691: 상태로 남습니다. 부대를 2개 이상 앞으로 옮긴 다음 <b>이동 종료</b>를 누르세요.
+
+# say: Play Take Command Center again, and this time order <b>Ney</b> with the Foot Artillery on the right in the chain.
+bc6ff4f6: 지휘권 장악 (중앙)을 다시 내고, 이번에는 <b>Ney</b>와 함께 오른쪽의 도보 포병까지 사슬에 넣어 명령하세요.
+
+# hint: Click Ney first. The artillery is not next to him: order a unit between them first.
+598daf6c: Ney를 먼저 클릭하세요. 포병은 그와 인접하지 않으니 둘 사이의 부대에 먼저 명령하세요.
+
+# hint: The Heavy Cavalry beside Ney is next to the artillery too.
+cf55997e: Ney 옆의 중기병은 포병과도 인접해 있습니다.
+
+# success: Take Command puts a Leader at the head of his own little corps.
+a92322ba: 지휘권 장악은 지휘관을 자신만의 작은 군단의 선두에 세웁니다.

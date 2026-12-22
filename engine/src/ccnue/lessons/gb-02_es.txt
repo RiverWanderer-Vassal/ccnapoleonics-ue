@@ -1,0 +1,70 @@
+# Lesson gb-02 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A Corps Commander
+01cdcf01: Un comandante de cuerpo
+
+# rules: Using the module: Grand Battles
+e026c82e: Cómo usar el módulo: Grand Battles
+
+# say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+1c0964c2: Ahora eres el <b>comandante de cuerpo del centro</b> francés. La mano que ves es <b>la tuya propia</b>: las cartas de tu comandante en jefe
+
+# say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+a5a74322: solo muestran el dorso. Este turno él ha dado sus dos cartas a los comandantes de cuerpo de la izquierda y de la derecha, así que juegas una
+
+# say: of your own.
+ed1c5069: de las tuyas.
+
+# say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+bad9bd37: Elige una de tus cartas. Una carta de centro da órdenes en la mitad de tu sección que elijas; una de izquierda o derecha, en
+
+# say: that half.
+2ba0200a: esa mitad.
+
+# todo: Click one of your own cards to play it, then choose its half.
+ce8888de: Haz clic en una de tus propias cartas para jugarla y luego elige su mitad.
+
+# done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+35c25eae: El registro indica qué juegas y dónde. Los comandantes de cuerpo de la izquierda y la derecha dan sus órdenes primero, porque sus
+
+# done: cards were played first; then yours.
+e0d5a45b: cartas se jugaron primero; luego tú.
+
+# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+e0dd529b: Da una orden a tus unidades en esa mitad; un segundo clic retira una orden. Luego pulsa <b>Terminar órdenes</b>.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Da una orden a las unidades que quieras en tu mitad y luego pulsa <b>Terminar órdenes</b>.
+
+# say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+adafbba3: Mueve tus propias unidades y luego pulsa <b>Terminado: pasa al comandante en jefe</b>. Los demás comandantes hacen lo
+
+# say: same with theirs, and the Commander in Chief ends the phase.
+c060088e: mismo con las suyas, y el comandante en jefe termina la fase.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Mueve al menos una de tus unidades y luego pulsa <b>Terminado: pasa al comandante en jefe</b>.
+
+# done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+6a9986fa: El registro indica que has terminado. Al final del turno robas una carta para tu propia mano.
+
+# say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+6cb80aaf: En un turno en que el comandante en jefe te da una carta, das órdenes con ella en las dos mitades de tu sección, y
+
+# say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+ae1d4b99: tus propias cartas esperan. Con las reglas de la <b>primera edición</b> (Edición, en el explorador de escenarios) puedes jugar una de
+
+# say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+1661d633: tus propias cartas en lugar de la suya, y un comandante de cuerpo sin ninguna carta puede tirar por la iniciativa.
+
+# say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+83028101: Otra vez tu propia carta: juega una de tus cartas, da órdenes en su mitad, mueve una unidad y pulsa <b>Terminado</b>.
+
+# hint: Click one of your own cards, then choose a half.
+967d2e8f: Haz clic en una de tus propias cartas y luego elige una mitad.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Terminar órdenes, mueve una unidad y luego Terminado.
+
+# success: That is a Corps Commander's turn at a Grand Battle.
+6f736bbc: Así es el turno de un comandante de cuerpo en una Grand Battle.

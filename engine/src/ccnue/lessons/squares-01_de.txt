@@ -1,0 +1,37 @@
+# Lesson squares-01 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Robust squares
+8fca879e: Standfeste Karrees
+
+# rules: Using the module: variants and options
+ab02aa18: Das Modul benutzen: Varianten und Optionen
+
+# say: In the published rules a square is a desperate measure. Mark Benson's battle notes make squares more robust:
+64dc4001: In den veröffentlichten Regeln ist ein Karree eine Verzweiflungsmaßnahme. Mark Bensons Schlachtnotizen machen Karrees standfester:
+
+# say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
+27b440af: Mit <b>Karrees halten gegen Kavallerie</b> ignoriert Infanterie im Karree im Kampf gegen Kavallerie <b>1 Flagge mehr</b>,
+
+# say: cavalry, Combined Arms included. Choose any battle in the list.
+c335663c: Verbundene Waffen eingeschlossen. Wähle eine beliebige Schlacht in der Liste.
+
+# todo: Click a battle in the list.
+8b895820: Klicke eine Schlacht in der Liste an.
+
+# say: It is one of the <b>Community rules</b>, in the battle's <b>Rules</b> box, and off unless you tick it. Hover over
+14db9f93: Sie ist eine der <b>Community-Regeln</b>, im Bereich <b>Regeln</b> der Schlacht, und aus, solange du sie nicht ankreuzt. Fahre mit der Maus
+
+# say: each rule in the list to read it.
+1b5e3b16: über jede Regel in der Liste, um sie zu lesen.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Öffne <b>Community-Regeln…</b> im Bereich Regeln.
+
+# say: Tick <b>Squares hold against cavalry</b>, then press <b>Finish</b>.
+b71429b2: Kreuze <b>Karrees halten gegen Kavallerie</b> an, dann drücke <b>Abschließen</b>.
+
+# hint: Open Community rules… in the Rules box: Squares hold against cavalry is in the list.
+df2a92e9: Öffne Community-Regeln… im Bereich Regeln: Karrees halten gegen Kavallerie steht in der Liste.
+
+# success: Robust squares: tick them for any battle with cavalry to face.
+a643d53a: Standfeste Karrees: Kreuze sie in jeder Schlacht an, in der dir Kavallerie gegenübersteht.

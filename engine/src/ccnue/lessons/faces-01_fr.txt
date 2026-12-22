@@ -1,0 +1,40 @@
+# Lesson faces-01 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Short Supply card
+dc1aa598: La carte Manque de ravitaillement revue par l'auteur
+
+# rules: Using the module: variants and options
+ab02aa18: Utiliser le module : Variantes et options
+
+# say: Richard Borg, the designer, has proposed an update to the <b>Short Supply</b> Command card. The module plays it
+ed9d6eba: Richard Borg, l'auteur du jeu, a proposé une mise à jour de la carte de commandement <b>Manque de ravitaillement</b>. Le module la joue
+
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: telle que publiée, sauf si vous en décidez autrement. Choisissez une bataille.
+
+# todo: Click a battle in the list.
+8b895820: Cliquez sur une bataille dans la liste.
+
+# say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
+b4a3b614: La liste <b>Faces des cartes</b>, dans la zone Cartes, choisit <b>Classique</b> ou <b>Nouvelle version</b>. Survolez l'image de Manque de
+
+# say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+6bf242a0: ravitaillement pour lire la face choisie : la Nouvelle version marque en jaune les mots changés. Les règles suivent la
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: face utilisée, dans la partie comme dans le jeu du bot.
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: Choisissez <b>Nouvelle version</b> dans la liste Faces des cartes.
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: Remettez la liste sur <b>Classique</b>, puis appuyez sur <b>Terminer</b>. Chaque bataille commence avec les faces choisies dans les
+
+# say: Settings.
+613d8728: réglages du module.
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: La liste Faces des cartes est sous la liste Paquet de commandement, dans la zone Cartes.
+
+# success: You can play the designer's updated Short Supply in any battle.
+1342cca9: Vous pouvez jouer le Manque de ravitaillement revu par l'auteur dans n'importe quelle bataille.

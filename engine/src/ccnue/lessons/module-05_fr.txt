@@ -103,7 +103,7 @@ d0efa9ee: Voici maintenant le <b>clic enchaîné</b>. Une fois tous les ordres d
 d6e186e8: À vous de nouveau : jouez la carte de votre choix, donnez tous ses ordres et terminez les ordres. (Quand une carte peut donner un ordre à toutes les unités qu'elle atteint, le module le fait pour vous.)
 
 # hint: Each card says how many units it orders and in which section. The lit units are the ones it may order.
-c0e66e04: Chaque carte indique combien d'unités elle commande et dans quelle section. Les unités éclairées sont celles qui peuvent recevoir un ordre.
+c0e66e04: Chaque carte indique à combien d'unités elle donne un ordre, et dans quelle section. Les unités éclairées sont celles qui peuvent recevoir un ordre.
 
 # hint: With the orders given, click an ordered unit, or press <b>Done ordering</b>.
 688f853c: Les ordres donnés, cliquez sur une unité ayant reçu un ordre, ou appuyez sur <b>Ordres terminés</b>.

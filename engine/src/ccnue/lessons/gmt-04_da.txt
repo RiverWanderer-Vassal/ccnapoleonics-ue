@@ -1,0 +1,85 @@
+# Lesson gmt-04 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards on your turn
+babb05e3: Taktikerkort i din tur
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Brug af modulet: Generals, Marshals & Tacticians
+
+# say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
+b5a25017: Dine <b>taktikerkort</b> ligger på hånden ved siden af dine kommandokort. Hver hær starter med lige så mange som sin
+
+# say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
+38ffe1b5: chefs taktikerværdi (slagloggen viser dem givet). Din hånd tæller dem under <b>Taktikere</b>, og
+
+# say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
+db721cfe: fjendens hånd viser, hvor mange han har. Hold musen over et for at læse det: mærket på hvert kort siger, hvornår det kan spilles.
+
+# say: You may play as many as you like in a turn, but only one on any unit or Leader.
+699fc8ff: Du må spille så mange, du vil, i en tur, men kun ét på hver enhed eller leder.
+
+# say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
+4fb7f4a1: Spil <b>Sondering centrum</b>, giv ordre til <b>linjeinfanteriet hos Ney</b> og <b>fodartilleriet</b>, og tryk så på <b>Færdig
+
+# say: ordering</b>.
+77fb2169: med ordrer</b>.
+
+# done: The module stops: you hold a card that may be played on an ordered unit now.
+2df73e81: Modulet stopper: du har et kort, der kan spilles på en beordret enhed nu.
+
+# say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
+8e3abc63: <b>Infanterileder frem</b> lader en beordret infanterienhed med en leder rykke 1 felt længere og stadig kæmpe.
+
+# say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
+b6c68c66: Klik på det på hånden: kun linjeinfanteriet hos Ney kan få det, så det går dertil. (<b>Intet taktikerkort</b> ville gemme
+
+# say: it for later.)
+20cd8067: det til senere.)
+
+# done: The card lies on the unit for the rest of the turn.
+dcbb5ee4: Kortet ligger på enheden resten af turen.
+
+# say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
+c4985970: Ryk linjeinfanteriet hos Ney <b>2 felter</b>, hen ved siden af det britiske linjeinfanteri foran det. Tryk så på <b>Afslut
+
+# say: movement</b>: the artillery stays where it is.
+be6ab4f3: bevægelse</b>: artilleriet bliver, hvor det er.
+
+# say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
+e5972578: Nogle kort spilles, når en enhed kæmper. Skyd med <b>fodartilleriet</b> på det britiske linjeinfanteri
+
+# say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
+6464369a: <b>til højre</b>: før terningerne tilbyder modulet <b>Artilleriets kampbonus</b>. Klik på det på hånden: batteriet
+
+# say: rolls 1 more die.
+2f7b8fc4: slår 1 terning mere.
+
+# say: Now battle with the Line Infantry, and take the ground if you win it.
+799067de: Kæmp nu med linjeinfanteriet, og indtag terræn, hvis du vinder.
+
+# say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
+77b47a5a: Turen slutter, og du har stadig <b>Kavaleri frem</b>: modulet åbner vinduet for turens slutning (næste lektion
+
+# say: shows what it is for). Press <b>Draw and end turn</b>.
+988116e2: viser, hvad det er til). Tryk på <b>Træk og afslut tur</b>.
+
+# done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
+5a51a04f: Sondering centrum trækker intet taktikerkort. Et opklaringskort, Élan, Lederskab, Samling, Giv dem det kolde stål og La Grande
+
+# done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
+3646be0b: Manoeuvre trækker hver ét ved slutningen af din tur (Élan: begge spillere). Et kort, du spiller, erstattes først da.
+
+# say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
+9d92e2ca: Spil turen med <b>Opklaring centrum</b> denne gang: giv ordre til linjeinfanteriet hos Ney, giv det <b>Infanterileder
+
+# say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
+37cd6db6: frem</b>, kæmp, og tryk på <b>Træk og afslut tur</b>: denne gang følger et taktikerkort med.
+
+# hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
+b0d71631: Opklaring centrum giver ordre til 1 enhed: den hos Ney. Klik på Infanterileder frem, når modulet spørger.
+
+# hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
+0b796d10: Tryk ved turens slutning på Træk og afslut tur, og behold så et af de to kommandokort, opklaringskortet trækker.
+
+# success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
+b219d4a3: Hold øje med modulets pauser: hver er et øjeblik, hvor et af dine taktikerkort kan spilles.

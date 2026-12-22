@@ -1,0 +1,70 @@
+# Lesson gb-02 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A Corps Commander
+01cdcf01: Een korpscommandant
+
+# rules: Using the module: Grand Battles
+e026c82e: De module gebruiken: Grand Battles
+
+# say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+1c0964c2: Je bent nu de Franse <b>korpscommandant midden</b>. De getoonde hand is <b>je eigen hand</b>: van de kaarten van je opperbevelhebber
+
+# say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+a5a74322: zie je alleen de achterkant. Deze beurt gaf hij zijn twee kaarten aan de korpscommandanten links en rechts, dus jij speelt een
+
+# say: of your own.
+ed1c5069: van je eigen kaarten.
+
+# say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+bad9bd37: Kies een van je kaarten. Een centrumkaart geeft bevelen in de helft van je sectie die je kiest; een linker- of rechterkaart in
+
+# say: that half.
+2ba0200a: die helft.
+
+# todo: Click one of your own cards to play it, then choose its half.
+ce8888de: Klik op een van je eigen kaarten om hem te spelen en kies dan de helft.
+
+# done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+35c25eae: Het log zegt wat je speelt en waar. De korpscommandanten links en rechts geven eerst hun bevelen, omdat hun
+
+# done: cards were played first; then yours.
+e0d5a45b: kaarten eerst gespeeld zijn; dan de jouwe.
+
+# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+e0dd529b: Geef je eenheden in die helft een bevel; een tweede klik neemt een bevel terug. Druk dan op <b>Klaar met bevelen</b>.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Geef de eenheden die je wilt in je helft een bevel en druk dan op <b>Klaar met bevelen</b>.
+
+# say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+adafbba3: Verplaats je eigen eenheden en druk dan op <b>Klaar: door naar de opperbevelhebber</b>. Je medecommandanten doen
+
+# say: same with theirs, and the Commander in Chief ends the phase.
+c060088e: hetzelfde met de hunne, en de opperbevelhebber beëindigt de fase.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Verplaats minstens één van je eenheden en druk dan op <b>Klaar: door naar de opperbevelhebber</b>.
+
+# done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+6a9986fa: Het log zegt dat je klaar bent. Aan het einde van de beurt trek je een kaart voor je eigen hand.
+
+# say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+6cb80aaf: In een beurt waarin de opperbevelhebber je een kaart geeft, geef je daarmee bevelen in beide helften van je sectie, en
+
+# say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+ae1d4b99: je eigen kaarten wachten. Volgens de regels van de <b>eerste editie</b> (Editie, in de scenariokiezer) mag je een van
+
+# say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+1661d633: je eigen kaarten spelen in plaats van de zijne, en mag een korpscommandant zonder kaarten om initiatief gooien.
+
+# say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+83028101: Weer je eigen kaart: speel een van je kaarten, geef bevelen in de helft ervan, verplaats een eenheid en druk dan op <b>Klaar</b>.
+
+# hint: Click one of your own cards, then choose a half.
+967d2e8f: Klik op een van je eigen kaarten en kies dan een helft.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Klaar met bevelen, verplaats een eenheid, en dan Klaar.
+
+# success: That is a Corps Commander's turn at a Grand Battle.
+6f736bbc: Dat is de beurt van een korpscommandant in een Grand Battle.

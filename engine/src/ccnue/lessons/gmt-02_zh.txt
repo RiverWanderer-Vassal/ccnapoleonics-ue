@@ -1,0 +1,67 @@
+# Lesson gmt-02 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Garrisons and the Grand Battery
+13330bd5: 守备队与大炮群
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: 使用模块：Generals, Marshals & Tacticians
+
+# say: With the <b>Generals, Marshals &amp; Tacticians</b> deck, two rules of that expansion are always in force: the
+1d012fc8: 使用<b>Generals, Marshals &amp; Tacticians</b>牌堆时，该扩展的两条规则始终生效：
+
+# say: <b>Garrison</b> and the <b>Grand Battery</b> (the battle log says so as the game begins). This lesson shows both.
+05e2e2af: <b>守备队</b>和<b>大炮群</b>（对局开始时战斗日志会写明）。本课展示这两条规则。
+
+# say: Play <b>Attack Center</b>: your Center has just three units, so the module orders all of them for you.
+aec11121: 打出<b>中央进攻</b>：你的中央只有三个部队，所以模块替你命令全部部队。
+
+# done: The Line Infantry in the town and both Foot Artillery batteries are ordered.
+0ec25743: 城镇中的战列步兵和两个徒步炮兵部队已受命。
+
+# say: Your Line Infantry stands in a <b>town</b>, where it began the turn. Move it <b>1 hex</b> forward out of the town,
+ee3c7966: 你的战列步兵位于一个<b>城镇</b>中，回合开始时就在那里。把它向前移出城镇 <b>1 格</b>，
+
+# say: to the left, clear of the batteries' line of fire.
+37e4bd21: 向左移，避开炮兵的射界。
+
+# done: As it leaves the town, the module asks whether it leaves a Garrison behind.
+f227c954: 它离开城镇时，模块会询问是否留下守备队。
+
+# say: A <b>Garrison</b> is one block of infantry, from the blocks not in the battle, that holds the building: it never
+b611599f: <b>守备队</b>是一个步兵方块，取自未参战的方块，用来据守建筑：它从不
+
+# say: moves, battles with 1 die, and still counts for any objective there. The unit that leaves it loses no block. Press
+fee8626d: 移动，以 1 颗骰子战斗，仍计入该处的任何目标。留下它的部队不会损失方块。按
+
+# say: <b>Leave a Garrison</b>. (<b>Finish movement</b> would leave none, and end your movement.)
+013b04bc: <b>留下守备队</b>。（<b>结束移动</b>则不留下守备队，并结束你的移动。）
+
+# done: The Garrison holds the town. A friendly unit that moves in later takes its place.
+f2e515d3: 守备队据守城镇。之后移入的友军部队会取代它。
+
+# say: The batteries stay where they are: press <b>Finish movement</b>.
+9b841ec7: 炮兵留在原地：按<b>结束移动</b>。
+
+# say: Two or more ordered batteries in hexes next to each other may fire together as a <b>Grand Battery</b>, all their
+e5c20b41: 位于相邻格中的两个或更多已受命炮兵可以作为<b>大炮群</b>一起射击，所有
+
+# say: dice in one roll at one target. Click one battery: the other is ringed in gold. Click it to add it to the Grand
+2a52f2e4: 骰子一次掷向同一目标。点击一个炮兵：另一个会出现金色光圈。点击它将其加入大炮
+
+# say: Battery (the panel counts the dice), then click the British Line Infantry ahead of them.
+d733df37: 群（面板会计算骰子数），然后点击它们前方的英军战列步兵。
+
+# done: One roll for both batteries. A battery that moved, or one on a hill behind a friendly unit, cannot join.
+9ebdfa97: 两个炮兵一次掷骰。已移动的炮兵，或位于友军部队后方山丘上的炮兵，不能加入。
+
+# say: Play the turn again: leave a Garrison in the town and fire the two batteries together as a Grand Battery.
+a0517cf4: 再进行一次这个回合：在城镇中留下守备队，并让两个炮兵作为大炮群一起射击。
+
+# hint: Attack Center orders all three of your Center units. Move the Line Infantry out of the town and press Leave a Garrison.
+7661c76c: 中央进攻会命令你中央的全部三个部队。把战列步兵移出城镇，然后按留下守备队。
+
+# hint: Click one battery, then the other battery ringed in gold, then the British unit.
+06ae4de6: 点击一个炮兵，再点击带金色光圈的另一个炮兵，然后点击英军部队。
+
+# success: Garrisons hold the buildings you leave, and a Grand Battery puts all your guns into one roll.
+b622ad0e: 守备队据守你离开的建筑，大炮群把你所有的火炮集中到一次掷骰中。

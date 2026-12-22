@@ -1,0 +1,40 @@
+# Lesson faces-01 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Short Supply card
+dc1aa598: La carta Rifornimenti scarsi aggiornata dall'autore
+
+# rules: Using the module: variants and options
+ab02aa18: Usare il modulo: varianti e opzioni
+
+# say: Richard Borg, the designer, has proposed an update to the <b>Short Supply</b> Command card. The module plays it
+ed9d6eba: Richard Borg, l'autore del gioco, ha proposto un aggiornamento della carta Comando <b>Rifornimenti scarsi</b>. Il modulo la gioca
+
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: come è stata pubblicata, a meno che tu non scelga altrimenti. Scegli una battaglia qualsiasi.
+
+# todo: Click a battle in the list.
+8b895820: Fai clic su una battaglia nell'elenco.
+
+# say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
+b4a3b614: L'elenco <b>Facce delle carte</b>, nel riquadro Carte, sceglie <b>Classica</b> o <b>Design aggiornato</b>. Passa il mouse sull'immagine
+
+# say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+6bf242a0: di Rifornimenti scarsi per leggere la faccia scelta: Design aggiornato evidenzia in giallo le parole cambiate. Le regole seguono la
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: faccia in uso, nella partita e nel gioco del bot.
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: Scegli <b>Design aggiornato</b> nell'elenco Facce delle carte.
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: Rimetti l'elenco su <b>Classica</b>, poi premi <b>Fine</b>. Ogni battaglia inizia con le facce scelte nelle impostazioni
+
+# say: Settings.
+613d8728: del modulo.
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: L'elenco Facce delle carte è sotto l'elenco Mazzo di comando, nel riquadro Carte.
+
+# success: You can play the designer's updated Short Supply in any battle.
+1342cca9: Puoi giocare Rifornimenti scarsi aggiornata dall'autore in qualsiasi battaglia.

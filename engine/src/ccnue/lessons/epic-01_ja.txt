@@ -1,0 +1,100 @@
+# Lesson epic-01 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two cards a turn
+52db1203: 1ターンに2枚のカード
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: モジュールの使い方：2人用EPIC
+
+# say: An EPIC battlefield is wider: 20 hexes across in place of 13, still in three <b>sections</b>, Left Flank, Center and
+fbcb2868: EPICの戦場は広く、横13ヘクスでなく20ヘクスありますが、自分の側から見て左翼・中央・右翼の3つの<b>セクション</b>に
+
+# say: Right Flank, seen from your side. Everything in the "Using the module" course works the same way here: this course
+1889cfed: 分かれるのは同じです。「モジュールの使い方」コースの内容はここでもすべて同じように働きます：このコースでは
+
+# say: shows what EPIC adds.
+d765162a: EPICで加わるものを見ていきます。
+
+# say: Your <b>hand</b>, at your end of the bar above the battlefield. As Commander in Chief you hold more cards than in a
+47741524: 戦場の上のバーの自分側の端にあるのが<b>手札</b>です。総司令官として、通常のゲームより多くのカードを
+
+# say: standard game. Hover over a card to read it.
+c044f1d9: 持ちます。カードにマウスを重ねると読めます。
+
+# say: In the middle, the <b>Courier Rack</b>: Command cards face up, shared by both players. Each turn you play
+fa8c683b: 中央にあるのが<b>伝令ラック</b>です：表向きの命令カードで、両プレイヤーが共有します。毎ターン、
+
+# say: <b>two</b> cards, one from your hand and one from the Courier Rack.
+069880d6: 手札から1枚、伝令ラックから1枚の<b>2</b>枚のカードをプレイします。
+
+# say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
+73d8e11b: まず手札から：<b>左翼偵察攻撃</b>をクリックして持ち上げ、もう一度クリックしてプレイしてください。（戦場へ
+
+# say: the battlefield does the same.)
+962ad7d0: ドラッグしても同じです。）
+
+# done: Probe Left Flank goes to your Left Flank. Now the second card.
+f78fc1d0: 左翼偵察攻撃が左翼に置かれました。次は2枚目のカードです。
+
+# say: The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
+856f9fd6: 今取れる伝令ラックのカードが光っています：すでにカードのある左翼用のものは光りません。
+
+# say: <b>Probe Right Flank</b>: one click takes it.
+6c39aa72: <b>右翼偵察攻撃</b>をクリックしてください：1回のクリックで取れます。
+
+# done: Two cards, each ordering in its own section.
+72ea3bb3: 2枚のカードが、それぞれのセクションで命令を出します。
+
+# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
+44b068b3: 2枚のカードは、プレイした順に1枚ずつ命令を出します：左翼偵察攻撃が命令を出せるユニットが
+
+# say: order are lit. Click
+caa68b2a: 光っています。左翼のユニットを
+
+# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
+e76262fb: <b>2</b>つクリックして命令を出してください。ユニットをもう一度クリックすると命令が取り消されます。
+
+# say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
+88bbe182: <b>命令終了</b>を押すか、命令したユニットの1つをクリックしてください。次に2枚目のカードのユニットが光ります。
+
+# say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
+3a3973b1: 次は右翼偵察攻撃です：右翼のユニット<b>2</b>つに命令を出してください。
+
+# say: Press <b>Done ordering</b> again. Movement begins, for every unit either card ordered.
+d109388d: もう一度<b>命令終了</b>を押してください。どちらかのカードで命令を受けたすべてのユニットの移動が始まります。
+
+# say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
+e4ac6391: 命令済みの4ユニットは、通常のゲームと同じく1回の移動フェイズで動きます：ユニットを持ち上げ、光ったヘクスをクリックし、
+
+# say: and its move is made when you pick up the next unit or finish movement. <b>◀ Back</b>, among the action buttons, or
+3d615a3d: 次のユニットを持ち上げるか移動を終えると移動が確定します。アクションボタンの中の<b>◀ 戻る</b>か、
+
+# say: the left curly arrow at the bottom right takes back your last action.
+37f352c9: 右下の左向きの曲がった矢印で、直前のアクションを取り消せます。
+
+# todo: Move at least one unit in your Left Flank and one in your Right Flank, then press <b>Finish movement</b>.
+5c65378f: 左翼と右翼のユニットを少なくとも1つずつ移動し、<b>移動終了</b>を押してください。
+
+# done: No enemy is in reach, so there are no battles and your turn ends: you draw a card for your hand, and the Courier
+e37cc333: 届く敵がいないので戦闘はなく、ターンが終わります：手札にカードを1枚引き、伝令
+
+# done: Rack is filled up to five cards again, as it is whenever only two are left on it. The British turn follows, played
+1ab0619f: ラックは再び5枚まで補充されます（残りが2枚になるたびにそうなります）。続いてイギリス軍のターンが
+
+# done: the same way: a card from their hand and one from the same Courier Rack.
+fadf9d8f: 同じように行われます：手札から1枚と、同じ伝令ラックから1枚です。
+
+# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
+9724a51b: 再び自分のターンです。手札から1枚、伝令ラックから1枚を、別々のセクションにプレイし、
+
+# say: order their units and move at least two of them.
+178eb50e: そのユニットに命令を出して、少なくとも2つを移動してください。
+
+# hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
+32007be7: 手札のカードは2回クリックでプレイし、次に伝令ラックの光ったカードをクリックしてください。
+
+# hint: Done ordering after each card's orders; then move the lit units.
+bc935eed: 各カードの命令のあとに命令終了を押し、次に光ったユニットを移動してください。
+
+# success: That is an EPIC turn: two cards, their orders one after the other, then one movement for all.
+5428beb8: これがEPICのターンです：2枚のカード、1枚ずつの命令、そして全ユニットの1回の移動。

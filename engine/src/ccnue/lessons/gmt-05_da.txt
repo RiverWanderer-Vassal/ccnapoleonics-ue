@@ -1,0 +1,73 @@
+# Lesson gmt-05 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The enemy's turn and the Default Action
+43c33aad: Fjendens tur og standardhandlingen
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Brug af modulet: Generals, Marshals & Tacticians
+
+# say: The British move first. Tactician cards are not only for your own turn: some are played on the enemy's, as an
+e473985a: Storbritannien rykker først. Taktikerkort er ikke kun til din egen tur: nogle spilles i fjendens som
+
+# say: answer to what he does. Press <b>Next</b> to watch the British turn.
+a83d827e: svar på det, han gør. Tryk på <b>Næste</b> for at se Storbritanniens tur.
+
+# say: The British Heavy Cavalry, with Uxbridge, charges your Line Infantry. Before their dice the module stops and offers
+e5003cbe: Det britiske tunge kavaleri angriber med Uxbridge dit linjeinfanteri. Før terningerne stopper modulet og tilbyder
+
+# say: your answers: <b>Form square</b>, <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click
+aec409b3: dine svar: <b>Dan karré</b>, <b>Stå og kæmp</b> eller et taktikerkort, du har til dette øjeblik. Klik på
+
+# say: <b>First Strike</b> in your hand: your Line Infantry battles first.
+dc422392: <b>Første slag</b> på hånden: dit linjeinfanteri kæmper først.
+
+# done: Your unit rolls first; whatever is left of the cavalry battles after it.
+0f27e770: Din enhed slår først; hvad der er tilbage af kavaleriet, kæmper efter den.
+
+# say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
+d29b4a25: Dit linjeinfanteri ramte kavaleriet, og Uxbridge står hos det: slå <b>Lederens tabsprøve</b> for ham (knappen, eller
+
+# say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
+ea90442f: klik på terningen på lederen). Spil så resten af det britiske angreb til ende: modulet spørger kun om det nødvendige, fx hvor din enhed trækker sig tilbage til.
+
+# say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
+cadba54d: Din tur. Spil <b>Sondering højre fløj</b>: det giver ordre til dit linjeinfanteri til højre. Ryk det 1 felt frem.
+
+# done: Its only unit has moved and nothing is in reach, so the module ends movement and combat for you, and the end of
+c3037119: Dens eneste enhed har rykket, og intet er inden for rækkevidde, så modulet afslutter bevægelse og kamp for dig, og vinduet
+
+# done: turn window opens: you hold a Tactician card.
+43c7ac54: for turens slutning åbner: du har et taktikerkort.
+
+# say: Every Tactician card has a <b>Default Action</b>: after all combat, instead of what the card says, you may discard
+306e767a: Hvert taktikerkort har en <b>Standardhandling</b>: efter al kamp kan du i stedet for det, kortet siger, kassere
+
+# say: it to move one Leader up to <b>3 hexes</b> (terrain still counts). Ney is far from the fighting: press
+a194127a: det for at flytte én leder op til <b>3 felter</b> (terræn tæller stadig). Ney er langt fra kampene: tryk på
+
+# say: <b>Default Action…</b>, click <b>Sappers</b> in your hand, then click <b>Ney</b>.
+aa7578c6: <b>Standardhandling…</b>, klik på <b>Sappører</b> på hånden, og klik så på <b>Ney</b>.
+
+# done: The hexes Ney may reach are lit.
+784557c1: De felter, Ney kan nå, er oplyst.
+
+# say: Click the lit hex you want Ney in.
+b435f741: Klik på det oplyste felt, du vil have Ney på.
+
+# done: Sappers is discarded, Ney has moved, and your turn ends.
+123e20ca: Sappører er kasseret, Ney har flyttet sig, og din tur slutter.
+
+# say: The British move again, then it is your turn. Answer their attacks as you like, play your turn, and at its end use a
+766a3d62: Storbritannien rykker igen, og så er det din tur. Svar på angrebene, som du vil, spil din tur, og brug ved dens slutning et
+
+# say: Tactician card's <b>Default Action</b> to move a Leader.
+49d5b1a0: taktikerkorts <b>Standardhandling</b> til at flytte en leder.
+
+# hint: First Strike may be kept for later: Stand and fight keeps it in your hand.
+a7aa74ce: Første slag kan gemmes til senere: Stå og kæmp beholder det på hånden.
+
+# hint: After your combat, press Default Action…, click a Tactician card, click Ney, then a lit hex.
+9c9ba65f: Tryk efter din kamp på Standardhandling…, klik på et taktikerkort, klik på Ney og så på et oplyst felt.
+
+# success: Tactician cards give you moments on both turns, and a Leader move whenever a card is not worth playing.
+b26d96f9: Taktikerkort giver dig øjeblikke i begge ture og et ledertræk, når et kort ikke er værd at spille.

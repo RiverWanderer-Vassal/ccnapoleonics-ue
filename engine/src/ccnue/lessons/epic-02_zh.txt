@@ -1,0 +1,73 @@
+# Lesson epic-02 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards and their section
+bb02f52a: 战术卡及其区域
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: 使用模块：双人EPIC
+
+# say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
+7e9c29d7: <b>刺刀冲锋</b>是一张<b>战术卡</b>：它没有指定区域，所以由你在打出时选择。点击它：
+
+# say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
+6ad4c3c3: 它会被拿起，底部有每个区域的按钮（将鼠标悬停在按钮上可看到名称）。点击
+
+# say: <b>Center</b> button.
+6d5f318c: <b>中央</b>按钮。
+
+# done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
+bcf52e8a: 刺刀冲锋放到你的中央。点击被拿起的卡本身而不是按钮，会把它放回手牌。
+
+# say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
+828fba79: 传令架上的战术卡也以同样方式打出。点击<b>骑兵冲锋</b>：它被拿起，并显示区域
+
+# say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
+15a6aa31: 按钮，只显示它还能去的区域（没有中央：刺刀冲锋已占用）。点击
+
+# say: <b>Right Flank</b> button.
+0a448953: <b>右翼</b>按钮。
+
+# done: Two Tactic cards, each in its own section.
+20ead788: 两张战术卡，各在自己的区域。
+
+# say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
+ec1a4243: 刺刀冲锋最多命令 4 个步兵部队，你的中央有 3 个；骑兵冲锋最多命令 4 个骑兵部队，你的
+
+# say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
+224296e7: 右翼有 2 个。当一张卡能命令其范围内的所有部队时，模块会替你下令并直接
+
+# say: straight on: the ordered units are marked, and movement has begun.
+5bae96ba: 继续：已受命的部队会做标记，移动已经开始。
+
+# say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
+a3bf7b27: 把一个战列步兵部队和重骑兵向前移动，顺序不限，然后按
+
+# say: <b>Finish movement</b>.
+c5a5efcb: <b>结束移动</b>。
+
+# done: The turn ends, and the Austrians play theirs.
+2fb2d9e9: 回合结束，奥军进行他们的回合。
+
+# say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
+005ed078: 还有一种打法：传令架上的卡可以<b>先</b>打出。在回合开始时，先点击传令架上的
+
+# say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
+de335721: 一张卡，再碰你的手牌（战术卡会像之前一样显示区域按钮）；然后从手牌打出
+
+# say: from your hand. The module lights only the hand cards that may go with it.
+fd37cae6: 一张卡。模块只会高亮可以与之搭配的手牌。
+
+# say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
+0a9a0fe8: 以相反的方式重新开始这个回合：先从传令架拿取<b>骑兵冲锋</b>，放到你的
+
+# say: <b>Left Flank</b>, then play a card from your hand.
+fcd759f1: <b>左翼</b>，然后从手牌打出一张卡。
+
+# hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
+6ff14ea5: 点击传令架上的骑兵冲锋，再点击其底部的左翼按钮。
+
+# hint: Then click a lit card in your hand twice to play it.
+807b95e2: 然后点击手牌中一张高亮的卡两次将其打出。
+
+# success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.
+6f1f6060: 两张卡的拿取顺序由你决定；模块会在你打出每张卡时询问它的区域。

@@ -1,0 +1,37 @@
+# Lesson scen-01 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A battle's own optional rules
+c559130f: Et slags egne valgfrie regler
+
+# rules: Using the module: variants and options
+ab02aa18: Brug af modulet: varianter og valgmuligheder
+
+# say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+d18fe221: Nogle slag har deres egne <b>valgfrie regler</b> fra designerens slagnoter: en avanceret regel eller
+
+# say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+43a799ef: en måde at give en ny spiller et lettere spil. De er slået fra, medmindre du sætter flueben. Find <b>Lützen</b> af Brad Hurst:
+
+# say: type <i>BH04</i> (its code) in the Search box and click it.
+979ec8bc: skriv <i>BH04</i> (dets kode) i Søg-feltet, og klik på det.
+
+# todo: Search for <i>BH04</i> and click Lützen in the list.
+b50b788a: Søg efter <i>BH04</i>, og klik på Lützen i listen.
+
+# say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+b629e8ee: Et slags egne valgmuligheder står i dets boks <b>Regler</b>. Lützen har <b>Franske Rekrutter (avanceret)</b>: hold musen over den
+
+# say: to read it.
+cde311b5: for at læse den.
+
+# say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+d5c71fd2: Sæt flueben ved <b>Franske Rekrutter (avanceret)</b>, og tryk så på <b>Afslut</b>. Når du spiller slaget for alvor, så lad den
+
+# say: off unless both players want it.
+546b9075: være slået fra, medmindre begge spillere ønsker den.
+
+# hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+21dc66e4: Søg efter BH04, og klik på Lützen: valgmuligheden står i boksen Regler til højre.
+
+# success: A battle's own options: always off until you choose them.
+40883626: Et slags egne valgmuligheder: altid slået fra, indtil du vælger dem.

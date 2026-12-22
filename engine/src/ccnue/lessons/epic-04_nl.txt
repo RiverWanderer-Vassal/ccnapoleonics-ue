@@ -1,0 +1,61 @@
+# Lesson epic-04 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards in EPIC
+f4d1e0e1: Tacticuskaarten in EPIC
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: De module gebruiken: EPIC met 2 spelers
+
+# say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, so its Tactician cards are played just as
+f6570395: EPIC wordt altijd gespeeld met de stapel van Generals, Marshals &amp; Tacticians, dus de tacticuskaarten speel je precies zoals
+
+# say: that course shows: the module stops at each moment one of yours may be played. EPIC adds more ways to <b>draw</b>
+c8ff53eb: die cursus laat zien: de module stopt op elk moment dat je er een mag spelen. EPIC voegt meer manieren toe om ze te <b>trekken</b>.
+
+# say: them. You hold one now, <b>Hasty Square</b>: watch how many you hold by the end of the turn.
+cac05395: Je hebt er nu één, <b>Haastig carré</b>: let op hoeveel je er aan het einde van de beurt hebt.
+
+# say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
+8aea952b: Speel <b>Verkenning Centrum</b> uit je hand en neem <b>Aanval Rechterflank</b> uit het koeriersrek. Verkenning Centrum geeft
+
+# say: 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+60d99133: 1 eenheid een bevel: klik op de <b>lichte infanterie</b> in je centrum en druk dan op <b>Klaar met bevelen</b>.
+
+# done: The module asks for the units to March Move with the card's Corps Command Stars.
+d6b346c3: De module vraagt om de eenheden die een marsbevel krijgen met de korpscommandosterren van de kaart.
+
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
+44942510: Geef deze keer <b>geen</b> marsbevel: druk op <b>Klaar</b> zonder op een eenheid te klikken. Ongebruikte sterren trekken een tacticuskaart aan
+
+# say: the end of the turn.
+1d92604b: het einde van de beurt.
+
+# done: The battle log notes the unused stars.
+06721c1f: Het gevechtslog noteert de ongebruikte sterren.
+
+# say: Move as you like, then finish movement and combat.
+67d32cb7: Beweeg zoals je wilt en beëindig dan beweging en gevecht.
+
+# say: The end of turn window, as in any game with Tactician cards: keep Hasty Square and press <b>Draw and end turn</b>.
+7d2555e0: Het venster voor het einde van de beurt, zoals in elk spel met tacticuskaarten: houd Haastig carré en druk op <b>Trekken en beurt beëindigen</b>.
+
+# done: Two Tactician cards come in: one for the Scout card, one for the unused stars. (With Élan both sides draw one.)
+63f82df4: Er komen twee tacticuskaarten bij: één voor de Verkenningskaart, één voor de ongebruikte sterren. (Met Élan trekken beide kanten er een.)
+
+# say: Scout Center also draws two Command cards: click the one to <b>keep</b>.
+3ab4b2df: Verkenning Centrum trekt ook twee bevelkaarten: klik op de kaart die je wilt <b>houden</b>.
+
+# say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
+b6ac6637: Speel de beurt opnieuw met <b>Verkenning Linkerflank</b> uit je hand, geef met de sterren geen marsbevelen, en eindig de beurt
+
+# say: holding <b>3</b> Tactician cards.
+5f54df89: met <b>3</b> tacticuskaarten in je hand.
+
+# hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
+2feba998: Geef 1 eenheid een bevel met Verkenning Linkerflank en druk op Klaar als de module om marseenheden vraagt.
+
+# hint: Finish movement and combat, then press Draw and end turn.
+68a3676b: Beëindig beweging en gevecht en druk dan op Trekken en beurt beëindigen.
+
+# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
+7666515e: In EPIC is een ster die je niet voor een mars nodig hebt een tacticuskaart in je hand.

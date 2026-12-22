@@ -1,0 +1,37 @@
+# Lesson var-lw in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Army variant: the Late War Spanish
+7a844d7d: Variante d'esercito: gli Spagnoli di fine guerra
+
+# rules: Using the module: variants and options
+ab02aa18: Usare il modulo: varianti e opzioni
+
+# say: The Community <b>Spanish Late War</b> army changes some Spanish units, for the better trained troops of the later
+1526a8d0: L'esercito Community <b>Spagnoli di fine guerra</b> cambia alcune unità spagnole, per le truppe meglio addestrate degli ultimi anni
+
+# say: war. Its own player aid replaces the official one. Choose a battle with Spanish units.
+e5022d8f: di guerra. Il suo aiuto di gioco sostituisce quello ufficiale. Scegli una battaglia con unità spagnole.
+
+# todo: Click a battle with Spanish units.
+c90811ba: Fai clic su una battaglia con unità spagnole.
+
+# say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+91c1c97c: Si trova tra le regole Community, nel riquadro <b>Regole</b> della battaglia: apri <b>Regole Community…</b>. È proposta solo
+
+# say: where Spanish units fight, and each battle starts with it off.
+2c4ce1cb: dove combattono unità spagnole, e ogni battaglia inizia con la variante disattivata.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Apri <b>Regole Community…</b> nel riquadro Regole.
+
+# say: Tick <b>Spanish Late War</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+8ac71158: Spunta <b>Spagnoli di fine guerra</b>, poi premi <b>Fine</b>. In partita, gli Aiuti di gioco mostrano la carta di riferimento
+
+# say: own reference card.
+05e93693: propria della variante.
+
+# hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Spanish units if none is offered.
+85a04994: Apri Regole Community… nel riquadro Regole: le varianti d'esercito sono in fondo all'elenco. Se non c'è, scegli una battaglia con unità spagnole.
+
+# success: Late War Spanish: tick it for any battle where the Spanish fight.
+168de964: Spagnoli di fine guerra: spuntala in ogni battaglia dove combattono gli Spagnoli.

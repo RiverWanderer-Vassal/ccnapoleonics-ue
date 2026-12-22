@@ -1,0 +1,85 @@
+# Lesson gmt-04 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards on your turn
+babb05e3: Le carte Tattico nel tuo turno
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Usare il modulo: Generals, Marshals & Tacticians
+
+# say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
+b5a25017: Le tue <b>carte Tattico</b> stanno nella tua mano accanto alle carte Comando. Ogni esercito ne inizia con tante quanto il
+
+# say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
+38ffe1b5: valore di Tattico del suo comandante (il diario di battaglia le mostra distribuite). La tua mano le conta sotto <b>Tattici</b>, e
+
+# say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
+db721cfe: la mano nemica mostra quante ne ha. Passa il mouse su una per leggerla: l'etichetta su ogni carta dice quando si può giocare.
+
+# say: You may play as many as you like in a turn, but only one on any unit or Leader.
+699fc8ff: Puoi giocarne quante vuoi in un turno, ma solo una su ogni unità o Generale.
+
+# say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
+4fb7f4a1: Gioca <b>Scaramuccia al centro</b>, attiva la <b>fanteria di linea con Ney</b> e l'<b>artiglieria a piedi</b>, poi premi <b>Attivazioni
+
+# say: ordering</b>.
+77fb2169: terminate</b>.
+
+# done: The module stops: you hold a card that may be played on an ordered unit now.
+2df73e81: Il modulo si ferma: hai una carta che si può giocare ora su un'unità attivata.
+
+# say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
+8e3abc63: <b>Generale di fanteria avanti</b> permette a un'unità di fanteria attivata con un Generale di muovere di 1 esagono in più e combattere comunque.
+
+# say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
+b6c68c66: Fai clic sulla carta nella tua mano: solo la fanteria di linea con Ney può riceverla, quindi va lì. (<b>Nessuna carta Tattico</b> la terrebbe
+
+# say: it for later.)
+20cd8067: per dopo.)
+
+# done: The card lies on the unit for the rest of the turn.
+dcbb5ee4: La carta resta sull'unità per il resto del turno.
+
+# say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
+c4985970: Muovi la fanteria di linea con Ney di <b>2 esagoni</b>, accanto alla fanteria di linea britannica davanti. Poi premi <b>Termina
+
+# say: movement</b>: the artillery stays where it is.
+be6ab4f3: il movimento</b>: l'artiglieria resta dov'è.
+
+# say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
+e5972578: Alcune carte si giocano mentre un'unità combatte. Fai sparare l'<b>artiglieria a piedi</b> sulla fanteria di linea britannica a
+
+# say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
+6464369a: <b>destra</b>: prima dei dadi, il modulo propone <b>Bonus di combattimento d'artiglieria</b>. Fai clic sulla carta nella tua mano: la batteria
+
+# say: rolls 1 more die.
+2f7b8fc4: tira 1 dado in più.
+
+# say: Now battle with the Line Infantry, and take the ground if you win it.
+799067de: Ora combatti con la fanteria di linea, e conquista il terreno se vinci.
+
+# say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
+77b47a5a: Il turno finisce, e hai ancora <b>Cavalleria avanti</b>: il modulo apre la finestra di fine turno (la prossima lezione
+
+# say: shows what it is for). Press <b>Draw and end turn</b>.
+988116e2: mostra a cosa serve). Premi <b>Pesca e termina il turno</b>.
+
+# done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
+5a51a04f: Scaramuccia al centro non fa pescare carte Tattico. Le carte Ricognizione, Élan, Leadership, Rinforzi, All'arma bianca e Grande
+
+# done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
+3646be0b: manovra ne fanno pescare una ciascuna alla fine del tuo turno (Élan: entrambi i giocatori). Una carta giocata non viene sostituita fino ad allora.
+
+# say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
+9d92e2ca: Questa volta gioca il turno con <b>Ricognizione al centro</b>: attiva la fanteria di linea con Ney, dalle <b>Generale di fanteria
+
+# say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
+37cd6db6: avanti</b>, combatti e premi <b>Pesca e termina il turno</b>: questa volta arriva anche una carta Tattico.
+
+# hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
+b0d71631: Ricognizione al centro attiva 1 unità: quella con Ney. Fai clic su Generale di fanteria avanti quando il modulo lo chiede.
+
+# hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
+0b796d10: A fine turno premi Pesca e termina il turno, poi tieni una delle due carte Comando pescate dalla Ricognizione.
+
+# success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
+b219d4a3: Fai attenzione alle pause del modulo: ognuna è un momento in cui puoi giocare una tua carta Tattico.

@@ -1,0 +1,73 @@
+# Lesson epic-02 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards and their section
+bb02f52a: Karty taktyczne i ich sekcja
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Korzystanie z modułu: EPIC dla 2 graczy
+
+# say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
+7e9c29d7: <b>Atak na bagnety</b> to <b>karta taktyczna</b>: nie wskazuje sekcji, więc wybierasz ją przy zagraniu. Kliknij ją:
+
+# say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
+6ad4c3c3: podnosi się, z przyciskiem dla każdej sekcji u dołu (najedź na przycisk, by zobaczyć jego nazwę). Kliknij przycisk
+
+# say: <b>Center</b> button.
+6d5f318c: <b>Centrum</b>.
+
+# done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
+bcf52e8a: Atak na bagnety trafia do twojego centrum. Kliknięcie samej podniesionej karty, a nie przycisku, odkłada ją na rękę.
+
+# say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
+828fba79: Kartę taktyczną ze stojaka kurierskiego zagrywa się tak samo. Kliknij <b>Szarża kawalerii</b>: podnosi się z przyciskami
+
+# say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
+15a6aa31: sekcji, tylko tych, do których może jeszcze trafić (nie centrum: ma je Atak na bagnety). Kliknij przycisk
+
+# say: <b>Right Flank</b> button.
+0a448953: <b>Prawe skrzydło</b>.
+
+# done: Two Tactic cards, each in its own section.
+20ead788: Dwie karty taktyczne, każda we własnej sekcji.
+
+# say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
+ec1a4243: Atak na bagnety wydaje rozkaz maksymalnie 4 jednostkom piechoty, a twoje centrum ma 3; Szarża kawalerii maksymalnie 4 jednostkom kawalerii, a twoje
+
+# say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
+224296e7: prawe skrzydło ma 2. Gdy karta może wydać rozkaz każdej jednostce, do której sięga, moduł wydaje je za ciebie i przechodzi
+
+# say: straight on: the ordered units are marked, and movement has begun.
+5bae96ba: dalej: jednostki z rozkazem są oznaczone, a ruch się zaczął.
+
+# say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
+a3bf7b27: Przesuń naprzód jedną z jednostek piechoty liniowej i ciężką kawalerię, w dowolnej kolejności, a potem naciśnij
+
+# say: <b>Finish movement</b>.
+c5a5efcb: <b>Zakończ ruch</b>.
+
+# done: The turn ends, and the Austrians play theirs.
+2fb2d9e9: Tura się kończy, a Austriacy rozgrywają swoją.
+
+# say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
+005ed078: Jeszcze jeden sposób gry: karta ze stojaka kurierskiego może być <b>pierwsza</b>. Na początku tury kliknij kartę na
+
+# say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
+de335721: stojaku kurierskim, zanim dotkniesz ręki (karta taktyczna pokazuje przyciski sekcji, jak wcześniej); potem zagraj kartę
+
+# say: from your hand. The module lights only the hand cards that may go with it.
+fd37cae6: z ręki. Moduł podświetla tylko te karty na ręce, które mogą z nią pójść.
+
+# say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
+0a9a0fe8: Zacznij tę turę od nowa, odwrotnie: najpierw weź <b>Szarża kawalerii</b> ze stojaka kurierskiego, na swoje
+
+# say: <b>Left Flank</b>, then play a card from your hand.
+fcd759f1: <b>Lewe skrzydło</b>, a potem zagraj kartę z ręki.
+
+# hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
+6ff14ea5: Kliknij Szarża kawalerii na stojaku kurierskim, a potem przycisk Lewe skrzydło u jej dołu.
+
+# hint: Then click a lit card in your hand twice to play it.
+807b95e2: Potem kliknij dwa razy podświetloną kartę na ręce, by ją zagrać.
+
+# success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.
+6f1f6060: Kolejność, w jakiej bierzesz dwie karty, zależy od ciebie; moduł pyta o sekcję każdej karty przy jej zagraniu.

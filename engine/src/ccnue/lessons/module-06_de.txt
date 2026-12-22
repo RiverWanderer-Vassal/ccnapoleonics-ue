@@ -7,52 +7,52 @@
 f7505ee2: Das Modul benutzen
 
 # say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
-b5d381ba: Zeit zu kämpfen. Die eigene <b>Fußartillerie</b> anklicken: Jedes Ziel zeigt seine Würfelzahl. Dann die britische
+b5d381ba: Zeit zu kämpfen. Klicke deine <b>Fußartillerie</b> an: Jedes Ziel zeigt seine Würfelzahl. Dann klicke die britische
 
 # say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
-a22ac0b3: Linieninfanterie vor der eigenen Kavallerie anklicken. Dann <b>würfeln</b>: den Würfel auf dem Ziel anklicken oder <b>Bereit: würfeln</b> drücken.
+a22ac0b3: Linieninfanterie vor deiner Kavallerie an. Dann <b>würfle</b>: Klicke den Würfel auf dem Ziel an oder drücke <b>Bereit: würfeln</b>.
 
 # done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
-01ee0c34: Die Würfel erscheinen auf dem Schlachtfeld, und das Ergebnis wird automatisch angewendet: Blöcke entfernt, Flaggen gezählt.
+01ee0c34: Die Würfel erscheinen auf dem Schlachtfeld, und das Ergebnis wird für dich angewendet: Blöcke entfernt, Flaggen gezählt.
 
 # say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
-6a45e15f: Jetzt ein Nahkampf: die eigene Linieninfanterie anklicken, dann die britische Linieninfanterie daneben.
+6a45e15f: Jetzt ein Nahkampf: Klicke deine Linieninfanterie an, dann die britische Linieninfanterie daneben.
 
 # done: The attack is set up but not rolled. Until the dice are rolled, <b>Cancel the attack</b> or the left curly arrow at the bottom right takes it back.
 4d40058f: Der Angriff ist angesetzt, aber noch nicht gewürfelt. Bis gewürfelt ist, nimmt <b>Angriff zurücknehmen</b> oder der linke gebogene Pfeil unten rechts ihn zurück.
 
 # say: Roll it.
-cc21df42: Würfeln.
+cc21df42: Würfle.
 
 # done: The British unit held its hex, so it may battle back.
 3c3b1c8e: Die britische Einheit hat ihr Feld gehalten, also darf sie zurückschlagen.
 
 # say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
-5dc873d0: Das Modul hält vor dem Wurf zum Zurückschlagen an: <b>Weiter</b> drücken, wenn es weitergehen soll.
+5dc873d0: Das Modul hält vor dem Wurf zum Zurückschlagen an: Drücke <b>Weiter</b>, wenn du ihn sehen willst.
 
 # done: Every roll is in the battle log, the record of the game kept beside the battlefield.
 926000fe: Jeder Wurf steht im Schlachtprotokoll, der Aufzeichnung der Partie neben dem Schlachtfeld.
 
 # say: Attack with your Light Cavalry and roll.
-04f09a7f: Mit der Leichten Kavallerie angreifen und würfeln.
+04f09a7f: Greif mit deiner Leichten Kavallerie an und würfle.
 
 # say: Press <b>Continue</b> for the battle back.
-32f6069c: <b>Weiter</b> für das Zurückschlagen drücken.
+32f6069c: Drücke <b>Weiter</b> für das Zurückschlagen.
 
 # say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
-d4ef9957: Eine Flagge auf der eigenen Kavallerie: Die Felder, auf die sie sich zurückziehen kann, sind hervorgehoben. Eines anklicken. Gibt es nur einen Weg, zieht das Modul die Einheit selbst zurück.
+d4ef9957: Eine Flagge auf deiner Kavallerie: Die Felder, auf die sie sich zurückziehen kann, sind hervorgehoben. Klicke eines an. Gibt es nur einen Weg, zieht das Modul die Einheit für dich zurück.
 
 # done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
-cd642de0: Das Modul meldet auch, wann eine Flagge ignoriert werden darf, und bietet nach einem gewonnenen Nahkampf Geländegewinn und Kavalleriedurchbruch per Schaltfläche an.
+cd642de0: Das Modul sagt dir auch, wann eine Flagge ignoriert werden darf, und bietet nach einem gewonnenen Nahkampf Geländegewinn und Kavalleriedurchbruch per Schaltfläche an.
 
 # say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
-4cd11bf1: Es blieb nichts mehr zu bekämpfen, also endete der Kampf von selbst und mit ihm der Zug. Können Einheiten noch kämpfen, soll aber Schluss sein, <b>Kampf beenden</b> drücken.
+4cd11bf1: Es blieb nichts mehr zu bekämpfen, also endete der Kampf von selbst und mit ihm dein Zug. Können Einheiten noch kämpfen und du willst aufhören, drücke <b>Kampf beenden</b>.
 
 # say: Battle again with all three units, and remove at least 2 British blocks in all.
-0d60d2f7: Noch einmal mit allen drei Einheiten kämpfen und insgesamt mindestens 2 britische Blöcke entfernen.
+0d60d2f7: Kämpfe noch einmal mit allen drei Einheiten und entferne insgesamt mindestens 2 britische Blöcke.
 
 # hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
-29932fee: Zuerst die Fußartillerie feuern lassen: Hat eine Flagge das Ziel zurückgedrängt, kann die Kavallerie es nicht mehr angreifen.
+29932fee: Lass zuerst die Fußartillerie feuern: Hat eine Flagge das Ziel zurückgedrängt, kann die Kavallerie es nicht mehr angreifen.
 
 # success: Click the unit, click the target, roll: every battle in the module works this way.
 3f70d9de: Einheit anklicken, Ziel anklicken, würfeln: So läuft im Modul jeder Kampf.

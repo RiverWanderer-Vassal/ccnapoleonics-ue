@@ -1,0 +1,73 @@
+# Lesson epic-02 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards and their section
+bb02f52a: Las cartas tácticas y su sección
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Cómo usar el módulo: EPIC con 2 jugadores
+
+# say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
+7e9c29d7: <b>Carga a la bayoneta</b> es una <b>carta táctica</b>: no indica sección, así que eliges una al jugarla. Haz clic en ella:
+
+# say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
+6ad4c3c3: se levanta, con un botón para cada sección al pie (pasa el ratón sobre un botón para ver su nombre). Haz clic en el
+
+# say: <b>Center</b> button.
+6d5f318c: botón <b>Centro</b>.
+
+# done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
+bcf52e8a: Carga a la bayoneta va a tu centro. Hacer clic en la propia carta levantada, no en un botón, la devuelve a tu mano.
+
+# say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
+828fba79: Una carta táctica del Atril de correos se juega igual. Haz clic en <b>Carga de caballería</b>: se levanta con sus botones
+
+# say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
+15a6aa31: de sección, solo para las secciones a las que aún puede ir (no el centro: lo tiene Carga a la bayoneta). Haz clic en el
+
+# say: <b>Right Flank</b> button.
+0a448953: botón <b>Flanco derecho</b>.
+
+# done: Two Tactic cards, each in its own section.
+20ead788: Dos cartas tácticas, cada una en su propia sección.
+
+# say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
+ec1a4243: Carga a la bayoneta da una orden a hasta 4 unidades de infantería, y tu centro tiene 3; Carga de caballería, a hasta 4 de caballería, y tu
+
+# say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
+224296e7: flanco derecho tiene 2. Cuando una carta puede dar una orden a todas las unidades que le está permitido, el módulo da esas órdenes por ti y sigue
+
+# say: straight on: the ordered units are marked, and movement has begun.
+5bae96ba: directamente: las unidades con orden quedan marcadas y el movimiento ha empezado.
+
+# say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
+a3bf7b27: Mueve hacia delante una de las unidades de infantería de línea y la caballería pesada, en cualquier orden, y luego pulsa
+
+# say: <b>Finish movement</b>.
+c5a5efcb: <b>Terminar movimiento</b>.
+
+# done: The turn ends, and the Austrians play theirs.
+2fb2d9e9: El turno termina, y los austriacos juegan el suyo.
+
+# say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
+005ed078: Otra forma de jugar: la carta del Atril de correos puede ir <b>primero</b>. Al empezar un turno, haz clic en una carta del
+
+# say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
+de335721: Atril de correos antes de tocar tu mano (una carta táctica muestra sus botones de sección, como antes); luego juega una carta
+
+# say: from your hand. The module lights only the hand cards that may go with it.
+fd37cae6: de tu mano. El módulo resalta solo las cartas de la mano que pueden acompañarla.
+
+# say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
+0a9a0fe8: Empieza este turno de nuevo, al revés: toma primero <b>Carga de caballería</b> del Atril de correos, para el
+
+# say: <b>Left Flank</b>, then play a card from your hand.
+fcd759f1: <b>Flanco izquierdo</b>, y luego juega una carta de tu mano.
+
+# hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
+6ff14ea5: Haz clic en Carga de caballería en el Atril de correos y luego en el botón Flanco izquierdo, al pie de la carta.
+
+# hint: Then click a lit card in your hand twice to play it.
+807b95e2: Luego haz clic dos veces en una carta resaltada de tu mano para jugarla.
+
+# success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.
+6f1f6060: Tú decides en qué orden tomas tus dos cartas; el módulo pide la sección de cada carta al jugarla.

@@ -1,0 +1,73 @@
+# Lesson epic-03 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: March Moves
+528a9ce9: Marsbevelen
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: De module gebruiken: EPIC met 2 spelers
+
+# say: Some Command cards carry three <b>Corps Command Stars</b>: the Scout cards, Élan, Leadership and the Take Command
+173a1ea3: Sommige bevelkaarten dragen drie <b>korpscommandosterren</b>: de Verkenningskaarten, Élan, Leiderschap en de Neem het commando-
+
+# say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
+a94045c5: kaarten. Naast zijn eigen bevelen laat zo'n kaart je tot <b>3</b> extra eenheden of aanvoerders in zijn sectie een
+
+# say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
+66dffbf0: <b>marsbevel</b> geven: ze bewegen zoals gewoonlijk, maar mogen niet vechten, en geen ervan mag naast de vijand beginnen.
+
+# say: Play <b>Scout Center</b> from your hand: click it, then click it again.
+aa75cd8b: Speel <b>Verkenning Centrum</b> uit je hand: klik erop en klik er dan nog eens op.
+
+# say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
+cf64882c: Neem <b>Aanval Rechterflank</b> uit het koeriersrek: één klik.
+
+# done: Scout Center is ordered first, as it was played first.
+e957af56: Verkenning Centrum wordt eerst uitgevoerd, omdat hij eerst gespeeld is.
+
+# say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+d1374cbd: Verkenning Centrum geeft 1 eenheid een bevel: klik op de <b>lichte infanterie</b> in je centrum en druk dan op <b>Klaar met bevelen</b>.
+
+# say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
+02ee8e40: Nu de sterren. De module vraagt om de eenheden voor het marsbevel: die welke mogen, lichten op. Klik op <b>3</b> van de linie-
+
+# say: Infantry units in your Center.
+e43df9d3: infanterie-eenheden in je centrum.
+
+# done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
+bdd94a70: Drie eenheden hebben een marsbevel. Met minder druk je op <b>Klaar</b>. Helemaal geen marsbevel mag ook: met deze
+
+# done: deck you then draw a Tactician card at the end of the turn instead.
+db5d4373: stapel trek je dan in plaats daarvan aan het einde van de beurt een tacticuskaart.
+
+# say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
+f816101c: Aanval Rechterflank kan beide eenheden op je rechterflank een bevel geven, dus de module deed dat voor je. De beweging is
+
+# say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
+a40aacc7: begonnen: verplaats minstens twee van je bevolen eenheden naar voren en druk dan op <b>Beweging beëindigen</b>. De marcherende eenheden mogen
+
+# say: move, but they will not battle this turn.
+3c8aa4b4: bewegen, maar vechten deze beurt niet.
+
+# done: Nothing is in reach, so the turn ends. Scout Center lets you draw two Command cards and keep one: the module
+985cc03d: Er is niets binnen bereik, dus de beurt eindigt. Met Verkenning Centrum trek je twee bevelkaarten en houd je er één: de module
+
+# done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
+2699cfaf: vraagt welke. Een Verkenningskaart trekt ook een tacticuskaart: daarover gaat de volgende les.
+
+# say: Click the card you want to <b>keep</b>; the other is discarded.
+25de0709: Klik op de kaart die je wilt <b>houden</b>; de andere wordt afgelegd.
+
+# say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
+b78143bf: Begin de beurt opnieuw met <b>Verkenning Linkerflank</b> uit je hand: geef er 1 eenheid een bevel mee en geef dan <b>3</b>
+
+# say: units in your Left Flank. Take any Courier Rack card you like as the second card.
+c98787c6: eenheden op je linkerflank een marsbevel. Neem als tweede kaart een willekeurige kaart uit het koeriersrek.
+
+# hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
+ed11aab3: Speel Verkenning Linkerflank en klik dan op een oplichtende kaart in het koeriersrek.
+
+# hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
+5080c3a5: Geef één eenheid op de linkerflank een bevel, druk op Klaar met bevelen en klik dan op 3 oplichtende eenheden voor het marsbevel.
+
+# success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.
+d57b76e1: De sterren zijn de moeite waard: tot 3 extra eenheden in beweging elke keer dat je een kaart met drie sterren speelt.

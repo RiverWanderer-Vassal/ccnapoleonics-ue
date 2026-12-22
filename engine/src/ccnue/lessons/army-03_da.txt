@@ -1,0 +1,61 @@
+# Lesson army-03 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Austrians: Battalion Mass
+66edb13f: Østrig: bataljonsmasse
+
+# rules: Using the module: Army expansions
+1227c65a: Brug af modulet: hærudvidelser
+
+# say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+e0bea5a4: <b>Østrig</b> har <b>Bataljonsmasse</b>: dets linjeinfanteri danner karré med en bataljonsmasse-markør i
+
+# say: place of a Command card from the hand.
+feb249ff: stedet for et kommandokort fra hånden.
+
+# say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+fb645a1a: Frankrig rykkede først: dets tunge kavaleri angriber dit linjeinfanteri. Før terningerne tilbyder modulet
+
+# say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+2c3d263f: <b>Dan karré</b>: for østrigsk linjeinfanteri tager det en bataljonsmasse-markør, og alle kort på din hånd bliver
+
+# say: there. Press <b>Form square</b>.
+edc029c0: der. Tryk på <b>Dan karré</b>.
+
+# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+64162d09: Markøren står på dit karréspor, hvor et kommandokort ellers ville ligge; den kommer tilbage, når enheden forlader
+
+# done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+2f5162d8: karréen. Enheden i karré kæmper tilbage først, og kavaleriet slår færre terninger.
+
+# say: Play out the charge: the module asks only what it must, such as a die to click.
+cf0d4120: Spil angrebet til ende: modulet spørger kun om det nødvendige, fx en terning, der skal klikkes på.
+
+# say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+9dc92291: Din tur. Spil <b>Sondering centrum</b>, giv ordre til enheden i karré og linjeinfanteriet ved siden af den, og tryk på <b>Færdig
+
+# say: ordering</b>.
+77fb2169: med ordrer</b>.
+
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: En beordret enhed forlader karréen, når du klikker på den i bevægelsesfasen, og dens markør går tilbage. Men ikke mens
+
+# say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+cc926402: fjendtligt kavaleri står ved siden af den: klik på den, så siger modulet det. Tryk på <b>Afslut bevægelse</b>, og lad så karréen
+
+# say: battle the cavalry.
+96ed6c23: kæmpe mod kavaleriet.
+
+# done: A unit in square battles with fewer dice, but it holds.
+6043ad39: En enhed i karré kæmper med færre terninger, men den holder.
+
+# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+11c0938d: Dan bataljonsmasse igen, og kæmp i din tur mod kavaleriet med begge dine enheder i centrum.
+
+# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+8e471553: Tryk på Dan karré, når kavaleriet angriber. Giv i din tur ordre til begge enheder med Sondering centrum.
+
+# hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+3d14d435: Ryk det andet linjeinfanteri hen ved siden af kavaleriet, afslut bevægelsen, og kæmp så mod kavaleriet med hver enhed.
+
+# success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.
+82b2c039: Bataljonsmasse holder en østrigsk hånd fuld, mens infanteriet står fast.

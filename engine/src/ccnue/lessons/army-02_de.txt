@@ -1,0 +1,52 @@
+# Lesson army-02 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Russians: Mother Russia
+6ae50d25: Die Russen: Mütterchen Russland
+
+# rules: Using the module: Army expansions
+1227c65a: Das Modul benutzen: Armee-Erweiterungen
+
+# say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
+6d6bcdc9: Die <b>Russen</b> beginnen eine Schlacht mit <b>Mütterchen Russland</b>: Vor dem ersten Zug würfeln sie einen Würfel je
+
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
+eef1566d: Kommandokarte auf der Hand, und jeder Würfel verstärkt die Armee. Das Modul hat schon gewürfelt: Die Würfel liegen in der Würfelschale.
+
+# say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
+daa7b68d: Du wählst die Reihenfolge. Ein <b>Infanterie</b>-Würfel gibt einer Linieninfanterie ihren fehlenden vierten Block: Drücke
+
+# say: <b>Infantry die</b>.
+fb3dd4cc: <b>Infanteriewürfel</b>.
+
+# say: The Line Infantry units that may take the block are lit: click one. It is an ordinary block. The unit's
+2604f1f3: Die Linieninfanterie-Einheiten, die den Block erhalten können, sind hervorgehoben: Klicke eine an. Es ist ein gewöhnlicher Block. Der
+
+# say: <b>Paper Strength</b> marker shows it may be restored to four blocks, not three.
+85788ecb: <b>Paper-Strength</b>-Marker der Einheit zeigt, dass sie auf vier Blöcke wieder aufgefüllt werden kann, nicht auf drei.
+
+# say: An <b>Artillery</b> die gives a battery a block: press <b>Artillery die</b>, then click your Foot Artillery.
+a24a3707: Ein <b>Artillerie</b>-Würfel gibt einer Batterie einen Block: Drücke <b>Artilleriewürfel</b>, dann klicke deine Fußartillerie an.
+
+# say: A <b>Flag</b> die is yours to choose. A <b>Cavalry</b> die would put a <b>Cossack</b> unit in an empty hex next to a
+ceb4f18c: Was ein Würfel mit <b>Flagge</b> wird, wählst du. Ein Würfel mit <b>Kavallerie</b> stellt eine <b>Kosaken</b>-Einheit auf ein leeres Feld neben eine
+
+# say: Russian unit, and a <b>Sabre</b> fortifies a hex with field works. Press <b>Flag die</b>, choose <b>Cossack unit</b>,
+94d0a2f6: russische Einheit, und ein <b>Säbel</b> befestigt ein Feld mit Feldbefestigungen. Drücke <b>Flaggenwürfel</b>, wähle <b>Kosakeneinheit</b>,
+
+# say: then click one of the lit hexes.
+ce259a45: dann klicke eines der hervorgehobenen Felder an.
+
+# say: One die is left, another Infantry die, so the module asks for its unit at once: click a Line Infantry unit.
+ac21e970: Ein Würfel bleibt, noch ein Infanteriewürfel, daher fragt das Modul gleich nach seiner Einheit: Klicke eine Linieninfanterie an.
+
+# done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
+dc5b38f4: Die Würfel sind verwendet und die Karten ausgeteilt: Die Schlacht beginnt. Das Schlachtprotokoll listet, was Mütterchen Russland gebracht hat.
+
+# say: Roll Mother Russia again (fresh dice) and use every die.
+ce0f1628: Würfle Mütterchen Russland noch einmal (neue Würfel) und verwende jeden Würfel.
+
+# hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
+02f5d570: Drücke den Knopf eines Würfels, dann klicke die hervorgehobene Einheit oder das Feld an. Ein Flaggenwürfel fragt zuerst, was er wird.
+
+# success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
+4cef5b0f: Mütterchen Russland: Jede russische Schlacht beginnt etwas stärker und nie ganz gleich.

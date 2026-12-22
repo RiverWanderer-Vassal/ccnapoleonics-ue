@@ -1,0 +1,100 @@
+# Lesson epic-01 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two cards a turn
+52db1203: To kort pr. tur
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Brug af modulet: EPIC med 2 spillere
+
+# say: An EPIC battlefield is wider: 20 hexes across in place of 13, still in three <b>sections</b>, Left Flank, Center and
+fbcb2868: En EPIC-slagmark er bredere: 20 felter på tværs i stedet for 13, stadig i tre <b>sektioner</b>, venstre fløj, centrum og
+
+# say: Right Flank, seen from your side. Everything in the "Using the module" course works the same way here: this course
+1889cfed: højre fløj, set fra din side. Alt i kurset "Brug af modulet" virker på samme måde her: dette kursus
+
+# say: shows what EPIC adds.
+d765162a: viser, hvad EPIC tilføjer.
+
+# say: Your <b>hand</b>, at your end of the bar above the battlefield. As Commander in Chief you hold more cards than in a
+47741524: Din <b>hånd</b>, i din ende af bjælken over slagmarken. Som øverstkommanderende har du flere kort end i et
+
+# say: standard game. Hover over a card to read it.
+c044f1d9: standardspil. Hold musen over et kort for at læse det.
+
+# say: In the middle, the <b>Courier Rack</b>: Command cards face up, shared by both players. Each turn you play
+fa8c683b: I midten <b>kurerholderen</b>: kommandokort med forsiden op, fælles for begge spillere. Hver tur spiller du
+
+# say: <b>two</b> cards, one from your hand and one from the Courier Rack.
+069880d6: <b>to</b> kort, ét fra din hånd og ét fra kurerholderen.
+
+# say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
+73d8e11b: Begynd med din hånd: klik på <b>Sondering venstre fløj</b> for at løfte det, og klik så igen for at spille det. (At trække det ind på
+
+# say: the battlefield does the same.)
+962ad7d0: slagmarken gør det samme.)
+
+# done: Probe Left Flank goes to your Left Flank. Now the second card.
+f78fc1d0: Sondering venstre fløj går til din venstre fløj. Nu det andet kort.
+
+# say: The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
+856f9fd6: De kort i kurerholderen, du kan tage nu, er oplyst: ingen til venstre fløj, som allerede har et kort. Klik på
+
+# say: <b>Probe Right Flank</b>: one click takes it.
+6c39aa72: <b>Sondering højre fløj</b>: ét klik tager det.
+
+# done: Two cards, each ordering in its own section.
+72ea3bb3: To kort, der hver giver ordre i sin egen sektion.
+
+# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
+44b068b3: De to korts ordrer gives efter hinanden i den rækkefølge, du spillede dem: de enheder, Sondering venstre fløj kan
+
+# say: order are lit. Click
+caa68b2a: give ordre til, er oplyst. Klik på
+
+# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
+e76262fb: <b>2</b> enheder på din venstre fløj for at give dem ordre. Et klik mere på en enhed tager dens ordre tilbage.
+
+# say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
+88bbe182: Tryk på <b>Færdig med ordrer</b>, eller klik på en af de enheder, du gav ordre. Det andet korts enheder lyser op bagefter.
+
+# say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
+3a3973b1: Nu Sondering højre fløj: giv ordre til <b>2</b> enheder på din højre fløj.
+
+# say: Press <b>Done ordering</b> again. Movement begins, for every unit either card ordered.
+d109388d: Tryk på <b>Færdig med ordrer</b> igen. Bevægelsen begynder for hver enhed, som et af kortene gav ordre.
+
+# say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
+e4ac6391: Alle fire beordrede enheder rykker i samme bevægelsesfase som i et standardspil: saml en enhed op, klik på et oplyst felt,
+
+# say: and its move is made when you pick up the next unit or finish movement. <b>◀ Back</b>, among the action buttons, or
+3d615a3d: og dens træk er udført, når du samler den næste enhed op eller afslutter bevægelsen. <b>◀ Tilbage</b> blandt handlingsknapperne eller
+
+# say: the left curly arrow at the bottom right takes back your last action.
+37f352c9: den venstre buede pil nederst til højre tager din seneste handling tilbage.
+
+# todo: Move at least one unit in your Left Flank and one in your Right Flank, then press <b>Finish movement</b>.
+5c65378f: Ryk mindst én enhed på din venstre fløj og én på din højre fløj, og tryk så på <b>Afslut bevægelse</b>.
+
+# done: No enemy is in reach, so there are no battles and your turn ends: you draw a card for your hand, and the Courier
+e37cc333: Ingen fjende er inden for rækkevidde, så der er ingen kampe, og din tur slutter: du trækker et kort til din hånd, og
+
+# done: Rack is filled up to five cards again, as it is whenever only two are left on it. The British turn follows, played
+1ab0619f: kurerholderen fyldes op til fem kort igen, som den gør, hver gang der kun er to tilbage. Storbritanniens tur følger, spillet
+
+# done: the same way: a card from their hand and one from the same Courier Rack.
+fadf9d8f: på samme måde: et kort fra hånden og ét fra den samme kurerholder.
+
+# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
+9724a51b: Din tur igen. Spil ét kort fra din hånd og ét fra kurerholderen i to forskellige sektioner, og
+
+# say: order their units and move at least two of them.
+178eb50e: giv så ordre til deres enheder, og ryk mindst to af dem.
+
+# hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
+32007be7: Klik to gange på et kort på hånden for at spille det, og klik så på et oplyst kort i kurerholderen.
+
+# hint: Done ordering after each card's orders; then move the lit units.
+bc935eed: Færdig med ordrer efter hvert korts ordrer; ryk så de oplyste enheder.
+
+# success: That is an EPIC turn: two cards, their orders one after the other, then one movement for all.
+5428beb8: Sådan er en EPIC-tur: to kort, deres ordrer efter hinanden, og så én bevægelse for alle.

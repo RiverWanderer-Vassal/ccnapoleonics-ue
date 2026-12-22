@@ -7,52 +7,52 @@
 f7505ee2: モジュールの使い方
 
 # say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
-b5d381ba: 戦闘の時間だ。自分の<b>徒歩砲兵</b>をクリックすると、各目標にダイス数が表示される。
+b5d381ba: 戦闘の時間です。自分の<b>徒歩砲兵</b>をクリックすると、各目標にダイス数が表示されます。
 
 # say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
-a22ac0b3: 騎兵の正面にいるイギリス戦列歩兵をクリックする。次に<b>振る</b>：目標の上のダイスをクリックするか、<b>準備完了：振る</b>を押す。
+a22ac0b3: 騎兵の正面にいるイギリス戦列歩兵をクリックしてください。次に<b>振って</b>ください：目標の上のダイスをクリックするか、<b>準備完了：振る</b>を押します。
 
 # done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
-01ee0c34: ダイスは戦場に表示され、結果は自動で適用される：ブロックの除去も旗の数え上げも。
+01ee0c34: ダイスは戦場に表示され、結果は自動で適用されます：ブロックの除去も旗の数え上げも。
 
 # say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
-6a45e15f: 次は白兵戦：自分の戦列歩兵をクリックし、その隣のイギリス戦列歩兵をクリックする。
+6a45e15f: 次は白兵戦です：自分の戦列歩兵をクリックし、その隣のイギリス戦列歩兵をクリックしてください。
 
 # done: The attack is set up but not rolled. Until the dice are rolled, <b>Cancel the attack</b> or the left curly arrow at the bottom right takes it back.
-4d40058f: 攻撃は設定されたが、まだ振っていない。ダイスを振るまでは、<b>攻撃を取り消す</b>か右下の左向きの曲がった矢印で取り消せる。
+4d40058f: 攻撃は設定されましたが、まだ振っていません。ダイスを振るまでは、<b>攻撃を取り消す</b>か右下の左向きの曲がった矢印で取り消せます。
 
 # say: Roll it.
-cc21df42: ダイスを振る。
+cc21df42: ダイスを振ってください。
 
 # done: The British unit held its hex, so it may battle back.
-3c3b1c8e: イギリス軍ユニットはヘクスを保持したので、反撃できる。
+3c3b1c8e: イギリス軍ユニットはヘクスを保持したので、反撃できます。
 
 # say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
-5dc873d0: モジュールは反撃のロールの前で止まる：見る準備ができたら<b>続ける</b>を押す。
+5dc873d0: モジュールは反撃のロールの前で止まります：見る準備ができたら<b>続ける</b>を押してください。
 
 # done: Every roll is in the battle log, the record of the game kept beside the battlefield.
-926000fe: すべてのロールは、戦場の横にあるゲームの記録、戦闘ログに残る。
+926000fe: すべてのロールは、戦場の横にあるゲームの記録、戦闘ログに残ります。
 
 # say: Attack with your Light Cavalry and roll.
-04f09a7f: 軽騎兵で攻撃し、ダイスを振る。
+04f09a7f: 軽騎兵で攻撃し、ダイスを振ってください。
 
 # say: Press <b>Continue</b> for the battle back.
-32f6069c: <b>続ける</b>を押して反撃を見る。
+32f6069c: <b>続ける</b>を押して反撃を見てください。
 
 # say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
-d4ef9957: 騎兵に旗：退却できるヘクスが光っている。1つをクリックする。退却先が1つしかないときは、モジュールが代わりに退却させる。
+d4ef9957: 騎兵に旗が出ました：退却できるヘクスが光っています。1つをクリックしてください。退却先が1つしかないときは、モジュールが代わりに退却させます。
 
 # done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
-cd642de0: 旗を無視できるときもモジュールが知らせ、白兵戦に勝ったときは地歩獲得と突破をボタンで提示する。
+cd642de0: 旗を無視できるときもモジュールが知らせ、白兵戦に勝ったときは地歩獲得と突破をボタンで提示します。
 
 # say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
-4cd11bf1: 戦闘できる相手が残っていないので、戦闘は自動で終わり、ターンも終わった。まだ戦闘できるユニットがあってやめたいときは、<b>戦闘終了</b>を押す。
+4cd11bf1: 戦闘できる相手が残っていないので、戦闘は自動で終わり、ターンも終わりました。まだ戦闘できるユニットがあってやめたいときは、<b>戦闘終了</b>を押してください。
 
 # say: Battle again with all three units, and remove at least 2 British blocks in all.
-0d60d2f7: 3つのユニットすべてで再び戦闘し、イギリス軍のブロックを合計2つ以上除去する。
+0d60d2f7: 3つのユニットすべてで再び戦闘し、イギリス軍のブロックを合計2つ以上除去してください。
 
 # hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
-29932fee: 先に徒歩砲兵で射撃する：旗でユニットが退くと、騎兵は同じユニットを攻撃できない。
+29932fee: 先に徒歩砲兵で射撃してください：旗でユニットが退くと、騎兵は同じユニットを攻撃できません。
 
 # success: Click the unit, click the target, roll: every battle in the module works this way.
-3f70d9de: ユニットをクリック、目標をクリック、ダイスを振る：モジュールの戦闘はすべてこうして行う。
+3f70d9de: ユニットをクリック、目標をクリック、ダイスを振る：モジュールの戦闘はすべてこうして行います。

@@ -1,0 +1,52 @@
+# Lesson epic-05 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: On the enemy's turn
+98d25f2d: Nel turno nemico
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Usare il modulo: EPIC a 2 giocatori
+
+# say: The British move first. On their turn, the two cards they play show in the <b>In play</b> box beside the
+7adb3d86: I Britannici muovono per primi. Nel loro turno, le due carte che giocano compaiono nel riquadro <b>In gioco</b> accanto al
+
+# say: battlefield, and the battle log says where each one went. Press <b>Next</b> to watch their turn.
+566aab9c: campo di battaglia, e il diario di battaglia dice dove è andata ciascuna. Premi <b>Avanti</b> per guardare il loro turno.
+
+# say: The British played Probe Center and Probe Left Flank, and their Heavy Cavalry charges your Line Infantry. Before
+ab42fda7: I Britannici hanno giocato Scaramuccia al centro e Scaramuccia a sinistra, e la loro cavalleria pesante carica la tua fanteria di linea. Prima
+
+# say: their dice, the module asks how you answer: <b>Form square</b> (a Command card from your hand goes onto your Square
+c79649fa: dei loro dadi, il modulo chiede come rispondi: <b>Formare il quadrato</b> (una carta Comando della tua mano va sul tuo tracciato
+
+# say: Track), <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click <b>Hasty Square</b> in your
+afff4ea6: dei quadrati), <b>Resistere e combattere</b> o una carta Tattico che hai per questo momento. Fai clic su <b>Quadrato affrettato</b> nella tua
+
+# say: hand: the unit forms square without giving up a Command card.
+a834e796: mano: l'unità forma il quadrato senza cedere una carta Comando.
+
+# done: In square, your unit battles first, and the cavalry rolls fewer dice. (<b>Skip pauses…</b> stands and fights
+2ad5b3d1: In quadrato, la tua unità combatte per prima, e la cavalleria tira meno dadi. (<b>Salta le pause…</b> resiste e combatte
+
+# done: without stopping at moments like this one, to keep a long battle moving.)
+eb8d33ae: senza fermarsi a momenti come questo, per far scorrere una lunga battaglia.)
+
+# say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
+343693cc: Il dado del tuo quadrato ha colpito la cavalleria, e Uxbridge è con essa: tira la sua <b>Verifica perdita del capo</b> (il pulsante, o
+
+# say: click the die on the Leader).
+338bf110: fai clic sul dado sul Generale).
+
+# done: Uxbridge survives. The cavalry's dice follow, and the British turn ends: your turn.
+d7400026: Uxbridge sopravvive. Seguono i dadi della cavalleria, e il turno britannico finisce: tocca a te.
+
+# say: Your turn. The British Heavy Cavalry is still next to your square: play your two cards and hit it again.
+083778bb: Tocca a te. La cavalleria pesante britannica è ancora accanto al tuo quadrato: gioca le tue due carte e colpiscila di nuovo.
+
+# hint: Probe Center orders your Center: the square and the artillery behind it may battle.
+170544e2: Scaramuccia al centro attiva il tuo centro: il quadrato e l'artiglieria dietro possono combattere.
+
+# hint: The Foot Artillery can fire at the cavalry; the unit in square battles with 1 die.
+238e9dd3: L'artiglieria a piedi può sparare sulla cavalleria; l'unità in quadrato combatte con 1 dado.
+
+# success: That is the rhythm of an EPIC battle: two cards each turn, and the enemy's turn has its own moments for you.
+2d760eb7: È il ritmo di una battaglia EPIC: due carte a ogni turno, e il turno nemico ha i suoi momenti per te.

@@ -1,0 +1,70 @@
+# Lesson gb-02 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A Corps Commander
+01cdcf01: Dowódca korpusu
+
+# rules: Using the module: Grand Battles
+e026c82e: Korzystanie z modułu: Grand Battles
+
+# say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+1c0964c2: Jesteś teraz francuskim <b>dowódcą korpusu centrum</b>. Pokazana ręka to <b>twoja własna</b>: karty twojego naczelnego wodza
+
+# say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+a5a74322: widać tylko od rewersu. W tej turze dał on swoje dwie karty dowódcom korpusów lewego i prawego skrzydła, więc zagrywasz jedną
+
+# say: of your own.
+ed1c5069: z własnych.
+
+# say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+bad9bd37: Wybierz jedną ze swoich kart. Karta centrum wydaje rozkazy w wybranej przez ciebie połowie twojej sekcji; karta lewego lub prawego skrzydła w
+
+# say: that half.
+2ba0200a: tej połowie.
+
+# todo: Click one of your own cards to play it, then choose its half.
+ce8888de: Kliknij jedną z własnych kart, by ją zagrać, a potem wybierz jej połowę.
+
+# done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+35c25eae: Dziennik podaje, co zagrywasz i gdzie. Dowódcy korpusów lewego i prawego skrzydła wydają rozkazy pierwsi, bo ich
+
+# done: cards were played first; then yours.
+e0d5a45b: karty zostały zagrane pierwsze; potem ty.
+
+# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+e0dd529b: Wydaj rozkazy jednostkom w tej połowie; drugie kliknięcie cofa rozkaz. Potem naciśnij <b>Zakończ rozkazy</b>.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Wydaj rozkazy wybranym jednostkom w swojej połowie, a potem naciśnij <b>Zakończ rozkazy</b>.
+
+# say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+adafbba3: Przesuń swoje jednostki, a potem naciśnij <b>Gotowe: dalej decyduje naczelny wódz</b>. Pozostali dowódcy robią to
+
+# say: same with theirs, and the Commander in Chief ends the phase.
+c060088e: samo ze swoimi, a fazę kończy naczelny wódz.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Przesuń co najmniej jedną swoją jednostkę, a potem naciśnij <b>Gotowe: dalej decyduje naczelny wódz</b>.
+
+# done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+6a9986fa: Dziennik podaje, że skończyłeś. Na koniec tury dobierasz kartę na własną rękę.
+
+# say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+6cb80aaf: W turze, w której naczelny wódz daje ci kartę, wydajesz nią rozkazy w obu połowach swojej sekcji, a
+
+# say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+ae1d4b99: twoje własne karty czekają. Według zasad <b>1. edycji</b> (Edycja, w przeglądarce scenariuszy) możesz zagrać jedną ze
+
+# say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+1661d633: swoich kart zamiast jego karty, a dowódca korpusu bez żadnych kart może rzucić na inicjatywę.
+
+# say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+83028101: Znów własna karta: zagraj jedną ze swoich kart, wydaj rozkazy w jej połowie, przesuń jednostkę, a potem naciśnij <b>Gotowe</b>.
+
+# hint: Click one of your own cards, then choose a half.
+967d2e8f: Kliknij jedną z własnych kart, a potem wybierz połowę.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Zakończ rozkazy, przesuń jednostkę, a potem Gotowe.
+
+# success: That is a Corps Commander's turn at a Grand Battle.
+6f736bbc: Tak wygląda tura dowódcy korpusu w Grand Battle.

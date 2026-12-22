@@ -1,0 +1,55 @@
+# Lesson gmt-01 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing with Generals, Marshals & Tacticians
+2ba69247: Generals, Marshals & Tacticiansでプレイする
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: モジュールの使い方：Generals, Marshals & Tacticians
+
+# say: <b>Generals, Marshals &amp; Tacticians</b> brings its own deck of Command cards and a deck of <b>Tactician
+7297836e: <b>Generals, Marshals &amp; Tacticians</b>には、専用の命令カードのデッキと<b>戦術家
+
+# say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
+63513695: カード</b>のデッキが付きます。どの戦闘もこれでプレイできます：シナリオブラウザの<b>指揮カードデッキ</b>リストで選びます。
+
+# say: full deck has 90 cards; the compact one, 75. EPIC and Grand Battles always use it, so this course comes before
+9a4659d2: フルデッキは90枚、コンパクトは75枚です。EPICとGrand Battlesは常にこれを使うので、このコースは
+
+# say: theirs.
+65f3ffec: それらのコースより先にあります。
+
+# todo: Open the <b>Command deck</b> list and choose <b>Generals, Marshals &amp; Tacticians</b>.
+ed4d1db4: <b>指揮カードデッキ</b>リストを開き、<b>Generals, Marshals &amp; Tacticians</b>を選んでください。
+
+# done: Hover over the list for a reminder of what the deck brings.
+f7393266: リストにマウスを重ねると、このデッキで加わるものを確認できます。
+
+# say: With this deck the module also puts the expansion's rules in force: <b>Take Command</b> cards, the <b>Grand
+61abbd2e: このデッキでは、モジュールは拡張のルールも適用します：<b>指揮掌握</b>カード、<b>大砲
+
+# say: Battery</b> and <b>Garrisons</b>. First Strike and Short Supply become Tactician cards. Each side starts with as
+2e63e3e6: 列</b>、<b>守備隊</b>です。先制攻撃と補給不足は戦術家カードになります。各陣営は、指揮官の
+
+# say: many Tactician cards as its commander's <b>Tactician rating</b>: the expansion's battles give it in their notes, and
+5a648196: <b>戦術家レーティング</b>と同じ枚数の戦術家カードで始めます：拡張の戦闘ではノートに記載があり、
+
+# say: for older battles the module takes it from GMT's Commander Tactician Rating reference card.
+d61771c1: それ以前の戦闘では、モジュールがGMTの「Commander Tactician Rating」参照カードから取ります。
+
+# say: In the game, your Tactician cards sit in your hand under your Command cards, and the module stops at each moment
+1cd5e481: ゲームでは、戦術家カードは手札の命令カードの下に並び、モジュールは自分の戦術家カードを
+
+# say: one of yours may be played: on your turn and on the enemy's. The next lessons show each of these, in the order of
+97d56ffd: プレイできる各時点で止まります：自分のターンでも相手のターンでも。次のレッスンでは、拡張のルールブックの順に
+
+# say: the expansion's rule book.
+8af1d6cb: それぞれを見ていきます。
+
+# say: Choose the <b>compact</b> deck of 75 cards, then press <b>Finish</b>: there is no need to start a battle.
+9ea8536a: 75枚の<b>コンパクト</b>デッキを選び、<b>終了</b>を押してください：戦闘を始める必要はありません。
+
+# hint: The Command deck list is in the Cards box on the right of the scenario browser.
+1beecea3: 「指揮カードデッキ」リストは、シナリオブラウザの右側の「カード」欄にあります。
+
+# success: You can play any battle with Generals, Marshals &amp; Tacticians.
+2a445076: Generals, Marshals &amp; Tacticiansでどの戦闘もプレイできます。
