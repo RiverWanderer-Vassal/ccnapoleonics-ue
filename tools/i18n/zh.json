@@ -1575,6 +1575,7 @@
  "roll.motherRussia": "俄罗斯母亲",
  "log.motherRussia": "{0}：战前俄罗斯母亲掷骰：{1}。",
  "log.motherRussiaBlock": "{0}补足一个缺编方块（{1}个方块）。",
+ "log.paperStrength": "{0}获得 Paper Strength 标记：可恢复至{1}个方块。",
  "log.motherRussiaCossack": "{0}在{1}加入军队。",
  "log.motherRussiaWorks": "{0}在{1}构筑野战工事。",
  "log.motherRussiaIgnored": "{0}：{1}在本场战斗中无效。",

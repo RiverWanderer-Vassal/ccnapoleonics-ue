@@ -1633,7 +1633,7 @@ public final class BoardCanvas extends JComponent {
     for (Side s : Side.values()) {
       if (!g.scenario.guerrilla.containsKey(s)) continue;
       boolean bottom = plays.down(s);
-      int size = (int) Math.round(R * 0.62);
+      int size = (int) Math.round(CONSCRIPT_MM * UNITS_PER_MM);   // GMT's 3/4" round counter (Mark, 22 Dec 2026)
       double rowY = bottom ? maxY : minY;
       for (Board.Flank f : Board.Flank.values()) {
         int n = g.guerrillaIn(s, f); if (n <= 0) continue;
@@ -4067,14 +4067,18 @@ public final class BoardCanvas extends JComponent {
     }
     Composite old = g.getComposite();
     double spreadX = figures && blockIm == null ? 1.42 : 1.0, spreadY = figures && blockIm == null ? 1.12 : 1.0;
-    paintConscript(g, u, p, spaced ? f : null, sc, im, spreadX, spreadY);   // on the ground, before the blocks: its far edge goes under them
     double frontX = Double.NaN, frontY = 0, frontW = 0, frontH = 0;   // the front-right block (for the strength number)
     BufferedImage sh = figures && im != null ? shadowOf(key, im) : null;
     int fk = 0, bi = 0;
     double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, groundTwoUp(u, n), faceWidth(im) / ART_PX_PER_MM, unitWithLeader, fileMore(u), fileSpread(u)) : null;
     double sc0 = sc;
     if (ground != null && u.inSquare()) ground = backForSquare(ground, faceWidth(im) / ART_PX_PER_MM, f.length);
+    squareSpot = null;
     squareDrawn = u.inSquare() && im != null && f.length > 0 && paintSquareUnder(g, u, p, f, ground, im, sc0, spreadX, spreadY, blockIm, boxH);
+    // a round counter (Conscript, trained, Paper Strength) on the ground, before the blocks: tilted, flat on the board's
+    // plane in a clear spot of the hex, clear of the square counter (Mark, 22 Dec 2026: "keep the markers out of the way
+    // and respect the 'lie flat' 3d perspective"); else tucked under the front-left block's foot
+    if (f.length == 0 || !(ground != null || spaced && (u.paperStrength() || u.hungarian)) || !paintCounterOnPlane(g, u, p, f, ground, im, sc0, spreadX, spreadY, boxH)) paintConscript(g, u, p, spaced ? f : null, sc0, im, spreadX, spreadY);
     for (double[] o : f) {
       double bx = p.getX() + o[0] * R * spreadX, by = p.getY() + o[1] * R * spreadY;
       if (ground != null) {   // tilted: each block stands on its own place on the ground of its hex (Mark, 18 Dec 2026)
@@ -4167,10 +4171,86 @@ public final class BoardCanvas extends JComponent {
   }
   /** The square counter was drawn under this unit, on the ground (paintSquareUnder), so paintUnitMarkers leaves it out. */
   boolean squareDrawn;
+  /** Where paintSquareUnder put the square counter (its centre, board units from the hex centre), or null. */
+  double[] squareSpot;
+  /**
+   * The unit's round counter (tilted: Conscript, trained, Paper Strength; flat: Paper Strength; see {@link #conscriptShown}) lies flat on
+   * the board's plane, in perspective, in a clear spot of its hex (Mark, 22 Dec 2026: "keep the markers out of the way
+   * and respect the 'lie flat' 3d perspective"), as the square counter does (paintSquareUnder): as near the front-left
+   * block's foot as leaves it whole in sight, never on ground a block hides, never on the square counter. Drawn before
+   * the blocks. False when it has nothing to show or no spot is clear (paintConscript then draws it as before).
+   */
+  boolean paintCounterOnPlane(Graphics2D g, Piece u, Point2D p, double[][] f, double[][] ground, BufferedImage im, double sc, double spreadX, double spreadY, double boxH) {
+    if (g() == null || im == null || !conscriptShown(g(), u)) return false;
+    boolean plane = ground != null;
+    if (plane && (!tilting() || planeBase == null || panelPaint)) return false;
+    BufferedImage art = markerArt(u);
+    double d = counterMm(u) * UNITS_PER_MM, r = d / 2, c30 = Math.cos(Math.PI / 6);
+    List<double[]> hide = new ArrayList<>();
+    double tx, ty;
+    if (plane) {
+      double side = ART_DEPTH_X / ART_PX_PER_MM, w = faceWidth(im) / ART_PX_PER_MM, minX = 1e9, frontY = -1e9;
+      for (int i = 0; i < ground.length; i++) {
+        double[] o = ground[i]; double ww = i >= f.length ? 22 : w;   // an attached Leader's block is the last entry
+        hide.add(new double[] { (o[0] - ww / 2) * UNITS_PER_MM, (o[1] - BLOCK_DEPTH_MM - ww) * UNITS_PER_MM, (o[0] + ww / 2 + side) * UNITS_PER_MM, o[1] * UNITS_PER_MM });
+        if (i < f.length) { minX = Math.min(minX, o[0] - ww / 2); frontY = Math.max(frontY, o[1]); }
+      }
+      tx = minX * UNITS_PER_MM + r; ty = frontY * UNITS_PER_MM + r * 0.6;   // just in front of the front-left block's foot
+    } else {   // flat: every block picture; as near the front-left block's foot as leaves it whole in sight
+      double minX = 1e9, foot = -1e9;
+      for (double[] o : f) {
+        double bx = o[0] * R * spreadX, by = o[1] * R * spreadY, iw = im.getWidth() * sc, ih = im.getHeight() * sc;
+        if (!Double.isNaN(boxH)) by += (boxH - ih) / 2;
+        hide.add(new double[] { bx - iw / 2 + 2, by - ih / 2 + 2, bx + iw / 2 - 2, by + ih / 2 - 2 });
+        minX = Math.min(minX, bx - iw / 2); foot = Math.max(foot, by + ih / 2);
+      }
+      if (unitWithLeader) { Point2D ls = leaderSpot(p, u); double lh = 22 * UNITS_PER_MM / 2; hide.add(new double[] { ls.getX() - p.getX() - lh, ls.getY() - p.getY() - lh, ls.getX() - p.getX() + lh, ls.getY() - p.getY() + lh }); }
+      tx = minX + r; ty = foot + r * 0.4;
+    }
+    if (squareSpot != null) { double h = squareSize(u) / 2 + 1; hide.add(new double[] { squareSpot[0] - h, squareSpot[1] - h, squareSpot[0] + h, squareSpot[1] + h }); }
+    else if (u.inSquare()) { double sx = -R * 1.0 + SQUARE_SZ / 2, sy = -R * 0.72 + SQUARE_SZ / 2, h = SQUARE_SZ / 2 + 1; hide.add(new double[] { sx - h, sy - h, sx + h, sy + h }); }   // drawn over the unit at the upper left
+    double rr = R - 2 / c30, hx = rr * c30, best = -1e18;
+    double[] spot = null;
+    for (double cy = -R; cy <= R; cy += 1.5)
+      for (double cx = -R; cx <= R; cx += 1.5) {
+        boolean in = true;
+        for (int a = 0; a < 8 && in; a++) {   // the disc's rim inside the hex
+          double x = cx + r * Math.cos(a * Math.PI / 4), y = cy + r * Math.sin(a * Math.PI / 4);
+          if (Math.abs(x) > hx || Math.abs(x) / SQ3 + Math.abs(y) > rr) in = false;
+        }
+        if (!in) continue;
+        int shown = 0, all = 0;
+        for (int a = 0; a < 7; a++) for (int b = 0; b < 7; b++) {
+          double x = cx - r + d * (a + 0.5) / 7, y = cy - r + d * (b + 0.5) / 7;
+          if (Math.hypot(x - cx, y - cy) > r) continue;
+          all++;
+          boolean hid = false;
+          for (double[] h : hide) if (x > h[0] && x < h[2] && y > h[1] && y < h[3]) { hid = true; break; }
+          if (!hid) shown++;
+        }
+        double score = (all - shown == 0 ? 100000 : shown * 1000) - Math.hypot(cx - tx, cy - ty);
+        if (score > best) { best = score; spot = new double[] { cx, cy }; }
+      }
+    if (spot == null) return false;
+    Graphics2D gq = plane ? new ProjectingGraphics((Graphics2D) planeBase.create(), tilt, ProjectingGraphics.Mode.PLANE) : (Graphics2D) g.create();
+    try {
+      gq.setComposite(g.getComposite());
+      gq.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+      gq.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+      double x = p.getX() + spot[0] - r, y = p.getY() + spot[1] - r;
+      gq.setColor(new Color(20, 22, 10, 80)); gq.fill(new Ellipse2D.Double(x + 1.5, y + 2, d, d));   // its contact shadow
+      if (art != null) gq.drawImage(art, (int) Math.round(x), (int) Math.round(y), (int) Math.round(d), (int) Math.round(d), null);
+      else { gq.setColor(new Color(0x2f6b2f)); gq.fill(new Ellipse2D.Double(x, y, d, d)); }
+    } finally { gq.dispose(); }
+    return true;
+  }
   /** paintPieces' own Graphics while tilted, for drawing on the board's plane from inside a hex's upright drawing. */
   Graphics2D planeBase;
   /** The square counter's size on the board (units: 44, about 18 mm). */
   static final double SQUARE_SZ = 44;
+  /** The counter a unit in square shows, across (units): the square counter's 44, or the round Battalion Mass counter's
+   *  3/4" (GMT's round counter one step up from the common size; Mark, 22 Dec 2026). */
+  static double squareSize(Piece u) { return u != null && u.squareSlot >= 100 && u.squareSlot < 200 ? CONSCRIPT_MM * UNITS_PER_MM : SQUARE_SZ; }
   /**
    * The square counter under the unit, flat on the ground in a clear spot of its hex (Mark, 19 Dec 2026: "square tokens
    * should underlay figures, and be placed 'on the board' in perspective mode. shift the marker into a clear area within
@@ -4181,7 +4261,7 @@ public final class BoardCanvas extends JComponent {
   boolean paintSquareUnder(Graphics2D g, Piece u, Point2D p, double[][] f, double[][] ground, BufferedImage im, double sc, double spreadX, double spreadY, BufferedImage blockIm, double boxH) {
     BufferedImage sq = squareCounter(g(), u);
     if (sq == null) return false;
-    double half = SQUARE_SZ / 2, c30 = Math.cos(Math.PI / 6);
+    double size = squareSize(u), half = size / 2, c30 = Math.cos(Math.PI / 6);
     // candidate spots inside the hex, each scored by how much of the counter shows (the rest under the blocks or figures,
     // or, tilted, on ground a block hides), then by nearness to where it would sit beside the unit's front at the left
     List<double[]> hide = new ArrayList<>();   // regions that hide the counter, in board units from the hex centre
@@ -4213,7 +4293,7 @@ public final class BoardCanvas extends JComponent {
         if (!in) continue;
         int shown = 0;
         for (int a = 0; a < 7; a++) for (int b = 0; b < 7; b++) {
-          double x = cx - half + SQUARE_SZ * (a + 0.5) / 7, y = cy - half + SQUARE_SZ * (b + 0.5) / 7;
+          double x = cx - half + size * (a + 0.5) / 7, y = cy - half + size * (b + 0.5) / 7;
           boolean hid = false;
           for (double[] h : hide) if (x > h[0] && x < h[2] && y > h[1] && y < h[3]) { hid = true; break; }
           if (!hid) shown += b < 2 ? 3 : 1;   // the top, with SQUARE and its number, counts most
@@ -4222,24 +4302,25 @@ public final class BoardCanvas extends JComponent {
         if (score > best) { best = score; spot = new double[] { cx, cy }; }
       }
     if (spot == null) return false;
+    squareSpot = spot;
     boolean plane = tilting() && planeBase != null && !panelPaint;
     Graphics2D gq = plane ? new ProjectingGraphics((Graphics2D) planeBase.create(), tilt, ProjectingGraphics.Mode.PLANE) : (Graphics2D) g.create();
     try {
       gq.setComposite(g.getComposite());
       gq.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-      int sz = (int) SQUARE_SZ, x = (int) Math.round(p.getX() + spot[0] - half), y = (int) Math.round(p.getY() + spot[1] - half);
+      int sz = (int) Math.round(size), x = (int) Math.round(p.getX() + spot[0] - half), y = (int) Math.round(p.getY() + spot[1] - half);
       counterShadow(gq, sq, x + 3, y + 3, sz, 90);   // the counter's own shape (round for Battalion Mass)
       gq.drawImage(sq, x, y, sz, sz, null);
     } finally { gq.dispose(); }
     return true;
   }
-  /** The markers on a unit: square, Garrison, Hungarian +1, Paper Strength, La Garde Recule's banner. */
+  /** The markers on a unit: square, Garrison, La Garde Recule's banner (Paper Strength, Hungarian +1: paintConscript). */
   void paintUnitMarkers(Graphics2D g, Piece u, Point2D p) {
     if (u.inSquare() && !squareDrawn) {   // the GMT square counter, at the hex's upper left, over the blocks' edge, with a shadow so it reads on any ground
       // the lead army's counters for the whole side (Mark, 5 Nov 2026: the Portuguese have none of their own; British here)
       BufferedImage sq = squareCounter(g(), u);
       if (sq != null) {
-        int sz = 44, sx = (int) (p.getX() - R * 1.0), sy = (int) (p.getY() - R * 0.72);
+        int sz = (int) Math.round(squareSize(u)), sx = (int) (p.getX() - R * 1.0), sy = (int) (p.getY() - R * 0.72);
         counterShadow(g, sq, sx + 3, sy + 3, sz, 90);   // the counter's own shape: round for Battalion Mass (Mark, 13 Dec 2026)
         g.drawImage(sq, sx, sy, sz, sz, null);
       }
@@ -4255,21 +4336,6 @@ public final class BoardCanvas extends JComponent {
         if (oldI != null) g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, oldI);
         g.setColor(new Color(30, 30, 30)); g.setStroke(new BasicStroke(1f)); g.drawRoundRect(sx, sy, sz, sz, 6, 6);
       }
-    }
-    if (u.hungarian) {   // Archduke (Iconic): the Hungarian +1 marker, at the hex's upper right, while the unit lasts
-      double mx = p.getX() + R * 0.72, my = p.getY() - R * 0.62;
-      g.setColor(new Color(0, 0, 0, 90)); g.fill(new Ellipse2D.Double(mx - 12 + 2, my - 12 + 2, 24, 24));
-      g.setColor(new Color(196, 32, 38)); g.fill(new Ellipse2D.Double(mx - 12, my - 12, 24, 24));
-      g.setColor(new Color(240, 240, 235)); g.setStroke(new BasicStroke(2f)); g.draw(new Ellipse2D.Double(mx - 10, my - 10, 20, 20));
-      g.setColor(new Color(40, 120, 60)); g.draw(new Ellipse2D.Double(mx - 12, my - 12, 24, 24));
-      g.setFont(new Font("SansSerif", Font.BOLD, 12)); g.setColor(Color.WHITE); drawCentred(g, "+1", mx, my + 4, 0);
-    }
-    if (u.paperMarker) {   // Russian Suvorov variant: the Paper Strength marker (+1 die: Line in melee, Light in ranged combat)
-      double mx = p.getX() + R * 0.72, my = p.getY() - R * 0.62;
-      g.setColor(new Color(0, 0, 0, 90)); g.fillRoundRect((int) mx - 12 + 2, (int) my - 10 + 2, 24, 20, 5, 5);
-      g.setColor(new Color(0xe8dcb4)); g.fillRoundRect((int) mx - 12, (int) my - 10, 24, 20, 5, 5);
-      g.setColor(new Color(0x2f5d2f)); g.setStroke(new BasicStroke(1.5f)); g.drawRoundRect((int) mx - 12, (int) my - 10, 24, 20, 5, 5);
-      g.setFont(new Font("SansSerif", Font.BOLD, 10)); drawCentred(g, "PS", mx, my + 4, 0);
     }
     if (g() != null && Community.gardeToken(g(), u)) {   // The Grumblers: La Garde Recule!, the French Victory Banner token on an Old Guard unit
       BufferedImage vb = Art.get("vb_FRENCH.png");
@@ -4524,9 +4590,11 @@ public final class BoardCanvas extends JComponent {
     g.setColor(Color.BLACK); g.drawString(t, (float) (x + padX), (float) (y + padY + th));
     if (aa != null) g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, aa);
   }
-  /** The round French Conscript counter, 16 mm across (5/8", GMT's small round counter; as the setup sheets draw it,
-   *  about an infantry block's width), at the board's true scale. */
-  static final double CONSCRIPT_MM = 16;
+  /** The round counters on a unit (French Conscript, Paper Strength), 3/4" across: GMT's round counter one step up from
+   *  the common size (Mark, 22 Dec 2026: "the conscript counter, Spanish Guerilla and Battalion Mass are all the same size
+   *  of the PS counter"; also the Battalion Mass counter, squareSize, the Guerrilla counters and the Hungarian +1), at the board's true scale. */
+  static final double CONSCRIPT_MM = 19.05;
+  static double counterMm(Piece u) { return CONSCRIPT_MM; }
   /** A round counter lying on the table, in the blocks' oblique view: depth at half length at ART_THETA, so a circle of
    *  radius r spans FLAT_X r either side across and FLAT_Y r up and down. */
   static final double FLAT_KX = 0.5 * Math.cos(Math.toRadians(30)), FLAT_KY = 0.5 * Math.sin(Math.toRadians(30));   // ART_THETA
@@ -4545,7 +4613,7 @@ public final class BoardCanvas extends JComponent {
   void paintConscript(Graphics2D g0, Piece u, Point2D p, double[][] f, double sc, BufferedImage blockIm, double spreadX, double spreadY) {
     if (g() == null || !conscriptShown(g(), u)) return;
     BufferedImage im = markerArt(u);
-    double d = CONSCRIPT_MM * UNITS_PER_MM, r = d / 2, cx, cy;
+    double d = counterMm(u) * UNITS_PER_MM, r = d / 2, cx, cy;
     if (f != null && f.length > 0 && blockIm != null) {
       double fy = -1e9, fx = 1e9;
       for (double[] o : f) fy = Math.max(fy, o[1]);
@@ -4593,18 +4661,21 @@ public final class BoardCanvas extends JComponent {
    */
   static boolean conscriptShown(Game gm, Piece u) {
     if (u == null || u.isLeader() || u.type == null || !hasMarker(u)) return false;
+    if (u.paperStrength() || u.hungarian) return true;   // always: it says the unit may be restored to its extra block (Mark, 22 Dec 2026)
     for (Piece o : gm.pieces()) if (!o.isLeader() && o.type != null && o.side == u.side && o.nation == u.nation && o.type.code.equals(u.type.code) && !hasMarker(o)) return true;
     return false;
   }
   /** A scenario's trained unit (unit flag latewar: NC01 Sagunto, "identified by a Spanish victory banner"). */
   static boolean trained(Piece u) { return u != null && u.sr.contains("latewar"); }
   /** Carries a counter beside its blocks: the French Conscript counter, or a trained unit's banner counter. */
-  static boolean hasMarker(Piece u) { return u != null && u.type != null && (u.conscriptCounter() || trained(u)); }
+  static boolean hasMarker(Piece u) { return u != null && u.type != null && (u.conscriptCounter() || trained(u) || u.paperStrength() || u.hungarian); }
   /** The round counter a unit carries ({@link #hasMarker}): the Conscript counter, or the army's victory banner on a round
    *  counter for a trained unit; null for others. */
   static BufferedImage markerArt(Piece u) {
     if (u == null) return null;
     if (u.conscriptCounter()) return Art.get("marker_conscript.png");
+    if (u.paperStrength()) return Art.get("marker_paper.png");   // the v4 modules' round Paper Strength counter
+    if (u.hungarian) return hungarianCounter();
     if (!trained(u)) return null;
     String key = "trained:" + u.nation.name();
     BufferedImage c = TRAINED.get(key); if (c != null) return c;
@@ -4623,6 +4694,22 @@ public final class BoardCanvas extends JComponent {
     g.dispose(); TRAINED.put(key, c); return c;
   }
   private static final Map<String, BufferedImage> TRAINED = new HashMap<>();
+  /** Archduke (Iconic): the Hungarian +1 counter, a round 3/4" counter like the others (Mark, 22 Dec 2026), drawn as before:
+   *  red, a white ring, a green rim, "+1". */
+  static BufferedImage hungarianCounter() {
+    BufferedImage c = TRAINED.get("hungarian"); if (c != null) return c;
+    int d = 128; c = new BufferedImage(d, d, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g = c.createGraphics();
+    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+    g.setColor(new Color(196, 32, 38)); g.fillOval(1, 1, d - 2, d - 2);
+    g.setColor(new Color(240, 240, 235)); g.setStroke(new BasicStroke(9f)); g.drawOval(14, 14, d - 28, d - 28);
+    g.setColor(new Color(40, 120, 60)); g.setStroke(new BasicStroke(7f)); g.drawOval(4, 4, d - 8, d - 8);
+    g.setFont(new Font("SansSerif", Font.BOLD, 58)); g.setColor(Color.WHITE);
+    FontMetrics fm = g.getFontMetrics(); String t = "+1";
+    g.drawString(t, (d - fm.stringWidth(t)) / 2f, d / 2f + fm.getAscent() * 0.36f);
+    g.dispose(); TRAINED.put("hungarian", c); return c;
+  }
   private static final Map<String, BufferedImage> SHADOWS = new HashMap<>();
   /** The figure's silhouette, dark and semi-transparent, drawn just behind it so it stands out from any terrain. */
   static BufferedImage shadowOf(String key, BufferedImage im) {
@@ -6130,7 +6217,7 @@ public final class BoardCanvas extends JComponent {
       // a Conscript unit's counter under its sticker, at its size against it (16 mm across; see Magnifier.conscriptCounter),
       // the two centred together in the sticker's column (Mark, 11 Nov 2026: "below the block label ... centre the two")
       BufferedImage cons = sticker != null && hasMarker(u) ? markerArt(u) : null;
-      int cd = cons == null ? 0 : (int) Math.round(52 * CONSCRIPT_MM / (u.type.arm == Arm.INFANTRY ? 16 : u.type.arm == Arm.CAVALRY ? 20 : 26));
+      int cd = cons == null ? 0 : (int) Math.round(52 * counterMm(u) / (u.type.arm == Arm.INFANTRY ? 16 : u.type.arm == Arm.CAVALRY ? 20 : 26));
       int sth = sticker == null ? 0 : 52 * sticker.getHeight() / sticker.getWidth();
       Point2D bp = centre(u.hex);
       Point2D p = toScreen(bp.getX(), bp.getY());

@@ -1575,6 +1575,7 @@
  "roll.motherRussia": "어머니 러시아",
  "log.motherRussia": "{0}: 전투 전 어머니 러시아 굴림: {1}.",
  "log.motherRussiaBlock": "{0}이(가) 정원 미달 블록 1개를 보충합니다 (블록 {1}개).",
+ "log.paperStrength": "{0}이(가) Paper Strength 마커를 받습니다: 블록 {1}개까지 회복할 수 있습니다.",
  "log.motherRussiaCossack": "{0}이(가) {1}에서 군에 합류합니다.",
  "log.motherRussiaWorks": "{0}이(가) {1}에 야전 축성을 구축합니다.",
  "log.motherRussiaIgnored": "{0}: 이 전투에서 {1}은(는) 효과가 없습니다.",

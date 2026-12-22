@@ -400,7 +400,7 @@ final class NationalRules {
           Piece p = g.piece(a.intArg(0));
           if (!grow(g, choice).contains(p)) return false;
           if (suvorovMarker(g, p, choice)) { p.paperMarker = true; g.log("log.motherRussiaMarker", Msg.p(p)); }
-          else { p.blocks++; g.log("log.motherRussiaBlock", Msg.p(p), p.blocks); }
+          else { p.blocks++; g.log("log.motherRussiaBlock", Msg.p(p), p.blocks); if (p.paperStrength()) g.log("log.paperStrength", Msg.p(p), p.blocks); }
           break;
         }
         case "CAVALRY": {

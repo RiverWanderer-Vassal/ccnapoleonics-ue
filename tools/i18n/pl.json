@@ -1575,6 +1575,7 @@
  "roll.motherRussia": "Matka Rosja",
  "log.motherRussia": "{0}: rzut Matki Rosji przed bitwą: {1}.",
  "log.motherRussiaBlock": "{0} otrzymuje brakujący blok do stanu etatowego (bloki: {1}).",
+ "log.paperStrength": "{0} otrzymuje znacznik Paper Strength: może zostać odtworzona do {1} bloków.",
  "log.motherRussiaCossack": "{0} dołącza do armii na polu: {1}.",
  "log.motherRussiaWorks": "{0} wznosi umocnienia polowe na polu: {1}.",
  "log.motherRussiaIgnored": "{0}: wynik {1} nie działa w tej bitwie.",

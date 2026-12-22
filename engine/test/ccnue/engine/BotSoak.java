@@ -14,7 +14,7 @@ public class BotSoak {
   static final String[][] EVENTS = {
     { "La Garde Recule", "garde" }, { "play Vive", "vive" }, { "Last Reserve", "lastReserve" }, { "Night falls", "night" },
     { "battle is a draw", "draw" }, { "arrives on the battlefield", "honorEntry" }, { "flips his card for a free", "iflFlip" },
-    { "Paper Strength marker", "paperMarker" }, { "paper-strength block", "paperBlock" }, { "Coup de Main", "coup" },
+    { "Paper Strength marker (+1", "paperMarker" }, { "takes the Paper Strength marker:", "paperBlock" }, { "Coup de Main", "coup" },
     { "Signature Action", "signature" }, { "The Emperor", "emperor" }, { "Breakthrough Victory", "breakthroughWin" },
     { "Dispatch", "dispatch" }, { "Battlefield Council", "council" }, { "ignores", "flagsIgnored" }, { "supported by the Guard Lancers", "guardLancers" }, { "the Guard Lancers' support is spent", "guardLancersSpent" },
   };

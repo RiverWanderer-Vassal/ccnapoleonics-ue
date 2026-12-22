@@ -39,6 +39,7 @@ fi
 # the films' opening music and ending sound, played on the CC0 VSCO-2 CE samples by tools/make_film_music.py (Mark, 2 Dec 2026)
 [ -z "$DAYS" ] || [ -f "$ROOT/art/alpha12_bust.jpg" ] || { echo "art/alpha12_*.png missing: run tools/make_alpha12_art.py <iCloud CCUE/CCN/src/12days-art/build> art"; exit 1; }
 [ -f "$ROOT/art/crule_grumblers-1.jpg" ] || { echo "art/crule_*.jpg missing: run tools/make_community_rules.py <iCloud CCUE/CCN/src/community-rules> art"; exit 1; }
+[ -f "$ROOT/art/marker_paper.png" ] || { echo "art/marker_paper.png missing: run tools/make_paper_marker.py \"<v4.2 images>/mother russia full.png\" art (also iCloud CCUE/CCN/src/paper-strength-art)"; exit 1; }
 [ -f "$ROOT/art/sqtrack_slot_6.png" ] || { echo "art/sqtrack_slot_*.png missing: run tools/make_square_track.py <CCN_Rulebook_6th-Printing.pdf> art"; exit 1; }
 [ -f "$ROOT/art/film_end.wav" ] || { echo "art/film_*.wav missing: run tools/make_film_music.py <VSCO-2-CE samples> art (the CC0 library: github.com/sgossner/VSCO-2-CE)"; exit 1; }
 rm -rf $ROOT/build/mod $ROOT/build/vmod && mkdir -p $ROOT/build/mod $ROOT/build/vmod/images

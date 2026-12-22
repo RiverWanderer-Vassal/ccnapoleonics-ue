@@ -76,7 +76,7 @@ public final class Community {
     return g.option("SUVOROV") && !p.paperMarker && (code.equals("LN") || code.equals("LT"));
   }
   static void upgrade(Game g, Piece p) {
-    if (p.blocks < p.full()) { p.blocks++; g.log("log.motherRussiaBlock", Msg.p(p), p.blocks); }
+    if (p.blocks < p.full()) { p.blocks++; g.log("log.motherRussiaBlock", Msg.p(p), p.blocks); if (p.paperStrength()) g.log("log.paperStrength", Msg.p(p), p.blocks); }
     else { p.paperMarker = true; g.log("log.motherRussiaMarker", Msg.p(p)); }
   }
   static final class PaperProc implements Game.Proc {

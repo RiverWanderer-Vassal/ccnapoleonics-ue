@@ -1575,6 +1575,7 @@
  "roll.motherRussia": "母なるロシア",
  "log.motherRussia": "{0}：戦闘前の母なるロシア判定：{1}。",
  "log.motherRussiaBlock": "{0}は欠けていたブロックを1つ補充した（{1}ブロック）。",
+ "log.paperStrength": "{0}はPaper Strength マーカーを得た：{1}ブロックまで回復できる。",
  "log.motherRussiaCossack": "{0}が{1}で軍に加わった。",
  "log.motherRussiaWorks": "{0}は{1}に野戦築城を構築した。",
  "log.motherRussiaIgnored": "{0}：この戦闘では{1}の効果はない。",
