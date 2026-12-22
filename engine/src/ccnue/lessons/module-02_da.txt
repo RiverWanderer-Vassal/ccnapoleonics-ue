@@ -1,0 +1,85 @@
+# Lesson module-02 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Choosing a scenario
+a5a8f512: Vælg et scenarie
+
+# rules: Using the module
+f7505ee2: Brug af modulet
+
+# say: This is the <b>scenario browser</b>. The list on the left holds every battle, in groups (in the 12 Days trial, the days; <b>Group by</b> above the list changes that).
+6a76df3b: Dette er <b>scenariebrowseren</b>. Listen til venstre rummer alle slag i grupper (i testen 12 juledage dagene; <b>Gruppér efter</b> over listen ændrer det).
+
+# say: Open a group with the small triangle beside its name, and click a battle in it to see it.
+b6d0fd8b: Åbn en gruppe med den lille trekant ved dens navn, og klik på et slag i den for at se det.
+
+# todo: In the list on the left, click the small triangle beside a group, then click a battle (<b>Roliça</b> shows in full).
+0b2698d5: Klik i listen til venstre på den lille trekant ved en gruppe, og klik så på et slag (<b>Roliça</b> vises helt).
+
+# done: A battle you can look at shows its battlefield in the preview, with the armies, the Victory Banners needed and the special rules. One not open yet shows a card with the day it opens.
+73dce541: Et slag, du kan se, viser sin slagmark i forhåndsvisningen med hærene, de nødvendige sejrsbannere og særreglerne. Et slag, der ikke er åbent endnu, viser et kort med dagen, det åbner.
+
+# say: To find a battle quickly, type part of its name, its code, a year or a commander in the <b>Search</b> box: try <i>Rolica</i>.
+4718a331: For at finde et slag hurtigt kan du skrive en del af dets navn, dets kode, et årstal eller en befalingsmand i <b>Søg</b>-feltet: prøv <i>Rolica</i>.
+
+# todo: Click in the <b>Search</b> box above the list and type <i>Rolica</i>.
+c569f526: Klik i <b>Søg</b>-feltet over listen, og skriv <i>Rolica</i>.
+
+# done: The list now shows only the battles that match.
+011746aa: Listen viser nu kun de slag, der passer.
+
+# say: A search stays until you clear it, and while it is there the list hides every other battle. Clear the <b>Search</b> box now.
+55feeea1: En søgning bliver stående, til du rydder den, og så længe skjuler listen alle andre slag. Ryd <b>Søg</b>-feltet nu.
+
+# todo: Delete the text in the <b>Search</b> box.
+e696dbdd: Slet teksten i <b>Søg</b>-feltet.
+
+# done: Every battle is listed again.
+c77aea83: Alle slag vises igen.
+
+# say: The format bar and the <b>Length</b> and <b>Balance</b> filters narrow the list. Choose a length.
+ab290bf8: Formatlinjen og filtrene <b>Længde</b> og <b>Balance</b> indsnævrer listen. Vælg en længde.
+
+# todo: Above the list, click <b>Length</b> and choose any length.
+f5217750: Klik på <b>Længde</b> over listen, og vælg en vilkårlig længde.
+
+# done: Filters and search work together.
+b6c56717: Filtre og søgning virker sammen.
+
+# say: Like a search, a filter stays until you set it back. Set <b>Length</b> back to <i>Any</i>.
+1115075e: Ligesom en søgning bliver et filter stående, til du sætter det tilbage. Sæt <b>Længde</b> tilbage til <i>Alle</i>.
+
+# todo: Click <b>Length</b> and choose <i>Any</i>.
+961ef7c0: Klik på <b>Længde</b>, og vælg <i>Alle</i>.
+
+# done: Every battle is listed again. If the list ever looks short, check the Search box and the filters.
+2385abf1: Alle slag vises igen. Ser listen nogensinde kort ud, så tjek Søg-feltet og filtrene.
+
+# say: The tour buttons under the preview show the battle one thing at a time. Press <b>Objectives</b>.
+efb41061: Rundvisningsknapperne under forhåndsvisningen viser slaget én ting ad gangen. Tryk på <b>Mål</b>.
+
+# todo: Under the preview, click <b>Objectives</b>.
+460399e3: Klik på <b>Mål</b> under forhåndsvisningen.
+
+# done: The same tours are offered when a game starts.
+6866a214: De samme rundvisninger tilbydes, når et spil starter.
+
+# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
+3dcc8148: Under <b>Spillere</b> vælger du din side, eller begge for at spille solo. <b>Modstander</b> vælger, hvem der spiller den anden side.
+
+# say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
+4c5123cb: Nedenfor er slagets <b>valgfrie regler</b> og måder at spille på. <b>Spil manuelt</b> slår regelkontrollen fra fra første træk: du flytter brikkerne og slår terningerne selv, som ved bordet.
+
+# say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
+478b4ef1: <b>Start spil</b> stiller slaget op og giver kortene. Du behøver ikke trykke på den nu: de næste lektioner bruger deres egne små øvelsesslagmarker.
+
+# say: Type <i>Rol</i> in the <b>Search</b> box: Roliça is the match. Then take its <b>Objectives</b> tour and press <b>Finish</b>.
+5b6ccb71: Skriv <i>Rol</i> i <b>Søg</b>-feltet: Roliça er resultatet. Tag så dets rundvisning <b>Mål</b>, og tryk på <b>Afslut</b>.
+
+# hint: Type <i>Rol</i> in the Search box, then click the battle in the list.
+75f3dbdb: Skriv <i>Rol</i> i Søg-feltet, og klik på slaget i listen.
+
+# hint: The <b>Objectives</b> button is under the preview.
+914a1932: Knappen <b>Mål</b> er under forhåndsvisningen.
+
+# success: You can find any battle and see what makes it special before you play it.
+ffd52987: Du kan finde ethvert slag og se, hvad der gør det særligt, før du spiller det.

@@ -201,7 +201,9 @@ public final class Lesson {
    *  macOS 13, "Preferences (Cmd+,)" before, "File › Preferences" elsewhere (Mark, 19 Dec 2026: "it is the module that
    *  determines the settings", not Vassal). */
   static String settings(String v) { return v.contains("{settings}") ? v.replace("{settings}", ccue.setup.Settings.where()) : v; }
-  static String join(String a, String b) { return a.isEmpty() ? b : a + " " + b; }
+  static String join(String a, String b) { return a.isEmpty() ? b : a + (cjk(a.charAt(a.length() - 1)) || cjk(b.isEmpty() ? ' ' : b.charAt(0)) ? "" : " ") + b; }
+  /** Chinese and Japanese text has no spaces between sentences (the lessons' translations, Mark, 22 Dec 2026). */
+  static boolean cjk(char c) { return (c >= '\u3000' && c <= '\u30ff') || (c >= '\u4e00' && c <= '\u9fff') || (c >= '\uff00' && c <= '\uffef'); }
 
   /** Does an action's text (fields joined by '|') match a pattern? '*' matches any one field, a field ending ":*" any
    *  field it begins (a Tactician card on any unit: "RESPOND|TAC:SUPERB_INFANTRY_TRAINING:*"); a trailing "|*" any rest. */

@@ -30,6 +30,17 @@ public final class LessonTest {
     for (String id : ids) {
       Lesson l = Lesson.parse(new String(Files.readAllBytes(dir.resolve(id + ".txt")), "UTF-8"));
       check(l.id.equals(id), id + ": its id");
+      // its translations (<id>_<lang>.txt, Mark, 22 Dec 2026): the same lesson, only its words changed
+      for (String lang : Text.LANGUAGES) {
+        Path tp = dir.resolve(id + "_" + lang + ".txt"); if (!Files.exists(tp)) continue;
+        String en0 = new String(Files.readAllBytes(dir.resolve(id + ".txt")), "UTF-8"), tr = new String(Files.readAllBytes(tp), "UTF-8");
+        java.util.function.Function<String, String> keep = LessonGame.override; String lang0 = LessonGame.language;
+        LessonGame.override = n -> n.endsWith("/" + id + "_" + lang + ".txt") ? tr : null; LessonGame.language = lang;
+        Lesson x; try { x = Lesson.parse(LessonGame.localized(id, en0)); } finally { LessonGame.override = keep; LessonGame.language = lang0; }
+        boolean same = x.id.equals(l.id) && x.steps.size() == l.steps.size() && (x.tryIt == null) == (l.tryIt == null) && !x.title.equals(l.title);
+        for (int i = 0; same && i < l.steps.size(); i++) { Lesson.Step p = l.steps.get(i), q = x.steps.get(i); same = p.lines.size() == q.lines.size() && p.waits.equals(q.waits) && Objects.equals(p.point, q.point) && Objects.equals(p.open, q.open) && p.free.size() == q.free.size(); }
+        check(same, id + " (" + lang + "): the translation keeps the lesson's steps and translates it");
+      }
       if (!l.inModule()) check(!library.contains(units(Scenario.parse(l.scenario))), id + ": not a library scenario");
       if (!en.isEmpty()) {
         StringBuilder refs = new StringBuilder();

@@ -1,0 +1,112 @@
+# Lesson module-05 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Cards and orders
+44ef4bea: Karty i rozkazy
+
+# rules: Using the module
+f7505ee2: Korzystanie z modułu
+
+# say: First, make yourself at home. The buttons down the right edge of the battlefield are the <b>map buttons</b>:
+154e0ab4: Najpierw rozgość się. Przyciski wzdłuż prawej krawędzi pola bitwy to <b>przyciski mapy</b>:
+
+# say: <b>+</b> zooms in, and you can drag the battlefield to move it. The third button shows the whole battlefield again.
+a265b911: <b>+</b> przybliża, a pole bitwy możesz przesuwać, przeciągając je. Trzeci przycisk znów pokazuje całe pole bitwy.
+
+# todo: Click <b>+</b>, then the third button, to see the whole battlefield again.
+97020480: Kliknij <b>+</b>, a potem trzeci przycisk, by znów zobaczyć całe pole bitwy.
+
+# done: The whole battlefield is back.
+56b89f3b: Całe pole bitwy jest z powrotem.
+
+# say: The battlefield is in three sections, Left, Center and Right, and your Command cards order units by section. Tick
+9f804a14: Pole bitwy ma trzy sekcje: lewe skrzydło, centrum i prawe skrzydło, a karty rozkazu wydają rozkazy jednostkom według sekcji. Zaznacz
+
+# say: the box below to draw the section lines in red. Leave it ticked to keep them in all your games, or untick it to go
+62fa6dc5: pole poniżej, by narysować linie sekcji na czerwono. Zostaw je zaznaczone, by widzieć je we wszystkich grach, albo odznacz, by
+
+# say: back.
+c797ba1f: wrócić.
+
+# say: Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: <b>Full</b>, a
+1bc8390e: Najedź na dowolną jednostkę: jej okienko pokazuje, jak się porusza i walczy. Wybierz poniżej, ile ma pokazywać: <b>Pełne</b>, krótki
+
+# say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
+0d11a0e1: <b>Skrót</b> (narodowość, rodzaj jednostki i siła) albo <b>Brak</b>. Twój wybór obowiązuje we wszystkich grach.
+
+# say: Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards
+2c44d632: Twoje karty są w kolumnie po lewej. Za małe, by je przeczytać? Przeciągnij prawą krawędź kolumny, by ją poszerzyć: karty
+
+# say: grow with it, and the module keeps that width for this screen.
+be4f18dd: rosną razem z nią, a moduł zapamiętuje tę szerokość dla tego ekranu.
+
+# say: Something wrong or unclear? Press <b>Feedback…</b> [Ctrl/Cmd+J] here. In a game, the speech bubble among the map
+5e556799: Coś jest nie tak lub niejasne? Naciśnij tutaj <b>Opinia…</b> [Ctrl/Cmd+J]. W grze dymek wśród przycisków mapy
+
+# say: buttons comments on the last action.
+1a067144: komentuje ostatnią akcję.
+
+# say: A turn begins with a Command card. (The rules course explains each card: this course is about the module's controls.)
+114de53e: Tura zaczyna się od karty rozkazu. (Kurs zasad objaśnia każdą kartę: ten kurs dotyczy obsługi modułu.)
+
+# todo: Play <b>Attack Center</b>: click it in your hand, or drag it onto the battlefield.
+9cdeb817: Zagraj <b>Atak w centrum</b>: kliknij kartę na ręce albo przeciągnij ją na pole bitwy.
+
+# done: The card is played. The units it may order are lit.
+baea75ee: Karta jest zagrana. Jednostki, którym może wydać rozkaz, są podświetlone.
+
+# say: Click a lit unit to <b>order</b> it.
+f9dbce98: Kliknij podświetloną jednostkę, by <b>wydać jej rozkaz</b>.
+
+# todo: Click any lit unit.
+4fe7e5d1: Kliknij dowolną podświetloną jednostkę.
+
+# done: Ordered: the unit is marked.
+2651414d: Rozkaz wydany: jednostka jest oznaczona.
+
+# say: A second click on an ordered unit takes its order back.
+57b262b8: Drugie kliknięcie jednostki z rozkazem cofa jej rozkaz.
+
+# todo: Click the unit you ordered once more.
+5d1a0217: Kliknij jeszcze raz tę jednostkę z rozkazem.
+
+# done: The order is free again.
+52056482: Rozkaz jest znów wolny.
+
+# say: Attack Center gives <b>3</b> orders in the Center. A unit on a section line counts for both sections, so the Light Cavalry may be ordered too.
+ad38a7b6: Atak w centrum daje <b>3</b> rozkazy w centrum. Jednostka na linii sekcji liczy się do obu sekcji, więc rozkaz można wydać też lekkiej kawalerii.
+
+# todo: Order any 3 of the lit units.
+0a039ba6: Wydaj rozkaz 3 dowolnym podświetlonym jednostkom.
+
+# done: Every order is given.
+d29be9f6: Wszystkie rozkazy są wydane.
+
+# say: With every order given you can still change your mind: an order can be moved from one unit to another.
+30855f33: Gdy wszystkie rozkazy są wydane, nadal możesz zmienić zdanie: rozkaz można przenieść z jednej jednostki na inną.
+
+# todo: Click a lit unit that has no order, then click the ordered unit that is to give its order up.
+3c4c1c9f: Kliknij podświetloną jednostkę bez rozkazu, a potem jednostkę z rozkazem, która ma go oddać.
+
+# done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
+874eec78: Rozkaz został przeniesiony. <b>◀ Wstecz</b> wśród przycisków akcji albo lewa zakręcona strzałka w prawym dolnym rogu cofnęłyby to.
+
+# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
+d0efa9ee: Teraz <b>kliknięcie przejścia</b>. Gdy wszystkie rozkazy są wydane, jedno kliknięcie jednostki z rozkazem robi dwie rzeczy: kończy wydawanie rozkazów, więc nie można już ich wydawać ani przenosić, i podnosi tę jednostkę, gotową do ruchu.
+
+# todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
+583eb902: Kliknij jedną ze swoich jednostek z rozkazem. (<b>Zakończ rozkazy</b> albo dwuklik na jednostce z rozkazem działa tak samo.)
+
+# done: Movement has begun. The next lesson is about moving your units.
+44b41723: Ruch się rozpoczął. Następna lekcja dotyczy poruszania jednostkami.
+
+# say: Your turn again: play any card you like, give all its orders, and end the ordering. (When a card can order every unit it reaches, the module orders them for you.)
+d6e186e8: Znów twoja tura: zagraj dowolną kartę, wydaj wszystkie jej rozkazy i zakończ wydawanie rozkazów. (Gdy karta może wydać rozkaz każdej jednostce, do której sięga, moduł wydaje je za ciebie.)
+
+# hint: Each card says how many units it orders and in which section. The lit units are the ones it may order.
+c0e66e04: Każda karta mówi, ilu jednostkom i w której sekcji wydaje rozkazy. Podświetlone jednostki to te, którym może je wydać.
+
+# hint: With the orders given, click an ordered unit, or press <b>Done ordering</b>.
+688f853c: Po wydaniu rozkazów kliknij jednostkę z rozkazem albo naciśnij <b>Zakończ rozkazy</b>.
+
+# success: Card, orders, click-through: every turn in the module starts this way.
+4ac6527f: Karta, rozkazy, kliknięcie przejścia: tak zaczyna się każda tura w module.

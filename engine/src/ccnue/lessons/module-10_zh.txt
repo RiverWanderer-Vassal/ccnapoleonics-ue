@@ -1,0 +1,76 @@
+# Lesson module-10 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Getting help, and telling us
+5dcc4cbe: 获取帮助，并告诉我们
+
+# rules: Using the module
+f7505ee2: 使用模块
+
+# say: Stuck on a rule, or on the module? <b>Help › Rules</b> opens GMT's rule books, and <b>Help › Ask AI</b> opens an AI
+59bc7cfa: 被规则或模块卡住了？<b>帮助 › 规则</b>打开 GMT 的规则书，<b>帮助 › 询问 AI</b>在浏览器中打开一个 AI
+
+# say: notebook in your browser (a Google account is needed): <b>Ask about the rules…</b> knows the rules of the game you are
+f6a106e7: 笔记本（需要 Google 账号）：<b>询问规则…</b>了解你正在玩的游戏的规则，
+
+# say: playing, <b>Ask about using this module…</b> knows this module. Each copies a line saying what you are playing:
+6ae2cb89: <b>询问本模块的用法…</b>了解本模块。两者都会复制一行说明你正在玩什么：
+
+# say: paste it ahead of your question.
+6dc7ffa7: 把它粘贴在你的问题前面。
+
+# todo: Open <b>Help › Ask AI › Ask about using this module…</b> (or Help › Rules, if you have no Google account).
+5121ef13: 打开<b>帮助 › 询问 AI › 询问本模块的用法…</b>（如果没有 Google 账号，打开 帮助 › 规则）。
+
+# say: Something looks wrong in a game? Press the speech bubble among the map buttons [Ctrl/Cmd+J] and say what is wrong
+d75cbfdd: 对局中有地方看起来不对？按地图按钮中的对话气泡 [Ctrl/Cmd+J]，说明刚才那步操作有什么问题。
+
+# say: with the action just made. It is reported at once, and its number comes back into the chat.
+6b273f7f: 它会立即报告，编号会显示在聊天中。
+
+# say: <b>Help › Report an issue…</b> works at any time: say what happened, and tick what goes with it.
+c01f8dd9: <b>帮助 › 报告问题…</b>随时可用：说明发生了什么，并勾选要附带的内容。
+
+# todo: Open <b>Help › Report an issue…</b> and look at what it can send. Close it without sending.
+50161365: 打开<b>帮助 › 报告问题…</b>，看看它可以发送什么。不发送，直接关闭。
+
+# say: Ideas are welcome too. <b>Help › Submit</b> sends a scenario of your own, a variation (an optional rule) or a
+76a059f1: 也欢迎提出想法。<b>帮助 › 提交</b>可以发送你自己的剧本、变体（一条可选规则）或
+
+# say: <b>feature request</b>. The <b>Feedback…</b> button, in this window and in the scenario browser, tells us what is
+39e6fde9: <b>功能请求</b>。本窗口和剧本选择中的<b>反馈…</b>按钮，用来告诉我们你正在看的内容中
+
+# say: unclear, wrong or missing in what you are looking at.
+16ddc0a5: 有哪些不清楚、错误或缺失之处。
+
+# say: When you close a game, press <b>Send</b> to give us its test report. <b>Report a game</b>, on the Start Screen,
+4dcf80a5: 关闭对局时，按<b>发送</b>把测试报告发给我们。“开始画面”上的<b>对局报告</b>
+
+# say: makes a battle report with pictures to share.
+06fc8c8d: 可制作带图片的战报以便分享。
+
+# say: One last thing, now that you have tried the new way of playing. Players of the classic <b>v4 module</b> can keep
+739467ea: 最后一件事，既然你已试过新的游戏方式。经典 <b>v4 模块</b>的玩家可以保留
+
+# say: the look they know: the <b>Quick setup</b> offers <b>Like the v4 module</b>, with units as counters you drag, dice
+b9792a4c: 熟悉的外观：<b>快速设置</b>提供<b>像v4 模块一样</b>，部队是可拖动的算子，骰子
+
+# say: in the tray and the classic Vassal layout, and the rules still checked. Give the new screens a few games first,
+a8d859c4: 在骰盘中，采用经典 Vassal 布局，规则依然会被检查。不过请先用新界面玩几局：
+
+# say: please: that is what we most want to hear about. To change at any time, click <b>‹ Start Screen</b> at the
+65b128a1: 这正是我们最想听到反馈的。随时可以更改：点击剧本选择左上角的<b>‹ 开始画面</b>，
+
+# say: browser's top left, then <b>Quick setup…</b>.
+a774d822: 然后点击<b>快速设置…</b>。
+
+# say: Open <b>Help › Submit</b> and choose <b>A feature request…</b>: close it without sending if you have nothing to
+9677dcba: 打开<b>帮助 › 提交</b>，选择<b>功能请求…</b>：如果暂时没有要请求的，
+
+# say: ask for yet. Then press <b>Finish</b>.
+22fbb267: 不发送直接关闭。然后按<b>完成</b>。
+
+# hint: Submit is in the Help menu, below Rules and Ask AI.
+caf89427: “提交”在“帮助”菜单中，位于“规则”和“询问 AI”下方。
+
+# success: Thank you: every report and idea makes the module better. In the 12 Days trial that is the Christmas Eve training done: the <b>12 Days of Christmas</b> window shows what opens next. Otherwise, try the Practice exercises next, or the rules course if you are new to the game.
+c1e6000b: 谢谢：每一份报告和想法都让模块变得更好。在圣诞十二天测试中，平安夜的训练到此完成：<b>圣诞十二天</b>窗口会显示接下来开放的内容。否则，接下来试试练习，如果你是新手，也可以先学规则课程。

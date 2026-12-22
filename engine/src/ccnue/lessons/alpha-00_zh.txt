@@ -1,0 +1,58 @@
+# Lesson alpha-00 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The 12 Days of Christmas
+6d5db418: 圣诞十二天
+
+# rules: Using the module
+f7505ee2: 使用模块
+
+# say: Welcome to the <b>12 Days of Christmas</b> trial. Christmas Eve is for these lessons. From Christmas Day, each
+90de595f: 欢迎参加<b>圣诞十二天</b>测试。平安夜用来学习这些课程。从圣诞节起，
+
+# say: day opens a game box, from the Base Game to the Grand Battles, with a Community battle for the same army. From
+3b7b3eb8: 每天开放一个游戏盒，从基础游戏到 Grand Battles，并附同一军队的一场社区战役。
+
+# say: the ninth day come Community battles from every designer.
+d775cacb: 从第九天起，开放所有设计者的社区战役。
+
+# say: Each day opens at midnight in Lapland (10 pm the evening before in the UK), once you have finished a battle of
+a524c096: 每天在拉普兰时间午夜（英国时间前一晚 10 点）开放，前提是你已完成
+
+# say: the day before. Missed a day? Each battle you finish opens the next one, so you can catch up.
+6a7a8413: 前一天的一场战役。错过了一天？每完成一场战役就会开放下一场，可以补上进度。
+
+# say: The browser lists every battle of the 12 days, by day. A battle shows in full once its day opens. <b>Roliça</b>
+dd52fb40: 剧本选择按天列出 12 天的所有战役。某天开放后，其战役才完整显示。<b>Roliça</b>
+
+# say: shows in full now, for the lessons, and starts on Christmas Day.
+253cb12c: 现在已完整显示，供课程使用，并在圣诞节当天开始。
+
+# say: The <b>12 Days of Christmas</b> window opens when the module starts, with your calendar. <b>Tools › Alpha
+f8c51d65: 模块启动时会打开<b>圣诞十二天</b>窗口，显示你的日程。<b>工具 › Alpha
+
+# say: access…</b> opens it again. Sign in with Discord so your progress is kept (until 6 April 2027).
+4cef375f: access…</b>可再次打开它。用 Discord 登录以保存你的进度（保存至 2027年4月6日）。
+
+# say: Before a battle that uses something new, the module offers its short lesson first.
+1362c73e: 在用到新内容的战役之前，模块会先提供相应的简短课程。
+
+# say: <b>Please tell us what you find.</b> The lessons show you how, and <b>Help › Report an issue…</b> works at any time.
+7f839719: <b>请告诉我们你发现的问题。</b>课程会教你怎么做，<b>帮助 › 报告问题…</b>随时可用。
+
+# say: Playing in another language? If a translation is wrong, choose <b>Translation</b> in Feedback… or Report an
+21926bbb: 用其他语言游戏？如果翻译有误，在“反馈…”或“报告问题…”中选择<b>翻译</b>，
+
+# say: issue…, copy the words as shown and write how they should read. Please write everything else in English.
+3ba0863f: 照原样复制显示的文字，并写出应有的译法。其他内容请用英文填写。
+
+# say: Type <i>Epic</i> in the browser's <b>Search</b> box to find the Epic battles of the 12 days, then press
+11b4fa71: 在剧本选择的<b>搜索</b>框中输入 <i>Epic</i>，找到 12 天中的 Epic 战役，然后按
+
+# say: <b>Finish</b>. The next lessons show you round the browser, the battlefield and your first battle.
+874fb623: <b>完成</b>。接下来的课程会带你熟悉剧本选择、战场和你的第一场战斗。
+
+# hint: The Search box is at the top of the list on the left.
+29b0e0d1: 搜索框在左侧列表的上方。
+
+# success: That's the trial in a nutshell. Enjoy the 12 days, and thank you for testing.
+e5979ec1: 这就是测试的概要。祝你享受这 12 天，感谢你参与测试。

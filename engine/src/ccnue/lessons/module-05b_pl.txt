@@ -1,0 +1,70 @@
+# Lesson module-05b in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Moving your units
+4405cfed: Poruszanie jednostkami
+
+# rules: Using the module
+f7505ee2: Korzystanie z modułu
+
+# say: Attack Center is played and three units are <b>ordered</b>: the 2 Line Infantry and the Light Cavalry. Press
+be779bdc: Atak w centrum jest zagrany, a trzy jednostki są <b>z rozkazem</b>: 2 jednostki piechoty liniowej i lekka kawaleria. Naciśnij
+
+# say: <b>Next</b> to start moving them.
+cff6545a: <b>Dalej</b>, by zacząć je przesuwać.
+
+# say: Click an ordered unit to <b>pick it up</b>: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
+d7692039: Kliknij jednostkę z rozkazem, by ją <b>podnieść</b>: heksy, na które może wejść, są podświetlone. Kliknij podświetlony heks, a jednostka tam przejdzie. Przeciągnięcie jednostki na podświetlony heks działa tak samo.
+
+# todo: Click the Line Infantry unit on the left of the pair, then click a lit hex.
+d24890e7: Kliknij lewą z dwóch jednostek piechoty liniowej, a potem podświetlony heks.
+
+# done: The unit stands on its new hex, still picked up: its move is not made yet.
+ccf4c650: Jednostka stoi na nowym heksie, wciąż podniesiona: jej ruch nie jest jeszcze wykonany.
+
+# say: Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
+cbbe7065: Zmiana zdania? Póki jednostka jest podniesiona, kliknij inny podświetlony heks, a przejdzie tam. Kliknięcie heksu, z którego wyruszyła, odstawia ją z powrotem.
+
+# todo: Click a different lit hex for the same unit.
+964639af: Kliknij inny podświetlony heks dla tej samej jednostki.
+
+# done: You may do this as often as you like until the move is made.
+90a2a6bd: Możesz to robić dowolnie często, dopóki ruch nie zostanie wykonany.
+
+# say: A move is <b>made</b> when you pick up the next unit, or finish movement. The Light Cavalry may move up to 3 hexes: its lit hexes show exactly where.
+e1721b7b: Ruch jest <b>wykonany</b>, gdy podniesiesz następną jednostkę albo zakończysz ruch. Lekka kawaleria może przejść do 3 heksów: jej podświetlone heksy pokazują dokładnie gdzie.
+
+# todo: Click the Light Cavalry, then click one of its lit hexes.
+0be3e15f: Kliknij lekką kawalerię, a potem jeden z jej podświetlonych heksów.
+
+# done: The Line Infantry's move is made. The cavalry is still picked up.
+b75d8cec: Ruch piechoty liniowej jest wykonany. Kawaleria jest wciąż podniesiona.
+
+# say: Press <b>◀ Back</b> or the <b>left curly arrow</b> at the bottom right to take your last action back.
+342bc674: Naciśnij <b>◀ Wstecz</b> albo <b>lewą zakręconą strzałkę</b> w prawym dolnym rogu, by cofnąć ostatnią akcję.
+
+# todo: Press <b>◀ Back</b> or the left curly arrow. (If <b>◀ Back</b> is grey, pick up a unit and click a lit hex first.)
+f443ec85: Naciśnij <b>◀ Wstecz</b> albo lewą zakręconą strzałkę. (Jeśli <b>◀ Wstecz</b> jest szary, najpierw podnieś jednostkę i kliknij podświetlony heks.)
+
+# done: Each press takes back one more action, as far back as the last dice roll or card drawn: those stay. The right curly arrow puts an action back.
+b745511c: Każde naciśnięcie cofa jeszcze jedną akcję, aż do ostatniego rzutu kośćmi lub dobranej karty: te zostają. Prawa zakręcona strzałka przywraca akcję.
+
+# say: Now move all three ordered units wherever you like. Then press <b>Finish movement</b>. A double-click on the unit you just moved does the same.
+d471552e: Teraz przesuń wszystkie trzy jednostki z rozkazem, gdzie chcesz. Potem naciśnij <b>Zakończ ruch</b>. Dwuklik na właśnie przesuniętej jednostce działa tak samo.
+
+# todo: Move the 2 Line Infantry units and the Light Cavalry, then press <b>Finish movement</b>.
+7ba2883b: Przesuń 2 jednostki piechoty liniowej i lekką kawalerię, a potem naciśnij <b>Zakończ ruch</b>.
+
+# done: Movement is over. In a game you may finish movement with units left unmoved. Combat comes next: it has a lesson of its own.
+0b131ff1: Ruch zakończony. W grze możesz zakończyć ruch, zostawiając jednostki bez ruchu. Następna jest walka: ma własną lekcję.
+
+# say: Once more, without the coach: move all three ordered units, then finish movement.
+eef903bc: Jeszcze raz, bez podpowiedzi: przesuń wszystkie trzy jednostki z rozkazem, a potem zakończ ruch.
+
+# hint: Click a unit, then a lit hex. Picking up the next unit makes the move.
+ae37fcc9: Kliknij jednostkę, potem podświetlony heks. Podniesienie następnej jednostki wykonuje ruch.
+
+# hint: The last unit's move is made when you press <b>Finish movement</b>.
+20e8bbc2: Ruch ostatniej jednostki jest wykonany, gdy naciśniesz <b>Zakończ ruch</b>.
+
+# success: That is moving in the module: pick up, place, change your mind, finish.
+4b1d314c: Tak wygląda ruch w module: podnieś, postaw, zmień zdanie, zakończ.
