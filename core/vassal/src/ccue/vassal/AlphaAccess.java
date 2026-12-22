@@ -62,7 +62,7 @@ public final class AlphaAccess {
       { "ui.alpha.introDays", "<html><body style='width:440px'>This is an open alpha test build. Sign in with Discord to take part: its scenarios open day by day for every tester signed in.</body></html>" },
       { "ui.alpha.haveCode", "Have a code?" },
       { "ui.alpha.haveCodeTip", "Developer access" },
-      { "ui.alpha.daysRule", "A game counts once it is played to the end: then it counts for both players, against a friend or Bernabot." },
+      { "ui.alpha.daysRule", "A game counts once it is played to the end: then it counts for both players, against a friend or the computer." },
       { "ui.alpha.d.tagline", "Christmas Eve to Twelfth Night: a new day of battles every day" },
       { "ui.alpha.d.close", "Close" },
       { "ui.alpha.d.offline", "Offline: this is the calendar as last seen. It updates when the server can be reached." },

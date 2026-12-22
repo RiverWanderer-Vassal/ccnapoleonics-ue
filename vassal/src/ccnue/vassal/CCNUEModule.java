@@ -4075,7 +4075,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    *  of 1818, public domain via Wikimedia Commons, with a cog for the automaton; CREDITS.txt). OrangeBot has none yet. */
   @Override public java.awt.image.BufferedImage avatar(Side s) {
     if (game == null || s == null || s != aiSide()) return null;
-    return "BernaBot".equals(aiName()) ? ccnue.ui.Art.get("avatar_BernaBot.png") : null;
+    return BOT_NAME.equals(aiName()) ? ccnue.ui.Art.get("avatar_BernaBot.png") : null;
   }
   /** Alt / Option + click (Mark, 17 Nov 2026: as VASSAL's flare): here at once, and to the other players online. */
   @Override public void flare(ccnue.engine.Board.Hex h) {
@@ -4721,7 +4721,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     String[] f = aiOption(); try { return f == null ? null : Side.valueOf(f[1]); } catch (RuntimeException e) { return null; } }
   /** The computer player's name (Mark, 14 Nov 2026: "the OrangeBot (weakest) and BernaBot (stronger) - use these as
    *  the player name"): on the side bar, in the log, in its messages and in the game's results. Names, not translated. */
-  static String botName(String level) { return "BernaBot"; }   // one computer opponent from 11 Dec 2026 (Mark): games set up against OrangeBot carry on with BernaBot
+  /** The computer player's name, the one place it is spelt (Mark, 22 Dec 2026: "I like Bernabotte"; BernaBot before). Only
+   *  shown: nothing reads it back, so games, logs and results from before keep working. */
+  static final String BOT_NAME = "Bernabotte";
+  static String botName(String level) { return BOT_NAME; }   // one computer opponent from 11 Dec 2026 (Mark): games set up against OrangeBot carry on with BernaBot
   /** The Players preference's opponent: Human or Bernabot; a computer level saved before 11 Dec 2026 (OrangeBot, BernaBot (Stronger)) is Bernabot. */
   static int opponentIndex(String[] opps, String v) {
     int i = Arrays.asList(opps).indexOf(v); if (i >= 0) return i;

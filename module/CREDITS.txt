@@ -8,7 +8,7 @@ Commands & Colors: Napoleonics - UE: credits (licence terms: LICENSE.txt)
 - Unit stickers, board, tiles and cards: GMT Games art (Pascal Da Silva, Mark Simonitch, Rodger B. MacGowan, Donal Hegarty) from Mark Benson's CCN module sources.
 - Illustrated leader portraits: Source Files/Leaders (CCN module art).
 - Historical portraits (optional), public domain via Wikimedia Commons:
-  - BernaBot's avatar (the computer opponent): François Kinson, Jean-Baptiste Jules Bernadotte, Prince de Ponte-Corvo, roi de Suède, Maréchal de France (1818), with a cog added for the automaton. https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Jules_Bernadotte,_Prince_de_Ponte-Corvo,_roi_de_Su%C3%A8de,_Mar%C3%A9chal_de_France_(1763-1844).jpg
+  - Bernabotte's avatar (the computer opponent): François Kinson, Jean-Baptiste Jules Bernadotte, Prince de Ponte-Corvo, roi de Suède, Maréchal de France (1818), with a cog added for the automaton. https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Jules_Bernadotte,_Prince_de_Ponte-Corvo,_roi_de_Su%C3%A8de,_Mar%C3%A9chal_de_France_(1763-1844).jpg
   - Wellington: Francisco Goya, Portrait of the Duke of Wellington (1812-1814). https://commons.wikimedia.org/wiki/File:Francisco_Goya_-_Portrait_of_the_Duke_of_Wellington.jpg
   - Delaborde: Jean-Antoine Pinchon, Le general Henri-Francois Delaborde (1812). https://commons.wikimedia.org/wiki/File:Le_g%C3%A9n%C3%A9ral_Henri-Fran%C3%A7ois_Delaborde.jpg
 - The 12 Days of Christmas banner (alpha builds only):
