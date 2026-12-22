@@ -51,9 +51,19 @@ final class ChangedSettings {
   }
 
   static JDialog open;
-  static void show(GameModule gm, List<Object[]> restorable, List<Runnable> apply) {
-    if (open != null) { open.toFront(); return; }
-    Window owner = gm == null ? null : gm.getPlayerWindow();
+  static void show(GameModule gm, List<Object[]> restorable, List<Runnable> apply) { show(gm, restorable, apply, null); }
+  /**
+   * Opens the window over {@code from}'s window when that is a dialog (the Settings window): Vassal's Settings window is
+   * modal, so a window owned by the player window opened behind it and took no clicks, and the button seemed to do
+   * nothing (Mark, 22 Dec 2026). A child of the Settings window is not blocked by it.
+   */
+  static void show(GameModule gm, List<Object[]> restorable, List<Runnable> apply, Component from) {
+    Window over = from == null ? null : SwingUtilities.getWindowAncestor(from);
+    Window owner = over instanceof Dialog ? over : gm == null ? null : gm.getPlayerWindow();
+    if (open != null) {
+      if (open.getOwner() == owner) { open.toFront(); return; }
+      open.dispose(); open = null;   // open over another window, which the Settings window now blocks: open it afresh here
+    }
     JDialog d = new JDialog(owner, I18n.t("ui.changed.title"), Dialog.ModalityType.MODELESS);
     JPanel list = new JPanel(new GridBagLayout());
     JLabel intro = new JLabel("<html><div style='width:560px'>" + I18n.t("ui.changed.intro") + "</div></html>");
@@ -92,7 +102,7 @@ final class ChangedSettings {
     d.setSize(820, 520); d.setLocationRelativeTo(owner);
     d.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosed(java.awt.event.WindowEvent e) { open = null; } });
     d.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-    open = d; d.setVisible(true);
+    open = d; d.setVisible(true); d.toFront();
   }
 
   /** A group's heading on the display tab. */
@@ -117,7 +127,7 @@ final class ChangedSettings {
       super("ccnue.CHANGED_SETTINGS", "");
       this.restorable = restorable;
       JButton b = new ccue.ui.ReadableButton(I18n.t("ui.changed.menu")); b.setToolTipText(Tip.wrap(I18n.t("ui.changed.menuTip")));
-      b.addActionListener(e -> show(gm, restorable, apply));
+      b.addActionListener(e -> show(gm, restorable, apply, b));
       p.setOpaque(false); p.add(b); p.add(count);
       p.addHierarchyListener(e -> { if (p.isShowing()) recount(); });
     }
