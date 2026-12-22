@@ -134,10 +134,23 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** The lessons' texts from the server (Mark, 21 Dec 2026: "put wording and step fixes on the server, as long as my
    *  cost-free use is not put at risk"): one small zip, asked for once a start and only fetched when it changed. */
   static final String LESSONS_ZIP = "lessons.zip";
+  /** The module's language files from the server's lessons.zip (i18n/ccnue_<lang>.properties, made with the module they
+   *  were written for: Mark, 22 Dec 2026, the 12 Days' scenario text and translation fixes reach testers without a new
+   *  module). Layered over the module's own; a reviewer's file in the Vassal folder still has the last word. */
+  static volatile Map<String, byte[]> alphaText = new HashMap<>();
+  static volatile boolean overridesSet;
+  static InputStream textOverride(String lang) {
+    byte[] a = alphaText.get(lang);
+    File f = new File(VASSAL.Info.getConfDir(), "ccnue/ccnue_" + lang + ".properties");
+    InputStream r = null; try { r = f.exists() ? new FileInputStream(f) : null; } catch (IOException e) { r = null; }
+    if (a == null) return r;
+    InputStream z = new java.io.ByteArrayInputStream(a);
+    return r == null ? z : new java.io.SequenceInputStream(new java.io.SequenceInputStream(z, new java.io.ByteArrayInputStream("\n".getBytes())), r);
+  }
   static void alphaLessonsFromCache() {
     java.io.File f = new java.io.File(ccue.vassal.AlphaDays.cacheDir("CCNue"), LESSONS_ZIP);
     if (!f.isFile()) return;
-    Map<String, String> texts = new HashMap<>();
+    Map<String, String> texts = new HashMap<>(); Map<String, byte[]> text = new HashMap<>();
     try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(f)) {
       // texts written for an older module never cover this one's own (for.txt: the version they were written for)
       java.util.zip.ZipEntry fe = z.getEntry("for.txt"); String forV = null;
@@ -145,11 +158,17 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       if (forV == null || versionBefore(forV, VERSION)) { LOG.info("CCNue: alpha: the server's lessons are for " + forV + ", older than " + VERSION + ": the module's own are used"); return; }
       for (java.util.Enumeration<? extends java.util.zip.ZipEntry> en = z.entries(); en.hasMoreElements(); ) {
         java.util.zip.ZipEntry e = en.nextElement(); String n = e.getName().replaceAll("^.*/", "");
+        if (!e.isDirectory() && n.matches("ccnue_[a-z]{2}\\.properties") && e.getSize() < 2_000_000) {
+          try (InputStream in = z.getInputStream(e)) { text.put(n.substring(6, 8), in.readAllBytes()); } continue; }
         if (e.isDirectory() || !n.matches("[A-Za-z0-9_-]+\\.txt") || e.getSize() > 200_000) continue;
         try (InputStream in = z.getInputStream(e)) { texts.put("ccnue/lessons/" + n, new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)); }
       }
     } catch (Exception e) { LOG.info("CCNue: alpha: lessons from the server not read: " + e.getMessage()); return; }
     if (!texts.isEmpty()) ccnue.engine.LessonGame.override = texts::get;
+    if (!text.isEmpty()) {   // the module's words from the server: scenario text, card wording, fixed translations
+      alphaText = text;
+      if (overridesSet) javax.swing.SwingUtilities.invokeLater(() -> { Text.setOverrides(CCNUEModule::textOverride); I18n.setLanguage(I18n.language()); });
+    }
   }
   /** Whether version a ("0.1.480") comes before b. */
   static boolean versionBefore(String a, String b) {
@@ -695,10 +714,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // and only from the module file: never the class path, which on a developer's machine holds every scenario open
     if (alpha()) { java.util.function.Function<String, InputStream> arch = name -> { try { return GameModule.getGameModule().getDataArchive().getInputStream(name); } catch (IOException e) { return null; } };
       Scenario.loader = alphaDays() != null ? alphaDays().wrap(arch) : ccue.vassal.AlphaContent.get().wrap(arch); }
-    Text.setOverrides(lang -> {
-      File f = new File(VASSAL.Info.getConfDir(), "ccnue/ccnue_" + lang + ".properties");
-      try { return f.exists() ? new FileInputStream(f) : null; } catch (IOException e) { return null; }
-    });
+    Text.setOverrides(CCNUEModule::textOverride); overridesSet = true;
     I18n.setLanguage(VASSAL.i18n.Resources.getLocale().getLanguage());
     migratePrefs(GameModule.getGameModule());   // before any setting is read (the look, the start-up page): a renamed module keeps them
     readStyle(GameModule.getGameModule());
