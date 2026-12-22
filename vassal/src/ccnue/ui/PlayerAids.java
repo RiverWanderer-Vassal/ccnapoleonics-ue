@@ -98,6 +98,7 @@ public final class PlayerAids {
     // (no rules pages: GMT's rule books are linked from Help › Rules and More…, GMT's Fan Creation Policy, 12 Dec 2026)
     // the game's statistics, live (Mark, 11 Nov 2026: "the full page of improved stats (based on CCN v5) as a player aid tab")
     if (g != null) tabs.addTab(I18n.t("ui.aids.tabStats"), new GameStats(game));
+    if (g != null) add(tabs, I18n.t("ui.crules.title"), CommunityRules.aidsTab(g));   // the Community rules in play (Mark, 22 Dec 2026)
     tabs.addTab(I18n.t("ui.colours.title"), BoardColours.pane());   // what the hex outlines mean (Help › Highlighting Key until 0.1.288; Mark, 1 Dec 2026)
     // CCN 5.2, "Coming from v4" (audit fix 7, Mark 23 Nov 2026): v4's keys, where each v4 feature went, how to override
     if (!GamePanel.extras) { tabs.addTab(I18n.t("ui.v4aid.tab"), html(v4Page())); if (openV4) tabs.setSelectedIndex(tabs.getTabCount() - 1); }

@@ -622,6 +622,8 @@ public final class GamePanel extends JPanel {
       if (c.game() != null && RuleBook.urls(c.game().soloRulesKey()) != null) { JMenuItem rb = new JMenuItem(RuleBook.title(c.game().soloRulesKey())); rb.addActionListener(ev -> RuleBook.show(this, c.game().soloRulesKey())); m.add(rb); }   // Power of Three
       // multiplayer: swap seats (a special: set your hand aside and play an empty seat on your side, then go back)
       Game gm = c.game();
+      // the Community rules in play, in full (Mark, 22 Dec 2026: "not just in the rules engine and a tooltip")
+      if (gm != null && CommunityRules.anyInPlay(gm)) { JMenuItem cr = new JMenuItem(I18n.t("ui.crules.menu")); cr.setToolTipText(Tip.wrap(I18n.t("ui.crules.menuTip"))); cr.addActionListener(ev -> CommunityRules.show(this, gm)); m.add(cr); }
       if (gm != null && Dispatches.on(gm)) { JMenuItem di = new JMenuItem(I18n.t("ui.dsp.menu")); di.setToolTipText(Tip.wrap(I18n.t("ui.dsp.menuTip"))); di.addActionListener(ev -> DispatchWindow.show(this)); m.add(di); }
       // no Restart here: starting again is offered only on the game-over window (Play again, Swap sides; core
       // standards, "Game over and what next"; Mark, 20 Nov 2026)
