@@ -110,7 +110,7 @@ done: The order has moved. <b>◀ Back</b>, among the action buttons, or the lef
 
 step:
 point: key:ui.panel.doneOrdering
-say: Now the <b>click-through</b>: with every order given, a click on one of your ordered units ends the ordering and picks that unit up, ready to move.
+say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
 todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 do: ORDERS_DONE
 done: Movement has begun. The next lesson is about moving your units.

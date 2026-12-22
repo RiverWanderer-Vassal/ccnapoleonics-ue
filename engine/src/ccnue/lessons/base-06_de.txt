@@ -1,0 +1,64 @@
+# Lesson base-06 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Melee
+e00694b1: Nahkampf
+
+# rules: Rule book (6th printing), pages 11–12
+2c346349: Regelheft (6. Druck), Seiten 11–12
+
+# say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+ff973604: Deine Linieninfanterie, Leichte Kavallerie und Fußartillerie haben Befehl. Infanterie und Kavallerie stehen jeweils neben einer britischen Einheit. Im <b>Nahkampf</b> greift eine Einheit mit Befehl eine feindliche Einheit in einem benachbarten Feld an.
+
+# say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+84b13db9: Infanterie und Kavallerie würfeln im Nahkampf 1 Kampfwürfel pro Block, plus jeden Bonus auf der Karte der Einheit. Bewegung verringert die Nahkampfwürfel nicht.
+
+# say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+e73fd156: Zuerst schießt deine <b>Fußartillerie</b>, wie in der letzten Lektion: Klicke sie an, dann die britische Linieninfanterie vor deiner Leichten Kavallerie. Dann würfle: Klicke den Würfel auf dem Ziel an.
+
+# done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+af8642d1: Nur Fernkampf: Das Ziel schlägt nicht zurück. Eine Artillerieeinheit, die gekämpft hat, kann den Nahkampf der Kavallerie nicht mehr unterstützen (Verbundene Waffen), daher greift die Kavallerie unten allein an.
+
+# say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+57b3d09e: Jetzt der Nahkampf: Klicke deine Linieninfanterie an, dann die benachbarte britische Linieninfanterie, um sie anzugreifen.
+
+# done: The attack is set up: the die on the British unit shows how many dice you will roll.
+035934c9: Der Angriff ist vorbereitet: Der Würfel auf der britischen Einheit zeigt, wie viele Würfel du würfelst.
+
+# say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+4d642a93: Würfle deinen Angriff: Klicke den Würfel auf der britischen Einheit an (oder drücke <b>Bereit: würfeln</b>).
+
+# done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+667e10c3: Die britische Einheit hat ihr Feld gehalten: Sie wurde weder vernichtet noch zum Rückzug gezwungen.
+
+# say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+a6702cd0: Also <b>schlägt sie zurück</b>: Eine im Nahkampf angegriffene Einheit, die ihr Feld hält, würfelt sofort ihre eigenen Nahkampfwürfel gegen den Angreifer. Drücke <b>Weiter</b>, um ihren Wurf zu sehen.
+
+# done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+4c0a2824: Das Zurückschlagen wird gegen deine Linieninfanterie gewürfelt. Fahre mit der Maus über eine Einheit, um ihre Nahkampfwürfel zu sehen und was sie verringert.
+
+# say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+a7495f73: Kavallerie hat keinen Fernkampf: Sie kämpft nur im Nahkampf. Greife die britische Linieninfanterie vor deiner Leichten Kavallerie an und würfle dann.
+
+# done: The British unit held its hex, so it battles back.
+3f49171e: Die britische Einheit hat ihr Feld gehalten, also schlägt sie zurück.
+
+# say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+248517ee: Drücke <b>Weiter</b>, um den britischen Wurf beim Zurückschlagen gegen deine Leichte Kavallerie zu sehen.
+
+# done: It rolled a flag.
+ca73f6e2: Sie hat eine Flagge gewürfelt.
+
+# say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+ab9f3c31: Die Flagge zwingt deine Leichte Kavallerie, sich 1 Feld in Richtung deiner eigenen Grundlinie zurückzuziehen. Klicke eines der hervorgehobenen Felder an.
+
+# done: Flags and retreats are the next lesson.
+7ff4a931: Flaggen und Rückzüge sind die nächste Lektion.
+
+# say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+089c06c3: Wenn keine deiner Einheiten mit Befehl mehr etwas zu bekämpfen hat, ist der Kampf beendet und damit auch dein Zug. Sonst drücke <b>Kampf beenden</b>, wenn du fertig bist.
+
+# say: Attack again with both units, and remove at least 1 block from each British unit.
+f43cd075: Greife mit beiden Einheiten erneut an und entferne von jeder britischen Einheit mindestens 1 Block.
+
+# success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.
+5ea2d084: Beide britischen Einheiten haben einen Block verloren. Im Nahkampf gewinnt meist die Seite, die mehr Treffer würfelt.

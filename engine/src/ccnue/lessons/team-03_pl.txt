@@ -1,0 +1,64 @@
+# Lesson team-03 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The sub-commander
+f6c20ffc: Zastępca
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Korzystanie z modułu: EPIC dla 4–8 graczy
+
+# say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
+c3fe99bb: Teraz siedzisz na drugim miejscu: jako francuski <b>zastępca</b>. Ręka twojego naczelnego wodza pokazuje tylko rewersy
+
+# say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
+bd2cefc3: jego kart. Sam zagrał <b>Sondowanie na lewym skrzydle</b>, wydał nim rozkazy dwóm jednostkom i dał ci <b>Sondowanie
+
+# say: Right Flank</b>: the battle log says so.
+8bd2b7c9: na prawym skrzydle</b>: tak podaje dziennik bitwy.
+
+# say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
+0c0afc99: Twoją kartą dysponujesz według własnego uznania. Wydaj rozkazy <b>2</b> jednostkom na prawym skrzydle; drugie kliknięcie cofa
+
+# say: back. Then press <b>Done ordering</b>.
+beba8380: rozkaz. Potem naciśnij <b>Zakończ rozkazy</b>.
+
+# todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
+6972d2a0: Wydaj rozkazy <b>2</b> jednostkom na prawym skrzydle, a potem naciśnij <b>Zakończ rozkazy</b>.
+
+# say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
+8b24f673: Wszyscy poruszają się naraz, każdy dowódca <b>swoimi jednostkami</b>: tymi, którym rozkaz wydała jego karta. Spróbuj podnieść jednostkę na
+
+# say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
+807a545f: lewym skrzydle: moduł powie, że nie jest twoja. Przesuń swoje jednostki, a potem naciśnij <b>Gotowe: dalej decyduje
+
+# say: in Chief</b>. Only the Commander in Chief ends the phase.
+fe7139f6: naczelny wódz</b>. Fazę kończy tylko naczelny wódz.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Przesuń co najmniej jedną swoją jednostkę, a potem naciśnij <b>Gotowe: dalej decyduje naczelny wódz</b>.
+
+# done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
+80b3bdb2: Dziennik podaje, że twoja część jest gotowa. Twój naczelny wódz porusza swoje jednostki i kończy ruch.
+
+# say: In battle it is the same: you battle with your own units and press <b>Finished</b>; the Commander in Chief ends
+dcd3a1f0: W walce jest tak samo: walczysz swoimi jednostkami i naciskasz <b>Gotowe</b>; naczelny wódz kończy
+
+# say: the phase. On the enemy's turn the Commander in Chief gives the side's answers, a retreat or a Tactician card for
+d2e6ed18: fazę. W turze wroga to naczelny wódz udziela odpowiedzi strony, np. o odwrocie czy karcie Taktyka.
+
+# say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
+90846e21: Rozmawiaj z drużyną w prywatnych wiadomościach, nigdy w oknie czatu: wróg go czyta.
+
+# say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
+25a59761: Znów twoja karta: wydaj rozkazy dwóm jednostkom na prawym skrzydle, przesuń co najmniej jedną z nich, a potem daj znać naczelnemu wodzowi,
+
+# say: you have finished.
+005b8b5b: że twoja część jest gotowa.
+
+# hint: Click two lit units in your Right Flank, then Done ordering.
+94fa4940: Kliknij dwie podświetlone jednostki na prawym skrzydle, potem Zakończ rozkazy.
+
+# hint: Pick up one of them, click a lit hex, then press Finished.
+8fc7b17a: Podnieś jedną z nich, kliknij podświetlony heks, potem naciśnij Gotowe.
+
+# success: That is a sub-commander's turn: your card, your units, then Finished.
+e59a2595: Tak wygląda tura zastępcy: twoja karta, twoje jednostki, potem Gotowe.

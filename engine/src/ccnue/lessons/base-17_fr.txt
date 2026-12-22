@@ -1,0 +1,22 @@
+# Lesson base-17 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A whole turn
+1448c3c7: Un tour complet
+
+# rules: Rule book (6th printing), pages 6–16
+3a773b9c: Livret de règles (6e édition), pages 6–16
+
+# say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.
+d7adee9f: Un tour comporte cinq parties : jouer une carte de commandement, donner des ordres, se déplacer, combattre et piocher une nouvelle carte. Vous les avez toutes vues.
+
+# say: In this last lesson you play a whole turn on your own.
+a65a5c9d: Dans cette dernière leçon, vous jouez seul un tour complet.
+
+# say: The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.
+2c0851c6: L'infanterie de ligne britannique du centre n'a plus qu'1 bloc. Éliminez-la ce tour pour gagner la bannière de victoire unique dont cette bataille a besoin.
+
+# say: Play a card, order, move and battle as you choose. Eliminate the weakened British Line Infantry.
+a3edcf6c: Jouez une carte, donnez des ordres, déplacez-vous et combattez comme vous l'entendez. Éliminez l'infanterie de ligne britannique affaiblie.
+
+# success: Victory! You have finished the base game course. The other courses, for the army expansions and the other rules, are coming.
+50683056: Victoire ! Vous avez terminé le cours du jeu de base. Les autres cours, pour les extensions d'armée et les autres règles, arrivent.

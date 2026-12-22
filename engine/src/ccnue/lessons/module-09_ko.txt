@@ -1,0 +1,28 @@
+# Lesson module-09 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Chat and playing online
+ccb46b76: 채팅과 온라인 플레이
+
+# rules: Using the module
+f7505ee2: 모듈 사용법
+
+# say: In a game, the <b>chat</b> sits beside the battlefield (you can choose where, or give it its own window). Type a line and press Enter to send it to everyone at the table. <b>F4</b> goes straight to the line to type in.
+8b26c867: 게임 중 <b>채팅</b>은 전장 옆에 있습니다(위치를 고르거나 별도 창으로 띄울 수 있습니다). 한 줄을 입력하고 Enter를 누르면 탁자의 모두에게 보냅니다. <b>F4</b>를 누르면 바로 입력 줄로 갑니다.
+
+# say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
+e563a237: <b>#</b>으로 시작하는 줄은 게임에 대한 의견입니다. 게임 로그와 함께 보관되므로 당신, 상대, 모듈 개발자가 나중에 찾을 수 있습니다.
+
+# say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+abe9addc: <b>게임 참가</b>는 Vassal 서버에 연결합니다. Main Room에서 게임 방에 들어가거나 새로 만들고, 자리에 앉으면 모듈이 두 플레이어를 위해 전투를 준비합니다.
+
+# say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
+92246ace: <b>확인 후 굴리기</b>(온라인에서 일반적인 선택)를 쓰면 탁자에서처럼 주사위를 굴리기 전에 각 공격을 상대에게 보여 줍니다.
+
+# say: You can also play <b>by email</b>: open the file your opponent sent (Open a file), play your turn, and send the saved file back. The module may answer some of the absent player's choices for them, such as a retreat with only one way to go.
+face186a: <b>이메일로</b> 플레이할 수도 있습니다. 상대가 보낸 파일을 열고(파일 열기), 턴을 진행한 뒤 저장한 파일을 돌려보내세요. 모듈은 갈 곳이 하나뿐인 후퇴처럼 자리에 없는 플레이어의 선택 일부를 대신 할 수 있습니다.
+
+# say: Press <b>Finish</b>. The last lesson of this course shows where to get help, and how to tell us what you find.
+f9f5a8e0: <b>완료</b>를 누르세요. 이 과정의 마지막 레슨은 도움을 얻는 곳과 발견한 것을 알려 주는 방법을 보여 줍니다.
+
+# success: You can play online and by email.
+57edfe1b: 이제 온라인과 이메일로 플레이할 수 있습니다.

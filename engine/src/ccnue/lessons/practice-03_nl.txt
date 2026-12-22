@@ -1,0 +1,19 @@
+# Lesson practice-03 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two hits in one turn
+88bff938: Twee treffers in één beurt
+
+# rules: Practice
+3e15ac78: Oefening
+
+# say: A whole turn: play a card, order, move and battle. Remove at least <b>2 British blocks</b>.
+891767fe: Een hele beurt: speel een kaart, geef bevelen, beweeg en vecht. Verwijder minstens <b>2 Britse blokken</b>.
+
+# hint: A unit that moves rolls fewer dice in ranged combat; a unit next to an enemy battles in melee instead, with all its dice.
+7ac84a73: Een eenheid die beweegt, gooit minder dobbelstenen in afstandsgevecht; een eenheid naast een vijand vecht in plaats daarvan in handgemeen, met al haar dobbelstenen.
+
+# hint: Choose targets in reach of more than one of your units.
+2a2fb26d: Kies doelwitten binnen bereik van meer dan één van je eenheden.
+
+# success: Two blocks gone. Keep it up and the banners follow.
+f1094b20: Twee blokken weg. Ga zo door en de banieren volgen.

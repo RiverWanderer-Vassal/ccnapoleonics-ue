@@ -1,0 +1,64 @@
+# Lesson team-03 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The sub-commander
+f6c20ffc: El subcomandante
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Cómo usar el módulo: EPIC con 4 a 8 jugadores
+
+# say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
+c3fe99bb: Ahora ocupas el otro puesto: el <b>subcomandante</b> francés. La mano de tu comandante en jefe solo muestra el dorso
+
+# say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
+bd2cefc3: de sus cartas. Él ha jugado <b>Sondeo flanco izquierdo</b>, ha dado una orden a dos unidades con ella y te ha dado <b>Sondeo
+
+# say: Right Flank</b>: the battle log says so.
+8bd2b7c9: flanco derecho</b>: lo dice el registro de batalla.
+
+# say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
+0c0afc99: Tu carta es tuya para usarla como creas conveniente. Da una orden a <b>2</b> unidades de tu flanco derecho; un segundo clic retira
+
+# say: back. Then press <b>Done ordering</b>.
+beba8380: una orden. Luego pulsa <b>Terminar órdenes</b>.
+
+# todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
+6972d2a0: Da una orden a <b>2</b> unidades de tu flanco derecho y pulsa <b>Terminar órdenes</b>.
+
+# say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
+8b24f673: Todos mueven a la vez, cada comandante con <b>sus propias unidades</b>: aquellas a las que dio orden su carta. Intenta tomar una unidad del
+
+# say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
+807a545f: flanco izquierdo: el módulo dice que no es tuya. Mueve tus propias unidades y pulsa <b>Terminado: pasa al comandante
+
+# say: in Chief</b>. Only the Commander in Chief ends the phase.
+fe7139f6: en jefe</b>. Solo el comandante en jefe termina la fase.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Mueve al menos una de tus unidades y pulsa <b>Terminado: pasa al comandante en jefe</b>.
+
+# done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
+80b3bdb2: El registro dice que has terminado. Tu comandante en jefe mueve sus unidades y termina el movimiento.
+
+# say: In battle it is the same: you battle with your own units and press <b>Finished</b>; the Commander in Chief ends
+dcd3a1f0: En el combate es igual: combates con tus propias unidades y pulsas <b>Terminado</b>; el comandante en jefe termina
+
+# say: the phase. On the enemy's turn the Commander in Chief gives the side's answers, a retreat or a Tactician card for
+d2e6ed18: la fase. En el turno enemigo el comandante en jefe da las respuestas del bando, una retirada o una carta de Táctico, por
+
+# say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
+90846e21: ejemplo. Habla con tu equipo por mensajes privados, nunca en la ventana de chat: el enemigo la lee.
+
+# say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
+25a59761: Otra vez tu carta: da una orden a dos unidades de tu flanco derecho, mueve al menos una de ellas y dile a tu comandante en jefe
+
+# say: you have finished.
+005b8b5b: que has terminado.
+
+# hint: Click two lit units in your Right Flank, then Done ordering.
+94fa4940: Haz clic en dos unidades resaltadas de tu flanco derecho y luego en Terminar órdenes.
+
+# hint: Pick up one of them, click a lit hex, then press Finished.
+8fc7b17a: Toma una de ellas, haz clic en un hexágono resaltado y pulsa Terminado.
+
+# success: That is a sub-commander's turn: your card, your units, then Finished.
+e59a2595: Ese es el turno de un subcomandante: tu carta, tus unidades y luego Terminado.

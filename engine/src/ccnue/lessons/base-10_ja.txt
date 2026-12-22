@@ -1,0 +1,37 @@
+# Lesson base-10 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders on their own
+97969601: 単独の指揮官
+
+# rules: Rule book (6th printing), pages 7–8
+47b72d24: ルールブック（第6刷）、7～8ページ
+
+# say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.
+a5c766ee: Delabordeは戦列歩兵に付属しています。指揮官には単独で命令を出すこともできます：その場合は<b>離脱</b>し、ユニットなしで移動します。
+
+# say: Play <b>Probe Center</b>.
+1b48d6be: <b>中央偵察攻撃</b>をプレイしてください。
+
+# say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
+4f11758b: ユニットではなくDelaborde自身をクリックして、彼だけに命令を出してください。カードの2つの命令のうち1つを使います。
+
+# done: Only the Leader is ordered: the unit stays where it is.
+2e854f3d: 指揮官だけに命令が出ました：ユニットはその場にとどまります。
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: <b>命令終了</b>を押してください。
+
+# say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
+a489dc88: 指揮官は3ヘクスまで移動します。Delabordeを軽歩兵の所へ移動させてください：軽歩兵に付属します。
+
+# done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
+01b6e4f4: 指揮官は味方ユニットのいるヘクスで移動を終えることができ、以後そのユニットに付属します。
+
+# say: A Leader on his own does not battle, so with nothing else to move or battle, your turn is over.
+88550514: 単独の指揮官は戦闘しません。ほかに移動も戦闘もするものがないので、ターンは終わりです。
+
+# say: Order Delaborde on his own again and attach him to the Light Cavalry.
+db9c503d: もう一度Delabordeだけに命令を出し、軽騎兵に付属させてください。
+
+# success: The Light Cavalry now has a Leader: it may ignore 1 flag.
+5666fe3c: 軽騎兵に指揮官が付きました：旗を1つ無視できます。

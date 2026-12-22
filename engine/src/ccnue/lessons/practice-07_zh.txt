@@ -1,0 +1,19 @@
+# Lesson practice-07 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A banner in one turn
+0262099d: 一回合赢得一面旗
+
+# rules: Practice
+3e15ac78: 练习
+
+# say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
+6cac22ab: 本回合赢得一面<b>胜利旗</b>：消灭一个英军部队。
+
+# hint: The British Line Infantry has only 1 block left.
+c38bc555: 英军战列步兵只剩 1 个方块。
+
+# hint: Move next to it and battle in melee: more dice than firing after a move.
+08a61536: 移动到它旁边进行近战：比移动后射击掷的骰子更多。
+
+# success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.
+2f9181b4: 一面胜利旗！大多数战斗要赢得 4、5 或 6 面胜利旗……一次一个回合。

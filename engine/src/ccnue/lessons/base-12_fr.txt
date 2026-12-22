@@ -1,0 +1,25 @@
+# Lesson base-12 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Combined Arms
+1aae0703: Armes combinées
+
+# rules: Rule book (6th printing), pages 19–20
+e72c854f: Livret de règles (6e édition), pages 19–20
+
+# say: Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: <b>Combined Arms</b>.
+ec8979b9: Votre infanterie de ligne et votre artillerie à pied ont toutes deux reçu un ordre. Quand l'infanterie ou la cavalerie attaque au corps à corps, une unité d'artillerie ayant reçu un ordre et pouvant tirer sur la même cible peut se joindre à l'attaque : ce sont les <b>armes combinées</b>.
+
+# say: Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press <b>Battle!</b>
+3393de4b: Cliquez sur votre infanterie de ligne, puis sur l'infanterie de ligne britannique. Cochez votre artillerie à pied pour qu'elle se joigne à l'attaque, puis appuyez sur <b>Combattre !</b>
+
+# done: The artillery's dice were rolled with the infantry's, as one attack. Both units have now battled.
+51161f09: Les dés de l'artillerie ont été lancés avec ceux de l'infanterie, en une seule attaque. Les deux unités ont maintenant combattu.
+
+# say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
+9ec6e59d: L'unité britannique a quitté son hexagone : votre infanterie peut donc <b>prendre le terrain</b>. Cliquez sur l'hexagone pour avancer, ou appuyez sur <b>Rester</b>. L'artillerie reste sur place.
+
+# say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
+fd705e99: Attaquez de nouveau avec les armes combinées et retirez au moins 2 blocs à l'infanterie de ligne britannique.
+
+# success: More dice in one attack: that is what Combined Arms is for.
+c71c9f06: Plus de dés en une seule attaque : voilà à quoi servent les armes combinées.

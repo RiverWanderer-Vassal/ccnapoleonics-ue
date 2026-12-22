@@ -1,0 +1,37 @@
+# Lesson var-suv in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Army variant: the Suvorov Russians
+6bacd47c: Variante d'esercito: i Russi di Suvorov
+
+# rules: Using the module: variants and options
+ab02aa18: Usare il modulo: varianti e opzioni
+
+# say: The Community <b>Russian Suvorov</b> army changes some Russian units, for infantry trained in Suvorov's way. Its
+fdcd8644: L'esercito Community <b>Russi di Suvorov</b> cambia alcune unità russe, per una fanteria addestrata alla maniera di Suvorov. Il suo
+
+# say: own player aid replaces the official one. Choose a battle with Russian units.
+924d1782: aiuto di gioco sostituisce quello ufficiale. Scegli una battaglia con unità russe.
+
+# todo: Click a battle with Russian units.
+c9bd5f99: Fai clic su una battaglia con unità russe.
+
+# say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+91c1c97c: Si trova tra le regole Community, nel riquadro <b>Regole</b> della battaglia: apri <b>Regole Community…</b>. È proposta solo
+
+# say: where Russian units fight, and each battle starts with it off.
+4c91a389: dove combattono unità russe, e ogni battaglia inizia con la variante disattivata.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Apri <b>Regole Community…</b> nel riquadro Regole.
+
+# say: Tick <b>Russian Suvorov</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+2f74c962: Spunta <b>Russi di Suvorov</b>, poi premi <b>Fine</b>. In partita, gli Aiuti di gioco mostrano la carta di riferimento
+
+# say: own reference card.
+05e93693: propria della variante.
+
+# hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Russian units if none is offered.
+3210d91e: Apri Regole Community… nel riquadro Regole: le varianti d'esercito sono in fondo all'elenco. Se non c'è, scegli una battaglia con unità russe.
+
+# success: Suvorov Russians: tick it for any battle where the Russians fight.
+fdeb2d9c: Russi di Suvorov: spuntala in ogni battaglia dove combattono i Russi.

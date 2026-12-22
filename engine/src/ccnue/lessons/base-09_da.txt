@@ -1,0 +1,34 @@
+# Lesson base-09 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders in combat
+51e8112f: Ledere i kamp
+
+# rules: Rule book (6th printing), pages 12–14
+34f52201: Regelbog (6. oplag), side 12–14
+
+# say: Wellesley is attached to the British Line Infantry. The unit may ignore 1 flag while he is with it. A Leader is also a target himself: when his unit is hit, he may fall.
+3be214b6: Wellesley er tilknyttet det britiske linjeinfanteri. Enheden kan ignorere 1 flag, mens han er hos den. En leder er også selv et mål: når hans enhed rammes, kan han falde.
+
+# say: Attack the British Line Infantry in melee with your Line Infantry.
+60da55ce: Angrib det britiske linjeinfanteri i nærkamp med dit linjeinfanteri.
+
+# done: The unit lost at least 1 block, so its Leader must take a <b>Leader casualty check</b>.
+f6566037: Enheden mistede mindst 1 klods, så dens leder skal tage en <b>tabsprøve for leder</b>.
+
+# say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
+133477d5: Angriberen slår prøven. Tryk på <b>Lederens tabsprøve</b>: lederen falder kun, hvis hver terning viser en sabel.
+
+# done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
+7844a3cb: At eliminere en fjendtlig leder giver dig et sejrsbanner, ligesom at eliminere en enhed.
+
+# say: The hex in front of your infantry is now empty, so it may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>.
+fac2ed0d: Feltet foran dit infanteri er nu tomt, så det kan <b>indtage terræn</b>: klik på feltet for at rykke frem, eller tryk på <b>Bliv</b>.
+
+# say: A Leader on his own in a hex may be attacked too. Units roll only their sabres against him, so a lone Leader is hard to hit, but he must retreat if he is attacked.
+b952f333: En leder alene i et felt kan også angribes. Enheder slår kun med deres sabler mod ham, så en ensom leder er svær at ramme, men han skal trække sig tilbage, hvis han angribes.
+
+# say: Attack Wellesley's unit with both of your ordered units. Remove at least 1 block from it.
+119e7195: Angrib Wellesleys enhed med begge dine beordrede enheder. Fjern mindst 1 klods fra den.
+
+# success: Every hit on his unit puts the Leader at risk.
+82fb2c50: Hver træffer på hans enhed bringer lederen i fare.

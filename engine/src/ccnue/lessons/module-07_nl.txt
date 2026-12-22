@@ -1,0 +1,43 @@
+# Lesson module-07 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Rules and player aids
+332b45f7: Regels en spelershulpen
+
+# rules: Using the module
+f7505ee2: De module gebruiken
+
+# say: Everything you might look up at the table is in the module. The <b>Help</b> menu, at the top of the screen (on a Mac, in the menu bar), holds the <b>Rules</b>: GMT's rule books, the EPIC and Grand Battles rules, and more.
+c7a4f6be: Alles wat je aan tafel zou opzoeken, zit in de module. Het menu <b>Help</b>, bovenaan het scherm (op een Mac in de menubalk), bevat de <b>Regels</b>: de regelboeken van GMT, de regels voor EPIC en Grand Battles, en meer.
+
+# say: Open <b>Help › Rules</b> and choose any rule book.
+336298ee: Open <b>Help › Regels</b> en kies een regelboek.
+
+# todo: In the menu bar, choose <b>Help › Rules</b>, then any rule book.
+8c78c27b: Kies in de menubalk <b>Help › Regels</b> en dan een regelboek.
+
+# done: The rule books open beside the game, so you can keep playing while you read.
+8c769405: De regelboeken openen naast het spel, zodat je kunt doorspelen terwijl je leest.
+
+# say: The <b>Player Aids</b> (also in the Help menu) are the reference cards: each army's units, the Terrain Effects chart and the Combat Tables. Open them.
+934cf52d: De <b>Spelershulpen</b> (ook in het menu Help) zijn de overzichtskaarten: de eenheden van elk leger, de terreintabel en de gevechtstabellen. Open ze.
+
+# todo: In the menu bar, choose <b>Help › Player Aids</b>.
+717023af: Kies in de menubalk <b>Help › Spelershulpen</b>.
+
+# done: In a game, the pop-ups on the battlefield show the same facts for the unit or hex under the pointer.
+bbfb8b45: In een spel tonen de pop-ups op het slagveld dezelfde gegevens voor de eenheid of hex onder de aanwijzer.
+
+# say: In a game, the <b>Scenario tour</b> button repeats the battle's tour (objectives, special rules, the units and terrain on the battlefield), and <b>More… › Player Aids</b> opens the aids as well.
+169e5728: In een spel herhaalt de knop <b>Rondleiding scenario</b> de rondleiding van de slag (doelen, speciale regels, de eenheden en het terrein op het slagveld), en <b>Meer… › Spelershulpen</b> opent ook de hulpen.
+
+# say: A scenario's own special rules are also in the pop-up of each objective and in the tour.
+16f024b6: De eigen speciale regels van een scenario staan ook in de pop-up van elk doel en in de rondleiding.
+
+# say: Open a rule book and the player aids once more, then press <b>Finish</b>.
+8ca826a3: Open nog eens een regelboek en de spelershulpen, en druk dan op <b>Afronden</b>.
+
+# hint: Both are in the <b>Help</b> menu at the top of the screen.
+fb262eb2: Beide staan in het menu <b>Help</b> bovenaan het scherm.
+
+# success: Help is never more than a menu away.
+44ed0631: Hulp is nooit verder weg dan een menu.

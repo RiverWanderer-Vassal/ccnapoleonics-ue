@@ -1,0 +1,64 @@
+# Lesson base-06 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Melee
+e00694b1: 근접전
+
+# rules: Rule book (6th printing), pages 11–12
+2c346349: 규칙서(6쇄), 11–12쪽
+
+# say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+ff973604: 전열보병, 경기병, 도보 포병이 명령받았습니다. 보병과 기병은 각각 영국군 부대와 인접해 있습니다. <b>근접전</b>에서는 명령받은 부대가 인접한 헥스의 적 부대를 공격합니다.
+
+# say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+84b13db9: 근접전에서 보병과 기병은 블록마다 전투 주사위 1개에 부대 카드에 나온 보너스를 더해 굴립니다. 이동해도 근접전 주사위는 줄지 않습니다.
+
+# say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+e73fd156: 먼저 지난 레슨처럼 <b>도보 포병</b>이 사격합니다. 포병을 클릭한 다음 경기병 앞의 영국군 전열보병을 클릭하세요. 그런 다음 목표 위의 주사위를 클릭해 굴리세요.
+
+# done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+af8642d1: 원거리 사격만 했으므로 목표는 응전하지 않습니다. 전투한 포병 부대는 기병의 근접전을 지원(제병 협동)할 수 없으므로, 아래에서 기병은 혼자 공격합니다.
+
+# say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+57b3d09e: 이제 근접전입니다. 전열보병 부대를 클릭한 다음, 인접한 영국군 전열보병 부대를 클릭해 공격하세요.
+
+# done: The attack is set up: the die on the British unit shows how many dice you will roll.
+035934c9: 공격이 준비되었습니다. 영국군 부대 위의 주사위가 굴릴 주사위 수를 보여 줍니다.
+
+# say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+4d642a93: 영국군 부대 위의 주사위를 클릭해(또는 <b>준비 완료: 굴리기</b>를 눌러) 공격을 굴리세요.
+
+# done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+667e10c3: 영국군 부대는 헥스를 지켰습니다. 전멸하지도, 후퇴하지도 않았습니다.
+
+# say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+a6702cd0: 그래서 <b>응전합니다</b>. 근접전에서 공격받고 헥스를 지킨 부대는 곧바로 공격자에게 자기 근접전 주사위를 굴립니다. <b>계속</b>을 눌러 굴림을 보세요.
+
+# done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+4c0a2824: 전열보병에 대한 응전을 굴렸습니다. 부대에 마우스를 올리면 근접전 주사위와 그것을 줄이는 요인이 나옵니다.
+
+# say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+a7495f73: 기병은 원거리 사격이 없어 근접전으로만 전투합니다. 경기병 앞의 영국군 전열보병을 공격한 다음 굴리세요.
+
+# done: The British unit held its hex, so it battles back.
+3f49171e: 영국군 부대가 헥스를 지켰으므로 응전합니다.
+
+# say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+248517ee: <b>계속</b>을 눌러 경기병에 대한 영국군의 응전 굴림을 보세요.
+
+# done: It rolled a flag.
+ca73f6e2: 깃발이 나왔습니다.
+
+# say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+ab9f3c31: 깃발 때문에 경기병은 아군 기준선 쪽으로 1헥스 후퇴해야 합니다. 밝게 표시된 헥스 하나를 클릭하세요.
+
+# done: Flags and retreats are the next lesson.
+7ff4a931: 깃발과 후퇴는 다음 레슨에서 다룹니다.
+
+# say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+089c06c3: 명령받은 부대 중 더 전투할 부대가 없으면 전투가 끝나고 턴도 끝납니다. 그렇지 않으면 다 했을 때 <b>전투 종료</b>를 누르세요.
+
+# say: Attack again with both units, and remove at least 1 block from each British unit.
+f43cd075: 두 부대로 다시 공격해 각 영국군 부대에서 블록을 1개 이상 제거하세요.
+
+# success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.
+5ea2d084: 두 영국군 부대 모두 블록을 잃었습니다. 근접전에서는 보통 명중을 더 많이 낸 쪽이 이깁니다.

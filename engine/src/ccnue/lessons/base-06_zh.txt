@@ -1,0 +1,64 @@
+# Lesson base-06 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Melee
+e00694b1: 近战
+
+# rules: Rule book (6th printing), pages 11–12
+2c346349: 规则书（第 6 次印刷），第 11–12 页
+
+# say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+ff973604: 你的战列步兵、轻骑兵和徒步炮兵已受命。步兵和骑兵各与一个英军部队相邻。在<b>近战</b>中，受命部队攻击相邻格中的敌方部队。
+
+# say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+84b13db9: 近战中，步兵和骑兵每个方块掷 1 颗战斗骰，再加上部队卡上所示的加成。移动不会减少近战骰数。
+
+# say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+e73fd156: 首先，你的<b>徒步炮兵</b>像上一课那样开火：点击它，再点击你轻骑兵前方的英军战列步兵。然后掷骰：点击目标上的骰子。
+
+# done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+af8642d1: 仅为远程射击：目标不会反击。已经战斗过的炮兵部队不能再支援骑兵的近战（多兵种协同），所以下面骑兵单独攻击。
+
+# say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+57b3d09e: 现在进行近战：点击你的战列步兵部队，再点击相邻的英军战列步兵部队进行攻击。
+
+# done: The attack is set up: the die on the British unit shows how many dice you will roll.
+035934c9: 攻击已设定：英军部队上的骰子显示你将掷几颗骰子。
+
+# say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+4d642a93: 掷骰攻击：点击英军部队上的骰子（或按<b>就绪：掷骰</b>）。
+
+# done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+667e10c3: 英军部队守住了所在格：它既没有被消灭，也没有被迫撤退。
+
+# say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+a6702cd0: 因此它会<b>反击</b>：在近战中受到攻击并守住所在格的部队，会立即用自己的近战骰对攻击者掷骰。按<b>继续</b>查看它的掷骰。
+
+# done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+4c0a2824: 反击已针对你的战列步兵掷出。将鼠标悬停在任一部队上，可查看它的近战骰数以及会使其减少的因素。
+
+# say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+a7495f73: 骑兵没有远程射击：只能进行近战。攻击你轻骑兵前方的英军战列步兵，然后掷骰。
+
+# done: The British unit held its hex, so it battles back.
+3f49171e: 英军部队守住了所在格，因此它会反击。
+
+# say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+248517ee: 按<b>继续</b>查看英军针对你轻骑兵的反击掷骰。
+
+# done: It rolled a flag.
+ca73f6e2: 它掷出了一面旗。
+
+# say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+ab9f3c31: 这面旗迫使你的轻骑兵向你自己的底线撤退 1 格。点击一个高亮的格。
+
+# done: Flags and retreats are the next lesson.
+7ff4a931: 旗和撤退是下一课的内容。
+
+# say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+089c06c3: 当你的受命部队都没有可以攻击的目标时，战斗结束，你的回合也随之结束。否则在完成后按<b>结束战斗</b>。
+
+# say: Attack again with both units, and remove at least 1 block from each British unit.
+f43cd075: 用两个部队再次攻击，从每个英军部队至少移除 1 个方块。
+
+# success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.
+5ea2d084: 两个英军部队都失去了一个方块。近战中，掷出更多命中的一方通常获胜。

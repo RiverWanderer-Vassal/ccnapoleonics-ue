@@ -1,0 +1,40 @@
+# Lesson faces-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Short Supply card
+dc1aa598: Zaktualizowana przez autora karta Braki w zaopatrzeniu
+
+# rules: Using the module: variants and options
+ab02aa18: Korzystanie z modułu: Warianty i opcje
+
+# say: Richard Borg, the designer, has proposed an update to the <b>Short Supply</b> Command card. The module plays it
+ed9d6eba: Richard Borg, autor gry, zaproponował aktualizację karty rozkazu <b>Braki w zaopatrzeniu</b>. Moduł gra nią
+
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: w wersji wydanej, chyba że wybierzesz inaczej. Wybierz dowolną bitwę.
+
+# todo: Click a battle in the list.
+8b895820: Kliknij bitwę na liście.
+
+# say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
+b4a3b614: Lista <b>Strony kart</b> w polu Karty wybiera <b>Klasyczna</b> albo <b>Nowy projekt</b>. Najedź na obrazek karty Braki
+
+# say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+6bf242a0: w zaopatrzeniu, by przeczytać wybraną stronę: Nowy projekt zaznacza zmienione słowa na żółto. Zasady działają według
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: używanej strony, w grze i w grze bota.
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: Wybierz <b>Nowy projekt</b> na liście Strony kart.
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: Ustaw listę z powrotem na <b>Klasyczna</b>, a potem naciśnij <b>Zakończ</b>. Każda bitwa zaczyna się ze stronami kart z
+
+# say: Settings.
+613d8728: ustawień modułu.
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: Lista Strony kart jest pod listą Talia rozkazów, w polu Karty.
+
+# success: You can play the designer's updated Short Supply in any battle.
+1342cca9: Zaktualizowaną kartę Braki w zaopatrzeniu możesz zagrać w każdej bitwie.

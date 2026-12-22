@@ -1,0 +1,31 @@
+# Lesson base-14 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Victory and the end of the turn
+bfbe4e40: La victoria y el final del turno
+
+# rules: Rule book (6th printing), page 16
+28ccda08: Reglamento (6.ª impresión), página 16
+
+# say: You gain 1 <b>Victory Banner</b> for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.
+7c6328a7: Ganas 1 <b>estandarte de victoria</b> por cada unidad o Líder enemigo que eliminas. Aquí necesitas 2 estandartes de victoria para ganar, y a dos unidades británicas solo les queda 1 bloque.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Ataca a la infantería de línea británica con tu infantería de línea.
+
+# done: Eliminated: its last block is now a Victory Banner on your side of the score.
+10eb7fd0: Eliminada: su último bloque es ahora un estandarte de victoria en tu lado del marcador.
+
+# say: Decline to take ground this time: press <b>Stay</b>.
+e8a86c63: Esta vez renuncia a ganar terreno: pulsa <b>Quedarse</b>.
+
+# say: Press <b>Finish combat</b>. At the end of your turn you draw a new Command card, so your hand is back to its size.
+144feb8a: Pulsa <b>Terminar combate</b>. Al final de tu turno robas una nueva carta de mando, así que tu mano vuelve a su tamaño.
+
+# done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
+eaab4e67: Después es el turno británico. Algunos escenarios también dan estandartes de victoria por mantener hexágonos objetivo: sus reglas están en las Notas de la batalla.
+
+# say: Win the battle this turn: eliminate both British units.
+f144e596: Gana la batalla este turno: elimina ambas unidades británicas.
+
+# success: Victory! The first side to gain the Victory Banners the scenario sets wins at once.
+d58b4f9b: ¡Victoria! El primer bando que consigue los estandartes de victoria que fija el escenario gana de inmediato.

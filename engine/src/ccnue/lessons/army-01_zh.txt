@@ -1,0 +1,61 @@
+# Lesson army-01 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Spanish: Guerrilla counters
+3bd045d6: 西班牙军：游击标记
+
+# rules: Using the module: Army expansions
+1227c65a: 使用模块：军队扩展
+
+# say: Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
+8786a21c: 每个军队扩展都有自己的规则，模块会替你执行：本课程展示它们在对局中
+
+# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
+7972a28a: 出现的位置。先看<b>西班牙</b>：他们持有<b>游击标记</b>，与其他标记一起显示在战场旁
+
+# say: other counters (hover over one to see it large).
+de82e0bf: （将鼠标悬停在标记上可放大查看）。
+
+# say: The French move first, and have played <b>Probe Center</b>. Before any unit is ordered, the module asks whether you
+d752bb3d: 法军先行动，已打出<b>中央试探</b>。在命令任何部队之前，模块会询问你是否
+
+# say: answer it with a Guerrilla counter. Press <b>Guerrilla Action</b>. (<b>Let it pass</b> keeps the counter.)
+bb6a8b98: 用一个游击标记应对。按<b>游击行动</b>。（<b>放行</b>则保留标记。）
+
+# done: The French roll 1 die against it: a sabre foils the Guerrilla Action and the card is carried out; anything else
+6fb37d60: 法军对此掷 1 颗骰子：掷出军刀则游击行动失败，卡牌照常执行；掷出其他结果
+
+# done: stops it, so the card orders nothing and the French turn is over. Either way the counter is spent.
+b78b64d8: 则阻止它，该卡不命令任何部队，法军回合结束。无论哪种情况，标记都已用掉。
+
+# say: The die stopped the French card: their turn is over, and yours begins. Play <b>Scout Left Flank</b>, order the
+76722e71: 骰子阻止了法军的卡：他们的回合结束，轮到你了。打出<b>左翼侦察</b>，命令左翼的
+
+# say: <b>Light Infantry</b> in your Left Flank, and press <b>Done ordering</b>.
+b5b577d4: <b>轻步兵</b>，然后按<b>完成命令</b>。
+
+# say: Move the Light Infantry forward if you like, then finish movement and combat.
+7fc04d73: 如果愿意，把轻步兵向前移动，然后结束移动和战斗。
+
+# say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
+a862f514: 西班牙军的<b>侦察</b>卡可以拿取一个新的游击标记：这样你只抽一张命令卡，而不是抽两张
+
+# say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
+c1aaa645: 选一张。按<b>游击行动</b>拿取标记。（<b>抽两张卡</b>是通常的侦察。）
+
+# done: You hold two counters again: the battle log says so.
+ec550ccc: 你又持有两个标记了：战斗日志中有记录。
+
+# say: The French have played their next card, and the module asks again: answer it as you like.
+e849d148: 法军已打出下一张卡，模块再次询问：按你的意愿应对。
+
+# say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
+b867a5ba: 重新开始，这次让法军的卡放行。然后用游击标记阻止法军的下一张卡。
+
+# hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
+c1e8a4a5: 每当法军打出一张卡，模块都会询问：按游击行动或放行。
+
+# hint: A sabre on the French die foils the Guerrilla Action, and the counter is spent.
+29fc59b6: 法军骰子掷出军刀，游击行动即失败，标记也已用掉。
+
+# success: The Spanish fight on two fronts: their battle line and the guerrillas behind the French.
+a0dc3054: 西班牙军两线作战：正面是他们的战线，法军后方是游击队。

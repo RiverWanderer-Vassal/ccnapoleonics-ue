@@ -1,0 +1,19 @@
+# Lesson practice-04 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take the hill
+7a8ad466: 丘を奪え
+
+# rules: Practice
+3e15ac78: 練習
+
+# say: Your units are ordered. Drive the British off the <b>hill</b> and <b>take it</b> with one of your units.
+268d1285: ユニットには命令が出ています。イギリス軍を<b>丘</b>から追い払い、自分のユニットで<b>丘を奪って</b>ください。
+
+# hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
+0af0345a: 丘のユニットとの白兵戦に勝ちましょう：除去するか退却させれば、地歩獲得で入れます。
+
+# hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
+59a9ad75: 隣で白兵戦に勝った騎兵も、騎兵突破で丘に入れます。
+
+# success: The hill is yours.
+da6d4458: 丘はあなたのものです。

@@ -1,0 +1,37 @@
+# Lesson base-05 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Ranged combat
+7c95a4ec: Combate a distancia
+
+# rules: Rule book (6th printing), pages 8–10
+9ed83381: Reglamento (6.ª impresión), páginas 8–10
+
+# say: In <b>ranged combat</b> an ordered unit fires at an enemy unit within its <b>range</b>: infantry up to 2 hexes, Foot Artillery up to 5.
+1ebcde95: En el <b>combate a distancia</b> una unidad con orden dispara contra una unidad enemiga dentro de su <b>alcance</b>: la infantería hasta 2 hexágonos, la artillería a pie hasta 5.
+
+# say: The target must also be in <b>line of sight</b>: a unit or blocking terrain in a hex between the two units blocks it (page 9).
+0112b8af: El objetivo también debe estar en <b>línea de visión</b>: una unidad o un terreno que bloquea en un hexágono entre las dos unidades la bloquea (página 9).
+
+# say: Click your Line Infantry unit: each target it may fire at is outlined in red, with the number of battle dice shown on it. Click the British Line Infantry unit to fire. Infantry rolls 1 die for each block, but only half (rounded up) after moving, as here.
+917545ef: Haz clic en tu unidad de infantería de línea: cada objetivo al que puede disparar aparece rodeado en rojo, con el número de dados de combate encima. Haz clic en la unidad de infantería de línea británica para disparar. La infantería tira 1 dado por bloque, pero solo la mitad (redondeando hacia arriba) después de mover, como aquí.
+
+# done: Each die showing the target's unit symbol (infantry here) scores 1 hit, and each hit removes 1 block. Each flag forces the target to retreat 1 hex.
+84b46993: Cada dado que muestra el símbolo de unidad del objetivo (aquí infantería) causa 1 impacto, y cada impacto retira 1 bloque. Cada bandera obliga al objetivo a retirarse 1 hexágono.
+
+# say: Now the Foot Artillery. Your own units block its line of sight to the British Line Infantry, but the British Heavy Cavalry is in range and in sight: fire at it. Artillery rolls fewer battle dice at longer range.
+b49068bf: Ahora la artillería a pie. Tus propias unidades bloquean su línea de visión hacia la infantería de línea británica, pero la caballería pesada británica está a alcance y a la vista: dispara contra ella. La artillería tira menos dados de combate a mayor distancia.
+
+# done: Hover over a unit at any time: its pop-up shows the battle dice it rolls.
+5900d382: Pasa el ratón sobre una unidad en cualquier momento: su ventana emergente muestra los dados de combate que tira.
+
+# say: Last, the Light Infantry: it moved too, so it rolls for half its blocks, but Light Infantry adds 1 die in ranged combat, as its army's reference card shows. The number on the target counts it.
+cac0e5de: Por último, la infantería ligera: también ha movido, así que tira por la mitad de sus bloques, pero la infantería ligera suma 1 dado en el combate a distancia, como muestra la tarjeta de referencia de su ejército. El número sobre el objetivo lo incluye.
+
+# done: That is ranged combat. Melee, against an adjacent enemy unit, is the next lesson.
+1d4494ef: Eso es el combate a distancia. El cuerpo a cuerpo, contra una unidad enemiga adyacente, es la próxima lección.
+
+# say: Score at least 2 hits on the British Line Infantry unit with the ranged combat of your 2 infantry units. A flag makes it retreat, maybe out of range: then press <b>Try again</b>.
+1d719b38: Causa al menos 2 impactos a la unidad de infantería de línea británica con el combate a distancia de tus 2 unidades de infantería. Una bandera la hace retirarse, quizá fuera de alcance: entonces pulsa <b>Otra vez</b>.
+
+# success: 2 blocks removed. Eliminate its last block and you gain a Victory Banner.
+d932cc61: 2 bloques retirados. Elimina su último bloque y ganarás un estandarte de victoria.

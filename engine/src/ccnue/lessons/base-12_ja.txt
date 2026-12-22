@@ -1,0 +1,25 @@
+# Lesson base-12 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Combined Arms
+1aae0703: 諸兵科連合
+
+# rules: Rule book (6th printing), pages 19–20
+e72c854f: ルールブック（第6刷）、19～20ページ
+
+# say: Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: <b>Combined Arms</b>.
+ec8979b9: 戦列歩兵と徒歩砲兵の両方に命令が出ています。歩兵か騎兵が白兵戦で攻撃するとき、同じ目標を撃てる命令済みの砲兵ユニットは攻撃に加われます：<b>諸兵科連合</b>です。
+
+# say: Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press <b>Battle!</b>
+3393de4b: 戦列歩兵をクリックし、次にイギリス戦列歩兵をクリックしてください。徒歩砲兵にチェックを入れて攻撃に加え、<b>戦闘！</b>を押してください。
+
+# done: The artillery's dice were rolled with the infantry's, as one attack. Both units have now battled.
+51161f09: 砲兵のダイスは歩兵のダイスと一緒に、1つの攻撃として振られました。これで両方のユニットが戦闘しました。
+
+# say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
+9ec6e59d: イギリス軍ユニットがヘクスを離れたので、歩兵は<b>地歩獲得</b>できます：ヘクスをクリックして前進するか、<b>とどまる</b>を押してください。砲兵はその場にとどまります。
+
+# say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
+fd705e99: もう一度諸兵科連合で攻撃し、イギリス戦列歩兵からブロックを2つ以上取り除いてください。
+
+# success: More dice in one attack: that is what Combined Arms is for.
+c71c9f06: 1回の攻撃でより多くのダイス：それが諸兵科連合の役目です。

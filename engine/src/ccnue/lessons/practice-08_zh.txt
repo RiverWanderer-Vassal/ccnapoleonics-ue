@@ -1,0 +1,22 @@
+# Lesson practice-08 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Skirmish
+9cd1946c: 小规模战斗
+
+# rules: Practice
+3e15ac78: 练习
+
+# say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
+f83e93c4: 一场小型战斗：在你的 6 个回合内赢得<b>3 面胜利旗</b>。英军坚守阵地，只进行反击（在真正的对局中他们也会进攻）。
+
+# hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
+1ff1a7af: 被削弱的英军部队是最快到手的胜利旗：找那些只剩 1 或 2 个方块的部队。
+
+# hint: Cavalry that wins a melee may Breakthrough and attack again.
+255ae4f5: 赢得近战的骑兵可以进行骑兵突破并再次攻击。
+
+# hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
+3b6c5cbb: 让你的部队保持受到支援：身旁有 2 个友军部队的部队可以忽略一面旗。
+
+# success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.
+c0302db9: 胜利！你已准备好迎接真正的战斗：在开始画面上点击浏览剧本。

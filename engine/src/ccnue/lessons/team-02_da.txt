@@ -1,0 +1,82 @@
+# Lesson team-02 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Commander in Chief
+246bb041: Den øverstkommanderende
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Brug af modulet: EPIC med 4 til 8 spillere
+
+# say: A game for 4 players: each side has a Commander in Chief and a sub-commander. You are the French <b>Commander in
+ee1ba7ab: Et spil for 4 spillere: hver side har en øverstkommanderende og en underkommandør. Du er <b>Frankrigs
+
+# say: Chief</b>. The hand is yours alone: your sub-commander sees only the backs of your cards. The Courier Rack is
+d66f47db: øverstkommanderende</b>. Hånden er din alene: din underkommandør ser kun bagsiden af dine kort. Kurerholderen er
+
+# say: shared, as with 2 players.
+4b8c3b8f: fælles, som med 2 spillere.
+
+# say: You play two cards, exactly as with 2 players. Play <b>Probe Left Flank</b> from your hand.
+110227a9: Du spiller to kort, præcis som med 2 spillere. Spil <b>Sondering venstre fløj</b> fra din hånd.
+
+# done: Now the second card.
+4010d32b: Nu det andet kort.
+
+# say: Take <b>Probe Right Flank</b> from the Courier Rack.
+84038edc: Tag <b>Sondering højre fløj</b> fra kurerholderen.
+
+# say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
+a98dd2b5: Før du deler kortene ud, kan du tale med <b>én</b> chef denne tur, uden at fjenden hører det
+
+# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
+45f8dbd7: (Vejledning for chefer siger hvordan). <b>Besøg…</b> blandt handlingsknapperne noterer, hvem du taler med, så de andre ved,
+
+# say: their cards came without a word. Press it and choose your sub-commander.
+c7e4f633: at deres kort kom uden et ord. Tryk på den, og vælg din underkommandør.
+
+# done: The log says you rode to your Corps Commander this turn.
+ff265195: Loggen siger, at du red ud til din korpschef denne tur.
+
+# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
+d182ee43: Del nu kortene ud: knapperne siger, hvilket kort du spiller, og hvilket der går til din underkommandør. Et kort, der giver ordre
+
+# say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
+ddbc4884: i flere sektioner på én gang (f.eks. Voldsom rekognoscering), gives aldrig væk: den øverstkommanderende spiller det.
+
+# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+d9af0850: Tryk på en af de to knapper, <b>Spil …, giv …</b>: det kort, du giver, går til din underkommandør.
+
+# done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
+0c81ab85: Loggen siger, hvem der spiller hvilket kort. Hold senere i turen musen over en enhed: den siger, hvis kort der gav den ordre.
+
+# say: Each card is ordered by its holder, yours first. A seat nobody holds is played by the Commander in Chief, as here:
+8bb757cf: Hvert kort får sine ordrer af sin indehaver, dit først. En plads, som ingen har, spilles af den øverstkommanderende, som her:
+
+# say: you also give your sub-commander's orders. A second click on a unit takes its order back.
+92452f08: du giver også din underkommandørs ordrer. Et klik mere på en enhed tager dens ordre tilbage.
+
+# todo: Order <b>2</b> units for each card, pressing <b>Done ordering</b> after each card.
+922b38fd: Giv <b>2</b> enheder ordre for hvert kort, og tryk på <b>Færdig med ordrer</b> efter hvert kort.
+
+# say: Movement is for every seat at once, each commander with his own units. Your sub-commander presses
+a14ade0e: Bevægelsen er for alle pladser på én gang, hver chef med sine egne enheder. Din underkommandør trykker på
+
+# say: <b>Finished</b> when his units have moved; the Commander in Chief ends the phase with <b>Finish movement</b>.
+010b0cb4: <b>Færdig</b>, når hans enheder har rykket; den øverstkommanderende afslutter fasen med <b>Afslut bevægelse</b>.
+
+# todo: Move a unit in each flank, then press <b>Finish movement</b>.
+a80a18cb: Ryk en enhed på hver fløj, og tryk så på <b>Afslut bevægelse</b>.
+
+# done: No enemy is in reach, so the turn ends. The British team plays its turn the same way.
+b5373e96: Ingen fjende er inden for rækkevidde, så turen slutter. Det britiske hold spiller sin tur på samme måde.
+
+# say: Your turn as Commander in Chief: play two cards, hand one to your sub-commander, then order and move.
+18037c72: Din tur som øverstkommanderende: spil to kort, giv ét til din underkommandør, og giv så ordrer og ryk.
+
+# hint: A hand card first (two clicks), then a lit card on the Courier Rack.
+8afdd108: Først et kort fra hånden (to klik), så et oplyst kort i kurerholderen.
+
+# hint: Then the two buttons: which card you play, which you give.
+6bc36239: Så de to knapper: hvilket kort du spiller, hvilket du giver.
+
+# success: That is the Commander in Chief's turn: choose two cards, give one away, and end each phase.
+0771a285: Sådan er den øverstkommanderendes tur: vælg to kort, giv ét væk, og afslut hver fase.

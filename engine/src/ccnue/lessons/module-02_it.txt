@@ -1,0 +1,85 @@
+# Lesson module-02 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Choosing a scenario
+a5a8f512: Scegliere uno scenario
+
+# rules: Using the module
+f7505ee2: Usare il modulo
+
+# say: This is the <b>scenario browser</b>. The list on the left holds every battle, in groups (in the 12 Days trial, the days; <b>Group by</b> above the list changes that).
+6a76df3b: Questo è il <b>catalogo degli scenari</b>. L'elenco a sinistra contiene tutte le battaglie, in gruppi (nella prova dei 12 giorni, i giorni; <b>Raggruppa per</b> sopra l'elenco lo cambia).
+
+# say: Open a group with the small triangle beside its name, and click a battle in it to see it.
+b6d0fd8b: Apri un gruppo con il triangolino accanto al suo nome e fai clic su una battaglia per vederla.
+
+# todo: In the list on the left, click the small triangle beside a group, then click a battle (<b>Roliça</b> shows in full).
+0b2698d5: Nell'elenco a sinistra, fai clic sul triangolino accanto a un gruppo, poi su una battaglia (<b>Roliça</b> si vede per intero).
+
+# done: A battle you can look at shows its battlefield in the preview, with the armies, the Victory Banners needed and the special rules. One not open yet shows a card with the day it opens.
+73dce541: Una battaglia visibile mostra il suo campo di battaglia nell'anteprima, con gli eserciti, gli Stendardi della Vittoria necessari e le regole speciali. Una non ancora aperta mostra una scheda con il giorno in cui si apre.
+
+# say: To find a battle quickly, type part of its name, its code, a year or a commander in the <b>Search</b> box: try <i>Rolica</i>.
+4718a331: Per trovare in fretta una battaglia, scrivi parte del nome, il codice, un anno o un comandante nella casella <b>Cerca</b>: prova <i>Rolica</i>.
+
+# todo: Click in the <b>Search</b> box above the list and type <i>Rolica</i>.
+c569f526: Fai clic nella casella <b>Cerca</b> sopra l'elenco e scrivi <i>Rolica</i>.
+
+# done: The list now shows only the battles that match.
+011746aa: Ora l'elenco mostra solo le battaglie corrispondenti.
+
+# say: A search stays until you clear it, and while it is there the list hides every other battle. Clear the <b>Search</b> box now.
+55feeea1: Una ricerca resta finché non la cancelli, e intanto l'elenco nasconde tutte le altre battaglie. Svuota ora la casella <b>Cerca</b>.
+
+# todo: Delete the text in the <b>Search</b> box.
+e696dbdd: Cancella il testo nella casella <b>Cerca</b>.
+
+# done: Every battle is listed again.
+c77aea83: Tutte le battaglie sono di nuovo in elenco.
+
+# say: The format bar and the <b>Length</b> and <b>Balance</b> filters narrow the list. Choose a length.
+ab290bf8: La barra dei formati e i filtri <b>Durata</b> ed <b>Equilibrio</b> restringono l'elenco. Scegli una durata.
+
+# todo: Above the list, click <b>Length</b> and choose any length.
+f5217750: Sopra l'elenco, fai clic su <b>Durata</b> e scegli una durata qualsiasi.
+
+# done: Filters and search work together.
+b6c56717: Filtri e ricerca funzionano insieme.
+
+# say: Like a search, a filter stays until you set it back. Set <b>Length</b> back to <i>Any</i>.
+1115075e: Come una ricerca, un filtro resta finché non lo reimposti. Rimetti <b>Durata</b> su <i>Qualsiasi</i>.
+
+# todo: Click <b>Length</b> and choose <i>Any</i>.
+961ef7c0: Fai clic su <b>Durata</b> e scegli <i>Qualsiasi</i>.
+
+# done: Every battle is listed again. If the list ever looks short, check the Search box and the filters.
+2385abf1: Tutte le battaglie sono di nuovo in elenco. Se l'elenco sembra corto, controlla la casella Cerca e i filtri.
+
+# say: The tour buttons under the preview show the battle one thing at a time. Press <b>Objectives</b>.
+efb41061: I pulsanti delle visite guidate sotto l'anteprima mostrano la battaglia un aspetto alla volta. Premi <b>Obiettivi</b>.
+
+# todo: Under the preview, click <b>Objectives</b>.
+460399e3: Sotto l'anteprima, fai clic su <b>Obiettivi</b>.
+
+# done: The same tours are offered when a game starts.
+6866a214: Le stesse visite guidate vengono proposte all'inizio di una partita.
+
+# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
+3dcc8148: In <b>Giocatori</b> scegli il tuo schieramento, o entrambi per giocare da solo. <b>Avversario</b> sceglie chi gioca l'altro schieramento.
+
+# say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
+4c5123cb: Sotto ci sono le <b>regole opzionali</b> della battaglia e i modi di giocare. <b>Gioca in manuale</b> disattiva il controllo delle regole dalla prima mossa: muovi tu i pezzi e tiri tu i dadi, come al tavolo.
+
+# say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
+478b4ef1: <b>Inizia partita</b> schiera la battaglia e distribuisce le carte. Non serve premerlo ora: le prossime lezioni usano piccoli campi di battaglia di prova.
+
+# say: Type <i>Rol</i> in the <b>Search</b> box: Roliça is the match. Then take its <b>Objectives</b> tour and press <b>Finish</b>.
+5b6ccb71: Scrivi <i>Rol</i> nella casella <b>Cerca</b>: Roliça è il risultato. Poi fai la sua visita <b>Obiettivi</b> e premi <b>Fine</b>.
+
+# hint: Type <i>Rol</i> in the Search box, then click the battle in the list.
+75f3dbdb: Scrivi <i>Rol</i> nella casella Cerca, poi fai clic sulla battaglia nell'elenco.
+
+# hint: The <b>Objectives</b> button is under the preview.
+914a1932: Il pulsante <b>Obiettivi</b> è sotto l'anteprima.
+
+# success: You can find any battle and see what makes it special before you play it.
+ffd52987: Sai trovare qualsiasi battaglia e vedere cosa la rende speciale prima di giocarla.

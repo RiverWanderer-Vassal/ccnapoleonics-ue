@@ -1,0 +1,82 @@
+# Lesson team-04 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Six players: a commander for each section
+39332477: Sechs Spieler: ein Kommandeur für jeden Abschnitt
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Das Modul benutzen: EPIC mit 4 bis 8 Spielern
+
+# say: With <b>6 players</b> each section has its own commander. You are the French <b>Commander in Chief</b> and
+76532cf5: Mit <b>6 Spieler</b> hat jeder Abschnitt seinen eigenen Kommandeur. Du bist der französische <b>Oberbefehlshaber</b> und
+
+# say: command the <b>Center</b> yourself; a <b>Left</b> and a <b>Right Corps Commander</b> command the flanks. Each
+873f8910: führst das <b>Zentrum</b> selbst; ein Korpskommandeur <b>links</b> und ein <b>Korpskommandeur rechts</b> führen die Flanken. Jeder
+
+# say: commander orders, moves and battles only in his own section.
+83c5fe63: Kommandeur erteilt Befehle, zieht und kämpft nur in seinem eigenen Abschnitt.
+
+# say: You still choose the two cards. The section a card orders names the commander who gets it, so there is nothing
+4c37caa4: Du wählst weiterhin die zwei Karten. Der Abschnitt, dem eine Karte Befehle erteilt, bestimmt den Kommandeur, der sie bekommt, also gibt es nichts
+
+# say: more to hand out. Play <b>Probe Left Flank</b>.
+20237c1d: weiter zu verteilen. Spiele <b>Sondierung Linke Flanke</b> aus.
+
+# done: It goes to the Left Corps Commander.
+32ed22bc: Sie geht an den Korpskommandeur links.
+
+# say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
+91fd4a82: Nimm <b>Sturmangriff Zentrum</b> von der Kurierleiste: Das Zentrum ist dein eigener Abschnitt, also behältst du sie. Eine Taktikkarte
+
+# say: goes to the commander of the section you give with it.
+c105fcd6: geht an den Kommandeur des Abschnitts, den du mit ihr abgibst.
+
+# done: The log says who has each card.
+9dfc0749: Das Protokoll sagt, wer welche Karte hat.
+
+# say: The Left Corps Commander's seat is empty here, so you give his orders too. Then Assault Center orders all four
+9fcdea89: Der Platz des Korpskommandeurs links ist hier leer, also erteilst du auch seine Befehle. Dann erteilt Sturmangriff Zentrum allen vier
+
+# say: units of your Center for you: confirm them.
+1a6475a6: Einheiten deines Zentrums für dich Befehle: Bestätige sie.
+
+# todo: Order <b>2</b> units in the Left Flank and press <b>Done ordering</b>; then press <b>Done ordering</b> again for
+539007c5: Erteile <b>2</b> Einheiten auf der linken Flanke Befehle und drücke <b>Befehlsvergabe beenden</b>; dann drücke noch einmal <b>Befehlsvergabe beenden</b> für
+
+# todo: the Center.
+e9e7717f: das Zentrum.
+
+# say: The Right Corps Commander got no card this turn. He may act on his own <b>initiative</b>: two dice, each symbol
+02ff2468: Der Korpskommandeur rechts hat in diesem Zug keine Karte bekommen. Er darf aus eigener <b>Initiative</b> handeln: zwei Würfel, jedes
+
+# say: rolled orders one of his units of that kind (a Flag, a March Move; a Saber, a unit next to the enemy to melee).
+c76e0902: gewürfelte Symbol erteilt einer seiner Einheiten dieser Art Befehl (eine Flagge: einen Marsch; ein Säbel: einer Einheit neben dem Feind zum Nahkampf).
+
+# say: Roll, then click the units the dice order, in the Right Flank; a unit not wanted can be left out with the button.
+3c86c128: Würfle, dann klicke die Einheiten auf der rechten Flanke an, denen die Würfel Befehl erteilen; eine unerwünschte Einheit lässt sich mit dem Knopf auslassen.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: Drücke <b>Um Initiative würfeln</b>, dann klicke die hervorgehobenen Einheiten an, denen die Würfel Befehl erteilen.
+
+# say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
+1395dc67: Jeder Kommandeur zieht seine eigenen Einheiten gleichzeitig. Die Plätze, die niemand einnimmt, sind deine, also ziehst du alle Einheiten mit
+
+# say: move. End the phase with <b>Finish movement</b>.
+2ff0a7dd: Befehl. Beende die Phase mit <b>Bewegung beenden</b>.
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: Ziehe mindestens eine Einheit, dann drücke <b>Bewegung beenden</b>.
+
+# done: The turn ends. The British team plays the same way.
+3885defe: Der Zug endet. Das britische Team spielt genauso.
+
+# say: Your turn as Commander in Chief: play two cards so that a Corps Commander gets one, order, and move.
+968b805b: Dein Zug als Oberbefehlshaber: Spiele zwei Karten so, dass ein Korpskommandeur eine bekommt, erteile Befehle und ziehe.
+
+# hint: A Section card goes to the commander of that section; your own section's card stays with you.
+9ae47fdc: Eine Abschnittskarte geht an den Kommandeur dieses Abschnitts; die Karte deines eigenen Abschnitts bleibt bei dir.
+
+# hint: A commander with no card may roll for initiative: let him.
+67403584: Ein Kommandeur ohne Karte darf um Initiative würfeln: Lass ihn.
+
+# success: You can run a six-player table: cards to the sections' commanders, and initiative where no card went.
+f475c4b2: Du kannst einen Tisch mit sechs Spielern leiten: Karten an die Kommandeure der Abschnitte und Initiative, wo keine Karte hinging.

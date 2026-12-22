@@ -1,0 +1,34 @@
+# Lesson base-09 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders in combat
+51e8112f: Les chefs au combat
+
+# rules: Rule book (6th printing), pages 12–14
+34f52201: Livret de règles (6e édition), pages 12–14
+
+# say: Wellesley is attached to the British Line Infantry. The unit may ignore 1 flag while he is with it. A Leader is also a target himself: when his unit is hit, he may fall.
+3be214b6: Wellesley est rattaché à l'infanterie de ligne britannique. L'unité peut ignorer 1 drapeau tant qu'il est avec elle. Un chef est aussi lui-même une cible : quand son unité est touchée, il peut tomber.
+
+# say: Attack the British Line Infantry in melee with your Line Infantry.
+60da55ce: Attaquez l'infanterie de ligne britannique au corps à corps avec votre infanterie de ligne.
+
+# done: The unit lost at least 1 block, so its Leader must take a <b>Leader casualty check</b>.
+f6566037: L'unité a perdu au moins 1 bloc : son chef doit donc subir un <b>test de perte du chef</b>.
+
+# say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
+133477d5: L'attaquant lance le test. Appuyez sur <b>Test de perte du chef</b> : le chef ne tombe que si chaque dé montre un sabre.
+
+# done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
+7844a3cb: Éliminer un chef ennemi vous fait gagner une bannière de victoire, tout comme éliminer une unité.
+
+# say: The hex in front of your infantry is now empty, so it may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>.
+fac2ed0d: L'hexagone devant votre infanterie est maintenant vide : elle peut donc <b>prendre le terrain</b>. Cliquez sur l'hexagone pour avancer, ou appuyez sur <b>Rester</b>.
+
+# say: A Leader on his own in a hex may be attacked too. Units roll only their sabres against him, so a lone Leader is hard to hit, but he must retreat if he is attacked.
+b952f333: Un chef seul dans un hexagone peut aussi être attaqué. Les unités ne comptent contre lui que leurs sabres : un chef seul est donc difficile à toucher, mais il doit battre en retraite s'il est attaqué.
+
+# say: Attack Wellesley's unit with both of your ordered units. Remove at least 1 block from it.
+119e7195: Attaquez l'unité de Wellesley avec vos deux unités ayant reçu un ordre. Retirez-lui au moins 1 bloc.
+
+# success: Every hit on his unit puts the Leader at risk.
+82fb2c50: Chaque touche sur son unité met le chef en danger.

@@ -1,0 +1,64 @@
+# Lesson team-05 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Eight players: a Corps Commander
+c2e6fe09: Ocho jugadores: un comandante de cuerpo
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Cómo usar el módulo: EPIC con 4 a 8 jugadores
+
+# say: With <b>8 players</b> each section has a Corps Commander and the Commander in Chief only chooses and hands out the
+6f721e84: Con <b>8 jugadores</b> cada sección tiene un comandante de cuerpo y el comandante en jefe solo elige y reparte las
+
+# say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
+fc47ede9: cartas. Tú eres el <b>comandante de cuerpo del centro</b>. Tus <b>cartas de Táctico</b> son tuyas: cada comandante tiene y
+
+# say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
+1502acd8: juega las suyas, marcadas con su puesto. Las cartas de mando del comandante en jefe solo muestran el dorso.
+
+# say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
+c6937266: Este turno tu comandante en jefe ha dado sus dos cartas a los comandantes de cuerpo de la izquierda y de la derecha, y ellos han dado
+
+# say: their orders. You got none, so you may roll for <b>initiative</b>.
+3b0ea66c: sus órdenes. Tú no has recibido ninguna, así que puedes tirar por la <b>iniciativa</b>.
+
+# say: Roll, then order the units the dice give you, in your Center.
+1c595ee8: Tira y da una orden a las unidades que te dan los dados, en tu centro.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: Pulsa <b>Tirar por la iniciativa</b> y haz clic en las unidades resaltadas a las que dan orden los dados.
+
+# say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
+2010de0f: Mueve tus propias unidades, las de tu sección; el módulo te avisa cuando una unidad es de otro comandante. Luego
+
+# say: press <b>Finished: over to the Commander in Chief</b>.
+883d2d4b: pulsa <b>Terminado: pasa al comandante en jefe</b>.
+
+# todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
+c0f043e1: Mueve tu unidad de infantería y pulsa <b>Terminado: pasa al comandante en jefe</b>.
+
+# done: The log says you have finished; the Commander in Chief ends the movement once all have.
+f9e99cbc: El registro dice que has terminado; el comandante en jefe termina el movimiento cuando todos lo han hecho.
+
+# say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
+ff43f34e: Una carta de Táctico tuya se juega como en una partida de 2 jugadores, cuando llega su momento: sus botones son solo tuyos.
+
+# say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
+9190ed1e: Al final del turno, cada comandante con cartas de Táctico pulsa <b>Terminado</b> en la ventana de final de turno, y
+
+# say: the Commander in Chief closes it.
+ff9b74ba: el comandante en jefe la cierra.
+
+# say: Your initiative again (the dice will differ): roll, order the units the dice give you, move one, and press
+630b54c5: Otra vez tu iniciativa (los dados serán otros): tira, da una orden a las unidades que te dan los dados, mueve una y pulsa
+
+# say: <b>Finished</b>.
+49d62368: <b>Terminado</b>.
+
+# hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
+455a95d2: Tira por la iniciativa; un símbolo sin unidad tuya se pasa solo.
+
+# hint: Move a unit, then press Finished.
+a19f5dd4: Mueve una unidad y pulsa Terminado.
+
+# success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.
+81a58929: Ese es el turno de un comandante de cuerpo sin carta: iniciativa, tus propias unidades y luego Terminado.

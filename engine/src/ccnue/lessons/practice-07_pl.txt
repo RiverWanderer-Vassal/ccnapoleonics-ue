@@ -1,0 +1,19 @@
+# Lesson practice-07 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A banner in one turn
+0262099d: Sztandar w jedną turę
+
+# rules: Practice
+3e15ac78: Ćwiczenie
+
+# say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
+6cac22ab: Zdobądź w tej turze <b>Sztandar Zwycięstwa</b>: wyeliminuj jednostkę brytyjską.
+
+# hint: The British Line Infantry has only 1 block left.
+c38bc555: Brytyjskiej piechocie liniowej został tylko 1 blok.
+
+# hint: Move next to it and battle in melee: more dice than firing after a move.
+08a61536: Podejdź do niej i walcz wręcz: więcej kości niż przy strzelaniu po ruchu.
+
+# success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.
+2f9181b4: Sztandar! Większość bitew wygrywa się 4, 5 lub 6 sztandarami… po jednej turze naraz.

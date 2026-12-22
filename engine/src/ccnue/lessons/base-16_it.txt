@@ -1,0 +1,31 @@
+# Lesson base-16 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: command
+d716f469: Carte Tattica: comando
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: Regolamento (6ª stampa), pagine 25–27
+
+# say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.
+241eb3f3: I Britannici hanno giocato <b>Scaramuccia al centro</b> e non ne hanno fatto nulla. Alcune carte Tattica riguardano il comando: chi può essere attivato, e come. Passa il mouse su ogni carta della tua mano.
+
+# say: <b>Counter-attack</b> plays as the card your opponent played last turn, here Probe Center. Play it.
+ac6daea8: <b>Contrattacco</b> si gioca come la carta giocata dal tuo avversario nel turno precedente, qui Scaramuccia al centro. Giocala.
+
+# done: Counter-attack became Probe Center: it orders up to 2 units in your Center section.
+21d92170: Contrattacco è diventata Scaramuccia al centro: attiva fino a 2 unità nel tuo settore centrale.
+
+# say: Order your two Line Infantry units in the Center, then press <b>Done ordering</b>.
+0a3b1cb0: Attiva le tue due unità di fanteria di linea al centro, poi premi <b>Attivazioni terminate</b>.
+
+# say: This lesson is about the cards, so press <b>Finish movement</b>: with no target in reach, your turn then ends.
+8b6105fd: Questa lezione riguarda le carte, quindi premi <b>Termina il movimento</b>: senza bersagli a portata, il tuo turno allora finisce.
+
+# done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
+b91d3e39: Le altre carte di comando: <b>Leadership</b> attiva tutti i tuoi Generali e le unità a cui sono aggregati, e quelle unità combattono con 1 dado in più; <b>Marcia forzata</b> attiva la fanteria di un settore e permette a molte di quelle unità di muovere di 2 esagoni e combattere; <b>Élan</b> e <b>Rinforzi</b> tirano tanti dadi quanto il tuo comando: Élan attiva un'unità per ogni simbolo tirato, Rinforzi restituisce blocchi. <b>Colpire per primi</b> e <b>Rifornimenti scarsi</b> si giocano in momenti speciali: le loro carte dicono quando.
+
+# say: Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
+de13e6f4: Gioca Leadership: attiva Delaborde e la fanteria leggera a cui è aggregato.
+
+# success: Leadership puts your Leaders to work.
+18d489c8: Leadership mette al lavoro i tuoi Generali.

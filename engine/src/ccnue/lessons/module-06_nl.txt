@@ -1,0 +1,58 @@
+# Lesson module-06 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Battles, dice and retreats
+32dd102c: Gevechten, dobbelstenen en terugtochten
+
+# rules: Using the module
+f7505ee2: De module gebruiken
+
+# say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
+b5d381ba: Tijd om te vechten. Klik op je <b>voetartillerie</b>: elk doel toont zijn aantal dobbelstenen. Klik op de Britse linie-infanterie
+
+# say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
+a22ac0b3: vóór je cavalerie. <b>Gooi</b> dan: klik op de dobbelsteen op het doel, of druk op <b>Klaar: gooien</b>.
+
+# done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
+01ee0c34: De dobbelstenen staan op het slagveld en het resultaat wordt voor je toegepast: blokken verwijderd, vlaggen geteld.
+
+# say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
+6a45e15f: Nu een handgemeen: klik op je linie-infanterie en dan op de Britse linie-infanterie ernaast.
+
+# done: The attack is set up but not rolled. Until the dice are rolled, <b>Cancel the attack</b> or the left curly arrow at the bottom right takes it back.
+4d40058f: De aanval staat klaar maar is nog niet gegooid. Tot de dobbelstenen gegooid zijn, neemt <b>Aanval annuleren</b> of de linker gebogen pijl rechtsonder hem terug.
+
+# say: Roll it.
+cc21df42: Gooi.
+
+# done: The British unit held its hex, so it may battle back.
+3c3b1c8e: De Britse eenheid hield haar hex, dus ze mag terugvechten.
+
+# say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
+5dc873d0: De module stopt voordat er wordt teruggevochten: druk op <b>Doorgaan</b> als je klaar bent om het te zien.
+
+# done: Every roll is in the battle log, the record of the game kept beside the battlefield.
+926000fe: Elke worp staat in het gevechtslog, het verslag van het spel naast het slagveld.
+
+# say: Attack with your Light Cavalry and roll.
+04f09a7f: Val aan met je lichte cavalerie en gooi.
+
+# say: Press <b>Continue</b> for the battle back.
+32f6069c: Druk op <b>Doorgaan</b> om terug te vechten.
+
+# say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
+d4ef9957: Een vlag op je cavalerie: de hexen waarheen ze mag terugtrekken, lichten op. Klik op een ervan. Is er maar één weg, dan trekt de module de eenheid voor je terug.
+
+# done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
+cd642de0: De module zegt ook wanneer een vlag genegeerd mag worden, en biedt met knoppen terrein winnen en doorbraak aan als een handgemeen gewonnen is.
+
+# say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
+4cd11bf1: Er viel niets meer te bevechten, dus het gevecht eindigde vanzelf, en je beurt ook. Kunnen eenheden nog vechten en wil je stoppen, druk dan op <b>Gevecht beëindigen</b>.
+
+# say: Battle again with all three units, and remove at least 2 British blocks in all.
+0d60d2f7: Vecht opnieuw met alle drie eenheden en verwijder in totaal minstens 2 Britse blokken.
+
+# hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
+29932fee: Vuur eerst met de voetartillerie: de cavalerie kan een eenheid die door een vlag is weggeduwd niet meer aanvallen.
+
+# success: Click the unit, click the target, roll: every battle in the module works this way.
+3f70d9de: Klik op de eenheid, klik op het doel, gooi: zo werkt elk gevecht in de module.

@@ -1,0 +1,37 @@
+# Lesson army-04 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Prussians: Iron Will
+d582eaf7: Los prusianos: Voluntad de hierro
+
+# rules: Using the module: Army expansions
+1227c65a: Cómo usar el módulo: Expansiones de ejércitos
+
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
+2330b1ee: Los <b>prusianos</b> tienen fichas de <b>Voluntad de hierro</b> (junto al campo de batalla, con las demás fichas). Cuando salen banderas
+
+# say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
+d8616eba: contra una unidad prusiana, cada ficha gastada ignora una bandera más. Los franceses mueven primero: su infantería de línea
+
+# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+c5ddfbd8: ataca a la tuya. Pulsa <b>Resistir y combatir</b> para dejarles tirar.
+
+# say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
+0fc64ee6: Una bandera: el módulo pregunta si tu unidad la ignora. Pulsa el botón que gasta una ficha de <b>Voluntad de hierro</b>.
+
+# done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
+6add1a95: Tu unidad mantiene su posición y la ficha se gasta: el número junto a las fichas baja.
+
+# say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
+4016f399: Una unidad que mantiene su posición tras un cuerpo a cuerpo replica: haz clic en el dado sobre la unidad francesa (o en su botón).
+
+# say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
+3cc5e688: El mismo ataque otra vez, con dados nuevos: si salen banderas, decide si tu unidad aguanta con Voluntad de hierro o se
+
+# say: back and keeps the counters.
+6ce8c74d: retira y conserva las fichas.
+
+# hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
+387093d9: Las fichas de Voluntad de hierro son pocas y no vuelven: guárdalas para una unidad que deba aguantar.
+
+# success: Iron Will: the Prussians hold where others fall back.
+33f2dc2e: Voluntad de hierro: los prusianos aguantan donde otros se retiran.

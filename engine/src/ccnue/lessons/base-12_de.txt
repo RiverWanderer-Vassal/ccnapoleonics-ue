@@ -1,0 +1,25 @@
+# Lesson base-12 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Combined Arms
+1aae0703: Verbundene Waffen
+
+# rules: Rule book (6th printing), pages 19–20
+e72c854f: Regelheft (6. Druck), Seiten 19–20
+
+# say: Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: <b>Combined Arms</b>.
+ec8979b9: Deine Linieninfanterie und deine Fußartillerie haben beide Befehl. Greift Infanterie oder Kavallerie im Nahkampf an, darf eine Artillerieeinheit mit Befehl, die auf dasselbe Ziel schießen könnte, sich dem Angriff anschließen: <b>Verbundene Waffen</b>.
+
+# say: Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press <b>Battle!</b>
+3393de4b: Klicke deine Linieninfanterie an, dann die britische Linieninfanterie. Kreuze deine Fußartillerie an, damit sie sich dem Angriff anschließt, dann drücke <b>Kampf!</b>
+
+# done: The artillery's dice were rolled with the infantry's, as one attack. Both units have now battled.
+51161f09: Die Würfel der Artillerie wurden mit denen der Infanterie als ein Angriff gewürfelt. Beide Einheiten haben jetzt gekämpft.
+
+# say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
+9ec6e59d: Die britische Einheit hat ihr Feld verlassen, also darf deine Infanterie <b>Gelände gewinnen</b>: Klicke das Feld an, um vorzurücken, oder drücke <b>Stehen bleiben</b>. Die Artillerie bleibt, wo sie ist.
+
+# say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
+fd705e99: Greife erneut mit Verbundenen Waffen an und entferne mindestens 2 Blöcke von der britischen Linieninfanterie.
+
+# success: More dice in one attack: that is what Combined Arms is for.
+c71c9f06: Mehr Würfel in einem Angriff: Dafür sind Verbundene Waffen da.

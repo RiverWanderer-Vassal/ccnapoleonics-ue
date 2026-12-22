@@ -1,0 +1,52 @@
+# Lesson base-01 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The battlefield
+a77d52dd: Le champ de bataille
+
+# rules: Rule book (6th printing), pages 2–6
+3526e04a: Livret de règles (6e édition), pages 2–6
+
+# say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.
+a95e845d: Bienvenue. Vous commandez les <b>Français</b>, en bas du champ de bataille ; les Britanniques sont en haut.
+
+# say: This first lesson is a tour of the battlefield: press <b>Next</b> to continue.
+c4dc568f: Cette première leçon est une visite du champ de bataille : appuyez sur <b>Suivant</b> pour continuer.
+
+# say: The dotted section lines divide the battlefield into three <b>sections</b>: Left Flank, Center and Right Flank, from <i>your</i> side of the battlefield.
+51e0664a: Les lignes de section en pointillés divisent le champ de bataille en trois <b>sections</b> : flanc gauche, centre et flanc droit, vus de <i>votre</i> côté du champ de bataille.
+
+# say: Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
+c1582642: La plupart des cartes de commandement donnent des ordres aux unités d'une section : la section où se trouve une unité décide donc quelles cartes peuvent lui donner un ordre.
+
+# say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
+3671318b: Voici vos <b>unités</b>. Chaque unité est composée de blocs : elle perd un bloc par touche et est éliminée quand son dernier bloc est retiré.
+
+# say: Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
+51c76a3c: Survolez une unité pour voir sa fenêtre : son mouvement et les dés de combat qu'elle lance.
+
+# say: These are the British units you face.
+b784629b: Voici les unités britanniques qui vous font face.
+
+# say: <b>Line Infantry</b> (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
+eb4b7214: L'<b>infanterie de ligne</b> (4 blocs ici) se déplace d'1 hexagone et peut combattre (l'infanterie légère peut plutôt se déplacer de 2 hexagones sans combattre). Son tir porte à 2 hexagones.
+
+# say: <b>Light Cavalry</b> (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
+ed73cf2f: La <b>cavalerie légère</b> (4 blocs ici) se déplace de 3 hexagones au plus et peut combattre. La cavalerie n'a pas de tir : elle combat seulement au corps à corps, contre une unité ennemie adjacente.
+
+# say: <b>Foot Artillery</b> (3 blocks) has the longest range: up to 5 hexes, with fewer battle dice at longer range.
+7be11b83: L'<b>artillerie à pied</b> (3 blocs) a la plus longue portée : jusqu'à 5 hexagones, avec moins de dés de combat à longue portée.
+
+# say: These are the <b>Leaders</b>. A Leader in the same hex as a unit is attached to it, and that unit may ignore 1 flag.
+4fc7a78d: Voici les <b>chefs</b>. Un chef dans le même hexagone qu'une unité y est rattaché, et cette unité peut ignorer 1 drapeau.
+
+# say: <b>Terrain</b> affects movement and combat: here a Hill, two Forest hexes and a Town. Hover over a terrain hex to see its effects.
+fb718135: Le <b>terrain</b> affecte le mouvement et le combat : ici une colline, deux hexagones de forêt et une ville. Survolez un hexagone de terrain pour voir ses effets.
+
+# say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
+cefa28fb: <b>Victoire :</b> le premier camp à gagner le nombre de bannières de victoire fixé par le scénario (4 ici) l'emporte. Vous gagnez 1 bannière de victoire pour chaque unité ou chef ennemi éliminé (pages 5 et 16).
+
+# say: The <b>Player Aids</b> button at the bottom right opens the full reference charts.
+4cad0db7: Le bouton <b>Aides de jeu</b> en bas à droite ouvre les tableaux de référence complets.
+
+# say: Hover over the units, the Leaders and the terrain hexes to see their details. Press <b>Finish</b> when you are ready.
+bded8375: Survolez les unités, les chefs et les hexagones de terrain pour voir leurs détails. Appuyez sur <b>Terminer</b> quand vous êtes prêt.

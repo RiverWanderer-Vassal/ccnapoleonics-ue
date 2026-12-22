@@ -1,0 +1,31 @@
+# Lesson module-08 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Saving, logs and reports
+e5c370d4: 保存、ログ、レポート
+
+# rules: Using the module
+f7505ee2: モジュールの使い方
+
+# say: You never need to save by hand. Every game is <b>logged as it goes</b>, in your Documents folder under <i>C&amp;C Ultimate Edition for Vassal › Napoleonics</i>, one folder for each battle and game: the log, the chat, the battle report and pictures.
+62589116: 手動で保存する必要はありません。すべてのゲームは<b>進行に合わせて記録</b>されます。場所は書類フォルダの<i>C&amp;C Ultimate Edition for Vassal › Napoleonics</i>で、戦闘とゲームごとに1つのフォルダに、ログ、チャット、戦闘レポート、画像が入ります。
+
+# say: In a game, <b>Save and exit…</b> saves the game, a picture of the battlefield and a battle report beside the log, then closes it.
+3e56834f: ゲーム中の<b>保存して終了…</b>は、ゲームと戦場の画像と戦闘レポートをログの横に保存し、ゲームを閉じます。
+
+# say: <b>Open a file</b> opens any saved game or log. A log can be played through step by step, to see how a battle went. Games saved with the older Vassal modules (v4 and v5.1) can be converted from the File menu.
+5fcbf926: <b>ファイルを開く</b>は保存したゲームやログを開きます。ログは手順を追って再生でき、戦闘の経過を確認できます。以前のVassalモジュール（v4とv5.1）で保存したゲームは、ファイルメニューから変換できます。
+
+# say: <b>Report a game</b> turns a finished game into a battle report: the result, the story of the battle and pictures. Open it now.
+af65aff1: <b>ゲームのレポート</b>は、終了したゲームを戦闘レポートにします：結果、戦闘の経過、画像。今開いてください。
+
+# todo: Click <b>Report a game</b>, lit in the window.
+d6b0c4d8: ウィンドウで光っている<b>ゲームのレポート</b>をクリックしてください。
+
+# done: Choose a finished game to report, or close it for now.
+1fb654f8: レポートする終了済みのゲームを選ぶか、今は閉じてください。
+
+# say: Open <b>Report a game</b> once more, then press <b>Finish</b>.
+20625e0f: もう一度<b>ゲームのレポート</b>を開き、<b>終了</b>を押してください。
+
+# success: Your games are kept, and easy to share.
+46f2b2f8: ゲームは保存され、簡単に共有できます。

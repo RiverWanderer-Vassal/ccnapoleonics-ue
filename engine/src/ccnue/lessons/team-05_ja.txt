@@ -1,0 +1,64 @@
+# Lesson team-05 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Eight players: a Corps Commander
+c2e6fe09: 8人：軍団長
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: モジュールの使い方：4～8人用EPIC
+
+# say: With <b>8 players</b> each section has a Corps Commander and the Commander in Chief only chooses and hands out the
+6f721e84: <b>8人</b>では、各セクションに軍団長がいて、総司令官はカードを選んで配るだけです。
+
+# say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
+fc47ede9: あなたは<b>中央軍団長</b>です。<b>戦術家カード</b>は自分のものです：各指揮官は、自分の席が記された自分のカードを持ち、
+
+# say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
+1502acd8: プレイします。総司令官の命令カードは裏しか見えません。
+
+# say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
+c6937266: このターン、総司令官は2枚のカードを左翼と右翼の軍団長に渡し、彼らは命令を出し終えました。
+
+# say: their orders. You got none, so you may roll for <b>initiative</b>.
+3b0ea66c: あなたは何も受け取らなかったので、<b>イニシアチブ</b>を振れます。
+
+# say: Roll, then order the units the dice give you, in your Center.
+1c595ee8: ダイスを振り、中央でダイスが与えるユニットに命令を出してください。
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: <b>イニシアチブを振る</b>を押し、ダイスが命令する光っているユニットをクリックしてください。
+
+# say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
+2010de0f: 自分のユニット、つまり自分のセクションのユニットを移動させます。ほかの指揮官のユニットなら、モジュールが伝えます。それから
+
+# say: press <b>Finished: over to the Commander in Chief</b>.
+883d2d4b: <b>完了：総司令官へ</b>を押してください。
+
+# todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
+c0f043e1: 歩兵ユニットを移動させ、<b>完了：総司令官へ</b>を押してください。
+
+# done: The log says you have finished; the Commander in Chief ends the movement once all have.
+f9e99cbc: ログに、あなたが完了したと記録されました。全員が完了すると、総司令官が移動を終えます。
+
+# say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
+ff43f34e: 自分の戦術家カードは、2人用のゲームと同じく、その時点が来たらプレイします：そのボタンはあなただけのものです。
+
+# say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
+9190ed1e: ターンの終わりには、戦術家カードを持つ各指揮官がターン終了ウィンドウで<b>完了</b>を押し、
+
+# say: the Commander in Chief closes it.
+ff9b74ba: 総司令官がそれを閉じます。
+
+# say: Your initiative again (the dice will differ): roll, order the units the dice give you, move one, and press
+630b54c5: 再びあなたのイニシアチブです（ダイスは前と変わります）：振って、ダイスが与えるユニットに命令を出し、1つを移動させて、
+
+# say: <b>Finished</b>.
+49d62368: <b>完了</b>を押してください。
+
+# hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
+455a95d2: イニシアチブを振ります。自分のユニットがないシンボルは自動でパスされます。
+
+# hint: Move a unit, then press Finished.
+a19f5dd4: ユニットを移動させ、完了を押します。
+
+# success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.
+81a58929: カードのない軍団長のターンです：イニシアチブ、自分のユニット、そして完了。

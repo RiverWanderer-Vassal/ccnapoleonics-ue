@@ -1,0 +1,37 @@
+# Lesson base-07 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Flags and retreats
+4de1c138: 旗と退却
+
+# rules: Rule book (6th printing), pages 13–14
+fda80e22: ルールブック（第6刷）、13～14ページ
+
+# say: It is the British turn: their Line Infantry has attacked your Line Infantry in melee. Look at the dice: each <b>flag</b> forces the unit to retreat 1 hex towards its own side of the battlefield.
+86f0d5a3: イギリス軍のターンです：敵の戦列歩兵が、あなたの戦列歩兵を白兵戦で攻撃しました。ダイスを見てください：<b>旗</b>1つごとに、ユニットは自軍の側へ1ヘクス退却します。
+
+# say: The attack scored a hit with a Leader in the hex, so the British also rolled a <b>Leader casualty check</b> for Delaborde (the 2 dice below it): he survives.
+416b4af3: 指揮官のいるヘクスに命中が出たので、イギリス軍はDelabordeについて<b>指揮官損害判定</b>も振りました（下の2個のダイス）：彼は無事です。
+
+# say: Your unit may ignore 1 flag because a <b>Leader</b> is attached to it, and 1 more because it is <b>supported</b>: 2 friendly units are adjacent to it. Press <b>Ignore 1 flag</b>.
+a917ea41: このユニットは、<b>指揮官</b>が付属しているので旗を1つ、さらに<b>支援</b>を受けている（味方ユニット2つが隣接している）のでもう1つ無視できます。<b>旗1を無視</b>を押してください。
+
+# done: A flag that is ignored has no effect. A flag that is not ignored is a retreat: 1 hex for each flag.
+0b92efc2: 無視した旗には効果がありません。無視しない旗は退却になります：旗1つにつき1ヘクスです。
+
+# say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
+6ab6c2ac: このユニットはヘクスを保持したので<b>反撃</b>できます。<b>反撃する</b>を押してください。
+
+# done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
+519d552d: イギリス軍ユニットには隣接する味方ユニットも指揮官もいなかったので、あなたが出した旗を1つも無視できませんでした。
+
+# say: A unit retreats towards its own baseline. If it cannot retreat, because of the battlefield edge, impassable terrain or other units in the way, it loses 1 block for each hex it cannot retreat.
+8c554d71: ユニットは自軍のベースラインの方へ退却します。戦場の端、通行不能な地形、途中のほかのユニットのために退却できない場合は、退却できないヘクス1つにつきブロックを1つ失います。
+
+# say: The British Light Infantry stands on its own baseline, with nowhere to retreat to.
+f7cc8320: イギリス軽歩兵は自軍のベースライン上にいて、退却する場所がありません。
+
+# say: In your turn, attack the British Light Infantry on the edge with your Light Cavalry: every flag you roll costs it a block. Remove at least 1 block from it.
+9d46588c: 自分のターンに、端にいるイギリス軽歩兵を軽騎兵で攻撃してください：出した旗1つごとにブロックを1つ失わせます。ブロックを1つ以上取り除いてください。
+
+# success: It could not retreat, so the flag cost it a block too.
+4b3df0fe: 退却できなかったので、旗でもブロックを失いました。

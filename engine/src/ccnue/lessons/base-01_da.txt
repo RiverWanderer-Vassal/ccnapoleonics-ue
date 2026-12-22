@@ -1,0 +1,52 @@
+# Lesson base-01 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The battlefield
+a77d52dd: Slagmarken
+
+# rules: Rule book (6th printing), pages 2–6
+3526e04a: Regelbog (6. oplag), side 2–6
+
+# say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.
+a95e845d: Velkommen. Du fører <b>Frankrig</b> nederst på slagmarken; briterne står øverst.
+
+# say: This first lesson is a tour of the battlefield: press <b>Next</b> to continue.
+c4dc568f: Denne første lektion er en rundvisning på slagmarken: tryk på <b>Næste</b> for at fortsætte.
+
+# say: The dotted section lines divide the battlefield into three <b>sections</b>: Left Flank, Center and Right Flank, from <i>your</i> side of the battlefield.
+51e0664a: De stiplede sektionslinjer deler slagmarken i tre <b>sektioner</b>: venstre fløj, centrum og højre fløj, set fra <i>din</i> side af slagmarken.
+
+# say: Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
+c1582642: De fleste kommandokort giver ordre til enheder i én sektion, så den sektion, en enhed står i, afgør, hvilke kort der kan give den ordre.
+
+# say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
+3671318b: Dette er dine <b>enheder</b>. Hver enhed består af klodser: den mister en klods for hver træffer og er elimineret, når dens sidste klods fjernes.
+
+# say: Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
+51c76a3c: Hold musen over en enhed for at se dens pop-up: dens bevægelse og de kampterninger, den slår.
+
+# say: These are the British units you face.
+b784629b: Dette er de britiske enheder, du står over for.
+
+# say: <b>Line Infantry</b> (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
+eb4b7214: <b>Linjeinfanteri</b> (4 klodser her) rykker 1 felt og kan kæmpe (let infanteri kan i stedet rykke 2 felter uden at kæmpe). Dets fjernkamp rækker 2 felter.
+
+# say: <b>Light Cavalry</b> (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
+ed73cf2f: <b>Let kavaleri</b> (4 klodser her) rykker op til 3 felter og kan kæmpe. Kavaleri har ingen fjernkamp: det kæmper kun i nærkamp mod en tilstødende fjendtlig enhed.
+
+# say: <b>Foot Artillery</b> (3 blocks) has the longest range: up to 5 hexes, with fewer battle dice at longer range.
+7be11b83: <b>Fodartilleri</b> (3 klodser) har den længste rækkevidde: op til 5 felter, med færre kampterninger på længere afstand.
+
+# say: These are the <b>Leaders</b>. A Leader in the same hex as a unit is attached to it, and that unit may ignore 1 flag.
+4fc7a78d: Dette er <b>lederne</b>. En leder i samme felt som en enhed er tilknyttet den, og den enhed kan ignorere 1 flag.
+
+# say: <b>Terrain</b> affects movement and combat: here a Hill, two Forest hexes and a Town. Hover over a terrain hex to see its effects.
+fb718135: <b>Terræn</b> påvirker bevægelse og kamp: her en bakke, to skovfelter og en by. Hold musen over et terrænfelt for at se dets virkninger.
+
+# say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
+cefa28fb: <b>Sejr:</b> den side, der først får det antal sejrsbannere, scenariet fastsætter (4 her), vinder. Du får 1 sejrsbanner for hver fjendtlig enhed eller leder, der elimineres (side 5 og 16).
+
+# say: The <b>Player Aids</b> button at the bottom right opens the full reference charts.
+4cad0db7: Knappen <b>Spillerhjælp</b> nederst til højre åbner de fulde oversigtskort.
+
+# say: Hover over the units, the Leaders and the terrain hexes to see their details. Press <b>Finish</b> when you are ready.
+bded8375: Hold musen over enhederne, lederne og terrænfelterne for at se detaljerne. Tryk på <b>Afslut</b>, når du er klar.

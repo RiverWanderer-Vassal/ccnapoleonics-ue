@@ -1,0 +1,37 @@
+# Lesson base-07 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Flags and retreats
+4de1c138: Drapeaux et retraites
+
+# rules: Rule book (6th printing), pages 13–14
+fda80e22: Livret de règles (6e édition), pages 13–14
+
+# say: It is the British turn: their Line Infantry has attacked your Line Infantry in melee. Look at the dice: each <b>flag</b> forces the unit to retreat 1 hex towards its own side of the battlefield.
+86f0d5a3: C'est le tour britannique : leur infanterie de ligne a attaqué votre infanterie de ligne au corps à corps. Regardez les dés : chaque <b>drapeau</b> force l'unité à battre en retraite d'1 hexagone vers son propre côté du champ de bataille.
+
+# say: The attack scored a hit with a Leader in the hex, so the British also rolled a <b>Leader casualty check</b> for Delaborde (the 2 dice below it): he survives.
+416b4af3: L'attaque a infligé une touche avec un chef dans l'hexagone : les Britanniques ont donc aussi lancé un <b>test de perte du chef</b> pour Delaborde (les 2 dés en dessous) : il survit.
+
+# say: Your unit may ignore 1 flag because a <b>Leader</b> is attached to it, and 1 more because it is <b>supported</b>: 2 friendly units are adjacent to it. Press <b>Ignore 1 flag</b>.
+a917ea41: Votre unité peut ignorer 1 drapeau parce qu'un <b>chef</b> lui est rattaché, et 1 de plus parce qu'elle est <b>soutenue</b> : 2 unités amies lui sont adjacentes. Appuyez sur <b>Ignorer 1 drapeau</b>.
+
+# done: A flag that is ignored has no effect. A flag that is not ignored is a retreat: 1 hex for each flag.
+0b92efc2: Un drapeau ignoré n'a aucun effet. Un drapeau non ignoré est une retraite : 1 hexagone par drapeau.
+
+# say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
+6ab6c2ac: Votre unité a tenu son hexagone : elle peut donc <b>riposter</b>. Appuyez sur <b>Riposter</b>.
+
+# done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
+519d552d: L'unité britannique n'avait ni unité amie adjacente ni chef : elle ne pouvait ignorer aucun des drapeaux que vous avez obtenus.
+
+# say: A unit retreats towards its own baseline. If it cannot retreat, because of the battlefield edge, impassable terrain or other units in the way, it loses 1 block for each hex it cannot retreat.
+8c554d71: Une unité bat en retraite vers sa propre ligne de base. Si elle ne peut pas reculer, à cause du bord du champ de bataille, d'un terrain infranchissable ou d'autres unités sur son chemin, elle perd 1 bloc par hexagone de retraite impossible.
+
+# say: The British Light Infantry stands on its own baseline, with nowhere to retreat to.
+f7cc8320: L'infanterie légère britannique se tient sur sa propre ligne de base, sans nulle part où reculer.
+
+# say: In your turn, attack the British Light Infantry on the edge with your Light Cavalry: every flag you roll costs it a block. Remove at least 1 block from it.
+9d46588c: À votre tour, attaquez l'infanterie légère britannique au bord avec votre cavalerie légère : chaque drapeau obtenu lui coûte un bloc. Retirez-lui au moins 1 bloc.
+
+# success: It could not retreat, so the flag cost it a block too.
+4b3df0fe: Elle ne pouvait pas reculer : le drapeau lui a donc coûté un bloc de plus.

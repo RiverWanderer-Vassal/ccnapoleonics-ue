@@ -1,0 +1,58 @@
+# Lesson alpha-00 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The 12 Days of Christmas
+6d5db418: Les 12 jours de Noël
+
+# rules: Using the module
+f7505ee2: Utiliser le module
+
+# say: Welcome to the <b>12 Days of Christmas</b> trial. Christmas Eve is for these lessons. From Christmas Day, each
+90de595f: Bienvenue dans l'essai des <b>12 jours de Noël</b>. Le réveillon de Noël est consacré à ces leçons. Dès le jour de Noël, chaque
+
+# say: day opens a game box, from the Base Game to the Grand Battles, with a Community battle for the same army. From
+3b7b3eb8: jour ouvre une boîte du jeu, du jeu de base aux Grand Battles, avec une bataille de la communauté pour la même armée. À partir
+
+# say: the ninth day come Community battles from every designer.
+d775cacb: du neuvième jour arrivent les batailles de la communauté de tous les concepteurs.
+
+# say: Each day opens at midnight in Lapland (10 pm the evening before in the UK), once you have finished a battle of
+a524c096: Chaque jour ouvre à minuit en Laponie (22 h la veille au Royaume-Uni), une fois que vous avez terminé une bataille
+
+# say: the day before. Missed a day? Each battle you finish opens the next one, so you can catch up.
+6a7a8413: du jour précédent. Un jour manqué ? Chaque bataille terminée ouvre la suivante : vous pouvez rattraper votre retard.
+
+# say: The browser lists every battle of the 12 days, by day. A battle shows in full once its day opens. <b>Roliça</b>
+dd52fb40: Le navigateur de scénarios liste toutes les batailles des 12 jours, par jour. Une bataille s'affiche en entier dès que son jour ouvre. <b>Roliça</b>
+
+# say: shows in full now, for the lessons, and starts on Christmas Day.
+253cb12c: s'affiche déjà en entier, pour les leçons, et commence le jour de Noël.
+
+# say: The <b>12 Days of Christmas</b> window opens when the module starts, with your calendar. <b>Tools › Alpha
+f8c51d65: La fenêtre des <b>12 jours de Noël</b> s'ouvre au démarrage du module, avec votre calendrier. <b>Outils › Alpha
+
+# say: access…</b> opens it again. Sign in with Discord so your progress is kept (until 6 April 2027).
+4cef375f: access…</b> la rouvre. Connectez-vous avec Discord pour conserver votre progression (jusqu'au 6 avril 2027).
+
+# say: Before a battle that uses something new, the module offers its short lesson first.
+1362c73e: Avant une bataille qui utilise quelque chose de nouveau, le module vous propose d'abord sa courte leçon.
+
+# say: <b>Please tell us what you find.</b> The lessons show you how, and <b>Help › Report an issue…</b> works at any time.
+7f839719: <b>Dites-nous ce que vous trouvez.</b> Les leçons vous montrent comment, et <b>Aide › Signaler un problème…</b> fonctionne à tout moment.
+
+# say: Playing in another language? If a translation is wrong, choose <b>Translation</b> in Feedback… or Report an
+21926bbb: Vous jouez dans une autre langue ? Si une traduction est fausse, choisissez <b>Traduction</b> dans Commentaires… ou Signaler un
+
+# say: issue…, copy the words as shown and write how they should read. Please write everything else in English.
+3ba0863f: problème…, copiez les mots tels qu'ils s'affichent et écrivez comment ils devraient se lire. Écrivez tout le reste en anglais, s'il vous plaît.
+
+# say: Type <i>Epic</i> in the browser's <b>Search</b> box to find the Epic battles of the 12 days, then press
+11b4fa71: Tapez <i>Epic</i> dans la case <b>Rechercher</b> du navigateur pour trouver les batailles Epic des 12 jours, puis appuyez sur
+
+# say: <b>Finish</b>. The next lessons show you round the browser, the battlefield and your first battle.
+874fb623: <b>Terminer</b>. Les leçons suivantes vous font découvrir le navigateur, le champ de bataille et votre première bataille.
+
+# hint: The Search box is at the top of the list on the left.
+29b0e0d1: La case Rechercher est en haut de la liste, à gauche.
+
+# success: That's the trial in a nutshell. Enjoy the 12 days, and thank you for testing.
+e5979ec1: Voilà l'essai en bref. Profitez bien des 12 jours, et merci de tester.

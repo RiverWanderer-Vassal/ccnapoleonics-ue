@@ -1,0 +1,64 @@
+# Lesson base-06 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Melee
+e00694b1: Nærkamp
+
+# rules: Rule book (6th printing), pages 11–12
+2c346349: Regelbog (6. oplag), side 11–12
+
+# say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+ff973604: Dit linjeinfanteri, lette kavaleri og fodartilleri har fået ordre. Infanteriet og kavaleriet står hver især op ad en britisk enhed. I <b>nærkamp</b> angriber en beordret enhed en fjendtlig enhed i et tilstødende felt.
+
+# say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+84b13db9: Infanteri og kavaleri slår 1 kampterning for hver klods i nærkamp plus en eventuel bonus på enhedens kort. Bevægelse mindsker ikke nærkampsterningerne.
+
+# say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+e73fd156: Først skyder dit <b>fodartilleri</b> som i sidste lektion: klik på det og så på det britiske linjeinfanteri foran dit lette kavaleri. Slå så: klik på terningen på målet.
+
+# done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+af8642d1: Kun skud: målet kæmper ikke tilbage. En artillerienhed, der har kæmpet, kan ikke også støtte kavaleriets nærkamp (kombinerede våben), så kavaleriet angriber alene nedenfor.
+
+# say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+57b3d09e: Nu nærkampen: klik på din enhed med linjeinfanteri, og klik så på den tilstødende britiske enhed med linjeinfanteri for at angribe den.
+
+# done: The attack is set up: the die on the British unit shows how many dice you will roll.
+035934c9: Angrebet er sat op: terningen på den britiske enhed viser, hvor mange terninger du slår.
+
+# say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+4d642a93: Slå dit angreb: klik på terningen på den britiske enhed (eller tryk på <b>Klar: slå</b>).
+
+# done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+667e10c3: Den britiske enhed holdt sit felt: den blev hverken elimineret eller tvunget tilbage.
+
+# say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+a6702cd0: Så den <b>kæmper tilbage</b>: en enhed, der angribes i nærkamp og holder sit felt, slår straks sine egne nærkampsterninger mod angriberen. Tryk på <b>Fortsæt</b> for at se dens slag.
+
+# done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+4c0a2824: Slaget for at kæmpe tilbage går mod dit linjeinfanteri. Hold musen over en enhed for at se dens nærkampsterninger og hvad der mindsker dem.
+
+# say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+a7495f73: Kavaleri har ingen fjernkamp: det kæmper kun i nærkamp. Angrib det britiske linjeinfanteri foran dit lette kavaleri, og slå så.
+
+# done: The British unit held its hex, so it battles back.
+3f49171e: Den britiske enhed holdt sit felt, så den kæmper tilbage.
+
+# say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+248517ee: Tryk på <b>Fortsæt</b> for at se briternes slag mod dit lette kavaleri, når de kæmper tilbage.
+
+# done: It rolled a flag.
+ca73f6e2: Den slog et flag.
+
+# say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+ab9f3c31: Flaget tvinger dit lette kavaleri 1 felt tilbage mod din egen baglinje. Klik på et af de oplyste felter.
+
+# done: Flags and retreats are the next lesson.
+7ff4a931: Flag og tilbagetog er næste lektion.
+
+# say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+089c06c3: Når ingen af dine beordrede enheder har mere at kæmpe mod, er kampen slut, og det samme er din tur. Ellers trykker du på <b>Afslut kamp</b>, når du er færdig.
+
+# say: Attack again with both units, and remove at least 1 block from each British unit.
+f43cd075: Angrib igen med begge enheder, og fjern mindst 1 klods fra hver britisk enhed.
+
+# success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.
+5ea2d084: Begge britiske enheder mistede en klods. I en nærkamp vinder den side, der slår flest træffere, som regel.

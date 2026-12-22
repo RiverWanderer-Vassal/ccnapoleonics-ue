@@ -1,0 +1,28 @@
+# Lesson base-15 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: combat
+01282eac: Tactiekkaarten: gevecht
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: Regelboek (6e druk), pagina's 25–27
+
+# say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
+cdf8afc8: <b>Tactiekkaarten</b> noemen geen sectie: elk geeft overal op het slagveld bevelen aan eenheden van één soort, of voor één doel, en geeft ze een bonus. Beweeg over elke kaart in je hand om hem te lezen.
+
+# say: <b>Fire and Hold</b> orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
+733c3f4e: <b>Vuren en standhouden</b> geeft een bevel aan maximaal 4 infanterie- of artillerie-eenheden die niet naast de vijand staan: ze mogen niet bewegen en vuren met 1 dobbelsteen extra. Speel Vuren en standhouden.
+
+# done: You have only 3 infantry and artillery units, so all of them were ordered at once. There is no movement under Fire and Hold: combat comes straight away.
+d67532bb: Je hebt maar 3 infanterie- en artillerie-eenheden, dus ze kregen allemaal tegelijk een bevel. Onder Vuren en standhouden is er geen beweging: het gevecht volgt meteen.
+
+# say: Fire with both units at the British infantry in front of them.
+cade50aa: Vuur met beide eenheden op de Britse infanterie voor hen.
+
+# done: Each rolled 1 more die than usual. The other combat cards: <b>Cavalry Charge</b> (cavalry battle with 1 more die all turn), <b>Bayonet Charge</b> (infantry may move 2 hexes and still melee, but may not fire), <b>Bombard</b> (artillery move up to 3 hexes, or stay and battle with 2 more dice) and <b>Give Them the Cold Steel</b> (every unit adjacent to the enemy melees with 1 more die, without moving first).
+7efccb9c: Elk gooide 1 dobbelsteen meer dan gewoonlijk. De andere gevechtskaarten: <b>Cavaleriecharge</b> (cavalerie vecht de hele beurt met 1 dobbelsteen extra), <b>Bajonetcharge</b> (infanterie mag 2 hexen bewegen en toch handgemeen aangaan, maar niet vuren), <b>Bombardement</b> (artillerie beweegt tot 3 hexen, of blijft staan en vecht met 2 dobbelstenen extra) en <b>Geef ze het koude staal</b> (elke eenheid naast de vijand gaat handgemeen aan met 1 dobbelsteen extra, zonder eerst te bewegen).
+
+# say: Play Cavalry Charge and attack a British unit with your Light Cavalry. Remove at least 1 block.
+93236f42: Speel Cavaleriecharge en val met je lichte cavalerie een Britse eenheid aan. Verwijder minstens 1 blok.
+
+# success: Cavalry Charge gives your cavalry the extra die in melee.
+143c200f: Cavaleriecharge geeft je cavalerie de extra dobbelsteen in handgemeen.

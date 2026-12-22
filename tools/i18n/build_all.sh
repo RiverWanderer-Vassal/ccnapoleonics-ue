@@ -5,5 +5,6 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -f gmt/en.gmt.json ] || bash ../get-scenarios.sh
+python3 check_coverage.py   # no text without a translation, none left to an English fallback in the code
 for l in da de en es fr it ja ko nl pl zh; do CCN_REQUIRE_GMT=1 python3 write_props.py $l $l.json >/dev/null; done
 echo "wrote $(ls ../../engine/src/ccnue/i18n/ccnue_??.properties | wc -l) language files"

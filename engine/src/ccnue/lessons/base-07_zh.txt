@@ -1,0 +1,37 @@
+# Lesson base-07 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Flags and retreats
+4de1c138: 旗与撤退
+
+# rules: Rule book (6th printing), pages 13–14
+fda80e22: 规则书（第 6 次印刷），第 13–14 页
+
+# say: It is the British turn: their Line Infantry has attacked your Line Infantry in melee. Look at the dice: each <b>flag</b> forces the unit to retreat 1 hex towards its own side of the battlefield.
+86f0d5a3: 现在是英军回合：他们的战列步兵在近战中攻击了你的战列步兵。看看骰子：每面<b>旗</b>迫使部队向己方战场一侧撤退 1 格。
+
+# say: The attack scored a hit with a Leader in the hex, so the British also rolled a <b>Leader casualty check</b> for Delaborde (the 2 dice below it): he survives.
+416b4af3: 这次攻击造成了命中，且该格有将领，因此英军还为 Delaborde 掷了<b>将领伤亡检定</b>（下方的 2 颗骰子）：他幸免于难。
+
+# say: Your unit may ignore 1 flag because a <b>Leader</b> is attached to it, and 1 more because it is <b>supported</b>: 2 friendly units are adjacent to it. Press <b>Ignore 1 flag</b>.
+a917ea41: 你的部队因有<b>将领</b>附属可以忽略 1 面旗，又因<b>受到支援</b>（有 2 个友军部队与它相邻）可以再忽略 1 面。按<b>忽略1面旗</b>。
+
+# done: A flag that is ignored has no effect. A flag that is not ignored is a retreat: 1 hex for each flag.
+0b92efc2: 被忽略的旗不产生效果。未被忽略的旗就是撤退：每面旗撤退 1 格。
+
+# say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
+6ab6c2ac: 你的部队守住了所在格，因此可以<b>反击</b>。按<b>反击</b>。
+
+# done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
+519d552d: 英军部队没有相邻的友军部队，也没有将领，因此无法忽略你掷出的任何一面旗。
+
+# say: A unit retreats towards its own baseline. If it cannot retreat, because of the battlefield edge, impassable terrain or other units in the way, it loses 1 block for each hex it cannot retreat.
+8c554d71: 部队向己方底线撤退。如果由于战场边缘、不可通行的地形或其他部队阻挡而无法撤退，每有 1 格无法撤退就失去 1 个方块。
+
+# say: The British Light Infantry stands on its own baseline, with nowhere to retreat to.
+f7cc8320: 英军轻步兵就站在自己的底线上，无处可退。
+
+# say: In your turn, attack the British Light Infantry on the edge with your Light Cavalry: every flag you roll costs it a block. Remove at least 1 block from it.
+9d46588c: 在你的回合，用你的轻骑兵攻击边缘上的英军轻步兵：你掷出的每面旗都会让它失去一个方块。从它身上至少移除 1 个方块。
+
+# success: It could not retreat, so the flag cost it a block too.
+4b3df0fe: 它无法撤退，所以旗也让它失去了一个方块。

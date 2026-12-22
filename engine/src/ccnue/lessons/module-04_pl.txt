@@ -1,0 +1,76 @@
+# Lesson module-04 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The game window
+38a8c3f6: Okno gry
+
+# rules: Using the module
+f7505ee2: Korzystanie z modułu
+
+# say: This is a game window, with a small practice battlefield. You command the <b>French</b> at the bottom; the British are at the top. The battlefield is the large area in the middle.
+2f22f0fe: To jest okno gry z małym polem bitwy do ćwiczeń. Dowodzisz stroną <b>Francja</b> na dole; Brytyjczycy są na górze. Pole bitwy to duży obszar pośrodku.
+
+# say: The line above the battlefield always says what to do next.
+602c0e0f: Wiersz nad polem bitwy zawsze mówi, co robić dalej.
+
+# say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its pop-up shows how it moves and battles.
+20df4548: Twoje <b>karty rozkazu</b> są na ręce. Najedź na dowolną jednostkę na polu bitwy: jej okienko pokazuje, jak się porusza i walczy.
+
+# todo: Move the pointer over any block on the battlefield and keep it still for a moment.
+25f2870a: Najedź wskaźnikiem na dowolny blok na polu bitwy i przytrzymaj go chwilę nieruchomo.
+
+# done: Hovering works on units, Leaders, terrain, cards and objectives. How much it shows is a Display choice.
+842f9783: Najeżdżanie działa na jednostkach, dowódcach, terenie, kartach i celach. Ile pokazuje, wybierasz w Wyświetlaniu.
+
+# say: The buttons down the right edge of the battlefield are the <b>map buttons</b>. Zoom in with <b>+</b> (or Ctrl/Cmd + scroll wheel; drag the battlefield to move it).
+2c9cde36: Przyciski wzdłuż prawej krawędzi pola bitwy to <b>przyciski mapy</b>. Przybliż przyciskiem <b>+</b> (albo Ctrl/Cmd + kółko myszy; pole bitwy przesuwasz, przeciągając je).
+
+# todo: Click <b>+</b>, the top button down the right edge of the battlefield.
+4b54ad23: Kliknij <b>+</b>, górny przycisk wzdłuż prawej krawędzi pola bitwy.
+
+# done: Zoomed in.
+4f994879: Przybliżone.
+
+# say: The third button shows the <b>whole battlefield</b> again.
+1cd7948c: Trzeci przycisk znów pokazuje <b>całe pole bitwy</b>.
+
+# todo: Click the third button down the right edge of the battlefield.
+6ddaff72: Kliknij trzeci przycisk wzdłuż prawej krawędzi pola bitwy.
+
+# done: The one below it puts the battlefield in a window of its own, for a second screen. To bring it back, click <b>Put it back here</b> in the main window.
+a41280a1: Przycisk pod nim przenosi pole bitwy do osobnego okna, na drugi ekran. Aby je przywrócić, kliknij <b>Przywróć tutaj</b> w oknie głównym.
+
+# say: The eye is the <b>line of sight</b> tool: click it, then drag from one hex to another. The line is blue where the view is clear and red where it is blocked. Try it.
+4a3d2104: Oko to narzędzie <b>linii wzroku</b>: kliknij je, a potem przeciągnij z jednego heksu na inny. Linia jest niebieska, gdzie widok jest wolny, a czerwona, gdzie jest zasłonięty. Spróbuj.
+
+# todo: Click the eye button down the right edge of the battlefield, then drag from one hex to another.
+6b8c570e: Kliknij przycisk z okiem wzdłuż prawej krawędzi pola bitwy, a potem przeciągnij z jednego heksu na inny.
+
+# done: Click the eye again to put it away.
+f6c3a933: Kliknij oko ponownie, by je schować.
+
+# say: <b>Display…</b> holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, the pop-ups, animations, sounds. Open it and have a look.
+09c7421f: <b>Wyświetlanie…</b> zawiera wszystkie opcje wyglądu pola bitwy w tej grze: bloki czy figurki, pole bitwy 3D, okienka, animacje, dźwięki. Otwórz je i rozejrzyj się.
+
+# todo: Click <b>Display…</b>, under the battle log on the right.
+13172e83: Kliknij <b>Wyświetlanie…</b> pod dziennikiem bitwy po prawej.
+
+# done: A choice made here is for this game; the defaults for new games are this module's own settings, in {settings}.
+a2d8382f: Wybór dokonany tutaj dotyczy tej gry; domyślne ustawienia nowych gier to ustawienia tego modułu w {settings}.
+
+# say: <b>More…</b> holds the rest: the player aids, the game's options, the battlefield in its own window, and more.
+4d177a3c: <b>Więcej…</b> zawiera resztę: pomoce gracza, opcje gry, pole bitwy w osobnym oknie i nie tylko.
+
+# todo: Click <b>More…</b>, under the battle log on the right.
+62643580: Kliknij <b>Więcej…</b> pod dziennikiem bitwy po prawej.
+
+# say: The curly arrows at the bottom right: the left one takes back your last action (Ctrl/Cmd + Z does the same, and so does <b>◀ Back</b> among the action buttons); the right one puts it back. An action that showed new information, such as a dice roll or a card drawn, can't be taken back. You will use them in the next lesson.
+e3c7380b: Zakręcone strzałki w prawym dolnym rogu: lewa cofa twoją ostatnią akcję (to samo robi Ctrl/Cmd + Z oraz <b>◀ Wstecz</b> wśród przycisków akcji); prawa ją przywraca. Akcji, która odkryła nowe informacje, np. rzutu kośćmi lub dobranej karty, nie można cofnąć. Użyjesz ich w następnej lekcji.
+
+# say: <b>Turn rules off…</b> is Manual: for fixing something by hand, as at the table.
+53d40c07: <b>Wyłącz zasady…</b> to tryb ręczny: do poprawiania czegoś ręcznie, jak przy stole.
+
+# say: Look around as long as you like: hover over the units and terrain, zoom, open the menus. Then press <b>Finish</b>.
+7807a0c7: Rozglądaj się, ile chcesz: najeżdżaj na jednostki i teren, przybliżaj, otwieraj menu. Potem naciśnij <b>Zakończ</b>.
+
+# success: Next: playing a turn.
+101dedfa: Dalej: rozgrywanie tury.

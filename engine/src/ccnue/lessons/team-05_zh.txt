@@ -1,0 +1,64 @@
+# Lesson team-05 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Eight players: a Corps Commander
+c2e6fe09: 八人对局：军团长
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: 使用模块：4至8人EPIC
+
+# say: With <b>8 players</b> each section has a Corps Commander and the Commander in Chief only chooses and hands out the
+6f721e84: <b>8人</b>时，每个区域有一名军团长，总司令只负责选择和分发
+
+# say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
+fc47ede9: 卡牌。你是<b>中央军团长</b>。你的<b>战术家卡</b>属于你自己：每名指挥官持有并
+
+# say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
+1502acd8: 打出自己的战术家卡，卡上标有其席位。总司令的命令卡只显示卡背。
+
+# say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
+c6937266: 本回合你的总司令把两张卡交给了左翼和右翼军团长，他们已经下达了
+
+# say: their orders. You got none, so you may roll for <b>initiative</b>.
+3b0ea66c: 命令。你没有拿到卡，所以可以掷骰进行<b>主动</b>行动。
+
+# say: Roll, then order the units the dice give you, in your Center.
+1c595ee8: 掷骰，然后在你的中央区域命令骰子给你的部队。
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: 按<b>掷主动骰</b>，然后点击骰子所命令的高亮部队。
+
+# say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
+2010de0f: 移动你自己的部队，即你区域内的部队；部队属于其他指挥官时模块会提示你。然后
+
+# say: press <b>Finished: over to the Commander in Chief</b>.
+883d2d4b: 按<b>完成：交给总司令</b>。
+
+# todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
+c0f043e1: 移动你的步兵部队，然后按<b>完成：交给总司令</b>。
+
+# done: The log says you have finished; the Commander in Chief ends the movement once all have.
+f9e99cbc: 日志显示你已完成；所有人都完成后，总司令结束移动。
+
+# say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
+ff43f34e: 你的战术家卡与双人对局一样，在时机到来时打出：它的按钮只属于你。
+
+# say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
+9190ed1e: 回合结束时，每名持有战术家卡的指挥官在回合结束窗口中按<b>完成</b>，
+
+# say: the Commander in Chief closes it.
+ff9b74ba: 然后由总司令关闭该窗口。
+
+# say: Your initiative again (the dice will differ): roll, order the units the dice give you, move one, and press
+630b54c5: 再次主动行动（骰子会不同）：掷骰，命令骰子给你的部队，移动其中一个，然后按
+
+# say: <b>Finished</b>.
+49d62368: <b>完成</b>。
+
+# hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
+455a95d2: 掷主动骰；没有对应部队的符号会自动跳过。
+
+# hint: Move a unit, then press Finished.
+a19f5dd4: 移动一个部队，然后按完成。
+
+# success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.
+81a58929: 这就是没有卡的军团长的回合：主动行动、你自己的部队，然后按完成。

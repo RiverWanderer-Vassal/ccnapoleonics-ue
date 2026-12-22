@@ -1,0 +1,58 @@
+# Lesson module-06 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Battles, dice and retreats
+32dd102c: 战斗、骰子与撤退
+
+# rules: Using the module
+f7505ee2: 使用模块
+
+# say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
+b5d381ba: 开战了。点击你的<b>徒步炮兵</b>：每个目标都显示其骰子数。点击你的骑兵前方的英军战列
+
+# say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
+a22ac0b3: 步兵。然后<b>掷骰</b>：点击目标上的骰子，或按<b>就绪：掷骰</b>。
+
+# done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
+01ee0c34: 骰子显示在战场上，结果由模块替你结算：移除方块，计算旗。
+
+# say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
+6a45e15f: 现在进行近战：点击你的战列步兵，再点击它旁边的英军战列步兵。
+
+# done: The attack is set up but not rolled. Until the dice are rolled, <b>Cancel the attack</b> or the left curly arrow at the bottom right takes it back.
+4d40058f: 攻击已准备好，但尚未掷骰。掷骰之前，<b>取消攻击</b>或右下角的左弯箭头可撤销攻击。
+
+# say: Roll it.
+cc21df42: 掷骰。
+
+# done: The British unit held its hex, so it may battle back.
+3c3b1c8e: 英军部队守住了它的格，因此可以反击。
+
+# say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
+5dc873d0: 模块在掷反击骰之前暂停：准备好查看时按<b>继续</b>。
+
+# done: Every roll is in the battle log, the record of the game kept beside the battlefield.
+926000fe: 每次掷骰都记录在战斗日志中，即战场旁的对局记录。
+
+# say: Attack with your Light Cavalry and roll.
+04f09a7f: 用你的轻骑兵攻击并掷骰。
+
+# say: Press <b>Continue</b> for the battle back.
+32f6069c: 按<b>继续</b>进行反击。
+
+# say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
+d4ef9957: 你的骑兵掷出一面旗：它可以撤退到的格已高亮。点击其中一格。只有一条路可走时，模块会替你撤退该部队。
+
+# done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
+cd642de0: 模块也会提示何时可以忽略旗，并在近战获胜时用按钮提供夺取阵地和突破。
+
+# say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
+4cd11bf1: 已没有可战斗的部队，因此战斗自动结束，你的回合也随之结束。如果还有部队可以战斗而你想停止，按<b>结束战斗</b>。
+
+# say: Battle again with all three units, and remove at least 2 British blocks in all.
+0d60d2f7: 用全部三个部队再战一次，共消灭至少 2 个英军方块。
+
+# hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
+29932fee: 先让徒步炮兵射击：旗把目标推开后，骑兵就无法攻击同一部队。
+
+# success: Click the unit, click the target, roll: every battle in the module works this way.
+3f70d9de: 点击部队，点击目标，掷骰：模块中的每场战斗都这样进行。

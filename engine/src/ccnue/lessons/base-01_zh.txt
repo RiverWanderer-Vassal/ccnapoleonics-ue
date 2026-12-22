@@ -1,0 +1,52 @@
+# Lesson base-01 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The battlefield
+a77d52dd: 战场
+
+# rules: Rule book (6th printing), pages 2–6
+3526e04a: 规则书（第 6 次印刷），第 2–6 页
+
+# say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.
+a95e845d: 欢迎。你指挥战场下方的<b>法军</b>；英军在上方。
+
+# say: This first lesson is a tour of the battlefield: press <b>Next</b> to continue.
+c4dc568f: 第一课是战场导览：按<b>下一步</b>继续。
+
+# say: The dotted section lines divide the battlefield into three <b>sections</b>: Left Flank, Center and Right Flank, from <i>your</i> side of the battlefield.
+51e0664a: 虚线区域分界线把战场分为三个<b>区域</b>：左翼、中央和右翼，以<i>你</i>这一侧的战场为准。
+
+# say: Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
+c1582642: 大多数命令卡命令某一个区域内的部队，因此部队所在的区域决定了哪些卡可以命令它。
+
+# say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
+3671318b: 这些是你的<b>部队</b>。每个部队由若干方块组成：每受一次命中失去一个方块，最后一个方块被移除时即被消灭。
+
+# say: Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
+51c76a3c: 将鼠标悬停在任一部队上查看其弹出框：它的移动力和掷的战斗骰数。
+
+# say: These are the British units you face.
+b784629b: 这些是你面对的英军部队。
+
+# say: <b>Line Infantry</b> (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
+eb4b7214: <b>战列步兵</b>（此处 4 个方块）移动 1 格后可以战斗（轻步兵也可改为移动 2 格且不战斗）。其远程射击可达 2 格。
+
+# say: <b>Light Cavalry</b> (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
+ed73cf2f: <b>轻骑兵</b>（此处 4 个方块）最多移动 3 格后可以战斗。骑兵没有远程射击：只能以近战攻击相邻的敌方部队。
+
+# say: <b>Foot Artillery</b> (3 blocks) has the longest range: up to 5 hexes, with fewer battle dice at longer range.
+7be11b83: <b>徒步炮兵</b>（3 个方块）射程最远：最多 5 格，距离越远战斗骰越少。
+
+# say: These are the <b>Leaders</b>. A Leader in the same hex as a unit is attached to it, and that unit may ignore 1 flag.
+4fc7a78d: 这些是<b>将领</b>。与部队位于同一格的将领附属于该部队，该部队可以忽略 1 面旗。
+
+# say: <b>Terrain</b> affects movement and combat: here a Hill, two Forest hexes and a Town. Hover over a terrain hex to see its effects.
+fb718135: <b>地形</b>影响移动和战斗：这里有一处山丘、两个森林格和一座城镇。将鼠标悬停在地形格上查看其效果。
+
+# say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
+cefa28fb: <b>胜利条件</b>：最先获得剧本规定数量胜利旗（此处为 4 面）的一方获胜。每消灭一个敌方部队或将领获得 1 面胜利旗（第 5 页和第 16 页）。
+
+# say: The <b>Player Aids</b> button at the bottom right opens the full reference charts.
+4cad0db7: 右下角的<b>玩家辅助卡</b>按钮打开完整的参考图表。
+
+# say: Hover over the units, the Leaders and the terrain hexes to see their details. Press <b>Finish</b> when you are ready.
+bded8375: 将鼠标悬停在部队、将领和地形格上查看详情。准备好后按<b>完成</b>。

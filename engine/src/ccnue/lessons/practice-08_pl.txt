@@ -1,0 +1,22 @@
+# Lesson practice-08 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Skirmish
+9cd1946c: Potyczka
+
+# rules: Practice
+3e15ac78: Ćwiczenie
+
+# say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
+f83e93c4: Mała bitwa: zdobądź <b>3 Sztandary Zwycięstwa</b> w ciągu 6 swoich tur. Brytyjczycy trzymają pozycje i tylko wyprowadzają kontruderzenia (w prawdziwej grze też by atakowali).
+
+# hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
+1ff1a7af: Osłabione jednostki brytyjskie to najszybsze sztandary: szukaj tych z 1 lub 2 blokami.
+
+# hint: Cavalry that wins a melee may Breakthrough and attack again.
+255ae4f5: Kawaleria, która wygra walkę wręcz, może wykonać przełamanie i zaatakować ponownie.
+
+# hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
+3b6c5cbb: Dbaj o wsparcie swoich jednostek: jednostka z 2 sojusznikami obok może zignorować flagę.
+
+# success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.
+c0302db9: Zwycięstwo! Czas na prawdziwą bitwę: Przeglądaj scenariusze na ekranie startowym.

@@ -1,0 +1,94 @@
+# Lesson team-01 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Setting up a team game
+8fa81cff: Preparar una partida por equipos
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Cómo usar el módulo: EPIC con 4 a 8 jugadores
+
+# say: EPIC battles can be played by a <b>team</b> on each side: 4, 6 or 8 players. This course shows what the module
+9feeef76: Las batallas EPIC pueden jugarse con un <b>equipo</b> en cada bando: 4, 6 u 8 jugadores. Este curso muestra lo que el módulo
+
+# say: does for each seat; it assumes the "EPIC with 2 players" course. Start in the scenario browser: show the EPIC
+2d9ff40b: hace por cada puesto; da por hecho el curso «EPIC con 2 jugadores». Empieza en el explorador de escenarios: muestra solo
+
+# say: battles only, then click one of them.
+0664b00c: las batallas EPIC y haz clic en una de ellas.
+
+# todo: In the <b>Format</b> bar above the list, click <b>EPIC</b>, then click any battle in the list.
+be60b8f5: En la barra <b>Formato</b> encima de la lista, haz clic en <b>EPIC</b> y luego en cualquier batalla de la lista.
+
+# done: An EPIC battle is chosen: the <b>Players</b> box on the right now offers team play.
+5a13ee7a: Has elegido una batalla EPIC: el recuadro <b>Jugadores</b> de la derecha ofrece ahora el juego por equipos.
+
+# say: <b>Players</b> sets the size of the table. With <b>4 players</b> each side has a <b>Commander in Chief</b>, who holds
+3559b65b: <b>Jugadores</b> fija el tamaño de la mesa. Con <b>4 jugadores</b> cada bando tiene un <b>comandante en jefe</b>, que tiene
+
+# say: the Command cards, and one <b>sub-commander</b>. Each turn the Commander in Chief plays one of his two cards and
+ad66a941: las cartas de mando, y un <b>subcomandante</b>. Cada turno el comandante en jefe juega una de sus dos cartas y
+
+# say: gives the other to his sub-commander, who orders, moves and battles with it.
+bddce513: da la otra a su subcomandante, que da órdenes, mueve y combate con ella.
+
+# todo: Open the <b>Players</b> list and choose <b>4 players</b>.
+15c2cac1: Abre la lista <b>Jugadores</b> y elige <b>4 jugadores</b>.
+
+# done: Hover over the list for a reminder of what each table size means.
+789d3725: Pasa el ratón sobre la lista para recordar qué significa cada tamaño de mesa.
+
+# say: With <b>6 players</b> each side has three <b>Corps Commanders</b>' seats, one for each section, and the Commander in
+1cad71c8: Con <b>6 jugadores</b> cada bando tiene tres puestos de <b>Comandantes de cuerpo</b>, uno por sección, y el comandante en
+
+# say: Chief commands one section himself: <b>CIC commands</b>, beside the list, says which (the Center unless you choose
+bda9885c: jefe manda él mismo una sección: <b>El comandante en jefe manda</b>, junto a la lista, dice cuál (el centro, salvo que elijas
+
+# say: another). With <b>8 players</b> each section has its own Corps Commander and the Commander in Chief only hands out
+efacecee: otra). Con <b>8 jugadores</b> cada sección tiene su propio comandante de cuerpo y el comandante en jefe solo reparte
+
+# say: the cards.
+9af6b0b7: las cartas.
+
+# todo: Choose <b>6 players</b> in the <b>Players</b> list and look at <b>CIC commands</b> beside it.
+f937a955: Elige <b>6 jugadores</b> en la lista <b>Jugadores</b> y mira <b>El comandante en jefe manda</b> junto a ella.
+
+# say: <b>Seat</b> is the seat you take yourself: Commander in Chief, or one of the commanders. A seat that nobody takes is
+07f4d78b: <b>Puesto</b> es el puesto que ocupas tú: comandante en jefe o uno de los comandantes. Un puesto que nadie ocupa lo
+
+# say: played by the Commander in Chief, so a team of two can play a six-player battle.
+ac83cb5d: juega el comandante en jefe, así que un equipo de dos puede jugar una batalla de seis jugadores.
+
+# todo: Open the <b>Seat</b> list and choose a seat.
+790d2474: Abre la lista <b>Puesto</b> y elige un puesto.
+
+# say: For a team, choose <b>Real-time</b> on the <b>Where</b> row before you start: the battle opens on the server in a
+1ee29692: Para un equipo, elige <b>Tiempo real</b> en la fila <b>Dónde</b> antes de empezar: la batalla se abre en el servidor, en una
+
+# say: room named for it. The other players choose <b>More… › Join a game…</b>, then take a free seat: Vassal lists the
+fa467ae8: sala con su nombre. Los demás jugadores eligen <b>Más… › Unirse a una partida…</b> y ocupan un puesto libre: Vassal muestra los
+
+# say: seats by name, such as <i>French Left Corps Commander</i>.
+ad033c1b: puestos por su nombre, como <i>French Left Corps Commander</i>.
+
+# say: When a team game starts, the <b>Commander's Guide</b> opens: who sits where, what the Commander in Chief may say to
+0e83dc11: Cuando empieza una partida por equipos, se abre la <b>Guía del comandante</b>: quién se sienta dónde, qué puede decir el comandante en jefe a
+
+# say: his commanders, and how to talk in Vassal without the enemy reading it. It is always under <b>More…</b> above the
+fcff6f82: sus comandantes y cómo hablar en Vassal sin que el enemigo lo lea. Siempre está en <b>Más…</b>, encima del
+
+# say: battlefield. In <b>More… › Seats</b> a player can take an empty seat on his side for a while, and come back to his own.
+3d26e209: campo de batalla. En <b>Más… › Puestos</b> un jugador puede ocupar un rato un puesto vacío de su bando y volver al suyo.
+
+# say: Set up an EPIC battle for <b>8 players</b> and take the seat of a <b>Corps Commander</b>. Then press <b>Finish</b>:
+d4206a4b: Prepara una batalla EPIC para <b>8 jugadores</b> y ocupa el puesto de un <b>comandante de cuerpo</b>. Luego pulsa <b>Terminar</b>:
+
+# say: there is no need to start it.
+bcb1b792: no hace falta empezarla.
+
+# hint: Show the EPIC battles only, click one, then choose 8 players in the Players list.
+864448ce: Muestra solo las batallas EPIC, haz clic en una y elige 8 jugadores en la lista Jugadores.
+
+# hint: The Seat list is under the Players list.
+6a5f8410: La lista Puesto está bajo la lista Jugadores.
+
+# success: You can set up a team game and choose your own seat.
+fd879cbf: Sabes preparar una partida por equipos y elegir tu propio puesto.

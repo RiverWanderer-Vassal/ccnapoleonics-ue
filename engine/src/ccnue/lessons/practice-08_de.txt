@@ -1,0 +1,22 @@
+# Lesson practice-08 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Skirmish
+9cd1946c: Gefecht
+
+# rules: Practice
+3e15ac78: Übung
+
+# say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
+f83e93c4: Eine kleine Schlacht: Erringe <b>3 Siegesbanner</b> in 6 deiner Züge. Die Briten halten ihre Stellung und schlagen nur zurück (in einer echten Partie würden sie auch angreifen).
+
+# hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
+1ff1a7af: Die geschwächten britischen Einheiten sind die schnellsten Banner: Suche die mit 1 oder 2 Blöcken.
+
+# hint: Cavalry that wins a melee may Breakthrough and attack again.
+255ae4f5: Kavallerie, die einen Nahkampf gewinnt, darf per Durchbruch erneut angreifen.
+
+# hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
+3b6c5cbb: Halte deine Einheiten unterstützt: Eine Einheit mit 2 eigenen Nachbarn darf eine Flagge ignorieren.
+
+# success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.
+c0302db9: Sieg! Du bist bereit für eine echte Schlacht: Szenarien durchsehen auf dem Startbildschirm.

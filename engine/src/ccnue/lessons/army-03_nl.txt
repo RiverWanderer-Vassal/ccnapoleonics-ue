@@ -1,0 +1,61 @@
+# Lesson army-03 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Austrians: Battalion Mass
+66edb13f: De Oostenrijkers: bataljonsmassa
+
+# rules: Using the module: Army expansions
+1227c65a: De module gebruiken: legeruitbreidingen
+
+# say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+e0bea5a4: De <b>Oostenrijkers</b> hebben <b>Bataljonsmassa</b>: hun linie-infanterie vormt een carré met een bataljonsmassafiche, in
+
+# say: place of a Command card from the hand.
+feb249ff: plaats van een bevelkaart uit de hand.
+
+# say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+fb645a1a: De Fransen zetten eerst: hun zware cavalerie chargeert je linie-infanterie. Vóór hun dobbelstenen biedt de module
+
+# say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+2c3d263f: <b>Carré vormen</b> aan: voor Oostenrijkse linie-infanterie kost dat een bataljonsmassafiche, en elke kaart in je hand blijft
+
+# say: there. Press <b>Form square</b>.
+edc029c0: daar. Druk op <b>Carré vormen</b>.
+
+# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+64162d09: Het fiche staat op je carréspoor, waar anders een bevelkaart zou liggen; het komt terug wanneer de eenheid het carré
+
+# done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+2f5162d8: verlaat. De eenheid in carré vecht eerst terug, en de cavalerie gooit minder dobbelstenen.
+
+# say: Play out the charge: the module asks only what it must, such as a die to click.
+cf0d4120: Speel de charge uit: de module vraagt alleen wat nodig is, zoals een dobbelsteen om op te klikken.
+
+# say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+9dc92291: Jouw beurt. Speel <b>Aftasten Centrum</b>, geef de eenheid in carré en de linie-infanterie ernaast een bevel en druk op <b>Klaar
+
+# say: ordering</b>.
+77fb2169: met bevelen</b>.
+
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: Een bevolen eenheid verlaat het carré als je in de bewegingsfase op haar klikt, en haar fiche gaat terug. Maar niet zolang
+
+# say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+cc926402: vijandelijke cavalerie ernaast staat: klik erop, en de module zegt het. Druk op <b>Beweging beëindigen</b> en laat het carré dan
+
+# say: battle the cavalry.
+96ed6c23: tegen de cavalerie vechten.
+
+# done: A unit in square battles with fewer dice, but it holds.
+6043ad39: Een eenheid in carré vecht met minder dobbelstenen, maar ze houdt stand.
+
+# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+11c0938d: Vorm opnieuw de bataljonsmassa, en vecht in je beurt met beide eenheden in je centrum tegen de cavalerie.
+
+# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+8e471553: Druk op Carré vormen wanneer de cavalerie chargeert. Geef in je beurt beide eenheden een bevel met Aftasten Centrum.
+
+# hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+3d14d435: Verplaats de andere linie-infanterie naast de cavalerie, beëindig de beweging en vecht dan met elke eenheid tegen de cavalerie.
+
+# success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.
+82b2c039: Bataljonsmassa houdt de Oostenrijkse hand vol terwijl de infanterie pal staat.

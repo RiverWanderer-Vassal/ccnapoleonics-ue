@@ -1,0 +1,58 @@
+# Lesson gb-03 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The first edition
+7f230cb8: La prima edizione
+
+# rules: Using the module: Grand Battles
+e026c82e: Usare il modulo: Grand Battles
+
+# say: This battle is played under the Grand Battles <b>first edition</b> rules: in the scenario browser, <b>Edition</b>
+1da17bd8: Questa battaglia si gioca con le regole Grand Battles della <b>1ª edizione</b>: nel catalogo degli scenari, <b>Edizione</b>
+
+# say: chooses them before the game starts, and the log says so at the start. You are again the French <b>Centre Corps
+d3870a4d: le sceglie prima dell'inizio della partita, e il diario lo dice all'inizio. Sei di nuovo il <b>comandante di corpo
+
+# say: Commander</b>, and this turn the Commander in Chief gave you <b>Scout Center</b> from the Courier Rack.
+c3094519: del centro</b> francese, e in questo turno il comandante in capo ti ha dato <b>Ricognizione al centro</b> dal Portacarte dei Corrieri.
+
+# say: Under the first edition you may play one of <b>your own</b> cards in its place; his card is then discarded. Or keep
+5e16eda9: Con la 1ª edizione puoi giocare al suo posto una delle <b>tue</b> carte; la sua carta viene allora scartata. Oppure tieni
+
+# say: his card with <b>None of my own</b>. Your own card is worth taking when it orders more, like <b>Assault Center</b>.
+40e8cdd5: la sua carta con <b>Nessuna mia</b>. Conviene la tua carta quando attiva di più, come <b>Assalto al centro</b>.
+
+# todo: Click <b>Assault Center</b> in your own hand, then choose its half.
+48e72e55: Fai clic su <b>Assalto al centro</b> nella tua mano, poi scegli la sua metà.
+
+# done: The log says your card replaces the Commander in Chief's. A Corps Commander given no card, and with none of his own,
+d6b59cfe: Il diario dice che la tua carta sostituisce quella del comandante in capo. Un comandante di corpo senza carta ricevuta, e senza carte proprie,
+
+# done: may roll the two initiative dice instead, as in the first edition rule book.
+5fc632f4: può invece tirare i due dadi d'iniziativa, come nel regolamento della 1ª edizione.
+
+# say: Order your units in that half, then press <b>Done ordering</b>.
+9b2e13da: Attiva le tue unità in quella metà, poi premi <b>Attivazioni terminate</b>.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Attiva le unità che vuoi nella tua metà, poi premi <b>Attivazioni terminate</b>.
+
+# say: Move your units, then press <b>Finished: over to the Commander in Chief</b>.
+8b93a73d: Muovi le tue unità, poi premi <b>Finito: al comandante in capo</b>.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Muovi almeno una delle tue unità, poi premi <b>Finito: al comandante in capo</b>.
+
+# done: That is the first edition's choice. Everything else you play as in the second edition lessons.
+06b8a2f1: Questa è la scelta della 1ª edizione. Tutto il resto lo giochi come nelle lezioni sulla 2ª edizione.
+
+# say: This time keep the Commander in Chief's card or play your own, as you like: order, move a unit, then press <b>Finished</b>.
+fdaa1a1d: Questa volta tieni la carta del comandante in capo o gioca la tua, come vuoi: attiva, muovi un'unità, poi premi <b>Finito</b>.
+
+# hint: Click one of your own cards to play it instead, or press None of my own to keep his.
+500e7c2c: Fai clic su una delle tue carte per giocarla al suo posto, o premi Nessuna mia per tenere la sua.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Attivazioni terminate, muovi un'unità, poi Finito.
+
+# success: You know the first edition's own-card choice.
+7fb1c688: Conosci la scelta della 1ª edizione sulle carte proprie.

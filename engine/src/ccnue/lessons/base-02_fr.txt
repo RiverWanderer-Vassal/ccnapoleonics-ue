@@ -1,0 +1,34 @@
+# Lesson base-02 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing a Command card
+39f99f80: Jouer une carte de commandement
+
+# rules: Rule book (6th printing), page 6
+b59297e3: Livret de règles (6e édition), page 6
+
+# say: Your hand of <b>Command cards</b> is at the bottom left of the screen. Each turn begins with playing one Command card.
+94cf1f94: Votre main de <b>cartes de commandement</b> est en bas à gauche de l'écran. Chaque tour commence par le jeu d'une carte de commandement.
+
+# say: Hover over a card to read it.
+3bcad52f: Survolez une carte pour la lire.
+
+# say: Most Command cards are <b>Section cards</b>: each orders units or Leaders in one section. <b>Scout</b> orders 1, <b>Probe</b> 2, <b>Attack</b> 3,
+516cc4d8: La plupart des cartes de commandement sont des <b>cartes de section</b> : chacune donne des ordres aux unités ou chefs d'une section. <b>Éclaireurs</b> en donne 1, <b>Sondage</b> 2, <b>Attaque</b> 3,
+
+# say: and <b>Assault</b> one for each card in your hand, the Assault card included.
+2def133e: et <b>Assaut</b> un par carte dans votre main, carte Assaut comprise.
+
+# say: A unit in a hex crossed by a section line, like your Light Cavalry here, is in both sections: a card for either section may order it.
+3639e525: Une unité dans un hexagone traversé par une ligne de section, comme votre cavalerie légère ici, est dans les deux sections : une carte de l'une ou l'autre section peut lui donner un ordre.
+
+# say: Play <b>Probe Center</b>: click the card in your hand, or drag it onto the battlefield.
+5307c6ff: Jouez <b>Sondage au centre</b> : cliquez sur la carte dans votre main, ou faites-la glisser sur le champ de bataille.
+
+# done: Probe Center is played: it orders up to 2 of your units in the Center section. The next lesson covers ordering units.
+0c28215f: Sondage au centre est jouée : elle donne un ordre à 2 de vos unités au plus dans la section centrale. La leçon suivante traite des ordres aux unités.
+
+# say: Which card in your hand orders the most units in this position? Count your units in each section, then play that card.
+b95e8b44: Quelle carte de votre main donne un ordre au plus grand nombre d'unités dans cette position ? Comptez vos unités dans chaque section, puis jouez cette carte.
+
+# success: Correct: Attack Center orders 3 of your 5 units in the Center section. Each of the other cards orders only 1 or 2 units in this position.
+048a9bfd: Exact : Attaque au centre donne un ordre à 3 de vos 5 unités de la section centrale. Chacune des autres cartes ne donne un ordre qu'à 1 ou 2 unités dans cette position.

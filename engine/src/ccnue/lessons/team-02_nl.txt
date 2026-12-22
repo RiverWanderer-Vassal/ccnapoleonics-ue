@@ -1,0 +1,82 @@
+# Lesson team-02 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Commander in Chief
+246bb041: De opperbevelhebber
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: De module gebruiken: EPIC met 4 tot 8 spelers
+
+# say: A game for 4 players: each side has a Commander in Chief and a sub-commander. You are the French <b>Commander in
+ee1ba7ab: Een spel voor 4 spelers: elke kant heeft een opperbevelhebber en een onderbevelhebber. Jij bent de Franse <b>opper-
+
+# say: Chief</b>. The hand is yours alone: your sub-commander sees only the backs of your cards. The Courier Rack is
+d66f47db: bevelhebber</b>. De hand is alleen van jou: je onderbevelhebber ziet alleen de achterkant van je kaarten. Het koeriersrek wordt
+
+# say: shared, as with 2 players.
+4b8c3b8f: gedeeld, net als met 2 spelers.
+
+# say: You play two cards, exactly as with 2 players. Play <b>Probe Left Flank</b> from your hand.
+110227a9: Je speelt twee kaarten, precies zoals met 2 spelers. Speel <b>Aftasten Linkerflank</b> uit je hand.
+
+# done: Now the second card.
+4010d32b: Nu de tweede kaart.
+
+# say: Take <b>Probe Right Flank</b> from the Courier Rack.
+84038edc: Neem <b>Aftasten Rechterflank</b> van het koeriersrek.
+
+# say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
+a98dd2b5: Voordat je de kaarten uitdeelt, mag je deze beurt met <b>één</b> commandant praten, buiten gehoor van de vijand (de
+
+# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
+45f8dbd7: Gids voor commandanten zegt hoe). <b>Bezoek…</b>, bij de actieknoppen, logt met wie je praat, zodat de anderen weten dat
+
+# say: their cards came without a word. Press it and choose your sub-commander.
+c7e4f633: hun kaarten zonder een woord kwamen. Druk erop en kies je onderbevelhebber.
+
+# done: The log says you rode to your Corps Commander this turn.
+ff265195: Het log zegt dat je deze beurt naar je korpscommandant reed.
+
+# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
+d182ee43: Deel nu de kaarten uit: de knoppen zeggen welke kaart je speelt en welke naar je onderbevelhebber gaat. Een kaart die
+
+# say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
+ddbc4884: meerdere secties tegelijk bevelen geeft (bijvoorbeeld Gewelddadige verkenning), wordt nooit weggegeven: de opperbevelhebber speelt hem.
+
+# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+d9af0850: Druk op een van de twee knoppen, <b>… spelen; … geven</b>: de kaart die je geeft, gaat naar je onderbevelhebber.
+
+# done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
+0c81ab85: Het log zegt wie welke kaart speelt. Beweeg later in de beurt over een eenheid: ze zegt wiens kaart haar een bevel gaf.
+
+# say: Each card is ordered by its holder, yours first. A seat nobody holds is played by the Commander in Chief, as here:
+8bb757cf: Elke kaart wordt door haar houder bevolen, de jouwe eerst. Een plaats die niemand bezet, wordt door de opperbevelhebber gespeeld, zoals hier:
+
+# say: you also give your sub-commander's orders. A second click on a unit takes its order back.
+92452f08: je geeft ook de bevelen van je onderbevelhebber. Een tweede klik op een eenheid neemt haar bevel terug.
+
+# todo: Order <b>2</b> units for each card, pressing <b>Done ordering</b> after each card.
+922b38fd: Geef <b>2</b> eenheden een bevel per kaart en druk na elke kaart op <b>Klaar met bevelen</b>.
+
+# say: Movement is for every seat at once, each commander with his own units. Your sub-commander presses
+a14ade0e: De beweging is voor alle plaatsen tegelijk, elke commandant met zijn eigen eenheden. Je onderbevelhebber drukt op
+
+# say: <b>Finished</b> when his units have moved; the Commander in Chief ends the phase with <b>Finish movement</b>.
+010b0cb4: <b>Klaar</b> als zijn eenheden bewogen hebben; de opperbevelhebber beëindigt de fase met <b>Beweging beëindigen</b>.
+
+# todo: Move a unit in each flank, then press <b>Finish movement</b>.
+a80a18cb: Beweeg een eenheid op elke flank en druk dan op <b>Beweging beëindigen</b>.
+
+# done: No enemy is in reach, so the turn ends. The British team plays its turn the same way.
+b5373e96: Er is geen vijand binnen bereik, dus de beurt eindigt. Het Britse team speelt zijn beurt op dezelfde manier.
+
+# say: Your turn as Commander in Chief: play two cards, hand one to your sub-commander, then order and move.
+18037c72: Jouw beurt als opperbevelhebber: speel twee kaarten, geef er een aan je onderbevelhebber, en geef dan bevelen en beweeg.
+
+# hint: A hand card first (two clicks), then a lit card on the Courier Rack.
+8afdd108: Eerst een kaart uit je hand (twee klikken), dan een oplichtende kaart op het koeriersrek.
+
+# hint: Then the two buttons: which card you play, which you give.
+6bc36239: Dan de twee knoppen: welke kaart je speelt, welke je geeft.
+
+# success: That is the Commander in Chief's turn: choose two cards, give one away, and end each phase.
+0771a285: Dat is de beurt van de opperbevelhebber: kies twee kaarten, geef er een weg en beëindig elke fase.

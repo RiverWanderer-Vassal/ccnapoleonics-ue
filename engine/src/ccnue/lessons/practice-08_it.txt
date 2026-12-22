@@ -1,0 +1,22 @@
+# Lesson practice-08 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Skirmish
+9cd1946c: Scaramuccia
+
+# rules: Practice
+3e15ac78: Esercizio
+
+# say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
+f83e93c4: Una piccola battaglia: conquista <b>3 Stendardi della Vittoria</b> entro 6 dei tuoi turni. I Britannici mantengono le posizioni e si limitano a rispondere al combattimento (in una vera partita attaccherebbero anche loro).
+
+# hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
+1ff1a7af: Le unità britanniche indebolite sono gli Stendardi più rapidi: cerca quelle con 1 o 2 blocchi.
+
+# hint: Cavalry that wins a melee may Breakthrough and attack again.
+255ae4f5: La cavalleria che vince un corpo a corpo può fare uno Sfondamento e attaccare di nuovo.
+
+# hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
+3b6c5cbb: Tieni le tue unità sostenute: un'unità con 2 unità amiche accanto può ignorare una bandiera.
+
+# success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.
+c0302db9: Vittoria! Sei pronto per una vera battaglia: Sfoglia gli scenari nella schermata iniziale.

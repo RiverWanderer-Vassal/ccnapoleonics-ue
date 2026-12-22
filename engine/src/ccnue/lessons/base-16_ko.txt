@@ -1,0 +1,31 @@
+# Lesson base-16 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: command
+d716f469: 전술 카드: 지휘
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: 규칙서(6쇄), 25–27쪽
+
+# say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.
+241eb3f3: 영국군은 <b>중앙 탐색</b>을 내고 아무것도 하지 않았습니다. 어떤 전술 카드는 지휘에 관한 것입니다. 누구에게, 어떻게 명령할 수 있는지입니다. 손패의 각 카드에 마우스를 올려 보세요.
+
+# say: <b>Counter-attack</b> plays as the card your opponent played last turn, here Probe Center. Play it.
+ac6daea8: <b>반격</b>은 상대가 지난 턴에 낸 카드, 여기서는 중앙 탐색으로 사용됩니다. 내세요.
+
+# done: Counter-attack became Probe Center: it orders up to 2 units in your Center section.
+21d92170: 반격이 중앙 탐색이 되었습니다. 당신의 중앙 구역에서 부대 2개까지 명령합니다.
+
+# say: Order your two Line Infantry units in the Center, then press <b>Done ordering</b>.
+0a3b1cb0: 중앙의 전열보병 부대 둘에 명령한 다음 <b>명령 완료</b>를 누르세요.
+
+# say: This lesson is about the cards, so press <b>Finish movement</b>: with no target in reach, your turn then ends.
+8b6105fd: 이 레슨은 카드에 관한 것이니 <b>이동 종료</b>를 누르세요. 닿는 목표가 없으므로 턴이 끝납니다.
+
+# done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
+b91d3e39: 다른 지휘 카드: <b>통솔</b>은 모든 지휘관과 그가 배속된 부대에 명령하고, 그 부대는 주사위 1개를 더해 전투합니다. <b>강행군</b>은 한 구역의 보병에 명령하고 그중 다수가 2헥스 이동하고 전투하게 합니다. <b>엘랑</b>과 <b>재집결</b>은 지휘력만큼 주사위를 굴립니다. 엘랑은 나온 기호마다 부대 하나에 명령하고, 재집결은 블록을 되돌립니다. <b>선제공격</b>과 <b>보급 부족</b>은 특별한 순간에 냅니다. 언제인지는 카드에 적혀 있습니다.
+
+# say: Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
+de13e6f4: 통솔을 내세요. Delaborde와 그가 배속된 경보병에 명령합니다.
+
+# success: Leadership puts your Leaders to work.
+18d489c8: 통솔로 지휘관들을 활용하세요.

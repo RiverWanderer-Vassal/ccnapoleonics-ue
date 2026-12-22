@@ -1,0 +1,94 @@
+# Lesson team-01 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Setting up a team game
+8fa81cff: Opsæt et holdspil
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Brug af modulet: EPIC med 4 til 8 spillere
+
+# say: EPIC battles can be played by a <b>team</b> on each side: 4, 6 or 8 players. This course shows what the module
+9feeef76: EPIC-slag kan spilles af et <b>hold</b> på hver side: 4, 6 eller 8 spillere. Dette kursus viser, hvad modulet
+
+# say: does for each seat; it assumes the "EPIC with 2 players" course. Start in the scenario browser: show the EPIC
+2d9ff40b: gør for hver plads; det forudsætter kurset "EPIC med 2 spillere". Start i scenariebrowseren: vis kun EPIC-slagene,
+
+# say: battles only, then click one of them.
+0664b00c: og klik så på et af dem.
+
+# todo: In the <b>Format</b> bar above the list, click <b>EPIC</b>, then click any battle in the list.
+be60b8f5: Klik på <b>EPIC</b> i <b>Format</b>-linjen over listen, og klik så på et vilkårligt slag i listen.
+
+# done: An EPIC battle is chosen: the <b>Players</b> box on the right now offers team play.
+5a13ee7a: Et EPIC-slag er valgt: boksen <b>Spillere</b> til højre tilbyder nu holdspil.
+
+# say: <b>Players</b> sets the size of the table. With <b>4 players</b> each side has a <b>Commander in Chief</b>, who holds
+3559b65b: <b>Spillere</b> fastsætter bordets størrelse. Med <b>4 spillere</b> har hver side en <b>øverstkommanderende</b>, der har
+
+# say: the Command cards, and one <b>sub-commander</b>. Each turn the Commander in Chief plays one of his two cards and
+ad66a941: kommandokortene, og én <b>underkommandør</b>. Hver tur spiller den øverstkommanderende ét af sine to kort og
+
+# say: gives the other to his sub-commander, who orders, moves and battles with it.
+bddce513: giver det andet til sin underkommandør, som giver ordrer, rykker og kæmper med det.
+
+# todo: Open the <b>Players</b> list and choose <b>4 players</b>.
+15c2cac1: Åbn listen <b>Spillere</b>, og vælg <b>4 spillere</b>.
+
+# done: Hover over the list for a reminder of what each table size means.
+789d3725: Hold musen over listen for at blive mindet om, hvad hver bordstørrelse betyder.
+
+# say: With <b>6 players</b> each side has three <b>Corps Commanders</b>' seats, one for each section, and the Commander in
+1cad71c8: Med <b>6 spillere</b> har hver side tre pladser til <b>Korpschefer</b>, én for hver sektion, og den øverstkommanderende
+
+# say: Chief commands one section himself: <b>CIC commands</b>, beside the list, says which (the Center unless you choose
+bda9885c: fører selv én sektion: <b>Øverstkommanderende fører</b> ved siden af listen siger hvilken (centrum, medmindre du vælger
+
+# say: another). With <b>8 players</b> each section has its own Corps Commander and the Commander in Chief only hands out
+efacecee: en anden). Med <b>8 spillere</b> har hver sektion sin egen korpschef, og den øverstkommanderende deler kun
+
+# say: the cards.
+9af6b0b7: kortene ud.
+
+# todo: Choose <b>6 players</b> in the <b>Players</b> list and look at <b>CIC commands</b> beside it.
+f937a955: Vælg <b>6 spillere</b> i listen <b>Spillere</b>, og se på <b>Øverstkommanderende fører</b> ved siden af den.
+
+# say: <b>Seat</b> is the seat you take yourself: Commander in Chief, or one of the commanders. A seat that nobody takes is
+07f4d78b: <b>Plads</b> er den plads, du selv tager: øverstkommanderende eller en af cheferne. En plads, som ingen tager,
+
+# say: played by the Commander in Chief, so a team of two can play a six-player battle.
+ac83cb5d: spilles af den øverstkommanderende, så et hold på to kan spille et slag for seks spillere.
+
+# todo: Open the <b>Seat</b> list and choose a seat.
+790d2474: Åbn listen <b>Plads</b>, og vælg en plads.
+
+# say: For a team, choose <b>Real-time</b> on the <b>Where</b> row before you start: the battle opens on the server in a
+1ee29692: Til et hold skal du vælge <b>Realtid</b> i rækken <b>Hvor</b>, før du starter: slaget åbner på serveren i et
+
+# say: room named for it. The other players choose <b>More… › Join a game…</b>, then take a free seat: Vassal lists the
+fa467ae8: rum opkaldt efter det. De andre spillere vælger <b>Mere… › Deltag i et spil…</b> og tager en ledig plads: Vassal viser
+
+# say: seats by name, such as <i>French Left Corps Commander</i>.
+ad033c1b: pladserne ved navn, såsom <i>French Left Corps Commander</i>.
+
+# say: When a team game starts, the <b>Commander's Guide</b> opens: who sits where, what the Commander in Chief may say to
+0e83dc11: Når et holdspil starter, åbner <b>Vejledning for chefer</b>: hvem der sidder hvor, hvad den øverstkommanderende må sige til
+
+# say: his commanders, and how to talk in Vassal without the enemy reading it. It is always under <b>More…</b> above the
+fcff6f82: sine chefer, og hvordan man taler i Vassal, uden at fjenden læser med. Den ligger altid under <b>Mere…</b> over
+
+# say: battlefield. In <b>More… › Seats</b> a player can take an empty seat on his side for a while, and come back to his own.
+3d26e209: slagmarken. I <b>Mere… › Pladser</b> kan en spiller tage en tom plads på sin side et stykke tid og vende tilbage til sin egen.
+
+# say: Set up an EPIC battle for <b>8 players</b> and take the seat of a <b>Corps Commander</b>. Then press <b>Finish</b>:
+d4206a4b: Sæt et EPIC-slag op til <b>8 spillere</b>, og tag pladsen som <b>korpschef</b>. Tryk så på <b>Afslut</b>:
+
+# say: there is no need to start it.
+bcb1b792: du behøver ikke starte det.
+
+# hint: Show the EPIC battles only, click one, then choose 8 players in the Players list.
+864448ce: Vis kun EPIC-slagene, klik på et, og vælg så 8 spillere i listen Spillere.
+
+# hint: The Seat list is under the Players list.
+6a5f8410: Listen Plads er under listen Spillere.
+
+# success: You can set up a team game and choose your own seat.
+fd879cbf: Du kan sætte et holdspil op og vælge din egen plads.

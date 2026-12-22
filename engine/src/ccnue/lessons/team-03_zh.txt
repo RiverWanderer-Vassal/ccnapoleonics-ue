@@ -1,0 +1,64 @@
+# Lesson team-03 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The sub-commander
+f6c20ffc: 副指挥官
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: 使用模块：4至8人EPIC
+
+# say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
+c3fe99bb: 现在你坐到另一个席位上：法军<b>副指挥官</b>。你的总司令的手牌只显示
+
+# say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
+bd2cefc3: 卡背。他自己打出了<b>左翼试探</b>，用它命令了两个部队，并把<b>右翼
+
+# say: Right Flank</b>: the battle log says so.
+8bd2b7c9: 试探</b>交给了你：战斗日志中有记录。
+
+# say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
+0c0afc99: 你的卡由你按自己的判断使用。命令你右翼的<b>2</b>个部队；再次点击可收回
+
+# say: back. Then press <b>Done ordering</b>.
+beba8380: 命令。然后按<b>完成命令</b>。
+
+# todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
+6972d2a0: 命令你右翼的<b>2</b>个部队，然后按<b>完成命令</b>。
+
+# say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
+8b24f673: 所有人同时移动，每名指挥官移动<b>自己的部队</b>：即他的卡所命令的部队。试着拿起
+
+# say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
+807a545f: 左翼的一个部队：模块会提示它不属于你。移动你自己的部队，然后按<b>完成：交给
+
+# say: in Chief</b>. Only the Commander in Chief ends the phase.
+fe7139f6: 总司令</b>。只有总司令能结束该阶段。
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: 至少移动你的一个部队，然后按<b>完成：交给总司令</b>。
+
+# done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
+80b3bdb2: 日志显示你已完成。你的总司令移动他的部队并结束移动。
+
+# say: In battle it is the same: you battle with your own units and press <b>Finished</b>; the Commander in Chief ends
+dcd3a1f0: 战斗也是一样：你用自己的部队战斗，然后按<b>完成</b>；由总司令结束
+
+# say: the phase. On the enemy's turn the Commander in Chief gives the side's answers, a retreat or a Tactician card for
+d2e6ed18: 该阶段。在敌方回合，由总司令代表本方作出应对，例如撤退或打出战术家卡。
+
+# say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
+90846e21: 通过私信与队友交流，千万不要在聊天窗口中交流：敌方能看到。
+
+# say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
+25a59761: 又轮到你的卡了：命令你右翼的两个部队，至少移动其中一个，然后告诉你的总司令
+
+# say: you have finished.
+005b8b5b: 你已完成。
+
+# hint: Click two lit units in your Right Flank, then Done ordering.
+94fa4940: 点击你右翼的两个高亮部队，然后按完成命令。
+
+# hint: Pick up one of them, click a lit hex, then press Finished.
+8fc7b17a: 拿起其中一个，点击一个高亮的格，然后按完成。
+
+# success: That is a sub-commander's turn: your card, your units, then Finished.
+e59a2595: 这就是副指挥官的回合：你的卡、你的部队，然后按完成。

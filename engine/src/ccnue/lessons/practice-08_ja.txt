@@ -1,0 +1,22 @@
+# Lesson practice-08 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Skirmish
+9cd1946c: 小競り合い
+
+# rules: Practice
+3e15ac78: 練習
+
+# say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
+f83e93c4: 小さな戦闘です：自分のターン6回以内に<b>勝利バナー3つ</b>を獲得してください。イギリス軍はその場を守り、反撃だけを行います（実際のゲームでは攻撃もしてきます）。
+
+# hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
+1ff1a7af: 弱ったイギリス軍ユニットが最も早くバナーになります：ブロックが1つか2つのユニットを探しましょう。
+
+# hint: Cavalry that wins a melee may Breakthrough and attack again.
+255ae4f5: 白兵戦に勝った騎兵は、騎兵突破でもう一度攻撃できます。
+
+# hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
+3b6c5cbb: ユニットを支援し合わせましょう：隣に味方が2つあるユニットは旗を1つ無視できます。
+
+# success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.
+c0302db9: 勝利！ 本物の戦闘の準備ができました：スタート画面の「シナリオを見る」からどうぞ。

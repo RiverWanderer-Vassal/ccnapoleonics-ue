@@ -1,0 +1,58 @@
+# Lesson base-08 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Ground and Breakthrough
+427dd079: Geländegewinn und Durchbruch
+
+# rules: Rule book (6th printing), pages 15–16
+a74d5a7e: Regelheft (6. Druck), Seiten 15–16
+
+# say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+faea3693: Beide britischen Einheiten vor dir haben nur noch 1 Block. Wenn ein Nahkampfangriff den Verteidiger vernichtet oder zum Rückzug zwingt, darf der Angreifer in das geräumte Feld vorrücken.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Greife die britische Linieninfanterie mit deiner Linieninfanterie an.
+
+# done: The hex is empty.
+cb5b0951: Das Feld ist leer.
+
+# say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+7ad539dd: <b>Geländegewinn</b>: Infanterie, die einen Nahkampf gewinnt, darf in das leere Feld ziehen. Klicke das Feld an, um vorzurücken, oder drücke <b>Stehen bleiben</b>.
+
+# done: Infantry that takes ground may not battle again this turn.
+7ad74300: Infanterie, die Gelände gewinnt, darf in diesem Zug nicht noch einmal kämpfen.
+
+# say: Now attack the British Light Infantry with your Heavy Cavalry.
+645b5eb2: Greife jetzt die britische Leichte Infanterie mit deiner Schweren Kavallerie an.
+
+# done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+ab964436: Kavallerie, die einen Nahkampf gewinnt, darf einen <b>Durchbruch</b> machen.
+
+# say: Advance your Heavy Cavalry into the empty hex.
+9e9e921c: Rücke mit deiner Schweren Kavallerie in das leere Feld vor.
+
+# done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+13c28fa5: Kavallerie, die Gelände gewinnt, darf 1 weiteres Feld ziehen und dann noch einmal kämpfen: ein <b>Bonusangriff im Nahkampf</b>.
+
+# say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+97bc0778: Ziehe 1 weiteres Feld: Klicke das Feld neben der britischen Fußartillerie an.
+
+# done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+bc0bc1d8: Jetzt steht die Schwere Kavallerie neben der Fußartillerie.
+
+# say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+d2b670d2: Führe den Bonusangriff im Nahkampf aus: Klicke die britische Fußartillerie an. Eine Einheit hat nur einen Bonusangriff pro Zug, auch wenn sie erneut gewinnt.
+
+# done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+d341169d: Die Briten antworten mit <b>Erstschlag</b>, einer Karte, die aus der Hand gespielt wird, wenn eine ihrer Einheiten im Nahkampf angegriffen wird: Der Verteidiger kämpft zuerst, bevor der Angreifer würfelt. Die Fußartillerie hat 2 Flaggen gewürfelt.
+
+# say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+38dcf5ec: Deine Schwere Kavallerie muss sich 2 Felder in Richtung deiner eigenen Grundlinie zurückziehen: Klicke eines der hervorgehobenen Felder an. Eine durch Erstschlag zurückgeworfene Einheit greift nicht an.
+
+# done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+ac9282f4: Erstschlag kann einen Angriff umkehren. Wer ihn auf der Hand hat, lässt den Gegner zweimal überlegen, bevor er heranrückt.
+
+# say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+e5fb884d: Gewinne einen Nahkampf mit deiner Schweren Kavallerie und nutze ihren Durchbruch, um erneut anzugreifen.
+
+# success: Breakthrough and bonus melee: the strength of cavalry.
+5ddb063b: Durchbruch und Bonusangriff: die Stärke der Kavallerie.

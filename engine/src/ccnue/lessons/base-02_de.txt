@@ -1,0 +1,34 @@
+# Lesson base-02 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing a Command card
+39f99f80: Eine Befehlskarte ausspielen
+
+# rules: Rule book (6th printing), page 6
+b59297e3: Regelheft (6. Druck), Seite 6
+
+# say: Your hand of <b>Command cards</b> is at the bottom left of the screen. Each turn begins with playing one Command card.
+94cf1f94: Deine Hand mit <b>Befehlskarten</b> liegt unten links auf dem Bildschirm. Jeder Zug beginnt damit, eine Befehlskarte auszuspielen.
+
+# say: Hover over a card to read it.
+3bcad52f: Fahre mit der Maus über eine Karte, um sie zu lesen.
+
+# say: Most Command cards are <b>Section cards</b>: each orders units or Leaders in one section. <b>Scout</b> orders 1, <b>Probe</b> 2, <b>Attack</b> 3,
+516cc4d8: Die meisten Befehlskarten sind <b>Abschnittskarten</b>: Jede erteilt Einheiten oder Anführern in einem Abschnitt Befehle. <b>Kundschafter</b> erteilt 1, <b>Sondierung</b> 2, <b>Angriff</b> 3
+
+# say: and <b>Assault</b> one for each card in your hand, the Assault card included.
+2def133e: und <b>Sturmangriff</b> einen für jede Karte auf deiner Hand, die Sturmangriff-Karte eingeschlossen.
+
+# say: A unit in a hex crossed by a section line, like your Light Cavalry here, is in both sections: a card for either section may order it.
+3639e525: Eine Einheit in einem Feld, das von einer Abschnittslinie geschnitten wird, wie hier deine Leichte Kavallerie, gehört zu beiden Abschnitten: Eine Karte für jeden der beiden darf ihr einen Befehl erteilen.
+
+# say: Play <b>Probe Center</b>: click the card in your hand, or drag it onto the battlefield.
+5307c6ff: Spiele <b>Sondierung Zentrum</b> aus: Klicke die Karte auf deiner Hand an oder ziehe sie auf das Schlachtfeld.
+
+# done: Probe Center is played: it orders up to 2 of your units in the Center section. The next lesson covers ordering units.
+0c28215f: Sondierung Zentrum ist ausgespielt: Sie erteilt bis zu 2 deiner Einheiten im Abschnitt Zentrum einen Befehl. Die nächste Lektion behandelt das Erteilen von Befehlen.
+
+# say: Which card in your hand orders the most units in this position? Count your units in each section, then play that card.
+b95e8b44: Welche Karte auf deiner Hand erteilt in dieser Stellung den meisten Einheiten Befehle? Zähle deine Einheiten in jedem Abschnitt und spiele dann diese Karte aus.
+
+# success: Correct: Attack Center orders 3 of your 5 units in the Center section. Each of the other cards orders only 1 or 2 units in this position.
+048a9bfd: Richtig: Angriff Zentrum erteilt 3 deiner 5 Einheiten im Abschnitt Zentrum einen Befehl. Jede der anderen Karten erteilt in dieser Stellung nur 1 oder 2 Einheiten einen Befehl.

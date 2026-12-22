@@ -1,0 +1,58 @@
+# Lesson gb-03 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The first edition
+7f230cb8: 第1版
+
+# rules: Using the module: Grand Battles
+e026c82e: 使用模块：Grand Battles
+
+# say: This battle is played under the Grand Battles <b>first edition</b> rules: in the scenario browser, <b>Edition</b>
+1da17bd8: 这场战役使用 Grand Battles <b>第1版</b>规则：在剧本选择中，<b>版本</b>
+
+# say: chooses them before the game starts, and the log says so at the start. You are again the French <b>Centre Corps
+d3870a4d: 在对局开始前选择规则，开局时日志会写明。你再次担任法军<b>中央军团
+
+# say: Commander</b>, and this turn the Commander in Chief gave you <b>Scout Center</b> from the Courier Rack.
+c3094519: 长</b>，本回合总司令从传令架给了你<b>中央侦察</b>。
+
+# say: Under the first edition you may play one of <b>your own</b> cards in its place; his card is then discarded. Or keep
+5e16eda9: 在第1版规则下，你可以打出一张<b>你自己的</b>卡代替它；他的卡随即被弃掉。或者用
+
+# say: his card with <b>None of my own</b>. Your own card is worth taking when it orders more, like <b>Assault Center</b>.
+40e8cdd5: <b>不打自己的卡</b>保留他的卡。当你自己的卡能命令更多部队时就值得打出，比如<b>中央强攻</b>。
+
+# todo: Click <b>Assault Center</b> in your own hand, then choose its half.
+48e72e55: 在你自己的手牌中点击<b>中央强攻</b>，然后选择它的那一半。
+
+# done: The log says your card replaces the Commander in Chief's. A Corps Commander given no card, and with none of his own,
+d6b59cfe: 日志写明你的卡取代了总司令的卡。没有得到卡、自己也没有卡的军团长，
+
+# done: may roll the two initiative dice instead, as in the first edition rule book.
+5fc632f4: 可以改掷两颗主动骰，如第1版规则书所述。
+
+# say: Order your units in that half, then press <b>Done ordering</b>.
+9b2e13da: 命令你在那一半中的部队，然后按<b>完成命令</b>。
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: 命令你那一半中你想命令的部队，然后按<b>完成命令</b>。
+
+# say: Move your units, then press <b>Finished: over to the Commander in Chief</b>.
+8b93a73d: 移动你的部队，然后按<b>完成：交给总司令</b>。
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: 至少移动你的一个部队，然后按<b>完成：交给总司令</b>。
+
+# done: That is the first edition's choice. Everything else you play as in the second edition lessons.
+06b8a2f1: 这就是第1版的选择。其余一切都按第2版课程中的方式进行。
+
+# say: This time keep the Commander in Chief's card or play your own, as you like: order, move a unit, then press <b>Finished</b>.
+fdaa1a1d: 这次按你的意愿保留总司令的卡或打出你自己的卡：下令，移动一个部队，然后按<b>完成</b>。
+
+# hint: Click one of your own cards to play it instead, or press None of my own to keep his.
+500e7c2c: 点击你自己的一张卡改为打出它，或按不打自己的卡保留他的卡。
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: 完成命令，移动一个部队，然后按完成。
+
+# success: You know the first edition's own-card choice.
+7fb1c688: 你已了解第1版中打出自己卡的选择。

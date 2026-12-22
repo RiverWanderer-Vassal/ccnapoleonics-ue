@@ -1,0 +1,19 @@
+# Lesson practice-01 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The best card
+5051a321: 最佳卡牌
+
+# rules: Practice
+3e15ac78: 练习
+
+# say: Play the card that orders the <b>most units</b> in this position, and order as many units as it allows.
+78a3c119: 打出在当前局面下命令<b>部队最多</b>的卡，并按它允许的数量下达命令。
+
+# hint: Count your units in each section. A unit on a section line counts for both sections.
+36047754: 数一数每个区域的部队。位于区域分界线上的部队同属两个区域。
+
+# hint: Assault Left orders one unit for each card in your hand, but only in the Left section.
+9c32fa70: 左翼强攻按手牌数量每张命令一个部队，但只限左翼区域。
+
+# success: Attack Center: 3 orders, and 3 good units in the Center to use them.
+e59a7b20: 中央进攻：3 个命令，中央也正好有 3 个合适的部队可用。

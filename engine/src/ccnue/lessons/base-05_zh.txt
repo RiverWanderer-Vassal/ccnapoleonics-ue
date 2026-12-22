@@ -1,0 +1,37 @@
+# Lesson base-05 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Ranged combat
+7c95a4ec: 远程射击
+
+# rules: Rule book (6th printing), pages 8–10
+9ed83381: 规则书（第 6 次印刷），第 8–10 页
+
+# say: In <b>ranged combat</b> an ordered unit fires at an enemy unit within its <b>range</b>: infantry up to 2 hexes, Foot Artillery up to 5.
+1ebcde95: 在<b>远程射击</b>中，受命部队向其<b>射程</b>内的敌方部队开火：步兵最多 2 格，徒步炮兵最多 5 格。
+
+# say: The target must also be in <b>line of sight</b>: a unit or blocking terrain in a hex between the two units blocks it (page 9).
+0112b8af: 目标还必须在<b>视线</b>内：两个部队之间的格中若有部队或阻挡视线的地形，视线即被阻挡（第 9 页）。
+
+# say: Click your Line Infantry unit: each target it may fire at is outlined in red, with the number of battle dice shown on it. Click the British Line Infantry unit to fire. Infantry rolls 1 die for each block, but only half (rounded up) after moving, as here.
+917545ef: 点击你的战列步兵部队：它可以射击的每个目标都以红框标出，上面显示战斗骰数。点击英军战列步兵部队开火。步兵每个方块掷 1 颗骰子，但移动后只掷一半（向上取整），就像这里。
+
+# done: Each die showing the target's unit symbol (infantry here) scores 1 hit, and each hit removes 1 block. Each flag forces the target to retreat 1 hex.
+84b46993: 每颗显示目标兵种符号（此处为步兵）的骰子造成 1 次命中，每次命中移除 1 个方块。每面旗迫使目标撤退 1 格。
+
+# say: Now the Foot Artillery. Your own units block its line of sight to the British Line Infantry, but the British Heavy Cavalry is in range and in sight: fire at it. Artillery rolls fewer battle dice at longer range.
+b49068bf: 现在轮到徒步炮兵。你自己的部队挡住了它看向英军战列步兵的视线，但英军重骑兵在射程和视线之内：向它开火。炮兵距离越远掷的战斗骰越少。
+
+# done: Hover over a unit at any time: its pop-up shows the battle dice it rolls.
+5900d382: 任何时候将鼠标悬停在部队上：弹出框会显示它掷的战斗骰数。
+
+# say: Last, the Light Infantry: it moved too, so it rolls for half its blocks, but Light Infantry adds 1 die in ranged combat, as its army's reference card shows. The number on the target counts it.
+cac0e5de: 最后是轻步兵：它也移动过，所以按一半方块掷骰，但如其军队参考卡所示，轻步兵在远程射击中多掷 1 颗骰子。目标上的数字已将其计入。
+
+# done: That is ranged combat. Melee, against an adjacent enemy unit, is the next lesson.
+1d4494ef: 这就是远程射击。针对相邻敌方部队的近战是下一课的内容。
+
+# say: Score at least 2 hits on the British Line Infantry unit with the ranged combat of your 2 infantry units. A flag makes it retreat, maybe out of range: then press <b>Try again</b>.
+1d719b38: 用你 2 个步兵部队的远程射击对英军战列步兵部队造成至少 2 次命中。旗可能使它撤退，甚至退出射程：那就按<b>再试一次</b>。
+
+# success: 2 blocks removed. Eliminate its last block and you gain a Victory Banner.
+d932cc61: 已移除 2 个方块。消灭它的最后一个方块，你就能获得一面胜利旗。

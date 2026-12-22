@@ -1,3 +1,43 @@
+0.1.494 (22 Dec 2026) - Lessons in your language; the answers in one fixed spot; the game's questions are hard to miss
+- Lessons in the module's language (Mark: "given that we are headlining multi-language support, lessons in the selected
+  language are pretty important"): all 66 lessons in Danish, German, Spanish, French, Italian,
+  Japanese, Korean, Dutch, Polish and Chinese. A lesson, or a line of one, not yet translated shows in English.
+- 110 texts that showed in English in every language are now translated: the 12 Days window, Discord sign-in,
+  Report an issue and feedback, the computer opponent's step bar and the roll preview. The build now fails if a
+  language lacks a text.
+- Translations: game terms that could mislead are fixed in 10 languages (battle back no longer named after the
+  Counter-Attack card, Tactician cards named by their translated titles in prompts, one name each for the Command and
+  Scout cards).
+- German: Befehlskarte for the Command card everywhere (Mark).
+- Inspired Tacticians lesson: it names the button as it reads, No Tactician card.
+- The answers in one fixed spot (Updated look; Mark: "yes buttons should be in fixed locations"): the question strip
+  runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
+  button) always last, and the strip's height never changes in a game, so the battlefield never moves. A long question
+  is set a little smaller to stay in two lines. A red button just arrived in that spot ignores presses for half a second,
+  so a double click on the step before can't give something up. The Classic Vassal look is unchanged.
+- Settings, Game Display: "Answer buttons in the question strip", On the right (default) or On the left (left-handed),
+  which puts the way on first at the strip's left end.
+- Scout: the two cards are name buttons with a small face (the whole card on hover). French prompts lose their side
+  name like the other languages.
+- When the game stops for your answer (an attack on your unit, battle back, a Leader check, a retreat, take ground, the
+  end of your turn, or your turn passed over by the other player), the cream strip's edge pulses gold, then stays gold
+  until you answer: three pulses in your first 5 games, one after. Settings: "Draw my eye to the game's questions" (Yes,
+  strongly in my first games / Yes, always strongly / No). Nothing changes size (Marc: "once you get used to checking
+  the top bar"; issue #158).
+- Continue is the green button when it is the only way on (a defender with no reaction to make).
+- Ctrl+J (and F8) in a lesson's own window now opens the comment box. Before, the lesson's small battlefield took the
+  key and nothing seemed to happen (Allan).
+- Scenario browser: the filter labels (Search, Group by, Length, Balance, Special rules) are sized from their own text,
+  so they are no longer cut off with larger fonts or in other languages (Allan: "Group by" read "Group").
+- A battle of Day 1 seen before Christmas Eve's lessons are done now says it opens once those lessons are finished,
+  rather than after a game of the day before (Allan, 11 languages).
+- Cards and orders lesson: the click-through step says plainly that one click ends the ordering and picks the unit
+  up to move (Allan).
+- Scenario browser: on a large screen the facts under the armies (Victory, historical winner, commandsandcolors.net's
+  figures) are shown whole, the map giving up a little height (at most a tenth); laptop screens are unchanged (Allan).
+- The card shown ahead of the prompt when a card is clicked is sharp on screens scaled to 150% or 200% (Allan: "slight
+  pixelation on the cards when clicked"). Same size as before.
+
 0.1.491 (22 Dec 2026) - Finished games count in the 12 Days; a square no longer stops the orders being given for you
 - 12 Days: a finished game now counts as soon as it ends. Before, it counted only if Score… was pressed in the game-over
   prompt (Marc: two Roliça games finished, "it still says i need to play one more game"). Opening a saved game that has

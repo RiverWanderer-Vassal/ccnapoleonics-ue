@@ -1,0 +1,76 @@
+# Lesson module-04 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The game window
+38a8c3f6: La ventana de partida
+
+# rules: Using the module
+f7505ee2: Cómo usar el módulo
+
+# say: This is a game window, with a small practice battlefield. You command the <b>French</b> at the bottom; the British are at the top. The battlefield is the large area in the middle.
+2f22f0fe: Esta es una ventana de partida, con un pequeño campo de batalla de práctica. Tú mandas a <b>Francia</b>, abajo; los británicos están arriba. El campo de batalla es la zona grande del centro.
+
+# say: The line above the battlefield always says what to do next.
+602c0e0f: La línea encima del campo de batalla siempre dice qué hacer a continuación.
+
+# say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its pop-up shows how it moves and battles.
+20df4548: Tus <b>Cartas de mando</b> están en tu mano. Pasa el ratón sobre cualquier unidad del campo de batalla: su ventana emergente muestra cómo se mueve y combate.
+
+# todo: Move the pointer over any block on the battlefield and keep it still for a moment.
+25f2870a: Pon el puntero sobre cualquier bloque del campo de batalla y déjalo quieto un momento.
+
+# done: Hovering works on units, Leaders, terrain, cards and objectives. How much it shows is a Display choice.
+842f9783: Pasar el ratón funciona con unidades, Líderes, terreno, cartas y objetivos. Cuánto muestra es una opción de Visualización.
+
+# say: The buttons down the right edge of the battlefield are the <b>map buttons</b>. Zoom in with <b>+</b> (or Ctrl/Cmd + scroll wheel; drag the battlefield to move it).
+2c9cde36: Los botones del borde derecho del campo de batalla son los <b>botones del mapa</b>. Acerca la vista con <b>+</b> (o Ctrl/Cmd + rueda del ratón; arrastra el campo de batalla para moverlo).
+
+# todo: Click <b>+</b>, the top button down the right edge of the battlefield.
+4b54ad23: Haz clic en <b>+</b>, el botón superior del borde derecho del campo de batalla.
+
+# done: Zoomed in.
+4f994879: Vista acercada.
+
+# say: The third button shows the <b>whole battlefield</b> again.
+1cd7948c: El tercer botón vuelve a mostrar <b>todo el campo de batalla</b>.
+
+# todo: Click the third button down the right edge of the battlefield.
+6ddaff72: Haz clic en el tercer botón del borde derecho del campo de batalla.
+
+# done: The one below it puts the battlefield in a window of its own, for a second screen. To bring it back, click <b>Put it back here</b> in the main window.
+a41280a1: El de debajo pone el campo de batalla en una ventana propia, para una segunda pantalla. Para traerlo de vuelta, haz clic en <b>Devolverlo aquí</b> en la ventana principal.
+
+# say: The eye is the <b>line of sight</b> tool: click it, then drag from one hex to another. The line is blue where the view is clear and red where it is blocked. Try it.
+4a3d2104: El ojo es la herramienta de <b>línea de visión</b>: haz clic en él y arrastra de un hexágono a otro. La línea es azul donde la vista está despejada y roja donde está bloqueada. Pruébalo.
+
+# todo: Click the eye button down the right edge of the battlefield, then drag from one hex to another.
+6b8c570e: Haz clic en el botón del ojo del borde derecho del campo de batalla y arrastra de un hexágono a otro.
+
+# done: Click the eye again to put it away.
+f6c3a933: Vuelve a hacer clic en el ojo para guardarlo.
+
+# say: <b>Display…</b> holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, the pop-ups, animations, sounds. Open it and have a look.
+09c7421f: <b>Visualización…</b> reúne todas las opciones sobre el aspecto del campo de batalla en esta partida: bloques o figuras, el campo de batalla en 3D, las ventanas emergentes, las animaciones, los sonidos. Ábrelo y échale un vistazo.
+
+# todo: Click <b>Display…</b>, under the battle log on the right.
+13172e83: Haz clic en <b>Visualización…</b>, bajo el registro de batalla a la derecha.
+
+# done: A choice made here is for this game; the defaults for new games are this module's own settings, in {settings}.
+a2d8382f: Una opción elegida aquí vale para esta partida; los valores por defecto para partidas nuevas son los ajustes propios de este módulo, en {settings}.
+
+# say: <b>More…</b> holds the rest: the player aids, the game's options, the battlefield in its own window, and more.
+4d177a3c: <b>Más…</b> reúne el resto: las ayudas de juego, las opciones de la partida, el campo de batalla en su propia ventana y más.
+
+# todo: Click <b>More…</b>, under the battle log on the right.
+62643580: Haz clic en <b>Más…</b>, bajo el registro de batalla a la derecha.
+
+# say: The curly arrows at the bottom right: the left one takes back your last action (Ctrl/Cmd + Z does the same, and so does <b>◀ Back</b> among the action buttons); the right one puts it back. An action that showed new information, such as a dice roll or a card drawn, can't be taken back. You will use them in the next lesson.
+e3c7380b: Las flechas curvas abajo a la derecha: la izquierda deshace tu última acción (Ctrl/Cmd + Z hace lo mismo, igual que <b>◀ Atrás</b> entre los botones de acción); la derecha la rehace. Una acción que mostró información nueva, como una tirada de dados o una carta robada, no se puede deshacer. Las usarás en la próxima lección.
+
+# say: <b>Turn rules off…</b> is Manual: for fixing something by hand, as at the table.
+53d40c07: <b>Desactivar las reglas…</b> es Manual: para arreglar algo a mano, como en la mesa.
+
+# say: Look around as long as you like: hover over the units and terrain, zoom, open the menus. Then press <b>Finish</b>.
+7807a0c7: Mira todo lo que quieras: pasa el ratón sobre las unidades y el terreno, acerca la vista, abre los menús. Luego pulsa <b>Terminar</b>.
+
+# success: Next: playing a turn.
+101dedfa: Siguiente: jugar un turno.

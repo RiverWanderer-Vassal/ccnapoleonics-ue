@@ -1,0 +1,22 @@
+# Lesson base-17 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A whole turn
+1448c3c7: ターン全体
+
+# rules: Rule book (6th printing), pages 6–16
+3a773b9c: ルールブック（第6刷）、6～16ページ
+
+# say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.
+d7adee9f: ターンは5つの部分からなります：命令カードのプレイ、ユニットへの命令、移動、戦闘、新しいカードを引く。どれもすでに見てきました。
+
+# say: In this last lesson you play a whole turn on your own.
+a65a5c9d: この最後のレッスンでは、ターン全体を自分だけでプレイします。
+
+# say: The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.
+2c0851c6: 中央のイギリス戦列歩兵はブロックが1つしか残っていません。このターンに除去すれば、この戦闘に必要な勝利バナー1つを獲得します。
+
+# say: Play a card, order, move and battle as you choose. Eliminate the weakened British Line Infantry.
+a3edcf6c: カードのプレイ、命令、移動、戦闘を自由に行ってください。弱ったイギリス戦列歩兵を除去してください。
+
+# success: Victory! You have finished the base game course. The other courses, for the army expansions and the other rules, are coming.
+50683056: 勝利！ 基本ゲームのコースを終えました。軍拡張とほかのルールのコースも準備中です。

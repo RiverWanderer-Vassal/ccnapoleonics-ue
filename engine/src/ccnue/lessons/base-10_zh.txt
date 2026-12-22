@@ -1,0 +1,37 @@
+# Lesson base-10 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders on their own
+97969601: 单独行动的将领
+
+# rules: Rule book (6th printing), pages 7–8
+47b72d24: 规则书（第 6 次印刷），第 7–8 页
+
+# say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.
+a5c766ee: Delaborde 附属于战列步兵。将领也可以单独受命：此时他会<b>脱离</b>部队，独自移动。
+
+# say: Play <b>Probe Center</b>.
+1b48d6be: 打出<b>中央试探</b>。
+
+# say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
+4f11758b: 点击 Delaborde 本人，而不是他的部队，单独命令他。这会占用这张卡 2 个命令中的 1 个。
+
+# done: Only the Leader is ordered: the unit stays where it is.
+2e854f3d: 只有将领受命：部队留在原地。
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: 按<b>完成命令</b>。
+
+# say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
+a489dc88: 将领最多移动 3 格。把 Delaborde 移到轻步兵上：他就附属于该部队。
+
+# done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
+01b6e4f4: 将领可以在有友军部队的格中结束移动，此后即附属于该部队。
+
+# say: A Leader on his own does not battle, so with nothing else to move or battle, your turn is over.
+88550514: 单独的将领不参与战斗，所以没有其他可移动或战斗的部队时，你的回合就结束了。
+
+# say: Order Delaborde on his own again and attach him to the Light Cavalry.
+db9c503d: 再次单独命令 Delaborde，让他附属于轻骑兵。
+
+# success: The Light Cavalry now has a Leader: it may ignore 1 flag.
+5666fe3c: 轻骑兵现在有了将领：它可以忽略 1 面旗。

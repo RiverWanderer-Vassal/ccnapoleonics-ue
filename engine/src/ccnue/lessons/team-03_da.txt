@@ -1,0 +1,64 @@
+# Lesson team-03 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The sub-commander
+f6c20ffc: Underkommandøren
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Brug af modulet: EPIC med 4 til 8 spillere
+
+# say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
+c3fe99bb: Nu sidder du på den anden plads: Frankrigs <b>underkommandør</b>. Din øverstkommanderendes hånd viser kun bagsiden
+
+# say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
+bd2cefc3: af hans kort. Han har selv spillet <b>Sondering venstre fløj</b>, givet to enheder ordre med det og givet dig <b>Sondering
+
+# say: Right Flank</b>: the battle log says so.
+8bd2b7c9: højre fløj</b>: slagloggen siger det.
+
+# say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
+0c0afc99: Dit kort er dit at bruge, som du finder bedst. Giv <b>2</b> enheder på din højre fløj ordre; et klik mere tager en ordre
+
+# say: back. Then press <b>Done ordering</b>.
+beba8380: tilbage. Tryk så på <b>Færdig med ordrer</b>.
+
+# todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
+6972d2a0: Giv <b>2</b> enheder på din højre fløj ordre, og tryk så på <b>Færdig med ordrer</b>.
+
+# say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
+8b24f673: Alle rykker på én gang, hver chef med <b>sine egne enheder</b>: dem, hans kort gav ordre. Prøv at tage en enhed på
+
+# say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
+807a545f: venstre fløj: modulet siger, at den ikke er din. Ryk dine egne enheder, og tryk så på <b>Færdig: videre til den
+
+# say: in Chief</b>. Only the Commander in Chief ends the phase.
+fe7139f6: øverstkommanderende</b>. Kun den øverstkommanderende afslutter fasen.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Ryk mindst én af dine enheder, og tryk så på <b>Færdig: videre til den øverstkommanderende</b>.
+
+# done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
+80b3bdb2: Loggen siger, at du er færdig. Din øverstkommanderende rykker sine enheder og afslutter bevægelsen.
+
+# say: In battle it is the same: you battle with your own units and press <b>Finished</b>; the Commander in Chief ends
+dcd3a1f0: I kamp er det det samme: du kæmper med dine egne enheder og trykker på <b>Færdig</b>; den øverstkommanderende afslutter
+
+# say: the phase. On the enemy's turn the Commander in Chief gives the side's answers, a retreat or a Tactician card for
+d2e6ed18: fasen. I fjendens tur giver den øverstkommanderende sidens svar, f.eks. et tilbagetog eller et taktikerkort.
+
+# say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
+90846e21: Tal med dit hold i private beskeder, aldrig i chatvinduet: fjenden læser det.
+
+# say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
+25a59761: Dit kort igen: giv to enheder på din højre fløj ordre, ryk mindst én af dem, og fortæl så din øverstkommanderende,
+
+# say: you have finished.
+005b8b5b: at du er færdig.
+
+# hint: Click two lit units in your Right Flank, then Done ordering.
+94fa4940: Klik på to oplyste enheder på din højre fløj, og så på Færdig med ordrer.
+
+# hint: Pick up one of them, click a lit hex, then press Finished.
+8fc7b17a: Tag en af dem, klik på et oplyst felt, og tryk så på Færdig.
+
+# success: That is a sub-commander's turn: your card, your units, then Finished.
+e59a2595: Sådan er en underkommandørs tur: dit kort, dine enheder og så Færdig.

@@ -1,0 +1,19 @@
+# Lesson practice-04 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take the hill
+7a8ad466: Neem de heuvel
+
+# rules: Practice
+3e15ac78: Oefening
+
+# say: Your units are ordered. Drive the British off the <b>hill</b> and <b>take it</b> with one of your units.
+268d1285: Je eenheden hebben een bevel. Verdrijf de Britten van de <b>heuvel</b> en <b>neem hem in</b> met een van je eenheden.
+
+# hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
+0af0345a: Win een handgemeen tegen de eenheid op de heuvel: wordt ze uitgeschakeld of trekt ze terug, dan kun je met terrein winnen oprukken.
+
+# hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
+59a9ad75: Cavalerie die ernaast een handgemeen wint, mag ook met een doorbraak de heuvel op.
+
+# success: The hill is yours.
+da6d4458: De heuvel is van jou.

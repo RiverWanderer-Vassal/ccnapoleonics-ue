@@ -1,0 +1,64 @@
+# Lesson gmt-03 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Command cards
+25bf3d7b: Neem het commando-kaarten
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: De module gebruiken: Generals, Marshals & Tacticians
+
+# say: The Generals, Marshals &amp; Tacticians deck adds six <b>Take Command</b> cards. Each orders one <b>Leader</b> and the
+55f51532: De stapel van Generals, Marshals &amp; Tacticians voegt zes <b>Neem het commando</b>-kaarten toe. Elk geeft een bevel aan één <b>aanvoerder</b> en de
+
+# say: units in up to <b>3</b> hexes linked to him: each ordered hex next to the Leader or to another ordered hex. A unit the
+9430a397: eenheden in hoogstens <b>3</b> hexen die met hem verbonden zijn: elke bevolen hex naast de aanvoerder of naast een andere bevolen hex. Een eenheid
+
+# say: Leader is with is ordered with him. Take Command Center needs a Leader in the Center; the linked units may stand in
+11484abf: bij de aanvoerder krijgt samen met hem een bevel. Neem het commando – centrum vereist een aanvoerder in het centrum; de verbonden eenheden mogen in
+
+# say: any section. Play <b>Take Command Center</b>.
+fc04e835: elke sectie staan. Speel <b>Neem het commando – centrum</b>.
+
+# say: Start with the Leader: click <b>Ney</b>. The Line Infantry he is with is ordered with him, and the units he may
+7826b528: Begin met de aanvoerder: klik op <b>Ney</b>. De linie-infanterie bij hem krijgt samen met hem een bevel, en de eenheden die hij
+
+# say: take into his command light up.
+acf81bed: onder zijn commando mag nemen, lichten op.
+
+# done: Ney and his Line Infantry are ordered. Their hex is not one of the 3.
+2f2608f6: Ney en zijn linie-infanterie zijn bevolen. Hun hex is niet een van de 3.
+
+# say: Now build the chain, one hex at a time: order the <b>Heavy Cavalry</b> beside Ney, the <b>Line Infantry</b> to his
+f4582ceb: Bouw nu de keten, hex voor hex: geef een bevel aan de <b>zware cavalerie</b> naast Ney, de <b>linie-infanterie</b> links
+
+# say: left, and the <b>Light Infantry</b> next to it, which stands in your Left Flank. After each click, look at what is
+ad70c82e: van hem, en de <b>lichte infanterie</b> daarnaast, die op je linkerflank staat. Kijk na elke klik wat er
+
+# say: lit: only units linked to the chain are.
+63246fe6: oplicht: alleen eenheden die met de keten verbonden zijn.
+
+# done: Three hexes: the command is full, and nothing more is lit.
+d9eec295: Drie hexen: het commando is vol, en er licht niets meer op.
+
+# say: Try to order the <b>Foot Artillery</b> on the right: the module refuses it and says why. Then press
+c5dd89c7: Probeer de <b>voetartillerie</b> rechts een bevel te geven: de module weigert het en zegt waarom. Druk dan op
+
+# say: <b>Done ordering</b>.
+6eefe3d0: <b>Klaar met bevelen</b>.
+
+# say: Move as usual. Ney may stay with his Line Infantry or ride away from it: the unit stays ordered only while he is with
+11e273b7: Beweeg zoals gewoonlijk. Ney mag bij zijn linie-infanterie blijven of ervandaan rijden: de eenheid blijft alleen bevolen zolang hij bij
+
+# say: it. Move at least two of your units forward, then press <b>Finish movement</b>.
+dc6ac691: haar is. Verplaats minstens twee van je eenheden naar voren en druk dan op <b>Beweging beëindigen</b>.
+
+# say: Play Take Command Center again, and this time order <b>Ney</b> with the Foot Artillery on the right in the chain.
+bc6ff4f6: Speel Neem het commando – centrum opnieuw, en geef deze keer een bevel aan <b>Ney</b> met de voetartillerie rechts in de keten.
+
+# hint: Click Ney first. The artillery is not next to him: order a unit between them first.
+598daf6c: Klik eerst op Ney. De artillerie staat niet naast hem: geef eerst een eenheid tussen hen een bevel.
+
+# hint: The Heavy Cavalry beside Ney is next to the artillery too.
+cf55997e: De zware cavalerie naast Ney staat ook naast de artillerie.
+
+# success: Take Command puts a Leader at the head of his own little corps.
+a92322ba: Neem het commando zet een aanvoerder aan het hoofd van zijn eigen kleine korps.

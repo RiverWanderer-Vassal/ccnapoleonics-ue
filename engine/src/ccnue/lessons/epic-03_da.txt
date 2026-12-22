@@ -1,0 +1,73 @@
+# Lesson epic-03 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: March Moves
+528a9ce9: March
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Brug af modulet: EPIC med 2 spillere
+
+# say: Some Command cards carry three <b>Corps Command Stars</b>: the Scout cards, Élan, Leadership and the Take Command
+173a1ea3: Nogle kommandokort har tre <b>korpskommandostjerner</b>: opklaringskortene, Élan, Lederskab og
+
+# say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
+a94045c5: Tag kommandoen-kortene. Ud over sine egne ordrer lader et sådant kort dig beordre op til <b>3</b> enheder eller ledere mere i sin sektion til
+
+# say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
+66dffbf0: <b>march</b>: de rykker som sædvanlig, men må ikke kæmpe, og ingen må starte ved siden af fjenden.
+
+# say: Play <b>Scout Center</b> from your hand: click it, then click it again.
+aa75cd8b: Spil <b>Opklaring centrum</b> fra din hånd: klik på det, og klik så igen.
+
+# say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
+cf64882c: Tag <b>Angreb højre fløj</b> fra kurerholderen: ét klik.
+
+# done: Scout Center is ordered first, as it was played first.
+e957af56: Opklaring centrum gives ordre først, da det blev spillet først.
+
+# say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+d1374cbd: Opklaring centrum giver ordre til 1 enhed: klik på det <b>lette infanteri</b> i dit centrum, og tryk så på <b>Færdig med ordrer</b>.
+
+# say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
+02ee8e40: Nu stjernerne. Modulet beder om enhederne til march: de, der kan, er oplyst. Klik på <b>3</b> af
+
+# say: Infantry units in your Center.
+e43df9d3: linjeinfanterienhederne i dit centrum.
+
+# done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
+bdd94a70: Tre enheder beordret til march. Med færre trykker du på <b>Færdig</b>. Det er også tilladt slet ikke at marchere: med denne
+
+# done: deck you then draw a Tactician card at the end of the turn instead.
+db5d4373: bunke trækker du så i stedet et taktikerkort ved turens slutning.
+
+# say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
+f816101c: Angreb højre fløj kan give ordre til begge enheder på din højre fløj, så modulet gav dem ordre for dig. Bevægelsen er
+
+# say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
+a40aacc7: begyndt: ryk mindst to af dine beordrede enheder frem, og tryk så på <b>Afslut bevægelse</b>. De marcherende enheder må
+
+# say: move, but they will not battle this turn.
+3c8aa4b4: rykke, men de kæmper ikke denne tur.
+
+# done: Nothing is in reach, so the turn ends. Scout Center lets you draw two Command cards and keep one: the module
+985cc03d: Intet er inden for rækkevidde, så turen slutter. Opklaring centrum lader dig trække to kommandokort og beholde ét: modulet
+
+# done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
+2699cfaf: spørger hvilket. Et opklaringskort trækker også et taktikerkort: den næste lektion handler om dem.
+
+# say: Click the card you want to <b>keep</b>; the other is discarded.
+25de0709: Klik på det kort, du vil <b>beholde</b>; det andet kasseres.
+
+# say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
+b78143bf: Start turen igen med <b>Opklaring venstre fløj</b> fra din hånd: giv ordre til 1 enhed med det, og beordr så <b>3</b>
+
+# say: units in your Left Flank. Take any Courier Rack card you like as the second card.
+c98787c6: enheder på din venstre fløj til march. Tag et vilkårligt kort fra kurerholderen som det andet kort.
+
+# hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
+ed11aab3: Spil Opklaring venstre fløj, og klik så på et oplyst kort i kurerholderen.
+
+# hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
+5080c3a5: Giv ordre til én enhed på venstre fløj, tryk på Færdig med ordrer, og klik så på 3 oplyste enheder til march.
+
+# success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.
+d57b76e1: Stjernerne er værd at bruge: op til 3 ekstra enheder i bevægelse, hver gang du spiller et kort med tre stjerner.

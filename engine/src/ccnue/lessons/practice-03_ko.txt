@@ -1,0 +1,19 @@
+# Lesson practice-03 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two hits in one turn
+88bff938: 한 턴에 명중 2
+
+# rules: Practice
+3e15ac78: 연습
+
+# say: A whole turn: play a card, order, move and battle. Remove at least <b>2 British blocks</b>.
+891767fe: 한 턴 전체입니다. 카드를 내고, 명령하고, 이동하고, 전투하세요. <b>영국군 블록 2개</b> 이상을 제거하세요.
+
+# hint: A unit that moves rolls fewer dice in ranged combat; a unit next to an enemy battles in melee instead, with all its dice.
+7ac84a73: 이동한 부대는 원거리 사격 주사위가 줄고, 적과 인접한 부대는 대신 모든 주사위로 근접전을 합니다.
+
+# hint: Choose targets in reach of more than one of your units.
+2a2fb26d: 여러 부대가 닿는 목표를 고르세요.
+
+# success: Two blocks gone. Keep it up and the banners follow.
+f1094b20: 블록 2개 제거. 이대로 가면 깃발이 따라옵니다.

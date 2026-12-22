@@ -1,0 +1,64 @@
+# Lesson team-03 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The sub-commander
+f6c20ffc: 副司令官
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: モジュールの使い方：4～8人用EPIC
+
+# say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
+c3fe99bb: 今度はもう一方の席、フランス軍の<b>副司令官</b>です。総司令官の手札は、カードの裏しか
+
+# say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
+bd2cefc3: 見えません。総司令官は自ら<b>左翼偵察攻撃</b>をプレイして2つのユニットに命令を出し、あなたに<b>右翼
+
+# say: Right Flank</b>: the battle log says so.
+8bd2b7c9: 偵察攻撃</b>を渡しました：戦闘ログにそう書いてあります。
+
+# say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
+0c0afc99: カードは自分の判断で使えます。右翼の<b>2</b>つのユニットに命令を出してください。もう一度クリックすると命令が
+
+# say: back. Then press <b>Done ordering</b>.
+beba8380: 取り消されます。それから<b>命令終了</b>を押してください。
+
+# todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
+6972d2a0: 右翼の<b>2</b>つのユニットに命令を出し、<b>命令終了</b>を押してください。
+
+# say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
+8b24f673: 全員が同時に移動し、各指揮官は<b>自分のユニット</b>（自分のカードで命令を受けたユニット）を動かします。左翼の
+
+# say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
+807a545f: ユニットを持ち上げてみてください：モジュールが自分のユニットではないと伝えます。自分のユニットを移動させ、<b>完了：総司令官へ
+
+# say: in Chief</b>. Only the Commander in Chief ends the phase.
+fe7139f6: </b>を押してください。フェイズを終えられるのは総司令官だけです。
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: 自分のユニットを1つ以上移動させ、<b>完了：総司令官へ</b>を押してください。
+
+# done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
+80b3bdb2: ログに、あなたが完了したと記録されました。総司令官が自分のユニットを動かし、移動を終えます。
+
+# say: In battle it is the same: you battle with your own units and press <b>Finished</b>; the Commander in Chief ends
+dcd3a1f0: 戦闘でも同じです：自分のユニットで戦闘し、<b>完了</b>を押します。フェイズは総司令官が
+
+# say: the phase. On the enemy's turn the Commander in Chief gives the side's answers, a retreat or a Tactician card for
+d2e6ed18: 終えます。敵のターンには、総司令官が陣営としての応答（たとえば退却や戦術家カード）を
+
+# say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
+90846e21: 行います。チームとの会話は個人メッセージで行い、チャットウィンドウは使わないでください：敵が読みます。
+
+# say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
+25a59761: 再びあなたのカードです：右翼の2つのユニットに命令を出し、1つ以上を移動させてから、総司令官に
+
+# say: you have finished.
+005b8b5b: 完了を伝えてください。
+
+# hint: Click two lit units in your Right Flank, then Done ordering.
+94fa4940: 右翼の光っているユニットを2つクリックし、命令終了を押します。
+
+# hint: Pick up one of them, click a lit hex, then press Finished.
+8fc7b17a: そのうち1つを持ち上げ、光っているヘクスをクリックしてから、完了を押します。
+
+# success: That is a sub-commander's turn: your card, your units, then Finished.
+e59a2595: これが副司令官のターンです：自分のカード、自分のユニット、そして完了。

@@ -1,0 +1,19 @@
+# Lesson practice-04 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take the hill
+7a8ad466: Nimm den Hügel
+
+# rules: Practice
+3e15ac78: Übung
+
+# say: Your units are ordered. Drive the British off the <b>hill</b> and <b>take it</b> with one of your units.
+268d1285: Deine Einheiten haben Befehl. Vertreibe die Briten vom <b>Hügel</b> und <b>besetze ihn</b> mit einer deiner Einheiten.
+
+# hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
+0af0345a: Gewinne einen Nahkampf gegen die Einheit auf dem Hügel: Wird sie vernichtet oder weicht sie zurück, lässt dich der Geländegewinn hineinziehen.
+
+# hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
+59a9ad75: Kavallerie, die nebenan einen Nahkampf gewinnt, darf per Durchbruch ebenfalls auf den Hügel.
+
+# success: The hill is yours.
+da6d4458: Der Hügel gehört dir.

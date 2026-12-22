@@ -1,0 +1,37 @@
+# Lesson base-04 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Movement
+dc812752: Movimento
+
+# rules: Rule book (6th printing), page 7
+03499d88: Regolamento (6ª stampa), pagina 7
+
+# say: Your 3 ordered units may now move, one at a time. Each may move up to its movement allowance, or stay where it is.
+e9451836: Le tue 3 unità attivate possono ora muovere, una alla volta. Ognuna può muovere fino alla sua capacità di movimento, o restare dov'è.
+
+# say: <b>Line Infantry</b> may move 1 hex and battle. Click your ordered Line Infantry unit, then click a green hex 1 hex in front of it.
+229ec811: La <b>fanteria di linea</b> può muovere di 1 esagono e combattere. Fai clic sulla tua unità di fanteria di linea attivata, poi su un esagono verde 1 esagono davanti a essa.
+
+# done: Line Infantry moves 1 hex and may still battle this turn. Light Infantry may instead move 2 hexes, but then may not battle.
+ac1abb22: La fanteria di linea muove di 1 esagono e può ancora combattere in questo turno. La fanteria leggera può invece muovere di 2 esagoni, ma poi non può combattere.
+
+# say: <b>Light Cavalry</b> may move up to 3 hexes and battle. Click it: the hexes it may move to are shown in green. Click one towards the British Heavy Cavalry.
+c1e6ebfd: La <b>cavalleria leggera</b> può muovere fino a 3 esagoni e combattere. Fai clic su di essa: gli esagoni in cui può muovere sono mostrati in verde. Fai clic su uno verso la cavalleria pesante britannica.
+
+# done: A unit may not move through a hex occupied by another unit, friendly or enemy.
+111d7fd0: Un'unità non può muovere attraverso un esagono occupato da un'altra unità, amica o nemica.
+
+# say: <b>Terrain</b>: a unit that enters a Forest or Town hex must stop and may move no further that turn. Hover over a terrain hex to see its effects.
+08d5e121: <b>Terreno</b>: un'unità che entra in un esagono di bosco o di città deve fermarsi e non può muovere oltre in quel turno. Passa il mouse su un esagono di terreno per vederne gli effetti.
+
+# say: <b>Foot Artillery</b> may move 1 hex or battle, not both, so do not move it. Press <b>Finish movement</b>, or double-click the unit that will make the first combat.
+bd363a36: L'<b>artiglieria a piedi</b> può muovere di 1 esagono o combattere, non entrambe le cose, quindi non muoverla. Premi <b>Termina il movimento</b>, o fai doppio clic sull'unità che farà il primo combattimento.
+
+# done: Movement is finished: combat is next.
+c5ed23c0: Il movimento è finito: ora tocca al combattimento.
+
+# say: Move so that all 3 ordered units can battle a British unit this turn: within range for ranged combat, or adjacent to it for melee.
+55a075f0: Muovi in modo che tutte e 3 le unità attivate possano combattere un'unità britannica in questo turno: entro gittata per il tiro a distanza, o adiacenti a essa per il corpo a corpo.
+
+# success: All 3 units can battle. The Foot Artillery was already within range without moving.
+7275154d: Tutte e 3 le unità possono combattere. L'artiglieria a piedi era già entro gittata senza muovere.

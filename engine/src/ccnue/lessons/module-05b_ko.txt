@@ -1,0 +1,70 @@
+# Lesson module-05b in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Moving your units
+4405cfed: 부대 이동
+
+# rules: Using the module
+f7505ee2: 모듈 사용법
+
+# say: Attack Center is played and three units are <b>ordered</b>: the 2 Line Infantry and the Light Cavalry. Press
+be779bdc: 중앙 공격을 냈고 부대 3개가 <b>명령받음</b> 상태입니다. 전열보병 2개와 경기병입니다.
+
+# say: <b>Next</b> to start moving them.
+cff6545a: <b>다음</b>을 눌러 이동을 시작하세요.
+
+# say: Click an ordered unit to <b>pick it up</b>: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
+d7692039: 명령받은 부대를 클릭하면 <b>집어 듭니다</b>. 이동할 수 있는 헥스가 밝게 표시됩니다. 밝게 표시된 헥스를 클릭하면 부대가 그곳으로 갑니다. 부대를 밝게 표시된 헥스로 끌어다 놓아도 같습니다.
+
+# todo: Click the Line Infantry unit on the left of the pair, then click a lit hex.
+d24890e7: 나란히 있는 두 전열보병 중 왼쪽 부대를 클릭한 다음, 밝게 표시된 헥스를 클릭하세요.
+
+# done: The unit stands on its new hex, still picked up: its move is not made yet.
+ccf4c650: 부대가 새 헥스에 섰지만 아직 집어 든 상태입니다. 이동이 아직 확정되지 않았습니다.
+
+# say: Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
+cbbe7065: 마음이 바뀌었나요? 부대를 집어 든 동안에는 다른 밝은 헥스를 클릭하면 대신 그곳으로 갑니다. 출발한 헥스를 클릭하면 제자리로 돌아갑니다.
+
+# todo: Click a different lit hex for the same unit.
+964639af: 같은 부대로 다른 밝은 헥스를 클릭하세요.
+
+# done: You may do this as often as you like until the move is made.
+90a2a6bd: 이동이 확정되기 전까지는 몇 번이든 이렇게 할 수 있습니다.
+
+# say: A move is <b>made</b> when you pick up the next unit, or finish movement. The Light Cavalry may move up to 3 hexes: its lit hexes show exactly where.
+e1721b7b: 이동은 다음 부대를 집어 들거나 이동을 끝낼 때 <b>확정</b>됩니다. 경기병은 최대 3헥스까지 이동할 수 있으며, 밝게 표시된 헥스가 정확한 범위입니다.
+
+# todo: Click the Light Cavalry, then click one of its lit hexes.
+0be3e15f: 경기병을 클릭한 다음, 밝게 표시된 헥스 하나를 클릭하세요.
+
+# done: The Line Infantry's move is made. The cavalry is still picked up.
+b75d8cec: 전열보병의 이동이 확정되었습니다. 기병은 아직 집어 든 상태입니다.
+
+# say: Press <b>◀ Back</b> or the <b>left curly arrow</b> at the bottom right to take your last action back.
+342bc674: <b>◀ 뒤로</b>나 오른쪽 아래의 <b>왼쪽 굽은 화살표</b>를 누르면 마지막 행동을 되돌립니다.
+
+# todo: Press <b>◀ Back</b> or the left curly arrow. (If <b>◀ Back</b> is grey, pick up a unit and click a lit hex first.)
+f443ec85: <b>◀ 뒤로</b>나 왼쪽 굽은 화살표를 누르세요. (<b>◀ 뒤로</b>가 회색이면 먼저 부대를 집어 들고 밝은 헥스를 클릭하세요.)
+
+# done: Each press takes back one more action, as far back as the last dice roll or card drawn: those stay. The right curly arrow puts an action back.
+b745511c: 누를 때마다 행동을 하나씩 더 되돌리며, 마지막 주사위 굴림이나 카드 뽑기까지 되돌릴 수 있습니다. 그것들은 남습니다. 오른쪽 굽은 화살표는 행동을 다시 실행합니다.
+
+# say: Now move all three ordered units wherever you like. Then press <b>Finish movement</b>. A double-click on the unit you just moved does the same.
+d471552e: 이제 명령받은 부대 3개를 원하는 곳으로 모두 옮기세요. 그다음 <b>이동 종료</b>를 누르세요. 방금 옮긴 부대를 더블클릭해도 같습니다.
+
+# todo: Move the 2 Line Infantry units and the Light Cavalry, then press <b>Finish movement</b>.
+7ba2883b: 전열보병 부대 2개와 경기병을 옮긴 다음 <b>이동 종료</b>를 누르세요.
+
+# done: Movement is over. In a game you may finish movement with units left unmoved. Combat comes next: it has a lesson of its own.
+0b131ff1: 이동이 끝났습니다. 게임에서는 옮기지 않은 부대를 남긴 채 이동을 끝낼 수 있습니다. 다음은 전투이며, 전투는 따로 레슨이 있습니다.
+
+# say: Once more, without the coach: move all three ordered units, then finish movement.
+eef903bc: 코치 없이 한 번 더 해 보세요. 명령받은 부대 3개를 모두 옮긴 다음 이동을 끝내세요.
+
+# hint: Click a unit, then a lit hex. Picking up the next unit makes the move.
+ae37fcc9: 부대를 클릭한 다음 밝은 헥스를 클릭하세요. 다음 부대를 집어 들면 이동이 확정됩니다.
+
+# hint: The last unit's move is made when you press <b>Finish movement</b>.
+20e8bbc2: 마지막 부대의 이동은 <b>이동 종료</b>를 누를 때 확정됩니다.
+
+# success: That is moving in the module: pick up, place, change your mind, finish.
+4b1d314c: 이것이 모듈의 이동입니다. 집어 들고, 놓고, 바꾸고, 끝냅니다.

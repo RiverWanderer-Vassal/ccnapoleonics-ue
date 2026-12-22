@@ -1,0 +1,52 @@
+# Lesson army-02 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Russians: Mother Russia
+6ae50d25: 俄军：俄罗斯母亲
+
+# rules: Using the module: Army expansions
+1227c65a: 使用模块：军队扩展
+
+# say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
+6d6bcdc9: <b>俄军</b>以<b>俄罗斯母亲</b>开始战斗：第一回合前，他们为手中的每张命令卡
+
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
+eef1566d: 掷 1 颗骰子，每颗骰子都会加强军队。模块已替你掷好：骰子在骰盘中。
+
+# say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
+daa7b68d: 由你决定顺序。<b>步兵</b>骰为一个战列步兵部队补上缺少的第四个方块：按
+
+# say: <b>Infantry die</b>.
+fb3dd4cc: <b>步兵骰</b>。
+
+# say: The Line Infantry units that may take the block are lit: click one. It is an ordinary block. The unit's
+2604f1f3: 可以获得方块的战列步兵部队已高亮：点击其中一个。这是一个普通方块。该部队的
+
+# say: <b>Paper Strength</b> marker shows it may be restored to four blocks, not three.
+85788ecb: <b>Paper Strength</b>标记表示它可以恢复到四个方块，而不是三个。
+
+# say: An <b>Artillery</b> die gives a battery a block: press <b>Artillery die</b>, then click your Foot Artillery.
+a24a3707: <b>炮兵</b>骰为一个炮兵部队增加一个方块：按<b>炮兵骰</b>，再点击你的徒步炮兵。
+
+# say: A <b>Flag</b> die is yours to choose. A <b>Cavalry</b> die would put a <b>Cossack</b> unit in an empty hex next to a
+ceb4f18c: <b>旗</b>骰由你选择。<b>骑兵</b>骰会把一个<b>哥萨克骑兵</b>部队放在俄军部队旁的空格中，
+
+# say: Russian unit, and a <b>Sabre</b> fortifies a hex with field works. Press <b>Flag die</b>, choose <b>Cossack unit</b>,
+94d0a2f6: <b>军刀</b>则用野战工事加固一格。按<b>旗帜骰</b>，选择<b>哥萨克骑兵部队</b>，
+
+# say: then click one of the lit hexes.
+ce259a45: 再点击一个高亮格。
+
+# say: One die is left, another Infantry die, so the module asks for its unit at once: click a Line Infantry unit.
+ac21e970: 还剩一颗骰子，又是步兵骰，所以模块直接询问它给哪个部队：点击一个战列步兵部队。
+
+# done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
+dc5b38f4: 骰子已用完，手牌已发好：战斗开始。战斗日志列出了俄罗斯母亲带来的一切。
+
+# say: Roll Mother Russia again (fresh dice) and use every die.
+ce0f1628: 再掷一次俄罗斯母亲（新的骰子），用掉每一颗骰子。
+
+# hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
+02f5d570: 按某颗骰子的按钮，再点击高亮的部队或格。旗帜骰会先询问它变成什么。
+
+# success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
+4cef5b0f: 俄罗斯母亲：每场俄军战斗开局都会更强一点，而且每次都不一样。

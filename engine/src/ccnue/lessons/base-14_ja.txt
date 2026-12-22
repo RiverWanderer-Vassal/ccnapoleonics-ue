@@ -1,0 +1,31 @@
+# Lesson base-14 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Victory and the end of the turn
+bfbe4e40: 勝利とターンの終わり
+
+# rules: Rule book (6th printing), page 16
+28ccda08: ルールブック（第6刷）、16ページ
+
+# say: You gain 1 <b>Victory Banner</b> for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.
+7c6328a7: 敵ユニットか指揮官を1つ除去するごとに、<b>勝利バナー</b>を1つ獲得します。ここでは勝つのに勝利バナーが2つ必要で、イギリス軍ユニット2つはブロックが1つしか残っていません。
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: 戦列歩兵でイギリス戦列歩兵を攻撃してください。
+
+# done: Eliminated: its last block is now a Victory Banner on your side of the score.
+10eb7fd0: 除去しました：その最後のブロックが、スコアの自分の側の勝利バナーになりました。
+
+# say: Decline to take ground this time: press <b>Stay</b>.
+e8a86c63: 今回は地歩獲得をしないでください：<b>とどまる</b>を押します。
+
+# say: Press <b>Finish combat</b>. At the end of your turn you draw a new Command card, so your hand is back to its size.
+144feb8a: <b>戦闘終了</b>を押してください。ターンの終わりに命令カードを1枚引くので、手札は元の枚数に戻ります。
+
+# done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
+eaab4e67: 次はイギリス軍のターンです。シナリオによっては目標ヘクスの保持でも勝利バナーを得られます：そのルールは戦闘メモにあります。
+
+# say: Win the battle this turn: eliminate both British units.
+f144e596: このターンで戦闘に勝ってください：イギリス軍ユニットを2つとも除去します。
+
+# success: Victory! The first side to gain the Victory Banners the scenario sets wins at once.
+d58b4f9b: 勝利！ シナリオが定める数の勝利バナーを先に獲得した側が、その時点で勝ちます。

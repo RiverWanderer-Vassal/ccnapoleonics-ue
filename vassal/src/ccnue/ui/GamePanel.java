@@ -52,19 +52,76 @@ public final class GamePanel extends JPanel {
       promptKept = Math.max(promptKept, h);
       return new Dimension(d.width, promptKept);
     }
+    // the gold edge while the game waits for this screen's answer (core PromptAttention; Mark, 22 Dec 2026)
+    @Override public void paint(Graphics g) { super.paint(g); if (attention != null) attention.paint(g); }
   };
+  /** The prompt strip's gold edge while the game waits for this screen's answer (core standard "The game's question is hard
+   *  to miss"; Mark, 22 Dec 2026, from Marc's first full game, vassal-module-issues #158: "quite fluid once you get used to
+   *  checking the top bar for boxes its waiting on a response too"). Painted only: the strip never changes size. */
+  final ccue.ui.PromptAttention attention = new ccue.ui.PromptAttention(prompt, "CCN");
+  /** The questions the gold edge is for: the game stops for an answer the player was not already on with (an attack on his
+   *  unit, battle back, a Leader check, flags and retreats, take ground, a bonus attack, a card to choose, the end of a turn). */
+  static final java.util.EnumSet<Kind> ASK_KINDS = java.util.EnumSet.of(Kind.RESPOND, Kind.BATTLE_BACK, Kind.IGNORE_FLAGS, Kind.BONUS_ATTACK,
+      Kind.ADVANCE, Kind.LEADER_CHECK, Kind.RETREAT, Kind.LEADER_RETREAT, Kind.CHOOSE_CARD);
   /** The prompt bar's tallest height so far, and the game and width it was for. */
   int promptKept; String promptKeptFor;
   /** The prompt bar's least height: two lines of the prompt, with its edges, or 6% of the game window's height where that
    *  is more (up to 90), so on a large screen a card's face ahead of the sentence is a good size (Mark, 11 Dec 2026: "Not
    *  sure that this is the best way for larger screens though"). Set by the window's size only: never changes in play. */
   int promptTwoLines() {
-    int two = prompt.getFontMetrics(promptText.getFont()).getHeight() * 2 + 14;
+    int two = prompt.getFontMetrics(PROMPT_FONT).getHeight() * 2 + 14;
+    if (fixedSpot) {   // two lines as the question is really set (HTML lines are taller than the font's own), or a two-line button
+      if (twoLinesH == 0) {   // two lines in the question's own size, or (a rare long one) three short lines at 12 pt
+        JLabel m = new JLabel("<html>\u00c4g<br>\u00c4g</html>"); m.setFont(PROMPT_FONT);
+        JLabel m3 = new JLabel("<html>\u00c4g<br>\u00c4g<br>\u00c4g</html>"); m3.setFont(PROMPT_FONT.deriveFont((float) PROMPT_MIN_PT));
+        twoLinesH = Math.max(m.getPreferredSize().height, m3.getPreferredSize().height);
+      }
+      Insets in = prompt.getInsets();
+      two = Math.max(twoLinesH + 1, 44) + in.top + in.bottom;
+    }
     return Math.max(two, Math.min(90, getHeight() * 6 / 100));
   }
   /** The height of a card's face ahead of the prompt's sentence: the two lines' room inside the bar's edges, so a card
    *  raised never makes the bar taller (it moved the battlefield; Mark, 11 Dec 2026). */
   int aheadH() { Insets in = prompt.getInsets(); return Math.max(24, promptTwoLines() - in.top - in.bottom); }
+  /** The prompt's own size; a long question may be set a little smaller, down to {@link #PROMPT_MIN_PT}, so it stays in two lines. */
+  static final Font PROMPT_FONT = new Font("SansSerif", Font.BOLD, 15);
+  /** The smallest size a question is set in to keep it to two lines (12 pt bold: still read at a glance on a laptop). */
+  static final int PROMPT_MIN_PT = 12;
+  /** The answers in one fixed spot (Mark, 22 Dec 2026: "yes buttons should be in fixed locations"; test build): the strip
+   *  runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
+   *  button) always last, in a slot of its own width, and the strip's height never changes in a game. The Classic Vassal
+   *  look keeps the buttons after the sentence. */
+  final boolean fixedSpot = !classicLook;
+  /** The way on's slot: the last button is at least this wide, so its middle stays put from step to step. */
+  static final int SLOT_W = 200;
+  /** A red (Costly) button that has just come into the slot ignores presses this long, so a double click on the step before
+   *  can't give something up by accident; a green one may still be pressed at once. */
+  static final int COSTLY_GUARD_MS = 500;
+  String slotKey; long slotGuardUntil; int twoLinesH;
+  /** The answers' box at the strip's right end (or left end), centred in its height. */
+  final JPanel answerBox = new JPanel(new GridBagLayout());
+  /** The step's tag's box: before the question. */
+  final JPanel tagBox = new JPanel(new GridBagLayout());
+  /** Left-handed (Mark, 22 Dec 2026: "How about a left hand mode that reverses the order to put the buttons from the
+   *  left?"): the answers at the strip's left end, the way on first, then the other answers, then the tag and question.
+   *  A module setting (Settings, "Answer buttons in the question strip"); right by default. */
+  static volatile boolean answersLeft;
+  static final java.util.Set<GamePanel> LIVE = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+  public static void setAnswersLeft(boolean left) {
+    if (answersLeft == left) return;
+    answersLeft = left;
+    SwingUtilities.invokeLater(() -> { for (GamePanel p : new ArrayList<>(LIVE)) { p.placeAnswers(); p.slotKey = null; if (p.c.game() != null) p.refresh(); } });
+  }
+  /** The answers, tag and question in the strip's order for the side chosen. */
+  void placeAnswers() {
+    if (!fixedSpot) return;
+    for (Component x : new Component[] { answerBox, tagBox, promptText }) { Container par = x.getParent(); if (par != null) par.remove(x); }
+    ((FlowLayout) promptButtons.getLayout()).setAlignment(answersLeft ? FlowLayout.LEFT : FlowLayout.RIGHT);
+    if (answersLeft) { prompt.add(answerBox, BorderLayout.WEST); promptRow.add(tagBox, BorderLayout.WEST); promptRow.add(promptText, BorderLayout.CENTER); }
+    else { prompt.add(tagBox, BorderLayout.WEST); promptRow.add(promptText, BorderLayout.CENTER); promptRow.add(answerBox, BorderLayout.EAST); }
+    prompt.revalidate(); prompt.repaint();
+  }
   /** The prompt; a two-phase tour step's second part slides in ({@link TourPhases}). */
   final TourPhases.RevealLabel promptText = new TourPhases.RevealLabel();
   final JPanel promptButtons = new JPanel(new FlowLayout(FlowLayout.LEFT, ccue.ui.PromptKit.GAP, 2));
@@ -338,12 +395,19 @@ public final class GamePanel extends JPanel {
     board.afterPaint = this::positionBubble;
     setBackground(DARK);
 
-    promptText.setFont(new Font("SansSerif", Font.BOLD, 15)); promptText.setForeground(new Color(0x2a1d0a));
+    promptText.setFont(PROMPT_FONT); promptText.setForeground(new Color(0x2a1d0a));
     prompt.setBackground(PARCH); promptButtons.setOpaque(false);
     prompt.setBorder(new CompoundBorder(new MatteBorder(0, 0, 2, 0, new Color(0x8c7a52)), new EmptyBorder(5, 12, 5, 8)));
-    promptRow.setOpaque(false); promptRow.add(promptText, BorderLayout.WEST); promptRow.add(promptButtons, BorderLayout.CENTER);
-    JPanel tagBox = new JPanel(new GridBagLayout()); tagBox.setOpaque(false); tagBox.add(promptTag);
-    if (!classicLook) prompt.add(tagBox, BorderLayout.WEST);
+    promptRow.setOpaque(false);
+    tagBox.setOpaque(false); tagBox.add(promptTag);
+    if (fixedSpot) {   // the sentence takes the room beside the answers; the answers keep their end of the strip
+      ((FlowLayout) promptButtons.getLayout()).setVgap(0);
+      answerBox.setOpaque(false); answerBox.add(promptButtons);
+      placeAnswers(); LIVE.add(this);
+    } else {
+      promptRow.add(promptText, BorderLayout.WEST); promptRow.add(promptButtons, BorderLayout.CENTER);
+      if (!classicLook) prompt.add(tagBox, BorderLayout.WEST);
+    }
     prompt.add(promptRow, BorderLayout.CENTER);
     if (c.botSteps() != null) { botBar = new ccue.ui.BotStepBar(ccue.seat.BotSteps.SHARED, c.botSteps()); prompt.add(botBar, BorderLayout.SOUTH); }   // Pause, Next move, Auto (core v0.82.0)
     prompt.addComponentListener(new java.awt.event.ComponentAdapter() {   // re-wrap when the window width changes
@@ -415,6 +479,7 @@ public final class GamePanel extends JPanel {
       @Override public void componentResized(java.awt.event.ComponentEvent e) { if (!placed && right.getWidth() > 400) { placed = true; right.setDividerLocation(right.getWidth() - right.getDividerSize() - EAST_W); } }
     });
     add(left, BorderLayout.CENTER);
+    if (fixedSpot) promptToTop(true);
     ViewOptions.addListener(() -> SwingUtilities.invokeLater(this::refresh));
     new javax.swing.Timer(400, e -> { if (flashText != null && Clock.now() > flashUntil) { flashText = null; flashAction = null; refreshPrompt(); } }).start();
     ccue.ui.Clicks.on(promptText, () -> { Runnable r = flashAction; if (flashText != null && r != null) r.run(); });
@@ -1366,11 +1431,20 @@ public final class GamePanel extends JPanel {
     JMenuItem b = new JMenuItem(I18n.t("ui.tour.modeTutorial")); b.setToolTipText(Tip.wrap(I18n.t("ui.tour.modeTutorialTip"))); b.addActionListener(e -> startTour(Tour.TUTORIAL)); m.add(b);
     m.show(near, 0, near.getHeight());
   }
+  /** The strip across the whole window's top (true), or in the battlefield's own frame (false: it goes with the battlefield
+   *  into a window of its own). */
+  void promptToTop(boolean top) {
+    Container p = prompt.getParent();
+    if (top && p == this || !top && p == north) return;
+    if (p != null) p.remove(prompt);
+    if (top) add(prompt, BorderLayout.NORTH); else north.add(prompt, BorderLayout.SOUTH);
+  }
   /** Wrap the prompt text to the space left of the buttons, so long text (tour, rules) never runs off the bar. */
   void wrapPrompt() {
     String t = promptText.getText(); if (t == null) return;
     String inner = t.startsWith("<html>") ? t.replaceFirst("^<html>(<div[^>]*>)?", "").replaceFirst("(</div>)?</html>$", "") : t;
     int iw = promptText.getIcon() == null ? 0 : promptText.getIcon().getIconWidth() + promptText.getIconTextGap();   // a card ahead of the text
+    if (fixedSpot) { fitPrompt(inner, iw); return; }
     int avail = (prompt.getWidth() > 0 ? prompt.getWidth() : Math.max(600, getWidth() - 360)) - promptButtons.getPreferredSize().width - 40
         - (promptTag.isVisible() ? promptTag.getPreferredSize().width + 8 : 0) - iw;
     promptText.setText("<html>" + inner + "</html>");   // short enough for one line: as long as it is, so the buttons follow it
@@ -1397,6 +1471,116 @@ public final class GamePanel extends JPanel {
     }
   }
 
+  /** The question in two lines left of the answers: in its own size if it fits, else a point smaller at a time down to
+   *  12 pt; never cut short (a question that still doesn't fit takes a third line, and the strip keeps that height for the
+   *  game). Mark, 22 Dec 2026: "did you consider small text to accomodate within 2 lines?" */
+  void fitPrompt(String inner, int iw) {
+    if (fitPrompt(inner, iw, false)) return;
+    // still too long: answers with long words wrap them onto two lines inside the button (the strip has room for that),
+    // giving the question the width
+    boolean narrowed = false;
+    for (Component x : promptButtons.getComponents()) {
+      if (!(x instanceof JButton)) continue;
+      JButton b = (JButton) x; String l = label(b);
+      if (l == null || l.startsWith("<html>") || b.getFontMetrics(b.getFont()).stringWidth(l) <= NARROW_W + 10) continue;
+      String esc = l.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+      int target = Math.max(NARROW_W, b.getFontMetrics(b.getFont()).stringWidth(l) / 2 + 24), w = target; b.setPreferredSize(null);   // two lines, never three
+      for (int i = 0; i < 4; i++) {   // CSS px and font metrics differ between platforms: measure and shrink until it fits
+        b.setText("<html><div style='width:" + w + "px;text-align:center'>" + esc + "</div></html>");
+        int over = b.getPreferredSize().width - 2 * ccue.ui.PromptKit.PAD - target;
+        if (over <= 0 || w <= 60) break;
+        w = Math.max(60, w - over - 2);
+      }
+      for (int i = 0; i < 6 && b.getPreferredSize().height > 44; i++) { w += 12; b.setText("<html><div style='width:" + w + "px;text-align:center'>" + esc + "</div></html>"); }
+      narrowed = true;
+    }
+    if (narrowed) { fixSlotWidth(); promptButtons.revalidate(); }
+    fitPrompt(inner, iw, true);
+  }
+  /** A long answer's words wrap at this width when the question needs the room. */
+  static final int NARROW_W = 150;
+  boolean fitPrompt(String inner, int iw, boolean last) {
+    Insets in = prompt.getInsets();
+    int width = prompt.getWidth() > 0 ? prompt.getWidth() : Math.max(800, getWidth());
+    int bw = promptButtons.getComponentCount() > 0 ? promptButtons.getPreferredSize().width + ccue.ui.PromptKit.GAP + 4 : 0;
+    int avail = Math.max(220, width - in.left - in.right - (promptTag.isVisible() ? promptTag.getPreferredSize().width + 8 : 0) - bw - iw - 6);
+    // its own lines first; if they can't keep to two even at 12 pt, the same words run on (a line break becomes a space)
+    String flowed = inner.replaceAll("<br\\s*/?>", " ");
+    String lastHtml = null; Font lastF = null;
+    for (String text : flowed.equals(inner) ? new String[] { inner } : new String[] { inner, flowed })
+      for (int pt = PROMPT_FONT.getSize(); pt >= PROMPT_MIN_PT; pt--) {
+        Font f = PROMPT_FONT.deriveFont((float) pt);
+        JLabel m = new JLabel("<html>" + text + "</html>"); m.setFont(f);   // a fresh label: an HTML view measures at its last size
+        if (m.getPreferredSize().width <= avail) { promptText.setFont(f); promptText.setText("<html>" + text + "</html>"); return true; }   // one line
+        int w = avail; String html = null;
+        for (int i = 0; i < 4; i++) {   // CSS px and font metrics differ between platforms: measure and shrink until it fits
+          html = "<html><div style='width:" + w + "px'>" + text + "</div></html>";
+          m = new JLabel(html); m.setFont(f);
+          int over = m.getPreferredSize().width - avail;
+          if (over <= 0 || w <= 220) break;
+          w = Math.max(220, w - over - 4);
+        }
+        if (m.getPreferredSize().height <= twoLines(f) + 2) { promptText.setFont(f); promptText.setText(html); return true; }
+        lastHtml = html; lastF = f;
+      }
+    if (last) { promptText.setFont(lastF); promptText.setText(lastHtml); }   // never cut short: a third line, and the strip keeps that height this game
+    return false;
+  }
+  /** The height of two lines of a question set in this font. */
+  static int twoLines(Font f) { JLabel m = new JLabel("<html>Ag<br>Ag</html>"); m.setFont(f); return m.getPreferredSize().height; }
+  /** The answers right to left from the slot: the way on (Go, else Costly) at the right end, the other answers before it,
+   *  the ones that spend a card or counter (Optional) furthest from it. */
+  static List<JButton> slotOrdered(List<JButton> bs) {
+    List<JButton> out = new ArrayList<>();
+    for (ccue.ui.PromptKit.Role r : new ccue.ui.PromptKit.Role[] { ccue.ui.PromptKit.Role.OPTIONAL, null, ccue.ui.PromptKit.Role.DECLINE, ccue.ui.PromptKit.Role.COSTLY, ccue.ui.PromptKit.Role.GO })
+      for (JButton b : bs) if (ccue.ui.PromptKit.role(b) == r) out.add(b);
+    return out;
+  }
+  /** Confirmed rolls, under the attack in full: only what to do ("Play any cards on the attack, then Ready…"), not the attack
+   *  again (it is the line above), so the question keeps to two lines. The words are the game's own, after its "X attacks Y:". */
+  static String confirmHint(Game g, Decision d) {
+    String s = I18n.t("prompt.confirmAttack.n", "\u0001", "\u0002");
+    int at = Math.max(s.lastIndexOf('\u0001'), s.lastIndexOf('\u0002'));
+    String rest = at < 0 ? null : s.substring(at + 1);
+    int colon = rest == null ? -1 : Math.max(rest.indexOf(':'), rest.indexOf('\uff1a'));
+    if (colon < 0) return I18n.r(g, d.msg);
+    rest = rest.substring(colon + 1).trim();
+    return rest.isEmpty() ? I18n.r(g, d.msg) : rest.substring(0, 1).toUpperCase(java.util.Locale.forLanguageTag(I18n.language())) + rest.substring(1);
+  }
+  /** The button in the slot's place: last (answers on the right) or first (on the left); null if none. */
+  Component slotComponent() {
+    Component[] cs = promptButtons.getComponents();
+    return cs.length == 0 ? null : answersLeft ? cs[0] : cs[cs.length - 1];
+  }
+  /** The way on's button at least the slot's width. */
+  void fixSlotWidth() {
+    Component sc = slotComponent();
+    if (!(sc instanceof JButton)) return;
+    JButton b = (JButton) sc; ccue.ui.PromptKit.Role r = roleOf(b);
+    if (r != ccue.ui.PromptKit.Role.GO && r != ccue.ui.PromptKit.Role.COSTLY) return;
+    b.setPreferredSize(null);
+    Dimension d = b.getPreferredSize();
+    if (d.width < SLOT_W) b.setPreferredSize(new Dimension(SLOT_W, d.height));
+  }
+  /** The way on last, in its slot; a red one that has just come into it waits a moment before it takes a press. */
+  void fixSlot() {
+    if (!fixedSpot) return;
+    Component sc = slotComponent();
+    if (!(sc instanceof JButton)) { slotKey = null; return; }
+    JButton b = (JButton) sc;
+    ccue.ui.PromptKit.Role r = roleOf(b);
+    if (r != ccue.ui.PromptKit.Role.GO && r != ccue.ui.PromptKit.Role.COSTLY) { slotKey = null; return; }
+    fixSlotWidth();
+    String key = r + ":" + label(b);
+    if (!key.equals(slotKey)) { slotKey = key; slotGuardUntil = r == ccue.ui.PromptKit.Role.COSTLY ? System.currentTimeMillis() + COSTLY_GUARD_MS : 0; }
+    if (r == ccue.ui.PromptKit.Role.COSTLY && b.getClientProperty("ccn.guarded") == null) {
+      b.putClientProperty("ccn.guarded", Boolean.TRUE);
+      for (java.awt.event.ActionListener al : b.getActionListeners()) {
+        b.removeActionListener(al);
+        b.addActionListener(e -> { if (System.currentTimeMillis() >= slotGuardUntil) al.actionPerformed(e); });
+      }
+    }
+  }
   /** The buttons after the sentence (false) or on a row of their own under it (true). */
   void stackPrompt(boolean under) {
     BorderLayout l = (BorderLayout) promptRow.getLayout();
@@ -1469,7 +1653,9 @@ public final class GamePanel extends JPanel {
     // F8 holds the clocks in every look, as v4 and v5 did; the next step starts them again against the side the game
     // waits on (PlayerClocks). A comment on the last action is Ctrl/Cmd+J, the speech bubble or More… (Mark, 22 Dec 2026:
     // "F8 for hold the clock, like in v4 / v5"; F8 needs Fn on many keyboards). Shift+F8 still comments, as it did in the v4 look.
-    if (comment != null && (w != null && w.isFocused() || BattlefieldWindow.isActive())) {
+    // not in a lesson's board: there Ctrl/Cmd+J is the lesson window's Feedback… (Allan, tester, 22 Dec 2026: Ctrl+J did
+    // nothing in the lesson window; this panel took the key for the module's game comment, which a lesson has not)
+    if (comment != null && !(c instanceof LessonWindow) && (w != null && w.isFocused() || BattlefieldWindow.isActive())) {
       int mods = e.getModifiersEx() & (InputEvent.CTRL_DOWN_MASK | InputEvent.META_DOWN_MASK | InputEvent.ALT_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK);
       if (e.getKeyCode() == KeyEvent.VK_F8 && mods == 0) {   // a game without clocks says so
         Side any = c.game().active() == null ? Side.BOTTOM : c.game().active();
@@ -1791,7 +1977,7 @@ public final class GamePanel extends JPanel {
    */
   void promptRoles() {
     Game g = c.game(); Decision d = g == null ? null : g.decision();
-    if (classicLook || g == null) { promptTag.set(null, null, null); return; }
+    if (classicLook || g == null) { promptTag.set(null, null, null); attention.waiting(null); return; }
     ccue.ui.PromptKit.Step step = null; String words = null; Color tint = null;
     if (d != null && d.side != null && d.kind != Kind.GAME_OVER && tourStep < 0 && g.historySize() > 0 && !c.replayingLog()) {
       boolean mine = c.canAct(d.side);
@@ -1805,7 +1991,7 @@ public final class GamePanel extends JPanel {
         String t = promptText.getText(), sn = I18n.side(g, d.side);
         if (t != null && sn != null && !sn.isEmpty()) {
           // "French: move …" → "Move …"; "French (Attack Center): order …" → "Attack Center: order …"
-          java.util.regex.Matcher m = java.util.regex.Pattern.compile("^((?:<[^>]+>)*)" + java.util.regex.Pattern.quote(sn) + "(?: \\(([^()]*)\\))?: (.)", java.util.regex.Pattern.DOTALL).matcher(t);
+          java.util.regex.Matcher m = java.util.regex.Pattern.compile("^((?:<[^>]+>)*)" + java.util.regex.Pattern.quote(sn) + "(?: \\(([^()]*)\\))?[ \u00a0\u202f]?: (.)", java.util.regex.Pattern.DOTALL).matcher(t);
           if (m.find()) promptText.setText(m.group(1) + (m.group(2) != null ? m.group(2) + ": " + m.group(3) : m.group(3).toUpperCase(getLocale())) + t.substring(m.end()));
         }
       }
@@ -1825,6 +2011,15 @@ public final class GamePanel extends JPanel {
       promptText.setText(forced); promptButtons.removeAll();
     }
     promptTag.set(step, words, tint);
+    // the gold edge: a question for this screen, once the dice and moves before it have been shown (the prompt is held till
+    // then: promptHold); a new turn passed over from the other player counts too, but not one's own next step
+    Object ask = null;
+    if (d != null && forced == null && (step == ccue.ui.PromptKit.Step.MOVE || step == ccue.ui.PromptKit.Step.CHOICE) && !board.holdPrompt(d)) {
+      boolean both = c.canAct(Side.TOP) && c.canAct(Side.BOTTOM);
+      if (ASK_KINDS.contains(d.kind) || (d.kind == Kind.PLAY_CARD && !both)) ask = g.historySize() + ":" + d.kind + ":" + d.side;
+    }
+    if (g.historySize() > 0) ccue.ui.PromptAttention.gameStarted("CCN", Integer.toHexString(g.firstAction().hashCode()));
+    attention.waiting(ask);
     // the finish button: what is given up while units can still act
     if (d != null && (d.kind == Kind.MOVE || d.kind == Kind.COMBAT) && c.canAct(d.side)) {
       int left = 0;
@@ -1842,9 +2037,11 @@ public final class GamePanel extends JPanel {
     boolean allButtons = cs.length > 1; for (Component x : cs) if (!(x instanceof JButton) || ccue.ui.PromptKit.role((JButton) x) == null) allButtons = false;
     if (allButtons) {
       List<JButton> bs = new ArrayList<>(); for (Component x : cs) bs.add((JButton) x);
-      List<JButton> o = ccue.ui.PromptKit.ordered(bs);
+      List<JButton> o = fixedSpot ? slotOrdered(bs) : ccue.ui.PromptKit.ordered(bs);
+      if (fixedSpot && answersLeft) java.util.Collections.reverse(o);   // left-handed: the way on first
       if (!o.equals(bs)) { promptButtons.removeAll(); for (JButton b : o) promptButtons.add(b); }
     }
+    fixSlot();
     wrapPrompt(); prompt.revalidate(); prompt.repaint();
   }
   /** Looks again while a choice waits for the dice (see BoardCanvas.holdPrompt). */
@@ -1996,7 +2193,7 @@ public final class GamePanel extends JPanel {
     }
     if (flashText == null && d.kind == Kind.RESPOND && d.msg != null && d.msg.key.equals("prompt.confirmAttack")) {   // Confirmed rolls: the attack and its dice, on both boards
       Msg sum = ccnue.engine.Combat.attackSummary(g);
-      if (sum != null) text = "<html><b>" + I18n.side(g, d.side) + ": " + I18n.r(g, sum) + "</b><br>" + (mine ? I18n.r(g, d.msg) : I18n.t("ui.panel.theirChoice")) + "</html>";
+      if (sum != null) text = "<html><b>" + I18n.side(g, d.side) + ": " + I18n.r(g, sum) + "</b><br>" + (mine ? (fixedSpot ? confirmHint(g, d) : I18n.r(g, d.msg)) : I18n.t("ui.panel.theirChoice")) + "</html>";
     }
     if (g.catchingUp() && flashText == null) text = text.startsWith("<html>") ? "<html>" + I18n.t("ui.panel.catchUpPrompt", text.substring(6)) : I18n.t("ui.panel.catchUpPrompt", text);
     if (d.side != null && g.manual(d.side) && flashText == null) {   // Manual (#282): said on every prompt of a side playing in it
@@ -2220,7 +2417,10 @@ public final class GamePanel extends JPanel {
           if (highlightTac != null && o.contains(":") && !skipChoice && !honor && !bare(o).split(":")[1].equals(highlightTac.name())) continue;   // a card clicked: its targets only
           if (skipChoice) { skips.add(o); continue; }   // the "skip pauses" choices: one small menu after the others
           if (tablePace() && rollAnswer(o)) { countButtons(); continue; }   // the board game's pace: the roll is its count
-          JButton rb = button(respondLabel(g, d, o), () -> { highlightTac = null; act(new Action(Action.Type.RESPOND, o)); }, !o.equals("NONE") && !o.equals("PASS") && !(o.equals("SEEN") && !"prompt.squareFirst".equals(d.msg == null ? null : d.msg.key)) && !o.equals("HTL_WAIT"));
+          // Continue is the step's way on (Go, green) when nothing else can be chosen (Mark, 22 Dec 2026: the eye needs
+          // somewhere to land; it was a hollow Decline button, so a defender's pause had no green button at all)
+          boolean onlyWay = o.equals("NONE") && plainPause(d) && opts.stream().allMatch(x -> x.equals("NONE") || x.startsWith("NONE:"));
+          JButton rb = button(respondLabel(g, d, o), () -> { highlightTac = null; act(new Action(Action.Type.RESPOND, o)); }, onlyWay || !o.equals("NONE") && !o.equals("PASS") && !(o.equals("SEEN") && !"prompt.squareFirst".equals(d.msg == null ? null : d.msg.key)) && !o.equals("HTL_WAIT"));
           spend(rb, tacOf(o));
         }
         // Confirmed rolls: change of mind before Ready: the attack taken back (Undo to before it, its cards back in the hand)
@@ -2381,8 +2581,12 @@ public final class GamePanel extends JPanel {
         // Scout and the like: just the cards, as large as the frame and caption used to allow, with the zoom on hover
         for (Card cd : d.cards) {
           BufferedImage im = CardFaces.image(cd);
-          JButton b = im != null ? new ccue.ui.ReadableButton(icon(im, 96)) : new ccue.ui.ReadableButton(I18n.card(cd));
-          b.setBorderPainted(false); b.setContentAreaFilled(false); b.setFocusPainted(false); b.setMargin(new Insets(0, 2, 0, 2));
+          JButton b;
+          if (fixedSpot) b = ccue.ui.PromptKit.button(I18n.card(cd), ccue.ui.PromptKit.Role.GO, im != null ? icon(im, 26) : null, null);   // the strip keeps its height: the card's name with a small face, the whole card on hover
+          else {
+            b = im != null ? new ccue.ui.ReadableButton(icon(im, 96)) : new ccue.ui.ReadableButton(I18n.card(cd));
+            b.setBorderPainted(false); b.setContentAreaFilled(false); b.setFocusPainted(false); b.setMargin(new Insets(0, 2, 0, 2));
+          }
           b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
           b.getAccessibleContext().setAccessibleName(I18n.card(cd));
           b.addActionListener(e -> { Magnifier.hide(); act(new Action(Action.Type.CHOOSE_CARD, cd.name())); });
@@ -2544,6 +2748,23 @@ public final class GamePanel extends JPanel {
     if (im == null) return null;
     int w = im.getWidth() * h / im.getHeight();
     return new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH));
+  }
+  /**
+   * An icon of h pixels that stays sharp on a scaled screen (Allan, 22 Dec 2026: the card ahead of the prompt looked
+   * pixelated at 200%): the same size on the page, with copies at 1.5, 2 and 3 times for Java to draw from on such screens.
+   */
+  static ImageIcon sharpIcon(BufferedImage im, int h) {
+    if (im == null) return null;
+    int w = im.getWidth() * h / im.getHeight();
+    List<Image> v = new ArrayList<>();
+    for (double f : new double[] { 1, 1.5, 2, 3 }) {
+      int vw = (int) Math.round(w * f), vh = (int) Math.round(h * f);
+      if (f > 1 && vh > im.getHeight()) break;   // never larger than the art itself
+      BufferedImage b = new BufferedImage(vw, vh, BufferedImage.TYPE_INT_ARGB);
+      Graphics2D g = b.createGraphics(); g.drawImage(im.getScaledInstance(vw, vh, Image.SCALE_SMOOTH), 0, 0, null); g.dispose();
+      v.add(b);
+    }
+    return new ImageIcon(new java.awt.image.BaseMultiResolutionImage(v.toArray(new Image[0])));
   }
 
   // ------------------------------------------------------------------ overrides
@@ -3136,6 +3357,7 @@ public final class GamePanel extends JPanel {
       // the side bars (commanders, hands, banners) and the hand band stay in the main window, across its top (Mark, 15 Nov
       // 2026: "I didn't intend for the command line to detach (commander and hand info section - top row)")
       north.remove(sidesRow); north.remove(band);
+      if (fixedSpot) promptToTop(false);   // the question goes with the battlefield
       // the hand rows too (Mark: "hand windows would stay there too"): under the band, the top side's then the bottom's
       Container bb = rowTop.getParent(); if (bb != null) { bb.remove(rowTop); bb.remove(rowBottom); boardBoxRef = bb; }
       JPanel rows = new JPanel(); rows.setLayout(new BoxLayout(rows, BoxLayout.Y_AXIS)); rows.setOpaque(false); rows.add(rowTop); rows.add(rowBottom);
@@ -3152,6 +3374,7 @@ public final class GamePanel extends JPanel {
       BattlefieldWindow.release(centre);
       if (mainTop != null) { GamePanel.this.remove(mainTop); mainTop = null; }
       north.add(sidesRow, BorderLayout.NORTH); north.add(band, BorderLayout.CENTER);
+      if (fixedSpot) promptToTop(true);
       if (boardBoxRef != null) { boardBoxRef.add(rowTop, BorderLayout.NORTH); boardBoxRef.add(rowBottom, BorderLayout.SOUTH); }
       Magnifier.hide();
       int loc = right.getWidth() - right.getDividerSize() - EAST_W;
@@ -5847,12 +6070,12 @@ public final class GamePanel extends JPanel {
   /** A Command card's face, small, ahead of the prompt's text. */
   void cardAhead(Card cd) {
     BufferedImage im = cd == null ? null : CardFaces.image(cd);
-    if (im != null) { promptText.setIcon(icon(im, aheadH())); promptText.setIconTextGap(8); }
+    if (im != null) { promptText.setIcon(sharpIcon(im, aheadH())); promptText.setIconTextGap(8); }
   }
   /** The card's face, small, ahead of the prompt's text. */
   void cardAhead(Tactician t) {
     BufferedImage im = t == null ? null : CardFaces.tactician(t);
-    if (im != null) { promptText.setIcon(icon(im, aheadH())); promptText.setIconTextGap(8); }
+    if (im != null) { promptText.setIcon(sharpIcon(im, aheadH())); promptText.setIconTextGap(8); }
   }
   /**
    * A card chosen for its Default Action: its Leader next, or with only one Leader it may move, that Leader at once (Mark,

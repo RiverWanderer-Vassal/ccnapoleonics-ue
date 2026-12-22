@@ -1,0 +1,37 @@
+# Lesson module-03 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: How much the module does for you
+75cf4bf8: モジュールにどこまで任せるか
+
+# rules: Using the module
+f7505ee2: モジュールの使い方
+
+# say: The module knows the rules, so it can do as much or as little of the work as you like. You choose a <b>play level</b>:
+9787ee3d: モジュールはルールを知っているので、作業をどこまで任せるかは自由です。<b>プレイレベル</b>を選びます：
+
+# say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
+f43fe10a: <b>すべて手動</b>：すべての手順を自分で行い、モジュールはルールで禁じられたことだけを止めます。<b>標準</b>：命中や、退路が1つしかない退却など、わかりきった処理をモジュールが行います。<b>アシスト</b>と<b>フルオート</b>：決まりきった作業をさらに任せられるので、ゲームは自分の判断のペースで進みます。
+
+# say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
+6f826df6: <b>手動</b>もあります：ルールのチェックがオフになり、ドラッグ＆ドロップと右クリックメニューで、テーブルと同じようにプレイします。
+
+# say: The <b>Quick setup</b> asks how you like to play and sets the module up to suit you: your name, how much the module does, how the battlefield looks and sounds. Open it now.
+60bbdde2: <b>クイック設定</b>は好みのプレイ方法を尋ね、それに合わせてモジュールを設定します：名前、モジュールに任せる範囲、戦場の見た目と音。今開いてください。
+
+# todo: Click the <b>Quick setup…</b> button, lit in the window.
+1d4f8151: ウィンドウで光っている<b>クイック設定…</b>ボタンをクリックしてください。
+
+# done: Walk through its pages, choosing what suits you. Each answer marked with a star is the usual choice. It ends on the About page.
+3317a20f: 各ページを進み、好みのものを選んでください。星印の付いた答えが通常の選択です。最後は情報ページです。
+
+# say: You can change everything later. In a game, <b>Display…</b> holds every look option for that game, and <b>More…</b> the rest. The defaults for new games are this module's own settings, in <b>{settings}</b>.
+bb183fcb: すべて後から変更できます。ゲーム中は、<b>表示…</b>にそのゲームの見た目のオプションがすべてあり、<b>その他…</b>に残りがあります。新しいゲームの既定値は、<b>{settings}</b>にあるこのモジュールの設定です。
+
+# say: <b>Turn rules off…</b>, in a game, switches to Manual for a moment (to fix something by hand, say) and back again. Online, your opponent is asked first.
+eff9ff7d: ゲーム中の<b>ルールをオフに…</b>は、一時的に手動に切り替え（たとえば手で何かを直すため）、また元に戻します。オンラインでは、まず相手に確認します。
+
+# say: Run the <b>Quick setup</b> through to the end, then press <b>Finish</b>.
+5c7e122e: <b>クイック設定</b>を最後まで進め、<b>終了</b>を押してください。
+
+# success: The module is now set up the way you like to play.
+5a84a5ad: モジュールが好みのプレイ方法に設定されました。

@@ -1,0 +1,64 @@
+# Lesson team-05 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Eight players: a Corps Commander
+c2e6fe09: 8인: 군단장
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: 모듈 사용법: 4~8인 EPIC
+
+# say: With <b>8 players</b> each section has a Corps Commander and the Commander in Chief only chooses and hands out the
+6f721e84: <b>8인</b>이면 구역마다 군단장이 있고, 총사령관은 카드를 골라 나눠 주기만
+
+# say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
+fc47ede9: 합니다. 당신은 <b>중앙 군단장</b>입니다. <b>전술가 카드</b>는 당신 것입니다. 각 지휘관은 자기 자리가 표시된
+
+# say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
+1502acd8: 자기 카드를 쥐고 냅니다. 총사령관의 명령 카드는 뒷면만 보입니다.
+
+# say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
+c6937266: 이번 턴에 총사령관은 두 카드를 좌익 군단장과 우익 군단장에게 주었고, 그들은
+
+# say: their orders. You got none, so you may roll for <b>initiative</b>.
+3b0ea66c: 명령을 내렸습니다. 당신은 카드를 받지 못했으므로 <b>주도권</b>을 굴릴 수 있습니다.
+
+# say: Roll, then order the units the dice give you, in your Center.
+1c595ee8: 굴린 다음, 중앙에서 주사위가 주는 부대에 명령하세요.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: <b>주도권 굴리기</b>를 누른 다음, 주사위가 명령하는 밝은 부대를 클릭하세요.
+
+# say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
+2010de0f: 자기 구역에 있는 자기 부대를 옮기세요. 다른 지휘관의 부대이면 모듈이 알려 줍니다. 그런 다음
+
+# say: press <b>Finished: over to the Commander in Chief</b>.
+883d2d4b: <b>완료: 총사령관에게 넘김</b>을 누르세요.
+
+# todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
+c0f043e1: 보병 부대를 옮긴 다음 <b>완료: 총사령관에게 넘김</b>을 누르세요.
+
+# done: The log says you have finished; the Commander in Chief ends the movement once all have.
+f9e99cbc: 당신이 마쳤다고 기록에 남습니다. 모두 마치면 총사령관이 이동을 끝냅니다.
+
+# say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
+ff43f34e: 당신의 전술가 카드는 2인 게임처럼 그 순간이 오면 냅니다. 그 버튼은 당신만 쓸 수 있습니다.
+
+# say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
+9190ed1e: 턴이 끝나면 전술가 카드를 가진 각 지휘관이 턴 종료 창에서 <b>완료</b>를 누르고,
+
+# say: the Commander in Chief closes it.
+ff9b74ba: 총사령관이 창을 닫습니다.
+
+# say: Your initiative again (the dice will differ): roll, order the units the dice give you, move one, and press
+630b54c5: 다시 당신의 주도권입니다(주사위는 달라집니다). 굴리고, 주사위가 주는 부대에 명령하고, 하나를 옮긴 다음
+
+# say: <b>Finished</b>.
+49d62368: <b>완료</b>를 누르세요.
+
+# hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
+455a95d2: 주도권을 굴리세요. 해당 부대가 없는 기호는 저절로 넘어갑니다.
+
+# hint: Move a unit, then press Finished.
+a19f5dd4: 부대를 옮긴 다음 완료를 누르세요.
+
+# success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.
+81a58929: 이것이 카드 없는 군단장의 턴입니다. 주도권, 자기 부대, 그리고 완료.

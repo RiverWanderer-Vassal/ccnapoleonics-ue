@@ -1,0 +1,52 @@
+# Lesson army-02 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Russians: Mother Russia
+6ae50d25: Los rusos: Madre Rusia
+
+# rules: Using the module: Army expansions
+1227c65a: Cómo usar el módulo: Expansiones de ejércitos
+
+# say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
+6d6bcdc9: Los <b>rusos</b> empiezan cada batalla con <b>Madre Rusia</b>: antes del primer turno tiran un dado por cada
+
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
+eef1566d: carta de mando que tienen, y cada dado refuerza el ejército. El módulo los ha tirado: están en la bandeja de dados.
+
+# say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
+daa7b68d: Tú eliges el orden. Un dado de <b>Infantería</b> da a una unidad de infantería de línea el cuarto bloque que le falta: pulsa
+
+# say: <b>Infantry die</b>.
+fb3dd4cc: <b>Dado de infantería</b>.
+
+# say: The Line Infantry units that may take the block are lit: click one. It is an ordinary block. The unit's
+2604f1f3: Las unidades de infantería de línea que pueden recibir el bloque están resaltadas: haz clic en una. Es un bloque normal. El marcador
+
+# say: <b>Paper Strength</b> marker shows it may be restored to four blocks, not three.
+85788ecb: <b>Paper Strength</b> de la unidad indica que puede recuperar hasta cuatro bloques, no tres.
+
+# say: An <b>Artillery</b> die gives a battery a block: press <b>Artillery die</b>, then click your Foot Artillery.
+a24a3707: Un dado de <b>Artillería</b> da un bloque a una batería: pulsa <b>Dado de artillería</b> y luego haz clic en tu artillería a pie.
+
+# say: A <b>Flag</b> die is yours to choose. A <b>Cavalry</b> die would put a <b>Cossack</b> unit in an empty hex next to a
+ceb4f18c: Un dado de <b>Bandera</b> lo eliges tú. Un dado de <b>Caballería</b> pondría una unidad de <b>cosacos</b> en un hexágono vacío adyacente a una
+
+# say: Russian unit, and a <b>Sabre</b> fortifies a hex with field works. Press <b>Flag die</b>, choose <b>Cossack unit</b>,
+94d0a2f6: unidad rusa, y un <b>Sable</b> fortifica un hexágono con obras de campaña. Pulsa <b>Dado de bandera</b>, elige <b>Unidad de cosacos</b>
+
+# say: then click one of the lit hexes.
+ce259a45: y luego haz clic en uno de los hexágonos resaltados.
+
+# say: One die is left, another Infantry die, so the module asks for its unit at once: click a Line Infantry unit.
+ac21e970: Queda un dado, otro dado de infantería, así que el módulo pide su unidad al momento: haz clic en una unidad de infantería de línea.
+
+# done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
+dc5b38f4: Los dados están usados y las manos repartidas: la batalla empieza. El registro de batalla enumera lo que ha dado Madre Rusia.
+
+# say: Roll Mother Russia again (fresh dice) and use every die.
+ce0f1628: Vuelve a tirar Madre Rusia (dados nuevos) y usa todos los dados.
+
+# hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
+02f5d570: Pulsa el botón de un dado y luego haz clic en la unidad o el hexágono resaltado. Un dado de bandera pregunta antes en qué se convierte.
+
+# success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
+4cef5b0f: Madre Rusia: cada batalla rusa empieza un poco más fuerte, y nunca del todo igual.

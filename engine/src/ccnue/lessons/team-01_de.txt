@@ -1,0 +1,94 @@
+# Lesson team-01 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Setting up a team game
+8fa81cff: Eine Teampartie einrichten
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Das Modul benutzen: EPIC mit 4 bis 8 Spielern
+
+# say: EPIC battles can be played by a <b>team</b> on each side: 4, 6 or 8 players. This course shows what the module
+9feeef76: EPIC-Schlachten können von einem <b>Team</b> auf jeder Seite gespielt werden: 4, 6 oder 8 Spieler. Dieser Kurs zeigt, was das Modul
+
+# say: does for each seat; it assumes the "EPIC with 2 players" course. Start in the scenario browser: show the EPIC
+2d9ff40b: für jeden Platz tut; er setzt den Kurs „EPIC mit 2 Spielern“ voraus. Beginne im Szenario-Browser: Zeige nur die EPIC-
+
+# say: battles only, then click one of them.
+0664b00c: Schlachten an und klicke dann eine davon an.
+
+# todo: In the <b>Format</b> bar above the list, click <b>EPIC</b>, then click any battle in the list.
+be60b8f5: Klicke in der Leiste <b>Format</b> über der Liste auf <b>EPIC</b>, dann auf eine beliebige Schlacht in der Liste.
+
+# done: An EPIC battle is chosen: the <b>Players</b> box on the right now offers team play.
+5a13ee7a: Eine EPIC-Schlacht ist gewählt: Der Bereich <b>Spieler</b> rechts bietet jetzt Teamspiel an.
+
+# say: <b>Players</b> sets the size of the table. With <b>4 players</b> each side has a <b>Commander in Chief</b>, who holds
+3559b65b: <b>Spieler</b> legt die Größe des Tisches fest. Mit <b>4 Spieler</b> hat jede Seite einen <b>Oberbefehlshaber</b>, der
+
+# say: the Command cards, and one <b>sub-commander</b>. Each turn the Commander in Chief plays one of his two cards and
+ad66a941: die Befehlskarten hält, und einen <b>Korpskommandeur</b>. In jedem Zug spielt der Oberbefehlshaber eine seiner zwei Karten und
+
+# say: gives the other to his sub-commander, who orders, moves and battles with it.
+bddce513: gibt die andere seinem Korpskommandeur, der damit Befehle erteilt, zieht und kämpft.
+
+# todo: Open the <b>Players</b> list and choose <b>4 players</b>.
+15c2cac1: Öffne die Liste <b>Spieler</b> und wähle <b>4 Spieler</b>.
+
+# done: Hover over the list for a reminder of what each table size means.
+789d3725: Fahre mit der Maus über die Liste, um zu sehen, was jede Tischgröße bedeutet.
+
+# say: With <b>6 players</b> each side has three <b>Corps Commanders</b>' seats, one for each section, and the Commander in
+1cad71c8: Mit <b>6 Spieler</b> hat jede Seite drei Plätze für <b>Korpskommandeure</b>, einen pro Abschnitt, und der Oberbefehlshaber
+
+# say: Chief commands one section himself: <b>CIC commands</b>, beside the list, says which (the Center unless you choose
+bda9885c: führt einen Abschnitt selbst: <b>Oberbefehlshaber führt</b> neben der Liste sagt, welchen (das Zentrum, wenn du nicht
+
+# say: another). With <b>8 players</b> each section has its own Corps Commander and the Commander in Chief only hands out
+efacecee: einen anderen wählst). Mit <b>8 Spieler</b> hat jeder Abschnitt seinen eigenen Korpskommandeur, und der Oberbefehlshaber verteilt nur
+
+# say: the cards.
+9af6b0b7: die Karten.
+
+# todo: Choose <b>6 players</b> in the <b>Players</b> list and look at <b>CIC commands</b> beside it.
+f937a955: Wähle <b>6 Spieler</b> in der Liste <b>Spieler</b> und sieh dir <b>Oberbefehlshaber führt</b> daneben an.
+
+# say: <b>Seat</b> is the seat you take yourself: Commander in Chief, or one of the commanders. A seat that nobody takes is
+07f4d78b: <b>Platz</b> ist der Platz, den du selbst einnimmst: Oberbefehlshaber oder einer der Kommandeure. Ein Platz, den niemand einnimmt,
+
+# say: played by the Commander in Chief, so a team of two can play a six-player battle.
+ac83cb5d: spielt der Oberbefehlshaber, sodass ein Team aus zweien eine Schlacht für sechs Spieler spielen kann.
+
+# todo: Open the <b>Seat</b> list and choose a seat.
+790d2474: Öffne die Liste <b>Platz</b> und wähle einen Platz.
+
+# say: For a team, choose <b>Real-time</b> on the <b>Where</b> row before you start: the battle opens on the server in a
+1ee29692: Wähle für ein Team vor dem Start <b>Echtzeit</b> in der Zeile <b>Wo</b>: Die Schlacht öffnet sich auf dem Server in einem
+
+# say: room named for it. The other players choose <b>More… › Join a game…</b>, then take a free seat: Vassal lists the
+fa467ae8: nach ihr benannten Raum. Die anderen Spieler wählen <b>Mehr … › Einem Spiel beitreten…</b> und nehmen einen freien Platz ein: Vassal listet die
+
+# say: seats by name, such as <i>French Left Corps Commander</i>.
+ad033c1b: Plätze nach Namen auf, etwa <i>French Left Corps Commander</i>.
+
+# say: When a team game starts, the <b>Commander's Guide</b> opens: who sits where, what the Commander in Chief may say to
+0e83dc11: Wenn eine Teampartie beginnt, öffnet sich der <b>Leitfaden für Kommandeure</b>: wer wo sitzt, was der Oberbefehlshaber seinen
+
+# say: his commanders, and how to talk in Vassal without the enemy reading it. It is always under <b>More…</b> above the
+fcff6f82: Kommandeuren sagen darf und wie man in Vassal spricht, ohne dass der Feind mitliest. Er ist immer unter <b>Mehr …</b> über dem
+
+# say: battlefield. In <b>More… › Seats</b> a player can take an empty seat on his side for a while, and come back to his own.
+3d26e209: Schlachtfeld. Unter <b>Mehr … › Plätze</b> kann ein Spieler eine Weile einen leeren Platz seiner Seite einnehmen und zu seinem eigenen zurückkehren.
+
+# say: Set up an EPIC battle for <b>8 players</b> and take the seat of a <b>Corps Commander</b>. Then press <b>Finish</b>:
+d4206a4b: Richte eine EPIC-Schlacht für <b>8 Spieler</b> ein und nimm den Platz eines <b>Korpskommandeurs</b> ein. Dann drücke <b>Abschließen</b>:
+
+# say: there is no need to start it.
+bcb1b792: Du musst sie nicht starten.
+
+# hint: Show the EPIC battles only, click one, then choose 8 players in the Players list.
+864448ce: Zeige nur die EPIC-Schlachten, klicke eine an, wähle dann 8 Spieler in der Liste Spieler.
+
+# hint: The Seat list is under the Players list.
+6a5f8410: Die Liste Platz steht unter der Liste Spieler.
+
+# success: You can set up a team game and choose your own seat.
+fd879cbf: Du kannst eine Teampartie einrichten und deinen eigenen Platz wählen.

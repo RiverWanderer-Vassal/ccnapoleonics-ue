@@ -1,0 +1,58 @@
+# Lesson base-08 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Ground and Breakthrough
+427dd079: Ganar terreno e irrupción
+
+# rules: Rule book (6th printing), pages 15–16
+a74d5a7e: Reglamento (6.ª impresión), páginas 15–16
+
+# say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+faea3693: A las dos unidades británicas que tienes delante solo les queda 1 bloque. Cuando un ataque cuerpo a cuerpo elimina al defensor o lo obliga a retirarse, el atacante puede avanzar al hexágono que ha dejado.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Ataca a la infantería de línea británica con tu infantería de línea.
+
+# done: The hex is empty.
+cb5b0951: El hexágono está vacío.
+
+# say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+7ad539dd: <b>Ganar terreno</b>: la infantería que gana un cuerpo a cuerpo puede entrar en el hexágono vacío. Haz clic en el hexágono para avanzar, o pulsa <b>Quedarse</b>.
+
+# done: Infantry that takes ground may not battle again this turn.
+7ad74300: La infantería que gana terreno no puede volver a combatir este turno.
+
+# say: Now attack the British Light Infantry with your Heavy Cavalry.
+645b5eb2: Ahora ataca a la infantería ligera británica con tu caballería pesada.
+
+# done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+ab964436: La caballería que gana un cuerpo a cuerpo puede hacer una <b>irrupción de caballería</b>.
+
+# say: Advance your Heavy Cavalry into the empty hex.
+9e9e921c: Haz avanzar tu caballería pesada al hexágono vacío.
+
+# done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+13c28fa5: La caballería que gana terreno puede mover 1 hexágono más y después volver a combatir: un <b>ataque adicional cuerpo a cuerpo</b>.
+
+# say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+97bc0778: Mueve 1 hexágono más: haz clic en el hexágono adyacente a la artillería a pie británica.
+
+# done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+bc0bc1d8: Ahora la caballería pesada está adyacente a la artillería a pie.
+
+# say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+d2b670d2: Haz el ataque adicional cuerpo a cuerpo: haz clic en la artillería a pie británica. Una unidad solo tiene un ataque adicional cuerpo a cuerpo por turno, aunque vuelva a ganar.
+
+# done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+d341169d: Los británicos responden con <b>Primer golpe</b>, una carta que se juega desde la mano cuando una de sus unidades es atacada cuerpo a cuerpo: el defensor combate primero, antes de que tire el atacante. La artillería a pie ha sacado 2 banderas.
+
+# say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+38dcf5ec: Tu caballería pesada debe retirarse 2 hexágonos hacia tu propia línea de base: haz clic en uno de los hexágonos resaltados. Una unidad rechazada por Primer golpe no ataca.
+
+# done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+ac9282f4: Primer golpe puede dar la vuelta a un ataque. Tenerlo en la mano hace que tu oponente se lo piense dos veces antes de acercarse.
+
+# say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+e5fb884d: Gana un cuerpo a cuerpo con tu caballería pesada y usa su irrupción de caballería para volver a atacar.
+
+# success: Breakthrough and bonus melee: the strength of cavalry.
+5ddb063b: Irrupción de caballería y ataque adicional cuerpo a cuerpo: la fuerza de la caballería.

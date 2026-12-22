@@ -1,0 +1,64 @@
+# Lesson team-03 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The sub-commander
+f6c20ffc: De onderbevelhebber
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: De module gebruiken: EPIC met 4 tot 8 spelers
+
+# say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
+c3fe99bb: Nu zit je op de andere plaats: de Franse <b>onderbevelhebber</b>. De hand van je opperbevelhebber toont alleen de achterkant
+
+# say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
+bd2cefc3: van zijn kaarten. Hij heeft zelf <b>Aftasten Linkerflank</b> gespeeld, er twee eenheden mee bevolen, en jou <b>Aftasten
+
+# say: Right Flank</b>: the battle log says so.
+8bd2b7c9: Rechterflank</b> gegeven: het gevechtslog zegt het.
+
+# say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
+0c0afc99: Je kaart mag je gebruiken zoals jij wilt. Geef <b>2</b> eenheden op je rechterflank een bevel; een tweede klik neemt een bevel
+
+# say: back. Then press <b>Done ordering</b>.
+beba8380: terug. Druk dan op <b>Klaar met bevelen</b>.
+
+# todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
+6972d2a0: Geef <b>2</b> eenheden op je rechterflank een bevel en druk dan op <b>Klaar met bevelen</b>.
+
+# say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
+8b24f673: Iedereen beweegt tegelijk, elke commandant met <b>zijn eigen eenheden</b>: die waaraan zijn kaart een bevel gaf. Probeer een eenheid op
+
+# say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
+807a545f: de linkerflank op te pakken: de module zegt dat ze niet van jou is. Beweeg je eigen eenheden en druk dan op <b>Klaar: door naar de
+
+# say: in Chief</b>. Only the Commander in Chief ends the phase.
+fe7139f6: opperbevelhebber</b>. Alleen de opperbevelhebber beëindigt de fase.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Beweeg minstens een van je eenheden en druk dan op <b>Klaar: door naar de opperbevelhebber</b>.
+
+# done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
+80b3bdb2: Het log zegt dat je klaar bent. Je opperbevelhebber beweegt zijn eenheden en beëindigt de beweging.
+
+# say: In battle it is the same: you battle with your own units and press <b>Finished</b>; the Commander in Chief ends
+dcd3a1f0: In het gevecht is het hetzelfde: je vecht met je eigen eenheden en drukt op <b>Klaar</b>; de opperbevelhebber beëindigt
+
+# say: the phase. On the enemy's turn the Commander in Chief gives the side's answers, a retreat or a Tactician card for
+d2e6ed18: de fase. In de beurt van de vijand geeft de opperbevelhebber de antwoorden van de kant, bijvoorbeeld een terugtocht of een
+
+# say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
+90846e21: tacticuskaart. Praat met je team in privéberichten, nooit in het chatvenster: de vijand leest dat mee.
+
+# say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
+25a59761: Weer jouw kaart: geef twee eenheden op je rechterflank een bevel, beweeg er minstens één en zeg dan tegen je opperbevelhebber
+
+# say: you have finished.
+005b8b5b: dat je klaar bent.
+
+# hint: Click two lit units in your Right Flank, then Done ordering.
+94fa4940: Klik op twee oplichtende eenheden op je rechterflank en dan op Klaar met bevelen.
+
+# hint: Pick up one of them, click a lit hex, then press Finished.
+8fc7b17a: Pak er een op, klik op een oplichtende hex en druk dan op Klaar.
+
+# success: That is a sub-commander's turn: your card, your units, then Finished.
+e59a2595: Dat is de beurt van een onderbevelhebber: je kaart, je eenheden, dan Klaar.

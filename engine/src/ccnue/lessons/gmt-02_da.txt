@@ -1,0 +1,67 @@
+# Lesson gmt-02 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Garrisons and the Grand Battery
+13330bd5: Garnisoner og stort batteri
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Brug af modulet: Generals, Marshals & Tacticians
+
+# say: With the <b>Generals, Marshals &amp; Tacticians</b> deck, two rules of that expansion are always in force: the
+1d012fc8: Med bunken <b>Generals, Marshals &amp; Tacticians</b> gælder to af udvidelsens regler altid:
+
+# say: <b>Garrison</b> and the <b>Grand Battery</b> (the battle log says so as the game begins). This lesson shows both.
+05e2e2af: <b>Garnison</b> og <b>Stort batteri</b> (slagloggen siger det, når spillet begynder). Denne lektion viser begge.
+
+# say: Play <b>Attack Center</b>: your Center has just three units, so the module orders all of them for you.
+aec11121: Spil <b>Angreb centrum</b>: dit centrum har kun tre enheder, så modulet giver dem alle ordre for dig.
+
+# done: The Line Infantry in the town and both Foot Artillery batteries are ordered.
+0ec25743: Linjeinfanteriet i byen og begge fodartilleribatterier er beordret.
+
+# say: Your Line Infantry stands in a <b>town</b>, where it began the turn. Move it <b>1 hex</b> forward out of the town,
+ee3c7966: Dit linjeinfanteri står i en <b>by</b>, hvor det begyndte turen. Ryk det <b>1 felt</b> frem ud af byen,
+
+# say: to the left, clear of the batteries' line of fire.
+37e4bd21: til venstre, væk fra batteriernes skudlinje.
+
+# done: As it leaves the town, the module asks whether it leaves a Garrison behind.
+f227c954: Når det forlader byen, spørger modulet, om det efterlader en garnison.
+
+# say: A <b>Garrison</b> is one block of infantry, from the blocks not in the battle, that holds the building: it never
+b611599f: En <b>garnison</b> er én infanteriklods, fra klodserne uden for slaget, der holder bygningen: den rykker
+
+# say: moves, battles with 1 die, and still counts for any objective there. The unit that leaves it loses no block. Press
+fee8626d: aldrig, kæmper med 1 terning og tæller stadig for ethvert mål der. Enheden, der efterlader den, mister ingen klods. Tryk på
+
+# say: <b>Leave a Garrison</b>. (<b>Finish movement</b> would leave none, and end your movement.)
+013b04bc: <b>Efterlad en garnison</b>. (<b>Afslut bevægelse</b> ville ikke efterlade nogen og afslutte din bevægelse.)
+
+# done: The Garrison holds the town. A friendly unit that moves in later takes its place.
+f2e515d3: Garnisonen holder byen. En venlig enhed, der rykker ind senere, tager dens plads.
+
+# say: The batteries stay where they are: press <b>Finish movement</b>.
+9b841ec7: Batterierne bliver, hvor de er: tryk på <b>Afslut bevægelse</b>.
+
+# say: Two or more ordered batteries in hexes next to each other may fire together as a <b>Grand Battery</b>, all their
+e5c20b41: To eller flere beordrede batterier på felter ved siden af hinanden kan skyde sammen som et <b>stort batteri</b>, alle deres
+
+# say: dice in one roll at one target. Click one battery: the other is ringed in gold. Click it to add it to the Grand
+2a52f2e4: terninger i ét slag mod ét mål. Klik på et batteri: det andet får en guldring. Klik på det for at føje det til det store
+
+# say: Battery (the panel counts the dice), then click the British Line Infantry ahead of them.
+d733df37: batteri (panelet tæller terningerne), og klik så på det britiske linjeinfanteri foran dem.
+
+# done: One roll for both batteries. A battery that moved, or one on a hill behind a friendly unit, cannot join.
+9ebdfa97: Ét slag for begge batterier. Et batteri, der har rykket, eller et på en bakke bag en venlig enhed, kan ikke være med.
+
+# say: Play the turn again: leave a Garrison in the town and fire the two batteries together as a Grand Battery.
+a0517cf4: Spil turen igen: efterlad en garnison i byen, og skyd med de to batterier sammen som et stort batteri.
+
+# hint: Attack Center orders all three of your Center units. Move the Line Infantry out of the town and press Leave a Garrison.
+7661c76c: Angreb centrum giver ordre til alle tre enheder i dit centrum. Ryk linjeinfanteriet ud af byen, og tryk på Efterlad en garnison.
+
+# hint: Click one battery, then the other battery ringed in gold, then the British unit.
+06ae4de6: Klik på et batteri, så på det andet batteri med guldring, og så på den britiske enhed.
+
+# success: Garrisons hold the buildings you leave, and a Grand Battery puts all your guns into one roll.
+b622ad0e: Garnisoner holder de bygninger, du forlader, og et stort batteri samler alle dine kanoner i ét slag.

@@ -1,0 +1,58 @@
+# Lesson base-08 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Ground and Breakthrough
+427dd079: Indtag terræn og gennembrud
+
+# rules: Rule book (6th printing), pages 15–16
+a74d5a7e: Regelbog (6. oplag), side 15–16
+
+# say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+faea3693: Begge britiske enheder foran dig har kun 1 klods tilbage. Når et nærkampsangreb eliminerer forsvareren eller tvinger den tilbage, kan angriberen rykke ind i det felt, den forlod.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Angrib det britiske linjeinfanteri med dit linjeinfanteri.
+
+# done: The hex is empty.
+cb5b0951: Feltet er tomt.
+
+# say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+7ad539dd: <b>Indtag terræn</b>: infanteri, der vinder en nærkamp, kan rykke ind i det tomme felt. Klik på feltet for at rykke frem, eller tryk på <b>Bliv</b>.
+
+# done: Infantry that takes ground may not battle again this turn.
+7ad74300: Infanteri, der indtager terræn, kan ikke kæmpe igen denne tur.
+
+# say: Now attack the British Light Infantry with your Heavy Cavalry.
+645b5eb2: Angrib nu det britiske lette infanteri med dit tunge kavaleri.
+
+# done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+ab964436: Kavaleri, der vinder en nærkamp, kan foretage et <b>gennembrud</b>.
+
+# say: Advance your Heavy Cavalry into the empty hex.
+9e9e921c: Ryk dit tunge kavaleri ind i det tomme felt.
+
+# done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+13c28fa5: Kavaleri, der indtager terræn, kan rykke 1 felt mere og derefter kæmpe igen: et <b>bonusangreb i nærkamp</b>.
+
+# say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+97bc0778: Ryk 1 felt mere: klik på feltet ved siden af det britiske fodartilleri.
+
+# done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+bc0bc1d8: Nu står det tunge kavaleri op ad fodartilleriet.
+
+# say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+d2b670d2: Udfør bonusangrebet: klik på det britiske fodartilleri. En enhed får kun ét bonusangreb pr. tur, selv om den vinder igen.
+
+# done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+d341169d: Briterne svarer med <b>Første slag</b>, et kort, der spilles fra hånden, når en af deres enheder angribes i nærkamp: forsvareren kæmper først, før angriberen slår. Fodartilleriet slog 2 flag.
+
+# say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+38dcf5ec: Dit tunge kavaleri skal trække sig 2 felter tilbage mod din egen baglinje: klik på et af de oplyste felter. En enhed, der tvinges tilbage af Første slag, angriber ikke.
+
+# done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+ac9282f4: Første slag kan vende et angreb. At have det på hånden får din modstander til at tænke sig om to gange, før vedkommende rykker tæt på.
+
+# say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+e5fb884d: Vind en nærkamp med dit tunge kavaleri, og brug dets gennembrud til at angribe igen.
+
+# success: Breakthrough and bonus melee: the strength of cavalry.
+5ddb063b: Gennembrud og bonusangreb: kavaleriets styrke.

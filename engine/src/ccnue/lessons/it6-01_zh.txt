@@ -1,0 +1,85 @@
+# Lesson it6-01 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Inspired Tacticians v6: Leaders of Honor
+33f7d947: Inspired Tacticians v6：荣誉将领
+
+# rules: Using the module: variants and options
+ab02aa18: 使用模块：变体与选项
+
+# say: <b>Inspired Tacticians v6</b> is Mark Benson's unofficial expansion, played with the Generals, Marshals &amp;
+45f1448a: <b>Inspired Tacticians v6</b>是 Mark Benson 的非官方扩展，搭配 Generals, Marshals &amp;
+
+# say: Tacticians deck. It is off unless you tick it in a battle's Rules box. A few famous Leaders are <b>Leaders of
+0aa0c6e6: Tacticians 牌堆使用。除非你在战役的规则栏中勾选，否则它是关闭的。几位著名将领是<b>荣誉
+
+# say: Honor</b>, each with a two-sided <b>Personality card</b>: hover over Ney, or right-click him, to read his. Every cost is a Tactician card.
+206695c9: 将领</b>，各有一张双面的<b>个性卡</b>：将鼠标悬停在 Ney 上或右键点击他，即可阅读他的个性卡。每项花费都是一张战术家卡。
+
+# say: Play <b>Take Command Center</b>.
+05d49488: 打出<b>接掌指挥（中央）</b>。
+
+# say: Before you order, the module offers what Ney could do with a Tactician card (Leader Bonus Orders): press
+84abfd5c: 在你下令之前，模块会提供 Ney 用一张战术家卡可以做的事（将领额外命令）：按
+
+# say: <b>Pass</b>. Then click <b>Ney</b> to order him.
+11ee13b1: <b>不打战术家卡</b>。然后点击<b>Ney</b>命令他。
+
+# say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
+61e3e2a5: 向荣誉将领下达的接掌指挥卡会带来他的<b>激励行动</b>：Ney 的是<b>刺刀冲锋</b>，
+
+# say: for up to 4 of the units he orders. Pay for it with a Tactician card, or spend nothing and draw a Tactician card at
+34e3bc44: 作用于他命令的最多 4 个部队。用一张战术家卡支付，或者什么都不付，改为在回合结束时
+
+# say: the end of the turn instead. Pay with <b>First Strike</b>.
+af659e81: 抽一张战术家卡。用<b>先发制人</b>支付。
+
+# done: Paid: the Inspired Action, and one free <b>Signature Action</b> this turn.
+b0596d7e: 已支付：激励行动，以及本回合一次免费的<b>招牌行动</b>。
+
+# say: Order the chain as usual: the <b>Line Infantry</b> to Ney's left, the <b>Light Infantry</b> next to it and the
+c58a090d: 照常命令链条：Ney 左边的<b>战列步兵</b>、它旁边的<b>轻步兵</b>，以及
+
+# say: <b>Heavy Cavalry</b> beside him.
+60fbc303: 他旁边的<b>重骑兵</b>。
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: 按<b>完成命令</b>。
+
+# say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.
+777042c8: 现在是激励行动：选择接受 Ney 的<b>刺刀冲锋</b>的部队，就像那张卡命令了它们一样。
+
+# say: Only infantry may: click each of the three lit units.
+2b95d3f3: 只有步兵可以：依次点击三个高亮部队。
+
+# say: The free Signature Action: Ney's is <b>Infantry Forward Leader</b>, on the Line Infantry he is with. Choose it.
+91e2095e: 免费的招牌行动：Ney 的是<b>步兵将领前进</b>，作用于与他同格的战列步兵。选择它。
+
+# say: A Leader of Honor takes one of his actions a turn: Inspired, Signature, his once-a-battle <b>Coup de Main</b>, which
+6a00f7ec: 荣誉将领每回合执行一项行动：激励行动、招牌行动、每场战斗一次的<b>奇袭</b>（会
+
+# say: turns his card to its <b>Fatigued</b> side, or Leader Bonus Orders.
+5d39d019: 将他的卡翻到<b>疲惫</b>面），或将领额外命令。
+
+# done: When his card is Fatigued his Inspired Action is one smaller, and <b>Death or Glory</b> or <b>Recover</b> can turn
+4bd4bb08: 他的卡处于疲惫面时，激励行动少作用一个部队，<b>不死则荣</b>或<b>恢复</b>可以把卡
+
+# done: it back.
+c99c2c4d: 翻回来。
+
+# say: Play Take Command Center again, and this time <b>spend nothing</b> for Ney's Inspired Action: you keep both
+03747f65: 再打出一次接掌指挥（中央），这次 Ney 的激励行动<b>什么都不付</b>：你保留两张
+
+# say: Tactician cards and draw another at the end of the turn. Order his chain, pass on the Tactician cards and go on
+a09cba75: 战术家卡，并在回合结束时再抽一张。命令他的链条，不打战术家卡，然后继续
+
+# say: to the movement.
+f193f7a7: 进入移动。
+
+# hint: After you click Ney, choose the answer that spends nothing.
+3b479090: 点击 Ney 后，选择什么都不付的选项。
+
+# hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
+d00ad2a0: 完成命令后，按不打战术家卡：此时执行招牌行动要花一张战术家卡。
+
+# success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
+00072c40: 荣誉将领：每次接掌指挥都要花掉或省下一张战术家卡。在战役的规则栏中勾选 Inspired Tacticians v6 即可使用。

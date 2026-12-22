@@ -1,0 +1,19 @@
+# Lesson practice-01 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The best card
+5051a321: 최선의 카드
+
+# rules: Practice
+3e15ac78: 연습
+
+# say: Play the card that orders the <b>most units</b> in this position, and order as many units as it allows.
+78a3c119: 이 상황에서 <b>가장 많은 부대</b>에 명령하는 카드를 내고, 카드가 허용하는 만큼 부대에 명령하세요.
+
+# hint: Count your units in each section. A unit on a section line counts for both sections.
+36047754: 구역별로 부대를 세어 보세요. 구역선 위의 부대는 양쪽 구역에 모두 속합니다.
+
+# hint: Assault Left orders one unit for each card in your hand, but only in the Left section.
+9c32fa70: 좌익 강습은 손패 한 장마다 부대 하나에 명령하지만, 좌익 구역에서만입니다.
+
+# success: Attack Center: 3 orders, and 3 good units in the Center to use them.
+e59a7b20: 중앙 공격: 명령 3개, 그리고 그것을 쓸 좋은 부대 3개가 중앙에 있습니다.

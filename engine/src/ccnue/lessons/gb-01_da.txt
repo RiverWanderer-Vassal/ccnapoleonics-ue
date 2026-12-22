@@ -1,0 +1,88 @@
+# Lesson gb-01 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Commander in Chief
+246bb041: Den øverstkommanderende
+
+# rules: Using the module: Grand Battles
+e026c82e: Brug af modulet: Grand Battles
+
+# say: A <b>Grand Battle</b> is fought on two EPIC boards side by side, 26 hexes across: three sections, each in two
+453be06b: En <b>Grand Battle</b> udkæmpes på to EPIC-brætter side om side, 26 felter på tværs: tre sektioner, hver i to
+
+# say: halves, and a <b>Corps Commander</b> for each section. This course assumes the "EPIC with 4 to 8 players" course:
+af7cf11a: halvdele, og en <b>korpschef</b> for hver sektion. Dette kursus forudsætter kurset "EPIC med 4 til 8 spillere":
+
+# say: you are the French <b>Commander in Chief</b> at a table of 8 players.
+f5f52348: du er Frankrigs <b>øverstkommanderende</b> ved et bord med 8 spillere.
+
+# say: Each Corps Commander holds <b>Command cards of his own</b> as well as yours: the bar above the battlefield counts
+4a037800: Hver korpschef har <b>sine egne kommandokort</b> ud over dine: bjælken over slagmarken tæller
+
+# say: them by seat. You play two cards a turn, one from your hand and one from the Courier Rack, and give them to two
+dfc1bcc5: dem pr. plads. Du spiller to kort pr. tur, ét fra din hånd og ét fra kurerholderen, og giver dem til to
+
+# say: different Corps Commanders: the section given with a card names its commander. Play <b>Probe Left Flank</b>.
+0fbfb842: forskellige korpschefer: sektionen, der gives med et kort, bestemmer dets chef. Spil <b>Sondering venstre fløj</b>.
+
+# done: It goes to the Left Corps Commander, to order across both halves of his section.
+f051a0df: Det går til venstre korpschef, der giver ordre på tværs af begge halvdele af sin sektion.
+
+# say: Take <b>Probe Right Flank</b> from the Courier Rack, for the Right Corps Commander.
+eba5f458: Tag <b>Sondering højre fløj</b> fra kurerholderen til højre korpschef.
+
+# say: The Centre Corps Commander got no card from you, so he plays <b>one of his own</b>. His seat is empty here, so you
+643251d2: Centrets korpschef fik intet kort fra dig, så han spiller <b>et af sine egne</b>. Hans plads er tom her, så du
+
+# say: play it for him: the module shows his own cards.
+e23107d8: spiller det for ham: modulet viser hans egne kort.
+
+# todo: Choose <b>Probe Center</b>, one of the Centre Corps Commander's own cards.
+5c3dac6e: Vælg <b>Sondering centrum</b>, et af centrets korpschefs egne kort.
+
+# say: A Center card from a Corps Commander's own hand orders in <b>one half</b> of his section, the half he chooses. A
+849df2b2: Et centrumkort fra en korpschefs egen hånd giver ordre i <b>én halvdel</b> af hans sektion, den halvdel han vælger. Et
+
+# say: Left or Right card of his own orders in that half.
+5c509448: venstre- eller højrekort fra hans egen hånd giver ordre i den halvdel.
+
+# todo: Choose the half of the Center where Probe Center orders.
+f002b5dc: Vælg den halvdel af centrum, hvor Sondering centrum giver ordre.
+
+# done: The log says which card each commander plays and where.
+0adbf696: Loggen siger, hvilket kort hver chef spiller og hvor.
+
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
+1fa38f64: De tre korts ordrer gives efter hinanden, hver af sin chef: her er alle pladser dine. Et klik mere
+
+# say: on a unit takes its order back.
+3f40f948: på en enhed tager dens ordre tilbage.
+
+# todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
+8e95673d: Giv hvert korts ordrer, og tryk på <b>Færdig med ordrer</b> efter hvert.
+
+# say: Movement is for every commander at once, each with his own units. The Commander in Chief ends the phase.
+321b5f79: Bevægelsen gælder alle chefer på én gang, hver med sine egne enheder. Den øverstkommanderende afslutter fasen.
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: Ryk mindst én enhed, og tryk så på <b>Afslut bevægelse</b>.
+
+# done: No enemy is in reach, so the turn ends: you draw for your hand, the Courier Rack is filled up as needed, and the
+dd76601c: Ingen fjende er inden for rækkevidde, så turen slutter: du trækker til din hånd, kurerholderen fyldes op efter behov, og
+
+# done: Centre Corps Commander draws a card for the one of his own he played.
+9fb2ecc1: centrets korpschef trækker et kort for det af sine egne, han spillede.
+
+# say: Your turn as Commander in Chief: give two cards to two Corps Commanders; the third plays one of his own. Then order
+baca0815: Din tur som øverstkommanderende: giv to kort til to korpschefer; den tredje spiller et af sine egne. Giv så ordre,
+
+# say: and move.
+a477fc50: og ryk.
+
+# hint: A Section card goes to the commander of that section; a Tactic card to the section you give with it.
+24a5e031: Et sektionskort går til chefen for den sektion; et taktikkort til den sektion, du giver med det.
+
+# hint: The commander you gave nothing chooses one of his own cards, and its half if it is a Center card.
+7dcd719b: Chefen, du ikke gav noget, vælger et af sine egne kort og dets halvdel, hvis det er et centrumkort.
+
+# success: That is the Commander in Chief's turn at a Grand Battle.
+d25f7755: Sådan er den øverstkommanderendes tur i en Grand Battle.

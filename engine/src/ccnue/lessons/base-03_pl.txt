@@ -1,0 +1,49 @@
+# Lesson base-03 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Ordering units
+8e39c17d: Wydawanie rozkazów jednostkom
+
+# rules: Rule book (6th printing), page 6
+b59297e3: Podręcznik zasad (6. druk), s. 6
+
+# say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
+6690cda1: Zagrano <b>Atak w centrum</b>: możesz wydać rozkaz maksymalnie 3 swoim jednostkom w centrum. Tylko jednostki z rozkazem mogą w tej turze poruszać się i walczyć.
+
+# say: Click the leftmost Line Infantry unit in the Center section to <b>order</b> it.
+d22cec44: Kliknij skrajną lewą jednostkę piechoty liniowej w centrum, by <b>wydać jej rozkaz</b>.
+
+# done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
+c9730a2d: Niebieski obrys oznacza jednostkę z rozkazem. Jednostka może dostać w turze tylko jeden rozkaz.
+
+# say: To cancel an order, click the ordered unit again.
+54d9d826: Aby anulować rozkaz, kliknij ponownie jednostkę z rozkazem.
+
+# done: The order is cancelled: the card again has 3 orders to give.
+39979399: Rozkaz jest anulowany: karta znów ma 3 rozkazy do wydania.
+
+# say: Now order that Line Infantry unit again, then the Light Infantry unit beside the Leader's unit.
+b8589026: Teraz znów wydaj rozkaz tej jednostce piechoty liniowej, a potem jednostce piechoty lekkiej obok jednostki dowódcy.
+
+# done: 2 units ordered: 1 order remains.
+ae79cb57: 2 jednostki z rozkazem: został 1 rozkaz.
+
+# say: An attached <b>Leader</b> is ordered with his unit and does not use an order of his own. Clicking the Leader himself orders him alone, to detach: that uses 1 order.
+b07ec3c3: Przyłączony <b>dowódca</b> dostaje rozkaz razem ze swoją jednostką i nie zużywa własnego rozkazu. Kliknięcie samego dowódcy wydaje rozkaz tylko jemu, by się odłączył: to zużywa 1 rozkaz.
+
+# say: Give the last order to the Light Cavalry unit in the hex crossed by the section line: a Center card may order it.
+4255b336: Ostatni rozkaz wydaj jednostce lekkiej kawalerii w heksie przeciętym linią sekcji: karta centrum może wydać jej rozkaz.
+
+# done: 3 units ordered: the most Attack Center allows. You may always order fewer.
+4aefe7d7: 3 jednostki z rozkazem: najwięcej, ile pozwala Atak w centrum. Zawsze możesz wydać mniej rozkazów.
+
+# say: Press <b>Done ordering</b>, or double-click one of your ordered units, to end ordering and begin movement.
+7b35eced: Naciśnij <b>Zakończ rozkazy</b> albo kliknij dwukrotnie jedną ze swoich jednostek z rozkazem, by zakończyć wydawanie rozkazów i rozpocząć ruch.
+
+# done: Ordering is finished for this turn: movement is next.
+d975f123: Wydawanie rozkazów w tej turze jest zakończone: teraz ruch.
+
+# say: Order 3 units with Attack Center again, one of them the Light Cavalry unit in the hex crossed by the section line.
+f635c612: Znów wydaj rozkazy 3 jednostkom kartą Atak w centrum, w tym jednostce lekkiej kawalerii w heksie przeciętym linią sekcji.
+
+# success: Well done: 3 units ordered, the Light Cavalry among them.
+34f3baa2: Brawo: 3 jednostki z rozkazem, w tym lekka kawaleria.

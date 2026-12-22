@@ -1,0 +1,34 @@
+# Lesson faces-02 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Tactician cards
+5b4ff218: Designerens opdaterede taktikerkort
+
+# rules: Using the module: variants and options
+ab02aa18: Brug af modulet: varianter og valgmuligheder
+
+# say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
+506655db: Richard Borg har også foreslået opdateringer af to taktikerkort fra Generals, Marshals &amp; Tacticians:
+
+# say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
+ca2fedda: <b>Forsyningsmangel</b> og <b>Kald reserverne frem</b>. Vælg et vilkårligt slag.
+
+# todo: Click a battle in the list.
+8b895820: Klik på et slag i listen.
+
+# say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
+a91b71d7: <b>Nyt design</b> i listen <b>Kortsider</b> opdaterer hvert kort, der har en ny side. Med <b>Tilpasset</b> kan
+
+# say: you tick the ones you want. Hover over a card's picture to read either face.
+d09d06f8: du sætte flueben ved dem, du vil have. Hold musen over et korts billede for at læse begge sider.
+
+# todo: Choose <b>Custom</b> in the Card faces list.
+d9af389d: Vælg <b>Tilpasset</b> i listen Kortsider.
+
+# say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
+a40b568d: Med <b>Tilpasset</b> sætter du kun flueben ved <b>Kald reserverne frem</b> og trykker så på <b>Afslut</b>.
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: Listen Kortsider står under listen Kommandobunke i boksen Kort.
+
+# success: Classic, Updated Design or your own mix: the cards play as their faces say.
+b8829cfb: Klassisk, Nyt design eller din egen blanding: kortene spilles, som deres sider siger.

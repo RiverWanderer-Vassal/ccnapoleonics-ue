@@ -1,0 +1,19 @@
+# Lesson practice-03 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two hits in one turn
+88bff938: To træffere på én tur
+
+# rules: Practice
+3e15ac78: Øvelse
+
+# say: A whole turn: play a card, order, move and battle. Remove at least <b>2 British blocks</b>.
+891767fe: En hel tur: spil et kort, giv ordrer, ryk og kæmp. Fjern mindst <b>2 britiske klodser</b>.
+
+# hint: A unit that moves rolls fewer dice in ranged combat; a unit next to an enemy battles in melee instead, with all its dice.
+7ac84a73: En enhed, der rykker, slår færre terninger i fjernkamp; en enhed ved siden af en fjende kæmper i stedet i nærkamp med alle sine terninger.
+
+# hint: Choose targets in reach of more than one of your units.
+2a2fb26d: Vælg mål inden for rækkevidde af mere end én af dine enheder.
+
+# success: Two blocks gone. Keep it up and the banners follow.
+f1094b20: To klodser væk. Fortsæt sådan, så følger bannerne.

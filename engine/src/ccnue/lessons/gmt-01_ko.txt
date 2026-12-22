@@ -1,0 +1,55 @@
+# Lesson gmt-01 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing with Generals, Marshals & Tacticians
+2ba69247: Generals, Marshals & Tacticians로 플레이하기
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: 모듈 사용법: Generals, Marshals & Tacticians
+
+# say: <b>Generals, Marshals &amp; Tacticians</b> brings its own deck of Command cards and a deck of <b>Tactician
+7297836e: <b>Generals, Marshals &amp; Tacticians</b>는 전용 명령 카드 덱과 <b>전술가
+
+# say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
+63513695: 카드</b> 덱을 더합니다. 어떤 전투든 이 덱으로 플레이할 수 있으며, 시나리오 브라우저의 <b>지휘 카드 덱</b> 목록에서 고릅니다.
+
+# say: full deck has 90 cards; the compact one, 75. EPIC and Grand Battles always use it, so this course comes before
+9a4659d2: 전체 덱은 90장, 소형 덱은 75장입니다. EPIC과 Grand Battles는 항상 이 덱을 쓰므로, 이 과정이 그 과정들보다
+
+# say: theirs.
+65f3ffec: 먼저 나옵니다.
+
+# todo: Open the <b>Command deck</b> list and choose <b>Generals, Marshals &amp; Tacticians</b>.
+ed4d1db4: <b>지휘 카드 덱</b> 목록을 열고 <b>Generals, Marshals &amp; Tacticians</b>를 고르세요.
+
+# done: Hover over the list for a reminder of what the deck brings.
+f7393266: 목록에 마우스를 올리면 이 덱이 더하는 것을 다시 볼 수 있습니다.
+
+# say: With this deck the module also puts the expansion's rules in force: <b>Take Command</b> cards, the <b>Grand
+61abbd2e: 이 덱을 쓰면 모듈은 확장의 규칙도 적용합니다. <b>대포대</b>, <b>지휘권
+
+# say: Battery</b> and <b>Garrisons</b>. First Strike and Short Supply become Tactician cards. Each side starts with as
+2e63e3e6: 장악</b> 카드, <b>수비대</b>입니다. 선제공격과 보급 부족은 전술가 카드가 됩니다. 각 진영은 지휘관의
+
+# say: many Tactician cards as its commander's <b>Tactician rating</b>: the expansion's battles give it in their notes, and
+5a648196: <b>전술가 등급</b>만큼 전술가 카드를 가지고 시작합니다. 확장의 전투는 노트에 등급이 적혀 있고,
+
+# say: for older battles the module takes it from GMT's Commander Tactician Rating reference card.
+d61771c1: 이전 전투는 모듈이 GMT의 지휘관 전술가 등급 참조 카드에서 가져옵니다.
+
+# say: In the game, your Tactician cards sit in your hand under your Command cards, and the module stops at each moment
+1cd5e481: 게임에서 전술가 카드는 손패의 명령 카드 아래에 있으며, 모듈은 당신의 카드를 낼 수 있는 순간마다
+
+# say: one of yours may be played: on your turn and on the enemy's. The next lessons show each of these, in the order of
+97d56ffd: 멈춥니다. 당신의 턴에도, 적의 턴에도 그렇습니다. 다음 레슨들은 확장 규칙서의 순서대로
+
+# say: the expansion's rule book.
+8af1d6cb: 하나씩 보여 줍니다.
+
+# say: Choose the <b>compact</b> deck of 75 cards, then press <b>Finish</b>: there is no need to start a battle.
+9ea8536a: 75장짜리 <b>소형</b> 덱을 고른 다음 <b>완료</b>를 누르세요. 전투를 시작할 필요는 없습니다.
+
+# hint: The Command deck list is in the Cards box on the right of the scenario browser.
+1beecea3: 명령 카드 덱 목록은 시나리오 브라우저 오른쪽의 카드 상자에 있습니다.
+
+# success: You can play any battle with Generals, Marshals &amp; Tacticians.
+2a445076: 이제 어떤 전투든 Generals, Marshals &amp; Tacticians로 플레이할 수 있습니다.

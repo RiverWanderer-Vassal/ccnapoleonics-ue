@@ -1,0 +1,37 @@
+# Lesson base-04 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Movement
+dc812752: 移動
+
+# rules: Rule book (6th printing), page 7
+03499d88: ルールブック（第6刷）、7ページ
+
+# say: Your 3 ordered units may now move, one at a time. Each may move up to its movement allowance, or stay where it is.
+e9451836: 命令を受けた3つのユニットは、1つずつ移動できます。それぞれ移動力まで移動するか、その場にとどまれます。
+
+# say: <b>Line Infantry</b> may move 1 hex and battle. Click your ordered Line Infantry unit, then click a green hex 1 hex in front of it.
+229ec811: <b>戦列歩兵</b>は1ヘクス移動して戦闘できます。命令済みの戦列歩兵ユニットをクリックし、その1ヘクス前の緑のヘクスをクリックしてください。
+
+# done: Line Infantry moves 1 hex and may still battle this turn. Light Infantry may instead move 2 hexes, but then may not battle.
+ac1abb22: 戦列歩兵は1ヘクス移動しても、このターンに戦闘できます。軽歩兵は代わりに2ヘクス移動できますが、その場合は戦闘できません。
+
+# say: <b>Light Cavalry</b> may move up to 3 hexes and battle. Click it: the hexes it may move to are shown in green. Click one towards the British Heavy Cavalry.
+c1e6ebfd: <b>軽騎兵</b>は3ヘクスまで移動して戦闘できます。クリックすると、移動できるヘクスが緑で表示されます。イギリス重騎兵の方向のヘクスをクリックしてください。
+
+# done: A unit may not move through a hex occupied by another unit, friendly or enemy.
+111d7fd0: ユニットは、味方でも敵でも、別のユニットがいるヘクスを通過して移動できません。
+
+# say: <b>Terrain</b>: a unit that enters a Forest or Town hex must stop and may move no further that turn. Hover over a terrain hex to see its effects.
+08d5e121: <b>地形</b>：森か町のヘクスに入ったユニットは停止し、そのターンはそれ以上移動できません。地形ヘクスにマウスを重ねると効果が表示されます。
+
+# say: <b>Foot Artillery</b> may move 1 hex or battle, not both, so do not move it. Press <b>Finish movement</b>, or double-click the unit that will make the first combat.
+bd363a36: <b>徒歩砲兵</b>は1ヘクス移動するか戦闘するかのどちらかで、両方はできません。移動させないでください。<b>移動終了</b>を押すか、最初に戦闘するユニットをダブルクリックしてください。
+
+# done: Movement is finished: combat is next.
+c5ed23c0: 移動が終わりました：次は戦闘です。
+
+# say: Move so that all 3 ordered units can battle a British unit this turn: within range for ranged combat, or adjacent to it for melee.
+55a075f0: 命令を受けた3つのユニットすべてが、このターンにイギリス軍ユニットと戦闘できるように移動してください：射撃なら射程内に、白兵戦なら隣接させます。
+
+# success: All 3 units can battle. The Foot Artillery was already within range without moving.
+7275154d: 3つのユニットすべてが戦闘できます。徒歩砲兵は移動しなくても、すでに射程内にいました。

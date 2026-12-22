@@ -1,0 +1,58 @@
+# Lesson base-08 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Ground and Breakthrough
+427dd079: 점령 전진과 돌파
+
+# rules: Rule book (6th printing), pages 15–16
+a74d5a7e: 규칙서(6쇄), 15–16쪽
+
+# say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+faea3693: 앞에 있는 두 영국군 부대는 블록이 1개씩만 남았습니다. 근접 공격으로 방어자를 전멸시키거나 후퇴시키면, 공격자는 비워진 헥스로 전진할 수 있습니다.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: 전열보병으로 영국군 전열보병을 공격하세요.
+
+# done: The hex is empty.
+cb5b0951: 헥스가 비었습니다.
+
+# say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+7ad539dd: <b>점령 전진</b>: 근접전에서 이긴 보병은 빈 헥스로 들어갈 수 있습니다. 헥스를 클릭해 전진하거나 <b>머무르기</b>를 누르세요.
+
+# done: Infantry that takes ground may not battle again this turn.
+7ad74300: 점령 전진한 보병은 이번 턴에 다시 전투할 수 없습니다.
+
+# say: Now attack the British Light Infantry with your Heavy Cavalry.
+645b5eb2: 이제 중기병으로 영국군 경보병을 공격하세요.
+
+# done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+ab964436: 근접전에서 이긴 기병은 <b>돌파</b>할 수 있습니다.
+
+# say: Advance your Heavy Cavalry into the empty hex.
+9e9e921c: 중기병을 빈 헥스로 전진시키세요.
+
+# done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+13c28fa5: 점령 전진한 기병은 1헥스 더 이동한 뒤 다시 전투할 수 있습니다. <b>추가 근접 공격</b>입니다.
+
+# say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+97bc0778: 1헥스 더 이동하세요. 영국군 도보 포병과 인접한 헥스를 클릭하세요.
+
+# done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+bc0bc1d8: 이제 중기병이 도보 포병과 인접했습니다.
+
+# say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+d2b670d2: 추가 근접 공격을 하세요. 영국군 도보 포병을 클릭하세요. 부대는 다시 이기더라도 한 턴에 추가 근접 공격을 한 번만 합니다.
+
+# done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+d341169d: 영국군은 <b>선제공격</b>으로 대응합니다. 자기 부대가 근접전 공격을 받을 때 손패에서 내는 카드로, 공격자가 굴리기 전에 방어자가 먼저 전투합니다. 도보 포병은 깃발 2개를 굴렸습니다.
+
+# say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+38dcf5ec: 중기병은 아군 기준선 쪽으로 2헥스 후퇴해야 합니다. 밝게 표시된 헥스 하나를 클릭하세요. 선제공격으로 밀려난 부대는 공격하지 못합니다.
+
+# done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+ac9282f4: 선제공격은 공격을 뒤집을 수 있습니다. 이 카드를 들고 있으면 상대는 다가오기 전에 다시 생각하게 됩니다.
+
+# say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+e5fb884d: 중기병으로 근접전에서 이기고 돌파로 다시 공격하세요.
+
+# success: Breakthrough and bonus melee: the strength of cavalry.
+5ddb063b: 돌파와 추가 근접 공격: 기병의 힘입니다.

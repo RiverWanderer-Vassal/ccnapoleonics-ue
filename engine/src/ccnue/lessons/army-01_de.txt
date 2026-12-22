@@ -1,0 +1,61 @@
+# Lesson army-01 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Spanish: Guerrilla counters
+3bd045d6: Die Spanier: Guerilla-Marker
+
+# rules: Using the module: Army expansions
+1227c65a: Das Modul benutzen: Armee-Erweiterungen
+
+# say: Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
+8786a21c: Jede Armee-Erweiterung bringt eigene Regeln mit, und das Modul spielt sie selbst: Dieser Kurs zeigt, wo sie ins Spiel
+
+# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
+7972a28a: kommen. Zuerst die <b>Spanier</b>: Sie haben <b>Guerilla-Marker</b>, die neben dem Schlachtfeld bei den
+
+# say: other counters (hover over one to see it large).
+de82e0bf: anderen Markern liegen (fahre mit der Maus darüber, um einen groß zu sehen).
+
+# say: The French move first, and have played <b>Probe Center</b>. Before any unit is ordered, the module asks whether you
+d752bb3d: Die Franzosen ziehen zuerst und haben <b>Sondierung Zentrum</b> ausgespielt. Bevor eine Einheit einen Befehl erhält, fragt das Modul, ob du
+
+# say: answer it with a Guerrilla counter. Press <b>Guerrilla Action</b>. (<b>Let it pass</b> keeps the counter.)
+bb6a8b98: mit einem Guerilla-Marker antworten willst. Drücke <b>Guerilla-Aktion</b>. (<b>Nicht eingreifen</b> behält den Marker.)
+
+# done: The French roll 1 die against it: a sabre foils the Guerrilla Action and the card is carried out; anything else
+6fb37d60: Die Franzosen würfeln 1 Würfel dagegen: Ein Säbel vereitelt die Guerilla-Aktion und die Karte wird ausgeführt; alles andere
+
+# done: stops it, so the card orders nothing and the French turn is over. Either way the counter is spent.
+b78b64d8: hält sie auf, sodass die Karte keine Befehle erteilt und der französische Zug vorbei ist. So oder so ist der Marker verbraucht.
+
+# say: The die stopped the French card: their turn is over, and yours begins. Play <b>Scout Left Flank</b>, order the
+76722e71: Der Würfel hat die französische Karte aufgehalten: Ihr Zug ist vorbei, deiner beginnt. Spiele <b>Kundschafter Linke Flanke</b> aus, erteile der
+
+# say: <b>Light Infantry</b> in your Left Flank, and press <b>Done ordering</b>.
+b5b577d4: <b>Leichten Infanterie</b> auf deiner linken Flanke einen Befehl und drücke <b>Befehlsvergabe beenden</b>.
+
+# say: Move the Light Infantry forward if you like, then finish movement and combat.
+7fc04d73: Ziehe die Leichte Infanterie nach Belieben vor, dann beende Bewegung und Kampf.
+
+# say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
+a862f514: Eine spanische <b>Kundschafter</b>-Karte darf einen neuen Guerilla-Marker nehmen: Dann ziehst du nur eine Befehlskarte statt zwei zur
+
+# say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
+c1aaa645: Auswahl. Drücke <b>Guerilla-Aktion</b>, um den Marker zu nehmen. (<b>Zwei Karten ziehen</b> ist der übliche Kundschafter.)
+
+# done: You hold two counters again: the battle log says so.
+ec550ccc: Du hast wieder zwei Marker: Das Schlachtprotokoll vermerkt es.
+
+# say: The French have played their next card, and the module asks again: answer it as you like.
+e849d148: Die Franzosen haben ihre nächste Karte ausgespielt, und das Modul fragt erneut: Antworte nach Belieben.
+
+# say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
+b867a5ba: Beginne noch einmal und lass diesmal die französische Karte durch. Dann halte die nächste französische Karte mit einem Guerilla-Marker auf.
+
+# hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
+c1e8a4a5: Das Modul fragt nach jeder ausgespielten französischen Karte: Drücke Guerilla-Aktion oder Nicht eingreifen.
+
+# hint: A sabre on the French die foils the Guerrilla Action, and the counter is spent.
+29fc59b6: Ein Säbel auf dem französischen Würfel vereitelt die Guerilla-Aktion, und der Marker ist verbraucht.
+
+# success: The Spanish fight on two fronts: their battle line and the guerrillas behind the French.
+a0dc3054: Die Spanier kämpfen an zwei Fronten: in ihrer Schlachtlinie und mit den Guerillas im Rücken der Franzosen.

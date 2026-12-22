@@ -1,0 +1,34 @@
+# Lesson base-02 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing a Command card
+39f99f80: Giocare una carta Comando
+
+# rules: Rule book (6th printing), page 6
+b59297e3: Regolamento (6ª stampa), pagina 6
+
+# say: Your hand of <b>Command cards</b> is at the bottom left of the screen. Each turn begins with playing one Command card.
+94cf1f94: La tua mano di <b>Carte comando</b> è in basso a sinistra dello schermo. Ogni turno inizia giocando una carta Comando.
+
+# say: Hover over a card to read it.
+3bcad52f: Passa il mouse su una carta per leggerla.
+
+# say: Most Command cards are <b>Section cards</b>: each orders units or Leaders in one section. <b>Scout</b> orders 1, <b>Probe</b> 2, <b>Attack</b> 3,
+516cc4d8: La maggior parte delle carte Comando sono <b>carte di settore</b>: ognuna attiva unità o Generali in un settore. <b>Ricognizione</b> ne attiva 1, <b>Scaramuccia</b> 2, <b>Attacco</b> 3,
+
+# say: and <b>Assault</b> one for each card in your hand, the Assault card included.
+2def133e: e <b>Assalto</b> una per ogni carta nella tua mano, carta Assalto compresa.
+
+# say: A unit in a hex crossed by a section line, like your Light Cavalry here, is in both sections: a card for either section may order it.
+3639e525: Un'unità in un esagono attraversato da una linea di settore, come qui la tua cavalleria leggera, è in entrambi i settori: può attivarla una carta di uno qualsiasi dei due.
+
+# say: Play <b>Probe Center</b>: click the card in your hand, or drag it onto the battlefield.
+5307c6ff: Gioca <b>Scaramuccia al centro</b>: fai clic sulla carta nella tua mano o trascinala sul campo di battaglia.
+
+# done: Probe Center is played: it orders up to 2 of your units in the Center section. The next lesson covers ordering units.
+0c28215f: Scaramuccia al centro è giocata: attiva fino a 2 tue unità nel settore centrale. La prossima lezione spiega come attivare le unità.
+
+# say: Which card in your hand orders the most units in this position? Count your units in each section, then play that card.
+b95e8b44: Quale carta della tua mano attiva più unità in questa posizione? Conta le tue unità in ogni settore, poi gioca quella carta.
+
+# success: Correct: Attack Center orders 3 of your 5 units in the Center section. Each of the other cards orders only 1 or 2 units in this position.
+048a9bfd: Esatto: Attacco al centro attiva 3 delle tue 5 unità nel settore centrale. Ognuna delle altre carte attiva solo 1 o 2 unità in questa posizione.

@@ -1,0 +1,64 @@
+# Lesson team-05 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Eight players: a Corps Commander
+c2e6fe09: Otte spillere: en korpschef
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Brug af modulet: EPIC med 4 til 8 spillere
+
+# say: With <b>8 players</b> each section has a Corps Commander and the Commander in Chief only chooses and hands out the
+6f721e84: Med <b>8 spillere</b> har hver sektion en korpschef, og den øverstkommanderende vælger og deler kun
+
+# say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
+fc47ede9: kortene ud. Du er <b>centrets korpschef</b>. Dine <b>taktikerkort</b> er dine egne: hver chef har og
+
+# say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
+1502acd8: spiller sine egne, mærket med sin plads. Den øverstkommanderendes kommandokort viser kun bagsiden.
+
+# say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
+c6937266: Denne tur gav din øverstkommanderende sine to kort til venstre og højre korpschef, og de har givet
+
+# say: their orders. You got none, so you may roll for <b>initiative</b>.
+3b0ea66c: deres ordrer. Du fik intet, så du kan slå for <b>initiativ</b>.
+
+# say: Roll, then order the units the dice give you, in your Center.
+1c595ee8: Slå, og giv så de enheder i dit centrum, terningerne giver dig, ordre.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: Tryk på <b>Slå for initiativ</b>, og klik så på de oplyste enheder, terningerne giver ordre.
+
+# say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
+2010de0f: Ryk dine egne enheder, dem i din sektion; modulet siger til, når en enhed tilhører en anden chef. Tryk
+
+# say: press <b>Finished: over to the Commander in Chief</b>.
+883d2d4b: så på <b>Færdig: videre til den øverstkommanderende</b>.
+
+# todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
+c0f043e1: Ryk din infanterienhed, og tryk så på <b>Færdig: videre til den øverstkommanderende</b>.
+
+# done: The log says you have finished; the Commander in Chief ends the movement once all have.
+f9e99cbc: Loggen siger, at du er færdig; den øverstkommanderende afslutter bevægelsen, når alle er det.
+
+# say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
+ff43f34e: Et af dine taktikerkort spilles som i et spil med 2 spillere, når dets øjeblik kommer: dets knapper er dine alene.
+
+# say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
+9190ed1e: Ved turens slutning trykker hver chef med taktikerkort på <b>Færdig</b> i vinduet for turens slutning, og
+
+# say: the Commander in Chief closes it.
+ff9b74ba: den øverstkommanderende lukker det.
+
+# say: Your initiative again (the dice will differ): roll, order the units the dice give you, move one, and press
+630b54c5: Dit initiativ igen (terningerne bliver anderledes): slå, giv de enheder, terningerne giver dig, ordre, ryk én, og tryk på
+
+# say: <b>Finished</b>.
+49d62368: <b>Færdig</b>.
+
+# hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
+455a95d2: Slå for initiativ; et symbol uden en af dine enheder springes over af sig selv.
+
+# hint: Move a unit, then press Finished.
+a19f5dd4: Ryk en enhed, og tryk så på Færdig.
+
+# success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.
+81a58929: Sådan er en korpschefs tur uden kort: initiativ, dine egne enheder og så Færdig.

@@ -1,0 +1,40 @@
+# Lesson faces-01 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Short Supply card
+dc1aa598: 设计者更新的补给短缺卡
+
+# rules: Using the module: variants and options
+ab02aa18: 使用模块：变体与选项
+
+# say: Richard Borg, the designer, has proposed an update to the <b>Short Supply</b> Command card. The module plays it
+ed9d6eba: 设计者 Richard Borg 提出了<b>补给短缺</b>命令卡的更新版。除非你另行选择，模块按
+
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: 已出版的版本进行。选择任意一场战役。
+
+# todo: Click a battle in the list.
+8b895820: 点击列表中的一场战役。
+
+# say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
+b4a3b614: 卡牌栏中的<b>卡面</b>列表可选择<b>经典</b>或<b>更新设计</b>。将鼠标悬停在补给短缺
+
+# say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+6bf242a0: 的图片上，可阅读所选卡面：更新设计用黄色标出改动的文字。规则以使用中的
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: 卡面为准，无论在对局中还是机器人的打法中。
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: 在卡面列表中选择<b>更新设计</b>。
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: 把列表改回<b>经典</b>，然后按<b>完成</b>。每场战役开始时使用模块
+
+# say: Settings.
+613d8728: 设置中的卡面。
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: 卡面列表在卡牌栏中，位于指挥卡牌堆列表下方。
+
+# success: You can play the designer's updated Short Supply in any battle.
+1342cca9: 你可以在任何战役中使用设计者更新的补给短缺。

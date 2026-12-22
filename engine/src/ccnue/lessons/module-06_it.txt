@@ -1,0 +1,58 @@
+# Lesson module-06 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Battles, dice and retreats
+32dd102c: Combattimenti, dadi e ritirate
+
+# rules: Using the module
+f7505ee2: Usare il modulo
+
+# say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
+b5d381ba: È ora di combattere. Fai clic sulla tua <b>artiglieria a piedi</b>: ogni bersaglio mostra il suo numero di dadi. Fai clic sulla fanteria
+
+# say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
+a22ac0b3: di linea britannica davanti alla tua cavalleria. Poi <b>tira</b>: fai clic sul dado sul bersaglio o premi <b>Pronto: tirare</b>.
+
+# done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
+01ee0c34: I dadi appaiono sul campo di battaglia e il risultato viene applicato per te: blocchi tolti, bandiere contate.
+
+# say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
+6a45e15f: Ora un corpo a corpo: fai clic sulla tua fanteria di linea, poi sulla fanteria di linea britannica accanto.
+
+# done: The attack is set up but not rolled. Until the dice are rolled, <b>Cancel the attack</b> or the left curly arrow at the bottom right takes it back.
+4d40058f: L'attacco è impostato ma non tirato. Finché i dadi non sono tirati, <b>Annullare l'attacco</b> o la freccia curva a sinistra in basso a destra lo annulla.
+
+# say: Roll it.
+cc21df42: Tiralo.
+
+# done: The British unit held its hex, so it may battle back.
+3c3b1c8e: L'unità britannica ha tenuto il suo esagono, quindi può rispondere al combattimento.
+
+# say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
+5dc873d0: Il modulo si ferma prima del tiro di risposta al combattimento: premi <b>Continua</b> quando sei pronto a vederlo.
+
+# done: Every roll is in the battle log, the record of the game kept beside the battlefield.
+926000fe: Ogni tiro è nel diario di battaglia, il resoconto della partita tenuto accanto al campo di battaglia.
+
+# say: Attack with your Light Cavalry and roll.
+04f09a7f: Attacca con la tua cavalleria leggera e tira.
+
+# say: Press <b>Continue</b> for the battle back.
+32f6069c: Premi <b>Continua</b> per la risposta al combattimento.
+
+# say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
+d4ef9957: Una bandiera sulla tua cavalleria: gli esagoni dove può ritirarsi sono evidenziati. Fai clic su uno. Quando c'è una sola via, il modulo ritira l'unità per te.
+
+# done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
+cd642de0: Il modulo ti dice anche quando una bandiera può essere ignorata, e propone con dei pulsanti Conquista del terreno e Sfondamento quando un corpo a corpo è vinto.
+
+# say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
+4cd11bf1: Non restava nulla da combattere, quindi il combattimento è finito da solo, e con esso il tuo turno. Quando le unità potrebbero ancora combattere e vuoi fermarti, premi <b>Termina il combattimento</b>.
+
+# say: Battle again with all three units, and remove at least 2 British blocks in all.
+0d60d2f7: Combatti di nuovo con tutte e tre le unità e togli in tutto almeno 2 blocchi britannici.
+
+# hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
+29932fee: Spara prima con l'artiglieria a piedi: la cavalleria non può attaccare la stessa unità dopo che una bandiera l'ha respinta.
+
+# success: Click the unit, click the target, roll: every battle in the module works this way.
+3f70d9de: Fai clic sull'unità, fai clic sul bersaglio, tira: ogni combattimento nel modulo funziona così.

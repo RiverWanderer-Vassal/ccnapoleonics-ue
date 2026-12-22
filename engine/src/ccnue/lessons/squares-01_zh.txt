@@ -1,0 +1,37 @@
+# Lesson squares-01 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Robust squares
+8fca879e: 坚固方阵
+
+# rules: Using the module: variants and options
+ab02aa18: 使用模块：变体与选项
+
+# say: In the published rules a square is a desperate measure. Mark Benson's battle notes make squares more robust:
+64dc4001: 在已出版的规则中，方阵是一种无奈之举。Mark Benson 的战斗笔记让方阵更加坚固：
+
+# say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
+27b440af: 使用<b>方阵抵御骑兵</b>时，方阵中的步兵在与骑兵的战斗中可多忽略<b>1 面旗</b>，
+
+# say: cavalry, Combined Arms included. Choose any battle in the list.
+c335663c: 包括多兵种协同。选择列表中的任意一场战役。
+
+# todo: Click a battle in the list.
+8b895820: 点击列表中的一场战役。
+
+# say: It is one of the <b>Community rules</b>, in the battle's <b>Rules</b> box, and off unless you tick it. Hover over
+14db9f93: 它是<b>Community 规则</b>之一，位于战役的<b>规则</b>栏中，除非你勾选，否则是关闭的。将鼠标悬停在
+
+# say: each rule in the list to read it.
+1b5e3b16: 列表中的每条规则上即可阅读。
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: 打开规则栏中的<b>Community 规则…</b>。
+
+# say: Tick <b>Squares hold against cavalry</b>, then press <b>Finish</b>.
+b71429b2: 勾选<b>方阵抵御骑兵</b>，然后按<b>完成</b>。
+
+# hint: Open Community rules… in the Rules box: Squares hold against cavalry is in the list.
+df2a92e9: 打开规则栏中的 Community 规则…：方阵抵御骑兵就在列表中。
+
+# success: Robust squares: tick them for any battle with cavalry to face.
+a643d53a: 坚固方阵：在任何需要面对骑兵的战役中都可勾选。

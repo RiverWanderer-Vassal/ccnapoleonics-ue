@@ -1,0 +1,100 @@
+# Lesson epic-01 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two cards a turn
+52db1203: Twee kaarten per beurt
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: De module gebruiken: EPIC met 2 spelers
+
+# say: An EPIC battlefield is wider: 20 hexes across in place of 13, still in three <b>sections</b>, Left Flank, Center and
+fbcb2868: Een EPIC-slagveld is breder: 20 hexen in plaats van 13, nog steeds in drie <b>secties</b>, linkerflank, centrum en
+
+# say: Right Flank, seen from your side. Everything in the "Using the module" course works the same way here: this course
+1889cfed: rechterflank, gezien vanaf jouw kant. Alles uit de cursus "De module gebruiken" werkt hier hetzelfde: deze cursus
+
+# say: shows what EPIC adds.
+d765162a: toont wat EPIC toevoegt.
+
+# say: Your <b>hand</b>, at your end of the bar above the battlefield. As Commander in Chief you hold more cards than in a
+47741524: Je <b>hand</b>, aan jouw kant van de balk boven het slagveld. Als opperbevelhebber heb je meer kaarten dan in een
+
+# say: standard game. Hover over a card to read it.
+c044f1d9: standaardspel. Beweeg over een kaart om hem te lezen.
+
+# say: In the middle, the <b>Courier Rack</b>: Command cards face up, shared by both players. Each turn you play
+fa8c683b: In het midden het <b>koeriersrek</b>: open bevelkaarten, gedeeld door beide spelers. Elke beurt speel je
+
+# say: <b>two</b> cards, one from your hand and one from the Courier Rack.
+069880d6: <b>twee</b> kaarten, één uit je hand en één uit het koeriersrek.
+
+# say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
+73d8e11b: Begin met je hand: klik op <b>Aftasten Linkerflank</b> om hem op te tillen en klik er nog eens op om hem te spelen. (Hem naar
+
+# say: the battlefield does the same.)
+962ad7d0: het slagveld slepen werkt ook.)
+
+# done: Probe Left Flank goes to your Left Flank. Now the second card.
+f78fc1d0: Aftasten Linkerflank gaat naar je linkerflank. Nu de tweede kaart.
+
+# say: The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
+856f9fd6: De kaarten in het koeriersrek die je nu mag nemen, lichten op: geen voor de linkerflank, die al een kaart heeft. Klik op
+
+# say: <b>Probe Right Flank</b>: one click takes it.
+6c39aa72: <b>Aftasten Rechterflank</b>: één klik neemt hem.
+
+# done: Two cards, each ordering in its own section.
+72ea3bb3: Twee kaarten, elk met bevelen in een eigen sectie.
+
+# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
+44b068b3: De twee kaarten worden na elkaar uitgevoerd, in de volgorde waarin je ze speelde: de eenheden waaraan Aftasten Linkerflank een bevel
+
+# say: order are lit. Click
+caa68b2a: mag geven, lichten op. Klik op
+
+# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
+e76262fb: <b>2</b> eenheden op je linkerflank om ze een bevel te geven. Een tweede klik op een eenheid neemt haar bevel terug.
+
+# say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
+88bbe182: Druk op <b>Klaar met bevelen</b>, of klik op een van de eenheden die je een bevel gaf. Daarna lichten de eenheden van de tweede kaart op.
+
+# say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
+3a3973b1: Nu Aftasten Rechterflank: geef <b>2</b> eenheden op je rechterflank een bevel.
+
+# say: Press <b>Done ordering</b> again. Movement begins, for every unit either card ordered.
+d109388d: Druk weer op <b>Klaar met bevelen</b>. De beweging begint, voor elke eenheid die een van beide kaarten een bevel gaf.
+
+# say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
+e4ac6391: Alle vier bevolen eenheden bewegen in dezelfde bewegingsfase, zoals in een standaardspel: pak een eenheid op, klik op een oplichtende hex,
+
+# say: and its move is made when you pick up the next unit or finish movement. <b>◀ Back</b>, among the action buttons, or
+3d615a3d: en haar zet is gedaan wanneer je de volgende eenheid oppakt of de beweging beëindigt. <b>◀ Terug</b>, tussen de actieknoppen, of
+
+# say: the left curly arrow at the bottom right takes back your last action.
+37f352c9: de linker gebogen pijl rechtsonder neemt je laatste actie terug.
+
+# todo: Move at least one unit in your Left Flank and one in your Right Flank, then press <b>Finish movement</b>.
+5c65378f: Verplaats minstens één eenheid op je linkerflank en één op je rechterflank en druk dan op <b>Beweging beëindigen</b>.
+
+# done: No enemy is in reach, so there are no battles and your turn ends: you draw a card for your hand, and the Courier
+e37cc333: Er is geen vijand binnen bereik, dus er zijn geen gevechten en je beurt eindigt: je trekt een kaart voor je hand, en het koeriersrek
+
+# done: Rack is filled up to five cards again, as it is whenever only two are left on it. The British turn follows, played
+1ab0619f: wordt weer aangevuld tot vijf kaarten, zoals altijd wanneer er nog maar twee op liggen. De Britse beurt volgt, op dezelfde
+
+# done: the same way: a card from their hand and one from the same Courier Rack.
+fadf9d8f: manier gespeeld: een kaart uit hun hand en een uit hetzelfde koeriersrek.
+
+# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
+9724a51b: Weer jouw beurt. Speel één kaart uit je hand en één uit het koeriersrek, in twee verschillende secties, geef dan
+
+# say: order their units and move at least two of them.
+178eb50e: hun eenheden een bevel en verplaats er minstens twee.
+
+# hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
+32007be7: Klik twee keer op een handkaart om hem te spelen en klik dan op een oplichtende kaart in het koeriersrek.
+
+# hint: Done ordering after each card's orders; then move the lit units.
+bc935eed: Klaar met bevelen na de bevelen van elke kaart; verplaats dan de oplichtende eenheden.
+
+# success: That is an EPIC turn: two cards, their orders one after the other, then one movement for all.
+5428beb8: Dat is een EPIC-beurt: twee kaarten, hun bevelen na elkaar, dan één beweging voor alles.

@@ -1,0 +1,70 @@
+# Lesson gb-02 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A Corps Commander
+01cdcf01: 军团长
+
+# rules: Using the module: Grand Battles
+e026c82e: 使用模块：Grand Battles
+
+# say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+1c0964c2: 你现在是法军<b>中央军团长</b>。显示的手牌是<b>你自己的</b>：你的总司令的
+
+# say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+a5a74322: 卡只显示背面。本回合他把两张卡交给了左翼和右翼军团长，所以你打出一张
+
+# say: of your own.
+ed1c5069: 自己的卡。
+
+# say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+bad9bd37: 选择你的一张卡。中央卡在你区域中由你选择的那一半下令；左翼或右翼卡则在
+
+# say: that half.
+2ba0200a: 相应的那一半下令。
+
+# todo: Click one of your own cards to play it, then choose its half.
+ce8888de: 点击你自己的一张卡将其打出，然后选择它的那一半。
+
+# done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+35c25eae: 日志写明你打出什么以及在哪里。左翼和右翼军团长先下令，因为他们的
+
+# done: cards were played first; then yours.
+e0d5a45b: 卡先打出；然后轮到你。
+
+# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+e0dd529b: 命令你在那一半中的部队；再次点击可收回命令。然后按<b>完成命令</b>。
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: 命令你那一半中你想命令的部队，然后按<b>完成命令</b>。
+
+# say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+adafbba3: 移动你自己的部队，然后按<b>完成：交给总司令</b>。其他指挥官也对
+
+# say: same with theirs, and the Commander in Chief ends the phase.
+c060088e: 自己的部队这样做，然后由总司令结束该阶段。
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: 至少移动你的一个部队，然后按<b>完成：交给总司令</b>。
+
+# done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+6a9986fa: 日志写明你已完成。回合结束时，你为自己的手牌抽一张卡。
+
+# say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+6cb80aaf: 在总司令给你卡的回合，你用它在你区域的两半中下令，
+
+# say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+ae1d4b99: 你自己的卡则留着。在<b>第1版</b>规则下（在剧本选择的“版本”中设置），你可以打出
+
+# say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+1661d633: 一张自己的卡代替他的卡，而完全没有卡的军团长可以掷主动骰。
+
+# say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+83028101: 再次打出你自己的卡：打出你的一张卡，在它的那一半下令，移动一个部队，然后按<b>完成</b>。
+
+# hint: Click one of your own cards, then choose a half.
+967d2e8f: 点击你自己的一张卡，然后选择一半。
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: 完成命令，移动一个部队，然后按完成。
+
+# success: That is a Corps Commander's turn at a Grand Battle.
+6f736bbc: 这就是 Grand Battle 中军团长的回合。

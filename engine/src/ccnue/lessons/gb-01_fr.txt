@@ -1,0 +1,88 @@
+# Lesson gb-01 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Commander in Chief
+246bb041: Le commandant en chef
+
+# rules: Using the module: Grand Battles
+e026c82e: Utiliser le module : Grand Battles
+
+# say: A <b>Grand Battle</b> is fought on two EPIC boards side by side, 26 hexes across: three sections, each in two
+453be06b: Une <b>Grand Battle</b> se livre sur deux plateaux EPIC côte à côte, 26 hexagones de large : trois sections, chacune en deux
+
+# say: halves, and a <b>Corps Commander</b> for each section. This course assumes the "EPIC with 4 to 8 players" course:
+af7cf11a: moitiés, et un <b>commandant de corps</b> pour chaque section. Ce cours suppose le cours « EPIC de 4 à 8 joueurs » :
+
+# say: you are the French <b>Commander in Chief</b> at a table of 8 players.
+f5f52348: vous êtes le <b>commandant en chef</b> français à une table de 8 joueurs.
+
+# say: Each Corps Commander holds <b>Command cards of his own</b> as well as yours: the bar above the battlefield counts
+4a037800: Chaque commandant de corps détient <b>ses propres cartes de commandement</b> en plus des vôtres : la barre au-dessus du champ de bataille les compte
+
+# say: them by seat. You play two cards a turn, one from your hand and one from the Courier Rack, and give them to two
+dfc1bcc5: par place. Vous jouez deux cartes par tour, une de votre main et une du présentoir des courriers, et les donnez à deux
+
+# say: different Corps Commanders: the section given with a card names its commander. Play <b>Probe Left Flank</b>.
+0fbfb842: commandants de corps différents : la section donnée avec une carte désigne son commandant. Jouez <b>Sondage sur le flanc gauche</b>.
+
+# done: It goes to the Left Corps Commander, to order across both halves of his section.
+f051a0df: Elle va au commandant de corps de gauche, qui donne ses ordres sur les deux moitiés de sa section.
+
+# say: Take <b>Probe Right Flank</b> from the Courier Rack, for the Right Corps Commander.
+eba5f458: Prenez <b>Sondage sur le flanc droit</b> dans le présentoir des courriers, pour le commandant de corps de droite.
+
+# say: The Centre Corps Commander got no card from you, so he plays <b>one of his own</b>. His seat is empty here, so you
+643251d2: Le commandant de corps du centre n'a reçu aucune carte de vous : il joue donc <b>l'une des siennes</b>. Sa place est vide ici, vous
+
+# say: play it for him: the module shows his own cards.
+e23107d8: la jouez donc pour lui : le module montre ses propres cartes.
+
+# todo: Choose <b>Probe Center</b>, one of the Centre Corps Commander's own cards.
+5c3dac6e: Choisissez <b>Sondage au centre</b>, l'une des propres cartes du commandant de corps du centre.
+
+# say: A Center card from a Corps Commander's own hand orders in <b>one half</b> of his section, the half he chooses. A
+849df2b2: Une carte Centre tirée de la propre main d'un commandant de corps donne ses ordres dans <b>une moitié</b> de sa section, celle qu'il choisit. Une
+
+# say: Left or Right card of his own orders in that half.
+5c509448: carte Gauche ou Droite de sa propre main donne ses ordres dans cette moitié-là.
+
+# todo: Choose the half of the Center where Probe Center orders.
+f002b5dc: Choisissez la moitié du centre où Sondage au centre donne ses ordres.
+
+# done: The log says which card each commander plays and where.
+0adbf696: Le journal indique quelle carte joue chaque commandant, et où.
+
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
+1fa38f64: Les trois cartes donnent leurs ordres l'une après l'autre, chacune par son commandant : ici, toutes les places sont à vous. Un second clic
+
+# say: on a unit takes its order back.
+3f40f948: sur une unité reprend son ordre.
+
+# todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
+8e95673d: Donnez les ordres de chaque carte, en appuyant sur <b>Ordres terminés</b> après chacune.
+
+# say: Movement is for every commander at once, each with his own units. The Commander in Chief ends the phase.
+321b5f79: Le mouvement est pour tous les commandants à la fois, chacun avec ses propres unités. Le commandant en chef termine la phase.
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: Déplacez au moins une unité, puis appuyez sur <b>Terminer le mouvement</b>.
+
+# done: No enemy is in reach, so the turn ends: you draw for your hand, the Courier Rack is filled up as needed, and the
+dd76601c: Aucun ennemi n'est à portée, le tour se termine donc : vous piochez pour votre main, le présentoir des courriers est complété si besoin, et le
+
+# done: Centre Corps Commander draws a card for the one of his own he played.
+9fb2ecc1: commandant de corps du centre pioche une carte pour celle des siennes qu'il a jouée.
+
+# say: Your turn as Commander in Chief: give two cards to two Corps Commanders; the third plays one of his own. Then order
+baca0815: À vous comme commandant en chef : donnez deux cartes à deux commandants de corps ; le troisième joue l'une des siennes. Puis donnez les ordres
+
+# say: and move.
+a477fc50: et déplacez.
+
+# hint: A Section card goes to the commander of that section; a Tactic card to the section you give with it.
+24a5e031: Une carte de section va au commandant de cette section ; une carte Tactique à la section que vous donnez avec elle.
+
+# hint: The commander you gave nothing chooses one of his own cards, and its half if it is a Center card.
+7dcd719b: Le commandant à qui vous n'avez rien donné choisit l'une de ses propres cartes, et sa moitié s'il s'agit d'une carte Centre.
+
+# success: That is the Commander in Chief's turn at a Grand Battle.
+d25f7755: Voilà le tour du commandant en chef dans une Grand Battle.

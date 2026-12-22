@@ -1,0 +1,58 @@
+# Lesson base-08 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Ground and Breakthrough
+427dd079: Terrein winnen en doorbraak
+
+# rules: Rule book (6th printing), pages 15–16
+a74d5a7e: Regelboek (6e druk), pagina's 15–16
+
+# say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+faea3693: Beide Britse eenheden voor je hebben nog maar 1 blok. Als een aanval in handgemeen de verdediger uitschakelt of tot terugtrekken dwingt, mag de aanvaller oprukken naar de hex die ze verliet.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Val de Britse linie-infanterie aan met je linie-infanterie.
+
+# done: The hex is empty.
+cb5b0951: De hex is leeg.
+
+# say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+7ad539dd: <b>Terrein winnen</b>: infanterie die een handgemeen wint, mag de lege hex binnengaan. Klik op de hex om op te rukken, of druk op <b>Blijven staan</b>.
+
+# done: Infantry that takes ground may not battle again this turn.
+7ad74300: Infanterie die terrein wint, mag deze beurt niet opnieuw vechten.
+
+# say: Now attack the British Light Infantry with your Heavy Cavalry.
+645b5eb2: Val nu de Britse lichte infanterie aan met je zware cavalerie.
+
+# done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+ab964436: Cavalerie die een handgemeen wint, mag een <b>doorbraak</b> maken.
+
+# say: Advance your Heavy Cavalry into the empty hex.
+9e9e921c: Ruk met je zware cavalerie op naar de lege hex.
+
+# done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+13c28fa5: Cavalerie die terrein wint, mag nog 1 hex bewegen en daarna opnieuw vechten: een <b>bonusaanval in handgemeen</b>.
+
+# say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+97bc0778: Beweeg nog 1 hex: klik op de hex naast de Britse voetartillerie.
+
+# done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+bc0bc1d8: Nu staat de zware cavalerie naast de voetartillerie.
+
+# say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+d2b670d2: Doe de bonusaanval in handgemeen: klik op de Britse voetartillerie. Een eenheid krijgt maar één bonusaanval per beurt, ook als ze opnieuw wint.
+
+# done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+d341169d: De Britten antwoorden met <b>Eerste slag</b>, een kaart die uit de hand wordt gespeeld als een van hun eenheden in handgemeen wordt aangevallen: de verdediger vecht eerst, voordat de aanvaller gooit. De voetartillerie gooide 2 vlaggen.
+
+# say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+38dcf5ec: Je zware cavalerie moet 2 hexen terugtrekken richting je eigen basislijn: klik op een van de oplichtende hexen. Een eenheid die door Eerste slag wordt teruggedreven, valt niet aan.
+
+# done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+ac9282f4: Eerste slag kan een aanval doen omslaan. Wie hem in de hand houdt, laat de tegenstander twee keer nadenken voor hij naderbij komt.
+
+# say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+e5fb884d: Win een handgemeen met je zware cavalerie en gebruik haar doorbraak om opnieuw aan te vallen.
+
+# success: Breakthrough and bonus melee: the strength of cavalry.
+5ddb063b: Doorbraak en bonusaanval: de kracht van de cavalerie.

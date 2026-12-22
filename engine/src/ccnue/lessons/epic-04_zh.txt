@@ -1,0 +1,61 @@
+# Lesson epic-04 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards in EPIC
+f4d1e0e1: EPIC 中的战术家卡
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: 使用模块：双人EPIC
+
+# say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, so its Tactician cards are played just as
+f6570395: EPIC 总是使用 Generals, Marshals &amp; Tacticians 牌堆，所以战术家卡的打法与
+
+# say: that course shows: the module stops at each moment one of yours may be played. EPIC adds more ways to <b>draw</b>
+c8ff53eb: 该课程所示相同：每当你可以打出其中一张时，模块都会暂停。EPIC 增加了更多<b>抽</b>
+
+# say: them. You hold one now, <b>Hasty Square</b>: watch how many you hold by the end of the turn.
+cac05395: 战术家卡的方式。你现在持有一张<b>仓促方阵</b>：留意回合结束时你持有几张。
+
+# say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
+8aea952b: 从手牌打出<b>中央侦察</b>，并从传令架拿取<b>右翼进攻</b>。中央侦察命令
+
+# say: 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+60d99133: 1 个部队：点击你中央的<b>轻步兵</b>，然后按<b>完成命令</b>。
+
+# done: The module asks for the units to March Move with the card's Corps Command Stars.
+d6b346c3: 模块询问用该卡的军团指挥星行军的部队。
+
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
+44942510: 这次<b>无</b>部队行军：不点击任何部队，直接按<b>完成</b>。未使用的星会在回合结束时
+
+# say: the end of the turn.
+1d92604b: 抽一张战术家卡。
+
+# done: The battle log notes the unused stars.
+06721c1f: 战斗日志记录了未使用的星。
+
+# say: Move as you like, then finish movement and combat.
+67d32cb7: 随意移动，然后结束移动和战斗。
+
+# say: The end of turn window, as in any game with Tactician cards: keep Hasty Square and press <b>Draw and end turn</b>.
+7d2555e0: 回合结束窗口，与任何使用战术家卡的对局相同：保留仓促方阵，按<b>抽牌并结束回合</b>。
+
+# done: Two Tactician cards come in: one for the Scout card, one for the unused stars. (With Élan both sides draw one.)
+63f82df4: 抽到两张战术家卡：一张来自侦察卡，一张来自未使用的星。（打出锐气时双方各抽一张。）
+
+# say: Scout Center also draws two Command cards: click the one to <b>keep</b>.
+3ab4b2df: 中央侦察还会抽两张命令卡：点击要<b>保留</b>的那张。
+
+# say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
+b6ac6637: 用手牌中的<b>左翼侦察</b>再进行一次这个回合，不用它的星让任何部队行军，并在回合结束时
+
+# say: holding <b>3</b> Tactician cards.
+5f54df89: 持有 <b>3</b> 张战术家卡。
+
+# hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
+2feba998: 用左翼侦察命令 1 个部队，然后在模块询问行军部队时按完成。
+
+# hint: Finish movement and combat, then press Draw and end turn.
+68a3676b: 结束移动和战斗，然后按抽牌并结束回合。
+
+# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
+7666515e: 在 EPIC 中，行军用不上的星就是手中的一张战术家卡。

@@ -1,0 +1,34 @@
+# Lesson base-13 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Squares, Retire and Reform
+cdcce00d: Carrés, se replier et se reformer
+
+# rules: Rule book (6th printing), pages 16–19
+8bc09e7c: Livret de règles (6e édition), pages 16–19
+
+# say: It is the British turn: their Heavy Cavalry attacks your Line Infantry in melee. Infantry attacked by cavalry may <b>form square</b>.
+68eeaab2: C'est le tour britannique : leur cavalerie lourde attaque votre infanterie de ligne au corps à corps. L'infanterie attaquée par de la cavalerie peut <b>former le carré</b>.
+
+# say: In square it battles first, before the cavalry rolls; but it rolls fewer dice, ignores a flag only with an attached Leader, and 1 random card of your hand goes under the square marker until the square is broken.
+caa235dc: En carré, elle combat en premier, avant le jet de la cavalerie ; mais elle lance moins de dés, n'ignore un drapeau qu'avec un chef rattaché, et 1 carte de votre main tirée au hasard passe sous le marqueur de carré jusqu'à ce que le carré soit rompu.
+
+# say: Press <b>Form square</b>.
+3c838537: Appuyez sur <b>Former le carré</b>.
+
+# done: Your infantry is in square. A unit in square may not move until it leaves square, and is ordered to do so.
+0396d5bf: Votre infanterie est en carré. Une unité en carré ne peut pas se déplacer tant qu'elle n'a pas quitté le carré, ce qui demande un ordre.
+
+# say: Now the British Line Infantry attacks your Light Cavalry. Cavalry attacked by infantry may <b>Retire and Reform</b>: the infantry still rolls, but only the cavalry symbols score hits, and then your cavalry retires. Press <b>Retire and Reform</b>.
+e2bde949: Maintenant l'infanterie de ligne britannique attaque votre cavalerie légère. La cavalerie attaquée par de l'infanterie peut <b>Se replier et se reformer</b> : l'infanterie lance quand même ses dés, mais seuls les symboles de cavalerie infligent des touches, puis votre cavalerie se replie. Appuyez sur <b>Se replier et se reformer</b>.
+
+# done: The infantry rolled: only its cavalry symbols could hit your cavalry.
+c497d734: L'infanterie a lancé ses dés : seuls ses symboles de cavalerie pouvaient toucher votre cavalerie.
+
+# say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
+0005a903: Votre cavalerie légère se replie maintenant de 2 hexagones vers votre propre ligne de base : cliquez sur l'un des hexagones éclairés.
+
+# done: Your cavalry is back out of the infantry's reach, ready to return to the fight.
+bc344f2b: Votre cavalerie est de nouveau hors de portée de l'infanterie, prête à revenir au combat.
+
+# say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
+af53b0a9: À vous de jouer. Regardez votre carré et votre cavalerie : survolez-les pour voir ce qu'ils peuvent faire. Appuyez sur Terminer quand vous êtes prêt.

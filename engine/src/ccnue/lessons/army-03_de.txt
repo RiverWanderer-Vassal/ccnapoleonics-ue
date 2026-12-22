@@ -1,0 +1,61 @@
+# Lesson army-03 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Austrians: Battalion Mass
+66edb13f: Die Österreicher: Bataillonsmasse
+
+# rules: Using the module: Army expansions
+1227c65a: Das Modul benutzen: Armee-Erweiterungen
+
+# say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+e0bea5a4: Die <b>Österreicher</b> haben die <b>Bataillonsmasse</b>: Ihre Linieninfanterie bildet ein Karree mit einem Bataillonsmasse-Marker
+
+# say: place of a Command card from the hand.
+feb249ff: statt mit einer Befehlskarte von der Hand.
+
+# say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+fb645a1a: Die Franzosen haben zuerst gezogen: Ihre Schwere Kavallerie greift deine Linieninfanterie an. Vor ihren Würfeln bietet das Modul
+
+# say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+2c3d263f: <b>Karree bilden</b> an: Für österreichische Linieninfanterie kostet das einen Bataillonsmasse-Marker, und alle Karten bleiben auf deiner
+
+# say: there. Press <b>Form square</b>.
+edc029c0: Hand. Drücke <b>Karree bilden</b>.
+
+# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+64162d09: Der Marker steht auf deiner Karree-Leiste, wo sonst eine Befehlskarte läge; er kehrt zurück, wenn die Einheit das Karree
+
+# done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+2f5162d8: auflöst. Die Einheit im Karree schlägt zuerst zurück, und die Kavallerie würfelt mit weniger Würfeln.
+
+# say: Play out the charge: the module asks only what it must, such as a die to click.
+cf0d4120: Spiele die Attacke aus: Das Modul fragt nur, was es muss, etwa einen anzuklickenden Würfel.
+
+# say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+9dc92291: Dein Zug. Spiele <b>Sondierung Zentrum</b> aus, erteile der Einheit im Karree und der Linieninfanterie daneben Befehle und drücke <b>Befehlsvergabe
+
+# say: ordering</b>.
+77fb2169: beenden</b>.
+
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: Eine Einheit mit Befehl löst das Karree auf, wenn du sie in der Bewegungsphase anklickst, und ihr Marker kehrt zurück. Aber nicht, solange
+
+# say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+cc926402: feindliche Kavallerie neben ihr steht: Klicke sie an, und das Modul sagt es. Drücke <b>Bewegung beenden</b>, dann lass das Karree
+
+# say: battle the cavalry.
+96ed6c23: gegen die Kavallerie kämpfen.
+
+# done: A unit in square battles with fewer dice, but it holds.
+6043ad39: Eine Einheit im Karree kämpft mit weniger Würfeln, aber sie hält stand.
+
+# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+11c0938d: Bilde die Bataillonsmasse noch einmal und kämpfe in deinem Zug mit beiden Einheiten im Zentrum gegen die Kavallerie.
+
+# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+8e471553: Drücke Karree bilden, wenn die Kavallerie angreift. Erteile in deinem Zug beiden Einheiten mit Sondierung Zentrum Befehle.
+
+# hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+3d14d435: Ziehe die andere Linieninfanterie neben die Kavallerie, beende die Bewegung, dann kämpfe mit jeder Einheit gegen die Kavallerie.
+
+# success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.
+82b2c039: Die Bataillonsmasse hält die österreichische Hand voll, während die Infanterie standhält.

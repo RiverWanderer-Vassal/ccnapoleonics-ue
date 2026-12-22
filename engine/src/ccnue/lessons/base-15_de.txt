@@ -1,0 +1,28 @@
+# Lesson base-15 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: combat
+01282eac: Taktikkarten: Kampf
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: Regelheft (6. Druck), Seiten 25–27
+
+# say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
+cdf8afc8: <b>Taktikkarten</b> nennen keinen Abschnitt: Jede erteilt Einheiten einer Art oder für einen Zweck überall auf dem Schlachtfeld Befehle und gibt ihnen einen Bonus. Fahre mit der Maus über jede Karte auf deiner Hand, um sie zu lesen.
+
+# say: <b>Fire and Hold</b> orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
+733c3f4e: <b>Feuern und Halten</b> erteilt bis zu 4 Infanterie- oder Artillerieeinheiten, die nicht neben dem Feind stehen, Befehle: Sie dürfen nicht ziehen und schießen mit 1 Würfel mehr. Spiele Feuern und Halten aus.
+
+# done: You have only 3 infantry and artillery units, so all of them were ordered at once. There is no movement under Fire and Hold: combat comes straight away.
+d67532bb: Du hast nur 3 Infanterie- und Artillerieeinheiten, also haben alle auf einmal Befehl erhalten. Mit Feuern und Halten gibt es keine Bewegung: Der Kampf folgt sofort.
+
+# say: Fire with both units at the British infantry in front of them.
+cade50aa: Schieße mit beiden Einheiten auf die britische Infanterie vor ihnen.
+
+# done: Each rolled 1 more die than usual. The other combat cards: <b>Cavalry Charge</b> (cavalry battle with 1 more die all turn), <b>Bayonet Charge</b> (infantry may move 2 hexes and still melee, but may not fire), <b>Bombard</b> (artillery move up to 3 hexes, or stay and battle with 2 more dice) and <b>Give Them the Cold Steel</b> (every unit adjacent to the enemy melees with 1 more die, without moving first).
+7efccb9c: Jede hat 1 Würfel mehr als sonst gewürfelt. Die anderen Kampfkarten: <b>Kavallerieattacke</b> (Kavallerie kämpft den ganzen Zug mit 1 Würfel mehr), <b>Bajonettangriff</b> (Infanterie darf 2 Felder ziehen und trotzdem in den Nahkampf, aber nicht schießen), <b>Bombardement</b> (Artillerie zieht bis zu 3 Felder oder bleibt stehen und kämpft mit 2 Würfeln mehr) und <b>Gebt ihnen kalten Stahl</b> (jede Einheit neben dem Feind kämpft im Nahkampf mit 1 Würfel mehr, ohne vorher zu ziehen).
+
+# say: Play Cavalry Charge and attack a British unit with your Light Cavalry. Remove at least 1 block.
+93236f42: Spiele Kavallerieattacke aus und greife mit deiner Leichten Kavallerie eine britische Einheit an. Entferne mindestens 1 Block.
+
+# success: Cavalry Charge gives your cavalry the extra die in melee.
+143c200f: Kavallerieattacke gibt deiner Kavallerie den zusätzlichen Würfel im Nahkampf.

@@ -1,0 +1,37 @@
+# Lesson army-04 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Prussians: Iron Will
+d582eaf7: 普军：钢铁意志
+
+# rules: Using the module: Army expansions
+1227c65a: 使用模块：军队扩展
+
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
+2330b1ee: <b>普军</b>持有<b>钢铁意志</b>标记（在战场旁，与其他标记在一起）。当对普军部队掷出
+
+# say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
+d8616eba: 旗时，每使用一个标记就可多忽略一面旗。法军先行动：他们的战列
+
+# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+c5ddfbd8: 步兵攻击你的战列步兵。按<b>坚守迎战</b>让他们掷骰。
+
+# say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
+0fc64ee6: 一面旗：模块询问你的部队是否忽略它。按使用<b>钢铁意志</b>标记的按钮。
+
+# done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
+6add1a95: 你的部队守住了阵地，标记已用掉：标记旁的数字减少了。
+
+# say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
+4016f399: 近战后守住阵地的部队可以反击：点击法军部队上的骰子（或它的按钮）。
+
+# say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
+3cc5e688: 再来一次同样的攻击，用新的骰子：如果掷出旗，决定你的部队是用钢铁意志坚守，还是
+
+# say: back and keeps the counters.
+6ce8c74d: 后退并保留标记。
+
+# hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
+387093d9: 钢铁意志标记很少，用掉就不会回来：留给必须坚守的部队。
+
+# success: Iron Will: the Prussians hold where others fall back.
+33f2dc2e: 钢铁意志：别人后退时，普军坚守。

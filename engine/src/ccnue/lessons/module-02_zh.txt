@@ -1,0 +1,85 @@
+# Lesson module-02 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Choosing a scenario
+a5a8f512: 选择剧本
+
+# rules: Using the module
+f7505ee2: 使用模块
+
+# say: This is the <b>scenario browser</b>. The list on the left holds every battle, in groups (in the 12 Days trial, the days; <b>Group by</b> above the list changes that).
+6a76df3b: 这是<b>剧本选择</b>。左侧列表按组列出所有战役（在圣诞十二天测试中按天分组；列表上方的<b>分组方式</b>可以更改）。
+
+# say: Open a group with the small triangle beside its name, and click a battle in it to see it.
+b6d0fd8b: 点击组名旁的小三角展开该组，再点击其中的战役查看。
+
+# todo: In the list on the left, click the small triangle beside a group, then click a battle (<b>Roliça</b> shows in full).
+0b2698d5: 在左侧列表中点击某组旁的小三角，再点击一场战役（<b>Roliça</b>会完整显示）。
+
+# done: A battle you can look at shows its battlefield in the preview, with the armies, the Victory Banners needed and the special rules. One not open yet shows a card with the day it opens.
+73dce541: 可查看的战役会在预览中显示战场、双方军队、所需胜利旗和特殊规则。尚未开放的战役会显示一张注明开放日期的卡片。
+
+# say: To find a battle quickly, type part of its name, its code, a year or a commander in the <b>Search</b> box: try <i>Rolica</i>.
+4718a331: 要快速找到战役，在<b>搜索</b>框中输入其名称的一部分、代码、年份或指挥官：试试 <i>Rolica</i>。
+
+# todo: Click in the <b>Search</b> box above the list and type <i>Rolica</i>.
+c569f526: 点击列表上方的<b>搜索</b>框，输入 <i>Rolica</i>。
+
+# done: The list now shows only the battles that match.
+011746aa: 列表现在只显示匹配的战役。
+
+# say: A search stays until you clear it, and while it is there the list hides every other battle. Clear the <b>Search</b> box now.
+55feeea1: 搜索会一直保留，直到你清除它；保留期间列表会隐藏其他所有战役。现在清空<b>搜索</b>框。
+
+# todo: Delete the text in the <b>Search</b> box.
+e696dbdd: 删除<b>搜索</b>框中的文字。
+
+# done: Every battle is listed again.
+c77aea83: 所有战役再次列出。
+
+# say: The format bar and the <b>Length</b> and <b>Balance</b> filters narrow the list. Choose a length.
+ab290bf8: 形式栏以及<b>时长</b>和<b>平衡</b>筛选可以缩小列表范围。选择一个时长。
+
+# todo: Above the list, click <b>Length</b> and choose any length.
+f5217750: 在列表上方点击<b>时长</b>，选择任意一项。
+
+# done: Filters and search work together.
+b6c56717: 筛选和搜索可以同时使用。
+
+# say: Like a search, a filter stays until you set it back. Set <b>Length</b> back to <i>Any</i>.
+1115075e: 和搜索一样，筛选会一直保留，直到你改回来。把<b>时长</b>改回<i>任意</i>。
+
+# todo: Click <b>Length</b> and choose <i>Any</i>.
+961ef7c0: 点击<b>时长</b>，选择<i>任意</i>。
+
+# done: Every battle is listed again. If the list ever looks short, check the Search box and the filters.
+2385abf1: 所有战役再次列出。如果列表看起来变短了，检查搜索框和筛选。
+
+# say: The tour buttons under the preview show the battle one thing at a time. Press <b>Objectives</b>.
+efb41061: 预览下方的导览按钮逐项介绍战役。按<b>目标</b>。
+
+# todo: Under the preview, click <b>Objectives</b>.
+460399e3: 在预览下方点击<b>目标</b>。
+
+# done: The same tours are offered when a game starts.
+6866a214: 开始游戏时也会提供同样的导览。
+
+# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
+3dcc8148: 在<b>玩家</b>下选择你的阵营，或选双方进行单人游戏。<b>对手</b>决定由谁操控另一方。
+
+# say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
+4c5123cb: 下方是该战役的<b>可选规则</b>和游戏方式。<b>以手动模式游戏</b>从第一步起关闭规则检查：像在桌面上一样，由你自己移动棋子、掷骰。
+
+# say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
+478b4ef1: <b>开始游戏</b>会布置战役并发牌。现在不必按它：接下来的课程使用各自的小型练习战场。
+
+# say: Type <i>Rol</i> in the <b>Search</b> box: Roliça is the match. Then take its <b>Objectives</b> tour and press <b>Finish</b>.
+5b6ccb71: 在<b>搜索</b>框中输入 <i>Rol</i>：匹配的是 Roliça。然后查看它的<b>目标</b>导览，再按<b>完成</b>。
+
+# hint: Type <i>Rol</i> in the Search box, then click the battle in the list.
+75f3dbdb: 在搜索框中输入 <i>Rol</i>，然后点击列表中的战役。
+
+# hint: The <b>Objectives</b> button is under the preview.
+914a1932: <b>目标</b>按钮在预览下方。
+
+# success: You can find any battle and see what makes it special before you play it.
+ffd52987: 你可以找到任何战役，并在开战前了解它的特别之处。

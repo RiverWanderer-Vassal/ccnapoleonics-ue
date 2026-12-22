@@ -1,0 +1,22 @@
+# Lesson base-17 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A whole turn
+1448c3c7: 한 턴 전체
+
+# rules: Rule book (6th printing), pages 6–16
+3a773b9c: 규칙서(6쇄), 6–16쪽
+
+# say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.
+d7adee9f: 한 턴은 다섯 부분으로 이루어집니다. 명령 카드 내기, 부대에 명령, 이동, 전투, 새 카드 뽑기입니다. 모두 보셨습니다.
+
+# say: In this last lesson you play a whole turn on your own.
+a65a5c9d: 이 마지막 레슨에서는 한 턴 전체를 혼자 진행합니다.
+
+# say: The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.
+2c0851c6: 중앙의 영국군 전열보병은 블록이 1개만 남았습니다. 이번 턴에 전멸시켜 이 전투에 필요한 승리 깃발 1개를 얻으세요.
+
+# say: Play a card, order, move and battle as you choose. Eliminate the weakened British Line Infantry.
+a3edcf6c: 원하는 대로 카드를 내고, 명령하고, 이동하고, 전투하세요. 약해진 영국군 전열보병을 전멸시키세요.
+
+# success: Victory! You have finished the base game course. The other courses, for the army expansions and the other rules, are coming.
+50683056: 승리! 기본 게임 과정을 마쳤습니다. 군대 확장과 다른 규칙을 위한 다른 과정도 준비 중입니다.

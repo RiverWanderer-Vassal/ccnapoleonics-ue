@@ -1,0 +1,58 @@
+# Lesson base-08 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Ground and Breakthrough
+427dd079: Zajęcie terenu i przełamanie
+
+# rules: Rule book (6th printing), pages 15–16
+a74d5a7e: Podręcznik zasad (6. druk), s. 15–16
+
+# say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+faea3693: Obu jednostkom brytyjskim przed tobą został tylko 1 blok. Gdy atak wręcz wyeliminuje obrońcę lub zmusi go do odwrotu, atakujący może wkroczyć do opuszczonego heksu.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Zaatakuj brytyjską piechotę liniową swoją piechotą liniową.
+
+# done: The hex is empty.
+cb5b0951: Heks jest pusty.
+
+# say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+7ad539dd: <b>Zajęcie terenu</b>: piechota, która wygra walkę wręcz, może wejść do pustego heksu. Kliknij heks, by wkroczyć, albo naciśnij <b>Zostań</b>.
+
+# done: Infantry that takes ground may not battle again this turn.
+7ad74300: Piechota, która zajmie teren, nie może w tej turze walczyć ponownie.
+
+# say: Now attack the British Light Infantry with your Heavy Cavalry.
+645b5eb2: Teraz zaatakuj brytyjską piechotę lekką swoją ciężką kawalerią.
+
+# done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+ab964436: Kawaleria, która wygra walkę wręcz, może wykonać <b>przełamanie</b>.
+
+# say: Advance your Heavy Cavalry into the empty hex.
+9e9e921c: Wprowadź ciężką kawalerię do pustego heksu.
+
+# done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+13c28fa5: Kawaleria, która zajmie teren, może przejść jeszcze 1 heks, a potem walczyć ponownie: to <b>dodatkowy atak wręcz</b>.
+
+# say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+97bc0778: Przejdź jeszcze 1 heks: kliknij heks obok brytyjskiej artylerii pieszej.
+
+# done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+bc0bc1d8: Teraz ciężka kawaleria sąsiaduje z artylerią pieszą.
+
+# say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+d2b670d2: Wykonaj dodatkowy atak wręcz: kliknij brytyjską artylerię pieszą. Jednostka ma tylko jeden dodatkowy atak wręcz w turze, nawet jeśli znów wygra.
+
+# done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+d341169d: Brytyjczycy odpowiadają kartą <b>Pierwsze uderzenie</b>, zagrywaną z ręki, gdy jedna z ich jednostek zostaje zaatakowana wręcz: obrońca walczy pierwszy, zanim rzuci atakujący. Artyleria piesza wyrzuciła 2 flagi.
+
+# say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+38dcf5ec: Twoja ciężka kawaleria musi cofnąć się o 2 heksy w stronę twojej linii bazowej: kliknij jeden z podświetlonych heksów. Jednostka odepchnięta Pierwszym uderzeniem nie atakuje.
+
+# done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+ac9282f4: Pierwsze uderzenie może odwrócić atak. Gdy je trzymasz, przeciwnik dwa razy się zastanowi, zanim podejdzie.
+
+# say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+e5fb884d: Wygraj walkę wręcz ciężką kawalerią i użyj jej przełamania, by zaatakować ponownie.
+
+# success: Breakthrough and bonus melee: the strength of cavalry.
+5ddb063b: Przełamanie i dodatkowa walka wręcz: siła kawalerii.

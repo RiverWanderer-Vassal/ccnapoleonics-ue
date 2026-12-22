@@ -1,0 +1,37 @@
+# Lesson base-04 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Movement
+dc812752: Ruch
+
+# rules: Rule book (6th printing), page 7
+03499d88: Podręcznik zasad (6. druk), s. 7
+
+# say: Your 3 ordered units may now move, one at a time. Each may move up to its movement allowance, or stay where it is.
+e9451836: Twoje 3 jednostki z rozkazem mogą się teraz poruszyć, jedna po drugiej. Każda może przejść tyle, ile wynosi jej zasięg ruchu, albo zostać na miejscu.
+
+# say: <b>Line Infantry</b> may move 1 hex and battle. Click your ordered Line Infantry unit, then click a green hex 1 hex in front of it.
+229ec811: <b>Piechota liniowa</b> może poruszyć się o 1 heks i walczyć. Kliknij swoją jednostkę piechoty liniowej z rozkazem, a potem kliknij zielony heks 1 heks przed nią.
+
+# done: Line Infantry moves 1 hex and may still battle this turn. Light Infantry may instead move 2 hexes, but then may not battle.
+ac1abb22: Piechota liniowa porusza się o 1 heks i nadal może walczyć w tej turze. Piechota lekka może zamiast tego poruszyć się o 2 heksy, ale wtedy nie może walczyć.
+
+# say: <b>Light Cavalry</b> may move up to 3 hexes and battle. Click it: the hexes it may move to are shown in green. Click one towards the British Heavy Cavalry.
+c1e6ebfd: <b>Lekka kawaleria</b> może poruszyć się o maksymalnie 3 heksy i walczyć. Kliknij ją: heksy, na które może się poruszyć, są zielone. Kliknij jeden w stronę brytyjskiej ciężkiej kawalerii.
+
+# done: A unit may not move through a hex occupied by another unit, friendly or enemy.
+111d7fd0: Jednostka nie może przejść przez heks zajęty przez inną jednostkę, własną ani wroga.
+
+# say: <b>Terrain</b>: a unit that enters a Forest or Town hex must stop and may move no further that turn. Hover over a terrain hex to see its effects.
+08d5e121: <b>Teren</b>: jednostka, która wchodzi do heksu lasu lub miasteczka, musi się zatrzymać i w tej turze nie może iść dalej. Najedź na heks terenu, by zobaczyć jego efekty.
+
+# say: <b>Foot Artillery</b> may move 1 hex or battle, not both, so do not move it. Press <b>Finish movement</b>, or double-click the unit that will make the first combat.
+bd363a36: <b>Artyleria piesza</b> może poruszyć się o 1 heks albo walczyć, nie jedno i drugie, więc nie ruszaj jej. Naciśnij <b>Zakończ ruch</b> albo kliknij dwukrotnie jednostkę, która stoczy pierwszą walkę.
+
+# done: Movement is finished: combat is next.
+c5ed23c0: Ruch jest zakończony: teraz walka.
+
+# say: Move so that all 3 ordered units can battle a British unit this turn: within range for ranged combat, or adjacent to it for melee.
+55a075f0: Porusz się tak, by wszystkie 3 jednostki z rozkazem mogły w tej turze walczyć z jednostką brytyjską: w zasięgu ostrzału albo w sąsiednim heksie do walki wręcz.
+
+# success: All 3 units can battle. The Foot Artillery was already within range without moving.
+7275154d: Wszystkie 3 jednostki mogą walczyć. Artyleria piesza była w zasięgu już bez ruchu.

@@ -1,0 +1,73 @@
+# Lesson gmt-05 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The enemy's turn and the Default Action
+43c33aad: 적의 턴과 기본 행동
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: 모듈 사용법: Generals, Marshals & Tacticians
+
+# say: The British move first. Tactician cards are not only for your own turn: some are played on the enemy's, as an
+e473985a: 영국군이 먼저 움직입니다. 전술가 카드는 당신의 턴에만 쓰는 것이 아닙니다. 어떤 카드는 적의 턴에 적의 행동에
+
+# say: answer to what he does. Press <b>Next</b> to watch the British turn.
+a83d827e: 대응해 냅니다. <b>다음</b>을 눌러 영국군의 턴을 지켜보세요.
+
+# say: The British Heavy Cavalry, with Uxbridge, charges your Line Infantry. Before their dice the module stops and offers
+e5003cbe: Uxbridge가 있는 영국군 중기병이 아군 전열보병에 돌격합니다. 적이 주사위를 굴리기 전에 모듈이 멈추고 대응을
+
+# say: your answers: <b>Form square</b>, <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click
+aec409b3: 제안합니다. <b>방진 형성</b>, <b>맞서 싸우기</b>, 또는 이 순간에 낼 수 있는 전술가 카드입니다. 손패에서
+
+# say: <b>First Strike</b> in your hand: your Line Infantry battles first.
+dc422392: <b>선제공격</b>을 클릭하세요. 아군 전열보병이 먼저 전투합니다.
+
+# done: Your unit rolls first; whatever is left of the cavalry battles after it.
+0f27e770: 아군 부대가 먼저 굴리고, 남은 기병이 그 뒤에 전투합니다.
+
+# say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
+d29b4a25: 아군 전열보병이 기병에 명중시켰고 Uxbridge가 함께 있습니다. 그의 <b>지휘관 사상 판정</b>을 굴리세요(버튼을 누르거나
+
+# say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
+ea90442f: 지휘관 위의 주사위를 클릭). 그다음 영국군 공격의 나머지를 진행하세요. 모듈은 아군 부대가 어디로 후퇴할지처럼 꼭 필요한 것만 묻습니다.
+
+# say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
+cadba54d: 당신의 턴입니다. <b>우익 탐색</b>을 내세요. 우익의 전열보병에 명령합니다. 1헥스 앞으로 옮기세요.
+
+# done: Its only unit has moved and nothing is in reach, so the module ends movement and combat for you, and the end of
+c3037119: 하나뿐인 부대가 이동했고 닿는 적이 없으므로 모듈이 이동과 전투를 대신 끝내고, 턴 종료
+
+# done: turn window opens: you hold a Tactician card.
+43c7ac54: 창이 열립니다. 전술가 카드를 가지고 있기 때문입니다.
+
+# say: Every Tactician card has a <b>Default Action</b>: after all combat, instead of what the card says, you may discard
+306e767a: 모든 전술가 카드에는 <b>기본 행동</b>이 있습니다. 모든 전투가 끝난 뒤 카드에 적힌 내용 대신 카드를 버리고
+
+# say: it to move one Leader up to <b>3 hexes</b> (terrain still counts). Ney is far from the fighting: press
+a194127a: 지휘관 1명을 최대 <b>3헥스</b> 옮길 수 있습니다(지형은 그대로 적용). Ney가 전투에서 멀리 있습니다.
+
+# say: <b>Default Action…</b>, click <b>Sappers</b> in your hand, then click <b>Ney</b>.
+aa7578c6: <b>기본 행동…</b>을 누르고 손패의 <b>공병</b>을 클릭한 다음 <b>Ney</b>를 클릭하세요.
+
+# done: The hexes Ney may reach are lit.
+784557c1: Ney가 갈 수 있는 헥스가 밝게 표시됩니다.
+
+# say: Click the lit hex you want Ney in.
+b435f741: Ney를 둘 밝은 헥스를 클릭하세요.
+
+# done: Sappers is discarded, Ney has moved, and your turn ends.
+123e20ca: 공병을 버렸고 Ney가 이동했으며 당신의 턴이 끝납니다.
+
+# say: The British move again, then it is your turn. Answer their attacks as you like, play your turn, and at its end use a
+766a3d62: 영국군이 다시 움직이고, 그다음 당신의 턴입니다. 적의 공격에 원하는 대로 대응하고 턴을 진행한 뒤, 마지막에
+
+# say: Tactician card's <b>Default Action</b> to move a Leader.
+49d5b1a0: 전술가 카드의 <b>기본 행동</b>으로 지휘관을 옮기세요.
+
+# hint: First Strike may be kept for later: Stand and fight keeps it in your hand.
+a7aa74ce: 선제공격은 나중을 위해 남겨 둘 수 있습니다. 맞서 싸우기를 누르면 손패에 남습니다.
+
+# hint: After your combat, press Default Action…, click a Tactician card, click Ney, then a lit hex.
+9c9ba65f: 전투가 끝나면 기본 행동…을 누르고 전술가 카드, Ney, 밝은 헥스 순으로 클릭하세요.
+
+# success: Tactician cards give you moments on both turns, and a Leader move whenever a card is not worth playing.
+b26d96f9: 전술가 카드는 양쪽 턴 모두에 기회를 주며, 낼 가치가 없는 카드는 지휘관 이동으로 쓸 수 있습니다.

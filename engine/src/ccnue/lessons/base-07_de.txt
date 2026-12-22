@@ -1,0 +1,37 @@
+# Lesson base-07 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Flags and retreats
+4de1c138: Flaggen und Rückzüge
+
+# rules: Rule book (6th printing), pages 13–14
+fda80e22: Regelheft (6. Druck), Seiten 13–14
+
+# say: It is the British turn: their Line Infantry has attacked your Line Infantry in melee. Look at the dice: each <b>flag</b> forces the unit to retreat 1 hex towards its own side of the battlefield.
+86f0d5a3: Die Briten sind am Zug: Ihre Linieninfanterie hat deine Linieninfanterie im Nahkampf angegriffen. Sieh dir die Würfel an: Jede <b>Flagge</b> zwingt die Einheit, sich 1 Feld in Richtung ihrer eigenen Seite des Schlachtfelds zurückzuziehen.
+
+# say: The attack scored a hit with a Leader in the hex, so the British also rolled a <b>Leader casualty check</b> for Delaborde (the 2 dice below it): he survives.
+416b4af3: Der Angriff hat einen Treffer erzielt, während ein Anführer im Feld steht, daher haben die Briten auch eine <b>Verlustprüfung für Anführer</b> für Delaborde gewürfelt (die 2 Würfel darunter): Er überlebt.
+
+# say: Your unit may ignore 1 flag because a <b>Leader</b> is attached to it, and 1 more because it is <b>supported</b>: 2 friendly units are adjacent to it. Press <b>Ignore 1 flag</b>.
+a917ea41: Deine Einheit darf 1 Flagge ignorieren, weil ihr ein <b>Anführer</b> zugeteilt ist, und 1 weitere, weil sie <b>unterstützt</b> ist: 2 eigene Einheiten stehen neben ihr. Drücke <b>1 Flagge ignorieren</b>.
+
+# done: A flag that is ignored has no effect. A flag that is not ignored is a retreat: 1 hex for each flag.
+0b92efc2: Eine ignorierte Flagge hat keine Wirkung. Eine nicht ignorierte Flagge ist ein Rückzug: 1 Feld für jede Flagge.
+
+# say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
+6ab6c2ac: Deine Einheit hat ihr Feld gehalten, also darf sie <b>zurückschlagen</b>. Drücke <b>Zurückschlagen</b>.
+
+# done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
+519d552d: Die britische Einheit hatte keine eigenen Einheiten neben sich und keinen Anführer, also konnte sie keine der Flaggen ignorieren, die du gewürfelt hast.
+
+# say: A unit retreats towards its own baseline. If it cannot retreat, because of the battlefield edge, impassable terrain or other units in the way, it loses 1 block for each hex it cannot retreat.
+8c554d71: Eine Einheit zieht sich in Richtung ihrer eigenen Grundlinie zurück. Kann sie das nicht, wegen des Schlachtfeldrands, unpassierbaren Geländes oder anderer Einheiten im Weg, verliert sie 1 Block für jedes Feld, das sie sich nicht zurückziehen kann.
+
+# say: The British Light Infantry stands on its own baseline, with nowhere to retreat to.
+f7cc8320: Die britische Leichte Infanterie steht auf ihrer eigenen Grundlinie und kann sich nirgendwohin zurückziehen.
+
+# say: In your turn, attack the British Light Infantry on the edge with your Light Cavalry: every flag you roll costs it a block. Remove at least 1 block from it.
+9d46588c: Greife in deinem Zug die britische Leichte Infanterie am Rand mit deiner Leichten Kavallerie an: Jede Flagge, die du würfelst, kostet sie einen Block. Entferne mindestens 1 Block von ihr.
+
+# success: It could not retreat, so the flag cost it a block too.
+4b3df0fe: Sie konnte sich nicht zurückziehen, also hat auch die Flagge sie einen Block gekostet.

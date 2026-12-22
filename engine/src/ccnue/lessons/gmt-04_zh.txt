@@ -1,0 +1,85 @@
+# Lesson gmt-04 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards on your turn
+babb05e3: 你的回合中的战术家卡
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: 使用模块：Generals, Marshals & Tacticians
+
+# say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
+b5a25017: 你的<b>战术家卡</b>与命令卡一起放在你的手牌中。每支军队开局持有的数量等于其
+
+# say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
+38ffe1b5: 统帅的战术家等级（战斗日志会显示发牌）。你的手牌在<b>战术家</b>下计数，
+
+# say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
+db721cfe: 敌方的手牌显示他持有几张。将鼠标悬停在卡上即可阅读：每张卡上的标签写明何时可以打出。
+
+# say: You may play as many as you like in a turn, but only one on any unit or Leader.
+699fc8ff: 一个回合中可以打出任意多张，但每个部队或将领只能打一张。
+
+# say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
+4fb7f4a1: 打出<b>中央试探</b>，命令<b>与 Ney 同格的战列步兵</b>和<b>徒步炮兵</b>，然后按<b>完成
+
+# say: ordering</b>.
+77fb2169: 命令</b>。
+
+# done: The module stops: you hold a card that may be played on an ordered unit now.
+2df73e81: 模块暂停：你持有一张现在可以对已受命部队打出的卡。
+
+# say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
+8e3abc63: <b>步兵将领前进</b>让一个有将领同格的已受命步兵部队多移动 1 格，并且仍可战斗。
+
+# say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
+b6c68c66: 在手牌中点击它：只有与 Ney 同格的战列步兵可以接受它，所以它会放到那里。（<b>不打战术家卡</b>则把它
+
+# say: it for later.)
+20cd8067: 留到以后。）
+
+# done: The card lies on the unit for the rest of the turn.
+dcbb5ee4: 本回合剩余时间里，这张卡放在该部队上。
+
+# say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
+c4985970: 把与 Ney 同格的战列步兵移动 <b>2 格</b>，到它前方英军战列步兵的旁边。然后按<b>结束
+
+# say: movement</b>: the artillery stays where it is.
+be6ab4f3: 移动</b>：炮兵留在原地。
+
+# say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
+e5972578: 有些卡在部队战斗时打出。让<b>徒步炮兵</b>射击
+
+# say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
+6464369a: <b>右边</b>的英军战列步兵：掷骰之前，模块会提供<b>炮兵战斗加成</b>。在手牌中点击它：该炮兵
+
+# say: rolls 1 more die.
+2f7b8fc4: 多掷 1 颗骰子。
+
+# say: Now battle with the Line Infantry, and take the ground if you win it.
+799067de: 现在用战列步兵战斗，如果获胜就夺取阵地。
+
+# say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
+77b47a5a: 回合结束，而你仍持有<b>骑兵前进</b>：模块会打开回合结束窗口（下一课
+
+# say: shows what it is for). Press <b>Draw and end turn</b>.
+988116e2: 说明它的用途）。按<b>抽牌并结束回合</b>。
+
+# done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
+5a51a04f: 中央试探不抽战术家卡。侦察卡、锐气、统率、集结、白刃战和大机动
+
+# done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
+3646be0b: 都会在你的回合结束时各抽一张（锐气：双方都抽）。你打出的卡要到那时才会补充。
+
+# say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
+9d92e2ca: 这次用<b>中央侦察</b>进行这个回合：命令与 Ney 同格的战列步兵，给它<b>步兵将领
+
+# say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
+37cd6db6: 前进</b>，战斗，然后按<b>抽牌并结束回合</b>：这次会随之抽到一张战术家卡。
+
+# hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
+b0d71631: 中央侦察命令 1 个部队：与 Ney 同格的那个。模块询问时点击步兵将领前进。
+
+# hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
+0b796d10: 回合结束时按抽牌并结束回合，然后从侦察卡抽到的两张命令卡中保留一张。
+
+# success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
+b219d4a3: 留意模块的暂停：每次暂停都是你可以打出战术家卡的时机。

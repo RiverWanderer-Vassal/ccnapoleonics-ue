@@ -1,0 +1,58 @@
+# Lesson gb-03 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The first edition
+7f230cb8: 1. edycja
+
+# rules: Using the module: Grand Battles
+e026c82e: Korzystanie z modułu: Grand Battles
+
+# say: This battle is played under the Grand Battles <b>first edition</b> rules: in the scenario browser, <b>Edition</b>
+1da17bd8: Ta bitwa toczy się według zasad Grand Battles <b>1. edycji</b>: w przeglądarce scenariuszy wybiera się je w polu <b>Edycja</b>
+
+# say: chooses them before the game starts, and the log says so at the start. You are again the French <b>Centre Corps
+d3870a4d: przed początkiem gry, a dziennik podaje to na starcie. Znów jesteś francuskim <b>dowódcą korpusu
+
+# say: Commander</b>, and this turn the Commander in Chief gave you <b>Scout Center</b> from the Courier Rack.
+c3094519: centrum</b>, a w tej turze naczelny wódz dał ci <b>Zwiad w centrum</b> ze stojaka kurierskiego.
+
+# say: Under the first edition you may play one of <b>your own</b> cards in its place; his card is then discarded. Or keep
+5e16eda9: W 1. edycji możesz zamiast niej zagrać jedną ze <b>swoich własnych</b> kart; jego karta jest wtedy odrzucana. Albo zatrzymaj
+
+# say: his card with <b>None of my own</b>. Your own card is worth taking when it orders more, like <b>Assault Center</b>.
+40e8cdd5: jego kartę przyciskiem <b>Żadnej własnej</b>. Własną kartę warto wziąć, gdy wydaje więcej rozkazów, jak <b>Szturm w centrum</b>.
+
+# todo: Click <b>Assault Center</b> in your own hand, then choose its half.
+48e72e55: Kliknij <b>Szturm w centrum</b> na swojej własnej ręce, a potem wybierz jej połowę.
+
+# done: The log says your card replaces the Commander in Chief's. A Corps Commander given no card, and with none of his own,
+d6b59cfe: Dziennik podaje, że twoja karta zastępuje kartę naczelnego wodza. Dowódca korpusu, który nie dostał karty i nie ma własnej,
+
+# done: may roll the two initiative dice instead, as in the first edition rule book.
+5fc632f4: może zamiast tego rzucić dwiema kośćmi inicjatywy, jak w podręczniku 1. edycji.
+
+# say: Order your units in that half, then press <b>Done ordering</b>.
+9b2e13da: Wydaj rozkazy jednostkom w tej połowie, a potem naciśnij <b>Zakończ rozkazy</b>.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Wydaj rozkazy wybranym jednostkom w swojej połowie, a potem naciśnij <b>Zakończ rozkazy</b>.
+
+# say: Move your units, then press <b>Finished: over to the Commander in Chief</b>.
+8b93a73d: Przesuń swoje jednostki, a potem naciśnij <b>Gotowe: dalej decyduje naczelny wódz</b>.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Przesuń co najmniej jedną swoją jednostkę, a potem naciśnij <b>Gotowe: dalej decyduje naczelny wódz</b>.
+
+# done: That is the first edition's choice. Everything else you play as in the second edition lessons.
+06b8a2f1: Tak wygląda wybór z 1. edycji. Wszystko inne rozgrywasz jak w lekcjach 2. edycji.
+
+# say: This time keep the Commander in Chief's card or play your own, as you like: order, move a unit, then press <b>Finished</b>.
+fdaa1a1d: Tym razem zatrzymaj kartę naczelnego wodza albo zagraj własną, jak chcesz: wydaj rozkazy, przesuń jednostkę, a potem naciśnij <b>Gotowe</b>.
+
+# hint: Click one of your own cards to play it instead, or press None of my own to keep his.
+500e7c2c: Kliknij jedną z własnych kart, by zagrać ją zamiast jego, albo naciśnij Żadnej własnej, by zatrzymać jego kartę.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Zakończ rozkazy, przesuń jednostkę, a potem Gotowe.
+
+# success: You know the first edition's own-card choice.
+7fb1c688: Znasz już wybór własnej karty z 1. edycji.

@@ -1,0 +1,55 @@
+# Lesson gmt-01 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing with Generals, Marshals & Tacticians
+2ba69247: Mit Generals, Marshals & Tacticians spielen
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Das Modul benutzen: Generals, Marshals & Tacticians
+
+# say: <b>Generals, Marshals &amp; Tacticians</b> brings its own deck of Command cards and a deck of <b>Tactician
+7297836e: <b>Generals, Marshals &amp; Tacticians</b> bringt einen eigenen Stapel Befehlskarten und einen Stapel <b>Taktikerkarten
+
+# say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
+63513695: </b>mit. Du kannst jede Schlacht damit spielen: Im Szenario-Browser wählt die Liste <b>Befehlskartenstapel</b>. Der
+
+# say: full deck has 90 cards; the compact one, 75. EPIC and Grand Battles always use it, so this course comes before
+9a4659d2: volle Stapel hat 90 Karten, der kompakte 75. EPIC und Grand Battles verwenden ihn immer, daher kommt dieser Kurs vor
+
+# say: theirs.
+65f3ffec: deren Kursen.
+
+# todo: Open the <b>Command deck</b> list and choose <b>Generals, Marshals &amp; Tacticians</b>.
+ed4d1db4: Öffne die Liste <b>Befehlskartenstapel</b> und wähle <b>Generals, Marshals &amp; Tacticians</b>.
+
+# done: Hover over the list for a reminder of what the deck brings.
+f7393266: Fahre mit der Maus über die Liste, um zu sehen, was der Stapel mitbringt.
+
+# say: With this deck the module also puts the expansion's rules in force: <b>Take Command</b> cards, the <b>Grand
+61abbd2e: Mit diesem Stapel setzt das Modul auch die Regeln der Erweiterung in Kraft: Karten <b>Kommando übernehmen</b>, die <b>Große
+
+# say: Battery</b> and <b>Garrisons</b>. First Strike and Short Supply become Tactician cards. Each side starts with as
+2e63e3e6: Batterie</b> und <b>Besatzungen</b>. Erstschlag und Nachschubmangel werden zu Taktikerkarten. Jede Seite beginnt mit so
+
+# say: many Tactician cards as its commander's <b>Tactician rating</b>: the expansion's battles give it in their notes, and
+5a648196: vielen Taktikerkarten, wie der <b>Taktikerwert</b> ihres Befehlshabers angibt: Die Schlachten der Erweiterung nennen ihn in ihren Notizen, und
+
+# say: for older battles the module takes it from GMT's Commander Tactician Rating reference card.
+d61771c1: für ältere Schlachten nimmt das Modul ihn von GMTs Referenzkarte Commander Tactician Rating.
+
+# say: In the game, your Tactician cards sit in your hand under your Command cards, and the module stops at each moment
+1cd5e481: Im Spiel liegen deine Taktikerkarten auf deiner Hand unter den Befehlskarten, und das Modul hält an jedem Moment an,
+
+# say: one of yours may be played: on your turn and on the enemy's. The next lessons show each of these, in the order of
+97d56ffd: in dem du eine davon spielen darfst: in deinem Zug und im gegnerischen. Die nächsten Lektionen zeigen jeden davon, in der Reihenfolge
+
+# say: the expansion's rule book.
+8af1d6cb: des Regelhefts der Erweiterung.
+
+# say: Choose the <b>compact</b> deck of 75 cards, then press <b>Finish</b>: there is no need to start a battle.
+9ea8536a: Wähle den <b>kompakten</b> Stapel mit 75 Karten, dann drücke <b>Abschließen</b>: Du musst keine Schlacht starten.
+
+# hint: The Command deck list is in the Cards box on the right of the scenario browser.
+1beecea3: Die Liste Befehlskartenstapel steht im Bereich Karten rechts im Szenario-Browser.
+
+# success: You can play any battle with Generals, Marshals &amp; Tacticians.
+2a445076: Du kannst jede Schlacht mit Generals, Marshals &amp; Tacticians spielen.

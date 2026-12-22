@@ -1,0 +1,100 @@
+# Lesson epic-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two cards a turn
+52db1203: Dwie karty na turę
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Korzystanie z modułu: EPIC dla 2 graczy
+
+# say: An EPIC battlefield is wider: 20 hexes across in place of 13, still in three <b>sections</b>, Left Flank, Center and
+fbcb2868: Pole bitwy EPIC jest szersze: 20 heksów zamiast 13, nadal w trzech <b>sekcjach</b>: lewe skrzydło, centrum i
+
+# say: Right Flank, seen from your side. Everything in the "Using the module" course works the same way here: this course
+1889cfed: prawe skrzydło, widziane z twojej strony. Wszystko z kursu „Korzystanie z modułu” działa tu tak samo: ten kurs
+
+# say: shows what EPIC adds.
+d765162a: pokazuje, co dodaje EPIC.
+
+# say: Your <b>hand</b>, at your end of the bar above the battlefield. As Commander in Chief you hold more cards than in a
+47741524: Twoja <b>ręka</b> jest na twoim końcu paska nad polem bitwy. Jako naczelny wódz masz więcej kart niż w
+
+# say: standard game. Hover over a card to read it.
+c044f1d9: zwykłej grze. Najedź na kartę, by ją przeczytać.
+
+# say: In the middle, the <b>Courier Rack</b>: Command cards face up, shared by both players. Each turn you play
+fa8c683b: Pośrodku jest <b>stojak kurierski</b>: odkryte karty rozkazu, wspólne dla obu graczy. W każdej turze zagrywasz
+
+# say: <b>two</b> cards, one from your hand and one from the Courier Rack.
+069880d6: <b>dwie</b> karty, jedną z ręki i jedną ze stojaka kurierskiego.
+
+# say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
+73d8e11b: Zacznij od ręki: kliknij <b>Sondowanie na lewym skrzydle</b>, by ją podnieść, a potem kliknij ją znowu, by ją zagrać. (Przeciągnięcie jej na
+
+# say: the battlefield does the same.)
+962ad7d0: pole bitwy działa tak samo.)
+
+# done: Probe Left Flank goes to your Left Flank. Now the second card.
+f78fc1d0: Sondowanie na lewym skrzydle trafia na twoje lewe skrzydło. Teraz druga karta.
+
+# say: The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
+856f9fd6: Karty ze stojaka kurierskiego, które możesz teraz wziąć, są podświetlone: żadna na lewe skrzydło, które ma już kartę. Kliknij
+
+# say: <b>Probe Right Flank</b>: one click takes it.
+6c39aa72: <b>Sondowanie na prawym skrzydle</b>: jedno kliknięcie ją bierze.
+
+# done: Two cards, each ordering in its own section.
+72ea3bb3: Dwie karty, każda wydaje rozkazy we własnej sekcji.
+
+# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
+44b068b3: Rozkazy z obu kart wydaje się po kolei, w kolejności zagrania: jednostki, którym Sondowanie na lewym skrzydle może
+
+# say: order are lit. Click
+caa68b2a: wydać rozkaz, są podświetlone. Kliknij
+
+# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
+e76262fb: <b>2</b> jednostki na lewym skrzydle, by wydać im rozkaz. Drugie kliknięcie jednostki cofa jej rozkaz.
+
+# say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
+88bbe182: Naciśnij <b>Zakończ rozkazy</b> albo kliknij jedną z jednostek z rozkazem. Następnie podświetlają się jednostki drugiej karty.
+
+# say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
+3a3973b1: Teraz Sondowanie na prawym skrzydle: wydaj rozkaz <b>2</b> jednostkom na prawym skrzydle.
+
+# say: Press <b>Done ordering</b> again. Movement begins, for every unit either card ordered.
+d109388d: Naciśnij znów <b>Zakończ rozkazy</b>. Zaczyna się ruch, dla każdej jednostki z rozkazem z obu kart.
+
+# say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
+e4ac6391: Wszystkie cztery jednostki z rozkazem poruszają się w tej samej fazie ruchu, jak w zwykłej grze: podnieś jednostkę, kliknij podświetlony heks,
+
+# say: and its move is made when you pick up the next unit or finish movement. <b>◀ Back</b>, among the action buttons, or
+3d615a3d: a jej ruch jest wykonany, gdy podniesiesz następną jednostkę albo zakończysz ruch. <b>◀ Wstecz</b> wśród przycisków akcji albo
+
+# say: the left curly arrow at the bottom right takes back your last action.
+37f352c9: lewa zakręcona strzałka w prawym dolnym rogu cofa ostatnią akcję.
+
+# todo: Move at least one unit in your Left Flank and one in your Right Flank, then press <b>Finish movement</b>.
+5c65378f: Przesuń co najmniej jedną jednostkę na lewym skrzydle i jedną na prawym, a potem naciśnij <b>Zakończ ruch</b>.
+
+# done: No enemy is in reach, so there are no battles and your turn ends: you draw a card for your hand, and the Courier
+e37cc333: Żaden wróg nie jest w zasięgu, więc nie ma walki i twoja tura się kończy: dobierasz kartę na rękę, a stojak
+
+# done: Rack is filled up to five cards again, as it is whenever only two are left on it. The British turn follows, played
+1ab0619f: kurierski znów się uzupełnia do pięciu kart, jak zawsze, gdy zostają na nim tylko dwie. Potem tura Brytyjczyków, rozgrywana
+
+# done: the same way: a card from their hand and one from the same Courier Rack.
+fadf9d8f: tak samo: karta z ich ręki i jedna z tego samego stojaka kurierskiego.
+
+# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
+9724a51b: Znów twoja tura. Zagraj jedną kartę z ręki i jedną ze stojaka kurierskiego, w dwóch różnych sekcjach, potem
+
+# say: order their units and move at least two of them.
+178eb50e: wydaj rozkazy ich jednostkom i przesuń co najmniej dwie z nich.
+
+# hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
+32007be7: Kliknij dwa razy kartę na ręce, by ją zagrać, a potem podświetloną kartę na stojaku kurierskim.
+
+# hint: Done ordering after each card's orders; then move the lit units.
+bc935eed: Zakończ rozkazy po rozkazach każdej karty; potem przesuń podświetlone jednostki.
+
+# success: That is an EPIC turn: two cards, their orders one after the other, then one movement for all.
+5428beb8: Tak wygląda tura EPIC: dwie karty, ich rozkazy jedna po drugiej, a potem jeden ruch dla wszystkich.

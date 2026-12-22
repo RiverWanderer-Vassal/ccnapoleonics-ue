@@ -1,0 +1,31 @@
+# Lesson base-16 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: command
+d716f469: Karty taktyczne: dowodzenie
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: Podręcznik zasad (6. druk), s. 25–27
+
+# say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.
+241eb3f3: Brytyjczycy zagrali <b>Sondowanie w centrum</b> i nic z nim nie zrobili. Niektóre karty taktyczne dotyczą dowodzenia: komu i jak można wydać rozkaz. Najedź na każdą kartę na ręce.
+
+# say: <b>Counter-attack</b> plays as the card your opponent played last turn, here Probe Center. Play it.
+ac6daea8: <b>Kontratak</b> działa jak karta zagrana przez przeciwnika w poprzedniej turze, tu Sondowanie w centrum. Zagraj go.
+
+# done: Counter-attack became Probe Center: it orders up to 2 units in your Center section.
+21d92170: Kontratak stał się Sondowaniem w centrum: wydaje rozkazy maksymalnie 2 jednostkom w twoim centrum.
+
+# say: Order your two Line Infantry units in the Center, then press <b>Done ordering</b>.
+0a3b1cb0: Wydaj rozkazy swoim dwóm jednostkom piechoty liniowej w centrum, a potem naciśnij <b>Zakończ rozkazy</b>.
+
+# say: This lesson is about the cards, so press <b>Finish movement</b>: with no target in reach, your turn then ends.
+8b6105fd: Ta lekcja dotyczy kart, więc naciśnij <b>Zakończ ruch</b>: bez celu w zasięgu twoja tura się wtedy kończy.
+
+# done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
+b91d3e39: Pozostałe karty dowodzenia: <b>Dowodzenie</b> wydaje rozkazy wszystkim twoim dowódcom i jednostkom, do których są przyłączeni, a te jednostki walczą z 1 kością więcej; <b>Marsz forsowny</b> wydaje rozkazy piechocie jednej sekcji, a wiele z tych jednostek może przejść 2 heksy i walczyć; <b>Élan</b> i <b>Zebranie sił</b> rzucają tyloma kośćmi, ile wynosi twoje dowodzenie: Élan wydaje rozkaz jednostce za każdy wyrzucony symbol, Zebranie sił przywraca bloki. <b>Pierwsze uderzenie</b> i <b>Braki w zaopatrzeniu</b> zagrywa się w szczególnych chwilach: ich karty mówią kiedy.
+
+# say: Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
+de13e6f4: Zagraj Dowodzenie: wydaje rozkaz Delaborde'owi i piechocie lekkiej, do której jest przyłączony.
+
+# success: Leadership puts your Leaders to work.
+18d489c8: Dowodzenie zaprzęga twoich dowódców do pracy.

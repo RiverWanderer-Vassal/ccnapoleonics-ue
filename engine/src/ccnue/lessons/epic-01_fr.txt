@@ -1,0 +1,100 @@
+# Lesson epic-01 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two cards a turn
+52db1203: Deux cartes par tour
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Utiliser le module : EPIC à 2 joueurs
+
+# say: An EPIC battlefield is wider: 20 hexes across in place of 13, still in three <b>sections</b>, Left Flank, Center and
+fbcb2868: Un champ de bataille EPIC est plus large : 20 hexagones au lieu de 13, toujours en trois <b>sections</b>, flanc gauche, centre et
+
+# say: Right Flank, seen from your side. Everything in the "Using the module" course works the same way here: this course
+1889cfed: flanc droit, vus de votre côté. Tout ce que montre le cours « Utiliser le module » fonctionne ici de la même façon : ce cours
+
+# say: shows what EPIC adds.
+d765162a: montre ce qu'EPIC ajoute.
+
+# say: Your <b>hand</b>, at your end of the bar above the battlefield. As Commander in Chief you hold more cards than in a
+47741524: Votre <b>main</b> est à votre bout de la barre au-dessus du champ de bataille. En tant que commandant en chef, vous avez plus de cartes que dans une
+
+# say: standard game. Hover over a card to read it.
+c044f1d9: partie standard. Survolez une carte pour la lire.
+
+# say: In the middle, the <b>Courier Rack</b>: Command cards face up, shared by both players. Each turn you play
+fa8c683b: Au milieu, le <b>Présentoir des courriers</b> : des cartes de commandement face visible, communes aux deux joueurs. À chaque tour, vous jouez
+
+# say: <b>two</b> cards, one from your hand and one from the Courier Rack.
+069880d6: <b>deux</b> cartes, une de votre main et une du présentoir des courriers.
+
+# say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
+73d8e11b: Commencez par votre main : cliquez sur <b>Sondage sur le flanc gauche</b> pour la soulever, puis cliquez de nouveau pour la jouer. (La faire glisser sur
+
+# say: the battlefield does the same.)
+962ad7d0: le champ de bataille fait de même.)
+
+# done: Probe Left Flank goes to your Left Flank. Now the second card.
+f78fc1d0: Sondage sur le flanc gauche va sur votre flanc gauche. Maintenant la seconde carte.
+
+# say: The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
+856f9fd6: Les cartes du présentoir des courriers que vous pouvez prendre maintenant sont éclairées : aucune pour le flanc gauche, qui a déjà une carte. Cliquez sur
+
+# say: <b>Probe Right Flank</b>: one click takes it.
+6c39aa72: <b>Sondage sur le flanc droit</b> : un clic la prend.
+
+# done: Two cards, each ordering in its own section.
+72ea3bb3: Deux cartes, chacune donnant ses ordres dans sa propre section.
+
+# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
+44b068b3: Les deux cartes donnent leurs ordres l'une après l'autre, dans l'ordre où vous les avez jouées : les unités auxquelles Sondage sur le flanc gauche peut
+
+# say: order are lit. Click
+caa68b2a: donner un ordre sont éclairées. Cliquez sur
+
+# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
+e76262fb: <b>2</b> unités de votre flanc gauche pour leur donner un ordre. Un second clic sur une unité reprend son ordre.
+
+# say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
+88bbe182: Appuyez sur <b>Ordres terminés</b>, ou cliquez sur l'une des unités ayant reçu un ordre. Les unités de la seconde carte s'éclairent ensuite.
+
+# say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
+3a3973b1: Maintenant Sondage sur le flanc droit : donnez un ordre à <b>2</b> unités de votre flanc droit.
+
+# say: Press <b>Done ordering</b> again. Movement begins, for every unit either card ordered.
+d109388d: Appuyez de nouveau sur <b>Ordres terminés</b>. Le mouvement commence, pour toutes les unités ayant reçu un ordre de l'une ou l'autre carte.
+
+# say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
+e4ac6391: Les quatre unités ayant reçu un ordre se déplacent dans la même phase de mouvement, comme dans une partie standard : prenez une unité, cliquez sur un hexagone éclairé,
+
+# say: and its move is made when you pick up the next unit or finish movement. <b>◀ Back</b>, among the action buttons, or
+3d615a3d: et son mouvement est fait quand vous prenez l'unité suivante ou terminez le mouvement. <b>◀ Retour</b>, parmi les boutons d'action, ou
+
+# say: the left curly arrow at the bottom right takes back your last action.
+37f352c9: la flèche courbe gauche en bas à droite annule votre dernière action.
+
+# todo: Move at least one unit in your Left Flank and one in your Right Flank, then press <b>Finish movement</b>.
+5c65378f: Déplacez au moins une unité de votre flanc gauche et une de votre flanc droit, puis appuyez sur <b>Terminer le mouvement</b>.
+
+# done: No enemy is in reach, so there are no battles and your turn ends: you draw a card for your hand, and the Courier
+e37cc333: Aucun ennemi n'est à portée : il n'y a donc pas de combat et votre tour se termine. Vous piochez une carte pour votre main, et le présentoir
+
+# done: Rack is filled up to five cards again, as it is whenever only two are left on it. The British turn follows, played
+1ab0619f: des courriers est de nouveau rempli jusqu'à cinq cartes, comme chaque fois qu'il n'en reste que deux. Le tour britannique suit, joué
+
+# done: the same way: a card from their hand and one from the same Courier Rack.
+fadf9d8f: de la même façon : une carte de leur main et une du même présentoir des courriers.
+
+# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
+9724a51b: De nouveau à vous. Jouez une carte de votre main et une du présentoir des courriers, dans deux sections différentes, puis
+
+# say: order their units and move at least two of them.
+178eb50e: donnez un ordre à leurs unités et déplacez-en au moins deux.
+
+# hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
+32007be7: Cliquez deux fois sur une carte de la main pour la jouer, puis sur une carte éclairée du présentoir des courriers.
+
+# hint: Done ordering after each card's orders; then move the lit units.
+bc935eed: Ordres terminés après les ordres de chaque carte ; puis déplacez les unités éclairées.
+
+# success: That is an EPIC turn: two cards, their orders one after the other, then one movement for all.
+5428beb8: Voilà un tour EPIC : deux cartes, leurs ordres l'un après l'autre, puis un seul mouvement pour toutes.

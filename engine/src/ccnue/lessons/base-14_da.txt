@@ -1,0 +1,31 @@
+# Lesson base-14 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Victory and the end of the turn
+bfbe4e40: Sejr og turens afslutning
+
+# rules: Rule book (6th printing), page 16
+28ccda08: Regelbog (6. oplag), side 16
+
+# say: You gain 1 <b>Victory Banner</b> for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.
+7c6328a7: Du får 1 <b>sejrsbanner</b> for hver fjendtlig enhed eller leder, du eliminerer. Her skal du have 2 sejrsbannere for at vinde, og to britiske enheder har kun 1 klods tilbage.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Angrib det britiske linjeinfanteri med dit linjeinfanteri.
+
+# done: Eliminated: its last block is now a Victory Banner on your side of the score.
+10eb7fd0: Elimineret: dens sidste klods er nu et sejrsbanner på din side af pointtavlen.
+
+# say: Decline to take ground this time: press <b>Stay</b>.
+e8a86c63: Lad være med at indtage terræn denne gang: tryk på <b>Bliv</b>.
+
+# say: Press <b>Finish combat</b>. At the end of your turn you draw a new Command card, so your hand is back to its size.
+144feb8a: Tryk på <b>Afslut kamp</b>. Ved slutningen af din tur trækker du et nyt kommandokort, så din hånd er tilbage på sin størrelse.
+
+# done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
+eaab4e67: Så er det briternes tur. Nogle scenarier giver også sejrsbannere for at holde målfelter: reglerne står i slagnoterne.
+
+# say: Win the battle this turn: eliminate both British units.
+f144e596: Vind slaget denne tur: eliminér begge britiske enheder.
+
+# success: Victory! The first side to gain the Victory Banners the scenario sets wins at once.
+d58b4f9b: Sejr! Den side, der først får de sejrsbannere, scenariet fastsætter, vinder med det samme.

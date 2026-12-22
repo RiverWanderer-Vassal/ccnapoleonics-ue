@@ -1,0 +1,82 @@
+# Lesson team-04 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Six players: a commander for each section
+39332477: Seks spillere: en chef for hver sektion
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Brug af modulet: EPIC med 4 til 8 spillere
+
+# say: With <b>6 players</b> each section has its own commander. You are the French <b>Commander in Chief</b> and
+76532cf5: Med <b>6 spillere</b> har hver sektion sin egen chef. Du er Frankrigs <b>øverstkommanderende</b> og
+
+# say: command the <b>Center</b> yourself; a <b>Left</b> and a <b>Right Corps Commander</b> command the flanks. Each
+873f8910: fører selv <b>centrum</b>; en <b>venstre</b> og en <b>højre korpschef</b> fører fløjene. Hver
+
+# say: commander orders, moves and battles only in his own section.
+83c5fe63: chef giver ordrer, rykker og kæmper kun i sin egen sektion.
+
+# say: You still choose the two cards. The section a card orders names the commander who gets it, so there is nothing
+4c37caa4: Du vælger stadig de to kort. Den sektion, et kort giver ordre i, afgør, hvilken chef der får det, så der er ikke mere
+
+# say: more to hand out. Play <b>Probe Left Flank</b>.
+20237c1d: at dele ud. Spil <b>Sondering venstre fløj</b>.
+
+# done: It goes to the Left Corps Commander.
+32ed22bc: Det går til venstre korpschef.
+
+# say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
+91fd4a82: Tag <b>Stormangreb centrum</b> fra kurerholderen: centrum er din egen sektion, så du beholder det. Et taktikkort
+
+# say: goes to the commander of the section you give with it.
+c105fcd6: går til chefen for den sektion, du giver sammen med det.
+
+# done: The log says who has each card.
+9dfc0749: Loggen siger, hvem der har hvert kort.
+
+# say: The Left Corps Commander's seat is empty here, so you give his orders too. Then Assault Center orders all four
+9fcdea89: Pladsen som venstre korpschef er tom her, så du giver også hans ordrer. Derefter giver Stormangreb centrum ordre til alle fire
+
+# say: units of your Center for you: confirm them.
+1a6475a6: enheder i dit centrum for dig: bekræft dem.
+
+# todo: Order <b>2</b> units in the Left Flank and press <b>Done ordering</b>; then press <b>Done ordering</b> again for
+539007c5: Giv <b>2</b> enheder på venstre fløj ordre, og tryk på <b>Færdig med ordrer</b>; tryk så på <b>Færdig med ordrer</b> igen for
+
+# todo: the Center.
+e9e7717f: centrum.
+
+# say: The Right Corps Commander got no card this turn. He may act on his own <b>initiative</b>: two dice, each symbol
+02ff2468: Højre korpschef fik intet kort denne tur. Han kan handle på eget <b>initiativ</b>: to terninger, hvert slået symbol
+
+# say: rolled orders one of his units of that kind (a Flag, a March Move; a Saber, a unit next to the enemy to melee).
+c76e0902: giver ordre til en af hans enheder af den slags (et flag: march; en sabel: en enhed ved siden af fjenden til nærkamp).
+
+# say: Roll, then click the units the dice order, in the Right Flank; a unit not wanted can be left out with the button.
+3c86c128: Slå, og klik så på de enheder på højre fløj, terningerne giver ordre; en uønsket enhed kan udelades med knappen.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: Tryk på <b>Slå for initiativ</b>, og klik så på de oplyste enheder, terningerne giver ordre.
+
+# say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
+1395dc67: Hver chef rykker sine egne enheder på én gang. Pladserne, som ingen har, er dine, så alle beordrede enheder er dine at
+
+# say: move. End the phase with <b>Finish movement</b>.
+2ff0a7dd: rykke. Afslut fasen med <b>Afslut bevægelse</b>.
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: Ryk mindst én enhed, og tryk så på <b>Afslut bevægelse</b>.
+
+# done: The turn ends. The British team plays the same way.
+3885defe: Turen slutter. Det britiske hold spiller på samme måde.
+
+# say: Your turn as Commander in Chief: play two cards so that a Corps Commander gets one, order, and move.
+968b805b: Din tur som øverstkommanderende: spil to kort, så en korpschef får ét, giv ordrer, og ryk.
+
+# hint: A Section card goes to the commander of that section; your own section's card stays with you.
+9ae47fdc: Et sektionskort går til chefen for den sektion; din egen sektions kort bliver hos dig.
+
+# hint: A commander with no card may roll for initiative: let him.
+67403584: En chef uden kort kan slå for initiativ: lad ham gøre det.
+
+# success: You can run a six-player table: cards to the sections' commanders, and initiative where no card went.
+f475c4b2: Du kan styre et bord med seks spillere: kort til sektionernes chefer og initiativ, hvor intet kort gik hen.

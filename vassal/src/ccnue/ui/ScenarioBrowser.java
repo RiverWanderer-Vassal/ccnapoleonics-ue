@@ -100,6 +100,11 @@ public final class ScenarioBrowser extends JPanel {
   public static boolean notYet(String code) { Integer d = code == null ? null : DAYS.get(code); return d != null && !dayOpen.test(d); }
   /** "Day 3 (27 Dec)" for a battle of the 12 days. */
   static String dayText(int d) { return I18n.t("ui.browser.dayN", d, DAY_DATES.getOrDefault(d, "")); }
+  /** Why a 12 days battle is not open yet: Day 1 waits for the Christmas Eve lessons, every later day for a finished
+   *  game of the day before (Allan, tester, 22 Dec 2026: Roliça "not open yet" while he was still on the lessons). */
+  public static String lockedText(Integer d) {
+    return I18n.t(d != null && d == 1 ? "ui.browser.lockedDetailEve" : "ui.browser.lockedDetail", d == null ? "" : dayText(d));
+  }
   /** The date each day opens (day 0 = 24 Dec), for its heading. */
   public static final Map<Integer, String> DAY_DATES = new HashMap<>();
   /** The scenario's page on commandsandcolors.net: a small button with the site's logo (Mark, 11 Nov 2026), named on hover. */
@@ -420,7 +425,7 @@ public final class ScenarioBrowser extends JPanel {
     boolean lobby = inMainRoom.getAsBoolean() && !whereOnline.isSelected();   // Where: Online makes the game's room itself
     boolean early = selected != null && notYet(selected.code);   // a 12 days battle before its day: look, don't start
     start.setEnabled(selected != null && !lobby && !early);
-    String earlyText = early ? I18n.t("ui.browser.lockedDetail", dayText(DAYS.get(selected.code))) : null;
+    String earlyText = early ? lockedText(DAYS.get(selected.code)) : null;
     start.setToolTipText(early ? Tip.wrap(earlyText) : lobby ? Tip.wrap(I18n.t("ui.browser.mainRoom")) : null);
     dayNote.setText(early ? "<html>\uD83D\uDD12 " + esc(earlyText) + "</html>" : "");
     if (lobbyNote.isVisible() != lobby || dayNote.isVisible() != early) { lobbyNote.setVisible(lobby); dayNote.setVisible(early); revalidate(); repaint(); }
@@ -679,9 +684,21 @@ public final class ScenarioBrowser extends JPanel {
       public void removeUpdate(javax.swing.event.DocumentEvent e) { rebuild(); if (search.getText().isEmpty()) Coach.signal("browser.searchClear"); clearSignal(); }
       public void changedUpdate(javax.swing.event.DocumentEvent e) { rebuild(); }
     });
-    JLabel[] lbl = { new JLabel(I18n.t("ui.browser.search")), new JLabel(I18n.t("ui.browser.groupBy")), new JLabel(I18n.t("ui.browser.fmt")), new JLabel(I18n.t("ui.browser.len")), new JLabel(I18n.t("ui.browser.bal")) };
-    int lw = 0; for (JLabel l : lbl) lw = Math.max(lw, l.getPreferredSize().width);
-    for (JLabel l : lbl) l.setPreferredSize(new Dimension(lw, l.getPreferredSize().height));   // the boxes line up
+    // the boxes line up: each label is as wide as the widest, measured whenever laid out, so a font or display scaling
+    // that changes later never cuts one (Allan, tester, 22 Dec 2026, a 3811 px Windows screen: "Group by:" cut to "Group ...")
+    java.util.List<JLabel> lineUp = new java.util.ArrayList<>();
+    java.util.function.Function<String, JLabel> lined = t -> {
+      JLabel l = new JLabel(t) {
+        @Override public Dimension getPreferredSize() {
+          Dimension d = super.getPreferredSize(); int w = d.width;
+          for (JLabel o : lineUp) if (o != this && o.getUI() != null) w = Math.max(w, o.getUI().getPreferredSize(o).width);
+          return new Dimension(w + 2, d.height);
+        }
+        @Override public Dimension getMinimumSize() { return getPreferredSize(); }
+      };
+      lineUp.add(l); return l;
+    };
+    JLabel[] lbl = { lined.apply(I18n.t("ui.browser.search")), lined.apply(I18n.t("ui.browser.groupBy")), lined.apply(I18n.t("ui.browser.fmt")), lined.apply(I18n.t("ui.browser.len")), lined.apply(I18n.t("ui.browser.bal")) };
     // the search heads the scenario list (Mark, 8 Nov 2026: restored where it was looked for)
     JPanel sp = new JPanel(new BorderLayout(6, 0)); sp.setOpaque(false); sp.add(lbl[0], BorderLayout.WEST); sp.add(search);
     search.setBackground(FIELD); search.setBorder(new CompoundBorder(new LineBorder(new Color(0xb9a77c), 1, true), new EmptyBorder(3, 8, 3, 8)));
@@ -711,7 +728,7 @@ public final class ScenarioBrowser extends JPanel {
     // are switched by buttons on the map under its zoom buttons (MapButtons), for this VASSAL session only
     if (view < 0 || view > 2) view = defaultView;
     if (view == 2) { view = 1; listOn = true; }   // the Game pieces default: the list on, over the GMT view
-    JLabel rl = new JLabel(I18n.t("ui.browser.rules")); rl.setPreferredSize(new Dimension(Math.max(lw, rl.getPreferredSize().width), rl.getPreferredSize().height));
+    JLabel rl = lined.apply(I18n.t("ui.browser.rules"));
     JPanel rp = new JPanel(new BorderLayout(4, 0)); rp.setOpaque(false); rp.add(rl, BorderLayout.WEST); rp.add(ruleButton);
     ruleButton.setHorizontalAlignment(SwingConstants.LEFT); ruleButton.setFocusable(false); ruleButton.setToolTipText(Tip.wrap(I18n.t("ui.browser.rulesTip")));
     ruleButton.addActionListener(e -> {
@@ -1306,17 +1323,23 @@ public final class ScenarioBrowser extends JPanel {
   final JLabel heading = TextFit.wrapLabel("");   // a long name or collection wraps (core "Wrap, never truncate")
   final JPanel sideCards = new JPanel(new GridLayout(1, 2, 10, 0));
   JSplitPane mapSplit; JComponent mapArea, mapLower;
+  /** The lines of the facts under the armies for the selected battle (Victory, winner, figures): fitMapSplit keeps them in sight. */
+  int factLines = 3;
   /** The map's share of the middle column: as tall as the picture at the column's width needs, but never so tall that
    *  the two army cards and three lines of the battle's details lose their room (Mark, 12 Dec 2026). */
   void fitMapSplit() {
     JSplitPane sp = mapSplit; if (sp == null || sp.getHeight() <= 0 || mapArea.getWidth() <= 0) return;
     int avail = sp.getHeight() - sp.getDividerSize();
     int lineH = details.getFontMetrics(details.getFont()).getHeight();
-    int lowerMin = sideCards.getPreferredSize().height + 8 + 3 * lineH + 6;
+    // the facts under the armies (Victory, historical winner, commandsandcolors.net's figures) shown whole when the map can
+    // spare the room (Allan, 22 Dec 2026: the fourth line was cut behind a scroll bar); at least three lines otherwise
+    int lowerMin = sideCards.getPreferredSize().height + 8 + 3 * lineH + 6, lowerAll = lowerMin + Math.max(0, factLines - 3) * lineH;
     int want = avail;   // no picture yet: as much as can be spared
     BufferedImage im = preview.im;
     if (im != null && im.getWidth() > 0) want = (int) Math.ceil((mapArea.getWidth() - MapButtons.W - 12) * (double) im.getHeight() / im.getWidth()) + 6;
     int at = Math.max(160, Math.min(want, avail - lowerMin));
+    // the map gives up those lines only while it keeps nine tenths of its height (Mark: a 13" laptop's map must not get too small)
+    int atAll = Math.min(want, avail - lowerAll); if (atAll < at && atAll >= at * 9 / 10) at = Math.max(160, atAll);
     if (Math.abs(sp.getDividerLocation() - at) > 2) sp.setDividerLocation(at);
   }
   /** A panel that takes any width but only the height it needs (in a vertical box). */
@@ -2162,7 +2185,7 @@ public final class ScenarioBrowser extends JPanel {
     heading.setToolTipText(lk.name);
     StringBuilder rules = new StringBuilder();
     if (m != null) for (String k : RuleTypes.of(m)) rules.append(rules.length() == 0 ? "" : ", ").append(esc(RuleTypes.label(k)));
-    detailsBody = esc(I18n.t("ui.browser.lockedDetail", day)) + (rules.length() == 0 ? "" : "<br><br>" + rules);
+    detailsBody = esc(lockedText(lk.day)) + (rules.length() == 0 ? "" : "<br><br>" + rules);
     showDetails();
     ((CardLayout) previewCards.getLayout()).show(previewCards, "map");
     sideCards.removeAll(); sideCards.revalidate(); sideCards.repaint();
@@ -2372,6 +2395,7 @@ public final class ScenarioBrowser extends JPanel {
     StringBuilder sb = new StringBuilder();
     sb.append(I18n.t("ui.browser.victory", s.banners)).append("<br>");
     String[] c = s.catalogue();
+    factLines = 1 + (c == null ? 0 : (c[16].isEmpty() ? 0 : 1) + (parse(c[3]) > 0 ? (c[6].isEmpty() ? 2 : 3) : 0));
     if (c != null) {
       if (!c[16].isEmpty()) sb.append(I18n.t("ui.browser.historicalWinner", c[16])).append("<br>");
       int games = parse(c[3]);

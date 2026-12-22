@@ -465,7 +465,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.491";
+  public static final String VERSION = "0.1.494";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -827,6 +827,24 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           final VASSAL.configure.BooleanConfigurer tp = c;
           subOf(subCfgs.get(ViewOptions.Opt.DICE_PREVIEW), tp, () -> !Boolean.TRUE.equals(tp.booleanValue()));
         }
+    }
+    // ---- The game's question is hard to miss (Mark, 22 Dec 2026; core PromptAttention): the prompt strip's gold edge while
+    // the game waits for this screen's answer, strongly in the first games / always / never
+    { final String[] ak = { "FIRST_GAMES", "ALWAYS", "NEVER" }; final String[] an = new String[3];
+      for (int i = 0; i < 3; i++) an[i] = I18n.t("ui.attention." + ak[i]);
+      VASSAL.configure.StringEnumConfigurer ac = new VASSAL.configure.StringEnumConfigurer("ccnue.PROMPT_ATTENTION", I18n.t("ui.attention.pref"), an);
+      ac.setValue(an[0]); opt(gm, UI_TAB, ac, an[0]);
+      Runnable ap = () -> ccue.ui.PromptAttention.setMode(ccue.ui.PromptAttention.Mode.valueOf(ak[Math.max(0, Arrays.asList(an).indexOf(ac.getValueString()))]));
+      ap.run(); prefsApply.add(ap); ac.addPropertyChangeListener(e -> ap.run());
+    }
+    // ---- the answers' side in the question strip (Mark, 22 Dec 2026: "a left hand mode that reverses the order to put the
+    // buttons from the left"): right by default; left puts the way on first at the left end
+    { final String[] sk = { "RIGHT", "LEFT" }; final String[] sn = new String[2];
+      for (int i = 0; i < 2; i++) sn[i] = I18n.t("ui.answers." + sk[i]);
+      VASSAL.configure.StringEnumConfigurer sc = new VASSAL.configure.StringEnumConfigurer("ccnue.ANSWERS_SIDE", I18n.t("ui.answers.pref"), sn);
+      sc.setValue(sn[0]); opt(gm, UI_TAB, sc, sn[0]);
+      Runnable ap = () -> ccnue.ui.GamePanel.setAnswersLeft(Arrays.asList(sn).indexOf(sc.getValueString()) == 1);
+      ap.run(); prefsApply.add(ap); sc.addPropertyChangeListener(e -> ap.run());
     }
     // ---- Graphics (Mark, 17 Dec 2026: "can we disable some options, like the more intensive graphics on computers that
     // don't have the horsepower"; "not just allow - actually turn off and grey out the option to switch it on"; he chose
@@ -3283,7 +3301,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     String code; try { code = Scenario.parse(t).code; } catch (RuntimeException e) { return false; }
     if (!ccnue.ui.ScenarioBrowser.notYet(code)) return false;
     Integer d = ccnue.ui.ScenarioBrowser.DAYS.get(code);
-    panelFlash(I18n.t("ui.browser.lockedDetail", I18n.t("ui.browser.dayN", d, ccnue.ui.ScenarioBrowser.DAY_DATES.getOrDefault(d, ""))));
+    panelFlash(ccnue.ui.ScenarioBrowser.lockedText(d));
     return true;
   }
   /** Options chosen in the browser for a game set out for its tour and not yet started. */

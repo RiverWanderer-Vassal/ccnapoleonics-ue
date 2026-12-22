@@ -1,0 +1,37 @@
+# Lesson base-10 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders on their own
+97969601: Anführer allein
+
+# rules: Rule book (6th printing), pages 7–8
+47b72d24: Regelheft (6. Druck), Seiten 7–8
+
+# say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.
+a5c766ee: Delaborde ist der Linieninfanterie zugeteilt. Ein Anführer kann auch allein einen Befehl erhalten: Dann <b>löst er sich</b> und zieht ohne die Einheit.
+
+# say: Play <b>Probe Center</b>.
+1b48d6be: Spiele <b>Sondierung Zentrum</b> aus.
+
+# say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
+4f11758b: Klicke Delaborde selbst an, nicht seine Einheit, um nur ihm einen Befehl zu erteilen. Das kostet 1 der 2 Befehle der Karte.
+
+# done: Only the Leader is ordered: the unit stays where it is.
+2e854f3d: Nur der Anführer hat Befehl: Die Einheit bleibt, wo sie ist.
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: Drücke <b>Befehlsvergabe beenden</b>.
+
+# say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
+a489dc88: Ein Anführer zieht bis zu 3 Felder. Ziehe Delaborde auf die Leichte Infanterie: Er wird ihr zugeteilt.
+
+# done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
+01b6e4f4: Ein Anführer darf seine Bewegung in einem Feld mit einer eigenen Einheit beenden und ist ihr von da an zugeteilt.
+
+# say: A Leader on his own does not battle, so with nothing else to move or battle, your turn is over.
+88550514: Ein Anführer allein kämpft nicht; da sonst nichts zu ziehen oder zu kämpfen bleibt, ist dein Zug vorbei.
+
+# say: Order Delaborde on his own again and attach him to the Light Cavalry.
+db9c503d: Erteile Delaborde wieder allein einen Befehl und teile ihn der Leichten Kavallerie zu.
+
+# success: The Light Cavalry now has a Leader: it may ignore 1 flag.
+5666fe3c: Die Leichte Kavallerie hat jetzt einen Anführer: Sie darf 1 Flagge ignorieren.

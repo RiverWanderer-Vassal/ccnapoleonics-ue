@@ -1,0 +1,73 @@
+# Lesson epic-02 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards and their section
+bb02f52a: Tactiekkaarten en hun sectie
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: De module gebruiken: EPIC met 2 spelers
+
+# say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
+7e9c29d7: <b>Bajonetcharge</b> is een <b>tactiekkaart</b>: hij noemt geen sectie, dus je kiest er een als je hem speelt. Klik erop:
+
+# say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
+6ad4c3c3: hij komt omhoog, met onderaan een knop voor elke sectie (beweeg over een knop voor de naam). Klik op de knop
+
+# say: <b>Center</b> button.
+6d5f318c: <b>Centrum</b>.
+
+# done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
+bcf52e8a: Bajonetcharge gaat naar je centrum. Klik je op de opgetilde kaart zelf, niet op een knop, dan gaat hij terug naar je hand.
+
+# say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
+828fba79: Een tactiekkaart in het koeriersrek speel je op dezelfde manier. Klik op <b>Cavaleriecharge</b>: hij komt omhoog met zijn sectie-
+
+# say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
+15a6aa31: knoppen, alleen voor de secties waar hij nog heen mag (niet het centrum: daar ligt Bajonetcharge). Klik op de knop
+
+# say: <b>Right Flank</b> button.
+0a448953: <b>Rechterflank</b>.
+
+# done: Two Tactic cards, each in its own section.
+20ead788: Twee tactiekkaarten, elk in een eigen sectie.
+
+# say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
+ec1a4243: Bajonetcharge geeft een bevel aan hoogstens 4 infanterie-eenheden, en je centrum heeft er 3; Cavaleriecharge aan hoogstens 4 cavalerie-eenheden, en je
+
+# say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
+224296e7: rechterflank heeft er 2. Kan een kaart elke eenheid een bevel geven die hij mag, dan geeft de module die bevelen voor je en gaat
+
+# say: straight on: the ordered units are marked, and movement has begun.
+5bae96ba: meteen door: de bevolen eenheden zijn gemarkeerd, en de beweging is begonnen.
+
+# say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
+a3bf7b27: Verplaats een van de linie-infanterie-eenheden en de zware cavalerie naar voren, in willekeurige volgorde, en druk dan op
+
+# say: <b>Finish movement</b>.
+c5a5efcb: <b>Beweging beëindigen</b>.
+
+# done: The turn ends, and the Austrians play theirs.
+2fb2d9e9: De beurt eindigt, en de Oostenrijkers spelen de hunne.
+
+# say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
+005ed078: Nog een manier van spelen: de kaart uit het koeriersrek mag <b>eerst</b> komen. Klik aan het begin van een beurt op een kaart in het
+
+# say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
+de335721: koeriersrek voordat je je hand aanraakt (een tactiekkaart toont zijn sectieknoppen, zoals eerder); speel dan een kaart
+
+# say: from your hand. The module lights only the hand cards that may go with it.
+fd37cae6: uit je hand. De module laat alleen de handkaarten oplichten die erbij mogen.
+
+# say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
+0a9a0fe8: Begin deze beurt opnieuw, andersom: neem eerst <b>Cavaleriecharge</b> uit het koeriersrek, voor je
+
+# say: <b>Left Flank</b>, then play a card from your hand.
+fcd759f1: <b>Linkerflank</b>, en speel dan een kaart uit je hand.
+
+# hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
+6ff14ea5: Klik op Cavaleriecharge in het koeriersrek en dan op de knop Linkerflank onderaan.
+
+# hint: Then click a lit card in your hand twice to play it.
+807b95e2: Klik dan twee keer op een oplichtende kaart in je hand om hem te spelen.
+
+# success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.
+6f1f6060: In welke volgorde je je twee kaarten neemt, kies je zelf; de module vraagt de sectie van elke kaart wanneer je hem speelt.

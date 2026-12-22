@@ -1,0 +1,31 @@
+# Lesson module-08 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Saving, logs and reports
+e5c370d4: Gemte spil, logge og rapporter
+
+# rules: Using the module
+f7505ee2: Brug af modulet
+
+# say: You never need to save by hand. Every game is <b>logged as it goes</b>, in your Documents folder under <i>C&amp;C Ultimate Edition for Vassal › Napoleonics</i>, one folder for each battle and game: the log, the chat, the battle report and pictures.
+62589116: Du behøver aldrig gemme i hånden. Hvert spil <b>logges undervejs</b> i din Dokumenter-mappe under <i>C&amp;C Ultimate Edition for Vassal › Napoleonics</i>, én mappe for hvert slag og spil: loggen, chatten, slagrapporten og billeder.
+
+# say: In a game, <b>Save and exit…</b> saves the game, a picture of the battlefield and a battle report beside the log, then closes it.
+3e56834f: I et spil gemmer <b>Gem og afslut…</b> spillet, et billede af slagmarken og en slagrapport ved siden af loggen og lukker det så.
+
+# say: <b>Open a file</b> opens any saved game or log. A log can be played through step by step, to see how a battle went. Games saved with the older Vassal modules (v4 and v5.1) can be converted from the File menu.
+5fcbf926: <b>Åbn en fil</b> åbner ethvert gemt spil eller enhver log. En log kan afspilles trin for trin for at se, hvordan et slag gik. Spil gemt med de ældre Vassal-moduler (v4 og v5.1) kan konverteres fra menuen Fil.
+
+# say: <b>Report a game</b> turns a finished game into a battle report: the result, the story of the battle and pictures. Open it now.
+af65aff1: <b>Spilrapport</b> gør et afsluttet spil til en slagrapport: resultatet, historien om slaget og billeder. Åbn den nu.
+
+# todo: Click <b>Report a game</b>, lit in the window.
+d6b0c4d8: Klik på <b>Spilrapport</b>, der er oplyst i vinduet.
+
+# done: Choose a finished game to report, or close it for now.
+1fb654f8: Vælg et afsluttet spil at rapportere, eller luk den for nu.
+
+# say: Open <b>Report a game</b> once more, then press <b>Finish</b>.
+20625e0f: Åbn <b>Spilrapport</b> en gang til, og tryk så på <b>Afslut</b>.
+
+# success: Your games are kept, and easy to share.
+46f2b2f8: Dine spil gemmes og er nemme at dele.

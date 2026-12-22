@@ -1,0 +1,85 @@
+# Lesson gmt-04 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards on your turn
+babb05e3: Karty Taktyka w twojej turze
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Korzystanie z modułu: Generals, Marshals & Tacticians
+
+# say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
+b5a25017: Twoje <b>karty Taktyka</b> leżą na ręce obok kart rozkazu. Każda armia zaczyna z tyloma, ile wynosi
+
+# say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
+38ffe1b5: współczynnik Taktyka jej dowódcy (dziennik bitwy pokazuje ich rozdanie). Twoja ręka liczy je pod <b>Taktycy</b>, a
+
+# say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
+db721cfe: ręka wroga pokazuje, ile ich ma. Najedź na jedną, by ją przeczytać: oznaczenie na każdej karcie mówi, kiedy można ją zagrać.
+
+# say: You may play as many as you like in a turn, but only one on any unit or Leader.
+699fc8ff: W turze możesz zagrać ich dowolnie wiele, ale tylko jedną na daną jednostkę lub dowódcę.
+
+# say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
+4fb7f4a1: Zagraj <b>Sondowanie w centrum</b>, wydaj rozkaz <b>piechocie liniowej z Neyem</b> i <b>artylerii pieszej</b>, a potem naciśnij <b>Zakończ
+
+# say: ordering</b>.
+77fb2169: rozkazy</b>.
+
+# done: The module stops: you hold a card that may be played on an ordered unit now.
+2df73e81: Moduł się zatrzymuje: masz kartę, którą można teraz zagrać na jednostkę z rozkazem.
+
+# say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
+8e3abc63: <b>Dowódca piechoty naprzód</b> pozwala jednostce piechoty z rozkazem i z dowódcą przejść 1 heks dalej i nadal walczyć.
+
+# say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
+b6c68c66: Kliknij ją na ręce: wziąć ją może tylko piechota liniowa z Neyem, więc trafia tam. (<b>Bez karty Taktyka</b> zachowałoby
+
+# say: it for later.)
+20cd8067: ją na później.)
+
+# done: The card lies on the unit for the rest of the turn.
+dcbb5ee4: Karta leży na jednostce do końca tury.
+
+# say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
+c4985970: Przesuń piechotę liniową z Neyem o <b>2 heksy</b>, obok brytyjskiej piechoty liniowej przed nią. Potem naciśnij <b>Zakończ
+
+# say: movement</b>: the artillery stays where it is.
+be6ab4f3: ruch</b>: artyleria zostaje na miejscu.
+
+# say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
+e5972578: Niektóre karty zagrywa się, gdy jednostka walczy. Ostrzelaj <b>artylerią pieszą</b> brytyjską piechotę liniową na
+
+# say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
+6464369a: <b>prawym</b> skrzydle: przed rzutem moduł proponuje <b>Premia bojowa artylerii</b>. Kliknij ją na ręce: bateria
+
+# say: rolls 1 more die.
+2f7b8fc4: rzuca 1 kością więcej.
+
+# say: Now battle with the Line Infantry, and take the ground if you win it.
+799067de: Teraz walcz piechotą liniową i zajmij teren, jeśli wygrasz.
+
+# say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
+77b47a5a: Tura się kończy, a ty nadal masz <b>Kawaleria naprzód</b>: moduł otwiera okno końca tury (następna lekcja
+
+# say: shows what it is for). Press <b>Draw and end turn</b>.
+988116e2: pokazuje, do czego służy). Naciśnij <b>Dobierz i zakończ turę</b>.
+
+# done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
+5a51a04f: Sondowanie w centrum nie dobiera karty Taktyka. Karta Zwiad, Élan, Dowodzenie, Zebranie sił, Na białą broń! i La Grande
+
+# done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
+3646be0b: Manoeuvre dobierają po jednej na koniec twojej tury (Élan: obaj gracze). Zagrana karta nie jest zastępowana aż do tej chwili.
+
+# say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
+9d92e2ca: Tym razem rozegraj turę z kartą <b>Zwiad w centrum</b>: wydaj rozkaz piechocie liniowej z Neyem, daj jej <b>Dowódca piechoty
+
+# say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
+37cd6db6: naprzód</b>, walcz i naciśnij <b>Dobierz i zakończ turę</b>: tym razem dochodzi karta Taktyka.
+
+# hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
+b0d71631: Zwiad w centrum wydaje rozkaz 1 jednostce: tej z Neyem. Kliknij Dowódca piechoty naprzód, gdy moduł zapyta.
+
+# hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
+0b796d10: Na koniec tury naciśnij Dobierz i zakończ turę, a potem zatrzymaj jedną z dwóch kart rozkazu dobranych przez Zwiad.
+
+# success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
+b219d4a3: Uważaj na pauzy modułu: każda to chwila, w której możesz zagrać swoją kartę Taktyka.

@@ -1,0 +1,58 @@
+# Lesson gb-03 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The first edition
+7f230cb8: De eerste editie
+
+# rules: Using the module: Grand Battles
+e026c82e: De module gebruiken: Grand Battles
+
+# say: This battle is played under the Grand Battles <b>first edition</b> rules: in the scenario browser, <b>Edition</b>
+1da17bd8: Deze slag wordt gespeeld volgens de regels van de <b>eerste editie</b> van Grand Battles: in de scenariokiezer kiest <b>Editie</b>
+
+# say: chooses them before the game starts, and the log says so at the start. You are again the French <b>Centre Corps
+d3870a4d: ze voordat het spel begint, en het log meldt het bij de start. Je bent weer de Franse <b>korpscommandant
+
+# say: Commander</b>, and this turn the Commander in Chief gave you <b>Scout Center</b> from the Courier Rack.
+c3094519: midden</b>, en deze beurt gaf de opperbevelhebber je <b>Verkenning Centrum</b> uit het koeriersrek.
+
+# say: Under the first edition you may play one of <b>your own</b> cards in its place; his card is then discarded. Or keep
+5e16eda9: Volgens de eerste editie mag je in plaats daarvan een van <b>je eigen</b> kaarten spelen; zijn kaart wordt dan afgelegd. Of houd
+
+# say: his card with <b>None of my own</b>. Your own card is worth taking when it orders more, like <b>Assault Center</b>.
+40e8cdd5: zijn kaart met <b>Geen eigen</b>. Je eigen kaart is de moeite waard als hij meer bevelen geeft, zoals <b>Bestorming Centrum</b>.
+
+# todo: Click <b>Assault Center</b> in your own hand, then choose its half.
+48e72e55: Klik op <b>Bestorming Centrum</b> in je eigen hand en kies dan de helft.
+
+# done: The log says your card replaces the Commander in Chief's. A Corps Commander given no card, and with none of his own,
+d6b59cfe: Het log zegt dat je kaart die van de opperbevelhebber vervangt. Een korpscommandant die geen kaart kreeg en zelf geen heeft,
+
+# done: may roll the two initiative dice instead, as in the first edition rule book.
+5fc632f4: mag in plaats daarvan de twee initiatiefdobbelstenen gooien, zoals in het regelboek van de eerste editie.
+
+# say: Order your units in that half, then press <b>Done ordering</b>.
+9b2e13da: Geef je eenheden in die helft een bevel en druk dan op <b>Klaar met bevelen</b>.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Geef de eenheden die je wilt in je helft een bevel en druk dan op <b>Klaar met bevelen</b>.
+
+# say: Move your units, then press <b>Finished: over to the Commander in Chief</b>.
+8b93a73d: Verplaats je eenheden en druk dan op <b>Klaar: door naar de opperbevelhebber</b>.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Verplaats minstens één van je eenheden en druk dan op <b>Klaar: door naar de opperbevelhebber</b>.
+
+# done: That is the first edition's choice. Everything else you play as in the second edition lessons.
+06b8a2f1: Dat is de keuze van de eerste editie. Al het andere speel je zoals in de lessen over de tweede editie.
+
+# say: This time keep the Commander in Chief's card or play your own, as you like: order, move a unit, then press <b>Finished</b>.
+fdaa1a1d: Houd deze keer de kaart van de opperbevelhebber of speel je eigen kaart, zoals je wilt: geef bevelen, verplaats een eenheid en druk dan op <b>Klaar</b>.
+
+# hint: Click one of your own cards to play it instead, or press None of my own to keep his.
+500e7c2c: Klik op een van je eigen kaarten om die in plaats daarvan te spelen, of druk op Geen eigen om de zijne te houden.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Klaar met bevelen, verplaats een eenheid, en dan Klaar.
+
+# success: You know the first edition's own-card choice.
+7fb1c688: Je kent de keuze voor een eigen kaart uit de eerste editie.

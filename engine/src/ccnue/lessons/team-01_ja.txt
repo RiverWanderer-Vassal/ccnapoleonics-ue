@@ -1,0 +1,94 @@
+# Lesson team-01 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Setting up a team game
+8fa81cff: チーム戦の準備
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: モジュールの使い方：4～8人用EPIC
+
+# say: EPIC battles can be played by a <b>team</b> on each side: 4, 6 or 8 players. This course shows what the module
+9feeef76: EPICの戦闘は、各陣営を<b>チーム</b>（4人、6人、8人）でプレイできます。このコースでは、モジュールが各席で
+
+# say: does for each seat; it assumes the "EPIC with 2 players" course. Start in the scenario browser: show the EPIC
+2d9ff40b: 何をするかを見ていきます。「2人用EPIC」コースを終えている前提です。シナリオブラウザから始めます：EPICの
+
+# say: battles only, then click one of them.
+0664b00c: 戦闘だけを表示し、そのどれかをクリックしてください。
+
+# todo: In the <b>Format</b> bar above the list, click <b>EPIC</b>, then click any battle in the list.
+be60b8f5: リストの上の<b>形式</b>バーで<b>EPIC</b>をクリックし、リストのどれかの戦闘をクリックしてください。
+
+# done: An EPIC battle is chosen: the <b>Players</b> box on the right now offers team play.
+5a13ee7a: EPICの戦闘が選ばれました：右側の<b>プレイヤー</b>欄でチーム戦を選べるようになりました。
+
+# say: <b>Players</b> sets the size of the table. With <b>4 players</b> each side has a <b>Commander in Chief</b>, who holds
+3559b65b: <b>プレイヤー</b>で卓の人数を決めます。<b>4人</b>では、各陣営に命令カードを持つ<b>総司令官</b>と、
+
+# say: the Command cards, and one <b>sub-commander</b>. Each turn the Commander in Chief plays one of his two cards and
+ad66a941: <b>副司令官</b>が1人ずついます。毎ターン、総司令官は2枚のカードの1枚をプレイし、もう1枚を副司令官に
+
+# say: gives the other to his sub-commander, who orders, moves and battles with it.
+bddce513: 渡します。副司令官はそのカードで命令、移動、戦闘を行います。
+
+# todo: Open the <b>Players</b> list and choose <b>4 players</b>.
+15c2cac1: <b>プレイヤー</b>リストを開き、<b>4人</b>を選んでください。
+
+# done: Hover over the list for a reminder of what each table size means.
+789d3725: リストにマウスを重ねると、各人数の意味を確認できます。
+
+# say: With <b>6 players</b> each side has three <b>Corps Commanders</b>' seats, one for each section, and the Commander in
+1cad71c8: <b>6人</b>では、各陣営にセクションごとに1つ、計3つの<b>軍団長</b>の席があり、総司令官は1つの
+
+# say: Chief commands one section himself: <b>CIC commands</b>, beside the list, says which (the Center unless you choose
+bda9885c: セクションを自ら指揮します：リストの横の<b>総司令官の担当</b>がどれかを示します（別のものを選ばなければ中央）。
+
+# say: another). With <b>8 players</b> each section has its own Corps Commander and the Commander in Chief only hands out
+efacecee: <b>8人</b>では、各セクションに専任の軍団長がつき、総司令官はカードを配るだけに
+
+# say: the cards.
+9af6b0b7: なります。
+
+# todo: Choose <b>6 players</b> in the <b>Players</b> list and look at <b>CIC commands</b> beside it.
+f937a955: <b>プレイヤー</b>リストで<b>6人</b>を選び、その横の<b>総司令官の担当</b>を見てください。
+
+# say: <b>Seat</b> is the seat you take yourself: Commander in Chief, or one of the commanders. A seat that nobody takes is
+07f4d78b: <b>担当</b>は自分が座る席です：総司令官か、指揮官の誰かです。誰も座らない席は
+
+# say: played by the Commander in Chief, so a team of two can play a six-player battle.
+ac83cb5d: 総司令官がプレイするので、2人のチームでも6人用の戦闘をプレイできます。
+
+# todo: Open the <b>Seat</b> list and choose a seat.
+790d2474: <b>担当</b>リストを開き、席を選んでください。
+
+# say: For a team, choose <b>Real-time</b> on the <b>Where</b> row before you start: the battle opens on the server in a
+1ee29692: チームでプレイするなら、始める前に<b>場所</b>の行で<b>リアルタイム</b>を選んでください：戦闘はサーバー上の、
+
+# say: room named for it. The other players choose <b>More… › Join a game…</b>, then take a free seat: Vassal lists the
+fa467ae8: その戦闘名のルームで開きます。ほかのプレイヤーは<b>その他… › ゲームに参加…</b>を選び、空いている席に着きます：Vassalは
+
+# say: seats by name, such as <i>French Left Corps Commander</i>.
+ad033c1b: <i>French Left Corps Commander</i>のように、席を名前で一覧表示します。
+
+# say: When a team game starts, the <b>Commander's Guide</b> opens: who sits where, what the Commander in Chief may say to
+0e83dc11: チーム戦が始まると<b>指揮官ガイド</b>が開きます：誰がどこに座るか、総司令官が指揮官たちに何を伝えてよいか、
+
+# say: his commanders, and how to talk in Vassal without the enemy reading it. It is always under <b>More…</b> above the
+fcff6f82: 敵に読まれずにVassalで話す方法が書いてあります。いつでも戦場の上の<b>その他…</b>にあります。
+
+# say: battlefield. In <b>More… › Seats</b> a player can take an empty seat on his side for a while, and come back to his own.
+3d26e209: <b>その他… › 席</b>では、自陣営の空いた席にしばらく座り、自分の席に戻ることができます。
+
+# say: Set up an EPIC battle for <b>8 players</b> and take the seat of a <b>Corps Commander</b>. Then press <b>Finish</b>:
+d4206a4b: <b>8人</b>用のEPIC戦闘を準備し、<b>軍団長</b>の席を選んでください。それから<b>終了</b>を押してください：
+
+# say: there is no need to start it.
+bcb1b792: 戦闘を始める必要はありません。
+
+# hint: Show the EPIC battles only, click one, then choose 8 players in the Players list.
+864448ce: EPICの戦闘だけを表示して1つクリックし、プレイヤーリストで8人を選びます。
+
+# hint: The Seat list is under the Players list.
+6a5f8410: 担当リストはプレイヤーリストの下にあります。
+
+# success: You can set up a team game and choose your own seat.
+fd879cbf: チーム戦を準備し、自分の席を選べるようになりました。

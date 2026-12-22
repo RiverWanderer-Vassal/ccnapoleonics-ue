@@ -1,0 +1,82 @@
+# Lesson team-02 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Commander in Chief
+246bb041: Der Oberbefehlshaber
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Das Modul benutzen: EPIC mit 4 bis 8 Spielern
+
+# say: A game for 4 players: each side has a Commander in Chief and a sub-commander. You are the French <b>Commander in
+ee1ba7ab: Eine Partie für 4 Spieler: Jede Seite hat einen Oberbefehlshaber und einen Korpskommandeur. Du bist der französische <b>Ober-
+
+# say: Chief</b>. The hand is yours alone: your sub-commander sees only the backs of your cards. The Courier Rack is
+d66f47db: befehlshaber</b>. Die Hand gehört dir allein: Dein Korpskommandeur sieht nur die Rückseiten deiner Karten. Die Kurierleiste ist
+
+# say: shared, as with 2 players.
+4b8c3b8f: gemeinsam, wie bei 2 Spielern.
+
+# say: You play two cards, exactly as with 2 players. Play <b>Probe Left Flank</b> from your hand.
+110227a9: Du spielst zwei Karten, genau wie bei 2 Spielern. Spiele <b>Sondierung Linke Flanke</b> von deiner Hand aus.
+
+# done: Now the second card.
+4010d32b: Jetzt die zweite Karte.
+
+# say: Take <b>Probe Right Flank</b> from the Courier Rack.
+84038edc: Nimm <b>Sondierung Rechte Flanke</b> von der Kurierleiste.
+
+# say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
+a98dd2b5: Bevor du die Karten verteilst, darfst du in diesem Zug mit <b>einem</b> Kommandeur sprechen, ohne dass der Feind zuhört (der
+
+# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
+45f8dbd7: Leitfaden für Kommandeure sagt, wie). <b>Besuch …</b> unter den Aktionsknöpfen protokolliert, mit wem du sprichst, damit die anderen wissen,
+
+# say: their cards came without a word. Press it and choose your sub-commander.
+c7e4f633: dass ihre Karten ohne ein Wort kamen. Drücke ihn und wähle deinen Korpskommandeur.
+
+# done: The log says you rode to your Corps Commander this turn.
+ff265195: Das Protokoll sagt, dass du in diesem Zug zu deinem Korpskommandeur geritten bist.
+
+# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
+d182ee43: Verteile jetzt die Karten: Die Knöpfe sagen, welche Karte du spielst und welche an deinen Korpskommandeur geht. Eine Karte, die
+
+# say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
+ddbc4884: mehreren Abschnitten zugleich Befehle erteilt (etwa Gewaltsame Aufklärung), wird nie abgegeben: Der Oberbefehlshaber spielt sie.
+
+# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+d9af0850: Drücke einen der beiden Knöpfe <b>… spielen, … abgeben</b>: Die abgegebene Karte geht an deinen Korpskommandeur.
+
+# done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
+0c81ab85: Das Protokoll sagt, wer welche Karte spielt. Fahre später im Zug mit der Maus über eine Einheit: Sie sagt, wessen Karte ihr Befehl erteilt hat.
+
+# say: Each card is ordered by its holder, yours first. A seat nobody holds is played by the Commander in Chief, as here:
+8bb757cf: Mit jeder Karte erteilt ihr Inhaber Befehle, deine zuerst. Einen Platz, den niemand einnimmt, spielt der Oberbefehlshaber, wie hier:
+
+# say: you also give your sub-commander's orders. A second click on a unit takes its order back.
+92452f08: Du erteilst auch die Befehle deines Korpskommandeurs. Ein zweiter Klick auf eine Einheit nimmt ihren Befehl zurück.
+
+# todo: Order <b>2</b> units for each card, pressing <b>Done ordering</b> after each card.
+922b38fd: Erteile mit jeder Karte <b>2</b> Einheiten Befehle und drücke nach jeder Karte <b>Befehlsvergabe beenden</b>.
+
+# say: Movement is for every seat at once, each commander with his own units. Your sub-commander presses
+a14ade0e: Die Bewegung gilt für alle Plätze gleichzeitig, jeder Kommandeur mit seinen eigenen Einheiten. Dein Korpskommandeur drückt
+
+# say: <b>Finished</b> when his units have moved; the Commander in Chief ends the phase with <b>Finish movement</b>.
+010b0cb4: <b>Fertig</b>, wenn seine Einheiten gezogen haben; der Oberbefehlshaber beendet die Phase mit <b>Bewegung beenden</b>.
+
+# todo: Move a unit in each flank, then press <b>Finish movement</b>.
+a80a18cb: Ziehe eine Einheit auf jeder Flanke, dann drücke <b>Bewegung beenden</b>.
+
+# done: No enemy is in reach, so the turn ends. The British team plays its turn the same way.
+b5373e96: Kein Feind ist in Reichweite, also endet der Zug. Das britische Team spielt seinen Zug genauso.
+
+# say: Your turn as Commander in Chief: play two cards, hand one to your sub-commander, then order and move.
+18037c72: Dein Zug als Oberbefehlshaber: Spiele zwei Karten, gib eine an deinen Korpskommandeur ab, dann erteile Befehle und ziehe.
+
+# hint: A hand card first (two clicks), then a lit card on the Courier Rack.
+8afdd108: Zuerst eine Handkarte (zwei Klicks), dann eine hervorgehobene Karte der Kurierleiste.
+
+# hint: Then the two buttons: which card you play, which you give.
+6bc36239: Dann die zwei Knöpfe: welche Karte du spielst, welche du abgibst.
+
+# success: That is the Commander in Chief's turn: choose two cards, give one away, and end each phase.
+0771a285: Das ist der Zug des Oberbefehlshabers: zwei Karten wählen, eine abgeben und jede Phase beenden.

@@ -1,0 +1,61 @@
+# Lesson army-01 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Spanish: Guerrilla counters
+3bd045d6: De Spanjaarden: guerrillafiches
+
+# rules: Using the module: Army expansions
+1227c65a: De module gebruiken: legeruitbreidingen
+
+# say: Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
+8786a21c: Elke legeruitbreiding voegt eigen regels toe, en de module speelt ze voor je: deze cursus laat zien waar ze
+
+# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
+7972a28a: in een spel opduiken. Eerst de <b>Spanjaarden</b>: zij hebben <b>guerrillafiches</b>, naast het slagveld bij de
+
+# say: other counters (hover over one to see it large).
+de82e0bf: andere fiches (beweeg erover om er een groot te zien).
+
+# say: The French move first, and have played <b>Probe Center</b>. Before any unit is ordered, the module asks whether you
+d752bb3d: De Fransen zetten eerst en hebben <b>Aftasten Centrum</b> gespeeld. Voordat een eenheid een bevel krijgt, vraagt de module of je
+
+# say: answer it with a Guerrilla counter. Press <b>Guerrilla Action</b>. (<b>Let it pass</b> keeps the counter.)
+bb6a8b98: antwoordt met een guerrillafiche. Druk op <b>Guerrilla-actie</b>. (<b>Laten passeren</b> houdt het fiche.)
+
+# done: The French roll 1 die against it: a sabre foils the Guerrilla Action and the card is carried out; anything else
+6fb37d60: De Fransen gooien er 1 dobbelsteen tegen: een sabel verijdelt de guerrilla-actie en de kaart wordt uitgevoerd; al het andere
+
+# done: stops it, so the card orders nothing and the French turn is over. Either way the counter is spent.
+b78b64d8: houdt haar tegen, dus de kaart geeft geen bevelen en de Franse beurt is voorbij. Hoe dan ook is het fiche gebruikt.
+
+# say: The die stopped the French card: their turn is over, and yours begins. Play <b>Scout Left Flank</b>, order the
+76722e71: De dobbelsteen hield de Franse kaart tegen: hun beurt is voorbij en de jouwe begint. Speel <b>Verkenning Linkerflank</b>, geef de
+
+# say: <b>Light Infantry</b> in your Left Flank, and press <b>Done ordering</b>.
+b5b577d4: <b>lichte infanterie</b> op je linkerflank een bevel en druk op <b>Klaar met bevelen</b>.
+
+# say: Move the Light Infantry forward if you like, then finish movement and combat.
+7fc04d73: Verplaats de lichte infanterie naar voren als je wilt, en beëindig dan beweging en gevecht.
+
+# say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
+a862f514: Met een Spaanse <b>Verkenning</b>-kaart mag je een nieuw guerrillafiche nemen: je trekt dan één bevelkaart in plaats van twee om uit te
+
+# say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
+c1aaa645: kiezen. Druk op <b>Guerrilla-actie</b> om het fiche te nemen. (<b>Twee kaarten trekken</b> is de gewone Verkenning.)
+
+# done: You hold two counters again: the battle log says so.
+ec550ccc: Je hebt weer twee fiches: het gevechtslog zegt het.
+
+# say: The French have played their next card, and the module asks again: answer it as you like.
+e849d148: De Fransen hebben hun volgende kaart gespeeld, en de module vraagt het opnieuw: antwoord zoals je wilt.
+
+# say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
+b867a5ba: Begin opnieuw, en laat deze keer de Franse kaart passeren. Houd dan de volgende Franse kaart tegen met een guerrillafiche.
+
+# hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
+c1e8a4a5: De module vraagt het na elke gespeelde Franse kaart: druk op Guerrilla-actie of Laten passeren.
+
+# hint: A sabre on the French die foils the Guerrilla Action, and the counter is spent.
+29fc59b6: Een sabel op de Franse dobbelsteen verijdelt de guerrilla-actie, en het fiche is gebruikt.
+
+# success: The Spanish fight on two fronts: their battle line and the guerrillas behind the French.
+a0dc3054: De Spanjaarden vechten aan twee fronten: hun slaglinie en de guerrilla's achter de Fransen.

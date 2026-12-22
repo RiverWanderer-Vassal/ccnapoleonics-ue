@@ -1,0 +1,52 @@
+# Lesson army-02 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Russians: Mother Russia
+6ae50d25: ロシア軍：母なるロシア
+
+# rules: Using the module: Army expansions
+1227c65a: モジュールの使い方：軍拡張
+
+# say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
+6d6bcdc9: <b>ロシア軍</b>は<b>母なるロシア</b>で戦闘を始めます：最初のターンの前に、持っている命令カード1枚につき
+
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
+eef1566d: ダイスを1個振り、各ダイスが軍を強化します。モジュールがすでに振りました：ダイスはダイストレイにあります。
+
+# say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
+daa7b68d: 使う順番は自分で選びます。<b>歩兵</b>のダイスは、戦列歩兵ユニット1つに欠けている4つ目のブロックを与えます：
+
+# say: <b>Infantry die</b>.
+fb3dd4cc: <b>歩兵のダイス</b>を押してください。
+
+# say: The Line Infantry units that may take the block are lit: click one. It is an ordinary block. The unit's
+2604f1f3: ブロックを受けられる戦列歩兵ユニットが光っています：1つをクリックしてください。これは通常のブロックです。ユニットの
+
+# say: <b>Paper Strength</b> marker shows it may be restored to four blocks, not three.
+85788ecb: <b>Paper Strength</b>マーカーは、3つでなく4つのブロックまで回復できることを示します。
+
+# say: An <b>Artillery</b> die gives a battery a block: press <b>Artillery die</b>, then click your Foot Artillery.
+a24a3707: <b>砲兵</b>のダイスは砲兵隊にブロックを1つ与えます：<b>砲兵のダイス</b>を押し、自分の徒歩砲兵をクリックしてください。
+
+# say: A <b>Flag</b> die is yours to choose. A <b>Cavalry</b> die would put a <b>Cossack</b> unit in an empty hex next to a
+ceb4f18c: <b>旗</b>のダイスは何にするか自分で選べます。<b>騎兵</b>のダイスなら<b>コサック騎兵</b>ユニットを、ロシア軍ユニットに隣接する空きヘクスに置き、
+
+# say: Russian unit, and a <b>Sabre</b> fortifies a hex with field works. Press <b>Flag die</b>, choose <b>Cossack unit</b>,
+94d0a2f6: <b>サーベル</b>ならヘクス1つを野戦築城で強化します。<b>旗のダイス</b>を押し、<b>コサック騎兵ユニット</b>を選び、
+
+# say: then click one of the lit hexes.
+ce259a45: 光っているヘクスの1つをクリックしてください。
+
+# say: One die is left, another Infantry die, so the module asks for its unit at once: click a Line Infantry unit.
+ac21e970: 残るダイスは1個、もう1つの歩兵のダイスなので、モジュールはすぐにユニットを尋ねます：戦列歩兵ユニットをクリックしてください。
+
+# done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
+dc5b38f4: ダイスを使い終え、手札が配られました：戦闘開始です。母なるロシアで得たものは戦闘ログに記録されます。
+
+# say: Roll Mother Russia again (fresh dice) and use every die.
+ce0f1628: 母なるロシアをもう一度振り（新しいダイス）、すべてのダイスを使ってください。
+
+# hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
+02f5d570: ダイスのボタンを押し、光ったユニットかヘクスをクリックしてください。旗のダイスはまず何にするかを尋ねます。
+
+# success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
+4cef5b0f: 母なるロシア：ロシア軍の戦闘はいつも少し強く、毎回少しずつ違う形で始まります。

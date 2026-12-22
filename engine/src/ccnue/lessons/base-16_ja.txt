@@ -1,0 +1,31 @@
+# Lesson base-16 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: command
+d716f469: 戦術カード：指揮
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: ルールブック（第6刷）、25～27ページ
+
+# say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.
+241eb3f3: イギリス軍は<b>中央偵察攻撃</b>をプレイし、何もしませんでした。戦術カードには指揮に関するものもあります：誰に、どのように命令を出せるかです。手札の各カードにマウスを重ねてください。
+
+# say: <b>Counter-attack</b> plays as the card your opponent played last turn, here Probe Center. Play it.
+ac6daea8: <b>逆襲</b>は、前のターンに相手がプレイしたカード（ここでは中央偵察攻撃）としてプレイされます。プレイしてください。
+
+# done: Counter-attack became Probe Center: it orders up to 2 units in your Center section.
+21d92170: 逆襲は中央偵察攻撃になりました：自分の中央セクションのユニット2つまでに命令を出します。
+
+# say: Order your two Line Infantry units in the Center, then press <b>Done ordering</b>.
+0a3b1cb0: 中央の2つの戦列歩兵ユニットに命令を出し、<b>命令終了</b>を押してください。
+
+# say: This lesson is about the cards, so press <b>Finish movement</b>: with no target in reach, your turn then ends.
+8b6105fd: このレッスンはカードについてなので、<b>移動終了</b>を押してください：届く目標がないので、それでターンが終わります。
+
+# done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
+b91d3e39: ほかの指揮用カード：<b>統率</b>はすべての指揮官と、指揮官が付属するユニットに命令を出し、それらのユニットはダイスを1個多く振って戦闘します。<b>強行軍</b>は1つのセクションの歩兵に命令を出し、その多くが2ヘクス移動して戦闘できます。<b>エラン</b>と<b>再集結</b>は指揮値に等しい数のダイスを振ります：エランは出たシンボル1つごとにユニット1つに命令を出し、再集結はブロックを戻します。<b>先制攻撃</b>と<b>補給不足</b>は特別な時点でプレイします：いつかはカードに書いてあります。
+
+# say: Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
+de13e6f4: 統率をプレイしてください：Delabordeと、彼が付属する軽歩兵に命令が出ます。
+
+# success: Leadership puts your Leaders to work.
+18d489c8: 統率で指揮官を働かせられます。

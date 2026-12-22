@@ -1,0 +1,64 @@
+# Lesson base-06 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Melee
+e00694b1: 白兵戦
+
+# rules: Rule book (6th printing), pages 11–12
+2c346349: ルールブック（第6刷）、11～12ページ
+
+# say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+ff973604: 戦列歩兵、軽騎兵、徒歩砲兵に命令が出ています。歩兵と騎兵はそれぞれイギリス軍ユニットに隣接しています。<b>白兵戦</b>では、命令を受けたユニットが隣接するヘクスの敵ユニットを攻撃します。
+
+# say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+84b13db9: 白兵戦では、歩兵と騎兵はブロック1つにつき戦闘ダイスを1個振り、ユニットのカードにあるボーナスを加えます。移動しても白兵戦のダイスは減りません。
+
+# say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+e73fd156: まず、前のレッスンと同じように<b>徒歩砲兵</b>が射撃します：砲兵をクリックし、次に軽騎兵の前にいるイギリス戦列歩兵をクリックします。それから目標の上のダイスをクリックして振ってください。
+
+# done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+af8642d1: 射撃のみ：目標は反撃しません。戦闘した砲兵ユニットは騎兵の白兵戦を支援（諸兵科連合）できないので、下の騎兵は単独で攻撃します。
+
+# say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+57b3d09e: 次は白兵戦です：戦列歩兵ユニットをクリックし、隣接するイギリス戦列歩兵ユニットをクリックして攻撃してください。
+
+# done: The attack is set up: the die on the British unit shows how many dice you will roll.
+035934c9: 攻撃の準備ができました：イギリス軍ユニットの上のダイスが、振るダイスの数を示します。
+
+# say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+4d642a93: 攻撃のダイスを振ってください：イギリス軍ユニットの上のダイスをクリックします（または<b>準備完了：振る</b>を押します）。
+
+# done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+667e10c3: イギリス軍ユニットはヘクスを保持しました：除去も退却もしませんでした。
+
+# say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+a6702cd0: そこで<b>反撃</b>します：白兵戦で攻撃されてヘクスを保持したユニットは、すぐに攻撃側に対して自分の白兵戦ダイスを振ります。<b>続ける</b>を押して、その結果を見てください。
+
+# done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+4c0a2824: 戦列歩兵に対する反撃のダイスが振られました。ユニットにマウスを重ねると、白兵戦のダイスと、それを減らす要因が表示されます。
+
+# say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+a7495f73: 騎兵は射撃を行わず、白兵戦でのみ戦闘します。軽騎兵の前のイギリス戦列歩兵を攻撃し、ダイスを振ってください。
+
+# done: The British unit held its hex, so it battles back.
+3f49171e: イギリス軍ユニットはヘクスを保持したので、反撃します。
+
+# say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+248517ee: <b>続ける</b>を押して、軽騎兵に対するイギリス軍の反撃のダイスを見てください。
+
+# done: It rolled a flag.
+ca73f6e2: 旗が出ました。
+
+# say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+ab9f3c31: 旗により、軽騎兵は自軍のベースラインの方へ1ヘクス退却します。光っているヘクスのどれかをクリックしてください。
+
+# done: Flags and retreats are the next lesson.
+7ff4a931: 旗と退却は次のレッスンです。
+
+# say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+089c06c3: 命令を受けたユニットに戦闘できる相手がいなくなると、戦闘は終わり、ターンも終わります。そうでなければ、終わったら<b>戦闘終了</b>を押してください。
+
+# say: Attack again with both units, and remove at least 1 block from each British unit.
+f43cd075: もう一度両方のユニットで攻撃し、それぞれのイギリス軍ユニットからブロックを1つ以上取り除いてください。
+
+# success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.
+5ea2d084: 両方のイギリス軍ユニットがブロックを失いました。白兵戦では、命中を多く出した側がたいてい勝ちます。

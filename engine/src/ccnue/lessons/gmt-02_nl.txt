@@ -1,0 +1,67 @@
+# Lesson gmt-02 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Garrisons and the Grand Battery
+13330bd5: Garnizoenen en de Grote Batterij
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: De module gebruiken: Generals, Marshals & Tacticians
+
+# say: With the <b>Generals, Marshals &amp; Tacticians</b> deck, two rules of that expansion are always in force: the
+1d012fc8: Met de stapel van <b>Generals, Marshals &amp; Tacticians</b> zijn twee regels van die uitbreiding altijd van kracht: het
+
+# say: <b>Garrison</b> and the <b>Grand Battery</b> (the battle log says so as the game begins). This lesson shows both.
+05e2e2af: <b>Garnizoen</b> en de <b>Grote Batterij</b> (het gevechtslog meldt het bij het begin van het spel). Deze les toont beide.
+
+# say: Play <b>Attack Center</b>: your Center has just three units, so the module orders all of them for you.
+aec11121: Speel <b>Aanval Centrum</b>: je centrum heeft maar drie eenheden, dus de module geeft ze alle drie een bevel voor je.
+
+# done: The Line Infantry in the town and both Foot Artillery batteries are ordered.
+0ec25743: De linie-infanterie in het dorp en beide batterijen voetartillerie hebben een bevel.
+
+# say: Your Line Infantry stands in a <b>town</b>, where it began the turn. Move it <b>1 hex</b> forward out of the town,
+ee3c7966: Je linie-infanterie staat in een <b>dorp</b>, waar ze de beurt begon. Verplaats haar <b>1 hex</b> naar voren, het dorp uit,
+
+# say: to the left, clear of the batteries' line of fire.
+37e4bd21: naar links, buiten de vuurlijn van de batterijen.
+
+# done: As it leaves the town, the module asks whether it leaves a Garrison behind.
+f227c954: Als ze het dorp verlaat, vraagt de module of ze een garnizoen achterlaat.
+
+# say: A <b>Garrison</b> is one block of infantry, from the blocks not in the battle, that holds the building: it never
+b611599f: Een <b>garnizoen</b> is één blok infanterie, uit de blokken die niet in de slag zijn, dat het gebouw bezet houdt: het
+
+# say: moves, battles with 1 die, and still counts for any objective there. The unit that leaves it loses no block. Press
+fee8626d: beweegt nooit, vecht met 1 dobbelsteen en telt nog steeds voor een doel daar. De eenheid die het achterlaat, verliest geen blok. Druk op
+
+# say: <b>Leave a Garrison</b>. (<b>Finish movement</b> would leave none, and end your movement.)
+013b04bc: <b>Laat een garnizoen achter</b>. (<b>Beweging beëindigen</b> laat er geen achter en beëindigt je beweging.)
+
+# done: The Garrison holds the town. A friendly unit that moves in later takes its place.
+f2e515d3: Het garnizoen houdt het dorp. Een eigen eenheid die er later in trekt, neemt zijn plaats in.
+
+# say: The batteries stay where they are: press <b>Finish movement</b>.
+9b841ec7: De batterijen blijven waar ze zijn: druk op <b>Beweging beëindigen</b>.
+
+# say: Two or more ordered batteries in hexes next to each other may fire together as a <b>Grand Battery</b>, all their
+e5c20b41: Twee of meer bevolen batterijen in aangrenzende hexen mogen samen vuren als <b>Grote Batterij</b>, al hun
+
+# say: dice in one roll at one target. Click one battery: the other is ringed in gold. Click it to add it to the Grand
+2a52f2e4: dobbelstenen in één worp op één doel. Klik op een batterij: de andere krijgt een gouden rand. Klik erop om haar aan de Grote
+
+# say: Battery (the panel counts the dice), then click the British Line Infantry ahead of them.
+d733df37: Batterij toe te voegen (het paneel telt de dobbelstenen) en klik dan op de Britse linie-infanterie ervoor.
+
+# done: One roll for both batteries. A battery that moved, or one on a hill behind a friendly unit, cannot join.
+9ebdfa97: Eén worp voor beide batterijen. Een batterij die bewogen heeft, of een op een heuvel achter een eigen eenheid, kan niet meedoen.
+
+# say: Play the turn again: leave a Garrison in the town and fire the two batteries together as a Grand Battery.
+a0517cf4: Speel de beurt opnieuw: laat een garnizoen achter in het dorp en vuur met de twee batterijen samen als Grote Batterij.
+
+# hint: Attack Center orders all three of your Center units. Move the Line Infantry out of the town and press Leave a Garrison.
+7661c76c: Aanval Centrum geeft alle drie je centrumeenheden een bevel. Verplaats de linie-infanterie uit het dorp en druk op Laat een garnizoen achter.
+
+# hint: Click one battery, then the other battery ringed in gold, then the British unit.
+06ae4de6: Klik op een batterij, dan op de andere batterij met de gouden rand, en dan op de Britse eenheid.
+
+# success: Garrisons hold the buildings you leave, and a Grand Battery puts all your guns into one roll.
+b622ad0e: Garnizoenen houden de gebouwen die je verlaat, en een Grote Batterij legt al je kanonnen in één worp.

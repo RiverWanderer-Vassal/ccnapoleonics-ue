@@ -1,0 +1,52 @@
+# Lesson base-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The battlefield
+a77d52dd: Pole bitwy
+
+# rules: Rule book (6th printing), pages 2–6
+3526e04a: Podręcznik zasad (6. druk), s. 2–6
+
+# say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.
+a95e845d: Witaj. Dowodzisz stroną <b>Francja</b> na dole pola bitwy; Brytyjczycy są na górze.
+
+# say: This first lesson is a tour of the battlefield: press <b>Next</b> to continue.
+c4dc568f: Ta pierwsza lekcja to wycieczka po polu bitwy: naciśnij <b>Dalej</b>, by kontynuować.
+
+# say: The dotted section lines divide the battlefield into three <b>sections</b>: Left Flank, Center and Right Flank, from <i>your</i> side of the battlefield.
+51e0664a: Przerywane linie sekcji dzielą pole bitwy na trzy <b>sekcje</b>: lewe skrzydło, centrum i prawe skrzydło, patrząc z <i>twojej</i> strony pola bitwy.
+
+# say: Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
+c1582642: Większość kart rozkazu wydaje rozkazy jednostkom w jednej sekcji, więc sekcja, w której stoi jednostka, decyduje, które karty mogą wydać jej rozkaz.
+
+# say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
+3671318b: To są twoje <b>jednostki</b>. Każda jednostka składa się z bloków: za każde trafienie traci blok i zostaje wyeliminowana, gdy zdjęty zostanie jej ostatni blok.
+
+# say: Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
+51c76a3c: Najedź na dowolną jednostkę, by zobaczyć jej okienko: jej ruch i kości bitewne, którymi rzuca.
+
+# say: These are the British units you face.
+b784629b: To są jednostki brytyjskie, przeciw którym walczysz.
+
+# say: <b>Line Infantry</b> (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
+eb4b7214: <b>Piechota liniowa</b> (tu 4 bloki) porusza się o 1 heks i może walczyć (piechota lekka może zamiast tego poruszyć się o 2 heksy bez walki). Jej ostrzał sięga 2 heksów.
+
+# say: <b>Light Cavalry</b> (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
+ed73cf2f: <b>Lekka kawaleria</b> (tu 4 bloki) porusza się o maksymalnie 3 heksy i może walczyć. Kawaleria nie prowadzi ostrzału: walczy tylko wręcz, z sąsiednią jednostką wroga.
+
+# say: <b>Foot Artillery</b> (3 blocks) has the longest range: up to 5 hexes, with fewer battle dice at longer range.
+7be11b83: <b>Artyleria piesza</b> (3 bloki) ma największy zasięg: do 5 heksów, z mniejszą liczbą kości bitewnych na większy dystans.
+
+# say: These are the <b>Leaders</b>. A Leader in the same hex as a unit is attached to it, and that unit may ignore 1 flag.
+4fc7a78d: To są <b>dowódcy</b>. Dowódca w tym samym heksie co jednostka jest do niej przyłączony, a ta jednostka może zignorować 1 flagę.
+
+# say: <b>Terrain</b> affects movement and combat: here a Hill, two Forest hexes and a Town. Hover over a terrain hex to see its effects.
+fb718135: <b>Teren</b> wpływa na ruch i walkę: tu wzgórze, dwa heksy lasu i miasteczko. Najedź na heks terenu, by zobaczyć jego efekty.
+
+# say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
+cefa28fb: <b>Zwycięstwo:</b> wygrywa strona, która pierwsza zdobędzie liczbę Sztandarów Zwycięstwa wyznaczoną przez scenariusz (tu 4). Zdobywasz 1 Sztandar Zwycięstwa za każdą wyeliminowaną jednostkę lub dowódcę wroga (s. 5 i 16).
+
+# say: The <b>Player Aids</b> button at the bottom right opens the full reference charts.
+4cad0db7: Przycisk <b>Pomoce gracza</b> w prawym dolnym rogu otwiera pełne tabele pomocy.
+
+# say: Hover over the units, the Leaders and the terrain hexes to see their details. Press <b>Finish</b> when you are ready.
+bded8375: Najedź na jednostki, dowódców i heksy terenu, by zobaczyć ich szczegóły. Na koniec naciśnij <b>Zakończ</b>.

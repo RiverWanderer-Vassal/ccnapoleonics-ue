@@ -1,0 +1,19 @@
+# Lesson practice-01 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The best card
+5051a321: 最善のカード
+
+# rules: Practice
+3e15ac78: 練習
+
+# say: Play the card that orders the <b>most units</b> in this position, and order as many units as it allows.
+78a3c119: この局面で<b>最も多くのユニット</b>に命令を出せるカードをプレイし、出せるだけ命令を出してください。
+
+# hint: Count your units in each section. A unit on a section line counts for both sections.
+36047754: 各セクションのユニットを数えましょう。セクション境界線上のユニットは両方に数えます。
+
+# hint: Assault Left orders one unit for each card in your hand, but only in the Left section.
+9c32fa70: 左翼強襲は手札1枚につき1つ命令を出せますが、左翼セクションだけです。
+
+# success: Attack Center: 3 orders, and 3 good units in the Center to use them.
+e59a7b20: 中央攻撃：命令は3つ、それを使える良いユニットが中央に3つ。

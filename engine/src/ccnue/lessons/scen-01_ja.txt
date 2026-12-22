@@ -1,0 +1,37 @@
+# Lesson scen-01 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A battle's own optional rules
+c559130f: 戦闘独自の選択ルール
+
+# rules: Using the module: variants and options
+ab02aa18: モジュールの使い方：バリアントとオプション
+
+# say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+d18fe221: 戦闘の中には、デザイナーの戦闘ノートに由来する独自の<b>選択ルール</b>を持つものがあります：上級ルールや、
+
+# say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+43a799ef: 初めてのプレイヤーにやさしいゲームにする方法です。チェックしない限りオフです。Brad Hurstの<b>Lützen</b>を探してください：
+
+# say: type <i>BH04</i> (its code) in the Search box and click it.
+979ec8bc: 検索ボックスに<i>BH04</i>（そのコード）と入力し、クリックします。
+
+# todo: Search for <i>BH04</i> and click Lützen in the list.
+b50b788a: <i>BH04</i>を検索し、リストのLützenをクリックしてください。
+
+# say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+b629e8ee: 戦闘独自のオプションは<b>ルール</b>欄にあります。Lützenには<b>フランス徴集兵（上級）</b>があります：マウスを重ねると
+
+# say: to read it.
+cde311b5: 内容が読めます。
+
+# say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+d5c71fd2: <b>フランス徴集兵（上級）</b>にチェックを入れ、<b>終了</b>を押してください。実際にこの戦闘をプレイするときは、
+
+# say: off unless both players want it.
+546b9075: 両プレイヤーが望まない限りオフのままにしてください。
+
+# hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+21dc66e4: BH04を検索してLützenをクリックしてください：オプションは右側の「ルール」欄にあります。
+
+# success: A battle's own options: always off until you choose them.
+40883626: 戦闘独自のオプション：選ぶまでは常にオフです。

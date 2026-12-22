@@ -1,0 +1,73 @@
+# Lesson epic-03 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: March Moves
+528a9ce9: Le marce
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Usare il modulo: EPIC a 2 giocatori
+
+# say: Some Command cards carry three <b>Corps Command Stars</b>: the Scout cards, Élan, Leadership and the Take Command
+173a1ea3: Alcune carte Comando portano tre <b>stelle di comando di corpo</b>: le carte Ricognizione, Élan, Leadership e le carte
+
+# say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
+a94045c5: Assumi il comando. Oltre ai propri ordini, una carta così ti permette di attivare fino a <b>3</b> altre unità o Generali nel suo settore per una
+
+# say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
+66dffbf0: <b>Marcia</b>: muovono come al solito, ma non possono combattere, e nessuna può partire accanto al nemico.
+
+# say: Play <b>Scout Center</b> from your hand: click it, then click it again.
+aa75cd8b: Gioca <b>Ricognizione al centro</b> dalla tua mano: fai clic sulla carta, poi di nuovo clic.
+
+# say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
+cf64882c: Prendi <b>Attacco a destra</b> dal Portacarte dei Corrieri: un clic.
+
+# done: Scout Center is ordered first, as it was played first.
+e957af56: Ricognizione al centro dà i suoi ordini per prima, perché è stata giocata per prima.
+
+# say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+d1374cbd: Ricognizione al centro attiva 1 unità: fai clic sulla <b>fanteria leggera</b> del tuo centro, poi premi <b>Attivazioni terminate</b>.
+
+# say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
+02ee8e40: Ora le stelle. Il modulo chiede le unità in Marcia: quelle che possono andare sono evidenziate. Fai clic su <b>3</b> delle unità di fanteria
+
+# say: Infantry units in your Center.
+e43df9d3: di linea del tuo centro.
+
+# done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
+bdd94a70: Tre unità sono attivate per la Marcia. Con meno unità, premi <b>Fatto</b>. È permesso anche non far marciare nessuna: con questo
+
+# done: deck you then draw a Tactician card at the end of the turn instead.
+db5d4373: mazzo peschi invece una carta Tattico alla fine del turno.
+
+# say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
+f816101c: Attacco a destra può attivare entrambe le unità del tuo fianco destro, quindi il modulo le ha attivate per te. Il movimento è
+
+# say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
+a40aacc7: iniziato: muovi in avanti almeno due delle unità attivate, poi premi <b>Termina il movimento</b>. Le unità in marcia possono
+
+# say: move, but they will not battle this turn.
+3c8aa4b4: muovere, ma non combatteranno in questo turno.
+
+# done: Nothing is in reach, so the turn ends. Scout Center lets you draw two Command cards and keep one: the module
+985cc03d: Nulla è a portata, quindi il turno finisce. Ricognizione al centro ti fa pescare due carte Comando e tenerne una: il modulo
+
+# done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
+2699cfaf: chiede quale. Una carta Ricognizione fa pescare anche una carta Tattico: la prossima lezione riguarda quelle.
+
+# say: Click the card you want to <b>keep</b>; the other is discarded.
+25de0709: Fai clic sulla carta che vuoi <b>tenere</b>; l'altra è scartata.
+
+# say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
+b78143bf: Ricomincia il turno con <b>Ricognizione a sinistra</b> dalla tua mano: attiva 1 unità con essa, poi fai marciare <b>3</b>
+
+# say: units in your Left Flank. Take any Courier Rack card you like as the second card.
+c98787c6: unità del tuo fianco sinistro. Prendi una carta qualsiasi dal Portacarte dei Corrieri come seconda carta.
+
+# hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
+ed11aab3: Gioca Ricognizione a sinistra, poi fai clic su una carta evidenziata del Portacarte.
+
+# hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
+5080c3a5: Attiva un'unità del fianco sinistro, premi Attivazioni terminate, poi fai clic su 3 unità evidenziate per la Marcia.
+
+# success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.
+d57b76e1: Le stelle valgono la pena: fino a 3 unità in più in movimento ogni volta che giochi una carta a tre stelle.

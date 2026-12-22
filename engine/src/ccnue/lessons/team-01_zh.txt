@@ -1,0 +1,94 @@
+# Lesson team-01 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Setting up a team game
+8fa81cff: 设置团队对局
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: 使用模块：4至8人EPIC
+
+# say: EPIC battles can be played by a <b>team</b> on each side: 4, 6 or 8 players. This course shows what the module
+9feeef76: EPIC 战役可以由每方一个<b>团队</b>进行：4、6 或 8 名玩家。本课程展示模块为每个席位
+
+# say: does for each seat; it assumes the "EPIC with 2 players" course. Start in the scenario browser: show the EPIC
+2d9ff40b: 做些什么；它假定你已学过“双人EPIC”课程。从剧本选择开始：只显示 EPIC
+
+# say: battles only, then click one of them.
+0664b00c: 战役，然后点击其中一场。
+
+# todo: In the <b>Format</b> bar above the list, click <b>EPIC</b>, then click any battle in the list.
+be60b8f5: 在列表上方的<b>形式</b>栏中点击<b>EPIC</b>，然后点击列表中任意一场战役。
+
+# done: An EPIC battle is chosen: the <b>Players</b> box on the right now offers team play.
+5a13ee7a: 已选择一场 EPIC 战役：右侧的<b>玩家</b>栏现在提供团队对局。
+
+# say: <b>Players</b> sets the size of the table. With <b>4 players</b> each side has a <b>Commander in Chief</b>, who holds
+3559b65b: <b>玩家</b>设定桌边的人数。<b>4人</b>时，每方有一名持有命令卡的<b>总司令</b>，
+
+# say: the Command cards, and one <b>sub-commander</b>. Each turn the Commander in Chief plays one of his two cards and
+ad66a941: 以及一名<b>副指挥官</b>。每个回合，总司令打出两张卡中的一张，
+
+# say: gives the other to his sub-commander, who orders, moves and battles with it.
+bddce513: 把另一张交给副指挥官，由副指挥官用它下令、移动和战斗。
+
+# todo: Open the <b>Players</b> list and choose <b>4 players</b>.
+15c2cac1: 打开<b>玩家</b>列表，选择<b>4人</b>。
+
+# done: Hover over the list for a reminder of what each table size means.
+789d3725: 将鼠标悬停在列表上，可查看每种人数的含义。
+
+# say: With <b>6 players</b> each side has three <b>Corps Commanders</b>' seats, one for each section, and the Commander in
+1cad71c8: <b>6人</b>时，每方有三个<b>军团长</b>席位，每个区域一个，而总司令
+
+# say: Chief commands one section himself: <b>CIC commands</b>, beside the list, says which (the Center unless you choose
+bda9885c: 亲自指挥一个区域：列表旁的<b>总司令指挥</b>显示是哪一个（除非你另选，
+
+# say: another). With <b>8 players</b> each section has its own Corps Commander and the Commander in Chief only hands out
+efacecee: 否则为中央）。<b>8人</b>时，每个区域都有自己的军团长，总司令只负责
+
+# say: the cards.
+9af6b0b7: 分发卡牌。
+
+# todo: Choose <b>6 players</b> in the <b>Players</b> list and look at <b>CIC commands</b> beside it.
+f937a955: 在<b>玩家</b>列表中选择<b>6人</b>，看看旁边的<b>总司令指挥</b>。
+
+# say: <b>Seat</b> is the seat you take yourself: Commander in Chief, or one of the commanders. A seat that nobody takes is
+07f4d78b: <b>席位</b>是你自己坐的位置：总司令，或其中一名指挥官。无人入座的席位
+
+# say: played by the Commander in Chief, so a team of two can play a six-player battle.
+ac83cb5d: 由总司令代为操作，所以两人团队也能进行六人战役。
+
+# todo: Open the <b>Seat</b> list and choose a seat.
+790d2474: 打开<b>席位</b>列表，选择一个席位。
+
+# say: For a team, choose <b>Real-time</b> on the <b>Where</b> row before you start: the battle opens on the server in a
+1ee29692: 团队对局在开始前，请在<b>方式</b>一行选择<b>实时</b>：战役会在服务器上一个以它命名的
+
+# say: room named for it. The other players choose <b>More… › Join a game…</b>, then take a free seat: Vassal lists the
+fa467ae8: 房间中开启。其他玩家选择<b>更多… › 加入游戏…</b>，然后坐上一个空席位：Vassal 按名称列出
+
+# say: seats by name, such as <i>French Left Corps Commander</i>.
+ad033c1b: 席位，例如 <i>French Left Corps Commander</i>。
+
+# say: When a team game starts, the <b>Commander's Guide</b> opens: who sits where, what the Commander in Chief may say to
+0e83dc11: 团队对局开始时，<b>指挥官指南</b>会打开：谁坐在哪里、总司令可以对
+
+# say: his commanders, and how to talk in Vassal without the enemy reading it. It is always under <b>More…</b> above the
+fcff6f82: 他的指挥官们说什么，以及如何在 Vassal 中交谈而不被敌方看到。它始终位于战场上方的<b>更多…</b>
+
+# say: battlefield. In <b>More… › Seats</b> a player can take an empty seat on his side for a while, and come back to his own.
+3d26e209: 中。在<b>更多… › 席位</b>中，玩家可以暂时坐上本方的空席位，之后再回到自己的席位。
+
+# say: Set up an EPIC battle for <b>8 players</b> and take the seat of a <b>Corps Commander</b>. Then press <b>Finish</b>:
+d4206a4b: 设置一场<b>8人</b> EPIC 战役，并坐上<b>军团长</b>的席位。然后按<b>完成</b>：
+
+# say: there is no need to start it.
+bcb1b792: 不需要开始战役。
+
+# hint: Show the EPIC battles only, click one, then choose 8 players in the Players list.
+864448ce: 只显示 EPIC 战役，点击其中一场，然后在玩家列表中选择 8人。
+
+# hint: The Seat list is under the Players list.
+6a5f8410: 席位列表在玩家列表下方。
+
+# success: You can set up a team game and choose your own seat.
+fd879cbf: 你可以设置团队对局并选择自己的席位。

@@ -1,0 +1,22 @@
+# Lesson base-17 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A whole turn
+1448c3c7: Een hele beurt
+
+# rules: Rule book (6th printing), pages 6–16
+3a773b9c: Regelboek (6e druk), pagina's 6–16
+
+# say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.
+d7adee9f: Een beurt heeft vijf delen: een bevelkaart spelen, bevelen geven, bewegen, vechten en een nieuwe kaart trekken. Je hebt ze allemaal gezien.
+
+# say: In this last lesson you play a whole turn on your own.
+a65a5c9d: In deze laatste les speel je zelf een hele beurt.
+
+# say: The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.
+2c0851c6: De Britse linie-infanterie in het centrum heeft nog maar 1 blok. Schakel haar deze beurt uit om de 1 overwinningsbanier te halen die deze slag vraagt.
+
+# say: Play a card, order, move and battle as you choose. Eliminate the weakened British Line Infantry.
+a3edcf6c: Speel een kaart, geef bevelen, beweeg en vecht zoals je wilt. Schakel de verzwakte Britse linie-infanterie uit.
+
+# success: Victory! You have finished the base game course. The other courses, for the army expansions and the other rules, are coming.
+50683056: Overwinning! Je hebt de cursus over het basisspel afgerond. De andere cursussen, voor de legeruitbreidingen en de andere regels, komen eraan.

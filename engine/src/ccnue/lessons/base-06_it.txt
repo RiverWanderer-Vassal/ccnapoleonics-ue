@@ -1,0 +1,64 @@
+# Lesson base-06 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Melee
+e00694b1: Corpo a corpo
+
+# rules: Rule book (6th printing), pages 11–12
+2c346349: Regolamento (6ª stampa), pagine 11–12
+
+# say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+ff973604: La tua fanteria di linea, la cavalleria leggera e l'artiglieria a piedi sono attivate. La fanteria e la cavalleria sono ciascuna adiacenti a un'unità britannica. Nel <b>corpo a corpo</b> un'unità attivata attacca un'unità nemica in un esagono adiacente.
+
+# say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+84b13db9: Fanteria e cavalleria tirano in corpo a corpo 1 dado da battaglia per ogni blocco, più gli eventuali bonus indicati sulla carta dell'unità. Muovere non riduce i dadi del corpo a corpo.
+
+# say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+e73fd156: Prima spara la tua <b>artiglieria a piedi</b>, come nella lezione precedente: fai clic su di essa, poi sulla fanteria di linea britannica davanti alla tua cavalleria leggera. Poi tira: fai clic sul dado sul bersaglio.
+
+# done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+af8642d1: Solo tiro a distanza: il bersaglio non risponde al combattimento. Un'unità di artiglieria che ha combattuto non può anche sostenere il corpo a corpo della cavalleria (Armi combinate), quindi più avanti la cavalleria attacca da sola.
+
+# say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+57b3d09e: Ora il corpo a corpo: fai clic sulla tua unità di fanteria di linea, poi sull'unità di fanteria di linea britannica adiacente per attaccarla.
+
+# done: The attack is set up: the die on the British unit shows how many dice you will roll.
+035934c9: L'attacco è impostato: il dado sull'unità britannica mostra quanti dadi tirerai.
+
+# say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+4d642a93: Tira il tuo attacco: fai clic sul dado sull'unità britannica (o premi <b>Pronto: tirare</b>).
+
+# done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+667e10c3: L'unità britannica ha tenuto il suo esagono: non è stata né eliminata né costretta a ritirarsi.
+
+# say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+a6702cd0: Quindi <b>risponde al combattimento</b>: un'unità attaccata in corpo a corpo che tiene il suo esagono tira subito i propri dadi da corpo a corpo contro l'attaccante. Premi <b>Continua</b> per vedere il suo tiro.
+
+# done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+4c0a2824: La risposta al combattimento è tirata contro la tua fanteria di linea. Passa il mouse su un'unità per vedere i suoi dadi da corpo a corpo e cosa li riduce.
+
+# say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+a7495f73: La cavalleria non ha tiro a distanza: combatte solo in corpo a corpo. Attacca la fanteria di linea britannica davanti alla tua cavalleria leggera, poi tira.
+
+# done: The British unit held its hex, so it battles back.
+3f49171e: L'unità britannica ha tenuto il suo esagono, quindi risponde al combattimento.
+
+# say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+248517ee: Premi <b>Continua</b> per vedere il tiro britannico di risposta al combattimento contro la tua cavalleria leggera.
+
+# done: It rolled a flag.
+ca73f6e2: Ha tirato una bandiera.
+
+# say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+ab9f3c31: La bandiera costringe la tua cavalleria leggera a ritirarsi di 1 esagono verso la tua linea di fondo. Fai clic su uno degli esagoni evidenziati.
+
+# done: Flags and retreats are the next lesson.
+7ff4a931: Bandiere e ritirate sono la prossima lezione.
+
+# say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+089c06c3: Quando nessuna delle tue unità attivate ha più nulla da combattere, il combattimento è finito, e con esso il tuo turno. Altrimenti premi <b>Termina il combattimento</b> quando hai finito.
+
+# say: Attack again with both units, and remove at least 1 block from each British unit.
+f43cd075: Attacca di nuovo con entrambe le unità e togli almeno 1 blocco a ciascuna unità britannica.
+
+# success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.
+5ea2d084: Entrambe le unità britanniche hanno perso un blocco. In un corpo a corpo, di solito vince lo schieramento che tira più colpi.

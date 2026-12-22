@@ -1,0 +1,37 @@
+# Lesson base-10 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders on their own
+97969601: Les chefs seuls
+
+# rules: Rule book (6th printing), pages 7–8
+47b72d24: Livret de règles (6e édition), pages 7–8
+
+# say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.
+a5c766ee: Delaborde est rattaché à l'infanterie de ligne. Un chef peut aussi recevoir un ordre seul : il se <b>détache</b> alors et se déplace sans l'unité.
+
+# say: Play <b>Probe Center</b>.
+1b48d6be: Jouez <b>Sondage au centre</b>.
+
+# say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
+4f11758b: Cliquez sur Delaborde lui-même, pas sur son unité, pour lui donner un ordre à lui seul. Cela utilise 1 des 2 ordres de la carte.
+
+# done: Only the Leader is ordered: the unit stays where it is.
+2e854f3d: Seul le chef a reçu un ordre : l'unité reste sur place.
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: Appuyez sur <b>Ordres terminés</b>.
+
+# say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
+a489dc88: Un chef se déplace de 3 hexagones au plus. Déplacez Delaborde sur l'infanterie légère : il lui est alors rattaché.
+
+# done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
+01b6e4f4: Un chef peut terminer son mouvement dans un hexagone avec une unité amie, et lui est désormais rattaché.
+
+# say: A Leader on his own does not battle, so with nothing else to move or battle, your turn is over.
+88550514: Un chef seul ne combat pas : sans rien d'autre à déplacer ni à combattre, votre tour est terminé.
+
+# say: Order Delaborde on his own again and attach him to the Light Cavalry.
+db9c503d: Donnez de nouveau un ordre à Delaborde seul et rattachez-le à la cavalerie légère.
+
+# success: The Light Cavalry now has a Leader: it may ignore 1 flag.
+5666fe3c: La cavalerie légère a maintenant un chef : elle peut ignorer 1 drapeau.

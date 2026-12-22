@@ -1,0 +1,19 @@
+# Lesson practice-03 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two hits in one turn
+88bff938: 1ターンで命中2つ
+
+# rules: Practice
+3e15ac78: 練習
+
+# say: A whole turn: play a card, order, move and battle. Remove at least <b>2 British blocks</b>.
+891767fe: ターン全体です：カードのプレイ、命令、移動、戦闘。<b>イギリス軍のブロックを2つ</b>以上取り除いてください。
+
+# hint: A unit that moves rolls fewer dice in ranged combat; a unit next to an enemy battles in melee instead, with all its dice.
+7ac84a73: 移動したユニットは射撃のダイスが減ります。敵に隣接するユニットは代わりに白兵戦で、全ダイスを振ります。
+
+# hint: Choose targets in reach of more than one of your units.
+2a2fb26d: 複数のユニットが届く目標を選びましょう。
+
+# success: Two blocks gone. Keep it up and the banners follow.
+f1094b20: ブロックを2つ取り除きました。この調子ならバナーもついてきます。

@@ -1,0 +1,55 @@
+# Lesson gmt-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing with Generals, Marshals & Tacticians
+2ba69247: Gra z Generals, Marshals & Tacticians
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Korzystanie z modułu: Generals, Marshals & Tacticians
+
+# say: <b>Generals, Marshals &amp; Tacticians</b> brings its own deck of Command cards and a deck of <b>Tactician
+7297836e: <b>Generals, Marshals &amp; Tacticians</b> wnosi własną talię kart rozkazu i talię <b>kart
+
+# say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
+63513695: Taktyka</b>. Można z nimi rozegrać każdą bitwę: w przeglądarce scenariuszy wybiera je lista <b>Talia rozkazów</b>.
+
+# say: full deck has 90 cards; the compact one, 75. EPIC and Grand Battles always use it, so this course comes before
+9a4659d2: Pełna talia ma 90 kart, kompaktowa 75. EPIC i Grand Battles zawsze jej używają, więc ten kurs jest przed
+
+# say: theirs.
+65f3ffec: ich kursami.
+
+# todo: Open the <b>Command deck</b> list and choose <b>Generals, Marshals &amp; Tacticians</b>.
+ed4d1db4: Otwórz listę <b>Talia rozkazów</b> i wybierz <b>Generals, Marshals &amp; Tacticians</b>.
+
+# done: Hover over the list for a reminder of what the deck brings.
+f7393266: Najedź na listę, by przypomnieć sobie, co wnosi ta talia.
+
+# say: With this deck the module also puts the expansion's rules in force: <b>Take Command</b> cards, the <b>Grand
+61abbd2e: Z tą talią moduł wprowadza też zasady dodatku: karty <b>Przejęcie dowodzenia</b>, <b>Wielką
+
+# say: Battery</b> and <b>Garrisons</b>. First Strike and Short Supply become Tactician cards. Each side starts with as
+2e63e3e6: Baterię</b> i <b>Garnizony</b>. Pierwsze uderzenie i Braki w zaopatrzeniu stają się kartami Taktyka. Każda strona zaczyna z tyloma
+
+# say: many Tactician cards as its commander's <b>Tactician rating</b>: the expansion's battles give it in their notes, and
+5a648196: kartami Taktyka, ile wynosi <b>współczynnik Taktyka</b> jej dowódcy: bitwy dodatku podają go w notatkach, a
+
+# say: for older battles the module takes it from GMT's Commander Tactician Rating reference card.
+d61771c1: dla starszych bitew moduł bierze go z karty pomocy GMT ze współczynnikami Taktyka dowódców.
+
+# say: In the game, your Tactician cards sit in your hand under your Command cards, and the module stops at each moment
+1cd5e481: W grze twoje karty Taktyka leżą na ręce pod kartami rozkazu, a moduł zatrzymuje się w każdej chwili, gdy
+
+# say: one of yours may be played: on your turn and on the enemy's. The next lessons show each of these, in the order of
+97d56ffd: możesz zagrać którąś z nich: w twojej turze i w turze wroga. Następne lekcje pokazują każdą z tych zasad w kolejności
+
+# say: the expansion's rule book.
+8af1d6cb: z podręcznika dodatku.
+
+# say: Choose the <b>compact</b> deck of 75 cards, then press <b>Finish</b>: there is no need to start a battle.
+9ea8536a: Wybierz <b>kompaktową</b> talię 75 kart, a potem naciśnij <b>Zakończ</b>: nie trzeba zaczynać bitwy.
+
+# hint: The Command deck list is in the Cards box on the right of the scenario browser.
+1beecea3: Lista Talia rozkazów jest w polu Karty po prawej stronie przeglądarki scenariuszy.
+
+# success: You can play any battle with Generals, Marshals &amp; Tacticians.
+2a445076: Każdą bitwę możesz rozegrać z Generals, Marshals &amp; Tacticians.

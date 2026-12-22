@@ -1,0 +1,34 @@
+# Lesson base-09 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders in combat
+51e8112f: 战斗中的将领
+
+# rules: Rule book (6th printing), pages 12–14
+34f52201: 规则书（第 6 次印刷），第 12–14 页
+
+# say: Wellesley is attached to the British Line Infantry. The unit may ignore 1 flag while he is with it. A Leader is also a target himself: when his unit is hit, he may fall.
+3be214b6: Wellesley 附属于英军战列步兵。他在时，该部队可以忽略 1 面旗。将领本身也是目标：当他的部队被命中时，他可能阵亡。
+
+# say: Attack the British Line Infantry in melee with your Line Infantry.
+60da55ce: 用你的战列步兵对英军战列步兵发动近战攻击。
+
+# done: The unit lost at least 1 block, so its Leader must take a <b>Leader casualty check</b>.
+f6566037: 该部队至少失去了 1 个方块，因此它的将领必须进行<b>将领伤亡检定</b>。
+
+# say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
+133477d5: 由攻击方掷检定骰。按<b>指挥官伤亡检定</b>：只有每颗骰子都显示军刀时，将领才会阵亡。
+
+# done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
+7844a3cb: 消灭一名敌方将领能让你获得一面胜利旗，与消灭一个部队相同。
+
+# say: The hex in front of your infantry is now empty, so it may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>.
+fac2ed0d: 你步兵前方的格现已空出，因此它可以<b>夺取阵地</b>：点击该格前进，或按<b>原地不动</b>。
+
+# say: A Leader on his own in a hex may be attacked too. Units roll only their sabres against him, so a lone Leader is hard to hit, but he must retreat if he is attacked.
+b952f333: 单独位于一格中的将领也可能遭到攻击。部队对他只计算军刀，因此单独的将领很难被命中，但他遭到攻击时必须撤退。
+
+# say: Attack Wellesley's unit with both of your ordered units. Remove at least 1 block from it.
+119e7195: 用你的两个受命部队攻击 Wellesley 所在的部队。从它身上至少移除 1 个方块。
+
+# success: Every hit on his unit puts the Leader at risk.
+82fb2c50: 他的部队每受一次命中，将领都会面临危险。
