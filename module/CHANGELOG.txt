@@ -1,3 +1,12 @@
+0.1.490 (22 Dec 2026) - Readable cards on big screens; lessons that never refuse the obvious next move
+- The hand column starts wider on a big screen (about 190 px on a 4K screen, as before on a laptop) and its cards grow in
+  height with it, keeping their shape; a full hand still fits, each title showing. The width you drag it to is kept for
+  each set of screens you use, with the chat place and the hand layout (Mark: "per screen setup"; issue #155).
+- Make yourself at home says how to widen the card column.
+- Lessons: doing what the next step asks before pressing Next now moves the lesson on instead of being refused (issue
+  #152: the battle back's Continue); the card faces lessons finish when you set the list back to Classic or tick a card
+  in Custom (issue #154).
+
 0.1.489 (22 Dec 2026) - Setting up the 12 Days: what testers found
 - A code accepted says so at the top of the 12 Days window: which days it opens early and until when; those days say
   "early" on their tile, and the code box closes (Marc: "no obvious sign that it worked").

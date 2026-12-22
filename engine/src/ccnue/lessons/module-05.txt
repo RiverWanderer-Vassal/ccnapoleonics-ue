@@ -59,6 +59,10 @@ say: Hover over any unit: its pop-up shows how it moves and battles. Choose belo
 say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
 
 step:
+say: Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards
+say: grow with it, and the module keeps that width for this screen.
+
+step:
 point: key:ui.feedback.button
 say: Something wrong or unclear? Press <b>Feedback…</b> [Ctrl/Cmd+J] here. In a game, the speech bubble among the map
 say: buttons comments on the last action.
