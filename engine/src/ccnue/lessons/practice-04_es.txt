@@ -1,0 +1,19 @@
+# Lesson practice-04 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take the hill
+7a8ad466: Toma la colina
+
+# rules: Practice
+3e15ac78: Práctica
+
+# say: Your units are ordered. Drive the British off the <b>hill</b> and <b>take it</b> with one of your units.
+268d1285: Tus unidades tienen orden. Expulsa a los británicos de la <b>colina</b> y <b>tómala</b> con una de tus unidades.
+
+# hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
+0af0345a: Gana un cuerpo a cuerpo contra la unidad de la colina: si es eliminada o se retira, ganar terreno te deja entrar.
+
+# hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
+59a9ad75: La caballería que gana un cuerpo a cuerpo al lado también puede hacer una irrupción hasta la colina.
+
+# success: The hill is yours.
+da6d4458: La colina es tuya.

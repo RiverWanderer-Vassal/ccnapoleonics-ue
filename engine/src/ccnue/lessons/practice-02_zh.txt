@@ -1,0 +1,22 @@
+# Lesson practice-02 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Everyone into battle
+c41940f8: 全员参战
+
+# rules: Practice
+3e15ac78: 练习
+
+# say: <b>Attack Center</b> is played. Order 3 units and move them so that <b>all 3</b> can battle a British unit this turn.
+06ba475f: <b>中央进攻</b>已打出。命令 3 个部队并移动它们，使<b>3 个部队</b>本回合都能与一个英军部队战斗。
+
+# hint: Your Foot Artillery reaches 5 hexes: it may not need to move at all.
+bc3b2700: 你的徒步炮兵射程 5 格：它可能根本不需要移动。
+
+# hint: Infantry fires up to 2 hexes; cavalry must end next to its target.
+aec95a59: 步兵最远射击 2 格；骑兵必须停在目标旁边。
+
+# hint: Watch the line of sight: a unit of your own between your artillery and its target blocks the shot.
+17fa79a3: 注意视线：你自己的部队若在炮兵与目标之间，会挡住射击。
+
+# success: Three units in reach: every order counts.
+db6f4e5c: 三个部队都在攻击范围内：每个命令都派上了用场。

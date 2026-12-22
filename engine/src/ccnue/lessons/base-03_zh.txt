@@ -1,0 +1,49 @@
+# Lesson base-03 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Ordering units
+8e39c17d: 命令部队
+
+# rules: Rule book (6th printing), page 6
+b59297e3: 规则书（第 6 次印刷），第 6 页
+
+# say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
+6690cda1: 你打出了<b>中央进攻</b>：你最多可以命令中央区域的 3 个部队。只有受命部队本回合可以移动和战斗。
+
+# say: Click the leftmost Line Infantry unit in the Center section to <b>order</b> it.
+d22cec44: 点击中央区域最左边的战列步兵部队，向它<b>下令</b>。
+
+# done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
+c9730a2d: 蓝色轮廓标出受命部队。一个部队每回合只能受命一次。
+
+# say: To cancel an order, click the ordered unit again.
+54d9d826: 要取消命令，再次点击该受命部队。
+
+# done: The order is cancelled: the card again has 3 orders to give.
+39979399: 命令已取消：这张卡又有 3 个命令可下达。
+
+# say: Now order that Line Infantry unit again, then the Light Infantry unit beside the Leader's unit.
+b8589026: 现在再次命令那个战列步兵部队，然后命令将领所在部队旁边的轻步兵部队。
+
+# done: 2 units ordered: 1 order remains.
+ae79cb57: 已命令 2 个部队：还剩 1 个命令。
+
+# say: An attached <b>Leader</b> is ordered with his unit and does not use an order of his own. Clicking the Leader himself orders him alone, to detach: that uses 1 order.
+b07ec3c3: 附属的<b>将领</b>随其部队一起受命，不占用单独的命令。直接点击将领本身则单独命令他脱离部队：这要占用 1 个命令。
+
+# say: Give the last order to the Light Cavalry unit in the hex crossed by the section line: a Center card may order it.
+4255b336: 把最后一个命令给被区域分界线穿过的格中的轻骑兵部队：中央区域卡可以命令它。
+
+# done: 3 units ordered: the most Attack Center allows. You may always order fewer.
+4aefe7d7: 已命令 3 个部队：这是中央进攻允许的最多数量。你始终可以少命令几个。
+
+# say: Press <b>Done ordering</b>, or double-click one of your ordered units, to end ordering and begin movement.
+7b35eced: 按<b>完成命令</b>，或双击你的一个受命部队，结束下令并开始移动。
+
+# done: Ordering is finished for this turn: movement is next.
+d975f123: 本回合下令已结束：接下来是移动。
+
+# say: Order 3 units with Attack Center again, one of them the Light Cavalry unit in the hex crossed by the section line.
+f635c612: 再次用中央进攻命令 3 个部队，其中一个是被区域分界线穿过的格中的轻骑兵部队。
+
+# success: Well done: 3 units ordered, the Light Cavalry among them.
+34f3baa2: 做得好：已命令 3 个部队，其中包括轻骑兵。

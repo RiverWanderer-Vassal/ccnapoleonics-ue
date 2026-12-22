@@ -1,0 +1,64 @@
+# Lesson base-06 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Melee
+e00694b1: Le corps à corps
+
+# rules: Rule book (6th printing), pages 11–12
+2c346349: Livret de règles (6e édition), pages 11–12
+
+# say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+ff973604: Votre infanterie de ligne, votre cavalerie légère et votre artillerie à pied ont reçu un ordre. L'infanterie et la cavalerie sont chacune adjacentes à une unité britannique. Au <b>corps à corps</b>, une unité ayant reçu un ordre attaque une unité ennemie dans un hex adjacent.
+
+# say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+84b13db9: L'infanterie et la cavalerie lancent 1 dé de combat par bloc au corps à corps, plus tout bonus indiqué sur la carte de l'unité. Le mouvement ne réduit pas les dés de corps à corps.
+
+# say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+e73fd156: D'abord, votre <b>artillerie à pied</b> tire, comme dans la leçon précédente : cliquez dessus, puis sur l'infanterie de ligne britannique devant votre cavalerie légère. Puis lancez : cliquez sur le dé sur la cible.
+
+# done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+af8642d1: Un tir seulement : la cible ne riposte pas. Une unité d'artillerie qui a combattu ne peut plus soutenir le corps à corps de la cavalerie (armes combinées) : la cavalerie attaque donc seule ci-dessous.
+
+# say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+57b3d09e: Maintenant le corps à corps : cliquez sur votre unité d'infanterie de ligne, puis sur l'unité d'infanterie de ligne britannique adjacente pour l'attaquer.
+
+# done: The attack is set up: the die on the British unit shows how many dice you will roll.
+035934c9: L'attaque est prête : le dé sur l'unité britannique indique combien de dés vous lancerez.
+
+# say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+4d642a93: Lancez votre attaque : cliquez sur le dé sur l'unité britannique (ou appuyez sur <b>Prêt : lancer</b>).
+
+# done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+667e10c3: L'unité britannique a tenu son hex : elle n'a été ni éliminée ni forcée à battre en retraite.
+
+# say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+a6702cd0: Elle <b>riposte</b> donc : une unité attaquée au corps à corps qui tient son hex lance aussitôt ses propres dés de corps à corps contre l'attaquant. Appuyez sur <b>Continuer</b> pour voir son jet.
+
+# done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+4c0a2824: La riposte est lancée contre votre infanterie de ligne. Survolez une unité pour voir ses dés de corps à corps, et ce qui les réduit.
+
+# say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+a7495f73: La cavalerie n'a pas de tir : elle combat seulement au corps à corps. Attaquez l'infanterie de ligne britannique devant votre cavalerie légère, puis lancez.
+
+# done: The British unit held its hex, so it battles back.
+3f49171e: L'unité britannique a tenu son hex : elle riposte donc.
+
+# say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+248517ee: Appuyez sur <b>Continuer</b> pour voir la riposte britannique contre votre cavalerie légère.
+
+# done: It rolled a flag.
+ca73f6e2: Elle a obtenu un drapeau.
+
+# say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+ab9f3c31: Le drapeau force votre cavalerie légère à battre en retraite d'1 hex vers votre propre ligne de base. Cliquez sur l'un des hex éclairés.
+
+# done: Flags and retreats are the next lesson.
+7ff4a931: Drapeaux et retraites sont la leçon suivante.
+
+# say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+089c06c3: Quand aucune de vos unités ayant reçu un ordre n'a plus rien à combattre, le combat est terminé, et votre tour aussi. Sinon, appuyez sur <b>Terminer le combat</b> quand vous avez fini.
+
+# say: Attack again with both units, and remove at least 1 block from each British unit.
+f43cd075: Attaquez de nouveau avec les deux unités, et retirez au moins 1 bloc à chaque unité britannique.
+
+# success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.
+5ea2d084: Les deux unités britanniques ont perdu un bloc. Au corps à corps, le camp qui obtient le plus de touches l'emporte généralement.

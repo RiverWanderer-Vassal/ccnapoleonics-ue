@@ -1,0 +1,37 @@
+# Lesson base-05 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Ranged combat
+7c95a4ec: Afstandsgevecht
+
+# rules: Rule book (6th printing), pages 8–10
+9ed83381: Regelboek (6e druk), pagina's 8–10
+
+# say: In <b>ranged combat</b> an ordered unit fires at an enemy unit within its <b>range</b>: infantry up to 2 hexes, Foot Artillery up to 5.
+1ebcde95: In een <b>afstandsgevecht</b> vuurt een bevolen eenheid op een vijandelijke eenheid binnen haar <b>bereik</b>: infanterie tot 2 hexen, voetartillerie tot 5.
+
+# say: The target must also be in <b>line of sight</b>: a unit or blocking terrain in a hex between the two units blocks it (page 9).
+0112b8af: Het doelwit moet ook in de <b>zichtlijn</b> staan: een eenheid of blokkerend terrein in een hex tussen de twee eenheden blokkeert die (pagina 9).
+
+# say: Click your Line Infantry unit: each target it may fire at is outlined in red, with the number of battle dice shown on it. Click the British Line Infantry unit to fire. Infantry rolls 1 die for each block, but only half (rounded up) after moving, as here.
+917545ef: Klik op je linie-infanterie: elk doelwit waarop ze mag vuren, is rood omlijnd, met het aantal gevechtsdobbelstenen erop. Klik op de Britse linie-infanterie om te vuren. Infanterie gooit 1 dobbelsteen per blok, maar na bewegen maar de helft (naar boven afgerond), zoals hier.
+
+# done: Each die showing the target's unit symbol (infantry here) scores 1 hit, and each hit removes 1 block. Each flag forces the target to retreat 1 hex.
+84b46993: Elke dobbelsteen met het eenheidssymbool van het doelwit (hier infanterie) is 1 treffer, en elke treffer verwijdert 1 blok. Elke vlag dwingt het doelwit 1 hex terug te trekken.
+
+# say: Now the Foot Artillery. Your own units block its line of sight to the British Line Infantry, but the British Heavy Cavalry is in range and in sight: fire at it. Artillery rolls fewer battle dice at longer range.
+b49068bf: Nu de voetartillerie. Je eigen eenheden blokkeren haar zichtlijn naar de Britse linie-infanterie, maar de Britse zware cavalerie is binnen bereik en in zicht: vuur daarop. Artillerie gooit minder gevechtsdobbelstenen op grotere afstand.
+
+# done: Hover over a unit at any time: its pop-up shows the battle dice it rolls.
+5900d382: Beweeg altijd over een eenheid: de pop-up toont de gevechtsdobbelstenen die ze gooit.
+
+# say: Last, the Light Infantry: it moved too, so it rolls for half its blocks, but Light Infantry adds 1 die in ranged combat, as its army's reference card shows. The number on the target counts it.
+cac0e5de: Als laatste de lichte infanterie: ze bewoog ook, dus ze gooit voor de helft van haar blokken, maar lichte infanterie krijgt 1 dobbelsteen extra in afstandsgevecht, zoals de overzichtskaart van haar leger toont. Het getal op het doelwit telt die mee.
+
+# done: That is ranged combat. Melee, against an adjacent enemy unit, is the next lesson.
+1d4494ef: Dat is afstandsgevecht. Handgemeen, tegen een aangrenzende vijandelijke eenheid, is de volgende les.
+
+# say: Score at least 2 hits on the British Line Infantry unit with the ranged combat of your 2 infantry units. A flag makes it retreat, maybe out of range: then press <b>Try again</b>.
+1d719b38: Breng de Britse linie-infanterie minstens 2 treffers toe met het afstandsgevecht van je 2 infanterie-eenheden. Een vlag laat haar terugtrekken, misschien buiten bereik: druk dan op <b>Opnieuw proberen</b>.
+
+# success: 2 blocks removed. Eliminate its last block and you gain a Victory Banner.
+d932cc61: 2 blokken verwijderd. Schakel haar laatste blok uit en je krijgt een overwinningsbanier.

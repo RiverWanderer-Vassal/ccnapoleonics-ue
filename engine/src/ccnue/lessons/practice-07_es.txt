@@ -1,0 +1,19 @@
+# Lesson practice-07 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A banner in one turn
+0262099d: Un estandarte en un turno
+
+# rules: Practice
+3e15ac78: Práctica
+
+# say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
+6cac22ab: Gana un <b>estandarte de victoria</b> este turno: elimina una unidad británica.
+
+# hint: The British Line Infantry has only 1 block left.
+c38bc555: A la infantería de línea británica solo le queda 1 bloque.
+
+# hint: Move next to it and battle in melee: more dice than firing after a move.
+08a61536: Ponte a su lado y combate cuerpo a cuerpo: más dados que disparando tras mover.
+
+# success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.
+2f9181b4: ¡Un estandarte! La mayoría de las batallas se ganan con 4, 5 o 6 estandartes... un turno cada vez.

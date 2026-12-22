@@ -1,0 +1,49 @@
+# Lesson base-03 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Ordering units
+8e39c17d: Eenheden een bevel geven
+
+# rules: Rule book (6th printing), page 6
+b59297e3: Regelboek (6e druk), pagina 6
+
+# say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
+6690cda1: Je speelde <b>Aanval Centrum</b>: je mag maximaal 3 van je eenheden in het centrum een bevel geven. Alleen bevolen eenheden mogen deze beurt bewegen en vechten.
+
+# say: Click the leftmost Line Infantry unit in the Center section to <b>order</b> it.
+d22cec44: Klik op de meest linkse linie-infanterie in het centrum om haar een <b>bevel</b> te geven.
+
+# done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
+c9730a2d: De blauwe omlijning markeert een bevolen eenheid. Een eenheid kan maar één bevel per beurt krijgen.
+
+# say: To cancel an order, click the ordered unit again.
+54d9d826: Klik nog eens op de bevolen eenheid om het bevel te annuleren.
+
+# done: The order is cancelled: the card again has 3 orders to give.
+39979399: Het bevel is geannuleerd: de kaart heeft weer 3 bevelen te geven.
+
+# say: Now order that Line Infantry unit again, then the Light Infantry unit beside the Leader's unit.
+b8589026: Geef die linie-infanterie nu weer een bevel, en dan de lichte infanterie naast de eenheid van de aanvoerder.
+
+# done: 2 units ordered: 1 order remains.
+ae79cb57: 2 eenheden bevolen: er blijft 1 bevel over.
+
+# say: An attached <b>Leader</b> is ordered with his unit and does not use an order of his own. Clicking the Leader himself orders him alone, to detach: that uses 1 order.
+b07ec3c3: Een ingedeelde <b>aanvoerder</b> krijgt het bevel samen met zijn eenheid en gebruikt geen eigen bevel. Klik je op de aanvoerder zelf, dan krijgt hij alleen een bevel, om zich los te maken: dat kost 1 bevel.
+
+# say: Give the last order to the Light Cavalry unit in the hex crossed by the section line: a Center card may order it.
+4255b336: Geef het laatste bevel aan de lichte cavalerie in de hex die door de sectielijn wordt doorsneden: een centrumkaart mag haar een bevel geven.
+
+# done: 3 units ordered: the most Attack Center allows. You may always order fewer.
+4aefe7d7: 3 eenheden bevolen: het maximum voor Aanval Centrum. Je mag altijd minder bevelen geven.
+
+# say: Press <b>Done ordering</b>, or double-click one of your ordered units, to end ordering and begin movement.
+7b35eced: Druk op <b>Klaar met bevelen</b>, of dubbelklik op een van je bevolen eenheden, om het bevelen te beëindigen en de beweging te beginnen.
+
+# done: Ordering is finished for this turn: movement is next.
+d975f123: Het bevelen is voor deze beurt klaar: nu volgt de beweging.
+
+# say: Order 3 units with Attack Center again, one of them the Light Cavalry unit in the hex crossed by the section line.
+f635c612: Geef met Aanval Centrum opnieuw 3 eenheden een bevel, waaronder de lichte cavalerie in de hex die door de sectielijn wordt doorsneden.
+
+# success: Well done: 3 units ordered, the Light Cavalry among them.
+34f3baa2: Goed gedaan: 3 eenheden bevolen, de lichte cavalerie erbij.

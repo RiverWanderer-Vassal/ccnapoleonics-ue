@@ -1,0 +1,19 @@
+# Lesson practice-07 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A banner in one turn
+0262099d: Ein Banner in einem Zug
+
+# rules: Practice
+3e15ac78: Übung
+
+# say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
+6cac22ab: Erringe in diesem Zug ein <b>Siegesbanner</b>: Vernichte eine britische Einheit.
+
+# hint: The British Line Infantry has only 1 block left.
+c38bc555: Die britische Linieninfanterie hat nur noch 1 Block.
+
+# hint: Move next to it and battle in melee: more dice than firing after a move.
+08a61536: Ziehe neben sie und kämpfe im Nahkampf: mehr Würfel als Schießen nach einer Bewegung.
+
+# success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.
+2f9181b4: Ein Banner! Die meisten Schlachten werden mit 4, 5 oder 6 Bannern gewonnen … Zug für Zug.

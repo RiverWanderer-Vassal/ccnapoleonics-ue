@@ -1,0 +1,34 @@
+# Lesson base-02 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing a Command card
+39f99f80: 命令カードをプレイする
+
+# rules: Rule book (6th printing), page 6
+b59297e3: ルールブック（第6刷）、6ページ
+
+# say: Your hand of <b>Command cards</b> is at the bottom left of the screen. Each turn begins with playing one Command card.
+94cf1f94: <b>命令カード</b>の手札は画面の左下にあります。各ターンは命令カードを1枚プレイすることから始まります。
+
+# say: Hover over a card to read it.
+3bcad52f: カードにマウスを重ねると読めます。
+
+# say: Most Command cards are <b>Section cards</b>: each orders units or Leaders in one section. <b>Scout</b> orders 1, <b>Probe</b> 2, <b>Attack</b> 3,
+516cc4d8: ほとんどの命令カードは<b>セクションカード</b>です：それぞれ1つのセクションのユニットか指揮官に命令を出します。<b>斥候</b>は1つ、<b>偵察攻撃</b>は2つ、<b>攻撃</b>は3つ、
+
+# say: and <b>Assault</b> one for each card in your hand, the Assault card included.
+2def133e: <b>強襲</b>は強襲カード自身を含め、手札のカード1枚につき1つです。
+
+# say: A unit in a hex crossed by a section line, like your Light Cavalry here, is in both sections: a card for either section may order it.
+3639e525: ここの軽騎兵のように、セクション境界線が通るヘクスのユニットは両方のセクションにいます：どちらのセクションのカードでも命令を出せます。
+
+# say: Play <b>Probe Center</b>: click the card in your hand, or drag it onto the battlefield.
+5307c6ff: <b>中央偵察攻撃</b>をプレイしてください：手札のカードをクリックするか、戦場へドラッグします。
+
+# done: Probe Center is played: it orders up to 2 of your units in the Center section. The next lesson covers ordering units.
+0c28215f: 中央偵察攻撃がプレイされました：中央セクションの自分のユニット2つまでに命令を出せます。ユニットへの命令は次のレッスンで扱います。
+
+# say: Which card in your hand orders the most units in this position? Count your units in each section, then play that card.
+b95e8b44: この局面で最も多くのユニットに命令を出せるのは、手札のどのカードでしょう？ 各セクションの自分のユニットを数えて、そのカードをプレイしてください。
+
+# success: Correct: Attack Center orders 3 of your 5 units in the Center section. Each of the other cards orders only 1 or 2 units in this position.
+048a9bfd: 正解：中央攻撃は、中央セクションの5つのユニットのうち3つに命令を出せます。ほかのカードは、この局面では1つか2つにしか命令を出せません。

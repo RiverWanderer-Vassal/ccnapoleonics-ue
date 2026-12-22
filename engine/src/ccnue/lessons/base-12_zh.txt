@@ -1,0 +1,25 @@
+# Lesson base-12 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Combined Arms
+1aae0703: 多兵种协同
+
+# rules: Rule book (6th printing), pages 19–20
+e72c854f: 规则书（第 6 次印刷），第 19–20 页
+
+# say: Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: <b>Combined Arms</b>.
+ec8979b9: 你的战列步兵和徒步炮兵都已受命。当步兵或骑兵发动近战时，能向同一目标射击的受命炮兵部队可以加入攻击：即<b>多兵种协同</b>。
+
+# say: Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press <b>Battle!</b>
+3393de4b: 点击你的战列步兵，再点击英军战列步兵。勾选你的徒步炮兵加入攻击，然后按<b>战斗！</b>
+
+# done: The artillery's dice were rolled with the infantry's, as one attack. Both units have now battled.
+51161f09: 炮兵的骰子与步兵的一起掷出，作为一次攻击。两个部队现在都已战斗过。
+
+# say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
+9ec6e59d: 英军部队已离开所在格，因此你的步兵可以<b>夺取阵地</b>：点击该格前进，或按<b>原地不动</b>。炮兵留在原地。
+
+# say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
+fd705e99: 再次以多兵种协同攻击，从英军战列步兵身上至少移除 2 个方块。
+
+# success: More dice in one attack: that is what Combined Arms is for.
+c71c9f06: 一次攻击掷更多骰子：这正是多兵种协同的用处。

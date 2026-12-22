@@ -1,0 +1,31 @@
+# Lesson base-14 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Victory and the end of the turn
+bfbe4e40: Sieg und das Ende des Zuges
+
+# rules: Rule book (6th printing), page 16
+28ccda08: Regelheft (6. Druck), Seite 16
+
+# say: You gain 1 <b>Victory Banner</b> for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.
+7c6328a7: Du erhältst 1 <b>Siegesbanner</b> für jede feindliche Einheit und jeden feindlichen Anführer, die du vernichtest. Hier brauchst du 2 Siegesbanner zum Sieg, und zwei britische Einheiten haben nur noch 1 Block.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Greife die britische Linieninfanterie mit deiner Linieninfanterie an.
+
+# done: Eliminated: its last block is now a Victory Banner on your side of the score.
+10eb7fd0: Vernichtet: Ihr letzter Block ist jetzt ein Siegesbanner auf deiner Seite der Wertung.
+
+# say: Decline to take ground this time: press <b>Stay</b>.
+e8a86c63: Verzichte diesmal auf den Geländegewinn: Drücke <b>Stehen bleiben</b>.
+
+# say: Press <b>Finish combat</b>. At the end of your turn you draw a new Command card, so your hand is back to its size.
+144feb8a: Drücke <b>Kampf beenden</b>. Am Ende deines Zuges ziehst du eine neue Kommandokarte, sodass deine Hand wieder ihre volle Größe hat.
+
+# done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
+eaab4e67: Dann sind die Briten am Zug. Manche Szenarien geben auch Siegesbanner für das Halten von Zielfeldern: Ihre Regeln stehen in den Schlachtnotizen.
+
+# say: Win the battle this turn: eliminate both British units.
+f144e596: Gewinne die Schlacht in diesem Zug: Vernichte beide britischen Einheiten.
+
+# success: Victory! The first side to gain the Victory Banners the scenario sets wins at once.
+d58b4f9b: Sieg! Die Seite, die zuerst die vom Szenario festgelegten Siegesbanner erringt, gewinnt sofort.

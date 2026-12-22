@@ -1,0 +1,22 @@
+# Lesson practice-08 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Skirmish
+9cd1946c: Skærmydsel
+
+# rules: Practice
+3e15ac78: Øvelse
+
+# say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
+f83e93c4: Et lille slag: vind <b>3 sejrsbannere</b> inden for 6 af dine ture. Briterne holder stillingen og kæmper kun tilbage (i et rigtigt spil ville de også angribe).
+
+# hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
+1ff1a7af: De svækkede britiske enheder er de hurtigste bannere: kig efter dem med 1 eller 2 klodser.
+
+# hint: Cavalry that wins a melee may Breakthrough and attack again.
+255ae4f5: Kavaleri, der vinder en nærkamp, kan lave et gennembrud og angribe igen.
+
+# hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
+3b6c5cbb: Hold dine enheder støttet: en enhed med 2 venner ved siden af kan ignorere et flag.
+
+# success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.
+c0302db9: Sejr! Du er klar til et rigtigt slag: Gennemse scenarier på startskærmen.

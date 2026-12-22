@@ -1,0 +1,37 @@
+# Lesson module-03 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: How much the module does for you
+75cf4bf8: 模块替你做多少
+
+# rules: Using the module
+f7505ee2: 使用模块
+
+# say: The module knows the rules, so it can do as much or as little of the work as you like. You choose a <b>play level</b>:
+9787ee3d: 模块了解规则，因此可以按你的意愿承担或多或少的工作。你可以选择一个<b>游戏级别</b>：
+
+# say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
+f43fe10a: <b>亲自动手</b>：每一步都由你自己完成；模块只阻止规则禁止的操作。<b>标准</b>：模块完成显而易见的记录工作，例如命中，以及只有一条路可退的撤退。<b>辅助</b>和<b>全自动</b>：更多常规工作由模块替你完成，游戏节奏取决于你做决定的速度。
+
+# say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
+6f826df6: 还有<b>手动</b>：关闭规则检查，你像在桌面上一样，通过拖放和右键菜单进行游戏。
+
+# say: The <b>Quick setup</b> asks how you like to play and sets the module up to suit you: your name, how much the module does, how the battlefield looks and sounds. Open it now.
+60bbdde2: <b>快速设置</b>询问你喜欢的游戏方式，并据此设置模块：你的名字、模块替你做多少、战场的外观和声音。现在打开它。
+
+# todo: Click the <b>Quick setup…</b> button, lit in the window.
+1d4f8151: 点击窗口中高亮的<b>快速设置…</b>按钮。
+
+# done: Walk through its pages, choosing what suits you. Each answer marked with a star is the usual choice. It ends on the About page.
+3317a20f: 逐页浏览，选择适合你的选项。标有星号的答案是常用选择。最后一页是“关于”页面。
+
+# say: You can change everything later. In a game, <b>Display…</b> holds every look option for that game, and <b>More…</b> the rest. The defaults for new games are this module's own settings, in <b>{settings}</b>.
+bb183fcb: 以后一切都可以更改。在对局中，<b>显示…</b>包含该对局的所有外观选项，<b>更多…</b>包含其余选项。新对局的默认值是本模块自己的设置，位于<b>{settings}</b>中。
+
+# say: <b>Turn rules off…</b>, in a game, switches to Manual for a moment (to fix something by hand, say) and back again. Online, your opponent is asked first.
+eff9ff7d: 在对局中，<b>关闭规则…</b>可暂时切换到手动（例如手动修正某处），之后再切换回来。在线对局时会先征求对手同意。
+
+# say: Run the <b>Quick setup</b> through to the end, then press <b>Finish</b>.
+5c7e122e: 把<b>快速设置</b>运行到最后，然后按<b>完成</b>。
+
+# success: The module is now set up the way you like to play.
+5a84a5ad: 模块现已按你喜欢的游戏方式设置好。

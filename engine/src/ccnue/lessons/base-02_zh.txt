@@ -1,0 +1,34 @@
+# Lesson base-02 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing a Command card
+39f99f80: 打出命令卡
+
+# rules: Rule book (6th printing), page 6
+b59297e3: 规则书（第 6 次印刷），第 6 页
+
+# say: Your hand of <b>Command cards</b> is at the bottom left of the screen. Each turn begins with playing one Command card.
+94cf1f94: 你的<b>命令卡</b>手牌在屏幕左下方。每个回合从打出一张命令卡开始。
+
+# say: Hover over a card to read it.
+3bcad52f: 将鼠标悬停在卡牌上即可阅读。
+
+# say: Most Command cards are <b>Section cards</b>: each orders units or Leaders in one section. <b>Scout</b> orders 1, <b>Probe</b> 2, <b>Attack</b> 3,
+516cc4d8: 大多数命令卡是<b>区域卡</b>：每张命令一个区域内的部队或将领。<b>侦察</b>命令 1 个，<b>试探</b> 2 个，<b>进攻</b> 3 个，
+
+# say: and <b>Assault</b> one for each card in your hand, the Assault card included.
+2def133e: <b>强攻</b>则按你手牌数量每张命令 1 个，强攻卡本身也计算在内。
+
+# say: A unit in a hex crossed by a section line, like your Light Cavalry here, is in both sections: a card for either section may order it.
+3639e525: 位于被区域分界线穿过的格中的部队，例如你这里的轻骑兵，同属两个区域：任一区域的卡都可以命令它。
+
+# say: Play <b>Probe Center</b>: click the card in your hand, or drag it onto the battlefield.
+5307c6ff: 打出<b>中央试探</b>：点击手牌中的这张卡，或把它拖到战场上。
+
+# done: Probe Center is played: it orders up to 2 of your units in the Center section. The next lesson covers ordering units.
+0c28215f: 中央试探已打出：它最多命令你在中央区域的 2 个部队。下一课讲解如何命令部队。
+
+# say: Which card in your hand orders the most units in this position? Count your units in each section, then play that card.
+b95e8b44: 在当前局面下，你手牌中哪张卡命令的部队最多？数一数你每个区域的部队，然后打出那张卡。
+
+# success: Correct: Attack Center orders 3 of your 5 units in the Center section. Each of the other cards orders only 1 or 2 units in this position.
+048a9bfd: 正确：中央进攻命令你中央区域 5 个部队中的 3 个。在当前局面下，其他卡都只能命令 1 或 2 个部队。

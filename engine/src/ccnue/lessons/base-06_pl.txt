@@ -1,0 +1,64 @@
+# Lesson base-06 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Melee
+e00694b1: Walka wręcz
+
+# rules: Rule book (6th printing), pages 11–12
+2c346349: Podręcznik zasad (6. druk), s. 11–12
+
+# say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+ff973604: Twoja piechota liniowa, lekka kawaleria i artyleria piesza mają rozkazy. Piechota i kawaleria sąsiadują każda z jednostką brytyjską. W <b>walce wręcz</b> jednostka z rozkazem atakuje jednostkę wroga w sąsiednim heksie.
+
+# say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+84b13db9: Piechota i kawaleria rzucają w walce wręcz 1 kością bitewną za każdy blok, plus premia podana na karcie jednostki. Ruch nie zmniejsza liczby kości w walce wręcz.
+
+# say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+e73fd156: Najpierw strzela twoja <b>artyleria piesza</b>, jak w poprzedniej lekcji: kliknij ją, a potem brytyjską piechotę liniową przed twoją lekką kawalerią. Potem rzuć: kliknij kość na celu.
+
+# done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+af8642d1: To tylko ostrzał: cel nie wyprowadza kontruderzenia. Artyleria, która już walczyła, nie może też wesprzeć walki wręcz kawalerii (współdziałanie broni), więc kawaleria atakuje niżej sama.
+
+# say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+57b3d09e: Teraz walka wręcz: kliknij swoją jednostkę piechoty liniowej, a potem sąsiednią brytyjską jednostkę piechoty liniowej, by ją zaatakować.
+
+# done: The attack is set up: the die on the British unit shows how many dice you will roll.
+035934c9: Atak jest przygotowany: kość na jednostce brytyjskiej pokazuje, iloma kośćmi rzucisz.
+
+# say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+4d642a93: Rzuć w ataku: kliknij kość na jednostce brytyjskiej (albo naciśnij <b>Gotowe: rzut</b>).
+
+# done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+667e10c3: Jednostka brytyjska utrzymała swój heks: nie została wyeliminowana ani zmuszona do odwrotu.
+
+# say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+a6702cd0: Dlatego <b>wyprowadza kontruderzenie</b>: jednostka zaatakowana wręcz, która utrzyma swój heks, od razu rzuca własnymi kośćmi walki wręcz przeciw atakującemu. Naciśnij <b>Dalej</b>, by zobaczyć jej rzut.
+
+# done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+4c0a2824: Kontruderzenie jest rzucone przeciw twojej piechocie liniowej. Najedź na dowolną jednostkę, by zobaczyć jej kości walki wręcz i to, co je zmniejsza.
+
+# say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+a7495f73: Kawaleria nie prowadzi ostrzału: walczy tylko wręcz. Zaatakuj brytyjską piechotę liniową przed swoją lekką kawalerią, a potem rzuć.
+
+# done: The British unit held its hex, so it battles back.
+3f49171e: Jednostka brytyjska utrzymała swój heks, więc wyprowadza kontruderzenie.
+
+# say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+248517ee: Naciśnij <b>Dalej</b>, by zobaczyć rzut brytyjskiego kontruderzenia przeciw twojej lekkiej kawalerii.
+
+# done: It rolled a flag.
+ca73f6e2: Wypadła flaga.
+
+# say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+ab9f3c31: Flaga zmusza twoją lekką kawalerię do odwrotu o 1 heks w stronę twojej linii bazowej. Kliknij jeden z podświetlonych heksów.
+
+# done: Flags and retreats are the next lesson.
+7ff4a931: Flagi i odwroty to następna lekcja.
+
+# say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+089c06c3: Gdy żadna z twoich jednostek z rozkazem nie ma już z kim walczyć, walka się kończy, a z nią twoja tura. W przeciwnym razie naciśnij <b>Zakończ walkę</b>, gdy skończysz.
+
+# say: Attack again with both units, and remove at least 1 block from each British unit.
+f43cd075: Zaatakuj ponownie obiema jednostkami i zdejmij co najmniej 1 blok z każdej jednostki brytyjskiej.
+
+# success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.
+5ea2d084: Obie jednostki brytyjskie straciły blok. W walce wręcz zwykle wygrywa strona, która wyrzuci więcej trafień.

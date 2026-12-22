@@ -1,0 +1,37 @@
+# Lesson module-01 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Start Screen
+d745a16c: スタート画面
+
+# rules: Using the module
+f7505ee2: モジュールの使い方
+
+# say: Welcome to <b>Commands &amp; Colors: Napoleonics, Ultimate Edition</b>. This short course shows you around the module itself: how to start a battle, find your way on the battlefield, and keep, report and share your games.
+652b504f: <b>Commands &amp; Colors: Napoleonics, Ultimate Edition</b>へようこそ。この短いコースでは、モジュールそのものを案内します：戦闘の始め方、戦場での操作、ゲームの保存・レポート・共有です。
+
+# say: This coach stays at the right of the screen. A step that asks you to do something goes on by itself as soon as you have done it; otherwise press <b>Next</b>. The part of the module a step is about is outlined in blue.
+2aa5a859: このコーチは画面の右側に表示されます。何かをするよう求めるステップは、それを行うと自動で先へ進みます。それ以外は<b>次へ</b>を押してください。ステップで扱うモジュールの部分は青枠で示されます。
+
+# say: <b>Browse scenarios</b> opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
+28796680: <b>シナリオを見る</b>はシナリオブラウザを開きます：モジュールのすべての戦闘が、戦場のプレビュー、特別ルール、プレイのオプションとともに並びます。次のレッスンで詳しく見ていきます。
+
+# say: <b>Join a game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
+db5fe841: <b>ゲームに参加</b>はVassalのサーバーに移り、オンラインで誰かと対戦します：ゲームルームを見つけて席に着けば、二人のための戦闘が準備されます。
+
+# say: <b>Open a file</b> opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
+f4b03fe1: <b>ファイルを開く</b>は保存したゲームやログを開きます：以前に保存したゲーム、メールで届いた手番、手順を追って再生する終了済みのゲームなどです。
+
+# say: <b>Report a game</b> makes a battle report of a finished game: the result, a picture of the battlefield and the story of the battle, ready to share.
+9826942d: <b>ゲームのレポート</b>は終了したゲームの戦闘レポートを作ります：結果、戦場の画像、戦闘の経過がまとまり、すぐに共有できます。
+
+# say: <b>Learn</b> is where you found this tutorial. It also holds the <b>How to play</b> video. The tutorial has three courses: this one, <b>The base game</b> (the rules, one short lesson at a time) and <b>Practice exercises</b>.
+9aee5bbb: <b>学ぶ</b>は、このチュートリアルがあった場所です。<b>遊び方</b>の動画もあります。チュートリアルには3つのコースがあります：このコース、<b>基本ゲーム</b>（ルールを短いレッスンで1つずつ）、そして<b>練習問題</b>です。
+
+# say: <b>Quick setup…</b> asks a few questions about how you like to play and sets the module up to suit you; you can run it again at any time. <b>About…</b> has the version, the credits, and where to buy the game.
+cfc2e916: <b>クイック設定…</b>は、好みのプレイ方法についていくつか質問し、それに合わせてモジュールを設定します。いつでも再実行できます。<b>情報…</b>には、バージョン、クレジット、ゲームの購入先があります。
+
+# say: Open the <b>About</b> page, have a look, then come back here and press <b>Finish</b>.
+68dbc916: <b>情報</b>ページを開いて目を通し、ここに戻って<b>終了</b>を押してください。
+
+# success: That is the Start Screen. Next lesson: choosing a battle.
+490012cb: これがスタート画面です。次のレッスン：戦闘を選ぶ。

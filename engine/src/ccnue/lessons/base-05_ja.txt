@@ -1,0 +1,37 @@
+# Lesson base-05 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Ranged combat
+7c95a4ec: 射撃
+
+# rules: Rule book (6th printing), pages 8–10
+9ed83381: ルールブック（第6刷）、8～10ページ
+
+# say: In <b>ranged combat</b> an ordered unit fires at an enemy unit within its <b>range</b>: infantry up to 2 hexes, Foot Artillery up to 5.
+1ebcde95: <b>射撃</b>では、命令を受けたユニットが<b>射程</b>内の敵ユニットを撃ちます：歩兵は2ヘクスまで、徒歩砲兵は5ヘクスまでです。
+
+# say: The target must also be in <b>line of sight</b>: a unit or blocking terrain in a hex between the two units blocks it (page 9).
+0112b8af: 目標は<b>視線</b>が通っていなければなりません：2つのユニットの間のヘクスにあるユニットや遮る地形が視線を遮ります（9ページ）。
+
+# say: Click your Line Infantry unit: each target it may fire at is outlined in red, with the number of battle dice shown on it. Click the British Line Infantry unit to fire. Infantry rolls 1 die for each block, but only half (rounded up) after moving, as here.
+917545ef: 戦列歩兵ユニットをクリックしてください：撃てる目標は赤枠で示され、戦闘ダイスの数が表示されます。イギリス戦列歩兵ユニットをクリックして射撃してください。歩兵はブロック1つにつきダイス1個を振りますが、ここのように移動した後は半分（端数切り上げ）です。
+
+# done: Each die showing the target's unit symbol (infantry here) scores 1 hit, and each hit removes 1 block. Each flag forces the target to retreat 1 hex.
+84b46993: 目標のユニットのシンボル（ここでは歩兵）が出たダイス1個ごとに命中1つで、命中1つごとにブロックを1つ取り除きます。旗1つごとに、目標は1ヘクス退却します。
+
+# say: Now the Foot Artillery. Your own units block its line of sight to the British Line Infantry, but the British Heavy Cavalry is in range and in sight: fire at it. Artillery rolls fewer battle dice at longer range.
+b49068bf: 次は徒歩砲兵です。自分のユニットがイギリス戦列歩兵への視線を遮っていますが、イギリス重騎兵は射程内で見えています：これを撃ってください。砲兵は遠くなるほど戦闘ダイスが減ります。
+
+# done: Hover over a unit at any time: its pop-up shows the battle dice it rolls.
+5900d382: ユニットにはいつでもマウスを重ねられます：ポップアップに振る戦闘ダイスが表示されます。
+
+# say: Last, the Light Infantry: it moved too, so it rolls for half its blocks, but Light Infantry adds 1 die in ranged combat, as its army's reference card shows. The number on the target counts it.
+cac0e5de: 最後に軽歩兵です：これも移動したのでブロックの半分を振りますが、軍の参照カードにあるとおり、軽歩兵は射撃でダイスを1個加えます。目標に表示される数にはこれが含まれています。
+
+# done: That is ranged combat. Melee, against an adjacent enemy unit, is the next lesson.
+1d4494ef: これが射撃です。隣接する敵ユニットとの白兵戦は次のレッスンです。
+
+# say: Score at least 2 hits on the British Line Infantry unit with the ranged combat of your 2 infantry units. A flag makes it retreat, maybe out of range: then press <b>Try again</b>.
+1d719b38: 2つの歩兵ユニットの射撃で、イギリス戦列歩兵ユニットに命中を2つ以上与えてください。旗で退却し、射程外に出てしまったら<b>もう一度</b>を押してください。
+
+# success: 2 blocks removed. Eliminate its last block and you gain a Victory Banner.
+d932cc61: ブロックを2つ取り除きました。最後のブロックを除去すれば、勝利バナーを1つ獲得します。

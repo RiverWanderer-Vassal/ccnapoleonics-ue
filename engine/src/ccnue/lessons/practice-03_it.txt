@@ -1,0 +1,19 @@
+# Lesson practice-03 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two hits in one turn
+88bff938: Due colpi in un turno
+
+# rules: Practice
+3e15ac78: Esercizio
+
+# say: A whole turn: play a card, order, move and battle. Remove at least <b>2 British blocks</b>.
+891767fe: Un turno completo: gioca una carta, attiva, muovi e combatti. Togli almeno <b>2 blocchi britannici</b>.
+
+# hint: A unit that moves rolls fewer dice in ranged combat; a unit next to an enemy battles in melee instead, with all its dice.
+7ac84a73: Un'unità che muove tira meno dadi nel tiro a distanza; un'unità accanto a un nemico combatte invece in corpo a corpo, con tutti i suoi dadi.
+
+# hint: Choose targets in reach of more than one of your units.
+2a2fb26d: Scegli bersagli a portata di più di una tua unità.
+
+# success: Two blocks gone. Keep it up and the banners follow.
+f1094b20: Due blocchi tolti. Continua così e gli Stendardi arriveranno.

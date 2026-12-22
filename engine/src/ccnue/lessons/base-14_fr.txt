@@ -1,0 +1,31 @@
+# Lesson base-14 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Victory and the end of the turn
+bfbe4e40: La victoire et la fin du tour
+
+# rules: Rule book (6th printing), page 16
+28ccda08: Livret de règles (6e édition), page 16
+
+# say: You gain 1 <b>Victory Banner</b> for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.
+7c6328a7: Vous gagnez 1 <b>bannière de victoire</b> pour chaque unité ou chef ennemi que vous éliminez. Ici, il vous faut 2 bannières de victoire pour gagner, et deux unités britanniques n'ont plus qu'1 bloc.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Attaquez l'infanterie de ligne britannique avec votre infanterie de ligne.
+
+# done: Eliminated: its last block is now a Victory Banner on your side of the score.
+10eb7fd0: Éliminée : son dernier bloc est maintenant une bannière de victoire de votre côté du score.
+
+# say: Decline to take ground this time: press <b>Stay</b>.
+e8a86c63: Cette fois, renoncez à prendre le terrain : appuyez sur <b>Rester</b>.
+
+# say: Press <b>Finish combat</b>. At the end of your turn you draw a new Command card, so your hand is back to its size.
+144feb8a: Appuyez sur <b>Terminer le combat</b>. À la fin de votre tour, vous piochez une nouvelle carte de commandement : votre main retrouve sa taille.
+
+# done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
+eaab4e67: Puis c'est le tour britannique. Certains scénarios donnent aussi des bannières de victoire pour la tenue d'hex objectifs : leurs règles sont dans les Notes de bataille.
+
+# say: Win the battle this turn: eliminate both British units.
+f144e596: Gagnez la bataille ce tour : éliminez les deux unités britanniques.
+
+# success: Victory! The first side to gain the Victory Banners the scenario sets wins at once.
+d58b4f9b: Victoire ! Le premier camp à gagner les bannières de victoire fixées par le scénario l'emporte aussitôt.

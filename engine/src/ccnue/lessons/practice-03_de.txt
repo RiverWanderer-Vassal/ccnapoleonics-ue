@@ -1,0 +1,19 @@
+# Lesson practice-03 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two hits in one turn
+88bff938: Zwei Treffer in einem Zug
+
+# rules: Practice
+3e15ac78: Übung
+
+# say: A whole turn: play a card, order, move and battle. Remove at least <b>2 British blocks</b>.
+891767fe: Ein ganzer Zug: Karte ausspielen, Befehle erteilen, ziehen und kämpfen. Entferne mindestens <b>2 britische Blöcke</b>.
+
+# hint: A unit that moves rolls fewer dice in ranged combat; a unit next to an enemy battles in melee instead, with all its dice.
+7ac84a73: Eine Einheit, die zieht, würfelt im Fernkampf weniger; eine Einheit neben dem Feind kämpft stattdessen im Nahkampf, mit allen Würfeln.
+
+# hint: Choose targets in reach of more than one of your units.
+2a2fb26d: Wähle Ziele in Reichweite mehrerer deiner Einheiten.
+
+# success: Two blocks gone. Keep it up and the banners follow.
+f1094b20: Zwei Blöcke weg. Weiter so, und die Banner folgen.

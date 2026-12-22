@@ -1,0 +1,58 @@
+# Lesson base-08 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Ground and Breakthrough
+427dd079: 夺取阵地与骑兵突破
+
+# rules: Rule book (6th printing), pages 15–16
+a74d5a7e: 规则书（第 6 次印刷），第 15–16 页
+
+# say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+faea3693: 你面前的两个英军部队都只剩 1 个方块。当近战攻击消灭防守方或迫使其撤退时，攻击方可以前进到它离开的格中。
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: 用你的战列步兵攻击英军战列步兵。
+
+# done: The hex is empty.
+cb5b0951: 该格已空出。
+
+# say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+7ad539dd: <b>夺取阵地</b>：赢得近战的步兵可以移入空出的格。点击该格前进，或按<b>原地不动</b>。
+
+# done: Infantry that takes ground may not battle again this turn.
+7ad74300: 夺取阵地的步兵本回合不能再次战斗。
+
+# say: Now attack the British Light Infantry with your Heavy Cavalry.
+645b5eb2: 现在用你的重骑兵攻击英军轻步兵。
+
+# done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+ab964436: 赢得近战的骑兵可以进行<b>骑兵突破</b>。
+
+# say: Advance your Heavy Cavalry into the empty hex.
+9e9e921c: 让你的重骑兵前进到空出的格中。
+
+# done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+13c28fa5: 夺取阵地的骑兵可以再移动 1 格，然后可以再次战斗：即<b>追加近战攻击</b>。
+
+# say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+97bc0778: 再移动 1 格：点击与英军徒步炮兵相邻的格。
+
+# done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+bc0bc1d8: 现在重骑兵与徒步炮兵相邻了。
+
+# say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+d2b670d2: 进行追加近战攻击：点击英军徒步炮兵。一个部队每回合只能进行一次追加近战攻击，即使它再次获胜。
+
+# done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+d341169d: 英军以<b>先发制人</b>应对，这是一张在己方部队遭到近战攻击时从手牌打出的卡：防守方先战斗，在攻击方掷骰之前。徒步炮兵掷出了 2 面旗。
+
+# say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+38dcf5ec: 你的重骑兵必须向你自己的底线撤退 2 格：点击一个高亮的格。被先发制人击退的部队不能进行攻击。
+
+# done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+ac9282f4: 先发制人能扭转一次攻击。手握这张卡，会让对手在逼近前三思。
+
+# say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+e5fb884d: 用你的重骑兵赢得一场近战，并利用骑兵突破再次攻击。
+
+# success: Breakthrough and bonus melee: the strength of cavalry.
+5ddb063b: 骑兵突破和追加近战：骑兵的力量所在。

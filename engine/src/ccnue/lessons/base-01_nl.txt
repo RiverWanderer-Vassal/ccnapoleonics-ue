@@ -1,0 +1,52 @@
+# Lesson base-01 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The battlefield
+a77d52dd: Het slagveld
+
+# rules: Rule book (6th printing), pages 2–6
+3526e04a: Regelboek (6e druk), pagina's 2–6
+
+# say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.
+a95e845d: Welkom. Je voert het bevel over de <b>Fransen</b>, onderaan het slagveld; de Britten staan bovenaan.
+
+# say: This first lesson is a tour of the battlefield: press <b>Next</b> to continue.
+c4dc568f: Deze eerste les is een rondleiding over het slagveld: druk op <b>Volgende</b> om verder te gaan.
+
+# say: The dotted section lines divide the battlefield into three <b>sections</b>: Left Flank, Center and Right Flank, from <i>your</i> side of the battlefield.
+51e0664a: De stippellijnen verdelen het slagveld in drie <b>secties</b>: linkerflank, centrum en rechterflank, gezien vanaf <i>jouw</i> kant van het slagveld.
+
+# say: Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
+c1582642: De meeste bevelkaarten geven bevelen aan eenheden in één sectie, dus de sectie waarin een eenheid staat, bepaalt welke kaarten haar een bevel mogen geven.
+
+# say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
+3671318b: Dit zijn je <b>eenheden</b>. Elke eenheid bestaat uit blokken: ze verliest een blok per treffer en wordt uitgeschakeld als haar laatste blok verwijderd is.
+
+# say: Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
+51c76a3c: Beweeg over een eenheid om haar pop-up te zien: haar beweging en de gevechtsdobbelstenen die ze gooit.
+
+# say: These are the British units you face.
+b784629b: Dit zijn de Britse eenheden tegenover je.
+
+# say: <b>Line Infantry</b> (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
+eb4b7214: <b>Linie-infanterie</b> (hier 4 blokken) beweegt 1 hex en mag vechten (lichte infanterie mag in plaats daarvan 2 hexen bewegen zonder te vechten). Haar afstandsgevecht reikt 2 hexen ver.
+
+# say: <b>Light Cavalry</b> (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
+ed73cf2f: <b>Lichte cavalerie</b> (hier 4 blokken) beweegt tot 3 hexen en mag vechten. Cavalerie heeft geen afstandsgevecht: ze vecht alleen in handgemeen, tegen een aangrenzende vijandelijke eenheid.
+
+# say: <b>Foot Artillery</b> (3 blocks) has the longest range: up to 5 hexes, with fewer battle dice at longer range.
+7be11b83: <b>Voetartillerie</b> (3 blokken) heeft het grootste bereik: tot 5 hexen, met minder gevechtsdobbelstenen op grotere afstand.
+
+# say: These are the <b>Leaders</b>. A Leader in the same hex as a unit is attached to it, and that unit may ignore 1 flag.
+4fc7a78d: Dit zijn de <b>aanvoerders</b>. Een aanvoerder in dezelfde hex als een eenheid is bij haar ingedeeld, en die eenheid mag 1 vlag negeren.
+
+# say: <b>Terrain</b> affects movement and combat: here a Hill, two Forest hexes and a Town. Hover over a terrain hex to see its effects.
+fb718135: <b>Terrein</b> beïnvloedt beweging en gevecht: hier een heuvel, twee boshexen en een dorp. Beweeg over een terreinhex om de effecten te zien.
+
+# say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
+cefa28fb: <b>Overwinning:</b> de kant die als eerste het aantal overwinningsbanieren haalt dat het scenario vastlegt (hier 4), wint. Je krijgt 1 overwinningsbanier voor elke uitgeschakelde vijandelijke eenheid of aanvoerder (pagina's 5 en 16).
+
+# say: The <b>Player Aids</b> button at the bottom right opens the full reference charts.
+4cad0db7: De knop <b>Spelershulpen</b> rechtsonder opent de volledige overzichtstabellen.
+
+# say: Hover over the units, the Leaders and the terrain hexes to see their details. Press <b>Finish</b> when you are ready.
+bded8375: Beweeg over de eenheden, de aanvoerders en de terreinhexen om hun gegevens te zien. Druk op <b>Afronden</b> als je klaar bent.

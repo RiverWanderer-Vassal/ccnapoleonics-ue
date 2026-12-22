@@ -1,0 +1,16 @@
+# Lesson practice-06 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Keep and share a game
+3dacad64: 게임 보관과 공유
+
+# rules: Practice
+3e15ac78: 연습
+
+# say: From the Start Screen: open <b>Report a game</b>, and look at <b>Open a file</b>, where your games are kept.
+d153a46a: 시작 화면에서 <b>게임 보고서</b>를 열고, 게임이 보관되는 <b>파일 열기</b>도 살펴보세요.
+
+# hint: Both are on the Start Screen; Learn › Tutorial brings you back here.
+ab4bd29d: 둘 다 시작 화면에 있습니다. 배우기 › 튜토리얼로 여기에 돌아옵니다.
+
+# success: Every game you play is logged, ready to replay, report or share.
+9fd29789: 플레이한 모든 게임이 기록되어 다시 보기, 보고, 공유할 수 있습니다.

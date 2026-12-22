@@ -1,0 +1,43 @@
+# Lesson module-07 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Rules and player aids
+332b45f7: 규칙과 플레이어 보조 자료
+
+# rules: Using the module
+f7505ee2: 모듈 사용법
+
+# say: Everything you might look up at the table is in the module. The <b>Help</b> menu, at the top of the screen (on a Mac, in the menu bar), holds the <b>Rules</b>: GMT's rule books, the EPIC and Grand Battles rules, and more.
+c7a4f6be: 탁자에서 찾아볼 만한 것은 모두 모듈 안에 있습니다. 화면 위쪽(Mac에서는 메뉴 막대)의 <b>Help</b> 메뉴에 <b>규칙</b>이 있습니다. GMT 규칙서, EPIC과 Grand Battles 규칙 등입니다.
+
+# say: Open <b>Help › Rules</b> and choose any rule book.
+336298ee: <b>Help › 규칙</b>을 열고 아무 규칙서나 고르세요.
+
+# todo: In the menu bar, choose <b>Help › Rules</b>, then any rule book.
+8c78c27b: 메뉴 막대에서 <b>Help › 규칙</b>을 고른 다음 아무 규칙서나 고르세요.
+
+# done: The rule books open beside the game, so you can keep playing while you read.
+8c769405: 규칙서는 게임 옆에 열리므로 읽으면서 계속 플레이할 수 있습니다.
+
+# say: The <b>Player Aids</b> (also in the Help menu) are the reference cards: each army's units, the Terrain Effects chart and the Combat Tables. Open them.
+934cf52d: <b>플레이어 보조 자료</b>(역시 Help 메뉴)는 참조 카드입니다. 각 군대의 부대, 지형 효과표, 전투표가 있습니다. 열어 보세요.
+
+# todo: In the menu bar, choose <b>Help › Player Aids</b>.
+717023af: 메뉴 막대에서 <b>Help › 플레이어 보조 자료</b>를 고르세요.
+
+# done: In a game, the pop-ups on the battlefield show the same facts for the unit or hex under the pointer.
+bbfb8b45: 게임 중에는 전장의 팝업이 포인터 아래 부대나 헥스에 대해 같은 정보를 보여 줍니다.
+
+# say: In a game, the <b>Scenario tour</b> button repeats the battle's tour (objectives, special rules, the units and terrain on the battlefield), and <b>More… › Player Aids</b> opens the aids as well.
+169e5728: 게임 중 <b>시나리오 둘러보기</b> 버튼은 전투 안내(목표, 특수 규칙, 전장의 부대와 지형)를 다시 보여 주며, <b>더 보기… › 플레이어 보조 자료</b>로도 보조 자료를 열 수 있습니다.
+
+# say: A scenario's own special rules are also in the pop-up of each objective and in the tour.
+16f024b6: 시나리오의 특수 규칙은 각 목표의 팝업과 안내에도 나옵니다.
+
+# say: Open a rule book and the player aids once more, then press <b>Finish</b>.
+8ca826a3: 규칙서와 플레이어 보조 자료를 한 번 더 연 다음 <b>완료</b>를 누르세요.
+
+# hint: Both are in the <b>Help</b> menu at the top of the screen.
+fb262eb2: 둘 다 화면 위쪽의 <b>Help</b> 메뉴에 있습니다.
+
+# success: Help is never more than a menu away.
+44ed0631: 도움말은 언제나 메뉴 하나면 닿습니다.

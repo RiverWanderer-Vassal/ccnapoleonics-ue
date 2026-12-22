@@ -1,0 +1,19 @@
+# Lesson practice-05 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Find it in the module
+50c99d29: 모듈에서 찾기
+
+# rules: Practice
+3e15ac78: 연습
+
+# say: Without help from the coach: open a <b>rule book</b>, the <b>player aids</b>, and the <b>scenario browser</b>.
+a621299a: 코치의 도움 없이 <b>규칙서</b>, <b>플레이어 보조 자료</b>, <b>시나리오 브라우저</b>를 여세요.
+
+# hint: Rule books and player aids are in the Help menu at the top of the screen.
+98c5af48: 규칙서와 플레이어 보조 자료는 화면 위쪽의 Help 메뉴에 있습니다.
+
+# hint: The scenario browser is <b>Browse scenarios</b> on the Start Screen.
+ca0c043e: 시나리오 브라우저는 시작 화면의 <b>시나리오 둘러보기</b>입니다.
+
+# success: You know where everything is.
+34de7be0: 이제 모든 것이 어디 있는지 아십니다.

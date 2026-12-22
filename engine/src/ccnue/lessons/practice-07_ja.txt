@@ -1,0 +1,19 @@
+# Lesson practice-07 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A banner in one turn
+0262099d: 1ターンでバナー1つ
+
+# rules: Practice
+3e15ac78: 練習
+
+# say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
+6cac22ab: このターンに<b>勝利バナー</b>を1つ獲得してください：イギリス軍ユニットを1つ除去します。
+
+# hint: The British Line Infantry has only 1 block left.
+c38bc555: イギリス戦列歩兵はブロックが1つしか残っていません。
+
+# hint: Move next to it and battle in melee: more dice than firing after a move.
+08a61536: 隣に移動して白兵戦をしましょう：移動後の射撃よりダイスが多くなります。
+
+# success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.
+2f9181b4: バナー獲得！ たいていの戦闘は4つ、5つ、6つのバナーで勝敗が決まります……1ターンずつ。

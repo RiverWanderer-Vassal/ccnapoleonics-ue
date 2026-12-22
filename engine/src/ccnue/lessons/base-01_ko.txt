@@ -1,0 +1,52 @@
+# Lesson base-01 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The battlefield
+a77d52dd: 전장
+
+# rules: Rule book (6th printing), pages 2–6
+3526e04a: 규칙서(6쇄), 2–6쪽
+
+# say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.
+a95e845d: 환영합니다. 당신은 전장 아래쪽의 <b>프랑스군</b>을 지휘하고, 영국군은 위쪽에 있습니다.
+
+# say: This first lesson is a tour of the battlefield: press <b>Next</b> to continue.
+c4dc568f: 첫 레슨은 전장 둘러보기입니다. 계속하려면 <b>다음</b>을 누르세요.
+
+# say: The dotted section lines divide the battlefield into three <b>sections</b>: Left Flank, Center and Right Flank, from <i>your</i> side of the battlefield.
+51e0664a: 점선으로 된 구역선이 전장을 세 <b>구역</b>으로 나눕니다. <i>당신</i> 쪽에서 보아 좌익, 중앙, 우익입니다.
+
+# say: Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
+c1582642: 대부분의 명령 카드는 한 구역의 부대에 명령하므로, 부대가 있는 구역에 따라 어떤 카드로 명령할 수 있는지가 정해집니다.
+
+# say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
+3671318b: 이것이 당신의 <b>부대</b>입니다. 각 부대는 블록으로 이루어지며, 명중 하나마다 블록 하나를 잃고 마지막 블록이 제거되면 전멸합니다.
+
+# say: Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
+51c76a3c: 아무 부대에나 마우스를 올리면 팝업에 이동력과 굴리는 전투 주사위가 나옵니다.
+
+# say: These are the British units you face.
+b784629b: 이것이 당신과 맞서는 영국군 부대입니다.
+
+# say: <b>Line Infantry</b> (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
+eb4b7214: <b>전열보병</b>(여기서는 블록 4개)은 1헥스 이동하고 전투할 수 있습니다(경보병은 대신 전투 없이 2헥스 이동할 수 있습니다). 원거리 사격은 2헥스까지 닿습니다.
+
+# say: <b>Light Cavalry</b> (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
+ed73cf2f: <b>경기병</b>(여기서는 블록 4개)은 3헥스까지 이동하고 전투할 수 있습니다. 기병은 원거리 사격이 없어 인접한 적 부대와 근접전으로만 전투합니다.
+
+# say: <b>Foot Artillery</b> (3 blocks) has the longest range: up to 5 hexes, with fewer battle dice at longer range.
+7be11b83: <b>도보 포병</b>(블록 3개)은 사거리가 가장 깁니다. 5헥스까지이며, 멀수록 전투 주사위가 줄어듭니다.
+
+# say: These are the <b>Leaders</b>. A Leader in the same hex as a unit is attached to it, and that unit may ignore 1 flag.
+4fc7a78d: 이것이 <b>지휘관</b>입니다. 부대와 같은 헥스에 있는 지휘관은 그 부대에 배속되며, 그 부대는 깃발 1개를 무시할 수 있습니다.
+
+# say: <b>Terrain</b> affects movement and combat: here a Hill, two Forest hexes and a Town. Hover over a terrain hex to see its effects.
+fb718135: <b>지형</b>은 이동과 전투에 영향을 줍니다. 여기에는 언덕, 숲 헥스 2개, 마을이 있습니다. 지형 헥스에 마우스를 올리면 효과가 나옵니다.
+
+# say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
+cefa28fb: <b>승리:</b> 시나리오가 정한 수(여기서는 4개)의 승리 깃발을 먼저 얻는 쪽이 이깁니다. 적 부대나 지휘관을 전멸시킬 때마다 승리 깃발 1개를 얻습니다(5쪽과 16쪽).
+
+# say: The <b>Player Aids</b> button at the bottom right opens the full reference charts.
+4cad0db7: 오른쪽 아래의 <b>플레이어 보조 자료</b> 버튼은 전체 참조표를 엽니다.
+
+# say: Hover over the units, the Leaders and the terrain hexes to see their details. Press <b>Finish</b> when you are ready.
+bded8375: 부대, 지휘관, 지형 헥스에 마우스를 올려 자세한 내용을 보세요. 준비가 되면 <b>완료</b>를 누르세요.

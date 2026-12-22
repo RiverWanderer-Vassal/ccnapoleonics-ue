@@ -1,0 +1,52 @@
+# Lesson base-01 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The battlefield
+a77d52dd: 戦場
+
+# rules: Rule book (6th printing), pages 2–6
+3526e04a: ルールブック（第6刷）、2～6ページ
+
+# say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.
+a95e845d: ようこそ。あなたは戦場の下側の<b>フランス軍</b>を指揮します。イギリス軍は上側です。
+
+# say: This first lesson is a tour of the battlefield: press <b>Next</b> to continue.
+c4dc568f: 最初のレッスンは戦場の案内です：<b>次へ</b>を押して進んでください。
+
+# say: The dotted section lines divide the battlefield into three <b>sections</b>: Left Flank, Center and Right Flank, from <i>your</i> side of the battlefield.
+51e0664a: 点線のセクション境界線が、戦場を3つの<b>セクション</b>に分けます：<i>自分</i>の側から見て左翼、中央、右翼です。
+
+# say: Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
+c1582642: ほとんどの命令カードは1つのセクションのユニットに命令を出すので、ユニットがいるセクションで、命令を出せるカードが決まります。
+
+# say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
+3671318b: これが自分の<b>ユニット</b>です。各ユニットはブロックで構成されます：命中1つごとにブロックを1つ失い、最後のブロックが取り除かれると除去されます。
+
+# say: Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
+51c76a3c: ユニットにマウスを重ねると、ポップアップに移動力と振る戦闘ダイスが表示されます。
+
+# say: These are the British units you face.
+b784629b: これが相手となるイギリス軍のユニットです。
+
+# say: <b>Line Infantry</b> (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
+eb4b7214: <b>戦列歩兵</b>（ここでは4ブロック）は1ヘクス移動して戦闘できます（軽歩兵は代わりに、戦闘せずに2ヘクス移動できます）。射撃は2ヘクスまで届きます。
+
+# say: <b>Light Cavalry</b> (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
+ed73cf2f: <b>軽騎兵</b>（ここでは4ブロック）は3ヘクスまで移動して戦闘できます。騎兵は射撃を行わず、隣接する敵ユニットとの白兵戦でのみ戦闘します。
+
+# say: <b>Foot Artillery</b> (3 blocks) has the longest range: up to 5 hexes, with fewer battle dice at longer range.
+7be11b83: <b>徒歩砲兵</b>（3ブロック）は射程が最も長く、5ヘクスまで届きます。遠くなるほど戦闘ダイスは減ります。
+
+# say: These are the <b>Leaders</b>. A Leader in the same hex as a unit is attached to it, and that unit may ignore 1 flag.
+4fc7a78d: これが<b>指揮官</b>です。ユニットと同じヘクスにいる指揮官はそのユニットに付属し、そのユニットは旗を1つ無視できます。
+
+# say: <b>Terrain</b> affects movement and combat: here a Hill, two Forest hexes and a Town. Hover over a terrain hex to see its effects.
+fb718135: <b>地形</b>は移動と戦闘に影響します：ここには丘、森のヘクス2つ、町があります。地形ヘクスにマウスを重ねると効果が表示されます。
+
+# say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
+cefa28fb: <b>勝利：</b>シナリオが定める数（ここでは4つ）の勝利バナーを先に獲得した側が勝ちます。敵ユニットか指揮官を1つ除去するごとに、勝利バナーを1つ獲得します（5ページと16ページ）。
+
+# say: The <b>Player Aids</b> button at the bottom right opens the full reference charts.
+4cad0db7: 右下の<b>プレイヤーエイド</b>ボタンで、参照表一式が開きます。
+
+# say: Hover over the units, the Leaders and the terrain hexes to see their details. Press <b>Finish</b> when you are ready.
+bded8375: ユニット、指揮官、地形ヘクスにマウスを重ねて詳細を見てください。準備ができたら<b>終了</b>を押してください。

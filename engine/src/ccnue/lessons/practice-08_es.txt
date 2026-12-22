@@ -1,0 +1,22 @@
+# Lesson practice-08 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Skirmish
+9cd1946c: Escaramuza
+
+# rules: Practice
+3e15ac78: Práctica
+
+# say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
+f83e93c4: Una pequeña batalla: gana <b>3 estandartes de victoria</b> en 6 de tus turnos. Los británicos mantienen sus posiciones y solo replican (en una partida real también atacarían).
+
+# hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
+1ff1a7af: Las unidades británicas debilitadas son los estandartes más rápidos: busca las que tienen 1 o 2 bloques.
+
+# hint: Cavalry that wins a melee may Breakthrough and attack again.
+255ae4f5: La caballería que gana un cuerpo a cuerpo puede hacer una irrupción y volver a atacar.
+
+# hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
+3b6c5cbb: Mantén tus unidades apoyadas: una unidad con 2 amigas al lado puede ignorar una bandera.
+
+# success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.
+c0302db9: ¡Victoria! Estás listo para una batalla real: Explorar escenarios, en la pantalla de inicio.

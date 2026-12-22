@@ -1,0 +1,34 @@
+# Lesson base-13 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Squares, Retire and Reform
+cdcce00d: Cuadros, retirarse y reorganizarse
+
+# rules: Rule book (6th printing), pages 16–19
+8bc09e7c: Reglamento (6.ª impresión), páginas 16–19
+
+# say: It is the British turn: their Heavy Cavalry attacks your Line Infantry in melee. Infantry attacked by cavalry may <b>form square</b>.
+68eeaab2: Es el turno británico: su caballería pesada ataca cuerpo a cuerpo a tu infantería de línea. La infantería atacada por caballería puede <b>formar cuadro</b>.
+
+# say: In square it battles first, before the cavalry rolls; but it rolls fewer dice, ignores a flag only with an attached Leader, and 1 random card of your hand goes under the square marker until the square is broken.
+caa235dc: En cuadro combate primero, antes de que tire la caballería; pero tira menos dados, solo ignora una bandera con un Líder agregado, y 1 carta al azar de tu mano va bajo el marcador de cuadro hasta que el cuadro se deshace.
+
+# say: Press <b>Form square</b>.
+3c838537: Pulsa <b>Formar cuadro</b>.
+
+# done: Your infantry is in square. A unit in square may not move until it leaves square, and is ordered to do so.
+0396d5bf: Tu infantería está en cuadro. Una unidad en cuadro no puede mover hasta que deshace el cuadro, y necesita una orden para ello.
+
+# say: Now the British Line Infantry attacks your Light Cavalry. Cavalry attacked by infantry may <b>Retire and Reform</b>: the infantry still rolls, but only the cavalry symbols score hits, and then your cavalry retires. Press <b>Retire and Reform</b>.
+e2bde949: Ahora la infantería de línea británica ataca a tu caballería ligera. La caballería atacada por infantería puede <b>Retirarse y reorganizarse</b>: la infantería tira igualmente, pero solo los símbolos de caballería causan impactos, y después tu caballería se repliega. Pulsa <b>Retirarse y reorganizarse</b>.
+
+# done: The infantry rolled: only its cavalry symbols could hit your cavalry.
+c497d734: La infantería ha tirado: solo sus símbolos de caballería podían alcanzar a tu caballería.
+
+# say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
+0005a903: Ahora tu caballería ligera se repliega 2 hexágonos hacia tu propia línea de base: haz clic en uno de los hexágonos resaltados.
+
+# done: Your cavalry is back out of the infantry's reach, ready to return to the fight.
+bc344f2b: Tu caballería vuelve a estar fuera del alcance de la infantería, lista para volver a la lucha.
+
+# say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
+af53b0a9: Ahora es tu turno. Mira tu cuadro y tu caballería: pasa el ratón sobre ellos para ver qué pueden hacer. Pulsa Terminar cuando estés listo.

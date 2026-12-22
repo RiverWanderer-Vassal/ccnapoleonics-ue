@@ -1,0 +1,22 @@
+# Lesson practice-02 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Everyone into battle
+c41940f8: Todos al combate
+
+# rules: Practice
+3e15ac78: Práctica
+
+# say: <b>Attack Center</b> is played. Order 3 units and move them so that <b>all 3</b> can battle a British unit this turn.
+06ba475f: <b>Ataque centro</b> está jugada. Da una orden a 3 unidades y muévelas para que <b>las 3</b> puedan combatir contra una unidad británica este turno.
+
+# hint: Your Foot Artillery reaches 5 hexes: it may not need to move at all.
+bc3b2700: Tu artillería a pie alcanza 5 hexágonos: quizá no necesite mover.
+
+# hint: Infantry fires up to 2 hexes; cavalry must end next to its target.
+aec95a59: La infantería dispara hasta 2 hexágonos; la caballería debe terminar junto a su objetivo.
+
+# hint: Watch the line of sight: a unit of your own between your artillery and its target blocks the shot.
+17fa79a3: Ojo a la línea de visión: una unidad tuya entre tu artillería y su objetivo bloquea el disparo.
+
+# success: Three units in reach: every order counts.
+db6f4e5c: Tres unidades a alcance: cada orden cuenta.

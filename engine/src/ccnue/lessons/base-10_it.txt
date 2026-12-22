@@ -1,0 +1,37 @@
+# Lesson base-10 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders on their own
+97969601: I Generali da soli
+
+# rules: Rule book (6th printing), pages 7–8
+47b72d24: Regolamento (6ª stampa), pagine 7–8
+
+# say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.
+a5c766ee: Delaborde è aggregato alla fanteria di linea. Un Generale può anche essere attivato da solo: allora <b>si distacca</b> e muove senza l'unità.
+
+# say: Play <b>Probe Center</b>.
+1b48d6be: Gioca <b>Scaramuccia al centro</b>.
+
+# say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
+4f11758b: Fai clic su Delaborde stesso, non sulla sua unità, per attivarlo da solo. Questo usa 1 delle 2 attivazioni della carta.
+
+# done: Only the Leader is ordered: the unit stays where it is.
+2e854f3d: Solo il Generale è attivato: l'unità resta dov'è.
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: Premi <b>Attivazioni terminate</b>.
+
+# say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
+a489dc88: Un Generale muove fino a 3 esagoni. Muovi Delaborde sulla fanteria leggera: diventa aggregato a essa.
+
+# done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
+01b6e4f4: Un Generale può terminare il movimento in un esagono con un'unità amica, e da quel momento è aggregato a essa.
+
+# say: A Leader on his own does not battle, so with nothing else to move or battle, your turn is over.
+88550514: Un Generale da solo non combatte, quindi, senza nient'altro da muovere o con cui combattere, il tuo turno è finito.
+
+# say: Order Delaborde on his own again and attach him to the Light Cavalry.
+db9c503d: Attiva di nuovo Delaborde da solo e aggregalo alla cavalleria leggera.
+
+# success: The Light Cavalry now has a Leader: it may ignore 1 flag.
+5666fe3c: Ora la cavalleria leggera ha un Generale: può ignorare 1 bandiera.

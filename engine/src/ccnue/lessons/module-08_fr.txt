@@ -1,0 +1,31 @@
+# Lesson module-08 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Saving, logs and reports
+e5c370d4: Sauvegardes, journaux et rapports
+
+# rules: Using the module
+f7505ee2: Utiliser le module
+
+# say: You never need to save by hand. Every game is <b>logged as it goes</b>, in your Documents folder under <i>C&amp;C Ultimate Edition for Vassal › Napoleonics</i>, one folder for each battle and game: the log, the chat, the battle report and pictures.
+62589116: Vous n'avez jamais besoin de sauvegarder à la main. Chaque partie est <b>enregistrée au fil du jeu</b>, dans votre dossier Documents sous <i>C&amp;C Ultimate Edition for Vassal › Napoleonics</i>, un dossier par bataille et par partie : le journal, la discussion, le rapport de bataille et les images.
+
+# say: In a game, <b>Save and exit…</b> saves the game, a picture of the battlefield and a battle report beside the log, then closes it.
+3e56834f: En partie, <b>Enregistrer et quitter…</b> sauvegarde la partie, une image du champ de bataille et un rapport de bataille à côté du journal, puis la ferme.
+
+# say: <b>Open a file</b> opens any saved game or log. A log can be played through step by step, to see how a battle went. Games saved with the older Vassal modules (v4 and v5.1) can be converted from the File menu.
+5fcbf926: <b>Ouvrir un fichier</b> ouvre une partie sauvegardée ou un journal. Un journal peut se rejouer pas à pas, pour voir comment une bataille s'est déroulée. Les parties sauvegardées avec les anciens modules Vassal (v4 et v5.1) peuvent être converties depuis le menu Fichier.
+
+# say: <b>Report a game</b> turns a finished game into a battle report: the result, the story of the battle and pictures. Open it now.
+af65aff1: <b>Rapport de partie</b> transforme une partie terminée en rapport de bataille : le résultat, le récit de la bataille et des images. Ouvrez-le maintenant.
+
+# todo: Click <b>Report a game</b>, lit in the window.
+d6b0c4d8: Cliquez sur <b>Rapport de partie</b>, éclairé dans la fenêtre.
+
+# done: Choose a finished game to report, or close it for now.
+1fb654f8: Choisissez une partie terminée à rapporter, ou fermez-le pour l'instant.
+
+# say: Open <b>Report a game</b> once more, then press <b>Finish</b>.
+20625e0f: Ouvrez encore une fois <b>Rapport de partie</b>, puis appuyez sur <b>Terminer</b>.
+
+# success: Your games are kept, and easy to share.
+46f2b2f8: Vos parties sont conservées, et faciles à partager.

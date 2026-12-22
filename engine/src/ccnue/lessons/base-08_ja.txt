@@ -1,0 +1,58 @@
+# Lesson base-08 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Ground and Breakthrough
+427dd079: 地歩獲得と騎兵突破
+
+# rules: Rule book (6th printing), pages 15–16
+a74d5a7e: ルールブック（第6刷）、15～16ページ
+
+# say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+faea3693: 目の前のイギリス軍ユニットは2つともブロックが1つしか残っていません。白兵戦の攻撃で防御側が除去されるか退却すると、攻撃側は空いたヘクスへ前進できます。
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: 戦列歩兵でイギリス戦列歩兵を攻撃してください。
+
+# done: The hex is empty.
+cb5b0951: ヘクスが空きました。
+
+# say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+7ad539dd: <b>地歩獲得</b>：白兵戦に勝った歩兵は、空いたヘクスへ移動できます。ヘクスをクリックして前進するか、<b>とどまる</b>を押してください。
+
+# done: Infantry that takes ground may not battle again this turn.
+7ad74300: 地歩獲得した歩兵は、このターンにもう戦闘できません。
+
+# say: Now attack the British Light Infantry with your Heavy Cavalry.
+645b5eb2: 次は重騎兵でイギリス軽歩兵を攻撃してください。
+
+# done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+ab964436: 白兵戦に勝った騎兵は<b>騎兵突破</b>を行えます。
+
+# say: Advance your Heavy Cavalry into the empty hex.
+9e9e921c: 重騎兵を空いたヘクスへ前進させてください。
+
+# done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+13c28fa5: 地歩獲得した騎兵はさらに1ヘクス移動でき、その後もう一度戦闘できます：<b>ボーナス白兵戦攻撃</b>です。
+
+# say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+97bc0778: さらに1ヘクス移動してください：イギリス徒歩砲兵に隣接するヘクスをクリックします。
+
+# done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+bc0bc1d8: 重騎兵が徒歩砲兵に隣接しました。
+
+# say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+d2b670d2: ボーナス白兵戦攻撃を行ってください：イギリス徒歩砲兵をクリックします。1つのユニットのボーナス白兵戦攻撃は、再び勝っても1ターンに1回だけです。
+
+# done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+d341169d: イギリス軍は<b>先制攻撃</b>で応じました。自軍のユニットが白兵戦で攻撃されたときに手札からプレイするカードです：攻撃側が振る前に、防御側が先に戦闘します。徒歩砲兵は旗を2つ出しました。
+
+# say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+38dcf5ec: 重騎兵は自軍のベースラインの方へ2ヘクス退却しなければなりません：光っているヘクスのどれかをクリックしてください。先制攻撃で押し戻されたユニットは攻撃できません。
+
+# done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+ac9282f4: 先制攻撃は攻撃をひっくり返すことがあります。手札にあれば、相手は接近する前によく考えることになります。
+
+# say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+e5fb884d: 重騎兵で白兵戦に勝ち、騎兵突破を使ってもう一度攻撃してください。
+
+# success: Breakthrough and bonus melee: the strength of cavalry.
+5ddb063b: 騎兵突破とボーナス白兵戦：騎兵の強みです。

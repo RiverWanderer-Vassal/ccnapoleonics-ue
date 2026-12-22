@@ -1,0 +1,37 @@
+# Lesson base-10 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders on their own
+97969601: Líderes por su cuenta
+
+# rules: Rule book (6th printing), pages 7–8
+47b72d24: Reglamento (6.ª impresión), páginas 7–8
+
+# say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.
+a5c766ee: Delaborde está agregado a la infantería de línea. Un Líder también puede recibir una orden por su cuenta: entonces <b>se separa</b> y mueve sin la unidad.
+
+# say: Play <b>Probe Center</b>.
+1b48d6be: Juega <b>Sondeo centro</b>.
+
+# say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
+4f11758b: Haz clic en el propio Delaborde, no en su unidad, para darle una orden solo a él. Esto gasta 1 de las 2 órdenes de la carta.
+
+# done: Only the Leader is ordered: the unit stays where it is.
+2e854f3d: Solo el Líder tiene orden: la unidad se queda donde está.
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: Pulsa <b>Terminar órdenes</b>.
+
+# say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
+a489dc88: Un Líder mueve hasta 3 hexágonos. Mueve a Delaborde sobre la infantería ligera: queda agregado a ella.
+
+# done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
+01b6e4f4: Un Líder puede terminar su movimiento en un hexágono con una unidad amiga, y desde entonces queda agregado a ella.
+
+# say: A Leader on his own does not battle, so with nothing else to move or battle, your turn is over.
+88550514: Un Líder solo no combate, así que, sin nada más que mover ni combatir, tu turno ha terminado.
+
+# say: Order Delaborde on his own again and attach him to the Light Cavalry.
+db9c503d: Vuelve a dar una orden solo a Delaborde y agrégalo a la caballería ligera.
+
+# success: The Light Cavalry now has a Leader: it may ignore 1 flag.
+5666fe3c: La caballería ligera tiene ahora un Líder: puede ignorar 1 bandera.

@@ -1,0 +1,34 @@
+# Lesson base-13 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Squares, Retire and Reform
+cdcce00d: Carrés, uitwijken en hergroeperen
+
+# rules: Rule book (6th printing), pages 16–19
+8bc09e7c: Regelboek (6e druk), pagina's 16–19
+
+# say: It is the British turn: their Heavy Cavalry attacks your Line Infantry in melee. Infantry attacked by cavalry may <b>form square</b>.
+68eeaab2: Het is de beurt van de Britten: hun zware cavalerie valt je linie-infanterie in handgemeen aan. Infanterie die door cavalerie wordt aangevallen, mag <b>carré vormen</b>.
+
+# say: In square it battles first, before the cavalry rolls; but it rolls fewer dice, ignores a flag only with an attached Leader, and 1 random card of your hand goes under the square marker until the square is broken.
+caa235dc: In carré vecht ze eerst, voordat de cavalerie gooit; maar ze gooit minder dobbelstenen, negeert alleen een vlag met een ingedeelde aanvoerder, en 1 willekeurige kaart uit je hand gaat onder het carréfiche tot het carré verbroken wordt.
+
+# say: Press <b>Form square</b>.
+3c838537: Druk op <b>Carré vormen</b>.
+
+# done: Your infantry is in square. A unit in square may not move until it leaves square, and is ordered to do so.
+0396d5bf: Je infanterie staat in carré. Een eenheid in carré mag niet bewegen tot ze het carré verlaat, en daarvoor een bevel krijgt.
+
+# say: Now the British Line Infantry attacks your Light Cavalry. Cavalry attacked by infantry may <b>Retire and Reform</b>: the infantry still rolls, but only the cavalry symbols score hits, and then your cavalry retires. Press <b>Retire and Reform</b>.
+e2bde949: Nu valt de Britse linie-infanterie je lichte cavalerie aan. Cavalerie die door infanterie wordt aangevallen, mag <b>Uitwijken en hergroeperen</b>: de infanterie gooit nog, maar alleen de cavaleriesymbolen zijn treffers, en daarna wijkt je cavalerie uit. Druk op <b>Uitwijken en hergroeperen</b>.
+
+# done: The infantry rolled: only its cavalry symbols could hit your cavalry.
+c497d734: De infanterie gooide: alleen haar cavaleriesymbolen konden je cavalerie raken.
+
+# say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
+0005a903: Nu wijkt je lichte cavalerie 2 hexen uit richting je eigen basislijn: klik op een van de oplichtende hexen.
+
+# done: Your cavalry is back out of the infantry's reach, ready to return to the fight.
+bc344f2b: Je cavalerie is weer buiten bereik van de infanterie, klaar om terug te keren in het gevecht.
+
+# say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
+af53b0a9: Nu jouw beurt. Bekijk je carré en je cavalerie: beweeg erover om te zien wat ze mogen doen. Druk op Afronden als je klaar bent.

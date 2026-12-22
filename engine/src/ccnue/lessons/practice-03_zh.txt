@@ -1,0 +1,19 @@
+# Lesson practice-03 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Two hits in one turn
+88bff938: 一回合两次命中
+
+# rules: Practice
+3e15ac78: 练习
+
+# say: A whole turn: play a card, order, move and battle. Remove at least <b>2 British blocks</b>.
+891767fe: 一个完整的回合：打出卡牌、下令、移动和战斗。至少移除<b>2 个英军方块</b>。
+
+# hint: A unit that moves rolls fewer dice in ranged combat; a unit next to an enemy battles in melee instead, with all its dice.
+7ac84a73: 移动过的部队远程射击时掷的骰子更少；与敌人相邻的部队则改为进行近战，掷全部骰子。
+
+# hint: Choose targets in reach of more than one of your units.
+2a2fb26d: 选择你多个部队都能攻击到的目标。
+
+# success: Two blocks gone. Keep it up and the banners follow.
+f1094b20: 移除了两个方块。继续保持，胜利旗就会随之而来。

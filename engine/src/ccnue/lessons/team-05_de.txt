@@ -1,0 +1,64 @@
+# Lesson team-05 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Eight players: a Corps Commander
+c2e6fe09: Acht Spieler: ein Korpskommandeur
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Das Modul benutzen: EPIC mit 4 bis 8 Spielern
+
+# say: With <b>8 players</b> each section has a Corps Commander and the Commander in Chief only chooses and hands out the
+6f721e84: Mit <b>8 Spieler</b> hat jeder Abschnitt einen Korpskommandeur, und der Oberbefehlshaber wählt und verteilt nur die
+
+# say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
+fc47ede9: Karten. Du bist der <b>Korpskommandeur Mitte</b>. Deine <b>Taktikerkarten</b> gehören dir: Jeder Kommandeur hält und
+
+# say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
+1502acd8: spielt seine eigenen, mit seinem Platz markiert. Die Kommandokarten des Oberbefehlshabers zeigen nur ihre Rückseiten.
+
+# say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
+c6937266: In diesem Zug hat dein Oberbefehlshaber seine zwei Karten den Korpskommandeuren links und rechts gegeben, und sie haben
+
+# say: their orders. You got none, so you may roll for <b>initiative</b>.
+3b0ea66c: ihre Befehle erteilt. Du hast keine bekommen, also darfst du um <b>Initiative</b> würfeln.
+
+# say: Roll, then order the units the dice give you, in your Center.
+1c595ee8: Würfle, dann erteile im Zentrum den Einheiten Befehle, die dir die Würfel geben.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: Drücke <b>Um Initiative würfeln</b>, dann klicke die hervorgehobenen Einheiten an, denen die Würfel Befehl erteilen.
+
+# say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
+2010de0f: Ziehe deine eigenen Einheiten, die in deinem Abschnitt; das Modul sagt dir, wenn eine Einheit einem anderen Kommandeur gehört. Dann
+
+# say: press <b>Finished: over to the Commander in Chief</b>.
+883d2d4b: drücke <b>Fertig: weiter an den Oberbefehlshaber</b>.
+
+# todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
+c0f043e1: Ziehe deine Infanterieeinheit, dann drücke <b>Fertig: weiter an den Oberbefehlshaber</b>.
+
+# done: The log says you have finished; the Commander in Chief ends the movement once all have.
+f9e99cbc: Das Protokoll sagt, dass du fertig bist; der Oberbefehlshaber beendet die Bewegung, sobald alle fertig sind.
+
+# say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
+ff43f34e: Eine deiner Taktikerkarten wird wie in einer Partie mit 2 Spielern gespielt, wenn ihr Moment kommt: Ihre Knöpfe gehören nur dir.
+
+# say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
+9190ed1e: Am Ende des Zuges drückt jeder Kommandeur mit Taktikerkarten <b>Fertig</b> im Fenster für das Zugende, und
+
+# say: the Commander in Chief closes it.
+ff9b74ba: der Oberbefehlshaber schließt es.
+
+# say: Your initiative again (the dice will differ): roll, order the units the dice give you, move one, and press
+630b54c5: Wieder deine Initiative (die Würfel fallen anders): Würfle, erteile den Einheiten, die dir die Würfel geben, Befehle, ziehe eine und drücke
+
+# say: <b>Finished</b>.
+49d62368: <b>Fertig</b>.
+
+# hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
+455a95d2: Um Initiative würfeln; ein Symbol ohne eigene Einheit wird von selbst übergangen.
+
+# hint: Move a unit, then press Finished.
+a19f5dd4: Ziehe eine Einheit, dann drücke Fertig.
+
+# success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.
+81a58929: Das ist der Zug eines Korpskommandeurs ohne Karte: Initiative, deine eigenen Einheiten, dann Fertig.

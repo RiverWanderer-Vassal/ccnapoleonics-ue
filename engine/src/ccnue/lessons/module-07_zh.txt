@@ -1,0 +1,43 @@
+# Lesson module-07 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Rules and player aids
+332b45f7: 规则与玩家辅助卡
+
+# rules: Using the module
+f7505ee2: 使用模块
+
+# say: Everything you might look up at the table is in the module. The <b>Help</b> menu, at the top of the screen (on a Mac, in the menu bar), holds the <b>Rules</b>: GMT's rule books, the EPIC and Grand Battles rules, and more.
+c7a4f6be: 在桌面上可能要查阅的一切，模块中都有。屏幕顶部（在 Mac 上为菜单栏中）的<b>帮助</b>菜单包含<b>规则</b>：GMT 的规则书、EPIC 和 Grand Battles 规则等。
+
+# say: Open <b>Help › Rules</b> and choose any rule book.
+336298ee: 打开<b>帮助 › 规则</b>，选择任意一本规则书。
+
+# todo: In the menu bar, choose <b>Help › Rules</b>, then any rule book.
+8c78c27b: 在菜单栏中选择<b>帮助 › 规则</b>，再选择任意一本规则书。
+
+# done: The rule books open beside the game, so you can keep playing while you read.
+8c769405: 规则书在游戏旁打开，你可以边读边继续游戏。
+
+# say: The <b>Player Aids</b> (also in the Help menu) are the reference cards: each army's units, the Terrain Effects chart and the Combat Tables. Open them.
+934cf52d: <b>玩家辅助卡</b>（同样在帮助菜单中）是参考卡：各军队的部队、地形效果表和战斗表。打开它们。
+
+# todo: In the menu bar, choose <b>Help › Player Aids</b>.
+717023af: 在菜单栏中选择<b>帮助 › 玩家辅助卡</b>。
+
+# done: In a game, the pop-ups on the battlefield show the same facts for the unit or hex under the pointer.
+bbfb8b45: 在对局中，战场上的弹出框会显示指针下部队或格的同样信息。
+
+# say: In a game, the <b>Scenario tour</b> button repeats the battle's tour (objectives, special rules, the units and terrain on the battlefield), and <b>More… › Player Aids</b> opens the aids as well.
+169e5728: 在对局中，<b>剧本导览</b>按钮会重播该战役的导览（目标、特殊规则、战场上的部队和地形），<b>更多… › 玩家辅助卡</b>也能打开辅助卡。
+
+# say: A scenario's own special rules are also in the pop-up of each objective and in the tour.
+16f024b6: 剧本自己的特殊规则也写在每个目标的弹出框和导览中。
+
+# say: Open a rule book and the player aids once more, then press <b>Finish</b>.
+8ca826a3: 再打开一次规则书和玩家辅助卡，然后按<b>完成</b>。
+
+# hint: Both are in the <b>Help</b> menu at the top of the screen.
+fb262eb2: 两者都在屏幕顶部的<b>帮助</b>菜单中。
+
+# success: Help is never more than a menu away.
+44ed0631: 帮助总在一个菜单之内。

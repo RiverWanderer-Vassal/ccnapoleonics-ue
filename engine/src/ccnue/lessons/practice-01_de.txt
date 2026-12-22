@@ -1,0 +1,19 @@
+# Lesson practice-01 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The best card
+5051a321: Die beste Karte
+
+# rules: Practice
+3e15ac78: Übung
+
+# say: Play the card that orders the <b>most units</b> in this position, and order as many units as it allows.
+78a3c119: Spiele die Karte aus, die in dieser Stellung den <b>meisten Einheiten</b> Befehle erteilt, und erteile so vielen Einheiten Befehle, wie sie erlaubt.
+
+# hint: Count your units in each section. A unit on a section line counts for both sections.
+36047754: Zähle deine Einheiten in jedem Abschnitt. Eine Einheit auf einer Abschnittslinie zählt für beide.
+
+# hint: Assault Left orders one unit for each card in your hand, but only in the Left section.
+9c32fa70: Sturmangriff Linke Flanke erteilt pro Handkarte einen Befehl, aber nur links.
+
+# success: Attack Center: 3 orders, and 3 good units in the Center to use them.
+e59a7b20: Angriff Zentrum: 3 Befehle und 3 gute Einheiten im Zentrum, um sie zu nutzen.

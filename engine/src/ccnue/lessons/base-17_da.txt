@@ -1,0 +1,22 @@
+# Lesson base-17 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A whole turn
+1448c3c7: En hel tur
+
+# rules: Rule book (6th printing), pages 6–16
+3a773b9c: Regelbog (6. oplag), side 6–16
+
+# say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.
+d7adee9f: En tur har fem dele: spil et kommandokort, giv enheder ordre, ryk, kæmp, og træk et nyt kort. Du har set dem alle.
+
+# say: In this last lesson you play a whole turn on your own.
+a65a5c9d: I denne sidste lektion spiller du en hel tur på egen hånd.
+
+# say: The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.
+2c0851c6: Det britiske linjeinfanteri i centrum har kun 1 klods tilbage. Eliminér det denne tur for at få det ene sejrsbanner, dette slag kræver.
+
+# say: Play a card, order, move and battle as you choose. Eliminate the weakened British Line Infantry.
+a3edcf6c: Spil et kort, giv ordrer, ryk og kæmp, som du vil. Eliminér det svækkede britiske linjeinfanteri.
+
+# success: Victory! You have finished the base game course. The other courses, for the army expansions and the other rules, are coming.
+50683056: Sejr! Du har gennemført kurset om grundspillet. De andre kurser, til hærudvidelserne og de andre regler, er på vej.

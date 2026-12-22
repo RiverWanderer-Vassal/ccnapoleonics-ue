@@ -1,0 +1,31 @@
+# Lesson base-14 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Victory and the end of the turn
+bfbe4e40: 胜利与回合结束
+
+# rules: Rule book (6th printing), page 16
+28ccda08: 规则书（第 6 次印刷），第 16 页
+
+# say: You gain 1 <b>Victory Banner</b> for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.
+7c6328a7: 你每消灭一个敌方部队或将领，就获得 1 面<b>胜利旗</b>。这里你需要 2 面胜利旗才能获胜，而两个英军部队都只剩 1 个方块。
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: 用你的战列步兵攻击英军战列步兵。
+
+# done: Eliminated: its last block is now a Victory Banner on your side of the score.
+10eb7fd0: 已消灭：它的最后一个方块现在成为你一方计分中的一面胜利旗。
+
+# say: Decline to take ground this time: press <b>Stay</b>.
+e8a86c63: 这次放弃夺取阵地：按<b>原地不动</b>。
+
+# say: Press <b>Finish combat</b>. At the end of your turn you draw a new Command card, so your hand is back to its size.
+144feb8a: 按<b>结束战斗</b>。你的回合结束时抽一张新的命令卡，手牌恢复到原有数量。
+
+# done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
+eaab4e67: 然后轮到英军。有些剧本还会因占据目标格而给予胜利旗：相关规则见战斗说明。
+
+# say: Win the battle this turn: eliminate both British units.
+f144e596: 在本回合赢得战斗：消灭两个英军部队。
+
+# success: Victory! The first side to gain the Victory Banners the scenario sets wins at once.
+d58b4f9b: 胜利！最先获得剧本规定数量胜利旗的一方立即获胜。

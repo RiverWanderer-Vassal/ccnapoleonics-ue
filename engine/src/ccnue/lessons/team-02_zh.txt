@@ -1,0 +1,82 @@
+# Lesson team-02 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Commander in Chief
+246bb041: 总司令
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: 使用模块：4至8人EPIC
+
+# say: A game for 4 players: each side has a Commander in Chief and a sub-commander. You are the French <b>Commander in
+ee1ba7ab: 一场 4 人对局：每方有一名总司令和一名副指挥官。你是法军<b>总
+
+# say: Chief</b>. The hand is yours alone: your sub-commander sees only the backs of your cards. The Courier Rack is
+d66f47db: 司令</b>。手牌只属于你：你的副指挥官只能看到卡背。传令架
+
+# say: shared, as with 2 players.
+4b8c3b8f: 与双人对局一样由双方共用。
+
+# say: You play two cards, exactly as with 2 players. Play <b>Probe Left Flank</b> from your hand.
+110227a9: 你打出两张卡，与双人对局完全相同。从手牌打出<b>左翼试探</b>。
+
+# done: Now the second card.
+4010d32b: 现在是第二张卡。
+
+# say: Take <b>Probe Right Flank</b> from the Courier Rack.
+84038edc: 从传令架拿取<b>右翼试探</b>。
+
+# say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
+a98dd2b5: 分发卡牌前，你本回合可以与<b>一名</b>指挥官交谈，不让敌方听到（
+
+# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
+45f8dbd7: 指挥官指南说明了方法）。行动按钮中的<b>探访…</b>会在日志中记录你与谁交谈，让其他人知道
+
+# say: their cards came without a word. Press it and choose your sub-commander.
+c7e4f633: 他们的卡是在没有交代的情况下送来的。按下它，选择你的副指挥官。
+
+# done: The log says you rode to your Corps Commander this turn.
+ff265195: 日志显示你本回合骑马去见了你的军团长。
+
+# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
+d182ee43: 现在分发卡牌：按钮写明你打出哪张卡、哪张交给副指挥官。同时命令
+
+# say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
+ddbc4884: 多个区域的卡（例如武力侦察）永远不会交出：由总司令打出。
+
+# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+d9af0850: 按下两个<b>打出…，交出…</b>按钮之一：你交出的卡会交给你的副指挥官。
+
+# done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
+0c81ab85: 日志显示谁打出哪张卡。在本回合稍后将鼠标悬停在部队上：它会显示是谁的卡命令了它。
+
+# say: Each card is ordered by its holder, yours first. A seat nobody holds is played by the Commander in Chief, as here:
+8bb757cf: 每张卡由其持有者下令，你的先下。无人入座的席位由总司令代为操作，就像这里：
+
+# say: you also give your sub-commander's orders. A second click on a unit takes its order back.
+92452f08: 你也要替副指挥官下令。再次点击部队可收回命令。
+
+# todo: Order <b>2</b> units for each card, pressing <b>Done ordering</b> after each card.
+922b38fd: 每张卡命令<b>2</b>个部队，每张卡下令后按<b>完成命令</b>。
+
+# say: Movement is for every seat at once, each commander with his own units. Your sub-commander presses
+a14ade0e: 移动阶段所有席位同时进行，每名指挥官移动自己的部队。你的副指挥官在部队移动完毕后
+
+# say: <b>Finished</b> when his units have moved; the Commander in Chief ends the phase with <b>Finish movement</b>.
+010b0cb4: 按<b>完成</b>；总司令用<b>结束移动</b>结束该阶段。
+
+# todo: Move a unit in each flank, then press <b>Finish movement</b>.
+a80a18cb: 在每个侧翼各移动一个部队，然后按<b>结束移动</b>。
+
+# done: No enemy is in reach, so the turn ends. The British team plays its turn the same way.
+b5373e96: 没有敌人在攻击范围内，所以回合结束。英军团队以同样的方式进行回合。
+
+# say: Your turn as Commander in Chief: play two cards, hand one to your sub-commander, then order and move.
+18037c72: 轮到你作为总司令：打出两张卡，把一张交给副指挥官，然后下令和移动。
+
+# hint: A hand card first (two clicks), then a lit card on the Courier Rack.
+8afdd108: 先打出一张手牌（点击两次），再点击传令架上一张高亮的卡。
+
+# hint: Then the two buttons: which card you play, which you give.
+6bc36239: 然后是两个按钮：你打出哪张，交出哪张。
+
+# success: That is the Commander in Chief's turn: choose two cards, give one away, and end each phase.
+0771a285: 这就是总司令的回合：选择两张卡，交出一张，并结束每个阶段。

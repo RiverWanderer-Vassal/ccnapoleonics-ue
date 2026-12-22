@@ -1,0 +1,31 @@
+# Lesson base-16 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: command
+d716f469: Taktikkort: kommando
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: Regelbog (6. oplag), side 25–27
+
+# say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.
+241eb3f3: Briterne spillede <b>Sondering centrum</b> og gjorde intet med det. Nogle taktikkort handler om kommando: hvem der kan få ordre, og hvordan. Hold musen over hvert kort på din hånd.
+
+# say: <b>Counter-attack</b> plays as the card your opponent played last turn, here Probe Center. Play it.
+ac6daea8: <b>Modangreb</b> spilles som det kort, din modstander spillede sidste tur, her Sondering centrum. Spil det.
+
+# done: Counter-attack became Probe Center: it orders up to 2 units in your Center section.
+21d92170: Modangreb blev til Sondering centrum: det giver ordre til op til 2 enheder i dit centrum.
+
+# say: Order your two Line Infantry units in the Center, then press <b>Done ordering</b>.
+0a3b1cb0: Giv dine to enheder med linjeinfanteri i centrum ordre, og tryk så på <b>Færdig med ordrer</b>.
+
+# say: This lesson is about the cards, so press <b>Finish movement</b>: with no target in reach, your turn then ends.
+8b6105fd: Denne lektion handler om kortene, så tryk på <b>Afslut bevægelse</b>: uden mål inden for rækkevidde slutter din tur så.
+
+# done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
+b91d3e39: De andre kommandokort: <b>Lederskab</b> giver ordre til alle dine ledere og de enheder, de er tilknyttet, og de enheder kæmper med 1 terning mere; <b>Ilmarch</b> giver ordre til infanteriet i én sektion og lader mange af dem rykke 2 felter og kæmpe; <b>Élan</b> og <b>Samling</b> slår terninger svarende til din kommando: Élan giver en enhed ordre for hvert slået symbol, Samling giver klodser tilbage. <b>Første slag</b> og <b>Forsyningsmangel</b> spilles på særlige tidspunkter: deres kort siger hvornår.
+
+# say: Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
+de13e6f4: Spil Lederskab: det giver ordre til Delaborde og det lette infanteri, han er tilknyttet.
+
+# success: Leadership puts your Leaders to work.
+18d489c8: Lederskab sætter dine ledere i arbejde.

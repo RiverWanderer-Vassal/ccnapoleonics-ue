@@ -1,0 +1,22 @@
+# Lesson practice-02 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Everyone into battle
+c41940f8: 全員で戦闘へ
+
+# rules: Practice
+3e15ac78: 練習
+
+# say: <b>Attack Center</b> is played. Order 3 units and move them so that <b>all 3</b> can battle a British unit this turn.
+06ba475f: <b>中央攻撃</b>がプレイされています。3つのユニットに命令を出し、<b>3つすべて</b>がこのターンにイギリス軍ユニットと戦闘できるよう移動させてください。
+
+# hint: Your Foot Artillery reaches 5 hexes: it may not need to move at all.
+bc3b2700: 徒歩砲兵は5ヘクスまで届きます：移動の必要はないかもしれません。
+
+# hint: Infantry fires up to 2 hexes; cavalry must end next to its target.
+aec95a59: 歩兵は2ヘクスまで射撃でき、騎兵は目標の隣で移動を終える必要があります。
+
+# hint: Watch the line of sight: a unit of your own between your artillery and its target blocks the shot.
+17fa79a3: 視線に注意：砲兵と目標の間に自分のユニットがいると射撃が遮られます。
+
+# success: Three units in reach: every order counts.
+db6f4e5c: 3つのユニットが届きます：すべての命令が生きています。

@@ -1,0 +1,37 @@
+# Lesson base-04 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Movement
+dc812752: 移动
+
+# rules: Rule book (6th printing), page 7
+03499d88: 规则书（第 6 次印刷），第 7 页
+
+# say: Your 3 ordered units may now move, one at a time. Each may move up to its movement allowance, or stay where it is.
+e9451836: 你的 3 个受命部队现在可以逐个移动。每个部队最多可移动其移动力的格数，也可以留在原地。
+
+# say: <b>Line Infantry</b> may move 1 hex and battle. Click your ordered Line Infantry unit, then click a green hex 1 hex in front of it.
+229ec811: <b>战列步兵</b>可以移动 1 格并战斗。点击你的受命战列步兵部队，再点击它前方 1 格处的一个绿色格。
+
+# done: Line Infantry moves 1 hex and may still battle this turn. Light Infantry may instead move 2 hexes, but then may not battle.
+ac1abb22: 战列步兵移动 1 格后本回合仍可战斗。轻步兵也可改为移动 2 格，但之后不能战斗。
+
+# say: <b>Light Cavalry</b> may move up to 3 hexes and battle. Click it: the hexes it may move to are shown in green. Click one towards the British Heavy Cavalry.
+c1e6ebfd: <b>轻骑兵</b>最多可移动 3 格并战斗。点击它：它可以移动到的格显示为绿色。点击一个朝向英军重骑兵的格。
+
+# done: A unit may not move through a hex occupied by another unit, friendly or enemy.
+111d7fd0: 部队不能穿过被其他部队占据的格，无论友军还是敌军。
+
+# say: <b>Terrain</b>: a unit that enters a Forest or Town hex must stop and may move no further that turn. Hover over a terrain hex to see its effects.
+08d5e121: <b>地形</b>：进入森林格或城镇格的部队必须停下，本回合不能再移动。将鼠标悬停在地形格上查看其效果。
+
+# say: <b>Foot Artillery</b> may move 1 hex or battle, not both, so do not move it. Press <b>Finish movement</b>, or double-click the unit that will make the first combat.
+bd363a36: <b>徒步炮兵</b>只能移动 1 格或战斗，二者不可兼得，所以不要移动它。按<b>结束移动</b>，或双击将进行第一次战斗的部队。
+
+# done: Movement is finished: combat is next.
+c5ed23c0: 移动已结束：接下来是战斗。
+
+# say: Move so that all 3 ordered units can battle a British unit this turn: within range for ranged combat, or adjacent to it for melee.
+55a075f0: 进行移动，使 3 个受命部队本回合都能与一个英军部队战斗：在远程射击的射程内，或与其相邻以进行近战。
+
+# success: All 3 units can battle. The Foot Artillery was already within range without moving.
+7275154d: 3 个部队都能战斗了。徒步炮兵不用移动就已在射程之内。

@@ -1,0 +1,25 @@
+# Lesson base-11 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Terrain and line of sight
+92d140bd: Gelände und Sichtlinie
+
+# rules: Rule book (6th printing), pages 8–10 and 21–24
+5afd179c: Regelheft (6. Druck), Seiten 8–10 und 21–24
+
+# say: Terrain affects combat as well as movement. A Forest, a Town or a Hill blocks <b>line of sight</b>: a unit may not fire at a target if one of these lies in a hex between them.
+142f7d4c: Gelände beeinflusst den Kampf ebenso wie die Bewegung. Ein Wald, eine Ortschaft oder ein Hügel blockiert die <b>Sichtlinie</b>: Eine Einheit darf nicht auf ein Ziel schießen, wenn eines davon in einem Feld dazwischen liegt.
+
+# say: Your Line Infantry on the left has a British unit 2 hexes away, but the Forest between them blocks the line of sight, so it is not a target.
+d568c5d0: Deine Linieninfanterie links hat eine britische Einheit 2 Felder entfernt, aber der Wald dazwischen blockiert die Sichtlinie, also ist sie kein Ziel.
+
+# say: The British Line Infantry on the right stands in a Town. Battle dice are reduced against a unit in a Town: fire at it with your Line Infantry on the right, and see the number of dice on the target.
+2f9a5fe8: Die britische Linieninfanterie rechts steht in einer Ortschaft. Gegen eine Einheit in einer Ortschaft werden die Kampfwürfel verringert: Schieße mit deiner Linieninfanterie rechts auf sie und sieh dir die Würfelzahl auf dem Ziel an.
+
+# done: Hover over a terrain hex to see how much it reduces the battle dice of each arm, into the hex and out of it.
+37ea0a6f: Fahre mit der Maus über ein Geländefeld, um zu sehen, um wie viel es die Kampfwürfel jeder Waffengattung verringert, in das Feld hinein und aus ihm heraus.
+
+# say: Remove at least 1 block from the British Line Infantry in the Town.
+139a7289: Entferne mindestens 1 Block von der britischen Linieninfanterie in der Ortschaft.
+
+# success: Terrain protects a unit, but it can still be beaten.
+1a0dba0b: Gelände schützt eine Einheit, aber sie kann trotzdem geschlagen werden.

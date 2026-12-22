@@ -1,0 +1,34 @@
+# Lesson base-02 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing a Command card
+39f99f80: Zagrywanie karty rozkazu
+
+# rules: Rule book (6th printing), page 6
+b59297e3: Podręcznik zasad (6. druk), s. 6
+
+# say: Your hand of <b>Command cards</b> is at the bottom left of the screen. Each turn begins with playing one Command card.
+94cf1f94: Twoja ręka <b>kart rozkazu</b> jest w lewym dolnym rogu ekranu. Każda tura zaczyna się od zagrania jednej karty rozkazu.
+
+# say: Hover over a card to read it.
+3bcad52f: Najedź na kartę, by ją przeczytać.
+
+# say: Most Command cards are <b>Section cards</b>: each orders units or Leaders in one section. <b>Scout</b> orders 1, <b>Probe</b> 2, <b>Attack</b> 3,
+516cc4d8: Większość kart rozkazu to <b>karty sekcji</b>: każda wydaje rozkazy jednostkom lub dowódcom w jednej sekcji. <b>Zwiad</b> wydaje 1, <b>Sondowanie</b> 2, <b>Atak</b> 3,
+
+# say: and <b>Assault</b> one for each card in your hand, the Assault card included.
+2def133e: a <b>Szturm</b> po jednym za każdą kartę na twojej ręce, wliczając kartę Szturm.
+
+# say: A unit in a hex crossed by a section line, like your Light Cavalry here, is in both sections: a card for either section may order it.
+3639e525: Jednostka w heksie przeciętym linią sekcji, jak tutaj twoja lekka kawaleria, jest w obu sekcjach: może jej wydać rozkaz karta każdej z tych sekcji.
+
+# say: Play <b>Probe Center</b>: click the card in your hand, or drag it onto the battlefield.
+5307c6ff: Zagraj <b>Sondowanie w centrum</b>: kliknij kartę na ręce albo przeciągnij ją na pole bitwy.
+
+# done: Probe Center is played: it orders up to 2 of your units in the Center section. The next lesson covers ordering units.
+0c28215f: Sondowanie w centrum jest zagrane: wydaje rozkazy maksymalnie 2 twoim jednostkom w centrum. Wydawanie rozkazów omawia następna lekcja.
+
+# say: Which card in your hand orders the most units in this position? Count your units in each section, then play that card.
+b95e8b44: Która karta na twojej ręce wydaje rozkazy największej liczbie jednostek w tej sytuacji? Policz swoje jednostki w każdej sekcji i zagraj tę kartę.
+
+# success: Correct: Attack Center orders 3 of your 5 units in the Center section. Each of the other cards orders only 1 or 2 units in this position.
+048a9bfd: Dobrze: Atak w centrum wydaje rozkazy 3 z twoich 5 jednostek w centrum. Każda z pozostałych kart wydaje tu rozkazy tylko 1 lub 2 jednostkom.

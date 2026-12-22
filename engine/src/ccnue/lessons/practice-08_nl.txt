@@ -1,0 +1,22 @@
+# Lesson practice-08 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Skirmish
+9cd1946c: Schermutseling
+
+# rules: Practice
+3e15ac78: Oefening
+
+# say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
+f83e93c4: Een kleine slag: win <b>3 overwinningsbanieren</b> binnen 6 van je beurten. De Britten houden stand en vechten alleen terug (in een echt spel zouden ze ook aanvallen).
+
+# hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
+1ff1a7af: De verzwakte Britse eenheden zijn de snelste banieren: zoek die met 1 of 2 blokken.
+
+# hint: Cavalry that wins a melee may Breakthrough and attack again.
+255ae4f5: Cavalerie die een handgemeen wint, mag een doorbraak maken en opnieuw aanvallen.
+
+# hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
+3b6c5cbb: Houd je eenheden gesteund: een eenheid met 2 eigen eenheden naast zich mag een vlag negeren.
+
+# success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.
+c0302db9: Overwinning! Je bent klaar voor een echte slag: Scenario's bekijken op het startscherm.

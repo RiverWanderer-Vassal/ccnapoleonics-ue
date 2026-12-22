@@ -1,0 +1,82 @@
+# Lesson team-04 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Six players: a commander for each section
+39332477: Sei giocatori: un comandante per settore
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Usare il modulo: EPIC da 4 a 8 giocatori
+
+# say: With <b>6 players</b> each section has its own commander. You are the French <b>Commander in Chief</b> and
+76532cf5: Con <b>6 giocatori</b> ogni settore ha il suo comandante. Tu sei il <b>comandante in capo</b> francese e
+
+# say: command the <b>Center</b> yourself; a <b>Left</b> and a <b>Right Corps Commander</b> command the flanks. Each
+873f8910: comandi tu stesso il <b>centro</b>; il comandante di corpo di <b>sinistra</b> e il <b>comandante di corpo di destra</b> comandano i fianchi. Ogni
+
+# say: commander orders, moves and battles only in his own section.
+83c5fe63: comandante attiva, muove e combatte solo nel proprio settore.
+
+# say: You still choose the two cards. The section a card orders names the commander who gets it, so there is nothing
+4c37caa4: Scegli ancora tu le due carte. Il settore che una carta attiva indica il comandante che la riceve, quindi non c'è altro
+
+# say: more to hand out. Play <b>Probe Left Flank</b>.
+20237c1d: da distribuire. Gioca <b>Scaramuccia a sinistra</b>.
+
+# done: It goes to the Left Corps Commander.
+32ed22bc: Va al comandante di corpo di sinistra.
+
+# say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
+91fd4a82: Prendi <b>Assalto al centro</b> dal Portacarte dei Corrieri: il centro è il tuo settore, quindi la tieni tu. Una carta Tattica
+
+# say: goes to the commander of the section you give with it.
+c105fcd6: va al comandante del settore che le assegni.
+
+# done: The log says who has each card.
+9dfc0749: Il diario dice chi ha ogni carta.
+
+# say: The Left Corps Commander's seat is empty here, so you give his orders too. Then Assault Center orders all four
+9fcdea89: Qui il posto del comandante di corpo di sinistra è vuoto, quindi dai anche i suoi ordini. Poi Assalto al centro attiva per te tutte e quattro
+
+# say: units of your Center for you: confirm them.
+1a6475a6: le unità del tuo centro: confermale.
+
+# todo: Order <b>2</b> units in the Left Flank and press <b>Done ordering</b>; then press <b>Done ordering</b> again for
+539007c5: Attiva <b>2</b> unità del fianco sinistro e premi <b>Attivazioni terminate</b>; poi premi di nuovo <b>Attivazioni terminate</b> per
+
+# todo: the Center.
+e9e7717f: il centro.
+
+# say: The Right Corps Commander got no card this turn. He may act on his own <b>initiative</b>: two dice, each symbol
+02ff2468: Il comandante di corpo di destra non ha ricevuto carte in questo turno. Può agire di propria <b>iniziativa</b>: due dadi, ogni simbolo
+
+# say: rolled orders one of his units of that kind (a Flag, a March Move; a Saber, a unit next to the enemy to melee).
+c76e0902: tirato attiva una sua unità di quel tipo (una Bandiera, un movimento di marcia; una Sciabola, un'unità accanto al nemico per il corpo a corpo).
+
+# say: Roll, then click the units the dice order, in the Right Flank; a unit not wanted can be left out with the button.
+3c86c128: Tira, poi fai clic sulle unità che i dadi attivano, nel fianco destro; un'unità che non vuoi si può escludere con il pulsante.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: Premi <b>Tira per l'iniziativa</b>, poi fai clic sulle unità evidenziate che i dadi attivano.
+
+# say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
+1395dc67: Ogni comandante muove le proprie unità, tutti insieme. I posti che nessuno occupa sono tuoi, quindi tutte le unità attivate le muovi
+
+# say: move. End the phase with <b>Finish movement</b>.
+2ff0a7dd: tu. Chiudi la fase con <b>Termina il movimento</b>.
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: Muovi almeno un'unità, poi premi <b>Termina il movimento</b>.
+
+# done: The turn ends. The British team plays the same way.
+3885defe: Il turno finisce. La squadra britannica gioca allo stesso modo.
+
+# say: Your turn as Commander in Chief: play two cards so that a Corps Commander gets one, order, and move.
+968b805b: Il tuo turno da comandante in capo: gioca due carte in modo che un comandante di corpo ne riceva una, attiva e muovi.
+
+# hint: A Section card goes to the commander of that section; your own section's card stays with you.
+9ae47fdc: Una carta di settore va al comandante di quel settore; la carta del tuo settore resta a te.
+
+# hint: A commander with no card may roll for initiative: let him.
+67403584: Un comandante senza carta può tirare per l'iniziativa: lascialo fare.
+
+# success: You can run a six-player table: cards to the sections' commanders, and initiative where no card went.
+f475c4b2: Sai gestire un tavolo a sei: le carte ai comandanti dei settori, e l'iniziativa dove non è arrivata nessuna carta.

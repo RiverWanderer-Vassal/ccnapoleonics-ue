@@ -1,0 +1,28 @@
+# Lesson base-15 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: combat
+01282eac: Carte Tattica: combattimento
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: Regolamento (6ª stampa), pagine 25–27
+
+# say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
+cdf8afc8: Le <b>carte Tattica</b> non indicano un settore: ognuna attiva unità di un tipo, o per uno scopo, ovunque sul campo di battaglia, e dà loro un bonus. Passa il mouse su ogni carta della tua mano per leggerla.
+
+# say: <b>Fire and Hold</b> orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
+733c3f4e: <b>Fuoco da fermi</b> attiva fino a 4 unità di fanteria o artiglieria non adiacenti al nemico: non possono muovere, e sparano con 1 dado in più. Gioca Fuoco da fermi.
+
+# done: You have only 3 infantry and artillery units, so all of them were ordered at once. There is no movement under Fire and Hold: combat comes straight away.
+d67532bb: Hai solo 3 unità di fanteria e artiglieria, quindi sono state attivate tutte insieme. Con Fuoco da fermi non c'è movimento: si passa subito al combattimento.
+
+# say: Fire with both units at the British infantry in front of them.
+cade50aa: Spara con entrambe le unità sulla fanteria britannica davanti a loro.
+
+# done: Each rolled 1 more die than usual. The other combat cards: <b>Cavalry Charge</b> (cavalry battle with 1 more die all turn), <b>Bayonet Charge</b> (infantry may move 2 hexes and still melee, but may not fire), <b>Bombard</b> (artillery move up to 3 hexes, or stay and battle with 2 more dice) and <b>Give Them the Cold Steel</b> (every unit adjacent to the enemy melees with 1 more die, without moving first).
+7efccb9c: Ognuna ha tirato 1 dado in più del solito. Le altre carte di combattimento: <b>Carica di cavalleria</b> (la cavalleria combatte con 1 dado in più per tutto il turno), <b>Carica alla baionetta</b> (la fanteria può muovere di 2 esagoni e combattere ancora in corpo a corpo, ma non può sparare), <b>Bombardamento</b> (l'artiglieria muove fino a 3 esagoni, o resta ferma e combatte con 2 dadi in più) e <b>All'arma bianca</b> (ogni unità adiacente al nemico combatte in corpo a corpo con 1 dado in più, senza muovere prima).
+
+# say: Play Cavalry Charge and attack a British unit with your Light Cavalry. Remove at least 1 block.
+93236f42: Gioca Carica di cavalleria e attacca un'unità britannica con la tua cavalleria leggera. Toglile almeno 1 blocco.
+
+# success: Cavalry Charge gives your cavalry the extra die in melee.
+143c200f: Carica di cavalleria dà alla tua cavalleria il dado in più nel corpo a corpo.

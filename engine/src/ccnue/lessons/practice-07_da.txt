@@ -1,0 +1,19 @@
+# Lesson practice-07 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A banner in one turn
+0262099d: Et banner på én tur
+
+# rules: Practice
+3e15ac78: Øvelse
+
+# say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
+6cac22ab: Vind et <b>sejrsbanner</b> denne tur: eliminér en britisk enhed.
+
+# hint: The British Line Infantry has only 1 block left.
+c38bc555: Det britiske linjeinfanteri har kun 1 klods tilbage.
+
+# hint: Move next to it and battle in melee: more dice than firing after a move.
+08a61536: Ryk hen ved siden af det, og kæmp i nærkamp: flere terninger end at skyde efter en bevægelse.
+
+# success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.
+2f9181b4: Et banner! De fleste slag vindes med 4, 5 eller 6 bannere... én tur ad gangen.

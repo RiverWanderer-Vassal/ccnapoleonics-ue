@@ -1,0 +1,82 @@
+# Lesson team-04 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Six players: a commander for each section
+39332477: 六人对局：每个区域一名指挥官
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: 使用模块：4至8人EPIC
+
+# say: With <b>6 players</b> each section has its own commander. You are the French <b>Commander in Chief</b> and
+76532cf5: <b>6人</b>时，每个区域都有自己的指挥官。你是法军<b>总司令</b>，
+
+# say: command the <b>Center</b> yourself; a <b>Left</b> and a <b>Right Corps Commander</b> command the flanks. Each
+873f8910: 亲自指挥<b>中央</b>；<b>左翼</b>和<b>右翼军团长</b>指挥两翼。每名
+
+# say: commander orders, moves and battles only in his own section.
+83c5fe63: 指挥官只在自己的区域内下令、移动和战斗。
+
+# say: You still choose the two cards. The section a card orders names the commander who gets it, so there is nothing
+4c37caa4: 两张卡仍由你选择。卡所命令的区域决定了由哪名指挥官接手，因此无需再
+
+# say: more to hand out. Play <b>Probe Left Flank</b>.
+20237c1d: 另行分发。打出<b>左翼试探</b>。
+
+# done: It goes to the Left Corps Commander.
+32ed22bc: 它交给左翼军团长。
+
+# say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
+91fd4a82: 从传令架拿取<b>中央强攻</b>：中央是你自己的区域，所以由你保留。战术卡
+
+# say: goes to the commander of the section you give with it.
+c105fcd6: 交给与它一起交出的那张卡所属区域的指挥官。
+
+# done: The log says who has each card.
+9dfc0749: 日志显示每张卡由谁持有。
+
+# say: The Left Corps Commander's seat is empty here, so you give his orders too. Then Assault Center orders all four
+9fcdea89: 这里左翼军团长的席位无人入座，所以你也要替他下令。然后中央强攻会替你命令中央的全部四个
+
+# say: units of your Center for you: confirm them.
+1a6475a6: 部队：确认即可。
+
+# todo: Order <b>2</b> units in the Left Flank and press <b>Done ordering</b>; then press <b>Done ordering</b> again for
+539007c5: 命令左翼的<b>2</b>个部队并按<b>完成命令</b>；然后再按一次<b>完成命令</b>，
+
+# todo: the Center.
+e9e7717f: 完成中央的下令。
+
+# say: The Right Corps Commander got no card this turn. He may act on his own <b>initiative</b>: two dice, each symbol
+02ff2468: 右翼军团长本回合没有拿到卡。他可以自行<b>主动</b>行动：掷两颗骰子，每掷出一个符号
+
+# say: rolled orders one of his units of that kind (a Flag, a March Move; a Saber, a unit next to the enemy to melee).
+c76e0902: 就命令他的一个相应兵种的部队（旗：行军；军刀：一个与敌相邻的部队进行近战）。
+
+# say: Roll, then click the units the dice order, in the Right Flank; a unit not wanted can be left out with the button.
+3c86c128: 掷骰，然后点击骰子在右翼命令的部队；不想要的部队可以用按钮略过。
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: 按<b>掷主动骰</b>，然后点击骰子所命令的高亮部队。
+
+# say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
+1395dc67: 每名指挥官同时移动自己的部队。无人入座的席位归你，所以所有受命部队都由你
+
+# say: move. End the phase with <b>Finish movement</b>.
+2ff0a7dd: 移动。用<b>结束移动</b>结束该阶段。
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: 至少移动一个部队，然后按<b>结束移动</b>。
+
+# done: The turn ends. The British team plays the same way.
+3885defe: 回合结束。英军团队以同样的方式进行。
+
+# say: Your turn as Commander in Chief: play two cards so that a Corps Commander gets one, order, and move.
+968b805b: 轮到你作为总司令：打出两张卡，让一名军团长拿到其中一张，然后下令和移动。
+
+# hint: A Section card goes to the commander of that section; your own section's card stays with you.
+9ae47fdc: 区域卡交给该区域的指挥官；你自己区域的卡留在你手中。
+
+# hint: A commander with no card may roll for initiative: let him.
+67403584: 没有卡的指挥官可以掷主动骰：让他去掷。
+
+# success: You can run a six-player table: cards to the sections' commanders, and initiative where no card went.
+f475c4b2: 你能主持六人对局了：卡交给各区域的指挥官，没拿到卡的地方靠主动行动。

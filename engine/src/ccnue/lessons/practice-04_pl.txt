@@ -1,0 +1,19 @@
+# Lesson practice-04 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take the hill
+7a8ad466: Zdobądź wzgórze
+
+# rules: Practice
+3e15ac78: Ćwiczenie
+
+# say: Your units are ordered. Drive the British off the <b>hill</b> and <b>take it</b> with one of your units.
+268d1285: Twoje jednostki mają rozkazy. Wypędź Brytyjczyków ze <b>wzgórza</b> i <b>zajmij je</b> jedną ze swoich jednostek.
+
+# hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
+0af0345a: Wygraj walkę wręcz z jednostką na wzgórzu: jeśli zostanie wyeliminowana lub się cofnie, zajęcie terenu pozwala ci wkroczyć.
+
+# hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
+59a9ad75: Kawaleria, która wygra walkę wręcz obok, może też wykonać przełamanie na wzgórze.
+
+# success: The hill is yours.
+da6d4458: Wzgórze jest twoje.

@@ -1,0 +1,64 @@
+# Lesson team-03 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The sub-commander
+f6c20ffc: Il sottocomandante
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Usare il modulo: EPIC da 4 a 8 giocatori
+
+# say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
+c3fe99bb: Ora siedi all'altro posto: il <b>sottocomandante</b> francese. La mano del tuo comandante in capo mostra solo il dorso
+
+# say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
+bd2cefc3: delle sue carte. Ha giocato lui stesso <b>Scaramuccia a sinistra</b>, ha attivato due unità con essa, e ti ha dato <b>Scaramuccia
+
+# say: Right Flank</b>: the battle log says so.
+8bd2b7c9: a destra</b>: lo dice il diario di battaglia.
+
+# say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
+0c0afc99: La tua carta la usi come meglio credi. Attiva <b>2</b> unità del tuo fianco destro; un secondo clic ritira un
+
+# say: back. Then press <b>Done ordering</b>.
+beba8380: ordine. Poi premi <b>Attivazioni terminate</b>.
+
+# todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
+6972d2a0: Attiva <b>2</b> unità del tuo fianco destro, poi premi <b>Attivazioni terminate</b>.
+
+# say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
+8b24f673: Tutti muovono insieme, ogni comandante con <b>le proprie unità</b>: quelle attivate dalla sua carta. Prova a prendere un'unità del
+
+# say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
+807a545f: fianco sinistro: il modulo dice che non è tua. Muovi le tue unità, poi premi <b>Finito: al comandante
+
+# say: in Chief</b>. Only the Commander in Chief ends the phase.
+fe7139f6: in capo</b>. Solo il comandante in capo chiude la fase.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Muovi almeno una delle tue unità, poi premi <b>Finito: al comandante in capo</b>.
+
+# done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
+80b3bdb2: Il diario dice che hai finito. Il tuo comandante in capo muove le sue unità e chiude il movimento.
+
+# say: In battle it is the same: you battle with your own units and press <b>Finished</b>; the Commander in Chief ends
+dcd3a1f0: In combattimento è lo stesso: combatti con le tue unità e premi <b>Finito</b>; il comandante in capo chiude
+
+# say: the phase. On the enemy's turn the Commander in Chief gives the side's answers, a retreat or a Tactician card for
+d2e6ed18: la fase. Nel turno nemico il comandante in capo dà le risposte dello schieramento, per esempio una ritirata o una carta Tattico.
+
+# say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
+90846e21: Parla con la tua squadra in messaggi privati, mai nella finestra della chat: il nemico la legge.
+
+# say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
+25a59761: Di nuovo la tua carta: attiva due unità del tuo fianco destro, muovine almeno una, poi di' al tuo comandante in capo
+
+# say: you have finished.
+005b8b5b: che hai finito.
+
+# hint: Click two lit units in your Right Flank, then Done ordering.
+94fa4940: Fai clic su due unità evidenziate del tuo fianco destro, poi Attivazioni terminate.
+
+# hint: Pick up one of them, click a lit hex, then press Finished.
+8fc7b17a: Prendi una di esse, fai clic su un esagono evidenziato, poi premi Finito.
+
+# success: That is a sub-commander's turn: your card, your units, then Finished.
+e59a2595: Questo è il turno di un sottocomandante: la tua carta, le tue unità, poi Finito.

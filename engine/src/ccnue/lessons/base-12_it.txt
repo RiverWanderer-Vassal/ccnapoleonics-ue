@@ -1,0 +1,25 @@
+# Lesson base-12 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Combined Arms
+1aae0703: Armi combinate
+
+# rules: Rule book (6th printing), pages 19–20
+e72c854f: Regolamento (6ª stampa), pagine 19–20
+
+# say: Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: <b>Combined Arms</b>.
+ec8979b9: La tua fanteria di linea e la tua artiglieria a piedi sono entrambe attivate. Quando fanteria o cavalleria attacca in corpo a corpo, un'unità di artiglieria attivata che potrebbe sparare sullo stesso bersaglio può unirsi all'attacco: <b>Armi combinate</b>.
+
+# say: Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press <b>Battle!</b>
+3393de4b: Fai clic sulla tua fanteria di linea, poi sulla fanteria di linea britannica. Spunta la tua artiglieria a piedi perché si unisca all'attacco, poi premi <b>Combatti!</b>
+
+# done: The artillery's dice were rolled with the infantry's, as one attack. Both units have now battled.
+51161f09: I dadi dell'artiglieria sono stati tirati con quelli della fanteria, come un solo attacco. Entrambe le unità hanno ora combattuto.
+
+# say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
+9ec6e59d: L'unità britannica ha lasciato il suo esagono, quindi la tua fanteria può <b>conquistare il terreno</b>: fai clic sull'esagono per avanzare, o premi <b>Resta</b>. L'artiglieria resta dov'è.
+
+# say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
+fd705e99: Attacca di nuovo con le Armi combinate e togli almeno 2 blocchi alla fanteria di linea britannica.
+
+# success: More dice in one attack: that is what Combined Arms is for.
+c71c9f06: Più dadi in un solo attacco: ecco a cosa servono le Armi combinate.

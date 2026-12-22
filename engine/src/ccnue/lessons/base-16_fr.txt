@@ -1,0 +1,31 @@
+# Lesson base-16 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: command
+d716f469: Cartes Tactique : le commandement
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: Livret de règles (6e édition), pages 25–27
+
+# say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.
+241eb3f3: Les Britanniques ont joué <b>Sondage au centre</b> et n'en ont rien fait. Certaines cartes Tactique concernent le commandement : qui peut recevoir un ordre, et comment. Survolez chaque carte de votre main.
+
+# say: <b>Counter-attack</b> plays as the card your opponent played last turn, here Probe Center. Play it.
+ac6daea8: <b>Contre-attaque</b> se joue comme la carte jouée par votre adversaire au tour précédent, ici Sondage au centre. Jouez-la.
+
+# done: Counter-attack became Probe Center: it orders up to 2 units in your Center section.
+21d92170: Contre-attaque est devenue Sondage au centre : elle donne un ordre à 2 unités au plus de votre section centrale.
+
+# say: Order your two Line Infantry units in the Center, then press <b>Done ordering</b>.
+0a3b1cb0: Donnez un ordre à vos deux unités d'infanterie de ligne du centre, puis appuyez sur <b>Ordres terminés</b>.
+
+# say: This lesson is about the cards, so press <b>Finish movement</b>: with no target in reach, your turn then ends.
+8b6105fd: Cette leçon porte sur les cartes : appuyez donc sur <b>Terminer le mouvement</b>. Sans cible à portée, votre tour se termine alors.
+
+# done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
+b91d3e39: Les autres cartes de commandement : <b>Meneurs d'hommes</b> donne un ordre à tous vos chefs et aux unités auxquelles ils sont rattachés, et ces unités combattent avec 1 dé de plus ; <b>Marche forcée</b> donne un ordre à l'infanterie d'une section et permet à beaucoup de ces unités de se déplacer de 2 hex et de combattre ; <b>Élan</b> et <b>Ralliement</b> lancent autant de dés que votre commandement : Élan donne un ordre à une unité par symbole obtenu, Ralliement rend des blocs. <b>Frapper le premier</b> et <b>Manque de ravitaillement</b> se jouent à des moments particuliers : leurs cartes disent quand.
+
+# say: Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
+de13e6f4: Jouez Meneurs d'hommes : elle donne un ordre à Delaborde et à l'infanterie légère à laquelle il est rattaché.
+
+# success: Leadership puts your Leaders to work.
+18d489c8: Meneurs d'hommes met vos chefs à l'ouvrage.

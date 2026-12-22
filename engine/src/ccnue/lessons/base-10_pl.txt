@@ -1,0 +1,37 @@
+# Lesson base-10 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders on their own
+97969601: Samodzielni dowódcy
+
+# rules: Rule book (6th printing), pages 7–8
+47b72d24: Podręcznik zasad (6. druk), s. 7–8
+
+# say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.
+a5c766ee: Delaborde jest przyłączony do piechoty liniowej. Dowódcy można też wydać rozkaz samemu: wtedy <b>odłącza się</b> i porusza bez jednostki.
+
+# say: Play <b>Probe Center</b>.
+1b48d6be: Zagraj <b>Sondowanie w centrum</b>.
+
+# say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
+4f11758b: Kliknij samego Delaborde'a, nie jego jednostkę, by wydać rozkaz tylko jemu. To zużywa 1 z 2 rozkazów karty.
+
+# done: Only the Leader is ordered: the unit stays where it is.
+2e854f3d: Rozkaz ma tylko dowódca: jednostka zostaje na miejscu.
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: Naciśnij <b>Zakończ rozkazy</b>.
+
+# say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
+a489dc88: Dowódca porusza się o maksymalnie 3 heksy. Przenieś Delaborde'a na piechotę lekką: zostaje do niej przyłączony.
+
+# done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
+01b6e4f4: Dowódca może zakończyć ruch w heksie z własną jednostką i od tej chwili jest do niej przyłączony.
+
+# say: A Leader on his own does not battle, so with nothing else to move or battle, your turn is over.
+88550514: Samotny dowódca nie walczy, więc gdy nie ma nic więcej do ruchu ani walki, twoja tura się kończy.
+
+# say: Order Delaborde on his own again and attach him to the Light Cavalry.
+db9c503d: Znów wydaj rozkaz samemu Delaborde'owi i przyłącz go do lekkiej kawalerii.
+
+# success: The Light Cavalry now has a Leader: it may ignore 1 flag.
+5666fe3c: Lekka kawaleria ma teraz dowódcę: może zignorować 1 flagę.

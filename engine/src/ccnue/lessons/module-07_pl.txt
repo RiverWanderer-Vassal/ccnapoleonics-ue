@@ -1,0 +1,43 @@
+# Lesson module-07 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Rules and player aids
+332b45f7: Zasady i pomoce gracza
+
+# rules: Using the module
+f7505ee2: Korzystanie z modułu
+
+# say: Everything you might look up at the table is in the module. The <b>Help</b> menu, at the top of the screen (on a Mac, in the menu bar), holds the <b>Rules</b>: GMT's rule books, the EPIC and Grand Battles rules, and more.
+c7a4f6be: Wszystko, co przy stole można sprawdzić, jest w module. Menu <b>Pomoc</b> u góry ekranu (na Macu na pasku menu) zawiera <b>Zasady</b>: podręczniki zasad GMT, zasady EPIC i Grand Battles i nie tylko.
+
+# say: Open <b>Help › Rules</b> and choose any rule book.
+336298ee: Otwórz <b>Pomoc › Zasady</b> i wybierz dowolny podręcznik zasad.
+
+# todo: In the menu bar, choose <b>Help › Rules</b>, then any rule book.
+8c78c27b: Na pasku menu wybierz <b>Pomoc › Zasady</b>, a potem dowolny podręcznik zasad.
+
+# done: The rule books open beside the game, so you can keep playing while you read.
+8c769405: Podręczniki zasad otwierają się obok gry, więc możesz grać dalej, czytając.
+
+# say: The <b>Player Aids</b> (also in the Help menu) are the reference cards: each army's units, the Terrain Effects chart and the Combat Tables. Open them.
+934cf52d: <b>Pomoce gracza</b> (również w menu Pomoc) to karty pomocy: jednostki każdej armii, tabela efektów terenu i tabele walki. Otwórz je.
+
+# todo: In the menu bar, choose <b>Help › Player Aids</b>.
+717023af: Na pasku menu wybierz <b>Pomoc › Pomoce gracza</b>.
+
+# done: In a game, the pop-ups on the battlefield show the same facts for the unit or hex under the pointer.
+bbfb8b45: W grze okienka na polu bitwy pokazują te same dane o jednostce lub heksie pod wskaźnikiem.
+
+# say: In a game, the <b>Scenario tour</b> button repeats the battle's tour (objectives, special rules, the units and terrain on the battlefield), and <b>More… › Player Aids</b> opens the aids as well.
+169e5728: W grze przycisk <b>Przewodnik po scenariuszu</b> powtarza przewodnik po bitwie (cele, zasady specjalne, jednostki i teren na polu bitwy), a <b>Więcej… › Pomoce gracza</b> także otwiera pomoce.
+
+# say: A scenario's own special rules are also in the pop-up of each objective and in the tour.
+16f024b6: Zasady specjalne scenariusza są też w okienku każdego celu i w przewodniku.
+
+# say: Open a rule book and the player aids once more, then press <b>Finish</b>.
+8ca826a3: Otwórz jeszcze raz podręcznik zasad i pomoce gracza, a potem naciśnij <b>Zakończ</b>.
+
+# hint: Both are in the <b>Help</b> menu at the top of the screen.
+fb262eb2: Oba są w menu <b>Pomoc</b> u góry ekranu.
+
+# success: Help is never more than a menu away.
+44ed0631: Pomoc jest zawsze o jedno menu stąd.

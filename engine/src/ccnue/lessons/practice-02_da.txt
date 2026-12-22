@@ -1,0 +1,22 @@
+# Lesson practice-02 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Everyone into battle
+c41940f8: Alle i kamp
+
+# rules: Practice
+3e15ac78: Øvelse
+
+# say: <b>Attack Center</b> is played. Order 3 units and move them so that <b>all 3</b> can battle a British unit this turn.
+06ba475f: <b>Angreb centrum</b> er spillet. Giv 3 enheder ordre, og ryk dem, så <b>alle 3</b> kan kæmpe mod en britisk enhed denne tur.
+
+# hint: Your Foot Artillery reaches 5 hexes: it may not need to move at all.
+bc3b2700: Dit fodartilleri rækker 5 felter: det behøver måske slet ikke at rykke.
+
+# hint: Infantry fires up to 2 hexes; cavalry must end next to its target.
+aec95a59: Infanteri skyder op til 2 felter; kavaleri skal slutte ved siden af sit mål.
+
+# hint: Watch the line of sight: a unit of your own between your artillery and its target blocks the shot.
+17fa79a3: Pas på sigtelinjen: en af dine egne enheder mellem dit artilleri og dets mål blokerer skuddet.
+
+# success: Three units in reach: every order counts.
+db6f4e5c: Tre enheder inden for rækkevidde: hver ordre tæller.

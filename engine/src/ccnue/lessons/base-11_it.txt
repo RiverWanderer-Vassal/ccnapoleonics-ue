@@ -1,0 +1,25 @@
+# Lesson base-11 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Terrain and line of sight
+92d140bd: Terreno e linea di vista
+
+# rules: Rule book (6th printing), pages 8–10 and 21–24
+5afd179c: Regolamento (6ª stampa), pagine 8–10 e 21–24
+
+# say: Terrain affects combat as well as movement. A Forest, a Town or a Hill blocks <b>line of sight</b>: a unit may not fire at a target if one of these lies in a hex between them.
+142f7d4c: Il terreno influisce sul combattimento oltre che sul movimento. Un bosco, una città o una collina bloccano la <b>linea di vista</b>: un'unità non può sparare su un bersaglio se uno di questi si trova in un esagono tra loro.
+
+# say: Your Line Infantry on the left has a British unit 2 hexes away, but the Forest between them blocks the line of sight, so it is not a target.
+d568c5d0: La tua fanteria di linea a sinistra ha un'unità britannica a 2 esagoni, ma il bosco in mezzo blocca la linea di vista, quindi non è un bersaglio.
+
+# say: The British Line Infantry on the right stands in a Town. Battle dice are reduced against a unit in a Town: fire at it with your Line Infantry on the right, and see the number of dice on the target.
+2f9a5fe8: La fanteria di linea britannica a destra si trova in una città. I dadi da battaglia sono ridotti contro un'unità in città: spara su di essa con la tua fanteria di linea a destra, e guarda il numero di dadi sul bersaglio.
+
+# done: Hover over a terrain hex to see how much it reduces the battle dice of each arm, into the hex and out of it.
+37ea0a6f: Passa il mouse su un esagono di terreno per vedere di quanto riduce i dadi da battaglia di ogni arma, verso l'esagono e dall'esagono.
+
+# say: Remove at least 1 block from the British Line Infantry in the Town.
+139a7289: Togli almeno 1 blocco alla fanteria di linea britannica in città.
+
+# success: Terrain protects a unit, but it can still be beaten.
+1a0dba0b: Il terreno protegge un'unità, ma la si può ancora battere.

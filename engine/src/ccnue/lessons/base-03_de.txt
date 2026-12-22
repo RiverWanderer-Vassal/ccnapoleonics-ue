@@ -1,0 +1,49 @@
+# Lesson base-03 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Ordering units
+8e39c17d: Einheiten Befehle erteilen
+
+# rules: Rule book (6th printing), page 6
+b59297e3: Regelheft (6. Druck), Seite 6
+
+# say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
+6690cda1: Du hast <b>Angriff Zentrum</b> ausgespielt: Du darfst bis zu 3 deiner Einheiten im Abschnitt Zentrum einen Befehl erteilen. Nur Einheiten mit Befehl dürfen in diesem Zug ziehen und kämpfen.
+
+# say: Click the leftmost Line Infantry unit in the Center section to <b>order</b> it.
+d22cec44: Klicke die linke Linieninfanterie im Abschnitt Zentrum an, um ihr einen <b>Befehl</b> zu erteilen.
+
+# done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
+c9730a2d: Der blaue Rahmen markiert eine Einheit mit Befehl. Eine Einheit kann in einem Zug nur einen Befehl erhalten.
+
+# say: To cancel an order, click the ordered unit again.
+54d9d826: Um einen Befehl aufzuheben, klicke die Einheit mit Befehl noch einmal an.
+
+# done: The order is cancelled: the card again has 3 orders to give.
+39979399: Der Befehl ist aufgehoben: Die Karte hat wieder 3 Befehle zu vergeben.
+
+# say: Now order that Line Infantry unit again, then the Light Infantry unit beside the Leader's unit.
+b8589026: Erteile jetzt dieser Linieninfanterie wieder einen Befehl, dann der Leichten Infanterie neben der Einheit des Anführers.
+
+# done: 2 units ordered: 1 order remains.
+ae79cb57: 2 Einheiten mit Befehl: 1 Befehl bleibt.
+
+# say: An attached <b>Leader</b> is ordered with his unit and does not use an order of his own. Clicking the Leader himself orders him alone, to detach: that uses 1 order.
+b07ec3c3: Ein zugeteilter <b>Anführer</b> erhält mit seiner Einheit Befehl und braucht keinen eigenen Befehl. Ein Klick auf den Anführer selbst erteilt nur ihm Befehl, um sich zu lösen: Das kostet 1 Befehl.
+
+# say: Give the last order to the Light Cavalry unit in the hex crossed by the section line: a Center card may order it.
+4255b336: Gib den letzten Befehl der Leichten Kavallerie in dem Feld, das von der Abschnittslinie geschnitten wird: Eine Karte für das Zentrum darf ihr Befehle erteilen.
+
+# done: 3 units ordered: the most Attack Center allows. You may always order fewer.
+4aefe7d7: 3 Einheiten mit Befehl: das Höchste, was Angriff Zentrum erlaubt. Du darfst immer weniger Befehle erteilen.
+
+# say: Press <b>Done ordering</b>, or double-click one of your ordered units, to end ordering and begin movement.
+7b35eced: Drücke <b>Befehlsvergabe beenden</b> oder doppelklicke eine deiner Einheiten mit Befehl, um die Befehlsvergabe zu beenden und mit der Bewegung zu beginnen.
+
+# done: Ordering is finished for this turn: movement is next.
+d975f123: Die Befehlsvergabe ist für diesen Zug beendet: Als Nächstes kommt die Bewegung.
+
+# say: Order 3 units with Attack Center again, one of them the Light Cavalry unit in the hex crossed by the section line.
+f635c612: Erteile mit Angriff Zentrum wieder 3 Einheiten einen Befehl, eine davon die Leichte Kavallerie in dem Feld, das von der Abschnittslinie geschnitten wird.
+
+# success: Well done: 3 units ordered, the Light Cavalry among them.
+34f3baa2: Gut gemacht: 3 Einheiten mit Befehl, die Leichte Kavallerie darunter.

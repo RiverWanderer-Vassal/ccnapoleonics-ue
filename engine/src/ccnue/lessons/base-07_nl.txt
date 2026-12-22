@@ -1,0 +1,37 @@
+# Lesson base-07 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Flags and retreats
+4de1c138: Vlaggen en terugtochten
+
+# rules: Rule book (6th printing), pages 13–14
+fda80e22: Regelboek (6e druk), pagina's 13–14
+
+# say: It is the British turn: their Line Infantry has attacked your Line Infantry in melee. Look at the dice: each <b>flag</b> forces the unit to retreat 1 hex towards its own side of the battlefield.
+86f0d5a3: Het is de beurt van de Britten: hun linie-infanterie heeft jouw linie-infanterie in handgemeen aangevallen. Kijk naar de dobbelstenen: elke <b>vlag</b> dwingt de eenheid 1 hex terug te trekken richting haar eigen kant van het slagveld.
+
+# say: The attack scored a hit with a Leader in the hex, so the British also rolled a <b>Leader casualty check</b> for Delaborde (the 2 dice below it): he survives.
+416b4af3: De aanval scoorde een treffer met een aanvoerder in de hex, dus de Britten gooiden ook een <b>verliescontrole aanvoerder</b> voor Delaborde (de 2 dobbelstenen eronder): hij overleeft.
+
+# say: Your unit may ignore 1 flag because a <b>Leader</b> is attached to it, and 1 more because it is <b>supported</b>: 2 friendly units are adjacent to it. Press <b>Ignore 1 flag</b>.
+a917ea41: Je eenheid mag 1 vlag negeren omdat er een <b>aanvoerder</b> bij haar is ingedeeld, en nog 1 omdat ze <b>gesteund</b> wordt: 2 eigen eenheden staan naast haar. Druk op <b>1 vlag negeren</b>.
+
+# done: A flag that is ignored has no effect. A flag that is not ignored is a retreat: 1 hex for each flag.
+0b92efc2: Een genegeerde vlag heeft geen effect. Een vlag die niet genegeerd wordt, is een terugtocht: 1 hex per vlag.
+
+# say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
+6ab6c2ac: Je eenheid hield haar hex, dus ze mag <b>terugvechten</b>. Druk op <b>Terugvechten</b>.
+
+# done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
+519d552d: De Britse eenheid had geen eigen eenheden naast zich en geen aanvoerder, dus ze kon geen van de vlaggen negeren die jij gooide.
+
+# say: A unit retreats towards its own baseline. If it cannot retreat, because of the battlefield edge, impassable terrain or other units in the way, it loses 1 block for each hex it cannot retreat.
+8c554d71: Een eenheid trekt terug richting haar eigen basislijn. Kan ze niet terugtrekken, door de rand van het slagveld, onbegaanbaar terrein of andere eenheden in de weg, dan verliest ze 1 blok voor elke hex die ze niet kan terugtrekken.
+
+# say: The British Light Infantry stands on its own baseline, with nowhere to retreat to.
+f7cc8320: De Britse lichte infanterie staat op haar eigen basislijn, zonder plek om naar terug te trekken.
+
+# say: In your turn, attack the British Light Infantry on the edge with your Light Cavalry: every flag you roll costs it a block. Remove at least 1 block from it.
+9d46588c: Val in je beurt de Britse lichte infanterie aan de rand aan met je lichte cavalerie: elke vlag die je gooit, kost haar een blok. Verwijder minstens 1 blok van haar.
+
+# success: It could not retreat, so the flag cost it a block too.
+4b3df0fe: Ze kon niet terugtrekken, dus de vlag kostte haar ook een blok.

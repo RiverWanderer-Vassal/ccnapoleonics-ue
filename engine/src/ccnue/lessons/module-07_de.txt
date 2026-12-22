@@ -1,0 +1,43 @@
+# Lesson module-07 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Rules and player aids
+332b45f7: Regeln und Spielhilfen
+
+# rules: Using the module
+f7505ee2: Das Modul benutzen
+
+# say: Everything you might look up at the table is in the module. The <b>Help</b> menu, at the top of the screen (on a Mac, in the menu bar), holds the <b>Rules</b>: GMT's rule books, the EPIC and Grand Battles rules, and more.
+c7a4f6be: Alles, was du am Tisch nachschlagen würdest, steckt im Modul. Das Menü <b>Hilfe</b> oben am Bildschirm (auf dem Mac in der Menüleiste) enthält die <b>Regeln</b>: die Regelhefte von GMT, die Regeln für EPIC und Grand Battles und mehr.
+
+# say: Open <b>Help › Rules</b> and choose any rule book.
+336298ee: Öffne <b>Hilfe › Regeln</b> und wähle ein beliebiges Regelheft.
+
+# todo: In the menu bar, choose <b>Help › Rules</b>, then any rule book.
+8c78c27b: Wähle in der Menüleiste <b>Hilfe › Regeln</b>, dann ein beliebiges Regelheft.
+
+# done: The rule books open beside the game, so you can keep playing while you read.
+8c769405: Die Regelhefte öffnen sich neben dem Spiel, sodass du beim Lesen weiterspielen kannst.
+
+# say: The <b>Player Aids</b> (also in the Help menu) are the reference cards: each army's units, the Terrain Effects chart and the Combat Tables. Open them.
+934cf52d: Die <b>Spielhilfen</b> (ebenfalls im Menü Hilfe) sind die Übersichtskarten: die Einheiten jeder Armee, die Geländetabelle und die Kampftabellen. Öffne sie.
+
+# todo: In the menu bar, choose <b>Help › Player Aids</b>.
+717023af: Wähle in der Menüleiste <b>Hilfe › Spielhilfen</b>.
+
+# done: In a game, the pop-ups on the battlefield show the same facts for the unit or hex under the pointer.
+bbfb8b45: Im Spiel zeigen die Pop-ups auf dem Schlachtfeld dieselben Angaben für die Einheit oder das Feld unter dem Mauszeiger.
+
+# say: In a game, the <b>Scenario tour</b> button repeats the battle's tour (objectives, special rules, the units and terrain on the battlefield), and <b>More… › Player Aids</b> opens the aids as well.
+169e5728: Im Spiel wiederholt der Knopf <b>Szenario-Rundgang</b> den Rundgang der Schlacht (Ziele, Sonderregeln, die Einheiten und das Gelände auf dem Schlachtfeld), und <b>Mehr … › Spielhilfen</b> öffnet ebenfalls die Spielhilfen.
+
+# say: A scenario's own special rules are also in the pop-up of each objective and in the tour.
+16f024b6: Die Sonderregeln eines Szenarios stehen auch im Pop-up jedes Ziels und im Rundgang.
+
+# say: Open a rule book and the player aids once more, then press <b>Finish</b>.
+8ca826a3: Öffne noch einmal ein Regelheft und die Spielhilfen, dann drücke <b>Abschließen</b>.
+
+# hint: Both are in the <b>Help</b> menu at the top of the screen.
+fb262eb2: Beides ist im Menü <b>Hilfe</b> oben am Bildschirm.
+
+# success: Help is never more than a menu away.
+44ed0631: Hilfe ist nie mehr als ein Menü entfernt.

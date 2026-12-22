@@ -1,0 +1,19 @@
+# Lesson practice-04 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take the hill
+7a8ad466: Tag bakken
+
+# rules: Practice
+3e15ac78: Øvelse
+
+# say: Your units are ordered. Drive the British off the <b>hill</b> and <b>take it</b> with one of your units.
+268d1285: Dine enheder har fået ordre. Driv briterne ned fra <b>bakken</b>, og <b>indtag den</b> med en af dine enheder.
+
+# hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
+0af0345a: Vind en nærkamp mod enheden på bakken: elimineres den eller trækker den sig tilbage, kan du indtage terræn og rykke ind.
+
+# hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
+59a9ad75: Kavaleri, der vinder en nærkamp ved siden af, kan også nå bakken med et gennembrud.
+
+# success: The hill is yours.
+da6d4458: Bakken er din.

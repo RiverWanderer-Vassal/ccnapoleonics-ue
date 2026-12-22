@@ -1,0 +1,37 @@
+# Lesson base-04 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Movement
+dc812752: Bewegung
+
+# rules: Rule book (6th printing), page 7
+03499d88: Regelheft (6. Druck), Seite 7
+
+# say: Your 3 ordered units may now move, one at a time. Each may move up to its movement allowance, or stay where it is.
+e9451836: Deine 3 Einheiten mit Befehl dürfen jetzt ziehen, eine nach der anderen. Jede darf bis zu ihrer Bewegungsweite ziehen oder stehen bleiben.
+
+# say: <b>Line Infantry</b> may move 1 hex and battle. Click your ordered Line Infantry unit, then click a green hex 1 hex in front of it.
+229ec811: <b>Linieninfanterie</b> darf 1 Feld ziehen und kämpfen. Klicke deine Linieninfanterie mit Befehl an, dann ein grünes Feld 1 Feld vor ihr.
+
+# done: Line Infantry moves 1 hex and may still battle this turn. Light Infantry may instead move 2 hexes, but then may not battle.
+ac1abb22: Linieninfanterie zieht 1 Feld und darf in diesem Zug noch kämpfen. Leichte Infanterie darf stattdessen 2 Felder ziehen, dann aber nicht kämpfen.
+
+# say: <b>Light Cavalry</b> may move up to 3 hexes and battle. Click it: the hexes it may move to are shown in green. Click one towards the British Heavy Cavalry.
+c1e6ebfd: <b>Leichte Kavallerie</b> darf bis zu 3 Felder ziehen und kämpfen. Klicke sie an: Die Felder, auf die sie ziehen darf, sind grün. Klicke eines in Richtung der britischen Schweren Kavallerie an.
+
+# done: A unit may not move through a hex occupied by another unit, friendly or enemy.
+111d7fd0: Eine Einheit darf nicht durch ein Feld ziehen, in dem eine andere Einheit steht, eigene oder feindliche.
+
+# say: <b>Terrain</b>: a unit that enters a Forest or Town hex must stop and may move no further that turn. Hover over a terrain hex to see its effects.
+08d5e121: <b>Gelände</b>: Eine Einheit, die ein Wald- oder Ortsfeld betritt, muss anhalten und darf in diesem Zug nicht weiterziehen. Fahre mit der Maus über ein Geländefeld, um seine Wirkung zu sehen.
+
+# say: <b>Foot Artillery</b> may move 1 hex or battle, not both, so do not move it. Press <b>Finish movement</b>, or double-click the unit that will make the first combat.
+bd363a36: <b>Fußartillerie</b> darf 1 Feld ziehen oder kämpfen, nicht beides, also ziehe sie nicht. Drücke <b>Bewegung beenden</b> oder doppelklicke die Einheit, die den ersten Kampf führt.
+
+# done: Movement is finished: combat is next.
+c5ed23c0: Die Bewegung ist beendet: Als Nächstes kommt der Kampf.
+
+# say: Move so that all 3 ordered units can battle a British unit this turn: within range for ranged combat, or adjacent to it for melee.
+55a075f0: Ziehe so, dass alle 3 Einheiten mit Befehl in diesem Zug eine britische Einheit angreifen können: in Reichweite für den Fernkampf oder benachbart für den Nahkampf.
+
+# success: All 3 units can battle. The Foot Artillery was already within range without moving.
+7275154d: Alle 3 Einheiten können kämpfen. Die Fußartillerie war schon ohne Bewegung in Reichweite.

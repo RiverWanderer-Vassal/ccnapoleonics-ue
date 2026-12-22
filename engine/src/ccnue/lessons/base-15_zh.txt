@@ -1,0 +1,28 @@
+# Lesson base-15 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: combat
+01282eac: 战术卡：战斗
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: 规则书（第 6 次印刷），第 25–27 页
+
+# say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
+cdf8afc8: <b>战术卡</b>不指定区域：每张命令战场上任何位置的某一类部队或用于某一目的的部队，并给予它们加成。将鼠标悬停在手牌中的每张卡上阅读。
+
+# say: <b>Fire and Hold</b> orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
+733c3f4e: <b>坚守射击</b>最多命令 4 个未与敌人相邻的步兵或炮兵部队：它们不能移动，射击时多掷 1 颗骰子。打出坚守射击。
+
+# done: You have only 3 infantry and artillery units, so all of them were ordered at once. There is no movement under Fire and Hold: combat comes straight away.
+d67532bb: 你只有 3 个步兵和炮兵部队，所以它们一次全部受命。坚守射击没有移动：直接进入战斗。
+
+# say: Fire with both units at the British infantry in front of them.
+cade50aa: 用两个部队向它们前方的英军步兵开火。
+
+# done: Each rolled 1 more die than usual. The other combat cards: <b>Cavalry Charge</b> (cavalry battle with 1 more die all turn), <b>Bayonet Charge</b> (infantry may move 2 hexes and still melee, but may not fire), <b>Bombard</b> (artillery move up to 3 hexes, or stay and battle with 2 more dice) and <b>Give Them the Cold Steel</b> (every unit adjacent to the enemy melees with 1 more die, without moving first).
+7efccb9c: 每个部队都比平常多掷了 1 颗骰子。其他战斗卡：<b>骑兵冲锋</b>（骑兵整个回合战斗时多掷 1 颗骰子）、<b>刺刀冲锋</b>（步兵可以移动 2 格后仍进行近战，但不能射击）、<b>炮击</b>（炮兵最多移动 3 格，或原地不动并多掷 2 颗骰子战斗）和<b>白刃战</b>（每个与敌人相邻的部队不先移动，近战时多掷 1 颗骰子）。
+
+# say: Play Cavalry Charge and attack a British unit with your Light Cavalry. Remove at least 1 block.
+93236f42: 打出骑兵冲锋，用你的轻骑兵攻击一个英军部队。至少移除 1 个方块。
+
+# success: Cavalry Charge gives your cavalry the extra die in melee.
+143c200f: 骑兵冲锋让你的骑兵在近战中多掷一颗骰子。

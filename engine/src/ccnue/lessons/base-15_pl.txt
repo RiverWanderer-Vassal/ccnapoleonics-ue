@@ -1,0 +1,28 @@
+# Lesson base-15 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: combat
+01282eac: Karty taktyczne: walka
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: Podręcznik zasad (6. druk), s. 25–27
+
+# say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
+cdf8afc8: <b>Karty taktyczne</b> nie wskazują sekcji: każda wydaje rozkazy jednostkom jednego rodzaju lub do jednego celu, w dowolnym miejscu pola bitwy, i daje im premię. Najedź na każdą kartę na ręce, by ją przeczytać.
+
+# say: <b>Fire and Hold</b> orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
+733c3f4e: <b>Ogień z miejsca</b> wydaje rozkazy maksymalnie 4 jednostkom piechoty lub artylerii, które nie sąsiadują z wrogiem: nie mogą się poruszać, a strzelają z 1 kością więcej. Zagraj Ogień z miejsca.
+
+# done: You have only 3 infantry and artillery units, so all of them were ordered at once. There is no movement under Fire and Hold: combat comes straight away.
+d67532bb: Masz tylko 3 jednostki piechoty i artylerii, więc wszystkie dostały rozkaz od razu. Przy Ogniu z miejsca nie ma ruchu: od razu następuje walka.
+
+# say: Fire with both units at the British infantry in front of them.
+cade50aa: Strzelaj obiema jednostkami do brytyjskiej piechoty przed nimi.
+
+# done: Each rolled 1 more die than usual. The other combat cards: <b>Cavalry Charge</b> (cavalry battle with 1 more die all turn), <b>Bayonet Charge</b> (infantry may move 2 hexes and still melee, but may not fire), <b>Bombard</b> (artillery move up to 3 hexes, or stay and battle with 2 more dice) and <b>Give Them the Cold Steel</b> (every unit adjacent to the enemy melees with 1 more die, without moving first).
+7efccb9c: Każda rzuciła 1 kością więcej niż zwykle. Pozostałe karty walki: <b>Szarża kawalerii</b> (kawaleria walczy przez całą turę z 1 kością więcej), <b>Atak na bagnety</b> (piechota może przejść 2 heksy i nadal walczyć wręcz, ale nie może strzelać), <b>Ostrzał artyleryjski</b> (artyleria przechodzi do 3 heksów albo zostaje i walczy z 2 kośćmi więcej) i <b>Na białą broń!</b> (każda jednostka sąsiadująca z wrogiem walczy wręcz z 1 kością więcej, bez wcześniejszego ruchu).
+
+# say: Play Cavalry Charge and attack a British unit with your Light Cavalry. Remove at least 1 block.
+93236f42: Zagraj Szarżę kawalerii i zaatakuj jednostkę brytyjską swoją lekką kawalerią. Zdejmij co najmniej 1 blok.
+
+# success: Cavalry Charge gives your cavalry the extra die in melee.
+143c200f: Szarża kawalerii daje twojej kawalerii dodatkową kość w walce wręcz.

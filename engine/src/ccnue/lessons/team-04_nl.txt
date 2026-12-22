@@ -1,0 +1,82 @@
+# Lesson team-04 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Six players: a commander for each section
+39332477: Zes spelers: een commandant voor elke sectie
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: De module gebruiken: EPIC met 4 tot 8 spelers
+
+# say: With <b>6 players</b> each section has its own commander. You are the French <b>Commander in Chief</b> and
+76532cf5: Met <b>6 spelers</b> heeft elke sectie een eigen commandant. Jij bent de Franse <b>opperbevelhebber</b> en
+
+# say: command the <b>Center</b> yourself; a <b>Left</b> and a <b>Right Corps Commander</b> command the flanks. Each
+873f8910: voert zelf het bevel over het <b>centrum</b>; een korpscommandant <b>links</b> en een <b>korpscommandant rechts</b> voeren het bevel over de flanken. Elke
+
+# say: commander orders, moves and battles only in his own section.
+83c5fe63: commandant geeft bevelen, beweegt en vecht alleen in zijn eigen sectie.
+
+# say: You still choose the two cards. The section a card orders names the commander who gets it, so there is nothing
+4c37caa4: Je kiest nog steeds de twee kaarten. De sectie waarin een kaart bevelen geeft, bepaalt welke commandant hem krijgt, dus er valt niets
+
+# say: more to hand out. Play <b>Probe Left Flank</b>.
+20237c1d: meer uit te delen. Speel <b>Aftasten Linkerflank</b>.
+
+# done: It goes to the Left Corps Commander.
+32ed22bc: Hij gaat naar de korpscommandant links.
+
+# say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
+91fd4a82: Neem <b>Bestorming Centrum</b> van het koeriersrek: het centrum is je eigen sectie, dus je houdt hem. Een tactiekkaart
+
+# say: goes to the commander of the section you give with it.
+c105fcd6: gaat naar de commandant van de sectie die je erbij opgeeft.
+
+# done: The log says who has each card.
+9dfc0749: Het log zegt wie welke kaart heeft.
+
+# say: The Left Corps Commander's seat is empty here, so you give his orders too. Then Assault Center orders all four
+9fcdea89: De plaats van de korpscommandant links is hier leeg, dus je geeft ook zijn bevelen. Dan geeft Bestorming Centrum alle vier
+
+# say: units of your Center for you: confirm them.
+1a6475a6: eenheden in je centrum voor je een bevel: bevestig ze.
+
+# todo: Order <b>2</b> units in the Left Flank and press <b>Done ordering</b>; then press <b>Done ordering</b> again for
+539007c5: Geef <b>2</b> eenheden op de linkerflank een bevel en druk op <b>Klaar met bevelen</b>; druk dan nog eens op <b>Klaar met bevelen</b> voor
+
+# todo: the Center.
+e9e7717f: het centrum.
+
+# say: The Right Corps Commander got no card this turn. He may act on his own <b>initiative</b>: two dice, each symbol
+02ff2468: De korpscommandant rechts kreeg deze beurt geen kaart. Hij mag op eigen <b>initiatief</b> handelen: twee dobbelstenen, elk gegooid
+
+# say: rolled orders one of his units of that kind (a Flag, a March Move; a Saber, a unit next to the enemy to melee).
+c76e0902: symbool geeft een bevel aan een van zijn eenheden van die soort (een vlag: een marsbevel; een sabel: een eenheid naast de vijand voor handgemeen).
+
+# say: Roll, then click the units the dice order, in the Right Flank; a unit not wanted can be left out with the button.
+3c86c128: Gooi en klik dan op de eenheden op de rechterflank die de dobbelstenen een bevel geven; een ongewenste eenheid kun je met de knop weglaten.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: Druk op <b>Gooi voor initiatief</b> en klik dan op de oplichtende eenheden die de dobbelstenen een bevel geven.
+
+# say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
+1395dc67: Elke commandant beweegt tegelijk zijn eigen eenheden. De plaatsen die niemand bezet, zijn van jou, dus alle bevolen eenheden mag jij
+
+# say: move. End the phase with <b>Finish movement</b>.
+2ff0a7dd: bewegen. Beëindig de fase met <b>Beweging beëindigen</b>.
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: Beweeg minstens één eenheid en druk dan op <b>Beweging beëindigen</b>.
+
+# done: The turn ends. The British team plays the same way.
+3885defe: De beurt eindigt. Het Britse team speelt op dezelfde manier.
+
+# say: Your turn as Commander in Chief: play two cards so that a Corps Commander gets one, order, and move.
+968b805b: Jouw beurt als opperbevelhebber: speel twee kaarten zodat een korpscommandant er een krijgt, geef bevelen en beweeg.
+
+# hint: A Section card goes to the commander of that section; your own section's card stays with you.
+9ae47fdc: Een sectiekaart gaat naar de commandant van die sectie; de kaart van je eigen sectie blijft bij jou.
+
+# hint: A commander with no card may roll for initiative: let him.
+67403584: Een commandant zonder kaart mag voor initiatief gooien: laat hem.
+
+# success: You can run a six-player table: cards to the sections' commanders, and initiative where no card went.
+f475c4b2: Je kunt een tafel van zes spelers leiden: kaarten naar de commandanten van de secties, en initiatief waar geen kaart heen ging.

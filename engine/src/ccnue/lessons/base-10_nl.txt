@@ -1,0 +1,37 @@
+# Lesson base-10 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Leaders on their own
+97969601: Aanvoerders op zichzelf
+
+# rules: Rule book (6th printing), pages 7–8
+47b72d24: Regelboek (6e druk), pagina's 7–8
+
+# say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.
+a5c766ee: Delaborde is ingedeeld bij de linie-infanterie. Een aanvoerder kan ook op zichzelf een bevel krijgen: hij <b>maakt zich dan los</b> en beweegt zonder de eenheid.
+
+# say: Play <b>Probe Center</b>.
+1b48d6be: Speel <b>Aftasten Centrum</b>.
+
+# say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
+4f11758b: Klik op Delaborde zelf, niet op zijn eenheid, om hem op zichzelf een bevel te geven. Dat kost 1 van de 2 bevelen van de kaart.
+
+# done: Only the Leader is ordered: the unit stays where it is.
+2e854f3d: Alleen de aanvoerder heeft een bevel: de eenheid blijft staan.
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: Druk op <b>Klaar met bevelen</b>.
+
+# say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
+a489dc88: Een aanvoerder beweegt tot 3 hexen. Zet Delaborde op de lichte infanterie: hij wordt bij haar ingedeeld.
+
+# done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
+01b6e4f4: Een aanvoerder mag zijn beweging eindigen in een hex met een eigen eenheid, en is vanaf dan bij haar ingedeeld.
+
+# say: A Leader on his own does not battle, so with nothing else to move or battle, your turn is over.
+88550514: Een aanvoerder op zichzelf vecht niet, dus met niets anders om te bewegen of te vechten is je beurt voorbij.
+
+# say: Order Delaborde on his own again and attach him to the Light Cavalry.
+db9c503d: Geef Delaborde opnieuw op zichzelf een bevel en deel hem in bij de lichte cavalerie.
+
+# success: The Light Cavalry now has a Leader: it may ignore 1 flag.
+5666fe3c: De lichte cavalerie heeft nu een aanvoerder: ze mag 1 vlag negeren.

@@ -1,0 +1,25 @@
+# Lesson base-12 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Combined Arms
+1aae0703: Gecombineerde wapens
+
+# rules: Rule book (6th printing), pages 19–20
+e72c854f: Regelboek (6e druk), pagina's 19–20
+
+# say: Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: <b>Combined Arms</b>.
+ec8979b9: Je linie-infanterie en voetartillerie hebben allebei een bevel. Als infanterie of cavalerie in handgemeen aanvalt, mag een bevolen artillerie-eenheid die op hetzelfde doelwit kan vuren, meedoen met de aanval: <b>gecombineerde wapens</b>.
+
+# say: Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press <b>Battle!</b>
+3393de4b: Klik op je linie-infanterie en dan op de Britse linie-infanterie. Vink je voetartillerie aan om mee aan te vallen en druk dan op <b>Vechten!</b>
+
+# done: The artillery's dice were rolled with the infantry's, as one attack. Both units have now battled.
+51161f09: De dobbelstenen van de artillerie werden met die van de infanterie gegooid, als één aanval. Beide eenheden hebben nu gevochten.
+
+# say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
+9ec6e59d: De Britse eenheid heeft haar hex verlaten, dus je infanterie mag <b>terrein winnen</b>: klik op de hex om op te rukken, of druk op <b>Blijven staan</b>. De artillerie blijft staan.
+
+# say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
+fd705e99: Val opnieuw aan met gecombineerde wapens en verwijder minstens 2 blokken van de Britse linie-infanterie.
+
+# success: More dice in one attack: that is what Combined Arms is for.
+c71c9f06: Meer dobbelstenen in één aanval: daar dienen gecombineerde wapens voor.

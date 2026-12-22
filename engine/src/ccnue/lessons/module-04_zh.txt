@@ -1,0 +1,76 @@
+# Lesson module-04 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The game window
+38a8c3f6: 游戏窗口
+
+# rules: Using the module
+f7505ee2: 使用模块
+
+# say: This is a game window, with a small practice battlefield. You command the <b>French</b> at the bottom; the British are at the top. The battlefield is the large area in the middle.
+2f22f0fe: 这是一个游戏窗口，带有一个小型练习战场。你指挥下方的<b>法军</b>；英军在上方。战场是中间的大片区域。
+
+# say: The line above the battlefield always says what to do next.
+602c0e0f: 战场上方的一行文字总是告诉你下一步该做什么。
+
+# say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its pop-up shows how it moves and battles.
+20df4548: 你的<b>命令卡</b>在手牌中。将鼠标悬停在战场上任一部队上：弹出框显示它如何移动和战斗。
+
+# todo: Move the pointer over any block on the battlefield and keep it still for a moment.
+25f2870a: 将指针移到战场上任一方块上，并停留片刻。
+
+# done: Hovering works on units, Leaders, terrain, cards and objectives. How much it shows is a Display choice.
+842f9783: 悬停适用于部队、将领、地形、卡牌和目标。显示多少内容可在“显示”中选择。
+
+# say: The buttons down the right edge of the battlefield are the <b>map buttons</b>. Zoom in with <b>+</b> (or Ctrl/Cmd + scroll wheel; drag the battlefield to move it).
+2c9cde36: 战场右侧边缘的一列按钮是<b>地图按钮</b>。用<b>+</b>放大（或 Ctrl/Cmd + 滚轮；拖动战场可以移动它）。
+
+# todo: Click <b>+</b>, the top button down the right edge of the battlefield.
+4b54ad23: 点击<b>+</b>，即战场右侧边缘最上方的按钮。
+
+# done: Zoomed in.
+4f994879: 已放大。
+
+# say: The third button shows the <b>whole battlefield</b> again.
+1cd7948c: 第三个按钮重新显示<b>整个战场</b>。
+
+# todo: Click the third button down the right edge of the battlefield.
+6ddaff72: 点击战场右侧边缘的第三个按钮。
+
+# done: The one below it puts the battlefield in a window of its own, for a second screen. To bring it back, click <b>Put it back here</b> in the main window.
+a41280a1: 它下面的按钮把战场放进单独的窗口，可用于第二块屏幕。要把它放回来，在主窗口中点击<b>放回此处</b>。
+
+# say: The eye is the <b>line of sight</b> tool: click it, then drag from one hex to another. The line is blue where the view is clear and red where it is blocked. Try it.
+4a3d2104: 眼睛是<b>视线</b>工具：点击它，然后从一格拖到另一格。视野畅通处线条为蓝色，受阻处为红色。试一试。
+
+# todo: Click the eye button down the right edge of the battlefield, then drag from one hex to another.
+6b8c570e: 点击战场右侧边缘的眼睛按钮，然后从一格拖到另一格。
+
+# done: Click the eye again to put it away.
+f6c3a933: 再次点击眼睛即可收起。
+
+# say: <b>Display…</b> holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, the pop-ups, animations, sounds. Open it and have a look.
+09c7421f: <b>显示…</b>包含本对局战场外观的所有选项：方块或人偶、3D 战场、弹出框、动画、声音。打开看一看。
+
+# todo: Click <b>Display…</b>, under the battle log on the right.
+13172e83: 点击右侧战斗日志下方的<b>显示…</b>。
+
+# done: A choice made here is for this game; the defaults for new games are this module's own settings, in {settings}.
+a2d8382f: 此处的选择只用于本对局；新对局的默认值是本模块自己的设置，位于{settings}中。
+
+# say: <b>More…</b> holds the rest: the player aids, the game's options, the battlefield in its own window, and more.
+4d177a3c: <b>更多…</b>包含其余内容：玩家辅助卡、对局选项、单独窗口中的战场等等。
+
+# todo: Click <b>More…</b>, under the battle log on the right.
+62643580: 点击右侧战斗日志下方的<b>更多…</b>。
+
+# say: The curly arrows at the bottom right: the left one takes back your last action (Ctrl/Cmd + Z does the same, and so does <b>◀ Back</b> among the action buttons); the right one puts it back. An action that showed new information, such as a dice roll or a card drawn, can't be taken back. You will use them in the next lesson.
+e3c7380b: 右下角的弯箭头：左边的撤销你的上一步操作（Ctrl/Cmd + Z 以及行动按钮中的<b>◀ 返回</b>效果相同）；右边的将其恢复。显示了新信息的操作，例如掷骰或抽牌，无法撤销。下一课你会用到它们。
+
+# say: <b>Turn rules off…</b> is Manual: for fixing something by hand, as at the table.
+53d40c07: <b>关闭规则…</b>即手动：像在桌面上一样手动修正某处。
+
+# say: Look around as long as you like: hover over the units and terrain, zoom, open the menus. Then press <b>Finish</b>.
+7807a0c7: 随意四处看看：悬停在部队和地形上、缩放、打开菜单。然后按<b>完成</b>。
+
+# success: Next: playing a turn.
+101dedfa: 下一课：进行一个回合。

@@ -1,0 +1,64 @@
+# Lesson team-03 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The sub-commander
+f6c20ffc: Le sous-commandant
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Utiliser le module : EPIC de 4 à 8 joueurs
+
+# say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
+c3fe99bb: Vous êtes maintenant à l'autre place : le <b>sous-commandant</b> français. La main de votre commandant en chef ne montre que le dos
+
+# say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
+bd2cefc3: de ses cartes. Il a joué lui-même <b>Sondage sur le flanc gauche</b>, donné un ordre à deux unités avec, et vous a donné <b>Sondage
+
+# say: Right Flank</b>: the battle log says so.
+8bd2b7c9: sur le flanc droit</b> : le journal de bataille l'indique.
+
+# say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
+0c0afc99: Votre carte est à vous, utilisez-la comme bon vous semble. Donnez un ordre à <b>2</b> unités de votre flanc droit ; un second clic reprend
+
+# say: back. Then press <b>Done ordering</b>.
+beba8380: un ordre. Puis appuyez sur <b>Ordres terminés</b>.
+
+# todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
+6972d2a0: Donnez un ordre à <b>2</b> unités de votre flanc droit, puis appuyez sur <b>Ordres terminés</b>.
+
+# say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
+8b24f673: Tout le monde se déplace en même temps, chaque commandant avec <b>ses propres unités</b> : celles auxquelles sa carte a donné un ordre. Essayez de prendre une unité
+
+# say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
+807a545f: du flanc gauche : le module dit qu'elle n'est pas à vous. Déplacez vos propres unités, puis appuyez sur <b>Terminé : au commandant
+
+# say: in Chief</b>. Only the Commander in Chief ends the phase.
+fe7139f6: en chef</b>. Seul le commandant en chef termine la phase.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Déplacez au moins une de vos unités, puis appuyez sur <b>Terminé : au commandant en chef</b>.
+
+# done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
+80b3bdb2: Le journal indique que vous avez terminé. Votre commandant en chef déplace ses unités et termine le mouvement.
+
+# say: In battle it is the same: you battle with your own units and press <b>Finished</b>; the Commander in Chief ends
+dcd3a1f0: Au combat, c'est pareil : vous combattez avec vos propres unités et appuyez sur <b>Terminé</b> ; le commandant en chef termine
+
+# say: the phase. On the enemy's turn the Commander in Chief gives the side's answers, a retreat or a Tactician card for
+d2e6ed18: la phase. Au tour de l'ennemi, le commandant en chef donne les réponses du camp, une retraite ou une carte Tacticien par
+
+# say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
+90846e21: exemple. Parlez avec votre équipe en messages privés, jamais dans la fenêtre de discussion : l'ennemi la lit.
+
+# say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
+25a59761: De nouveau votre carte : donnez un ordre à deux unités de votre flanc droit, déplacez-en au moins une, puis dites à votre commandant en chef
+
+# say: you have finished.
+005b8b5b: que vous avez terminé.
+
+# hint: Click two lit units in your Right Flank, then Done ordering.
+94fa4940: Cliquez sur deux unités éclairées de votre flanc droit, puis sur Ordres terminés.
+
+# hint: Pick up one of them, click a lit hex, then press Finished.
+8fc7b17a: Prenez l'une d'elles, cliquez sur un hex éclairé, puis appuyez sur Terminé.
+
+# success: That is a sub-commander's turn: your card, your units, then Finished.
+e59a2595: Voilà le tour d'un sous-commandant : votre carte, vos unités, puis Terminé.

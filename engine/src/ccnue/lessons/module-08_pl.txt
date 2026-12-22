@@ -1,0 +1,31 @@
+# Lesson module-08 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Saving, logs and reports
+e5c370d4: Zapisy, dzienniki i raporty
+
+# rules: Using the module
+f7505ee2: Korzystanie z modułu
+
+# say: You never need to save by hand. Every game is <b>logged as it goes</b>, in your Documents folder under <i>C&amp;C Ultimate Edition for Vassal › Napoleonics</i>, one folder for each battle and game: the log, the chat, the battle report and pictures.
+62589116: Nigdy nie musisz zapisywać ręcznie. Każda gra jest <b>zapisywana na bieżąco</b> w folderze Dokumenty, w <i>C&amp;C Ultimate Edition for Vassal › Napoleonics</i>, w osobnym folderze dla każdej bitwy i gry: dziennik, czat, raport z bitwy i obrazy.
+
+# say: In a game, <b>Save and exit…</b> saves the game, a picture of the battlefield and a battle report beside the log, then closes it.
+3e56834f: W grze <b>Zapisz i zakończ…</b> zapisuje grę, obraz pola bitwy i raport z bitwy obok dziennika, a potem ją zamyka.
+
+# say: <b>Open a file</b> opens any saved game or log. A log can be played through step by step, to see how a battle went. Games saved with the older Vassal modules (v4 and v5.1) can be converted from the File menu.
+5fcbf926: <b>Otwórz plik</b> otwiera każdą zapisaną grę lub dziennik. Dziennik można odtworzyć krok po kroku, by zobaczyć przebieg bitwy. Gry zapisane w starszych modułach Vassal (v4 i v5.1) można przekonwertować z menu Plik.
+
+# say: <b>Report a game</b> turns a finished game into a battle report: the result, the story of the battle and pictures. Open it now.
+af65aff1: <b>Raport z gry</b> zamienia zakończoną grę w raport z bitwy: wynik, przebieg bitwy i obrazy. Otwórz go teraz.
+
+# todo: Click <b>Report a game</b>, lit in the window.
+d6b0c4d8: Kliknij <b>Raport z gry</b>, podświetlony w oknie.
+
+# done: Choose a finished game to report, or close it for now.
+1fb654f8: Wybierz zakończoną grę do raportu albo na razie zamknij okno.
+
+# say: Open <b>Report a game</b> once more, then press <b>Finish</b>.
+20625e0f: Otwórz jeszcze raz <b>Raport z gry</b>, a potem naciśnij <b>Zakończ</b>.
+
+# success: Your games are kept, and easy to share.
+46f2b2f8: Twoje gry są zachowane i łatwo je udostępnić.

@@ -1,0 +1,76 @@
+# Lesson module-04 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The game window
+38a8c3f6: Spilvinduet
+
+# rules: Using the module
+f7505ee2: Brug af modulet
+
+# say: This is a game window, with a small practice battlefield. You command the <b>French</b> at the bottom; the British are at the top. The battlefield is the large area in the middle.
+2f22f0fe: Dette er et spilvindue med en lille øvelsesslagmark. Du fører <b>Frankrig</b> nederst; briterne står øverst. Slagmarken er det store område i midten.
+
+# say: The line above the battlefield always says what to do next.
+602c0e0f: Linjen over slagmarken siger altid, hvad du skal gøre nu.
+
+# say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its pop-up shows how it moves and battles.
+20df4548: Dine <b>Kommandokort</b> er på hånden. Hold musen over en enhed på slagmarken: dens pop-up viser, hvordan den rykker og kæmper.
+
+# todo: Move the pointer over any block on the battlefield and keep it still for a moment.
+25f2870a: Før markøren hen over en klods på slagmarken, og hold den stille et øjeblik.
+
+# done: Hovering works on units, Leaders, terrain, cards and objectives. How much it shows is a Display choice.
+842f9783: Det virker på enheder, ledere, terræn, kort og mål. Hvor meget der vises, vælger du under Visning.
+
+# say: The buttons down the right edge of the battlefield are the <b>map buttons</b>. Zoom in with <b>+</b> (or Ctrl/Cmd + scroll wheel; drag the battlefield to move it).
+2c9cde36: Knapperne langs slagmarkens højre kant er <b>slagmarksknapperne</b>. Zoom ind med <b>+</b> (eller Ctrl/Cmd + rullehjul; træk i slagmarken for at flytte den).
+
+# todo: Click <b>+</b>, the top button down the right edge of the battlefield.
+4b54ad23: Klik på <b>+</b>, den øverste knap langs slagmarkens højre kant.
+
+# done: Zoomed in.
+4f994879: Zoomet ind.
+
+# say: The third button shows the <b>whole battlefield</b> again.
+1cd7948c: Den tredje knap viser <b>hele slagmarken</b> igen.
+
+# todo: Click the third button down the right edge of the battlefield.
+6ddaff72: Klik på den tredje knap langs slagmarkens højre kant.
+
+# done: The one below it puts the battlefield in a window of its own, for a second screen. To bring it back, click <b>Put it back here</b> in the main window.
+a41280a1: Knappen under den lægger slagmarken i sit eget vindue, til en ekstra skærm. Klik på <b>Sæt den tilbage her</b> i hovedvinduet for at hente den tilbage.
+
+# say: The eye is the <b>line of sight</b> tool: click it, then drag from one hex to another. The line is blue where the view is clear and red where it is blocked. Try it.
+4a3d2104: Øjet er værktøjet til <b>sigtelinje</b>: klik på det, og træk så fra et felt til et andet. Linjen er blå, hvor udsynet er frit, og rød, hvor det er blokeret. Prøv det.
+
+# todo: Click the eye button down the right edge of the battlefield, then drag from one hex to another.
+6b8c570e: Klik på øjeknappen langs slagmarkens højre kant, og træk så fra et felt til et andet.
+
+# done: Click the eye again to put it away.
+f6c3a933: Klik på øjet igen for at lægge det væk.
+
+# say: <b>Display…</b> holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, the pop-ups, animations, sounds. Open it and have a look.
+09c7421f: <b>Visning…</b> rummer alle valg om, hvordan slagmarken ser ud i dette spil: klodser eller figurer, 3D-slagmarken, pop-ups, animationer og lyde. Åbn den, og kig dig omkring.
+
+# todo: Click <b>Display…</b>, under the battle log on the right.
+13172e83: Klik på <b>Visning…</b> under slagloggen til højre.
+
+# done: A choice made here is for this game; the defaults for new games are this module's own settings, in {settings}.
+a2d8382f: Et valg her gælder dette spil; standardvalgene for nye spil er modulets egne indstillinger i {settings}.
+
+# say: <b>More…</b> holds the rest: the player aids, the game's options, the battlefield in its own window, and more.
+4d177a3c: <b>Mere…</b> rummer resten: spillerhjælpene, spillets valgmuligheder, slagmarken i sit eget vindue og mere.
+
+# todo: Click <b>More…</b>, under the battle log on the right.
+62643580: Klik på <b>Mere…</b> under slagloggen til højre.
+
+# say: The curly arrows at the bottom right: the left one takes back your last action (Ctrl/Cmd + Z does the same, and so does <b>◀ Back</b> among the action buttons); the right one puts it back. An action that showed new information, such as a dice roll or a card drawn, can't be taken back. You will use them in the next lesson.
+e3c7380b: De buede pile nederst til højre: den venstre tager din seneste handling tilbage (Ctrl/Cmd + Z gør det samme, og det gør <b>◀ Tilbage</b> blandt handlingsknapperne også); den højre sætter den på igen. En handling, der viste ny information, såsom et terningslag eller et trukket kort, kan ikke tages tilbage. Du bruger dem i næste lektion.
+
+# say: <b>Turn rules off…</b> is Manual: for fixing something by hand, as at the table.
+53d40c07: <b>Slå reglerne fra…</b> er Manuel: til at rette noget i hånden, som ved bordet.
+
+# say: Look around as long as you like: hover over the units and terrain, zoom, open the menus. Then press <b>Finish</b>.
+7807a0c7: Kig dig omkring, så længe du vil: hold musen over enheder og terræn, zoom, og åbn menuerne. Tryk så på <b>Afslut</b>.
+
+# success: Next: playing a turn.
+101dedfa: Næste: at spille en tur.

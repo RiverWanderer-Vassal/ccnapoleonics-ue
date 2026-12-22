@@ -1,0 +1,64 @@
+# Lesson team-05 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Eight players: a Corps Commander
+c2e6fe09: Ośmiu graczy: dowódca korpusu
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Korzystanie z modułu: EPIC dla 4–8 graczy
+
+# say: With <b>8 players</b> each section has a Corps Commander and the Commander in Chief only chooses and hands out the
+6f721e84: Przy <b>8 graczy</b> każda sekcja ma dowódcę korpusu, a naczelny wódz tylko wybiera i rozdaje
+
+# say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
+fc47ede9: karty. Jesteś <b>dowódcą korpusu centrum</b>. Twoje <b>karty Taktyka</b> należą do ciebie: każdy dowódca trzyma i
+
+# say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
+1502acd8: zagrywa własne, oznaczone jego miejscem. Karty rozkazu naczelnego wodza pokazują tylko rewersy.
+
+# say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
+c6937266: W tej turze twój naczelny wódz dał swoje dwie karty dowódcom korpusów lewego i prawego skrzydła, a oni wydali już
+
+# say: their orders. You got none, so you may roll for <b>initiative</b>.
+3b0ea66c: swoje rozkazy. Ty nie dostajesz karty, więc możesz rzucić na <b>inicjatywę</b>.
+
+# say: Roll, then order the units the dice give you, in your Center.
+1c595ee8: Rzuć, a potem wydaj rozkazy jednostkom w swoim centrum, które dają ci kości.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: Naciśnij <b>Rzuć na inicjatywę</b>, a potem kliknij podświetlone jednostki, którym kości wydają rozkaz.
+
+# say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
+2010de0f: Przesuń swoje jednostki, te w twojej sekcji; moduł powie ci, gdy jednostka należy do innego dowódcy. Potem
+
+# say: press <b>Finished: over to the Commander in Chief</b>.
+883d2d4b: naciśnij <b>Gotowe: dalej decyduje naczelny wódz</b>.
+
+# todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
+c0f043e1: Przesuń swoją jednostkę piechoty, a potem naciśnij <b>Gotowe: dalej decyduje naczelny wódz</b>.
+
+# done: The log says you have finished; the Commander in Chief ends the movement once all have.
+f9e99cbc: Dziennik podaje, że twoja część jest gotowa; naczelny wódz kończy ruch, gdy wszyscy skończą.
+
+# say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
+ff43f34e: Twoją kartę Taktyka zagrywa się jak w grze dla 2 graczy, gdy nadejdzie jej chwila: jej przyciski są tylko twoje.
+
+# say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
+9190ed1e: Na koniec tury każdy dowódca z kartami Taktyka naciska <b>Gotowe</b> w oknie końca tury, a
+
+# say: the Commander in Chief closes it.
+ff9b74ba: naczelny wódz je zamyka.
+
+# say: Your initiative again (the dice will differ): roll, order the units the dice give you, move one, and press
+630b54c5: Znów twoja inicjatywa (kości będą inne): rzuć, wydaj rozkazy jednostkom, które dają ci kości, przesuń jedną i naciśnij
+
+# say: <b>Finished</b>.
+49d62368: <b>Gotowe</b>.
+
+# hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
+455a95d2: Rzuć na inicjatywę; symbol bez twojej jednostki jest pomijany sam.
+
+# hint: Move a unit, then press Finished.
+a19f5dd4: Przesuń jednostkę, a potem naciśnij Gotowe.
+
+# success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.
+81a58929: Tak wygląda tura dowódcy korpusu bez karty: inicjatywa, twoje własne jednostki, potem Gotowe.

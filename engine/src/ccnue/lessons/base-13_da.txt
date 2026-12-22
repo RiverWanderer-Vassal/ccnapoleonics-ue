@@ -1,0 +1,34 @@
+# Lesson base-13 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Squares, Retire and Reform
+cdcce00d: Karré, træk tilbage og omgruppér
+
+# rules: Rule book (6th printing), pages 16–19
+8bc09e7c: Regelbog (6. oplag), side 16–19
+
+# say: It is the British turn: their Heavy Cavalry attacks your Line Infantry in melee. Infantry attacked by cavalry may <b>form square</b>.
+68eeaab2: Det er briternes tur: deres tunge kavaleri angriber dit linjeinfanteri i nærkamp. Infanteri, der angribes af kavaleri, kan <b>danne karré</b>.
+
+# say: In square it battles first, before the cavalry rolls; but it rolls fewer dice, ignores a flag only with an attached Leader, and 1 random card of your hand goes under the square marker until the square is broken.
+caa235dc: I karré kæmper det først, før kavaleriet slår; men det slår færre terninger, ignorerer kun et flag med en tilknyttet leder, og 1 tilfældigt kort fra din hånd lægges under karrémarkøren, indtil karréen brydes.
+
+# say: Press <b>Form square</b>.
+3c838537: Tryk på <b>Dan karré</b>.
+
+# done: Your infantry is in square. A unit in square may not move until it leaves square, and is ordered to do so.
+0396d5bf: Dit infanteri står i karré. En enhed i karré kan ikke rykke, før den forlader karréen og får ordre til det.
+
+# say: Now the British Line Infantry attacks your Light Cavalry. Cavalry attacked by infantry may <b>Retire and Reform</b>: the infantry still rolls, but only the cavalry symbols score hits, and then your cavalry retires. Press <b>Retire and Reform</b>.
+e2bde949: Nu angriber det britiske linjeinfanteri dit lette kavaleri. Kavaleri, der angribes af infanteri, kan <b>trække sig tilbage og omgruppere</b>: infanteriet slår stadig, men kun kavalerisymbolerne giver træffere, og så trækker dit kavaleri sig tilbage. Tryk på <b>Træk tilbage og omgruppér</b>.
+
+# done: The infantry rolled: only its cavalry symbols could hit your cavalry.
+c497d734: Infanteriet slog: kun dets kavalerisymboler kunne ramme dit kavaleri.
+
+# say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
+0005a903: Nu trækker dit lette kavaleri sig 2 felter tilbage mod din egen baglinje: klik på et af de oplyste felter.
+
+# done: Your cavalry is back out of the infantry's reach, ready to return to the fight.
+bc344f2b: Dit kavaleri er igen uden for infanteriets rækkevidde, klar til at vende tilbage til kampen.
+
+# say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
+af53b0a9: Nu er det din tur. Se på din karré og dit kavaleri: hold musen over dem for at se, hvad de kan. Tryk på Afslut, når du er klar.

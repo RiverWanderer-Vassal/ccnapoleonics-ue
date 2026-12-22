@@ -1,0 +1,19 @@
+# Lesson practice-07 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A banner in one turn
+0262099d: Een banier in één beurt
+
+# rules: Practice
+3e15ac78: Oefening
+
+# say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
+6cac22ab: Win deze beurt een <b>overwinningsbanier</b>: schakel een Britse eenheid uit.
+
+# hint: The British Line Infantry has only 1 block left.
+c38bc555: De Britse linie-infanterie heeft nog maar 1 blok.
+
+# hint: Move next to it and battle in melee: more dice than firing after a move.
+08a61536: Beweeg ernaast en vecht in handgemeen: meer dobbelstenen dan vuren na bewegen.
+
+# success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.
+2f9181b4: Een banier! De meeste slagen worden gewonnen met 4, 5 of 6 banieren... één beurt tegelijk.

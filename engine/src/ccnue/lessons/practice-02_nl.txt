@@ -1,0 +1,22 @@
+# Lesson practice-02 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Everyone into battle
+c41940f8: Iedereen het gevecht in
+
+# rules: Practice
+3e15ac78: Oefening
+
+# say: <b>Attack Center</b> is played. Order 3 units and move them so that <b>all 3</b> can battle a British unit this turn.
+06ba475f: <b>Aanval Centrum</b> is gespeeld. Geef 3 eenheden een bevel en beweeg ze zo dat <b>alle 3</b> deze beurt tegen een Britse eenheid kunnen vechten.
+
+# hint: Your Foot Artillery reaches 5 hexes: it may not need to move at all.
+bc3b2700: Je voetartillerie reikt 5 hexen: misschien hoeft ze niet eens te bewegen.
+
+# hint: Infantry fires up to 2 hexes; cavalry must end next to its target.
+aec95a59: Infanterie vuurt tot 2 hexen; cavalerie moet naast haar doelwit eindigen.
+
+# hint: Watch the line of sight: a unit of your own between your artillery and its target blocks the shot.
+17fa79a3: Let op de zichtlijn: een eigen eenheid tussen je artillerie en haar doelwit blokkeert het schot.
+
+# success: Three units in reach: every order counts.
+db6f4e5c: Drie eenheden binnen bereik: elk bevel telt.

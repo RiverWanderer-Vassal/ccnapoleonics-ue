@@ -1,0 +1,28 @@
+# Lesson module-09 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Chat and playing online
+ccb46b76: Czat i gra online
+
+# rules: Using the module
+f7505ee2: Korzystanie z modułu
+
+# say: In a game, the <b>chat</b> sits beside the battlefield (you can choose where, or give it its own window). Type a line and press Enter to send it to everyone at the table. <b>F4</b> goes straight to the line to type in.
+8b26c867: W grze <b>czat</b> jest obok pola bitwy (możesz wybrać, gdzie, albo dać mu osobne okno). Wpisz wiersz i naciśnij Enter, by wysłać go wszystkim przy stole. <b>F4</b> przenosi prosto do wiersza wpisywania.
+
+# say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
+e563a237: Wiersz zaczynający się od <b>#</b> to komentarz do gry: zostaje zachowany z dziennikiem gry, więc ty, twój przeciwnik i twórcy modułu możecie go później znaleźć.
+
+# say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+abe9addc: <b>Dołącz do gry</b> łączy z serwerem Vassala. W Main Room dołącz do pokoju gry albo go utwórz; zajmij w nim miejsce, a moduł rozstawi bitwę dla obu graczy.
+
+# say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
+92246ace: Z opcją <b>Potwierdzane rzuty</b> (zwykły wybór online) każdy atak jest pokazywany przeciwnikowi przed rzutem kośćmi, jak przy stole.
+
+# say: You can also play <b>by email</b>: open the file your opponent sent (Open a file), play your turn, and send the saved file back. The module may answer some of the absent player's choices for them, such as a retreat with only one way to go.
+face186a: Możesz też grać <b>przez e-mail</b>: otwórz plik przysłany przez przeciwnika (Otwórz plik), rozegraj swoją turę i odeślij zapisany plik. Moduł może podjąć za nieobecnego gracza niektóre wybory, np. odwrót, który ma tylko jedną drogę.
+
+# say: Press <b>Finish</b>. The last lesson of this course shows where to get help, and how to tell us what you find.
+f9f5a8e0: Naciśnij <b>Zakończ</b>. Ostatnia lekcja tego kursu pokazuje, gdzie szukać pomocy i jak przekazać nam, co znajdziesz.
+
+# success: You can play online and by email.
+57edfe1b: Umiesz grać online i przez e-mail.

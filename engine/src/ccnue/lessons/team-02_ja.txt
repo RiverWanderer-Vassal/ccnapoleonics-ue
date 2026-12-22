@@ -1,0 +1,82 @@
+# Lesson team-02 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Commander in Chief
+246bb041: 総司令官
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: モジュールの使い方：4～8人用EPIC
+
+# say: A game for 4 players: each side has a Commander in Chief and a sub-commander. You are the French <b>Commander in
+ee1ba7ab: 4人用のゲームです：各陣営に総司令官と副司令官がいます。あなたはフランス軍の<b>総
+
+# say: Chief</b>. The hand is yours alone: your sub-commander sees only the backs of your cards. The Courier Rack is
+d66f47db: 司令官</b>です。手札はあなただけのもので、副司令官にはカードの裏しか見えません。伝令ラックは
+
+# say: shared, as with 2 players.
+4b8c3b8f: 2人用と同じく共有です。
+
+# say: You play two cards, exactly as with 2 players. Play <b>Probe Left Flank</b> from your hand.
+110227a9: 2人用とまったく同じく、カードを2枚プレイします。手札から<b>左翼偵察攻撃</b>をプレイしてください。
+
+# done: Now the second card.
+4010d32b: 次は2枚目のカードです。
+
+# say: Take <b>Probe Right Flank</b> from the Courier Rack.
+84038edc: 伝令ラックから<b>右翼偵察攻撃</b>を取ってください。
+
+# say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
+a98dd2b5: カードを配る前に、このターンは<b>1人</b>の指揮官とだけ、敵に聞かれずに話せます（方法は
+
+# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
+45f8dbd7: 指揮官ガイドにあります）。アクションボタンの中の<b>訪問…</b>は誰と話したかを記録するので、ほかの指揮官は
+
+# say: their cards came without a word. Press it and choose your sub-commander.
+c7e4f633: 自分のカードが言葉なしで届いたと分かります。押して、副司令官を選んでください。
+
+# done: The log says you rode to your Corps Commander this turn.
+ff265195: ログに、このターンあなたが軍団長のもとへ赴いたと記録されました。
+
+# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
+d182ee43: 次はカードを配ります：ボタンには、自分がプレイするカードと副司令官に渡すカードが示されます。一度に複数の
+
+# say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
+ddbc4884: セクションに命令を出すカード（たとえば威力偵察）は渡せません：総司令官がプレイします。
+
+# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+d9af0850: 2つのボタン<b>…を使い、…を渡す</b>のどちらかを押してください：渡したカードは副司令官のものになります。
+
+# done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
+0c81ab85: ログに、誰がどのカードをプレイするかが記録されます。ターンの後でユニットにマウスを重ねると、誰のカードで命令を受けたかが表示されます。
+
+# say: Each card is ordered by its holder, yours first. A seat nobody holds is played by the Commander in Chief, as here:
+8bb757cf: 各カードの命令はその持ち主が出し、あなたが先です。誰も座っていない席は、ここのように総司令官がプレイします：
+
+# say: you also give your sub-commander's orders. A second click on a unit takes its order back.
+92452f08: 副司令官の命令もあなたが出します。ユニットをもう一度クリックすると命令が取り消されます。
+
+# todo: Order <b>2</b> units for each card, pressing <b>Done ordering</b> after each card.
+922b38fd: カードごとに<b>2</b>つのユニットに命令を出し、カードごとに<b>命令終了</b>を押してください。
+
+# say: Movement is for every seat at once, each commander with his own units. Your sub-commander presses
+a14ade0e: 移動は全員が同時に行い、各指揮官が自分のユニットを動かします。副司令官は自分のユニットの移動を終えたら
+
+# say: <b>Finished</b> when his units have moved; the Commander in Chief ends the phase with <b>Finish movement</b>.
+010b0cb4: <b>完了</b>を押し、総司令官が<b>移動終了</b>でフェイズを終えます。
+
+# todo: Move a unit in each flank, then press <b>Finish movement</b>.
+a80a18cb: 両翼でそれぞれユニットを1つ移動させ、<b>移動終了</b>を押してください。
+
+# done: No enemy is in reach, so the turn ends. The British team plays its turn the same way.
+b5373e96: 届く敵がいないので、ターンは終わります。イギリス軍のチームも同じようにターンをプレイします。
+
+# say: Your turn as Commander in Chief: play two cards, hand one to your sub-commander, then order and move.
+18037c72: 総司令官としてのあなたのターンです：カードを2枚プレイし、1枚を副司令官に渡して、命令と移動を行ってください。
+
+# hint: A hand card first (two clicks), then a lit card on the Courier Rack.
+8afdd108: まず手札のカード（2回クリック）、次に伝令ラックの光っているカードです。
+
+# hint: Then the two buttons: which card you play, which you give.
+6bc36239: 次に2つのボタン：プレイするカードと渡すカードを選びます。
+
+# success: That is the Commander in Chief's turn: choose two cards, give one away, and end each phase.
+0771a285: これが総司令官のターンです：カードを2枚選び、1枚を渡し、各フェイズを終えます。

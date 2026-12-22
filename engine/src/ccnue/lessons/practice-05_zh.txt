@@ -1,0 +1,19 @@
+# Lesson practice-05 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Find it in the module
+50c99d29: 在模块中找到它
+
+# rules: Practice
+3e15ac78: 练习
+
+# say: Without help from the coach: open a <b>rule book</b>, the <b>player aids</b>, and the <b>scenario browser</b>.
+a621299a: 不借助教练：打开一本<b>规则书</b>、<b>玩家辅助卡</b>和<b>剧本选择</b>。
+
+# hint: Rule books and player aids are in the Help menu at the top of the screen.
+98c5af48: 规则书和玩家辅助卡在屏幕顶部的帮助菜单中。
+
+# hint: The scenario browser is <b>Browse scenarios</b> on the Start Screen.
+ca0c043e: 剧本选择就是开始画面上的<b>浏览剧本</b>。
+
+# success: You know where everything is.
+34de7be0: 你知道一切都在哪里了。

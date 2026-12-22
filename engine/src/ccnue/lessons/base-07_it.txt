@@ -1,0 +1,37 @@
+# Lesson base-07 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Flags and retreats
+4de1c138: Bandiere e ritirate
+
+# rules: Rule book (6th printing), pages 13–14
+fda80e22: Regolamento (6ª stampa), pagine 13–14
+
+# say: It is the British turn: their Line Infantry has attacked your Line Infantry in melee. Look at the dice: each <b>flag</b> forces the unit to retreat 1 hex towards its own side of the battlefield.
+86f0d5a3: È il turno britannico: la loro fanteria di linea ha attaccato in corpo a corpo la tua fanteria di linea. Guarda i dadi: ogni <b>bandiera</b> costringe l'unità a ritirarsi di 1 esagono verso il proprio lato del campo di battaglia.
+
+# say: The attack scored a hit with a Leader in the hex, so the British also rolled a <b>Leader casualty check</b> for Delaborde (the 2 dice below it): he survives.
+416b4af3: L'attacco ha segnato un colpo con un Generale nell'esagono, quindi i Britannici hanno tirato anche una <b>verifica perdite del Generale</b> per Delaborde (i 2 dadi sotto di lui): sopravvive.
+
+# say: Your unit may ignore 1 flag because a <b>Leader</b> is attached to it, and 1 more because it is <b>supported</b>: 2 friendly units are adjacent to it. Press <b>Ignore 1 flag</b>.
+a917ea41: La tua unità può ignorare 1 bandiera perché ha un <b>Generale</b> aggregato, e 1 in più perché è <b>sostenuta</b>: 2 unità amiche le sono adiacenti. Premi <b>Ignora 1 bandiera</b>.
+
+# done: A flag that is ignored has no effect. A flag that is not ignored is a retreat: 1 hex for each flag.
+0b92efc2: Una bandiera ignorata non ha effetto. Una bandiera non ignorata è una ritirata: 1 esagono per ogni bandiera.
+
+# say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
+6ab6c2ac: La tua unità ha tenuto il suo esagono, quindi può <b>rispondere al combattimento</b>. Premi <b>Rispondere al combattimento</b>.
+
+# done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
+519d552d: L'unità britannica non aveva unità amiche adiacenti né un Generale, quindi non poteva ignorare nessuna delle bandiere che hai tirato.
+
+# say: A unit retreats towards its own baseline. If it cannot retreat, because of the battlefield edge, impassable terrain or other units in the way, it loses 1 block for each hex it cannot retreat.
+8c554d71: Un'unità si ritira verso la propria linea di fondo. Se non può ritirarsi, per il bordo del campo di battaglia, un terreno invalicabile o altre unità di mezzo, perde 1 blocco per ogni esagono in cui non può ritirarsi.
+
+# say: The British Light Infantry stands on its own baseline, with nowhere to retreat to.
+f7cc8320: La fanteria leggera britannica sta sulla propria linea di fondo, senza alcun posto dove ritirarsi.
+
+# say: In your turn, attack the British Light Infantry on the edge with your Light Cavalry: every flag you roll costs it a block. Remove at least 1 block from it.
+9d46588c: Nel tuo turno, attacca con la tua cavalleria leggera la fanteria leggera britannica sul bordo: ogni bandiera che tiri le costa un blocco. Toglile almeno 1 blocco.
+
+# success: It could not retreat, so the flag cost it a block too.
+4b3df0fe: Non poteva ritirarsi, quindi anche la bandiera le è costata un blocco.

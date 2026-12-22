@@ -1,0 +1,19 @@
+# Lesson practice-05 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Find it in the module
+50c99d29: Trouvez-le dans le module
+
+# rules: Practice
+3e15ac78: Exercices pratiques
+
+# say: Without help from the coach: open a <b>rule book</b>, the <b>player aids</b>, and the <b>scenario browser</b>.
+a621299a: Sans l'aide du coach : ouvrez un <b>livret de règles</b>, les <b>aides de jeu</b> et le <b>navigateur de scénarios</b>.
+
+# hint: Rule books and player aids are in the Help menu at the top of the screen.
+98c5af48: Livrets de règles et aides de jeu sont dans le menu Aide en haut de l'écran.
+
+# hint: The scenario browser is <b>Browse scenarios</b> on the Start Screen.
+ca0c043e: Le navigateur de scénarios, c'est <b>Parcourir les scénarios</b> sur l'écran d'accueil.
+
+# success: You know where everything is.
+34de7be0: Vous savez où tout se trouve.

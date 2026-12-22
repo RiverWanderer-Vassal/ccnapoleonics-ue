@@ -1,0 +1,82 @@
+# Lesson team-04 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Six players: a commander for each section
+39332477: 6人：セクションごとの指揮官
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: モジュールの使い方：4～8人用EPIC
+
+# say: With <b>6 players</b> each section has its own commander. You are the French <b>Commander in Chief</b> and
+76532cf5: <b>6人</b>では、各セクションに専任の指揮官がいます。あなたはフランス軍の<b>総司令官</b>で、
+
+# say: command the <b>Center</b> yourself; a <b>Left</b> and a <b>Right Corps Commander</b> command the flanks. Each
+873f8910: <b>中央</b>を自ら指揮します。両翼は<b>左翼</b>軍団長と<b>右翼軍団長</b>が指揮します。各指揮官は
+
+# say: commander orders, moves and battles only in his own section.
+83c5fe63: 自分のセクションでのみ命令、移動、戦闘を行います。
+
+# say: You still choose the two cards. The section a card orders names the commander who gets it, so there is nothing
+4c37caa4: 2枚のカードを選ぶのは今もあなたです。カードが命令を出すセクションで受け取る指揮官が決まるので、
+
+# say: more to hand out. Play <b>Probe Left Flank</b>.
+20237c1d: 配る作業はありません。<b>左翼偵察攻撃</b>をプレイしてください。
+
+# done: It goes to the Left Corps Commander.
+32ed22bc: これは左翼軍団長に渡ります。
+
+# say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
+91fd4a82: 伝令ラックから<b>中央強襲</b>を取ってください：中央は自分のセクションなので、あなたの手元に残ります。戦術カードは、
+
+# say: goes to the commander of the section you give with it.
+c105fcd6: 一緒に渡すカードのセクションの指揮官に渡ります。
+
+# done: The log says who has each card.
+9dfc0749: ログに、誰がどのカードを持つかが記録されました。
+
+# say: The Left Corps Commander's seat is empty here, so you give his orders too. Then Assault Center orders all four
+9fcdea89: ここでは左翼軍団長の席が空いているので、その命令もあなたが出します。次に、中央強襲が中央の4つの
+
+# say: units of your Center for you: confirm them.
+1a6475a6: ユニットすべてに命令を出すので、それを確定してください。
+
+# todo: Order <b>2</b> units in the Left Flank and press <b>Done ordering</b>; then press <b>Done ordering</b> again for
+539007c5: 左翼の<b>2</b>つのユニットに命令を出して<b>命令終了</b>を押し、次に中央についてもう一度<b>命令終了</b>を
+
+# todo: the Center.
+e9e7717f: 押してください。
+
+# say: The Right Corps Commander got no card this turn. He may act on his own <b>initiative</b>: two dice, each symbol
+02ff2468: 右翼軍団長はこのターン、カードを受け取りませんでした。彼は自らの<b>イニシアチブ</b>で行動できます：ダイス2個で、
+
+# say: rolled orders one of his units of that kind (a Flag, a March Move; a Saber, a unit next to the enemy to melee).
+c76e0902: 出たシンボル1つごとにその種類のユニット1つに命令が出ます（旗なら行軍、サーベルなら敵に隣接するユニットの白兵戦）。
+
+# say: Roll, then click the units the dice order, in the Right Flank; a unit not wanted can be left out with the button.
+3c86c128: ダイスを振り、右翼でダイスが命令するユニットをクリックしてください。不要なユニットはボタンで外せます。
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: <b>イニシアチブを振る</b>を押し、ダイスが命令する光っているユニットをクリックしてください。
+
+# say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
+1395dc67: 各指揮官が同時に自分のユニットを移動させます。誰も座っていない席はあなたのものなので、命令済みのユニットはすべて
+
+# say: move. End the phase with <b>Finish movement</b>.
+2ff0a7dd: あなたが移動させます。<b>移動終了</b>でフェイズを終えてください。
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: ユニットを1つ以上移動させ、<b>移動終了</b>を押してください。
+
+# done: The turn ends. The British team plays the same way.
+3885defe: ターンが終わります。イギリス軍のチームも同じようにプレイします。
+
+# say: Your turn as Commander in Chief: play two cards so that a Corps Commander gets one, order, and move.
+968b805b: 総司令官としてのあなたのターンです：軍団長の誰かが1枚受け取るように2枚のカードをプレイし、命令と移動を行ってください。
+
+# hint: A Section card goes to the commander of that section; your own section's card stays with you.
+9ae47fdc: セクションカードはそのセクションの指揮官に渡ります。自分のセクションのカードは手元に残ります。
+
+# hint: A commander with no card may roll for initiative: let him.
+67403584: カードのない指揮官はイニシアチブを振れます：振らせましょう。
+
+# success: You can run a six-player table: cards to the sections' commanders, and initiative where no card went.
+f475c4b2: 6人の卓を回せるようになりました：カードは各セクションの指揮官へ、カードがない所はイニシアチブで。

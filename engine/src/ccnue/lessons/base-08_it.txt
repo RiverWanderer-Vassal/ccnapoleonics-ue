@@ -1,0 +1,58 @@
+# Lesson base-08 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Ground and Breakthrough
+427dd079: Conquista del terreno e sfondamento
+
+# rules: Rule book (6th printing), pages 15–16
+a74d5a7e: Regolamento (6ª stampa), pagine 15–16
+
+# say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
+faea3693: Entrambe le unità britanniche davanti a te hanno solo 1 blocco. Quando un attacco in corpo a corpo elimina il difensore o lo costringe a ritirarsi, l'attaccante può avanzare nell'esagono lasciato libero.
+
+# say: Attack the British Line Infantry with your Line Infantry.
+821b1de6: Attacca la fanteria di linea britannica con la tua fanteria di linea.
+
+# done: The hex is empty.
+cb5b0951: L'esagono è vuoto.
+
+# say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
+7ad539dd: <b>Conquista del terreno</b>: la fanteria che vince un corpo a corpo può entrare nell'esagono vuoto. Fai clic sull'esagono per avanzare, o premi <b>Resta</b>.
+
+# done: Infantry that takes ground may not battle again this turn.
+7ad74300: La fanteria che conquista il terreno non può combattere di nuovo in questo turno.
+
+# say: Now attack the British Light Infantry with your Heavy Cavalry.
+645b5eb2: Ora attacca la fanteria leggera britannica con la tua cavalleria pesante.
+
+# done: Cavalry that wins a melee may make a <b>Breakthrough</b>.
+ab964436: La cavalleria che vince un corpo a corpo può fare uno <b>Sfondamento</b>.
+
+# say: Advance your Heavy Cavalry into the empty hex.
+9e9e921c: Fai avanzare la tua cavalleria pesante nell'esagono vuoto.
+
+# done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
+13c28fa5: La cavalleria che conquista il terreno può muovere di 1 altro esagono, e poi può combattere di nuovo: un <b>attacco bonus in corpo a corpo</b>.
+
+# say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
+97bc0778: Muovi di 1 altro esagono: fai clic sull'esagono adiacente all'artiglieria a piedi britannica.
+
+# done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
+bc0bc1d8: Ora la cavalleria pesante è adiacente all'artiglieria a piedi.
+
+# say: Make the bonus melee attack: click the British Foot Artillery. A unit gets only one bonus melee attack in a turn, even if it wins again.
+d2b670d2: Fai l'attacco bonus in corpo a corpo: fai clic sull'artiglieria a piedi britannica. Un'unità ha un solo attacco bonus in corpo a corpo per turno, anche se vince di nuovo.
+
+# done: The British answer with <b>First Strike</b>, a card played from the hand when one of their units is attacked in melee: the defender battles first, before the attacker rolls. The Foot Artillery rolled 2 flags.
+d341169d: I Britannici rispondono con <b>Colpire per primi</b>, una carta giocata dalla mano quando una loro unità è attaccata in corpo a corpo: il difensore combatte per primo, prima che l'attaccante tiri. L'artiglieria a piedi ha tirato 2 bandiere.
+
+# say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
+38dcf5ec: La tua cavalleria pesante deve ritirarsi di 2 esagoni verso la tua linea di fondo: fai clic su uno degli esagoni evidenziati. Un'unità respinta da Colpire per primi non attacca.
+
+# done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
+ac9282f4: Colpire per primi può ribaltare un attacco. Tenerla in mano fa pensare due volte il tuo avversario prima di avvicinarsi.
+
+# say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
+e5fb884d: Vinci un corpo a corpo con la tua cavalleria pesante e usa il suo Sfondamento per attaccare di nuovo.
+
+# success: Breakthrough and bonus melee: the strength of cavalry.
+5ddb063b: Sfondamento e attacco bonus in corpo a corpo: la forza della cavalleria.

@@ -1,0 +1,37 @@
+# Lesson base-04 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Movement
+dc812752: Mouvement
+
+# rules: Rule book (6th printing), page 7
+03499d88: Livret de règles (6e édition), page 7
+
+# say: Your 3 ordered units may now move, one at a time. Each may move up to its movement allowance, or stay where it is.
+e9451836: Vos 3 unités ayant reçu un ordre peuvent maintenant se déplacer, une à la fois. Chacune peut se déplacer jusqu'à sa capacité de mouvement, ou rester sur place.
+
+# say: <b>Line Infantry</b> may move 1 hex and battle. Click your ordered Line Infantry unit, then click a green hex 1 hex in front of it.
+229ec811: L'<b>infanterie de ligne</b> peut se déplacer d'1 hex et combattre. Cliquez sur votre unité d'infanterie de ligne ayant reçu un ordre, puis sur un hex vert situé 1 hex devant elle.
+
+# done: Line Infantry moves 1 hex and may still battle this turn. Light Infantry may instead move 2 hexes, but then may not battle.
+ac1abb22: L'infanterie de ligne se déplace d'1 hex et peut encore combattre ce tour. L'infanterie légère peut plutôt se déplacer de 2 hex, mais ne peut alors pas combattre.
+
+# say: <b>Light Cavalry</b> may move up to 3 hexes and battle. Click it: the hexes it may move to are shown in green. Click one towards the British Heavy Cavalry.
+c1e6ebfd: La <b>cavalerie légère</b> peut se déplacer de 3 hex au plus et combattre. Cliquez dessus : les hex où elle peut aller sont en vert. Cliquez sur l'un d'eux en direction de la cavalerie lourde britannique.
+
+# done: A unit may not move through a hex occupied by another unit, friendly or enemy.
+111d7fd0: Une unité ne peut pas traverser un hex occupé par une autre unité, amie ou ennemie.
+
+# say: <b>Terrain</b>: a unit that enters a Forest or Town hex must stop and may move no further that turn. Hover over a terrain hex to see its effects.
+08d5e121: <b>Terrain</b> : une unité qui entre dans un hex de forêt ou de ville doit s'arrêter et ne peut plus se déplacer ce tour. Survolez un hex de terrain pour voir ses effets.
+
+# say: <b>Foot Artillery</b> may move 1 hex or battle, not both, so do not move it. Press <b>Finish movement</b>, or double-click the unit that will make the first combat.
+bd363a36: L'<b>artillerie à pied</b> peut se déplacer d'1 hex ou combattre, pas les deux : ne la déplacez donc pas. Appuyez sur <b>Terminer le mouvement</b>, ou double-cliquez sur l'unité qui fera le premier combat.
+
+# done: Movement is finished: combat is next.
+c5ed23c0: Le mouvement est terminé : place au combat.
+
+# say: Move so that all 3 ordered units can battle a British unit this turn: within range for ranged combat, or adjacent to it for melee.
+55a075f0: Déplacez-vous de façon que les 3 unités ayant reçu un ordre puissent combattre une unité britannique ce tour : à portée de tir, ou adjacentes pour le corps à corps.
+
+# success: All 3 units can battle. The Foot Artillery was already within range without moving.
+7275154d: Les 3 unités peuvent combattre. L'artillerie à pied était déjà à portée sans bouger.

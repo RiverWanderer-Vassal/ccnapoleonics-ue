@@ -1,0 +1,16 @@
+# Lesson practice-06 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Keep and share a game
+3dacad64: ゲームを保存して共有する
+
+# rules: Practice
+3e15ac78: 練習
+
+# say: From the Start Screen: open <b>Report a game</b>, and look at <b>Open a file</b>, where your games are kept.
+d153a46a: スタート画面から：<b>ゲームのレポート</b>を開き、ゲームが保存されている<b>ファイルを開く</b>を見てください。
+
+# hint: Both are on the Start Screen; Learn › Tutorial brings you back here.
+ab4bd29d: どちらもスタート画面にあります。学ぶ › チュートリアルでここに戻れます。
+
+# success: Every game you play is logged, ready to replay, report or share.
+9fd29789: プレイしたゲームはすべて記録され、再生、レポート、共有ができます。

@@ -1,0 +1,22 @@
+# Lesson base-17 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A whole turn
+1448c3c7: 完整的回合
+
+# rules: Rule book (6th printing), pages 6–16
+3a773b9c: 规则书（第 6 次印刷），第 6–16 页
+
+# say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.
+d7adee9f: 一个回合有五个部分：打出命令卡、命令部队、移动、战斗、抽一张新卡。每个部分你都已见过。
+
+# say: In this last lesson you play a whole turn on your own.
+a65a5c9d: 在这最后一课中，你将独自进行一个完整的回合。
+
+# say: The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.
+2c0851c6: 中央的英军战列步兵只剩 1 个方块。在本回合消灭它，就能获得本场战斗所需的 1 面胜利旗。
+
+# say: Play a card, order, move and battle as you choose. Eliminate the weakened British Line Infantry.
+a3edcf6c: 按你的选择打出卡牌、下令、移动和战斗。消灭被削弱的英军战列步兵。
+
+# success: Victory! You have finished the base game course. The other courses, for the army expansions and the other rules, are coming.
+50683056: 胜利！你已完成基础游戏课程。其他课程，涵盖军队扩展和其他规则，即将推出。

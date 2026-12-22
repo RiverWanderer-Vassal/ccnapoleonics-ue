@@ -1,0 +1,64 @@
+# Lesson base-06 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Melee
+e00694b1: Handgemeen
+
+# rules: Rule book (6th printing), pages 11–12
+2c346349: Regelboek (6e druk), pagina's 11–12
+
+# say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
+ff973604: Je linie-infanterie, lichte cavalerie en voetartillerie hebben een bevel. De infanterie en de cavalerie staan elk naast een Britse eenheid. In <b>handgemeen</b> valt een bevolen eenheid een vijandelijke eenheid in een aangrenzende hex aan.
+
+# say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
+84b13db9: Infanterie en cavalerie gooien in handgemeen 1 gevechtsdobbelsteen per blok, plus een eventuele bonus op de kaart van de eenheid. Bewegen vermindert de dobbelstenen voor handgemeen niet.
+
+# say: First, your <b>Foot Artillery</b> fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
+e73fd156: Eerst vuurt je <b>voetartillerie</b>, zoals in de vorige les: klik erop en dan op de Britse linie-infanterie voor je lichte cavalerie. Gooi dan: klik op de dobbelsteen op het doelwit.
+
+# done: Ranged fire only: the target does not battle back. An artillery unit that has battled cannot also support the cavalry's melee (Combined Arms), so the cavalry attacks alone below.
+af8642d1: Alleen vuur op afstand: het doelwit vecht niet terug. Een artillerie-eenheid die gevochten heeft, kan het handgemeen van de cavalerie niet ook steunen (gecombineerde wapens), dus de cavalerie valt hieronder alleen aan.
+
+# say: Now the melee: click your Line Infantry unit, then click the adjacent British Line Infantry unit to attack it.
+57b3d09e: Nu het handgemeen: klik op je linie-infanterie en dan op de aangrenzende Britse linie-infanterie om haar aan te vallen.
+
+# done: The attack is set up: the die on the British unit shows how many dice you will roll.
+035934c9: De aanval staat klaar: de dobbelsteen op de Britse eenheid toont hoeveel dobbelstenen je gooit.
+
+# say: Roll your attack: click the die on the British unit (or press <b>Ready: roll</b>).
+4d642a93: Gooi je aanval: klik op de dobbelsteen op de Britse eenheid (of druk op <b>Klaar: gooien</b>).
+
+# done: The British unit held its hex: it was neither eliminated nor forced to retreat.
+667e10c3: De Britse eenheid hield haar hex: ze werd niet uitgeschakeld en niet tot terugtrekken gedwongen.
+
+# say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
+a6702cd0: Dus ze <b>vecht terug</b>: een eenheid die in handgemeen wordt aangevallen en haar hex houdt, gooit meteen haar eigen dobbelstenen voor handgemeen tegen de aanvaller. Druk op <b>Doorgaan</b> om haar worp te zien.
+
+# done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
+4c0a2824: Het terugvechten wordt tegen je linie-infanterie gegooid. Beweeg over een eenheid om haar dobbelstenen voor handgemeen te zien, en wat die vermindert.
+
+# say: Cavalry has no ranged combat: it battles only in melee. Attack the British Line Infantry in front of your Light Cavalry, then roll.
+a7495f73: Cavalerie heeft geen afstandsgevecht: ze vecht alleen in handgemeen. Val de Britse linie-infanterie voor je lichte cavalerie aan en gooi dan.
+
+# done: The British unit held its hex, so it battles back.
+3f49171e: De Britse eenheid hield haar hex, dus ze vecht terug.
+
+# say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
+248517ee: Druk op <b>Doorgaan</b> om de Britse worp voor terugvechten tegen je lichte cavalerie te zien.
+
+# done: It rolled a flag.
+ca73f6e2: Ze gooide een vlag.
+
+# say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
+ab9f3c31: De vlag dwingt je lichte cavalerie 1 hex terug te trekken richting je eigen basislijn. Klik op een van de oplichtende hexen.
+
+# done: Flags and retreats are the next lesson.
+7ff4a931: Vlaggen en terugtochten zijn de volgende les.
+
+# say: When none of your ordered units has anything left to battle, combat is finished, and so is your turn. Otherwise press <b>Finish combat</b> when you are done.
+089c06c3: Als geen van je bevolen eenheden nog iets heeft om tegen te vechten, is het gevecht klaar, en daarmee je beurt. Druk anders op <b>Gevecht beëindigen</b> als je klaar bent.
+
+# say: Attack again with both units, and remove at least 1 block from each British unit.
+f43cd075: Val opnieuw aan met beide eenheden en verwijder minstens 1 blok van elke Britse eenheid.
+
+# success: Both British units lost a block. In a melee, the side that rolls more hits usually wins.
+5ea2d084: Beide Britse eenheden verloren een blok. In handgemeen wint meestal de kant die meer treffers gooit.

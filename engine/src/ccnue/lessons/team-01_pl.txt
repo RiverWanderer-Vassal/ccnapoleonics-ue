@@ -1,0 +1,94 @@
+# Lesson team-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Setting up a team game
+8fa81cff: Przygotowanie gry drużynowej
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Korzystanie z modułu: EPIC dla 4–8 graczy
+
+# say: EPIC battles can be played by a <b>team</b> on each side: 4, 6 or 8 players. This course shows what the module
+9feeef76: Bitwy EPIC można rozgrywać <b>drużynami</b> po obu stronach: w 4, 6 lub 8 graczy. Ten kurs pokazuje, co moduł
+
+# say: does for each seat; it assumes the "EPIC with 2 players" course. Start in the scenario browser: show the EPIC
+2d9ff40b: robi dla każdego miejsca; zakłada znajomość kursu „EPIC dla 2 graczy”. Zacznij w przeglądarce scenariuszy: pokaż tylko
+
+# say: battles only, then click one of them.
+0664b00c: bitwy EPIC, a potem kliknij jedną z nich.
+
+# todo: In the <b>Format</b> bar above the list, click <b>EPIC</b>, then click any battle in the list.
+be60b8f5: Na pasku <b>Format</b> nad listą kliknij <b>EPIC</b>, a potem kliknij dowolną bitwę na liście.
+
+# done: An EPIC battle is chosen: the <b>Players</b> box on the right now offers team play.
+5a13ee7a: Wybrano bitwę EPIC: pole <b>Gracze</b> po prawej proponuje teraz grę drużynową.
+
+# say: <b>Players</b> sets the size of the table. With <b>4 players</b> each side has a <b>Commander in Chief</b>, who holds
+3559b65b: <b>Gracze</b> ustala wielkość stołu. Przy <b>4 graczy</b> każda strona ma <b>naczelnego wodza</b>, który trzyma
+
+# say: the Command cards, and one <b>sub-commander</b>. Each turn the Commander in Chief plays one of his two cards and
+ad66a941: karty rozkazu, i jednego <b>zastępcę</b>. W każdej turze naczelny wódz zagrywa jedną ze swoich dwóch kart, a
+
+# say: gives the other to his sub-commander, who orders, moves and battles with it.
+bddce513: drugą daje zastępcy, który nią wydaje rozkazy, porusza się i walczy.
+
+# todo: Open the <b>Players</b> list and choose <b>4 players</b>.
+15c2cac1: Otwórz listę <b>Gracze</b> i wybierz <b>4 graczy</b>.
+
+# done: Hover over the list for a reminder of what each table size means.
+789d3725: Najedź na listę, by przypomnieć sobie, co oznacza każda wielkość stołu.
+
+# say: With <b>6 players</b> each side has three <b>Corps Commanders</b>' seats, one for each section, and the Commander in
+1cad71c8: Przy <b>6 graczy</b> każda strona ma trzy miejsca <b>dowódców korpusów</b>, po jednym na sekcję, a naczelny
+
+# say: Chief commands one section himself: <b>CIC commands</b>, beside the list, says which (the Center unless you choose
+bda9885c: wódz sam dowodzi jedną sekcją: <b>Naczelny wódz dowodzi</b> obok listy mówi którą (centrum, chyba że wybierzesz
+
+# say: another). With <b>8 players</b> each section has its own Corps Commander and the Commander in Chief only hands out
+efacecee: inną). Przy <b>8 graczy</b> każda sekcja ma własnego dowódcę korpusu, a naczelny wódz tylko rozdaje
+
+# say: the cards.
+9af6b0b7: karty.
+
+# todo: Choose <b>6 players</b> in the <b>Players</b> list and look at <b>CIC commands</b> beside it.
+f937a955: Wybierz <b>6 graczy</b> na liście <b>Gracze</b> i spójrz na <b>Naczelny wódz dowodzi</b> obok niej.
+
+# say: <b>Seat</b> is the seat you take yourself: Commander in Chief, or one of the commanders. A seat that nobody takes is
+07f4d78b: <b>Miejsce</b> to miejsce, które zajmujesz osobiście: naczelnego wodza albo jednego z dowódców. Miejscem, którego nikt nie zajmie,
+
+# say: played by the Commander in Chief, so a team of two can play a six-player battle.
+ac83cb5d: gra naczelny wódz, więc drużyna dwóch osób może rozegrać bitwę dla sześciu graczy.
+
+# todo: Open the <b>Seat</b> list and choose a seat.
+790d2474: Otwórz listę <b>Miejsce</b> i wybierz miejsce.
+
+# say: For a team, choose <b>Real-time</b> on the <b>Where</b> row before you start: the battle opens on the server in a
+1ee29692: Dla drużyny wybierz przed startem <b>Czas rzeczywisty</b> w wierszu <b>Gdzie</b>: bitwa otwiera się na serwerze w
+
+# say: room named for it. The other players choose <b>More… › Join a game…</b>, then take a free seat: Vassal lists the
+fa467ae8: pokoju nazwanym jej nazwą. Pozostali gracze wybierają <b>Więcej… › Dołącz do gry…</b>, a potem zajmują wolne miejsce: Vassal podaje
+
+# say: seats by name, such as <i>French Left Corps Commander</i>.
+ad033c1b: miejsca z nazwy, np. <i>French Left Corps Commander</i>.
+
+# say: When a team game starts, the <b>Commander's Guide</b> opens: who sits where, what the Commander in Chief may say to
+0e83dc11: Gdy gra drużynowa się zaczyna, otwiera się <b>Poradnik dowódcy</b>: kto gdzie siedzi, co naczelny wódz może mówić
+
+# say: his commanders, and how to talk in Vassal without the enemy reading it. It is always under <b>More…</b> above the
+fcff6f82: swoim dowódcom i jak rozmawiać w Vassalu tak, by wróg tego nie czytał. Zawsze jest pod <b>Więcej…</b> nad
+
+# say: battlefield. In <b>More… › Seats</b> a player can take an empty seat on his side for a while, and come back to his own.
+3d26e209: polem bitwy. W <b>Więcej… › Miejsca</b> gracz może na chwilę zająć puste miejsce po swojej stronie i wrócić na własne.
+
+# say: Set up an EPIC battle for <b>8 players</b> and take the seat of a <b>Corps Commander</b>. Then press <b>Finish</b>:
+d4206a4b: Przygotuj bitwę EPIC dla <b>8 graczy</b> i zajmij miejsce <b>dowódcy korpusu</b>. Potem naciśnij <b>Zakończ</b>:
+
+# say: there is no need to start it.
+bcb1b792: nie trzeba jej zaczynać.
+
+# hint: Show the EPIC battles only, click one, then choose 8 players in the Players list.
+864448ce: Pokaż tylko bitwy EPIC, kliknij jedną, a potem wybierz 8 graczy na liście Gracze.
+
+# hint: The Seat list is under the Players list.
+6a5f8410: Lista Miejsce jest pod listą Gracze.
+
+# success: You can set up a team game and choose your own seat.
+fd879cbf: Umiesz przygotować grę drużynową i wybrać własne miejsce.

@@ -1,0 +1,16 @@
+# Lesson practice-06 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Keep and share a game
+3dacad64: Garder et partager une partie
+
+# rules: Practice
+3e15ac78: Exercices pratiques
+
+# say: From the Start Screen: open <b>Report a game</b>, and look at <b>Open a file</b>, where your games are kept.
+d153a46a: Depuis l'écran d'accueil : ouvrez <b>Rapport de partie</b>, et regardez <b>Ouvrir un fichier</b>, où vos parties sont conservées.
+
+# hint: Both are on the Start Screen; Learn › Tutorial brings you back here.
+ab4bd29d: Les deux sont sur l'écran d'accueil ; Apprendre › Tutoriel vous ramène ici.
+
+# success: Every game you play is logged, ready to replay, report or share.
+9fd29789: Chaque partie jouée est enregistrée, prête à être rejouée, rapportée ou partagée.

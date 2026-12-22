@@ -1,0 +1,19 @@
+# Lesson practice-04 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take the hill
+7a8ad466: 夺取山丘
+
+# rules: Practice
+3e15ac78: 练习
+
+# say: Your units are ordered. Drive the British off the <b>hill</b> and <b>take it</b> with one of your units.
+268d1285: 你的部队已受命。把英军赶下<b>山丘</b>，并用你的一个部队<b>占领它</b>。
+
+# hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
+0af0345a: 在近战中击败山丘上的部队：如果它被消灭或撤退，夺取阵地让你可以移入。
+
+# hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
+59a9ad75: 在旁边赢得近战的骑兵也可以通过骑兵突破冲上山丘。
+
+# success: The hill is yours.
+da6d4458: 山丘是你的了。

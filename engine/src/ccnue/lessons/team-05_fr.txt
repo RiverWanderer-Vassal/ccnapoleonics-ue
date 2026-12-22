@@ -1,0 +1,64 @@
+# Lesson team-05 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Eight players: a Corps Commander
+c2e6fe09: Huit joueurs : un commandant de corps
+
+# rules: Using the module: EPIC with 4 to 8 players
+aec81112: Utiliser le module : EPIC de 4 à 8 joueurs
+
+# say: With <b>8 players</b> each section has a Corps Commander and the Commander in Chief only chooses and hands out the
+6f721e84: À <b>8 joueurs</b>, chaque section a un commandant de corps et le commandant en chef ne fait que choisir et distribuer les
+
+# say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
+fc47ede9: cartes. Vous êtes le <b>commandant de corps du centre</b>. Vos <b>Cartes Tacticien</b> sont à vous : chaque commandant détient et
+
+# say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
+1502acd8: joue les siennes, marquées de sa place. Les cartes de commandement du commandant en chef ne montrent que leur dos.
+
+# say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
+c6937266: Ce tour, votre commandant en chef a donné ses deux cartes aux commandants de corps de gauche et de droite, et ils ont donné
+
+# say: their orders. You got none, so you may roll for <b>initiative</b>.
+3b0ea66c: leurs ordres. Vous n'en avez reçu aucune : vous pouvez donc lancer l'<b>Initiative</b>.
+
+# say: Roll, then order the units the dice give you, in your Center.
+1c595ee8: Lancez, puis donnez un ordre aux unités que les dés vous accordent, dans votre centre.
+
+# todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
+dad0e5af: Appuyez sur <b>Lancer l'initiative</b>, puis cliquez sur les unités éclairées auxquelles les dés donnent un ordre.
+
+# say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
+2010de0f: Déplacez vos propres unités, celles de votre section ; le module vous prévient quand une unité est à un autre commandant. Puis
+
+# say: press <b>Finished: over to the Commander in Chief</b>.
+883d2d4b: appuyez sur <b>Terminé : au commandant en chef</b>.
+
+# todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
+c0f043e1: Déplacez votre unité d'infanterie, puis appuyez sur <b>Terminé : au commandant en chef</b>.
+
+# done: The log says you have finished; the Commander in Chief ends the movement once all have.
+f9e99cbc: Le journal indique que vous avez terminé ; le commandant en chef termine le mouvement une fois que tous l'ont fait.
+
+# say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
+ff43f34e: Une de vos cartes Tacticien se joue comme dans une partie à 2 joueurs, quand son moment vient : ses boutons sont à vous seul.
+
+# say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
+9190ed1e: À la fin du tour, chaque commandant qui a des cartes Tacticien appuie sur <b>Terminé</b> dans la fenêtre de fin de tour, et
+
+# say: the Commander in Chief closes it.
+ff9b74ba: le commandant en chef la ferme.
+
+# say: Your initiative again (the dice will differ): roll, order the units the dice give you, move one, and press
+630b54c5: De nouveau votre initiative (les dés seront différents) : lancez, donnez un ordre aux unités que les dés vous accordent, déplacez-en une et appuyez sur
+
+# say: <b>Finished</b>.
+49d62368: <b>Terminé</b>.
+
+# hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
+455a95d2: Lancez l'initiative ; un symbole sans unité à vous est passé de lui-même.
+
+# hint: Move a unit, then press Finished.
+a19f5dd4: Déplacez une unité, puis appuyez sur Terminé.
+
+# success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.
+81a58929: Voilà le tour d'un commandant de corps sans carte : initiative, vos propres unités, puis Terminé.

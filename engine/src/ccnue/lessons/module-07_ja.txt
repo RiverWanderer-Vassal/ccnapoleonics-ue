@@ -1,0 +1,43 @@
+# Lesson module-07 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Rules and player aids
+332b45f7: ルールとプレイヤーエイド
+
+# rules: Using the module
+f7505ee2: モジュールの使い方
+
+# say: Everything you might look up at the table is in the module. The <b>Help</b> menu, at the top of the screen (on a Mac, in the menu bar), holds the <b>Rules</b>: GMT's rule books, the EPIC and Grand Battles rules, and more.
+c7a4f6be: テーブルで調べそうなことは、すべてモジュールの中にあります。画面上部（Macではメニューバー）の<b>ヘルプ</b>メニューに<b>ルール</b>があります：GMTのルールブック、EPICとGrand Battlesのルールなどです。
+
+# say: Open <b>Help › Rules</b> and choose any rule book.
+336298ee: <b>ヘルプ › ルール</b>を開き、どれかのルールブックを選んでください。
+
+# todo: In the menu bar, choose <b>Help › Rules</b>, then any rule book.
+8c78c27b: メニューバーで<b>ヘルプ › ルール</b>を選び、どれかのルールブックを選んでください。
+
+# done: The rule books open beside the game, so you can keep playing while you read.
+8c769405: ルールブックはゲームの横に開くので、読みながらプレイを続けられます。
+
+# say: The <b>Player Aids</b> (also in the Help menu) are the reference cards: each army's units, the Terrain Effects chart and the Combat Tables. Open them.
+934cf52d: <b>プレイヤーエイド</b>（これもヘルプメニューにあります）は参照カードです：各軍のユニット、地形効果表、戦闘表。開いてください。
+
+# todo: In the menu bar, choose <b>Help › Player Aids</b>.
+717023af: メニューバーで<b>ヘルプ › プレイヤーエイド</b>を選んでください。
+
+# done: In a game, the pop-ups on the battlefield show the same facts for the unit or hex under the pointer.
+bbfb8b45: ゲーム中は、戦場のポップアップが、ポインターの下のユニットやヘクスについて同じ情報を表示します。
+
+# say: In a game, the <b>Scenario tour</b> button repeats the battle's tour (objectives, special rules, the units and terrain on the battlefield), and <b>More… › Player Aids</b> opens the aids as well.
+169e5728: ゲーム中は、<b>シナリオツアー</b>ボタンで戦闘のツアー（目標、特別ルール、戦場のユニットと地形）をもう一度見られます。<b>その他… › プレイヤーエイド</b>でもエイドが開きます。
+
+# say: A scenario's own special rules are also in the pop-up of each objective and in the tour.
+16f024b6: シナリオ独自の特別ルールは、各目標のポップアップとツアーにも載っています。
+
+# say: Open a rule book and the player aids once more, then press <b>Finish</b>.
+8ca826a3: もう一度ルールブックとプレイヤーエイドを開き、<b>終了</b>を押してください。
+
+# hint: Both are in the <b>Help</b> menu at the top of the screen.
+fb262eb2: どちらも画面上部の<b>ヘルプ</b>メニューにあります。
+
+# success: Help is never more than a menu away.
+44ed0631: ヘルプはいつでもメニュー1つ先にあります。

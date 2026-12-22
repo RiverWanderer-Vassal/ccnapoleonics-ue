@@ -1,0 +1,34 @@
+# Lesson base-13 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Squares, Retire and Reform
+cdcce00d: Czworoboki, wycofanie i przegrupowanie
+
+# rules: Rule book (6th printing), pages 16–19
+8bc09e7c: Podręcznik zasad (6. druk), s. 16–19
+
+# say: It is the British turn: their Heavy Cavalry attacks your Line Infantry in melee. Infantry attacked by cavalry may <b>form square</b>.
+68eeaab2: Trwa tura brytyjska: ich ciężka kawaleria atakuje wręcz twoją piechotę liniową. Piechota zaatakowana przez kawalerię może <b>sformować czworobok</b>.
+
+# say: In square it battles first, before the cavalry rolls; but it rolls fewer dice, ignores a flag only with an attached Leader, and 1 random card of your hand goes under the square marker until the square is broken.
+caa235dc: W czworoboku walczy pierwsza, zanim rzuci kawaleria; ale rzuca mniej kośćmi, ignoruje flagę tylko z przyłączonym dowódcą, a 1 losowa karta z twojej ręki trafia pod znacznik czworoboku, dopóki czworobok nie zostanie rozbity.
+
+# say: Press <b>Form square</b>.
+3c838537: Naciśnij <b>Sformuj czworobok</b>.
+
+# done: Your infantry is in square. A unit in square may not move until it leaves square, and is ordered to do so.
+0396d5bf: Twoja piechota jest w czworoboku. Jednostka w czworoboku nie może się poruszać, dopóki z niego nie wyjdzie, a do tego potrzebuje rozkazu.
+
+# say: Now the British Line Infantry attacks your Light Cavalry. Cavalry attacked by infantry may <b>Retire and Reform</b>: the infantry still rolls, but only the cavalry symbols score hits, and then your cavalry retires. Press <b>Retire and Reform</b>.
+e2bde949: Teraz brytyjska piechota liniowa atakuje twoją lekką kawalerię. Kawaleria zaatakowana przez piechotę może wykonać <b>Wycofanie i przegrupowanie</b>: piechota nadal rzuca, ale trafiają tylko symbole kawalerii, a potem twoja kawaleria się wycofuje. Naciśnij <b>Wycofanie i przegrupowanie</b>.
+
+# done: The infantry rolled: only its cavalry symbols could hit your cavalry.
+c497d734: Piechota rzuciła: tylko jej symbole kawalerii mogły trafić twoją kawalerię.
+
+# say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
+0005a903: Teraz twoja lekka kawaleria wycofuje się o 2 heksy w stronę twojej linii bazowej: kliknij jeden z podświetlonych heksów.
+
+# done: Your cavalry is back out of the infantry's reach, ready to return to the fight.
+bc344f2b: Twoja kawaleria jest znów poza zasięgiem piechoty, gotowa wrócić do walki.
+
+# say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
+af53b0a9: Teraz twoja tura. Spójrz na swój czworobok i kawalerię: najedź na nie, by zobaczyć, co mogą zrobić. Na koniec naciśnij Zakończ.

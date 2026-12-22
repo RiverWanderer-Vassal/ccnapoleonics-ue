@@ -1,0 +1,34 @@
+# Lesson base-13 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Squares, Retire and Reform
+cdcce00d: Karrees, Ausweichen und Neuformieren
+
+# rules: Rule book (6th printing), pages 16–19
+8bc09e7c: Regelheft (6. Druck), Seiten 16–19
+
+# say: It is the British turn: their Heavy Cavalry attacks your Line Infantry in melee. Infantry attacked by cavalry may <b>form square</b>.
+68eeaab2: Die Briten sind am Zug: Ihre Schwere Kavallerie greift deine Linieninfanterie im Nahkampf an. Von Kavallerie angegriffene Infanterie darf ein <b>Karree bilden</b>.
+
+# say: In square it battles first, before the cavalry rolls; but it rolls fewer dice, ignores a flag only with an attached Leader, and 1 random card of your hand goes under the square marker until the square is broken.
+caa235dc: Im Karree kämpft sie zuerst, bevor die Kavallerie würfelt; aber sie würfelt weniger Würfel, ignoriert eine Flagge nur mit zugeteiltem Anführer, und 1 zufällige Karte deiner Hand kommt unter den Karree-Marker, bis das Karree aufgelöst ist.
+
+# say: Press <b>Form square</b>.
+3c838537: Drücke <b>Karree bilden</b>.
+
+# done: Your infantry is in square. A unit in square may not move until it leaves square, and is ordered to do so.
+0396d5bf: Deine Infanterie steht im Karree. Eine Einheit im Karree darf nicht ziehen, bis sie das Karree auflöst und dazu einen Befehl erhält.
+
+# say: Now the British Line Infantry attacks your Light Cavalry. Cavalry attacked by infantry may <b>Retire and Reform</b>: the infantry still rolls, but only the cavalry symbols score hits, and then your cavalry retires. Press <b>Retire and Reform</b>.
+e2bde949: Jetzt greift die britische Linieninfanterie deine Leichte Kavallerie an. Von Infanterie angegriffene Kavallerie darf <b>Ausweichen und Neuformieren</b>: Die Infanterie würfelt trotzdem, aber nur die Kavalleriesymbole erzielen Treffer, und dann weicht deine Kavallerie aus. Drücke <b>Ausweichen und Neuformieren</b>.
+
+# done: The infantry rolled: only its cavalry symbols could hit your cavalry.
+c497d734: Die Infanterie hat gewürfelt: Nur ihre Kavalleriesymbole konnten deine Kavallerie treffen.
+
+# say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
+0005a903: Jetzt weicht deine Leichte Kavallerie 2 Felder in Richtung deiner eigenen Grundlinie aus: Klicke eines der hervorgehobenen Felder an.
+
+# done: Your cavalry is back out of the infantry's reach, ready to return to the fight.
+bc344f2b: Deine Kavallerie ist wieder außer Reichweite der Infanterie, bereit, in den Kampf zurückzukehren.
+
+# say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
+af53b0a9: Jetzt bist du am Zug. Sieh dir dein Karree und deine Kavallerie an: Fahre mit der Maus über sie, um zu sehen, was sie tun dürfen. Drücke Abschließen, wenn du bereit bist.

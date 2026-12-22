@@ -1,0 +1,28 @@
+# Lesson base-15 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards: combat
+01282eac: Taktikkort: kamp
+
+# rules: Rule book (6th printing), pages 25–27
+83fac0c8: Regelbog (6. oplag), side 25–27
+
+# say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
+cdf8afc8: <b>Taktikkort</b> nævner ingen sektion: hvert giver ordre til enheder af én slags eller til ét formål hvor som helst på slagmarken og giver dem en bonus. Hold musen over hvert kort på din hånd for at læse det.
+
+# say: <b>Fire and Hold</b> orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
+733c3f4e: <b>Skyd og hold</b> giver ordre til op til 4 infanteri- eller artillerienheder, der ikke står op ad fjenden: de kan ikke rykke og skyder med 1 terning mere. Spil Skyd og hold.
+
+# done: You have only 3 infantry and artillery units, so all of them were ordered at once. There is no movement under Fire and Hold: combat comes straight away.
+d67532bb: Du har kun 3 infanteri- og artillerienheder, så de fik alle ordre på én gang. Der er ingen bevægelse under Skyd og hold: kampen kommer med det samme.
+
+# say: Fire with both units at the British infantry in front of them.
+cade50aa: Skyd med begge enheder på det britiske infanteri foran dem.
+
+# done: Each rolled 1 more die than usual. The other combat cards: <b>Cavalry Charge</b> (cavalry battle with 1 more die all turn), <b>Bayonet Charge</b> (infantry may move 2 hexes and still melee, but may not fire), <b>Bombard</b> (artillery move up to 3 hexes, or stay and battle with 2 more dice) and <b>Give Them the Cold Steel</b> (every unit adjacent to the enemy melees with 1 more die, without moving first).
+7efccb9c: Hver slog 1 terning mere end normalt. De andre kampkort: <b>Kavaleriangreb</b> (kavaleri kæmper med 1 terning mere hele turen), <b>Bajonetangreb</b> (infanteri kan rykke 2 felter og stadig gå i nærkamp, men kan ikke skyde), <b>Bombardement</b> (artilleri rykker op til 3 felter eller bliver stående og kæmper med 2 terninger mere) og <b>Giv dem det kolde stål</b> (hver enhed op ad fjenden går i nærkamp med 1 terning mere uden at rykke først).
+
+# say: Play Cavalry Charge and attack a British unit with your Light Cavalry. Remove at least 1 block.
+93236f42: Spil Kavaleriangreb, og angrib en britisk enhed med dit lette kavaleri. Fjern mindst 1 klods.
+
+# success: Cavalry Charge gives your cavalry the extra die in melee.
+143c200f: Kavaleriangreb giver dit kavaleri den ekstra terning i nærkamp.

@@ -1,0 +1,25 @@
+# Lesson base-12 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Combined Arms
+1aae0703: Współdziałanie broni
+
+# rules: Rule book (6th printing), pages 19–20
+e72c854f: Podręcznik zasad (6. druk), s. 19–20
+
+# say: Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: <b>Combined Arms</b>.
+ec8979b9: Twoja piechota liniowa i artyleria piesza mają rozkazy. Gdy piechota lub kawaleria atakuje wręcz, artyleria z rozkazem, która mogłaby strzelać do tego samego celu, może dołączyć do ataku: to <b>współdziałanie broni</b>.
+
+# say: Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press <b>Battle!</b>
+3393de4b: Kliknij swoją piechotę liniową, a potem brytyjską piechotę liniową. Zaznacz artylerię pieszą, by dołączyła do ataku, i naciśnij <b>Walcz!</b>
+
+# done: The artillery's dice were rolled with the infantry's, as one attack. Both units have now battled.
+51161f09: Kości artylerii rzucono razem z kośćmi piechoty, jako jeden atak. Obie jednostki już walczyły.
+
+# say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
+9ec6e59d: Jednostka brytyjska opuściła swój heks, więc twoja piechota może <b>zająć teren</b>: kliknij heks, by wkroczyć, albo naciśnij <b>Zostań</b>. Artyleria zostaje na miejscu.
+
+# say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
+fd705e99: Zaatakuj znów ze współdziałaniem broni i zdejmij co najmniej 2 bloki z brytyjskiej piechoty liniowej.
+
+# success: More dice in one attack: that is what Combined Arms is for.
+c71c9f06: Więcej kości w jednym ataku: po to jest współdziałanie broni.

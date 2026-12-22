@@ -1,0 +1,19 @@
+# Lesson practice-07 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A banner in one turn
+0262099d: Uno Stendardo in un turno
+
+# rules: Practice
+3e15ac78: Esercizio
+
+# say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
+6cac22ab: Conquista uno <b>Stendardo della Vittoria</b> in questo turno: elimina un'unità britannica.
+
+# hint: The British Line Infantry has only 1 block left.
+c38bc555: La fanteria di linea britannica ha solo 1 blocco.
+
+# hint: Move next to it and battle in melee: more dice than firing after a move.
+08a61536: Muovi accanto a essa e combatti in corpo a corpo: più dadi che sparando dopo un movimento.
+
+# success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.
+2f9181b4: Uno Stendardo! Quasi tutte le battaglie si vincono con 4, 5 o 6 Stendardi... un turno alla volta.
