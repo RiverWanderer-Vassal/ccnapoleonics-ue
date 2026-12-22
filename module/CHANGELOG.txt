@@ -5,6 +5,9 @@
 - 110 texts that showed in English in every language are now translated: the 12 Days window, Discord sign-in,
   Report an issue and feedback, the computer opponent's step bar and the roll preview. The build now fails if a
   language lacks a text.
+- Translations: game terms that could mislead are fixed in 10 languages (battle back no longer named after the
+  Counter-Attack card, Tactician cards named by their translated titles in prompts, one name each for the Command and
+  Scout cards).
 - The answers in one fixed spot (Updated look; Mark: "yes buttons should be in fixed locations"): the question strip
   runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
   button) always last, and the strip's height never changes in a game, so the battlefield never moves. A long question
