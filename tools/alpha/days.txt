@@ -13,8 +13,8 @@
 start 2026-12-24
 0 module-02 module-05 module-05b module-06 module-10
 1 @faces-01 @squares-01 B001 LC01
-2 @var-01 S107 FG01
-3 R214 MD07
+2 @var-lw S107 FG01
+3 @var-suv R214 MD07
 4 A303 MM06
 5 @scen-01 P414 BH04
 6 M502 PD03
