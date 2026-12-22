@@ -4607,6 +4607,7 @@
  "ui.alpha.langHow": "日本語で遊ぶには：モジュールの {0} を開き、「全般」›「言語」（General › Language）で日本語を選んでから Vassal を再起動してください。問題の報告は英語でお願いします。",
  "ui.alpha.lessons": "レッスン",
  "ui.alpha.lessonsTip": "12 日間で登場する順のレッスン",
+ "ui.alpha.dayLessons": "レッスン:",
  "ui.train.title": "まずレッスン",
  "ui.train.intro": "この戦いでは、アルファ版で先に学ぶ内容を使います。これらのレッスンを終えてから開始してください：",
  "ui.train.introFull": "これらのレッスンでこの戦いで使う内容を学べます。先に受けるか、今すぐプレイできます：",

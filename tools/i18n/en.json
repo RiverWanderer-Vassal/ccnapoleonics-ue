@@ -4607,6 +4607,7 @@
  "ui.alpha.langHow": "To play in English: open the module's {0}, choose General › Language, pick English, then restart Vassal. Please write problem reports in English.",
  "ui.alpha.lessons": "Lessons",
  "ui.alpha.lessonsTip": "The lessons, in the order the 12 Days bring them",
+ "ui.alpha.dayLessons": "Lessons:",
  "ui.train.title": "Lessons first",
  "ui.train.intro": "This battle uses things the alpha teaches first. Take these lessons, then start it:",
  "ui.train.introFull": "These lessons teach what this battle uses. Take them first, or play now:",
