@@ -1,8 +1,9 @@
 Next - The game's questions are hard to miss
 - When the game stops for your answer (an attack on your unit, battle back, a Leader check, a retreat, take ground, the
   end of your turn, or your turn passed over by the other player), the cream strip's edge pulses gold, then stays gold
-  until you answer: three pulses in your first 5 games, one after. Settings: "Draw my eye to the game's questions" (In my
-  first games / Always / No). Nothing changes size (Marc: "once you get used to checking the top bar"; issue #158).
+  until you answer: three pulses in your first 5 games, one after. Settings: "Draw my eye to the game's questions" (Yes,
+  strongly in my first games / Yes, always strongly / No). Nothing changes size (Marc: "once you get used to checking
+  the top bar"; issue #158).
 - Continue is the green button when it is the only way on (a defender with no reaction to make).
 
 0.1.490 (22 Dec 2026) - Readable cards on big screens; lessons that never refuse the obvious next move
