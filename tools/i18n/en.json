@@ -1268,6 +1268,7 @@
  "ui.browser.noMatch": "<i>No scenario matches.</i>",
  "ui.browser.lockedOpens": "Opens on {0}",
  "ui.browser.lockedDetail": "Not open yet: it opens on {0}, for players who have finished a game of the day before. You can look ahead now, and play it then.",
+ "ui.browser.lockedDetailEve": "Not open yet: it opens on {0}, once you have finished the Christmas Eve lessons. You can look ahead now, and play it then.",
  "ui.browser.cards": "{0|one:# Command card|other:# Command cards}",
  "ui.browser.cardsFirst": "{0|one:# Command card|other:# Command cards}, moves first",
  "ui.browser.victory": "<b>Victory:</b> {0|one:# Victory Banner|other:# Victory Banners}",

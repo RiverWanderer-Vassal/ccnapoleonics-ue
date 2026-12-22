@@ -1268,6 +1268,7 @@
  "ui.browser.noMatch": "<i>Kein passendes Szenario.</i>",
  "ui.browser.lockedOpens": "Öffnet am {0}",
  "ui.browser.lockedDetail": "Noch nicht geöffnet: Es öffnet am {0} für Spieler, die eine Partie des Vortags beendet haben. Du kannst schon vorausschauen und es dann spielen.",
+ "ui.browser.lockedDetailEve": "Noch nicht geöffnet: Es öffnet am {0}, sobald du die Lektionen von Heiligabend abgeschlossen hast. Du kannst schon vorausschauen und es dann spielen.",
  "ui.browser.cards": "{0|one:# Kommandokarte|other:# Kommandokarten}",
  "ui.browser.cardsFirst": "{0|one:# Kommandokarte|other:# Kommandokarten}, beginnt",
  "ui.browser.victory": "<b>Sieg:</b> {0|one:# Siegesbanner|other:# Siegesbanner}",

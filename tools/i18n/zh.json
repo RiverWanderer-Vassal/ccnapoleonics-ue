@@ -1268,6 +1268,7 @@
  "ui.browser.noMatch": "<i>没有匹配的剧本。</i>",
  "ui.browser.lockedOpens": "{0}开放",
  "ui.browser.lockedDetail": "尚未开放：{0}向完成前一天一局对局的玩家开放。现在可以先看看，届时再玩。",
+ "ui.browser.lockedDetailEve": "尚未开放：完成平安夜课程后，于{0}开放。现在可以先看看，届时再玩。",
  "ui.browser.cards": "{0|other:#张命令卡}",
  "ui.browser.cardsFirst": "{0|other:#张命令卡}，先行动",
  "ui.browser.victory": "<b>胜利条件：</b>{0|other:#面胜利旗}",

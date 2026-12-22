@@ -1469,7 +1469,9 @@ public final class GamePanel extends JPanel {
     // F8 holds the clocks in every look, as v4 and v5 did; the next step starts them again against the side the game
     // waits on (PlayerClocks). A comment on the last action is Ctrl/Cmd+J, the speech bubble or More… (Mark, 22 Dec 2026:
     // "F8 for hold the clock, like in v4 / v5"; F8 needs Fn on many keyboards). Shift+F8 still comments, as it did in the v4 look.
-    if (comment != null && (w != null && w.isFocused() || BattlefieldWindow.isActive())) {
+    // not in a lesson's board: there Ctrl/Cmd+J is the lesson window's Feedback… (Allan, tester, 22 Dec 2026: Ctrl+J did
+    // nothing in the lesson window; this panel took the key for the module's game comment, which a lesson has not)
+    if (comment != null && !(c instanceof LessonWindow) && (w != null && w.isFocused() || BattlefieldWindow.isActive())) {
       int mods = e.getModifiersEx() & (InputEvent.CTRL_DOWN_MASK | InputEvent.META_DOWN_MASK | InputEvent.ALT_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK);
       if (e.getKeyCode() == KeyEvent.VK_F8 && mods == 0) {   // a game without clocks says so
         Side any = c.game().active() == null ? Side.BOTTOM : c.game().active();

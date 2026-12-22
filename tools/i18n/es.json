@@ -1268,6 +1268,7 @@
  "ui.browser.noMatch": "<i>Ningún escenario coincide.</i>",
  "ui.browser.lockedOpens": "Se abre el {0}",
  "ui.browser.lockedDetail": "Aún no está abierto: se abre el {0} para quienes hayan terminado una partida del día anterior. Puedes echar un vistazo ahora y jugarlo entonces.",
+ "ui.browser.lockedDetailEve": "Aún no está abierto: se abre el {0}, cuando hayas terminado las lecciones de Nochebuena. Puedes echar un vistazo ahora y jugarlo entonces.",
  "ui.browser.cards": "{0|one:# carta de mando|other:# cartas de mando}",
  "ui.browser.cardsFirst": "{0|one:# carta de mando|other:# cartas de mando}, mueve primero",
  "ui.browser.victory": "<b>Victoria:</b> {0|one:# estandarte de victoria|other:# estandartes de victoria}",

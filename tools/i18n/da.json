@@ -1268,6 +1268,7 @@
  "ui.browser.noMatch": "<i>Intet scenarie passer.</i>",
  "ui.browser.lockedOpens": "Åbner {0}",
  "ui.browser.lockedDetail": "Ikke åbent endnu: det åbner {0} for spillere, der har spillet et spil fra dagen før færdigt. Du kan se frem nu og spille det til den tid.",
+ "ui.browser.lockedDetailEve": "Ikke åbent endnu: det åbner {0}, når du har gennemført juleaftens lektioner. Du kan se frem nu og spille det til den tid.",
  "ui.browser.cards": "{0|one:# kommandokort|other:# kommandokort}",
  "ui.browser.cardsFirst": "{0|one:# kommandokort|other:# kommandokort}, flytter først",
  "ui.browser.victory": "<b>Sejr:</b> {0|one:# sejrsbanner|other:# sejrsbannere}",

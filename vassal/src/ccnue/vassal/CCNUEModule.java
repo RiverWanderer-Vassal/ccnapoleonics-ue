@@ -3283,7 +3283,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     String code; try { code = Scenario.parse(t).code; } catch (RuntimeException e) { return false; }
     if (!ccnue.ui.ScenarioBrowser.notYet(code)) return false;
     Integer d = ccnue.ui.ScenarioBrowser.DAYS.get(code);
-    panelFlash(I18n.t("ui.browser.lockedDetail", I18n.t("ui.browser.dayN", d, ccnue.ui.ScenarioBrowser.DAY_DATES.getOrDefault(d, ""))));
+    panelFlash(ccnue.ui.ScenarioBrowser.lockedText(d));
     return true;
   }
   /** Options chosen in the browser for a game set out for its tour and not yet started. */

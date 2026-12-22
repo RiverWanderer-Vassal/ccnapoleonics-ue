@@ -1268,6 +1268,7 @@
  "ui.browser.noMatch": "<i>Geen scenario gevonden.</i>",
  "ui.browser.lockedOpens": "Opent op {0}",
  "ui.browser.lockedDetail": "Nog niet open: opent op {0} voor spelers die een partij van de dag ervoor hebben uitgespeeld. Je kunt nu al vooruitkijken en het dan spelen.",
+ "ui.browser.lockedDetailEve": "Nog niet open: opent op {0}, zodra je de lessen van kerstavond hebt afgerond. Je kunt nu al vooruitkijken en het dan spelen.",
  "ui.browser.cards": "{0|one:# bevelkaart|other:# bevelkaarten}",
  "ui.browser.cardsFirst": "{0|one:# bevelkaart|other:# bevelkaarten}, begint",
  "ui.browser.victory": "<b>Overwinning:</b> {0|one:# overwinningsbanier|other:# overwinningsbanieren}",

@@ -1268,6 +1268,7 @@
  "ui.browser.noMatch": "<i>Brak pasujących scenariuszy.</i>",
  "ui.browser.lockedOpens": "Otwiera się: {0}",
  "ui.browser.lockedDetail": "Jeszcze nie otwarte: otwiera się {0} dla graczy, którzy ukończyli partię z poprzedniego dnia. Możesz już teraz zajrzeć i zagrać wtedy.",
+ "ui.browser.lockedDetailEve": "Jeszcze nie otwarte: otwiera się {0}, gdy ukończysz lekcje Wigilii. Możesz już teraz zajrzeć i zagrać wtedy.",
  "ui.browser.cards": "{0|one:# karta rozkazu|few:# karty rozkazu|many:# kart rozkazu|other:# kart rozkazu}",
  "ui.browser.cardsFirst": "{0|one:# karta rozkazu|few:# karty rozkazu|many:# kart rozkazu|other:# kart rozkazu}, zaczyna grę",
  "ui.browser.victory": "<b>Zwycięstwo:</b> {0|one:# Sztandar Zwycięstwa|few:# Sztandary Zwycięstwa|many:# Sztandarów Zwycięstwa|other:# Sztandarów Zwycięstwa}",

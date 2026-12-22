@@ -1268,6 +1268,7 @@
  "ui.browser.noMatch": "<i>Aucun scénario ne correspond.</i>",
  "ui.browser.lockedOpens": "Ouvre le {0}",
  "ui.browser.lockedDetail": "Pas encore ouvert : il ouvre le {0} pour les joueurs qui ont terminé une partie de la veille. Vous pouvez le regarder dès maintenant et le jouer alors.",
+ "ui.browser.lockedDetailEve": "Pas encore ouvert : il ouvre le {0}, une fois les leçons du réveillon de Noël terminées. Vous pouvez le regarder dès maintenant et le jouer alors.",
  "ui.browser.cards": "{0|one:# carte de commandement|other:# cartes de commandement}",
  "ui.browser.cardsFirst": "{0|one:# carte de commandement|other:# cartes de commandement}, joue en premier",
  "ui.browser.victory": "<b>Victoire :</b> {0|one:# bannière de victoire|other:# bannières de victoire}",

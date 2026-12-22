@@ -1,3 +1,11 @@
+Next (not yet released) - Allan's first notes
+- Ctrl+J (and F8) in a lesson's own window now opens the comment box. Before, the lesson's small battlefield took the
+  key and nothing seemed to happen (Allan).
+- Scenario browser: the filter labels (Search, Group by, Length, Balance, Special rules) are sized from their own text,
+  so they are no longer cut off with larger fonts or in other languages (Allan: "Group by" read "Group").
+- A battle of Day 1 seen before Christmas Eve's lessons are done now says it opens once those lessons are finished,
+  rather than after a game of the day before (Allan, 11 languages).
+
 0.1.491 (22 Dec 2026) - Finished games count in the 12 Days; a square no longer stops the orders being given for you
 - 12 Days: a finished game now counts as soon as it ends. Before, it counted only if Score… was pressed in the game-over
   prompt (Marc: two Roliça games finished, "it still says i need to play one more game"). Opening a saved game that has

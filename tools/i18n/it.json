@@ -1268,6 +1268,7 @@
  "ui.browser.noMatch": "<i>Nessuno scenario corrispondente.</i>",
  "ui.browser.lockedOpens": "Apre il {0}",
  "ui.browser.lockedDetail": "Non ancora aperto: apre il {0} per chi ha finito una partita del giorno prima. Puoi dare un'occhiata ora e giocarlo allora.",
+ "ui.browser.lockedDetailEve": "Non ancora aperto: apre il {0}, quando avrai finito le lezioni della Vigilia di Natale. Puoi dare un'occhiata ora e giocarlo allora.",
  "ui.browser.cards": "{0|one:# carta Comando|other:# carte Comando}",
  "ui.browser.cardsFirst": "{0|one:# carta Comando|other:# carte Comando}, muove per primo",
  "ui.browser.victory": "<b>Vittoria:</b> {0|one:# Stendardo della Vittoria|other:# Stendardi della Vittoria}",
