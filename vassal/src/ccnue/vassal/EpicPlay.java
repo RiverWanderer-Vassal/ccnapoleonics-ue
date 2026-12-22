@@ -161,13 +161,35 @@ public class EpicPlay extends V4Play {
     chatDebug();
   }
 
+  /** A live room, before the deal: this side's pre-battle steps (Mother Russia: the roll, then its blocks, Cossacks and
+   *  field works) made in Epic v4 as the UE game made them, so v4's own set-up ends and the deal can come. The room's
+   *  reading takes them back from v4's log (the roll's dice are this side's own, as a player's are). */
+  void preBattle(Side s) throws Exception {
+    confirmSetup(s);   // (Epic v4 lays the side's Mother Russia store down with its set-up: one confirmed before the other player came in may not have held)
+    waitQuiet(800);
+    for (Combat.Roll r : g.rolls) if (r.side == s && r.title != null && r.title.key.equals("roll.motherRussia")) motherRussia(r);
+    for (Msg m : g.logMsgs()) {
+      if (!(m.key.equals("log.motherRussiaBlock") || m.key.equals("log.motherRussiaMarker") || m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks"))) continue;
+      Piece p = m.key.equals("log.motherRussiaWorks") ? null : piece(m.args[0]);
+      Side side = p != null ? p.side : m.args[0] instanceof Side ? (Side) m.args[0] : null;
+      if (side == s) mrResult(m);
+    }
+    confirmSetup(s);
+  }
+  /** Is a side still setting up in Epic v4 (its Mother Russia roll or counters to come)? */
+  boolean settingUp(Side s) throws Exception {
+    return (Boolean) onEdt(() -> "true".equals(String.valueOf(gm.getProperty("g" + v4side.get(s) + "SettingUp"))));
+  }
+
   /** The pre-battle Mother Russia roll: Epic v4's "Mother Russia!" on the side's Paper Strength store (which holds the
    *  deal until it is rolled); the blocks, Cossacks and field works it brings follow as the UE game placed them. */
   final Set<Combat.Roll> mrDone = Collections.newSetFromMap(new IdentityHashMap<>());
   void motherRussia(Combat.Roll r) throws Exception {
     if (!mrDone.add(r)) return;
+    as(r.side);   // (its command is the side's own: offered to that side's player only)
     GamePiece store = null;
     for (GamePiece p : pieces(map(MAIN))) if (keyNamed(p, "Mother Russia!") != null && (store == null || v4side.get(r.side).equals(p.getProperty("Side")))) store = p;
+    if (store == null && DEBUG) for (GamePiece p : pieces(map(MAIN))) if (String.valueOf(p.getProperty("BasicName")).contains("Mother")) debug("store? " + p.getProperty("BasicName") + " Side=" + p.getProperty("Side") + " keys " + describeKeys(p) + " setupMR=" + gm.getProperty("setupMR") + " me=" + VASSAL.build.module.PlayerRoster.getMySide());
     if (store == null || keyNamed(store, "Mother Russia!") == null) { problem("Epic v4 offers no Mother Russia roll for " + v4side.get(r.side) + (store == null ? "" : " (" + describeKeys(store) + ")")); return; }
     as(r.side);
     debug("Mother Russia store " + store.getProperty("BasicName") + " stock " + store.getProperty("stockCnt") + ", UE rolls " + r.faces);
@@ -550,7 +572,7 @@ public class EpicPlay extends V4Play {
     for (int i = 0; i < 1200; i++) {   // (up to ten minutes for the other side's set-up)
       GamePiece o = (GamePiece) onEdt(() -> tag(first.other()));
       Object d = o == null ? null : o.getProperty("dSetup");
-      if (o != null && (d == null || !String.valueOf(d).contains("SETUP"))) break;
+      if (o != null && (d == null || !String.valueOf(d).contains("SETUP")) && !settingUp(first.other())) break;   // (and its Mother Russia done)
       Thread.sleep(500);
     }
     if (pressDeal(first)) note("dealt the hands and the Courier Rack");

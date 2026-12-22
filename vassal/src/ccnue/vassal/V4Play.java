@@ -478,7 +478,7 @@ public class V4Play {
     String n = name(p);
     if (n.contains(" Icon") || n.endsWith(" Slot") || n.endsWith(" VP") || n.contains("Victory Banner")) return false;
     for (String x : NATIONS) if (n.startsWith(x + " ")) return true;
-    return false;
+    return n.contains("Cossack");   // (Epic v4: a Mother Russia Cossack, a counter that became a unit)
   }
   static boolean isLeader(GamePiece p) { return name(p).contains("Leader"); }
   static boolean sameNation(Piece p, GamePiece v) { String n = name(v).toLowerCase(Locale.ROOT); return n.startsWith(String.valueOf(p.nation).toLowerCase(Locale.ROOT)) || p.label().toLowerCase(Locale.ROOT).startsWith(n.split(" ")[0]); }

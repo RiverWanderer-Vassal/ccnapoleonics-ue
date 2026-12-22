@@ -50,6 +50,14 @@ public class V4Opp {
     else { V4Room.join(p, sc, room); p.as(p.hostSide); p.hostSeat(); }
     p.bridgeSide = p.hostSide; p0side = p.hostSide;
     p.as(p.hostSide);
+    if (p instanceof EpicPlay && System.getProperty("v4opp.host") == null) {   // this side's Mother Russia, made in v4 before the deal, as its player does
+      for (int k = 0; k < 50; k++) {
+        ccnue.engine.Decision d = p.g.decision();
+        if (d == null || d.side != p.hostSide || d.msg == null || !d.msg.key.startsWith("prompt.motherRussia")) break;
+        Action x = choose(p.g, rnd); if (x == null) break; p.g.apply(x); say("pre " + x.encode());
+      }
+      ((EpicPlay) p).preBattle(p.hostSide);
+    }
     p.hostOpeningHand();
     say("ready");
     java.util.concurrent.BlockingQueue<String> q = new java.util.concurrent.LinkedBlockingQueue<>();

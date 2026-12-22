@@ -100,6 +100,26 @@ public class BridgeDrive {
       opp = new Proc("opp", java(w.resolve("ho"), "ccnue.vassal.V4Opp", v4.toString(), room, "localhost:" + port, oppV4, code, "" + rnd.nextLong()), w.resolve("opp.log"));
       if (opp.await(300_000, "V4OPP ready") == null) throw new IllegalStateException("v4 player never got ready");
       }
+      // the UE player's pre-battle steps (Mother Russia), made on the battle as shown before the deal, then made in v4
+      String pv = host.await(60_000, "V4ROOM preview");
+      if (pv != null) {
+        Game u0 = V4Opp.load(Paths.get(pv.substring("V4ROOM preview ".length())));
+        Side ue0 = null; for (Side s : Side.values()) { boolean fr = false; for (Piece q : u0.pieces()) if (q.side == s && q.nation == Types.Nation.FRENCH) fr = true; if (fr == ueV4.equals("French")) ue0 = s; }
+        int made = 0;
+        for (int k = 0; k < 50; k++) {
+          Decision d0 = u0.decision();
+          if (d0 == null || d0.side != ue0 || d0.msg == null || !d0.msg.key.startsWith("prompt.motherRussia")) break;
+          Action x = V4Opp.choose(u0, rnd); if (x == null) break; u0.apply(x); made++; System.out.println("UE  (pre-battle) " + x.encode());
+        }
+        if (made > 0) {
+          Path pf = w.resolve("pre.txt"); StringBuilder pb = new StringBuilder();
+          for (String x : u0.encodedHistory()) pb.append("H ").append(x).append('\n');
+          Files.write(pf, pb.toString().getBytes(StandardCharsets.UTF_8));
+          host.send("PRE " + pf);
+          String pd = host.await(120_000, "V4ROOM pre done", "V4ROOM pre refused");
+          System.out.println("  pre-battle in v4: " + pd);
+        }
+      }
       host.send("DRAW");   // the UE player draws with the v4 player in the room
       String st = host.await(120_000, "V4ROOM state");
       if (st == null) throw new IllegalStateException("the bridge never started");

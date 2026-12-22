@@ -116,6 +116,8 @@ public final class V4Replay {
   /** The bridge: the UE player's side, whose answers are the UE player's own (queued, never read from the log), and the
    *  queue (an answer the UE player gave for the v4 player, "Answer for them", starts with "*"). */
   Side ueSide; final Deque<String> ueQueue = new ArrayDeque<>();
+  /** A live room before the deal, waiting for a side's Mother Russia: the log's units are not set against the game. */
+  boolean preBattleWait;
   Side french;
   final List<Turn> turns = new ArrayList<>();
   final Map<String, Integer> ue = new HashMap<>();   // v4 id -> UE piece id
@@ -686,7 +688,9 @@ public final class V4Replay {
     // the turn goes on from its card, already on the table, as the room's game has it (Mark's test report, 21 Dec 2026:
     // "it's the opponent's turn and they need to end their turn - but it says 'my move'")
     // (both hands drawn: a game under way; a room where only the v4 player has drawn begins as usual, with the UE player's Draw)
-    Side joinSide = live && known == null && conv.allDealt && conv.active != null ? conv.active : null;
+    // (a card already played: before the first card the battle simply begins, the deal's own discards still to come)
+    boolean cardPlayed = false; for (V4Turns.Ev e : log.events) if (e.kind == V4Turns.Kind.PLAY && card(e.what) != null) cardPlayed = true;
+    Side joinSide = live && known == null && conv.allDealt && conv.active != null && cardPlayed ? conv.active : null;
     joinCard = joinSide != null ? conv.midCard : null;
     if (joinCard != null) { midSide = v4side(joinSide); joinV4 = midSide; }
     cut();
@@ -748,7 +752,7 @@ public final class V4Replay {
       for (String c : log.handAt(v4side(s), before)) if (c.startsWith("C:")) { Card k = card(c.substring(2)); if (k != null) wantCards.add(k); }
       // (a card the deal gave and the side discarded before its first card, Napoleon's extra card: dealt too)
       int first = turns.isEmpty() ? before : turns.get(0).cardStep > 0 ? turns.get(0).cardStep : turns.get(0).to;
-      if (!turns.isEmpty() && turns.get(0).from - 1 <= before) for (V4Turns.CardMove c : log.cards) if (c.step <= Math.min(before, first) && c.cardType.equals("Command") && v4side(s).equals(V4Turns.handSide(c.fromMap)) && c.toDeck != null && c.toDeck.contains("Discard")) { Card k = card(c.name); if (k != null) wantCards.add(k); }
+      if (turns.isEmpty() ? live : turns.get(0).from - 1 <= before) for (V4Turns.CardMove c : log.cards) if (c.step <= Math.min(before, first) && c.cardType.equals("Command") && v4side(s).equals(V4Turns.handSide(c.fromMap)) && c.toDeck != null && c.toDeck.contains("Discard")) { Card k = card(c.name); if (k != null) wantCards.add(k); }
       // (a log dealing Napoleon's side its plain hand is read without the Iconic Commander, else the extra card comes off
       // the Courier Rack's deal: Ligny, 4.0.0a18)
       Integer hand = sc.cards.get(s);
@@ -785,7 +789,7 @@ public final class V4Replay {
       g.apply(new Action(Action.Type.CONCEDE, args.toArray(new String[0])));
     } else g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
     // pre-battle steps (Mother Russia and the like): answered as passively as the rules allow
-    for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = dealDiscard(g.decision()); if (a == null && live && g.decision().msg != null && "prompt.dealDiscard".equals(g.decision().msg.key)) break;   /* (a live room: the player's own discard, still to come) */ if (a == null) a = motherRussia(g.decision(), mrAt); if (a == null) a = guerrillaSection(g.decision()); if (a == null) a = passive(g.decision()); if (System.getProperty("v4.dealdbg") != null) System.out.println("      pre-battle " + g.decision().kind + " " + (g.decision().msg == null ? "" : g.decision().msg.key) + " " + g.decision().side + " -> " + a); if (a == null || !tryApply(a)) break; }
+    for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = dealDiscard(g.decision()); if (a == null && live && g.decision().msg != null && "prompt.dealDiscard".equals(g.decision().msg.key)) break;   /* (a live room: the player's own discard, still to come) */ if (a == null) a = motherRussia(g.decision(), mrAt); if (a == null && live && g.decision().msg != null && g.decision().msg.key.startsWith("prompt.motherRussia")) { res.waiting = (ueSide != null && g.decision().side == ueSide ? "ue " : "v4 ") + "Mother Russia"; preBattleWait = true; break; }   /* (a live room: the roll or its counters still to come) */ if (a == null) a = guerrillaSection(g.decision()); if (a == null) a = passive(g.decision()); if (System.getProperty("v4.dealdbg") != null) System.out.println("      pre-battle " + g.decision().kind + " " + (g.decision().msg == null ? "" : g.decision().msg.key) + " " + g.decision().side + " -> " + a); if (a == null || !tryApply(a)) break; }
     if (dealStep > 0 && !turns.isEmpty()) before = turns.get(0).cardStep > 0 ? turns.get(0).cardStep - 1 : before;   // (the hands once the deal's discards are made)
     // a room's game under way: the position brought over whole, as the room's game has it (units, banners, hands, the
     // discard pile and so the draw deck, the side on turn), so the cards drawn from here on are cards v4's deck holds
@@ -841,8 +845,8 @@ public final class V4Replay {
   }
   /** A discard after the deal (Napoleon, Iconic: one card more, then one discarded) as the log made it, else null. */
   Action dealDiscard(Decision d) {
-    if (d.kind != Decision.Kind.CHOOSE_CARD || d.msg == null || !"prompt.dealDiscard".equals(d.msg.key) || turns.isEmpty()) return null;
-    int last = turns.get(0).cardStep > 0 ? turns.get(0).cardStep : turns.get(0).to;
+    if (d.kind != Decision.Kind.CHOOSE_CARD || d.msg == null || !"prompt.dealDiscard".equals(d.msg.key) || (turns.isEmpty() && !live)) return null;
+    int last = turns.isEmpty() ? Integer.MAX_VALUE : turns.get(0).cardStep > 0 ? turns.get(0).cardStep : turns.get(0).to;   // (a live room before the first card: any discard so far)
     for (int i = 0; i < log.cards.size(); i++) {
       V4Turns.CardMove c = log.cards.get(i);
       if (c.step > last || dealDiscards.contains(i) || !c.cardType.equals("Command") || !v4side(d.side).equals(V4Turns.handSide(c.fromMap)) || c.toDeck == null || !c.toDeck.contains("Discard")) continue;
@@ -883,6 +887,7 @@ public final class V4Replay {
       int first = 0;
       for (V4Turns.Ev e : log.events) if (e.kind == V4Turns.Kind.PLAY && card(e.what) != null) { first = e.step - 1; break; }
       if (first > 0) s.playTo(first);
+      else if (live && log.epic) s.playToEnd();   // (a live room, no card played yet: the battle as it stands, Mother Russia's counters down)
       return s;
     } catch (Exception e) { throw new IllegalStateException(e); }
   }
@@ -2242,6 +2247,11 @@ public final class V4Replay {
   }
   Action respond(Turn t, Decision d) {
     if (d.options.contains("END_TURN")) return new Action(Action.Type.RESPOND, "END_TURN");   // (HOLD_END: the log's End Turn)
+    if (d.msg != null && "prompt.garrison".equals(d.msg.key) && !d.hexes.isEmpty()) {   // GMT deck: a Garrison the log puts down in the building the unit left
+      Hex h = d.hexes.get(0); boolean put = false;
+      for (V4Turns.Unit lu : log.units.values()) if ("GAR".equals(lu.code) && !ue.containsKey(lu.id) && h.equals(lu.hexAt(after(t))) && firstStep(lu) >= t.from) put = true;
+      return new Action(Action.Type.RESPOND, put ? "GARRISON" : "NONE");
+    }
     if (d.options.contains("NO_QUARTER") && d.options.contains("NO_QUARTER_NO") && !d.pieces.isEmpty()) {   // Blücher's No Quarter: the log takes a block more off the unit after its retreat
       Piece u = g.piece(d.pieces.get(0)); int str = u == null ? -1 : logStrength(u, after(t));
       return new Action(Action.Type.RESPOND, u != null && (str == 0 && logHex(u, after(t)) == null || str >= 0 && str < u.blocks) ? "NO_QUARTER" : "NO_QUARTER_NO");
@@ -2389,6 +2399,7 @@ public final class V4Replay {
   static int firstStep(V4Turns.Unit u) { for (int[] x : u.track) if (x[1] != 0) return x[0]; return Integer.MAX_VALUE; }
   Side syncSide;   // the side whose turn is being compared
   void syncUnits(int s, String opening) {
+    if (preBattleWait) return;   // (a live room before the deal: Mother Russia's counters, which replace units, still to be read)
     newcomers(s);
     // dice the side on turn rolled after it ended the turn and drew (a combat played on with the new cards seen)
     String late = null; lateAgreed = false;
