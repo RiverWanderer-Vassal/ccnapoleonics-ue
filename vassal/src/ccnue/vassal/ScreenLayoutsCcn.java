@@ -37,7 +37,17 @@ final class ScreenLayoutsCcn {
       BattlefieldWindow.setWanted(v.startsWith("1"));
       windows(m);
     }));
+    // the hand column's width (#155; Mark, 22 Dec 2026: "You store user preferences per screen setup that they use, with
+    // basic defaults for small screen and desktop sized"): the width dragged on this set of screens; none kept: the start
+    // from the window's height (one sideways card on a laptop, about 190 px on a 4K desk screen)
+    ScreenLayouts.add(ScreenLayouts.part("handColumn", () -> node(ccnue.ui.GamePanel.HAND_NODE), v -> {
+      if (v == null || v.isEmpty()) Preferences.userRoot().node(ccnue.ui.GamePanel.HAND_NODE).remove("w"); else putNode(ccnue.ui.GamePanel.HAND_NODE, v);
+      if (m.panel != null) SwingUtilities.invokeLater(m.panel::applyHandWidth);
+    }));
     ScreenLayouts.firstTime = sig -> {
+      // a set of screens seen for the first time: the hand column starts from its height, not another set's width
+      Preferences.userRoot().node(ccnue.ui.GamePanel.HAND_NODE).remove("w");
+      if (m.panel != null) SwingUtilities.invokeLater(m.panel::applyHandWidth);
       boolean known = lastSig != null;   // a new set of screens after another: its kind's layout when the kind changed
       if (known && ScreenLayouts.looksLikeLaptop(sig) != ScreenLayouts.looksLikeLaptop(lastSig))
         start(m, ScreenLayouts.looksLikeLaptop(sig) ? Profile.Screen.LAPTOP : Profile.Screen.DESKTOP);

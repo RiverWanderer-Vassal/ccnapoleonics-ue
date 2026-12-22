@@ -178,6 +178,22 @@ public final class GamePanel extends JPanel {
     g.dispose();
   }
   JSplitPane leftSplit; int leftDivider = HandBar.W;
+  /** The hand column's width being set by the module, not dragged by the player (so it is not remembered). */
+  boolean placingHand;
+  /** Where the hand column's dragged width is kept: this computer only, as the hand's window (#155). */
+  public static final String HAND_NODE = "ccnue/handColumn";
+  static java.util.prefs.Preferences handPrefs() { return java.util.prefs.Preferences.userRoot().node(HAND_NODE); }
+  /** The hand column at the width kept for these screens (ScreenLayoutsCcn), else its start for the window's height. */
+  public void applyHandWidth() {
+    if (leftSplit == null) return;
+    int saved = handPrefs().getInt("w", 0);
+    int w = saved > 0 ? saved : leftSplit.getHeight() >= 300 ? startHandWidth(leftSplit.getHeight()) : HandBar.W;
+    leftDivider = w;
+    if (hand.isVisible()) { placingHand = true; leftSplit.setDividerLocation(w); placingHand = false; }
+  }
+  /** The hand column's starting width for a window this tall: 9% of it (about 190 px on a 4K screen), at least one
+   *  sideways card (84 px on a laptop), at most the largest card width plus its margins (#155). */
+  static int startHandWidth(int windowH) { return Math.max(HandBar.W, Math.min(HandBar.ZOOM_W + 22, Math.round(windowH * 0.09f))); }
   /** The battlefield with the text that frames it (side bars, prompt, hand rows), and the split it sits in beside the
    *  cards and log: the part the battlefield window takes (#385). */
   JPanel centre, north, sidesRow; JSplitPane right;
@@ -227,7 +243,7 @@ public final class GamePanel extends JPanel {
     boolean colAway = rows || (handAway() && (c.game() == null || c.game().rackSlots() == 0));
     if (leftSplit != null && hand.isVisible() == colAway) {
       if (colAway) { leftDivider = Math.max(HandBar.W, leftSplit.getDividerLocation()); hand.setVisible(false); leftSplit.setDividerSize(0); }
-      else { hand.setVisible(true); leftSplit.setDividerSize(9); leftSplit.setDividerLocation(leftDivider); }
+      else { hand.setVisible(true); leftSplit.setDividerSize(9); placingHand = true; leftSplit.setDividerLocation(leftDivider); placingHand = false; }
     }
     boolean top = handRows() && rowTop.hasContent() && !(handAway() && rowTop.rowShowsHand()), bottom = handRows() && rowBottom.hasContent() && !(handAway() && rowBottom.rowShowsHand());
     if (rowTop.isVisible() != top || rowBottom.isVisible() != bottom) { rowTop.setVisible(top); rowBottom.setVisible(bottom); revalidate(); }
@@ -376,7 +392,24 @@ public final class GamePanel extends JPanel {
     right.setResizeWeight(1.0); right.setOneTouchExpandable(true); right.setContinuousLayout(true); right.setBorder(null); right.setDividerSize(9);
     JSplitPane left = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, hand, right); leftSplit = left;
     left.setResizeWeight(0.0); left.setOneTouchExpandable(true); left.setContinuousLayout(true); left.setBorder(null); left.setDividerSize(9);
-    left.setDividerLocation(HandBar.W);
+    // the hand column's width (#155, Marc on a 27" 4K screen: "way too narrow for the cards to be legible"; Mark: the cards
+    // grow in height too): the width the player last dragged it to on this computer, else a share of the window's height,
+    // never under one sideways card; the cards keep their shape (HandBar.cw)
+    int savedW = handPrefs().getInt("w", 0);   // kept for this set of screens (ScreenLayoutsCcn)
+    leftDivider = savedW > 0 ? savedW : HandBar.W;
+    placingHand = true; left.setDividerLocation(leftDivider); placingHand = false;
+    left.addComponentListener(new java.awt.event.ComponentAdapter() {   // first layout: the starting width from the window's height
+      boolean placed;
+      @Override public void componentResized(java.awt.event.ComponentEvent e) {
+        if (placed || left.getHeight() < 300) return; placed = true;
+        applyHandWidth();
+      }
+    });
+    left.addPropertyChangeListener(JSplitPane.DIVIDER_LOCATION_PROPERTY, e -> {   // a drag: remembered on this computer
+      if (placingHand || !hand.isVisible()) return;
+      int w = left.getDividerLocation();
+      if (w >= 40) { leftDivider = Math.max(HandBar.W, w); handPrefs().putInt("w", w); }
+    });
     right.addComponentListener(new java.awt.event.ComponentAdapter() {   // first layout: the side panel at its natural width
       boolean placed;
       @Override public void componentResized(java.awt.event.ComponentEvent e) { if (!placed && right.getWidth() > 400) { placed = true; right.setDividerLocation(right.getWidth() - right.getDividerSize() - EAST_W); } }
@@ -4379,7 +4412,17 @@ public final class GamePanel extends JPanel {
     /** Card size (Mark/Nick, 3 Nov 2026): the cards grow as the column is widened by its divider, up to the zoomed size
      *  (then hovering no longer zooms them). To revisit for large hands (Command + Tactician) and wider maps. */
     static final int ZOOM_W = 300;
-    int cw() { return role >= 5 ? winCW : role != 0 ? Math.max(CW0, (getHeight() - 14) * CW0 / CH0) : Math.max(CW0, Math.min(ZOOM_W, getWidth() - 22)); }
+    // the column (role 0): the card fills its width, keeping its shape (Mark: "increased width means height too"), up to
+    // the zoom's size, and no taller than lets a full hand (seven cards, each title showing over the one below) and the
+    // Tactician strip fit the column's height (#155)
+    int cw() { return role >= 5 ? winCW : role != 0 ? Math.max(CW0, (getHeight() - 14) * CW0 / CH0) : Math.max(CW0, Math.min(Math.min(ZOOM_W, getWidth() - 22), columnMaxCH() * CW0 / CH0)); }
+    /** The tallest card the column takes for its height (#155): seven Command cards overlapped to their titles (a fifth
+     *  of a card each), and with the GMT deck the Tactician strip under them. */
+    int columnMaxCH() {
+      if (getHeight() <= 0) return ZOOM_W * CH0 / CW0;
+      Game g = c.game(); boolean tac = g != null && g.gmtDeck();
+      return (int) ((getHeight() - (tac ? 110 : 60)) / (tac ? 3.4 : 2.3));
+    }
     int ch() { return cw() * CH0 / CW0; }
     /** The card width last laid out in a window (roles 5, 6), which fits its cards to both its width and height. */
     int winCW = CW0;
