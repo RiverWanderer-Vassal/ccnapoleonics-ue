@@ -1,4 +1,10 @@
-Next (not yet released) - Allan's first notes
+0.1.492 (22 Dec 2026) - The game's questions are hard to miss; Allan's first notes
+- When the game stops for your answer (an attack on your unit, battle back, a Leader check, a retreat, take ground, the
+  end of your turn, or your turn passed over by the other player), the cream strip's edge pulses gold, then stays gold
+  until you answer: three pulses in your first 5 games, one after. Settings: "Draw my eye to the game's questions" (Yes,
+  strongly in my first games / Yes, always strongly / No). Nothing changes size (Marc: "once you get used to checking
+  the top bar"; issue #158).
+- Continue is the green button when it is the only way on (a defender with no reaction to make).
 - Ctrl+J (and F8) in a lesson's own window now opens the comment box. Before, the lesson's small battlefield took the
   key and nothing seemed to happen (Allan).
 - Scenario browser: the filter labels (Search, Group by, Length, Balance, Special rules) are sized from their own text,

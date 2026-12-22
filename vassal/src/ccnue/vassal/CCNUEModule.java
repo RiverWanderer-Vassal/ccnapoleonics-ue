@@ -828,6 +828,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           subOf(subCfgs.get(ViewOptions.Opt.DICE_PREVIEW), tp, () -> !Boolean.TRUE.equals(tp.booleanValue()));
         }
     }
+    // ---- The game's question is hard to miss (Mark, 22 Dec 2026; core PromptAttention): the prompt strip's gold edge while
+    // the game waits for this screen's answer, strongly in the first games / always / never
+    { final String[] ak = { "FIRST_GAMES", "ALWAYS", "NEVER" }; final String[] an = new String[3];
+      for (int i = 0; i < 3; i++) an[i] = I18n.t("ui.attention." + ak[i]);
+      VASSAL.configure.StringEnumConfigurer ac = new VASSAL.configure.StringEnumConfigurer("ccnue.PROMPT_ATTENTION", I18n.t("ui.attention.pref"), an);
+      ac.setValue(an[0]); opt(gm, UI_TAB, ac, an[0]);
+      Runnable ap = () -> ccue.ui.PromptAttention.setMode(ccue.ui.PromptAttention.Mode.valueOf(ak[Math.max(0, Arrays.asList(an).indexOf(ac.getValueString()))]));
+      ap.run(); prefsApply.add(ap); ac.addPropertyChangeListener(e -> ap.run());
+    }
     // ---- Graphics (Mark, 17 Dec 2026: "can we disable some options, like the more intensive graphics on computers that
     // don't have the horsepower"; "not just allow - actually turn off and grey out the option to switch it on"; he chose
     // "Measure the drawing speed"; core GraphicsPower): Automatic (light on a computer measured as slow) / Full / Light

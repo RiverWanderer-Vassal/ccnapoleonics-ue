@@ -52,7 +52,17 @@ public final class GamePanel extends JPanel {
       promptKept = Math.max(promptKept, h);
       return new Dimension(d.width, promptKept);
     }
+    // the gold edge while the game waits for this screen's answer (core PromptAttention; Mark, 22 Dec 2026)
+    @Override public void paint(Graphics g) { super.paint(g); if (attention != null) attention.paint(g); }
   };
+  /** The prompt strip's gold edge while the game waits for this screen's answer (core standard "The game's question is hard
+   *  to miss"; Mark, 22 Dec 2026, from Marc's first full game, vassal-module-issues #158: "quite fluid once you get used to
+   *  checking the top bar for boxes its waiting on a response too"). Painted only: the strip never changes size. */
+  final ccue.ui.PromptAttention attention = new ccue.ui.PromptAttention(prompt, "CCN");
+  /** The questions the gold edge is for: the game stops for an answer the player was not already on with (an attack on his
+   *  unit, battle back, a Leader check, flags and retreats, take ground, a bonus attack, a card to choose, the end of a turn). */
+  static final java.util.EnumSet<Kind> ASK_KINDS = java.util.EnumSet.of(Kind.RESPOND, Kind.BATTLE_BACK, Kind.IGNORE_FLAGS, Kind.BONUS_ATTACK,
+      Kind.ADVANCE, Kind.LEADER_CHECK, Kind.RETREAT, Kind.LEADER_RETREAT, Kind.CHOOSE_CARD);
   /** The prompt bar's tallest height so far, and the game and width it was for. */
   int promptKept; String promptKeptFor;
   /** The prompt bar's least height: two lines of the prompt, with its edges, or 6% of the game window's height where that
@@ -1793,7 +1803,7 @@ public final class GamePanel extends JPanel {
    */
   void promptRoles() {
     Game g = c.game(); Decision d = g == null ? null : g.decision();
-    if (classicLook || g == null) { promptTag.set(null, null, null); return; }
+    if (classicLook || g == null) { promptTag.set(null, null, null); attention.waiting(null); return; }
     ccue.ui.PromptKit.Step step = null; String words = null; Color tint = null;
     if (d != null && d.side != null && d.kind != Kind.GAME_OVER && tourStep < 0 && g.historySize() > 0 && !c.replayingLog()) {
       boolean mine = c.canAct(d.side);
@@ -1827,6 +1837,15 @@ public final class GamePanel extends JPanel {
       promptText.setText(forced); promptButtons.removeAll();
     }
     promptTag.set(step, words, tint);
+    // the gold edge: a question for this screen, once the dice and moves before it have been shown (the prompt is held till
+    // then: promptHold); a new turn passed over from the other player counts too, but not one's own next step
+    Object ask = null;
+    if (d != null && forced == null && (step == ccue.ui.PromptKit.Step.MOVE || step == ccue.ui.PromptKit.Step.CHOICE) && !board.holdPrompt(d)) {
+      boolean both = c.canAct(Side.TOP) && c.canAct(Side.BOTTOM);
+      if (ASK_KINDS.contains(d.kind) || (d.kind == Kind.PLAY_CARD && !both)) ask = g.historySize() + ":" + d.kind + ":" + d.side;
+    }
+    if (g.historySize() > 0) ccue.ui.PromptAttention.gameStarted("CCN", Integer.toHexString(g.firstAction().hashCode()));
+    attention.waiting(ask);
     // the finish button: what is given up while units can still act
     if (d != null && (d.kind == Kind.MOVE || d.kind == Kind.COMBAT) && c.canAct(d.side)) {
       int left = 0;
@@ -2222,7 +2241,10 @@ public final class GamePanel extends JPanel {
           if (highlightTac != null && o.contains(":") && !skipChoice && !honor && !bare(o).split(":")[1].equals(highlightTac.name())) continue;   // a card clicked: its targets only
           if (skipChoice) { skips.add(o); continue; }   // the "skip pauses" choices: one small menu after the others
           if (tablePace() && rollAnswer(o)) { countButtons(); continue; }   // the board game's pace: the roll is its count
-          JButton rb = button(respondLabel(g, d, o), () -> { highlightTac = null; act(new Action(Action.Type.RESPOND, o)); }, !o.equals("NONE") && !o.equals("PASS") && !(o.equals("SEEN") && !"prompt.squareFirst".equals(d.msg == null ? null : d.msg.key)) && !o.equals("HTL_WAIT"));
+          // Continue is the step's way on (Go, green) when nothing else can be chosen (Mark, 22 Dec 2026: the eye needs
+          // somewhere to land; it was a hollow Decline button, so a defender's pause had no green button at all)
+          boolean onlyWay = o.equals("NONE") && plainPause(d) && opts.stream().allMatch(x -> x.equals("NONE") || x.startsWith("NONE:"));
+          JButton rb = button(respondLabel(g, d, o), () -> { highlightTac = null; act(new Action(Action.Type.RESPOND, o)); }, onlyWay || !o.equals("NONE") && !o.equals("PASS") && !(o.equals("SEEN") && !"prompt.squareFirst".equals(d.msg == null ? null : d.msg.key)) && !o.equals("HTL_WAIT"));
           spend(rb, tacOf(o));
         }
         // Confirmed rolls: change of mind before Ready: the attack taken back (Undo to before it, its cards back in the hand)
