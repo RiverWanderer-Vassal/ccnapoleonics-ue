@@ -711,6 +711,15 @@ public final class V4Replay {
     g.steerHandCard = hand -> { for (Iterator<Card> it = handPicks.iterator(); it.hasNext(); ) { Card c = it.next(); if (hand.contains(c)) { it.remove(); return c; } } return null; };
     if (known != null) {   // the game so far is given (the live bridge): only the turns begun after its last step are read
       res.turnStart = new ArrayList<>(known); res.turnStartStep = knownStep; res.turnStartQueue = 0;
+      // the deal's discard (Napoleon's extra card) still open when the bridge began: the log's discard, else wait for it
+      for (int k = 0; k < 10 && g.decision() != null; k++) {
+        Decision d = g.decision(); if (d.msg == null || !"prompt.dealDiscard".equals(d.msg.key)) break;
+        Action a = dealDiscard(d);
+        if (a == null) { res.waiting = "the deal's discard"; break; }
+        String head = ueQueue.peekFirst();
+        if (head != null && head.equals(a.encode())) { ueQueue.pollFirst(); res.queueUsed++; }
+        if (!tryApply(a)) break;
+      }
       int prevTo = knownStep;
       for (Turn t : turns) {
         if (t.from <= knownStep) continue;
@@ -776,7 +785,7 @@ public final class V4Replay {
       g.apply(new Action(Action.Type.CONCEDE, args.toArray(new String[0])));
     } else g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
     // pre-battle steps (Mother Russia and the like): answered as passively as the rules allow
-    for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = dealDiscard(g.decision()); if (a == null) a = motherRussia(g.decision(), mrAt); if (a == null) a = guerrillaSection(g.decision()); if (a == null) a = passive(g.decision()); if (System.getProperty("v4.dealdbg") != null) System.out.println("      pre-battle " + g.decision().kind + " " + (g.decision().msg == null ? "" : g.decision().msg.key) + " " + g.decision().side + " -> " + a); if (a == null || !tryApply(a)) break; }
+    for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = dealDiscard(g.decision()); if (a == null && live && g.decision().msg != null && "prompt.dealDiscard".equals(g.decision().msg.key)) break;   /* (a live room: the player's own discard, still to come) */ if (a == null) a = motherRussia(g.decision(), mrAt); if (a == null) a = guerrillaSection(g.decision()); if (a == null) a = passive(g.decision()); if (System.getProperty("v4.dealdbg") != null) System.out.println("      pre-battle " + g.decision().kind + " " + (g.decision().msg == null ? "" : g.decision().msg.key) + " " + g.decision().side + " -> " + a); if (a == null || !tryApply(a)) break; }
     if (dealStep > 0 && !turns.isEmpty()) before = turns.get(0).cardStep > 0 ? turns.get(0).cardStep - 1 : before;   // (the hands once the deal's discards are made)
     // a room's game under way: the position brought over whole, as the room's game has it (units, banners, hands, the
     // discard pile and so the draw deck, the side on turn), so the cards drawn from here on are cards v4's deck holds
@@ -1011,8 +1020,13 @@ public final class V4Replay {
     boolean ok = true;
     if (t.mid) { }   // rejoined inside the turn: its card was played before the log began
     else if (ueSide != null && t.side == ueSide) {   // the bridge: the UE player's own turn, as UE played it (the card first)
-      Decision dc = g.decision();
-      if (dc != null && dc.kind == Decision.Kind.PLAY_CARD && dc.side == ueSide) ok = fromQueue(t, dc);
+      // (Epic: a Courier Rack card taken first, then the hand card: both plays from the queue)
+      int turn0 = g.turnNumber();
+      for (int k = 0; k < 3 && ok && res.waiting == null; k++) {
+        Decision dc = g.decision();
+        if (dc == null || dc.kind != Decision.Kind.PLAY_CARD || dc.side != ueSide || k > 0 && g.turnNumber() != turn0) break;
+        ok = fromQueue(t, dc);
+      }
     }
     else if (t.card == null && open) ok = false;   // the turn has only begun: its card is not on the table yet
     else if (t.card == null) { note("no Command card played in the log"); ok = false; }
@@ -1096,6 +1110,7 @@ public final class V4Replay {
     Decision d = g.decision();
     if (d != null && d.kind == Decision.Kind.CHOOSE_CARD && d.msg != null && "prompt.rackCard".equals(d.msg.key)) {
       Card pick = r != null && d.cards.contains(r) ? r : null;
+      if (r == null && open) { res.waiting = "v4 " + d.kind; stopped = true; return false; }   // (a live room: the rack card still to come)
       if (pick == null) { correction("the Courier Rack card goes to another section than the hand card", r == null ? "none played" : r.title); pick = d.cards.isEmpty() ? null : d.cards.get(0); }
       if (pick == null) return false;
       return tryApply(withSec(new Action(Action.Type.CHOOSE_CARD, pick.name()), pick, s, pick == r ? t.rackPlace : null));
@@ -2448,6 +2463,8 @@ public final class V4Replay {
       int d = want - g.banners(sd);
       // (temporary objectives: players move the track when they see it, the rules at the turn's start: synced, not noted)
       boolean temp = false; for (Scenario.Objective o : g.scenario.objectives) temp |= !o.permanent;
+      // (the bridge: the rules' count stands; a temporary objective's banner the players have not moved yet is no slip)
+      if (temp && ueSide != null) continue;
       if (d != 0 && quiet(override("BANNER", sd.name(), String.valueOf(d))) && !temp) note("banners " + sd + " " + (d > 0 ? "+" : "") + d + " to the log's " + want);
     }
   }

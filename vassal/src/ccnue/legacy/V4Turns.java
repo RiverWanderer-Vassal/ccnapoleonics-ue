@@ -222,8 +222,10 @@ public final class V4Turns {
     for (VassalSave.Piece p : save.pieces.values()) {
       if (!MAIN.equals(p.map)) continue;
       String bn = p.basicName(); if (bn.endsWith(" VB Slot")) continue;
-      CcnLegacy.Old o = bn.endsWith(" VP") ? null : CcnLegacy.unit(p);
-      if (!bn.endsWith(" VP") && o == null) continue;
+      // (a banner counter: v4's " VP", Epic v4's "<nation> Victory Banner", the banners a scenario starts with)
+      boolean vb = bn.endsWith(" VP") || bn.endsWith(" Victory Banner");
+      CcnLegacy.Old o = vb ? null : CcnLegacy.unit(p);
+      if (!vb && o == null) continue;
       for (int k = 0; k < slots.size(); k++) if (Math.abs(slots.get(k)[0] - p.x) < 44 && Math.abs(slots.get(k)[1] - p.y) < 30) {
         if (o != null && o.leader && side.get(k).equals(o.side)) break;   // a Leader off the battlefield on his own side's track: no banner
         n.merge(side.get(k), 1, Integer::sum); break;

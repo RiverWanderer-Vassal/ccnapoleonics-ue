@@ -302,7 +302,7 @@ public final class CcnLegacy {
       String trackOf = null;
       for (int i = 0; i < slots.size(); i++) if (Math.abs(slots.get(i)[0] - p.x) < 44 && Math.abs(slots.get(i)[1] - p.y) < 30) trackOf = slotSide.get(i);
       String bn = p.basicName();
-      if (trackOf != null && bn.endsWith(" VP")) { banners.merge(sideOf.apply(trackOf), 1, Integer::sum); continue; }   // an objective's banner
+      if (trackOf != null && (bn.endsWith(" VP") || bn.endsWith(" Victory Banner"))) { banners.merge(sideOf.apply(trackOf), 1, Integer::sum); continue; }   // an objective's banner (Epic v4: "<nation> Victory Banner")
       Old o = unit(p);
       if (o == null) continue;
       if (trackOf != null) { o.track = trackOf; banners.merge(sideOf.apply(trackOf), 1, Integer::sum); olds.add(o); continue; }
