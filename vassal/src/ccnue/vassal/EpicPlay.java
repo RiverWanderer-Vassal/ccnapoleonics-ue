@@ -204,7 +204,8 @@ public class EpicPlay extends V4Play {
       if (cn.equals(want)) { counter = q; break; }
       if (cn.equals("FLG") && counter == null) counter = q;
     }
-    if (counter == null && unit != null && String.valueOf(p.blocks).equals(String.valueOf(unit.getProperty("Strength")))) {   // Epic v4 applied it itself ("All Mother Russia results have been applied automatically")
+    boolean exact = counter != null && want.equals(String.valueOf(counter.getProperty("custom_Name")));
+    if (!exact && unit != null && String.valueOf(p.blocks).equals(String.valueOf(unit.getProperty("Strength")))) {   // Epic v4 applied it itself ("All Mother Russia results have been applied automatically"): the flag is for another unit
       shownBlocks.put(p.id, p.blocks); debug("Mother Russia: Epic v4 already gave " + p.label() + " its block"); return;
     }
     if (counter == null && m.key.equals("log.motherRussiaCossack")) {

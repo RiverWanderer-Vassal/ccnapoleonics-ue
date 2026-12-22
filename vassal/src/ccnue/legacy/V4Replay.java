@@ -495,6 +495,10 @@ public final class V4Replay {
   /** Applied if the engine takes it, silently refused if not. */
   boolean quiet(Action a) { try { g.apply(a); return true; } catch (RuntimeException e) { return false; } }
   boolean tryApply(Action a) {
+    if (System.getProperty("v4.watch") != null) { Piece w = g.piece(Integer.getInteger("v4.watch")); Hex before = w == null ? null : w.hex; Decision wd = g.decision(); String wk = wd == null ? "-" : wd.kind + " " + (wd.msg == null ? "" : wd.msg.key) + " " + wd.side + " " + wd.pieces; boolean ok = tryApply0(a); if (w != null && !java.util.Objects.equals(before, w.hex)) System.out.println("    WATCH #" + w.id + " " + before + " -> " + w.hex + " by " + a.encode() + " ok " + ok + " at " + wk); return ok; }
+    return tryApply0(a);
+  }
+  boolean tryApply0(Action a) {
     if (System.getProperty("v4.replaycheck") != null && !replayChecked) {
       Game r = new Game(g.scenario, new Random(0)); List<String> h = g.encodedHistory();
       for (int i = 0; i < h.size(); i++) try { r.applyRecorded(Action.decode(h.get(i))); } catch (RuntimeException e) {
@@ -930,7 +934,7 @@ public final class V4Replay {
   final Set<int[]> marchUsed = Collections.newSetFromMap(new IdentityHashMap<>());
   void playTurn(Turn t) {
     int corr0 = corrections, unl0 = unlogged, note0 = res.notes.size(); excessTurn = excess; msgTurn = g.logMsgs().size(); wasOrdered.clear(); underFights.clear(); for (Side sd : Side.values()) trackTurn.put(sd, Arrays.asList(g.squareTrack(sd)));
-    if (log.epic && System.getProperty("v4.rackdbg") != null) System.out.println("    rack T" + t.number + " " + t.v4side + " from " + t.from + ": UE " + g.rack() + " log " + log.rackAt(t.from) + "\n      tacs UE T" + g.tacticianHand(Side.TOP) + " B" + g.tacticianHand(Side.BOTTOM) + "\n      log " + log.handAt("Allies", t.from) + " / " + log.handAt("French", t.from));
+    if (log.epic && System.getProperty("v4.rackdbg") != null) System.out.println("    rack T" + t.number + " " + t.v4side + " from " + t.from + ": UE " + g.rack() + " log " + log.rackAt(t.from) + "\n      UE T" + g.hand(Side.TOP) + g.tacticianHand(Side.TOP) + " B" + g.hand(Side.BOTTOM) + g.tacticianHand(Side.BOTTOM) + "\n      log " + log.handAt("Allies", t.from) + " / " + log.handAt("French", t.from));
     // steps the turn opens with before its card (a reply still owed, a start-of-turn choice): answered from the log
     for (int k = 0; k < 30 && g.phase() != Game.Phase.OVER && !t.mid; k++) {
       Decision d0 = g.decision(); if (d0 == null || d0.kind == Decision.Kind.PLAY_CARD) break;
@@ -1440,7 +1444,7 @@ public final class V4Replay {
         }
         {   // Elan and the like: the units the log orders, most wanted first
           int best = -1, bw = 0;
-          for (int id : d.pieces) { int w = wanted(t, g.piece(id)); if (w > bw) { bw = w; best = id; } }
+          for (int id : d.pieces) { int w = wanted(t, g.piece(id)); if (w > bw && !marchMarked(t, g.piece(id))) { bw = w; best = id; } }   // (a unit a March Move star orders waits for the stars)
           if (best >= 0) return new Action(Action.Type.SELECT_PIECE, String.valueOf(best));
           if (g.phase() == Game.Phase.ORDER && d.canDecline) return new Action(Action.Type.DECLINE);
         }
@@ -1448,7 +1452,13 @@ public final class V4Replay {
         return null;
       }
       case CHOOSE_CARD: {   // Scout: the card the log kept (the one that came to the hand from the board)
-        for (V4Turns.CardMove c : log.cards) if (c.step >= t.from && c.step <= t.to && c.toHand() && "Main Map".equals(c.fromMap)) {
+        if (d.msg != null && "prompt.scoutDiscard".equals(d.msg.key)) {   // Napoleon's Scout (Iconic): the card the log discards from the hand after the draw
+          for (V4Turns.CardMove c : log.cards) if (c.step >= t.from && c.step <= t.to + 3 && c.cardType.equals("Command") && v4side(d.side).equals(V4Turns.handSide(c.fromMap)) && c.toDeck != null && c.toDeck.contains("Discard")) {
+            Card k = card(c.name); if (k != null && d.cards.contains(k)) return new Action(Action.Type.CHOOSE_CARD, k.name());
+          }
+          return null;
+        }
+        for (V4Turns.CardMove c : log.cards) if (c.step >= t.from && c.step <= t.to && c.toHand() && ("Main Map".equals(c.fromMap) || (c.fromMap != null && c.fromMap.contains("Scout")))) {   // (Epic v4: from the side's Scout Draw window)
           Card k = card(c.name); if (k != null && d.cards.contains(k)) return new Action(Action.Type.CHOOSE_CARD, k.name());
         }
         return null;
@@ -1566,6 +1576,7 @@ public final class V4Replay {
     String v = v4.get(p.id); if (v == null) return 0;
     V4Turns.Unit u = log.units.get(v);
     Hex from = u.hexAt(t.from - 1), end = u.hexAt(t.moveEnd);
+    if (p.isLeader()) { int dm = defaultMoveStep(t, p, null); if (dm > 0 && dm <= t.moveEnd) end = u.hexAt(dm - 1); }   // a Tactician card's default action moves him, not an order
     boolean moved = from != null && (end != null ? !from.equals(end) : exits(t, p));
     boolean attacked = false;
     for (Fight f : t.fights) if (f.attack.hex != null && !f.bonus && f.attack.hex.equals(u.hexAt(f.from)) && !p.isLeader()) attacked = true;
@@ -1575,6 +1586,8 @@ public final class V4Replay {
         if (from != null) for (Piece q : g.pieces()) if (q.side == p.side && !q.isLeader() && q.hex != null && from.equals(logHex(q, t.from - 1)) && !from.equals(logHex(q, t.moveEnd)) && logHex(q, t.moveEnd) != null) return 1;
         return 0;
       }
+      // a Leader with a unit a March Move star orders moves on that unit's order
+      for (Piece q : g.pieces()) if (q.side == p.side && !q.isLeader() && q.hex != null && from.equals(logHex(q, t.from - 1)) && marchMarked(t, q)) return 0;
       // a Leader who went with a unit needs no order of his own
       for (Piece q : g.pieces()) if (q.side == p.side && !q.isLeader() && q.hex != null && from.equals(logHex(q, t.from - 1)) && end.equals(logHex(q, t.moveEnd))) return 0;
       return 1;
@@ -1684,6 +1697,14 @@ public final class V4Replay {
     EnumSet<Board.Flank> f = g.board.flanks(p.hex, p.side);
     return f.contains(Board.Flank.valueOf(a)) && f.contains(Board.Flank.valueOf(b)) ? 1 : 0;
   }
+  /** Epic, the first of two cards giving orders: a unit only the second card's section holds waits for that card. */
+  boolean laterCard(Piece p) {
+    Card[] ec = g.epicCards(); if (ec == null || ec.length < 2 || ec[1] == null || p.hex == null || g.epicCardNow() != 0) return false;
+    String a = g.epicPlace(0), b = g.epicPlace(1);
+    if (b == null || b.equals("CIC") || b.equals(a)) return false;
+    EnumSet<Board.Flank> f = g.board.flanks(p.hex, p.side);
+    return f.contains(Board.Flank.valueOf(b)) && (a == null || a.equals("CIC") || !f.contains(Board.Flank.valueOf(a)));
+  }
   Action order0(Turn t, Decision d, Set<String> refused) {
     // Take Command: the Leader the log moves is ordered first (his order brings the units near him)
     if (t.card != null && t.card.isTakeCommand()) {
@@ -1705,7 +1726,7 @@ public final class V4Replay {
     // use, while a piece the log moves waits unordered: take one back, so the spare order can go where the log used it
     {
       List<Piece> waiting = new ArrayList<>();
-      for (Piece p : g.pieces()) if (p.side == t.side && p.hex != null && !p.gone && !p.ordered && wanted(t, p) > 0) waiting.add(p);
+      for (Piece p : g.pieces()) if (p.side == t.side && p.hex != null && !p.gone && !p.ordered && wanted(t, p) > 0 && !marchMarked(t, p) && !laterCard(p)) waiting.add(p);
       if (log.epic) waiting.sort(Comparator.comparingInt(this::epicShared));
       if (!waiting.isEmpty()) {
         for (Piece q : g.pieces()) {
@@ -1726,14 +1747,14 @@ public final class V4Replay {
     Card[] ec = log.epic ? g.epicCards() : null;
     if (ec != null && ec.length > 1 && ec[1] != null) ids.sort(Comparator.comparingInt(id -> epicShared(g.piece(id))));
     for (int sh = 0; sh <= 1; sh++) for (int want = 4; want >= 1; want--) for (int id : ids) {
-      Piece p = g.piece(id); if (p.ordered) continue;
+      Piece p = g.piece(id); if (p.ordered || marchMarked(t, p) || laterCard(p)) continue;
       if (wanted(t, p) != want || epicShared(p) != sh) continue;
       Action x = new Action(Action.Type.ORDER, String.valueOf(id));
       if (!refused.contains(x.encode())) { tentative.add(x.encode()); return x; }
     }
     // the orders the card gives are used up (or wanted no more): a Leader Bonus Orders the log played gives one more
     boolean more = false; List<Piece> want = new ArrayList<>();
-    for (Piece p : g.pieces()) if (p.side == t.side && p.hex != null && !p.ordered && wanted(t, p) > 0) { more = true; want.add(p); }
+    for (Piece p : g.pieces()) if (p.side == t.side && p.hex != null && !p.ordered && wanted(t, p) > 0 && !marchMarked(t, p) && !laterCard(p)) { more = true; want.add(p); }
     // Take Command: a unit the log leaves still links the chain to a unit it moves or battles with (the order it uses)
     if (more && t.card != null && t.card.isTakeCommand()) {
       for (int id : d.pieces) {
@@ -1784,6 +1805,8 @@ public final class V4Replay {
         Hex off = null; for (Hex h : r.keySet()) if (!g.board.onBoard(h) && (off == null || r.get(h) < r.get(off))) off = h;
         if (off != null) want = off;
       }
+      // a Leader moved for a Tactician card's default action (the card discarded right after): that move comes then
+      if (p.isLeader()) { int dm = defaultMoveStep(t, p, null); if (dm > 0) want = logHex(p, dm - 1); }
       // a Leader the log moved only after the turn's end (the UE-made logs move him then): his move
       if (p.isLeader() && want != null && want.equals(p.hex)) { Hex a = logHex(p, t.endAct), z = logHex(p, t.to); if (want.equals(a) && z != null && !z.equals(a)) want = z; }
       if (want != null && want.equals(p.hex) && p.inSquare() && !p.isLeader()) {   // ordered out of square where it stands (its card back to the hand)
@@ -2023,6 +2046,28 @@ public final class V4Replay {
     return null;
   }
 
+  /** The step at which the log moves Leader p for a Tactician card's default action (the move made just before the card
+   *  is discarded from the hand unplayed; card c, or any), else -1. */
+  /** Epic v4: one of the turn's March Move stars lies on this unit (V4Turns.marchMarks): the star orders it, not the card. */
+  boolean marchMarked(Turn t, Piece p) {
+    if (p.isLeader()) return false;
+    String v = v4.get(p.id); V4Turns.Unit u = v == null ? null : log.units.get(v); if (u == null) return false;
+    for (int[] mk : log.marchMarks) { if (mk[0] < t.from || mk[0] > t.to) continue; Hex h = u.hexAt(mk[0]); if (h != null && h.c == mk[1] && h.r == mk[2]) return true; }
+    return false;
+  }
+  int defaultMoveStep(Turn t, Piece p, V4Turns.CardMove only) {
+    String v = v4.get(p.id); V4Turns.Unit u = v == null ? null : log.units.get(v); if (u == null) return -1;
+    for (V4Turns.CardMove c : log.cards) {
+      if (only != null && c != only) continue;
+      if (c.step < t.from || c.step > t.to || !c.cardType.equals("Tactician") || !v4side(p.side).equals(V4Turns.handSide(c.fromMap)) || c.toDeck == null || !c.toDeck.contains("Discard")) continue;
+      boolean played = false; for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY && e.step >= c.step - 2 && e.step <= c.step && c.name.equals(e.what)) played = true;
+      if (played || tactician(c.name) == null) continue;
+      int found = -1;
+      for (int[] r : u.track) if (r[0] >= c.step && r[0] <= c.step + 3 && r[0] >= t.from && r[0] <= t.to) { Hex was = u.hexAt(r[0] - 1); if (was != null && r[1] != 0 && (was.c != r[1] || was.r != r[2])) found = r[0]; }
+      if (found > 0) return found;
+    }
+    return -1;
+  }
   /** The step of the first Tactician card the log discards from this side's hand for its default action that is still to
    *  come and offered now (MAX_VALUE if none). */
   int pendingDefault(Turn t, Decision d) {
@@ -2095,7 +2140,7 @@ public final class V4Replay {
         for (String o : d.options) {
           if (!o.startsWith("DEFAULT:" + tc.name() + ":")) continue;
           int id = Integer.parseInt(o.substring(o.lastIndexOf(':') + 1)); Piece l = g.piece(id);
-          Hex a = l.hex, b = logHex(l, t.to); int sc = b != null && a != null && !a.equals(b) ? 2 : 0;
+          Hex a = l.hex, b = logHex(l, t.to); int sc = defaultMoveStep(t, l, c) > 0 ? 3 : b != null && a != null && !a.equals(b) ? 2 : 0;
           if (sc > score) { score = sc; best = o; }
         }
         if (best != null) { usedDefaults.add(c); return new Action(Action.Type.RESPOND, best); }
