@@ -9,6 +9,9 @@
   designer's updated cards and a battle's own options; the lessons point to the buttons first and no longer mention
   GitHub. The army variants lesson is split: Late War Spanish on Day 2, Suvorov Russians on Day 3 (Mark: "hold
   mentiond of Suvorov until the Russian expansion!").
+- The designer's updated cards: Day 1 teaches the Short Supply Command card only; Day 6 (Generals, Marshals &
+  Tacticians) has a new lesson for the two updated Tactician cards and Custom (Mark: "In base game - do this for
+  Command card short Supply only. Revisit for exp 5").
 - Lesson texts from the server are used only when written for this version or later, so an older set never covers
   the module's own.
 
