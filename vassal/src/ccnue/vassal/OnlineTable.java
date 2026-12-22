@@ -132,6 +132,13 @@ final class OnlineTable {
       if (then != null) SwingUtilities.invokeLater(then);
     });
   }
+  /** Called once when a second player comes into the host's room (the 12 Days alpha takes down its Discord ask). */
+  static volatile Runnable someoneJoined;
+  /** The room this player hosts now, or null. */
+  static String hostedRoom() {
+    try { ChatServerConnection s = server(); Room r = s == null || !s.isConnected() ? null : s.getRoom();
+      return r == null || r.getName() == null || lobby(r) || !mine(r) ? null : r.getName(); } catch (RuntimeException e) { return null; }
+  }
   /** The host's room, with the players in it as they come; closing it leaves the room open. */
   static void waiting(Component owner, String name) {
     if (ccue.ui.OneWindow.front("ccn.online.waiting")) return;   // one window of each kind (core standards)
@@ -146,6 +153,7 @@ final class OnlineTable {
       ChatServerConnection s = server(); who.clear();
       Room r = s == null ? null : s.getRoom();
       if (r != null) for (Player pl : r.getPlayerList()) who.addElement(pl.getName());
+      Runnable sj = someoneJoined; if (who.size() > 1 && sj != null) sj.run();   // runs once: it clears its own ask
     };
     fill.run();
     Timer t = new Timer(1500, e -> fill.run()); t.start();

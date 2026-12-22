@@ -148,6 +148,74 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (!texts.isEmpty()) ccnue.engine.LessonGame.override = texts::get;
   }
   /** Asks the server for newer lesson texts (off the event thread). */
+  // ---- "Anyone up for a game?" (Mark, 22 Dec 2026: "build it now, we can always disable it if there are problems"):
+  // the service posts the ask in one channel of the games server; it comes down when someone joins this player's game
+  // (OnlineTable.someoneJoined), when they take it down or ask again, or after two hours.
+  /** Whether the service offers asking (its off switch: /alpha/status "lfg"). */
+  static boolean alphaAskOn() {
+    ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
+    return st != null && st.name != null && st.json != null && st.json.matches("(?s).*\"lfg\"\\s*:\\s*true.*");
+  }
+  private static volatile boolean alphaAsked;
+  private static String jsonStr(String v) {
+    StringBuilder b = new StringBuilder("\"");
+    for (char c : String.valueOf(v).toCharArray()) { if (c == '"' || c == '\\') b.append('\\').append(c); else if (c < 0x20) b.append(String.format("\\u%04x", (int) c)); else b.append(c); }
+    return b.append('"').toString();
+  }
+  /** POSTs to the service's /alpha/<path>; the status code, or -1 when it could not be reached. */
+  private static int alphaPost(String path, String fields) {
+    try {
+      String secret = ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current());
+      String body = "{\"module\":\"CCNue\",\"secret\":" + jsonStr(secret) + fields + "}";
+      return java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(5)).build().send(
+          java.net.http.HttpRequest.newBuilder(java.net.URI.create(ccue.vassal.DiceService.url.replaceAll("/+$", "") + "/alpha/" + path))
+              .timeout(java.time.Duration.ofSeconds(20)).header("content-type", "application/json").POST(java.net.http.HttpRequest.BodyPublishers.ofString(body)).build(),
+          java.net.http.HttpResponse.BodyHandlers.discarding()).statusCode();
+    } catch (Exception e) { LOG.info("CCNue: alpha: " + path + ": " + e.getMessage()); return -1; }
+  }
+  /** The window: which battle (an open day's, or any), which side, a note; Post, or take the last ask down. */
+  static void alphaAsk(java.awt.Component near) {
+    ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
+    if (st == null || st.name == null) { JOptionPane.showMessageDialog(near, I18n.t("ui.lfg.signIn"), I18n.t("ui.lfg.title"), JOptionPane.INFORMATION_MESSAGE); return; }
+    List<String[]> battles = new ArrayList<>(); battles.add(new String[]{ I18n.t("ui.lfg.any"), "", "0" });
+    for (int i = 1; i < st.steps.size(); i++) { ccue.vassal.AlphaDays.Step s = st.steps.get(i); if (!s.open) continue;
+      for (String c : s.scenarios) { String n = alphaScenarioName(c); battles.add(new String[]{ I18n.t("ui.lfg.dayBattle", i, n), n, String.valueOf(i) }); } }
+    JComboBox<String> battle = new JComboBox<>(battles.stream().map(b -> b[0]).toArray(String[]::new));
+    if (battles.size() > 1) battle.setSelectedIndex(battles.size() - 1);   // the newest day's battle first
+    String[][] sides = { { I18n.t("ui.lfg.either"), "" }, { ccnue.ui.ScenarioBrowser.sideText(ccnue.ui.ScenarioBrowser.FRENCH), "the French" }, { ccnue.ui.ScenarioBrowser.sideText(ccnue.ui.ScenarioBrowser.ALLIES), "the Allies" } };
+    JComboBox<String> side = new JComboBox<>(java.util.Arrays.stream(sides).map(x -> x[0]).toArray(String[]::new));
+    JTextField note = new JTextField(30);
+    ((javax.swing.text.AbstractDocument) note.getDocument()).setDocumentFilter(new javax.swing.text.DocumentFilter() {
+      @Override public void replace(FilterBypass fb, int o, int l, String t, javax.swing.text.AttributeSet a) throws javax.swing.text.BadLocationException {
+        if (t != null && fb.getDocument().getLength() - l + t.length() > 140) t = t.substring(0, Math.max(0, 140 - fb.getDocument().getLength() + l)); super.replace(fb, o, l, t, a); }
+    });
+    JPanel p = new JPanel(new java.awt.GridBagLayout()); java.awt.GridBagConstraints g = new java.awt.GridBagConstraints();
+    g.gridx = 0; g.gridy = 0; g.gridwidth = 2; g.anchor = java.awt.GridBagConstraints.WEST; g.insets = new java.awt.Insets(0, 0, 10, 0);
+    JLabel intro = new JLabel("<html><div style='width:340px'>" + I18n.t("ui.lfg.intro") + "</div></html>"); p.add(intro, g);
+    g.gridwidth = 1; g.insets = new java.awt.Insets(3, 0, 3, 8);
+    String[] labels = { "ui.lfg.battle", "ui.lfg.side", "ui.lfg.note" }; java.awt.Component[] fields = { battle, side, note };
+    for (int i = 0; i < 3; i++) { g.gridy = i + 1; g.gridx = 0; g.fill = java.awt.GridBagConstraints.NONE; p.add(new JLabel(I18n.t(labels[i])), g);
+      g.gridx = 1; g.fill = java.awt.GridBagConstraints.HORIZONTAL; p.add(fields[i], g); }
+    String post = I18n.t("ui.lfg.post"), down = I18n.t("ui.lfg.takeDown"), cancel = I18n.t("ui.panel.cancel");
+    Object[] opts = alphaAsked ? new Object[]{ post, down, cancel } : new Object[]{ post, cancel };
+    int k = JOptionPane.showOptionDialog(near, p, I18n.t("ui.lfg.title"), JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, opts, post);
+    if (k < 0 || opts[k] == cancel) return;
+    boolean off = opts[k] == down;
+    String[] b = battles.get(Math.max(0, battle.getSelectedIndex())); String sd = sides[Math.max(0, side.getSelectedIndex())][1];
+    String room = OnlineTable.hostedRoom();
+    String fields2 = off ? "" : ",\"battle\":" + jsonStr(b[1]) + ",\"day\":" + b[2] + ",\"side\":" + jsonStr(sd) + ",\"note\":" + jsonStr(note.getText().trim()) + (room == null ? "" : ",\"room\":" + jsonStr(room));
+    new Thread(() -> {
+      int code = alphaPost(off ? "lfg-off" : "lfg", fields2);
+      if (code == 200) alphaAsked = !off;
+      String msg = code == 200 ? I18n.t(off ? "ui.lfg.down" : room == null ? "ui.lfg.posted" : "ui.lfg.postedRoom") : code == 429 ? I18n.t("ui.lfg.tooSoon") : code == 403 ? I18n.t("ui.lfg.off") : I18n.t("ui.lfg.failed");
+      SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(near, "<html><div style='width:340px'>" + msg + "</div></html>", I18n.t("ui.lfg.title"), code == 200 ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE));
+    }, "ccnue-alpha-ask").start();
+  }
+  /** Someone joined this player's game: their ask comes down (quietly, in the background). */
+  static void alphaAskOff() {
+    if (!alphaAsked) return; alphaAsked = false;
+    new Thread(() -> alphaPost("lfg-off", ""), "ccnue-alpha-ask-off").start();
+  }
   static void alphaLessonsFetch() {
     try {
       java.io.File dir = ccue.vassal.AlphaDays.cacheDir("CCNue"), f = new java.io.File(dir, LESSONS_ZIP);
@@ -175,6 +243,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         ccue.vassal.AlphaAccess.days = alphaDays;
         ccue.vassal.AlphaAccess.daysHost = new AlphaDaysHost();
         ccnue.ui.LessonWindow.dayPlan = () -> alphaTutorials() ? alphaDayPlan() : null;
+        OnlineTable.someoneJoined = CCNUEModule::alphaAskOff;
         alphaLessonsFromCache();
         ccue.vassal.AlphaDays ad = alphaDays;   // a day's battles start once the service says it is open to this player
         ccnue.ui.ScenarioBrowser.dayOpen = d -> { ccue.vassal.AlphaDays.Status st = ad.last(); return st != null && st.open(d); };
@@ -200,7 +269,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static final class AlphaDaysHost implements ccue.vassal.AlphaAccess.DaysHost {
     public String title() { return I18n.t("ui.alpha.ccnTitle"); }
     public java.awt.Image banner() { return ccnue.ui.GmtBoxes.cover("box_base"); }
-    @Override public javax.swing.JComponent bannerPanel() { return ccnue.ui.ChristmasBanner.create(ALPHA_START); }
+    @Override public javax.swing.JComponent bannerPanel() { return ccnue.ui.ChristmasBanner.create(ALPHA_START, CCNUEModule::alphaAsk, CCNUEModule::alphaAskOn); }
     public String scenarioName(String code) {
       String n = alphaScenarioName(code);
       return code.startsWith("EPIC") && !n.toLowerCase(java.util.Locale.ROOT).startsWith("epic") ? "Epic " + n : n;
@@ -315,7 +384,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.478";
+  public static final String VERSION = "0.1.479";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
