@@ -722,6 +722,8 @@ public final class Game {
   public Card epicEndAs(int i) { return Epic.endAs(this, i); }
   /** The Epic card now giving its orders (0 or 1), -1 outside the order phase (for the Epic v4 log reader). */
   public int epicCardNow() { return epicIdx; }
+  /** Is this unit one of the troop types a tactic card orders (Bayonet Charge: infantry)? */
+  public static boolean tacticFor(Card c, Piece p) { return Orders.tacticType(c, p); }
   /** EPIC_ONEPASS (Mark, Epic Medellín, 17 Dec 2026): a card's section is given with it, and the Courier Rack card may come first. */
   public boolean epicOnePass() { return Epic.onePass(this); }
   /** The Courier Rack cards the side on turn may take before playing from its hand (EPIC_ONEPASS), else empty. */
@@ -1179,6 +1181,8 @@ public final class Game {
   public transient java.util.function.Supplier<Face> steerDie;
   public transient java.util.function.Supplier<Card> steerCard;
   public transient java.util.function.Supplier<Tactician> steerTac;
+  /** As steerTac, told the side that draws (the Epic v4 reader: each side's draws in the log's order for that side); null: steerTac. */
+  public transient java.util.function.Function<Side, Tactician> steerTacFor;
   /** The card a random pick from a hand takes (a square's card, a card lost at random), where the log shows it. */
   public transient java.util.function.Function<List<Card>, Card> steerHandCard;
   /** A random card's place in a hand (steered where the log names the card). */
@@ -1191,7 +1195,7 @@ public final class Game {
   public int attackDiceAgainst(Piece a, Hex th) { return Combat.diceVs(this, a, a.hex, th, Board.distance(a.hex, th) == 1, true); }
   /** A steered game records every random number in its actions' rolls (none from a seed), in the order they were drawn,
    *  so steered and random values replay in step. */
-  boolean steering() { return steerDie != null || steerCard != null || steerTac != null || steerHandCard != null; }
+  boolean steering() { return steerDie != null || steerCard != null || steerTac != null || steerTacFor != null || steerHandCard != null; }
   /** The action being applied still has recorded randomness to give (a replay): steering waits. */
   private boolean recordedLeft() { return current != null && current.rollCursor < current.rolls.size(); }
   /** A random number below n that steering chose (v), recorded in the action. */
@@ -1779,7 +1783,7 @@ public final class Game {
   void drawTactician(Side s, String seat) {
     if (tacDeck.isEmpty()) { tacDeck.addAll(tacDiscard); tacDiscard.clear(); }
     if (tacDeck.isEmpty()) return;
-    int ti = -1; if (steerTac != null && !recordedLeft()) { Tactician w = steerTac.get(); if (w != null) ti = tacDeck.indexOf(w); }
+    int ti = -1; if ((steerTac != null || steerTacFor != null) && !recordedLeft()) { Tactician w = steerTacFor != null ? steerTacFor.apply(s) : steerTac.get(); if (w != null) ti = tacDeck.indexOf(w); }
     addTac(s, tacDeck.remove(ti >= 0 ? steered(tacDeck.size(), ti) : rand(tacDeck.size())), seat);
   }
 

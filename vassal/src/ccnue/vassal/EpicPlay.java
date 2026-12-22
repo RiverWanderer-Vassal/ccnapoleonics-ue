@@ -351,7 +351,7 @@ public class EpicPlay extends V4Play {
   void discardDealt(Side s, Card c) throws Exception {
     as(s); showHand(s);
     GamePiece card = cardIn(handMap(s), c);
-    if (card != null && keyNamed(card, "Discard") == null && keyNamed(card, "Discard & End Turn") != null) { key(card, "Discard & End Turn"); waitQuiet(500); return; }   // Napoleon's Scout
+    if (card != null && keyNamed(card, "Discard & End Turn") != null) { key(card, "Discard & End Turn"); waitQuiet(500); return; }   // Napoleon's Scout (its End Turn waits for it)
     if (card == null || keyNamed(card, "Discard") == null) { problem("the deal's discard: no " + c.title + " to discard in v4's " + v4side.get(s) + " Hand" + (card == null ? "" : " (" + describeKeys(card) + ")")); return; }
     key(card, "Discard"); waitQuiet(500);
   }
@@ -705,6 +705,29 @@ public class EpicPlay extends V4Play {
   @Override void otherMsg(Msg m) throws Exception {
     if (m.key.equals("log.motherRussiaBlock") || m.key.equals("log.motherRussiaMarker") || m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks")) { mrResult(m); return; }
     if (m.key.equals("log.guerrillaPlayed") && m.args.length > 1 && m.args[0] instanceof Side) guerrillaCounter((Side) m.args[0], m.args[1]);
+    if (m.key.equals("log.ironWill") && m.args.length > 1 && m.args[0] instanceof Side && m.args[1] instanceof Number) ironWill((Side) m.args[0], ((Number) m.args[1]).intValue());
+    if (m.key.equals("log.noQuarter") && m.args.length > 0 && m.args[0] instanceof Side) ironWill((Side) m.args[0], 1);
+  }
+  /** Iron Will counters spent (flags ignored beyond the free ones, Blücher's No Quarter): Epic v4's Iron Will Store plays
+   *  one with its "Play Counter" (Ctrl+P, while the fight's Attacker and Target are down), which takes one from the store
+   *  and lays the counter on the fight's hex, and the counter is then discarded, as v4's players click it away. */
+  void ironWill(Side s, int n) throws Exception {
+    if (bridgeSide != null && s != bridgeSide) return;   // the v4 player spends their own
+    as(s);
+    for (int k = 0; k < n; k++) {
+      GamePiece store = null;
+      for (GamePiece st : pieces(map(MAIN))) if ("Iron Will Store".equals(name(st)) && v4side.get(s).equals(String.valueOf(st.getProperty("Side")))) {
+        int left; try { left = Integer.parseInt(String.valueOf(st.getProperty("stockCnt"))); } catch (NumberFormatException e) { left = 1; }
+        if (left > 0) { store = st; break; }
+      }
+      if (store == null) { problem(v4side.get(s) + " spent an Iron Will counter but Epic v4 has none left in its store"); return; }
+      Set<String> before = new HashSet<>(); for (GamePiece p : pieces(map(MAIN))) before.add(p.getId());
+      stroke(store, 80, 130); waitQuiet(300);
+      GamePiece played = null; for (GamePiece p : pieces(map(MAIN))) if (!before.contains(p.getId()) && name(p).startsWith("Iron Will")) played = p;
+      debug("iron will: store " + store.getProperty("stockCnt") + " -> " + (played == null ? "nothing" : "counter at " + played.getPosition()));
+      if (played == null) { problem("Epic v4's Iron Will Store would not play a counter (" + describeKeys(store) + ")"); return; }
+      stroke(played, 68, 195); waitQuiet(300);
+    }
   }
   GamePiece gaCounter; boolean gaStopped;
   /** The counter comes from the store of the screen section where the targeted card lies (Epic v4's store plays only
@@ -897,7 +920,10 @@ public class EpicPlay extends V4Play {
     waitQuiet(1000);
     scoutChoice(s);
     if (scoutKept != null) scoutKeep(s, scoutKept);
-    if (napDiscard != null) { waitQuiet(500); discardDealt(s, napDiscard); waitQuiet(500); }
+    if (napDiscard != null) {   // Epic v4 holds its End of Turn (Tactician draws, the Courier Rack, the side switch) until the discard
+      waitQuiet(500); discardDealt(s, napDiscard); waitQuiet(500);
+      for (int i = 0; i < 40 && v4side.get(s).equals(String.valueOf(onEdt(() -> gm.getProperty("gActiveSide")))); i++) waitQuiet(250);
+    }
     if (DEBUG) onEdt(() -> {
       for (String d : new String[] { cmdDeck, tacDeck, "Discard Pile", tacDiscard }) { Deck dk = deck(d); debug("deck " + d + " " + (dk == null ? "?" : dk.getPieceCount())); }
       debug("gActiveSide=" + gm.getProperty("gActiveSide"));

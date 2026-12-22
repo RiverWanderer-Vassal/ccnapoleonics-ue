@@ -473,6 +473,8 @@ public final class V4Replay {
   final Deque<Face> dice = new ArrayDeque<>();
   /** The log's rolls in the dice queue: {dice, taken} each, front first. */
   final Deque<int[]> segs = new ArrayDeque<>();
+  /** Epic: the Tactician cards each side draws at the turn's end, in the log's order for that side. */
+  final Map<Side, Deque<Tactician>> sideTacs = new EnumMap<>(Side.class);
   int rollLeft = -1, excess;
   void take() { int[] h = segs.peekFirst(); if (h == null) return; h[1]++; if (h[1] >= h[0]) segs.pollFirst(); }
   void clearDice() { for (int[] h : segs) if (h[1] > 0 && h[0] > h[1]) excess += h[0] - h[1]; dice.clear(); segs.clear(); rollLeft = -1; }   // (a roll partly thrown: its other dice are excess)
@@ -705,6 +707,7 @@ public final class V4Replay {
     };
     g.steerCard = () -> wantCards.pollFirst();
     g.steerTac = () -> { Tactician w = wantTacs.pollFirst(); if (System.getProperty("v4.tacdbg") != null) System.out.println("      steerTac " + w + " left " + wantTacs); return w; };
+    if (log.epic) g.steerTacFor = sd -> { Deque<Tactician> q = sideTacs.get(sd); Tactician w = q != null && !q.isEmpty() ? q.pollFirst() : wantTacs.pollFirst(); if (System.getProperty("v4.tacdbg") != null) System.out.println("      steerTac " + sd + " " + w + " left " + wantTacs + " " + sideTacs); return w; };
     g.steerHandCard = hand -> { for (Iterator<Card> it = handPicks.iterator(); it.hasNext(); ) { Card c = it.next(); if (hand.contains(c)) { it.remove(); return c; } } return null; };
     if (known != null) {   // the game so far is given (the live bridge): only the turns begun after its last step are read
       res.turnStart = new ArrayList<>(known); res.turnStartStep = knownStep; res.turnStartQueue = 0;
@@ -784,7 +787,7 @@ public final class V4Replay {
     }
     syncUnits(before, "opening");
     boolean dealt = false; for (Side sd : Side.values()) dealt |= !g.hand(sd).isEmpty();
-    if (dealt) { wantCards.clear(); wantTacs.clear(); syncHands(before); }
+    if (dealt) { wantCards.clear(); wantTacs.clear(); sideTacs.clear(); syncHands(before); }
     res.turnStart = g.encodedHistory(); res.turnStartStep = turns.isEmpty() ? log.steps : turns.get(0).from - 1;
     int prevTo = res.turnStartStep;
     for (Turn t : turns) {
@@ -964,7 +967,7 @@ public final class V4Replay {
       res.skipped++; syncUnits(t.to, "turn skipped"); syncHands(t.to); res.turnLines.add("T" + t.number + " " + t.v4side + ": skipped"); return;
     }
     // the cards the log drew this turn, in the order it drew them, for the engine's draws
-    if (t != turns.get(0)) { wantCards.clear(); wantTacs.clear(); }   // (the first turn: the deal's cards first, if the game deals as the battle begins)
+    if (t != turns.get(0)) { wantCards.clear(); wantTacs.clear(); sideTacs.clear(); }   // (the first turn: the deal's cards first, if the game deals as the battle begins)
     // cards taken from a hand that were not played (a square's card, a card lost at random), in the log's order
     handPicks.clear();
     for (V4Turns.CardMove c : log.cards) if (c.step >= t.from && c.step <= t.to && c.cardType.equals("Command") && c.fromHand() && !c.toHand()) {
@@ -984,7 +987,12 @@ public final class V4Replay {
         if (v4side(t.side.other()).equals(V4Turns.handSide(c.toMap))) { if (fsBy(t, t.side.other())) other.add(k); }   // (any other draw of his in the turn: the players' own fix, made at the turn's end)
         else if (c.step >= t.endAct) late.add(k); else own.add(k);
       }
-      else { Tactician k = tactician(c.name); if (k == null) continue; if ((t.card == Card.ELAN || t.rackCard == Card.ELAN) && c.step >= t.endAct) elanTacs.add(new Object[] { sideOfHand(c.toMap), k }); else wantTacs.add(k); }
+      else {
+        Tactician k = tactician(c.name); if (k == null) continue;
+        Side to = sideOfHand(c.toMap);
+        if (log.epic && to != null && c.step >= t.endAct) { sideTacs.computeIfAbsent(to, x -> new ArrayDeque<>()).add(k); continue; }   // (Epic v4 deals the turn's end in its own order: each side's draws in that side's order)
+        if ((t.card == Card.ELAN || t.rackCard == Card.ELAN) && c.step >= t.endAct) elanTacs.add(new Object[] { to, k }); else wantTacs.add(k);
+      }
     }
     // Élan: each side draws a Tactician card, the engine in its own side order (v4: the player first)
     // (one each: a side's further Tactician cards at the turn's end, Epic's Corps Command Stars, come after them)
@@ -1751,7 +1759,11 @@ public final class V4Replay {
     String a = g.epicPlace(0), b = g.epicPlace(1);
     if (b == null || b.equals("CIC") || b.equals(a)) return false;
     EnumSet<Board.Flank> f = g.board.flanks(p.hex, p.side);
-    return f.contains(Board.Flank.valueOf(b)) && a != null && !a.equals("CIC") && !f.contains(Board.Flank.valueOf(a));   // (a multi-section card orders anywhere: its share is the log's)
+    if (!f.contains(Board.Flank.valueOf(b)) || a == null || a.equals("CIC")) return false;   // (a multi-section card orders anywhere: its share is the log's)
+    if (!f.contains(Board.Flank.valueOf(a))) return true;
+    // a unit on the two sections' border: the later card's, when only that card's tactic lets it go as far as the log moves it
+    Hex end = cur == null ? null : logHex(p, cur.moveEnd);
+    return end != null && p.type != null && Game.tacticFor(ec[1], p) && Board.distance(p.hex, end) > p.type.move;
   }
   Action order0(Turn t, Decision d, Set<String> refused) {
     // Take Command: the Leader the log moves is ordered first (his order brings the units near him)
@@ -1884,6 +1896,7 @@ public final class V4Replay {
       Hex want = logHex(p, t.moveEnd);
       if (want == null) continue;
       String why = whyNot(p, want);
+      if (String.valueOf(p.id).equals(System.getProperty("v4.watch"))) { StringBuilder sb = new StringBuilder("    WATCHMOVE " + p + " @" + p.hex + " -> " + want + " ordered " + p.ordered + " card " + g.epicCardNow() + ":"); for (Piece q : g.pieces()) if (q.hex != null && Board.distance(q.hex, p.hex) <= 2) sb.append(" ").append(q.id).append("@").append(q.hex); System.out.println(sb); }
       if (g.unitAt(want) == null || p.isLeader()) {
         if (tryApply(override("PLACE", String.valueOf(p.id), want.toString()))) correction(why, p + " to " + want);
       }
@@ -2111,8 +2124,9 @@ public final class V4Replay {
       if (c.step < t.from || c.step > t.to || !c.cardType.equals("Tactician") || !v4side(p.side).equals(V4Turns.handSide(c.fromMap)) || c.toDeck == null || !c.toDeck.contains("Discard")) continue;
       boolean played = false; for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY && e.step >= c.step - 2 && e.step <= c.step && c.name.equals(e.what)) played = true;
       if (played || tactician(c.name) == null) continue;
-      int found = -1;
-      for (int[] r : u.track) if (r[0] >= c.step && r[0] <= c.step + 3 && r[0] >= t.from && r[0] <= t.to) { Hex was = u.hexAt(r[0] - 1); if (was != null && r[1] != 0 && (was.c != r[1] || was.r != r[2])) found = r[0]; }
+      int found = -1, end = c.step + 3;   // (up to the next card the hand discards: Laon, five Leaders moved by five cards in a row)
+      for (V4Turns.CardMove n : log.cards) if (n.step > c.step && n.step <= end && n.cardType.equals("Tactician") && c.fromMap != null && c.fromMap.equals(n.fromMap) && n.toDeck != null && n.toDeck.contains("Discard")) end = n.step - 1;
+      for (int[] r : u.track) if (r[0] >= c.step && r[0] <= end && r[0] >= t.from && r[0] <= t.to) { Hex was = u.hexAt(r[0] - 1); if (was != null && r[1] != 0 && (was.c != r[1] || was.r != r[2])) found = r[0]; }
       if (found > 0) return found;
     }
     return -1;
