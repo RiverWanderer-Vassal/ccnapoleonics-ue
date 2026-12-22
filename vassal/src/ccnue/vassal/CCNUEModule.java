@@ -269,7 +269,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static final class AlphaDaysHost implements ccue.vassal.AlphaAccess.DaysHost {
     public String title() { return I18n.t("ui.alpha.ccnTitle"); }
     public java.awt.Image banner() { return ccnue.ui.GmtBoxes.cover("box_base"); }
-    @Override public javax.swing.JComponent bannerPanel() { return ccnue.ui.ChristmasBanner.create(ALPHA_START, CCNUEModule::alphaAsk, CCNUEModule::alphaAskOn); }
+    @Override public javax.swing.JComponent bannerPanel() { return ccnue.ui.ChristmasBanner.create(ALPHA_START, CCNUEModule::alphaAsk, CCNUEModule::alphaAskOn, () -> { CCNUEModule m = getInstance(); if (m != null) m.showTutorial(); }); }
     public String scenarioName(String code) {
       String n = alphaScenarioName(code);
       return code.startsWith("EPIC") && !n.toLowerCase(java.util.Locale.ROOT).startsWith("epic") ? "Epic " + n : n;

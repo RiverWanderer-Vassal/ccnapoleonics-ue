@@ -1,3 +1,9 @@
+0.1.480 (22 Dec 2026) - 12 Days: Lessons button
+- A Lessons button beside "Anyone up for a game?" under the 12 Days banner (Mark: "I do not see lessons available in
+  the 12 days panel beyond christmas eve"; "for testing, i need to access them before the release"). It closes the
+  12 Days window and opens the lessons; with a code (early testers, developers) they are listed in the order the
+  12 Days bring them, each day under its heading, and every one runs before its day.
+
 0.1.479 (22 Dec 2026) - 12 Days: Anyone up for a game?
 - "Anyone up for a game?" at the right of the bar under the 12 Days banner (Mark: "build it now, we can always
   disable it if there are problems"): choose an open day's battle (or any), your side and a note, and the ask is posted

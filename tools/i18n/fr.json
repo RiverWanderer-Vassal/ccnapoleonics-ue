@@ -4605,6 +4605,8 @@
  "ui.alpha.ccnTitle": "12 jours de Noël Napoleonics",
  "ui.alpha.langs": "Jouez dans votre langue :",
  "ui.alpha.langHow": "Pour jouer en français : ouvrez {0} du module, puis Général › Langue (General › Language), choisissez Français et redémarrez Vassal. Merci d'écrire les rapports de problème en anglais.",
+ "ui.alpha.lessons": "Leçons",
+ "ui.alpha.lessonsTip": "Les leçons, dans l'ordre où les 12 jours les apportent",
  "ui.train.title": "D'abord les leçons",
  "ui.train.intro": "Cette bataille utilise ce que l'alpha enseigne d'abord. Suivez ces leçons, puis lancez-la :",
  "ui.train.introFull": "Ces leçons enseignent ce qu'utilise cette bataille. Suivez-les d'abord, ou jouez maintenant :",

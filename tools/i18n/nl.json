@@ -4605,6 +4605,8 @@
  "ui.alpha.ccnTitle": "12 kerstdagen Napoleonics",
  "ui.alpha.langs": "Speel in je eigen taal:",
  "ui.alpha.langHow": "Om in het Nederlands te spelen: open in de module {0}, ga naar Algemeen › Taal (General › Language), kies Nederlands en start Vassal opnieuw. Schrijf probleemmeldingen graag in het Engels.",
+ "ui.alpha.lessons": "Lessen",
+ "ui.alpha.lessonsTip": "De lessen, in de volgorde waarin de 12 dagen ze brengen",
  "ui.train.title": "Eerst de lessen",
  "ui.train.intro": "Deze veldslag gebruikt dingen die de alfa eerst leert. Volg deze lessen en start hem dan:",
  "ui.train.introFull": "Deze lessen leren wat deze veldslag gebruikt. Volg ze eerst, of speel nu:",
