@@ -197,6 +197,7 @@ public final class LessonGame {
       if (goalMet()) { trying = false; return Result.TRY_SUCCESS; }
       return Result.ACCEPTED;
     }
+    if (readLeadsOn(null, sig)) next();   // a read step that leads into practice: what the practice waits for moves on to it (#151)
     Lesson.Step st = current(); if (st == null || stepDone) return Result.REFUSED;
     boolean hit = false;
     for (int i = 0; i < st.waits.size(); i++) {
@@ -247,6 +248,7 @@ public final class LessonGame {
       if (tryOver()) { trying = false; return Result.TRY_OVER; }
       return Result.ACCEPTED;
     }
+    if (readLeadsOn(a, null)) next();   // a read step that leads into practice: the practice's action moves on to it (#151)
     Lesson.Step st = current();
     String core = a.core(); boolean ok = false;
     String ask = st.todo.isEmpty() ? st.say : st.todo;   // what the step asks for, said when something else is tried
@@ -272,6 +274,24 @@ public final class LessonGame {
     advanceAutos();
     return stepDone ? Result.STEP_DONE : Result.ACCEPTED;
   }
+  /** Whether the step is one to read and the next a practice step with no scripted actions, which this action (or this
+   *  signal) fits: the player who acts at once is taken on to the practice rather than refused (vassal-module-issues
+   *  #151, 0.1.485: "Moving your units" read "Now move them" on its first step, and the moved unit jumped back). */
+  public boolean leadsIntoPractice() {
+    Lesson.Step st = current();
+    if (inTry() || st == null || !st.isRead() || step + 1 >= lesson.steps.size()) return false;
+    Lesson.Step nx = lesson.steps.get(step + 1); return nx.isFree() && nx.lines.isEmpty();
+  }
+  public boolean readLeadsOn(Action a, String sig) {
+    if (inTry() || game == null) return false;
+    Lesson.Step st = current();
+    if (st == null || !st.isRead() || step + 1 >= lesson.steps.size()) return false;
+    Lesson.Step nx = lesson.steps.get(step + 1);
+    if (!nx.isFree() || !nx.lines.isEmpty()) return false;
+    if (a != null) { String core = a.core(); for (Lesson.Free f : nx.free) for (String p : f.alternatives) if (Lesson.matches(core, resolve(p)) && (f.when.isEmpty() || holds(f.when))) return true; }
+    if (sig != null) for (List<String> w : nx.waits) for (String p : w) if (Lesson.signalMatches(sig, resolveWait.apply(p))) return true;
+    return false;
+  }
   /** Whether {@link #act} would take this action now, without taking it. */
   public boolean wouldAccept(Action a) { return wouldAccept(a, false); }
   /** As {@link #wouldAccept(Action)}; anyWhen: a practice step's kind counts whatever its "when" condition (an action
@@ -280,6 +300,7 @@ public final class LessonGame {
     if (game == null || game.decision() == null || game.decision().side != player) return false;
     if (!seatAnswers() && a.type != Action.Type.SETTING) return false;
     if (inTry()) return trying;
+    if (readLeadsOn(a, null)) return true;
     Lesson.Step st = current(); if (st == null) return false;
     String core = a.core();
     if (st.isFree() && line >= st.lines.size()) {

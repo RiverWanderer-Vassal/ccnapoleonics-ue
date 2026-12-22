@@ -291,7 +291,7 @@ public final class LessonWindow implements Controller {
   @Override public boolean tentativeMoves() {
     if ("base".equals(lg.lesson.course)) return false;
     Lesson.Step st = lg.current();
-    return lg.inTry() || (st != null && st.isFree());
+    return lg.inTry() || (st != null && st.isFree()) || lg.leadsIntoPractice();   // a read step before practice: as the practice (#151)
   }
   javax.swing.Timer refusedLater;
   @Override public void act(Action a) {
