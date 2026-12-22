@@ -25,7 +25,7 @@ a22ac0b3: britannique devant votre cavalerie. Puis <b>lancez</b> : cliquez sur l
 cc21df42: Lancez les dés.
 
 # done: The British unit held its hex, so it may battle back.
-3c3b1c8e: L'unité britannique a tenu son hex : elle peut donc riposter.
+3c3b1c8e: L'unité britannique a tenu son hexagone : elle peut donc riposter.
 
 # say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
 5dc873d0: Le module s'arrête avant le jet de la riposte : appuyez sur <b>Continuer</b> quand vous êtes prêt à la voir.
@@ -40,7 +40,7 @@ cc21df42: Lancez les dés.
 32f6069c: Appuyez sur <b>Continuer</b> pour la riposte.
 
 # say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
-d4ef9957: Un drapeau sur votre cavalerie : les hex où elle peut retraiter sont éclairés. Cliquez sur l'un d'eux. Quand il n'y a qu'un chemin, le module fait retraiter l'unité pour vous.
+d4ef9957: Un drapeau sur votre cavalerie : les hexagones où elle peut retraiter sont éclairés. Cliquez sur l'un d'eux. Quand il n'y a qu'un chemin, le module fait retraiter l'unité pour vous.
 
 # done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
 cd642de0: Le module vous indique aussi quand un drapeau peut être ignoré, et propose la prise de terrain et la percée par des boutons quand un corps à corps est gagné.

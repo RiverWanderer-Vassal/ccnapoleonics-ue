@@ -31,7 +31,7 @@ d29b4a25: Votre infanterie de ligne a touché la cavalerie, et Uxbridge est avec
 ea90442f: cliquez sur le dé sur le chef). Puis jouez le reste de l'attaque britannique : le module ne vous demande que le nécessaire, par exemple où votre unité retraite.
 
 # say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
-cadba54d: À vous. Jouez <b>Sondage sur le flanc droit</b> : elle donne un ordre à votre infanterie de ligne de droite. Avancez-la d'1 hex.
+cadba54d: À vous. Jouez <b>Sondage sur le flanc droit</b> : elle donne un ordre à votre infanterie de ligne de droite. Avancez-la d'1 hexagone.
 
 # done: Its only unit has moved and nothing is in reach, so the module ends movement and combat for you, and the end of
 c3037119: Sa seule unité s'est déplacée et rien n'est à portée : le module termine pour vous le mouvement et le combat, et la fenêtre de fin
@@ -43,16 +43,16 @@ c3037119: Sa seule unité s'est déplacée et rien n'est à portée : le module 
 306e767a: Chaque carte Tacticien a une <b>Action par défaut</b> : après tous les combats, au lieu de ce que dit la carte, vous pouvez la défausser
 
 # say: it to move one Leader up to <b>3 hexes</b> (terrain still counts). Ney is far from the fighting: press
-a194127a: pour déplacer un chef d'au plus <b>3 hex</b> (le terrain compte toujours). Ney est loin des combats : appuyez sur
+a194127a: pour déplacer un chef d'au plus <b>3 hexagones</b> (le terrain compte toujours). Ney est loin des combats : appuyez sur
 
 # say: <b>Default Action…</b>, click <b>Sappers</b> in your hand, then click <b>Ney</b>.
 aa7578c6: <b>Action par défaut…</b>, cliquez sur <b>Sapeurs</b> dans votre main, puis sur <b>Ney</b>.
 
 # done: The hexes Ney may reach are lit.
-784557c1: Les hex que Ney peut atteindre sont éclairés.
+784557c1: Les hexagones que Ney peut atteindre sont éclairés.
 
 # say: Click the lit hex you want Ney in.
-b435f741: Cliquez sur l'hex éclairé où vous voulez placer Ney.
+b435f741: Cliquez sur l'hexagone éclairé où vous voulez placer Ney.
 
 # done: Sappers is discarded, Ney has moved, and your turn ends.
 123e20ca: Sapeurs est défaussée, Ney s'est déplacé, et votre tour se termine.
@@ -67,7 +67,7 @@ b435f741: Cliquez sur l'hex éclairé où vous voulez placer Ney.
 a7aa74ce: Frapper le premier peut être gardée pour plus tard : Tenir et combattre la garde en main.
 
 # hint: After your combat, press Default Action…, click a Tactician card, click Ney, then a lit hex.
-9c9ba65f: Après votre combat, appuyez sur Action par défaut…, cliquez sur une carte Tacticien, puis sur Ney, puis sur un hex éclairé.
+9c9ba65f: Après votre combat, appuyez sur Action par défaut…, cliquez sur une carte Tacticien, puis sur Ney, puis sur un hexagone éclairé.
 
 # success: Tactician cards give you moments on both turns, and a Leader move whenever a card is not worth playing.
 b26d96f9: Les cartes Tacticien vous donnent des moments pendant les deux tours, et un déplacement de chef quand une carte ne vaut pas la peine d'être jouée.

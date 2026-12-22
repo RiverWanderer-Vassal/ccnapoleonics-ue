@@ -43,7 +43,7 @@ a7495f73: La cavalleria non ha tiro a distanza: combatte solo in corpo a corpo. 
 3f49171e: L'unità britannica ha tenuto il suo esagono, quindi risponde al combattimento.
 
 # say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
-248517ee: Premi <b>Continua</b> per vedere il tiro di risposta britannico contro la tua cavalleria leggera.
+248517ee: Premi <b>Continua</b> per vedere il tiro britannico di risposta al combattimento contro la tua cavalleria leggera.
 
 # done: It rolled a flag.
 ca73f6e2: Ha tirato una bandiera.

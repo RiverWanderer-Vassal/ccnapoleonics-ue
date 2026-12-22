@@ -58,7 +58,7 @@ a40aacc7: zaczął: przesuń naprzód co najmniej dwie jednostki z rozkazem, a p
 25de0709: Kliknij kartę, którą chcesz <b>zatrzymać</b>; druga zostaje odrzucona.
 
 # say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
-b78143bf: Zacznij turę od nowa z <b>Zwiad na lewym skrzydle</b> z ręki: wydaj nią rozkaz 1 jednostce, a potem rozkaz marszu <b>3</b>
+b78143bf: Zacznij turę od nowa z kartą <b>Zwiad na lewym skrzydle</b> z ręki: wydaj nią rozkaz 1 jednostce, a potem rozkaz marszu <b>3</b>
 
 # say: units in your Left Flank. Take any Courier Rack card you like as the second card.
 c98787c6: jednostkom na lewym skrzydle. Jako drugą kartę weź dowolną kartę ze stojaka kurierskiego.

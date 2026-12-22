@@ -28,7 +28,7 @@ fb3dd4cc: <b>Kość piechoty</b>.
 a24a3707: Kość <b>artylerii</b> daje baterii blok: naciśnij <b>Kość artylerii</b>, a potem kliknij swoją artylerię pieszą.
 
 # say: A <b>Flag</b> die is yours to choose. A <b>Cavalry</b> die would put a <b>Cossack</b> unit in an empty hex next to a
-ceb4f18c: Kość <b>flagi</b> wybierasz sam. Kość <b>kawalerii</b> postawiłaby jednostkę <b>kozaków</b> na pustym heksie obok
+ceb4f18c: O kości <b>flagi</b> decydujesz ty. Kość <b>kawalerii</b> postawiłaby jednostkę <b>kozaków</b> na pustym heksie obok
 
 # say: Russian unit, and a <b>Sabre</b> fortifies a hex with field works. Press <b>Flag die</b>, choose <b>Cossack unit</b>,
 94d0a2f6: jednostki rosyjskiej, a <b>szabla</b> umacnia heks umocnieniami polowymi. Naciśnij <b>Kość flagi</b>, wybierz <b>Jednostka kozaków</b>,

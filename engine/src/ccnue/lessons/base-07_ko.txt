@@ -19,7 +19,7 @@ a917ea41: 당신의 부대는 <b>지휘관</b>이 배속되어 있어 깃발 1�
 0b92efc2: 무시한 깃발은 효과가 없습니다. 무시하지 않은 깃발은 후퇴이며, 깃발마다 1헥스입니다.
 
 # say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
-6ab6c2ac: 당신의 부대가 헥스를 지켰으므로 <b>응전</b>할 수 있습니다. <b>반격</b>을 누르세요.
+6ab6c2ac: 당신의 부대가 헥스를 지켰으므로 <b>응전</b>할 수 있습니다. <b>응전</b>을 누르세요.
 
 # done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
 519d552d: 영국군 부대는 인접한 아군 부대도 지휘관도 없어 당신이 굴린 깃발을 하나도 무시할 수 없었습니다.

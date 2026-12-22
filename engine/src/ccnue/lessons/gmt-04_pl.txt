@@ -70,7 +70,7 @@ e5972578: Niektóre karty zagrywa się, gdy jednostka walczy. Ostrzelaj <b>artyl
 3646be0b: Manoeuvre dobierają po jednej na koniec twojej tury (Élan: obaj gracze). Zagrana karta nie jest zastępowana aż do tej chwili.
 
 # say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
-9d92e2ca: Tym razem rozegraj turę z <b>Zwiad w centrum</b>: wydaj rozkaz piechocie liniowej z Neyem, daj jej <b>Dowódca piechoty
+9d92e2ca: Tym razem rozegraj turę z kartą <b>Zwiad w centrum</b>: wydaj rozkaz piechocie liniowej z Neyem, daj jej <b>Dowódca piechoty
 
 # say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
 37cd6db6: naprzód</b>, walcz i naciśnij <b>Dobierz i zakończ turę</b>: tym razem dochodzi karta Taktyka.

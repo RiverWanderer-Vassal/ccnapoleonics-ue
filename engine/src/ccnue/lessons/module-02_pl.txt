@@ -67,7 +67,7 @@ efb41061: Przyciski przewodnika pod podglądem pokazują bitwę krok po kroku. N
 3dcc8148: W polu <b>Gracze</b> wybierz swoją stronę albo obie, by grać solo. <b>Przeciwnik</b> określa, kto gra drugą stroną.
 
 # say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
-4c5123cb: Niżej są <b>zasady opcjonalne</b> bitwy i sposoby gry. <b>Graj ręcznie</b> wyłącza kontrolę zasad od pierwszego ruchu: sam przesuwasz pionki i rzucasz kośćmi, jak przy stole.
+4c5123cb: Niżej są <b>zasady opcjonalne</b> bitwy i sposoby gry. <b>Graj ręcznie</b> wyłącza kontrolę zasad od pierwszego ruchu: pionki przesuwasz i kośćmi rzucasz własnoręcznie, jak przy stole.
 
 # say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
 478b4ef1: <b>Rozpocznij grę</b> rozstawia bitwę i rozdaje karty. Nie musisz teraz tego naciskać: następne lekcje mają własne małe pola bitwy do ćwiczeń.

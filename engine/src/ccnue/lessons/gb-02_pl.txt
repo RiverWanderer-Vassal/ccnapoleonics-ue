@@ -46,7 +46,7 @@ c060088e: samo ze swoimi, a fazę kończy naczelny wódz.
 4a20d6bc: Przesuń co najmniej jedną swoją jednostkę, a potem naciśnij <b>Gotowe: dalej decyduje naczelny wódz</b>.
 
 # done: The log says you have finished. At the end of the turn you draw a card for your own hand.
-6a9986fa: Dziennik podaje, że skończyłeś. Na koniec tury dobierasz kartę na własną rękę.
+6a9986fa: Dziennik podaje, że twoja część jest skończona. Na koniec tury dobierasz kartę na własną rękę.
 
 # say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
 6cb80aaf: W turze, w której naczelny wódz daje ci kartę, wydajesz nią rozkazy w obu połowach swojej sekcji, a

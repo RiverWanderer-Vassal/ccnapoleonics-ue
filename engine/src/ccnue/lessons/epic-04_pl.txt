@@ -46,7 +46,7 @@ d6b346c3: Moduł pyta o jednostki do marszu dzięki gwiazdom dowodzenia korpusu 
 3ab4b2df: Zwiad w centrum dobiera też dwie karty rozkazu: kliknij tę, którą chcesz <b>zatrzymać</b>.
 
 # say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
-b6ac6637: Rozegraj turę jeszcze raz z <b>Zwiad na lewym skrzydle</b> z ręki, nie wydawaj jej gwiazdami rozkazu marszu i zakończ turę,
+b6ac6637: Rozegraj turę jeszcze raz z kartą <b>Zwiad na lewym skrzydle</b> z ręki, nie wydawaj jej gwiazdami rozkazu marszu i zakończ turę,
 
 # say: holding <b>3</b> Tactician cards.
 5f54df89: mając <b>3</b> karty Taktyka.

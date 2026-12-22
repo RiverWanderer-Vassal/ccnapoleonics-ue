@@ -7,7 +7,7 @@
 76137fa7: Utiliser le module : EPIC à 2 joueurs
 
 # say: An EPIC battlefield is wider: 20 hexes across in place of 13, still in three <b>sections</b>, Left Flank, Center and
-fbcb2868: Un champ de bataille EPIC est plus large : 20 hex au lieu de 13, toujours en trois <b>sections</b>, flanc gauche, centre et
+fbcb2868: Un champ de bataille EPIC est plus large : 20 hexagones au lieu de 13, toujours en trois <b>sections</b>, flanc gauche, centre et
 
 # say: Right Flank, seen from your side. Everything in the "Using the module" course works the same way here: this course
 1889cfed: flanc droit, vus de votre côté. Tout ce que montre le cours « Utiliser le module » fonctionne ici de la même façon : ce cours
@@ -64,7 +64,7 @@ e76262fb: <b>2</b> unités de votre flanc gauche pour leur donner un ordre. Un s
 d109388d: Appuyez de nouveau sur <b>Ordres terminés</b>. Le mouvement commence, pour toutes les unités ayant reçu un ordre de l'une ou l'autre carte.
 
 # say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
-e4ac6391: Les quatre unités ayant reçu un ordre se déplacent dans la même phase de mouvement, comme dans une partie standard : prenez une unité, cliquez sur un hex éclairé,
+e4ac6391: Les quatre unités ayant reçu un ordre se déplacent dans la même phase de mouvement, comme dans une partie standard : prenez une unité, cliquez sur un hexagone éclairé,
 
 # say: and its move is made when you pick up the next unit or finish movement. <b>◀ Back</b>, among the action buttons, or
 3d615a3d: et son mouvement est fait quand vous prenez l'unité suivante ou terminez le mouvement. <b>◀ Retour</b>, parmi les boutons d'action, ou

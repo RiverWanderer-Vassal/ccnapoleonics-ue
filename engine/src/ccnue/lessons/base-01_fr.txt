@@ -28,19 +28,19 @@ c1582642: La plupart des cartes de commandement donnent des ordres aux unités d
 b784629b: Voici les unités britanniques qui vous font face.
 
 # say: <b>Line Infantry</b> (4 blocks here) moves 1 hex and may battle (light infantry may instead move 2 hexes without battling). Its ranged combat reaches 2 hexes.
-eb4b7214: L'<b>infanterie de ligne</b> (4 blocs ici) se déplace d'1 hex et peut combattre (l'infanterie légère peut plutôt se déplacer de 2 hex sans combattre). Son tir porte à 2 hex.
+eb4b7214: L'<b>infanterie de ligne</b> (4 blocs ici) se déplace d'1 hexagone et peut combattre (l'infanterie légère peut plutôt se déplacer de 2 hexagones sans combattre). Son tir porte à 2 hexagones.
 
 # say: <b>Light Cavalry</b> (4 blocks here) moves up to 3 hexes and may battle. Cavalry has no ranged combat: it battles only in melee, against an adjacent enemy unit.
-ed73cf2f: La <b>cavalerie légère</b> (4 blocs ici) se déplace de 3 hex au plus et peut combattre. La cavalerie n'a pas de tir : elle combat seulement au corps à corps, contre une unité ennemie adjacente.
+ed73cf2f: La <b>cavalerie légère</b> (4 blocs ici) se déplace de 3 hexagones au plus et peut combattre. La cavalerie n'a pas de tir : elle combat seulement au corps à corps, contre une unité ennemie adjacente.
 
 # say: <b>Foot Artillery</b> (3 blocks) has the longest range: up to 5 hexes, with fewer battle dice at longer range.
-7be11b83: L'<b>artillerie à pied</b> (3 blocs) a la plus longue portée : jusqu'à 5 hex, avec moins de dés de combat à longue portée.
+7be11b83: L'<b>artillerie à pied</b> (3 blocs) a la plus longue portée : jusqu'à 5 hexagones, avec moins de dés de combat à longue portée.
 
 # say: These are the <b>Leaders</b>. A Leader in the same hex as a unit is attached to it, and that unit may ignore 1 flag.
-4fc7a78d: Voici les <b>chefs</b>. Un chef dans le même hex qu'une unité y est rattaché, et cette unité peut ignorer 1 drapeau.
+4fc7a78d: Voici les <b>chefs</b>. Un chef dans le même hexagone qu'une unité y est rattaché, et cette unité peut ignorer 1 drapeau.
 
 # say: <b>Terrain</b> affects movement and combat: here a Hill, two Forest hexes and a Town. Hover over a terrain hex to see its effects.
-fb718135: Le <b>terrain</b> affecte le mouvement et le combat : ici une colline, deux hex de forêt et une ville. Survolez un hex de terrain pour voir ses effets.
+fb718135: Le <b>terrain</b> affecte le mouvement et le combat : ici une colline, deux hexagones de forêt et une ville. Survolez un hexagone de terrain pour voir ses effets.
 
 # say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
 cefa28fb: <b>Victoire :</b> le premier camp à gagner le nombre de bannières de victoire fixé par le scénario (4 ici) l'emporte. Vous gagnez 1 bannière de victoire pour chaque unité ou chef ennemi éliminé (pages 5 et 16).
@@ -49,4 +49,4 @@ cefa28fb: <b>Victoire :</b> le premier camp à gagner le nombre de bannières de
 4cad0db7: Le bouton <b>Aides de jeu</b> en bas à droite ouvre les tableaux de référence complets.
 
 # say: Hover over the units, the Leaders and the terrain hexes to see their details. Press <b>Finish</b> when you are ready.
-bded8375: Survolez les unités, les chefs et les hex de terrain pour voir leurs détails. Appuyez sur <b>Terminer</b> quand vous êtes prêt.
+bded8375: Survolez les unités, les chefs et les hexagones de terrain pour voir leurs détails. Appuyez sur <b>Terminer</b> quand vous êtes prêt.

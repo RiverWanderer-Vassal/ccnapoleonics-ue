@@ -7,7 +7,7 @@ e00694b1: Le corps à corps
 2c346349: Livret de règles (6e édition), pages 11–12
 
 # say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.
-ff973604: Votre infanterie de ligne, votre cavalerie légère et votre artillerie à pied ont reçu un ordre. L'infanterie et la cavalerie sont chacune adjacentes à une unité britannique. Au <b>corps à corps</b>, une unité ayant reçu un ordre attaque une unité ennemie dans un hex adjacent.
+ff973604: Votre infanterie de ligne, votre cavalerie légère et votre artillerie à pied ont reçu un ordre. L'infanterie et la cavalerie sont chacune adjacentes à une unité britannique. Au <b>corps à corps</b>, une unité ayant reçu un ordre attaque une unité ennemie dans un hexagone adjacent.
 
 # say: Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
 84b13db9: L'infanterie et la cavalerie lancent 1 dé de combat par bloc au corps à corps, plus tout bonus indiqué sur la carte de l'unité. Le mouvement ne réduit pas les dés de corps à corps.
@@ -28,10 +28,10 @@ af8642d1: Un tir seulement : la cible ne riposte pas. Une unité d'artillerie qu
 4d642a93: Lancez votre attaque : cliquez sur le dé sur l'unité britannique (ou appuyez sur <b>Prêt : lancer</b>).
 
 # done: The British unit held its hex: it was neither eliminated nor forced to retreat.
-667e10c3: L'unité britannique a tenu son hex : elle n'a été ni éliminée ni forcée à battre en retraite.
+667e10c3: L'unité britannique a tenu son hexagone : elle n'a été ni éliminée ni forcée à battre en retraite.
 
 # say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
-a6702cd0: Elle <b>riposte</b> donc : une unité attaquée au corps à corps qui tient son hex lance aussitôt ses propres dés de corps à corps contre l'attaquant. Appuyez sur <b>Continuer</b> pour voir son jet.
+a6702cd0: Elle <b>riposte</b> donc : une unité attaquée au corps à corps qui tient son hexagone lance aussitôt ses propres dés de corps à corps contre l'attaquant. Appuyez sur <b>Continuer</b> pour voir son jet.
 
 # done: The battle back is rolled against your Line Infantry. Hover over any unit to see its melee dice, and what reduces them.
 4c0a2824: La riposte est lancée contre votre infanterie de ligne. Survolez une unité pour voir ses dés de corps à corps, et ce qui les réduit.
@@ -40,7 +40,7 @@ a6702cd0: Elle <b>riposte</b> donc : une unité attaquée au corps à corps qui 
 a7495f73: La cavalerie n'a pas de tir : elle combat seulement au corps à corps. Attaquez l'infanterie de ligne britannique devant votre cavalerie légère, puis lancez.
 
 # done: The British unit held its hex, so it battles back.
-3f49171e: L'unité britannique a tenu son hex : elle riposte donc.
+3f49171e: L'unité britannique a tenu son hexagone : elle riposte donc.
 
 # say: Press <b>Continue</b> to see the British battle back roll against your Light Cavalry.
 248517ee: Appuyez sur <b>Continuer</b> pour voir la riposte britannique contre votre cavalerie légère.
@@ -49,7 +49,7 @@ a7495f73: La cavalerie n'a pas de tir : elle combat seulement au corps à corps.
 ca73f6e2: Elle a obtenu un drapeau.
 
 # say: The flag forces your Light Cavalry to retreat 1 hex toward your own baseline. Click one of the lit hexes.
-ab9f3c31: Le drapeau force votre cavalerie légère à battre en retraite d'1 hex vers votre propre ligne de base. Cliquez sur l'un des hex éclairés.
+ab9f3c31: Le drapeau force votre cavalerie légère à battre en retraite d'1 hexagone vers votre propre ligne de base. Cliquez sur l'un des hexagones éclairés.
 
 # done: Flags and retreats are the next lesson.
 7ff4a931: Drapeaux et retraites sont la leçon suivante.

@@ -19,10 +19,10 @@ c5ddfbd8: de ligne attaque la vôtre. Appuyez sur <b>Tenir et combattre</b> pour
 0fc64ee6: Un drapeau : le module demande si votre unité l'ignore. Appuyez sur le bouton qui dépense un pion <b>Volonté de fer</b>.
 
 # done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
-6add1a95: Votre unité tient son hex, et le pion est dépensé : le nombre à côté des pions diminue.
+6add1a95: Votre unité tient son hexagone, et le pion est dépensé : le nombre à côté des pions diminue.
 
 # say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
-4016f399: Une unité qui tient son hex après un corps à corps riposte : cliquez sur le dé de l'unité française (ou sur son bouton).
+4016f399: Une unité qui tient son hexagone après un corps à corps riposte : cliquez sur le dé de l'unité française (ou sur son bouton).
 
 # say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
 3cc5e688: La même attaque encore, avec de nouveaux dés : si des drapeaux sortent, décidez si votre unité tient avec Volonté de fer ou recule

@@ -58,7 +58,7 @@ d2e6ed18: la phase. Au tour de l'ennemi, le commandant en chef donne les répons
 94fa4940: Cliquez sur deux unités éclairées de votre flanc droit, puis sur Ordres terminés.
 
 # hint: Pick up one of them, click a lit hex, then press Finished.
-8fc7b17a: Prenez l'une d'elles, cliquez sur un hex éclairé, puis appuyez sur Terminé.
+8fc7b17a: Prenez l'une d'elles, cliquez sur un hexagone éclairé, puis appuyez sur Terminé.
 
 # success: That is a sub-commander's turn: your card, your units, then Finished.
 e59a2595: Voilà le tour d'un sous-commandant : votre carte, vos unités, puis Terminé.

@@ -7,16 +7,16 @@
 a74d5a7e: Livret de règles (6e édition), pages 15–16
 
 # say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
-faea3693: Les deux unités britanniques devant vous n'ont plus qu'1 bloc. Quand une attaque au corps à corps élimine le défenseur ou le force à battre en retraite, l'attaquant peut avancer dans l'hex qu'il a quitté.
+faea3693: Les deux unités britanniques devant vous n'ont plus qu'1 bloc. Quand une attaque au corps à corps élimine le défenseur ou le force à battre en retraite, l'attaquant peut avancer dans l'hexagone qu'il a quitté.
 
 # say: Attack the British Line Infantry with your Line Infantry.
 821b1de6: Attaquez l'infanterie de ligne britannique avec votre infanterie de ligne.
 
 # done: The hex is empty.
-cb5b0951: L'hex est vide.
+cb5b0951: L'hexagone est vide.
 
 # say: <b>Take Ground</b>: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press <b>Stay</b>.
-7ad539dd: <b>Prise de terrain</b> : l'infanterie qui gagne un corps à corps peut entrer dans l'hex vide. Cliquez sur l'hex pour avancer, ou appuyez sur <b>Rester</b>.
+7ad539dd: <b>Prise de terrain</b> : l'infanterie qui gagne un corps à corps peut entrer dans l'hexagone vide. Cliquez sur l'hexagone pour avancer, ou appuyez sur <b>Rester</b>.
 
 # done: Infantry that takes ground may not battle again this turn.
 7ad74300: L'infanterie qui prend le terrain ne peut plus combattre ce tour.
@@ -28,13 +28,13 @@ cb5b0951: L'hex est vide.
 ab964436: La cavalerie qui gagne un corps à corps peut faire une <b>Percée</b>.
 
 # say: Advance your Heavy Cavalry into the empty hex.
-9e9e921c: Faites avancer votre cavalerie lourde dans l'hex vide.
+9e9e921c: Faites avancer votre cavalerie lourde dans l'hexagone vide.
 
 # done: Cavalry that takes ground may move 1 more hex, and then may battle again: a <b>bonus melee attack</b>.
-13c28fa5: La cavalerie qui prend le terrain peut se déplacer d'1 hex de plus, puis combattre de nouveau : une <b>attaque bonus au corps à corps</b>.
+13c28fa5: La cavalerie qui prend le terrain peut se déplacer d'1 hexagone de plus, puis combattre de nouveau : une <b>attaque bonus au corps à corps</b>.
 
 # say: Move 1 more hex: click the hex adjacent to the British Foot Artillery.
-97bc0778: Déplacez-vous d'1 hex de plus : cliquez sur l'hex adjacent à l'artillerie à pied britannique.
+97bc0778: Déplacez-vous d'1 hexagone de plus : cliquez sur l'hexagone adjacent à l'artillerie à pied britannique.
 
 # done: Now the Heavy Cavalry is adjacent to the Foot Artillery.
 bc0bc1d8: La cavalerie lourde est maintenant adjacente à l'artillerie à pied.
@@ -46,7 +46,7 @@ d2b670d2: Faites l'attaque bonus au corps à corps : cliquez sur l'artillerie à
 d341169d: Les Britanniques répondent par <b>Frapper le premier</b>, une carte jouée depuis la main quand l'une de leurs unités est attaquée au corps à corps : le défenseur combat en premier, avant le jet de l'attaquant. L'artillerie à pied a obtenu 2 drapeaux.
 
 # say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
-38dcf5ec: Votre cavalerie lourde doit battre en retraite de 2 hex vers votre propre ligne de base : cliquez sur l'un des hex éclairés. Une unité repoussée par Frapper le premier n'attaque pas.
+38dcf5ec: Votre cavalerie lourde doit battre en retraite de 2 hexagones vers votre propre ligne de base : cliquez sur l'un des hexagones éclairés. Une unité repoussée par Frapper le premier n'attaque pas.
 
 # done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
 ac9282f4: Frapper le premier peut renverser une attaque. L'avoir en main fait réfléchir votre adversaire à deux fois avant d'engager.

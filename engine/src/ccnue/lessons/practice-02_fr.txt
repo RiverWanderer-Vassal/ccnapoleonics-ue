@@ -10,10 +10,10 @@ c41940f8: Tout le monde au combat
 06ba475f: <b>Attaque au centre</b> est jouée. Donnez un ordre à 3 unités et déplacez-les de façon que <b>les 3</b> puissent combattre une unité britannique ce tour.
 
 # hint: Your Foot Artillery reaches 5 hexes: it may not need to move at all.
-bc3b2700: Votre artillerie à pied porte à 5 hex : elle n'a peut-être pas besoin de bouger.
+bc3b2700: Votre artillerie à pied porte à 5 hexagones : elle n'a peut-être pas besoin de bouger.
 
 # hint: Infantry fires up to 2 hexes; cavalry must end next to its target.
-aec95a59: L'infanterie tire jusqu'à 2 hex ; la cavalerie doit finir à côté de sa cible.
+aec95a59: L'infanterie tire jusqu'à 2 hexagones ; la cavalerie doit finir à côté de sa cible.
 
 # hint: Watch the line of sight: a unit of your own between your artillery and its target blocks the shot.
 17fa79a3: Attention à la ligne de vue : une de vos unités entre votre artillerie et sa cible bloque le tir.

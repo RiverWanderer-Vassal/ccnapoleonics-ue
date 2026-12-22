@@ -7,7 +7,7 @@
 e026c82e: Utiliser le module : Grand Battles
 
 # say: A <b>Grand Battle</b> is fought on two EPIC boards side by side, 26 hexes across: three sections, each in two
-453be06b: Une <b>Grand Battle</b> se livre sur deux plateaux EPIC côte à côte, 26 hex de large : trois sections, chacune en deux
+453be06b: Une <b>Grand Battle</b> se livre sur deux plateaux EPIC côte à côte, 26 hexagones de large : trois sections, chacune en deux
 
 # say: halves, and a <b>Corps Commander</b> for each section. This course assumes the "EPIC with 4 to 8 players" course:
 af7cf11a: moitiés, et un <b>commandant de corps</b> pour chaque section. Ce cours suppose le cours « EPIC de 4 à 8 joueurs » :

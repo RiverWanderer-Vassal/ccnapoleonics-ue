@@ -82,7 +82,7 @@ a477fc50: i wykonaj ruch.
 24a5e031: Karta sekcji trafia do dowódcy tej sekcji; karta taktyczna do sekcji, którą z nią podasz.
 
 # hint: The commander you gave nothing chooses one of his own cards, and its half if it is a Center card.
-7dcd719b: Dowódca, któremu nic nie dałeś, wybiera jedną z własnych kart i jej połowę, jeśli to karta centrum.
+7dcd719b: Dowódca, który nic od ciebie nie dostał, wybiera jedną z własnych kart i jej połowę, jeśli to karta centrum.
 
 # success: That is the Commander in Chief's turn at a Grand Battle.
 d25f7755: Tak wygląda tura naczelnego wodza w Grand Battle.
