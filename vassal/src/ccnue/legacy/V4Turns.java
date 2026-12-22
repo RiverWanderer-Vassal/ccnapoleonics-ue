@@ -273,7 +273,10 @@ public final class V4Turns {
   // ------------------------------------------------------------------ the chat lines
 
   static final String SIDE = "\\((French|Allies|Solitaire)(?: C-i-C)?\\)";   // Epic v4: "(French C-i-C)" for the Commander-in-Chief's acts   // Solitaire: v4's seat for one player taking a side (or both) by himself
-  static final Pattern TURN = Pattern.compile("^(?:\\*\\*\\* )?(French|Allies) Turn (\\d+) \\*\\*\\*$");
+  static final Pattern TURN = Pattern.compile("^\\*\\*\\* (French|Allies) Turn (\\d+) \\*\\*\\*$");
+  /** Epic v4 writes its turn line without the leading stars; a v4.2.11 log's line without them is not a turn line (its
+   *  turns end at the next card: the UE-made logs, 185/185). */
+  static final Pattern TURN_EPIC = Pattern.compile("^(?:\\*\\*\\* )?(French|Allies) Turn (\\d+) \\*\\*\\*$");
   /** Epic v4: where a card is played ("to Screen Left Section", "in front of Commander-In-Chief", "to Game Board"). */
   static final String PLACE = "(?: to (Screen Left|Screen Right|Center) Section| (in front of Commander-In-Chief)| to (Game Board))?";
   /** Epic v4: a card played from the Courier Rack ("Mark B (Allies C-i-C) plays Elan to Screen Right Section from Courier Rack"). */
@@ -308,7 +311,7 @@ public final class V4Turns {
       for (int k = events.size() - 1; k >= 0; k--) if (clean(events.get(k).text).equals(was)) { events.remove(k); break; }
       return;
     }
-    if ((m = TURN.matcher(t)).matches()) { e = ev(Kind.TURN, step, t); e.side = m.group(1); onTurn = e.side; e.n = Integer.parseInt(m.group(2)); return; }
+    if ((m = (epic ? TURN_EPIC : TURN).matcher(t)).matches()) { e = ev(Kind.TURN, step, t); e.side = m.group(1); onTurn = e.side; e.n = Integer.parseInt(m.group(2)); return; }
     if ((m = PLAY_COUNTER.matcher(t)).matches()) { e = ev(Kind.PLAY_COUNTER, step, t); e.player = m.group(1); e.what = m.group(2); e.side = m.group(3); e.place = m.group(4); return; }
     if ((m = PLAY.matcher(t)).matches()) { e = ev(Kind.PLAY, step, t); e.player = m.group(1); e.what = m.group(2); e.place = place(m, 3); e.side = m.group(6); players.putIfAbsent(e.player, e.side); onTurn = e.side; soloSides.computeIfAbsent(e.player, k -> new HashSet<>()).add(e.side); return; }
     if ((m = PLAY_RACK.matcher(t)).matches()) { e = ev(Kind.PLAY, step, t); e.player = m.group(1); e.side = m.group(2); e.what = m.group(3); e.place = place(m, 4); e.rack = true; players.putIfAbsent(e.player, e.side); onTurn = e.side; return; }

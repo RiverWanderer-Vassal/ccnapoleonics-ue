@@ -539,6 +539,7 @@ public final class V4Replay {
     boolean topUp = false;
     if (f.attackRoll != null) for (Roll r : f.rolls) if (r != f.attackRoll && !r.check && r.side == f.attackRoll.side && r.ev.step > f.attackRoll.ev.step) topUp = true;
     underFights.add(f);
+    if (missNoted != f && !topUp && elanOther(a, f)) missNoted = f;   // (the other card's order: no Élan die, nothing to note)
     if (missNoted != f) { missNoted = f; correction(topUp ? "the dice stand as first rolled: dice added afterwards count only if both players agree in chat, so the missing dice count as misses" : underWhy(a, f), (a == null ? "?" : a.toString()) + " at " + f.target.hex); }
     for (Face x : new Face[] { Face.ARTILLERY, Face.CAVALRY, Face.INFANTRY }) if (!arms.contains(x.name())) return x;
     return null;
@@ -565,6 +566,15 @@ public final class V4Replay {
       res.askDice = f.attackRoll.ev.step + "|" + a.label() + "|" + n + "|" + got + "|" + w;
       return true;
     } catch (RuntimeException e) { return false; }
+  }
+  /** Epic, Élan and another card: the log's roll is one die short, the Élan die, of a unit the other card may order too.
+   *  The log does not say which card ordered it; the player gave the order to the other card (the bridge, Austerlitz). */
+  boolean elanOther(Piece a, Fight f) {
+    if (!log.epic || a == null || !a.elanBonus || f.target == null || f.target.hex == null || f.attackRoll == null) return false;
+    Card[] ec = g.epicCards(); if (ec == null || ec.length < 2 || ec[1] == null || ec[0] != Card.ELAN || ec[1] == Card.ELAN) return false;
+    if (!laterMayOrder(a, ec[1], g.epicPlace(1))) return false;
+    try { int n = ccnue.engine.Combat.diceWhy(g, a, f.target.hex, new java.util.ArrayList<>()); return n - f.attackRoll.ev.faces.size() == 1; }
+    catch (RuntimeException e) { return false; }
   }
   /** The rule for a short roll, with the dice the unit rolls here and why (Mark, 9 Dec 2026: notes must be specific). */
   String underWhy(Piece a, Fight f) {
@@ -1075,7 +1085,15 @@ public final class V4Replay {
     }
     if (g.active() == t.side && g.phase() != Game.Phase.OVER) finish(t);
     clearDice();
-    syncSide = t.side; syncUnits(t.to, null); syncSide = null;
+    // (the other player took the turn's last hits only after its End Turn, before the next card: the board as they left it)
+    int us = t.to;
+    { int ti = turns.indexOf(t); Turn nx = ti >= 0 && ti + 1 < turns.size() ? turns.get(ti + 1) : null;
+      if (nx != null && nx.cardStep > t.to + 1) {
+        int last = t.to; boolean onlyHits = true;
+        for (V4Turns.Ev e : nx.evs) { if (e.step >= nx.cardStep) break; if (e.kind == V4Turns.Kind.HITS && e.side != null && sideOf(e.side) != t.side) last = e.step; else if (e.kind != V4Turns.Kind.CHAT) { onlyHits = false; break; } }
+        if (onlyHits) us = last;
+      } }
+    syncSide = t.side; syncUnits(us, null); syncSide = null;
     // the log stops inside this turn (no "ends turn"): the turn's draws never came, so the hands are not compared
     boolean ended = false; for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.END && t.v4side.equals(e.side)) ended = true;
     if (ended || t.to < log.steps) {
@@ -1828,6 +1846,34 @@ public final class V4Replay {
     Card c = ec != null && i >= 0 && i < ec.length && ec[i] != null ? ec[i] : t.card;
     return c != null && c.isTakeCommand();
   }
+  Action takeCommandStart(Turn t, Decision d, List<Integer> ids, Set<String> refused) {
+    int wantN = 0; for (int id : ids) { Piece p = g.piece(id); if (!p.ordered && wanted(t, p) > 0 && !marchMarked(t, p) && !laterCard(p)) wantN++; }
+    if (wantN < 2) return null;
+    Set<Integer> offered = new HashSet<>(d.pieces);
+    for (Piece p : g.pieces()) if (p.side == t.side && p.ordered && offered.contains(p.id)) return null;   // the chain has begun
+    List<String> h = g.encodedHistory(); int best = -1, bestN = 0;
+    for (int id : ids) {
+      Piece p = g.piece(id); if (p.ordered || p.isLeader() || wanted(t, p) == 0 || marchMarked(t, p) || laterCard(p)) continue;
+      String enc = new Action(Action.Type.ORDER, String.valueOf(id)).encode(); if (refused.contains(enc)) continue;
+      int n;
+      try {
+        Game s = Game.replay(g.scenario, h); s.apply(Action.decode(enc));
+        Set<Integer> tried = new HashSet<>(); tried.add(id);
+        for (boolean grew = true; grew; ) {
+          grew = false; Decision sd = s.decision(); if (sd == null || sd.kind != Decision.Kind.ORDER) break;
+          Integer pick = null;
+          for (int q : sd.pieces) { Piece r = g.piece(q); if (!tried.contains(q) && !r.isLeader() && wanted(t, r) > 0 && !marchMarked(t, r) && !laterCard(r)) { pick = q; break; } }
+          if (pick == null) for (int q : sd.pieces) { Piece r = g.piece(q); if (!tried.contains(q) && r.isLeader() && !r.ordered) { pick = q; break; } }
+          if (pick == null) break;
+          tried.add(pick);
+          try { s.apply(new Action(Action.Type.ORDER, String.valueOf(pick))); grew = true; } catch (RuntimeException e) { grew = true; }
+        }
+        n = 0; for (Piece r : s.pieces()) if (r.side == t.side && r.ordered && !r.isLeader() && wanted(t, g.piece(r.id)) > 0) n++;
+      } catch (RuntimeException e) { continue; }
+      if (n > bestN) { bestN = n; best = id; }
+    }
+    return best < 0 ? null : new Action(Action.Type.ORDER, String.valueOf(best));
+  }
   boolean laterCard(Piece p) {
     Card[] ec = g.epicCards(); if (ec == null || ec.length < 2 || ec[1] == null || p.hex == null || g.epicCardNow() != 0) return false;
     // the first card holds its units in place (Fire and Hold, Give Them Cold Steel): a unit the log moves is the later card's
@@ -1896,6 +1942,9 @@ public final class V4Replay {
     List<Integer> ids = new ArrayList<>(d.pieces);
     Card[] ec = log.epic ? g.epicCards() : null;
     if (ec != null && ec.length > 1 && ec[1] != null) ids.sort(Comparator.comparingInt(id -> epicShared(g.piece(id))));
+    // Take Command, nothing of its chain ordered yet: start where the chain reaches the most units the log moves
+    // (the first order decides which neighbours the card may order next)
+    if (takeCommandNow(t)) { Action x = takeCommandStart(t, d, ids, refused); if (x != null) { tentative.add(x.encode()); return x; } }
     for (int sh = 0; sh <= 1; sh++) for (int want = 4; want >= 1; want--) for (int id : ids) {
       Piece p = g.piece(id); if (p.ordered || marchMarked(t, p) || laterCard(p)) continue;
       if (wanted(t, p) != want || epicShared(p) != sh) continue;

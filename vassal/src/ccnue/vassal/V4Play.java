@@ -1192,7 +1192,11 @@ public class V4Play {
   void garrison(Piece u, Hex at) throws Exception {
     Piece gar = null;
     for (Piece q : g.pieces()) if (!q.gone && at.equals(q.hex) && q.type != null && q.type.is(Types.Trait.GARRISON) && !v4.containsKey(q.id)) gar = q;
-    if (u == null || gar == null || v4.get(u.id) == null) { problem("a Garrison v4 cannot place (no unit or Garrison)"); return; }
+    if (u == null || gar == null || v4.get(u.id) == null) {
+      StringBuilder at2 = new StringBuilder(); for (Piece q : g.pieces()) if (at.equals(q.hex)) at2.append(" #" + q.id + (q.gone ? " gone" : "") + (q.type == null ? "" : " " + q.type.code) + (v4.containsKey(q.id) ? " mapped@" + shownHex.get(q.id) : ""));
+      problem("a Garrison v4 cannot place (no unit or Garrison): unit " + (u == null ? "none" : "#" + u.id + (v4.get(u.id) == null ? " unmapped" : "")) + ", at " + at + ":" + at2);
+      return;
+    }
     if (!at.equals(shownHex.get(u.id))) { problem(u.label() + " left " + at + " in v4 before its Garrison was placed"); return; }
     Set<String> before = new HashSet<>(); for (GamePiece v : pieces(map(MAIN))) before.add(v.getId());
     as(u.side);
