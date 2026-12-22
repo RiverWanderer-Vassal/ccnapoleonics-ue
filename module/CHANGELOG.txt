@@ -2,6 +2,9 @@
 - Lessons in the module's language (Mark: "given that we are headlining multi-language support, lessons in the selected
   language are pretty important"): the Christmas Eve lessons in Danish, German, Spanish, French, Italian, Japanese,
   Korean, Dutch, Polish and Chinese. A lesson, or a line of one, not yet translated shows in English.
+- 110 texts that showed in English in every language are now translated: the 12 Days window, Discord sign-in,
+  Report an issue and feedback, the computer opponent's step bar and the roll preview. The build now fails if a
+  language lacks a text.
 - The answers in one fixed spot (Updated look; Mark: "yes buttons should be in fixed locations"): the question strip
   runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
   button) always last, and the strip's height never changes in a game, so the battlefield never moves. A long question
