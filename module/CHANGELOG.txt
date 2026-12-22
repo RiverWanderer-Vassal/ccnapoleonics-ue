@@ -1,4 +1,7 @@
-0.1.493 (22 Dec 2026) - The answers in one fixed spot; the game's questions are hard to miss; Allan's first notes
+0.1.494 (22 Dec 2026) - Lessons in your language; the answers in one fixed spot; the game's questions are hard to miss
+- Lessons in the module's language (Mark: "given that we are headlining multi-language support, lessons in the selected
+  language are pretty important"): the Christmas Eve lessons in Danish, German, Spanish, French, Italian, Japanese,
+  Korean, Dutch, Polish and Chinese. A lesson, or a line of one, not yet translated shows in English.
 - The answers in one fixed spot (Updated look; Mark: "yes buttons should be in fixed locations"): the question strip
   runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
   button) always last, and the strip's height never changes in a game, so the battlefield never moves. A long question
