@@ -24,6 +24,8 @@ public class BridgeDrive {
 
   static final class Proc {
     final Process pr; final BlockingQueue<String> lines = new LinkedBlockingQueue<>(); final PrintWriter in; final String tag;
+    /** UE's hits the v4 player has still to take ("V4ROOM hits n"): the UE player waits for them, as the module does. */
+    volatile int hits;
     Proc(String tag, List<String> cmd, Path log) throws IOException {
       this.tag = tag;
       pr = new ProcessBuilder(cmd).redirectErrorStream(true).start();
@@ -31,7 +33,7 @@ public class BridgeDrive {
       PrintWriter lw = new PrintWriter(Files.newBufferedWriter(log), true);
       Thread t = new Thread(() -> {
         try (BufferedReader r = new BufferedReader(new InputStreamReader(pr.getInputStream(), StandardCharsets.UTF_8))) {
-          for (String l; (l = r.readLine()) != null; ) { lw.println(l); if (l.startsWith("V4ROOM") || l.startsWith("V4OPP") || l.startsWith("PROBLEM") || l.startsWith("UESIDE")) lines.add(l); }
+          for (String l; (l = r.readLine()) != null; ) { lw.println(l); if (l.startsWith("V4ROOM hits ")) try { hits = Integer.parseInt(l.substring(12).trim()); } catch (NumberFormatException e) { } if (l.startsWith("V4ROOM") || l.startsWith("V4OPP") || l.startsWith("PROBLEM") || l.startsWith("UESIDE")) lines.add(l); }
         } catch (IOException ignored) { }
       });
       t.setDaemon(true); t.start();
@@ -134,6 +136,8 @@ public class BridgeDrive {
           continue;
         }
         if (d.side == ue) {
+          for (int i = 0; i < 450 && host.hits > 0; i++) Thread.sleep(200);   // boardgame pace: the v4 player takes UE's hits first
+          if (host.hits > 0) System.out.println("  (the v4 player has not taken " + host.hits + " hit(s))");
           Action rec = V4Opp.choose(u, rnd);
           if (rec == null) { System.out.println("UE: no move at " + d.kind); break; }
           host.send("ACT " + rec.encode());

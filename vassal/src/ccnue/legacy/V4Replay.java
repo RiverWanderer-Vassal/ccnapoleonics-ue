@@ -1828,6 +1828,9 @@ public final class V4Replay {
     // the first card holds its units in place (Fire and Hold, Give Them Cold Steel): a unit the log moves is the later card's
     if ((ec[0] == Card.FIRE_AND_HOLD || ec[0] == Card.GIVE_THEM_COLD_STEEL) && cur != null) { Hex end = logHex(p, cur.moveEnd); if (end != null && !end.equals(p.hex)) return true; }
     String a = g.epicPlace(0), b = g.epicPlace(1);
+    // La Grande Manoeuvre's units move but don't battle: a unit the log has battle is the later card's when that card may
+    // order it (Austerlitz, bridge: La Grande Manoeuvre on the right, Recon in Force, its unit attacking unmoved)
+    if (ec[0] == Card.LA_GRANDE_MANOEUVRE && ec[1] != Card.LA_GRANDE_MANOEUVRE && !p.isLeader() && cur != null && wanted(cur, p) >= 3 && laterMayOrder(p, ec[1], b)) return true;
     if (b == null || b.equals("CIC") || b.equals(a)) return false;
     EnumSet<Board.Flank> f = g.board.flanks(p.hex, p.side);
     if (!f.contains(Board.Flank.valueOf(b))) return false;
@@ -1840,6 +1843,11 @@ public final class V4Replay {
     // a multi-section first card orders any unit, the later tactic card only its own troop type: a unit of that type in
     // its section is the tactic card's (Dresden: Recon in Force and a Cavalry Charge on the left, its one cavalry unit)
     return (a == null || a.equals("CIC")) && p.type != null && Game.tacticFor(ec[1], p);
+  }
+  /** May the later of two Epic cards, placed at b, order this unit? */
+  boolean laterMayOrder(Piece p, Card c, String b) {
+    if (b == null || b.equals("CIC")) return true;
+    return g.board.flanks(p.hex, p.side).contains(Board.Flank.valueOf(b)) || Game.tacticFor(c, p);
   }
   Action order0(Turn t, Decision d, Set<String> refused) {
     // Take Command: the Leader the log moves is ordered first (his order brings the units near him)

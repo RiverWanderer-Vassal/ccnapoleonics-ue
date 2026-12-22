@@ -373,7 +373,7 @@ public class EpicPlay extends V4Play {
     msgsSeen = msgs.size();
   }
   @Override void otherTurnOver() {
-    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; starsUnusedBy.clear();
+    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; ueEnds = null; starsUnusedBy.clear();
   }
   @Override void epicCards(Side actor, Action act, Map<Side, List<Card>> handsBefore, List<Card> rackBefore) throws Exception {
     List<Msg> msgs = g.logMsgs();
@@ -404,6 +404,7 @@ public class EpicPlay extends V4Play {
     // section card zone (SaveForEndofTurn: zTacDraw), the last one's, so the first card's own Tactician draw is lost,
     // drawn after the turn end from the hand as v4's players would
     for (int i : order) { if (cs[i] == handCard && handEnd == null) handEnd = g.epicEndAs(i); else rackEnd = g.epicEndAs(i); }
+    ueEnds = new Card[cs.length]; for (int i = 0; i < cs.length; i++) ueEnds[i] = cs[i] == null ? null : g.epicEndAs(i);
     if (order.size() == 2) {
       Card a = cs[order.get(0)], b = cs[order.get(1)]; String pa = g.epicPlace(order.get(0));
       a = g.epicEndAs(order.get(0)); b = g.epicEndAs(order.get(1));
@@ -412,6 +413,8 @@ public class EpicPlay extends V4Play {
   }
   /** Tactician draws Epic v4 will not deal at this turn's end (two cards in one section's zone). */
   int zoneDrawLost;
+  /** The turn's cards in the UE game's own order (its epicCards, as they end the turn): the order it draws in. */
+  Card[] ueEnds;
   /** The cards whose Corps Command Stars went unused this turn, in the order the UE game draws in lieu of them. */
   final List<Card> starsUnusedBy = new ArrayList<>();
   /** The end-of-turn card of the hand card and the rack card (a Counter-attack's copy, CA_END). */
@@ -1034,14 +1037,14 @@ public class EpicPlay extends V4Play {
       if (stars == 0) stars = Math.min(starsUnusedBy.size(), tac.size());   // (the in-lieu draws logged in the step that declined the stars)
       int cut = Math.max(0, tac.size() - stars);
       List<String> own = new ArrayList<>(tac.subList(0, cut)), after = new ArrayList<>(tac.subList(cut, tac.size()));
-      // Élan's own stars unused beside a Scout: Epic v4 draws nothing in lieu of them (Ligny, 22 Dec 2026; beside other
+      // Élan's or the Scout's stars unused, Élan beside a Scout: Epic v4 draws nothing in lieu of them (Ligny; Eggmühl, bridge, 22 Dec 2026; beside other
       // cards it does: Raab, Laon, Friedland, Medellín): drawn from the hand below (tacticianDrawsLeft)
       Card hc = handEnd != null ? handEnd : handCard, rc = rackEnd != null ? rackEnd : rackCard, beside = hc == Card.ELAN ? rc : hc;
-      if (starsUnusedBy.size() == after.size() && beside != null && beside.isScout()) for (int i = after.size() - 1; i >= 0; i--) if (starsUnusedBy.get(i) == Card.ELAN) { debug("in lieu of Élan's stars: " + after.get(i) + " from the hand"); after.remove(i); }
+      if (starsUnusedBy.size() == after.size() && beside != null && beside.isScout()) for (int i = after.size() - 1; i >= 0; i--) if (starsUnusedBy.get(i) == Card.ELAN || starsUnusedBy.get(i).isScout()) { debug("in lieu of " + starsUnusedBy.get(i) + "'s stars: " + after.get(i) + " from the hand"); after.remove(i); }
       // the UE game drew in card order (a hand card's own Tactician draw before an Élan on the rack); Epic v4 draws every
       // card's own draw first (Draw1TacticianCardActions: Austerlitz, Leadership then Élan) and deals Élan's in its close
       // out (DrawElanCiC: French, then Allies)
-      int pos = 0; Card[] ec = { handEnd != null ? handEnd : handCard, rackEnd != null ? rackEnd : rackCard };   // the UE game's epicCards: the hand card first
+      int pos = 0; Card[] ec = ueEnds != null ? ueEnds : new Card[] { handEnd != null ? handEnd : handCard, rackEnd != null ? rackEnd : rackCard };   // the UE game's epicCards, in its order (a rack card taken first: Austerlitz, bridge)
       for (Card c : ec) { if (c == Card.ELAN) break; if (c != null && c.drawsTactician()) pos++; }
       pos = Math.min(pos, Math.max(0, own.size() - otherTac.size()));
       List<String> ownElan = new ArrayList<>(own.subList(pos, Math.min(own.size(), pos + otherTac.size())));
@@ -1077,7 +1080,7 @@ public class EpicPlay extends V4Play {
     checkStreams("the turn end of " + v4side.get(s)); checkSteered("the turn end of " + v4side.get(s));
     tacticianDrawsLeft(tacBefore);
     gaStopped = false;
-    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; starsUnusedBy.clear();
+    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; ueEnds = null; starsUnusedBy.clear();
     shownOrdered.clear();
     checkBoard("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
     checkHands(); checkRack(); checkCleared("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
