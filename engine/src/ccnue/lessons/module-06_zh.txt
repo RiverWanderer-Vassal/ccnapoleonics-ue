@@ -43,7 +43,7 @@ cc21df42: 掷骰。
 d4ef9957: 你的骑兵掷出一面旗：它可以撤退到的格已高亮。点击其中一格。只有一条路可走时，模块会替你撤退该部队。
 
 # done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
-cd642de0: 模块也会提示何时可以无视旗，并在近战获胜时用按钮提供夺取阵地和突破。
+cd642de0: 模块也会提示何时可以忽略旗，并在近战获胜时用按钮提供夺取阵地和突破。
 
 # say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
 4cd11bf1: 已没有可战斗的部队，因此战斗自动结束，你的回合也随之结束。如果还有部队可以战斗而你想停止，按<b>结束战斗</b>。

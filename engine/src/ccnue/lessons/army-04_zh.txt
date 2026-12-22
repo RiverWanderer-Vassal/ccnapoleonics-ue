@@ -10,13 +10,13 @@ d582eaf7: 普军：钢铁意志
 2330b1ee: <b>普军</b>持有<b>钢铁意志</b>标记（在战场旁，与其他标记在一起）。当对普军部队掷出
 
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
-d8616eba: 旗时，每使用一个标记就可多无视一面旗。法军先行动：他们的战列
+d8616eba: 旗时，每使用一个标记就可多忽略一面旗。法军先行动：他们的战列
 
 # say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
 c5ddfbd8: 步兵攻击你的战列步兵。按<b>坚守迎战</b>让他们掷骰。
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
-0fc64ee6: 一面旗：模块询问你的部队是否无视它。按使用<b>钢铁意志</b>标记的按钮。
+0fc64ee6: 一面旗：模块询问你的部队是否忽略它。按使用<b>钢铁意志</b>标记的按钮。
 
 # done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
 6add1a95: 你的部队守住了阵地，标记已用掉：标记旁的数字减少了。

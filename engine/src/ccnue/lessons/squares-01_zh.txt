@@ -10,7 +10,7 @@ ab02aa18: 使用模块：变体与选项
 64dc4001: 在已出版的规则中，方阵是一种无奈之举。Mark Benson 的战斗笔记让方阵更加坚固：
 
 # say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
-27b440af: 使用<b>方阵抵御骑兵</b>时，方阵中的步兵在与骑兵的战斗中可多无视<b>1 面旗</b>，
+27b440af: 使用<b>方阵抵御骑兵</b>时，方阵中的步兵在与骑兵的战斗中可多忽略<b>1 面旗</b>，
 
 # say: cavalry, Combined Arms included. Choose any battle in the list.
 c335663c: 包括多兵种协同。选择列表中的任意一场战役。
