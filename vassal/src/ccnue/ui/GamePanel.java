@@ -2547,6 +2547,23 @@ public final class GamePanel extends JPanel {
     int w = im.getWidth() * h / im.getHeight();
     return new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH));
   }
+  /**
+   * An icon of h pixels that stays sharp on a scaled screen (Allan, 22 Dec 2026: the card ahead of the prompt looked
+   * pixelated at 200%): the same size on the page, with copies at 1.5, 2 and 3 times for Java to draw from on such screens.
+   */
+  static ImageIcon sharpIcon(BufferedImage im, int h) {
+    if (im == null) return null;
+    int w = im.getWidth() * h / im.getHeight();
+    List<Image> v = new ArrayList<>();
+    for (double f : new double[] { 1, 1.5, 2, 3 }) {
+      int vw = (int) Math.round(w * f), vh = (int) Math.round(h * f);
+      if (f > 1 && vh > im.getHeight()) break;   // never larger than the art itself
+      BufferedImage b = new BufferedImage(vw, vh, BufferedImage.TYPE_INT_ARGB);
+      Graphics2D g = b.createGraphics(); g.drawImage(im.getScaledInstance(vw, vh, Image.SCALE_SMOOTH), 0, 0, null); g.dispose();
+      v.add(b);
+    }
+    return new ImageIcon(new java.awt.image.BaseMultiResolutionImage(v.toArray(new Image[0])));
+  }
 
   // ------------------------------------------------------------------ overrides
 
@@ -5849,12 +5866,12 @@ public final class GamePanel extends JPanel {
   /** A Command card's face, small, ahead of the prompt's text. */
   void cardAhead(Card cd) {
     BufferedImage im = cd == null ? null : CardFaces.image(cd);
-    if (im != null) { promptText.setIcon(icon(im, aheadH())); promptText.setIconTextGap(8); }
+    if (im != null) { promptText.setIcon(sharpIcon(im, aheadH())); promptText.setIconTextGap(8); }
   }
   /** The card's face, small, ahead of the prompt's text. */
   void cardAhead(Tactician t) {
     BufferedImage im = t == null ? null : CardFaces.tactician(t);
-    if (im != null) { promptText.setIcon(icon(im, aheadH())); promptText.setIconTextGap(8); }
+    if (im != null) { promptText.setIcon(sharpIcon(im, aheadH())); promptText.setIconTextGap(8); }
   }
   /**
    * A card chosen for its Default Action: its Leader next, or with only one Leader it may move, that Leader at once (Mark,

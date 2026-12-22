@@ -1323,17 +1323,23 @@ public final class ScenarioBrowser extends JPanel {
   final JLabel heading = TextFit.wrapLabel("");   // a long name or collection wraps (core "Wrap, never truncate")
   final JPanel sideCards = new JPanel(new GridLayout(1, 2, 10, 0));
   JSplitPane mapSplit; JComponent mapArea, mapLower;
+  /** The lines of the facts under the armies for the selected battle (Victory, winner, figures): fitMapSplit keeps them in sight. */
+  int factLines = 3;
   /** The map's share of the middle column: as tall as the picture at the column's width needs, but never so tall that
    *  the two army cards and three lines of the battle's details lose their room (Mark, 12 Dec 2026). */
   void fitMapSplit() {
     JSplitPane sp = mapSplit; if (sp == null || sp.getHeight() <= 0 || mapArea.getWidth() <= 0) return;
     int avail = sp.getHeight() - sp.getDividerSize();
     int lineH = details.getFontMetrics(details.getFont()).getHeight();
-    int lowerMin = sideCards.getPreferredSize().height + 8 + 3 * lineH + 6;
+    // the facts under the armies (Victory, historical winner, commandsandcolors.net's figures) shown whole when the map can
+    // spare the room (Allan, 22 Dec 2026: the fourth line was cut behind a scroll bar); at least three lines otherwise
+    int lowerMin = sideCards.getPreferredSize().height + 8 + 3 * lineH + 6, lowerAll = lowerMin + Math.max(0, factLines - 3) * lineH;
     int want = avail;   // no picture yet: as much as can be spared
     BufferedImage im = preview.im;
     if (im != null && im.getWidth() > 0) want = (int) Math.ceil((mapArea.getWidth() - MapButtons.W - 12) * (double) im.getHeight() / im.getWidth()) + 6;
     int at = Math.max(160, Math.min(want, avail - lowerMin));
+    // the map gives up those lines only while it keeps nine tenths of its height (Mark: a 13" laptop's map must not get too small)
+    int atAll = Math.min(want, avail - lowerAll); if (atAll < at && atAll >= at * 9 / 10) at = Math.max(160, atAll);
     if (Math.abs(sp.getDividerLocation() - at) > 2) sp.setDividerLocation(at);
   }
   /** A panel that takes any width but only the height it needs (in a vertical box). */
@@ -2389,6 +2395,7 @@ public final class ScenarioBrowser extends JPanel {
     StringBuilder sb = new StringBuilder();
     sb.append(I18n.t("ui.browser.victory", s.banners)).append("<br>");
     String[] c = s.catalogue();
+    factLines = 1 + (c == null ? 0 : (c[16].isEmpty() ? 0 : 1) + (parse(c[3]) > 0 ? (c[6].isEmpty() ? 2 : 3) : 0));
     if (c != null) {
       if (!c[16].isEmpty()) sb.append(I18n.t("ui.browser.historicalWinner", c[16])).append("<br>");
       int games = parse(c[3]);

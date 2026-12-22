@@ -7,6 +7,10 @@ Next (not yet released) - Allan's first notes
   rather than after a game of the day before (Allan, 11 languages).
 - Cards and orders lesson: the click-through step says plainly that one click ends the ordering and picks the unit
   up to move (Allan).
+- Scenario browser: on a large screen the facts under the armies (Victory, historical winner, commandsandcolors.net's
+  figures) are shown whole, the map giving up a little height (at most a tenth); laptop screens are unchanged (Allan).
+- The card shown ahead of the prompt when a card is clicked is sharp on screens scaled to 150% or 200% (Allan: "slight
+  pixelation on the cards when clicked"). Same size as before.
 
 0.1.491 (22 Dec 2026) - Finished games count in the 12 Days; a square no longer stops the orders being given for you
 - 12 Days: a finished game now counts as soon as it ends. Before, it counted only if Score… was pressed in the game-over
