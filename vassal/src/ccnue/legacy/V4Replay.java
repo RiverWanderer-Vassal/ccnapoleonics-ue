@@ -1433,7 +1433,7 @@ public final class V4Replay {
         Hex to = u == null ? null : logHex(u, afterRoll(t));
         // the log takes him off at once after a roll of the other side's (caught escaping through the enemy): the hex
         // only a way through the enemy reaches
-        if (to == null && u != null && caughtEscaping(t, u)) { Hex h = escapeHex(u, d.hexes); if (h != null) return new Action(Action.Type.LEADER_RETREAT, h.toString()); }
+        if (to == null && u != null && log.epic && caughtEscaping(t, u)) { Hex h = escapeHex(u, d.hexes); if (h != null) return new Action(Action.Type.LEADER_RETREAT, h.toString()); }
         if (to == null && d.options.contains("OFF")) return new Action(Action.Type.LEADER_RETREAT, "OFF");
         Hex best = nearest(d.hexes, to);
         return best != null ? new Action(Action.Type.LEADER_RETREAT, best.toString()) : null;
@@ -1910,7 +1910,7 @@ public final class V4Replay {
         if (!refused.contains(x.encode())) { tentative.add(x.encode()); return x; }
       }
       // no Leader the log moves on his own (he rode with a unit): the one nearest the units the log moves is ordered first
-      boolean direct = false; for (int id : d.pieces) { Piece p = g.piece(id); if (!p.isLeader() && !p.ordered && wanted(t, p) > 0 && !marchMarked(t, p)) direct = true; }   // (Epic: a unit the card may order itself)
+      boolean direct = false; if (log.epic) for (int id : d.pieces) { Piece p = g.piece(id); if (!p.isLeader() && !p.ordered && wanted(t, p) > 0 && !marchMarked(t, p)) direct = true; }   // (Epic: a unit the card may order itself)
       if (!leaderOrdered && !direct) {
         List<Piece> want = new ArrayList<>(); for (Piece p : g.pieces()) if (p.side == t.side && p.hex != null && !p.isLeader() && wanted(t, p) > 0) want.add(p);
         Piece best = null; int bd = Integer.MAX_VALUE;
@@ -1944,7 +1944,7 @@ public final class V4Replay {
     if (ec != null && ec.length > 1 && ec[1] != null) ids.sort(Comparator.comparingInt(id -> epicShared(g.piece(id))));
     // Take Command, nothing of its chain ordered yet: start where the chain reaches the most units the log moves
     // (the first order decides which neighbours the card may order next)
-    if (takeCommandNow(t)) { Action x = takeCommandStart(t, d, ids, refused); if (x != null) { tentative.add(x.encode()); return x; } }
+    if (log.epic && takeCommandNow(t)) { Action x = takeCommandStart(t, d, ids, refused); if (x != null) { tentative.add(x.encode()); return x; } }
     for (int sh = 0; sh <= 1; sh++) for (int want = 4; want >= 1; want--) for (int id : ids) {
       Piece p = g.piece(id); if (p.ordered || marchMarked(t, p) || laterCard(p)) continue;
       if (wanted(t, p) != want || epicShared(p) != sh) continue;
