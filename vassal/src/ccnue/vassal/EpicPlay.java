@@ -369,6 +369,7 @@ public class EpicPlay extends V4Play {
     boolean deal = false;
     for (int i = msgsSeen; i < msgs.size(); i++) if (msgs.get(i).key.equals("log.handsDealt")) deal = true;
     stepMsgs = new ArrayList<>(msgs.subList(msgsSeen, msgs.size()));
+    for (Msg m : stepMsgs) if (m.key.equals("log.starsUnused") && m.args.length > 1 && m.args[1] instanceof Card) starsUnusedBy.add((Card) m.args[1]);
     stepRackBefore = new ArrayList<>(rackBefore);
     msgsSeen = msgs.size();
     if (deal && !dealt) { dealt = true; deal(); }
@@ -400,6 +401,8 @@ public class EpicPlay extends V4Play {
   }
   /** Tactician draws Epic v4 will not deal at this turn's end (two cards in one section's zone). */
   int zoneDrawLost;
+  /** The cards whose Corps Command Stars went unused this turn, in the order the UE game draws in lieu of them. */
+  final List<Card> starsUnusedBy = new ArrayList<>();
   /** The end-of-turn card of the hand card and the rack card (a Counter-attack's copy, CA_END). */
   Card handEnd, rackEnd;
 
@@ -606,7 +609,12 @@ public class EpicPlay extends V4Play {
   /** A Tactician card the UE game drew that Epic v4's turn end did not deal: the hand's Special Actions "Draw Tactician
    *  card" (the menu Epic v4 gives for scenario rules and corrections). */
   @Override void tacticianDrawsLeft(Map<Side, List<Tactician>> before) throws Exception {
+    // the turn end's own deal can still be on its way to the hand (Ligny, 22 Dec 2026: a second card drawn): wait for it
+    for (int i = 0; i < 8 && Arrays.stream(Side.values()).anyMatch(x -> !tacMissing(x).isEmpty()); i++) waitQuiet(250);
     for (Side s : Side.values()) for (Tactician t : tacMissing(s)) {
+      Deck d = deck(tacDeck); boolean held = false;
+      if (d != null) for (int i = 0; i < d.getPieceCount(); i++) if (norm(name(d.getPieceAt(i))).equals(norm(t.title))) held = true;
+      if (!held) { problem(v4side.get(s) + " Hand lacks " + t.title + ", which Epic v4's Tactician deck no longer holds"); continue; }
       as(s); showHand(s);
       VASSAL.build.module.map.MassKeyCommand draw = null;
       for (VASSAL.build.module.map.MassKeyCommand k : handMap(s).getAllDescendantComponentsOf(VASSAL.build.module.map.MassKeyCommand.class))
@@ -912,8 +920,12 @@ public class EpicPlay extends V4Play {
       // Allies' whoever played it (Raab: French Élan, French first; Eggmühl: Austrian Élan, French first), after this
       // side's draws in lieu of March Moves (its End of Turn: Draw1TacticianCardActions, DrawInLieuOfMarchMoves, then the close-out)
       int stars = 0; for (Msg m : stepMsgs) if ((m.key.equals("log.starsDrawSide") || m.key.equals("log.starsDraw")) && m.args.length > 0 && m.args[0] == s) stars++;
+      if (stars == 0) stars = Math.min(starsUnusedBy.size(), tac.size());   // (the in-lieu draws logged in the step that declined the stars)
       int cut = Math.max(0, tac.size() - stars);
       List<String> own = new ArrayList<>(tac.subList(0, cut)), after = new ArrayList<>(tac.subList(cut, tac.size()));
+      // Élan's own stars unused: Epic v4 keeps one end-of-turn flag a card zone, and Élan's close-out takes its zone's,
+      // so it draws nothing in lieu of them (Ligny, 22 Dec 2026): drawn from the hand below (tacticianDrawsLeft)
+      if (starsUnusedBy.size() == after.size()) for (int i = after.size() - 1; i >= 0; i--) if (starsUnusedBy.get(i) == Card.ELAN) { debug("in lieu of Élan's stars: " + after.get(i) + " from the hand"); after.remove(i); }
       // the UE game drew in card order (a hand card's own Tactician draw before an Élan on the rack); Epic v4 draws every
       // card's own draw first (Draw1TacticianCardActions: Austerlitz, Leadership then Élan) and deals Élan's in its close
       // out (DrawElanCiC: French, then Allies)
@@ -928,7 +940,7 @@ public class EpicPlay extends V4Play {
     } else tac.addAll(otherTac);
     for (int i = 0; i < zoneDrawLost && !tac.isEmpty() && otherTac.isEmpty(); i++) tac.remove(0);   // drawn below (tacticianDrawsLeft)
     if (!tac.isEmpty()) steerStream(tacDeck, tac);
-    debug("tactician draws: own " + tacNames(tacGained) + ", other " + otherTac + ", in order " + tac);
+    debug("tactician draws: own " + tacNames(tacGained) + ", other " + otherTac + ", in order " + tac + " (stars unused by " + starsUnusedBy + ")");
     debug("turn end of " + v4side.get(s) + ": draws " + gained + " + " + tacGained + ", rack " + rackNow);
     pressTip(handMap(s), "End current turn");
     waitQuiet(1000);
@@ -950,7 +962,7 @@ public class EpicPlay extends V4Play {
     checkStreams("the turn end of " + v4side.get(s)); checkSteered("the turn end of " + v4side.get(s));
     tacticianDrawsLeft(tacBefore);
     gaStopped = false;
-    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null;
+    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; starsUnusedBy.clear();
     shownOrdered.clear();
     checkBoard("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
     checkHands(); checkRack(); checkCleared("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());

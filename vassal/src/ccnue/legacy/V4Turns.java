@@ -171,6 +171,32 @@ public final class V4Turns {
       if (i > 0) for (String c : save.chats(i - 1)) chat(i, clean(c), placed);
       if (i == 0 || !cards.isEmpty() && cards.get(cards.size() - 1).step == i) snapshotHands(i);
     }
+    // an attack whose Attacker marker stands on no unit of the name its line gives (Epic v4 4.0.4: "attacks from" a unit
+    // clicked while the marker stays on the last one): the unit the line names, of that strength, nearest the hex the next Target marks
+    for (int k = 0; k < events.size(); k++) {
+      Ev e = events.get(k); if (e.kind != Kind.ATTACK || e.what == null || e.side == null) continue;
+      if (e.hex != null) { boolean any = false; for (Unit u : units.values()) if (e.hex.equals(u.hexAt(e.step)) && (u.leader || attackerLike(e, u))) any = true; if (any) continue; }   // (or on another unit: the marker left where the last attack was)
+      Hex tgt = null; for (int j = k + 1; j < events.size() && j <= k + 6 && tgt == null; j++) if (events.get(j).kind == Kind.TARGET) tgt = events.get(j).hex;
+      Unit best = null; int bd = Integer.MAX_VALUE;
+      for (Unit u : units.values()) {
+        Hex h = u.hexAt(e.step); if (h == null || u.leader || !attackerLike(e, u)) continue;
+        int d = tgt == null ? 0 : Board.distance(h, tgt); if (d < bd) { bd = d; best = u; }
+      }
+      if (best != null && tgt != null && bd <= 5) { e.hex = best.hexAt(e.step); e.marked = true; }
+    }
+    // a target marker likewise left beside the board or on another unit: the enemy unit of that strength nearest the attacker
+    for (int k = 0; k < events.size(); k++) {
+      Ev e = events.get(k); if (e.kind != Kind.TARGET || e.side == null || e.strength <= 0) continue;
+      if (e.hex != null) { boolean any = false; for (Unit u : units.values()) if (e.hex.equals(u.hexAt(e.step)) && !u.leader && !e.side.equals(u.side) && u.strengthAt(e.step) == e.strength) any = true; if (any) continue; }
+      Hex from = null; for (int j = k - 1; j >= 0 && j >= k - 6 && from == null; j--) if (events.get(j).kind == Kind.ATTACK) from = events.get(j).hex;
+      if (from == null) continue;
+      Unit best = null; int bd = Integer.MAX_VALUE, ties = 0;
+      for (Unit u : units.values()) {
+        Hex h = u.hexAt(e.step); if (h == null || u.leader || e.side.equals(u.side) || u.strengthAt(e.step) != e.strength) continue;
+        int d = Board.distance(h, from); if (d < bd) { bd = d; best = u; ties = 0; } else if (d == bd) ties++;
+      }
+      if (best != null && ties == 0 && bd <= 5) { e.hex = best.hexAt(e.step); e.marked = true; }
+    }
     // a card put down loose on the map from a hand and taken back into that hand (shown, or moved by mistake) never left it
     // (not a card put on the square track: the chat says so)
     Set<Integer> squares = new HashSet<>(); for (Ev e : events) if (e.kind == Kind.SQUARE) { squares.add(e.step - 1); squares.add(e.step); squares.add(e.step + 1); }
@@ -350,6 +376,11 @@ public final class V4Turns {
     if (t.startsWith("plays ") || t.startsWith("discards ") || t.startsWith("ends turn") || t.startsWith("performs ")) t = ANON + " (" + anonSide + " C-i-C) " + t;
     else if (t.startsWith("[ rolls ")) t = "[ " + ANON + " (" + anonSide + ") " + t.substring(2);
     return undo + t;
+  }
+  /** Could this unit be the one an attack line names ("attacks from Austrian Line Infantry [5]": its side and strength,
+   *  and its name where the log's unit has one)? */
+  static boolean attackerLike(Ev e, Unit u) {
+    return e.side.equals(u.side) && (u.name == null || e.what.equalsIgnoreCase(u.name)) && (e.strength <= 0 || u.strengthAt(e.step) == e.strength);
   }
   public static String clean(String s) {
     s = s.replaceAll("(?i)<br\\s*/?>", " ").replaceAll("<[^>]*>", "");

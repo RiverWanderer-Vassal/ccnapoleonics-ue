@@ -1053,7 +1053,13 @@ public final class V4Replay {
     syncSide = t.side; syncUnits(t.to, null); syncSide = null;
     // the log stops inside this turn (no "ends turn"): the turn's draws never came, so the hands are not compared
     boolean ended = false; for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.END && t.v4side.equals(e.side)) ended = true;
-    if (ended || t.to < log.steps) syncHands(t.to);
+    if (ended || t.to < log.steps) {
+      // Epic v4: a Tactician card its turn end did not deal is drawn from the hand just after (EpicPlay, players alike),
+      // before the next card is played: the hands as they stand then
+      int hs = t.to; int ti = turns.indexOf(t); Turn nx = ti >= 0 && ti + 1 < turns.size() ? turns.get(ti + 1) : null;
+      if (log.epic && nx != null && nx.cardStep > t.to + 1) hs = nx.cardStep - 1;
+      syncHands(hs);
+    }
     syncBanners(t.to);
     if (implicitFirst && t == turns.get(0)) {   // begun before the log: only its end is seen, so it is not judged
       for (int i = res.notes.size() - 1; i >= note0; i--) res.notes.set(i, "T" + t.number + " " + t.side + ": (begun before the log) " + res.notes.get(i).replaceFirst("^T\\d+ \\w+: ", ""));
@@ -1381,6 +1387,9 @@ public final class V4Replay {
       case LEADER_RETREAT: {
         Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
         Hex to = u == null ? null : logHex(u, afterRoll(t));
+        // the log takes him off at once after a roll of the other side's (caught escaping through the enemy): the hex
+        // only a way through the enemy reaches
+        if (to == null && u != null && caughtEscaping(t, u)) { Hex h = escapeHex(u, d.hexes); if (h != null) return new Action(Action.Type.LEADER_RETREAT, h.toString()); }
         if (to == null && d.options.contains("OFF")) return new Action(Action.Type.LEADER_RETREAT, "OFF");
         Hex best = nearest(d.hexes, to);
         return best != null ? new Action(Action.Type.LEADER_RETREAT, best.toString()) : null;
@@ -1626,6 +1635,36 @@ public final class V4Replay {
     }
     return true;
   }
+  /** The log rolls for the side that is not the Leader's, then takes him off ("applies hit, eliminating" him). */
+  boolean caughtEscaping(Turn t, Piece l) {
+    String v = v4.get(l.id); V4Turns.Unit u = v == null ? null : log.units.get(v); if (u == null) return false;
+    int from = fight == null ? t.from : fight.from, gone = -1;
+    for (int s = from; s <= t.to + 1 && gone < 0; s++) if (u.hexAt(s) == null) gone = s;
+    if (gone < 0) return false;
+    int check = -1; V4Turns.Ev last = null;   // the last roll before he goes, after his casualty check
+    for (V4Turns.Ev e : log.events) {
+      if (e.step < from || e.step > gone) continue;
+      if (e.kind == V4Turns.Kind.LEADER_CHECK) check = e.step;
+      if (e.kind == V4Turns.Kind.ROLL && check >= 0 && e.step > check) last = e;
+    }
+    return last != null && last.side != null && !v4side(l.side).equals(last.side);
+  }
+  /** Of the hexes a Leader may retreat to, one every way to which passes the enemy (fewest such hexes first). */
+  Hex escapeHex(Piece l, List<Hex> hexes) {
+    Map<Hex, Integer> cost = new HashMap<>(); Deque<Object[]> q = new ArrayDeque<>(); q.add(new Object[] { l.hex, 0, 0 });
+    while (!q.isEmpty()) {
+      Object[] x = q.poll(); Hex at = (Hex) x[0]; int steps = (Integer) x[1], enemy = (Integer) x[2];
+      if (steps == 3) continue;
+      for (Hex n : g.board.rearNeighbours(at, l.side)) {
+        Piece eu = g.unitAt(n); int e2 = enemy + (eu != null && eu.side != l.side ? 1 : 0);
+        Integer c = cost.get(n); if (c == null || e2 < c) cost.put(n, e2);
+        q.add(new Object[] { n, steps + 1, e2 });
+      }
+    }
+    Hex best = null; int bc = Integer.MAX_VALUE;
+    for (Hex h : hexes) { Integer c = cost.get(h); if (c != null && c > 0 && c < bc) { bc = c; best = h; } }
+    return best;
+  }
   int wanted(Turn t, Piece p) {
     String v = v4.get(p.id); if (v == null) return 0;
     V4Turns.Unit u = log.units.get(v);
@@ -1767,11 +1806,16 @@ public final class V4Replay {
     String a = g.epicPlace(0), b = g.epicPlace(1);
     if (b == null || b.equals("CIC") || b.equals(a)) return false;
     EnumSet<Board.Flank> f = g.board.flanks(p.hex, p.side);
-    if (!f.contains(Board.Flank.valueOf(b)) || a == null || a.equals("CIC")) return false;   // (a multi-section card orders anywhere: its share is the log's)
-    if (!f.contains(Board.Flank.valueOf(a))) return true;
-    // a unit on the two sections' border: the later card's, when only that card's tactic lets it go as far as the log moves it
+    if (!f.contains(Board.Flank.valueOf(b))) return false;
+    if (a != null && !a.equals("CIC") && !f.contains(Board.Flank.valueOf(a))) return true;
+    // a unit either card may order (on the two sections' border, or the first card a multi-section one, whose share is
+    // otherwise the log's): the later card's when only that card's tactic lets it go as far as the log moves it
+    // (Dresden: Coordinated Advance and a Bombard on the left, whose battery moves 3 hexes)
     Hex end = cur == null ? null : logHex(p, cur.moveEnd);
-    return end != null && p.type != null && Game.tacticFor(ec[1], p) && Board.distance(p.hex, end) > p.type.move;
+    if (end != null && p.type != null && Game.tacticFor(ec[1], p) && Board.distance(p.hex, end) > p.type.move) return true;
+    // a multi-section first card orders any unit, the later tactic card only its own troop type: a unit of that type in
+    // its section is the tactic card's (Dresden: Recon in Force and a Cavalry Charge on the left, its one cavalry unit)
+    return (a == null || a.equals("CIC")) && p.type != null && Game.tacticFor(ec[1], p);
   }
   Action order0(Turn t, Decision d, Set<String> refused) {
     // Take Command: the Leader the log moves is ordered first (his order brings the units near him)

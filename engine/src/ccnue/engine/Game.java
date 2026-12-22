@@ -722,8 +722,11 @@ public final class Game {
   public Card epicEndAs(int i) { return Epic.endAs(this, i); }
   /** The Epic card now giving its orders (0 or 1), -1 outside the order phase (for the Epic v4 log reader). */
   public int epicCardNow() { return epicIdx; }
-  /** Is this unit one of the troop types a tactic card orders (Bayonet Charge: infantry)? */
-  public static boolean tacticFor(Card c, Piece p) { return Orders.tacticType(c, p); }
+  /** Is this card a tactic card for one troop type (Bayonet Charge, Bombard, Cavalry Charge, Fire and Hold, Force March)
+   *  and this unit of that type? Section cards: false. */
+  public static boolean tacticFor(Card c, Piece p) {
+    switch (c) { case BAYONET_CHARGE: case BOMBARD: case CAVALRY_CHARGE: case FIRE_AND_HOLD: case FORCE_MARCH: return Orders.tacticType(c, p); default: return false; }
+  }
   /** EPIC_ONEPASS (Mark, Epic Medellín, 17 Dec 2026): a card's section is given with it, and the Courier Rack card may come first. */
   public boolean epicOnePass() { return Epic.onePass(this); }
   /** The Courier Rack cards the side on turn may take before playing from its hand (EPIC_ONEPASS), else empty. */
