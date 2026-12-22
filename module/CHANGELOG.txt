@@ -1,4 +1,13 @@
-0.1.492 (22 Dec 2026) - The game's questions are hard to miss; Allan's first notes
+0.1.493 (22 Dec 2026) - The answers in one fixed spot; the game's questions are hard to miss; Allan's first notes
+- The answers in one fixed spot (Updated look; Mark: "yes buttons should be in fixed locations"): the question strip
+  runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
+  button) always last, and the strip's height never changes in a game, so the battlefield never moves. A long question
+  is set a little smaller to stay in two lines. A red button just arrived in that spot ignores presses for half a second,
+  so a double click on the step before can't give something up. The Classic Vassal look is unchanged.
+- Settings, Game Display: "Answer buttons in the question strip", On the right (default) or On the left (left-handed),
+  which puts the way on first at the strip's left end.
+- Scout: the two cards are name buttons with a small face (the whole card on hover). French prompts lose their side
+  name like the other languages.
 - When the game stops for your answer (an attack on your unit, battle back, a Leader check, a retreat, take ground, the
   end of your turn, or your turn passed over by the other player), the cream strip's edge pulses gold, then stays gold
   until you answer: three pulses in your first 5 games, one after. Settings: "Draw my eye to the game's questions" (Yes,
