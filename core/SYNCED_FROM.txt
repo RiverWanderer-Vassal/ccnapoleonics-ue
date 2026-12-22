@@ -1,1 +1,1 @@
-cc-ue-core claude/days-join (43ab1e5): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
+cc-ue-core v0.111.0 (f0fef79): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
