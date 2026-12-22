@@ -2907,7 +2907,7 @@
  "ui.comment.send": "发送",
  "ui.comment.cancel": "取消",
  "ui.comment.reportNow": "立即报告到问题追踪（问题编号会写入聊天）",
- "ui.comment.reportNowTip": "立即把评论作为问题发送到模块的公开问题追踪，并附战场图片；编号会写入聊天。取消勾选则评论只留在聊天和本局测试报告中。",
+ "ui.comment.reportNowTip": "立即把评论作为问题发送到模块的公开问题追踪，并附战场图片和本局至今的走法；编号会写入聊天。取消勾选则评论只留在聊天和本局测试报告中。",
  "ui.comment.offline": "目前无法连接问题追踪：评论将进入聊天和本局测试报告。",
  "ui.comment.notSent": "评论已在聊天中，但现在无法报告（{0}）：它会随本局测试报告一起发送。",
  "ui.comment.kind.bug": "错误",

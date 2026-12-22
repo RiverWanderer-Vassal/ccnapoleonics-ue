@@ -1,3 +1,18 @@
+0.1.491 (22 Dec 2026) - Finished games count in the 12 Days; a square no longer stops the orders being given for you
+- 12 Days: a finished game now counts as soon as it ends. Before, it counted only if Score… was pressed in the game-over
+  prompt (Marc: two Roliça games finished, "it still says i need to play one more game"). Opening a saved game that has
+  already finished counts it too, so games finished on earlier builds count once opened again. A game that cannot be
+  counted yet (offline, not signed in with Discord, or its day not open yet) is kept and sent again at every start
+  and after signing in, until it counts.
+- When every unit the card can order fits it, they are ordered for you even if one is in square (issue #157, Marc:
+  Assault Right Flank with four cards and four units on the right, one in square). If a spare order would let the
+  square's Leader leave it, the orders stay open for you to choose. New games, and games in progress from the next turn
+  when they take the newer rule handling.
+- A comment reported on the issue tracker (F8) now carries the game's moves so far, as a problem report does, besides
+  the picture of the battlefield, so it can be replayed at once (Mark: reports should carry the game).
+- 12 Days: when no day is open yet, the top of the window names the next day you have not done, never one you finished
+  early with a code (core v0.112.0).
+
 0.1.490 (22 Dec 2026) - Readable cards on big screens; lessons that never refuse the obvious next move
 - The hand column starts wider on a big screen (about 190 px on a 4K screen, as before on a laptop) and its cards grow in
   height with it, keeping their shape; a full hand still fits, each title showing. The width you drag it to is kept for

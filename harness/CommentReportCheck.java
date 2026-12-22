@@ -9,7 +9,9 @@ import javax.swing.*;
  * F8's comment reported at once (Mark, 19 Dec 2026): the issue's words and title, the chat line naming the issue (never
  * read back as a comment), the tick box greyed and unticked when the report service can't be reached, and a comment sent
  * to a local report relay (fairplay-service's wrangler dev with a stand-in for GitHub) as a feedback issue.
- *   java -Dccue.reportRelay=http://127.0.0.1:8799 -cp "build/mod:$V/*:out" ccnue.vassal.CommentReportCheck [send]
+ * The comment carries the game's actions as a zip (#157); a second argument writes that zip out for fairplay-service's
+ * src/filecheck.js to check.
+ *   java -Dccue.reportRelay=http://127.0.0.1:8799 -cp "build/mod:$V/*:out" ccnue.vassal.CommentReportCheck [send|local] [zip out]
  */
 public final class CommentReportCheck {
   static int checks, fails;
@@ -25,6 +27,15 @@ public final class CommentReportCheck {
     check(il.contains("issue #123") && il.contains("[t3.2.57]"), "chat line: " + il);
     check(!ccue.vassal.ActionComments.LINE.matcher("<Mark> - " + il).matches(), "the issue's chat line is not read back as a comment");
     check(ccue.vassal.ActionComments.fromChat(Arrays.asList("<Mark> - " + ActionComments.line("rules", "x", "y", "t1.1.1"), "<Mark> - " + il)).size() == 1, "a report lists the comment once");
+
+    // the game's actions go with the comment (#157): a zip of one module text file, the home folder taken out
+    byte[] z = ActionComments.debugZip("Actions (2, for replay):\nPLAY_CARD|BOMBARD\nlog at " + System.getProperty("user.home") + "/x.vlog\n");
+    try (java.util.zip.ZipInputStream zi = new java.util.zip.ZipInputStream(new java.io.ByteArrayInputStream(z))) {
+      java.util.zip.ZipEntry e = zi.getNextEntry(); String body = new String(zi.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+      check(e != null && ActionComments.DEBUG_ENTRY.equals(e.getName()) && zi.getNextEntry() == null, "game zip: one entry, " + ActionComments.DEBUG_ENTRY);
+      check(body.contains("PLAY_CARD|BOMBARD") && body.contains("~/x.vlog") && !body.contains(System.getProperty("user.home") + "/"), "game zip: the actions, home folder as ~");
+    }
+    if (a.length > 1) java.nio.file.Files.write(java.nio.file.Paths.get(a[1]), z);   // for the relay's own file check
 
     // the tick box: greyed and unticked when the service can't be reached
     String was = System.getProperty("ccue.reportRelay");
@@ -47,7 +58,7 @@ public final class CommentReportCheck {
       java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(200, 120, java.awt.image.BufferedImage.TYPE_INT_RGB);
       java.io.ByteArrayOutputStream jb = new java.io.ByteArrayOutputStream(); javax.imageio.ImageIO.write(img, "jpg", jb);
       ccue.vassal.ReportRelay.Result r = ccue.vassal.ReportRelay.send(TestReports.RELAY_MODULE, "feedback", title, f, null,
-          Collections.singletonList(new ccue.vassal.ReportRelay.Attachment("battlefield.jpg", jb.toByteArray())));
+          Arrays.asList(new ccue.vassal.ReportRelay.Attachment("battlefield.jpg", jb.toByteArray()), new ccue.vassal.ReportRelay.Attachment(ActionComments.GAME_ZIP, z)));
       check(r != null && r.issue > 0, "sent as issue #" + (r == null ? "-" : r.issue) + " " + (r == null ? "" : r.url));
     }
     System.out.println(fails == 0 ? "ALL OK (" + checks + " checks)" : fails + " FAILED of " + checks);

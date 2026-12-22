@@ -2907,7 +2907,7 @@
  "ui.comment.send": "Invia",
  "ui.comment.cancel": "Annulla",
  "ui.comment.reportNow": "Segnalalo ora al tracker (il numero della segnalazione va nella chat)",
- "ui.comment.reportNowTip": "Invia subito il commento come segnalazione al tracker pubblico dei moduli, con un'immagine del campo di battaglia; il numero va nella chat. Togli la spunta per lasciarlo solo nella chat e nel rapporto di test.",
+ "ui.comment.reportNowTip": "Invia subito il commento come segnalazione al tracker pubblico dei moduli, con un'immagine del campo di battaglia e le mosse della partita finora; il numero va nella chat. Togli la spunta per lasciarlo solo nella chat e nel rapporto di test.",
  "ui.comment.offline": "Nessuna connessione al tracker in questo momento: il commento va nella chat e nel rapporto di test di questa partita.",
  "ui.comment.notSent": "Il commento è nella chat, ma non è stato possibile segnalarlo ora ({0}): andrà con il rapporto di test di questa partita.",
  "ui.comment.kind.bug": "Un bug",

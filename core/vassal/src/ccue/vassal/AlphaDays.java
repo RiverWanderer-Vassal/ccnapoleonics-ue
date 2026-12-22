@@ -68,8 +68,9 @@ public final class AlphaDays {
     public boolean early(int day) { return day >= 1 && day <= earlyUpTo; }
     /** Whether the step of that day (0 for the first) is open to this player: its battles may start. */
     public boolean open(int day) { return day >= 0 && day < steps.size() && steps.get(day).open; }
-    /** The first step that is not open yet, or null. */
-    public Step next() { for (Step s : steps) if (!s.open) return s; return null; }
+    /** The first step that is not open yet and not done, or null: a day already done (a code opened it early) is never
+     *  the one to wait for (v0.112.0; Mark, 22 Dec 2026: "Testers progress stays too"). */
+    public Step next() { for (Step s : steps) if (!s.open && !s.done) return s; return null; }
     /** The last open step not done yet (the one to finish to move on), or null. */
     public Step current() { Step c = null; for (Step s : steps) if (s.open && !s.done) c = s; return c; }
   }
