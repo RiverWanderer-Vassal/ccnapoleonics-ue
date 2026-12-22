@@ -4694,6 +4694,7 @@
  "ui.crules.intro": "Community rules are written by players, not by GMT Games. They apply only when the players choose them; otherwise the official rules apply.",
  "ui.crules.pagesFollow": "The original rules follow, as their author published them (in English), on the tabs above.",
  "ui.crules.aidOnly": "There is no separate rules document: this player aid is the rule.",
+ "ui.crules.battleNotes": "The battle's own notes are on the Battle notes tab beside this one.",
  "ui.crules.set.grumblers": "The Grumblers (Old Guard)",
  "ui.crules.set.borodino": "Borodino Battle Notes",
  "ui.crules.set.waterloo": "Waterloo Battle Notes",

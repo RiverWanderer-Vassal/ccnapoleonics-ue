@@ -4694,6 +4694,7 @@
  "ui.crules.intro": "Zasady Community piszą gracze, a nie GMT Games. Obowiązują tylko wtedy, gdy gracze je wybiorą; w przeciwnym razie obowiązują zasady oficjalne.",
  "ui.crules.pagesFollow": "Oryginalne zasady, tak jak opublikował je autor (po angielsku), znajdziesz w zakładkach powyżej.",
  "ui.crules.aidOnly": "Nie ma osobnego dokumentu z zasadami: ta pomoc gracza jest zasadą.",
+ "ui.crules.battleNotes": "Notatki samej bitwy są w zakładce Notatki do bitwy obok tej.",
  "ui.crules.set.grumblers": "The Grumblers (Stara Gwardia)",
  "ui.crules.set.borodino": "Notatki bitewne: Borodino",
  "ui.crules.set.waterloo": "Notatki bitewne: Waterloo",

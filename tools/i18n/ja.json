@@ -4694,6 +4694,7 @@
  "ui.crules.intro": "Community ルールは GMT Games ではなくプレイヤーが書いたものです。プレイヤーが選んだ場合にのみ適用され、それ以外は公式ルールが適用されます。",
  "ui.crules.pagesFollow": "原作者が公開した原本のルール（英語）は上のタブにあります。",
  "ui.crules.aidOnly": "別のルール文書はありません。このプレイヤーエイドがルールです。",
+ "ui.crules.battleNotes": "この会戦自体のノートは、隣の「戦闘メモ」タブにあります。",
  "ui.crules.set.grumblers": "The Grumblers（老親衛隊）",
  "ui.crules.set.borodino": "ボロジノ会戦ノート",
  "ui.crules.set.waterloo": "ワーテルロー会戦ノート",

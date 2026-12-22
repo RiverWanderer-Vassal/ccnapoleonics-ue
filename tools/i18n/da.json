@@ -4694,6 +4694,7 @@
  "ui.crules.intro": "Community-regler er skrevet af spillere, ikke af GMT Games. De gælder kun, når spillerne vælger dem; ellers gælder de officielle regler.",
  "ui.crules.pagesFollow": "De originale regler, som forfatteren udgav dem (på engelsk), findes under fanerne ovenfor.",
  "ui.crules.aidOnly": "Der findes intet separat regeldokument: denne spillerhjælp er reglen.",
+ "ui.crules.battleNotes": "Slagets egne noter findes under fanen Slagnoter ved siden af denne.",
  "ui.crules.set.grumblers": "The Grumblers (Den Gamle Garde)",
  "ui.crules.set.borodino": "Borodino-slagnoter",
  "ui.crules.set.waterloo": "Waterloo-slagnoter",

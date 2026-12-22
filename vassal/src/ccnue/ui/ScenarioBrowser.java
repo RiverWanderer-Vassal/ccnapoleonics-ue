@@ -2351,7 +2351,7 @@ public final class ScenarioBrowser extends JPanel {
     for (JCheckBox v : new JCheckBox[] { lateWar, suvorov }) { if (!v.isEnabled()) v.setSelected(false); if (v.isEnabled()) communityList.add(v); }
     if (communityList.getComponentCount() > 0) {   // the rules themselves, not only each box's hover (Mark, 22 Dec 2026)
       JButton read = new Flat(I18n.t("ui.crules.readAll")); read.setToolTipText(Tip.wrap(I18n.t("ui.crules.readAllTip")));
-      read.addActionListener(e -> { communityPopup.setVisible(false); List<CommunityRules.RuleSet> l = CommunityRules.sets(s); CommunityRules.show(this, l, CommunityRules.options(s), l.isEmpty() ? null : l.get(0).id); });
+      read.addActionListener(e -> { communityPopup.setVisible(false); List<CommunityRules.RuleSet> l = CommunityRules.sets(s); CommunityRules.show(this, l, CommunityRules.options(s), l.isEmpty() ? null : l.get(0).id, s); });
       communityList.add(Box.createVerticalStrut(4)); communityList.add(read);
     }
     corpsHandBox();

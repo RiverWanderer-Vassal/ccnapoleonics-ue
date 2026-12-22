@@ -31,6 +31,8 @@ public final class CommunityRules {
   static final class RuleSet {
     final String id; final List<String> opts; final String[] pages;
     RuleSet(String id, List<String> opts, String... pages) { this.id = id; this.opts = opts; this.pages = pages; }
+    /** A battle's own notes (Borodino, Waterloo, Inspired Tacticians' scenario options): its Battle notes come with it. */
+    boolean battle() { return id.equals("borodino") || id.equals("waterloo") || id.equals("it6"); }
     String name() { return I18n.t("ui.crules.set." + id); }
     String by() { return I18n.t("ui.crules.by." + id); }
   }
@@ -62,7 +64,13 @@ public final class CommunityRules {
     return o;
   }
   /** The sets with an option this battle can use. */
-  static List<RuleSet> sets(Scenario s) { return having(options(s)); }
+  static List<RuleSet> sets(Scenario s) {
+    List<RuleSet> l = having(options(s));
+    // Squares hold fits any battle: named only beside the battle's other Community rules, so it first shows with the
+    // Spanish expansion's Late War (Mark, 22 Dec 2026: "show this with the first community rules (Spanish exp)")
+    if (l.size() == 1 && l.get(0).id.equals("squares")) l.clear();
+    return l;
+  }
   /** The sets with an option on in this game. */
   static List<RuleSet> inPlay(Game g) {
     Set<String> on = new LinkedHashSet<>(); if (g == null) return new ArrayList<>();
@@ -88,39 +96,43 @@ public final class CommunityRules {
   /** Opens the rules from a "crules:ID" link in the browser's details; true when the link was one. */
   public static boolean link(Component near, String d, Scenario s) {
     if (d == null || !d.startsWith("crules:")) return false;
-    show(near, sets(s), options(s), d.substring(7)); return true;
+    show(near, sets(s), options(s), d.substring(7), s); return true;
   }
 
   private static JFrame frame;
   static void close() { if (frame != null) { frame.dispose(); frame = null; } }
   /** More… › Community rules…: the sets in play in this game. */
-  public static void show(Component near, Game g) { if (g != null) show(near, inPlay(g), onIn(g), null); }
+  public static void show(Component near, Game g) { if (g != null) show(near, inPlay(g), onIn(g), null, g.scenario); }
   static Set<String> onIn(Game g) { Set<String> on = new HashSet<>(); for (RuleSet r : SETS) for (String k : r.opts) if (g.option(k)) on.add(k); return on; }
   /** A window with a tab for each set (the one asked for in front): the player aid, then the original's pages. */
-  static void show(Component near, List<RuleSet> l, Set<String> opts, String first) {
+  static void show(Component near, List<RuleSet> l, Set<String> opts, String first, Scenario sc) {
     if (l.isEmpty()) return;
     close();
     frame = new JFrame(I18n.t("ui.crules.title"));
-    JTabbedPane tabs = tabs(l, opts);
+    JTabbedPane tabs = tabs(l, opts, sc);
     for (int i = 0; i < l.size(); i++) if (l.get(i).id.equals(first)) tabs.setSelectedIndex(i);
     frame.add(tabs);
-    Dimension sc = Toolkit.getDefaultToolkit().getScreenSize();
-    frame.setSize(Math.min(1000, sc.width - 80), Math.min(1250, sc.height - 80));
+    Dimension scr = Toolkit.getDefaultToolkit().getScreenSize();
+    frame.setSize(Math.min(1000, scr.width - 80), Math.min(1250, scr.height - 80));
     frame.setLocationRelativeTo(near);
     frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     frame.setVisible(true);
   }
   /** The Player aids' tab during a game (null when no Community rule is in play). */
-  static Component aidsTab(Game g) { List<RuleSet> l = inPlay(g); return l.isEmpty() ? null : tabs(l, onIn(g)); }
-  static JTabbedPane tabs(List<RuleSet> l, Set<String> opts) {
+  static Component aidsTab(Game g) { List<RuleSet> l = inPlay(g); return l.isEmpty() ? null : tabs(l, onIn(g), g.scenario); }
+  static JTabbedPane tabs(List<RuleSet> l, Set<String> opts, Scenario sc) {
     JTabbedPane tabs = new JTabbedPane(JTabbedPane.TOP, JTabbedPane.SCROLL_TAB_LAYOUT);
-    for (RuleSet r : l) tabs.addTab(r.name(), tab(r, opts));
+    for (RuleSet r : l) tabs.addTab(r.name(), tab(r, opts, sc));
     return tabs;
   }
   /** One set: the player aid, then each page of the original as a sub-tab. */
-  static Component tab(RuleSet r, Set<String> opts) {
+  static Component tab(RuleSet r, Set<String> opts, Scenario sc) {
     JTabbedPane t = new JTabbedPane();
-    t.addTab(I18n.t("ui.crules.aid"), PlayerAids.html(aid(r, opts)));
+    boolean notes = r.battle() && sc != null;
+    t.addTab(I18n.t("ui.crules.aid"), linked(aid(r, opts, notes ? sc : null)));
+    // the battle's own notes, as the module carries them for every scenario (Mark, 22 Dec 2026: "Scenarios all have
+    // battle notes in the module and - last resort - on C&C .net")
+    if (notes) try { JScrollPane sp = new JScrollPane(BattleNotes.pane(new Game(sc))); sp.getVerticalScrollBar().setUnitIncrement(20); t.addTab(I18n.t("ui.panel.battleNotes"), sp); } catch (RuntimeException ignored) { }
     int n = 0;
     for (int i = 0; i + 1 < r.pages.length; i += 2) {
       Component c = PlayerAids.page(r.pages[i + 1]); if (c == null) continue;
@@ -128,8 +140,14 @@ public final class CommunityRules {
     }
     return t;
   }
+  /** A page whose links open in the browser (the battle's page on commandsandcolors.net). */
+  static JScrollPane linked(String h) {
+    JScrollPane sp = PlayerAids.html(h); JEditorPane ep = (JEditorPane) sp.getViewport().getView();
+    ep.addHyperlinkListener(e -> { if (e.getEventType() == javax.swing.event.HyperlinkEvent.EventType.ACTIVATED && e.getURL() != null) VASSAL.tools.BrowserSupport.openURL(e.getURL().toString()); });
+    return sp;
+  }
   /** The player aid: what the set is, then each option this battle or game has, with its rule. */
-  static String aid(RuleSet r, Set<String> opts) {
+  static String aid(RuleSet r, Set<String> opts, Scenario sc) {
     StringBuilder b = new StringBuilder("<html><body style='font-family:sans-serif;margin:12px'><h2>").append(BattleNotes.esc(r.name())).append("</h2>");
     b.append("<p><i>").append(BattleNotes.esc(r.by())).append("</i></p><p>").append(I18n.t("ui.crules.intro")).append("</p>");
     for (String k : r.opts) {
@@ -140,7 +158,14 @@ public final class CommunityRules {
       else if ("LATE_WAR".equals(k) || "SUVOROV".equals(k)) b.append("<p>").append(I18n.t("ui.browser.variantTip")).append("</p>");
     }
     boolean pages = false; for (int i = 1; i < r.pages.length; i += 2) if (PlayerAids.file(r.pages[i]) != null) pages = true;
-    b.append("<p><i>").append(I18n.t(pages ? "ui.crules.pagesFollow" : "ui.crules.aidOnly")).append("</i></p>");
+    if (sc != null) {   // the battle's notes: the tab beside this one, and its page on commandsandcolors.net
+      String url = BattleNotes.scenarioUrl(sc);
+      b.append("<p><i>").append(I18n.t("ui.crules.battleNotes")).append("</i>");
+      if (url != null) b.append(" <a href='").append(url).append("'>").append(I18n.t("ui.notes.online")).append("</a>");
+      b.append("</p>");
+    }
+    if (pages) b.append("<p><i>").append(I18n.t("ui.crules.pagesFollow")).append("</i></p>");
+    else if (sc == null) b.append("<p><i>").append(I18n.t("ui.crules.aidOnly")).append("</i></p>");
     return b.append("</body></html>").toString();
   }
 }

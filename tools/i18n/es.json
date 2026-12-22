@@ -4694,6 +4694,7 @@
  "ui.crules.intro": "Las reglas Community las escriben jugadores, no GMT Games. Solo se aplican si los jugadores las eligen; si no, se aplican las reglas oficiales.",
  "ui.crules.pagesFollow": "Las reglas originales, tal como las publicó su autor (en inglés), están en las pestañas de arriba.",
  "ui.crules.aidOnly": "No hay un documento de reglas aparte: esta ayuda de juego es la regla.",
+ "ui.crules.battleNotes": "Las notas propias de la batalla están en la pestaña Notas de la batalla, junto a esta.",
  "ui.crules.set.grumblers": "The Grumblers (Vieja Guardia)",
  "ui.crules.set.borodino": "Notas de batalla de Borodino",
  "ui.crules.set.waterloo": "Notas de batalla de Waterloo",

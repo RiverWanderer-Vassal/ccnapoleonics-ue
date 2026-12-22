@@ -11,13 +11,14 @@
 # on Day 12 (39 battles; Mark: "do it - and the 3 scenario changes").
 # Each variant's lesson comes on the day it starts to matter (Mark, 22 Dec 2026: "introduce variants along with the
 # actual place they start to matter.... eg. Designer update to short supply Command card is in base game (day 1)
-# Inspired Tacticians can wait untl the end"): updated cards and robust squares Day 1, army variants Day 2 (Spanish).
+# Inspired Tacticians can wait untl the end"): updated cards Day 1, army variants and robust squares Day 2 (Spanish; Mark,
+# 22 Dec 2026: Squares hold "with the first community rules (Spanish exp)").
 # Day 5 also shows a battle's own optional rule (Lützen's French Conscripts; Mark, 21 Dec 2026).
 # "@lesson" on a day: the lessons for what the day brings, asked for before any of its battles (ccnue.ui.Training).
 start 2026-12-24
 0 module-02 module-05 module-05b module-06 module-10
-1 @faces-01 @squares-01 B001 LC01
-2 @var-lw S107 FG01
+1 @faces-01 B001 LC01
+2 @var-lw @squares-01 S107 FG01
 3 @var-suv R214 MD07
 4 A303 MM11
 5 @scen-01 P414 BH04

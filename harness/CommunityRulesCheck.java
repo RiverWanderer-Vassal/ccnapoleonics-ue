@@ -28,7 +28,8 @@ public final class CommunityRulesCheck {
       Set<String> o = CommunityRules.options(s); Set<String> covered = new HashSet<>();
       List<String> ids = new ArrayList<>();
       for (CommunityRules.RuleSet r : CommunityRules.sets(s)) { ids.add(r.id); covered.addAll(r.opts); count.merge(r.id, 1, Integer::sum); }
-      for (String k : o) if (!covered.contains(k)) { bad++; System.out.println("BAD " + s.code + ": option " + k + " in no rule set"); }
+      for (String k : o) if (!covered.contains(k) && !(k.equals("SQUARE_ADJ") && o.size() == 1)) {   // Squares hold alone is not named (Mark, 22 Dec 2026)
+        bad++; System.out.println("BAD " + s.code + ": option " + k + " in no rule set"); }
       if (ids.size() > 1 || (ids.size() == 1 && !ids.get(0).equals("squares"))) System.out.println(s.code + " " + ids);
     }
     for (CommunityRules.RuleSet r : CommunityRules.SETS) for (int i = 1; i < r.pages.length; i += 2)
@@ -49,7 +50,7 @@ public final class CommunityRulesCheck {
         ep.setSize(620, ep.getPreferredSize().height); shot(ep, new File(out, "browser_" + a[i] + ".png"));
         Set<String> opts = CommunityRules.options(s);
         for (CommunityRules.RuleSet r : CommunityRules.sets(s)) {
-          JFrame f = new JFrame(); f.add(CommunityRules.tabs(Collections.singletonList(r), opts)); f.setSize(900, 900); f.setVisible(true);
+          JFrame f = new JFrame(); f.add(CommunityRules.tabs(Collections.singletonList(r), opts, s)); f.setSize(900, 900); f.setVisible(true);
           Thread.sleep(400); BufferedImage im = new BufferedImage(900, 900, BufferedImage.TYPE_INT_RGB); Graphics2D g = im.createGraphics(); f.getContentPane().paint(g); g.dispose();
           ImageIO.write(im, "png", new File(out, "window_" + a[i] + "_" + r.id + ".png")); f.dispose();
         }

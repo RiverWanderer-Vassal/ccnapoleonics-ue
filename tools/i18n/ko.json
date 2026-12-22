@@ -4694,6 +4694,7 @@
  "ui.crules.intro": "Community 규칙은 GMT Games가 아닌 플레이어가 작성한 규칙입니다. 플레이어가 선택할 때만 적용되며, 그렇지 않으면 공식 규칙이 적용됩니다.",
  "ui.crules.pagesFollow": "작성자가 발표한 원본 규칙(영어)은 위의 탭에 있습니다.",
  "ui.crules.aidOnly": "별도의 규칙 문서는 없습니다. 이 플레이어 도움말이 규칙입니다.",
+ "ui.crules.battleNotes": "이 전투 자체의 노트는 옆의 전투 노트 탭에 있습니다.",
  "ui.crules.set.grumblers": "The Grumblers (고참 근위대)",
  "ui.crules.set.borodino": "보로디노 전투 노트",
  "ui.crules.set.waterloo": "워털루 전투 노트",
