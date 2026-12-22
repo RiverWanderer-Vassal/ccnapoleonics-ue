@@ -1,0 +1,58 @@
+# Lesson alpha-00 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The 12 Days of Christmas
+6d5db418: Los 12 días de Navidad
+
+# rules: Using the module
+f7505ee2: Cómo usar el módulo
+
+# say: Welcome to the <b>12 Days of Christmas</b> trial. Christmas Eve is for these lessons. From Christmas Day, each
+90de595f: Te damos la bienvenida a la prueba de los <b>12 días de Navidad</b>. Nochebuena es para estas lecciones. Desde el día de Navidad, cada
+
+# say: day opens a game box, from the Base Game to the Grand Battles, with a Community battle for the same army. From
+3b7b3eb8: día abre una caja del juego, del juego básico a las Grand Battles, con una batalla de la comunidad para el mismo ejército. Desde
+
+# say: the ninth day come Community battles from every designer.
+d775cacb: el noveno día llegan batallas de la comunidad de todos los diseñadores.
+
+# say: Each day opens at midnight in Lapland (10 pm the evening before in the UK), once you have finished a battle of
+a524c096: Cada día se abre a medianoche en Laponia (a las 22:00 del día anterior en el Reino Unido), si has terminado una batalla del
+
+# say: the day before. Missed a day? Each battle you finish opens the next one, so you can catch up.
+6a7a8413: día anterior. ¿Te has perdido un día? Cada batalla que terminas abre la siguiente, así que puedes ponerte al día.
+
+# say: The browser lists every battle of the 12 days, by day. A battle shows in full once its day opens. <b>Roliça</b>
+dd52fb40: El explorador muestra todas las batallas de los 12 días, por día. Una batalla se muestra completa cuando se abre su día. <b>Roliça</b>
+
+# say: shows in full now, for the lessons, and starts on Christmas Day.
+253cb12c: ya se muestra completa, para las lecciones, y empieza el día de Navidad.
+
+# say: The <b>12 Days of Christmas</b> window opens when the module starts, with your calendar. <b>Tools › Alpha
+f8c51d65: La ventana <b>12 días de Navidad</b> se abre al arrancar el módulo, con tu calendario. <b>Herramientas › Alpha
+
+# say: access…</b> opens it again. Sign in with Discord so your progress is kept (until 6 April 2027).
+4cef375f: access…</b> la vuelve a abrir. Inicia sesión con Discord para conservar tu progreso (hasta el 6 de abril de 2027).
+
+# say: Before a battle that uses something new, the module offers its short lesson first.
+1362c73e: Antes de una batalla que usa algo nuevo, el módulo te ofrece primero su breve lección.
+
+# say: <b>Please tell us what you find.</b> The lessons show you how, and <b>Help › Report an issue…</b> works at any time.
+7f839719: <b>Cuéntanos lo que encuentres.</b> Las lecciones te enseñan cómo, y <b>Ayuda › Informar de un problema…</b> funciona en cualquier momento.
+
+# say: Playing in another language? If a translation is wrong, choose <b>Translation</b> in Feedback… or Report an
+21926bbb: ¿Juegas en otro idioma? Si una traducción está mal, elige <b>Traducción</b> en Comentarios… o en Informar de un
+
+# say: issue…, copy the words as shown and write how they should read. Please write everything else in English.
+3ba0863f: problema…, copia el texto tal como aparece y escribe cómo debería decir. Todo lo demás, escríbelo en inglés, por favor.
+
+# say: Type <i>Epic</i> in the browser's <b>Search</b> box to find the Epic battles of the 12 days, then press
+11b4fa71: Escribe <i>Epic</i> en el cuadro <b>Buscar</b> del explorador para encontrar las batallas Epic de los 12 días, y pulsa
+
+# say: <b>Finish</b>. The next lessons show you round the browser, the battlefield and your first battle.
+874fb623: <b>Terminar</b>. Las próximas lecciones te enseñan el explorador, el campo de batalla y tu primera batalla.
+
+# hint: The Search box is at the top of the list on the left.
+29b0e0d1: El cuadro Buscar está encima de la lista, a la izquierda.
+
+# success: That's the trial in a nutshell. Enjoy the 12 days, and thank you for testing.
+e5979ec1: Esa es la prueba en pocas palabras. Disfruta de los 12 días, y gracias por probar.

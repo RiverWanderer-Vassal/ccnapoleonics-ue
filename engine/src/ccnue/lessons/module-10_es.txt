@@ -1,0 +1,76 @@
+# Lesson module-10 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Getting help, and telling us
+5dcc4cbe: Pedir ayuda y contárnoslo
+
+# rules: Using the module
+f7505ee2: Cómo usar el módulo
+
+# say: Stuck on a rule, or on the module? <b>Help › Rules</b> opens GMT's rule books, and <b>Help › Ask AI</b> opens an AI
+59bc7cfa: ¿Te has atascado con una regla o con el módulo? <b>Ayuda › Reglas</b> abre los reglamentos de GMT, y <b>Ayuda › Preguntar a la IA</b> abre un
+
+# say: notebook in your browser (a Google account is needed): <b>Ask about the rules…</b> knows the rules of the game you are
+f6a106e7: cuaderno de IA en tu navegador (hace falta una cuenta de Google): <b>Preguntar sobre las reglas…</b> conoce las reglas del juego al que estás
+
+# say: playing, <b>Ask about using this module…</b> knows this module. Each copies a line saying what you are playing:
+6ae2cb89: jugando, <b>Preguntar sobre el uso de este módulo…</b> conoce este módulo. Cada uno copia una línea que dice a qué juegas:
+
+# say: paste it ahead of your question.
+6dc7ffa7: pégala antes de tu pregunta.
+
+# todo: Open <b>Help › Ask AI › Ask about using this module…</b> (or Help › Rules, if you have no Google account).
+5121ef13: Abre <b>Ayuda › Preguntar a la IA › Preguntar sobre el uso de este módulo…</b> (o Ayuda › Reglas, si no tienes cuenta de Google).
+
+# say: Something looks wrong in a game? Press the speech bubble among the map buttons [Ctrl/Cmd+J] and say what is wrong
+d75cbfdd: ¿Algo parece ir mal en una partida? Pulsa el bocadillo entre los botones del mapa [Ctrl/Cmd+J] y di qué falla
+
+# say: with the action just made. It is reported at once, and its number comes back into the chat.
+6b273f7f: en la acción que se acaba de hacer. Se informa al momento, y su número vuelve al chat.
+
+# say: <b>Help › Report an issue…</b> works at any time: say what happened, and tick what goes with it.
+c01f8dd9: <b>Ayuda › Informar de un problema…</b> funciona en cualquier momento: cuenta qué ha pasado y marca lo que quieras adjuntar.
+
+# todo: Open <b>Help › Report an issue…</b> and look at what it can send. Close it without sending.
+50161365: Abre <b>Ayuda › Informar de un problema…</b> y mira lo que puede enviar. Ciérralo sin enviar.
+
+# say: Ideas are welcome too. <b>Help › Submit</b> sends a scenario of your own, a variation (an optional rule) or a
+76a059f1: Las ideas también son bienvenidas. <b>Ayuda › Enviar</b> manda un escenario tuyo, una variante (una regla opcional) o una
+
+# say: <b>feature request</b>. The <b>Feedback…</b> button, in this window and in the scenario browser, tells us what is
+39e6fde9: <b>petición de función</b>. El botón <b>Comentarios…</b>, en esta ventana y en el explorador de escenarios, nos dice qué
+
+# say: unclear, wrong or missing in what you are looking at.
+16ddc0a5: no está claro, está mal o falta en lo que estás viendo.
+
+# say: When you close a game, press <b>Send</b> to give us its test report. <b>Report a game</b>, on the Start Screen,
+4dcf80a5: Cuando cierres una partida, pulsa <b>Enviar</b> para darnos su informe de prueba. <b>Informe de partida</b>, en la pantalla de inicio,
+
+# say: makes a battle report with pictures to share.
+06fc8c8d: crea un informe de batalla con imágenes para compartir.
+
+# say: One last thing, now that you have tried the new way of playing. Players of the classic <b>v4 module</b> can keep
+739467ea: Una última cosa, ahora que has probado la nueva forma de jugar. Quienes juegan con el <b>módulo v4</b> clásico pueden conservar
+
+# say: the look they know: the <b>Quick setup</b> offers <b>Like the v4 module</b>, with units as counters you drag, dice
+b9792a4c: el aspecto que conocen: la <b>Configuración rápida</b> ofrece <b>prefiero el módulo v4</b>, con unidades como fichas que arrastras, dados
+
+# say: in the tray and the classic Vassal layout, and the rules still checked. Give the new screens a few games first,
+a8d859c4: en la bandeja y la disposición clásica de Vassal, y con control de reglas. Antes, juega unas cuantas partidas con las nuevas pantallas,
+
+# say: please: that is what we most want to hear about. To change at any time, click <b>‹ Start Screen</b> at the
+65b128a1: por favor: es lo que más queremos saber. Para cambiar cuando quieras, haz clic en <b>‹ Pantalla de inicio</b> arriba a la izquierda
+
+# say: browser's top left, then <b>Quick setup…</b>.
+a774d822: del explorador, y luego en <b>Configuración rápida…</b>.
+
+# say: Open <b>Help › Submit</b> and choose <b>A feature request…</b>: close it without sending if you have nothing to
+9677dcba: Abre <b>Ayuda › Enviar</b> y elige <b>Una petición de función…</b>: ciérralo sin enviar si aún no tienes nada que
+
+# say: ask for yet. Then press <b>Finish</b>.
+22fbb267: pedir. Luego pulsa <b>Terminar</b>.
+
+# hint: Submit is in the Help menu, below Rules and Ask AI.
+caf89427: Enviar está en el menú Ayuda, debajo de Reglas y Preguntar a la IA.
+
+# success: Thank you: every report and idea makes the module better. In the 12 Days trial that is the Christmas Eve training done: the <b>12 Days of Christmas</b> window shows what opens next. Otherwise, try the Practice exercises next, or the rules course if you are new to the game.
+c1e6000b: Gracias: cada informe e idea mejora el módulo. En la prueba de los 12 días, con esto termina el entrenamiento de Nochebuena: la ventana <b>12 días de Navidad</b> muestra lo que se abre a continuación. Si no, prueba después los Ejercicios de práctica, o el curso de reglas si el juego es nuevo para ti.

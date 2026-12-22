@@ -1,0 +1,76 @@
+# Lesson module-10 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Getting help, and telling us
+5dcc4cbe: Få hjælp, og fortæl os det
+
+# rules: Using the module
+f7505ee2: Brug af modulet
+
+# say: Stuck on a rule, or on the module? <b>Help › Rules</b> opens GMT's rule books, and <b>Help › Ask AI</b> opens an AI
+59bc7cfa: Kørt fast i en regel eller i modulet? <b>Hjælp › Regler</b> åbner GMT's regelbøger, og <b>Hjælp › Spørg AI</b> åbner en AI-
+
+# say: notebook in your browser (a Google account is needed): <b>Ask about the rules…</b> knows the rules of the game you are
+f6a106e7: notesbog i din browser (kræver en Google-konto): <b>Spørg om reglerne…</b> kender reglerne for det spil, du
+
+# say: playing, <b>Ask about using this module…</b> knows this module. Each copies a line saying what you are playing:
+6ae2cb89: spiller, <b>Spørg om brugen af dette modul…</b> kender dette modul. Begge kopierer en linje om, hvad du spiller:
+
+# say: paste it ahead of your question.
+6dc7ffa7: indsæt den før dit spørgsmål.
+
+# todo: Open <b>Help › Ask AI › Ask about using this module…</b> (or Help › Rules, if you have no Google account).
+5121ef13: Åbn <b>Hjælp › Spørg AI › Spørg om brugen af dette modul…</b> (eller Hjælp › Regler, hvis du ikke har en Google-konto).
+
+# say: Something looks wrong in a game? Press the speech bubble among the map buttons [Ctrl/Cmd+J] and say what is wrong
+d75cbfdd: Ser noget forkert ud i et spil? Tryk på taleboblen blandt slagmarksknapperne [Ctrl/Cmd+J], og skriv, hvad der er galt
+
+# say: with the action just made. It is reported at once, and its number comes back into the chat.
+6b273f7f: med den handling, der lige er udført. Det rapporteres med det samme, og dets nummer kommer tilbage i chatten.
+
+# say: <b>Help › Report an issue…</b> works at any time: say what happened, and tick what goes with it.
+c01f8dd9: <b>Hjælp › Rapportér et problem…</b> virker når som helst: skriv, hvad der skete, og sæt flueben ved det, der skal med.
+
+# todo: Open <b>Help › Report an issue…</b> and look at what it can send. Close it without sending.
+50161365: Åbn <b>Hjælp › Rapportér et problem…</b>, og se, hvad den kan sende. Luk den uden at sende.
+
+# say: Ideas are welcome too. <b>Help › Submit</b> sends a scenario of your own, a variation (an optional rule) or a
+76a059f1: Idéer er også velkomne. <b>Hjælp › Indsend</b> sender dit eget scenarie, en variant (en valgfri regel) eller et
+
+# say: <b>feature request</b>. The <b>Feedback…</b> button, in this window and in the scenario browser, tells us what is
+39e6fde9: <b>ønske om en funktion</b>. Knappen <b>Feedback…</b>, i dette vindue og i scenariebrowseren, fortæller os, hvad der er
+
+# say: unclear, wrong or missing in what you are looking at.
+16ddc0a5: uklart, forkert eller mangler i det, du ser på.
+
+# say: When you close a game, press <b>Send</b> to give us its test report. <b>Report a game</b>, on the Start Screen,
+4dcf80a5: Når du lukker et spil, så tryk på <b>Send</b> for at give os dets testrapport. <b>Spilrapport</b> på startskærmen
+
+# say: makes a battle report with pictures to share.
+06fc8c8d: laver en slagrapport med billeder, du kan dele.
+
+# say: One last thing, now that you have tried the new way of playing. Players of the classic <b>v4 module</b> can keep
+739467ea: En sidste ting, nu hvor du har prøvet den nye måde at spille på. Spillere af det klassiske <b>v4-modul</b> kan beholde
+
+# say: the look they know: the <b>Quick setup</b> offers <b>Like the v4 module</b>, with units as counters you drag, dice
+b9792a4c: det udseende, de kender: <b>Hurtig opsætning</b> tilbyder <b>Som v4-modulet</b>, med enheder som brikker, du trækker, terninger
+
+# say: in the tray and the classic Vassal layout, and the rules still checked. Give the new screens a few games first,
+a8d859c4: i bakken og det klassiske Vassal-layout, og reglerne kontrolleres stadig. Giv de nye skærme et par spil først,
+
+# say: please: that is what we most want to hear about. To change at any time, click <b>‹ Start Screen</b> at the
+65b128a1: tak: det er dem, vi helst vil høre om. For at skifte når som helst, så klik på <b>‹ Startskærm</b> øverst til venstre
+
+# say: browser's top left, then <b>Quick setup…</b>.
+a774d822: i browseren og derefter på <b>Hurtig opsætning…</b>.
+
+# say: Open <b>Help › Submit</b> and choose <b>A feature request…</b>: close it without sending if you have nothing to
+9677dcba: Åbn <b>Hjælp › Indsend</b>, og vælg <b>Et ønske om en funktion…</b>: luk den uden at sende, hvis du ikke har noget at
+
+# say: ask for yet. Then press <b>Finish</b>.
+22fbb267: ønske endnu. Tryk så på <b>Afslut</b>.
+
+# hint: Submit is in the Help menu, below Rules and Ask AI.
+caf89427: Indsend er i menuen Hjælp under Regler og Spørg AI.
+
+# success: Thank you: every report and idea makes the module better. In the 12 Days trial that is the Christmas Eve training done: the <b>12 Days of Christmas</b> window shows what opens next. Otherwise, try the Practice exercises next, or the rules course if you are new to the game.
+c1e6000b: Tak: hver rapport og idé gør modulet bedre. I testen 12 juledage er juleaftenens træning hermed slut: vinduet <b>12 juledage</b> viser, hvad der åbner næste gang. Ellers kan du prøve Øvelser bagefter, eller regelkurset, hvis du er ny i spillet.

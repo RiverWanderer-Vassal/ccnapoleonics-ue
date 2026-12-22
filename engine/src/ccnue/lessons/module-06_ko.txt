@@ -1,0 +1,58 @@
+# Lesson module-06 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Battles, dice and retreats
+32dd102c: 전투, 주사위, 후퇴
+
+# rules: Using the module
+f7505ee2: 모듈 사용법
+
+# say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
+b5d381ba: 전투할 시간입니다. <b>도보 포병</b>을 클릭하세요. 각 목표에 주사위 수가 표시됩니다. 아군 기병 앞의 영국군
+
+# say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
+a22ac0b3: 전열보병을 클릭하세요. 그다음 <b>굴리기</b>: 목표 위의 주사위를 클릭하거나 <b>준비 완료: 굴리기</b>를 누르세요.
+
+# done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
+01ee0c34: 주사위가 전장에 표시되고 결과는 자동으로 적용됩니다. 블록이 제거되고 깃발이 계산됩니다.
+
+# say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
+6a45e15f: 이번엔 근접전입니다. 아군 전열보병을 클릭한 다음, 그 옆의 영국군 전열보병을 클릭하세요.
+
+# done: The attack is set up but not rolled. Until the dice are rolled, <b>Cancel the attack</b> or the left curly arrow at the bottom right takes it back.
+4d40058f: 공격이 준비되었지만 아직 굴리지 않았습니다. 주사위를 굴리기 전에는 <b>공격 취소</b>나 오른쪽 아래의 왼쪽 굽은 화살표로 되돌릴 수 있습니다.
+
+# say: Roll it.
+cc21df42: 굴리세요.
+
+# done: The British unit held its hex, so it may battle back.
+3c3b1c8e: 영국군 부대가 헥스를 지켰으므로 응전할 수 있습니다.
+
+# say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
+5dc873d0: 모듈은 응전을 굴리기 전에 멈춥니다. 볼 준비가 되면 <b>계속</b>을 누르세요.
+
+# done: Every roll is in the battle log, the record of the game kept beside the battlefield.
+926000fe: 모든 굴림은 전장 옆에 기록되는 게임 기록인 전투 기록에 남습니다.
+
+# say: Attack with your Light Cavalry and roll.
+04f09a7f: 경기병으로 공격하고 굴리세요.
+
+# say: Press <b>Continue</b> for the battle back.
+32f6069c: 응전을 보려면 <b>계속</b>을 누르세요.
+
+# say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
+d4ef9957: 기병에 깃발이 나왔습니다. 후퇴할 수 있는 헥스가 밝게 표시됩니다. 하나를 클릭하세요. 갈 곳이 하나뿐이면 모듈이 대신 후퇴시킵니다.
+
+# done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
+cd642de0: 모듈은 깃발을 무시할 수 있을 때도 알려 주며, 근접전에서 이기면 점령 전진과 돌파를 버튼으로 제안합니다.
+
+# say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
+4cd11bf1: 더 전투할 대상이 없어 전투가 저절로 끝났고, 턴도 함께 끝났습니다. 아직 전투할 수 있는 부대가 있는데 멈추고 싶다면 <b>전투 종료</b>를 누르세요.
+
+# say: Battle again with all three units, and remove at least 2 British blocks in all.
+0d60d2f7: 세 부대 모두로 다시 전투해 영국군 블록을 모두 합쳐 2개 이상 제거하세요.
+
+# hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
+29932fee: 도보 포병부터 사격하세요. 깃발로 밀려난 부대는 기병이 공격할 수 없습니다.
+
+# success: Click the unit, click the target, roll: every battle in the module works this way.
+3f70d9de: 부대 클릭, 목표 클릭, 굴리기. 모듈의 모든 전투는 이렇게 진행됩니다.

@@ -17,8 +17,9 @@ import java.util.Locale;
 public final class I18n {
   private I18n() {}
   private static Text T = Text.of(System.getProperty("ccnue.lang", Locale.getDefault().getLanguage()));
+  static { ccnue.engine.LessonGame.language = T.lang; }
 
-  public static void setLanguage(String lang) { T = Text.of(lang); }
+  public static void setLanguage(String lang) { T = Text.of(lang); ccnue.engine.LessonGame.language = T.lang; }   // the lessons follow it
   public static String language() { return T.lang; }
   /** English text in use (the printed Army Reference Card notes are English). */
   public static boolean english() { return T.lang == null || T.lang.isEmpty() || T.lang.startsWith("en"); }

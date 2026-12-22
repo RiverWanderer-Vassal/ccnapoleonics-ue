@@ -1,0 +1,112 @@
+# Lesson module-05 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Cards and orders
+44ef4bea: カードと命令
+
+# rules: Using the module
+f7505ee2: モジュールの使い方
+
+# say: First, make yourself at home. The buttons down the right edge of the battlefield are the <b>map buttons</b>:
+154e0ab4: まずは使いやすく整えよう。戦場の右端に縦に並ぶボタンが<b>マップボタン</b>。
+
+# say: <b>+</b> zooms in, and you can drag the battlefield to move it. The third button shows the whole battlefield again.
+a265b911: <b>+</b>で拡大し、戦場はドラッグして動かせる。3番目のボタンで戦場全体が再び表示される。
+
+# todo: Click <b>+</b>, then the third button, to see the whole battlefield again.
+97020480: <b>+</b>をクリックし、次に3番目のボタンで戦場全体を表示し直す。
+
+# done: The whole battlefield is back.
+56b89f3b: 戦場全体が戻った。
+
+# say: The battlefield is in three sections, Left, Center and Right, and your Command cards order units by section. Tick
+9f804a14: 戦場は左翼・中央・右翼の3つのセクションに分かれ、命令カードはセクションごとにユニットに命令を出す。
+
+# say: the box below to draw the section lines in red. Leave it ticked to keep them in all your games, or untick it to go
+62fa6dc5: 下のボックスにチェックを入れると、セクションの境界線が赤で引かれる。
+
+# say: back.
+c797ba1f: チェックしたままならすべてのゲームで表示され、外すと元に戻る。
+
+# say: Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: <b>Full</b>, a
+1bc8390e: ユニットにマウスを重ねると、ポップアップに移動と戦闘の仕方が表示される。表示量は下で選ぶ：<b>詳細</b>、
+
+# say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
+0d11a0e1: 短い<b>要約</b>（国籍、ユニットの種類、戦力）、または<b>なし</b>。選択はすべてのゲームで保持される。
+
+# say: Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards
+2c44d632: カードは左の列にある。小さくて読めない？
+
+# say: grow with it, and the module keeps that width for this screen.
+be4f18dd: 列の右端をドラッグして広げるとカードも大きくなり、モジュールはこの画面でその幅を保持する。
+
+# say: Something wrong or unclear? Press <b>Feedback…</b> [Ctrl/Cmd+J] here. In a game, the speech bubble among the map
+5e556799: おかしな点やわかりにくい点がある？ ここで<b>フィードバック…</b> [Ctrl/Cmd+J] を押す。
+
+# say: buttons comments on the last action.
+1a067144: ゲーム中は、マップボタンの中の吹き出しで直前のアクションにコメントできる。
+
+# say: A turn begins with a Command card. (The rules course explains each card: this course is about the module's controls.)
+114de53e: ターンは命令カードから始まる。（各カードはルールコースで説明する。このコースはモジュールの操作について。）
+
+# todo: Play <b>Attack Center</b>: click it in your hand, or drag it onto the battlefield.
+9cdeb817: <b>中央攻撃</b>をプレイする：手札でクリックするか、戦場へドラッグする。
+
+# done: The card is played. The units it may order are lit.
+baea75ee: カードがプレイされた。命令を出せるユニットが光っている。
+
+# say: Click a lit unit to <b>order</b> it.
+f9dbce98: 光っているユニットをクリックして<b>命令を出す</b>。
+
+# todo: Click any lit unit.
+4fe7e5d1: 光っているユニットのどれかをクリックする。
+
+# done: Ordered: the unit is marked.
+2651414d: 命令済み：ユニットに印が付いた。
+
+# say: A second click on an ordered unit takes its order back.
+57b262b8: 命令済みのユニットをもう一度クリックすると、命令が取り消される。
+
+# todo: Click the unit you ordered once more.
+5d1a0217: 命令したユニットをもう一度クリックする。
+
+# done: The order is free again.
+52056482: 命令が再び使えるようになった。
+
+# say: Attack Center gives <b>3</b> orders in the Center. A unit on a section line counts for both sections, so the Light Cavalry may be ordered too.
+ad38a7b6: 中央攻撃は中央で<b>3</b>つの命令を出せる。セクションの境界線上のユニットは両方のセクションに数えるので、軽騎兵にも命令を出せる。
+
+# todo: Order any 3 of the lit units.
+0a039ba6: 光っているユニットのうち3つに命令を出す。
+
+# done: Every order is given.
+d29be9f6: すべての命令を出した。
+
+# say: With every order given you can still change your mind: an order can be moved from one unit to another.
+30855f33: 命令をすべて出しても、まだ考え直せる。命令はユニットからユニットへ移せる。
+
+# todo: Click a lit unit that has no order, then click the ordered unit that is to give its order up.
+3c4c1c9f: 命令のない光っているユニットをクリックし、次に命令を手放す命令済みのユニットをクリックする。
+
+# done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
+874eec78: 命令が移った。アクションボタンの中の<b>◀ 戻る</b>か、右下の左向きの曲がった矢印で取り消せる。
+
+# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
+d0efa9ee: 次は<b>クリックスルー</b>。命令をすべて出したあと、命令済みのユニットを1回クリックすると2つのことが起きる：命令の段階が終わり、それ以上命令を出したり移したりできなくなる。そしてそのユニットが持ち上がり、移動できる状態になる。
+
+# todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
+583eb902: 命令済みのユニットを1つクリックする。（<b>命令終了</b>を押すか、命令済みのユニットをダブルクリックしても同じ。）
+
+# done: Movement has begun. The next lesson is about moving your units.
+44b41723: 移動が始まった。次のレッスンはユニットの移動について。
+
+# say: Your turn again: play any card you like, give all its orders, and end the ordering. (When a card can order every unit it reaches, the module orders them for you.)
+d6e186e8: 再び自分のターン：好きなカードをプレイし、命令をすべて出して、命令を終える。（カードが届くユニットすべてに命令を出せるときは、モジュールが代わりに命令を出す。）
+
+# hint: Each card says how many units it orders and in which section. The lit units are the ones it may order.
+c0e66e04: 各カードには、命令を出せるユニットの数とセクションが書いてある。光っているユニットが命令を出せるユニット。
+
+# hint: With the orders given, click an ordered unit, or press <b>Done ordering</b>.
+688f853c: 命令を出したら、命令済みのユニットをクリックするか、<b>命令終了</b>を押す。
+
+# success: Card, orders, click-through: every turn in the module starts this way.
+4ac6527f: カード、命令、クリックスルー：モジュールのターンはいつもこう始まる。

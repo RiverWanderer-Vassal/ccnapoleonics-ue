@@ -1,0 +1,58 @@
+# Lesson module-06 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Battles, dice and retreats
+32dd102c: Combats, dés et retraites
+
+# rules: Using the module
+f7505ee2: Utiliser le module
+
+# say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
+b5d381ba: Place au combat. Cliquez sur votre <b>artillerie à pied</b> : chaque cible montre son nombre de dés. Cliquez sur l'infanterie de ligne
+
+# say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
+a22ac0b3: britannique devant votre cavalerie. Puis <b>lancez</b> : cliquez sur le dé de la cible, ou appuyez sur <b>Prêt : lancer</b>.
+
+# done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
+01ee0c34: Les dés s'affichent sur le champ de bataille et le résultat est appliqué pour vous : blocs retirés, drapeaux comptés.
+
+# say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
+6a45e15f: Maintenant un corps à corps : cliquez sur votre infanterie de ligne, puis sur l'infanterie de ligne britannique à côté.
+
+# done: The attack is set up but not rolled. Until the dice are rolled, <b>Cancel the attack</b> or the left curly arrow at the bottom right takes it back.
+4d40058f: L'attaque est préparée mais pas lancée. Tant que les dés ne sont pas lancés, <b>Annuler l'attaque</b> ou la flèche courbe gauche en bas à droite l'annule.
+
+# say: Roll it.
+cc21df42: Lancez les dés.
+
+# done: The British unit held its hex, so it may battle back.
+3c3b1c8e: L'unité britannique a tenu son hex : elle peut donc riposter.
+
+# say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
+5dc873d0: Le module s'arrête avant le jet de la riposte : appuyez sur <b>Continuer</b> quand vous êtes prêt à la voir.
+
+# done: Every roll is in the battle log, the record of the game kept beside the battlefield.
+926000fe: Chaque jet figure dans le journal de bataille, le compte rendu de la partie tenu à côté du champ de bataille.
+
+# say: Attack with your Light Cavalry and roll.
+04f09a7f: Attaquez avec votre cavalerie légère et lancez les dés.
+
+# say: Press <b>Continue</b> for the battle back.
+32f6069c: Appuyez sur <b>Continuer</b> pour la riposte.
+
+# say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
+d4ef9957: Un drapeau sur votre cavalerie : les hex où elle peut retraiter sont éclairés. Cliquez sur l'un d'eux. Quand il n'y a qu'un chemin, le module fait retraiter l'unité pour vous.
+
+# done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
+cd642de0: Le module vous indique aussi quand un drapeau peut être ignoré, et propose la prise de terrain et la percée par des boutons quand un corps à corps est gagné.
+
+# say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
+4cd11bf1: Il ne restait rien à combattre : le combat s'est terminé tout seul, et votre tour avec lui. Si des unités peuvent encore combattre et que vous voulez arrêter, appuyez sur <b>Terminer le combat</b>.
+
+# say: Battle again with all three units, and remove at least 2 British blocks in all.
+0d60d2f7: Combattez de nouveau avec les trois unités, et retirez au moins 2 blocs britanniques au total.
+
+# hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
+29932fee: Tirez d'abord avec l'artillerie à pied : la cavalerie ne peut pas attaquer la même unité si un drapeau l'a repoussée.
+
+# success: Click the unit, click the target, roll: every battle in the module works this way.
+3f70d9de: Cliquer sur l'unité, cliquer sur la cible, lancer : tout combat dans le module se fait ainsi.

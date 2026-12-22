@@ -1,0 +1,58 @@
+# Lesson module-06 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Battles, dice and retreats
+32dd102c: Combates, dados y retiradas
+
+# rules: Using the module
+f7505ee2: Cómo usar el módulo
+
+# say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
+b5d381ba: Hora de combatir. Haz clic en tu <b>artillería a pie</b>: cada objetivo muestra su número de dados. Haz clic en la infantería
+
+# say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
+a22ac0b3: de línea británica frente a tu caballería. Luego <b>tira</b>: haz clic en el dado sobre el objetivo o pulsa <b>Listo: tirar</b>.
+
+# done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
+01ee0c34: Los dados se muestran en el campo de batalla y el resultado se aplica por ti: bloques retirados, banderas contadas.
+
+# say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
+6a45e15f: Ahora un cuerpo a cuerpo: haz clic en tu infantería de línea y luego en la infantería de línea británica de al lado.
+
+# done: The attack is set up but not rolled. Until the dice are rolled, <b>Cancel the attack</b> or the left curly arrow at the bottom right takes it back.
+4d40058f: El ataque está preparado pero sin tirar. Hasta que se tiran los dados, <b>Cancelar el ataque</b> o la flecha curva izquierda abajo a la derecha lo deshace.
+
+# say: Roll it.
+cc21df42: Tira.
+
+# done: The British unit held its hex, so it may battle back.
+3c3b1c8e: La unidad británica ha mantenido su hexágono, así que puede replicar.
+
+# say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
+5dc873d0: El módulo se detiene antes de tirar la réplica: pulsa <b>Continuar</b> cuando quieras verla.
+
+# done: Every roll is in the battle log, the record of the game kept beside the battlefield.
+926000fe: Cada tirada está en el registro de batalla, el registro de la partida que se lleva junto al campo de batalla.
+
+# say: Attack with your Light Cavalry and roll.
+04f09a7f: Ataca con tu caballería ligera y tira.
+
+# say: Press <b>Continue</b> for the battle back.
+32f6069c: Pulsa <b>Continuar</b> para la réplica.
+
+# say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
+d4ef9957: Una bandera en tu caballería: se resaltan los hexágonos a los que puede retirarse. Haz clic en uno. Cuando solo hay un camino, el módulo retira la unidad por ti.
+
+# done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
+cd642de0: El módulo también te avisa cuando se puede ignorar una bandera, y ofrece ganar terreno e irrupción de caballería con botones al ganar un cuerpo a cuerpo.
+
+# say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
+4cd11bf1: No quedaba nada con lo que combatir, así que el combate terminó solo, y tu turno con él. Si aún hay unidades que pueden combatir y quieres parar, pulsa <b>Terminar combate</b>.
+
+# say: Battle again with all three units, and remove at least 2 British blocks in all.
+0d60d2f7: Combate otra vez con las tres unidades y elimina al menos 2 bloques británicos en total.
+
+# hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
+29932fee: Dispara primero con la artillería a pie: la caballería no puede atacar a la misma unidad si una bandera la ha hecho retroceder.
+
+# success: Click the unit, click the target, roll: every battle in the module works this way.
+3f70d9de: Haz clic en la unidad, haz clic en el objetivo, tira: todos los combates del módulo funcionan así.

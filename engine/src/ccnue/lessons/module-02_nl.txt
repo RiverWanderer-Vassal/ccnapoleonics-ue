@@ -1,0 +1,85 @@
+# Lesson module-02 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Choosing a scenario
+a5a8f512: Een scenario kiezen
+
+# rules: Using the module
+f7505ee2: De module gebruiken
+
+# say: This is the <b>scenario browser</b>. The list on the left holds every battle, in groups (in the 12 Days trial, the days; <b>Group by</b> above the list changes that).
+6a76df3b: Dit is de <b>scenariokiezer</b>. De lijst links bevat alle slagen, in groepen (in de proef van de 12 kerstdagen: de dagen; <b>Groeperen op</b> boven de lijst verandert dat).
+
+# say: Open a group with the small triangle beside its name, and click a battle in it to see it.
+b6d0fd8b: Open een groep met het driehoekje naast de naam en klik op een slag erin om hem te bekijken.
+
+# todo: In the list on the left, click the small triangle beside a group, then click a battle (<b>Roliça</b> shows in full).
+0b2698d5: Klik in de lijst links op het driehoekje naast een groep en klik dan op een slag (<b>Roliça</b> is volledig te zien).
+
+# done: A battle you can look at shows its battlefield in the preview, with the armies, the Victory Banners needed and the special rules. One not open yet shows a card with the day it opens.
+73dce541: Een slag die je kunt bekijken, toont zijn slagveld in het voorbeeld, met de legers, de benodigde overwinningsbanieren en de speciale regels. Een slag die nog niet open is, toont een kaart met de dag waarop hij opent.
+
+# say: To find a battle quickly, type part of its name, its code, a year or a commander in the <b>Search</b> box: try <i>Rolica</i>.
+4718a331: Om snel een slag te vinden, typ je een deel van de naam, de code, een jaartal of een bevelhebber in het vak <b>Zoeken</b>: probeer <i>Rolica</i>.
+
+# todo: Click in the <b>Search</b> box above the list and type <i>Rolica</i>.
+c569f526: Klik in het vak <b>Zoeken</b> boven de lijst en typ <i>Rolica</i>.
+
+# done: The list now shows only the battles that match.
+011746aa: De lijst toont nu alleen de slagen die overeenkomen.
+
+# say: A search stays until you clear it, and while it is there the list hides every other battle. Clear the <b>Search</b> box now.
+55feeea1: Een zoekopdracht blijft staan tot je hem wist, en zolang hij er staat, verbergt de lijst alle andere slagen. Maak het vak <b>Zoeken</b> nu leeg.
+
+# todo: Delete the text in the <b>Search</b> box.
+e696dbdd: Verwijder de tekst in het vak <b>Zoeken</b>.
+
+# done: Every battle is listed again.
+c77aea83: Alle slagen staan weer in de lijst.
+
+# say: The format bar and the <b>Length</b> and <b>Balance</b> filters narrow the list. Choose a length.
+ab290bf8: De formaatbalk en de filters <b>Duur</b> en <b>Balans</b> beperken de lijst. Kies een duur.
+
+# todo: Above the list, click <b>Length</b> and choose any length.
+f5217750: Klik boven de lijst op <b>Duur</b> en kies een willekeurige duur.
+
+# done: Filters and search work together.
+b6c56717: Filters en zoeken werken samen.
+
+# say: Like a search, a filter stays until you set it back. Set <b>Length</b> back to <i>Any</i>.
+1115075e: Net als een zoekopdracht blijft een filter staan tot je hem terugzet. Zet <b>Duur</b> terug op <i>Elke</i>.
+
+# todo: Click <b>Length</b> and choose <i>Any</i>.
+961ef7c0: Klik op <b>Duur</b> en kies <i>Elke</i>.
+
+# done: Every battle is listed again. If the list ever looks short, check the Search box and the filters.
+2385abf1: Alle slagen staan weer in de lijst. Lijkt de lijst ooit kort, controleer dan het vak Zoeken en de filters.
+
+# say: The tour buttons under the preview show the battle one thing at a time. Press <b>Objectives</b>.
+efb41061: De rondleidingsknoppen onder het voorbeeld tonen de slag één onderdeel tegelijk. Druk op <b>Doelen</b>.
+
+# todo: Under the preview, click <b>Objectives</b>.
+460399e3: Klik onder het voorbeeld op <b>Doelen</b>.
+
+# done: The same tours are offered when a game starts.
+6866a214: Dezelfde rondleidingen worden aangeboden wanneer een spel begint.
+
+# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
+3dcc8148: Kies onder <b>Spelers</b> je kant, of beide om solo te spelen. <b>Tegenstander</b> bepaalt wie de andere kant speelt.
+
+# say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
+4c5123cb: Daaronder staan de <b>optionele regels</b> van de slag en manieren van spelen. <b>Handmatig spelen</b> zet de regelcontrole uit vanaf de eerste zet: je verplaatst de stukken en gooit de dobbelstenen zelf, zoals aan tafel.
+
+# say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
+478b4ef1: <b>Start spel</b> zet de slag op en deelt de kaarten. Je hoeft er nu niet op te drukken: de volgende lessen gebruiken eigen kleine oefenslagvelden.
+
+# say: Type <i>Rol</i> in the <b>Search</b> box: Roliça is the match. Then take its <b>Objectives</b> tour and press <b>Finish</b>.
+5b6ccb71: Typ <i>Rol</i> in het vak <b>Zoeken</b>: Roliça komt overeen. Volg dan de rondleiding <b>Doelen</b> en druk op <b>Afronden</b>.
+
+# hint: Type <i>Rol</i> in the Search box, then click the battle in the list.
+75f3dbdb: Typ <i>Rol</i> in het vak Zoeken en klik dan op de slag in de lijst.
+
+# hint: The <b>Objectives</b> button is under the preview.
+914a1932: De knop <b>Doelen</b> staat onder het voorbeeld.
+
+# success: You can find any battle and see what makes it special before you play it.
+ffd52987: Je kunt elke slag vinden en zien wat hem bijzonder maakt voordat je hem speelt.
