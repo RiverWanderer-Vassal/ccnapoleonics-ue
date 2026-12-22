@@ -965,7 +965,7 @@ public class V4Play {
 
   void syncOrders(Side actor) throws Exception {
     for (Piece p : g.pieces()) {
-      String id = v4.get(p.id); if (id == null || p.gone) continue;
+      String id = v4.get(p.id); if (id == null || p.gone || theirs(p)) continue;   // (the live bridge: the v4 player orders their own)
       boolean want = p.ordered, shown = shownOrdered.contains(p.id);
       if (want == shown) continue;
       as(p.side);
