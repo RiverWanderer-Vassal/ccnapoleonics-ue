@@ -1196,11 +1196,11 @@ public final class V4Replay {
     // (every steer off: a game steered at all takes no seed, Game.rand)
     java.util.function.Supplier<Face> sd = g.steerDie; java.util.function.IntConsumer sr = g.steerRoll;
     java.util.function.Supplier<Card> sc = g.steerCard; java.util.function.Supplier<Tactician> st = g.steerTac;
-    java.util.function.Function<List<Card>, Card> sh = g.steerHandCard;
-    g.steerDie = null; g.steerRoll = null; g.steerCard = null; g.steerTac = null; g.steerHandCard = null;
+    java.util.function.Function<List<Card>, Card> sh = g.steerHandCard; java.util.function.Function<Side, Tactician> sf = g.steerTacFor;
+    g.steerDie = null; g.steerRoll = null; g.steerCard = null; g.steerTac = null; g.steerHandCard = null; g.steerTacFor = null;   // (Epic's per-side Tactician steer too)
     try { g.applyRecorded(q); }
     catch (RuntimeException e) { note("bridge: UE answer " + q.encode() + " refused: " + e.getMessage()); res.waiting = "refused"; return false; }
-    finally { g.steerDie = sd; g.steerRoll = sr; g.steerCard = sc; g.steerTac = st; g.steerHandCard = sh; }
+    finally { g.steerDie = sd; g.steerRoll = sr; g.steerCard = sc; g.steerTac = st; g.steerHandCard = sh; g.steerTacFor = sf; }
     ueQueue.pollFirst(); res.queueUsed++;
     if (q.type == Action.Type.PLAY_CARD && t.side == ueSide)   // the card's own rolls (Élan, Rally) are in the log too, as v4 made them
       for (Roll r : t.rolls) if (!r.check && !r.used && r.side == ueSide && r.ev.step < t.moveEnd && !inFight(t, r)) r.used = true;

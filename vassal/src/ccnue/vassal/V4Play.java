@@ -733,6 +733,8 @@ public class V4Play {
    *  slot with the 3rd still empty): each counter that reached a banner slot keeps its place in the line, and the
    *  line is closed up from the first slot. */
   final Map<String, List<Integer>> trackOrder = new HashMap<>();
+  /** The objectives' banners on v4's tracks (Epic v4: EpicPlay; the classic module's players count them by hand). */
+  void objectiveBanners() throws Exception { }
   void settleTracks() throws Exception {
     for (String track : new String[] { "French", "Allies" }) {
       List<GamePiece> sl = slots(track, true);
@@ -825,15 +827,17 @@ public class V4Play {
       if (q.gone || q.hex == null) { shownGone.add(q.id); shownBlocks.put(q.id, 0); continue; }
       shownHex.put(q.id, q.hex); shownBlocks.put(q.id, q.blocks);
     }
-    if (bridgeSide != null) syncBoard(activeBefore);
+    if (bridgeSide != null) { syncBoard(activeBefore); objectiveBanners(); }
     seen();
     // the other player's step ended this player's turn (their retreat after the turn's last attack): v4's End Turn is
     // this player's own, as a v4 player presses it (the bridge test, 21 Dec 2026: pressed by the other player, v4 drew
     // the card into the hand masked by them, and its owner could not play it)
     boolean turnEnded = g.turnNumber() != turnBefore || g.active() != activeBefore;
     if (turnEnded && bridgeSide != null && activeBefore == bridgeSide) endTurn(activeBefore, handsBefore, discardBefore, a, tacBefore);
-    else if (turnEnded) { turnCard = null; shownOrdered.clear(); }
+    else if (turnEnded) { turnCard = null; shownOrdered.clear(); otherTurnOver(); }
   }
+  /** The live bridge: the other player's turn is over (their cards' per-turn state, kept by a module's player, cleared). */
+  void otherTurnOver() { }
 
   /** The UE game's log lines and rolls already done in v4 (the next action's are those after them). */
   int msgSeen, rollSeen;
@@ -925,6 +929,7 @@ public class V4Play {
       // 5. whatever else changed on the battlefield: moves, arrivals, losses
       syncBoard(actor);
       settleTracks();
+      objectiveBanners();
       syncTacticians(tacBefore, turnEnded);
       if (turnEnded && act.type == Action.Type.RESPOND && actor != activeBefore) {   // an answer that ends the turn (a square on the last attack): its card first
         Side who = activeBefore.other();

@@ -364,6 +364,17 @@ public class EpicPlay extends V4Play {
 
   @Override void playCard(Side s, List<Card> before, List<Card> after) { }   // Epic: both cards at once (epicCards)
 
+  /** The live bridge: the other player's steps are read, not made here: their log lines are seen (a Napoleon's Scout of
+   *  theirs is not this player's next turn's: the bridge test, 22 Dec 2026). */
+  @Override void seen() {
+    super.seen(); if (bridgeSide == null) return;
+    List<Msg> msgs = g.logMsgs();
+    for (int i = msgsSeen; i < msgs.size(); i++) if (msgs.get(i).key.equals("log.handsDealt")) dealt = true;   // (dealt in v4 already)
+    msgsSeen = msgs.size();
+  }
+  @Override void otherTurnOver() {
+    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; starsUnusedBy.clear();
+  }
   @Override void epicCards(Side actor, Action act, Map<Side, List<Card>> handsBefore, List<Card> rackBefore) throws Exception {
     List<Msg> msgs = g.logMsgs();
     boolean deal = false;
@@ -881,6 +892,63 @@ public class EpicPlay extends V4Play {
         note((p == null ? "a counter" : p.label()) + " closed up to banner slot " + (i + 1) + " of the " + track + " track");
       }
     }
+  }
+  /**
+   * The banners the objectives give (a temporary objective held at the start of a side's turn, a permanent one won), as
+   * Epic v4's players show them: a "<nation> Victory Banner" counter from v4's palette on the first free slot of the
+   * side's track, taken off again when a temporary one is lost. Units and Leaders on the track are their own banners. In
+   * a live room only this player's own track (each player moves their own counters).
+   */
+  @Override void objectiveBanners() throws Exception {
+    if (g.beforeFirstCard()) return;   // (the banners a battle starts with are on the track in Epic v4's own set-up)
+    for (Side s : Side.values()) {
+      if (bridgeSide != null && s != bridgeSide) continue;
+      String track = v4side.get(s); if (track == null) continue;
+      List<GamePiece> sl = new ArrayList<>();
+      for (GamePiece q : pieces(map(MAIN))) if (name(q).startsWith(track + " VB Slot")) sl.add(q);
+      if (sl.isEmpty()) continue;
+      sl.sort(Comparator.comparingInt((GamePiece q) -> q.getPosition().x));
+      List<GamePiece> free = new ArrayList<>(), vbs = new ArrayList<>(); int have = 0;
+      for (GamePiece q : sl) {
+        GamePiece on = onSlot(q);
+        if (on == null) { free.add(q); continue; }
+        have++; if (name(on).endsWith(" Victory Banner")) vbs.add(on);
+      }
+      int d = g.banners(s) - have;
+      for (; d > 0 && !free.isEmpty(); d--) {
+        GamePiece at = free.remove(0);
+        String nation = bannerNation(s, vbs);
+        GamePiece np = null;
+        for (VASSAL.build.widget.PieceSlot x : gm.getAllDescendantComponentsOf(VASSAL.build.widget.PieceSlot.class))
+          if ((nation + " Victory Banner").equals(x.getConfigureName()) && x.getPiece() != null) { np = PieceCloner.getInstance().clonePiece(x.getPiece()); break; }
+        if (np == null) { problem("Epic v4 has no " + nation + " Victory Banner counter"); break; }
+        as(s);
+        final GamePiece fp = np; final Point pt = at.getPosition();
+        onEdt(() -> { send(map(MAIN).placeOrMerge(fp, new Point(pt))); return null; });
+        note("an objective's banner: " + nation + " Victory Banner counter on the " + track + " track");
+      }
+      for (; d < 0 && !vbs.isEmpty(); d++) {
+        GamePiece gone = vbs.remove(vbs.size() - 1);
+        as(s);
+        onEdt(() -> { VASSAL.command.Command c = new VASSAL.command.RemovePiece(gone); c.execute(); gm.sendAndLog(c); return null; });
+        note("an objective's banner lost: a Victory Banner taken off the " + track + " track");
+      }
+    }
+  }
+  /** The counter on a banner slot, if any. */
+  GamePiece onSlot(GamePiece slot) {
+    Point s = slot.getPosition();
+    for (GamePiece v : pieces(map(MAIN))) if (v != slot && !name(v).contains("VB Slot") && !name(v).startsWith("Highlight") && Math.abs(v.getPosition().x - s.x) < 20 && Math.abs(v.getPosition().y - s.y) < 20) return v;
+    return null;
+  }
+  /** The nation whose Victory Banner counters a side's track takes: those already there, else the side's own army. */
+  String bannerNation(Side s, List<GamePiece> vbs) {
+    if (!vbs.isEmpty()) return name(vbs.get(0)).replace(" Victory Banner", "");
+    Map<String, Integer> n = new HashMap<>();
+    for (Piece p : g.pieces()) if (p.side == s && p.nation != null) n.merge(p.nation.label, 1, Integer::sum);
+    String best = s == g.scenario.frenchSide() ? "French" : "Austrian"; int bn = 0;
+    for (Map.Entry<String, Integer> e : n.entrySet()) if (e.getValue() > bn) { best = e.getKey(); bn = e.getValue(); }
+    return best;
   }
   boolean foreign(GamePiece slot) {
     Point s = slot.getPosition();

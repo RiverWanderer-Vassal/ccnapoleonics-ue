@@ -94,7 +94,9 @@ public class V4Opp {
               continue;
             }
             if (d == null || d.side != p.hostSide || p.g.phase() == Game.Phase.OVER) break;
-            if (d.kind == Decision.Kind.RESPOND && d.options.contains("NONE")) break;   // no reaction: a v4 player just lets the attack come
+            // no reaction: a v4 player just lets the attack come (the other player's attack; its own turn's questions,
+            // a garrison left in a town, it answers)
+            if (d.kind == Decision.Kind.RESPOND && d.options.contains("NONE") && p.g.active() != p.hostSide) break;
             Action rec = choose(p.g, rnd);
             if (rec == null) { say("no move at " + d.kind); break; }
             Side activeWas = p.g.active(); int turnWas = p.g.turnNumber();
