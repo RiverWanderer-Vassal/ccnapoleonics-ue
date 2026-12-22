@@ -49,6 +49,7 @@ public final class PaperShot {
       inf.sort(Comparator.comparingInt(q -> q.hex.r));   // furthest from the board's edges first: the view pans to them
       Piece one = inf.isEmpty() ? marked.get(0) : inf.get(0), sq = inf.size() > 1 ? inf.get(1) : null;
       if (sq != null) sq.squareSlot = 200;
+      if (Boolean.getBoolean("hungarian")) for (Piece q : g.pieces()) if (q != one && q != sq && !q.isLeader() && q.type != null && q.type.arm == Types.Arm.INFANTRY && !q.paperStrength() && q.hex != null && q.hex.r == one.hex.r) { q.hungarian = true; System.out.println("Hungarian +1 on " + q.label()); break; }   // the Hungarian counter, for a look
       if (sq != null && Boolean.getBoolean("leader")) {   // a Leader attached to the unit in square
         Piece ld = null; for (Piece q : g.pieces()) if (q.isLeader() && q.side == sq.side && q.hex != null && g.unitAt(q.hex) == null) ld = q;
         if (ld == null) for (Piece q : g.pieces()) if (q.isLeader() && q.side == sq.side && q.hex != null) ld = q;
