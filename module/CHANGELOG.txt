@@ -1,4 +1,9 @@
-0.1.491 (22 Dec 2026) - A square no longer stops the orders being given for you; comments carry the game
+0.1.491 (22 Dec 2026) - Finished games count in the 12 Days; a square no longer stops the orders being given for you
+- 12 Days: a finished game now counts as soon as it ends. Before, it counted only if Score… was pressed in the game-over
+  prompt (Marc: two Roliça games finished, "it still says i need to play one more game"). Opening a saved game that has
+  already finished counts it too, so games finished on earlier builds count once opened again. A game that cannot be
+  counted yet (offline, not signed in with Discord, or its day not open yet) is kept and sent again at every start
+  and after signing in, until it counts.
 - When every unit the card can order fits it, they are ordered for you even if one is in square (issue #157, Marc:
   Assault Right Flank with four cards and four units on the right, one in square). If a spare order would let the
   square's Leader leave it, the orders stay open for you to choose. New games, and games in progress from the next turn

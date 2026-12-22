@@ -378,14 +378,19 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     synchronized (CCNUEModule.class) { java.util.List<String> l = alphaPending(); if (!l.contains(entry)) { l.add(entry); alphaPendingSet(l); } }
     new Thread(() -> alphaSendPending(d), "ccnue-alpha-game").start();
   }
-  /** Sends the finished games still waiting (off the event thread); each counted, or refused for good, leaves the list.
-   *  "Not opened yet" (a day not open for this player) and no connection keep it for the next start. */
+  /** Sends the finished games still waiting (off the event thread), then shows the counted ones. */
   void alphaSendPending(ccue.vassal.AlphaDays d) {
+    String secret; try { secret = ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()); } catch (RuntimeException e) { return; }
+    if (alphaSendPending(d, ccue.vassal.DiceService.url, secret)) SwingUtilities.invokeLater(this::alphaRefreshed);
+  }
+  /** Each waiting game counted, or refused for good, leaves the list; "not opened yet" (a day not open for this player),
+   *  not signed in and no connection keep it for the next start. True when any was counted. */
+  static boolean alphaSendPending(ccue.vassal.AlphaDays d, String url, String secret) {
     boolean any = false;
     for (String e : alphaPending()) {
       String[] f = e.split("\\|", -1); if (f.length < 3) { alphaPendingDrop(e); continue; }
       try {
-        d.gameDone(ccue.vassal.DiceService.url, ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()), f[0], f[1], f[2].isEmpty() ? null : f[2]);
+        d.gameDone(url, secret, f[0], f[1], f[2].isEmpty() ? null : f[2]);
         alphaPendingDrop(e); any = true;
       } catch (ccue.vassal.DiceService.Refused r) {
         java.util.logging.Logger.getLogger("ccnue.alpha").log(java.util.logging.Level.INFO, "game " + e + " not counted: " + r.status + " " + r.getMessage());
@@ -395,8 +400,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         java.util.logging.Logger.getLogger("ccnue.alpha").log(java.util.logging.Level.INFO, "game " + e + " not sent", x); break;
       }
     }
-    if (any) SwingUtilities.invokeLater(this::alphaRefreshed);
+    return any;
   }
+  /** Signed in, or keys changed: finished games still waiting are sent now (a game finished before signing in with Discord). */
+  void alphaResend() { ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; if (d != null && !alphaPending().isEmpty()) new Thread(() -> alphaSendPending(d), "ccnue-alpha-games").start(); }
   static synchronized void alphaPendingDrop(String e) { java.util.List<String> l = alphaPending(); if (l.remove(e)) alphaPendingSet(l); }
   /** New steps may be open, or keys gone: the library is read again and a browser already built is built afresh, so it
    *  shows them at once (Mark, 20 Dec 2026: battles of days not open yet were listed in full from files and keys
@@ -428,7 +435,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Tools › Alpha access… (core AlphaAccess). */
   void alphaAccess() { ccue.vassal.AlphaAccess.window("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged); }
   /** New keys: the browser lists the newly opened scenarios. */
-  void alphaChanged() { if (alphaDays() != null) { alphaRefreshed(); return; }
+  void alphaChanged() { if (alphaDays() != null) { alphaRefreshed(); alphaResend(); return; }
     try { GameModule.getGameModule().warn(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.restart")); } catch (RuntimeException e) { } }
   private boolean alphaChecked;
   /** The 12 Days window waits for a first-run screen (the test notice, the Quick setup) that opens it when done (Marc,
