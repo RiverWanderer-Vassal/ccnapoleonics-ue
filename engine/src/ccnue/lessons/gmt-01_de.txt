@@ -7,7 +7,7 @@
 be7e5aa8: Das Modul benutzen: Generals, Marshals & Tacticians
 
 # say: <b>Generals, Marshals &amp; Tacticians</b> brings its own deck of Command cards and a deck of <b>Tactician
-7297836e: <b>Generals, Marshals &amp; Tacticians</b> bringt einen eigenen Stapel Kommandokarten und einen Stapel <b>Taktikerkarten
+7297836e: <b>Generals, Marshals &amp; Tacticians</b> bringt einen eigenen Stapel Befehlskarten und einen Stapel <b>Taktikerkarten
 
 # say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
 63513695: </b>mit. Du kannst jede Schlacht damit spielen: Im Szenario-Browser wählt die Liste <b>Befehlskartenstapel</b>. Der
@@ -37,7 +37,7 @@ f7393266: Fahre mit der Maus über die Liste, um zu sehen, was der Stapel mitbri
 d61771c1: für ältere Schlachten nimmt das Modul ihn von GMTs Referenzkarte Commander Tactician Rating.
 
 # say: In the game, your Tactician cards sit in your hand under your Command cards, and the module stops at each moment
-1cd5e481: Im Spiel liegen deine Taktikerkarten auf deiner Hand unter den Kommandokarten, und das Modul hält an jedem Moment an,
+1cd5e481: Im Spiel liegen deine Taktikerkarten auf deiner Hand unter den Befehlskarten, und das Modul hält an jedem Moment an,
 
 # say: one of yours may be played: on your turn and on the enemy's. The next lessons show each of these, in the order of
 97d56ffd: in dem du eine davon spielen darfst: in deinem Zug und im gegnerischen. Die nächsten Lektionen zeigen jeden davon, in der Reihenfolge

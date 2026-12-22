@@ -7,7 +7,7 @@
 3a773b9c: Regelheft (6. Druck), Seiten 6–16
 
 # say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.
-d7adee9f: Ein Zug hat fünf Teile: eine Kommandokarte ausspielen, Befehle erteilen, ziehen, kämpfen und eine neue Karte ziehen. Du hast jeden davon gesehen.
+d7adee9f: Ein Zug hat fünf Teile: eine Befehlskarte ausspielen, Befehle erteilen, ziehen, kämpfen und eine neue Karte ziehen. Du hast jeden davon gesehen.
 
 # say: In this last lesson you play a whole turn on your own.
 a65a5c9d: In dieser letzten Lektion spielst du einen ganzen Zug selbst.

@@ -16,7 +16,7 @@ af7cf11a: Hälften, und ein <b>Korpskommandeur</b> für jeden Abschnitt. Dieser 
 f5f52348: Du bist der französische <b>Oberbefehlshaber</b> an einem Tisch mit 8 Spielern.
 
 # say: Each Corps Commander holds <b>Command cards of his own</b> as well as yours: the bar above the battlefield counts
-4a037800: Jeder Korpskommandeur hat neben deinen Karten <b>eigene Kommandokarten</b>: Die Leiste über dem Schlachtfeld zählt
+4a037800: Jeder Korpskommandeur hat neben deinen Karten <b>eigene Befehlskarten</b>: Die Leiste über dem Schlachtfeld zählt
 
 # say: them by seat. You play two cards a turn, one from your hand and one from the Courier Rack, and give them to two
 dfc1bcc5: sie nach Platz. Pro Zug spielst du zwei Karten, eine von deiner Hand und eine von der Kurierleiste, und gibst sie an zwei

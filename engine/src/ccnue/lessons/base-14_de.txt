@@ -19,7 +19,7 @@ bfbe4e40: Sieg und das Ende des Zuges
 e8a86c63: Verzichte diesmal auf den Geländegewinn: Drücke <b>Stehen bleiben</b>.
 
 # say: Press <b>Finish combat</b>. At the end of your turn you draw a new Command card, so your hand is back to its size.
-144feb8a: Drücke <b>Kampf beenden</b>. Am Ende deines Zuges ziehst du eine neue Kommandokarte, sodass deine Hand wieder ihre volle Größe hat.
+144feb8a: Drücke <b>Kampf beenden</b>. Am Ende deines Zuges ziehst du eine neue Befehlskarte, sodass deine Hand wieder ihre volle Größe hat.
 
 # done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
 eaab4e67: Dann sind die Briten am Zug. Manche Szenarien geben auch Siegesbanner für das Halten von Zielfeldern: Ihre Regeln stehen in den Schlachtnotizen.

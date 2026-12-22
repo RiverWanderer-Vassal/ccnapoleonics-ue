@@ -13,7 +13,7 @@ f7505ee2: Das Modul benutzen
 602c0e0f: Die Zeile über dem Schlachtfeld sagt immer, was als Nächstes zu tun ist.
 
 # say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its pop-up shows how it moves and battles.
-20df4548: Deine <b>Kommandokarten</b> hast du auf der Hand. Fahre mit der Maus über eine Einheit auf dem Schlachtfeld: Ihr Pop-up zeigt, wie sie zieht und kämpft.
+20df4548: Deine <b>Befehlskarten</b> hast du auf der Hand. Fahre mit der Maus über eine Einheit auf dem Schlachtfeld: Ihr Pop-up zeigt, wie sie zieht und kämpft.
 
 # todo: Move the pointer over any block on the battlefield and keep it still for a moment.
 25f2870a: Bewege den Mauszeiger über einen beliebigen Block auf dem Schlachtfeld und halte ihn kurz still.

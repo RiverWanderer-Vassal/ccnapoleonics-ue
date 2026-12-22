@@ -19,7 +19,7 @@ a265b911: <b>+</b> zoomt hinein, und du kannst das Schlachtfeld durch Ziehen ver
 56b89f3b: Das ganze Schlachtfeld ist wieder zu sehen.
 
 # say: The battlefield is in three sections, Left, Center and Right, and your Command cards order units by section. Tick
-9f804a14: Das Schlachtfeld hat drei Abschnitte, links, Zentrum und rechts, und deine Kommandokarten erteilen Befehle nach Abschnitt. Kreuze das
+9f804a14: Das Schlachtfeld hat drei Abschnitte, links, Zentrum und rechts, und deine Befehlskarten erteilen Befehle nach Abschnitt. Kreuze das
 
 # say: the box below to draw the section lines in red. Leave it ticked to keep them in all your games, or untick it to go
 62fa6dc5: Kästchen unten an, um die Abschnittslinien rot zu zeichnen. Angekreuzt bleiben sie in all deinen Partien; wähle es ab, um
@@ -46,7 +46,7 @@ be4f18dd: wachsen mit, und das Modul merkt sich die Breite für diesen Bildschir
 1a067144: Schlachtfeldknöpfen die letzte Aktion.
 
 # say: A turn begins with a Command card. (The rules course explains each card: this course is about the module's controls.)
-114de53e: Ein Zug beginnt mit einer Kommandokarte. (Der Regelkurs erklärt jede Karte: In diesem Kurs geht es um die Bedienung des Moduls.)
+114de53e: Ein Zug beginnt mit einer Befehlskarte. (Der Regelkurs erklärt jede Karte: In diesem Kurs geht es um die Bedienung des Moduls.)
 
 # todo: Play <b>Attack Center</b>: click it in your hand, or drag it onto the battlefield.
 9cdeb817: Spiele <b>Angriff Zentrum</b> aus: Klicke sie auf deiner Hand an oder ziehe sie auf das Schlachtfeld.

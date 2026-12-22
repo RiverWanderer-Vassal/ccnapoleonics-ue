@@ -7,7 +7,7 @@ babb05e3: Taktikerkarten in deinem Zug
 be7e5aa8: Das Modul benutzen: Generals, Marshals & Tacticians
 
 # say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
-b5a25017: Deine <b>Taktikerkarten</b> liegen auf deiner Hand neben deinen Kommandokarten. Jede Armee beginnt mit so vielen, wie der
+b5a25017: Deine <b>Taktikerkarten</b> liegen auf deiner Hand neben deinen Befehlskarten. Jede Armee beginnt mit so vielen, wie der
 
 # say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
 38ffe1b5: Taktikerwert ihres Befehlshabers angibt (das Schlachtprotokoll zeigt das Austeilen). Deine Hand zählt sie unter <b>Taktiker</b>, und
@@ -79,7 +79,7 @@ e5972578: Manche Karten werden gespielt, wenn eine Einheit kämpft. Feuere mit d
 b0d71631: Kundschafter Zentrum erteilt 1 Einheit Befehl: der bei Ney. Klicke Infanterieführer vor an, wenn das Modul fragt.
 
 # hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
-0b796d10: Drücke am Zugende Ziehen und Zug beenden, dann behalte eine der zwei Kommandokarten, die der Kundschafter zieht.
+0b796d10: Drücke am Zugende Ziehen und Zug beenden, dann behalte eine der zwei Befehlskarten, die der Kundschafter zieht.
 
 # success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
 b219d4a3: Achte auf die Pausen des Moduls: Jede ist ein Moment, in dem du eine deiner Taktikerkarten spielen darfst.

@@ -16,7 +16,7 @@ c4dc568f: Diese erste Lektion ist ein Rundgang über das Schlachtfeld: Drücke <
 51e0664a: Die gepunkteten Abschnittslinien teilen das Schlachtfeld in drei <b>Abschnitte</b>: Linke Flanke, Zentrum und Rechte Flanke, von <i>deiner</i> Seite des Schlachtfelds aus.
 
 # say: Most Command cards order units in one section, so the section a unit is in decides which cards may order it.
-c1582642: Die meisten Kommandokarten erteilen Befehle in einem Abschnitt, daher entscheidet der Abschnitt einer Einheit, welche Karten ihr Befehle erteilen können.
+c1582642: Die meisten Befehlskarten erteilen Befehle in einem Abschnitt, daher entscheidet der Abschnitt einer Einheit, welche Karten ihr Befehle erteilen können.
 
 # say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
 3671318b: Das sind deine <b>Einheiten</b>. Jede Einheit besteht aus Blöcken: Sie verliert einen Block für jeden Treffer und ist vernichtet, wenn ihr letzter Block entfernt wird.

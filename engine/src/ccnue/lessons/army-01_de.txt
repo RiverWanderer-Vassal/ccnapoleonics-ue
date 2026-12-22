@@ -37,7 +37,7 @@ b5b577d4: <b>Leichten Infanterie</b> auf deiner linken Flanke einen Befehl und d
 7fc04d73: Ziehe die Leichte Infanterie nach Belieben vor, dann beende Bewegung und Kampf.
 
 # say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
-a862f514: Eine spanische <b>Kundschafter</b>-Karte darf einen neuen Guerilla-Marker nehmen: Dann ziehst du nur eine Kommandokarte statt zwei zur
+a862f514: Eine spanische <b>Kundschafter</b>-Karte darf einen neuen Guerilla-Marker nehmen: Dann ziehst du nur eine Befehlskarte statt zwei zur
 
 # say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
 c1aaa645: Auswahl. Drücke <b>Guerilla-Aktion</b>, um den Marker zu nehmen. (<b>Zwei Karten ziehen</b> ist der übliche Kundschafter.)

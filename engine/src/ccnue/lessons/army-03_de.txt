@@ -10,7 +10,7 @@
 e0bea5a4: Die <b>Österreicher</b> haben die <b>Bataillonsmasse</b>: Ihre Linieninfanterie bildet ein Karree mit einem Bataillonsmasse-Marker
 
 # say: place of a Command card from the hand.
-feb249ff: statt mit einer Kommandokarte von der Hand.
+feb249ff: statt mit einer Befehlskarte von der Hand.
 
 # say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
 fb645a1a: Die Franzosen haben zuerst gezogen: Ihre Schwere Kavallerie greift deine Linieninfanterie an. Vor ihren Würfeln bietet das Modul
@@ -22,7 +22,7 @@ fb645a1a: Die Franzosen haben zuerst gezogen: Ihre Schwere Kavallerie greift dei
 edc029c0: Hand. Drücke <b>Karree bilden</b>.
 
 # done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: Der Marker steht auf deiner Karree-Leiste, wo sonst eine Kommandokarte läge; er kehrt zurück, wenn die Einheit das Karree
+64162d09: Der Marker steht auf deiner Karree-Leiste, wo sonst eine Befehlskarte läge; er kehrt zurück, wenn die Einheit das Karree
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: auflöst. Die Einheit im Karree schlägt zuerst zurück, und die Kavallerie würfelt mit weniger Würfeln.

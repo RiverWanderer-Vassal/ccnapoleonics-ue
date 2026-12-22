@@ -16,13 +16,13 @@
 ab42fda7: Die Briten haben Sondierung Zentrum und Sondierung Linke Flanke gespielt, und ihre Schwere Kavallerie greift deine Linieninfanterie an. Vor
 
 # say: their dice, the module asks how you answer: <b>Form square</b> (a Command card from your hand goes onto your Square
-c79649fa: ihren Würfeln fragt das Modul, wie du antwortest: <b>Karree bilden</b> (eine Kommandokarte von deiner Hand kommt auf deine
+c79649fa: ihren Würfeln fragt das Modul, wie du antwortest: <b>Karree bilden</b> (eine Befehlskarte von deiner Hand kommt auf deine
 
 # say: Track), <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click <b>Hasty Square</b> in your
 afff4ea6: Karree-Leiste), <b>Stellung halten und kämpfen</b> oder eine Taktikerkarte auf deiner Hand für diesen Moment. Klicke <b>Hastiges Karree</b> auf deiner
 
 # say: hand: the unit forms square without giving up a Command card.
-a834e796: Hand an: Die Einheit bildet ein Karree, ohne eine Kommandokarte abzugeben.
+a834e796: Hand an: Die Einheit bildet ein Karree, ohne eine Befehlskarte abzugeben.
 
 # done: In square, your unit battles first, and the cavalry rolls fewer dice. (<b>Skip pauses…</b> stands and fights
 2ad5b3d1: Im Karree kämpft deine Einheit zuerst, und die Kavallerie würfelt mit weniger Würfeln. (<b>Pausen überspringen…</b> hält Stellung und kämpft,

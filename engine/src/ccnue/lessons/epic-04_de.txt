@@ -43,7 +43,7 @@ d6b346c3: Das Modul fragt nach den Einheiten, denen die Korpskommandosterne der 
 63f82df4: Zwei Taktikerkarten kommen hinzu: eine für die Kundschafter-Karte, eine für die ungenutzten Sterne. (Mit Élan zieht jede Seite eine.)
 
 # say: Scout Center also draws two Command cards: click the one to <b>keep</b>.
-3ab4b2df: Kundschafter Zentrum zieht auch zwei Kommandokarten: Klicke die an, die du <b>behalten</b> willst.
+3ab4b2df: Kundschafter Zentrum zieht auch zwei Befehlskarten: Klicke die an, die du <b>behalten</b> willst.
 
 # say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
 b6ac6637: Spiele den Zug noch einmal mit <b>Kundschafter Linke Flanke</b> von deiner Hand, lass mit ihren Sternen keine Einheit marschieren und beende den Zug

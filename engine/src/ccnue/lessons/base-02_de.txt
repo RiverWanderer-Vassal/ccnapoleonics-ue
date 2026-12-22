@@ -1,19 +1,19 @@
 # Lesson base-02 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: Playing a Command card
-39f99f80: Eine Kommandokarte ausspielen
+39f99f80: Eine Befehlskarte ausspielen
 
 # rules: Rule book (6th printing), page 6
 b59297e3: Regelheft (6. Druck), Seite 6
 
 # say: Your hand of <b>Command cards</b> is at the bottom left of the screen. Each turn begins with playing one Command card.
-94cf1f94: Deine Hand mit <b>Kommandokarten</b> liegt unten links auf dem Bildschirm. Jeder Zug beginnt damit, eine Kommandokarte auszuspielen.
+94cf1f94: Deine Hand mit <b>Befehlskarten</b> liegt unten links auf dem Bildschirm. Jeder Zug beginnt damit, eine Befehlskarte auszuspielen.
 
 # say: Hover over a card to read it.
 3bcad52f: Fahre mit der Maus über eine Karte, um sie zu lesen.
 
 # say: Most Command cards are <b>Section cards</b>: each orders units or Leaders in one section. <b>Scout</b> orders 1, <b>Probe</b> 2, <b>Attack</b> 3,
-516cc4d8: Die meisten Kommandokarten sind <b>Abschnittskarten</b>: Jede erteilt Einheiten oder Anführern in einem Abschnitt Befehle. <b>Kundschafter</b> erteilt 1, <b>Sondierung</b> 2, <b>Angriff</b> 3
+516cc4d8: Die meisten Befehlskarten sind <b>Abschnittskarten</b>: Jede erteilt Einheiten oder Anführern in einem Abschnitt Befehle. <b>Kundschafter</b> erteilt 1, <b>Sondierung</b> 2, <b>Angriff</b> 3
 
 # say: and <b>Assault</b> one for each card in your hand, the Assault card included.
 2def133e: und <b>Sturmangriff</b> einen für jede Karte auf deiner Hand, die Sturmangriff-Karte eingeschlossen.

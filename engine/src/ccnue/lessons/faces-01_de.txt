@@ -7,7 +7,7 @@ dc1aa598: Die überarbeitete Karte Nachschubmangel des Autors
 ab02aa18: Das Modul benutzen: Varianten und Optionen
 
 # say: Richard Borg, the designer, has proposed an update to the <b>Short Supply</b> Command card. The module plays it
-ed9d6eba: Richard Borg, der Autor des Spiels, hat eine Überarbeitung der Kommandokarte <b>Nachschubmangel</b> vorgeschlagen. Das Modul spielt sie
+ed9d6eba: Richard Borg, der Autor des Spiels, hat eine Überarbeitung der Befehlskarte <b>Nachschubmangel</b> vorgeschlagen. Das Modul spielt sie
 
 # say: as published unless you choose otherwise. Choose any battle.
 61092755: wie veröffentlicht, solange du nichts anderes wählst. Wähle eine beliebige Schlacht.

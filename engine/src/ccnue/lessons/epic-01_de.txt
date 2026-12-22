@@ -22,7 +22,7 @@ d765162a: zeigt, was EPIC hinzufügt.
 c044f1d9: Standardpartie. Fahre mit der Maus über eine Karte, um sie zu lesen.
 
 # say: In the middle, the <b>Courier Rack</b>: Command cards face up, shared by both players. Each turn you play
-fa8c683b: In der Mitte die <b>Kurierleiste</b>: offene Kommandokarten, die beide Spieler teilen. In jedem Zug spielst du
+fa8c683b: In der Mitte die <b>Kurierleiste</b>: offene Befehlskarten, die beide Spieler teilen. In jedem Zug spielst du
 
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
 069880d6: <b>zwei</b> Karten, eine von deiner Hand und eine von der Kurierleiste.

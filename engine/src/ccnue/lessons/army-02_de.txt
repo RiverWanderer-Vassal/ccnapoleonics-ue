@@ -10,7 +10,7 @@
 6d6bcdc9: Die <b>Russen</b> beginnen eine Schlacht mit <b>Mütterchen Russland</b>: Vor dem ersten Zug würfeln sie einen Würfel je
 
 # say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
-eef1566d: Kommandokarte auf der Hand, und jeder Würfel verstärkt die Armee. Das Modul hat schon gewürfelt: Die Würfel liegen in der Würfelschale.
+eef1566d: Befehlskarte auf der Hand, und jeder Würfel verstärkt die Armee. Das Modul hat schon gewürfelt: Die Würfel liegen in der Würfelschale.
 
 # say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
 daa7b68d: Du wählst die Reihenfolge. Ein <b>Infanterie</b>-Würfel gibt einer Linieninfanterie ihren fehlenden vierten Block: Drücke

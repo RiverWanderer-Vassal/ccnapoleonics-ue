@@ -13,7 +13,7 @@ aec81112: Das Modul benutzen: EPIC mit 4 bis 8 Spielern
 fc47ede9: Karten. Du bist der <b>Korpskommandeur Mitte</b>. Deine <b>Taktikerkarten</b> gehören dir: Jeder Kommandeur hält und
 
 # say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
-1502acd8: spielt seine eigenen, mit seinem Platz markiert. Die Kommandokarten des Oberbefehlshabers zeigen nur ihre Rückseiten.
+1502acd8: spielt seine eigenen, mit seinem Platz markiert. Die Befehlskarten des Oberbefehlshabers zeigen nur ihre Rückseiten.
 
 # say: This turn your Commander in Chief gave his two cards to the Left and Right Corps Commanders, and they have given
 c6937266: In diesem Zug hat dein Oberbefehlshaber seine zwei Karten den Korpskommandeuren links und rechts gegeben, und sie haben
