@@ -4185,7 +4185,7 @@ public final class BoardCanvas extends JComponent {
     boolean plane = ground != null;
     if (plane && (!tilting() || planeBase == null || panelPaint)) return false;
     BufferedImage art = markerArt(u);
-    double d = CONSCRIPT_MM * UNITS_PER_MM, r = d / 2, c30 = Math.cos(Math.PI / 6);
+    double d = counterMm(u) * UNITS_PER_MM, r = d / 2, c30 = Math.cos(Math.PI / 6);
     List<double[]> hide = new ArrayList<>();
     double tx, ty;
     if (plane) {
@@ -4598,6 +4598,11 @@ public final class BoardCanvas extends JComponent {
   /** The round French Conscript counter, 16 mm across (5/8", GMT's small round counter; as the setup sheets draw it,
    *  about an infantry block's width), at the board's true scale. */
   static final double CONSCRIPT_MM = 16;
+  /** The Paper Strength counter: GMT's next round size up, 3/4" (Mark, 22 Dec 2026: "standard size counters one step up
+   *  from the common size round counters"). */
+  static final double PAPER_MM = 19.05;
+  /** A unit's round counter across (mm): the Paper Strength counter's 3/4", else the small 5/8" one. */
+  static double counterMm(Piece u) { return u != null && u.paperStrength() && !u.conscriptCounter() ? PAPER_MM : CONSCRIPT_MM; }
   /** A round counter lying on the table, in the blocks' oblique view: depth at half length at ART_THETA, so a circle of
    *  radius r spans FLAT_X r either side across and FLAT_Y r up and down. */
   static final double FLAT_KX = 0.5 * Math.cos(Math.toRadians(30)), FLAT_KY = 0.5 * Math.sin(Math.toRadians(30));   // ART_THETA
@@ -4616,7 +4621,7 @@ public final class BoardCanvas extends JComponent {
   void paintConscript(Graphics2D g0, Piece u, Point2D p, double[][] f, double sc, BufferedImage blockIm, double spreadX, double spreadY) {
     if (g() == null || !conscriptShown(g(), u)) return;
     BufferedImage im = markerArt(u);
-    double d = CONSCRIPT_MM * UNITS_PER_MM, r = d / 2, cx, cy;
+    double d = counterMm(u) * UNITS_PER_MM, r = d / 2, cx, cy;
     if (f != null && f.length > 0 && blockIm != null) {
       double fy = -1e9, fx = 1e9;
       for (double[] o : f) fy = Math.max(fy, o[1]);
@@ -6203,7 +6208,7 @@ public final class BoardCanvas extends JComponent {
       // a Conscript unit's counter under its sticker, at its size against it (16 mm across; see Magnifier.conscriptCounter),
       // the two centred together in the sticker's column (Mark, 11 Nov 2026: "below the block label ... centre the two")
       BufferedImage cons = sticker != null && hasMarker(u) ? markerArt(u) : null;
-      int cd = cons == null ? 0 : (int) Math.round(52 * CONSCRIPT_MM / (u.type.arm == Arm.INFANTRY ? 16 : u.type.arm == Arm.CAVALRY ? 20 : 26));
+      int cd = cons == null ? 0 : (int) Math.round(52 * counterMm(u) / (u.type.arm == Arm.INFANTRY ? 16 : u.type.arm == Arm.CAVALRY ? 20 : 26));
       int sth = sticker == null ? 0 : 52 * sticker.getHeight() / sticker.getWidth();
       Point2D bp = centre(u.hex);
       Point2D p = toScreen(bp.getX(), bp.getY());

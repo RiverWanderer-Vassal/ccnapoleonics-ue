@@ -49,6 +49,11 @@ public final class PaperShot {
       inf.sort(Comparator.comparingInt(q -> q.hex.r));   // furthest from the board's edges first: the view pans to them
       Piece one = inf.isEmpty() ? marked.get(0) : inf.get(0), sq = inf.size() > 1 ? inf.get(1) : null;
       if (sq != null) sq.squareSlot = 200;
+      if (sq != null && Boolean.getBoolean("leader")) {   // a Leader attached to the unit in square
+        Piece ld = null; for (Piece q : g.pieces()) if (q.isLeader() && q.side == sq.side && q.hex != null && g.unitAt(q.hex) == null) ld = q;
+        if (ld == null) for (Piece q : g.pieces()) if (q.isLeader() && q.side == sq.side && q.hex != null) ld = q;
+        if (ld != null) { ld.hex = sq.hex; System.out.println("Leader " + ld.label() + " attached"); }
+      }
       Standalone s = new Standalone(g); s.panel = new GamePanel(s); s.panel.tourStep = -1;
       GamePanel p = s.panel; p.refresh(); p.board.cwClosedAt = g.rolls.size();
       int w = 1440, h = 875; p.setSize(w, h); Standalone.layout(p);
