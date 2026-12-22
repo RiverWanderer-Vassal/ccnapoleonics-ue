@@ -186,6 +186,8 @@ final class Orders {
   static void orderOrAuto(Game g, Msg note) {
     List<Integer> cand = orderable(g);
     if (cand.isEmpty() || g.effective.isTakeCommand()) { orderDecision(g, note); return; }
+    // SQ_AUTO: a unit in square is ordered like any other: ordering it asks nothing, and it leaves its square in the movement
+    // phase (#157, Marc, Roliça [t9.1.156]: four units for Assault's four orders, one in square, were left to pick by hand)
     List<Piece> units = new ArrayList<>(); boolean attached = false, square = false;
     for (int id : cand) {
       Piece p = g.piece(id);
@@ -193,13 +195,17 @@ final class Orders {
       if (p.inSquare()) square = true;
       units.add(p);
     }
-    if (square || units.isEmpty()) { orderDecision(g, note); return; }
+    if ((square && !g.option(Game.SQ_AUTO)) || units.isEmpty()) { orderDecision(g, note); return; }
     if (g.effective == Card.LA_GRANDE_MANOEUVRE && g.option(Game.SHAKEDOWN_1110) && units.size() > 1) { orderDecision(g, note); return; }   // or 1 unit of your choice: the player chooses
     // every unit must fit the card at once; and once they are ordered nothing else (but attached Leaders) may remain
     List<Piece> done = new ArrayList<>();
     for (Piece p : units) { if (!canAdd(g, p)) break; p.ordered = true; done.add(p); }
     boolean all = done.size() == units.size();
-    if (all) for (int id : orderable(g)) { Piece p = g.piece(id); if (!(p.isLeader() && g.unitAt(p.hex) != null)) all = false; }
+    if (all) for (int id : orderable(g)) {
+      Piece p = g.piece(id);
+      if (!(p.isLeader() && g.unitAt(p.hex) != null)) all = false;
+      else if (g.option(Game.SQ_AUTO)) attached = true;   // SQ_AUTO: e.g. the Leader of a square just ordered may now detach with a spare order: the player's choice
+    }
     if (!all) { for (Piece p : done) p.ordered = false; orderDecision(g, note); return; }
     if (!attached) { g.log("log.autoOrdered", g.active, g.effective, units.size()); finishOrders(g); return; }
     g.log("log.preOrdered", g.active, g.effective, units.size());

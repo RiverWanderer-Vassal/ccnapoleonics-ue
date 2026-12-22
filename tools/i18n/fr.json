@@ -2907,7 +2907,7 @@
  "ui.comment.send": "Envoyer",
  "ui.comment.cancel": "Annuler",
  "ui.comment.reportNow": "Le signaler maintenant au suivi des problèmes (son numéro va dans le chat)",
- "ui.comment.reportNowTip": "Envoie aussitôt le commentaire comme problème au suivi public des modules, avec une image du champ de bataille ; son numéro va dans le chat. Décochez pour le laisser seulement dans le chat et le rapport de test de la partie.",
+ "ui.comment.reportNowTip": "Envoie aussitôt le commentaire comme problème au suivi public des modules, avec une image du champ de bataille et les coups de la partie jusqu'ici ; son numéro va dans le chat. Décochez pour le laisser seulement dans le chat et le rapport de test de la partie.",
  "ui.comment.offline": "Pas de connexion au suivi des problèmes pour l'instant : le commentaire va dans le chat et le rapport de test de cette partie.",
  "ui.comment.notSent": "Le commentaire est dans le chat, mais n'a pas pu être signalé maintenant ({0}) : il partira avec le rapport de test de cette partie.",
  "ui.comment.kind.bug": "Un bug",

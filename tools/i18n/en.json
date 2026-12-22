@@ -2907,7 +2907,7 @@
  "ui.comment.send": "Send",
  "ui.comment.cancel": "Cancel",
  "ui.comment.reportNow": "Report it now on the issue tracker (its issue number goes into the chat)",
- "ui.comment.reportNowTip": "Sends the comment at once as an issue on the modules' public issue tracker, with a picture of the battlefield; its number goes into the chat. Untick it to leave the comment in the chat and the game's test report only.",
+ "ui.comment.reportNowTip": "Sends the comment at once as an issue on the modules' public issue tracker, with a picture of the battlefield and the game's moves so far; its number goes into the chat. Untick it to leave the comment in the chat and the game's test report only.",
  "ui.comment.offline": "No connection to the issue tracker just now: the comment goes into the chat and this game's test report.",
  "ui.comment.notSent": "The comment is in the chat, but it could not be reported now ({0}): it goes with this game's test report.",
  "ui.comment.kind.bug": "A bug",

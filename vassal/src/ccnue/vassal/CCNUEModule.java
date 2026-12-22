@@ -352,17 +352,59 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** The games already told to the service this session. */
   private final Set<String> alphaGamesTold = new HashSet<>();
-  /** A finished game with Fair Play dice: told to the service in the days alpha, once (off the event thread). */
+  /** Finished games not yet counted by the service, kept until it takes them ("code|game id|result" lines): sent again
+   *  at every start, so a game finished offline, or before its day opened, still counts (Marc, tester, 22 Dec 2026:
+   *  two Roliça games finished, "it still says i need to play one more game"). */
+  static final String ALPHA_PENDING = "alphaPending";
+  static java.util.prefs.Preferences alphaPrefs() { return java.util.prefs.Preferences.userRoot().node("ccnue/alpha"); }
+  static synchronized java.util.List<String> alphaPending() {
+    String v = alphaPrefs().get(ALPHA_PENDING, "");
+    java.util.List<String> l = new java.util.ArrayList<>(); for (String x : v.split("\n")) if (!x.trim().isEmpty()) l.add(x.trim()); return l;
+  }
+  static synchronized void alphaPendingSet(java.util.List<String> l) {
+    if (l.isEmpty()) alphaPrefs().remove(ALPHA_PENDING); else alphaPrefs().put(ALPHA_PENDING, String.join("\n", l));
+    try { alphaPrefs().flush(); } catch (java.util.prefs.BackingStoreException e) { /* kept in memory until Vassal quits */ }
+  }
+  /** A finished game with Fair Play dice: told to the service in the days alpha (off the event thread). Called when the
+   *  game ends here and when a finished game is opened, not only from the Score button (before 0.1.491 it was only
+   *  from Score…, so a game closed without it never counted). */
   void alphaGameDone() {
     ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null;
     if (d == null || game == null || game.phase() != Game.Phase.OVER || replayingLog()) return;
     String gid = game.diceGame(), code = game.scenario.code;
     if (gid == null || !alphaGamesTold.add(gid)) return;
     String result = game.winner() == null ? "" : String.valueOf(game.winner());
-    new Thread(() -> { try { d.gameDone(ccue.vassal.DiceService.url, ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()), code, gid, result);
-        SwingUtilities.invokeLater(this::alphaRefreshed); }
-      catch (Exception e) { java.util.logging.Logger.getLogger("ccnue.alpha").log(java.util.logging.Level.INFO, "game progress", e); } }, "ccnue-alpha-game").start();
+    String entry = code + "|" + gid + "|" + result;
+    synchronized (CCNUEModule.class) { java.util.List<String> l = alphaPending(); if (!l.contains(entry)) { l.add(entry); alphaPendingSet(l); } }
+    new Thread(() -> alphaSendPending(d), "ccnue-alpha-game").start();
   }
+  /** Sends the finished games still waiting (off the event thread), then shows the counted ones. */
+  void alphaSendPending(ccue.vassal.AlphaDays d) {
+    String secret; try { secret = ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()); } catch (RuntimeException e) { return; }
+    if (alphaSendPending(d, ccue.vassal.DiceService.url, secret)) SwingUtilities.invokeLater(this::alphaRefreshed);
+  }
+  /** Each waiting game counted, or refused for good, leaves the list; "not opened yet" (a day not open for this player),
+   *  not signed in and no connection keep it for the next start. True when any was counted. */
+  static boolean alphaSendPending(ccue.vassal.AlphaDays d, String url, String secret) {
+    boolean any = false;
+    for (String e : alphaPending()) {
+      String[] f = e.split("\\|", -1); if (f.length < 3) { alphaPendingDrop(e); continue; }
+      try {
+        d.gameDone(url, secret, f[0], f[1], f[2].isEmpty() ? null : f[2]);
+        alphaPendingDrop(e); any = true;
+      } catch (ccue.vassal.DiceService.Refused r) {
+        java.util.logging.Logger.getLogger("ccnue.alpha").log(java.util.logging.Level.INFO, "game " + e + " not counted: " + r.status + " " + r.getMessage());
+        if (r.status == 400) alphaPendingDrop(e);   // too few secured rolls, another scenario, a third player: never counts
+        if (r.status == 401 || r.status >= 500) break;   // not signed in, or the service is busy: all wait for the next start
+      } catch (Exception x) {
+        java.util.logging.Logger.getLogger("ccnue.alpha").log(java.util.logging.Level.INFO, "game " + e + " not sent", x); break;
+      }
+    }
+    return any;
+  }
+  /** Signed in, or keys changed: finished games still waiting are sent now (a game finished before signing in with Discord). */
+  void alphaResend() { ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; if (d != null && !alphaPending().isEmpty()) new Thread(() -> alphaSendPending(d), "ccnue-alpha-games").start(); }
+  static synchronized void alphaPendingDrop(String e) { java.util.List<String> l = alphaPending(); if (l.remove(e)) alphaPendingSet(l); }
   /** New steps may be open, or keys gone: the library is read again and a browser already built is built afresh, so it
    *  shows them at once (Mark, 20 Dec 2026: battles of days not open yet were listed in full from files and keys
    *  held before server 0.6.29, until Vassal was restarted). */
@@ -393,7 +435,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Tools › Alpha access… (core AlphaAccess). */
   void alphaAccess() { ccue.vassal.AlphaAccess.window("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged); }
   /** New keys: the browser lists the newly opened scenarios. */
-  void alphaChanged() { if (alphaDays() != null) { alphaRefreshed(); return; }
+  void alphaChanged() { if (alphaDays() != null) { alphaRefreshed(); alphaResend(); return; }
     try { GameModule.getGameModule().warn(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.restart")); } catch (RuntimeException e) { } }
   private boolean alphaChecked;
   /** The 12 Days window waits for a first-run screen (the test notice, the Quick setup) that opens it when done (Marc,
@@ -423,7 +465,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.490";
+  public static final String VERSION = "0.1.491";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -1852,6 +1894,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (!alpha() || alphaChecked || GraphicsEnvironment.isHeadless()) return;
     alphaChecked = true; ccue.vassal.AlphaDays d = alphaDays();   // the days calendar known to core before it asks
     new Thread(CCNUEModule::alphaLessonsFetch, "ccnue-alpha-lesson-texts").start();
+    if (d != null && !alphaPending().isEmpty()) new Thread(() -> alphaSendPending(d), "ccnue-alpha-games").start();   // finished games not counted yet
     Runnable open = () -> ccue.vassal.AlphaAccess.checkAtStart("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged);
     // the trial's lessons done on this computer but not counted by the server (sent while offline, or from an earlier
     // build) are told again first, so the 12 Days window shows them (Mark, 20 Dec 2026: "I did movement lesson but it
@@ -3058,7 +3101,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     boolean ask = !undoing && !undoReceived;   // an undo (this player's or the other's) is the same game: no side question
     if (ask && OnlineTable.others().isEmpty()) GameTimes.resumed(game.firstAction(), game.historySize());   // a save or log opened to play on: a new session from the next move here
-    SwingUtilities.invokeLater(() -> { showGame(); if (ask) { askSideSoon(); seatOwnerSoon(); } AutoLog.begin(scenarioName); AutoLog.flushSoon(); });   // the seat question first: an unseated save's log is named "Open", not this player twice   // a saved game opened: logged from here (not while a log is replayed)
+    SwingUtilities.invokeLater(() -> { showGame(); if (ask) { askSideSoon(); seatOwnerSoon(); } AutoLog.begin(scenarioName); AutoLog.flushSoon(); if (ask) alphaGameDone(); });   // the seat question first: an unseated save's log is named "Open", not this player twice   // a saved game opened: logged from here (not while a log is replayed)
   }
   /** Whether a game's record has a computer player (its START carries "AI:<side>:<level>:<version>"). */
   static boolean computerGame(List<String> history) {

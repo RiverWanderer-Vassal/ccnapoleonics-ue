@@ -42,6 +42,7 @@ final class GameFlow {
   void afterAction() {
     Game g = m.game;
     if (g == null || g.phase() != Game.Phase.OVER || m.replayingLog()) return;
+    m.alphaGameDone();   // the 12 Days: the finished game counts whether or not Score… is pressed (Marc, 22 Dec 2026)
     String key = g.firstAction() + "#" + g.historySize();
     if (key.equals(shownFor)) return;
     shownFor = key;

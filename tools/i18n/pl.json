@@ -2907,7 +2907,7 @@
  "ui.comment.send": "Wyślij",
  "ui.comment.cancel": "Anuluj",
  "ui.comment.reportNow": "Zgłoś teraz w systemie zgłoszeń (numer zgłoszenia trafi na czat)",
- "ui.comment.reportNowTip": "Wysyła komentarz od razu jako zgłoszenie do publicznego systemu zgłoszeń modułów, z obrazem pola bitwy; numer trafia na czat. Odznacz, aby zostawić komentarz tylko na czacie i w raporcie testowym gry.",
+ "ui.comment.reportNowTip": "Wysyła komentarz od razu jako zgłoszenie do publicznego systemu zgłoszeń modułów, z obrazem pola bitwy i dotychczasowymi ruchami gry; numer trafia na czat. Odznacz, aby zostawić komentarz tylko na czacie i w raporcie testowym gry.",
  "ui.comment.offline": "Brak połączenia z systemem zgłoszeń: komentarz trafi na czat i do raportu testowego tej gry.",
  "ui.comment.notSent": "Komentarz jest na czacie, ale nie udało się go teraz zgłosić ({0}): trafi z raportem testowym tej gry.",
  "ui.comment.kind.bug": "Błąd",

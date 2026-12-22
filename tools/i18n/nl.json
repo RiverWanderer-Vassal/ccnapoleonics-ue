@@ -2907,7 +2907,7 @@
  "ui.comment.send": "Versturen",
  "ui.comment.cancel": "Annuleren",
  "ui.comment.reportNow": "Nu melden in de issuetracker (het issuenummer komt in de chat)",
- "ui.comment.reportNowTip": "Stuurt de opmerking meteen als issue naar de openbare issuetracker van de modules, met een afbeelding van het slagveld; het nummer komt in de chat. Vink uit om de opmerking alleen in de chat en het testrapport te laten.",
+ "ui.comment.reportNowTip": "Stuurt de opmerking meteen als issue naar de openbare issuetracker van de modules, met een afbeelding van het slagveld en de zetten van de partij tot nu toe; het nummer komt in de chat. Vink uit om de opmerking alleen in de chat en het testrapport te laten.",
  "ui.comment.offline": "Nu geen verbinding met de issuetracker: de opmerking komt in de chat en het testrapport van dit spel.",
  "ui.comment.notSent": "De opmerking staat in de chat, maar kon nu niet gemeld worden ({0}): ze gaat mee met het testrapport van dit spel.",
  "ui.comment.kind.bug": "Een fout",
