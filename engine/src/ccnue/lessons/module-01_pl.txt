@@ -25,7 +25,7 @@ f4b03fe1: <b>Otwórz plik</b> otwiera zapisaną grę lub dziennik: grę zapisan�
 9826942d: <b>Raport z gry</b> tworzy raport z zakończonej bitwy: wynik, obraz pola bitwy i przebieg bitwy, gotowy do udostępnienia.
 
 # say: <b>Learn</b> is where you found this tutorial. It also holds the <b>How to play</b> video. The tutorial has three courses: this one, <b>The base game</b> (the rules, one short lesson at a time) and <b>Practice exercises</b>.
-9aee5bbb: W <b>Nauce</b> znajdziesz ten samouczek. Jest tam też film <b>Jak grać</b>. Samouczek ma trzy kursy: ten, <b>Gra podstawowa</b> (zasady, po jednej krótkiej lekcji) i <b>Ćwiczenia</b>.
+9aee5bbb: Pod przyciskiem <b>Nauka</b> znajdziesz ten samouczek. Jest tam też film <b>Jak grać</b>. Samouczek ma trzy kursy: ten, <b>Gra podstawowa</b> (zasady, po jednej krótkiej lekcji) i <b>Ćwiczenia</b>.
 
 # say: <b>Quick setup…</b> asks a few questions about how you like to play and sets the module up to suit you; you can run it again at any time. <b>About…</b> has the version, the credits, and where to buy the game.
 cfc2e916: <b>Szybka konfiguracja…</b> zadaje kilka pytań o to, jak lubisz grać, i dopasowuje do tego moduł; możesz ją uruchomić ponownie w każdej chwili. <b>O module…</b> zawiera wersję, twórców i informację, gdzie kupić grę.

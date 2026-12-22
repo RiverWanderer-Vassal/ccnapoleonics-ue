@@ -67,7 +67,7 @@ efb41061: 预览下方的导览按钮逐项介绍战役。按<b>目标</b>。
 3dcc8148: 在<b>玩家</b>下选择你的阵营，或选双方进行单人游戏。<b>对手</b>决定由谁操控另一方。
 
 # say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
-4c5123cb: 下方是该战役的<b>可选规则</b>和游戏方式。<b>手动进行</b>从第一步起关闭规则检查：像在桌面上一样，由你自己移动棋子、掷骰。
+4c5123cb: 下方是该战役的<b>可选规则</b>和游戏方式。<b>以手动模式游戏</b>从第一步起关闭规则检查：像在桌面上一样，由你自己移动棋子、掷骰。
 
 # say: <b>Start Game</b> sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
 478b4ef1: <b>开始游戏</b>会布置战役并发牌。现在不必按它：接下来的课程使用各自的小型练习战场。
