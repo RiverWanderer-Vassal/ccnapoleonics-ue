@@ -45,7 +45,7 @@ do: PLAY_CARD|TAKE_COMMAND_CENTER
 
 step:
 say: Before you order, the module offers what Ney could do with a Tactician card (Leader Bonus Orders): press
-say: <b>Pass</b>. Then click <b>Ney</b> to order him.
+say: <b>No Tactician card</b>. Then click <b>Ney</b> to order him.
 do: RESPOND|PASS
 do: ORDER|@L6,7
 
@@ -86,7 +86,7 @@ say: Tactician cards and draw another at the end of the turn. Order his chain, p
 say: to the movement.
 goal: deciding MOVE and tacheld 2
 hint: After you click Ney, choose the answer that spends nothing.
-hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
+hint: After Done ordering, press No Tactician card: a Signature Action now would cost a Tactician card.
 solve: PLAY_CARD|TAKE_COMMAND_CENTER
 solve: RESPOND|PASS
 solve: ORDER|@L6,7

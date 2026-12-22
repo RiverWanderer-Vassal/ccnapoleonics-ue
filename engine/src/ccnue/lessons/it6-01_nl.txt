@@ -22,7 +22,7 @@ ab02aa18: De module gebruiken: varianten en opties
 84abfd5c: Voordat je bevelen geeft, biedt de module aan wat Ney met een tacticuskaart zou kunnen doen (Extra bevel van de aanvoerder): druk op
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>Geen Tacticuskaart</b>. Klik dan op <b>Ney</b> om hem een bevel te geven.
+11ee13b1: <b>Geen Tacticuskaart</b>. Klik dan op <b>Ney</b> om hem een bevel te geven.
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: Een Neem het commando-kaart voor een eregeneraal brengt zijn <b>Geïnspireerde actie</b>: die van Ney is <b>Bajonetcharge</b>,
@@ -79,7 +79,7 @@ f193f7a7: naar de beweging.
 3b479090: Kies na de klik op Ney het antwoord dat niets uitgeeft.
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: Druk na Klaar met bevelen op Geen Tacticuskaart: een Kenmerkende actie zou nu een tacticuskaart kosten.
+d00ad2a0: Druk na Klaar met bevelen op Geen Tacticuskaart: een Kenmerkende actie zou nu een tacticuskaart kosten.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: Eregeneraals: bij elke Neem het commando een tacticuskaart uitgegeven, of bewaard. Vink Inspired Tacticians v6 aan in het vak Regels van een slag om het te spelen.

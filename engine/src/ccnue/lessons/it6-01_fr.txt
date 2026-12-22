@@ -22,7 +22,7 @@ ab02aa18: Utiliser le module : Variantes et options
 84abfd5c: Avant que vous donniez les ordres, le module propose ce que Ney pourrait faire avec une carte Tacticien (Ordres supplémentaires du chef) : appuyez sur
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>Pas de carte Tacticien</b>. Puis cliquez sur <b>Ney</b> pour lui donner un ordre.
+11ee13b1: <b>Pas de carte Tacticien</b>. Puis cliquez sur <b>Ney</b> pour lui donner un ordre.
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: Une carte Prise de commandement donnée à un Chef d'honneur apporte son <b>Action inspirée</b> : celle de Ney est <b>Charge à la baïonnette</b>,
@@ -79,7 +79,7 @@ f193f7a7: jusqu'au mouvement.
 3b479090: Après avoir cliqué sur Ney, choisissez la réponse qui ne dépense rien.
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: Après Ordres terminés, appuyez sur Pas de carte Tacticien : une Action signature maintenant coûterait une carte Tacticien.
+d00ad2a0: Après Ordres terminés, appuyez sur Pas de carte Tacticien : une Action signature maintenant coûterait une carte Tacticien.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: Chefs d'honneur : une carte Tacticien dépensée, ou économisée, à chaque Prise de commandement. Cochez Inspired Tacticians v6 dans la zone Règles d'une bataille pour y jouer.

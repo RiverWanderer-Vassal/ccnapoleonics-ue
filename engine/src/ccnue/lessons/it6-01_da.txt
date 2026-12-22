@@ -22,7 +22,7 @@ ab02aa18: Brug af modulet: varianter og valgmuligheder
 84abfd5c: Før du giver ordre, tilbyder modulet, hvad Ney kunne gøre med et taktikerkort (Lederens ekstra ordre): tryk på
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>Intet taktikerkort</b>. Klik så på <b>Ney</b> for at give ham ordre.
+11ee13b1: <b>Intet taktikerkort</b>. Klik så på <b>Ney</b> for at give ham ordre.
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: Et Tag kommandoen-kort givet til en æresfører bringer hans <b>inspirerede handling</b>: Neys er <b>Bajonetangreb</b>
@@ -79,7 +79,7 @@ f193f7a7: til bevægelsen.
 3b479090: Vælg det svar, der ikke betaler noget, når du har klikket på Ney.
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: Tryk efter Færdig med ordrer på Intet taktikerkort: en kendetegnende handling nu ville koste et taktikerkort.
+d00ad2a0: Tryk efter Færdig med ordrer på Intet taktikerkort: en kendetegnende handling nu ville koste et taktikerkort.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: Æresførere: et taktikerkort brugt eller sparet ved hvert Tag kommandoen. Sæt flueben ved Inspired Tacticians v6 i et slags boks Regler for at spille det.

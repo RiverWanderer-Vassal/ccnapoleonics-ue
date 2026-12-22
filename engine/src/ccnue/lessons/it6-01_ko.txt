@@ -22,7 +22,7 @@ ab02aa18: 모듈 사용법: 변형과 옵션
 84abfd5c: 명령하기 전에 모듈이 Ney가 전술가 카드로 할 수 있는 것(지휘관 추가 명령)을 제안합니다.
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>넘어가기</b>를 누르세요. 그다음 <b>Ney</b>를 클릭해 명령하세요.
+11ee13b1: <b>전술가 카드 없음</b>을 누르세요. 그다음 <b>Ney</b>를 클릭해 명령하세요.
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: 명예 지휘관에게 지휘권 장악 카드를 주면 그의 <b>고무 행동</b>이 따라옵니다. Ney의 고무 행동은 <b>총검 돌격</b>으로,
@@ -79,7 +79,7 @@ f193f7a7: 이동으로 넘어가세요.
 3b479090: Ney를 클릭한 다음 아무것도 쓰지 않는 답을 고르세요.
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: 명령 완료 후 넘어가기를 누르세요. 지금 특기 행동을 하면 전술가 카드가 듭니다.
+d00ad2a0: 명령 완료 후 전술가 카드 없음을 누르세요. 지금 특기 행동을 하면 전술가 카드가 듭니다.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: 명예 지휘관: 지휘권 장악마다 전술가 카드를 쓰거나 아낍니다. 플레이하려면 전투의 규칙 상자에서 Inspired Tacticians v6을 체크하세요.

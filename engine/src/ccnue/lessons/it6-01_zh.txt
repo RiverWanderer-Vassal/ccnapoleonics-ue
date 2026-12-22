@@ -22,7 +22,7 @@ ab02aa18: 使用模块：变体与选项
 84abfd5c: 在你下令之前，模块会提供 Ney 用一张战术家卡可以做的事（将领额外命令）：按
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>不打战术家卡</b>。然后点击<b>Ney</b>命令他。
+11ee13b1: <b>不打战术家卡</b>。然后点击<b>Ney</b>命令他。
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: 向荣誉将领下达的接掌指挥卡会带来他的<b>激励行动</b>：Ney 的是<b>刺刀冲锋</b>，
@@ -79,7 +79,7 @@ f193f7a7: 进入移动。
 3b479090: 点击 Ney 后，选择什么都不付的选项。
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: 完成命令后，按不打战术家卡：此时执行招牌行动要花一张战术家卡。
+d00ad2a0: 完成命令后，按不打战术家卡：此时执行招牌行动要花一张战术家卡。
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: 荣誉将领：每次接掌指挥都要花掉或省下一张战术家卡。在战役的规则栏中勾选 Inspired Tacticians v6 即可使用。

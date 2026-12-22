@@ -22,7 +22,7 @@ ab02aa18: Korzystanie z modułu: Warianty i opcje
 84abfd5c: Zanim wydasz rozkazy, moduł proponuje, co Ney mógłby zrobić za kartę Taktyka (Dodatkowy rozkaz dowódcy): naciśnij
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>Przepuść</b>. Potem kliknij <b>Neya</b>, by wydać mu rozkaz.
+11ee13b1: <b>Bez karty Taktyka</b>. Potem kliknij <b>Neya</b>, by wydać mu rozkaz.
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: Karta Przejęcie dowodzenia wydana dowódcy honorowemu daje jego <b>akcję natchnioną</b>: u Neya to <b>Atak na bagnety</b>
@@ -79,7 +79,7 @@ f193f7a7: do ruchu.
 3b479090: Gdy klikniesz Neya, wybierz odpowiedź, która nic nie kosztuje.
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: Po Zakończ rozkazy naciśnij Przepuść: akcja popisowa kosztowałaby teraz kartę Taktyka.
+d00ad2a0: Po Zakończ rozkazy naciśnij Bez karty Taktyka: akcja popisowa kosztowałaby teraz kartę Taktyka.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: Dowódcy honorowi: karta Taktyka wydana albo zaoszczędzona przy każdym Przejęciu dowodzenia. Aby w to grać, zaznacz Inspired Tacticians v6 w polu Zasady bitwy.

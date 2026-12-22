@@ -22,7 +22,7 @@ ab02aa18: モジュールの使い方：バリアントとオプション
 84abfd5c: 命令の前に、モジュールはNeyが戦術家カードでできること（指揮官の追加命令）を提示します：
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>パス</b>を押してください。次に<b>Ney</b>をクリックして命令を出してください。
+11ee13b1: <b>戦術家カードなし</b>を押してください。次に<b>Ney</b>をクリックして命令を出してください。
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: 名誉指揮官に指揮掌握カードを出すと、その<b>鼓舞アクション</b>が使えます：Neyのものは<b>銃剣突撃</b>で、
@@ -79,7 +79,7 @@ f193f7a7: 移動に進んでください。
 3b479090: Neyをクリックしたら、何も払わない応答を選んでください。
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: 命令終了のあとはパスを押してください：今の固有アクションは戦術家カードがかかります。
+d00ad2a0: 命令終了のあとは「戦術家カードなし」を押してください：今の固有アクションは戦術家カードがかかります。
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: 名誉指揮官：指揮掌握のたびに、戦術家カードを使うか、取っておくか。プレイするには戦闘の「ルール」欄でInspired Tacticians v6にチェックを入れてください。

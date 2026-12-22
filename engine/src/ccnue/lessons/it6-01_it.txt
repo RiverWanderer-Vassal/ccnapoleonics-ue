@@ -22,7 +22,7 @@ ab02aa18: Usare il modulo: varianti e opzioni
 84abfd5c: Prima delle attivazioni, il modulo propone cosa potrebbe fare Ney con una carta Tattico (Ordini aggiuntivi del Generale): premi
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>Passa</b>. Poi fai clic su <b>Ney</b> per attivarlo.
+11ee13b1: <b>Nessuna carta Tattico</b>. Poi fai clic su <b>Ney</b> per attivarlo.
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: Una carta Assumi il comando data a un Generale d'onore porta la sua <b>Azione ispirata</b>: quella di Ney è <b>Carica alla baionetta</b>,
@@ -79,7 +79,7 @@ f193f7a7: con il movimento.
 3b479090: Dopo il clic su Ney, scegli la risposta che non spende nulla.
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: Dopo Attivazioni terminate, premi Passa: un'Azione distintiva ora costerebbe una carta Tattico.
+d00ad2a0: Dopo Attivazioni terminate, premi Nessuna carta Tattico: un'Azione distintiva ora costerebbe una carta Tattico.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: Generali d'onore: una carta Tattico spesa, o risparmiata, a ogni Assumi il comando. Spunta Inspired Tacticians v6 nel riquadro Regole di una battaglia per giocarla.

@@ -22,7 +22,7 @@ ab02aa18: Cómo usar el módulo: Variantes y opciones
 84abfd5c: Antes de dar órdenes, el módulo ofrece lo que Ney podría hacer con una carta de Táctico (Órdenes adicionales del líder): pulsa
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>Ninguna carta de Táctico</b>. Luego haz clic en <b>Ney</b> para darle una orden.
+11ee13b1: <b>Ninguna carta de Táctico</b>. Luego haz clic en <b>Ney</b> para darle una orden.
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: Una carta Tomar el mando dada a un Líder de honor trae su <b>Acción inspirada</b>: la de Ney es <b>Carga a la bayoneta</b>,
@@ -79,7 +79,7 @@ f193f7a7: hasta el movimiento.
 3b479090: Tras hacer clic en Ney, elige la respuesta que no gasta nada.
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: Tras Terminar órdenes, pulsa Ninguna carta de Táctico: una Acción distintiva ahora costaría una carta de Táctico.
+d00ad2a0: Tras Terminar órdenes, pulsa Ninguna carta de Táctico: una Acción distintiva ahora costaría una carta de Táctico.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: Líderes de honor: una carta de Táctico gastada, o ahorrada, en cada Tomar el mando. Marca Inspired Tacticians v6 en el recuadro Reglas de una batalla para jugarlo.

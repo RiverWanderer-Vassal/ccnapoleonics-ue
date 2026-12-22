@@ -22,7 +22,7 @@ ab02aa18: Das Modul benutzen: Varianten und Optionen
 84abfd5c: Bevor du Befehle erteilst, bietet das Modul an, was Ney mit einer Taktikerkarte tun könnte (Zusätzlicher Befehl des Anführers): Drücke
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>Keine Taktikerkarte</b>. Dann klicke <b>Ney</b> an, um ihm Befehl zu erteilen.
+11ee13b1: <b>Keine Taktikerkarte</b>. Dann klicke <b>Ney</b> an, um ihm Befehl zu erteilen.
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
 61e3e2a5: Eine Karte Kommando übernehmen an einen Ehrenführer bringt seine <b>Inspirierte Aktion</b>: Neys ist <b>Bajonettangriff</b>,
@@ -79,7 +79,7 @@ f193f7a7: zur Bewegung über.
 3b479090: Wähle nach dem Klick auf Ney die Antwort, die nichts kostet.
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: Drücke nach Befehlsvergabe beenden Keine Taktikerkarte: Eine Signaturaktion würde jetzt eine Taktikerkarte kosten.
+d00ad2a0: Drücke nach Befehlsvergabe beenden Keine Taktikerkarte: Eine Signaturaktion würde jetzt eine Taktikerkarte kosten.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
 00072c40: Ehrenführer: Bei jedem Kommando übernehmen gibst du eine Taktikerkarte aus oder sparst sie. Kreuze Inspired Tacticians v6 im Bereich Regeln einer Schlacht an, um damit zu spielen.
