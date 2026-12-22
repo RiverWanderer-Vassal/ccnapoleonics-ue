@@ -31,9 +31,7 @@ step:
 say: Before a battle that uses something new, the module offers its short lesson first.
 
 step:
-say: <b>Please tell us what you find.</b> In a game, press the speech bubble, <b>Comment on the last action</b>
-say: [Ctrl/Cmd+J]. Anywhere else, press <b>Feedback…</b> [Ctrl/Cmd+J]. <b>Help › Report an issue…</b> works at any
-say: time, and when you close a game you can send us its log.
+say: <b>Please tell us what you find.</b> The lessons show you how, and <b>Help › Report an issue…</b> works at any time.
 
 step:
 say: Playing in another language? If a translation is wrong, choose <b>Translation</b> in Feedback… or Report an

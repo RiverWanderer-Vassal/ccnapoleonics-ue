@@ -25,6 +25,22 @@ public final class LessonWindow implements Controller {
   final JButton hintBtn = button(I18n.t("ui.coach.hint"));
   /** The hints shown in this try. */
   final List<String> hintsShown = new ArrayList<>();
+  /** Keeps a display option as the player's own setting for every game (a step's "keep:"): set by the module. */
+  public static java.util.function.BiConsumer<ViewOptions.Opt, Boolean> keeper;
+  /** The tick box of a step's "keep:" option: the battlefield shows it at once, and it is kept for every game. */
+  final JCheckBox keepBox = new JCheckBox();
+  ViewOptions.Opt keepOpt;
+  /** "keep: HOVER_PIECES": the hover pop-up over pieces, one choice of three (Full, Summary, None: the module's own
+   *  setting, Display… and Settings), shown at once and kept for every game (Mark, 22 Dec 2026: "help to disable this or
+   *  just summarise"). */
+  static final String[] HOVER = { "FULL", "SUMMARY", "NONE" };
+  final JRadioButton[] hoverChoice = new JRadioButton[3];
+  final JPanel hoverBox = new JPanel();
+  boolean hoverStep;
+  /** Keeps the hover choice (FULL, SUMMARY or NONE) for every game: set by the module. */
+  public static Consumer<String> hoverKeeper;
+  /** The hover choice now: 0 Full, 1 Summary, 2 None. */
+  static int hoverNow() { return !ViewOptions.on(ViewOptions.Opt.TOOLTIPS) && !ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL) ? 2 : ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL) ? 1 : 0; }
   /** What the module shows when a step asks for it ("open: start", "browser", "setup"...): set by the module. */
   public static Consumer<String> opener;
   /** Stops listening to the module's signals (the window closed). */
@@ -68,6 +84,30 @@ public final class LessonWindow implements Controller {
     // Feedback… (cc-ue-core Feedback; Mark, 23 Nov 2026: "in tutorials ... have the comment button for feedback - via github issues")
     JButton feedback = ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, this::where);
     feedbackKey(feedback);
+    keepBox.setOpaque(false); keepBox.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13)); keepBox.setVisible(false);
+    keepBox.setAlignmentX(Component.LEFT_ALIGNMENT); buttons.add(keepBox); buttons.add(Box.createVerticalStrut(6));
+    hoverBox.setLayout(new BoxLayout(hoverBox, BoxLayout.Y_AXIS)); hoverBox.setOpaque(false); hoverBox.setVisible(false);
+    hoverBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+    JLabel hoverHead = new JLabel(I18n.t("ui.prefs.hoverPieces")); hoverHead.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13)); hoverBox.add(hoverHead);
+    ButtonGroup hg = new ButtonGroup();
+    for (int i = 0; i < 3; i++) {
+      final int k = i; JRadioButton rb = new JRadioButton(I18n.t("ui.prefs.hover." + HOVER[i])); rb.setOpaque(false); rb.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
+      hg.add(rb); hoverChoice[i] = rb; hoverBox.add(rb);
+      rb.addActionListener(e -> {
+        ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, k != 2); ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, k == 1);
+        if (hoverKeeper != null) hoverKeeper.accept(HOVER[k]);
+        if (panel != null) panel.refresh();
+      });
+    }
+    hoverBox.setMaximumSize(new Dimension(Integer.MAX_VALUE, hoverBox.getPreferredSize().height));
+    buttons.add(hoverBox); buttons.add(Box.createVerticalStrut(6));
+    keepBox.addActionListener(e -> {
+      if (keepOpt == null) return;
+      boolean v = keepBox.isSelected(); ViewOptions.setQuiet(keepOpt, v);
+      if (keeper != null) keeper.accept(keepOpt, v);
+      if (panel != null) panel.refresh();
+      Coach.signal("option:" + keepOpt.name() + (v ? ":on" : ":off"));
+    });
     for (JButton b : new JButton[] { next, hintBtn, tryAgain, finish, back, restartStep, restartLesson, close, feedback }) {
       b.setAlignmentX(Component.LEFT_ALIGNMENT); b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30)); buttons.add(b); buttons.add(Box.createVerticalStrut(6));
     }
@@ -195,6 +235,12 @@ public final class LessonWindow implements Controller {
         else b.append("<p style='color:#6b5a37'><i>").append(I18n.t("ui.coach.waiting")).append("</i></p>");
       }
       if (panel != null) panel.lessonSpec = st.light;
+      keepOpt = null; hoverStep = "HOVER_PIECES".equals(st.keep.trim());
+      if (hoverStep) hoverChoice[hoverNow()].setSelected(true);
+      hoverBox.setVisible(hoverStep);
+      if (!st.keep.isEmpty() && !hoverStep) try { keepOpt = ViewOptions.Opt.valueOf(st.keep.trim()); } catch (IllegalArgumentException ignored) { }
+      if (keepOpt != null) { keepBox.setText("<html><body style='width:215px'>" + I18n.t("ui.opt." + keepOpt.name()) + "</body></html>"); keepBox.setMaximumSize(new Dimension(Integer.MAX_VALUE, keepBox.getPreferredSize().height)); keepBox.setSelected(ViewOptions.on(keepOpt)); }
+      keepBox.setVisible(keepOpt != null);
     } else {
       Lesson.Try t = lg.lesson.tryIt;
       stepNo.setText(I18n.t("ui.lessons.try"));
@@ -204,6 +250,7 @@ public final class LessonWindow implements Controller {
       if (outcome == 1 && t != null && !t.hints.isEmpty()) b.append("<p style='color:#2e6b2e'>").append(score()).append("</p>");
       if (outcome == 2) b.append("<p style='color:#9a3412'><b>").append(I18n.t("ui.lessons.notThisTime")).append("</b></p>");
       if (panel != null) panel.lessonSpec = null;
+      keepOpt = null; keepBox.setVisible(false); hoverStep = false; hoverBox.setVisible(false);
     }
     text.setText(b.append("</body></html>").toString()); text.setCaretPosition(0);
     boolean noGoal = tryShown && (lg.lesson.tryIt == null || "none".equals(lg.lesson.tryIt.goal));

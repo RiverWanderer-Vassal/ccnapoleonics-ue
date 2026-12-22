@@ -707,6 +707,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       Runnable apply = () -> { int i = Math.max(0, Arrays.asList(names).indexOf(hc.getValueString()));
         ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, i != 2); ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, i == 1); };
       apply.run(); prefsApply.add(apply);   // applied at the start of each session, not live (Mark, 5 Nov 2026)
+      // a lesson's hover choice (LessonWindow, "keep: HOVER_PIECES"; Mark, 22 Dec 2026): kept for every game
+      LessonWindow.hoverKeeper = m -> { int i = Arrays.asList("FULL", "SUMMARY", "NONE").indexOf(m); if (i >= 0) { hc.setValue(names[i]); savePrefs(); } };
     }
     VASSAL.configure.StringEnumConfigurer piecesCfg = null; String[] piecesNames = null;
     final java.util.EnumMap<ViewOptions.Opt, VASSAL.configure.BooleanConfigurer> subCfgs = new java.util.EnumMap<>(ViewOptions.Opt.class);
@@ -1996,6 +1998,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** The tutorial; with a course ("base", "module") its first lesson not yet done starts at once (Start here). */
   void showTutorial(String course) {
     // the module course: a step may ask for the Start Screen, the scenario browser, the Quick setup or About
+    // a lesson's "keep:" tick box (Mark, 22 Dec 2026: "maybe the lesson gives them a chance to leave it at red"): the
+    // player's own choice, kept for every game (the one place a lesson writes a setting)
+    LessonWindow.keeper = (o, v) -> { VASSAL.configure.BooleanConfigurer c = optCfgs.get(o); if (c != null) { c.setValue(v); savePrefs(); } };
     LessonWindow.opener = what -> {
       switch (what) {
         case "front": showFront(); break;
@@ -2267,12 +2272,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (def != null) restorable.add(new Object[] { c, def });
     return c;
   }
+  /** Each view option's own setting, for a lesson's "keep:" (LessonWindow.keeper). */
+  final java.util.EnumMap<ViewOptions.Opt, VASSAL.configure.BooleanConfigurer> optCfgs = new java.util.EnumMap<>(ViewOptions.Opt.class);
   /** A view option's tick on a tab, applied at the start of each session. */
   VASSAL.configure.BooleanConfigurer boolOpt(GameModule gm, String tab, ViewOptions.Opt o, String name) { return boolOpt(gm, tab, o, name, "ccnue." + o.name()); }
   VASSAL.configure.BooleanConfigurer boolOpt(GameModule gm, String tab, ViewOptions.Opt o, String name, String key) {
     boolean def = v5Look() ? ON_52.contains(o) || o.def && !OFF_PUBLIC.contains(o) : o.def;   // v5.1's look: v5's display, its effects off till chosen
     VASSAL.configure.BooleanConfigurer cfg = new VASSAL.configure.BooleanConfigurer(key, name != null ? name : I18n.t("ui.opt." + o.name()), def);
     opt(gm, tab, cfg, def);
+    optCfgs.put(o, cfg);
     Runnable ap = () -> ViewOptions.setQuiet(o, Boolean.TRUE.equals(cfg.booleanValue()));
     ap.run(); prefsApply.add(ap);
     return cfg;

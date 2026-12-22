@@ -39,7 +39,7 @@ end
 step:
 say: <b>Inspired Tacticians v6</b> is Mark Benson's unofficial expansion, played with the Generals, Marshals &amp;
 say: Tacticians deck. It is off unless you tick it in a battle's Rules box. A few famous Leaders are <b>Leaders of
-say: Honor</b>, each with a two-sided <b>Personality card</b>: hover over Ney to read his. Every cost is a Tactician card.
+say: Honor</b>, each with a two-sided <b>Personality card</b>: hover over Ney, or right-click him, to read his. Every cost is a Tactician card.
 say: Play <b>Take Command Center</b>.
 do: PLAY_CARD|TAKE_COMMAND_CENTER
 

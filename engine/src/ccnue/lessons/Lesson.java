@@ -91,6 +91,10 @@ public final class Lesson {
   }
   public static final class Step {
     public String say = "", light = "", done = "", point = "", open = "";
+    /** A display option the step offers as a tick box in the coach, shown on the battlefield at once and kept as the
+     *  player's own setting for every game ("keep: RED_LINES"; Mark, 22 Dec 2026: "maybe the lesson gives them a chance
+     *  to leave it at red"). Empty: none. */
+    public String keep = "";
     /** Team play: the seat the player holds in this step (null: the lesson's). */
     public String seat;
     /** What to do in the module, shown in green while the step waits for it (Mark, 19 Dec 2026: "Do it in the module:
@@ -157,6 +161,7 @@ public final class Lesson {
           case "check": st.checks.add(v); break;
           case "point": st.point = v; break;
           case "open": st.open = v; break;
+          case "keep": st.keep = v; break;
           case "seat": st.seat = v; break;
           case "free": { int w = v.indexOf(" when "); st.free.add(new Free(Arrays.asList((w < 0 ? v : v.substring(0, w)).trim().split("\\s+or\\s+")), w < 0 ? "" : v.substring(w + 6).trim())); break; }
           case "until": st.until = v; break;
