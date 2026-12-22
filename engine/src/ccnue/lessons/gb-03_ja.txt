@@ -1,0 +1,58 @@
+# Lesson gb-03 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The first edition
+7f230cb8: 第1版
+
+# rules: Using the module: Grand Battles
+e026c82e: モジュールの使い方：Grand Battles
+
+# say: This battle is played under the Grand Battles <b>first edition</b> rules: in the scenario browser, <b>Edition</b>
+1da17bd8: この戦闘はGrand Battlesの<b>第1版</b>のルールでプレイする：シナリオブラウザの<b>版</b>で
+
+# say: chooses them before the game starts, and the log says so at the start. You are again the French <b>Centre Corps
+d3870a4d: ゲーム開始前に選び、開始時にログにそう記録される。今回も自分はフランス軍の<b>中央
+
+# say: Commander</b>, and this turn the Commander in Chief gave you <b>Scout Center</b> from the Courier Rack.
+c3094519: 軍団長</b>で、このターン総司令官は伝令ラックから<b>中央斥候</b>を渡してきた。
+
+# say: Under the first edition you may play one of <b>your own</b> cards in its place; his card is then discarded. Or keep
+5e16eda9: 第1版では、その代わりに<b>自分</b>のカードを1枚プレイでき、その場合総司令官のカードは捨て札になる。または
+
+# say: his card with <b>None of my own</b>. Your own card is worth taking when it orders more, like <b>Assault Center</b>.
+40e8cdd5: <b>自分のカードは使わない</b>で総司令官のカードを残す。<b>中央強襲</b>のように多く命令できるなら、自分のカードを使う価値がある。
+
+# todo: Click <b>Assault Center</b> in your own hand, then choose its half.
+48e72e55: 自分の手札の<b>中央強襲</b>をクリックし、その半分を選ぶ。
+
+# done: The log says your card replaces the Commander in Chief's. A Corps Commander given no card, and with none of his own,
+d6b59cfe: 自分のカードが総司令官のカードに代わったことがログに出る。カードを渡されず、自分のカードも持たない軍団長は、
+
+# done: may roll the two initiative dice instead, as in the first edition rule book.
+5fc632f4: 第1版のルールブックどおり、代わりにイニシアチブダイス2個を振れる。
+
+# say: Order your units in that half, then press <b>Done ordering</b>.
+9b2e13da: その半分のユニットに命令を出し、<b>命令終了</b>を押す。
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: 自分の半分で好きなユニットに命令を出し、<b>命令終了</b>を押す。
+
+# say: Move your units, then press <b>Finished: over to the Commander in Chief</b>.
+8b93a73d: ユニットを移動し、<b>完了：総司令官へ</b>を押す。
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: 自分のユニットを少なくとも1つ移動し、<b>完了：総司令官へ</b>を押す。
+
+# done: That is the first edition's choice. Everything else you play as in the second edition lessons.
+06b8a2f1: これが第1版の選択。それ以外はすべて第2版のレッスンと同じようにプレイする。
+
+# say: This time keep the Commander in Chief's card or play your own, as you like: order, move a unit, then press <b>Finished</b>.
+fdaa1a1d: 今回は総司令官のカードを残すか自分のカードを使うかは自由：命令を出し、ユニットを移動して、<b>完了</b>を押す。
+
+# hint: Click one of your own cards to play it instead, or press None of my own to keep his.
+500e7c2c: 代わりに自分のカードを1枚クリックしてプレイするか、自分のカードは使わないを押して総司令官のカードを残す。
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: 命令終了、ユニットを移動、そして完了。
+
+# success: You know the first edition's own-card choice.
+7fb1c688: 第1版の自分のカードの選択がわかった。

@@ -1,0 +1,85 @@
+# Lesson it6-01 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Inspired Tacticians v6: Leaders of Honor
+33f7d947: Inspired Tacticians v6: 명예 지휘관
+
+# rules: Using the module: variants and options
+ab02aa18: 모듈 사용법: 변형과 옵션
+
+# say: <b>Inspired Tacticians v6</b> is Mark Benson's unofficial expansion, played with the Generals, Marshals &amp;
+45f1448a: <b>Inspired Tacticians v6</b>는 Mark Benson의 비공식 확장으로, Generals, Marshals &amp;
+
+# say: Tacticians deck. It is off unless you tick it in a battle's Rules box. A few famous Leaders are <b>Leaders of
+0aa0c6e6: Tacticians 덱과 함께 플레이합니다. 전투의 규칙 상자에서 체크하지 않으면 꺼져 있습니다. 유명한 지휘관 몇 명은 <b>명예
+
+# say: Honor</b>, each with a two-sided <b>Personality card</b>: hover over Ney, or right-click him, to read his. Every cost is a Tactician card.
+206695c9: 지휘관</b>이며, 각자 양면 <b>성격 카드</b>를 가집니다. Ney에 마우스를 올리거나 오른쪽 클릭해 그의 카드를 읽어 보세요. 모든 비용은 전술가 카드입니다.
+
+# say: Play <b>Take Command Center</b>.
+05d49488: <b>지휘권 장악 (중앙)</b>을 내세요.
+
+# say: Before you order, the module offers what Ney could do with a Tactician card (Leader Bonus Orders): press
+84abfd5c: 명령하기 전에 모듈이 Ney가 전술가 카드로 할 수 있는 것(지휘관 추가 명령)을 제안합니다.
+
+# say: <b>Pass</b>. Then click <b>Ney</b> to order him.
+b93c9f73: <b>넘어가기</b>를 누르세요. 그다음 <b>Ney</b>를 클릭해 명령하세요.
+
+# say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
+61e3e2a5: 명예 지휘관에게 지휘권 장악 카드를 주면 그의 <b>고무 행동</b>이 따라옵니다. Ney의 고무 행동은 <b>총검 돌격</b>으로,
+
+# say: for up to 4 of the units he orders. Pay for it with a Tactician card, or spend nothing and draw a Tactician card at
+34e3bc44: 그가 명령하는 부대 중 최대 4개에 적용됩니다. 전술가 카드로 지불하거나, 아무것도 쓰지 않고 대신 턴이 끝날 때
+
+# say: the end of the turn instead. Pay with <b>First Strike</b>.
+af659e81: 전술가 카드를 한 장 뽑으세요. <b>선제공격</b>으로 지불하세요.
+
+# done: Paid: the Inspired Action, and one free <b>Signature Action</b> this turn.
+b0596d7e: 지불했습니다. 고무 행동과 함께 이번 턴에 무료 <b>특기 행동</b>이 1회 주어집니다.
+
+# say: Order the chain as usual: the <b>Line Infantry</b> to Ney's left, the <b>Light Infantry</b> next to it and the
+c58a090d: 평소처럼 사슬에 명령하세요. Ney 왼쪽의 <b>전열보병</b>, 그 옆의 <b>경보병</b>, 그리고
+
+# say: <b>Heavy Cavalry</b> beside him.
+60fbc303: 그의 옆에 있는 <b>중기병</b>입니다.
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: <b>명령 완료</b>를 누르세요.
+
+# say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.
+777042c8: 이제 고무 행동입니다. Ney의 <b>총검 돌격</b>을 받을 부대를 고르세요. 그 카드로 명령받은 것처럼 됩니다.
+
+# say: Only infantry may: click each of the three lit units.
+2b95d3f3: 보병만 받을 수 있습니다. 밝게 표시된 부대 3개를 하나씩 클릭하세요.
+
+# say: The free Signature Action: Ney's is <b>Infantry Forward Leader</b>, on the Line Infantry he is with. Choose it.
+91e2095e: 무료 특기 행동입니다. Ney의 특기 행동은 함께 있는 전열보병에 쓰는 <b>보병 지휘관 전진</b>입니다. 고르세요.
+
+# say: A Leader of Honor takes one of his actions a turn: Inspired, Signature, his once-a-battle <b>Coup de Main</b>, which
+6a00f7ec: 명예 지휘관은 한 턴에 행동을 하나 합니다. 고무 행동, 특기 행동, 전투당 한 번인 <b>쿠 드 맹</b>(카드를
+
+# say: turns his card to its <b>Fatigued</b> side, or Leader Bonus Orders.
+5d39d019: <b>피로</b> 면으로 뒤집습니다), 또는 지휘관 추가 명령입니다.
+
+# done: When his card is Fatigued his Inspired Action is one smaller, and <b>Death or Glory</b> or <b>Recover</b> can turn
+4bd4bb08: 카드가 피로 면이면 고무 행동이 하나 줄어들며, <b>죽음 아니면 영광</b>이나 <b>회복</b>으로 다시
+
+# done: it back.
+c99c2c4d: 뒤집을 수 있습니다.
+
+# say: Play Take Command Center again, and this time <b>spend nothing</b> for Ney's Inspired Action: you keep both
+03747f65: 지휘권 장악 (중앙)을 다시 내고, 이번에는 Ney의 고무 행동에 <b>아무것도 쓰지 마세요</b>. 전술가 카드 두 장을
+
+# say: Tactician cards and draw another at the end of the turn. Order his chain, pass on the Tactician cards and go on
+a09cba75: 모두 지키고 턴이 끝날 때 한 장을 더 뽑습니다. 그의 사슬에 명령하고, 전술가 카드는 넘어간 뒤
+
+# say: to the movement.
+f193f7a7: 이동으로 넘어가세요.
+
+# hint: After you click Ney, choose the answer that spends nothing.
+3b479090: Ney를 클릭한 다음 아무것도 쓰지 않는 답을 고르세요.
+
+# hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
+e2a10e78: 명령 완료 후 넘어가기를 누르세요. 지금 특기 행동을 하면 전술가 카드가 듭니다.
+
+# success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
+00072c40: 명예 지휘관: 지휘권 장악마다 전술가 카드를 쓰거나 아낍니다. 플레이하려면 전투의 규칙 상자에서 Inspired Tacticians v6을 체크하세요.

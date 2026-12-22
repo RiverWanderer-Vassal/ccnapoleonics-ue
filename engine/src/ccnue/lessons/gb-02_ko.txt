@@ -1,0 +1,70 @@
+# Lesson gb-02 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A Corps Commander
+01cdcf01: 군단장
+
+# rules: Using the module: Grand Battles
+e026c82e: 모듈 사용법: Grand Battles
+
+# say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+1c0964c2: 이제 당신은 프랑스군 <b>중앙 군단장</b>입니다. 보이는 손패는 <b>당신 자신의 것</b>이며, 총사령관의
+
+# say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+a5a74322: 카드는 뒷면만 보입니다. 이번 턴에 총사령관은 카드 두 장을 좌익과 우익 군단장에게 주었으므로, 당신은 자신의
+
+# say: of your own.
+ed1c5069: 카드 한 장을 냅니다.
+
+# say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+bad9bd37: 카드 한 장을 고르세요. 중앙 카드는 당신 구역에서 고른 절반에 명령하고, 좌익이나 우익 카드는
+
+# say: that half.
+2ba0200a: 해당 쪽 절반에 명령합니다.
+
+# todo: Click one of your own cards to play it, then choose its half.
+ce8888de: 자신의 카드 하나를 클릭해 내고 절반을 고르세요.
+
+# done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+35c25eae: 기록에 무엇을 어디에 냈는지 나옵니다. 좌익과 우익 군단장의 카드가 먼저 나왔으므로 그들이 먼저
+
+# done: cards were played first; then yours.
+e0d5a45b: 명령하고, 그다음이 당신입니다.
+
+# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+e0dd529b: 그 절반의 부대에 명령하세요. 한 번 더 클릭하면 명령이 취소됩니다. 그다음 <b>명령 완료</b>를 누르세요.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: 당신의 절반에서 원하는 부대에 명령한 다음 <b>명령 완료</b>를 누르세요.
+
+# say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+adafbba3: 당신의 부대를 옮긴 다음 <b>완료: 총사령관에게 넘김</b>을 누르세요. 동료 지휘관들도 자기 부대로
+
+# say: same with theirs, and the Commander in Chief ends the phase.
+c060088e: 똑같이 하고, 단계는 총사령관이 끝냅니다.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: 부대를 하나 이상 옮긴 다음 <b>완료: 총사령관에게 넘김</b>을 누르세요.
+
+# done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+6a9986fa: 기록에 당신이 끝냈다고 나옵니다. 턴이 끝나면 자신의 손패용 카드를 한 장 뽑습니다.
+
+# say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+6cb80aaf: 총사령관이 당신에게 카드를 준 턴에는 그 카드로 당신 구역의 두 절반 모두에 명령하고,
+
+# say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+ae1d4b99: 자신의 카드는 기다립니다. <b>1판</b> 규칙(시나리오 브라우저의 판)에서는 그의 카드 대신 자신의
+
+# say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+1661d633: 카드를 낼 수 있으며, 카드가 하나도 없는 군단장은 주도권 굴림을 할 수 있습니다.
+
+# say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+83028101: 다시 자신의 카드입니다. 카드 한 장을 내고 그 절반에 명령한 뒤 부대를 하나 옮기고 <b>완료</b>를 누르세요.
+
+# hint: Click one of your own cards, then choose a half.
+967d2e8f: 자신의 카드 하나를 클릭한 다음 절반을 고르세요.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: 명령 완료, 부대 이동, 그다음 완료.
+
+# success: That is a Corps Commander's turn at a Grand Battle.
+6f736bbc: 이것이 Grand Battle에서 군단장의 턴입니다.

@@ -1,0 +1,40 @@
+# Lesson faces-01 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Short Supply card
+dc1aa598: La carta Falta de suministros actualizada por el diseñador
+
+# rules: Using the module: variants and options
+ab02aa18: Cómo usar el módulo: Variantes y opciones
+
+# say: Richard Borg, the designer, has proposed an update to the <b>Short Supply</b> Command card. The module plays it
+ed9d6eba: Richard Borg, el diseñador, ha propuesto una actualización de la carta de mando <b>Falta de suministros</b>. El módulo la juega
+
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: tal como se publicó salvo que elijas otra cosa. Elige cualquier batalla.
+
+# todo: Click a battle in the list.
+8b895820: Haz clic en una batalla de la lista.
+
+# say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
+b4a3b614: La lista <b>Caras de las cartas</b>, en el recuadro Cartas, elige <b>Clásica</b> o <b>Diseño actualizado</b>. Pasa el ratón sobre la imagen de Falta
+
+# say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+6bf242a0: de suministros para leer la cara elegida: Diseño actualizado marca en amarillo las palabras cambiadas. Las reglas siguen la
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: cara en uso, en la partida y en el juego del bot.
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: Elige <b>Diseño actualizado</b> en la lista Caras de las cartas.
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: Vuelve a poner la lista en <b>Clásica</b> y pulsa <b>Terminar</b>. Cada batalla empieza con las caras de la
+
+# say: Settings.
+613d8728: configuración del módulo.
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: La lista Caras de las cartas está bajo la lista Mazo de mando, en el recuadro Cartas.
+
+# success: You can play the designer's updated Short Supply in any battle.
+1342cca9: Puedes jugar la Falta de suministros actualizada por el diseñador en cualquier batalla.

@@ -1,0 +1,61 @@
+# Lesson epic-04 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards in EPIC
+f4d1e0e1: Taktikerkort i EPIC
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Brug af modulet: EPIC med 2 spillere
+
+# say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, so its Tactician cards are played just as
+f6570395: EPIC spilles altid med bunken Generals, Marshals &amp; Tacticians, så dens taktikerkort spilles præcis som
+
+# say: that course shows: the module stops at each moment one of yours may be played. EPIC adds more ways to <b>draw</b>
+c8ff53eb: det kursus viser: modulet stopper ved hvert øjeblik, hvor et af dine kan spilles. EPIC giver flere måder at <b>trække</b>
+
+# say: them. You hold one now, <b>Hasty Square</b>: watch how many you hold by the end of the turn.
+cac05395: dem på. Du har ét nu, <b>Hastig karré</b>: se, hvor mange du har ved turens slutning.
+
+# say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
+8aea952b: Spil <b>Opklaring centrum</b> fra din hånd, og tag <b>Angreb højre fløj</b> fra kurerholderen. Opklaring centrum giver ordre til
+
+# say: 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+60d99133: 1 enhed: klik på det <b>lette infanteri</b> i dit centrum, og tryk så på <b>Færdig med ordrer</b>.
+
+# done: The module asks for the units to March Move with the card's Corps Command Stars.
+d6b346c3: Modulet beder om de enheder, der skal marchere med kortets korpskommandostjerner.
+
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
+44942510: Marchér denne gang med <b>ingen</b>: tryk på <b>Færdig</b> uden at klikke på en enhed. Ubrugte stjerner trækker et taktikerkort ved
+
+# say: the end of the turn.
+1d92604b: turens slutning.
+
+# done: The battle log notes the unused stars.
+06721c1f: Slagloggen noterer de ubrugte stjerner.
+
+# say: Move as you like, then finish movement and combat.
+67d32cb7: Ryk, som du vil, og afslut så bevægelse og kamp.
+
+# say: The end of turn window, as in any game with Tactician cards: keep Hasty Square and press <b>Draw and end turn</b>.
+7d2555e0: Vinduet for turens slutning, som i ethvert spil med taktikerkort: behold Hastig karré, og tryk på <b>Træk og afslut tur</b>.
+
+# done: Two Tactician cards come in: one for the Scout card, one for the unused stars. (With Élan both sides draw one.)
+63f82df4: To taktikerkort kommer ind: ét for opklaringskortet, ét for de ubrugte stjerner. (Med Élan trækker begge sider ét.)
+
+# say: Scout Center also draws two Command cards: click the one to <b>keep</b>.
+3ab4b2df: Opklaring centrum trækker også to kommandokort: klik på det, du vil <b>beholde</b>.
+
+# say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
+b6ac6637: Spil turen igen med <b>Opklaring venstre fløj</b> fra din hånd, marchér ingen enheder med dets stjerner, og afslut turen
+
+# say: holding <b>3</b> Tactician cards.
+5f54df89: med <b>3</b> taktikerkort på hånden.
+
+# hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
+2feba998: Giv ordre til 1 enhed med Opklaring venstre fløj, og tryk på Færdig, når modulet beder om enheder til march.
+
+# hint: Finish movement and combat, then press Draw and end turn.
+68a3676b: Afslut bevægelse og kamp, og tryk så på Træk og afslut tur.
+
+# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
+7666515e: I EPIC er en stjerne, du ikke skal bruge til march, et taktikerkort på hånden.

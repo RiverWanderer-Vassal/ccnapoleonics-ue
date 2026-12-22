@@ -1,0 +1,73 @@
+# Lesson gmt-05 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The enemy's turn and the Default Action
+43c33aad: 相手のターンとデフォルトアクション
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: モジュールの使い方：Generals, Marshals & Tacticians
+
+# say: The British move first. Tactician cards are not only for your own turn: some are played on the enemy's, as an
+e473985a: イギリス軍が先攻。戦術家カードは自分のターン専用ではない：相手の行動への応手として、
+
+# say: answer to what he does. Press <b>Next</b> to watch the British turn.
+a83d827e: 相手のターンにプレイするものもある。<b>次へ</b>を押してイギリス軍のターンを見る。
+
+# say: The British Heavy Cavalry, with Uxbridge, charges your Line Infantry. Before their dice the module stops and offers
+e5003cbe: Uxbridgeのいるイギリス重騎兵が、自分の戦列歩兵に突撃する。相手のダイスの前に、モジュールが止まって
+
+# say: your answers: <b>Form square</b>, <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click
+aec409b3: 応じ方を提示する：<b>方陣を組む</b>、<b>踏みとどまって戦う</b>、またはこの時点で使える手持ちの戦術家カード。
+
+# say: <b>First Strike</b> in your hand: your Line Infantry battles first.
+dc422392: 手札の<b>先制攻撃</b>をクリックする：自分の戦列歩兵が先に戦闘する。
+
+# done: Your unit rolls first; whatever is left of the cavalry battles after it.
+0f27e770: 自分のユニットが先に振り、騎兵の残りはそのあとで戦闘する。
+
+# say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
+d29b4a25: 戦列歩兵が騎兵に命中させ、Uxbridgeがそこにいる：彼の<b>指揮官の損害チェック</b>を振る（ボタンを押すか、
+
+# say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
+ea90442f: 指揮官の上のダイスをクリック）。その後イギリス軍の攻撃の残りを最後まで行う：モジュールは、ユニットの退却先など必要なことだけを尋ねる。
+
+# say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
+cadba54d: 自分のターン。<b>右翼偵察攻撃</b>をプレイする：右の戦列歩兵に命令が出る。1ヘクス前進させる。
+
+# done: Its only unit has moved and nothing is in reach, so the module ends movement and combat for you, and the end of
+c3037119: 唯一のユニットが移動し、届く相手もいないので、モジュールが移動と戦闘を終わらせ、ターン終了の
+
+# done: turn window opens: you hold a Tactician card.
+43c7ac54: ウィンドウが開く：戦術家カードを持っているからだ。
+
+# say: Every Tactician card has a <b>Default Action</b>: after all combat, instead of what the card says, you may discard
+306e767a: どの戦術家カードにも<b>デフォルトアクション</b>がある：すべての戦闘のあと、カードの効果の代わりに、カードを捨てて
+
+# say: it to move one Leader up to <b>3 hexes</b> (terrain still counts). Ney is far from the fighting: press
+a194127a: 指揮官1人を最大<b>3ヘクス</b>移動させられる（地形の影響は受ける）。Neyは戦いから遠い：
+
+# say: <b>Default Action…</b>, click <b>Sappers</b> in your hand, then click <b>Ney</b>.
+aa7578c6: <b>デフォルトアクション…</b>を押し、手札の<b>工兵</b>をクリックし、<b>Ney</b>をクリックする。
+
+# done: The hexes Ney may reach are lit.
+784557c1: Neyが行けるヘクスが光っている。
+
+# say: Click the lit hex you want Ney in.
+b435f741: Neyを置きたい光ったヘクスをクリックする。
+
+# done: Sappers is discarded, Ney has moved, and your turn ends.
+123e20ca: 工兵は捨て札になり、Neyが移動し、ターンが終わった。
+
+# say: The British move again, then it is your turn. Answer their attacks as you like, play your turn, and at its end use a
+766a3d62: イギリス軍がもう一度動き、その後自分のターン。相手の攻撃には好きに応じ、ターンを行い、最後に
+
+# say: Tactician card's <b>Default Action</b> to move a Leader.
+49d5b1a0: 戦術家カードの<b>デフォルトアクション</b>で指揮官を移動する。
+
+# hint: First Strike may be kept for later: Stand and fight keeps it in your hand.
+a7aa74ce: 先制攻撃はあとに取っておける：踏みとどまって戦うなら手札に残る。
+
+# hint: After your combat, press Default Action…, click a Tactician card, click Ney, then a lit hex.
+9c9ba65f: 戦闘のあと、デフォルトアクション…を押し、戦術家カード、Ney、光ったヘクスの順にクリック。
+
+# success: Tactician cards give you moments on both turns, and a Leader move whenever a card is not worth playing.
+b26d96f9: 戦術家カードは両方のターンに出番を作り、プレイする価値のないカードでも指揮官を動かせる。

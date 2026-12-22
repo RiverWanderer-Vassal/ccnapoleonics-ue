@@ -1,0 +1,37 @@
+# Lesson squares-01 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Robust squares
+8fca879e: Sterke carrés
+
+# rules: Using the module: variants and options
+ab02aa18: De module gebruiken: varianten en opties
+
+# say: In the published rules a square is a desperate measure. Mark Benson's battle notes make squares more robust:
+64dc4001: In de gepubliceerde regels is een carré een noodmaatregel. De slagnotities van Mark Benson maken carrés sterker:
+
+# say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
+27b440af: met <b>Carrés houden stand tegen cavalerie</b> negeert infanterie in carré <b>1 vlag extra</b> in gevechten tegen
+
+# say: cavalry, Combined Arms included. Choose any battle in the list.
+c335663c: cavalerie, gecombineerde wapens inbegrepen. Kies een willekeurige slag in de lijst.
+
+# todo: Click a battle in the list.
+8b895820: Klik op een slag in de lijst.
+
+# say: It is one of the <b>Community rules</b>, in the battle's <b>Rules</b> box, and off unless you tick it. Hover over
+14db9f93: Het is een van de <b>Community-regels</b>, in het vak <b>Regels</b> van de slag, en staat uit tenzij je het aanvinkt. Beweeg over
+
+# say: each rule in the list to read it.
+1b5e3b16: elke regel in de lijst om hem te lezen.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Open <b>Community-regels…</b> in het vak Regels.
+
+# say: Tick <b>Squares hold against cavalry</b>, then press <b>Finish</b>.
+b71429b2: Vink <b>Carrés houden stand tegen cavalerie</b> aan en druk dan op <b>Afronden</b>.
+
+# hint: Open Community rules… in the Rules box: Squares hold against cavalry is in the list.
+df2a92e9: Open Community-regels… in het vak Regels: Carrés houden stand tegen cavalerie staat in de lijst.
+
+# success: Robust squares: tick them for any battle with cavalry to face.
+a643d53a: Sterke carrés: vink ze aan voor elke slag waarin je cavalerie tegenover je hebt.

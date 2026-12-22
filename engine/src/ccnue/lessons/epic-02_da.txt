@@ -1,0 +1,73 @@
+# Lesson epic-02 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards and their section
+bb02f52a: Taktikkort og deres sektion
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Brug af modulet: EPIC med 2 spillere
+
+# say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
+7e9c29d7: <b>Bajonetangreb</b> er et <b>taktikkort</b>: det nævner ingen sektion, så du vælger en, når du spiller det. Klik på det:
+
+# say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
+6ad4c3c3: det løftes med en knap for hver sektion langs dets fod (hold musen over en knap for at se dens navn). Klik på knappen
+
+# say: <b>Center</b> button.
+6d5f318c: <b>Centrum</b>.
+
+# done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
+bcf52e8a: Bajonetangreb går til dit centrum. Et klik på selve det løftede kort, ikke en knap, lægger det tilbage på hånden.
+
+# say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
+828fba79: Et taktikkort i kurerholderen spilles på samme måde. Klik på <b>Kavaleriangreb</b>: det løftes med sine sektionsknapper,
+
+# say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
+15a6aa31: kun for de sektioner, det stadig kan gå til (ikke centrum: det har Bajonetangreb). Klik på knappen
+
+# say: <b>Right Flank</b> button.
+0a448953: <b>Højre fløj</b>.
+
+# done: Two Tactic cards, each in its own section.
+20ead788: To taktikkort, hvert i sin egen sektion.
+
+# say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
+ec1a4243: Bajonetangreb giver ordre til op til 4 infanterienheder, og dit centrum har 3; Kavaleriangreb til op til 4 kavalerienheder, og din
+
+# say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
+224296e7: højre fløj har 2. Når et kort kan give ordre til alle de enheder, det må, giver modulet ordrerne for dig og går
+
+# say: straight on: the ordered units are marked, and movement has begun.
+5bae96ba: direkte videre: de beordrede enheder er markeret, og bevægelsen er begyndt.
+
+# say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
+a3bf7b27: Ryk en af linjeinfanterienhederne og det tunge kavaleri frem, i vilkårlig rækkefølge, og tryk så på
+
+# say: <b>Finish movement</b>.
+c5a5efcb: <b>Afslut bevægelse</b>.
+
+# done: The turn ends, and the Austrians play theirs.
+2fb2d9e9: Turen slutter, og Østrig spiller sin.
+
+# say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
+005ed078: Endnu en måde at spille på: kortet fra kurerholderen kan komme <b>først</b>. Ved starten af en tur klikker du på et kort i
+
+# say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
+de335721: kurerholderen, før du rører din hånd (et taktikkort viser sine sektionsknapper som før); spil så et kort
+
+# say: from your hand. The module lights only the hand cards that may go with it.
+fd37cae6: fra din hånd. Modulet oplyser kun de kort på hånden, der kan følge med det.
+
+# say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
+0a9a0fe8: Start denne tur igen, den anden vej rundt: tag først <b>Kavaleriangreb</b> fra kurerholderen til din
+
+# say: <b>Left Flank</b>, then play a card from your hand.
+fcd759f1: <b>Venstre fløj</b>, og spil så et kort fra din hånd.
+
+# hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
+6ff14ea5: Klik på Kavaleriangreb i kurerholderen og så på knappen Venstre fløj langs dets fod.
+
+# hint: Then click a lit card in your hand twice to play it.
+807b95e2: Klik så to gange på et oplyst kort på hånden for at spille det.
+
+# success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.
+6f1f6060: Du bestemmer, i hvilken rækkefølge du tager dine to kort; modulet spørger om hvert korts sektion, når du spiller det.

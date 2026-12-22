@@ -1,0 +1,40 @@
+# Lesson faces-01 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Short Supply card
+dc1aa598: De bijgewerkte kaart Bevoorradingstekort van de ontwerper
+
+# rules: Using the module: variants and options
+ab02aa18: De module gebruiken: varianten en opties
+
+# say: Richard Borg, the designer, has proposed an update to the <b>Short Supply</b> Command card. The module plays it
+ed9d6eba: Richard Borg, de ontwerper, heeft een bijgewerkte versie van de bevelkaart <b>Bevoorradingstekort</b> voorgesteld. De module speelt hem
+
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: zoals gepubliceerd, tenzij je iets anders kiest. Kies een willekeurige slag.
+
+# todo: Click a battle in the list.
+8b895820: Klik op een slag in de lijst.
+
+# say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
+b4a3b614: De lijst <b>Kaartzijden</b>, in het vak Kaarten, kiest <b>Klassiek</b> of <b>Nieuw ontwerp</b>. Beweeg over de afbeelding van
+
+# say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+6bf242a0: Bevoorradingstekort om de gekozen zijde te lezen: Nieuw ontwerp markeert de gewijzigde woorden in geel. De regels volgen de
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: gebruikte zijde, in het spel en in het spel van de bot.
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: Kies <b>Nieuw ontwerp</b> in de lijst Kaartzijden.
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: Zet de lijst terug op <b>Klassiek</b> en druk dan op <b>Afronden</b>. Elke slag begint met de kaartzijden uit de
+
+# say: Settings.
+613d8728: instellingen van de module.
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: De lijst Kaartzijden staat onder de lijst Bevelstapel, in het vak Kaarten.
+
+# success: You can play the designer's updated Short Supply in any battle.
+1342cca9: Je kunt het bijgewerkte Bevoorradingstekort van de ontwerper in elke slag spelen.

@@ -1,0 +1,73 @@
+# Lesson gmt-05 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The enemy's turn and the Default Action
+43c33aad: Il turno nemico e l'Azione predefinita
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Usare il modulo: Generals, Marshals & Tacticians
+
+# say: The British move first. Tactician cards are not only for your own turn: some are played on the enemy's, as an
+e473985a: I Britannici muovono per primi. Le carte Tattico non sono solo per il tuo turno: alcune si giocano in quello nemico, come
+
+# say: answer to what he does. Press <b>Next</b> to watch the British turn.
+a83d827e: risposta a ciò che fa. Premi <b>Avanti</b> per guardare il turno britannico.
+
+# say: The British Heavy Cavalry, with Uxbridge, charges your Line Infantry. Before their dice the module stops and offers
+e5003cbe: La cavalleria pesante britannica, con Uxbridge, carica la tua fanteria di linea. Prima dei loro dadi il modulo si ferma e propone
+
+# say: your answers: <b>Form square</b>, <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click
+aec409b3: le tue risposte: <b>Formare il quadrato</b>, <b>Resistere e combattere</b> o una carta Tattico che hai per questo momento. Fai clic su
+
+# say: <b>First Strike</b> in your hand: your Line Infantry battles first.
+dc422392: <b>Colpire per primi</b> nella tua mano: la tua fanteria di linea combatte per prima.
+
+# done: Your unit rolls first; whatever is left of the cavalry battles after it.
+0f27e770: La tua unità tira per prima; ciò che resta della cavalleria combatte dopo.
+
+# say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
+d29b4a25: La tua fanteria di linea ha colpito la cavalleria, e Uxbridge è con essa: tira la sua <b>Verifica perdita del capo</b> (il pulsante, o
+
+# say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
+ea90442f: fai clic sul dado sul Generale). Poi gioca il resto dell'attacco britannico: il modulo ti chiede solo il necessario, come dove si ritira la tua unità.
+
+# say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
+cadba54d: Tocca a te. Gioca <b>Scaramuccia a destra</b>: attiva la tua fanteria di linea a destra. Muovila di 1 esagono avanti.
+
+# done: Its only unit has moved and nothing is in reach, so the module ends movement and combat for you, and the end of
+c3037119: La sua unica unità ha mosso e nulla è a portata, quindi il modulo chiude per te movimento e combattimento, e si apre la finestra
+
+# done: turn window opens: you hold a Tactician card.
+43c7ac54: di fine turno: hai una carta Tattico.
+
+# say: Every Tactician card has a <b>Default Action</b>: after all combat, instead of what the card says, you may discard
+306e767a: Ogni carta Tattico ha un'<b>Azione predefinita</b>: dopo tutti i combattimenti, invece di ciò che dice la carta, puoi scartarla
+
+# say: it to move one Leader up to <b>3 hexes</b> (terrain still counts). Ney is far from the fighting: press
+a194127a: per muovere un Generale fino a <b>3 esagoni</b> (il terreno conta comunque). Ney è lontano dai combattimenti: premi
+
+# say: <b>Default Action…</b>, click <b>Sappers</b> in your hand, then click <b>Ney</b>.
+aa7578c6: <b>Azione predefinita…</b>, fai clic su <b>Zappatori</b> nella tua mano, poi su <b>Ney</b>.
+
+# done: The hexes Ney may reach are lit.
+784557c1: Gli esagoni che Ney può raggiungere sono evidenziati.
+
+# say: Click the lit hex you want Ney in.
+b435f741: Fai clic sull'esagono evidenziato dove vuoi Ney.
+
+# done: Sappers is discarded, Ney has moved, and your turn ends.
+123e20ca: Zappatori è scartata, Ney ha mosso e il tuo turno finisce.
+
+# say: The British move again, then it is your turn. Answer their attacks as you like, play your turn, and at its end use a
+766a3d62: I Britannici muovono di nuovo, poi tocca a te. Rispondi ai loro attacchi come vuoi, gioca il tuo turno e alla fine usa
+
+# say: Tactician card's <b>Default Action</b> to move a Leader.
+49d5b1a0: l'<b>Azione predefinita</b> di una carta Tattico per muovere un Generale.
+
+# hint: First Strike may be kept for later: Stand and fight keeps it in your hand.
+a7aa74ce: Colpire per primi si può tenere per dopo: Resistere e combattere la lascia nella tua mano.
+
+# hint: After your combat, press Default Action…, click a Tactician card, click Ney, then a lit hex.
+9c9ba65f: Dopo i combattimenti, premi Azione predefinita…, fai clic su una carta Tattico, su Ney, poi su un esagono evidenziato.
+
+# success: Tactician cards give you moments on both turns, and a Leader move whenever a card is not worth playing.
+b26d96f9: Le carte Tattico ti danno momenti in entrambi i turni, e una mossa di Generale quando una carta non vale la pena di giocarla.

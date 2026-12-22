@@ -1,0 +1,37 @@
+# Lesson var-lw in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Army variant: the Late War Spanish
+7a844d7d: 군대 변형: 스페인 전쟁 후기
+
+# rules: Using the module: variants and options
+ab02aa18: 모듈 사용법: 변형과 옵션
+
+# say: The Community <b>Spanish Late War</b> army changes some Spanish units, for the better trained troops of the later
+1526a8d0: Community <b>스페인 전쟁 후기</b> 군대는 전쟁 후반의 더 잘 훈련된 병력을 반영해 일부 스페인
+
+# say: war. Its own player aid replaces the official one. Choose a battle with Spanish units.
+e5022d8f: 부대를 바꿉니다. 전용 플레이어 보조 자료가 공식 자료를 대신합니다. 스페인 부대가 있는 전투를 고르세요.
+
+# todo: Click a battle with Spanish units.
+c90811ba: 스페인 부대가 있는 전투를 클릭하세요.
+
+# say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+91c1c97c: 이 변형은 Community 규칙에 있습니다. 전투의 <b>규칙</b> 상자에서 <b>Community 규칙…</b>을 여세요. 이 변형은
+
+# say: where Spanish units fight, and each battle starts with it off.
+2c4ce1cb: 스페인 부대가 싸우는 전투에서만 제공되며, 각 전투는 꺼진 상태로 시작합니다.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: 규칙 상자에서 <b>Community 규칙…</b>을 여세요.
+
+# say: Tick <b>Spanish Late War</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+8ac71158: <b>스페인 전쟁 후기</b>를 체크한 다음 <b>완료</b>를 누르세요. 게임에서는 플레이어 보조 자료에 변형의
+
+# say: own reference card.
+05e93693: 전용 참조 카드가 나옵니다.
+
+# hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Spanish units if none is offered.
+85a04994: 규칙 상자에서 Community 규칙…을 여세요. 군대 변형은 목록 맨 아래에 있습니다. 제공되지 않으면 스페인 부대가 있는 전투를 고르세요.
+
+# success: Late War Spanish: tick it for any battle where the Spanish fight.
+168de964: 스페인 전쟁 후기: 스페인군이 싸우는 어떤 전투에서든 체크하세요.

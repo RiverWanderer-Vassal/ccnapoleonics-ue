@@ -1,0 +1,55 @@
+# Lesson gmt-01 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing with Generals, Marshals & Tacticians
+2ba69247: Spil med Generals, Marshals & Tacticians
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Brug af modulet: Generals, Marshals & Tacticians
+
+# say: <b>Generals, Marshals &amp; Tacticians</b> brings its own deck of Command cards and a deck of <b>Tactician
+7297836e: <b>Generals, Marshals &amp; Tacticians</b> har sin egen bunke kommandokort og en <b>bunke
+
+# say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
+63513695: taktikerkort</b>. Ethvert slag kan spilles med dem: i scenariebrowseren vælger listen <b>Kommandobunke</b>. Den
+
+# say: full deck has 90 cards; the compact one, 75. EPIC and Grand Battles always use it, so this course comes before
+9a4659d2: fulde bunke har 90 kort, den kompakte 75. EPIC og Grand Battles bruger den altid, så dette kursus kommer før
+
+# say: theirs.
+65f3ffec: deres.
+
+# todo: Open the <b>Command deck</b> list and choose <b>Generals, Marshals &amp; Tacticians</b>.
+ed4d1db4: Åbn listen <b>Kommandobunke</b>, og vælg <b>Generals, Marshals &amp; Tacticians</b>.
+
+# done: Hover over the list for a reminder of what the deck brings.
+f7393266: Hold musen over listen for at se, hvad bunken bringer med sig.
+
+# say: With this deck the module also puts the expansion's rules in force: <b>Take Command</b> cards, the <b>Grand
+61abbd2e: Med denne bunke sætter modulet også udvidelsens regler i kraft: <b>Tag kommandoen</b>-kort, <b>Stort
+
+# say: Battery</b> and <b>Garrisons</b>. First Strike and Short Supply become Tactician cards. Each side starts with as
+2e63e3e6: batteri</b> og <b>Garnisoner</b>. Første slag og Forsyningsmangel bliver taktikerkort. Hver side starter med lige så
+
+# say: many Tactician cards as its commander's <b>Tactician rating</b>: the expansion's battles give it in their notes, and
+5a648196: mange taktikerkort som sin chefs <b>taktikerværdi</b>: udvidelsens slag angiver den i deres noter, og
+
+# say: for older battles the module takes it from GMT's Commander Tactician Rating reference card.
+d61771c1: for ældre slag tager modulet den fra GMT's referencekort med chefernes taktikerværdi.
+
+# say: In the game, your Tactician cards sit in your hand under your Command cards, and the module stops at each moment
+1cd5e481: I spillet ligger dine taktikerkort på hånden under dine kommandokort, og modulet stopper ved hvert øjeblik,
+
+# say: one of yours may be played: on your turn and on the enemy's. The next lessons show each of these, in the order of
+97d56ffd: hvor et af dine kan spilles: i din tur og i fjendens. De næste lektioner viser hvert af dem i samme rækkefølge som
+
+# say: the expansion's rule book.
+8af1d6cb: udvidelsens regelbog.
+
+# say: Choose the <b>compact</b> deck of 75 cards, then press <b>Finish</b>: there is no need to start a battle.
+9ea8536a: Vælg den <b>kompakte</b> bunke på 75 kort, og tryk så på <b>Afslut</b>: du behøver ikke starte et slag.
+
+# hint: The Command deck list is in the Cards box on the right of the scenario browser.
+1beecea3: Listen Kommandobunke står i boksen Kort til højre i scenariebrowseren.
+
+# success: You can play any battle with Generals, Marshals &amp; Tacticians.
+2a445076: Du kan spille ethvert slag med Generals, Marshals &amp; Tacticians.

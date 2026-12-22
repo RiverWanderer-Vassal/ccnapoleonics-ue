@@ -1,0 +1,70 @@
+# Lesson gb-02 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A Corps Commander
+01cdcf01: Un comandante di corpo
+
+# rules: Using the module: Grand Battles
+e026c82e: Usare il modulo: Grand Battles
+
+# say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+1c0964c2: Ora sei il <b>comandante di corpo del centro</b> francese. La mano mostrata è <b>la tua</b>: le carte del tuo comandante in capo
+
+# say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+a5a74322: mostrano solo il dorso. In questo turno ha dato le sue due carte ai comandanti di corpo di sinistra e di destra, quindi giochi una
+
+# say: of your own.
+ed1c5069: delle tue.
+
+# say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+bad9bd37: Scegli una delle tue carte. Una carta Centro attiva nella metà del tuo settore che scegli; una carta Sinistra o Destra in
+
+# say: that half.
+2ba0200a: quella metà.
+
+# todo: Click one of your own cards to play it, then choose its half.
+ce8888de: Fai clic su una delle tue carte per giocarla, poi scegli la sua metà.
+
+# done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+35c25eae: Il diario dice cosa giochi e dove. I comandanti di corpo di sinistra e di destra danno i loro ordini per primi, perché le loro
+
+# done: cards were played first; then yours.
+e0d5a45b: carte sono state giocate per prime; poi tu.
+
+# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+e0dd529b: Attiva le tue unità in quella metà; un secondo clic ritira un ordine. Poi premi <b>Attivazioni terminate</b>.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Attiva le unità che vuoi nella tua metà, poi premi <b>Attivazioni terminate</b>.
+
+# say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+adafbba3: Muovi le tue unità, poi premi <b>Finito: al comandante in capo</b>. Gli altri comandanti fanno lo
+
+# say: same with theirs, and the Commander in Chief ends the phase.
+c060088e: stesso con le loro, e il comandante in capo chiude la fase.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Muovi almeno una delle tue unità, poi premi <b>Finito: al comandante in capo</b>.
+
+# done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+6a9986fa: Il diario dice che hai finito. Alla fine del turno peschi una carta per la tua mano.
+
+# say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+6cb80aaf: In un turno in cui il comandante in capo ti dà una carta, con essa attivi in entrambe le metà del tuo settore, e
+
+# say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+ae1d4b99: le tue carte aspettano. Con le regole della <b>1ª edizione</b> (Edizione, nel catalogo degli scenari) puoi giocare una delle
+
+# say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+1661d633: tue carte al posto della sua, e un comandante di corpo senza carte può tirare per l'iniziativa.
+
+# say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+83028101: Di nuovo una tua carta: giocane una, attiva nella sua metà, muovi un'unità, poi premi <b>Finito</b>.
+
+# hint: Click one of your own cards, then choose a half.
+967d2e8f: Fai clic su una delle tue carte, poi scegli una metà.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Attivazioni terminate, muovi un'unità, poi Finito.
+
+# success: That is a Corps Commander's turn at a Grand Battle.
+6f736bbc: Questo è il turno di un comandante di corpo in una Grand Battle.

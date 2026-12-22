@@ -1,0 +1,61 @@
+# Lesson army-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Spanish: Guerrilla counters
+3bd045d6: Hiszpanie: żetony partyzanckie
+
+# rules: Using the module: Army expansions
+1227c65a: Korzystanie z modułu: Dodatki armii
+
+# say: Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
+8786a21c: Każdy dodatek armii wnosi własne zasady, a moduł je za ciebie stosuje: ten kurs pokazuje, gdzie pojawiają się
+
+# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
+7972a28a: w grze. Najpierw <b>Hiszpania</b>: Hiszpanie mają <b>żetony partyzanckie</b>, pokazane obok pola bitwy razem z
+
+# say: other counters (hover over one to see it large).
+de82e0bf: innymi żetonami (najedź na jeden, by zobaczyć go w powiększeniu).
+
+# say: The French move first, and have played <b>Probe Center</b>. Before any unit is ordered, the module asks whether you
+d752bb3d: Francuzi ruszają pierwsi i zagrali <b>Sondowanie w centrum</b>. Zanim jakakolwiek jednostka dostanie rozkaz, moduł pyta, czy
+
+# say: answer it with a Guerrilla counter. Press <b>Guerrilla Action</b>. (<b>Let it pass</b> keeps the counter.)
+bb6a8b98: odpowiesz na to żetonem partyzanckim. Naciśnij <b>Akcja partyzancka</b>. (<b>Przepuść</b> zachowuje żeton.)
+
+# done: The French roll 1 die against it: a sabre foils the Guerrilla Action and the card is carried out; anything else
+6fb37d60: Francuzi rzucają przeciw niej 1 kością: szabla udaremnia akcję partyzancką i karta zostaje wykonana; każdy inny wynik
+
+# done: stops it, so the card orders nothing and the French turn is over. Either way the counter is spent.
+b78b64d8: ją blokuje, więc karta nie wydaje rozkazów, a tura Francuzów się kończy. Tak czy inaczej żeton jest zużyty.
+
+# say: The die stopped the French card: their turn is over, and yours begins. Play <b>Scout Left Flank</b>, order the
+76722e71: Kość zablokowała francuską kartę: ich tura się skończyła, zaczyna się twoja. Zagraj <b>Zwiad na lewym skrzydle</b>, wydaj rozkaz
+
+# say: <b>Light Infantry</b> in your Left Flank, and press <b>Done ordering</b>.
+b5b577d4: <b>piechocie lekkiej</b> na lewym skrzydle i naciśnij <b>Zakończ rozkazy</b>.
+
+# say: Move the Light Infantry forward if you like, then finish movement and combat.
+7fc04d73: Jeśli chcesz, przesuń piechotę lekką naprzód, a potem zakończ ruch i walkę.
+
+# say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
+a862f514: Hiszpańska karta <b>Zwiad</b> może wziąć nowy żeton partyzancki: wtedy dobierasz do wyboru jedną kartę rozkazu zamiast
+
+# say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
+c1aaa645: dwóch. Naciśnij <b>Akcja partyzancka</b>, by wziąć żeton. (<b>Dobierz dwie karty</b> to zwykły Zwiad.)
+
+# done: You hold two counters again: the battle log says so.
+ec550ccc: Znów masz dwa żetony: tak podaje dziennik bitwy.
+
+# say: The French have played their next card, and the module asks again: answer it as you like.
+e849d148: Francuzi zagrali następną kartę, a moduł znów pyta: odpowiedz, jak chcesz.
+
+# say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
+b867a5ba: Zacznij od nowa i tym razem przepuść francuską kartę. Potem zablokuj następną francuską kartę żetonem partyzanckim.
+
+# hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
+c1e8a4a5: Moduł pyta po każdej zagranej francuskiej karcie: naciśnij Akcja partyzancka albo Przepuść.
+
+# hint: A sabre on the French die foils the Guerrilla Action, and the counter is spent.
+29fc59b6: Szabla na francuskiej kości udaremnia akcję partyzancką, a żeton jest zużyty.
+
+# success: The Spanish fight on two fronts: their battle line and the guerrillas behind the French.
+a0dc3054: Hiszpanie walczą na dwóch frontach: na swojej linii bitwy i partyzantką na tyłach Francuzów.

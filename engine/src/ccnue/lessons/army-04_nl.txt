@@ -1,0 +1,37 @@
+# Lesson army-04 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Prussians: Iron Will
+d582eaf7: De Pruisen: IJzeren wil
+
+# rules: Using the module: Army expansions
+1227c65a: De module gebruiken: legeruitbreidingen
+
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
+2330b1ee: De <b>Pruisen</b> hebben <b>IJzeren wil</b>-fiches (naast het slagveld, bij de andere fiches). Worden er vlaggen
+
+# say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
+d8616eba: gegooid tegen een Pruisische eenheid, dan negeert elk gebruikt fiche één vlag extra. De Fransen zetten eerst: hun linie-
+
+# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+c5ddfbd8: infanterie valt de jouwe aan. Druk op <b>Standhouden en vechten</b> om ze te laten gooien.
+
+# say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
+0fc64ee6: Een vlag: de module vraagt of je eenheid die negeert. Druk op de knop die een <b>IJzeren wil</b>-fiche gebruikt.
+
+# done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
+6add1a95: Je eenheid houdt stand en het fiche is gebruikt: het getal naast de fiches daalt.
+
+# say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
+4016f399: Een eenheid die na een handgemeen standhoudt, vecht terug: klik op de dobbelsteen op de Franse eenheid (of op de knop ervan).
+
+# say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
+3cc5e688: Dezelfde aanval nog eens, met nieuwe dobbelstenen: komen er vlaggen, beslis dan of je eenheid standhoudt met IJzeren wil of
+
+# say: back and keeps the counters.
+6ce8c74d: terugtrekt en de fiches houdt.
+
+# hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
+387093d9: IJzeren-wil-fiches zijn schaars en komen niet terug: bewaar ze voor een eenheid die moet standhouden.
+
+# success: Iron Will: the Prussians hold where others fall back.
+33f2dc2e: IJzeren wil: de Pruisen houden stand waar anderen terugtrekken.

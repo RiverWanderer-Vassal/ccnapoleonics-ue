@@ -1,0 +1,40 @@
+# Lesson faces-01 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Short Supply card
+dc1aa598: デザイナーによる補給不足カードの改訂
+
+# rules: Using the module: variants and options
+ab02aa18: モジュールの使い方：バリアントとオプション
+
+# say: Richard Borg, the designer, has proposed an update to the <b>Short Supply</b> Command card. The module plays it
+ed9d6eba: デザイナーのRichard Borgが、<b>補給不足</b>命令カードの改訂を提案している。
+
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: モジュールは、別に選ばない限り発売時のままでプレイする。好きな戦闘を選ぶ。
+
+# todo: Click a battle in the list.
+8b895820: リストの戦闘をクリックする。
+
+# say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
+b4a3b614: 「カード」欄の<b>カードの面</b>リストで、<b>クラシック</b>か<b>改訂デザイン</b>を選ぶ。
+
+# say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+6bf242a0: 補給不足の絵にマウスを重ねると、選んだ面が読める：改訂デザインでは変わった文言が黄色で示される。
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: ルールは、ゲームでもボットのプレイでも、使用中の面に従う。
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: カードの面リストで<b>改訂デザイン</b>を選ぶ。
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: リストを<b>クラシック</b>に戻し、<b>終了</b>を押す。各戦闘は、モジュールの
+
+# say: Settings.
+613d8728: 設定で選んだ面で始まる。
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: カードの面リストは、「カード」欄の指揮カードデッキのリストの下にある。
+
+# success: You can play the designer's updated Short Supply in any battle.
+1342cca9: デザイナーによる改訂版の補給不足を、どの戦闘でもプレイできる。

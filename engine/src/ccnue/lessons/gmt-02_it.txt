@@ -1,0 +1,67 @@
+# Lesson gmt-02 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Garrisons and the Grand Battery
+13330bd5: Guarnigioni e Grande Batteria
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Usare il modulo: Generals, Marshals & Tacticians
+
+# say: With the <b>Generals, Marshals &amp; Tacticians</b> deck, two rules of that expansion are always in force: the
+1d012fc8: Con il mazzo <b>Generals, Marshals &amp; Tacticians</b>, due regole di quell'espansione sono sempre in vigore: la
+
+# say: <b>Garrison</b> and the <b>Grand Battery</b> (the battle log says so as the game begins). This lesson shows both.
+05e2e2af: <b>Guarnigione</b> e la <b>Grande Batteria</b> (lo dice il diario di battaglia all'inizio della partita). Questa lezione le mostra entrambe.
+
+# say: Play <b>Attack Center</b>: your Center has just three units, so the module orders all of them for you.
+aec11121: Gioca <b>Attacco al centro</b>: il tuo centro ha solo tre unità, quindi il modulo le attiva tutte per te.
+
+# done: The Line Infantry in the town and both Foot Artillery batteries are ordered.
+0ec25743: La fanteria di linea nella città ed entrambe le batterie di artiglieria a piedi sono attivate.
+
+# say: Your Line Infantry stands in a <b>town</b>, where it began the turn. Move it <b>1 hex</b> forward out of the town,
+ee3c7966: La tua fanteria di linea è in una <b>città</b>, dove ha iniziato il turno. Muovila di <b>1 esagono</b> avanti, fuori dalla città,
+
+# say: to the left, clear of the batteries' line of fire.
+37e4bd21: verso sinistra, fuori dalla linea di tiro delle batterie.
+
+# done: As it leaves the town, the module asks whether it leaves a Garrison behind.
+f227c954: Mentre lascia la città, il modulo chiede se vi lascia una Guarnigione.
+
+# say: A <b>Garrison</b> is one block of infantry, from the blocks not in the battle, that holds the building: it never
+b611599f: Una <b>Guarnigione</b> è un blocco di fanteria, tra quelli non in battaglia, che tiene l'edificio: non
+
+# say: moves, battles with 1 die, and still counts for any objective there. The unit that leaves it loses no block. Press
+fee8626d: muove mai, combatte con 1 dado e conta ancora per qualsiasi obiettivo lì. L'unità che la lascia non perde blocchi. Premi
+
+# say: <b>Leave a Garrison</b>. (<b>Finish movement</b> would leave none, and end your movement.)
+013b04bc: <b>Lascia una guarnigione</b>. (<b>Termina il movimento</b> non ne lascerebbe nessuna, e chiuderebbe il tuo movimento.)
+
+# done: The Garrison holds the town. A friendly unit that moves in later takes its place.
+f2e515d3: La Guarnigione tiene la città. Un'unità amica che vi entra in seguito prende il suo posto.
+
+# say: The batteries stay where they are: press <b>Finish movement</b>.
+9b841ec7: Le batterie restano dove sono: premi <b>Termina il movimento</b>.
+
+# say: Two or more ordered batteries in hexes next to each other may fire together as a <b>Grand Battery</b>, all their
+e5c20b41: Due o più batterie attivate in esagoni adiacenti possono sparare insieme come <b>Grande Batteria</b>, tutti i loro
+
+# say: dice in one roll at one target. Click one battery: the other is ringed in gold. Click it to add it to the Grand
+2a52f2e4: dadi in un solo tiro contro un bersaglio. Fai clic su una batteria: l'altra è cerchiata d'oro. Fai clic su di essa per aggiungerla alla Grande
+
+# say: Battery (the panel counts the dice), then click the British Line Infantry ahead of them.
+d733df37: Batteria (il pannello conta i dadi), poi fai clic sulla fanteria di linea britannica davanti a loro.
+
+# done: One roll for both batteries. A battery that moved, or one on a hill behind a friendly unit, cannot join.
+9ebdfa97: Un solo tiro per entrambe le batterie. Una batteria che ha mosso, o una su una collina dietro un'unità amica, non può unirsi.
+
+# say: Play the turn again: leave a Garrison in the town and fire the two batteries together as a Grand Battery.
+a0517cf4: Rigioca il turno: lascia una Guarnigione nella città e fai sparare le due batterie insieme come Grande Batteria.
+
+# hint: Attack Center orders all three of your Center units. Move the Line Infantry out of the town and press Leave a Garrison.
+7661c76c: Attacco al centro attiva tutte e tre le unità del centro. Porta la fanteria di linea fuori dalla città e premi Lascia una guarnigione.
+
+# hint: Click one battery, then the other battery ringed in gold, then the British unit.
+06ae4de6: Fai clic su una batteria, poi sull'altra cerchiata d'oro, poi sull'unità britannica.
+
+# success: Garrisons hold the buildings you leave, and a Grand Battery puts all your guns into one roll.
+b622ad0e: Le Guarnigioni tengono gli edifici che lasci, e una Grande Batteria mette tutti i tuoi cannoni in un solo tiro.

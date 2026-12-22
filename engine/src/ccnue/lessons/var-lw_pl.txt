@@ -1,0 +1,37 @@
+# Lesson var-lw in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Army variant: the Late War Spanish
+7a844d7d: Wariant armii: Hiszpanie z późnej fazy wojny
+
+# rules: Using the module: variants and options
+ab02aa18: Korzystanie z modułu: Warianty i opcje
+
+# say: The Community <b>Spanish Late War</b> army changes some Spanish units, for the better trained troops of the later
+1526a8d0: Armia Community <b>Hiszpania — późna faza wojny</b> zmienia niektóre hiszpańskie jednostki: to lepiej wyszkolone wojska
+
+# say: war. Its own player aid replaces the official one. Choose a battle with Spanish units.
+e5022d8f: z późniejszych lat wojny. Jej własna pomoc gracza zastępuje oficjalną. Wybierz bitwę z jednostkami hiszpańskimi.
+
+# todo: Click a battle with Spanish units.
+c90811ba: Kliknij bitwę z jednostkami hiszpańskimi.
+
+# say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+91c1c97c: Jest wśród zasad Community, w polu <b>Zasady</b> bitwy: otwórz <b>Zasady Community…</b>. Jest dostępna tylko
+
+# say: where Spanish units fight, and each battle starts with it off.
+2c4ce1cb: tam, gdzie walczą jednostki hiszpańskie, a każda bitwa zaczyna się z nią wyłączoną.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Otwórz <b>Zasady Community…</b> w polu Zasady.
+
+# say: Tick <b>Spanish Late War</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+8ac71158: Zaznacz <b>Hiszpania — późna faza wojny</b>, a potem naciśnij <b>Zakończ</b>. W grze Pomoce gracza pokazują
+
+# say: own reference card.
+05e93693: własną kartę pomocy wariantu.
+
+# hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Spanish units if none is offered.
+85a04994: Otwórz Zasady Community… w polu Zasady: warianty armii są na dole listy. Jeśli żadnego nie ma, wybierz bitwę z jednostkami hiszpańskimi.
+
+# success: Late War Spanish: tick it for any battle where the Spanish fight.
+168de964: Hiszpanie z późnej fazy wojny: zaznacz to w każdej bitwie, w której walczą Hiszpanie.

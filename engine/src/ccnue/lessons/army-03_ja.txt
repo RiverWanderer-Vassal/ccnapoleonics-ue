@@ -1,0 +1,61 @@
+# Lesson army-03 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Austrians: Battalion Mass
+66edb13f: オーストリア軍：大隊密集隊形
+
+# rules: Using the module: Army expansions
+1227c65a: モジュールの使い方：軍拡張
+
+# say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+e0bea5a4: <b>オーストリア軍</b>には<b>大隊密集隊形</b>がある：戦列歩兵は手札の命令カードの代わりに
+
+# say: place of a Command card from the hand.
+feb249ff: 大隊密集隊形マーカーで方陣を組む。
+
+# say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+fb645a1a: フランス軍が先攻：その重騎兵が自分の戦列歩兵に突撃する。相手がダイスを振る前に、モジュールは
+
+# say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+2c3d263f: <b>方陣を組む</b>を提示する：オーストリア戦列歩兵では大隊密集隊形マーカーを使い、手札のカードはすべて
+
+# say: there. Press <b>Form square</b>.
+edc029c0: そのまま残る。<b>方陣を組む</b>を押す。
+
+# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+64162d09: マーカーは、命令カードが置かれるはずの方陣トラックに置かれる。ユニットが方陣を解くと
+
+# done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+2f5162d8: 戻ってくる。方陣のユニットは先に反撃し、騎兵が振るダイスは少なくなる。
+
+# say: Play out the charge: the module asks only what it must, such as a die to click.
+cf0d4120: 突撃を最後まで行う：モジュールは、クリックするダイスなど必要なことだけを尋ねる。
+
+# say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+9dc92291: 自分のターン。<b>中央偵察攻撃</b>をプレイし、方陣のユニットとその隣の戦列歩兵に命令を出して、<b>命令
+
+# say: ordering</b>.
+77fb2169: 終了</b>を押す。
+
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: 命令済みのユニットは、移動フェイズにクリックすると方陣を解き、マーカーは戻る。ただし
+
+# say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+cc926402: 敵騎兵が隣接している間はできない：クリックするとモジュールがそう伝える。<b>移動終了</b>を押し、方陣で
+
+# say: battle the cavalry.
+96ed6c23: 騎兵と戦闘させる。
+
+# done: A unit in square battles with fewer dice, but it holds.
+6043ad39: 方陣のユニットは少ないダイスで戦闘するが、持ちこたえる。
+
+# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+11c0938d: もう一度大隊密集隊形を組み、自分のターンに中央の2ユニットで騎兵と戦闘する。
+
+# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+8e471553: 騎兵が突撃してきたら方陣を組むを押す。自分のターンに中央偵察攻撃で両ユニットに命令を出す。
+
+# hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+3d14d435: もう1つの戦列歩兵を騎兵の隣へ移動し、移動を終えてから、各ユニットで騎兵と戦闘する。
+
+# success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.
+82b2c039: 大隊密集隊形なら、オーストリア軍は手札を減らさずに歩兵を踏みとどまらせられる。

@@ -1,0 +1,88 @@
+# Lesson gb-01 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Commander in Chief
+246bb041: 총사령관
+
+# rules: Using the module: Grand Battles
+e026c82e: 모듈 사용법: Grand Battles
+
+# say: A <b>Grand Battle</b> is fought on two EPIC boards side by side, 26 hexes across: three sections, each in two
+453be06b: <b>Grand Battle</b>은 EPIC 보드 두 개를 나란히 놓은 가로 26헥스 전장에서 싸웁니다. 세 구역은 각각 두 개의
+
+# say: halves, and a <b>Corps Commander</b> for each section. This course assumes the "EPIC with 4 to 8 players" course:
+af7cf11a: 절반으로 나뉘고, 구역마다 <b>군단장</b>이 있습니다. 이 과정은 "4~8인 EPIC" 과정을 마쳤다고 가정합니다.
+
+# say: you are the French <b>Commander in Chief</b> at a table of 8 players.
+f5f52348: 당신은 8인 테이블의 프랑스군 <b>총사령관</b>입니다.
+
+# say: Each Corps Commander holds <b>Command cards of his own</b> as well as yours: the bar above the battlefield counts
+4a037800: 각 군단장은 당신의 카드와 별도로 <b>자신의 명령 카드</b>를 가집니다. 전장 위 막대에 자리별로 그 수가
+
+# say: them by seat. You play two cards a turn, one from your hand and one from the Courier Rack, and give them to two
+dfc1bcc5: 나옵니다. 당신은 한 턴에 손패에서 한 장, 전령 거치대에서 한 장, 모두 두 장을 내어 서로 다른 군단장 두 명에게
+
+# say: different Corps Commanders: the section given with a card names its commander. Play <b>Probe Left Flank</b>.
+0fbfb842: 줍니다. 카드와 함께 정한 구역이 그 군단장을 가리킵니다. <b>좌익 탐색</b>을 내세요.
+
+# done: It goes to the Left Corps Commander, to order across both halves of his section.
+f051a0df: 좌익 군단장에게 갑니다. 그는 자기 구역의 두 절반 모두에 명령합니다.
+
+# say: Take <b>Probe Right Flank</b> from the Courier Rack, for the Right Corps Commander.
+eba5f458: 우익 군단장을 위해 전령 거치대에서 <b>우익 탐색</b>을 가져오세요.
+
+# say: The Centre Corps Commander got no card from you, so he plays <b>one of his own</b>. His seat is empty here, so you
+643251d2: 중앙 군단장은 당신에게서 카드를 받지 못했으므로 <b>자신의 카드</b> 한 장을 냅니다. 여기서는 그 자리가 비어 있으므로
+
+# say: play it for him: the module shows his own cards.
+e23107d8: 당신이 대신 냅니다. 모듈이 그의 카드를 보여 줍니다.
+
+# todo: Choose <b>Probe Center</b>, one of the Centre Corps Commander's own cards.
+5c3dac6e: 중앙 군단장의 카드 중 하나인 <b>중앙 탐색</b>을 고르세요.
+
+# say: A Center card from a Corps Commander's own hand orders in <b>one half</b> of his section, the half he chooses. A
+849df2b2: 군단장 자신의 손패에서 낸 중앙 카드는 그 구역의 <b>절반 하나</b>, 그가 고른 절반에 명령합니다.
+
+# say: Left or Right card of his own orders in that half.
+5c509448: 그 자신의 좌익이나 우익 카드는 해당 쪽 절반에 명령합니다.
+
+# todo: Choose the half of the Center where Probe Center orders.
+f002b5dc: 중앙 탐색이 명령할 중앙의 절반을 고르세요.
+
+# done: The log says which card each commander plays and where.
+0adbf696: 기록에 각 지휘관이 어떤 카드를 어디에 냈는지 나옵니다.
+
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
+1fa38f64: 세 카드는 각자의 지휘관이 차례로 명령합니다. 여기서는 모든 자리가 당신입니다. 부대를 한 번 더
+
+# say: on a unit takes its order back.
+3f40f948: 클릭하면 명령이 취소됩니다.
+
+# todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
+8e95673d: 카드마다 명령을 내리고, 하나가 끝날 때마다 <b>명령 완료</b>를 누르세요.
+
+# say: Movement is for every commander at once, each with his own units. The Commander in Chief ends the phase.
+321b5f79: 이동은 모든 지휘관이 동시에, 각자 자기 부대로 합니다. 단계는 총사령관이 끝냅니다.
+
+# todo: Move at least one unit, then press <b>Finish movement</b>.
+091b3f98: 부대를 하나 이상 옮긴 다음 <b>이동 종료</b>를 누르세요.
+
+# done: No enemy is in reach, so the turn ends: you draw for your hand, the Courier Rack is filled up as needed, and the
+dd76601c: 닿는 적이 없으므로 턴이 끝납니다. 당신은 손패용 카드를 뽑고, 전령 거치대는 필요한 만큼 채워지며,
+
+# done: Centre Corps Commander draws a card for the one of his own he played.
+9fb2ecc1: 중앙 군단장은 자신이 낸 카드 대신 한 장을 뽑습니다.
+
+# say: Your turn as Commander in Chief: give two cards to two Corps Commanders; the third plays one of his own. Then order
+baca0815: 총사령관인 당신의 턴입니다. 카드 두 장을 군단장 두 명에게 주세요. 남은 한 명은 자신의 카드를 냅니다. 그다음 명령하고
+
+# say: and move.
+a477fc50: 이동하세요.
+
+# hint: A Section card goes to the commander of that section; a Tactic card to the section you give with it.
+24a5e031: 구역 카드는 그 구역의 지휘관에게, 전술 카드는 함께 정한 구역의 지휘관에게 갑니다.
+
+# hint: The commander you gave nothing chooses one of his own cards, and its half if it is a Center card.
+7dcd719b: 아무것도 받지 못한 지휘관은 자신의 카드 한 장을 고르고, 중앙 카드라면 절반도 고릅니다.
+
+# success: That is the Commander in Chief's turn at a Grand Battle.
+d25f7755: 이것이 Grand Battle에서 총사령관의 턴입니다.

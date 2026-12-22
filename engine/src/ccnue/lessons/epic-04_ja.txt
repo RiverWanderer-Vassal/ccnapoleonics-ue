@@ -1,0 +1,61 @@
+# Lesson epic-04 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards in EPIC
+f4d1e0e1: EPICの戦術家カード
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: モジュールの使い方：2人用EPIC
+
+# say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, so its Tactician cards are played just as
+f6570395: EPICは常にGenerals, Marshals &amp; Tacticiansのデッキでプレイするので、戦術家カードはそのコースで
+
+# say: that course shows: the module stops at each moment one of yours may be played. EPIC adds more ways to <b>draw</b>
+c8ff53eb: 見たとおりにプレイする：モジュールは、自分のカードをプレイできる各時点で止まる。EPICではカードを<b>引く</b>
+
+# say: them. You hold one now, <b>Hasty Square</b>: watch how many you hold by the end of the turn.
+cac05395: 方法が増える。今は<b>急造方陣</b>を1枚持っている：ターンの終わりに何枚持っているかに注目する。
+
+# say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
+8aea952b: 手札から<b>中央斥候</b>をプレイし、伝令ラックから<b>右翼攻撃</b>を取る。中央斥候はユニット
+
+# say: 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+60d99133: 1つに命令を出す：中央の<b>軽歩兵</b>をクリックし、<b>命令終了</b>を押す。
+
+# done: The module asks for the units to March Move with the card's Corps Command Stars.
+d6b346c3: モジュールが、カードの軍団指揮の星で行軍させるユニットを尋ねる。
+
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
+44942510: 今回は<b>1つも</b>行軍させない：ユニットをクリックせずに<b>完了</b>を押す。使わなかった星は、ターン終了時に
+
+# say: the end of the turn.
+1d92604b: 戦術家カードを1枚引かせる。
+
+# done: The battle log notes the unused stars.
+06721c1f: 使わなかった星は戦闘ログに記録される。
+
+# say: Move as you like, then finish movement and combat.
+67d32cb7: 好きに移動し、移動と戦闘を終える。
+
+# say: The end of turn window, as in any game with Tactician cards: keep Hasty Square and press <b>Draw and end turn</b>.
+7d2555e0: 戦術家カードを使うゲームと同じく、ターン終了のウィンドウ：急造方陣は残して<b>引いてターン終了</b>を押す。
+
+# done: Two Tactician cards come in: one for the Scout card, one for the unused stars. (With Élan both sides draw one.)
+63f82df4: 戦術家カードが2枚入る：1枚は斥候カードの分、1枚は使わなかった星の分。（エランなら両陣営が1枚ずつ引く。）
+
+# say: Scout Center also draws two Command cards: click the one to <b>keep</b>.
+3ab4b2df: 中央斥候では命令カードも2枚引く：<b>残す</b>カードをクリックする。
+
+# say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
+b6ac6637: 手札の<b>左翼斥候</b>でこのターンをやり直し、その星でユニットを行軍させず、
+
+# say: holding <b>3</b> Tactician cards.
+5f54df89: 戦術家カード<b>3</b>枚を持ってターンを終える。
+
+# hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
+2feba998: 左翼斥候でユニット1つに命令し、モジュールが行軍させるユニットを尋ねたら完了を押す。
+
+# hint: Finish movement and combat, then press Draw and end turn.
+68a3676b: 移動と戦闘を終え、引いてターン終了を押す。
+
+# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
+7666515e: EPICでは、行軍に使わない星は手札の戦術家カードになる。

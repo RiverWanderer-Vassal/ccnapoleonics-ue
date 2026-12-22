@@ -1,0 +1,61 @@
+# Lesson epic-04 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards in EPIC
+f4d1e0e1: EPIC의 전술가 카드
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: 모듈 사용법: 2인 EPIC
+
+# say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, so its Tactician cards are played just as
+f6570395: EPIC은 항상 Generals, Marshals &amp; Tacticians 덱으로 플레이하므로, 전술가 카드는 그 과정에서 본 그대로
+
+# say: that course shows: the module stops at each moment one of yours may be played. EPIC adds more ways to <b>draw</b>
+c8ff53eb: 냅니다. 모듈은 당신의 카드를 낼 수 있는 순간마다 멈춥니다. EPIC에는 카드를 <b>뽑는</b> 방법이 더
+
+# say: them. You hold one now, <b>Hasty Square</b>: watch how many you hold by the end of the turn.
+cac05395: 있습니다. 지금 <b>급조 방진</b>을 한 장 가지고 있습니다. 턴이 끝날 때 몇 장을 가졌는지 지켜보세요.
+
+# say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
+8aea952b: 손패에서 <b>중앙 정찰</b>을 내고 전령 거치대에서 <b>우익 공격</b>을 가져오세요. 중앙 정찰은 부대 1개에
+
+# say: 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+60d99133: 명령합니다. 중앙의 <b>경보병</b>을 클릭한 다음 <b>명령 완료</b>를 누르세요.
+
+# done: The module asks for the units to March Move with the card's Corps Command Stars.
+d6b346c3: 모듈이 카드의 군단 지휘 별로 행군할 부대를 묻습니다.
+
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
+44942510: 이번에는 하나도 행군시키지 <b>마세요</b>. 부대를 클릭하지 말고 <b>완료</b>를 누르세요. 쓰지 않은 별은 턴이 끝날 때
+
+# say: the end of the turn.
+1d92604b: 전술가 카드를 한 장 뽑게 합니다.
+
+# done: The battle log notes the unused stars.
+06721c1f: 전투 기록에 쓰지 않은 별이 기록됩니다.
+
+# say: Move as you like, then finish movement and combat.
+67d32cb7: 원하는 대로 이동한 다음 이동과 전투를 끝내세요.
+
+# say: The end of turn window, as in any game with Tactician cards: keep Hasty Square and press <b>Draw and end turn</b>.
+7d2555e0: 전술가 카드를 쓰는 다른 게임과 같은 턴 종료 창입니다. 급조 방진은 남겨 두고 <b>카드 뽑고 턴 종료</b>를 누르세요.
+
+# done: Two Tactician cards come in: one for the Scout card, one for the unused stars. (With Élan both sides draw one.)
+63f82df4: 전술가 카드 두 장이 들어옵니다. 정찰 카드로 한 장, 쓰지 않은 별로 한 장입니다. (엘랑이면 양쪽 모두 한 장씩 뽑습니다.)
+
+# say: Scout Center also draws two Command cards: click the one to <b>keep</b>.
+3ab4b2df: 중앙 정찰은 명령 카드도 두 장 뽑습니다. <b>가질</b> 카드를 클릭하세요.
+
+# say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
+b6ac6637: 손패의 <b>좌익 정찰</b>로 턴을 다시 하세요. 별로 행군할 부대는 고르지 말고,
+
+# say: holding <b>3</b> Tactician cards.
+5f54df89: 전술가 카드 <b>3</b>장을 가진 채로 턴을 끝내세요.
+
+# hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
+2feba998: 좌익 정찰로 부대 1개에 명령한 다음, 모듈이 행군할 부대를 물으면 완료를 누르세요.
+
+# hint: Finish movement and combat, then press Draw and end turn.
+68a3676b: 이동과 전투를 끝낸 다음 카드 뽑고 턴 종료를 누르세요.
+
+# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
+7666515e: EPIC에서는 행군에 쓰지 않은 별이 손패의 전술가 카드가 됩니다.

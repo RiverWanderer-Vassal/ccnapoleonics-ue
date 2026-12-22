@@ -1,0 +1,37 @@
+# Lesson scen-01 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A battle's own optional rules
+c559130f: 전투 고유의 선택 규칙
+
+# rules: Using the module: variants and options
+ab02aa18: 모듈 사용법: 변형과 옵션
+
+# say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+d18fe221: 어떤 전투에는 디자이너의 전투 노트에서 온 고유한 <b>선택 규칙</b>이 있습니다. 고급 규칙이거나,
+
+# say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+43a799ef: 새 플레이어에게 더 쉬운 게임을 주는 방법입니다. 체크하지 않으면 꺼져 있습니다. Brad Hurst의 <b>Lützen</b>을 찾으세요.
+
+# say: type <i>BH04</i> (its code) in the Search box and click it.
+979ec8bc: 검색 상자에 <i>BH04</i>(코드)를 입력하고 클릭하세요.
+
+# todo: Search for <i>BH04</i> and click Lützen in the list.
+b50b788a: <i>BH04</i>를 검색하고 목록에서 Lützen을 클릭하세요.
+
+# say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+b629e8ee: 전투 고유의 옵션은 <b>규칙</b> 상자에 있습니다. Lützen에는 <b>프랑스 신병 (상급)</b>이 있습니다. 마우스를 올려
+
+# say: to read it.
+cde311b5: 내용을 읽어 보세요.
+
+# say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+d5c71fd2: <b>프랑스 신병 (상급)</b>을 체크한 다음 <b>완료</b>를 누르세요. 실제로 이 전투를 플레이할 때는 두 플레이어가
+
+# say: off unless both players want it.
+546b9075: 모두 원하지 않는 한 꺼 두세요.
+
+# hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+21dc66e4: BH04를 검색하고 Lützen을 클릭하세요. 옵션은 오른쪽의 규칙 상자에 있습니다.
+
+# success: A battle's own options: always off until you choose them.
+40883626: 전투 고유의 옵션: 직접 고르기 전까지는 항상 꺼져 있습니다.

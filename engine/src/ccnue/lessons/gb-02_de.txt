@@ -1,0 +1,70 @@
+# Lesson gb-02 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A Corps Commander
+01cdcf01: Ein Korpskommandeur
+
+# rules: Using the module: Grand Battles
+e026c82e: Das Modul benutzen: Grand Battles
+
+# say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+1c0964c2: Jetzt spielt man den französischen <b>Korpskommandeur Mitte</b>. Die gezeigte Hand ist die <b>eigene</b>: Von den Karten des Oberbefehlshabers
+
+# say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+a5a74322: sind nur die Rückseiten zu sehen. In diesem Zug hat er seine zwei Karten den Korpskommandeuren links und rechts gegeben, also wird eine
+
+# say: of your own.
+ed1c5069: der eigenen gespielt.
+
+# say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+bad9bd37: Eine der eigenen Karten wählen. Eine Zentrumskarte erteilt Befehle in der gewählten Hälfte des eigenen Abschnitts; eine Karte Links oder Rechts in
+
+# say: that half.
+2ba0200a: dieser Hälfte.
+
+# todo: Click one of your own cards to play it, then choose its half.
+ce8888de: Eine der eigenen Karten anklicken, um sie auszuspielen, dann ihre Hälfte wählen.
+
+# done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+35c25eae: Das Protokoll sagt, was gespielt wird und wo. Die Korpskommandeure links und rechts erteilen ihre Befehle zuerst, da ihre
+
+# done: cards were played first; then yours.
+e0d5a45b: Karten zuerst gespielt wurden; dann die eigenen.
+
+# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+e0dd529b: Den eigenen Einheiten in dieser Hälfte Befehle erteilen; ein zweiter Klick nimmt einen Befehl zurück. Dann <b>Befehlsvergabe beenden</b> drücken.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Den gewünschten Einheiten in der eigenen Hälfte Befehle erteilen, dann <b>Befehlsvergabe beenden</b> drücken.
+
+# say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+adafbba3: Die eigenen Einheiten ziehen, dann <b>Fertig: weiter an den Oberbefehlshaber</b> drücken. Die anderen Kommandeure tun
+
+# say: same with theirs, and the Commander in Chief ends the phase.
+c060088e: dasselbe mit ihren, und der Oberbefehlshaber beendet die Phase.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Mindestens eine der eigenen Einheiten ziehen, dann <b>Fertig: weiter an den Oberbefehlshaber</b> drücken.
+
+# done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+6a9986fa: Das Protokoll meldet, dass man fertig ist. Am Zugende wird eine Karte für die eigene Hand gezogen.
+
+# say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+6cb80aaf: In einem Zug, in dem der Oberbefehlshaber eine Karte gibt, werden damit in beiden Hälften des eigenen Abschnitts Befehle erteilt, und
+
+# say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+ae1d4b99: die eigenen Karten warten. Nach den Regeln der <b>1. Edition</b> (Edition, im Szenario-Browser) darf statt seiner eine
+
+# say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+1661d633: eigene Karte gespielt werden, und ein Korpskommandeur ganz ohne Karten darf um die Initiative würfeln.
+
+# say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+83028101: Wieder eine eigene Karte: eine der eigenen Karten ausspielen, in ihrer Hälfte Befehle erteilen, eine Einheit ziehen, dann <b>Fertig</b> drücken.
+
+# hint: Click one of your own cards, then choose a half.
+967d2e8f: Eine der eigenen Karten anklicken, dann eine Hälfte wählen.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Befehlsvergabe beenden, eine Einheit ziehen, dann Fertig.
+
+# success: That is a Corps Commander's turn at a Grand Battle.
+6f736bbc: Das ist der Zug eines Korpskommandeurs in einer Grand Battle.

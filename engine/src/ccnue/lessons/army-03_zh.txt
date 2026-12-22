@@ -1,0 +1,61 @@
+# Lesson army-03 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Austrians: Battalion Mass
+66edb13f: 奥军：营密集阵
+
+# rules: Using the module: Army expansions
+1227c65a: 使用模块：军队扩展
+
+# say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+e0bea5a4: <b>奥军</b>拥有<b>营密集阵</b>：他们的战列步兵用一个营密集阵标记结成方阵，
+
+# say: place of a Command card from the hand.
+feb249ff: 而不是用手牌中的命令卡。
+
+# say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+fb645a1a: 法军先行动：他们的重骑兵冲向你的战列步兵。在他们掷骰之前，模块提供
+
+# say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+2c3d263f: <b>结成方阵</b>：奥军战列步兵会使用一个营密集阵标记，你手中的每张卡都留在
+
+# say: there. Press <b>Form square</b>.
+edc029c0: 手中。按<b>结成方阵</b>。
+
+# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+64162d09: 标记放在你的方阵记录条上，即原本放命令卡的位置；部队解除方阵时，标记
+
+# done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+2f5162d8: 会回来。方阵中的部队先反击，骑兵掷的骰子也更少。
+
+# say: Play out the charge: the module asks only what it must, such as a die to click.
+cf0d4120: 完成这次冲锋：模块只会询问必要的操作，比如点击一颗骰子。
+
+# say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+9dc92291: 轮到你了。打出<b>中央试探</b>，命令方阵中的部队和它旁边的战列步兵，然后按<b>完成
+
+# say: ordering</b>.
+77fb2169: 命令</b>。
+
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: 已受命的部队在移动阶段被点击时会解除方阵，标记也会回来。但敌方骑兵与它相邻时
+
+# say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+cc926402: 不行：点击它，模块会告诉你。按<b>结束移动</b>，然后让方阵
+
+# say: battle the cavalry.
+96ed6c23: 与骑兵战斗。
+
+# done: A unit in square battles with fewer dice, but it holds.
+6043ad39: 方阵中的部队战斗时骰子更少，但它守得住。
+
+# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+11c0938d: 再次结成营密集阵，并在你的回合用中央的两个部队与骑兵战斗。
+
+# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+8e471553: 骑兵冲锋时按结成方阵。在你的回合，用中央试探命令两个部队。
+
+# hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+3d14d435: 把另一个战列步兵移到骑兵旁，结束移动，然后用每个部队与骑兵战斗。
+
+# success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.
+82b2c039: 营密集阵让奥军保持满手牌，同时步兵坚守不动。

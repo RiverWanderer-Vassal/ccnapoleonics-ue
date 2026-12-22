@@ -1,0 +1,37 @@
+# Lesson squares-01 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Robust squares
+8fca879e: Carrés tenaces
+
+# rules: Using the module: variants and options
+ab02aa18: Utiliser le module : Variantes et options
+
+# say: In the published rules a square is a desperate measure. Mark Benson's battle notes make squares more robust:
+64dc4001: Dans les règles publiées, le carré est une mesure désespérée. Les notes de bataille de Mark Benson rendent les carrés plus solides :
+
+# say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
+27b440af: avec <b>Carrés tenaces face à la cavalerie</b>, l'infanterie en carré ignore <b>1 drapeau de plus</b> en combat contre de la
+
+# say: cavalry, Combined Arms included. Choose any battle in the list.
+c335663c: cavalerie, armes combinées comprises. Choisissez une bataille dans la liste.
+
+# todo: Click a battle in the list.
+8b895820: Cliquez sur une bataille dans la liste.
+
+# say: It is one of the <b>Community rules</b>, in the battle's <b>Rules</b> box, and off unless you tick it. Hover over
+14db9f93: C'est l'une des <b>Règles Community</b>, dans la zone <b>Règles</b> de la bataille, désactivée sauf si vous la cochez. Survolez
+
+# say: each rule in the list to read it.
+1b5e3b16: chaque règle de la liste pour la lire.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Ouvrez <b>Règles Community…</b> dans la zone Règles.
+
+# say: Tick <b>Squares hold against cavalry</b>, then press <b>Finish</b>.
+b71429b2: Cochez <b>Carrés tenaces face à la cavalerie</b>, puis appuyez sur <b>Terminer</b>.
+
+# hint: Open Community rules… in the Rules box: Squares hold against cavalry is in the list.
+df2a92e9: Ouvrez Règles Community… dans la zone Règles : Carrés tenaces face à la cavalerie est dans la liste.
+
+# success: Robust squares: tick them for any battle with cavalry to face.
+a643d53a: Carrés tenaces : cochez-les pour toute bataille où la cavalerie vous fait face.

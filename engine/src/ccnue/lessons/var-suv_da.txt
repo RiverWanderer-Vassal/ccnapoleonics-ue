@@ -1,0 +1,37 @@
+# Lesson var-suv in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Army variant: the Suvorov Russians
+6bacd47c: Hærvariant: Suvorovs russere
+
+# rules: Using the module: variants and options
+ab02aa18: Brug af modulet: varianter og valgmuligheder
+
+# say: The Community <b>Russian Suvorov</b> army changes some Russian units, for infantry trained in Suvorov's way. Its
+fdcd8644: Community-hæren <b>Rusland, Suvorov</b> ændrer nogle russiske enheder til infanteri trænet på Suvorovs måde. Dens
+
+# say: own player aid replaces the official one. Choose a battle with Russian units.
+924d1782: egen spillerhjælp erstatter den officielle. Vælg et slag med russiske enheder.
+
+# todo: Click a battle with Russian units.
+c9bd5f99: Klik på et slag med russiske enheder.
+
+# say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+91c1c97c: Den findes blandt Community-reglerne i slagets boks <b>Regler</b>: åbn <b>Community-regler…</b>. Den tilbydes kun,
+
+# say: where Russian units fight, and each battle starts with it off.
+4c91a389: hvor russiske enheder kæmper, og hvert slag starter med den slået fra.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Åbn <b>Community-regler…</b> i boksen Regler.
+
+# say: Tick <b>Russian Suvorov</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+2f74c962: Sæt flueben ved <b>Rusland, Suvorov</b>, og tryk så på <b>Afslut</b>. I spillet viser Spillerhjælp variantens
+
+# say: own reference card.
+05e93693: eget referencekort.
+
+# hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Russian units if none is offered.
+3210d91e: Åbn Community-regler… i boksen Regler: hærvarianterne står nederst i listen. Vælg et slag med russiske enheder, hvis ingen tilbydes.
+
+# success: Suvorov Russians: tick it for any battle where the Russians fight.
+fdeb2d9c: Rusland, Suvorov: sæt flueben i ethvert slag, hvor Rusland kæmper.

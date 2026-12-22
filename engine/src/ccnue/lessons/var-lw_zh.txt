@@ -1,0 +1,37 @@
+# Lesson var-lw in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Army variant: the Late War Spanish
+7a844d7d: 军队变体：西班牙战争后期
+
+# rules: Using the module: variants and options
+ab02aa18: 使用模块：变体与选项
+
+# say: The Community <b>Spanish Late War</b> army changes some Spanish units, for the better trained troops of the later
+1526a8d0: Community 的<b>西班牙战争后期</b>军队会改变部分西班牙部队，体现战争后期训练更精良的
+
+# say: war. Its own player aid replaces the official one. Choose a battle with Spanish units.
+e5022d8f: 部队。它有自己的玩家辅助卡，取代官方版本。选择一场有西班牙部队的战役。
+
+# todo: Click a battle with Spanish units.
+c90811ba: 点击一场有西班牙部队的战役。
+
+# say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+91c1c97c: 它属于 Community 规则，在战役的<b>规则</b>栏中：打开<b>Community 规则…</b>。它只在
+
+# say: where Spanish units fight, and each battle starts with it off.
+2c4ce1cb: 有西班牙部队参战时提供，每场战役开始时都是关闭的。
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: 打开规则栏中的<b>Community 规则…</b>。
+
+# say: Tick <b>Spanish Late War</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+8ac71158: 勾选<b>西班牙战争后期</b>，然后按<b>完成</b>。在对局中，玩家辅助卡会显示该变体
+
+# say: own reference card.
+05e93693: 自己的参考卡。
+
+# hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Spanish units if none is offered.
+85a04994: 打开规则栏中的 Community 规则…：军队变体在列表底部。如果没有提供，选择一场有西班牙部队的战役。
+
+# success: Late War Spanish: tick it for any battle where the Spanish fight.
+168de964: 西班牙战争后期：在任何有西班牙军参战的战役中都可勾选。

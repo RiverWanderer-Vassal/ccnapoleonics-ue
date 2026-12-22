@@ -1,0 +1,37 @@
+# Lesson army-04 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Prussians: Iron Will
+d582eaf7: Prusacy: Żelazna wola
+
+# rules: Using the module: Army expansions
+1227c65a: Korzystanie z modułu: Dodatki armii
+
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
+2330b1ee: <b>Prusacy</b> mają żetony <b>Żelaznej woli</b> (obok pola bitwy, z innymi żetonami). Gdy przeciw pruskiej jednostce
+
+# say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
+d8616eba: wypadną flagi, każdy zużyty żeton ignoruje jedną flagę więcej. Francuzi ruszają pierwsi: ich piechota liniowa
+
+# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+c5ddfbd8: atakuje twoją. Naciśnij <b>Przyjmij walkę</b>, by pozwolić im rzucić.
+
+# say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
+0fc64ee6: Flaga: moduł pyta, czy twoja jednostka ją zignoruje. Naciśnij przycisk, który zużywa żeton <b>Żelaznej woli</b>.
+
+# done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
+6add1a95: Twoja jednostka utrzymuje swój heks, a żeton jest zużyty: liczba obok żetonów maleje.
+
+# say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
+4016f399: Jednostka, która utrzymała swój heks po walce wręcz, wyprowadza kontruderzenie: kliknij kość na francuskiej jednostce (albo jej przycisk).
+
+# say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
+3cc5e688: Ten sam atak jeszcze raz, z nowymi kośćmi: jeśli wypadną flagi, zdecyduj, czy twoja jednostka trwa dzięki Żelaznej woli, czy się
+
+# say: back and keeps the counters.
+6ce8c74d: cofa i zachowuje żetony.
+
+# hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
+387093d9: Żetonów Żelaznej woli jest mało i nie wracają: zachowaj je dla jednostki, która musi wytrwać.
+
+# success: Iron Will: the Prussians hold where others fall back.
+33f2dc2e: Żelazna wola: Prusacy trwają tam, gdzie inni się cofają.

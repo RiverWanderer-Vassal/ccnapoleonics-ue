@@ -1,0 +1,37 @@
+# Lesson army-04 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Prussians: Iron Will
+d582eaf7: Les Prussiens : Volonté de fer
+
+# rules: Using the module: Army expansions
+1227c65a: Utiliser le module : Extensions d’armée
+
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
+2330b1ee: Les <b>Prussiens</b> détiennent des pions <b>Volonté de fer</b> (à côté du champ de bataille, avec les autres pions). Quand des drapeaux
+
+# say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
+d8616eba: sont obtenus contre une unité prussienne, chaque pion dépensé ignore un drapeau de plus. Les Français jouent en premier : leur infanterie
+
+# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+c5ddfbd8: de ligne attaque la vôtre. Appuyez sur <b>Tenir et combattre</b> pour les laisser lancer les dés.
+
+# say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
+0fc64ee6: Un drapeau : le module demande si votre unité l'ignore. Appuyez sur le bouton qui dépense un pion <b>Volonté de fer</b>.
+
+# done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
+6add1a95: Votre unité tient son hex, et le pion est dépensé : le nombre à côté des pions diminue.
+
+# say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
+4016f399: Une unité qui tient son hex après un corps à corps riposte : cliquez sur le dé de l'unité française (ou sur son bouton).
+
+# say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
+3cc5e688: La même attaque encore, avec de nouveaux dés : si des drapeaux sortent, décidez si votre unité tient avec Volonté de fer ou recule
+
+# say: back and keeps the counters.
+6ce8c74d: et garde les pions.
+
+# hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
+387093d9: Les pions Volonté de fer sont rares et ne reviennent pas : gardez-les pour une unité qui doit tenir.
+
+# success: Iron Will: the Prussians hold where others fall back.
+33f2dc2e: Volonté de fer : les Prussiens tiennent là où d'autres reculent.

@@ -1,0 +1,52 @@
+# Lesson epic-05 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: On the enemy's turn
+98d25f2d: I fjendens tur
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Brug af modulet: EPIC med 2 spillere
+
+# say: The British move first. On their turn, the two cards they play show in the <b>In play</b> box beside the
+7adb3d86: Storbritannien rykker først. I deres tur vises de to kort, de spiller, i boksen <b>I SPIL</b> ved siden af
+
+# say: battlefield, and the battle log says where each one went. Press <b>Next</b> to watch their turn.
+566aab9c: slagmarken, og slagloggen siger, hvor hvert af dem gik hen. Tryk på <b>Næste</b> for at se deres tur.
+
+# say: The British played Probe Center and Probe Left Flank, and their Heavy Cavalry charges your Line Infantry. Before
+ab42fda7: Storbritannien spillede Sondering centrum og Sondering venstre fløj, og deres tunge kavaleri angriber dit linjeinfanteri. Før
+
+# say: their dice, the module asks how you answer: <b>Form square</b> (a Command card from your hand goes onto your Square
+c79649fa: deres terninger spørger modulet, hvordan du svarer: <b>Dan karré</b> (et kommandokort fra din hånd lægges på dit
+
+# say: Track), <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click <b>Hasty Square</b> in your
+afff4ea6: karréspor), <b>Stå og kæmp</b> eller et taktikerkort, du har til dette øjeblik. Klik på <b>Hastig karré</b> på
+
+# say: hand: the unit forms square without giving up a Command card.
+a834e796: hånden: enheden danner karré uden at afgive et kommandokort.
+
+# done: In square, your unit battles first, and the cavalry rolls fewer dice. (<b>Skip pauses…</b> stands and fights
+2ad5b3d1: I karré kæmper din enhed først, og kavaleriet slår færre terninger. (<b>Spring pauser over…</b> står og kæmper
+
+# done: without stopping at moments like this one, to keep a long battle moving.)
+eb8d33ae: uden at stoppe ved øjeblikke som dette, så et langt slag holdes i gang.)
+
+# say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
+343693cc: Din karrés terning ramte kavaleriet, og Uxbridge står hos det: slå <b>Lederens tabsprøve</b> for ham (knappen, eller
+
+# say: click the die on the Leader).
+338bf110: klik på terningen på lederen).
+
+# done: Uxbridge survives. The cavalry's dice follow, and the British turn ends: your turn.
+d7400026: Uxbridge overlever. Kavaleriets terninger følger, og Storbritanniens tur slutter: din tur.
+
+# say: Your turn. The British Heavy Cavalry is still next to your square: play your two cards and hit it again.
+083778bb: Din tur. Det britiske tunge kavaleri står stadig ved siden af din karré: spil dine to kort, og ram det igen.
+
+# hint: Probe Center orders your Center: the square and the artillery behind it may battle.
+170544e2: Sondering centrum giver ordre i dit centrum: karréen og artilleriet bag den kan kæmpe.
+
+# hint: The Foot Artillery can fire at the cavalry; the unit in square battles with 1 die.
+238e9dd3: Fodartilleriet kan skyde på kavaleriet; enheden i karré kæmper med 1 terning.
+
+# success: That is the rhythm of an EPIC battle: two cards each turn, and the enemy's turn has its own moments for you.
+2d760eb7: Sådan er rytmen i et EPIC-slag: to kort hver tur, og fjendens tur har sine egne øjeblikke for dig.

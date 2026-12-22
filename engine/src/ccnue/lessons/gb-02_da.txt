@@ -1,0 +1,70 @@
+# Lesson gb-02 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A Corps Commander
+01cdcf01: En korpschef
+
+# rules: Using the module: Grand Battles
+e026c82e: Brug af modulet: Grand Battles
+
+# say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+1c0964c2: Du er nu Frankrigs <b>centrets korpschef</b>. Den viste hånd er <b>din egen</b>: din øverstkommanderendes
+
+# say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+a5a74322: kort viser kun bagsiden. Denne tur gav han sine to kort til venstre og højre korpschef, så du spiller et
+
+# say: of your own.
+ed1c5069: af dine egne.
+
+# say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+bad9bd37: Vælg et af dine kort. Et centrumkort giver ordre i den halvdel af din sektion, du vælger; et venstre- eller højrekort i
+
+# say: that half.
+2ba0200a: den halvdel.
+
+# todo: Click one of your own cards to play it, then choose its half.
+ce8888de: Klik på et af dine egne kort for at spille det, og vælg så dets halvdel.
+
+# done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+35c25eae: Loggen siger, hvad du spiller, og hvor. Venstre og højre korpschef giver deres ordrer først, da deres
+
+# done: cards were played first; then yours.
+e0d5a45b: kort blev spillet først; derefter dine.
+
+# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+e0dd529b: Giv ordre til dine enheder i den halvdel; et klik mere tager en ordre tilbage. Tryk så på <b>Færdig med ordrer</b>.
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: Giv ordre til de enheder, du vil, i din halvdel, og tryk så på <b>Færdig med ordrer</b>.
+
+# say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+adafbba3: Ryk dine egne enheder, og tryk så på <b>Færdig: videre til den øverstkommanderende</b>. Dine medchefer gør det
+
+# say: same with theirs, and the Commander in Chief ends the phase.
+c060088e: samme med deres, og den øverstkommanderende afslutter fasen.
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: Ryk mindst én af dine enheder, og tryk så på <b>Færdig: videre til den øverstkommanderende</b>.
+
+# done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+6a9986fa: Loggen siger, at du er færdig. Ved turens slutning trækker du et kort til din egen hånd.
+
+# say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+6cb80aaf: I en tur, hvor den øverstkommanderende giver dig et kort, giver du ordre på tværs af begge halvdele af din sektion med det, og
+
+# say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+ae1d4b99: dine egne kort venter. Efter reglerne i <b>1. udgave</b> (Udgave i scenariebrowseren) må du spille et af
+
+# say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+1661d633: dine egne kort i stedet for hans, og en korpschef helt uden kort må slå for initiativ.
+
+# say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+83028101: Dit eget kort igen: spil et af dine kort, giv ordre i dets halvdel, ryk en enhed, og tryk så på <b>Færdig</b>.
+
+# hint: Click one of your own cards, then choose a half.
+967d2e8f: Klik på et af dine egne kort, og vælg så en halvdel.
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: Færdig med ordrer, ryk en enhed, og så Færdig.
+
+# success: That is a Corps Commander's turn at a Grand Battle.
+6f736bbc: Sådan er en korpschefs tur i en Grand Battle.

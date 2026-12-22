@@ -1,0 +1,55 @@
+# Lesson gmt-01 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing with Generals, Marshals & Tacticians
+2ba69247: Jouer avec Generals, Marshals & Tacticians
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Utiliser le module : Generals, Marshals & Tacticians
+
+# say: <b>Generals, Marshals &amp; Tacticians</b> brings its own deck of Command cards and a deck of <b>Tactician
+7297836e: <b>Generals, Marshals &amp; Tacticians</b> apporte son propre paquet de cartes de commandement et un paquet de <b>cartes
+
+# say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
+63513695: Tacticien</b>. Toute bataille peut se jouer avec : dans le navigateur de scénarios, la liste <b>Paquet de commandement</b> choisit. Le
+
+# say: full deck has 90 cards; the compact one, 75. EPIC and Grand Battles always use it, so this course comes before
+9a4659d2: paquet complet compte 90 cartes ; le compact, 75. Les batailles EPIC et Grand Battles l'utilisent toujours : ce cours vient donc avant
+
+# say: theirs.
+65f3ffec: les leurs.
+
+# todo: Open the <b>Command deck</b> list and choose <b>Generals, Marshals &amp; Tacticians</b>.
+ed4d1db4: Ouvrez la liste <b>Paquet de commandement</b> et choisissez <b>Generals, Marshals &amp; Tacticians</b>.
+
+# done: Hover over the list for a reminder of what the deck brings.
+f7393266: Survolez la liste pour un rappel de ce qu'apporte le paquet.
+
+# say: With this deck the module also puts the expansion's rules in force: <b>Take Command</b> cards, the <b>Grand
+61abbd2e: Avec ce paquet, le module met aussi en vigueur les règles de l'extension : les cartes <b>Prise de commandement</b>, la <b>Grande
+
+# say: Battery</b> and <b>Garrisons</b>. First Strike and Short Supply become Tactician cards. Each side starts with as
+2e63e3e6: batterie</b> et les <b>Garnisons</b>. Frapper le premier et Manque de ravitaillement deviennent des cartes Tacticien. Chaque camp commence avec autant
+
+# say: many Tactician cards as its commander's <b>Tactician rating</b>: the expansion's battles give it in their notes, and
+5a648196: de cartes Tacticien que la <b>valeur de Tacticien</b> de son commandant : les batailles de l'extension la donnent dans leurs notes, et
+
+# say: for older battles the module takes it from GMT's Commander Tactician Rating reference card.
+d61771c1: pour les batailles plus anciennes, le module la prend dans la carte de référence Commander Tactician Rating de GMT.
+
+# say: In the game, your Tactician cards sit in your hand under your Command cards, and the module stops at each moment
+1cd5e481: En partie, vos cartes Tacticien sont dans votre main sous vos cartes de commandement, et le module s'arrête à chaque moment
+
+# say: one of yours may be played: on your turn and on the enemy's. The next lessons show each of these, in the order of
+97d56ffd: où l'une d'elles peut être jouée : à votre tour et à celui de l'ennemi. Les leçons suivantes montrent chacun d'eux, dans l'ordre du
+
+# say: the expansion's rule book.
+8af1d6cb: livret de règles de l'extension.
+
+# say: Choose the <b>compact</b> deck of 75 cards, then press <b>Finish</b>: there is no need to start a battle.
+9ea8536a: Choisissez le paquet <b>compact</b> de 75 cartes, puis appuyez sur <b>Terminer</b> : inutile de commencer une bataille.
+
+# hint: The Command deck list is in the Cards box on the right of the scenario browser.
+1beecea3: La liste Paquet de commandement est dans la zone Cartes, à droite du navigateur de scénarios.
+
+# success: You can play any battle with Generals, Marshals &amp; Tacticians.
+2a445076: Vous pouvez jouer n'importe quelle bataille avec Generals, Marshals &amp; Tacticians.

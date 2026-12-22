@@ -1,0 +1,40 @@
+# Lesson faces-01 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Short Supply card
+dc1aa598: Designerens opdaterede Forsyningsmangel-kort
+
+# rules: Using the module: variants and options
+ab02aa18: Brug af modulet: varianter og valgmuligheder
+
+# say: Richard Borg, the designer, has proposed an update to the <b>Short Supply</b> Command card. The module plays it
+ed9d6eba: Richard Borg, spillets designer, har foreslået en opdatering af kommandokortet <b>Forsyningsmangel</b>. Modulet spiller det
+
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: som udgivet, medmindre du vælger andet. Vælg et vilkårligt slag.
+
+# todo: Click a battle in the list.
+8b895820: Klik på et slag i listen.
+
+# say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
+b4a3b614: Listen <b>Kortsider</b> i boksen Kort vælger <b>Klassisk</b> eller <b>Nyt design</b>. Hold musen over billedet af
+
+# say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+6bf242a0: Forsyningsmangel for at læse den valgte side: Nyt design markerer de ændrede ord med gult. Reglerne følger den
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: side, der er i brug, i spillet og i bottens spil.
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: Vælg <b>Nyt design</b> i listen Kortsider.
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: Sæt listen tilbage til <b>Klassisk</b>, og tryk så på <b>Afslut</b>. Hvert slag starter med kortsiderne fra modulets
+
+# say: Settings.
+613d8728: indstillinger.
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: Listen Kortsider står under listen Kommandobunke i boksen Kort.
+
+# success: You can play the designer's updated Short Supply in any battle.
+1342cca9: Du kan spille designerens opdaterede Forsyningsmangel i ethvert slag.

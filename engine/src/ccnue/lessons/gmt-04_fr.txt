@@ -1,0 +1,85 @@
+# Lesson gmt-04 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards on your turn
+babb05e3: Les cartes Tacticien pendant votre tour
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Utiliser le module : Generals, Marshals & Tacticians
+
+# say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
+b5a25017: Vos <b>cartes Tacticien</b> sont dans votre main à côté de vos cartes de commandement. Chaque armée commence avec autant de cartes que la
+
+# say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
+38ffe1b5: valeur de Tacticien de son commandant (le journal de bataille montre leur distribution). Votre main les compte sous <b>Tacticiens</b>, et
+
+# say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
+db721cfe: la main ennemie montre combien il en détient. Survolez-en une pour la lire : l'étiquette de chaque carte dit quand elle peut être jouée.
+
+# say: You may play as many as you like in a turn, but only one on any unit or Leader.
+699fc8ff: Vous pouvez en jouer autant que vous voulez par tour, mais une seule sur une même unité ou un même chef.
+
+# say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
+4fb7f4a1: Jouez <b>Sondage au centre</b>, donnez un ordre à l'<b>infanterie de ligne avec Ney</b> et à l'<b>artillerie à pied</b>, puis appuyez sur <b>Ordres
+
+# say: ordering</b>.
+77fb2169: terminés</b>.
+
+# done: The module stops: you hold a card that may be played on an ordered unit now.
+2df73e81: Le module s'arrête : vous détenez une carte qui peut maintenant être jouée sur une unité ayant reçu un ordre.
+
+# say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
+8e3abc63: <b>Chef d'infanterie en avant</b> permet à une unité d'infanterie ayant reçu un ordre et accompagnée d'un chef d'avancer d'1 hex de plus et de combattre quand même.
+
+# say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
+b6c68c66: Cliquez dessus dans votre main : seule l'infanterie de ligne avec Ney peut la recevoir, elle y va donc. (<b>Pas de carte Tacticien</b> la garderait
+
+# say: it for later.)
+20cd8067: pour plus tard.)
+
+# done: The card lies on the unit for the rest of the turn.
+dcbb5ee4: La carte reste sur l'unité pour le reste du tour.
+
+# say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
+c4985970: Déplacez l'infanterie de ligne avec Ney de <b>2 hex</b>, à côté de l'infanterie de ligne britannique devant elle. Puis appuyez sur <b>Terminer
+
+# say: movement</b>: the artillery stays where it is.
+be6ab4f3: le mouvement</b> : l'artillerie reste où elle est.
+
+# say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
+e5972578: Certaines cartes se jouent quand une unité combat. Faites tirer l'<b>artillerie à pied</b> sur l'infanterie de ligne britannique de
+
+# say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
+6464369a: <b>droite</b> : avant les dés, le module propose <b>Bonus de combat d'artillerie</b>. Cliquez dessus dans votre main : la batterie
+
+# say: rolls 1 more die.
+2f7b8fc4: lance 1 dé de plus.
+
+# say: Now battle with the Line Infantry, and take the ground if you win it.
+799067de: Combattez maintenant avec l'infanterie de ligne, et prenez le terrain si vous gagnez.
+
+# say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
+77b47a5a: Le tour se termine, et vous détenez encore <b>Cavalerie en avant</b> : le module ouvre la fenêtre de fin de tour (la leçon suivante
+
+# say: shows what it is for). Press <b>Draw and end turn</b>.
+988116e2: montre à quoi elle sert). Appuyez sur <b>Piocher et finir le tour</b>.
+
+# done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
+5a51a04f: Sondage au centre ne fait piocher aucune carte Tacticien. Une carte Éclaireurs, Élan, Meneurs d'hommes, Ralliement, À l'arme blanche et La Grande
+
+# done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
+3646be0b: Manœuvre en font chacune piocher une à la fin de votre tour (Élan : les deux joueurs). Une carte jouée n'est remplacée qu'à ce moment-là.
+
+# say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
+9d92e2ca: Rejouez le tour, cette fois avec <b>Éclaireurs au centre</b> : donnez un ordre à l'infanterie de ligne avec Ney, donnez-lui <b>Chef d'infanterie
+
+# say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
+37cd6db6: en avant</b>, combattez, et appuyez sur <b>Piocher et finir le tour</b> : cette fois, une carte Tacticien arrive avec.
+
+# hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
+b0d71631: Éclaireurs au centre donne un ordre à 1 unité : celle avec Ney. Cliquez sur Chef d'infanterie en avant quand le module le demande.
+
+# hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
+0b796d10: À la fin du tour, appuyez sur Piocher et finir le tour, puis gardez l'une des deux cartes de commandement que pioche la carte Éclaireurs.
+
+# success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
+b219d4a3: Guettez les pauses du module : chacune est un moment où l'une de vos cartes Tacticien peut être jouée.

@@ -1,0 +1,85 @@
+# Lesson it6-01 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Inspired Tacticians v6: Leaders of Honor
+33f7d947: Inspired Tacticians v6: Ehrenführer
+
+# rules: Using the module: variants and options
+ab02aa18: Das Modul benutzen: Varianten und Optionen
+
+# say: <b>Inspired Tacticians v6</b> is Mark Benson's unofficial expansion, played with the Generals, Marshals &amp;
+45f1448a: <b>Inspired Tacticians v6</b> ist Mark Bensons inoffizielle Erweiterung, gespielt mit dem Stapel Generals, Marshals &amp;
+
+# say: Tacticians deck. It is off unless you tick it in a battle's Rules box. A few famous Leaders are <b>Leaders of
+0aa0c6e6: Tacticians. Sie ist aus, solange sie nicht im Bereich Regeln einer Schlacht angekreuzt ist. Einige berühmte Anführer sind <b>Ehrenführer
+
+# say: Honor</b>, each with a two-sided <b>Personality card</b>: hover over Ney, or right-click him, to read his. Every cost is a Tactician card.
+206695c9: </b>(Leaders of Honor), jeder mit einer zweiseitigen <b>Persönlichkeitskarte</b>: Mit der Maus über Ney fahren oder ihn rechts anklicken, um seine zu lesen. Jede Kostenzahlung ist eine Taktikerkarte.
+
+# say: Play <b>Take Command Center</b>.
+05d49488: <b>Kommando übernehmen – Zentrum</b> ausspielen.
+
+# say: Before you order, the module offers what Ney could do with a Tactician card (Leader Bonus Orders): press
+84abfd5c: Vor der Befehlsvergabe bietet das Modul an, was Ney mit einer Taktikerkarte tun könnte (Zusätzlicher Befehl des Anführers):
+
+# say: <b>Pass</b>. Then click <b>Ney</b> to order him.
+b93c9f73: <b>Keine Taktikerkarte</b> drücken. Dann <b>Ney</b> anklicken, um ihm Befehl zu erteilen.
+
+# say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
+61e3e2a5: Eine Karte Kommando übernehmen an einen Ehrenführer bringt seine <b>Inspirierte Aktion</b>: Neys ist <b>Bajonettangriff</b>,
+
+# say: for up to 4 of the units he orders. Pay for it with a Tactician card, or spend nothing and draw a Tactician card at
+34e3bc44: für bis zu 4 der Einheiten, denen er Befehle erteilt. Mit einer Taktikerkarte dafür zahlen, oder nichts zahlen und stattdessen am Zugende
+
+# say: the end of the turn instead. Pay with <b>First Strike</b>.
+af659e81: eine Taktikerkarte ziehen. Mit <b>Erstschlag</b> zahlen.
+
+# done: Paid: the Inspired Action, and one free <b>Signature Action</b> this turn.
+b0596d7e: Bezahlt: die Inspirierte Aktion und in diesem Zug eine kostenlose <b>Signaturaktion</b>.
+
+# say: Order the chain as usual: the <b>Line Infantry</b> to Ney's left, the <b>Light Infantry</b> next to it and the
+c58a090d: Die Kette wie gewohnt bilden: der <b>Linieninfanterie</b> links von Ney, der <b>Leichten Infanterie</b> daneben und der
+
+# say: <b>Heavy Cavalry</b> beside him.
+60fbc303: <b>Schweren Kavallerie</b> neben ihm Befehle erteilen.
+
+# say: Press <b>Done ordering</b>.
+0fd5b811: <b>Befehlsvergabe beenden</b> drücken.
+
+# say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.
+777042c8: Jetzt die Inspirierte Aktion: die Einheiten wählen, die Neys <b>Bajonettangriff</b> erhalten, als hätte diese Karte ihnen Befehle erteilt.
+
+# say: Only infantry may: click each of the three lit units.
+2b95d3f3: Nur Infanterie darf das: jede der drei hervorgehobenen Einheiten anklicken.
+
+# say: The free Signature Action: Ney's is <b>Infantry Forward Leader</b>, on the Line Infantry he is with. Choose it.
+91e2095e: Die kostenlose Signaturaktion: Neys ist <b>Infanterieführer vor</b>, auf der Linieninfanterie, bei der er steht. Sie wählen.
+
+# say: A Leader of Honor takes one of his actions a turn: Inspired, Signature, his once-a-battle <b>Coup de Main</b>, which
+6a00f7ec: Ein Ehrenführer führt pro Zug eine seiner Aktionen aus: Inspiriert, Signatur, seinen <b>Coup de Main</b> (einmal pro Schlacht), der
+
+# say: turns his card to its <b>Fatigued</b> side, or Leader Bonus Orders.
+5d39d019: seine Karte auf die Seite <b>Erschöpft</b> dreht, oder Zusätzlicher Befehl des Anführers.
+
+# done: When his card is Fatigued his Inspired Action is one smaller, and <b>Death or Glory</b> or <b>Recover</b> can turn
+4bd4bb08: Ist seine Karte erschöpft, ist seine Inspirierte Aktion um eins kleiner, und <b>Tod oder Ruhm</b> oder <b>Erholen</b> kann sie wieder
+
+# done: it back.
+c99c2c4d: umdrehen.
+
+# say: Play Take Command Center again, and this time <b>spend nothing</b> for Ney's Inspired Action: you keep both
+03747f65: Kommando übernehmen – Zentrum noch einmal ausspielen und diesmal für Neys Inspirierte Aktion <b>nichts zahlen</b>: Beide
+
+# say: Tactician cards and draw another at the end of the turn. Order his chain, pass on the Tactician cards and go on
+a09cba75: Taktikerkarten bleiben auf der Hand, und am Zugende kommt eine weitere hinzu. Seine Kette befehligen, bei den Taktikerkarten passen und
+
+# say: to the movement.
+f193f7a7: zur Bewegung übergehen.
+
+# hint: After you click Ney, choose the answer that spends nothing.
+3b479090: Nach dem Klick auf Ney die Antwort wählen, die nichts kostet.
+
+# hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
+e2a10e78: Nach Befehlsvergabe beenden Keine Taktikerkarte drücken: Eine Signaturaktion würde jetzt eine Taktikerkarte kosten.
+
+# success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
+00072c40: Ehrenführer: Bei jedem Kommando übernehmen wird eine Taktikerkarte ausgegeben oder gespart. Inspired Tacticians v6 im Bereich Regeln einer Schlacht ankreuzen, um damit zu spielen.

@@ -1,0 +1,85 @@
+# Lesson gmt-04 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards on your turn
+babb05e3: Tacticuskaarten in je eigen beurt
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: De module gebruiken: Generals, Marshals & Tacticians
+
+# say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
+b5a25017: Je <b>tacticuskaarten</b> liggen in je hand naast je bevelkaarten. Elk leger begint met zoveel als de
+
+# say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
+38ffe1b5: tacticuswaarde van zijn bevelhebber (het gevechtslog toont hoe ze worden gedeeld). Je hand telt ze onder <b>Tactici</b>, en
+
+# say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
+db721cfe: de hand van de vijand toont hoeveel hij er heeft. Beweeg over een kaart om hem te lezen: het label op elke kaart zegt wanneer hij gespeeld mag worden.
+
+# say: You may play as many as you like in a turn, but only one on any unit or Leader.
+699fc8ff: Je mag er in een beurt zoveel spelen als je wilt, maar maar één op elke eenheid of aanvoerder.
+
+# say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
+4fb7f4a1: Speel <b>Aftasten Centrum</b>, geef de <b>linie-infanterie bij Ney</b> en de <b>voetartillerie</b> een bevel en druk dan op <b>Klaar
+
+# say: ordering</b>.
+77fb2169: met bevelen</b>.
+
+# done: The module stops: you hold a card that may be played on an ordered unit now.
+2df73e81: De module stopt: je hebt een kaart die nu op een bevolen eenheid gespeeld mag worden.
+
+# say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
+8e3abc63: Met <b>Infanterieaanvoerder voorwaarts</b> mag een bevolen infanterie-eenheid met een aanvoerder 1 hex verder bewegen en toch vechten.
+
+# say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
+b6c68c66: Klik erop in je hand: alleen de linie-infanterie bij Ney mag hem krijgen, dus daar gaat hij heen. (<b>Geen Tacticuskaart</b> bewaart
+
+# say: it for later.)
+20cd8067: hem voor later.)
+
+# done: The card lies on the unit for the rest of the turn.
+dcbb5ee4: De kaart ligt de rest van de beurt op de eenheid.
+
+# say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
+c4985970: Verplaats de linie-infanterie bij Ney <b>2 hexen</b>, naast de Britse linie-infanterie ervoor. Druk dan op <b>Beweging
+
+# say: movement</b>: the artillery stays where it is.
+be6ab4f3: beëindigen</b>: de artillerie blijft waar ze is.
+
+# say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
+e5972578: Sommige kaarten worden gespeeld wanneer een eenheid vecht. Vuur met de <b>voetartillerie</b> op de Britse linie-infanterie
+
+# say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
+6464369a: <b>rechts</b>: vóór de dobbelstenen biedt de module <b>Gevechtsbonus artillerie</b> aan. Klik erop in je hand: de batterij
+
+# say: rolls 1 more die.
+2f7b8fc4: gooit 1 dobbelsteen extra.
+
+# say: Now battle with the Line Infantry, and take the ground if you win it.
+799067de: Vecht nu met de linie-infanterie, en win terrein als je het gevecht wint.
+
+# say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
+77b47a5a: De beurt eindigt en je hebt nog <b>Cavalerie voorwaarts</b>: de module opent het venster voor het einde van de beurt (de volgende les
+
+# say: shows what it is for). Press <b>Draw and end turn</b>.
+988116e2: toont waarvoor). Druk op <b>Trekken en beurt beëindigen</b>.
+
+# done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
+5a51a04f: Aftasten Centrum trekt geen tacticuskaart. Een Verkenningskaart, Élan, Leiderschap, Verzamelen, Geef ze het koude staal en La Grande
+
+# done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
+3646be0b: Manoeuvre trekken er elk één aan het einde van je beurt (Élan: beide spelers). Een gespeelde kaart wordt pas dan vervangen.
+
+# say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
+9d92e2ca: Speel de beurt deze keer met <b>Verkenning Centrum</b>: geef de linie-infanterie bij Ney een bevel, geef haar <b>Infanterieaanvoerder
+
+# say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
+37cd6db6: voorwaarts</b>, vecht en druk op <b>Trekken en beurt beëindigen</b>: deze keer komt er een tacticuskaart bij.
+
+# hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
+b0d71631: Verkenning Centrum geeft 1 eenheid een bevel: die bij Ney. Klik op Infanterieaanvoerder voorwaarts als de module erom vraagt.
+
+# hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
+0b796d10: Druk aan het einde van de beurt op Trekken en beurt beëindigen en houd dan een van de twee bevelkaarten die de Verkenningskaart trekt.
+
+# success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
+b219d4a3: Let op de pauzes van de module: elke pauze is een moment waarop je een tacticuskaart mag spelen.

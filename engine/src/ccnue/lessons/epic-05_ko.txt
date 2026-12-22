@@ -1,0 +1,52 @@
+# Lesson epic-05 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: On the enemy's turn
+98d25f2d: 적의 턴에
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: 모듈 사용법: 2인 EPIC
+
+# say: The British move first. On their turn, the two cards they play show in the <b>In play</b> box beside the
+7adb3d86: 영국군이 먼저 움직입니다. 영국군의 턴에는 그들이 낸 카드 두 장이 전장 옆의 <b>사용 중</b> 상자에 나오고,
+
+# say: battlefield, and the battle log says where each one went. Press <b>Next</b> to watch their turn.
+566aab9c: 전투 기록에 각 카드가 어디에 놓였는지 나옵니다. <b>다음</b>을 눌러 영국군의 턴을 지켜보세요.
+
+# say: The British played Probe Center and Probe Left Flank, and their Heavy Cavalry charges your Line Infantry. Before
+ab42fda7: 영국군이 중앙 탐색과 좌익 탐색을 냈고, 영국군 중기병이 아군 전열보병에 돌격합니다. 적이 주사위를
+
+# say: their dice, the module asks how you answer: <b>Form square</b> (a Command card from your hand goes onto your Square
+c79649fa: 굴리기 전에 모듈이 어떻게 대응할지 묻습니다. <b>방진 형성</b>(손패의 명령 카드 한 장이 방진 트랙으로
+
+# say: Track), <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click <b>Hasty Square</b> in your
+afff4ea6: 갑니다), <b>맞서 싸우기</b>, 또는 이 순간에 낼 수 있는 전술가 카드입니다. 손패에서 <b>급조 방진</b>을
+
+# say: hand: the unit forms square without giving up a Command card.
+a834e796: 클릭하세요. 명령 카드를 내주지 않고 방진을 형성합니다.
+
+# done: In square, your unit battles first, and the cavalry rolls fewer dice. (<b>Skip pauses…</b> stands and fights
+2ad5b3d1: 방진 상태의 부대가 먼저 전투하고, 기병은 주사위를 더 적게 굴립니다. (<b>일시 정지 건너뛰기…</b>를 쓰면 이런 순간에
+
+# done: without stopping at moments like this one, to keep a long battle moving.)
+eb8d33ae: 멈추지 않고 맞서 싸우므로 긴 전투를 빠르게 진행할 수 있습니다.)
+
+# say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
+343693cc: 방진의 주사위가 기병에 명중했고 Uxbridge가 함께 있습니다. 그의 <b>지휘관 사상 판정</b>을 굴리세요(버튼을 누르거나
+
+# say: click the die on the Leader).
+338bf110: 지휘관 위의 주사위를 클릭).
+
+# done: Uxbridge survives. The cavalry's dice follow, and the British turn ends: your turn.
+d7400026: Uxbridge가 살아남았습니다. 기병의 주사위가 이어지고, 영국군의 턴이 끝나 당신의 턴입니다.
+
+# say: Your turn. The British Heavy Cavalry is still next to your square: play your two cards and hit it again.
+083778bb: 당신의 턴입니다. 영국군 중기병이 아직 방진 옆에 있습니다. 카드 두 장을 내고 다시 공격하세요.
+
+# hint: Probe Center orders your Center: the square and the artillery behind it may battle.
+170544e2: 중앙 탐색은 중앙에 명령합니다. 방진과 그 뒤의 포병이 전투할 수 있습니다.
+
+# hint: The Foot Artillery can fire at the cavalry; the unit in square battles with 1 die.
+238e9dd3: 도보 포병은 기병을 사격할 수 있고, 방진 상태의 부대는 주사위 1개로 전투합니다.
+
+# success: That is the rhythm of an EPIC battle: two cards each turn, and the enemy's turn has its own moments for you.
+2d760eb7: 이것이 EPIC 전투의 흐름입니다. 매 턴 카드 두 장, 그리고 적의 턴에도 당신의 순간이 있습니다.

@@ -1,0 +1,61 @@
+# Lesson army-03 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Austrians: Battalion Mass
+66edb13f: Gli Austriaci: la Massa di battaglione
+
+# rules: Using the module: Army expansions
+1227c65a: Usare il modulo: espansioni degli eserciti
+
+# say: The <b>Austrians</b> have <b>Battalion Mass</b>: their Line Infantry forms square with a Battalion Mass counter, in
+e0bea5a4: Gli <b>Austriaci</b> hanno la <b>Massa di battaglione</b>: la loro fanteria di linea forma il quadrato con un segnalino Massa di battaglione,
+
+# say: place of a Command card from the hand.
+feb249ff: al posto di una carta Comando della mano.
+
+# say: The French moved first: their Heavy Cavalry charges your Line Infantry. Before their dice, the module offers
+fb645a1a: I Francesi hanno mosso per primi: la loro cavalleria pesante carica la tua fanteria di linea. Prima dei loro dadi, il modulo propone
+
+# say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
+2c3d263f: <b>Formare il quadrato</b>: per la fanteria di linea austriaca prende un segnalino Massa di battaglione, e tutte le carte della mano restano
+
+# say: there. Press <b>Form square</b>.
+edc029c0: lì. Premi <b>Formare il quadrato</b>.
+
+# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+64162d09: Il segnalino è sul tuo tracciato dei quadrati, dove andrebbe una carta Comando; torna quando l'unità lascia
+
+# done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
+2f5162d8: il quadrato. L'unità in quadrato risponde al combattimento per prima, e la cavalleria tira meno dadi.
+
+# say: Play out the charge: the module asks only what it must, such as a die to click.
+cf0d4120: Gioca la carica fino in fondo: il modulo chiede solo il necessario, come un dado su cui fare clic.
+
+# say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
+9dc92291: Tocca a te. Gioca <b>Scaramuccia al centro</b>, attiva l'unità in quadrato e la fanteria di linea accanto, e premi <b>Attivazioni
+
+# say: ordering</b>.
+77fb2169: terminate</b>.
+
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: Un'unità attivata lascia il quadrato quando fai clic su di essa nella fase di movimento, e il suo segnalino torna. Ma non finché
+
+# say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
+cc926402: la cavalleria nemica le è accanto: fai clic su di essa, e il modulo te lo dice. Premi <b>Termina il movimento</b>, poi lascia che il quadrato
+
+# say: battle the cavalry.
+96ed6c23: combatta la cavalleria.
+
+# done: A unit in square battles with fewer dice, but it holds.
+6043ad39: Un'unità in quadrato combatte con meno dadi, ma tiene.
+
+# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+11c0938d: Forma di nuovo la Massa di battaglione e, nel tuo turno, combatti la cavalleria con entrambe le tue unità del centro.
+
+# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+8e471553: Premi Formare il quadrato quando la cavalleria carica. Nel tuo turno, attiva entrambe le unità con Scaramuccia al centro.
+
+# hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
+3d14d435: Muovi l'altra fanteria di linea accanto alla cavalleria, termina il movimento, poi combatti la cavalleria con ogni unità.
+
+# success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.
+82b2c039: La Massa di battaglione mantiene piena la mano austriaca mentre la sua fanteria resiste salda.

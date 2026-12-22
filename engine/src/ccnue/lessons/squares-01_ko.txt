@@ -1,0 +1,37 @@
+# Lesson squares-01 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Robust squares
+8fca879e: 견고한 방진
+
+# rules: Using the module: variants and options
+ab02aa18: 모듈 사용법: 변형과 옵션
+
+# say: In the published rules a square is a desperate measure. Mark Benson's battle notes make squares more robust:
+64dc4001: 출간된 규칙에서 방진은 최후의 수단입니다. Mark Benson의 전투 노트는 방진을 더 견고하게 만듭니다.
+
+# say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
+27b440af: <b>방진은 기병에 버틴다</b>를 쓰면 방진 상태의 보병은 기병과의 전투에서 깃발을 <b>1개 더</b> 무시합니다.
+
+# say: cavalry, Combined Arms included. Choose any battle in the list.
+c335663c: 제병 협동도 포함됩니다. 목록에서 아무 전투나 고르세요.
+
+# todo: Click a battle in the list.
+8b895820: 목록에서 전투를 클릭하세요.
+
+# say: It is one of the <b>Community rules</b>, in the battle's <b>Rules</b> box, and off unless you tick it. Hover over
+14db9f93: 이 규칙은 전투의 <b>규칙</b> 상자에 있는 <b>Community 규칙</b> 중 하나이며, 체크하지 않으면 꺼져 있습니다. 목록의
+
+# say: each rule in the list to read it.
+1b5e3b16: 각 규칙에 마우스를 올려 내용을 읽어 보세요.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: 규칙 상자에서 <b>Community 규칙…</b>을 여세요.
+
+# say: Tick <b>Squares hold against cavalry</b>, then press <b>Finish</b>.
+b71429b2: <b>방진은 기병에 버틴다</b>를 체크한 다음 <b>완료</b>를 누르세요.
+
+# hint: Open Community rules… in the Rules box: Squares hold against cavalry is in the list.
+df2a92e9: 규칙 상자에서 Community 규칙…을 여세요. 방진은 기병에 버틴다가 목록에 있습니다.
+
+# success: Robust squares: tick them for any battle with cavalry to face.
+a643d53a: 견고한 방진: 상대할 기병이 있는 어떤 전투에서든 체크하세요.

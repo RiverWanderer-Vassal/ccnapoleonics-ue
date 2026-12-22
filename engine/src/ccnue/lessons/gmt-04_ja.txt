@@ -1,0 +1,85 @@
+# Lesson gmt-04 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards on your turn
+babb05e3: 自分のターンの戦術家カード
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: モジュールの使い方：Generals, Marshals & Tacticians
+
+# say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
+b5a25017: <b>戦術家カード</b>は手札の命令カードの横に並ぶ。各軍は、指揮官の
+
+# say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
+38ffe1b5: 戦術家レーティングと同じ枚数で始める（配られたことは戦闘ログに出る）。手札では<b>戦術家</b>の数として表示され、
+
+# say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
+db721cfe: 相手の手札には相手の持つ枚数が出る。マウスを重ねると読める：各カードのタグが、いつプレイできるかを示す。
+
+# say: You may play as many as you like in a turn, but only one on any unit or Leader.
+699fc8ff: 1ターンに何枚でもプレイできるが、1つのユニットや指揮官に使えるのは1枚だけ。
+
+# say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
+4fb7f4a1: <b>中央偵察攻撃</b>をプレイし、<b>Neyのいる戦列歩兵</b>と<b>徒歩砲兵</b>に命令を出して、<b>命令
+
+# say: ordering</b>.
+77fb2169: 終了</b>を押す。
+
+# done: The module stops: you hold a card that may be played on an ordered unit now.
+2df73e81: モジュールが止まる：命令済みのユニットに今プレイできるカードを持っている。
+
+# say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
+8e3abc63: <b>歩兵指揮官前進</b>では、指揮官のいる命令済みの歩兵ユニットが1ヘクス多く移動しても戦闘できる。
+
+# say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
+b6c68c66: 手札でこれをクリックする：受けられるのはNeyのいる戦列歩兵だけなので、そこに使われる。（<b>戦術家カードなし</b>なら
+
+# say: it for later.)
+20cd8067: あとのために残る。）
+
+# done: The card lies on the unit for the rest of the turn.
+dcbb5ee4: カードはターンの終わりまでユニットの上に置かれる。
+
+# say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
+c4985970: Neyのいる戦列歩兵を<b>2ヘクス</b>移動し、正面のイギリス戦列歩兵の隣に置く。その後<b>移動
+
+# say: movement</b>: the artillery stays where it is.
+be6ab4f3: 終了</b>を押す：砲兵はその場にとどまる。
+
+# say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
+e5972578: ユニットが戦闘するときにプレイするカードもある。<b>徒歩砲兵</b>で
+
+# say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
+6464369a: <b>右</b>のイギリス戦列歩兵を射撃する：ダイスの前に、モジュールが<b>砲兵戦闘ボーナス</b>を提示する。手札でこれをクリックすると、砲兵隊は
+
+# say: rolls 1 more die.
+2f7b8fc4: ダイスを1個多く振る。
+
+# say: Now battle with the Line Infantry, and take the ground if you win it.
+799067de: 次は戦列歩兵で戦闘し、勝ったら地歩獲得を行う。
+
+# say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
+77b47a5a: ターンが終わり、まだ<b>騎兵前進</b>を持っているので、モジュールはターン終了のウィンドウを開く（何のためかは次のレッスンで
+
+# say: shows what it is for). Press <b>Draw and end turn</b>.
+988116e2: 説明する）。<b>引いてターン終了</b>を押す。
+
+# done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
+5a51a04f: 中央偵察攻撃では戦術家カードを引かない。斥候カード、エラン、統率、再集結、白刃を見舞え、大機動は
+
+# done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
+3646be0b: それぞれターン終了時に1枚引く（エランは両プレイヤー）。プレイしたカードは、それまで補充されない。
+
+# say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
+9d92e2ca: 今度は<b>中央斥候</b>でこのターンを行う：Neyのいる戦列歩兵に命令を出し、<b>歩兵指揮官
+
+# say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
+37cd6db6: 前進</b>を使い、戦闘して、<b>引いてターン終了</b>を押す：今度は戦術家カードも1枚来る。
+
+# hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
+b0d71631: 中央斥候はNeyのいるユニット1つに命令を出す。モジュールが尋ねたら歩兵指揮官前進をクリック。
+
+# hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
+0b796d10: ターン終了時に引いてターン終了を押し、斥候カードで引いた命令カード2枚から1枚を残す。
+
+# success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
+b219d4a3: モジュールが止まるところに注目：そのたびに、自分の戦術家カードをプレイできる。

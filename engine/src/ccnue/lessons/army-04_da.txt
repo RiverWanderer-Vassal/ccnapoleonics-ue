@@ -1,0 +1,37 @@
+# Lesson army-04 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Prussians: Iron Will
+d582eaf7: Preussen: jernvilje
+
+# rules: Using the module: Army expansions
+1227c65a: Brug af modulet: hærudvidelser
+
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
+2330b1ee: <b>Preussen</b> har <b>Jernvilje</b>-markører (ved siden af slagmarken sammen med de andre markører). Når der slås flag
+
+# say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
+d8616eba: mod en preussisk enhed, ignorerer hver brugt markør ét flag mere. Frankrig rykker først: dets
+
+# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+c5ddfbd8: linjeinfanteri angriber dit. Tryk på <b>Stå og kæmp</b> for at lade dem slå.
+
+# say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
+0fc64ee6: Et flag: modulet spørger, om din enhed ignorerer det. Tryk på knappen, der bruger en <b>Jernvilje</b>-markør.
+
+# done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
+6add1a95: Din enhed holder sit felt, og markøren er brugt: tallet ved markørerne falder.
+
+# say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
+4016f399: En enhed, der holder sit felt efter en nærkamp, kæmper tilbage: klik på terningen på den franske enhed (eller dens knap).
+
+# say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
+3cc5e688: Samme angreb igen med nye terninger: kommer der flag, så beslut, om din enhed holder med jernvilje eller trækker sig
+
+# say: back and keeps the counters.
+6ce8c74d: tilbage og beholder markørerne.
+
+# hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
+387093d9: Jernviljemarkører er få, og de kommer ikke tilbage: gem dem til en enhed, der skal holde.
+
+# success: Iron Will: the Prussians hold where others fall back.
+33f2dc2e: Jernvilje: Preussen holder, hvor andre trækker sig tilbage.

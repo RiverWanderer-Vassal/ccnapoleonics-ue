@@ -1,0 +1,37 @@
+# Lesson squares-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Robust squares
+8fca879e: Wytrzymałe czworoboki
+
+# rules: Using the module: variants and options
+ab02aa18: Korzystanie z modułu: Warianty i opcje
+
+# say: In the published rules a square is a desperate measure. Mark Benson's battle notes make squares more robust:
+64dc4001: W wydanych zasadach czworobok to środek ostateczny. Notatki do bitew Marka Bensona czynią czworoboki wytrzymalszymi:
+
+# say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
+27b440af: z zasadą <b>Czworoboki trwają wobec kawalerii</b> piechota w czworoboku ignoruje <b>1 flagę więcej</b> w walce z
+
+# say: cavalry, Combined Arms included. Choose any battle in the list.
+c335663c: kawalerią, także przy współdziałaniu broni. Wybierz dowolną bitwę na liście.
+
+# todo: Click a battle in the list.
+8b895820: Kliknij bitwę na liście.
+
+# say: It is one of the <b>Community rules</b>, in the battle's <b>Rules</b> box, and off unless you tick it. Hover over
+14db9f93: To jedna z <b>Zasad Community</b>, w polu <b>Zasady</b> bitwy, wyłączona, dopóki jej nie zaznaczysz. Najedź na
+
+# say: each rule in the list to read it.
+1b5e3b16: każdą zasadę na liście, by ją przeczytać.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Otwórz <b>Zasady Community…</b> w polu Zasady.
+
+# say: Tick <b>Squares hold against cavalry</b>, then press <b>Finish</b>.
+b71429b2: Zaznacz <b>Czworoboki trwają wobec kawalerii</b>, a potem naciśnij <b>Zakończ</b>.
+
+# hint: Open Community rules… in the Rules box: Squares hold against cavalry is in the list.
+df2a92e9: Otwórz Zasady Community… w polu Zasady: Czworoboki trwają wobec kawalerii są na liście.
+
+# success: Robust squares: tick them for any battle with cavalry to face.
+a643d53a: Wytrzymałe czworoboki: zaznacz je w każdej bitwie, w której stawiasz czoła kawalerii.

@@ -1,0 +1,55 @@
+# Lesson gmt-01 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Playing with Generals, Marshals & Tacticians
+2ba69247: Spelen met Generals, Marshals & Tacticians
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: De module gebruiken: Generals, Marshals & Tacticians
+
+# say: <b>Generals, Marshals &amp; Tacticians</b> brings its own deck of Command cards and a deck of <b>Tactician
+7297836e: <b>Generals, Marshals &amp; Tacticians</b> brengt een eigen stapel bevelkaarten en een stapel <b>tacticus-
+
+# say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
+63513695: kaarten</b>. Elke slag kan ermee gespeeld worden: in de scenariokiezer kies je met de lijst <b>Bevelstapel</b>. De
+
+# say: full deck has 90 cards; the compact one, 75. EPIC and Grand Battles always use it, so this course comes before
+9a4659d2: volledige stapel heeft 90 kaarten, de compacte 75. EPIC en Grand Battles gebruiken hem altijd, dus deze cursus komt vóór
+
+# say: theirs.
+65f3ffec: die van hen.
+
+# todo: Open the <b>Command deck</b> list and choose <b>Generals, Marshals &amp; Tacticians</b>.
+ed4d1db4: Open de lijst <b>Bevelstapel</b> en kies <b>Generals, Marshals &amp; Tacticians</b>.
+
+# done: Hover over the list for a reminder of what the deck brings.
+f7393266: Beweeg over de lijst voor een geheugensteun over wat de stapel brengt.
+
+# say: With this deck the module also puts the expansion's rules in force: <b>Take Command</b> cards, the <b>Grand
+61abbd2e: Met deze stapel zet de module ook de regels van de uitbreiding in werking: <b>Neem het commando</b>-kaarten, de <b>Grote
+
+# say: Battery</b> and <b>Garrisons</b>. First Strike and Short Supply become Tactician cards. Each side starts with as
+2e63e3e6: Batterij</b> en <b>Garnizoenen</b>. Eerste slag en Bevoorradingstekort worden tacticuskaarten. Elke kant begint met zoveel
+
+# say: many Tactician cards as its commander's <b>Tactician rating</b>: the expansion's battles give it in their notes, and
+5a648196: tacticuskaarten als de <b>tacticuswaarde</b> van zijn bevelhebber: de slagen van de uitbreiding geven die in hun notities, en
+
+# say: for older battles the module takes it from GMT's Commander Tactician Rating reference card.
+d61771c1: voor oudere slagen neemt de module hem van GMT's overzichtskaart Commander Tactician Rating.
+
+# say: In the game, your Tactician cards sit in your hand under your Command cards, and the module stops at each moment
+1cd5e481: In het spel liggen je tacticuskaarten in je hand onder je bevelkaarten, en de module stopt op elk moment dat
+
+# say: one of yours may be played: on your turn and on the enemy's. The next lessons show each of these, in the order of
+97d56ffd: je er een mag spelen: in je eigen beurt en in die van de vijand. De volgende lessen tonen elk daarvan, in de volgorde van
+
+# say: the expansion's rule book.
+8af1d6cb: het regelboek van de uitbreiding.
+
+# say: Choose the <b>compact</b> deck of 75 cards, then press <b>Finish</b>: there is no need to start a battle.
+9ea8536a: Kies de <b>compacte</b> stapel van 75 kaarten en druk dan op <b>Afronden</b>: je hoeft geen slag te starten.
+
+# hint: The Command deck list is in the Cards box on the right of the scenario browser.
+1beecea3: De lijst Bevelstapel staat in het vak Kaarten rechts in de scenariokiezer.
+
+# success: You can play any battle with Generals, Marshals &amp; Tacticians.
+2a445076: Je kunt elke slag spelen met Generals, Marshals &amp; Tacticians.

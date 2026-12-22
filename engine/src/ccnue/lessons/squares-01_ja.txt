@@ -1,0 +1,37 @@
+# Lesson squares-01 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Robust squares
+8fca879e: 堅固な方陣
+
+# rules: Using the module: variants and options
+ab02aa18: モジュールの使い方：バリアントとオプション
+
+# say: In the published rules a square is a desperate measure. Mark Benson's battle notes make squares more robust:
+64dc4001: 公式ルールでは、方陣は苦肉の策だ。Mark Bensonの戦闘ノートは方陣をより堅固にする：
+
+# say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
+27b440af: <b>方陣は騎兵に耐える</b>では、方陣を組んだ歩兵は騎兵との戦闘で<b>旗をもう1つ</b>無視できる。
+
+# say: cavalry, Combined Arms included. Choose any battle in the list.
+c335663c: 諸兵科連合攻撃も含む。リストから好きな戦闘を選ぶ。
+
+# todo: Click a battle in the list.
+8b895820: リストの戦闘をクリックする。
+
+# say: It is one of the <b>Community rules</b>, in the battle's <b>Rules</b> box, and off unless you tick it. Hover over
+14db9f93: これは戦闘の<b>ルール</b>欄にある<b>Community ルール</b>の1つで、チェックを入れない限りオフ。
+
+# say: each rule in the list to read it.
+1b5e3b16: リストの各ルールにマウスを重ねると内容が読める。
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: 「ルール」欄の<b>Community ルール…</b>を開く。
+
+# say: Tick <b>Squares hold against cavalry</b>, then press <b>Finish</b>.
+b71429b2: <b>方陣は騎兵に耐える</b>にチェックを入れ、<b>終了</b>を押す。
+
+# hint: Open Community rules… in the Rules box: Squares hold against cavalry is in the list.
+df2a92e9: 「ルール」欄のCommunity ルール…を開く：方陣は騎兵に耐えるはリストにある。
+
+# success: Robust squares: tick them for any battle with cavalry to face.
+a643d53a: 堅固な方陣：騎兵と戦う戦闘ならどれでもチェックできる。

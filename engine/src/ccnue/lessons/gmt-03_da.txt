@@ -1,0 +1,64 @@
+# Lesson gmt-03 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Command cards
+25bf3d7b: Tag kommandoen-kort
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Brug af modulet: Generals, Marshals & Tacticians
+
+# say: The Generals, Marshals &amp; Tacticians deck adds six <b>Take Command</b> cards. Each orders one <b>Leader</b> and the
+55f51532: Bunken Generals, Marshals &amp; Tacticians tilføjer seks <b>Tag kommandoen</b>-kort. Hvert giver ordre til én <b>Leder</b> og
+
+# say: units in up to <b>3</b> hexes linked to him: each ordered hex next to the Leader or to another ordered hex. A unit the
+9430a397: enhederne på op til <b>3</b> felter forbundet med ham: hvert beordret felt ved siden af lederen eller et andet beordret felt. En enhed,
+
+# say: Leader is with is ordered with him. Take Command Center needs a Leader in the Center; the linked units may stand in
+11484abf: lederen står hos, får ordre sammen med ham. Tag kommandoen – centrum kræver en leder i centrum; de forbundne enheder kan stå i
+
+# say: any section. Play <b>Take Command Center</b>.
+fc04e835: enhver sektion. Spil <b>Tag kommandoen – centrum</b>.
+
+# say: Start with the Leader: click <b>Ney</b>. The Line Infantry he is with is ordered with him, and the units he may
+7826b528: Begynd med lederen: klik på <b>Ney</b>. Linjeinfanteriet, han står hos, får ordre sammen med ham, og de enheder, han kan
+
+# say: take into his command light up.
+acf81bed: tage under sin kommando, lyser op.
+
+# done: Ney and his Line Infantry are ordered. Their hex is not one of the 3.
+2f2608f6: Ney og hans linjeinfanteri er beordret. Deres felt er ikke et af de 3.
+
+# say: Now build the chain, one hex at a time: order the <b>Heavy Cavalry</b> beside Ney, the <b>Line Infantry</b> to his
+f4582ceb: Byg nu kæden, ét felt ad gangen: giv ordre til det <b>tunge kavaleri</b> ved siden af Ney, <b>linjeinfanteriet</b> til hans
+
+# say: left, and the <b>Light Infantry</b> next to it, which stands in your Left Flank. After each click, look at what is
+ad70c82e: venstre og det <b>lette infanteri</b> ved siden af det, som står på din venstre fløj. Se efter hvert klik, hvad der er
+
+# say: lit: only units linked to the chain are.
+63246fe6: oplyst: kun enheder forbundet med kæden er.
+
+# done: Three hexes: the command is full, and nothing more is lit.
+d9eec295: Tre felter: kommandoen er fuld, og intet mere er oplyst.
+
+# say: Try to order the <b>Foot Artillery</b> on the right: the module refuses it and says why. Then press
+c5dd89c7: Prøv at give ordre til <b>fodartilleriet</b> til højre: modulet afviser det og siger hvorfor. Tryk så på
+
+# say: <b>Done ordering</b>.
+6eefe3d0: <b>Færdig med ordrer</b>.
+
+# say: Move as usual. Ney may stay with his Line Infantry or ride away from it: the unit stays ordered only while he is with
+11e273b7: Ryk som sædvanlig. Ney kan blive hos sit linjeinfanteri eller ride væk fra det: enheden forbliver kun beordret, så længe han står hos
+
+# say: it. Move at least two of your units forward, then press <b>Finish movement</b>.
+dc6ac691: den. Ryk mindst to af dine enheder frem, og tryk så på <b>Afslut bevægelse</b>.
+
+# say: Play Take Command Center again, and this time order <b>Ney</b> with the Foot Artillery on the right in the chain.
+bc6ff4f6: Spil Tag kommandoen – centrum igen, og giv denne gang <b>Ney</b> ordre med fodartilleriet til højre i kæden.
+
+# hint: Click Ney first. The artillery is not next to him: order a unit between them first.
+598daf6c: Klik først på Ney. Artilleriet står ikke ved siden af ham: giv først ordre til en enhed mellem dem.
+
+# hint: The Heavy Cavalry beside Ney is next to the artillery too.
+cf55997e: Det tunge kavaleri ved siden af Ney står også ved siden af artilleriet.
+
+# success: Take Command puts a Leader at the head of his own little corps.
+a92322ba: Tag kommandoen sætter en leder i spidsen for hans eget lille korps.

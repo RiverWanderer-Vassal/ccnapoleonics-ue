@@ -1,0 +1,61 @@
+# Lesson army-01 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Spanish: Guerrilla counters
+3bd045d6: Spanien: guerillamarkører
+
+# rules: Using the module: Army expansions
+1227c65a: Brug af modulet: hærudvidelser
+
+# say: Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
+8786a21c: Hver hærudvidelse tilføjer sine egne regler, og modulet spiller dem for dig: dette kursus viser, hvor de kommer
+
+# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
+7972a28a: ind i et spil. Først <b>Spanien</b>: den har <b>guerillamarkører</b>, der vises ved siden af slagmarken sammen med
+
+# say: other counters (hover over one to see it large).
+de82e0bf: de andre markører (hold musen over en for at se den stort).
+
+# say: The French move first, and have played <b>Probe Center</b>. Before any unit is ordered, the module asks whether you
+d752bb3d: Frankrig rykker først og har spillet <b>Sondering centrum</b>. Før nogen enhed får ordre, spørger modulet, om du
+
+# say: answer it with a Guerrilla counter. Press <b>Guerrilla Action</b>. (<b>Let it pass</b> keeps the counter.)
+bb6a8b98: svarer med en guerillamarkør. Tryk på <b>Guerillaaktion</b>. (<b>Lad det passere</b> beholder markøren.)
+
+# done: The French roll 1 die against it: a sabre foils the Guerrilla Action and the card is carried out; anything else
+6fb37d60: Frankrig slår 1 terning imod: en sabel forpurrer guerillaaktionen, og kortet udføres; alt andet
+
+# done: stops it, so the card orders nothing and the French turn is over. Either way the counter is spent.
+b78b64d8: stopper det, så kortet giver ingen ordrer, og Frankrigs tur er slut. Uanset hvad er markøren brugt.
+
+# say: The die stopped the French card: their turn is over, and yours begins. Play <b>Scout Left Flank</b>, order the
+76722e71: Terningen stoppede Frankrigs kort: deres tur er slut, og din begynder. Spil <b>Opklaring venstre fløj</b>, giv ordre til det
+
+# say: <b>Light Infantry</b> in your Left Flank, and press <b>Done ordering</b>.
+b5b577d4: <b>lette infanteri</b> på din venstre fløj, og tryk på <b>Færdig med ordrer</b>.
+
+# say: Move the Light Infantry forward if you like, then finish movement and combat.
+7fc04d73: Ryk det lette infanteri frem, hvis du vil, og afslut så bevægelse og kamp.
+
+# say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
+a862f514: Et spansk <b>Opklaring</b>-kort kan tage en ny guerillamarkør: så trækker du ét kommandokort i stedet for to at vælge
+
+# say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
+c1aaa645: imellem. Tryk på <b>Guerillaaktion</b> for at tage markøren. (<b>Træk to kort</b> er den sædvanlige opklaring.)
+
+# done: You hold two counters again: the battle log says so.
+ec550ccc: Du har to markører igen: slagloggen siger det.
+
+# say: The French have played their next card, and the module asks again: answer it as you like.
+e849d148: Frankrig har spillet sit næste kort, og modulet spørger igen: svar, som du vil.
+
+# say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
+b867a5ba: Start forfra, og lad denne gang Frankrigs kort passere. Stop så Frankrigs næste kort med en guerillamarkør.
+
+# hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
+c1e8a4a5: Modulet spørger, efter hvert fransk kort er spillet: tryk på Guerillaaktion eller Lad det passere.
+
+# hint: A sabre on the French die foils the Guerrilla Action, and the counter is spent.
+29fc59b6: En sabel på Frankrigs terning forpurrer guerillaaktionen, og markøren er brugt.
+
+# success: The Spanish fight on two fronts: their battle line and the guerrillas behind the French.
+a0dc3054: Spanien kæmper på to fronter: sin slaglinje og guerillaen bag de franske linjer.

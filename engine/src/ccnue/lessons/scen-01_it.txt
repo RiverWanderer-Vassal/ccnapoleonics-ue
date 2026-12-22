@@ -1,0 +1,37 @@
+# Lesson scen-01 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A battle's own optional rules
+c559130f: Le regole opzionali di una battaglia
+
+# rules: Using the module: variants and options
+ab02aa18: Usare il modulo: varianti e opzioni
+
+# say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+d18fe221: Alcune battaglie hanno <b>regole opzionali</b> proprie, dalle note di battaglia dell'autore: una regola avanzata, o
+
+# say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+43a799ef: un modo per dare a un nuovo giocatore una partita più facile. Sono disattivate se non le spunti. Trova <b>Lützen</b> di Brad Hurst:
+
+# say: type <i>BH04</i> (its code) in the Search box and click it.
+979ec8bc: scrivi <i>BH04</i> (il suo codice) nella casella Cerca e fai clic sulla battaglia.
+
+# todo: Search for <i>BH04</i> and click Lützen in the list.
+b50b788a: Cerca <i>BH04</i> e fai clic su Lützen nell'elenco.
+
+# say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+b629e8ee: Le opzioni di una battaglia sono nel suo riquadro <b>Regole</b>. Lützen ha <b>Coscritti francesi (avanzato)</b>: passa il mouse sopra
+
+# say: to read it.
+cde311b5: per leggerla.
+
+# say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+d5c71fd2: Spunta <b>Coscritti francesi (avanzato)</b>, poi premi <b>Fine</b>. Quando giochi davvero la battaglia, lasciala
+
+# say: off unless both players want it.
+546b9075: disattivata a meno che entrambi i giocatori la vogliano.
+
+# hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+21dc66e4: Cerca BH04 e fai clic su Lützen: l'opzione è nel riquadro Regole a destra.
+
+# success: A battle's own options: always off until you choose them.
+40883626: Le opzioni di una battaglia: sempre disattivate finché non le scegli.

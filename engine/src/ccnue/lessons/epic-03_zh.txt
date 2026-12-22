@@ -1,0 +1,73 @@
+# Lesson epic-03 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: March Moves
+528a9ce9: 行军
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: 使用模块：双人EPIC
+
+# say: Some Command cards carry three <b>Corps Command Stars</b>: the Scout cards, Élan, Leadership and the Take Command
+173a1ea3: 有些命令卡带有三颗<b>军团指挥星</b>：侦察卡、锐气、统率和接掌指挥
+
+# say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
+a94045c5: 卡。除了卡牌本身的命令外，这样的卡还让你命令其区域中最多 <b>3</b> 个额外的部队或将领
+
+# say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
+66dffbf0: <b>行军</b>：它们照常移动，但不能战斗，且不能从与敌人相邻的位置出发。
+
+# say: Play <b>Scout Center</b> from your hand: click it, then click it again.
+aa75cd8b: 从手牌打出<b>中央侦察</b>：点击它，再点击一次。
+
+# say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
+cf64882c: 从传令架拿取<b>右翼进攻</b>：点击一次。
+
+# done: Scout Center is ordered first, as it was played first.
+e957af56: 中央侦察先下令，因为它先打出。
+
+# say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+d1374cbd: 中央侦察命令 1 个部队：点击你中央的<b>轻步兵</b>，然后按<b>完成命令</b>。
+
+# say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
+02ee8e40: 现在轮到星。模块询问行军的部队：可以行军的部队已高亮。点击你中央的 <b>3</b> 个战列
+
+# say: Infantry units in your Center.
+e43df9d3: 步兵部队。
+
+# done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
+bdd94a70: 三个部队受命行军。少于三个时，按<b>完成</b>。也可以完全不行军：使用这套
+
+# done: deck you then draw a Tactician card at the end of the turn instead.
+db5d4373: 牌堆时，你会在回合结束时改为抽一张战术家卡。
+
+# say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
+f816101c: 右翼进攻可以命令你右翼的两个部队，所以模块已替你命令它们。移动已
+
+# say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
+a40aacc7: 开始：把至少两个已受命部队向前移动，然后按<b>结束移动</b>。行军的部队可以
+
+# say: move, but they will not battle this turn.
+3c8aa4b4: 移动，但本回合不会战斗。
+
+# done: Nothing is in reach, so the turn ends. Scout Center lets you draw two Command cards and keep one: the module
+985cc03d: 没有可攻击的目标，所以回合结束。中央侦察让你抽两张命令卡并保留一张：模块
+
+# done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
+2699cfaf: 会询问保留哪张。侦察卡还会抽一张战术家卡：下一课讲的就是这些卡。
+
+# say: Click the card you want to <b>keep</b>; the other is discarded.
+25de0709: 点击你想<b>保留</b>的卡；另一张被弃掉。
+
+# say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
+b78143bf: 用手牌中的<b>左翼侦察</b>重新开始这个回合：用它命令 1 个部队，然后让你左翼的 <b>3</b> 个
+
+# say: units in your Left Flank. Take any Courier Rack card you like as the second card.
+c98787c6: 部队行军。第二张卡可从传令架任意拿取。
+
+# hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
+ed11aab3: 打出左翼侦察，然后点击传令架上一张高亮的卡。
+
+# hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
+5080c3a5: 命令一个左翼部队，按完成命令，然后点击 3 个高亮部队进行行军。
+
+# success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.
+d57b76e1: 军团指挥星值得使用：每次打出三星卡，都能多让最多 3 个部队移动。

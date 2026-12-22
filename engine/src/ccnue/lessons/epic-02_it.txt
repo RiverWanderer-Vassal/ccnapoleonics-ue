@@ -1,0 +1,73 @@
+# Lesson epic-02 in it: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactic cards and their section
+bb02f52a: Le carte Tattica e il loro settore
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Usare il modulo: EPIC a 2 giocatori
+
+# say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
+7e9c29d7: <b>Carica alla baionetta</b> è una <b>carta Tattica</b>: non indica un settore, quindi lo scegli quando la giochi. Fai clic sulla carta:
+
+# say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
+6ad4c3c3: si solleva, con un pulsante per ogni settore lungo il bordo inferiore (passa il mouse su un pulsante per il suo nome). Fai clic sul
+
+# say: <b>Center</b> button.
+6d5f318c: pulsante <b>Centro</b>.
+
+# done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
+bcf52e8a: Carica alla baionetta va al tuo centro. Un clic sulla carta sollevata, non su un pulsante, la rimette nella tua mano.
+
+# say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
+828fba79: Una carta Tattica del Portacarte dei Corrieri si gioca allo stesso modo. Fai clic su <b>Carica di cavalleria</b>: si solleva con i pulsanti
+
+# say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
+15a6aa31: dei settori, solo per quelli in cui può ancora andare (non il centro: c'è Carica alla baionetta). Fai clic sul
+
+# say: <b>Right Flank</b> button.
+0a448953: pulsante <b>Fianco destro</b>.
+
+# done: Two Tactic cards, each in its own section.
+20ead788: Due carte Tattica, ognuna nel proprio settore.
+
+# say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
+ec1a4243: Carica alla baionetta attiva fino a 4 unità di fanteria, e il tuo centro ne ha 3; Carica di cavalleria fino a 4 unità di cavalleria, e il tuo
+
+# say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
+224296e7: fianco destro ne ha 2. Quando una carta può attivare tutte le unità possibili, il modulo dà quegli ordini per te e passa
+
+# say: straight on: the ordered units are marked, and movement has begun.
+5bae96ba: subito oltre: le unità attivate sono segnate, e il movimento è iniziato.
+
+# say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
+a3bf7b27: Muovi in avanti una delle unità di fanteria di linea e la cavalleria pesante, in qualsiasi ordine, poi premi
+
+# say: <b>Finish movement</b>.
+c5a5efcb: <b>Termina il movimento</b>.
+
+# done: The turn ends, and the Austrians play theirs.
+2fb2d9e9: Il turno finisce, e gli Austriaci giocano il loro.
+
+# say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
+005ed078: Un altro modo di giocare: la carta del Portacarte dei Corrieri può venire <b>prima</b>. All'inizio di un turno, fai clic su una carta del
+
+# say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
+de335721: Portacarte prima di toccare la tua mano (una carta Tattica mostra i suoi pulsanti dei settori, come prima); poi gioca una carta
+
+# say: from your hand. The module lights only the hand cards that may go with it.
+fd37cae6: dalla tua mano. Il modulo evidenzia solo le carte della mano che possono accompagnarla.
+
+# say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
+0a9a0fe8: Ricomincia questo turno al contrario: prendi prima <b>Carica di cavalleria</b> dal Portacarte dei Corrieri, per il tuo
+
+# say: <b>Left Flank</b>, then play a card from your hand.
+fcd759f1: <b>Fianco sinistro</b>, poi gioca una carta dalla tua mano.
+
+# hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
+6ff14ea5: Fai clic su Carica di cavalleria nel Portacarte, poi sul pulsante Fianco sinistro lungo il suo bordo inferiore.
+
+# hint: Then click a lit card in your hand twice to play it.
+807b95e2: Poi fai due volte clic su una carta evidenziata della tua mano per giocarla.
+
+# success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.
+6f1f6060: L'ordine in cui prendi le due carte lo decidi tu; il modulo chiede il settore di ogni carta mentre la giochi.

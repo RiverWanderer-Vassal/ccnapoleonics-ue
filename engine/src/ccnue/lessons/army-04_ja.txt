@@ -1,0 +1,37 @@
+# Lesson army-04 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Prussians: Iron Will
+d582eaf7: プロイセン軍：鉄の意志
+
+# rules: Using the module: Army expansions
+1227c65a: モジュールの使い方：軍拡張
+
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
+2330b1ee: <b>プロイセン軍</b>は<b>鉄の意志</b>マーカーを持つ（戦場の横、ほかのマーカーと並ぶ）。
+
+# say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
+d8616eba: プロイセン軍ユニットに対して旗が出たとき、マーカーを1つ使うごとに旗をもう1つ無視できる。フランス軍が先攻：その戦列
+
+# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+c5ddfbd8: 歩兵が自分の戦列歩兵を攻撃する。<b>踏みとどまって戦う</b>を押して相手にダイスを振らせる。
+
+# say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
+0fc64ee6: 旗が出た：モジュールが自分のユニットで無視するかを尋ねる。<b>鉄の意志</b>マーカーを使うボタンを押す。
+
+# done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
+6add1a95: ユニットはヘクスを保持し、マーカーは消費された：マーカーの横の数が減る。
+
+# say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
+4016f399: 白兵戦のあとヘクスを保持したユニットは反撃する：フランス軍ユニットの上のダイス（またはそのボタン）をクリックする。
+
+# say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
+3cc5e688: 同じ攻撃をもう一度、新しいダイスで：旗が出たら、鉄の意志で踏みとどまるか、退却して
+
+# say: back and keeps the counters.
+6ce8c74d: マーカーを残すかを決める。
+
+# hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
+387093d9: 鉄の意志マーカーは少なく、戻ってこない：踏みとどまるべきユニットのために取っておく。
+
+# success: Iron Will: the Prussians hold where others fall back.
+33f2dc2e: 鉄の意志：ほかの軍が退く場所で、プロイセン軍は踏みとどまる。

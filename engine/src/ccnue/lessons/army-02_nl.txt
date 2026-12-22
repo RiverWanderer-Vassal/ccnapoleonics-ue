@@ -1,0 +1,52 @@
+# Lesson army-02 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The Russians: Mother Russia
+6ae50d25: De Russen: Moeder Rusland
+
+# rules: Using the module: Army expansions
+1227c65a: De module gebruiken: legeruitbreidingen
+
+# say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
+6d6bcdc9: De <b>Russen</b> beginnen een slag met <b>Moeder Rusland</b>: vóór de eerste beurt gooien ze één dobbelsteen per
+
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
+eef1566d: bevelkaart in hun hand, en elke dobbelsteen versterkt het leger. De module heeft ze gegooid: ze liggen in de dobbelsteenbak.
+
+# say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
+daa7b68d: Jij kiest de volgorde. Een <b>Infanterie</b>-dobbelsteen geeft een linie-infanterie-eenheid haar ontbrekende vierde blok: druk op
+
+# say: <b>Infantry die</b>.
+fb3dd4cc: <b>Infanteriedobbelsteen</b>.
+
+# say: The Line Infantry units that may take the block are lit: click one. It is an ordinary block. The unit's
+2604f1f3: De linie-infanterie-eenheden die het blok mogen krijgen, lichten op: klik op een ervan. Het is een gewoon blok. De
+
+# say: <b>Paper Strength</b> marker shows it may be restored to four blocks, not three.
+85788ecb: <b>Paper Strength</b>-marker van de eenheid toont dat ze tot vier blokken mag worden aangevuld, niet drie.
+
+# say: An <b>Artillery</b> die gives a battery a block: press <b>Artillery die</b>, then click your Foot Artillery.
+a24a3707: Een <b>Artillerie</b>-dobbelsteen geeft een batterij een blok: druk op <b>Artilleriedobbelsteen</b> en klik dan op je voetartillerie.
+
+# say: A <b>Flag</b> die is yours to choose. A <b>Cavalry</b> die would put a <b>Cossack</b> unit in an empty hex next to a
+ceb4f18c: Bij een <b>Vlag</b>-dobbelsteen kies je zelf. Een <b>Cavalerie</b>-dobbelsteen zou een <b>kozakken</b>eenheid in een lege hex naast een
+
+# say: Russian unit, and a <b>Sabre</b> fortifies a hex with field works. Press <b>Flag die</b>, choose <b>Cossack unit</b>,
+94d0a2f6: Russische eenheid zetten, en een <b>Sabel</b> versterkt een hex met veldversterkingen. Druk op <b>Vlagdobbelsteen (naar keuze)</b>, kies <b>Kozakkeneenheid</b>
+
+# say: then click one of the lit hexes.
+ce259a45: en klik dan op een van de oplichtende hexen.
+
+# say: One die is left, another Infantry die, so the module asks for its unit at once: click a Line Infantry unit.
+ac21e970: Er is nog één dobbelsteen over, weer een infanteriedobbelsteen, dus de module vraagt meteen om de eenheid: klik op een linie-infanterie-eenheid.
+
+# done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
+dc5b38f4: De dobbelstenen zijn gebruikt en de handen zijn gedeeld: de slag begint. Het gevechtslog toont wat Moeder Rusland gaf.
+
+# say: Roll Mother Russia again (fresh dice) and use every die.
+ce0f1628: Gooi Moeder Rusland opnieuw (nieuwe dobbelstenen) en gebruik elke dobbelsteen.
+
+# hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
+02f5d570: Druk op de knop van een dobbelsteen en klik dan op de oplichtende eenheid of hex. Bij een vlagdobbelsteen kies je eerst wat hij wordt.
+
+# success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
+4cef5b0f: Moeder Rusland: elke Russische slag begint iets sterker, en nooit helemaal hetzelfde.

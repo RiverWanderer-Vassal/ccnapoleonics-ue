@@ -1,0 +1,73 @@
+# Lesson epic-03 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: March Moves
+528a9ce9: Märsche
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Das Modul benutzen: EPIC mit 2 Spielern
+
+# say: Some Command cards carry three <b>Corps Command Stars</b>: the Scout cards, Élan, Leadership and the Take Command
+173a1ea3: Manche Kommandokarten tragen drei <b>Korpskommandosterne</b>: die Kundschafter-Karten, Élan, Führung und die Karten Kommando
+
+# say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
+a94045c5: übernehmen. Neben ihren eigenen Befehlen lässt eine solche Karte bis zu <b>3</b> weiteren Einheiten oder Anführern in ihrem Abschnitt einen
+
+# say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
+66dffbf0: <b>Marsch</b> befehlen: Sie ziehen wie gewohnt, dürfen aber nicht kämpfen, und keine darf neben dem Feind beginnen.
+
+# say: Play <b>Scout Center</b> from your hand: click it, then click it again.
+aa75cd8b: <b>Kundschafter Zentrum</b> von der Hand ausspielen: anklicken, dann noch einmal anklicken.
+
+# say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
+cf64882c: <b>Angriff Rechte Flanke</b> von der Kurierleiste nehmen: ein Klick.
+
+# done: Scout Center is ordered first, as it was played first.
+e957af56: Kundschafter Zentrum erteilt zuerst Befehle, da es zuerst gespielt wurde.
+
+# say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+d1374cbd: Kundschafter Zentrum erteilt 1 Einheit Befehl: die <b>Leichte Infanterie</b> im Zentrum anklicken, dann <b>Befehlsvergabe beenden</b> drücken.
+
+# say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
+02ee8e40: Jetzt die Sterne. Das Modul fragt nach den Einheiten für den Marsch: Die möglichen sind hervorgehoben. <b>3</b> der
+
+# say: Infantry units in your Center.
+e43df9d3: Linieninfanterie-Einheiten im Zentrum anklicken.
+
+# done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
+bdd94a70: Drei Einheiten haben Marschbefehl. Bei weniger <b>Fertig</b> drücken. Auch gar kein Marsch ist erlaubt: Mit diesem
+
+# done: deck you then draw a Tactician card at the end of the turn instead.
+db5d4373: Stapel wird dann stattdessen am Zugende eine Taktikerkarte gezogen.
+
+# say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
+f816101c: Angriff Rechte Flanke kann beiden Einheiten auf der rechten Flanke Befehle erteilen, also hat das Modul sie selbst erteilt. Die Bewegung hat
+
+# say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
+a40aacc7: begonnen: mindestens zwei der eigenen Einheiten mit Befehl vorziehen, dann <b>Bewegung beenden</b> drücken. Die marschierenden Einheiten dürfen
+
+# say: move, but they will not battle this turn.
+3c8aa4b4: ziehen, kämpfen in diesem Zug aber nicht.
+
+# done: Nothing is in reach, so the turn ends. Scout Center lets you draw two Command cards and keep one: the module
+985cc03d: Nichts ist in Reichweite, also endet der Zug. Mit Kundschafter Zentrum werden zwei Kommandokarten gezogen und eine behalten: Das Modul
+
+# done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
+2699cfaf: fragt, welche. Eine Kundschafter-Karte zieht auch eine Taktikerkarte: Darum geht es in der nächsten Lektion.
+
+# say: Click the card you want to <b>keep</b>; the other is discarded.
+25de0709: Die Karte anklicken, die <b>behalten</b> werden soll; die andere wird abgeworfen.
+
+# say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
+b78143bf: Den Zug noch einmal mit <b>Kundschafter Linke Flanke</b> von der Hand beginnen: damit 1 Einheit Befehl erteilen, dann <b>3</b>
+
+# say: units in your Left Flank. Take any Courier Rack card you like as the second card.
+c98787c6: Einheiten auf der linken Flanke einen Marsch befehlen. Als zweite Karte eine beliebige Karte der Kurierleiste nehmen.
+
+# hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
+ed11aab3: Kundschafter Linke Flanke ausspielen, dann eine hervorgehobene Karte auf der Kurierleiste anklicken.
+
+# hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
+5080c3a5: Einer Einheit der linken Flanke Befehl erteilen, Befehlsvergabe beenden drücken, dann 3 hervorgehobene Einheiten für den Marsch anklicken.
+
+# success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.
+d57b76e1: Die Sterne lohnen sich: bis zu 3 zusätzliche Einheiten in Bewegung, jedes Mal, wenn eine Karte mit drei Sternen gespielt wird.

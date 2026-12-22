@@ -1,0 +1,64 @@
+# Lesson gmt-03 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Take Command cards
+25bf3d7b: Cartas Tomar el mando
+
+# rules: Using the module: Generals, Marshals & Tacticians
+be7e5aa8: Cómo usar el módulo: Generals, Marshals & Tacticians
+
+# say: The Generals, Marshals &amp; Tacticians deck adds six <b>Take Command</b> cards. Each orders one <b>Leader</b> and the
+55f51532: El mazo de Generals, Marshals &amp; Tacticians añade seis cartas <b>Tomar el mando</b>. Cada una da orden a un <b>Líder</b> y a las
+
+# say: units in up to <b>3</b> hexes linked to him: each ordered hex next to the Leader or to another ordered hex. A unit the
+9430a397: unidades de hasta <b>3</b> hexágonos enlazados con él: cada hexágono con orden, adyacente al Líder o a otro hexágono con orden. La unidad
+
+# say: Leader is with is ordered with him. Take Command Center needs a Leader in the Center; the linked units may stand in
+11484abf: con la que está el Líder recibe orden con él. Tomar el mando – centro necesita un Líder en el centro; las unidades enlazadas pueden estar en
+
+# say: any section. Play <b>Take Command Center</b>.
+fc04e835: cualquier sección. Juega <b>Tomar el mando – centro</b>.
+
+# say: Start with the Leader: click <b>Ney</b>. The Line Infantry he is with is ordered with him, and the units he may
+7826b528: Empieza por el Líder: haz clic en <b>Ney</b>. La infantería de línea con la que está recibe orden con él, y se resaltan las unidades que
+
+# say: take into his command light up.
+acf81bed: puede tomar bajo su mando.
+
+# done: Ney and his Line Infantry are ordered. Their hex is not one of the 3.
+2f2608f6: Ney y su infantería de línea tienen orden. Su hexágono no cuenta entre los 3.
+
+# say: Now build the chain, one hex at a time: order the <b>Heavy Cavalry</b> beside Ney, the <b>Line Infantry</b> to his
+f4582ceb: Ahora forma la cadena, hexágono a hexágono: da orden a la <b>caballería pesada</b> junto a Ney, a la <b>infantería de línea</b> a su
+
+# say: left, and the <b>Light Infantry</b> next to it, which stands in your Left Flank. After each click, look at what is
+ad70c82e: izquierda y a la <b>infantería ligera</b> de al lado, que está en tu flanco izquierdo. Tras cada clic, mira qué está
+
+# say: lit: only units linked to the chain are.
+63246fe6: resaltado: solo las unidades enlazadas con la cadena.
+
+# done: Three hexes: the command is full, and nothing more is lit.
+d9eec295: Tres hexágonos: el mando está completo y ya no se resalta nada.
+
+# say: Try to order the <b>Foot Artillery</b> on the right: the module refuses it and says why. Then press
+c5dd89c7: Intenta dar orden a la <b>artillería a pie</b> de la derecha: el módulo la rechaza y dice por qué. Luego pulsa
+
+# say: <b>Done ordering</b>.
+6eefe3d0: <b>Terminar órdenes</b>.
+
+# say: Move as usual. Ney may stay with his Line Infantry or ride away from it: the unit stays ordered only while he is with
+11e273b7: Mueve como siempre. Ney puede quedarse con su infantería de línea o alejarse de ella: la unidad conserva la orden solo mientras él esté
+
+# say: it. Move at least two of your units forward, then press <b>Finish movement</b>.
+dc6ac691: con ella. Mueve al menos dos de tus unidades hacia delante y luego pulsa <b>Terminar movimiento</b>.
+
+# say: Play Take Command Center again, and this time order <b>Ney</b> with the Foot Artillery on the right in the chain.
+bc6ff4f6: Vuelve a jugar Tomar el mando – centro, y esta vez da orden a <b>Ney</b> con la artillería a pie de la derecha en la cadena.
+
+# hint: Click Ney first. The artillery is not next to him: order a unit between them first.
+598daf6c: Haz clic primero en Ney. La artillería no está junto a él: da orden antes a una unidad que esté entre ambos.
+
+# hint: The Heavy Cavalry beside Ney is next to the artillery too.
+cf55997e: La caballería pesada junto a Ney también está junto a la artillería.
+
+# success: Take Command puts a Leader at the head of his own little corps.
+a92322ba: Tomar el mando pone a un Líder al frente de su propio pequeño cuerpo.

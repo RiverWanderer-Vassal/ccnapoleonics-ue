@@ -1,0 +1,37 @@
+# Lesson scen-01 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A battle's own optional rules
+c559130f: De eigen optionele regels van een slag
+
+# rules: Using the module: variants and options
+ab02aa18: De module gebruiken: varianten en opties
+
+# say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+d18fe221: Sommige slagen hebben eigen <b>optionele regels</b>, uit de slagnotities van de ontwerper: een gevorderde regel, of
+
+# say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+43a799ef: een manier om een nieuwe speler een makkelijker spel te geven. Ze staan uit tenzij je ze aanvinkt. Zoek <b>Lützen</b> van Brad Hurst:
+
+# say: type <i>BH04</i> (its code) in the Search box and click it.
+979ec8bc: typ <i>BH04</i> (de code) in het vak Zoeken en klik erop.
+
+# todo: Search for <i>BH04</i> and click Lützen in the list.
+b50b788a: Zoek naar <i>BH04</i> en klik op Lützen in de lijst.
+
+# say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+b629e8ee: De eigen opties van een slag staan in het vak <b>Regels</b>. Lützen heeft <b>Franse Rekruten (gevorderd)</b>: beweeg erover
+
+# say: to read it.
+cde311b5: om de regel te lezen.
+
+# say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+d5c71fd2: Vink <b>Franse Rekruten (gevorderd)</b> aan en druk dan op <b>Afronden</b>. Speel je de slag echt, laat hem dan
+
+# say: off unless both players want it.
+546b9075: uit, tenzij beide spelers hem willen.
+
+# hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+21dc66e4: Zoek naar BH04 en klik op Lützen: de optie staat in het vak Regels rechts.
+
+# success: A battle's own options: always off until you choose them.
+40883626: De eigen opties van een slag: altijd uit tot je ze kiest.

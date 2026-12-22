@@ -1,0 +1,34 @@
+# Lesson faces-02 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The designer's updated Tactician cards
+5b4ff218: Les cartes Tacticien revues par l'auteur
+
+# rules: Using the module: variants and options
+ab02aa18: Utiliser le module : Variantes et options
+
+# say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
+506655db: Richard Borg a aussi proposé des mises à jour de deux cartes Tacticien de Generals, Marshals &amp; Tacticians :
+
+# say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
+ca2fedda: <b>Manque de ravitaillement</b> et <b>Appel des réserves</b>. Choisissez une bataille.
+
+# todo: Click a battle in the list.
+8b895820: Cliquez sur une bataille dans la liste.
+
+# say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
+a91b71d7: <b>Nouvelle version</b>, dans la liste <b>Faces des cartes</b>, met à jour toutes les cartes qui ont une nouvelle face. <b>Personnalisé</b> vous
+
+# say: you tick the ones you want. Hover over a card's picture to read either face.
+d09d06f8: laisse cocher celles que vous voulez. Survolez l'image d'une carte pour lire l'une ou l'autre face.
+
+# todo: Choose <b>Custom</b> in the Card faces list.
+d9af389d: Choisissez <b>Personnalisé</b> dans la liste Faces des cartes.
+
+# say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
+a40b568d: Avec <b>Personnalisé</b>, cochez seulement <b>Appel des réserves</b>, puis appuyez sur <b>Terminer</b>.
+
+# hint: The Card faces list is under the Command deck list, in the Cards box.
+23591df2: La liste Faces des cartes est sous la liste Paquet de commandement, dans la zone Cartes.
+
+# success: Classic, Updated Design or your own mix: the cards play as their faces say.
+b8829cfb: Classique, Nouvelle version ou votre propre mélange : les cartes se jouent comme leurs faces le disent.

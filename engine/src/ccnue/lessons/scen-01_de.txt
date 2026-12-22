@@ -1,0 +1,37 @@
+# Lesson scen-01 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A battle's own optional rules
+c559130f: Die eigenen optionalen Regeln einer Schlacht
+
+# rules: Using the module: variants and options
+ab02aa18: Das Modul benutzen: Varianten und Optionen
+
+# say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+d18fe221: Manche Schlachten haben eigene <b>Optionale Regeln</b> aus den Schlachtnotizen des Autors: eine fortgeschrittene Regel oder
+
+# say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+43a799ef: eine Möglichkeit, Neulingen ein leichteres Spiel zu geben. Sie sind aus, solange sie nicht angekreuzt sind. <b>Lützen</b> von Brad Hurst finden:
+
+# say: type <i>BH04</i> (its code) in the Search box and click it.
+979ec8bc: <i>BH04</i> (ihren Code) ins Feld Suche tippen und sie anklicken.
+
+# todo: Search for <i>BH04</i> and click Lützen in the list.
+b50b788a: Nach <i>BH04</i> suchen und Lützen in der Liste anklicken.
+
+# say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+b629e8ee: Die eigenen Optionen einer Schlacht stehen in ihrem Bereich <b>Regeln</b>. Lützen hat <b>Französische Rekruten (fortgeschritten)</b>: mit der Maus darüber
+
+# say: to read it.
+cde311b5: fahren, um sie zu lesen.
+
+# say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+d5c71fd2: <b>Französische Rekruten (fortgeschritten)</b> ankreuzen, dann <b>Abschließen</b> drücken. Wird die Schlacht ernsthaft gespielt, sie
+
+# say: off unless both players want it.
+546b9075: ausgeschaltet lassen, außer beide Spieler wollen sie.
+
+# hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+21dc66e4: Nach BH04 suchen und Lützen anklicken: Die Option steht rechts im Bereich Regeln.
+
+# success: A battle's own options: always off until you choose them.
+40883626: Die eigenen Optionen einer Schlacht: immer aus, bis sie gewählt werden.

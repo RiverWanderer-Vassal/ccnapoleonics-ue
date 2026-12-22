@@ -1,0 +1,70 @@
+# Lesson gb-02 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A Corps Commander
+01cdcf01: 軍団長
+
+# rules: Using the module: Grand Battles
+e026c82e: モジュールの使い方：Grand Battles
+
+# say: You are now the French <b>Centre Corps Commander</b>. The hand shown is <b>your own</b>: your Commander in Chief's
+1c0964c2: 今度はフランス軍の<b>中央軍団長</b>だ。表示されている手札は<b>自分自身</b>のもの：総司令官の
+
+# say: cards show only their backs. This turn he gave his two cards to the Left and Right Corps Commanders, so you play one
+a5a74322: カードは裏面しか見えない。このターン、総司令官は2枚のカードを左翼と右翼の軍団長に渡したので、自分の
+
+# say: of your own.
+ed1c5069: カードを1枚プレイする。
+
+# say: Choose one of your cards. A Center card orders in the half of your section you choose; a Left or Right card in
+bad9bd37: 自分のカードを1枚選ぶ。中央カードは自分のセクションの選んだ側の半分で命令を出し、左翼か右翼のカードは
+
+# say: that half.
+2ba0200a: その側の半分で命令を出す。
+
+# todo: Click one of your own cards to play it, then choose its half.
+ce8888de: 自分のカードを1枚クリックしてプレイし、その半分を選ぶ。
+
+# done: The log says what you play, and where. The Left and Right Corps Commanders give their orders first, as their
+35c25eae: 何をどこでプレイしたかはログに出る。左翼と右翼の軍団長が先に命令を出す（カードが先に
+
+# done: cards were played first; then yours.
+e0d5a45b: プレイされたため）。その後が自分。
+
+# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+e0dd529b: その半分のユニットに命令を出す。もう一度クリックすると命令が取り消される。その後<b>命令終了</b>を押す。
+
+# todo: Order the units you want in your half, then press <b>Done ordering</b>.
+bf7c8df0: 自分の半分で好きなユニットに命令を出し、<b>命令終了</b>を押す。
+
+# say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
+adafbba3: 自分のユニットを移動し、<b>完了：総司令官へ</b>を押す。ほかの指揮官も
+
+# say: same with theirs, and the Commander in Chief ends the phase.
+c060088e: それぞれ同じようにし、総司令官がフェイズを終える。
+
+# todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
+4a20d6bc: 自分のユニットを少なくとも1つ移動し、<b>完了：総司令官へ</b>を押す。
+
+# done: The log says you have finished. At the end of the turn you draw a card for your own hand.
+6a9986fa: 完了したことがログに出る。ターン終了時に、自分の手札に1枚引く。
+
+# say: In a turn when the Commander in Chief gives you a card, you order across both halves of your section with it, and
+6cb80aaf: 総司令官からカードを渡されたターンは、そのカードで自分のセクションの両半分に命令を出し、
+
+# say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
+ae1d4b99: 自分のカードは待機する。<b>第1版</b>のルール（シナリオブラウザの「版」）では、総司令官のカードの代わりに
+
+# say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
+1661d633: 自分のカードを1枚プレイでき、カードを1枚も持たない軍団長はイニシアチブを振れる。
+
+# say: Your own card again: play one of your cards, order in its half, move a unit, then press <b>Finished</b>.
+83028101: もう一度自分のカードで：1枚プレイし、その半分で命令を出し、ユニットを移動して、<b>完了</b>を押す。
+
+# hint: Click one of your own cards, then choose a half.
+967d2e8f: 自分のカードを1枚クリックし、半分を選ぶ。
+
+# hint: Done ordering, move a unit, then Finished.
+1ad09e69: 命令終了、ユニットを移動、そして完了。
+
+# success: That is a Corps Commander's turn at a Grand Battle.
+6f736bbc: これがGrand Battleでの軍団長のターン。

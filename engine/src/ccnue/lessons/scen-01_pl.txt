@@ -1,0 +1,37 @@
+# Lesson scen-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A battle's own optional rules
+c559130f: Własne zasady opcjonalne bitwy
+
+# rules: Using the module: variants and options
+ab02aa18: Korzystanie z modułu: Warianty i opcje
+
+# say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+d18fe221: Niektóre bitwy mają własne <b>zasady opcjonalne</b> z notatek autora: zasadę zaawansowaną albo
+
+# say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+43a799ef: sposób na łatwiejszą grę dla nowego gracza. Są wyłączone, dopóki ich nie zaznaczysz. Znajdź <b>Lützen</b> Brada Hursta:
+
+# say: type <i>BH04</i> (its code) in the Search box and click it.
+979ec8bc: wpisz <i>BH04</i> (jej kod) w polu Szukaj i kliknij ją.
+
+# todo: Search for <i>BH04</i> and click Lützen in the list.
+b50b788a: Wyszukaj <i>BH04</i> i kliknij Lützen na liście.
+
+# say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+b629e8ee: Własne opcje bitwy są w jej polu <b>Zasady</b>. Lützen ma <b>Francuscy Rekruci (zaawansowane)</b>: najedź na tę opcję,
+
+# say: to read it.
+cde311b5: by ją przeczytać.
+
+# say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+d5c71fd2: Zaznacz <b>Francuscy Rekruci (zaawansowane)</b>, a potem naciśnij <b>Zakończ</b>. Gdy grasz tę bitwę naprawdę, zostaw
+
+# say: off unless both players want it.
+546b9075: tę opcję wyłączoną, chyba że obaj gracze jej chcą.
+
+# hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+21dc66e4: Wyszukaj BH04 i kliknij Lützen: opcja jest w polu Zasady po prawej.
+
+# success: A battle's own options: always off until you choose them.
+40883626: Własne opcje bitwy: zawsze wyłączone, dopóki ich nie wybierzesz.

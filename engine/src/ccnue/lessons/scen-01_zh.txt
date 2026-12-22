@@ -1,0 +1,37 @@
+# Lesson scen-01 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: A battle's own optional rules
+c559130f: 战役自带的可选规则
+
+# rules: Using the module: variants and options
+ab02aa18: 使用模块：变体与选项
+
+# say: Some battles come with <b>optional rules</b> of their own, from the designer's battle notes: an advanced rule, or
+d18fe221: 有些战役自带<b>可选规则</b>，出自设计者的战斗笔记：可能是一条进阶规则，也可能是
+
+# say: a way to give a new player an easier game. They are off unless you tick them. Find <b>Lützen</b> by Brad Hurst:
+43a799ef: 让新玩家玩得更轻松的方式。除非你勾选，否则它们是关闭的。找到 Brad Hurst 的<b>Lützen</b>：
+
+# say: type <i>BH04</i> (its code) in the Search box and click it.
+979ec8bc: 在搜索框中输入 <i>BH04</i>（它的代码），然后点击它。
+
+# todo: Search for <i>BH04</i> and click Lützen in the list.
+b50b788a: 搜索 <i>BH04</i>，然后点击列表中的 Lützen。
+
+# say: A battle's own options are in its <b>Rules</b> box. Lützen has <b>French Conscripts (advanced)</b>: hover over it
+b629e8ee: 战役自带的选项在它的<b>规则</b>栏中。Lützen 有<b>法军新兵（进阶）</b>：将鼠标悬停在上面
+
+# say: to read it.
+cde311b5: 即可阅读。
+
+# say: Tick <b>French Conscripts (advanced)</b>, then press <b>Finish</b>. When you play the battle for real, leave it
+d5c71fd2: 勾选<b>法军新兵（进阶）</b>，然后按<b>完成</b>。真正进行这场战役时，除非双方玩家都想用，
+
+# say: off unless both players want it.
+546b9075: 否则保持关闭。
+
+# hint: Search for BH04 and click Lützen: the option is in the Rules box on the right.
+21dc66e4: 搜索 BH04 并点击 Lützen：该选项在右侧的规则栏中。
+
+# success: A battle's own options: always off until you choose them.
+40883626: 战役自带的选项：在你选择之前始终关闭。

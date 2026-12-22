@@ -1,0 +1,37 @@
+# Lesson var-lw in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Army variant: the Late War Spanish
+7a844d7d: Hærvariant: Spanien i den sene krig
+
+# rules: Using the module: variants and options
+ab02aa18: Brug af modulet: varianter og valgmuligheder
+
+# say: The Community <b>Spanish Late War</b> army changes some Spanish units, for the better trained troops of the later
+1526a8d0: Community-hæren <b>Spanien, sen krig</b> ændrer nogle spanske enheder til de bedre trænede tropper fra krigens
+
+# say: war. Its own player aid replaces the official one. Choose a battle with Spanish units.
+e5022d8f: senere år. Dens egen spillerhjælp erstatter den officielle. Vælg et slag med spanske enheder.
+
+# todo: Click a battle with Spanish units.
+c90811ba: Klik på et slag med spanske enheder.
+
+# say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
+91c1c97c: Den findes blandt Community-reglerne i slagets boks <b>Regler</b>: åbn <b>Community-regler…</b>. Den tilbydes kun,
+
+# say: where Spanish units fight, and each battle starts with it off.
+2c4ce1cb: hvor spanske enheder kæmper, og hvert slag starter med den slået fra.
+
+# todo: Open <b>Community rules…</b> in the Rules box.
+fdd79fd1: Åbn <b>Community-regler…</b> i boksen Regler.
+
+# say: Tick <b>Spanish Late War</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
+8ac71158: Sæt flueben ved <b>Spanien, sen krig</b>, og tryk så på <b>Afslut</b>. I spillet viser Spillerhjælp variantens
+
+# say: own reference card.
+05e93693: eget referencekort.
+
+# hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Spanish units if none is offered.
+85a04994: Åbn Community-regler… i boksen Regler: hærvarianterne står nederst i listen. Vælg et slag med spanske enheder, hvis ingen tilbydes.
+
+# success: Late War Spanish: tick it for any battle where the Spanish fight.
+168de964: Spanien, sen krig: sæt flueben i ethvert slag, hvor Spanien kæmper.

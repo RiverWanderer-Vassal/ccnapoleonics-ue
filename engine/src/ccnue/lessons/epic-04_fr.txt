@@ -1,0 +1,61 @@
+# Lesson epic-04 in fr: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards in EPIC
+f4d1e0e1: Les cartes Tacticien en EPIC
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Utiliser le module : EPIC à 2 joueurs
+
+# say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, so its Tactician cards are played just as
+f6570395: EPIC se joue toujours avec le paquet Generals, Marshals &amp; Tacticians : ses cartes Tacticien se jouent donc exactement comme
+
+# say: that course shows: the module stops at each moment one of yours may be played. EPIC adds more ways to <b>draw</b>
+c8ff53eb: le montre ce cours : le module s'arrête à chaque moment où l'une des vôtres peut être jouée. EPIC ajoute d'autres façons de les <b>piocher</b>.
+
+# say: them. You hold one now, <b>Hasty Square</b>: watch how many you hold by the end of the turn.
+cac05395: Vous en détenez une maintenant, <b>Carré précipité</b> : regardez combien vous en détenez à la fin du tour.
+
+# say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
+8aea952b: Jouez <b>Éclaireurs au centre</b> depuis votre main et prenez <b>Attaque sur le flanc droit</b> dans le présentoir des courriers. Éclaireurs au centre donne un ordre à
+
+# say: 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+60d99133: 1 unité : cliquez sur l'<b>infanterie légère</b> de votre centre, puis appuyez sur <b>Ordres terminés</b>.
+
+# done: The module asks for the units to March Move with the card's Corps Command Stars.
+d6b346c3: Le module demande les unités à faire marcher avec les étoiles de commandement de corps de la carte.
+
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
+44942510: Cette fois, ne faites marcher <b>aucune</b> unité : appuyez sur <b>Terminé</b> sans cliquer sur une unité. Les étoiles inutilisées font piocher une carte Tacticien à
+
+# say: the end of the turn.
+1d92604b: la fin du tour.
+
+# done: The battle log notes the unused stars.
+06721c1f: Le journal de bataille note les étoiles inutilisées.
+
+# say: Move as you like, then finish movement and combat.
+67d32cb7: Déplacez-vous comme vous voulez, puis terminez le mouvement et le combat.
+
+# say: The end of turn window, as in any game with Tactician cards: keep Hasty Square and press <b>Draw and end turn</b>.
+7d2555e0: La fenêtre de fin de tour, comme dans toute partie avec des cartes Tacticien : gardez Carré précipité et appuyez sur <b>Piocher et finir le tour</b>.
+
+# done: Two Tactician cards come in: one for the Scout card, one for the unused stars. (With Élan both sides draw one.)
+63f82df4: Deux cartes Tacticien arrivent : une pour la carte Éclaireurs, une pour les étoiles inutilisées. (Avec Élan, les deux camps en piochent une.)
+
+# say: Scout Center also draws two Command cards: click the one to <b>keep</b>.
+3ab4b2df: Éclaireurs au centre fait aussi piocher deux cartes de commandement : cliquez sur celle à <b>garder</b>.
+
+# say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
+b6ac6637: Rejouez le tour avec <b>Éclaireurs sur le flanc gauche</b> depuis votre main, ne faites marcher aucune unité avec ses étoiles, et finissez le tour
+
+# say: holding <b>3</b> Tactician cards.
+5f54df89: en détenant <b>3</b> cartes Tacticien.
+
+# hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
+2feba998: Donnez un ordre à 1 unité avec Éclaireurs sur le flanc gauche, puis appuyez sur Terminé quand le module demande les unités qui marchent.
+
+# hint: Finish movement and combat, then press Draw and end turn.
+68a3676b: Terminez le mouvement et le combat, puis appuyez sur Piocher et finir le tour.
+
+# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
+7666515e: En EPIC, une étoile dont vous n'avez pas besoin pour une marche est une carte Tacticien en main.

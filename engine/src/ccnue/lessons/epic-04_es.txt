@@ -1,0 +1,61 @@
+# Lesson epic-04 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Tactician cards in EPIC
+f4d1e0e1: Cartas de Táctico en EPIC
+
+# rules: Using the module: EPIC with 2 players
+76137fa7: Cómo usar el módulo: EPIC con 2 jugadores
+
+# say: EPIC is always played with the Generals, Marshals &amp; Tacticians deck, so its Tactician cards are played just as
+f6570395: EPIC se juega siempre con el mazo de Generals, Marshals &amp; Tacticians, así que sus cartas de Táctico se juegan como
+
+# say: that course shows: the module stops at each moment one of yours may be played. EPIC adds more ways to <b>draw</b>
+c8ff53eb: muestra ese curso: el módulo se detiene en cada momento en que puedes jugar una de ellas. EPIC añade más formas de <b>robarlas</b>.
+
+# say: them. You hold one now, <b>Hasty Square</b>: watch how many you hold by the end of the turn.
+cac05395: Ahora tienes una, <b>Cuadro apresurado</b>: fíjate en cuántas tienes al final del turno.
+
+# say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
+8aea952b: Juega <b>Exploración centro</b> de tu mano y toma <b>Ataque flanco derecho</b> del Atril de correos. Exploración centro da orden
+
+# say: 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
+60d99133: a 1 unidad: haz clic en la <b>infantería ligera</b> de tu centro y luego pulsa <b>Terminar órdenes</b>.
+
+# done: The module asks for the units to March Move with the card's Corps Command Stars.
+d6b346c3: El módulo pide las unidades que marcharán con las estrellas de mando de cuerpo de la carta.
+
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
+44942510: Esta vez no pongas en marcha <b>ninguna</b>: pulsa <b>Hecho</b> sin hacer clic en ninguna unidad. Las estrellas sin usar roban una carta de Táctico al
+
+# say: the end of the turn.
+1d92604b: final del turno.
+
+# done: The battle log notes the unused stars.
+06721c1f: El registro de batalla anota las estrellas sin usar.
+
+# say: Move as you like, then finish movement and combat.
+67d32cb7: Mueve como quieras y luego termina el movimiento y el combate.
+
+# say: The end of turn window, as in any game with Tactician cards: keep Hasty Square and press <b>Draw and end turn</b>.
+7d2555e0: La ventana de fin de turno, como en cualquier partida con cartas de Táctico: guarda Cuadro apresurado y pulsa <b>Robar y terminar turno</b>.
+
+# done: Two Tactician cards come in: one for the Scout card, one for the unused stars. (With Élan both sides draw one.)
+63f82df4: Llegan dos cartas de Táctico: una por la carta de Exploración y otra por las estrellas sin usar. (Con Élan ambos bandos roban una.)
+
+# say: Scout Center also draws two Command cards: click the one to <b>keep</b>.
+3ab4b2df: Exploración centro también roba dos cartas de mando: haz clic en la que quieras <b>conservar</b>.
+
+# say: Play the turn again with <b>Scout Left Flank</b> from your hand, march no units with its stars, and end the turn
+b6ac6637: Juega el turno otra vez con <b>Exploración flanco izquierdo</b> de tu mano, no pongas en marcha ninguna unidad con sus estrellas y termina el turno
+
+# say: holding <b>3</b> Tactician cards.
+5f54df89: con <b>3</b> cartas de Táctico.
+
+# hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
+2feba998: Da orden a 1 unidad con Exploración flanco izquierdo y luego pulsa Hecho cuando el módulo pida unidades para la marcha.
+
+# hint: Finish movement and combat, then press Draw and end turn.
+68a3676b: Termina el movimiento y el combate, y luego pulsa Robar y terminar turno.
+
+# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
+7666515e: En EPIC, una estrella que no necesitas para una marcha es una carta de Táctico en la mano.
