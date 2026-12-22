@@ -5,6 +5,8 @@ Next (not yet released) - Allan's first notes
   so they are no longer cut off with larger fonts or in other languages (Allan: "Group by" read "Group").
 - A battle of Day 1 seen before Christmas Eve's lessons are done now says it opens once those lessons are finished,
   rather than after a game of the day before (Allan, 11 languages).
+- Cards and orders lesson: the click-through step says plainly that one click ends the ordering and picks the unit
+  up to move (Allan).
 
 0.1.491 (22 Dec 2026) - Finished games count in the 12 Days; a square no longer stops the orders being given for you
 - 12 Days: a finished game now counts as soon as it ends. Before, it counted only if Score… was pressed in the game-over
