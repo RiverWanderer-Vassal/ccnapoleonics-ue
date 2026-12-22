@@ -705,7 +705,7 @@ public final class V4Replay {
       if (h != null && h[1] > 0 && h[0] > h[1]) { for (int i = h[1]; i < h[0]; i++) dice.pollFirst(); segs.pollFirst(); excess += h[0] - h[1]; h = segs.peekFirst(); }   // the last roll's dice beyond what the rules gave it: discounted
       rollLeft = h == null ? -1 : h[0] - h[1];
     };
-    g.steerCard = () -> wantCards.pollFirst();
+    g.steerCard = () -> { Card w = wantCards.pollFirst(); if (System.getProperty("v4.dealdbg") != null) System.out.println("      steerCard " + w + " left " + wantCards.size()); return w; };
     g.steerTac = () -> { Tactician w = wantTacs.pollFirst(); if (System.getProperty("v4.tacdbg") != null) System.out.println("      steerTac " + w + " left " + wantTacs); return w; };
     if (log.epic) g.steerTacFor = sd -> { Deque<Tactician> q = sideTacs.get(sd); Tactician w = q != null && !q.isEmpty() ? q.pollFirst() : wantTacs.pollFirst(); if (System.getProperty("v4.tacdbg") != null) System.out.println("      steerTac " + sd + " " + w + " left " + wantTacs + " " + sideTacs); return w; };
     g.steerHandCard = hand -> { for (Iterator<Card> it = handPicks.iterator(); it.hasNext(); ) { Card c = it.next(); if (hand.contains(c)) { it.remove(); return c; } } return null; };
@@ -735,10 +735,15 @@ public final class V4Replay {
       if (dealStep > 0) before = dealStep;
     }
     for (Side s : Side.values()) {
+      int w0 = wantCards.size();
       for (String c : log.handAt(v4side(s), before)) if (c.startsWith("C:")) { Card k = card(c.substring(2)); if (k != null) wantCards.add(k); }
       // (a card the deal gave and the side discarded before its first card, Napoleon's extra card: dealt too)
       int first = turns.isEmpty() ? before : turns.get(0).cardStep > 0 ? turns.get(0).cardStep : turns.get(0).to;
       if (!turns.isEmpty() && turns.get(0).from - 1 <= before) for (V4Turns.CardMove c : log.cards) if (c.step <= Math.min(before, first) && c.cardType.equals("Command") && v4side(s).equals(V4Turns.handSide(c.fromMap)) && c.toDeck != null && c.toDeck.contains("Discard")) { Card k = card(c.name); if (k != null) wantCards.add(k); }
+      // (a log dealing Napoleon's side its plain hand is read without the Iconic Commander, else the extra card comes off
+      // the Courier Rack's deal: Ligny, 4.0.0a18)
+      Integer hand = sc.cards.get(s);
+      if (log.epic && "NAPOLEON".equals(sc.iconic.get(s)) && hand != null && wantCards.size() - w0 == hand && !sc.deal.containsKey(s)) conv.options.add(Game.ICONIC_OFF + "NAPOLEON");
     }
     if (log.epic) for (String c : log.rackAt(before)) { Card k = card(c.substring(2)); if (k != null) wantCards.add(k); }   // Epic: the Courier Rack, dealt after the hands
     if (System.getProperty("v4.dealdbg") != null) System.out.println("    deal at " + before + ": " + wantCards + " rack " + log.rackAt(before));
@@ -771,7 +776,7 @@ public final class V4Replay {
       g.apply(new Action(Action.Type.CONCEDE, args.toArray(new String[0])));
     } else g.start(conv.options);   // (a game that deals after its pre-battle steps takes the rest of the queues then)
     // pre-battle steps (Mother Russia and the like): answered as passively as the rules allow
-    for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = dealDiscard(g.decision()); if (a == null) a = motherRussia(g.decision(), mrAt); if (a == null) a = guerrillaSection(g.decision()); if (a == null) a = passive(g.decision()); if (a == null || !tryApply(a)) break; }
+    for (int k = 0; k < 200 && g.decision() != null && g.decision().kind != Decision.Kind.PLAY_CARD && g.phase() != Game.Phase.OVER; k++) { Action a = dealDiscard(g.decision()); if (a == null) a = motherRussia(g.decision(), mrAt); if (a == null) a = guerrillaSection(g.decision()); if (a == null) a = passive(g.decision()); if (System.getProperty("v4.dealdbg") != null) System.out.println("      pre-battle " + g.decision().kind + " " + (g.decision().msg == null ? "" : g.decision().msg.key) + " " + g.decision().side + " -> " + a); if (a == null || !tryApply(a)) break; }
     if (dealStep > 0 && !turns.isEmpty()) before = turns.get(0).cardStep > 0 ? turns.get(0).cardStep - 1 : before;   // (the hands once the deal's discards are made)
     // a room's game under way: the position brought over whole, as the room's game has it (units, banners, hands, the
     // discard pile and so the draw deck, the side on turn), so the cards drawn from here on are cards v4's deck holds
@@ -785,6 +790,7 @@ public final class V4Replay {
         if (!tryApply(new Action(Action.Type.PLAY_CARD, joinCard.name()))) note("joined: the card " + joinCard.title + " could not be played");
       }
     }
+    if (System.getProperty("v4.dealdbg") != null) System.out.println("    dealt: TOP " + g.hand(Side.TOP) + " BOTTOM " + g.hand(Side.BOTTOM) + (log.epic ? " rack " + g.rack() : "") + " options " + conv.options);
     syncUnits(before, "opening");
     boolean dealt = false; for (Side sd : Side.values()) dealt |= !g.hand(sd).isEmpty();
     if (dealt) { wantCards.clear(); wantTacs.clear(); sideTacs.clear(); syncHands(before); }
@@ -1554,7 +1560,8 @@ public final class V4Replay {
   }
   /** Epic v4: the side on turn dropped a Tactician card's marker on this unit in the turn's move phase. */
   boolean tacMarked(Turn t, V4Turns.Unit u) {
-    for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY && tacOf(e) != null && sideOf(e.side) == t.side && e.step < t.moveEnd)
+    // (not Short Supply: its marker goes on the unit it sends back, which takes no order: Möckern, 22 Dec 2026)
+    for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY && tacOf(e) != null && tacOf(e) != Tactician.SHORT_SUPPLY && sideOf(e.side) == t.side && e.step < t.moveEnd)
       for (int[] mk : log.tacMarks) if (mk[0] > e.step && mk[0] <= e.step + 6) { Hex h = u.hexAt(mk[0]); if (h != null && h.c == mk[1] && h.r == mk[2]) return true; }
     return false;
   }
@@ -1671,6 +1678,8 @@ public final class V4Replay {
     Hex from = u.hexAt(t.from - 1), end = u.hexAt(t.moveEnd);
     if (p.isLeader()) { int dm = defaultMoveStep(t, p, null); if (dm > 0 && dm <= t.moveEnd) end = u.hexAt(dm - 1); }   // a Tactician card's default action moves him, not an order
     boolean moved = from != null && (end != null ? !from.equals(end) : exits(t, p));
+    // already where the log ends it, moved before the orders (Short Supply on the side's own unit: Möckern, 22 Dec 2026)
+    if (moved && !p.isLeader() && !p.ordered && end != null && end.equals(p.hex)) moved = false;
     boolean attacked = false;
     for (Fight f : t.fights) if (f.attack.hex != null && !f.bonus && f.attack.hex.equals(u.hexAt(f.from)) && !p.isLeader()) attacked = true;
     for (Fight f : t.fights) for (V4Turns.Ev ca : f.cas) { /* combined arms: named only */ if (!p.isLeader() && end != null && nameMatches(p, ca.what) && (ca.strength <= 0 || u.strengthAt(f.from) == ca.strength) && caSees(t, f, ca, p, end)) attacked |= adjacentTo(end, f.target); }

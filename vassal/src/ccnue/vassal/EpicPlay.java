@@ -609,8 +609,6 @@ public class EpicPlay extends V4Play {
   /** A Tactician card the UE game drew that Epic v4's turn end did not deal: the hand's Special Actions "Draw Tactician
    *  card" (the menu Epic v4 gives for scenario rules and corrections). */
   @Override void tacticianDrawsLeft(Map<Side, List<Tactician>> before) throws Exception {
-    // the turn end's own deal can still be on its way to the hand (Ligny, 22 Dec 2026: a second card drawn): wait for it
-    for (int i = 0; i < 8 && Arrays.stream(Side.values()).anyMatch(x -> !tacMissing(x).isEmpty()); i++) waitQuiet(250);
     for (Side s : Side.values()) for (Tactician t : tacMissing(s)) {
       Deck d = deck(tacDeck); boolean held = false;
       if (d != null) for (int i = 0; i < d.getPieceCount(); i++) if (norm(name(d.getPieceAt(i))).equals(norm(t.title))) held = true;
@@ -913,7 +911,7 @@ public class EpicPlay extends V4Play {
       else problem("the Scout's other card is not in the UE discard pile (" + other + ")");
     }
     cmd.addAll(names(rackGained));   // v4 refills the Courier Rack after the draws
-    if (!cmd.isEmpty()) steerStream(cmdDeck, cmd);   // as one stream: v4 draws the rack's three after a single shuffle
+    int cmdHand = cmd.size() - rackGained.size();   // (the hand's draws; the rack is refilled after the Tactician draws)
     List<String> tac = new ArrayList<>(tacNames(tacGained)), otherTac = tacNames(tacMissing(s.other()));
     if (!otherTac.isEmpty() && !tac.isEmpty()) {
       // Élan deals both sides one: Epic v4 deals the cards' own Tactician draws, then Élan's, the French's then the
@@ -923,9 +921,10 @@ public class EpicPlay extends V4Play {
       if (stars == 0) stars = Math.min(starsUnusedBy.size(), tac.size());   // (the in-lieu draws logged in the step that declined the stars)
       int cut = Math.max(0, tac.size() - stars);
       List<String> own = new ArrayList<>(tac.subList(0, cut)), after = new ArrayList<>(tac.subList(cut, tac.size()));
-      // Élan's own stars unused: Epic v4 keeps one end-of-turn flag a card zone, and Élan's close-out takes its zone's,
-      // so it draws nothing in lieu of them (Ligny, 22 Dec 2026): drawn from the hand below (tacticianDrawsLeft)
-      if (starsUnusedBy.size() == after.size()) for (int i = after.size() - 1; i >= 0; i--) if (starsUnusedBy.get(i) == Card.ELAN) { debug("in lieu of Élan's stars: " + after.get(i) + " from the hand"); after.remove(i); }
+      // Élan's own stars unused beside a Scout: Epic v4 draws nothing in lieu of them (Ligny, 22 Dec 2026; beside other
+      // cards it does: Raab, Laon, Friedland, Medellín): drawn from the hand below (tacticianDrawsLeft)
+      Card hc = handEnd != null ? handEnd : handCard, rc = rackEnd != null ? rackEnd : rackCard, beside = hc == Card.ELAN ? rc : hc;
+      if (starsUnusedBy.size() == after.size() && beside != null && beside.isScout()) for (int i = after.size() - 1; i >= 0; i--) if (starsUnusedBy.get(i) == Card.ELAN) { debug("in lieu of Élan's stars: " + after.get(i) + " from the hand"); after.remove(i); }
       // the UE game drew in card order (a hand card's own Tactician draw before an Élan on the rack); Epic v4 draws every
       // card's own draw first (Draw1TacticianCardActions: Austerlitz, Leadership then Élan) and deals Élan's in its close
       // out (DrawElanCiC: French, then Allies)
@@ -939,7 +938,10 @@ public class EpicPlay extends V4Play {
       if ("French".equals(v4side.get(s))) { tac.addAll(ownElan); tac.addAll(otherTac); } else { tac.addAll(otherTac); tac.addAll(ownElan); }
     } else tac.addAll(otherTac);
     for (int i = 0; i < zoneDrawLost && !tac.isEmpty() && otherTac.isEmpty(); i++) tac.remove(0);   // drawn below (tacticianDrawsLeft)
-    if (!tac.isEmpty()) steerStream(tacDeck, tac);
+    // as one stream: v4 draws the rack's three after a single shuffle. The rack's part waits for the Tactician draws, which
+    // come between: both decks can hold as many cards then, and a shuffle does not say which deck it is (Ligny, 22 Dec 2026)
+    if (!cmd.isEmpty()) steerStream(cmdDeck, cmd, tac.isEmpty() ? -1 : cmdHand, tacDeck);
+    if (!tac.isEmpty()) steerStream(tacDeck, tac);   // (after the Command stream, which a shuffle tries first)
     debug("tactician draws: own " + tacNames(tacGained) + ", other " + otherTac + ", in order " + tac + " (stars unused by " + starsUnusedBy + ")");
     debug("turn end of " + v4side.get(s) + ": draws " + gained + " + " + tacGained + ", rack " + rackNow);
     pressTip(handMap(s), "End current turn");

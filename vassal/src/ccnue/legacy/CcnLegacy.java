@@ -282,6 +282,8 @@ public final class CcnLegacy {
     if (!"BASE".equals(deck) && !sc.baseDeckOnly) r.options.add("DECK:" + deck);
     // Epic v4's Iconic Commander (Napoleon: a card more in the deal, Scout keeps both; Kutuzov): the UE option
     if (epic(s) && !sc.iconic.isEmpty() && ("true".equals(s.globals.get("isNapoleon")) || "true".equals(s.globals.get("isKutusov")))) r.options.add("ICONIC");
+    // (UE's new games always have them; Epic v4 asks for Napoleon and Kutuzov in its Scenario Options)
+    if (epic(s)) for (String ic : sc.iconic.values()) if (ic.equals("NAPOLEON") && !"true".equals(s.globals.get("isNapoleon")) || ic.equals("KUTUZOV") && !"true".equals(s.globals.get("isKutusov"))) r.options.add(Game.ICONIC_OFF + ic);
     if ("BASE".equals(deck) && tacs) r.report.add(I18n.t("ui.legacy.r.tacsBase", cmd));
     r.report.add(I18n.t("ui.legacy.r.deck", I18n.t("BASE".equals(deck) ? "ui.legacy.r.deckBase" : "ui.legacy.r.deck" + deck.substring(3)), cmd));
 

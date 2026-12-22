@@ -196,7 +196,7 @@ public class V4Play {
         Deck de = deck(e.getKey()); if (de == null || de.getPieceCount() != bound) continue;
         List<String> w = (List<String>) e.getValue()[0]; int drawn = (Integer) e.getValue()[1] - bound;
         if (drawn < 0) { drawn = streamDrawn(de, w); e.getValue()[1] = bound + drawn; }   // the deck grew: a reshuffle
-        if (drawn >= w.size()) continue;
+        if (drawn >= w.size() || streamHeld(e.getValue(), drawn, bound)) continue;
         plan(de, w.subList(drawn, w.size()));
         if (DEBUG) say.println("  . streamed " + e.getKey() + " " + w.subList(drawn, w.size()) + " at " + bound);
         break;
@@ -952,7 +952,11 @@ public class V4Play {
       if (want == shown) continue;
       as(p.side);
       GamePiece v = byId(id);
-      key(v, "Order");
+      // a Leader ordered to detach from an unordered unit: Epic v4's "Detach Leader", as its tip says ("Order" on a Leader
+      // marks the unit he is with as well: Möckern, 22 Dec 2026)
+      Piece with = p.isLeader() ? g.unitAt(p.hex) : null;
+      if (want && with != null && !with.ordered && keyNamed(v, "Detach Leader") != null) key(v, "Detach Leader");
+      else key(v, "Order");
       if (want && p.march) marchMark(p, v);
       if (want) shownOrdered.add(p.id); else shownOrdered.remove(p.id);
     }
@@ -1453,10 +1457,22 @@ public class V4Play {
   void steerDraw(String deck, List<String> wanted) { rng.draws.add(new Object[] { deck, new ArrayList<>(wanted) }); }
   /** Steers every draw from this deck until these cards are dealt, in this order (a button that deals several hands
    *  and shuffles between them). */
-  void steerStream(String deck, List<String> wanted) {
+  void steerStream(String deck, List<String> wanted) { steerStream(deck, wanted, -1, null); }
+  /** As above, the cards from the hold-th on only once the other deck's stream is dealt (-1: no hold). */
+  void steerStream(String deck, List<String> wanted, int hold, String after) {
     Deck d = deck(deck);
     if (d == null) { problem("v4 has no deck " + deck); return; }
-    rng.streams.put(deck, new Object[] { new ArrayList<>(wanted), d.getPieceCount() });
+    rng.streams.put(deck, new Object[] { new ArrayList<>(wanted), d.getPieceCount(), hold, after });
+  }
+  /** A stream held until another deck's stream is dealt, while that deck holds as many cards as this shuffle's (else the
+   *  shuffle can only be this deck's: Epic v4 may leave a Tactician draw to the hand). */
+  @SuppressWarnings("unchecked")
+  boolean streamHeld(Object[] st, int drawn, int bound) {
+    if (st.length < 4 || st[3] == null || (Integer) st[2] < 0 || drawn < (Integer) st[2]) return false;
+    Object[] o = rng.streams.get((String) st[3]); Deck od = o == null ? null : deck((String) st[3]);
+    if (o == null || od == null || od.getPieceCount() != bound) return false;
+    int d = (Integer) o[1] - od.getPieceCount();
+    return d >= 0 && d < ((List<String>) o[0]).size();
   }
   /** How many of a stream's cards are dealt: the first k whose rest the deck still holds (a reshuffle, as Epic v4's
    *  Élan, brings the discards back into the deck between the draws, so the deck's size says nothing). */

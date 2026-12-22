@@ -1488,7 +1488,7 @@ public final class Game {
     else if (option(GrandBattle.GB1) && Epic.on(this)) log("log.optED1");
     if (option(GrandBattle.ED1_DICE)) log("log.optED1Dice");
     if (option(GrandBattle.ED1_TACTIC)) log("log.optED1Tactic");
-    if (option(ICONIC)) for (Side s : Side.values()) { String ic = scenario.iconic.get(s); if (ic != null) log("log.iconic." + ic, s); if (!"BLUCHER".equals(ic) && iconic(s, "BLUCHER")) log("log.iconic.BLUCHER", s); }
+    if (option(ICONIC)) for (Side s : Side.values()) { String ic = scenario.iconic.get(s); if (ic != null && !option(ICONIC_OFF + ic)) log("log.iconic." + ic, s); if (!"BLUCHER".equals(ic) && iconic(s, "BLUCHER")) log("log.iconic.BLUCHER", s); }
     for (int i = 0; i < scenario.specialRules.size(); i++) log("log.specialRule", Msg.k("@scen.rule." + (i + 1)));
     if (players() > 2) { log("log.teamGuide", tablePlayers()); if (option(HISTORICAL_COMMAND)) log("log.teamHistorical"); }
     active = scenario.first; turn = 1;
@@ -1549,9 +1549,12 @@ public final class Game {
   static final String GUSEC = "GUSEC";
   /** Iconic Commanders (Grand Battles rule book 2025, section 6), from the scenario's iconic: lines: games from 0.1.74. */
   static final String ICONIC = "ICONIC";
+  /** ICONIC_OFF:NAPOLEON, ICONIC_OFF:KUTUZOV: that Iconic Commander left out (a classic log whose Scenario Options leave
+   *  him off: Epic v4's isNapoleon, isKutusov). */
+  public static final String ICONIC_OFF = "ICONIC_OFF:";
   /** Side s's Commander in Chief is this Iconic Commander (NAPOLEON, WELLINGTON, BLUCHER, ARCHDUKE, KUTUZOV). */
   boolean iconic(Side s, String who) {
-    if (s == null || !option(ICONIC)) return false;
+    if (s == null || !option(ICONIC) || option(ICONIC_OFF + who)) return false;
     if (who.equals(scenario.iconic.get(s))) return true;
     return who.equals("BLUCHER") && option(Community.BLUCHER_WL) && scenario.hasNation(s, "PRUSSIAN");   // GX02: Blücher beside Wellington (Community)
   }
