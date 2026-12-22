@@ -76,6 +76,31 @@ public final class LessonTest {
       LessonGame s3 = new LessonGame(l);
       check(s3.signal("map.fit") == LessonGame.Result.REFUSED && s3.step == 0, "module-05b: what the practice does not wait for leaves the first step as it is");
     }
+    // #152 (0.1.485): a scripted step done, the next step's action taken before Next (the battle back's Continue in
+    // "Battles, dice and retreats") moves the lesson on to that step and is taken, in every lesson where it can happen
+    int early = 0; List<String> refusedEarly = new ArrayList<>();
+    for (String id : ids) {
+      Lesson l = Lesson.parse(new String(Files.readAllBytes(dir.resolve(id + ".txt")), "UTF-8"));
+      LessonGame lg = new LessonGame(l); if (lg.game == null) continue;
+      for (int si = 0; si + 1 < l.steps.size(); si++) {
+        Lesson.Step st = l.steps.get(si), nx = l.steps.get(si + 1);
+        int guard = 0;
+        while (!lg.canNext() && guard++ < 50 && lg.line < st.lines.size()) {
+          Lesson.Line ln = st.lines.get(lg.line); Action pick = null;
+          for (Action c : lg.candidates()) { for (String p : ln.alternatives) if (Lesson.matches(c.core(), lg.resolve(p))) { pick = c; break; } if (pick != null) break; }
+          if (pick == null || lg.act(pick) == LessonGame.Result.REFUSED) break;
+        }
+        if (!lg.canNext() || st.isFree() || nx.lines.isEmpty() || nx.lines.get(0).auto) { if (lg.canNext()) lg.next(); else break; continue; }
+        Action pick = null;
+        for (Action c : lg.candidates()) { for (String p : nx.lines.get(0).alternatives) if (Lesson.matches(c.core(), lg.resolve(p))) { pick = c; break; } if (pick != null) break; }
+        if (pick == null) { lg.next(); continue; }
+        LessonGame.Result r = lg.act(pick);
+        if (r == LessonGame.Result.REFUSED || lg.step != si + 1) refusedEarly.add(id + " step " + (si + 2));
+        else early++;
+        break;   // one per lesson: the rest of the lesson goes on from the next step
+      }
+    }
+    check(refusedEarly.isEmpty() && early > 5, "#152: the next step's action before Next moves the lesson on (" + early + " lessons)" + (refusedEarly.isEmpty() ? "" : " — refused " + refusedEarly));
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }

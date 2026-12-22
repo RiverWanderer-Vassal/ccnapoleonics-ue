@@ -945,14 +945,16 @@ public final class ScenarioBrowser extends JPanel {
         @Override public void mouseEntered(java.awt.event.MouseEvent e) { zoomCard(c, k); }
         @Override public void mouseExited(java.awt.event.MouseEvent e) { Magnifier.hide(); }
       });
-      c.addActionListener(e -> { if (customEmpty()) faceChoice.setSelectedIndex(1); else refreshThumbs(); });
+      c.addActionListener(e -> { if (customEmpty()) faceChoice.setSelectedIndex(1); else refreshThumbs(); Coach.signal("browser.faces.swap"); });   // a card ticked in Custom (faces-02 try, #154)
       JPanel tile = new JPanel(new FlowLayout(FlowLayout.LEFT, 2, 0)) { @Override public void setVisible(boolean v) { super.setVisible(v); } };
       name.addMouseListener(thumb.getMouseListeners()[0]);
       tile.setOpaque(false); tile.add(c); tile.add(thumb); tile.add(name); swapTiles[i] = tile;
     }
     deckChoice.setSelectedIndex(Math.max(0, Math.min(2, defaultDeck))); faceChoice.setSelectedIndex(Math.max(0, Math.min(1, defaultFaces)));
     deckChoice.addActionListener(e -> { deckChanged(); Coach.signal("browser.deck"); }); deckChoice.setName("coach.browser.deck");   // the GM&T course's anchor
-    faceChoice.addActionListener(e -> { deckChanged(); if (faceChoice.getSelectedIndex() != 1) Coach.signal("browser.faces"); });
+    // the lessons: a face chosen (Updated Design, Custom), or Classic chosen again (#154, 0.1.488: Finish stayed grey when
+    // the try's "set it back to Classic" was done, as Classic sent no signal)
+    faceChoice.addActionListener(e -> { deckChanged(); Coach.signal(faceChoice.getSelectedIndex() != 1 ? "browser.faces" : "browser.faces.classic"); });
     faceChoice.setName("coach.browser.faces");   // the card faces lesson's anchor
     // the face's meaning, wrapped to the box (Mark, 11 Nov 2026: "'As published' truncates"), then the changed cards on
     // the line under it: the meaning says what they are, so they have no heading of their own ("Updated cards (redundant?)")

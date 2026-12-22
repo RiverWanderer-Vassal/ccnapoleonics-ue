@@ -27,6 +27,6 @@ try:
 say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
 say: Settings.
 point: name:coach.browser.faces
-goal: seen browser.faces
+goal: seen browser.faces.classic
 hint: The Card faces list is under the Command deck list, in the Cards box.
 success: You can play the designer's updated Short Supply in any battle.

@@ -24,6 +24,6 @@ todo: Choose <b>Custom</b> in the Card faces list.
 try:
 say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
 point: name:coach.browser.faces
-goal: seen browser.faces
+goal: seen browser.faces.swap
 hint: The Card faces list is under the Command deck list, in the Cards box.
 success: Classic, Updated Design or your own mix: the cards play as their faces say.
