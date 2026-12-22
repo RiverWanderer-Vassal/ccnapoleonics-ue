@@ -1,3 +1,16 @@
+0.1.487 (22 Dec 2026) - Paper Strength marker; round counters at their true size
+- Paper Strength (Mark: "the PS block is just an extra block. The unit needs to be marked with a PS marker"): a Russian
+  unit that gets its missing fourth block (Mother Russia, a Paper Strength upgrade, the scenario) has an ordinary block
+  and carries the round Paper Strength counter, so you can see it may be restored to four blocks, not three. With the
+  Suvorov variant the same counter marks the Line and Light Infantry with the extra melee or ranged combat die (it
+  replaces the small "PS" box). The battle log says "gains its missing block" and "takes the Paper Strength marker".
+- The Mother Russia lesson no longer says the extra block is lost first or worth no Victory Banner: it never was.
+- The counter lies flat on the board, out of the way: in a clear spot of the unit's hex where it shows whole, beside a
+  Square counter, never behind a block; in perspective when the battlefield is tilted (Conscript counters too).
+- Round counters at GMT's 3/4" size (Mark: "the conscript counter, Spanish Guerilla and Battalion Mass are all the same
+  size of the PS counter ... as is the +1 counter for Iconic Austrian Commander"): Conscript, Paper Strength, Battalion
+  Mass, Guerrilla and the Archduke's Hungarian +1, which is now a round counter placed like the others.
+
 0.1.486 (22 Dec 2026) - Community rules named and readable
 - Choosing a battle in the scenario browser (not in a lesson) names the Community rules it can add, e.g. The Grumblers
   where the French field the Old Guard, the Spanish Late War and Russian Suvorov variants, Dispatches, the Borodino and
