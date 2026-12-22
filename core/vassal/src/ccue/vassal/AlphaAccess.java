@@ -89,6 +89,7 @@ public final class AlphaAccess {
       { "ui.alpha.d.stateAfter", "Opens when the day before is done" },
       { "ui.alpha.d.course", "The \"Using the module\" course ({0} lessons)" },
       { "ui.alpha.d.join", "Join a game" },
+      { "ui.alpha.d.lessons", "Lessons:" },
       { "ui.alpha.d.soon", "any moment now" },
       { "ui.alpha.d.inDays", "in {0} d {1} h" },
       { "ui.alpha.d.inHours", "in {0} h {1} min" },
@@ -140,6 +141,15 @@ public final class AlphaAccess {
     default Runnable join() { return null; }
     /** The Join button's words in the game's language, or null for ui.alpha.d.join. */
     default String joinLabel() { return null; }
+    /** The lessons a day brings besides its battles, in order: { id, title, "done" or "" } each, or null (v0.112.0; Mark,
+     *  22 Dec 2026: "I do not see lessons available in the 12 days panel beyond christmas eve"). day: 1 for the first day. */
+    default java.util.List<String[]> dayLessons(int day) { return null; }
+    /** Whether this player may open a lesson of a day not open yet (a tester with a code), so its link works. */
+    default boolean lessonsAhead() { return false; }
+    /** Opens one lesson. */
+    default void openLesson(String id) { }
+    /** The heading over a day's lessons in the game's language, or null for ui.alpha.d.lessons. */
+    default String lessonsHeading() { return null; }
   }
   /** The game's side of the days window (set with {@link #days}), or null. */
   public static volatile DaysHost daysHost;

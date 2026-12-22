@@ -4607,6 +4607,7 @@
  "ui.alpha.langHow": "用中文玩：打开模块的 {0}，在“一般” › “语言”（General › Language）中选择中文，然后重新启动 Vassal。问题报告请用英文填写。",
  "ui.alpha.lessons": "课程",
  "ui.alpha.lessonsTip": "按“12 天”的顺序排列的课程",
+ "ui.alpha.dayLessons": "课程：",
  "ui.train.title": "先上课",
  "ui.train.intro": "这场战役用到 Alpha 测试先教的内容。请先完成这些课程，再开始：",
  "ui.train.introFull": "这些课程讲解这场战役用到的内容。可以先学，也可以现在就玩：",

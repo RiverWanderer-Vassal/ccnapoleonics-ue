@@ -4607,6 +4607,7 @@
  "ui.alpha.langHow": "Um auf Deutsch zu spielen: Öffne im Modul {0}, dann Allgemein › Sprache (General › Language), wähle Deutsch und starte Vassal neu. Fehlerberichte bitte auf Englisch.",
  "ui.alpha.lessons": "Lektionen",
  "ui.alpha.lessonsTip": "Die Lektionen in der Reihenfolge der 12 Tage",
+ "ui.alpha.dayLessons": "Lektionen:",
  "ui.train.title": "Erst die Lektionen",
  "ui.train.intro": "Diese Schlacht nutzt Dinge, die die Alpha zuerst lehrt. Nimm diese Lektionen, dann starte sie:",
  "ui.train.introFull": "Diese Lektionen lehren, was diese Schlacht nutzt. Nimm sie zuerst oder spiele jetzt:",

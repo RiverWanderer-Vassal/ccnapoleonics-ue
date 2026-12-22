@@ -262,6 +262,20 @@ final class AlphaDaysWindow {
       if (x.open && host != null) { JButton b = link(label, textW()); b.setToolTipText(t("ui.alpha.d.playTip", name(code))); b.addActionListener(e -> { dialog.dispose(); host.play(code); }); p.add(b); }
       else { JLabel l = new JLabel(wrap(label, textW())); l.setForeground(x.open ? INK : GREY); l.setFont(l.getFont().deriveFont(12f)); p.add(l); }
     }
+    // the day's own lessons (v0.112.0): a link each while the day is open (or ahead, for a tester with a code)
+    java.util.List<String[]> ls = host == null || i == 0 ? null : host.dayLessons(i);
+    if (ls != null && !ls.isEmpty()) {
+      p.add(Box.createVerticalStrut(4));
+      String h = host.lessonsHeading();
+      JLabel lh = new JLabel(wrap(h == null ? t("ui.alpha.d.lessons") : h, textW())); lh.setForeground(x.open ? INK : GREY); lh.setFont(lh.getFont().deriveFont(Font.BOLD, 12f)); p.add(lh);
+      boolean can = x.open || host.lessonsAhead();
+      for (String[] l : ls) {
+        if (l == null || l.length < 2) continue;
+        String label = (l.length > 2 && "done".equals(l[2]) ? "✓ " : "") + l[1];
+        if (can) { JButton b = link(label, textW()); b.addActionListener(e -> { dialog.dispose(); host.openLesson(l[0]); }); p.add(b); }
+        else { JLabel ll = new JLabel(wrap(label, textW())); ll.setForeground(GREY); ll.setFont(ll.getFont().deriveFont(12f)); p.add(ll); }
+      }
+    }
     p.add(Box.createVerticalGlue());
     return p;
   }

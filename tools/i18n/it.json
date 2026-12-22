@@ -4607,6 +4607,7 @@
  "ui.alpha.langHow": "Per giocare in italiano: apri {0} del modulo, poi Generale › Linguaggio (General › Language), scegli Italiano e riavvia Vassal. Scrivi le segnalazioni di problemi in inglese, per favore.",
  "ui.alpha.lessons": "Lezioni",
  "ui.alpha.lessonsTip": "Le lezioni, nell'ordine in cui arrivano nei 12 giorni",
+ "ui.alpha.dayLessons": "Lezioni:",
  "ui.train.title": "Prima le lezioni",
  "ui.train.intro": "Questa battaglia usa cose che l'alpha insegna prima. Segui queste lezioni, poi avviala:",
  "ui.train.introFull": "Queste lezioni insegnano ciò che usa questa battaglia. Seguile prima, o gioca ora:",

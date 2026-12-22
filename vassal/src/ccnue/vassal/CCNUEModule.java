@@ -279,6 +279,28 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // Join a game from the calendar (Mark, 21 Dec 2026: "I think we'll need a join button here")
     @Override public Runnable join() { return () -> { CCNUEModule m = getInstance(); if (m != null) m.joinGame(); }; }
     @Override public String joinLabel() { return I18n.t("ui.join.title"); }
+    // each day's tile lists the lessons it brings (Mark, 22 Dec 2026: "I do not see lessons available in the 12 days
+    // panel beyond christmas eve"; "for testing, i need to access them before the release")
+    @Override public List<String[]> dayLessons(int day) {
+      // the plan parses every scenario: once for the window's tiles, not once a tile
+      long now = System.currentTimeMillis();
+      if (plan == null || now - planAt > 5000) { plan = alphaDayPlan(); planAt = now; }
+      Set<String> before = new HashSet<>(); List<String> ids = null;
+      String want = I18n.t("ui.browser.dayN", day, ccnue.ui.ScenarioBrowser.DAY_DATES.getOrDefault(day, ""));
+      for (int i = 0; i < plan.size(); i++) {
+        if (i > 0 && plan.get(i).getKey().equals(want)) { ids = plan.get(i).getValue(); break; }
+        before.addAll(plan.get(i).getValue());
+      }
+      if (ids == null) return null;
+      CCNUEModule m = getInstance(); Set<String> done = m == null ? java.util.Collections.emptySet() : m.lessonsDone();
+      List<String[]> out = new ArrayList<>();
+      for (String id : ids) if (!before.contains(id)) out.add(new String[]{ id, ccnue.ui.Training.title(id), done.contains(id) ? "done" : "" });
+      return out;
+    }
+    private List<Map.Entry<String, List<String>>> plan; private long planAt;
+    @Override public boolean lessonsAhead() { return alphaTutorials(); }
+    @Override public void openLesson(String id) { CCNUEModule m = getInstance(); if (m != null) m.showTutorial(id); }
+    @Override public String lessonsHeading() { return I18n.t("ui.alpha.dayLessons"); }
     public void play(String code) {
       CCNUEModule m = getInstance(); if (m == null) return;
       ccnue.ui.ScenarioBrowser.presetScenario(code); m.browseFromFront();
