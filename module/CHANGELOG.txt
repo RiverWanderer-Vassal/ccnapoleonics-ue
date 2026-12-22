@@ -1,4 +1,22 @@
-0.1.492 (22 Dec 2026) - The game's questions are hard to miss; Allan's first notes
+0.1.494 (22 Dec 2026) - Lessons in your language; the answers in one fixed spot; the game's questions are hard to miss
+- Lessons in the module's language (Mark: "given that we are headlining multi-language support, lessons in the selected
+  language are pretty important"): all 30 lessons of the 12 Days in Danish, German, Spanish, French, Italian,
+  Japanese, Korean, Dutch, Polish and Chinese. A lesson, or a line of one, not yet translated shows in English.
+- 110 texts that showed in English in every language are now translated: the 12 Days window, Discord sign-in,
+  Report an issue and feedback, the computer opponent's step bar and the roll preview. The build now fails if a
+  language lacks a text.
+- Translations: game terms that could mislead are fixed in 10 languages (battle back no longer named after the
+  Counter-Attack card, Tactician cards named by their translated titles in prompts, one name each for the Command and
+  Scout cards).
+- The answers in one fixed spot (Updated look; Mark: "yes buttons should be in fixed locations"): the question strip
+  runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
+  button) always last, and the strip's height never changes in a game, so the battlefield never moves. A long question
+  is set a little smaller to stay in two lines. A red button just arrived in that spot ignores presses for half a second,
+  so a double click on the step before can't give something up. The Classic Vassal look is unchanged.
+- Settings, Game Display: "Answer buttons in the question strip", On the right (default) or On the left (left-handed),
+  which puts the way on first at the strip's left end.
+- Scout: the two cards are name buttons with a small face (the whole card on hover). French prompts lose their side
+  name like the other languages.
 - When the game stops for your answer (an attack on your unit, battle back, a Leader check, a retreat, take ground, the
   end of your turn, or your turn passed over by the other player), the cream strip's edge pulses gold, then stays gold
   until you answer: three pulses in your first 5 games, one after. Settings: "Draw my eye to the game's questions" (Yes,
