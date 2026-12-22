@@ -1,0 +1,58 @@
+# Lesson module-06 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Battles, dice and retreats
+32dd102c: Kampe, terninger og tilbagetog
+
+# rules: Using the module
+f7505ee2: Brug af modulet
+
+# say: Time to battle. Click your <b>Foot Artillery</b>: each target shows its number of dice. Click the British Line
+b5d381ba: Tid til kamp. Klik på dit <b>fodartilleri</b>: hvert mål viser sit antal terninger. Klik på det britiske
+
+# say: Infantry in front of your cavalry. Then <b>roll</b>: click the die on the target, or press <b>Ready: roll</b>.
+a22ac0b3: linjeinfanteri foran dit kavaleri. <b>Slå</b> så: klik på terningen på målet, eller tryk på <b>Klar: slå</b>.
+
+# done: The dice are shown on the battlefield, and the result is applied for you: blocks removed, flags counted.
+01ee0c34: Terningerne vises på slagmarken, og resultatet udføres for dig: klodser fjernet, flag talt.
+
+# say: Now a melee: click your Line Infantry, then the British Line Infantry beside it.
+6a45e15f: Nu en nærkamp: klik på dit linjeinfanteri og så på det britiske linjeinfanteri ved siden af.
+
+# done: The attack is set up but not rolled. Until the dice are rolled, <b>Cancel the attack</b> or the left curly arrow at the bottom right takes it back.
+4d40058f: Angrebet er sat op, men ikke slået. Indtil terningerne er slået, tager <b>Annullér angrebet</b> eller den venstre buede pil nederst til højre det tilbage.
+
+# say: Roll it.
+cc21df42: Slå.
+
+# done: The British unit held its hex, so it may battle back.
+3c3b1c8e: Den britiske enhed holdt sit felt, så den må kæmpe tilbage.
+
+# say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
+5dc873d0: Modulet stopper, før der slås for at kæmpe tilbage: tryk på <b>Fortsæt</b>, når du er klar til at se det.
+
+# done: Every roll is in the battle log, the record of the game kept beside the battlefield.
+926000fe: Hvert slag står i slagloggen, spillets protokol ved siden af slagmarken.
+
+# say: Attack with your Light Cavalry and roll.
+04f09a7f: Angrib med dit lette kavaleri, og slå.
+
+# say: Press <b>Continue</b> for the battle back.
+32f6069c: Tryk på <b>Fortsæt</b> for at kæmpe tilbage.
+
+# say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
+d4ef9957: Et flag mod dit kavaleri: de felter, det kan trække sig tilbage til, er oplyst. Klik på et. Er der kun én vej, trækker modulet enheden tilbage for dig.
+
+# done: The module also tells you when a flag may be ignored, and offers Take Ground and Breakthrough with buttons when a melee is won.
+cd642de0: Modulet fortæller også, når et flag må ignoreres, og tilbyder indtag terræn og gennembrud med knapper, når en nærkamp er vundet.
+
+# say: Nothing was left to battle, so combat ended by itself, and your turn with it. When units could still battle and you want to stop, press <b>Finish combat</b>.
+4cd11bf1: Der var intet tilbage at kæmpe mod, så kampfasen sluttede af sig selv og din tur med den. Kan enheder stadig kæmpe, og vil du stoppe, så tryk på <b>Afslut kamp</b>.
+
+# say: Battle again with all three units, and remove at least 2 British blocks in all.
+0d60d2f7: Kæmp igen med alle tre enheder, og fjern i alt mindst 2 britiske klodser.
+
+# hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
+29932fee: Skyd med fodartilleriet først: kavaleriet kan ikke angribe samme enhed, når et flag har skubbet den væk.
+
+# success: Click the unit, click the target, roll: every battle in the module works this way.
+3f70d9de: Klik på enheden, klik på målet, slå: hver kamp i modulet foregår sådan.

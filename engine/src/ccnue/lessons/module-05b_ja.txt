@@ -1,0 +1,70 @@
+# Lesson module-05b in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Moving your units
+4405cfed: ユニットの移動
+
+# rules: Using the module
+f7505ee2: モジュールの使い方
+
+# say: Attack Center is played and three units are <b>ordered</b>: the 2 Line Infantry and the Light Cavalry. Press
+be779bdc: 中央攻撃がプレイされ、3つのユニットが<b>命令済み</b>：戦列歩兵2つと軽騎兵。
+
+# say: <b>Next</b> to start moving them.
+cff6545a: <b>次へ</b>を押して移動を始める。
+
+# say: Click an ordered unit to <b>pick it up</b>: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
+d7692039: 命令済みのユニットをクリックして<b>持ち上げる</b>と、移動できるヘクスが光る。光ったヘクスをクリックするとユニットはそこへ行く。光ったヘクスへドラッグしても同じ。
+
+# todo: Click the Line Infantry unit on the left of the pair, then click a lit hex.
+d24890e7: 並んだ2つのうち左の戦列歩兵ユニットをクリックし、光ったヘクスをクリックする。
+
+# done: The unit stands on its new hex, still picked up: its move is not made yet.
+ccf4c650: ユニットは新しいヘクスにあり、まだ持ち上げたまま：移動はまだ確定していない。
+
+# say: Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
+cbbe7065: 考え直した？ ユニットを持ち上げている間は、別の光ったヘクスをクリックすればそこへ行く。出発したヘクスをクリックすれば元に戻る。
+
+# todo: Click a different lit hex for the same unit.
+964639af: 同じユニットで、別の光ったヘクスをクリックする。
+
+# done: You may do this as often as you like until the move is made.
+90a2a6bd: 移動が確定するまで、何度でもやり直せる。
+
+# say: A move is <b>made</b> when you pick up the next unit, or finish movement. The Light Cavalry may move up to 3 hexes: its lit hexes show exactly where.
+e1721b7b: 移動は、次のユニットを持ち上げるか移動を終えたときに<b>確定</b>する。軽騎兵は3ヘクスまで移動でき、光ったヘクスが行き先を正確に示す。
+
+# todo: Click the Light Cavalry, then click one of its lit hexes.
+0be3e15f: 軽騎兵をクリックし、光ったヘクスの1つをクリックする。
+
+# done: The Line Infantry's move is made. The cavalry is still picked up.
+b75d8cec: 戦列歩兵の移動が確定した。騎兵はまだ持ち上げたまま。
+
+# say: Press <b>◀ Back</b> or the <b>left curly arrow</b> at the bottom right to take your last action back.
+342bc674: <b>◀ 戻る</b>か、右下の<b>左向きの曲がった矢印</b>を押すと、直前のアクションを取り消せる。
+
+# todo: Press <b>◀ Back</b> or the left curly arrow. (If <b>◀ Back</b> is grey, pick up a unit and click a lit hex first.)
+f443ec85: <b>◀ 戻る</b>か左向きの曲がった矢印を押す。（<b>◀ 戻る</b>が灰色なら、先にユニットを持ち上げて光ったヘクスをクリックする。）
+
+# done: Each press takes back one more action, as far back as the last dice roll or card drawn: those stay. The right curly arrow puts an action back.
+b745511c: 押すたびにアクションを1つずつ取り消せる。ただし直前のダイスロールやカードの引きより前には戻れない：それらは残る。右向きの曲がった矢印でアクションをやり直せる。
+
+# say: Now move all three ordered units wherever you like. Then press <b>Finish movement</b>. A double-click on the unit you just moved does the same.
+d471552e: では、命令済みの3ユニットを好きな場所へ移動する。その後<b>移動終了</b>を押す。最後に動かしたユニットをダブルクリックしても同じ。
+
+# todo: Move the 2 Line Infantry units and the Light Cavalry, then press <b>Finish movement</b>.
+7ba2883b: 戦列歩兵ユニット2つと軽騎兵を移動し、<b>移動終了</b>を押す。
+
+# done: Movement is over. In a game you may finish movement with units left unmoved. Combat comes next: it has a lesson of its own.
+0b131ff1: 移動が終わった。ゲームでは、動かさないユニットを残して移動を終えてもよい。次は戦闘：専用のレッスンがある。
+
+# say: Once more, without the coach: move all three ordered units, then finish movement.
+eef903bc: もう一度、コーチなしで：命令済みの3ユニットを移動し、移動を終える。
+
+# hint: Click a unit, then a lit hex. Picking up the next unit makes the move.
+ae37fcc9: ユニットをクリックし、次に光ったヘクスをクリック。次のユニットを持ち上げると移動が確定する。
+
+# hint: The last unit's move is made when you press <b>Finish movement</b>.
+20e8bbc2: 最後のユニットの移動は、<b>移動終了</b>を押したときに確定する。
+
+# success: That is moving in the module: pick up, place, change your mind, finish.
+4b1d314c: これがモジュールでの移動：持ち上げ、置き、考え直し、終える。

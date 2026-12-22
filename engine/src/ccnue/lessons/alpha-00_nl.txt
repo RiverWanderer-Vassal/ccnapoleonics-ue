@@ -1,0 +1,58 @@
+# Lesson alpha-00 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: The 12 Days of Christmas
+6d5db418: De 12 kerstdagen
+
+# rules: Using the module
+f7505ee2: De module gebruiken
+
+# say: Welcome to the <b>12 Days of Christmas</b> trial. Christmas Eve is for these lessons. From Christmas Day, each
+90de595f: Welkom bij de proef van de <b>12 kerstdagen</b>. Kerstavond is voor deze lessen. Vanaf eerste kerstdag
+
+# say: day opens a game box, from the Base Game to the Grand Battles, with a Community battle for the same army. From
+3b7b3eb8: opent elke dag een speldoos, van het basisspel tot de Grand Battles, met een Community-slag voor hetzelfde leger. Vanaf
+
+# say: the ninth day come Community battles from every designer.
+d775cacb: de negende dag komen er Community-slagen van alle ontwerpers.
+
+# say: Each day opens at midnight in Lapland (10 pm the evening before in the UK), once you have finished a battle of
+a524c096: Elke dag opent om middernacht in Lapland (22.00 uur de avond ervoor in het VK), zodra je een slag van
+
+# say: the day before. Missed a day? Each battle you finish opens the next one, so you can catch up.
+6a7a8413: de dag ervoor hebt uitgespeeld. Een dag gemist? Elke slag die je uitspeelt, opent de volgende, dus je kunt inhalen.
+
+# say: The browser lists every battle of the 12 days, by day. A battle shows in full once its day opens. <b>Roliça</b>
+dd52fb40: De browser toont alle slagen van de 12 dagen, per dag. Een slag is volledig te zien zodra zijn dag opent. <b>Roliça</b>
+
+# say: shows in full now, for the lessons, and starts on Christmas Day.
+253cb12c: is nu al volledig te zien, voor de lessen, en begint op eerste kerstdag.
+
+# say: The <b>12 Days of Christmas</b> window opens when the module starts, with your calendar. <b>Tools › Alpha
+f8c51d65: Het venster <b>12 kerstdagen</b> opent wanneer de module start, met je kalender. <b>Extra › Alpha
+
+# say: access…</b> opens it again. Sign in with Discord so your progress is kept (until 6 April 2027).
+4cef375f: access…</b> opent het opnieuw. Meld je aan met Discord, dan blijft je voortgang bewaard (tot 6 april 2027).
+
+# say: Before a battle that uses something new, the module offers its short lesson first.
+1362c73e: Voor een slag die iets nieuws gebruikt, biedt de module eerst de korte les daarover aan.
+
+# say: <b>Please tell us what you find.</b> The lessons show you how, and <b>Help › Report an issue…</b> works at any time.
+7f839719: <b>Vertel ons alsjeblieft wat je tegenkomt.</b> De lessen laten zien hoe, en <b>Help › Probleem melden…</b> werkt altijd.
+
+# say: Playing in another language? If a translation is wrong, choose <b>Translation</b> in Feedback… or Report an
+21926bbb: Speel je in een andere taal? Is een vertaling fout, kies dan <b>Vertaling</b> in Feedback… of Probleem
+
+# say: issue…, copy the words as shown and write how they should read. Please write everything else in English.
+3ba0863f: melden…, kopieer de woorden zoals ze er staan en schrijf hoe ze zouden moeten luiden. Schrijf al het andere graag in het Engels.
+
+# say: Type <i>Epic</i> in the browser's <b>Search</b> box to find the Epic battles of the 12 days, then press
+11b4fa71: Typ <i>Epic</i> in het vak <b>Zoeken</b> van de browser om de Epic-slagen van de 12 dagen te vinden, en druk dan op
+
+# say: <b>Finish</b>. The next lessons show you round the browser, the battlefield and your first battle.
+874fb623: <b>Afronden</b>. De volgende lessen leiden je rond in de browser, op het slagveld en door je eerste slag.
+
+# hint: The Search box is at the top of the list on the left.
+29b0e0d1: Het vak Zoeken staat boven de lijst links.
+
+# success: That's the trial in a nutshell. Enjoy the 12 days, and thank you for testing.
+e5979ec1: Dat is de proef in een notendop. Veel plezier met de 12 dagen, en bedankt voor het testen.

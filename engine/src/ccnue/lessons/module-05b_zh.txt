@@ -1,0 +1,70 @@
+# Lesson module-05b in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
+
+# title: Moving your units
+4405cfed: 移动部队
+
+# rules: Using the module
+f7505ee2: 使用模块
+
+# say: Attack Center is played and three units are <b>ordered</b>: the 2 Line Infantry and the Light Cavalry. Press
+be779bdc: 中央进攻已打出，三个部队<b>已受命</b>：两个战列步兵和轻骑兵。按
+
+# say: <b>Next</b> to start moving them.
+cff6545a: <b>下一步</b>开始移动它们。
+
+# say: Click an ordered unit to <b>pick it up</b>: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
+d7692039: 点击一个已受命的部队将其<b>拿起</b>：它可以移动到的格会高亮。点击一个高亮格，部队就移到那里。把部队拖到高亮格也一样。
+
+# todo: Click the Line Infantry unit on the left of the pair, then click a lit hex.
+d24890e7: 点击这对部队中左边的战列步兵，再点击一个高亮格。
+
+# done: The unit stands on its new hex, still picked up: its move is not made yet.
+ccf4c650: 部队站在新的格上，仍处于拿起状态：它的移动尚未确定。
+
+# say: Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
+cbbe7065: 改变主意了？部队仍被拿起时，点击另一个高亮格，它就改去那里。点击它出发的格可把它放回原处。
+
+# todo: Click a different lit hex for the same unit.
+964639af: 为同一部队点击另一个高亮格。
+
+# done: You may do this as often as you like until the move is made.
+90a2a6bd: 在移动确定之前，你可以随意重复。
+
+# say: A move is <b>made</b> when you pick up the next unit, or finish movement. The Light Cavalry may move up to 3 hexes: its lit hexes show exactly where.
+e1721b7b: 当你拿起下一个部队或结束移动时，移动就<b>确定</b>了。轻骑兵最多可移动 3 格：高亮格准确显示它能去哪里。
+
+# todo: Click the Light Cavalry, then click one of its lit hexes.
+0be3e15f: 点击轻骑兵，再点击它的一个高亮格。
+
+# done: The Line Infantry's move is made. The cavalry is still picked up.
+b75d8cec: 战列步兵的移动已确定。骑兵仍处于拿起状态。
+
+# say: Press <b>◀ Back</b> or the <b>left curly arrow</b> at the bottom right to take your last action back.
+342bc674: 按<b>◀ 返回</b>或右下角的<b>左弯箭头</b>，撤销你的上一步操作。
+
+# todo: Press <b>◀ Back</b> or the left curly arrow. (If <b>◀ Back</b> is grey, pick up a unit and click a lit hex first.)
+f443ec85: 按<b>◀ 返回</b>或左弯箭头。（如果<b>◀ 返回</b>是灰色的，先拿起一个部队并点击一个高亮格。）
+
+# done: Each press takes back one more action, as far back as the last dice roll or card drawn: those stay. The right curly arrow puts an action back.
+b745511c: 每按一次就多撤销一步，最远可撤销到上一次掷骰或抽牌：这些会保留。右弯箭头可恢复一步操作。
+
+# say: Now move all three ordered units wherever you like. Then press <b>Finish movement</b>. A double-click on the unit you just moved does the same.
+d471552e: 现在把三个已受命的部队移到你想去的地方。然后按<b>结束移动</b>。双击刚移动的部队效果相同。
+
+# todo: Move the 2 Line Infantry units and the Light Cavalry, then press <b>Finish movement</b>.
+7ba2883b: 移动两个战列步兵和轻骑兵，然后按<b>结束移动</b>。
+
+# done: Movement is over. In a game you may finish movement with units left unmoved. Combat comes next: it has a lesson of its own.
+0b131ff1: 移动结束。在对局中，可以留下未移动的部队就结束移动。接下来是战斗：它有单独的一课。
+
+# say: Once more, without the coach: move all three ordered units, then finish movement.
+eef903bc: 再来一次，这次没有教练：移动三个已受命的部队，然后结束移动。
+
+# hint: Click a unit, then a lit hex. Picking up the next unit makes the move.
+ae37fcc9: 点击部队，再点击高亮格。拿起下一个部队即确定移动。
+
+# hint: The last unit's move is made when you press <b>Finish movement</b>.
+20e8bbc2: 按下<b>结束移动</b>时，最后一个部队的移动即确定。
+
+# success: That is moving in the module: pick up, place, change your mind, finish.
+4b1d314c: 这就是模块中的移动：拿起、放下、改变主意、结束。
