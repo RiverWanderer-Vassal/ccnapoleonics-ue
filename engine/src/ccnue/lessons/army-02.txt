@@ -31,13 +31,13 @@ end
 step:
 say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
 say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
-say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit a block at paper strength: press
+say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
 say: <b>Infantry die</b>.
 do: RESPOND|MRD_INFANTRY
 
 step:
-say: The Line Infantry units that may take the block are lit: click one. The paper-strength block counts in battle and
-say: is lost first, but it is worth no Victory Banner.
+say: The Line Infantry units that may take the block are lit: click one. It is an ordinary block. The unit's
+say: <b>Paper Strength</b> marker shows it may be restored to four blocks, not three.
 do: SELECT_PIECE|*
 
 step:

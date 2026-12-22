@@ -52,6 +52,19 @@ public final class Piece implements ccue.engine.Msg.Ref {
   /** Russian Suvorov variant: a Paper Strength marker from Mother Russia instead of a 5th block: Line Infantry +1 die in
    *  melee, Light Infantry +1 die in ranged combat (Mark, 6 Nov 2026). */
   public boolean paperMarker;
+  /**
+   * Carries the Paper Strength marker on the board (Mark, 22 Dec 2026: "the PS block is just an extra block. The unit needs
+   * to be marked with a PS marker"): a paper-strength unit (Russian Line or Light Infantry, Foot Artillery) that began the
+   * battle above its deployed strength (Mother Russia, a Paper Strength upgrade, the scenario), so players know it may be
+   * restored to that extra block (Tactics.restoreCap); or, with the Suvorov variant, a unit with the +1 die marker. The
+   * extra block itself is an ordinary block. Stays with the unit until it is eliminated.
+   */
+  public boolean paperStrength() {
+    if (type == null || isLeader()) return false;
+    if (paperMarker) return true;
+    int began = startBlocks >= 0 ? startBlocks : blocks;
+    return type.paper && began > type.deployBlocks();
+  }
   /** The most blocks the unit may have (rallying): a Hungarian line infantry unit's five. */
   public int full() { return hungarian ? Math.max(5, type.blocks) : type.blocks; }
   /** The most blocks this unit may have: its type's full strength, or more where the scenario or a rule began it stronger
