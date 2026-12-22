@@ -752,6 +752,17 @@ public class EpicPlay extends V4Play {
     }
     problem(v4side.get(sp) + " played a Guerrilla counter in " + zone + " but Epic v4's Guerrilla Action store there would not play one");
   }
+  /** Epic v4's dice control (gDiceControl, gDiceLoc) back to free rolling, sent to the room like any other change. */
+  void clearDiceControl() throws Exception {
+    onEdt(() -> {
+      for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+        if (mp.getConfigureName().equals("gDiceControl") || mp.getConfigureName().equals("gDiceLoc")) {
+          VASSAL.command.Command c = mp.setPropertyValue(""); if (c != null) VASSAL.build.GameModule.getGameModule().sendAndLog(c);
+        }
+      return null;
+    });
+    debug("dice control cleared: " + gm.getProperty("gDiceControl"));
+  }
   final Set<Combat.Roll> lurDone = Collections.newSetFromMap(new IdentityHashMap<>());
   Combat.Roll lurRoll;
   @Override void roll(Combat.Roll r) throws Exception {
@@ -782,6 +793,9 @@ public class EpicPlay extends V4Play {
     }
     as(r.side);
     debug("guerrilla counter after the roll: " + (still == null || still.getMap() == null ? "gone" : "at " + still.getPosition()) + ", dice control " + gm.getProperty("gDiceControl"));
+    // the counter gone, Epic v4 keeps its dice control at the counter's 1 die, and its dice buttons then refuse any other
+    // roll ("Dice control active"): clear it, as the counter's own Clear would have
+    if ((still == null || still.getMap() == null) && !String.valueOf(gm.getProperty("gDiceControl")).matches("|0|null")) clearDiceControl();
     if (still != null && still.getMap() != null) problem("Epic v4's Guerrilla Action counter stayed on the card after its defence roll");
     gaCounter = null;
     if (!r.faces.contains(Types.Face.SABRE)) gaStopped = true;
@@ -932,6 +946,7 @@ public class EpicPlay extends V4Play {
     // 17 Dec 2026, Borg's FAQ: only the orders are lost) still draws the printed ones: drawn from the hand, as Epic v4's
     // own tip says
     if (gaStopped) rng.streams.remove(tacDeck);   // Epic v4 dealt none: drawn below
+    tacTailLeft(s);
     checkStreams("the turn end of " + v4side.get(s)); checkSteered("the turn end of " + v4side.get(s));
     tacticianDrawsLeft(tacBefore);
     gaStopped = false;
@@ -939,6 +954,19 @@ public class EpicPlay extends V4Play {
     shownOrdered.clear();
     checkBoard("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
     checkHands(); checkRack(); checkCleared("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
+  }
+  /** The turn end's last Tactician cards Epic v4 did not deal (its end-of-turn flags are kept per card zone: Ligny, an
+   *  Élan whose own stars went unused, 22 Dec 2026): when every card left undealt is one a hand still lacks, they are
+   *  drawn from the hand below (tacticianDrawsLeft), not a problem. */
+  @SuppressWarnings("unchecked")
+  void tacTailLeft(Side s) {
+    Object[] st = rng.streams.get(tacDeck); Deck d = deck(tacDeck); if (st == null || d == null) return;
+    List<String> w = (List<String>) st[0]; int drawn = (Integer) st[1] - d.getPieceCount();
+    if (drawn < 0 || drawn >= w.size()) return;
+    List<String> lack = new ArrayList<>(); for (Side x : Side.values()) for (Tactician t : tacMissing(x)) lack.add(norm(t.title));
+    for (String n : w.subList(drawn, w.size())) if (!lack.remove(norm(n))) return;
+    debug("Tactician cards Epic v4 did not deal at the turn end, drawn from the hand: " + w.subList(drawn, w.size()));
+    rng.streams.remove(tacDeck);
   }
   /** Nothing of the turn's Tactician cards or March Moves left on the battlefield. */
   void checkCleared(String when) {

@@ -118,6 +118,9 @@ public final class V4Turns {
     Map<String, String> cardAt = new HashMap<>();   // id -> map|deck
     Map<String, int[]> marker = new HashMap<>();     // Attacker/Target id -> [c, r]
     Map<String, Hex> placed = new HashMap<>();       // "Attacker"/"Target" -> hex put on in this step
+    // older Epic v4 logs (4.0.0 to 4.0.4) write one player's own acts with no name ("plays Fire and Hold to Screen Left
+    // Section from Allies Hand", "[ rolls 3 dice: … ]", "ends turn..."): that player's side, from his first card play
+    for (int i = 1; i <= steps && anonSide == null; i++) for (String c : save.chats(i - 1)) { Matcher m = ANON_PLAY.matcher(clean(c)); if (m.find()) { anonSide = m.group(1); break; } }
     for (int i = 0; i <= steps; i++) {
       if (i > 0) save.playTo(i);
       placed.clear(); tcNew.clear();
@@ -269,6 +272,7 @@ public final class V4Turns {
   public final List<Ev> talk = new ArrayList<>();
   private void chat(int step, String t, Map<String, Hex> placed) {
     if (t.startsWith("<") && t.contains("> - ")) { talk.add(new Ev(Kind.CHAT, step, t)); return; }   // a player's own words (kept apart)
+    if (anonSide != null) t = named(t);
     if (t.isEmpty() || t.startsWith("<") || t.startsWith("\"") || t.startsWith("-") || t.startsWith("~") || t.startsWith("Tip:")) return;
     Matcher m; Ev e;
     if (t.startsWith("UNDO:")) {   // Vassal's Undo: the step's chat comes back as "UNDO: <line>", and cancels that line's event
@@ -336,6 +340,17 @@ public final class V4Turns {
     }
   }
   /** A chat line as text: tags gone, entities read, spaces collapsed, the module's "*" marks gone. */
+  /** The side of the player whose own acts an older Epic v4 log writes with no name (null: none). */
+  String anonSide;
+  static final Pattern ANON_PLAY = Pattern.compile("^plays .+? from (French|Allies) Hand");
+  static final String ANON = "Opponent";
+  /** An unnamed act of that player, with a name and side put in front, as the newer logs write it. */
+  String named(String t) {
+    String undo = ""; if (t.startsWith("UNDO: * ")) { undo = "UNDO: * "; t = t.substring(8); }
+    if (t.startsWith("plays ") || t.startsWith("discards ") || t.startsWith("ends turn") || t.startsWith("performs ")) t = ANON + " (" + anonSide + " C-i-C) " + t;
+    else if (t.startsWith("[ rolls ")) t = "[ " + ANON + " (" + anonSide + ") " + t.substring(2);
+    return undo + t;
+  }
   public static String clean(String s) {
     s = s.replaceAll("(?i)<br\\s*/?>", " ").replaceAll("<[^>]*>", "");
     s = s.replace("&nbsp;", " ").replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&").replaceAll("&#x?[0-9a-fA-F]+;", "");
