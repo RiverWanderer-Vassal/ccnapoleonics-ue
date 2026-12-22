@@ -625,7 +625,10 @@ public class V4Play {
     }
   }
   /** Whether this card came into a hand from the Tactician discards in this step (the UE discards hold one fewer). */
+  int stepLogStart;
   boolean fromDiscard(Tactician t) {
+    List<Msg> ms = g.logMsgs();   // an Élan reshuffle empties the discards into the deck: nothing came from them
+    for (int i = Math.min(stepLogStart, ms.size()); i < ms.size(); i++) if (ms.get(i).key.equals("log.elanReshuffle")) return false;
     int was = 0, now = 0;
     for (Tactician x : tacDiscardBefore) if (x == t) was++;
     for (Tactician x : g.tacticianDiscard()) if (x == t) now++;
@@ -832,7 +835,7 @@ public class V4Play {
       Map<Side, Card[]> trackBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) trackBefore.put(s, g.squareTrack(s));
       List<Card> discardBefore = new ArrayList<>(g.discardPile()), rackBefore = new ArrayList<>(g.rack());
       Map<Side, List<Tactician>> tacBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) tacBefore.put(s, new ArrayList<>(g.tacticianHand(s)));
-      tacDiscardBefore = new ArrayList<>(g.tacticianDiscard()); tacDefault.clear();
+      tacDiscardBefore = new ArrayList<>(g.tacticianDiscard()); tacDefault.clear(); stepLogStart = g.logMsgs().size();
       Map<Side, Integer> bannersBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) bannersBefore.put(s, g.banners(s));
       scoutPair = scoutPair(); String promptBefore = g.decision() == null || g.decision().msg == null ? null : g.decision().msg.key;
       g.applyRecorded(act);

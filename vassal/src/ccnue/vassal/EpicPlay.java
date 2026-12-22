@@ -336,10 +336,14 @@ public class EpicPlay extends V4Play {
   void discardDealt(Side s, Card c) throws Exception {
     as(s); showHand(s);
     GamePiece card = cardIn(handMap(s), c);
+    if (card != null && keyNamed(card, "Discard") == null && keyNamed(card, "Discard & End Turn") != null) { key(card, "Discard & End Turn"); waitQuiet(500); return; }   // Napoleon's Scout
     if (card == null || keyNamed(card, "Discard") == null) { problem("the deal's discard: no " + c.title + " to discard in v4's " + v4side.get(s) + " Hand" + (card == null ? "" : " (" + describeKeys(card) + ")")); return; }
     key(card, "Discard"); waitQuiet(500);
   }
   Card handCard, rackCard;
+  /** The hand as the turn began (Napoleon's Scout: both cards kept, one card discarded from the hand). */
+  List<Card> turnStartHand = new ArrayList<>();
+  boolean napScout;
   String scoutPlace;   // the section of this turn's Scout card
   final Map<Side, List<Card>> rackTurn = new EnumMap<>(Side.class);
 
@@ -355,7 +359,8 @@ public class EpicPlay extends V4Play {
     if (deal && !dealt) { dealt = true; deal(); }
     // the cards of this turn, as they leave the hand and the rack
     List<Card> fromHand = minus(handsBefore.get(actor), g.hand(actor)), fromRack = minus(rackBefore, g.rack());
-    if (act.type == Action.Type.PLAY_CARD && fromHand.size() == 1) turnCard = handCard = fromHand.get(0);
+    if (act.type == Action.Type.PLAY_CARD && fromHand.size() == 1) { turnCard = handCard = fromHand.get(0); turnStartHand = new ArrayList<>(handsBefore.get(actor)); }
+    if (saidThisStep("log.scoutKeepBoth")) napScout = true;
     if (fromRack.size() == 1) rackCard = fromRack.get(0);
     Card[] cs = g.epicCards();
     if (played || cs == null || handCard == null) return;
@@ -806,7 +811,19 @@ public class EpicPlay extends V4Play {
     List<Card> rackNow = new ArrayList<>(g.rack()), rackGained = minus(rackNow, stepRackBefore);
     List<String> cmd = new ArrayList<>(names(gained));
     // a Scout's two-card draw (no Guerrilla counter instead): the kept card and the other, which UE discarded
-    Card scoutKept = null;
+    Card scoutKept = null, napDiscard = null;
+    if (napScout) {   // Napoleon (Iconic): both cards to the hand, then any one card discarded from it
+      List<Card> base = new ArrayList<>(turnStartHand); if (handCard != null) base.remove(handCard);
+      List<Card> kept = minus(g.hand(s), base), leftBase = minus(base, g.hand(s));
+      if (leftBase.size() == 1) napDiscard = leftBase.get(0);
+      else {
+        List<Card> out = minus(g.discardPile(), discardBefore); if (handCard != null) out.remove(handCard); if (rackCard != null) out.remove(rackCard);
+        if (out.size() == 1) napDiscard = out.get(0);
+      }
+      List<Card> drawn = new ArrayList<>(kept); if (napDiscard != null && leftBase.isEmpty()) drawn.add(napDiscard);
+      if (drawn.size() != 2 || napDiscard == null) problem("Napoleon's Scout: the two cards drawn and the discard are not clear (kept " + kept + ", discard " + napDiscard + ")");
+      cmd = new ArrayList<>(names(drawn));
+    } else
     if (scoutPlace != null && !saidThisStep("log.guerrillaGained") && gained.size() == 1) {
       List<Card> other = minus(g.discardPile(), discardBefore);
       if (handCard != null) other.remove(handCard);
@@ -829,11 +846,13 @@ public class EpicPlay extends V4Play {
       tac.addAll(after);
     } else tac.addAll(otherTac);
     if (!tac.isEmpty()) steerStream(tacDeck, tac);
+    debug("tactician draws: own " + tacNames(tacGained) + ", other " + otherTac + ", in order " + tac);
     debug("turn end of " + v4side.get(s) + ": draws " + gained + " + " + tacGained + ", rack " + rackNow);
     pressTip(handMap(s), "End current turn");
     waitQuiet(1000);
     scoutChoice(s);
     if (scoutKept != null) scoutKeep(s, scoutKept);
+    if (napDiscard != null) { waitQuiet(500); discardDealt(s, napDiscard); waitQuiet(500); }
     if (DEBUG) onEdt(() -> {
       for (String d : new String[] { cmdDeck, tacDeck, "Discard Pile", tacDiscard }) { Deck dk = deck(d); debug("deck " + d + " " + (dk == null ? "?" : dk.getPieceCount())); }
       debug("gActiveSide=" + gm.getProperty("gActiveSide"));
@@ -845,7 +864,7 @@ public class EpicPlay extends V4Play {
     checkStreams("the turn end of " + v4side.get(s)); checkSteered("the turn end of " + v4side.get(s));
     tacticianDrawsLeft(tacBefore);
     gaStopped = false;
-    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null;
+    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false;
     shownOrdered.clear();
     checkBoard("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
     checkHands(); checkRack(); checkCleared("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
