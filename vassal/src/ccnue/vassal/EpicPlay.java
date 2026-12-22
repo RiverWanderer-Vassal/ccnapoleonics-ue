@@ -189,7 +189,12 @@ public class EpicPlay extends V4Play {
       want = m.key.equals("log.motherRussiaCossack") ? "CAV" : "XSW";
     } else {
       unit = v4.get(p.id) == null ? null : byId(v4.get(p.id));
-      if (unit == null) { problem("Mother Russia: no v4 counter for " + p.label()); return; }
+      if (unit == null && p.hex != null) {   // Epic v4 swapped the counter since (its set-up's Mother Russia units): the one in its hex
+        int[] hp = px(p.hex.c, p.hex.r);
+        for (GamePiece q : pieces(map(MAIN))) if (isArmy(q) && !isLeader(q) && sameNation(p, q) && !v4.containsValue(q.getId()) && Math.abs(q.getPosition().x - hp[0]) < 5 && Math.abs(q.getPosition().y - hp[1]) < 5) unit = q;
+        if (unit != null) { debug("Mother Russia: " + p.label() + "'s Epic v4 counter is now " + unit.getId()); v4.put(p.id, unit.getId()); }
+      }
+      if (unit == null) { problem("Mother Russia: no v4 counter for " + p.label() + " (id " + p.id + ", v4 " + v4.get(p.id) + ", at " + p.hex + ")"); return; }
       at = unit.getPosition();
       want = "1".equals(String.valueOf(unit.getProperty("ART"))) ? "RuFA3" : "RuLN3";
     }
@@ -198,6 +203,14 @@ public class EpicPlay extends V4Play {
       String cn = String.valueOf(q.getProperty("custom_Name"));
       if (cn.equals(want)) { counter = q; break; }
       if (cn.equals("FLG") && counter == null) counter = q;
+    }
+    if (counter == null && unit != null && String.valueOf(p.blocks).equals(String.valueOf(unit.getProperty("Strength")))) {   // Epic v4 applied it itself ("All Mother Russia results have been applied automatically")
+      shownBlocks.put(p.id, p.blocks); debug("Mother Russia: Epic v4 already gave " + p.label() + " its block"); return;
+    }
+    if (counter == null && m.key.equals("log.motherRussiaCossack")) {
+      for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !v4.containsValue(q.getId()) && name(q).contains("Cossack") && Math.abs(q.getPosition().x - at.x) < 20 && Math.abs(q.getPosition().y - at.y) < 20) {
+        v4.put(p.id, q.getId()); shownBlocks.put(p.id, p.blocks); shownHex.put(p.id, p.hex); debug("Mother Russia: Epic v4 placed the Cossack itself"); return;
+      }
     }
     if (counter == null) { problem("Mother Russia: no Epic v4 counter from the roll for " + (p != null ? p.label() : "the field works") + " (" + want + ")"); return; }
     boolean flag = "FLG".equals(String.valueOf(counter.getProperty("custom_Name")));
@@ -581,14 +594,15 @@ public class EpicPlay extends V4Play {
     for (GamePiece c : pieces(map(MAIN))) if (isTactician(c) && !(c.getParent() instanceof Deck) && norm(name(c)).equals(norm(t.title))) card = c;
     if (card == null) return;   // a default action, or a card Epic v4 already put away (Capable Tactician)
     GamePiece marker = null; for (GamePiece m : tcMarkers()) if (!markersBefore.contains(m.getId())) marker = m;
-    List<GamePiece> units = new ArrayList<>();
-    for (Piece p : g.pieces()) if (g.tacticiansOn(p).contains(t) && tacMarked.add(p.id + ":" + t.name())) { GamePiece v = byId(v4.get(p.id)); if (v != null && v.getMap() == map(MAIN)) units.add(v); }
+    List<GamePiece> units = new ArrayList<>(); List<Piece> helped = new ArrayList<>();
+    for (Piece p : g.pieces()) if (g.tacticiansOn(p).contains(t) && tacMarked.add(p.id + ":" + t.name())) { GamePiece v = byId(v4.get(p.id)); if (v != null && v.getMap() == map(MAIN)) { units.add(v); helped.add(p); } }
     as(s);
     // Leader Unit Reform: Epic v4's marker rolls the two reform dice itself as it is applied (its "Leader Unit Reform"
     // chat line), so the UE game's reform roll goes to it, not to the Dice Tray
     if (t == Tactician.LEADER_UNIT_REFORM && marker != null && !units.isEmpty()) {
       Combat.Roll r = lurRoll; if (r == null) for (Combat.Roll x : g.rolls) if (x.title != null && x.title.key.equals("roll.reform") && !lurDone.contains(x)) r = x;
       if (r != null) { for (Types.Face f : r.faces) rng.queue.add(face(f)); lurDone.add(r); lurRoll = null; }
+      for (Piece p : helped) shownBlocks.put(p.id, p.blocks);   // Epic v4's marker rallies the blocks itself (not again as Recover Hit)
     }
     // the card to the Tactician discards first: while it lies beside its marker, the marker offers only "Return to Hand"
     GamePiece on = byId(card.getId());
@@ -804,13 +818,15 @@ public class EpicPlay extends V4Play {
     if (!cmd.isEmpty()) steerStream(cmdDeck, cmd);   // as one stream: v4 draws the rack's three after a single shuffle
     List<String> tac = new ArrayList<>(tacNames(tacGained)), otherTac = tacNames(tacMissing(s.other()));
     if (!otherTac.isEmpty() && !tac.isEmpty()) {
-      // Élan deals both sides one: Epic v4 deals the cards' own Tactician draws (this side's Élan card first), then the
-      // other side's, then this side's draws in lieu of March Moves (its End of Turn: Draw1TacticianCardActions, then
-      // DrawInLieuOfMarchMoves; Raab, French Élan with the Card Draw option elsewhere)
+      // Élan deals both sides one: Epic v4 deals the cards' own Tactician draws, the French's then the Allies' whoever
+      // played it (Raab: French Élan, French first; Eggmühl: Austrian Élan, French first), then this side's draws in
+      // lieu of March Moves (its End of Turn: Draw1TacticianCardActions, then DrawInLieuOfMarchMoves)
       int stars = 0; for (Msg m : stepMsgs) if ((m.key.equals("log.starsDrawSide") || m.key.equals("log.starsDraw")) && m.args.length > 0 && m.args[0] == s) stars++;
       int cut = Math.max(0, tac.size() - stars);
-      List<String> after = new ArrayList<>(tac.subList(cut, tac.size()));
-      tac = new ArrayList<>(tac.subList(0, cut)); tac.addAll(otherTac); tac.addAll(after);
+      List<String> own = new ArrayList<>(tac.subList(0, cut)), after = new ArrayList<>(tac.subList(cut, tac.size()));
+      tac = new ArrayList<>();
+      if ("French".equals(v4side.get(s))) { tac.addAll(own); tac.addAll(otherTac); } else { tac.addAll(otherTac); tac.addAll(own); }
+      tac.addAll(after);
     } else tac.addAll(otherTac);
     if (!tac.isEmpty()) steerStream(tacDeck, tac);
     debug("turn end of " + v4side.get(s) + ": draws " + gained + " + " + tacGained + ", rack " + rackNow);
