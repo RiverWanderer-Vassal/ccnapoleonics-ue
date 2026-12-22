@@ -43,7 +43,6 @@ final class AlphaDaysWindow {
   private AlphaDays.Status shown; private String shownNote; private int shownW = -1; private javax.swing.Timer reflow;
   private ReadableButton sign, codeLink; private JPanel codeRow;
   private volatile boolean signedOut;
-  private final boolean developer = AlphaAccess.developer();
 
   AlphaDaysWindow(String module, Component near, ccue.ui.Strings s, AlphaDays days, AlphaAccess.DaysHost host, Runnable changed) {
     this.module = module; this.near = near; this.s = s; this.days = days; this.host = host; this.changed = changed;
@@ -197,7 +196,9 @@ final class AlphaDaysWindow {
     footer.setText(wrap(who, room));
     sign.setVisible(st == null || st.name == null);
     // Have a code? only once signed in (Mark, 20 Dec 2026: "it should not even appear until the account is logged in")
-    boolean in = st != null && st.name != null && !signedOut && developer;   // and only for a developer (AlphaAccess.developer)
+    // and for everyone signed in, not only a developer (Mark, 22 Dec 2026: "I thought we reverted to enter a code for everyone, at
+    // least for this test exercise"); the service checks each code
+    boolean in = st != null && st.name != null && !signedOut;
     if (!in) codeRow.setVisible(false);
     codeLink.setVisible(in && !codeRow.isVisible());
     body.revalidate(); body.repaint();
