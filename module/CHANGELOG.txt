@@ -8,6 +8,8 @@
   the Borodino Battle Notes 3.1, Dispatches, the Inspired Tacticians Quatre Bras taster; the Spanish Late War Army
   Reference Card). The Waterloo notes have the player aid only.
 - During a game: More… › Community rules… and a Community rules tab in the Player aids, for the rules in play.
+- Lessons (merged as #149): "Make yourself at home" opens Cards and orders; a tick box in the coach keeps a display
+  setting shown in a lesson (section lines, hover cards) as your own for every game; the alpha introduction is shorter.
 
 0.1.485 (22 Dec 2026) - Bernabotte; the key designers' most played battles
 - The computer opponent is called Bernabotte, after Marshal Bernadotte (Mark: "I like Bernabotte"), in every language,
