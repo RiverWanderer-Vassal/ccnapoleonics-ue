@@ -8,6 +8,9 @@
   the Borodino Battle Notes 3.1, Dispatches, the Inspired Tacticians Quatre Bras taster; the Spanish Late War Army
   Reference Card). The Waterloo notes have the player aid only.
 - During a game: More… › Community rules… and a Community rules tab in the Player aids, for the rules in play.
+- Squares hold against cavalry fits any battle, so it is named only beside a battle's other Community rules, and its
+  12 Days lesson moves to Day 2 with the Spanish Late War variant (Mark: "show this with the first community rules
+  (Spanish exp)").
 - Lessons (merged as #149): "Make yourself at home" opens Cards and orders; a tick box in the coach keeps a display
   setting shown in a lesson (section lines, hover cards) as your own for every game; the alpha introduction is shorter.
 
