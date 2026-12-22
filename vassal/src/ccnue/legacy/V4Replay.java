@@ -127,6 +127,7 @@ public final class V4Replay {
   Side sideOf(String v4side) { return v4side == null ? null : "French".equals(v4side) ? french : french.other(); }
 
   static Card card(String name) {
+    if (name != null && name.matches("(?i)counter-?attack \\(.*\\)\\s*")) name = "Counter-attack";   // Epic v4 names the card copied: "Counter-attack (Fire and Hold)"
     String n = CcnLegacy.norm(name);
     for (Card c : Card.values()) if (CcnLegacy.norm(c.title).equals(n)) return c;
     if (n.equals("elan")) return Card.ELAN; if (n.equals("counterattack")) return Card.COUNTER_ATTACK; if (n.equals("givethemthecoldsteel")) return Card.GIVE_THEM_COLD_STEEL;
@@ -925,8 +926,11 @@ public final class V4Replay {
     return false;
   }
   int excessTurn;   // the excess dice count when the turn began
+  /** Epic v4 March Move stars already read as a March Move. */
+  final Set<int[]> marchUsed = Collections.newSetFromMap(new IdentityHashMap<>());
   void playTurn(Turn t) {
     int corr0 = corrections, unl0 = unlogged, note0 = res.notes.size(); excessTurn = excess; msgTurn = g.logMsgs().size(); wasOrdered.clear(); underFights.clear(); for (Side sd : Side.values()) trackTurn.put(sd, Arrays.asList(g.squareTrack(sd)));
+    if (log.epic && System.getProperty("v4.rackdbg") != null) System.out.println("    rack T" + t.number + " " + t.v4side + " from " + t.from + ": UE " + g.rack() + " log " + log.rackAt(t.from) + "\n      tacs UE T" + g.tacticianHand(Side.TOP) + " B" + g.tacticianHand(Side.BOTTOM) + "\n      log " + log.handAt("Allies", t.from) + " / " + log.handAt("French", t.from));
     // steps the turn opens with before its card (a reply still owed, a start-of-turn choice): answered from the log
     for (int k = 0; k < 30 && g.phase() != Game.Phase.OVER && !t.mid; k++) {
       Decision d0 = g.decision(); if (d0 == null || d0.kind == Decision.Kind.PLAY_CARD) break;
@@ -1416,6 +1420,17 @@ public final class V4Replay {
           // Epic v4: "chooses Card Draw option for the Command Stars on <card>": no March Move with that card's stars
           String title = ((Card) d.msg.args[1]).title;
           for (V4Turns.Ev e : log.events) if (e.step >= t.from && e.step <= t.to && e.text != null && e.text.contains("chooses Card Draw option for the Command Stars on ") && card(e.text.replaceAll("^.*Command Stars on (.+?) \\(.*$", "$1")) == d.msg.args[1]) return new Action(Action.Type.DECLINE);
+          // Epic v4 4.0.8: the card's stars dropped on the units they March Move (V4Turns.marchMarks)
+          List<int[]> marks = new ArrayList<>(); for (int[] mk : log.marchMarks) if (mk[0] >= t.from && mk[0] <= t.to && !marchUsed.contains(mk)) marks.add(mk);
+          if (TRACE != null && TRACE.equals(t.v4side + t.number)) { StringBuilder b = new StringBuilder(); for (int[] mk : log.marchMarks) b.append(Arrays.toString(mk)); System.out.println("    march marks " + b + " turn " + t.from + ".." + t.to + " candidates " + d.pieces); }
+          if (!marks.isEmpty() || marchUsed.stream().anyMatch(mk -> mk[0] >= t.from && mk[0] <= t.to)) {
+            for (int[] mk : marks) for (int id : d.pieces) {
+              Piece p = g.piece(id); String v = v4.get(p.id); V4Turns.Unit u = v == null ? null : log.units.get(v);
+              Hex h = u == null ? null : u.hexAt(mk[0]);
+              if (h != null && h.c == mk[1] && h.r == mk[2]) { marchUsed.add(mk); return new Action(Action.Type.SELECT_PIECE, String.valueOf(id)); }
+            }
+            return new Action(Action.Type.DECLINE);
+          }
         }
         if (d.msg != null && "prompt.rally".equals(d.msg.key)) {   // Rally: a block to the unit the log gives most blocks back to, before the first fight
           int at = t.fights.isEmpty() ? t.endAct : t.fights.get(0).from - 1;

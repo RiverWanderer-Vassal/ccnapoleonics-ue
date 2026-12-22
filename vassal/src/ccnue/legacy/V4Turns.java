@@ -106,13 +106,18 @@ public final class V4Turns {
   public final TreeMap<Integer, Hex> targetPut = new TreeMap<>();
   /** The hex the Attacker counter was last put on in steps from..to (null if it was not moved then). */
   public Hex attackerPutBetween(int from, int to) { Map.Entry<Integer, Hex> e = attackerPut.floorEntry(to); return e == null || e.getKey() < from ? null : e.getValue(); }
+  /** Epic v4: March Move stars dropped on a unit (the star goes when it marks the unit): [step, c, r]. */
+  public final List<int[]> marchMarks = new ArrayList<>();
   private void walk() {
+    Map<String, int[]> stars = new HashMap<>();      // March Move marker id -> [c, r] (0, 0 off the grid)
+    Map<String, String> tcState = new HashMap<>();   // unit id -> TCstateSetting (2: marked by a star or a Tactician card)
+    List<int[]> tcNew = new ArrayList<>();           // units marked in this step: [c, r]
     Map<String, String> cardAt = new HashMap<>();   // id -> map|deck
     Map<String, int[]> marker = new HashMap<>();     // Attacker/Target id -> [c, r]
     Map<String, Hex> placed = new HashMap<>();       // "Attacker"/"Target" -> hex put on in this step
     for (int i = 0; i <= steps; i++) {
       if (i > 0) save.playTo(i);
-      placed.clear();
+      placed.clear(); tcNew.clear();
       for (VassalSave.Piece p : save.pieces.values()) {
         String bn = p.basicName();
         if ((bn.equals("Attacker") || bn.equals("Target")) && MAIN.equals(p.map)) {
@@ -121,6 +126,7 @@ public final class V4Turns {
           if (h != null && (was == null || was[0] != now[0] || was[1] != now[1])) { placed.put(bn, h); if (bn.equals("Target")) { lastTarget = h; targetPut.put(i, h); } else { lastAttacker = h; attackerPut.put(i, h); } }
           continue;
         }
+        if (bn.equals("March Move marker")) { Hex h = MAIN.equals(p.map) ? grid.hexAt(p.x, p.y) : null; stars.put(p.id, h == null ? new int[] { 0, 0 } : new int[] { h.c, h.r }); continue; }
         String ct = p.prop("Cardtype");
         if (ct.equals("Command") || ct.equals("Tactician")) {
           String w = p.map + "|" + (p.deck == null ? "" : p.deck), o = cardAt.put(p.id, w);
@@ -134,6 +140,8 @@ public final class V4Turns {
         Unit u = units.get(p.id);
         if (u == null) { CcnLegacy.Old o = CcnLegacy.unit(p); if (o == null) continue; u = new Unit(p.id, o); units.put(p.id, u); }
         Hex h = MAIN.equals(p.map) ? grid.hexAt(p.x, p.y) : null;
+        String tc = p.prop("TCstateSetting"), tcWas = tcState.put(p.id, tc);   // (the TCstate layer follows it)
+        if (h != null && i > 0 && tcWas != null && !tc.equals(tcWas) && !tc.isEmpty() && !tc.equals("1")) tcNew.add(new int[] { h.c, h.r });
         int str = u.leader ? 1 : CcnLegacy.strength(p), sq = p.prop("SqMarker").matches("[1-9]\\d*") ? 1 : 0;
         int[] row = { i, h == null ? 0 : h.c, h == null ? 0 : h.r, str, sq };
         int[] last = u.track.isEmpty() ? null : u.track.get(u.track.size() - 1);
@@ -143,6 +151,10 @@ public final class V4Turns {
         Unit u = units.get(id); int[] last = u.track.isEmpty() ? null : u.track.get(u.track.size() - 1);
         if (last != null && (last[1] != 0 || last[3] != 0)) u.track.add(new int[] { i, 0, 0, 0, 0 });
       }
+      int gone = 0;
+      for (Iterator<Map.Entry<String, int[]>> it = stars.entrySet().iterator(); it.hasNext(); ) if (!save.pieces.containsKey(it.next().getKey())) { gone++; it.remove(); }
+      // a star gone as a unit is marked (the star is dropped on the unit and deleted in one step): its March Move
+      if (gone > 0) for (int k = 0; k < Math.min(gone, tcNew.size()); k++) marchMarks.add(new int[] { i, tcNew.get(k)[0], tcNew.get(k)[1] });
       banners(i);
       if (i > 0) for (String c : save.chats(i - 1)) chat(i, clean(c), placed);
       if (i == 0 || !cards.isEmpty() && cards.get(cards.size() - 1).step == i) snapshotHands(i);

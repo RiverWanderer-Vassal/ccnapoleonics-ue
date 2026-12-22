@@ -225,6 +225,20 @@ public class EpicPlay extends V4Play {
       if (keyNamed(still, k) != null) { key(still, k); waitQuiet(400); }
     }
     still = byId(cid);
+    if (still != null && still.getMap() != null && flag && unit != null && !m.key.equals("log.motherRussiaCossack") && !m.key.equals("log.motherRussiaWorks")) {
+      // a flag dropped on a Foot Artillery unit: Epic v4 upgrades the unit (a new counter) but its "Delete when Paper
+      // Strength has been applied" looks for PaperStrength_Level 1, which the artillery counter does not carry, so the
+      // flag stays behind on the hex: taken off, as its player would
+      GamePiece unitNow = null;
+      for (GamePiece q : pieces(map(MAIN))) if (q != still && isArmy(q) && !isLeader(q) && name(q).equals(name(unit)) && Math.abs(q.getPosition().x - at.x) < 5 && Math.abs(q.getPosition().y - at.y) < 5) unitNow = q;
+      if (unitNow != null && String.valueOf(p.blocks).equals(String.valueOf(unitNow.getProperty("Strength")))) {
+        final GamePiece gone = still;
+        onEdt(() -> { VASSAL.command.Command c = new VASSAL.command.RemovePiece(gone); c.execute(); VASSAL.build.GameModule.getGameModule().sendAndLog(c); return null; });
+        waitQuiet(300);
+        debug("Mother Russia: the flag left on " + p.label() + "'s hex taken off");
+        still = byId(cid);
+      }
+    }
     if (still != null && still.getMap() != null) problem("Mother Russia: Epic v4's " + counter.getProperty("custom_Name") + " counter stayed on the battlefield (" + describeKeys(still) + ")");
     if (m.key.equals("log.motherRussiaCossack")) {
       for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && name(q).contains("Cossack") && Math.abs(q.getPosition().x - at.x) < 20 && Math.abs(q.getPosition().y - at.y) < 20) {
@@ -370,10 +384,23 @@ public class EpicPlay extends V4Play {
     List<Integer> order = new ArrayList<>(); for (int i = 0; i < cs.length; i++) if (cs[i] != null) order.add(i);
     if (g.rackTakenFirst() != null || (cs.length > 1 && cs[0] == rackCard && cs[1] != rackCard)) Collections.reverse(order);
     for (int i : order) {
-      if (cs[i].title.startsWith("Scout")) scoutPlace = g.epicPlace(i);
+      if (g.epicEndAs(i) != null && g.epicEndAs(i).isScout()) scoutPlace = g.epicPlace(i);   // (a Counter-attack copying a Scout: Epic v4 scouts too)
       play(actor, cs[i], cs[i] == handCard && !(cs[i] == rackCard && i == 1), g.epicPlace(i));
     }
+    // two cards in one section (Epic v4 greys the second play out; dragged): v4 keeps one card's end-of-turn flags per
+    // section card zone (SaveForEndofTurn: zTacDraw), the last one's, so the first card's own Tactician draw is lost,
+    // drawn after the turn end from the hand as v4's players would
+    for (int i : order) { if (cs[i] == handCard && handEnd == null) handEnd = g.epicEndAs(i); else rackEnd = g.epicEndAs(i); }
+    if (order.size() == 2) {
+      Card a = cs[order.get(0)], b = cs[order.get(1)]; String pa = g.epicPlace(order.get(0));
+      a = g.epicEndAs(order.get(0)); b = g.epicEndAs(order.get(1));
+      if (!"CIC".equals(pa) && pa.equals(g.epicPlace(order.get(1))) && a.drawsTactician() && !b.drawsTactician() && a != Card.ELAN) zoneDrawLost = 1;
+    }
   }
+  /** Tactician draws Epic v4 will not deal at this turn's end (two cards in one section's zone). */
+  int zoneDrawLost;
+  /** The end-of-turn card of the hand card and the rack card (a Counter-attack's copy, CA_END). */
+  Card handEnd, rackEnd;
 
   /** A card played from the hand or the Courier Rack to its section's slot (or in front of the C-i-C). */
   void play(Side s, Card c, boolean fromHand, String place) throws Exception {
@@ -399,7 +426,11 @@ public class EpicPlay extends V4Play {
       debug("dragged " + c.title + " from " + m.getMapName() + " to " + place + " at " + at);
       return;
     }
-    if (keyNamed(card, k) == null) { problem(c.title + " in v4's " + m.getMapName() + " has no \"" + k + "\" (" + describeKeys(card) + ")"); return; }
+    if (keyNamed(card, k) == null) {
+      StringBuilder pr = new StringBuilder();
+      for (String q : new String[] { "Side", "handSide", "inHand", "Obscured", "CardAction_Level", "gActiveSide", "gCiCPlayStatus", "handSection", "CurrentZone", "playerSide" }) pr.append(' ').append(q).append('=').append(onEdt(() -> card.getProperty(q)));
+      problem(c.title + " in v4's " + m.getMapName() + " has no \"" + k + "\" (" + describeKeys(card) + ";" + pr + ")"); return;
+    }
     key(card, k);
     waitQuiet(500);
     debug("played " + c.title + " from " + m.getMapName() + ": " + k);
@@ -848,8 +879,8 @@ public class EpicPlay extends V4Play {
       // the UE game drew in card order (a hand card's own Tactician draw before an Élan on the rack); Epic v4 draws every
       // card's own draw first (Draw1TacticianCardActions: Austerlitz, Leadership then Élan) and deals Élan's in its close
       // out (DrawElanCiC: French, then Allies)
-      int pos = 0; Card[] ec = { handCard, rackCard };   // the UE game's epicCards: the hand card first
-      if (ec != null) for (Card c : ec) { if (c == Card.ELAN) break; if (c != null && c.drawsTactician()) pos++; }
+      int pos = 0; Card[] ec = { handEnd != null ? handEnd : handCard, rackEnd != null ? rackEnd : rackCard };   // the UE game's epicCards: the hand card first
+      for (Card c : ec) { if (c == Card.ELAN) break; if (c != null && c.drawsTactician()) pos++; }
       pos = Math.min(pos, Math.max(0, own.size() - otherTac.size()));
       List<String> ownElan = new ArrayList<>(own.subList(pos, Math.min(own.size(), pos + otherTac.size())));
       List<String> icon = new ArrayList<>(own); for (String x : ownElan) icon.remove(x);
@@ -857,6 +888,7 @@ public class EpicPlay extends V4Play {
       if ("French".equals(v4side.get(s))) { tac.addAll(ownElan); tac.addAll(otherTac); } else { tac.addAll(otherTac); tac.addAll(ownElan); }
       tac.addAll(after);
     } else tac.addAll(otherTac);
+    for (int i = 0; i < zoneDrawLost && !tac.isEmpty() && otherTac.isEmpty(); i++) tac.remove(0);   // drawn below (tacticianDrawsLeft)
     if (!tac.isEmpty()) steerStream(tacDeck, tac);
     debug("tactician draws: own " + tacNames(tacGained) + ", other " + otherTac + ", in order " + tac);
     debug("turn end of " + v4side.get(s) + ": draws " + gained + " + " + tacGained + ", rack " + rackNow);
@@ -876,7 +908,7 @@ public class EpicPlay extends V4Play {
     checkStreams("the turn end of " + v4side.get(s)); checkSteered("the turn end of " + v4side.get(s));
     tacticianDrawsLeft(tacBefore);
     gaStopped = false;
-    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false;
+    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null;
     shownOrdered.clear();
     checkBoard("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
     checkHands(); checkRack(); checkCleared("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());

@@ -735,12 +735,25 @@ final class Epic {
       Card c = g.epicCards[i];
       if (c == null) continue;
       g.discard.add(c);
-      if (c == Card.ELAN) { g.deck.addAll(g.discard); g.discard.clear(); g.log("log.elanReshuffle"); if (g.gmtDeck()) { g.tacDeck.addAll(g.tacDiscard); g.tacDiscard.clear(); } }
+      if (endAs(g, i) == Card.ELAN) { g.deck.addAll(g.discard); g.discard.clear(); g.log("log.elanReshuffle"); if (g.gmtDeck()) { g.tacDeck.addAll(g.tacDiscard); g.tacDiscard.clear(); } }
     }
   }
   static boolean anyScout(Game g) {
     if (g.epicCards == null) return false;
-    for (Card c : g.epicCards) if (c != null && c.isScout() && !g.drawsLost(c)) return true;   // not one a Guerrilla Action stopped (before GU_ORDERS_ONLY)
+    for (int i = 0; i < g.epicCards.length; i++) { Card c = g.epicCards[i]; if (c != null && endAs(g, i).isScout() && !g.drawsLost(c)) return true; }   // not one a Guerrilla Action stopped (before GU_ORDERS_ONLY)
     return false;
+  }
+  /**
+   * CA_END (Mark's Counter-attack ruling of standard games, CA_COPY, now in Epic too; 22 Dec 2026, Epic v4 does the
+   * same): a Counter-attack's end-of-turn actions are those of the card it copies (a Scout's two cards, Élan's reshuffle
+   * and both sides' Tactician cards, the copied card's own Tactician draw). New games. Before: the Counter-attack's own.
+   */
+  static final String CA_END = "EPIC_CA_END";
+  /** The card whose end-of-turn actions this turn's card i has: the card a Counter-attack copies (CA_END), else itself. */
+  static Card endAs(Game g, int i) {
+    Card c = g.epicCards == null || i < 0 || i >= g.epicCards.length ? null : g.epicCards[i];
+    if (c != Card.COUNTER_ATTACK || !g.option(CA_END)) return c;
+    Card copy = counterCopy(g, i);
+    return copy != null ? copy : c;
   }
 }
