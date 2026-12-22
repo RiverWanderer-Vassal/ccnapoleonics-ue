@@ -59,6 +59,23 @@ public final class LessonTest {
       String why = play(l, true);
       check(why == null, id + ": steps played through" + (why == null ? "" : " — " + why));
     }
+    // vassal-module-issues #151 (0.1.485): a move on "Moving your units"' first step, one to read, was refused and the unit
+    // jumped back; it now takes the player on to the practice step, as a tentative move's signal does
+    if (ids.contains("module-05b")) {
+      Lesson l = Lesson.parse(new String(Files.readAllBytes(dir.resolve("module-05b.txt")), "UTF-8"));
+      LessonGame m = new LessonGame(l);
+      boolean leads = m.step == 0 && l.steps.get(0).isRead() && m.leadsIntoPractice();
+      Piece li = m.game.unitAt(Board.parse("5,8"));
+      Action mv = new Action(Action.Type.MOVE, String.valueOf(li.id), "5,7");
+      boolean would = m.wouldAccept(mv);
+      LessonGame.Result r = m.act(mv);
+      check(leads && would && r != LessonGame.Result.REFUSED && m.step == 1 && m.game.unitAt(Board.parse("5,7")) == li, "module-05b: a move on the first step goes on to the practice (#151)");
+      LessonGame s2 = new LessonGame(l);
+      LessonGame.Result rs = s2.signal("move.shown");
+      check(rs == LessonGame.Result.STEP_DONE && s2.step == 1, "module-05b: a unit shown on its new hex on the first step goes on to the practice (#151)");
+      LessonGame s3 = new LessonGame(l);
+      check(s3.signal("map.fit") == LessonGame.Result.REFUSED && s3.step == 0, "module-05b: what the practice does not wait for leaves the first step as it is");
+    }
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
   }

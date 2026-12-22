@@ -39,8 +39,8 @@ leader: TOP BRITISH Wellesley 11,2
 end
 
 step:
-say: Attack Center is played and three units are <b>ordered</b>: the 2 Line Infantry and the Light Cavalry. Now move
-say: them.
+say: Attack Center is played and three units are <b>ordered</b>: the 2 Line Infantry and the Light Cavalry. Press
+say: <b>Next</b> to start moving them.
 
 step:
 say: Click an ordered unit to <b>pick it up</b>: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
