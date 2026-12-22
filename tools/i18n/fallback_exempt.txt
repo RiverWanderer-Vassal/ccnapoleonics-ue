@@ -1,0 +1,30 @@
+# English fallback keys in the code that no CCN player meets (see check_coverage.py). A line ending in * is a prefix.
+table.*            # core's table window (ccue.table.TableStrings): CCN seats players in its own windows
+about.close        # core Start Screen's own keys: CCN uses ui.about.*
+about.privacy
+# The first alpha-access window (waves and invite codes), replaced by the 12 Days window while a days alpha runs
+ui.alpha.title
+ui.alpha.intro
+ui.alpha.introDays
+ui.alpha.open
+ui.alpha.openOffline
+ui.alpha.none
+ui.alpha.signIn
+ui.alpha.notReleased
+ui.alpha.day0
+ui.alpha.dayN
+ui.alpha.stateDone
+ui.alpha.stateLessons
+ui.alpha.stateGames
+ui.alpha.stateDate
+ui.alpha.stateAfter
+ui.alpha.daysOffline
+# NOT YET TRANSLATED: the Guest welcome (core ccue.ui.GuestIntro, 58 texts), shown only in Guest builds. Translate these
+# and remove this line before the next Guest build.
+intro.*
+# Not texts: preference ids, picture names and a site name that sit in the same kind of table
+ccnue.*
+zoom.png
+zoomIn.png
+zoomOut.png
+commandsandcolors.net
