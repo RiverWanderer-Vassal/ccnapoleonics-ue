@@ -74,7 +74,16 @@ final class AlphaDaysWindow {
     sign = new ReadableButton(t("ui.alpha.signInButton"));
     ReadableButton refresh = new ReadableButton(t("ui.alpha.refresh")), close = new ReadableButton(t("ui.alpha.d.close"));
     codeLink = new ReadableButton(t("ui.alpha.haveCode")); codeLink.setToolTipText(t("ui.alpha.haveCodeTip"));
-    buttons.add(codeLink); buttons.add(sign); buttons.add(refresh); buttons.add(close);
+    buttons.add(codeLink); buttons.add(sign);
+    // Join a game (Mark, 21 Dec 2026: "I think we'll need a join button here"): the game's own Join, from the calendar
+    Runnable joinGame = null; try { joinGame = host == null ? null : host.join(); } catch (RuntimeException e) { LOG.log(Level.FINE, "game join", e); }
+    if (joinGame != null) {
+      String jl = null; try { jl = host.joinLabel(); } catch (RuntimeException e) { jl = null; }
+      ReadableButton jb = new ReadableButton(jl == null || jl.isEmpty() ? t("ui.alpha.d.join") : jl);
+      final Runnable go = joinGame; jb.addActionListener(e -> { dialog.dispose(); go.run(); });
+      buttons.add(jb);
+    }
+    buttons.add(refresh); buttons.add(close);
     codeRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); codeRow.setOpaque(false); codeRow.setVisible(false);
     JLabel cl = new JLabel(t("ui.alpha.code")); cl.setForeground(CREAM);
     JTextField code = new JTextField(18); ReadableButton join = new ReadableButton(t("ui.alpha.join"));

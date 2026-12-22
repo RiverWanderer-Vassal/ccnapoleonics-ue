@@ -20,7 +20,7 @@ import javax.swing.*;
  *   xvfb-run -a java -Duser.home=H1 -cp "build/mod:$V/*:out" ccnue.vassal.OnlineCheck host <vmod> <out> 5050
  *   xvfb-run -a java -Duser.home=H2 -cp "build/mod:$V/*:out" ccnue.vassal.OnlineCheck join <vmod> <out> 5050
  * The host sets out Rolica and opens it online (OnlineTable.host); the joiner lists the rooms, finds the host's (named as
- * "Mark's Game - Rolica (French First Position)"), enters it, receives the game, and takes the free side. Each prints CHECK lines and its own screenshots.
+ * "Mark's Game - Roliça (French First Position)"), enters it, receives the game, and takes the free side. Each prints CHECK lines and its own screenshots.
  * Direct Connection (peer to peer, no server): roles dhost and djoin, <port> the host's listening port (the joiner
  * listens on port+1 and enters 127.0.0.1:<port> when asked for the host's address).
  */
