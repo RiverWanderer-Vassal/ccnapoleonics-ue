@@ -707,6 +707,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       Runnable apply = () -> { int i = Math.max(0, Arrays.asList(names).indexOf(hc.getValueString()));
         ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, i != 2); ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, i == 1); };
       apply.run(); prefsApply.add(apply);   // applied at the start of each session, not live (Mark, 5 Nov 2026)
+      // a lesson's hover choice (LessonWindow, "keep: HOVER_PIECES"; Mark, 22 Dec 2026): kept for every game
+      LessonWindow.hoverKeeper = m -> { int i = Arrays.asList("FULL", "SUMMARY", "NONE").indexOf(m); if (i >= 0) { hc.setValue(names[i]); savePrefs(); } };
     }
     VASSAL.configure.StringEnumConfigurer piecesCfg = null; String[] piecesNames = null;
     final java.util.EnumMap<ViewOptions.Opt, VASSAL.configure.BooleanConfigurer> subCfgs = new java.util.EnumMap<>(ViewOptions.Opt.class);

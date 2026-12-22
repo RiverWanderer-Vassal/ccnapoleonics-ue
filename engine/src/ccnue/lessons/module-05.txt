@@ -54,10 +54,9 @@ say: the box below to draw the section lines in red. Leave it ticked to keep the
 say: back.
 
 step:
-wait: hover
-say: Hover over any unit: its pop-up shows how it moves and battles.
-todo: Move the pointer over any block on the battlefield and keep it still for a moment.
-done: Hovering works on Leaders, terrain, cards and objectives too.
+keep: HOVER_PIECES
+say: Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: <b>Full</b>, a
+say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
 
 step:
 point: key:ui.feedback.button
