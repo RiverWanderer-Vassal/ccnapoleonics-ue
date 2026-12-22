@@ -1,6 +1,6 @@
 # CCN v6 — German glossary (de)
 
-**Address form:** infinitive imperative throughout ("Kommandokarte ausspielen", "1 Einheit … einen Befehl erteilen"), never Sie/du. It is the usual German rulebook/UI convention, is formal-neutral, and fits short buttons. Possessives ("your hand", "your unit") become neutral: "auf der Hand", "eigene Einheit".
+**Address form:** infinitive imperative throughout ("Befehlskarte ausspielen", "1 Einheit … einen Befehl erteilen"), never Sie/du. It is the usual German rulebook/UI convention, is formal-neutral, and fits short buttons. Possessives ("your hand", "your unit") become neutral: "auf der Hand", "eigene Einheit".
 
 **Grammar strategy (important for reviewers):** placeholders cannot inflect, so:
 - Unit names (`unit.*`) are all **feminine singular** ("Französische Linieninfanterie", "Britische Grenadiereinheit"), so nominative = accusative and the verb is always singular. Plural types (Grenadiere, Kürassiere, Lanciers, Schützen, Garde-Grenadiere) take "-einheit". Templates never put a unit in the dative.
@@ -11,7 +11,7 @@
 
 | English | Deutsch | Note |
 |---|---|---|
-| Command card | Kommandokarte | f. As requested; "Befehlskarte" avoided so "Befehl" stays the word for an order. |
+| Command card | Befehlskarte | f. Mark, 22 Dec 2026: Befehlskarte everywhere, in the module and on the translated cards (was Kommandokarte). |
 | Tactic card | Taktikkarte | f. |
 | Section card | Abschnittskarte | f. |
 | section | Abschnitt | m. |
@@ -46,7 +46,7 @@
 | Bonus Attack | Bonusangriff | m. |
 | Combined Arms (Combat) | Verbundene Waffen | Established German military term (Gefecht der verbundenen Waffen). |
 | Grand Battery | Große Batterie | f. |
-| Courier Rack | Kurierleiste | f. EPIC: 5 offene Kommandokarten für beide Seiten; "Leiste" wie bei Karree-Leiste. |
+| Courier Rack | Kurierleiste | f. EPIC: 5 offene Befehlskarten für beide Seiten; "Leiste" wie bei Karree-Leiste. |
 | Leader casualty check | Verlustprüfung für Anführer | |
 | Leader escape | Flucht (entkommen) | "versucht, durch … zu entkommen". |
 | baseline | Grundlinie | f. |
