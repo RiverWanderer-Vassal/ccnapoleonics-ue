@@ -385,10 +385,14 @@ public class EpicPlay extends V4Play {
     for (int i = 0; i < 20 && keyNamed(card, k) == null; i++) waitQuiet(250);   // v4 still settling the last card's play
     if (keyNamed(card, k) == null) for (KeyCommand kc : keys(card))   // Counter-attack copying a multi-section card: Epic v4 plays it to a C-i-C slot
       if (kc.getName() != null && (kc.getName().startsWith("Play to CiC") || kc.getName().startsWith("Play for CiC"))) { debug(c.title + ": " + kc.getName() + " for " + k); k = kc.getName(); break; }
-    if (keyNamed(card, k) == null && !"CIC".equals(place)) {
-      // no play command offered (a first-turn Counter-attack, nothing to copy: Epic v4 hides its plays): the player drags
-      // the card to the section's card zone, as here
+    KeyCommand kc0 = keyNamed(card, k);
+    if ((kc0 == null || !kc0.isEnabled()) && !"CIC".equals(place)) {
+      // no play command offered (a first-turn Counter-attack, nothing to copy: Epic v4 hides its plays), or it is greyed
+      // out (Epic v4 takes one Commander-in-Chief card per section: "CiC play - Right occupied", where the UE rules let
+      // a Tactic card and a Take Command card for that section go together): the player drags the card to the section's
+      // card zone, as here, beside a card already there
       Point at = zoneCentre("Cmd" + screen(s, place));
+      if (at != null && kc0 != null) at = new Point(at.x + 40, at.y + 20);
       if (at == null) { problem(c.title + " in v4's " + m.getMapName() + " has no \"" + k + "\" and v4 has no card zone for " + place + " (" + describeKeys(card) + ")"); return; }
       move(Collections.singletonList(card), map(MAIN), at);
       waitQuiet(500);
@@ -835,14 +839,22 @@ public class EpicPlay extends V4Play {
     if (!cmd.isEmpty()) steerStream(cmdDeck, cmd);   // as one stream: v4 draws the rack's three after a single shuffle
     List<String> tac = new ArrayList<>(tacNames(tacGained)), otherTac = tacNames(tacMissing(s.other()));
     if (!otherTac.isEmpty() && !tac.isEmpty()) {
-      // Élan deals both sides one: Epic v4 deals the cards' own Tactician draws, the French's then the Allies' whoever
-      // played it (Raab: French Élan, French first; Eggmühl: Austrian Élan, French first), then this side's draws in
-      // lieu of March Moves (its End of Turn: Draw1TacticianCardActions, then DrawInLieuOfMarchMoves)
+      // Élan deals both sides one: Epic v4 deals the cards' own Tactician draws, then Élan's, the French's then the
+      // Allies' whoever played it (Raab: French Élan, French first; Eggmühl: Austrian Élan, French first), then this
+      // side's draws in lieu of March Moves (its End of Turn: Draw1TacticianCardActions, then DrawInLieuOfMarchMoves)
       int stars = 0; for (Msg m : stepMsgs) if ((m.key.equals("log.starsDrawSide") || m.key.equals("log.starsDraw")) && m.args.length > 0 && m.args[0] == s) stars++;
       int cut = Math.max(0, tac.size() - stars);
       List<String> own = new ArrayList<>(tac.subList(0, cut)), after = new ArrayList<>(tac.subList(cut, tac.size()));
-      tac = new ArrayList<>();
-      if ("French".equals(v4side.get(s))) { tac.addAll(own); tac.addAll(otherTac); } else { tac.addAll(otherTac); tac.addAll(own); }
+      // the UE game drew in card order (a hand card's own Tactician draw before an Élan on the rack); Epic v4 draws every
+      // card's own draw first (Draw1TacticianCardActions: Austerlitz, Leadership then Élan) and deals Élan's in its close
+      // out (DrawElanCiC: French, then Allies)
+      int pos = 0; Card[] ec = { handCard, rackCard };   // the UE game's epicCards: the hand card first
+      if (ec != null) for (Card c : ec) { if (c == Card.ELAN) break; if (c != null && c.drawsTactician()) pos++; }
+      pos = Math.min(pos, Math.max(0, own.size() - otherTac.size()));
+      List<String> ownElan = new ArrayList<>(own.subList(pos, Math.min(own.size(), pos + otherTac.size())));
+      List<String> icon = new ArrayList<>(own); for (String x : ownElan) icon.remove(x);
+      tac = new ArrayList<>(icon);
+      if ("French".equals(v4side.get(s))) { tac.addAll(ownElan); tac.addAll(otherTac); } else { tac.addAll(otherTac); tac.addAll(ownElan); }
       tac.addAll(after);
     } else tac.addAll(otherTac);
     if (!tac.isEmpty()) steerStream(tacDeck, tac);
