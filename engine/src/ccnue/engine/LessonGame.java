@@ -285,11 +285,16 @@ public final class LessonGame {
   public boolean readLeadsOn(Action a, String sig) {
     if (inTry() || game == null) return false;
     Lesson.Step st = current();
-    if (st == null || !st.isRead() || step + 1 >= lesson.steps.size()) return false;
+    // a step to read, or a scripted step already done (#152, 0.1.485: "Battles, dice and retreats" said the British unit
+    // may battle back, and the module's Continue for it was refused until Next was pressed)
+    if (st == null || !(st.isRead() || stepDone && !st.isFree()) || step + 1 >= lesson.steps.size()) return false;
     Lesson.Step nx = lesson.steps.get(step + 1);
-    if (!nx.isFree() || !nx.lines.isEmpty()) return false;
-    if (a != null) { String core = a.core(); for (Lesson.Free f : nx.free) for (String p : f.alternatives) if (Lesson.matches(core, resolve(p)) && (f.when.isEmpty() || holds(f.when))) return true; }
-    if (sig != null) for (List<String> w : nx.waits) for (String p : w) if (Lesson.signalMatches(sig, resolveWait.apply(p))) return true;
+    if (a != null) {
+      String core = a.core();
+      if (!nx.lines.isEmpty()) { for (String p : nx.lines.get(0).alternatives) if (Lesson.matches(core, resolve(p))) return true; }
+      else for (Lesson.Free f : nx.free) for (String p : f.alternatives) if (Lesson.matches(core, resolve(p)) && (f.when.isEmpty() || holds(f.when))) return true;
+    }
+    if (sig != null && nx.lines.isEmpty()) for (List<String> w : nx.waits) for (String p : w) if (Lesson.signalMatches(sig, resolveWait.apply(p))) return true;
     return false;
   }
   /** Whether {@link #act} would take this action now, without taking it. */
