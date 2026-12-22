@@ -33,7 +33,7 @@ public final class V4Room {
   }
 
   void run(Path v4mod, String name, String roomName, Path out, Path stop) throws Exception {
-    V4Play p = new V4Play(null, v4mod, out, System.out);
+    V4Play p = V4Play.forModule(null, v4mod, out, System.out);   // (Epic v4's own player for an Epic v4 module)
     p.playerName.put(Side.BOTTOM, name); p.playerName.put(Side.TOP, name);
     // the player's own Vassal password (Mark, 8 Dec 2026: the legacy settings), so v4 knows them as the side they hold;
     // handed over in a private file that is read once and deleted, never on the command line or in any output
@@ -82,6 +82,7 @@ public final class V4Room {
       p.deckWanted = r0.game.deckName();
       p.hostScenario(r0.game.scenario.code, p.wizardSide, name);
       ownCommands(gm, live);
+      if (!p.handHeld(p.hostSide)) p.hostSeat();
       // (a game under way, this side's hand already drawn: it goes on from where it stands, no Draw: Mark's test, 21 Dec 2026)
       say("seated " + p.wizardSide + " " + r0.game.scenario.code + (p.handHeld(p.hostSide) ? " dealt" : ""));
     }
@@ -110,6 +111,14 @@ public final class V4Room {
     int seen = 0, kept = live.kept.size(); String others = ""; boolean drawn = false;
     while (!Files.exists(stop)) {
       String line = input.poll(1, java.util.concurrent.TimeUnit.SECONDS);
+      if (line != null && bridge != null && line.startsWith("PRE ") && !bridge.started && p instanceof EpicPlay) {
+        // the UE player's pre-battle steps (Mother Russia), made before the deal in their own game: made in v4 too
+        List<String> h = new ArrayList<>();
+        for (String x : Files.readAllLines(Paths.get(line.substring(4).trim()), StandardCharsets.UTF_8)) if (x.startsWith("H ")) h.add(x.substring(2));
+        try { p.g = ccnue.engine.Game.replay(p.sc, h); ((EpicPlay) p).preBattle(p.hostSide); say("pre done"); }
+        catch (Exception e) { say("pre refused " + e); }
+        continue;
+      }
       if (line != null && bridge != null && line.equals("DRAW")) {   // the UE player's Draw: their opening hand, drawn in v4
         if (!drawn && !bridge.started) { drawn = true; p.hostOpeningHand(); }   // (a hand already drawn in the room's game: none again)
         say("drawn"); continue;
@@ -210,6 +219,7 @@ public final class V4Room {
       p.loadSetup();
     }
     p.chooseDeck();
+    p.hostSeat();
     say("hosting " + code);
   }
 

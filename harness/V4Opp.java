@@ -32,7 +32,7 @@ public class V4Opp {
     Path v4mod = Paths.get(a[0]); String room = a[1], server = a[2], side = a[3], code = a[4];
     Random rnd = new Random(a.length > 5 ? Long.parseLong(a[5]) : 7);
     Path tmp = Files.createTempDirectory("v4opp");
-    V4Play p = new V4Play(null, v4mod, tmp.resolve("opp.vlog"), System.out);
+    V4Play p = V4Play.forModule(null, v4mod, tmp.resolve("opp.vlog"), System.out);
     String name = "v4 opponent";
     p.secret = "v4opp-" + Long.toHexString(System.nanoTime());
     p.hostScenario(code, side, name);
@@ -47,9 +47,17 @@ public class V4Opp {
     for (int i = 0; i < 150 && !sc.isConnected(); i++) Thread.sleep(200);
     if (!sc.isConnected()) throw new IOException("could not connect");
     if (System.getProperty("v4opp.host") != null) { V4Room.host(p, sc, room, code); V4Room.lock(p, sc, false); }   // the v4 player opens the room and sets the battle up (UE plays in it)
-    else V4Room.join(p, sc, room);
+    else { V4Room.join(p, sc, room); p.as(p.hostSide); p.hostSeat(); }
     p.bridgeSide = p.hostSide; p0side = p.hostSide;
     p.as(p.hostSide);
+    if (p instanceof EpicPlay && System.getProperty("v4opp.host") == null) {   // this side's Mother Russia, made in v4 before the deal, as its player does
+      for (int k = 0; k < 50; k++) {
+        ccnue.engine.Decision d = p.g.decision();
+        if (d == null || d.side != p.hostSide || d.msg == null || !d.msg.key.startsWith("prompt.motherRussia")) break;
+        Action x = choose(p.g, rnd); if (x == null) break; p.g.apply(x); say("pre " + x.encode());
+      }
+      ((EpicPlay) p).preBattle(p.hostSide);
+    }
     p.hostOpeningHand();
     say("ready");
     java.util.concurrent.BlockingQueue<String> q = new java.util.concurrent.LinkedBlockingQueue<>();
@@ -94,7 +102,9 @@ public class V4Opp {
               continue;
             }
             if (d == null || d.side != p.hostSide || p.g.phase() == Game.Phase.OVER) break;
-            if (d.kind == Decision.Kind.RESPOND && d.options.contains("NONE")) break;   // no reaction: a v4 player just lets the attack come
+            // no reaction: a v4 player just lets the attack come (the other player's attack; its own turn's questions,
+            // a garrison left in a town, it answers)
+            if (d.kind == Decision.Kind.RESPOND && d.options.contains("NONE") && p.g.active() != p.hostSide) break;
             Action rec = choose(p.g, rnd);
             if (rec == null) { say("no move at " + d.kind); break; }
             Side activeWas = p.g.active(); int turnWas = p.g.turnNumber();

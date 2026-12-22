@@ -190,12 +190,16 @@ final class V4Bridge {
       known = r.turnStart; knownStep = r.turnStartStep;
       queue = new ArrayList<>(queue.subList(Math.min(r.turnStartQueue, queue.size()), queue.size()));
     }
-    if (h.size() >= ueHist.size() && h.subList(0, ueHist.size()).equals(ueHist)) {
+    if (h.size() >= ueHist.size() && alike(r.game.scenario, h.subList(0, ueHist.size()), ueHist)) {
       for (String x : h.subList(ueHist.size(), h.size())) { p.followed(Action.decode(x)); V4Room.say("act " + x); }
       ueHist = h;
-    } else if (ueHist.size() > h.size() && ueHist.subList(0, h.size()).equals(h)) {
+    } else if (ueHist.size() > h.size() && alike(r.game.scenario, ueHist.subList(0, h.size()), h)) {
       // the log is behind what UE did: nothing to send
     } else {
+      if (Boolean.getBoolean("v4room.debug")) {   // (the tests: where the reading parted from what UE holds)
+        int i = 0; while (i < h.size() && i < ueHist.size() && h.get(i).equals(ueHist.get(i))) i++;
+        V4Room.say("note bridge: debug: state from step " + i + ": UE " + (i < ueHist.size() ? ueHist.get(i) : "-") + " / room " + (i < h.size() ? h.get(i) : "-"));
+      }
       Game g = Game.replay(r.game.scenario, h);
       adopt(r, h);
       p.ownLosses();   // the v4 player's hits on UE's pieces: UE's own to take in v4
@@ -211,6 +215,21 @@ final class V4Bridge {
     }
     for (String n : r.notes) if ((n.contains("Rules note") || n.contains("bridge:") || n.contains("refused")) && saidNotes.add(n)) V4Room.say("note " + n);
   }
+
+  /** Two histories alike: a UE step the reading applied carries its recorded dice and draws beside its seed
+   *  ("|~0,4,1,5|~SL:…"), UE's own the seed alone, the same step either way. */
+  static boolean same(List<String> a, List<String> b) {
+    if (a.size() != b.size()) return false;
+    for (int i = 0; i < a.size(); i++) if (!a.get(i).equals(b.get(i)) && !bare(a.get(i)).equals(bare(b.get(i)))) return false;
+    return true;
+  }
+  /** The same history, or one alike whose game stands the same (the recorded dice those of the seed). */
+  static boolean alike(ccnue.engine.Scenario sc, List<String> a, List<String> b) {
+    if (a.equals(b)) return true;
+    if (!same(a, b)) return false;
+    try { return Game.replay(sc, a).stateDigest().equals(Game.replay(sc, b).stateDigest()); } catch (RuntimeException e) { return false; }
+  }
+  static String bare(String enc) { return enc.contains("|~SL:") ? enc.replaceAll("\\|~[0-9,]*(?=\\|~SL:)", "") : enc; }
 
   /** What a reading went wrong on, for the tests: the known game, its step, the queue, the reader's notes. */
   void dump(V4Replay.Result r) {

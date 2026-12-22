@@ -2,6 +2,7 @@
 package ccnue.vassal;
 
 import ccnue.engine.*;
+import ccnue.engine.Board.Hex;
 import ccue.engine.Msg;
 import ccue.engine.Side;
 import java.awt.Point;
@@ -52,15 +53,37 @@ public class EpicPlay extends V4Play {
     cols = g.board.cols; rows = g.board.rows;
     startVassal();
     loadSetup();
+    iconic();
     seats();
     join();
     nameTags();
     markerHome();
     beginLog();
     setUpSides();
+    for (Combat.Roll r : g.rolls) if (r.title != null && r.title.key.equals("roll.motherRussia")) motherRussia(r);   // rolled in the opening step
     if (Boolean.getBoolean("v4play.dump")) dump();
     replay();
     finishLog();
+  }
+
+  /** Epic v4's Iconic Commanders (Scenario Options: Napoleon's extra card in the deal, Kutuzov's) set as the UE game
+   *  plays them, so v4 deals what UE dealt (a bot game without the option: v4's set-ups have Napoleon on). */
+  void iconic() throws Exception {
+    boolean on = g.option("ICONIC");
+    boolean nap = on && sc.iconic.containsValue("NAPOLEON"), kut = on && sc.iconic.containsValue("KUTUZOV");
+    debug("iconic: UE option " + on + ", Napoleon " + nap + ", Kutuzov " + kut);
+    onEdt(() -> {
+      for (String[] kv : new String[][] { { "isNapoleon", String.valueOf(nap) }, { "setupNapoleon", String.valueOf(nap) }, { "isKutusov", String.valueOf(kut) }, { "setupKutusov", String.valueOf(kut) } }) {
+        for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+          if (kv[0].equals(mp.getConfigureName()) && !kv[1].equals(String.valueOf(mp.getPropertyValue()))) { debug("v4 " + kv[0] + " " + mp.getPropertyValue() + " -> " + kv[1]); mp.setPropertyValue(kv[1]); }
+      }
+      // Epic v4 4.0.8's Raab set-up leaves its Mother Russia option blank, not "-" (none), which holds the deal for a
+      // Mother Russia roll no army makes: its players pick "-" in Scenario Options, as here
+      if (sc.motherRussia.isEmpty())
+        for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+          if ("setupMR".equals(mp.getConfigureName()) && String.valueOf(mp.getPropertyValue()).isEmpty()) { debug("v4 setupMR blank -> -"); mp.setPropertyValue("-"); }
+      return null;
+    });
   }
 
   /** Acting as a side's player also means v4's own idea of who is at the keyboard: its side-change actions (the
@@ -136,6 +159,128 @@ public class EpicPlay extends V4Play {
       sendKey(t, "clickSetup");
     }
     chatDebug();
+  }
+
+  /** A live room, before the deal: this side's pre-battle steps (Mother Russia: the roll, then its blocks, Cossacks and
+   *  field works) made in Epic v4 as the UE game made them, so v4's own set-up ends and the deal can come. The room's
+   *  reading takes them back from v4's log (the roll's dice are this side's own, as a player's are). */
+  void preBattle(Side s) throws Exception {
+    confirmSetup(s);   // (Epic v4 lays the side's Mother Russia store down with its set-up: one confirmed before the other player came in may not have held)
+    waitQuiet(800);
+    for (Combat.Roll r : g.rolls) if (r.side == s && r.title != null && r.title.key.equals("roll.motherRussia")) motherRussia(r);
+    for (Msg m : g.logMsgs()) {
+      if (!(m.key.equals("log.motherRussiaBlock") || m.key.equals("log.motherRussiaMarker") || m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks"))) continue;
+      Piece p = m.key.equals("log.motherRussiaWorks") ? null : piece(m.args[0]);
+      Side side = p != null ? p.side : m.args[0] instanceof Side ? (Side) m.args[0] : null;
+      if (side == s) mrResult(m);
+    }
+    confirmSetup(s);
+  }
+  /** Is a side still setting up in Epic v4 (its Mother Russia roll or counters to come)? */
+  boolean settingUp(Side s) throws Exception {
+    return (Boolean) onEdt(() -> "true".equals(String.valueOf(gm.getProperty("g" + v4side.get(s) + "SettingUp"))));
+  }
+
+  /** The pre-battle Mother Russia roll: Epic v4's "Mother Russia!" on the side's Paper Strength store (which holds the
+   *  deal until it is rolled); the blocks, Cossacks and field works it brings follow as the UE game placed them. */
+  final Set<Combat.Roll> mrDone = Collections.newSetFromMap(new IdentityHashMap<>());
+  void motherRussia(Combat.Roll r) throws Exception {
+    if (!mrDone.add(r)) return;
+    as(r.side);   // (its command is the side's own: offered to that side's player only)
+    GamePiece store = null;
+    for (GamePiece p : pieces(map(MAIN))) if (keyNamed(p, "Mother Russia!") != null && (store == null || v4side.get(r.side).equals(p.getProperty("Side")))) store = p;
+    if (store == null && DEBUG) for (GamePiece p : pieces(map(MAIN))) if (String.valueOf(p.getProperty("BasicName")).contains("Mother")) debug("store? " + p.getProperty("BasicName") + " Side=" + p.getProperty("Side") + " keys " + describeKeys(p) + " setupMR=" + gm.getProperty("setupMR") + " me=" + VASSAL.build.module.PlayerRoster.getMySide());
+    if (store == null || keyNamed(store, "Mother Russia!") == null) { problem("Epic v4 offers no Mother Russia roll for " + v4side.get(r.side) + (store == null ? "" : " (" + describeKeys(store) + ")")); return; }
+    as(r.side);
+    debug("Mother Russia store " + store.getProperty("BasicName") + " stock " + store.getProperty("stockCnt") + ", UE rolls " + r.faces);
+    for (Types.Face f : r.faces) rng.queue.add(face(f));
+    key(store, "Mother Russia!");
+    waitQuiet(800);
+    checkSteered("the Mother Russia roll " + r.faces);
+  }
+
+  /** A Mother Russia result, with Epic v4's own counters from the roll (each shows its die: RuLN3 infantry, RuFA3
+   *  artillery, CAV cavalry, XSW sabre, FLG flag, the flag being any of them): dropped on the unit for a block, on the
+   *  empty hex for a Cossack (a flag then takes its "Cossack" command), on the unit's hex for field works. */
+  void mrResult(Msg m) throws Exception {
+    Piece p = m.key.equals("log.motherRussiaWorks") ? null : piece(m.args[0]);
+    Side side = p != null ? p.side : (Side) m.args[0];
+    String want; Point at; GamePiece unit = null;
+    if (m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks")) {
+      Hex h = (Hex) m.args[1]; int[] px = px(h.c, h.r); at = new Point(px[0], px[1]);
+      want = m.key.equals("log.motherRussiaCossack") ? "CAV" : "XSW";
+    } else {
+      unit = v4.get(p.id) == null ? null : byId(v4.get(p.id));
+      if (unit == null && p.hex != null) {   // Epic v4 swapped the counter since (its set-up's Mother Russia units): the one in its hex
+        int[] hp = px(p.hex.c, p.hex.r);
+        for (GamePiece q : pieces(map(MAIN))) if (isArmy(q) && !isLeader(q) && sameNation(p, q) && !v4.containsValue(q.getId()) && Math.abs(q.getPosition().x - hp[0]) < 5 && Math.abs(q.getPosition().y - hp[1]) < 5) unit = q;
+        if (unit != null) { debug("Mother Russia: " + p.label() + "'s Epic v4 counter is now " + unit.getId()); v4.put(p.id, unit.getId()); }
+      }
+      if (unit == null) { problem("Mother Russia: no v4 counter for " + p.label() + " (id " + p.id + ", v4 " + v4.get(p.id) + ", at " + p.hex + ")"); return; }
+      at = unit.getPosition();
+      want = "1".equals(String.valueOf(unit.getProperty("ART"))) ? "RuFA3" : "RuLN3";
+    }
+    GamePiece counter = null;
+    for (GamePiece q : pieces(map(MAIN))) if ("Paper Strength counter".equals(name(q))) {
+      String cn = String.valueOf(q.getProperty("custom_Name"));
+      if (cn.equals(want)) { counter = q; break; }
+      if (cn.equals("FLG") && counter == null) counter = q;
+    }
+    boolean exact = counter != null && want.equals(String.valueOf(counter.getProperty("custom_Name")));
+    if (!exact && unit != null && String.valueOf(p.blocks).equals(String.valueOf(unit.getProperty("Strength")))) {   // Epic v4 applied it itself ("All Mother Russia results have been applied automatically"): the flag is for another unit
+      shownBlocks.put(p.id, p.blocks); debug("Mother Russia: Epic v4 already gave " + p.label() + " its block"); return;
+    }
+    if (counter == null && m.key.equals("log.motherRussiaCossack")) {
+      for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !v4.containsValue(q.getId()) && name(q).contains("Cossack") && Math.abs(q.getPosition().x - at.x) < 20 && Math.abs(q.getPosition().y - at.y) < 20) {
+        v4.put(p.id, q.getId()); shownBlocks.put(p.id, p.blocks); shownHex.put(p.id, p.hex); debug("Mother Russia: Epic v4 placed the Cossack itself"); return;
+      }
+    }
+    if (counter == null) { problem("Mother Russia: no Epic v4 counter from the roll for " + (p != null ? p.label() : "the field works") + " (" + want + ")"); return; }
+    boolean flag = "FLG".equals(String.valueOf(counter.getProperty("custom_Name")));
+    String cid = counter.getId();
+    as(side);
+    Set<String> before = new HashSet<>(); for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null) before.add(q.getId());
+    move(Collections.singletonList(counter), map(MAIN), at);
+    waitQuiet(400);
+    GamePiece still = byId(cid);
+    if (still != null && still.getMap() != null && flag) {   // a flag: its command for the result
+      String k = want.equals("CAV") ? "Cossack" : want.equals("XSW") ? "Fieldworks" : "Paper Strength";
+      if (keyNamed(still, k) != null) { key(still, k); waitQuiet(400); }
+    }
+    still = byId(cid);
+    if (still != null && still.getMap() != null && flag && unit != null && !m.key.equals("log.motherRussiaCossack") && !m.key.equals("log.motherRussiaWorks")) {
+      // a flag dropped on a Foot Artillery unit: Epic v4 upgrades the unit (a new counter) but its "Delete when Paper
+      // Strength has been applied" looks for PaperStrength_Level 1, which the artillery counter does not carry, so the
+      // flag stays behind on the hex: taken off, as its player would
+      GamePiece unitNow = null;
+      for (GamePiece q : pieces(map(MAIN))) if (q != still && isArmy(q) && !isLeader(q) && name(q).equals(name(unit)) && Math.abs(q.getPosition().x - at.x) < 5 && Math.abs(q.getPosition().y - at.y) < 5) unitNow = q;
+      if (unitNow != null && String.valueOf(p.blocks).equals(String.valueOf(unitNow.getProperty("Strength")))) {
+        final GamePiece gone = still;
+        onEdt(() -> { VASSAL.command.Command c = new VASSAL.command.RemovePiece(gone); c.execute(); VASSAL.build.GameModule.getGameModule().sendAndLog(c); return null; });
+        waitQuiet(300);
+        debug("Mother Russia: the flag left on " + p.label() + "'s hex taken off");
+        still = byId(cid);
+      }
+    }
+    if (still != null && still.getMap() != null) problem("Mother Russia: Epic v4's " + counter.getProperty("custom_Name") + " counter stayed on the battlefield (" + describeKeys(still) + ")");
+    if (m.key.equals("log.motherRussiaCossack")) {
+      for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && name(q).contains("Cossack") && Math.abs(q.getPosition().x - at.x) < 20 && Math.abs(q.getPosition().y - at.y) < 20) {
+        v4.put(p.id, q.getId()); shownBlocks.put(p.id, p.blocks); shownHex.put(p.id, p.hex);
+        debug("Mother Russia: Cossack placed at " + at);
+      }
+      if (!v4.containsKey(p.id)) problem("Mother Russia: no Cossack unit came of Epic v4's counter at " + p.hex);
+    } else if (p != null) {
+      shownBlocks.put(p.id, p.blocks);
+      GamePiece now = byId(v4.get(p.id));
+      if (now == null || now.getMap() == null) {   // Epic v4 replaces the unit with its Mother Russia counter (one block more)
+        now = null;
+        for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && name(q).equals(name(unit)) && Math.abs(q.getPosition().x - at.x) < 5 && Math.abs(q.getPosition().y - at.y) < 5) now = q;
+        if (now == null) { problem("Mother Russia: " + p.label() + "'s Epic v4 counter went and none came in its place"); return; }
+        v4.put(p.id, now.getId());
+      }
+      Object st = now.getProperty("Strength");
+      debug("Mother Russia: " + p.label() + " now " + st + " in v4, " + p.blocks + " in UE" + (p.paperMarker ? " (marker)" : ""));
+    }
   }
 
   /** Epic v4's Dice Tray buttons: x1 to x16. */
@@ -221,37 +366,81 @@ public class EpicPlay extends V4Play {
   List<Msg> stepMsgs = new ArrayList<>();
   List<Card> stepRackBefore = new ArrayList<>();
   boolean saidThisStep(String key) { for (Msg m : stepMsgs) if (m.key.equals(key)) return true; return false; }
-  boolean dealt, played;
+  boolean dealt, played, turnBegun;
+  final Map<Side, List<Card>> dealDiscards = new EnumMap<>(Side.class);
+  final List<Card> dealtExtra = new ArrayList<>();
+  /** A card discarded from the hand after the deal, with the card's own Discard. */
+  void discardDealt(Side s, Card c) throws Exception {
+    as(s); showHand(s);
+    GamePiece card = cardIn(handMap(s), c);
+    if (card != null && keyNamed(card, "Discard & End Turn") != null) { key(card, "Discard & End Turn"); waitQuiet(500); return; }   // Napoleon's Scout (its End Turn waits for it)
+    if (card == null || keyNamed(card, "Discard") == null) { problem("the deal's discard: no " + c.title + " to discard in v4's " + v4side.get(s) + " Hand" + (card == null ? "" : " (" + describeKeys(card) + ")")); return; }
+    key(card, "Discard"); waitQuiet(500);
+  }
   Card handCard, rackCard;
+  /** The hand as the turn began (Napoleon's Scout: both cards kept, one card discarded from the hand). */
+  List<Card> turnStartHand = new ArrayList<>();
+  boolean napScout;
   String scoutPlace;   // the section of this turn's Scout card
   final Map<Side, List<Card>> rackTurn = new EnumMap<>(Side.class);
 
   @Override void playCard(Side s, List<Card> before, List<Card> after) { }   // Epic: both cards at once (epicCards)
 
+  /** The live bridge: the other player's steps are read, not made here: their log lines are seen (a Napoleon's Scout of
+   *  theirs is not this player's next turn's: the bridge test, 22 Dec 2026). */
+  @Override void seen() {
+    super.seen(); if (bridgeSide == null) return;
+    List<Msg> msgs = g.logMsgs();
+    for (int i = msgsSeen; i < msgs.size(); i++) if (msgs.get(i).key.equals("log.handsDealt")) dealt = true;   // (dealt in v4 already)
+    msgsSeen = msgs.size();
+  }
+  @Override void otherTurnOver() {
+    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; ueEnds = null; starsUnusedBy.clear();
+  }
   @Override void epicCards(Side actor, Action act, Map<Side, List<Card>> handsBefore, List<Card> rackBefore) throws Exception {
     List<Msg> msgs = g.logMsgs();
     boolean deal = false;
     for (int i = msgsSeen; i < msgs.size(); i++) if (msgs.get(i).key.equals("log.handsDealt")) deal = true;
     stepMsgs = new ArrayList<>(msgs.subList(msgsSeen, msgs.size()));
+    for (Msg m : stepMsgs) if (m.key.equals("log.starsUnused") && m.args.length > 1 && m.args[1] instanceof Card) starsUnusedBy.add((Card) m.args[1]);
     stepRackBefore = new ArrayList<>(rackBefore);
     msgsSeen = msgs.size();
-    if (deal && !dealt) { dealt = true; deal(); }
+    if (deal && !dealt) { dealt = true; if (bridgeSide == null) deal(); }   // (a live room: dealt in v4 by the side that moves first, hostOpeningHand)
     // the cards of this turn, as they leave the hand and the rack
     List<Card> fromHand = minus(handsBefore.get(actor), g.hand(actor)), fromRack = minus(rackBefore, g.rack());
-    if (act.type == Action.Type.PLAY_CARD && fromHand.size() == 1) turnCard = handCard = fromHand.get(0);
+    if (act.type == Action.Type.PLAY_CARD && fromHand.size() == 1) { turnCard = handCard = fromHand.get(0); turnStartHand = new ArrayList<>(handsBefore.get(actor)); }
+    if (saidThisStep("log.scoutKeepBoth")) napScout = true;
     if (fromRack.size() == 1) rackCard = fromRack.get(0);
     Card[] cs = g.epicCards();
     if (played || cs == null || handCard == null) return;
     for (int i = 0; i < cs.length; i++) if (cs[i] == null || g.epicPlace(i) == null) return;   // a card or a section still to choose
-    played = true;
+    played = true; turnBegun = true;
     turnCard = handCard;
     List<Integer> order = new ArrayList<>(); for (int i = 0; i < cs.length; i++) if (cs[i] != null) order.add(i);
     if (g.rackTakenFirst() != null || (cs.length > 1 && cs[0] == rackCard && cs[1] != rackCard)) Collections.reverse(order);
     for (int i : order) {
-      if (cs[i].title.startsWith("Scout")) scoutPlace = g.epicPlace(i);
+      if (g.epicEndAs(i) != null && g.epicEndAs(i).isScout()) scoutPlace = g.epicPlace(i);   // (a Counter-attack copying a Scout: Epic v4 scouts too)
       play(actor, cs[i], cs[i] == handCard && !(cs[i] == rackCard && i == 1), g.epicPlace(i));
     }
+    // two cards in one section (Epic v4 greys the second play out; dragged): v4 keeps one card's end-of-turn flags per
+    // section card zone (SaveForEndofTurn: zTacDraw), the last one's, so the first card's own Tactician draw is lost,
+    // drawn after the turn end from the hand as v4's players would
+    for (int i : order) { if (cs[i] == handCard && handEnd == null) handEnd = g.epicEndAs(i); else rackEnd = g.epicEndAs(i); }
+    ueEnds = new Card[cs.length]; for (int i = 0; i < cs.length; i++) ueEnds[i] = cs[i] == null ? null : g.epicEndAs(i);
+    if (order.size() == 2) {
+      Card a = cs[order.get(0)], b = cs[order.get(1)]; String pa = g.epicPlace(order.get(0));
+      a = g.epicEndAs(order.get(0)); b = g.epicEndAs(order.get(1));
+      if (!"CIC".equals(pa) && pa.equals(g.epicPlace(order.get(1))) && a.drawsTactician() && !b.drawsTactician() && a != Card.ELAN) zoneDrawLost = 1;
+    }
   }
+  /** Tactician draws Epic v4 will not deal at this turn's end (two cards in one section's zone). */
+  int zoneDrawLost;
+  /** The turn's cards in the UE game's own order (its epicCards, as they end the turn): the order it draws in. */
+  Card[] ueEnds;
+  /** The cards whose Corps Command Stars went unused this turn, in the order the UE game draws in lieu of them. */
+  final List<Card> starsUnusedBy = new ArrayList<>();
+  /** The end-of-turn card of the hand card and the rack card (a Counter-attack's copy, CA_END). */
+  Card handEnd, rackEnd;
 
   /** A card played from the hand or the Courier Rack to its section's slot (or in front of the C-i-C). */
   void play(Side s, Card c, boolean fromHand, String place) throws Exception {
@@ -263,10 +452,39 @@ public class EpicPlay extends V4Play {
     for (int i = 0; i < 20 && keyNamed(card, k) == null; i++) waitQuiet(250);   // v4 still settling the last card's play
     if (keyNamed(card, k) == null) for (KeyCommand kc : keys(card))   // Counter-attack copying a multi-section card: Epic v4 plays it to a C-i-C slot
       if (kc.getName() != null && (kc.getName().startsWith("Play to CiC") || kc.getName().startsWith("Play for CiC"))) { debug(c.title + ": " + kc.getName() + " for " + k); k = kc.getName(); break; }
-    if (keyNamed(card, k) == null) { problem(c.title + " in v4's " + m.getMapName() + " has no \"" + k + "\" (" + describeKeys(card) + ")"); return; }
+    KeyCommand kc0 = keyNamed(card, k);
+    if ((kc0 == null || !kc0.isEnabled()) && !"CIC".equals(place)) {
+      // no play command offered (a first-turn Counter-attack, nothing to copy: Epic v4 hides its plays), or it is greyed
+      // out (Epic v4 takes one Commander-in-Chief card per section: "CiC play - Right occupied", where the UE rules let
+      // a Tactic card and a Take Command card for that section go together): the player drags the card to the section's
+      // card zone, as here, beside a card already there
+      Point at = zoneCentre("Cmd" + screen(s, place));
+      if (at != null && kc0 != null) at = new Point(at.x + 40, at.y + 20);
+      if (at == null) { problem(c.title + " in v4's " + m.getMapName() + " has no \"" + k + "\" and v4 has no card zone for " + place + " (" + describeKeys(card) + ")"); return; }
+      move(Collections.singletonList(card), map(MAIN), at);
+      waitQuiet(500);
+      debug("dragged " + c.title + " from " + m.getMapName() + " to " + place + " at " + at);
+      return;
+    }
+    if (keyNamed(card, k) == null) {
+      StringBuilder pr = new StringBuilder();
+      for (String q : new String[] { "Side", "handSide", "inHand", "Obscured", "CardAction_Level", "gActiveSide", "gCiCPlayStatus", "handSection", "CurrentZone", "playerSide" }) pr.append(' ').append(q).append('=').append(onEdt(() -> card.getProperty(q)));
+      problem(c.title + " in v4's " + m.getMapName() + " has no \"" + k + "\" (" + describeKeys(card) + ";" + pr + ")"); return;
+    }
     key(card, k);
     waitQuiet(500);
     debug("played " + c.title + " from " + m.getMapName() + ": " + k);
+  }
+  /** The middle of a named zone of the main map's board (Epic v4's card zones, CmdLeft and so on). */
+  Point zoneCentre(String name) throws Exception {
+    return (Point) onEdt(() -> {
+      for (VASSAL.build.module.map.boardPicker.Board b : map(MAIN).getBoards()) {
+        if (!(b.getGrid() instanceof VASSAL.build.module.map.boardPicker.board.ZonedGrid)) continue;
+        for (VASSAL.build.module.map.boardPicker.board.mapgrid.Zone z : ((VASSAL.build.module.map.boardPicker.board.ZonedGrid) b.getGrid()).getZonesList())
+          if (name.equals(z.getName())) { java.awt.Rectangle r = z.getBounds(); return new Point((int) r.getCenterX(), (int) r.getCenterY()); }
+      }
+      return null;
+    });
   }
   /** v4's command for a section: its screen side (the top player's Left is the screen's right). */
   String playKey(Side s, String place) {
@@ -280,15 +498,20 @@ public class EpicPlay extends V4Play {
   /** v4's deal, steered to the UE game's hands, Tactician cards and Courier Rack. */
   void deal() throws Exception {
     Side first = sc.first != null ? sc.first : Side.BOTTOM;
-    List<String> cmd = new ArrayList<>(names(g.rack())), tac = new ArrayList<>();   // v4 deals the Courier Rack first, then the Move First side
-    for (Side s : new Side[] { first, first.other() }) { cmd.addAll(names(g.hand(s))); tac.addAll(tacNames(g.tacticianHand(s))); }
+    List<String> cmd = new ArrayList<>(names(g.rack())), tac = new ArrayList<>();   // v4 deals the Courier Rack first
+    // (the cards discarded since the deal, before any card is played: the deal's discards, Napoleon's side's; UE may
+    // have made them already, in the step that dealt)
+    Side nap = null; for (Map.Entry<Side, String> e : sc.iconic.entrySet()) if ("NAPOLEON".equals(e.getValue())) nap = e.getKey();
+    if (nap != null) for (Card c : g.discardPile()) if (!dealDiscards.getOrDefault(nap, Collections.emptyList()).contains(c)) { dealtExtra.add(c); dealDiscards.computeIfAbsent(nap, k -> new ArrayList<>()).add(c); }
+    // (v4 deals the Allies' hand, then the French's, whoever moves first: DrawAllies, then DrawFrench; EPIC03, French first)
+    Side allies = "Allies".equals(v4side.get(Side.TOP)) ? Side.TOP : Side.BOTTOM;
+    for (Side s : new Side[] { allies, allies.other() }) { cmd.addAll(names(g.hand(s))); cmd.addAll(names(dealDiscards.getOrDefault(s, Collections.emptyList()))); tac.addAll(tacNames(g.tacticianHand(s))); }
     steerStream(cmdDeck, cmd); steerStream(tacDeck, tac);
-    as(first); showHand(first);
-    GamePiece t = tag(first);
-    if (t == null || keyNamed(t, "Deal Cards (2 Player Game)") == null) { problem("v4 offers no Deal Cards (" + (t == null ? "no tag" : describeKeys(t)) + ")"); return; }
-    key(t, "Deal Cards (2 Player Game)");
-    waitQuiet(1500);
+    if (!pressDeal(first)) return;
     checkStreams("the deal"); checkSteered("the deal");
+    // the card a side discards after the deal (Napoleon, Iconic: one more, then one discarded), as UE's player chose
+    for (Map.Entry<Side, List<Card>> e : dealDiscards.entrySet()) for (Card c : e.getValue()) discardDealt(e.getKey(), c);
+    dealDiscards.clear();
     if (DEBUG) onEdt(() -> {
       for (Side s : Side.values()) for (GamePiece p : pieces(handMap(s))) {
         String by = null; for (GamePiece q = p; q instanceof Decorator; q = ((Decorator) q).getInner()) if (q instanceof Obscurable) by = String.valueOf(get(q, "obscuredBy"));
@@ -296,6 +519,86 @@ public class EpicPlay extends V4Play {
       }
       return null; });
     checkHands(); checkRack();
+  }
+  /** Epic v4's "Deal Cards (2 Player Game)", pressed by the side that moves first; false when v4 offers none. */
+  boolean pressDeal(Side first) throws Exception {
+    as(first); showHand(first);
+    GamePiece t = tag(first);
+    if (t != null && keyNamed(t, "Deal Cards (2 Player Game)") == null) {
+      // (a set-up with Corps Commanders' tags as well: the side's tag that offers the deal)
+      for (GamePiece v : pieces(map(MAIN))) if (String.valueOf(v.getProperty("BasicName")).startsWith("side ") && v4side.get(first).equals(v.getProperty("Side"))) {
+        debug("tag " + v.getProperty("BasicName") + " @" + v.getPosition() + ": " + describeKeys(v) + " dSetup=" + v.getProperty("dSetup") + " dStart=" + v.getProperty("dStart") + " Side=" + v.getProperty("Side") + " gActiveSide=" + v.getProperty("gActiveSide") + " setting " + v.getProperty("gAlliesSettingUp") + "/" + v.getProperty("gFrenchSettingUp") + " counts " + v.getProperty("gAlliesCount") + "/" + v.getProperty("gFrenchCount") + "/" + v.getProperty("zHandCount"));
+        if (keyNamed(v, "Deal Cards (2 Player Game)") != null) { t = v; break; }
+      }
+    }
+    if (t != null && keyNamed(t, "Deal Cards (2 Player Game)") == null) twoPlayers();
+    if (t == null || keyNamed(t, "Deal Cards (2 Player Game)") == null) { problem("v4 offers no Deal Cards (" + (t == null ? "no tag" : describeKeys(t)) + ")"); return false; }
+    key(t, "Deal Cards (2 Player Game)");
+    waitQuiet(1500);
+    return true;
+  }
+
+  // ====================================================================================================================
+  // a live Epic v4 room (the bridge): each player sits down, sets up and (the side that moves first) deals, as in v4
+
+  /** This side's C-i-C takes his seat as an Epic v4 player does on joining (v4's joinActions) and confirms the side's
+   *  set-up on its tag ("click to set up"). The room's game is the truth: v4's own Scenario Options stand. */
+  @Override void hostSeat() throws Exception {
+    Side s = hostSide; as(s);
+    onEdt(() -> { gm.fireKeyStroke(VASSAL.tools.NamedKeyStroke.of("joinActions")); return null; });
+    waitQuiet(800);
+    markerHome();
+    confirmSetup(s);
+    if (!sc.motherRussia.isEmpty()) note("Mother Russia is rolled in Epic v4 by each side's player");
+    note("took the seat of " + v4side.get(s) + " and set its side up");
+  }
+  /** The side's "click to set up" on its tag, while the tag still asks for it. */
+  void confirmSetup(Side s) throws Exception {
+    as(s);
+    GamePiece t = (GamePiece) onEdt(() -> tag(s));
+    Object d = t == null ? null : t.getProperty("dSetup");
+    if (d != null && String.valueOf(d).contains("SETUP")) sendKey(t, "clickSetup");
+    debug("set-up of " + v4side.get(s) + ": " + d + " -> " + (t == null ? null : t.getProperty("dSetup")));
+  }
+  /** Epic v4 has one deck, so no choice on a set-up screen. */
+  @Override void chooseDeck() { note("Epic v4 plays its own deck"); }
+  /** The deal: Epic v4 deals both hands and the Courier Rack at once, by the side that moves first, once both sides are
+   *  set up (the other player sits down and sets up first). */
+  @Override void hostOpeningHand() throws Exception {
+    Side first = sc.first != null ? sc.first : Side.BOTTOM;
+    if (handHeld(hostSide)) { note("the hands are already dealt in the room's game"); return; }
+    confirmSetup(hostSide);   // (a set-up confirmed before the other player came in may not have held)
+    if (hostSide != first) { note("the deal is the " + v4side.get(first) + " C-i-C's, in Epic v4"); return; }
+    for (int i = 0; i < 1200; i++) {   // (up to ten minutes for the other side's set-up)
+      GamePiece o = (GamePiece) onEdt(() -> tag(first.other()));
+      Object d = o == null ? null : o.getProperty("dSetup");
+      if (o != null && (d == null || !String.valueOf(d).contains("SETUP")) && !settingUp(first.other())) break;   // (and its Mother Russia done)
+      Thread.sleep(500);
+    }
+    if (pressDeal(first)) note("dealt the hands and the Courier Rack");
+  }
+
+  /** A set-up for more players (Raab, Möckern, Friedland: Corps Commanders' hands): Epic v4's Player Count set to 2, as
+   *  a C-i-C does before the deal ("2 Players"; the deal offers "Deal Cards (2 Player Game)" only then). */
+  void twoPlayers() throws Exception {
+    GamePiece tg = tag(sc.first != null ? sc.first : Side.BOTTOM);
+    GamePiece pc = (GamePiece) onEdt(() -> {   // (each hand window has its own count: the one beside the deal's tag)
+      GamePiece any = null;
+      for (VASSAL.build.module.Map m : VASSAL.build.module.Map.getMapList()) for (GamePiece p : pieces(m)) if (keyNamed(p, "2 Players") != null) { if (tg != null && m == tg.getMap()) return p; if (any == null) any = p; }
+      return any;
+    });
+    debug("deal tag on " + (tg == null || tg.getMap() == null ? null : tg.getMap().getMapName() + " @" + tg.getPosition() + " zone " + tg.getProperty(VASSAL.counters.BasicPiece.CURRENT_ZONE)) + "; 2 Players on " + onEdt(() -> { StringBuilder b = new StringBuilder();
+      for (VASSAL.build.module.Map m : VASSAL.build.module.Map.getMapList()) for (GamePiece p : pieces(m)) if (keyNamed(p, "2 Players") != null) b.append(m.getMapName()).append(" @").append(p.getPosition()).append(" zone ").append(p.getProperty(VASSAL.counters.BasicPiece.CURRENT_ZONE)).append("; ");
+      for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+        if (mp.getConfigureName().equals("zHandCount")) b.append(" zHandCount in ").append((mp.getAncestor() instanceof VASSAL.build.module.map.boardPicker.board.mapgrid.Zone ? ((VASSAL.build.module.map.boardPicker.board.mapgrid.Zone) mp.getAncestor()).getName() : String.valueOf(mp.getAncestor()))).append('=').append(mp.getPropertyValue());
+      return b.toString(); }));
+    if (pc == null) { debug("no Player Count piece offers 2 Players"); return; }
+    key(pc, "2 Players");
+    waitQuiet(1000);
+    debug("player count set to 2: " + onEdt(() -> { StringBuilder b = new StringBuilder();
+      for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+        if (mp.getConfigureName().matches("zHandCount|gHandCount|gAlliesCount|gFrenchCount|gStarted")) b.append(mp.getConfigureName()).append('=').append(mp.getPropertyValue()).append(' ');
+      return b.toString(); }) + " keys " + describeKeys(pc));
   }
 
   /** Epic v4's Scout widget, when its Scout card offers a special choice (Medellín's Guerrilla counter in place of the
@@ -352,6 +655,11 @@ public class EpicPlay extends V4Play {
   /** A scenario rule's random loss of a Command card (Medellín: the Spanish hand shrinks as their units fall, UE's
    *  log.handLoss): the hand's Special Actions "Discard a Command card", steered to the UE game's card. */
   @Override boolean lostOther(Side s, Card c, Action act) throws Exception {
+    if (act.type == Action.Type.CHOOSE_CARD && !turnBegun) {   // the deal's discard (Napoleon, Iconic)
+      if (!dealt) { dealDiscards.computeIfAbsent(s, k -> new ArrayList<>()).add(c); return true; }   // (made once v4 has dealt)
+      if (dealtExtra.remove(c)) return true;   // (discarded in v4 with the deal)
+      discardDealt(s, c); return true;
+    }
     if (!saidThisStep("log.handLoss")) return false;
     as(s); showHand(s);
     VASSAL.build.module.DoActionButton discard = null;
@@ -383,6 +691,9 @@ public class EpicPlay extends V4Play {
    *  card" (the menu Epic v4 gives for scenario rules and corrections). */
   @Override void tacticianDrawsLeft(Map<Side, List<Tactician>> before) throws Exception {
     for (Side s : Side.values()) for (Tactician t : tacMissing(s)) {
+      Deck d = deck(tacDeck); boolean held = false;
+      if (d != null) for (int i = 0; i < d.getPieceCount(); i++) if (norm(name(d.getPieceAt(i))).equals(norm(t.title))) held = true;
+      if (!held) { problem(v4side.get(s) + " Hand lacks " + t.title + ", which Epic v4's Tactician deck no longer holds"); continue; }
       as(s); showHand(s);
       VASSAL.build.module.map.MassKeyCommand draw = null;
       for (VASSAL.build.module.map.MassKeyCommand k : handMap(s).getAllDescendantComponentsOf(VASSAL.build.module.map.MassKeyCommand.class))
@@ -411,14 +722,15 @@ public class EpicPlay extends V4Play {
     for (GamePiece c : pieces(map(MAIN))) if (isTactician(c) && !(c.getParent() instanceof Deck) && norm(name(c)).equals(norm(t.title))) card = c;
     if (card == null) return;   // a default action, or a card Epic v4 already put away (Capable Tactician)
     GamePiece marker = null; for (GamePiece m : tcMarkers()) if (!markersBefore.contains(m.getId())) marker = m;
-    List<GamePiece> units = new ArrayList<>();
-    for (Piece p : g.pieces()) if (g.tacticiansOn(p).contains(t) && tacMarked.add(p.id + ":" + t.name())) { GamePiece v = byId(v4.get(p.id)); if (v != null && v.getMap() == map(MAIN)) units.add(v); }
+    List<GamePiece> units = new ArrayList<>(); List<Piece> helped = new ArrayList<>();
+    for (Piece p : g.pieces()) if (g.tacticiansOn(p).contains(t) && tacMarked.add(p.id + ":" + t.name())) { GamePiece v = byId(v4.get(p.id)); if (v != null && v.getMap() == map(MAIN)) { units.add(v); helped.add(p); } }
     as(s);
     // Leader Unit Reform: Epic v4's marker rolls the two reform dice itself as it is applied (its "Leader Unit Reform"
     // chat line), so the UE game's reform roll goes to it, not to the Dice Tray
     if (t == Tactician.LEADER_UNIT_REFORM && marker != null && !units.isEmpty()) {
       Combat.Roll r = lurRoll; if (r == null) for (Combat.Roll x : g.rolls) if (x.title != null && x.title.key.equals("roll.reform") && !lurDone.contains(x)) r = x;
       if (r != null) { for (Types.Face f : r.faces) rng.queue.add(face(f)); lurDone.add(r); lurRoll = null; }
+      for (Piece p : helped) shownBlocks.put(p.id, p.blocks);   // Epic v4's marker rallies the blocks itself (not again as Recover Hit)
     }
     // the card to the Tactician discards first: while it lies beside its marker, the marker offers only "Return to Hand"
     GamePiece on = byId(card.getId());
@@ -446,6 +758,23 @@ public class EpicPlay extends V4Play {
   @Override void marchMark(Piece p, GamePiece v) throws Exception {
     boolean leader = p.isLeader();
     if (leader && !p.detachOrdered && g.unitAt(p.hex) != null) return;
+    // the card's own Corps Command Star, dropped on the unit (Epic v4 lays three stars by the card in its section and
+    // counts those still there at the turn's end: three left = the Card Draw option, a Tactician card in lieu)
+    String place = p.orderIdx >= 0 ? g.epicPlace(p.orderIdx) : null;
+    String sec = place == null || place.equals("CIC") ? null : screen(p.side, place);
+    GamePiece star = null; StringBuilder seen = new StringBuilder();
+    for (GamePiece q : pieces(map(MAIN))) if ("March Move marker".equals(name(q))) {
+      Object qs = q.getProperty("Section"); seen.append(qs).append(' ');
+      if (sec == null ? star == null : sec.equals(String.valueOf(qs))) star = q;
+    }
+    if (star != null) {
+      final String id = star.getId();
+      move(Collections.singletonList(star), map(MAIN), v.getPosition());
+      waitQuiet(200);
+      GamePiece left = byId(id);
+      debug("march move " + p.label() + ": star of " + sec + " (stars " + seen.toString().trim() + ") -> TCstate " + v.getProperty("TCstate_Level") + (left != null && left.getMap() != null ? ", star still down" : ""));
+      if (!"1".equals(String.valueOf(v.getProperty("TCstate_Level")))) return;
+    } else debug("march move " + p.label() + ": no star for " + sec + " (stars " + seen.toString().trim() + ")");
     for (KeyCommand k : keys(v)) {
       String n = k.getName(); if (n == null || !n.startsWith("March Move")) continue;
       if (n.contains("(Leader)") != leader) continue;
@@ -461,7 +790,31 @@ public class EpicPlay extends V4Play {
    *  its defence die with the counter's "Roll to Defend"; Epic v4 then removes the counter on a sabre or cancels the
    *  card. Without the separate roll option UE logs play and roll as one line: the counter goes down just before. */
   @Override void otherMsg(Msg m) throws Exception {
+    if (m.key.equals("log.motherRussiaBlock") || m.key.equals("log.motherRussiaMarker") || m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks")) { mrResult(m); return; }
     if (m.key.equals("log.guerrillaPlayed") && m.args.length > 1 && m.args[0] instanceof Side) guerrillaCounter((Side) m.args[0], m.args[1]);
+    if (m.key.equals("log.ironWill") && m.args.length > 1 && m.args[0] instanceof Side && m.args[1] instanceof Number) ironWill((Side) m.args[0], ((Number) m.args[1]).intValue());
+    if (m.key.equals("log.noQuarter") && m.args.length > 0 && m.args[0] instanceof Side) ironWill((Side) m.args[0], 1);
+  }
+  /** Iron Will counters spent (flags ignored beyond the free ones, Blücher's No Quarter): Epic v4's Iron Will Store plays
+   *  one with its "Play Counter" (Ctrl+P, while the fight's Attacker and Target are down), which takes one from the store
+   *  and lays the counter on the fight's hex, and the counter is then discarded, as v4's players click it away. */
+  void ironWill(Side s, int n) throws Exception {
+    if (bridgeSide != null && s != bridgeSide) return;   // the v4 player spends their own
+    as(s);
+    for (int k = 0; k < n; k++) {
+      GamePiece store = null;
+      for (GamePiece st : pieces(map(MAIN))) if ("Iron Will Store".equals(name(st)) && v4side.get(s).equals(String.valueOf(st.getProperty("Side")))) {
+        int left; try { left = Integer.parseInt(String.valueOf(st.getProperty("stockCnt"))); } catch (NumberFormatException e) { left = 1; }
+        if (left > 0) { store = st; break; }
+      }
+      if (store == null) { problem(v4side.get(s) + " spent an Iron Will counter but Epic v4 has none left in its store"); return; }
+      Set<String> before = new HashSet<>(); for (GamePiece p : pieces(map(MAIN))) before.add(p.getId());
+      stroke(store, 80, 130); waitQuiet(300);
+      GamePiece played = null; for (GamePiece p : pieces(map(MAIN))) if (!before.contains(p.getId()) && name(p).startsWith("Iron Will")) played = p;
+      debug("iron will: store " + store.getProperty("stockCnt") + " -> " + (played == null ? "nothing" : "counter at " + played.getPosition()));
+      if (played == null) { problem("Epic v4's Iron Will Store would not play a counter (" + describeKeys(store) + ")"); return; }
+      stroke(played, 68, 195); waitQuiet(300);
+    }
   }
   GamePiece gaCounter; boolean gaStopped;
   /** The counter comes from the store of the screen section where the targeted card lies (Epic v4's store plays only
@@ -486,6 +839,17 @@ public class EpicPlay extends V4Play {
     }
     problem(v4side.get(sp) + " played a Guerrilla counter in " + zone + " but Epic v4's Guerrilla Action store there would not play one");
   }
+  /** Epic v4's dice control (gDiceControl, gDiceLoc) back to free rolling, sent to the room like any other change. */
+  void clearDiceControl() throws Exception {
+    onEdt(() -> {
+      for (VASSAL.build.module.properties.GlobalProperty mp : VASSAL.build.GameModule.getGameModule().getAllDescendantComponentsOf(VASSAL.build.module.properties.GlobalProperty.class))
+        if (mp.getConfigureName().equals("gDiceControl") || mp.getConfigureName().equals("gDiceLoc")) {
+          VASSAL.command.Command c = mp.setPropertyValue(""); if (c != null) VASSAL.build.GameModule.getGameModule().sendAndLog(c);
+        }
+      return null;
+    });
+    debug("dice control cleared: " + gm.getProperty("gDiceControl"));
+  }
   final Set<Combat.Roll> lurDone = Collections.newSetFromMap(new IdentityHashMap<>());
   Combat.Roll lurRoll;
   @Override void roll(Combat.Roll r) throws Exception {
@@ -493,6 +857,7 @@ public class EpicPlay extends V4Play {
       if (lurDone.contains(r)) checkSteered("the Leader Unit Reform roll " + r.faces); else lurRoll = r;
       return;
     }
+    if (r.title != null && r.title.key.equals("roll.motherRussia")) { motherRussia(r); return; }
     if (r.title == null || !r.title.key.equals("roll.guerrilla")) { super.roll(r); return; }
     if (gaCounter == null || byId(gaCounter.getId()) == null) {
       Object target = null;   // the card, from the roll's own log line (play and roll in one line)
@@ -515,6 +880,9 @@ public class EpicPlay extends V4Play {
     }
     as(r.side);
     debug("guerrilla counter after the roll: " + (still == null || still.getMap() == null ? "gone" : "at " + still.getPosition()) + ", dice control " + gm.getProperty("gDiceControl"));
+    // the counter gone, Epic v4 keeps its dice control at the counter's 1 die, and its dice buttons then refuse any other
+    // roll ("Dice control active"): clear it, as the counter's own Clear would have
+    if ((still == null || still.getMap() == null) && !String.valueOf(gm.getProperty("gDiceControl")).matches("|0|null")) clearDiceControl();
     if (still != null && still.getMap() != null) problem("Epic v4's Guerrilla Action counter stayed on the card after its defence roll");
     gaCounter = null;
     if (!r.faces.contains(Types.Face.SABRE)) gaStopped = true;
@@ -549,6 +917,63 @@ public class EpicPlay extends V4Play {
         note((p == null ? "a counter" : p.label()) + " closed up to banner slot " + (i + 1) + " of the " + track + " track");
       }
     }
+  }
+  /**
+   * The banners the objectives give (a temporary objective held at the start of a side's turn, a permanent one won), as
+   * Epic v4's players show them: a "<nation> Victory Banner" counter from v4's palette on the first free slot of the
+   * side's track, taken off again when a temporary one is lost. Units and Leaders on the track are their own banners. In
+   * a live room only this player's own track (each player moves their own counters).
+   */
+  @Override void objectiveBanners() throws Exception {
+    if (g.beforeFirstCard()) return;   // (the banners a battle starts with are on the track in Epic v4's own set-up)
+    for (Side s : Side.values()) {
+      if (bridgeSide != null && s != bridgeSide) continue;
+      String track = v4side.get(s); if (track == null) continue;
+      List<GamePiece> sl = new ArrayList<>();
+      for (GamePiece q : pieces(map(MAIN))) if (name(q).startsWith(track + " VB Slot")) sl.add(q);
+      if (sl.isEmpty()) continue;
+      sl.sort(Comparator.comparingInt((GamePiece q) -> q.getPosition().x));
+      List<GamePiece> free = new ArrayList<>(), vbs = new ArrayList<>(); int have = 0;
+      for (GamePiece q : sl) {
+        GamePiece on = onSlot(q);
+        if (on == null) { free.add(q); continue; }
+        have++; if (name(on).endsWith(" Victory Banner")) vbs.add(on);
+      }
+      int d = g.banners(s) - have;
+      for (; d > 0 && !free.isEmpty(); d--) {
+        GamePiece at = free.remove(0);
+        String nation = bannerNation(s, vbs);
+        GamePiece np = null;
+        for (VASSAL.build.widget.PieceSlot x : gm.getAllDescendantComponentsOf(VASSAL.build.widget.PieceSlot.class))
+          if ((nation + " Victory Banner").equals(x.getConfigureName()) && x.getPiece() != null) { np = PieceCloner.getInstance().clonePiece(x.getPiece()); break; }
+        if (np == null) { problem("Epic v4 has no " + nation + " Victory Banner counter"); break; }
+        as(s);
+        final GamePiece fp = np; final Point pt = at.getPosition();
+        onEdt(() -> { send(map(MAIN).placeOrMerge(fp, new Point(pt))); return null; });
+        note("an objective's banner: " + nation + " Victory Banner counter on the " + track + " track");
+      }
+      for (; d < 0 && !vbs.isEmpty(); d++) {
+        GamePiece gone = vbs.remove(vbs.size() - 1);
+        as(s);
+        onEdt(() -> { VASSAL.command.Command c = new VASSAL.command.RemovePiece(gone); c.execute(); gm.sendAndLog(c); return null; });
+        note("an objective's banner lost: a Victory Banner taken off the " + track + " track");
+      }
+    }
+  }
+  /** The counter on a banner slot, if any. */
+  GamePiece onSlot(GamePiece slot) {
+    Point s = slot.getPosition();
+    for (GamePiece v : pieces(map(MAIN))) if (v != slot && !name(v).contains("VB Slot") && !name(v).startsWith("Highlight") && Math.abs(v.getPosition().x - s.x) < 20 && Math.abs(v.getPosition().y - s.y) < 20) return v;
+    return null;
+  }
+  /** The nation whose Victory Banner counters a side's track takes: those already there, else the side's own army. */
+  String bannerNation(Side s, List<GamePiece> vbs) {
+    if (!vbs.isEmpty()) return name(vbs.get(0)).replace(" Victory Banner", "");
+    Map<String, Integer> n = new HashMap<>();
+    for (Piece p : g.pieces()) if (p.side == s && p.nation != null) n.merge(p.nation.label, 1, Integer::sum);
+    String best = s == g.scenario.frenchSide() ? "French" : "Austrian"; int bn = 0;
+    for (Map.Entry<String, Integer> e : n.entrySet()) if (e.getValue() > bn) { best = e.getKey(); bn = e.getValue(); }
+    return best;
   }
   boolean foreign(GamePiece slot) {
     Point s = slot.getPosition();
@@ -603,7 +1028,19 @@ public class EpicPlay extends V4Play {
     List<Card> rackNow = new ArrayList<>(g.rack()), rackGained = minus(rackNow, stepRackBefore);
     List<String> cmd = new ArrayList<>(names(gained));
     // a Scout's two-card draw (no Guerrilla counter instead): the kept card and the other, which UE discarded
-    Card scoutKept = null;
+    Card scoutKept = null, napDiscard = null;
+    if (napScout) {   // Napoleon (Iconic): both cards to the hand, then any one card discarded from it
+      List<Card> base = new ArrayList<>(turnStartHand); if (handCard != null) base.remove(handCard);
+      List<Card> kept = minus(g.hand(s), base), leftBase = minus(base, g.hand(s));
+      if (leftBase.size() == 1) napDiscard = leftBase.get(0);
+      else {
+        List<Card> out = minus(g.discardPile(), discardBefore); if (handCard != null) out.remove(handCard); if (rackCard != null) out.remove(rackCard);
+        if (out.size() == 1) napDiscard = out.get(0);
+      }
+      List<Card> drawn = new ArrayList<>(kept); if (napDiscard != null && leftBase.isEmpty()) drawn.add(napDiscard);
+      if (drawn.size() != 2 || napDiscard == null) problem("Napoleon's Scout: the two cards drawn and the discard are not clear (kept " + kept + ", discard " + napDiscard + ")");
+      cmd = new ArrayList<>(names(drawn));
+    } else
     if (scoutPlace != null && !saidThisStep("log.guerrillaGained") && gained.size() == 1) {
       List<Card> other = minus(g.discardPile(), discardBefore);
       if (handCard != null) other.remove(handCard);
@@ -612,17 +1049,47 @@ public class EpicPlay extends V4Play {
       else problem("the Scout's other card is not in the UE discard pile (" + other + ")");
     }
     cmd.addAll(names(rackGained));   // v4 refills the Courier Rack after the draws
-    if (!cmd.isEmpty()) steerStream(cmdDeck, cmd);   // as one stream: v4 draws the rack's three after a single shuffle
+    int cmdHand = cmd.size() - rackGained.size();   // (the hand's draws; the rack is refilled after the Tactician draws)
     List<String> tac = new ArrayList<>(tacNames(tacGained)), otherTac = tacNames(tacMissing(s.other()));
-    if (!otherTac.isEmpty() && !tac.isEmpty()) {   // Élan deals both sides one: Epic v4 deals the turn's own draws, then the other side's, then this side's
-      String last = tac.remove(tac.size() - 1); tac.addAll(otherTac); tac.add(last);
+    if (!otherTac.isEmpty() && !tac.isEmpty()) {
+      // Élan deals both sides one: Epic v4 deals the cards' own Tactician draws, then Élan's, the French's then the
+      // Allies' whoever played it (Raab: French Élan, French first; Eggmühl: Austrian Élan, French first), after this
+      // side's draws in lieu of March Moves (its End of Turn: Draw1TacticianCardActions, DrawInLieuOfMarchMoves, then the close-out)
+      int stars = 0; for (Msg m : stepMsgs) if ((m.key.equals("log.starsDrawSide") || m.key.equals("log.starsDraw")) && m.args.length > 0 && m.args[0] == s) stars++;
+      if (stars == 0) stars = Math.min(starsUnusedBy.size(), tac.size());   // (the in-lieu draws logged in the step that declined the stars)
+      int cut = Math.max(0, tac.size() - stars);
+      List<String> own = new ArrayList<>(tac.subList(0, cut)), after = new ArrayList<>(tac.subList(cut, tac.size()));
+      // Élan's or the Scout's stars unused, Élan beside a Scout: Epic v4 draws nothing in lieu of them (Ligny; Eggmühl, bridge, 22 Dec 2026; beside other
+      // cards it does: Raab, Laon, Friedland, Medellín): drawn from the hand below (tacticianDrawsLeft)
+      Card hc = handEnd != null ? handEnd : handCard, rc = rackEnd != null ? rackEnd : rackCard, beside = hc == Card.ELAN ? rc : hc;
+      if (starsUnusedBy.size() == after.size() && beside != null && beside.isScout()) for (int i = after.size() - 1; i >= 0; i--) if (starsUnusedBy.get(i) == Card.ELAN || starsUnusedBy.get(i).isScout()) { debug("in lieu of " + starsUnusedBy.get(i) + "'s stars: " + after.get(i) + " from the hand"); after.remove(i); }
+      // the UE game drew in card order (a hand card's own Tactician draw before an Élan on the rack); Epic v4 draws every
+      // card's own draw first (Draw1TacticianCardActions: Austerlitz, Leadership then Élan) and deals Élan's in its close
+      // out (DrawElanCiC: French, then Allies)
+      int pos = 0; Card[] ec = ueEnds != null ? ueEnds : new Card[] { handEnd != null ? handEnd : handCard, rackEnd != null ? rackEnd : rackCard };   // the UE game's epicCards, in its order (a rack card taken first: Austerlitz, bridge)
+      for (Card c : ec) { if (c == Card.ELAN) break; if (c != null && c.drawsTactician()) pos++; }
+      pos = Math.min(pos, Math.max(0, own.size() - otherTac.size()));
+      List<String> ownElan = new ArrayList<>(own.subList(pos, Math.min(own.size(), pos + otherTac.size())));
+      List<String> icon = new ArrayList<>(own); for (String x : ownElan) icon.remove(x);
+      tac = new ArrayList<>(icon);
+      tac.addAll(after);   // (End of Turn Phase 2: DrawInLieuOfMarchMoves, then EndTurnResets, whose close-out deals Élan's: Raab, 22 Dec 2026)
+      if ("French".equals(v4side.get(s))) { tac.addAll(ownElan); tac.addAll(otherTac); } else { tac.addAll(otherTac); tac.addAll(ownElan); }
     } else tac.addAll(otherTac);
-    if (!tac.isEmpty()) steerStream(tacDeck, tac);
+    for (int i = 0; i < zoneDrawLost && !tac.isEmpty() && otherTac.isEmpty(); i++) tac.remove(0);   // drawn below (tacticianDrawsLeft)
+    // as one stream: v4 draws the rack's three after a single shuffle. The rack's part waits for the Tactician draws, which
+    // come between: both decks can hold as many cards then, and a shuffle does not say which deck it is (Ligny, 22 Dec 2026)
+    if (!cmd.isEmpty()) steerStream(cmdDeck, cmd, tac.isEmpty() ? -1 : cmdHand, tacDeck);
+    if (!tac.isEmpty()) steerStream(tacDeck, tac);   // (after the Command stream, which a shuffle tries first)
+    debug("tactician draws: own " + tacNames(tacGained) + ", other " + otherTac + ", in order " + tac + " (stars unused by " + starsUnusedBy + ")");
     debug("turn end of " + v4side.get(s) + ": draws " + gained + " + " + tacGained + ", rack " + rackNow);
     pressTip(handMap(s), "End current turn");
     waitQuiet(1000);
     scoutChoice(s);
     if (scoutKept != null) scoutKeep(s, scoutKept);
+    if (napDiscard != null) {   // Epic v4 holds its End of Turn (Tactician draws, the Courier Rack, the side switch) until the discard
+      waitQuiet(500); discardDealt(s, napDiscard); waitQuiet(500);
+      for (int i = 0; i < 40 && v4side.get(s).equals(String.valueOf(onEdt(() -> gm.getProperty("gActiveSide")))); i++) waitQuiet(250);
+    }
     if (DEBUG) onEdt(() -> {
       for (String d : new String[] { cmdDeck, tacDeck, "Discard Pile", tacDiscard }) { Deck dk = deck(d); debug("deck " + d + " " + (dk == null ? "?" : dk.getPieceCount())); }
       debug("gActiveSide=" + gm.getProperty("gActiveSide"));
@@ -631,13 +1098,27 @@ public class EpicPlay extends V4Play {
     // 17 Dec 2026, Borg's FAQ: only the orders are lost) still draws the printed ones: drawn from the hand, as Epic v4's
     // own tip says
     if (gaStopped) rng.streams.remove(tacDeck);   // Epic v4 dealt none: drawn below
+    tacTailLeft(s);
     checkStreams("the turn end of " + v4side.get(s)); checkSteered("the turn end of " + v4side.get(s));
     tacticianDrawsLeft(tacBefore);
     gaStopped = false;
-    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null;
+    turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; ueEnds = null; starsUnusedBy.clear();
     shownOrdered.clear();
     checkBoard("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
     checkHands(); checkRack(); checkCleared("the end of " + v4side.get(s) + "'s turn " + g.turnNumber());
+  }
+  /** The turn end's last Tactician cards Epic v4 did not deal (its end-of-turn flags are kept per card zone: Ligny, an
+   *  Élan whose own stars went unused, 22 Dec 2026): when every card left undealt is one a hand still lacks, they are
+   *  drawn from the hand below (tacticianDrawsLeft), not a problem. */
+  @SuppressWarnings("unchecked")
+  void tacTailLeft(Side s) {
+    Object[] st = rng.streams.get(tacDeck); Deck d = deck(tacDeck); if (st == null || d == null) return;
+    List<String> w = (List<String>) st[0]; int drawn = (Integer) st[1] - d.getPieceCount();
+    if (drawn < 0 || drawn >= w.size()) return;
+    List<String> lack = new ArrayList<>(); for (Side x : Side.values()) for (Tactician t : tacMissing(x)) lack.add(norm(t.title));
+    for (String n : w.subList(drawn, w.size())) if (!lack.remove(norm(n))) return;
+    debug("Tactician cards Epic v4 did not deal at the turn end, drawn from the hand: " + w.subList(drawn, w.size()));
+    rng.streams.remove(tacDeck);
   }
   /** Nothing of the turn's Tactician cards or March Moves left on the battlefield. */
   void checkCleared(String when) {

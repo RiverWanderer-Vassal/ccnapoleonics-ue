@@ -47,8 +47,11 @@ public final class CcnLegacy {
   /** The modules this reads (Mark, 23 Nov 2026: 4.2.11, or 4.2.12 if released; 5.1.0-beta17). */
   public static boolean supported(VassalSave s) {
     String v = s.moduleVersion;
+    if (epic(s)) return v.startsWith("4.0.");   // Epic v4 (Mark, 22 Dec 2026: "i will need an epicv4 interface"): its 4.0 releases
     return s.moduleName.startsWith("Commands & Colors: Napoleonics") && (v.equals("4.2.11") || v.equals("4.2.12") || v.equals("5.1.0-beta17"));
   }
+  /** The Epic v4 module ("Commands &amp; Colors: Napoleonics Epic &amp; Grand Battles"): Epic battles on its own board. */
+  public static boolean epic(VassalSave s) { return s.moduleName.startsWith("Commands & Colors: Napoleonics Epic"); }
 
   /** What the conversion found. */
   public static final class Result {
@@ -73,19 +76,30 @@ public final class CcnLegacy {
   }
 
   // ---------------------------------------------------------------- the old battlefield
-  /** The old modules' battlefield (v4.2 and v5.1 alike): hex centres 86.9 px apart, rows 75.4 px apart from y 133; odd
-   *  rows (full) start at x 75, even rows at 118. */
-  static final double X0 = 75, X0E = 118, DX = 86.9, Y0 = 133, DY = 75.4;
-  static Hex hexAt(int x, int y, int cols, int rows) {
-    int r = (int) Math.round((y - Y0) / DY) + 1;
-    if (r < 1 || r > rows) return null;
-    double base = r % 2 == 1 ? X0 : X0E;
-    int c = (int) Math.round((x - base) / DX) + 1;
-    if (Math.abs(x - (base + (c - 1) * DX)) > DX / 2 + 2 || Math.abs(y - (Y0 + (r - 1) * DY)) > DY / 2 + 2) return null;
-    int max = r % 2 == 1 ? cols : cols - 1;
-    if (c < 1 || c > max) return null;
-    return Board.hex(c, r);
+  /**
+   * An old module's hex grid in its Main Map's pixels. v4.2 and v5.1: hex centres 86.9 px apart, rows 75.4 px apart from
+   * y 133; odd rows (full) start at x 75, even rows at 118. Epic v4's Epic board: 87.5 and 75.78 px, from y 134; odd rows
+   * at x 102.25, even rows at 146 (its own HexGrid, as EpicPlay drives it). Hexes as far as the widest board the module has.
+   */
+  public static final class Grid {
+    public final double x0, x0e, dx, y0, dy; public final int maxCols, maxRows;
+    Grid(double x0, double x0e, double dx, double y0, double dy, int maxCols, int maxRows) { this.x0 = x0; this.x0e = x0e; this.dx = dx; this.y0 = y0; this.dy = dy; this.maxCols = maxCols; this.maxRows = maxRows; }
+    public Hex hexAt(int x, int y) { return hexAt(x, y, maxCols, maxRows); }
+    public Hex hexAt(int x, int y, int cols, int rows) {
+      int r = (int) Math.round((y - y0) / dy) + 1;
+      if (r < 1 || r > rows) return null;
+      double base = r % 2 == 1 ? x0 : x0e;
+      int c = (int) Math.round((x - base) / dx) + 1;
+      if (Math.abs(x - (base + (c - 1) * dx)) > dx / 2 + 2 || Math.abs(y - (y0 + (r - 1) * dy)) > dy / 2 + 2) return null;
+      int max = r % 2 == 1 ? cols : cols - 1;
+      if (c < 1 || c > max) return null;
+      return Board.hex(c, r);
+    }
   }
+  public static final Grid V4_GRID = new Grid(75, 118, 86.9, 133, 75.4, 13, 9), EPIC_GRID = new Grid(102.25, 146, 87.5, 134, 75.78, 26, 11);
+  public static Grid grid(VassalSave s) { return epic(s) ? EPIC_GRID : V4_GRID; }
+  static final double X0 = 75, X0E = 118, DX = 86.9, Y0 = 133, DY = 75.4;
+  static Hex hexAt(int x, int y, int cols, int rows) { return V4_GRID.hexAt(x, y, cols, rows); }
   static final String MAIN = "Main Map";
 
   /** Terrain as compared between the old battlefield and a scenario (tiles that look alike counted as one). */
@@ -196,23 +210,25 @@ public final class CcnLegacy {
     r.nameHint = hint;
     String nh = norm(hint);
     List<VassalSave.Piece> main = s.on(MAIN);
+    Grid gr = grid(s); boolean epic = epic(s);
     List<Candidate> c = new ArrayList<>();
     Map<String, Set<String>> oldTerrain = new HashMap<>(), oldUnitsBy = new HashMap<>();
     for (String text : library) {
       Scenario sc;
       try { sc = Scenario.parse(text); } catch (RuntimeException e) { continue; }
-      if (sc.cols > 13 || sc.rows != 9) continue;   // the standard battlefield (EPIC and Grand Battles: not in these modules' saves)
+      if (epic ? sc.cols != 20 || sc.rows != 11 : sc.cols > 13 || sc.rows != 9) continue;   // the standard battlefield; Epic v4's: Epic battles (its Grand Battles: a later step)
       String key = sc.cols + "x" + sc.rows;
-      Set<String> a = oldTerrain.computeIfAbsent(key, k -> oldTerrain(main, sc));
+      Set<String> a = oldTerrain.computeIfAbsent(key, k -> oldTerrain(main, sc, gr));
       double terr = Math.max(terrainMatch(a, sc), terrainMatch(a, earlier(sc)));   // the map the old modules had, if since corrected
       // the units: how many of the old game's stand where a unit of the scenario sets up (tells apart scenarios on one
       // battlefield, as Kolin morning and afternoon)
-      Set<String> ou = oldUnitsBy.computeIfAbsent(key, k -> oldUnits(main, sc)), su = new HashSet<>();
+      Set<String> ou = oldUnitsBy.computeIfAbsent(key, k -> oldUnits(main, sc, gr)), su = new HashSet<>();
       for (String[] x : sc.units) su.add(x[3].trim() + ":" + x[2]);
       int hit = 0; for (String x : ou) if (su.contains(x)) hit++;
       double units = ou.isEmpty() ? 0 : (double) hit / Math.max(ou.size(), su.size());
       String nn = norm(sc.name);
       boolean named = !nh.isEmpty() && !nn.isEmpty() && (nh.contains(nn) || nn.contains(nh));
+      if (epic && sc.code != null && !nh.isEmpty() && nh.startsWith(norm(sc.code))) named = true;   // Epic v4 names its set-up "EPIC16 Medellin - 28 March 1809"
       c.add(new Candidate(text, sc, terr + (named ? 0.5 : 0) + 0.3 * units, terr, named));
     }
     c.sort((x, y) -> Double.compare(y.score, x.score));
@@ -221,9 +237,9 @@ public final class CcnLegacy {
   }
 
   /** The old game's terrain on the battlefield as "c,r:CLASS". */
-  static Set<String> oldTerrain(List<VassalSave.Piece> main, Scenario sc) {
+  static Set<String> oldTerrain(List<VassalSave.Piece> main, Scenario sc, Grid gr) {
     Set<String> t = new HashSet<>();
-    for (VassalSave.Piece p : main) { String cl = terrainClass(p.basicName()); Hex h = cl == null ? null : hexAt(p.x, p.y, sc.cols, sc.rows); if (h != null) t.add(h.c + "," + h.r + ":" + cl); }
+    for (VassalSave.Piece p : main) { String cl = terrainClass(p.basicName()); Hex h = cl == null ? null : gr.hexAt(p.x, p.y, sc.cols, sc.rows); if (h != null) t.add(h.c + "," + h.r + ":" + cl); }
     return t;
   }
   /** How much of the old terrain and the scenario's agree (shared over all, 0 to 1). */
@@ -237,9 +253,9 @@ public final class CcnLegacy {
   static Scenario earlier(Scenario sc) { return sc.condOptions.isEmpty() ? sc : sc.forOptions(java.util.Collections.emptySet()); }
 
   /** The old game's units on the battlefield as "c,r:CODE". */
-  static Set<String> oldUnits(List<VassalSave.Piece> main, Scenario sc) {
+  static Set<String> oldUnits(List<VassalSave.Piece> main, Scenario sc, Grid gr) {
     Set<String> l = new HashSet<>();
-    for (VassalSave.Piece p : main) { Old o = unit(p); if (o == null || o.leader) continue; Hex h = hexAt(p.x, p.y, sc.cols, sc.rows); if (h != null) l.add(h.c + "," + h.r + ":" + o.code); }
+    for (VassalSave.Piece p : main) { Old o = unit(p); if (o == null || o.leader) continue; Hex h = gr.hexAt(p.x, p.y, sc.cols, sc.rows); if (h != null) l.add(h.c + "," + h.r + ":" + o.code); }
     return l;
   }
   static Result convert(VassalSave s, String text, Result r) {
@@ -247,7 +263,7 @@ public final class CcnLegacy {
     r.scenario = sc; r.scenarioText = text;
     r.source = "v" + s.moduleVersion + (s.log ? " log" : " save");
     if (!sc.condOptions.isEmpty()) {   // the old game on the scenario's earlier map: set out on today's (a new game has the corrections)
-      Set<String> a = oldTerrain(s.on(MAIN), sc);
+      Set<String> a = oldTerrain(s.on(MAIN), sc, grid(s));
       if (terrainMatch(a, earlier(sc)) > terrainMatch(a, sc) + 0.1) r.problems.add(I18n.t("ui.legacy.p.olderMap", sc.name));
     }
     Side french = sc.frenchSide() != null ? sc.frenchSide() : Side.BOTTOM;
@@ -264,6 +280,10 @@ public final class CcnLegacy {
     }
     String deck = cmd >= 83 ? "GMT90" : cmd >= 73 ? "GMT75" : "BASE";
     if (!"BASE".equals(deck) && !sc.baseDeckOnly) r.options.add("DECK:" + deck);
+    // Epic v4's Iconic Commander (Napoleon: a card more in the deal, Scout keeps both; Kutuzov): the UE option
+    if (epic(s) && !sc.iconic.isEmpty() && ("true".equals(s.globals.get("isNapoleon")) || "true".equals(s.globals.get("isKutusov")))) r.options.add("ICONIC");
+    // (UE's new games always have them; Epic v4 asks for Napoleon and Kutuzov in its Scenario Options)
+    if (epic(s)) for (String ic : sc.iconic.values()) if (ic.equals("NAPOLEON") && !"true".equals(s.globals.get("isNapoleon")) || ic.equals("KUTUZOV") && !"true".equals(s.globals.get("isKutusov"))) r.options.add(Game.ICONIC_OFF + ic);
     if ("BASE".equals(deck) && tacs) r.report.add(I18n.t("ui.legacy.r.tacsBase", cmd));
     r.report.add(I18n.t("ui.legacy.r.deck", I18n.t("BASE".equals(deck) ? "ui.legacy.r.deckBase" : "ui.legacy.r.deck" + deck.substring(3)), cmd));
 
@@ -282,11 +302,11 @@ public final class CcnLegacy {
       String trackOf = null;
       for (int i = 0; i < slots.size(); i++) if (Math.abs(slots.get(i)[0] - p.x) < 44 && Math.abs(slots.get(i)[1] - p.y) < 30) trackOf = slotSide.get(i);
       String bn = p.basicName();
-      if (trackOf != null && bn.endsWith(" VP")) { banners.merge(sideOf.apply(trackOf), 1, Integer::sum); continue; }   // an objective's banner
+      if (trackOf != null && (bn.endsWith(" VP") || bn.endsWith(" Victory Banner"))) { banners.merge(sideOf.apply(trackOf), 1, Integer::sum); continue; }   // an objective's banner (Epic v4: "<nation> Victory Banner")
       Old o = unit(p);
       if (o == null) continue;
       if (trackOf != null) { o.track = trackOf; banners.merge(sideOf.apply(trackOf), 1, Integer::sum); olds.add(o); continue; }
-      o.hex = hexAt(p.x, p.y, sc.cols, sc.rows);
+      o.hex = grid(s).hexAt(p.x, p.y, sc.cols, sc.rows);
       if (o.hex != null) olds.add(o);
     }
     // matching: the scenario's pieces of the same side and type, nearest where they set up
@@ -353,6 +373,7 @@ public final class CcnLegacy {
     String act = s.globals.getOrDefault("gActiveSide", "");
     r.active = act.equals("French") || act.equals("Allies") ? sideOf.apply(act) : sc.first;
     String t = s.globals.getOrDefault("gTurn", "");
+    if (epic(s)) t = s.globals.getOrDefault("gTurn" + (act.equals("French") ? "French" : "Allies"), "");   // Epic v4 counts each side's turns
     r.turn = t.matches("\\d+") && Integer.parseInt(t) > 0 ? Integer.parseInt(t) : 1;
     // a turn part played: the card the side on turn played (v4.2: gCmdCardPlayed and gLastCmdCard; v5.1: activeCard
     // once its phase is past the card); the turn is played again from its start, with that card back in hand
@@ -364,7 +385,8 @@ public final class CcnLegacy {
     // the cards
     EnumMap<Side, List<String>> hand = new EnumMap<>(Side.class), tac = new EnumMap<>(Side.class);
     for (Side sd : Side.values()) { hand.put(sd, new ArrayList<>()); tac.put(sd, new ArrayList<>()); }
-    List<String> disc = new ArrayList<>(), tdisc = new ArrayList<>(), played = new ArrayList<>();
+    List<String> disc = new ArrayList<>(), tdisc = new ArrayList<>(), played = new ArrayList<>(), rack = new ArrayList<>();
+    boolean epic = epic(s);
     Map<String, Card> cardBy = new HashMap<>(); for (Card c : Card.values()) cardBy.put(norm(c.title), c);
     cardBy.put("elan", Card.ELAN); cardBy.put("counterattack", Card.COUNTER_ATTACK); cardBy.put("givethemthecoldsteel", Card.GIVE_THEM_COLD_STEEL);
     Map<String, Tactician> tacBy = new HashMap<>(); for (Tactician x : Tactician.values()) tacBy.put(norm(x.title), x);
@@ -375,13 +397,18 @@ public final class CcnLegacy {
       if (isCmd) { Card c = cardBy.get(n); if (c == null) c = cardBy.get(n + "flank"); if (c == null) { r.problems.add(I18n.t("ui.legacy.p.card", p.basicName())); continue; } code = c.name(); }
       else { Tactician x = tacBy.get(n); if (x == null) { r.problems.add(I18n.t("ui.legacy.p.card", p.basicName())); continue; } code = x.name(); }
       String dn = p.deck == null ? "" : p.deck;
-      if (p.map.endsWith(" Hand")) {
+      if (p.map.endsWith(" Hand") || p.map.matches("(French|Allies) Hand \\(.*\\)")) {   // Epic v4 4.0.4: "French Hand (C-i-C)"
         Side sd = sideOf.apply(p.map.startsWith("French") ? "French" : "Allies");
         (isCmd ? hand : tac).get(sd).add(code);
       } else if (dn.equals("Discard Pile")) disc.add(code);
-      else if (dn.equals("Tactic Discard Pile")) tdisc.add(code);
-      else if (dn.contains("Draw Deck")) { }
-      else if (p.map.equals(MAIN) && isCmd && p.x > 1190 && (p.y < 300 || p.y > 600)) {   // a square track's card (Side Board slots): back to its owner, as squares are not carried
+      else if (dn.equals("Tactic Discard Pile") || dn.equals("Tactician Discard Pile")) tdisc.add(code);
+      else if (dn.contains("Draw Deck") || dn.equals("Command Deck") || dn.equals("Tactician Deck")) { }
+      else if (epic && p.map.equals("Courier Rack")) rack.add(code);   // Epic v4's Courier Rack
+      else if (epic && dn.contains("Square Track")) {   // Epic v4's square track slots: back to their owner, as squares are not carried
+        Side sd = sideOf.apply(dn.startsWith("French") ? "French" : "Allies"); hand.get(sd).add(code); r.report.add(I18n.t("ui.legacy.r.squareCard", sc.sideName.get(sd), p.basicName()));
+      }
+      else if (epic && p.map.endsWith("Scout Draw Window")) disc.add(code);   // a Scout's draw not yet chosen from
+      else if (!epic && p.map.equals(MAIN) && isCmd && p.x > 1190 && (p.y < 300 || p.y > 600)) {   // a square track's card (Side Board slots): back to its owner, as squares are not carried
         Side sd = sideOf.apply(p.y < 300 ? "Allies" : "French"); hand.get(sd).add(code); r.report.add(I18n.t("ui.legacy.r.squareCard", sc.sideName.get(sd), p.basicName()));
       }
       else if (p.map.equals(MAIN)) { if (isCmd) played.add(code); else tdisc.add(code); }
@@ -401,6 +428,7 @@ public final class CcnLegacy {
     }
     if (dealt) pay.append("D=").append(String.join(",", disc)).append(';');
     if (dealt && !"BASE".equals(deck)) pay.append("E=").append(String.join(",", tdisc)).append(';');
+    if (dealt && epic) pay.append("R=").append(String.join(",", rack)).append(';');
     if (dealt) pay.append("A=").append(r.active.name()).append(',').append(r.turn);
     else { r.active = sc.first; r.turn = 1; }
     r.payload = pay.toString().replaceAll(";$", "");

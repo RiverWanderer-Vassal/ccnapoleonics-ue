@@ -43,15 +43,23 @@ public final class VassalSave {
     public final String id; public String type, state, map = "", deck; public int x, y;
     private List<String> types, states; private Map<String, String> props;
     Piece(String id, String type, String state) { this.id = id; this.type = type; setState(state); }
-    void setState(String s) {
+    void setState(String s) { setState(s, true); }
+    /** The new state; its place is read only when asked (a D command keeps the place: moves come in M commands). */
+    void setState(String s, boolean place) {
       state = s; states = null; props = null;
+      if (!place) return;
       List<String> st = chain(s); String[] b = st.get(st.size() - 1).split(";", -1);
       if (b.length >= 3) { map = b[0]; try { x = Integer.parseInt(b[1]); y = Integer.parseInt(b[2]); } catch (NumberFormatException e) { } }
     }
     List<String> types() { if (types == null) types = chain(type); return types; }
     List<String> states() { if (states == null) states = chain(state); return states; }
     /** The BasicPiece's name (VASSAL's BasicName). */
+    private String bn; private String bnType;
     public String basicName() {
+      if (bn != null && bnType == type) return bn;   // (read for every piece at every step of a log: kept while the type stands)
+      bnType = type; return bn = readBasicName();
+    }
+    private String readBasicName() {
       SequenceEncoder.Decoder d = new SequenceEncoder.Decoder(types().get(types().size() - 1), ';');
       d.nextToken(""); d.nextToken(""); d.nextToken(""); d.nextToken(""); return d.nextToken("");
     }
@@ -96,6 +104,21 @@ public final class VassalSave {
     @Override public String toString() { return basicName() + " @" + map + " " + x + "," + y; }
   }
 
+  /** Decoded texts by their text, least recently used dropped once their text passes a character budget. */
+  private static final class Memo {
+    private final long budget; private long held;
+    private final LinkedHashMap<String, List<String>> map = new LinkedHashMap<>(1024, 0.75f, true);
+    Memo(long budget) { this.budget = budget; }
+    synchronized List<String> get(String k) { return map.get(k); }
+    synchronized void put(String k, List<String> v) {
+      long n = 2L * k.length(); if (n > budget / 8) return;   // (one huge text is not worth keeping)
+      if (map.put(k, v) == null) held += n;
+      for (java.util.Iterator<Map.Entry<String, List<String>>> it = map.entrySet().iterator(); held > budget && it.hasNext(); ) {
+        Map.Entry<String, List<String>> e = it.next(); held -= 2L * e.getKey().length(); it.remove();
+      }
+    }
+  }
+
   /** A deck: its name, place and cards. */
   public static final class Deck {
     public final String id, name; public String map = ""; public int x, y; public final List<String> cards = new ArrayList<>();
@@ -136,7 +159,17 @@ public final class VassalSave {
     for (int i = 0; i < o.length; i++) o[i] = (byte) (Integer.parseInt(s.substring(7 + 2 * i, 9 + 2 * i), 16) ^ k);
     return new String(o, StandardCharsets.UTF_8);
   }
+  /**
+   * Decoded trait chains by their text: a live room is read again whole at every tick, and one reading decodes the same
+   * pieces several times, so each text is decoded once (a nested decode costs its length times its depth).
+   */
+  private static final Memo CHAINS = new Memo(24_000_000);
   static List<String> chain(String s) {
+    List<String> l = CHAINS.get(s); if (l != null) return l;
+    l = Collections.unmodifiableList(decodeChain(s)); CHAINS.put(s, l);
+    return l;
+  }
+  private static List<String> decodeChain(String s) {
     List<String> l = new ArrayList<>();
     while (true) {
       SequenceEncoder.Decoder d = new SequenceEncoder.Decoder(s, '\t'); l.add(d.nextToken(""));
@@ -156,10 +189,18 @@ public final class VassalSave {
     settle();
   }
   /** A command into its single commands (VASSAL nests them, each level escaped). */
+  private static final Memo SPLITS = new Memo(24_000_000);
+  /** A command's parts (kept by its text, as the trait chains are). */
   static void split(String s, List<String> out) {
+    if (s.indexOf('\u001b') < 0) { out.add(s); return; }
+    List<String> l = SPLITS.get(s);
+    if (l == null) { List<String> n = new ArrayList<>(); split0(s, n); l = Collections.unmodifiableList(n); SPLITS.put(s, l); }
+    out.addAll(l);
+  }
+  private static void split0(String s, List<String> out) {
     if (s.indexOf('\u001b') >= 0) {
       SequenceEncoder.Decoder d = new SequenceEncoder.Decoder(s, '\u001b');
-      while (d.hasMoreTokens()) { String t = d.nextToken(""); if (t.startsWith("LOG\t") || t.indexOf('\u001b') < 0) out.add(t); else split(t, out); }
+      while (d.hasMoreTokens()) { String t = d.nextToken(""); if (t.startsWith("LOG\t") || t.indexOf('\u001b') < 0) out.add(t); else split0(t, out); }
     } else out.add(s);
   }
   /** Stack and deck places over the pieces' own (a save lists its stacks before their pieces). */
@@ -189,11 +230,16 @@ public final class VassalSave {
   public void playToEnd() { playTo(steps.size()); }
   /** The chat lines of step i (from 0), as the log holds them (without the leading "CHAT"). */
   public List<String> chats(int i) {
-    List<String> out = new ArrayList<>(); if (i < 0 || i >= steps.size()) return out;
-    List<String> cs = new ArrayList<>(); split(steps.get(i), cs);
-    for (String c : cs) chatsOf(c, out);
-    return out;
+    if (i < 0 || i >= steps.size()) return new ArrayList<>();
+    List<String> k = chatCache.get(i);
+    if (k == null) {
+      k = new ArrayList<>(); List<String> cs = new ArrayList<>(); split(steps.get(i), cs);
+      for (String c : cs) chatsOf(c, k);
+      chatCache.put(i, k);
+    }
+    return new ArrayList<>(k);
   }
+  private final Map<Integer, List<String>> chatCache = new HashMap<>();
   private static void chatsOf(String c, List<String> out) {
     if (c.startsWith("LOG\t")) { List<String> cs = new ArrayList<>(); split(c.substring(4), cs); for (String x : cs) chatsOf(x, out); return; }
     if (c.startsWith("CHAT")) out.add(c.substring(4));
@@ -217,7 +263,7 @@ public final class VassalSave {
       String id = d.nextToken(""), state = d.nextToken("");
       Deck k = decks.get(id); if (k != null) { deckState(k, state); return; }
       Piece p = pieces.get(id);
-      if (p != null) { String m = p.map, dk = p.deck; int x = p.x, y = p.y; p.setState(state); p.map = m; p.x = x; p.y = y; p.deck = dk; }   // moves come in M commands
+      if (p != null) { String m = p.map, dk = p.deck; int x = p.x, y = p.y; p.setState(state, false); p.map = m; p.x = x; p.y = y; p.deck = dk; }   // moves come in M commands
     } else if (c.startsWith("M/")) {
       SequenceEncoder.Decoder d = new SequenceEncoder.Decoder(c, '/'); d.nextToken();
       String id = d.nextToken(""), map = d.nextToken(""); int x = num(d.nextToken("0")), y = num(d.nextToken("0"));

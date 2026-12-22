@@ -27,9 +27,14 @@ final class LegacyRooms {
 
   /** A set of classic rooms: its tab's text key, the module name the server lists its rooms under. */
   enum Set {
-    V4("ui.join.tabV4", "Commands & Colors: Napoleonics");
-    final String tabKey, moduleName;
-    Set(String tabKey, String moduleName) { this.tabKey = tabKey; this.moduleName = moduleName; }
+    V4("ui.join.tabV4", "Commands & Colors: Napoleonics", ccnue.legacy.V5Export.Target.V4),
+    /** Epic v4 (Mark, 22 Dec 2026: "i will need an epicv4 interface"): two-player Epic battles; Grand Battles later. */
+    EPIC("ui.join.tabEpic", "Commands & Colors: Napoleonics Epic & Grand Battles", ccnue.legacy.V5Export.Target.EPIC_V4);
+    final String tabKey, moduleName; final ccnue.legacy.V5Export.Target target;
+    Set(String tabKey, String moduleName, ccnue.legacy.V5Export.Target target) { this.tabKey = tabKey; this.moduleName = moduleName; this.target = target; }
+    /** The set's classic module: the one chosen in Settings, else the newest in Vassal's module library; null without one. */
+    File module() { return this == EPIC ? AutoLog.legacyModule(AutoLog.epic4Chosen, target) : v4Module(); }
+    boolean epic() { return this == EPIC; }
   }
 
   /** The sets offered: v4 when a v4 module is chosen in Preferences or in Vassal's module library. */
@@ -37,7 +42,7 @@ final class LegacyRooms {
     List<Set> l = new ArrayList<>();
     // the 12 days alpha: only for a developer, known by the code they entered (Mark, 21 Dec 2026)
     if (CCNUEModule.alpha() && !CCNUEModule.alphaDeveloper()) return l;
-    if (v4Module() != null) l.add(Set.V4);
+    for (Set st : Set.values()) if (st.module() != null) l.add(st);
     return l;
   }
   static File v4Module() { return AutoLog.legacyModule(AutoLog.v4Chosen, ccnue.legacy.V5Export.Target.V4); }
@@ -63,7 +68,7 @@ final class LegacyRooms {
       String room = typed.getText().trim();
       if (room.isEmpty() && list.getSelectedValue() != null) room = list.getSelectedValue().name;
       if (room.isEmpty()) return;
-      File v4 = v4Module();
+      File v4 = set.module();
       if (v4 == null) { V4Launch.message(owner, I18n.t("ui.v4log.noModule"), true); return; }
       close.run();
       new V4Watch.Run(owner, v4, room, String.valueOf(side.getSelectedItem())).start();
@@ -71,9 +76,9 @@ final class LegacyRooms {
     JButton host = new ccue.ui.ReadableButton(I18n.t("ui.v4host.button"));
     host.setToolTipText(Tip.wrap(I18n.t("ui.v4host.tip")));
     host.addActionListener(e -> {
-      File v4 = v4Module();
+      File v4 = set.module();
       if (v4 == null) { V4Launch.message(owner, I18n.t("ui.v4log.noModule"), true); return; }
-      Hosting h = askHost(owner, v4);
+      Hosting h = askHost(owner, v4, set);
       if (h == null) return;
       close.run();
       V4Watch.Run.host(owner, v4, h.room, h.side, h.code, h.deck).start();
@@ -87,7 +92,7 @@ final class LegacyRooms {
       if (room.isEmpty() && list.getSelectedValue() != null) room = list.getSelectedValue().name;
       if (room.isEmpty()) return;
       String[] r = CCNUEModule.rejoinable(); if (r == null) return;
-      File v4 = v4Module();
+      File v4 = set.module();
       if (v4 == null) { V4Launch.message(owner, I18n.t("ui.v4log.noModule"), true); return; }
       java.nio.file.Path game;
       try { game = java.nio.file.Files.createTempDirectory("ccnue-rejoin").resolve("game.txt"); CCNUEModule.writeState(game); }
@@ -103,7 +108,7 @@ final class LegacyRooms {
       String room = typed.getText().trim();
       if (room.isEmpty() && list.getSelectedValue() != null) room = list.getSelectedValue().name;
       if (room.isEmpty()) return;
-      File v4 = v4Module();
+      File v4 = set.module();
       if (v4 == null) { V4Launch.message(owner, I18n.t("ui.v4log.noModule"), true); return; }
       close.run();
       V4Watch.Run.play(owner, v4, room, String.valueOf(side.getSelectedItem())).start();
@@ -130,7 +135,7 @@ final class LegacyRooms {
 
     JPanel p = new JPanel(new BorderLayout(8, 8)); p.setBorder(BorderFactory.createEmptyBorder(10, 4, 4, 4));
     JPanel top = new JPanel(new BorderLayout(0, 4));
-    JLabel intro = new JLabel("<html><body style='width:480px'>" + I18n.t("ui.joinLegacy.intro") + "</body></html>");
+    JLabel intro = new JLabel("<html><body style='width:480px'>" + I18n.t(set.epic() ? "ui.joinLegacy.introEpic" : "ui.joinLegacy.intro") + "</body></html>");
     top.add(intro, BorderLayout.NORTH); top.add(state, BorderLayout.SOUTH);
     p.add(top, BorderLayout.NORTH); p.add(new JScrollPane(list), BorderLayout.CENTER);
     JPanel south = new JPanel(new BorderLayout(0, 6));
@@ -167,14 +172,17 @@ final class LegacyRooms {
   }
 
   /** The battles that have a set-up in this v4 module (its New Game menu), in this module's order. */
-  static List<Battle> battles(File v4) {
+  static List<Battle> battles(File v4) { return battles(v4, Set.V4); }
+  /** The battles of a set: v4's standard battles, or Epic v4's two-player Epic battles (Grand Battles to come). */
+  static List<Battle> battles(File v4, Set set) {
     List<Battle> out = new ArrayList<>();
     try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(v4)) {
       for (String text : ccnue.engine.Scenario.builtIn()) {
         try {
           ccnue.engine.Scenario sc = ccnue.engine.Scenario.parse(text);
           if (sc.code.isEmpty() || ccnue.legacy.V5Export.setupName(z, sc.code) == null) continue;
-          if (sc.code.startsWith("EPIC") || sc.code.startsWith("GB")) continue;   // Epic v4 is its own module (a later phase)
+          boolean epic = sc.code.startsWith("EPIC"), gb = sc.code.startsWith("GB");
+          if (gb || epic != set.epic()) continue;   // (Epic v4 is its own module; Grand Battles, multiplayer, later)
           out.add(new Battle(sc));
         } catch (RuntimeException ignored) { /* a battle UE cannot set up here is left out */ }
       }
@@ -183,8 +191,9 @@ final class LegacyRooms {
   }
 
   /** Asks which battle to host, the player's side, the deck and the room's name; null if cancelled. */
-  static Hosting askHost(Component owner, File v4) {
-    List<Battle> bs = battles(v4);
+  static Hosting askHost(Component owner, File v4) { return askHost(owner, v4, Set.V4); }
+  static Hosting askHost(Component owner, File v4, Set set) {
+    List<Battle> bs = battles(v4, set);
     if (bs.isEmpty()) { V4Launch.message(owner, I18n.t("ui.v4host.none"), true); return null; }
     JComboBox<Battle> battle = new JComboBox<>(bs.toArray(new Battle[0]));
     battle.setMaximumRowCount(20);
@@ -202,6 +211,7 @@ final class LegacyRooms {
       deck.setSelectedIndex(java.util.Arrays.asList(deckCodes).indexOf(d));
     };
     battle.addActionListener(e -> fill.run()); fill.run();
+    deck.setEnabled(!set.epic());   // (Epic v4 plays GMT's 2026 deck: no choice)
     JPanel p = new JPanel(new java.awt.GridBagLayout());
     java.awt.GridBagConstraints c = new java.awt.GridBagConstraints();
     c.insets = new java.awt.Insets(4, 4, 4, 4); c.anchor = java.awt.GridBagConstraints.WEST; c.fill = java.awt.GridBagConstraints.HORIZONTAL;

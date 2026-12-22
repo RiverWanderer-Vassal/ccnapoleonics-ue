@@ -160,6 +160,19 @@ public class V4Play {
     for (Side s : Side.values()) { playerName.put(s, s == hostSide ? name : v4side.get(s) + " player"); playerId.put(s, s == hostSide ? secret : "ue-" + v4side.get(s).toLowerCase(Locale.ROOT)); }
   }
 
+  /** Hosting or joining a live room: this side sits down as a player of that module does (EpicPlay: its C-i-C's seat
+   *  and set-up); v4.2.11 needs nothing more than the seat. */
+  void hostSeat() throws Exception {}
+  /** The player for a v4 module: Epic v4's own (EpicPlay) or v4.2.11's. */
+  static V4Play forModule(Path ueLog, Path v4mod, Path out, PrintStream say) {
+    boolean epic = false;
+    try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(v4mod.toFile())) {
+      java.util.zip.ZipEntry e = z.getEntry("moduledata");
+      if (e != null) epic = ccnue.legacy.V5Export.Target.of(new String(z.getInputStream(e).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)) == ccnue.legacy.V5Export.Target.EPIC_V4;
+    } catch (IOException ignored) { }
+    return epic ? new EpicPlay(ueLog, v4mod, out, say) : new V4Play(ueLog, v4mod, out, say);
+  }
+
   /** Hosting: the UE player's opening hand, drawn with v4's own buttons and v4's own shuffle (the room's game is the
    *  truth; the v4 player draws their own hand on joining, as v4 players do). */
   void hostOpeningHand() throws Exception {
@@ -196,7 +209,7 @@ public class V4Play {
         Deck de = deck(e.getKey()); if (de == null || de.getPieceCount() != bound) continue;
         List<String> w = (List<String>) e.getValue()[0]; int drawn = (Integer) e.getValue()[1] - bound;
         if (drawn < 0) { drawn = streamDrawn(de, w); e.getValue()[1] = bound + drawn; }   // the deck grew: a reshuffle
-        if (drawn >= w.size()) continue;
+        if (drawn >= w.size() || streamHeld(e.getValue(), drawn, bound)) continue;
         plan(de, w.subList(drawn, w.size()));
         if (DEBUG) say.println("  . streamed " + e.getKey() + " " + w.subList(drawn, w.size()) + " at " + bound);
         break;
@@ -465,7 +478,7 @@ public class V4Play {
     String n = name(p);
     if (n.contains(" Icon") || n.endsWith(" Slot") || n.endsWith(" VP") || n.contains("Victory Banner")) return false;
     for (String x : NATIONS) if (n.startsWith(x + " ")) return true;
-    return false;
+    return n.contains("Cossack");   // (Epic v4: a Mother Russia Cossack, a counter that became a unit)
   }
   static boolean isLeader(GamePiece p) { return name(p).contains("Leader"); }
   static boolean sameNation(Piece p, GamePiece v) { String n = name(v).toLowerCase(Locale.ROOT); return n.startsWith(String.valueOf(p.nation).toLowerCase(Locale.ROOT)) || p.label().toLowerCase(Locale.ROOT).startsWith(n.split(" ")[0]); }
@@ -537,7 +550,23 @@ public class V4Play {
         if (score > bestScore) { best = v; bestScore = score; }
       }
     }
+    if (best == null && !p.isLeader()) best = fromPalette(p, label);
     return best;
+  }
+  /** A unit v4 keeps only in its piece palette (Epic v4's Cossacks, which Mother Russia brings on: its "Place Cossack"
+   *  takes them from Units & Leaders): a new counter from the palette slot of that name, not yet on any map. */
+  GamePiece fromPalette(Piece p, String label) {
+    VASSAL.build.widget.PieceSlot best = null; int bestScore = 1;
+    for (VASSAL.build.widget.PieceSlot ps : gm.getAllDescendantComponentsOf(VASSAL.build.widget.PieceSlot.class)) {
+      String n = String.valueOf(ps.getConfigureName()).toLowerCase(Locale.ROOT).replaceAll("\\s*\\(.*", "");
+      if (!n.startsWith(String.valueOf(p.nation).toLowerCase(Locale.ROOT))) continue;
+      int score = n.equals(label) ? 3 : label.contains(n) || n.contains(label) ? 2 : 0;
+      if (score > bestScore) { best = ps; bestScore = score; }
+    }
+    if (best == null) return null;
+    GamePiece np = VASSAL.counters.PieceCloner.getInstance().clonePiece(best.getPiece());
+    debug("from v4's palette: " + best.getConfigureName() + " for the arriving " + p.label());
+    return np;
   }
 
   // ====================================================================================================================
@@ -609,7 +638,10 @@ public class V4Play {
     }
   }
   /** Whether this card came into a hand from the Tactician discards in this step (the UE discards hold one fewer). */
+  int stepLogStart;
   boolean fromDiscard(Tactician t) {
+    List<Msg> ms = g.logMsgs();   // an Élan reshuffle empties the discards into the deck: nothing came from them
+    for (int i = Math.min(stepLogStart, ms.size()); i < ms.size(); i++) if (ms.get(i).key.equals("log.elanReshuffle")) return false;
     int was = 0, now = 0;
     for (Tactician x : tacDiscardBefore) if (x == t) was++;
     for (Tactician x : g.tacticianDiscard()) if (x == t) now++;
@@ -701,6 +733,8 @@ public class V4Play {
    *  slot with the 3rd still empty): each counter that reached a banner slot keeps its place in the line, and the
    *  line is closed up from the first slot. */
   final Map<String, List<Integer>> trackOrder = new HashMap<>();
+  /** The objectives' banners on v4's tracks (Epic v4: EpicPlay; the classic module's players count them by hand). */
+  void objectiveBanners() throws Exception { }
   void settleTracks() throws Exception {
     for (String track : new String[] { "French", "Allies" }) {
       List<GamePiece> sl = slots(track, true);
@@ -793,15 +827,17 @@ public class V4Play {
       if (q.gone || q.hex == null) { shownGone.add(q.id); shownBlocks.put(q.id, 0); continue; }
       shownHex.put(q.id, q.hex); shownBlocks.put(q.id, q.blocks);
     }
-    if (bridgeSide != null) syncBoard(activeBefore);
+    if (bridgeSide != null) { syncBoard(activeBefore); objectiveBanners(); }
     seen();
     // the other player's step ended this player's turn (their retreat after the turn's last attack): v4's End Turn is
     // this player's own, as a v4 player presses it (the bridge test, 21 Dec 2026: pressed by the other player, v4 drew
     // the card into the hand masked by them, and its owner could not play it)
     boolean turnEnded = g.turnNumber() != turnBefore || g.active() != activeBefore;
     if (turnEnded && bridgeSide != null && activeBefore == bridgeSide) endTurn(activeBefore, handsBefore, discardBefore, a, tacBefore);
-    else if (turnEnded) { turnCard = null; shownOrdered.clear(); }
+    else if (turnEnded) { turnCard = null; shownOrdered.clear(); otherTurnOver(); }
   }
+  /** The live bridge: the other player's turn is over (their cards' per-turn state, kept by a module's player, cleared). */
+  void otherTurnOver() { }
 
   /** The UE game's log lines and rolls already done in v4 (the next action's are those after them). */
   int msgSeen, rollSeen;
@@ -816,7 +852,7 @@ public class V4Play {
       Map<Side, Card[]> trackBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) trackBefore.put(s, g.squareTrack(s));
       List<Card> discardBefore = new ArrayList<>(g.discardPile()), rackBefore = new ArrayList<>(g.rack());
       Map<Side, List<Tactician>> tacBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) tacBefore.put(s, new ArrayList<>(g.tacticianHand(s)));
-      tacDiscardBefore = new ArrayList<>(g.tacticianDiscard()); tacDefault.clear();
+      tacDiscardBefore = new ArrayList<>(g.tacticianDiscard()); tacDefault.clear(); stepLogStart = g.logMsgs().size();
       Map<Side, Integer> bannersBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) bannersBefore.put(s, g.banners(s));
       scoutPair = scoutPair(); String promptBefore = g.decision() == null || g.decision().msg == null ? null : g.decision().msg.key;
       g.applyRecorded(act);
@@ -893,6 +929,7 @@ public class V4Play {
       // 5. whatever else changed on the battlefield: moves, arrivals, losses
       syncBoard(actor);
       settleTracks();
+      objectiveBanners();
       syncTacticians(tacBefore, turnEnded);
       if (turnEnded && act.type == Action.Type.RESPOND && actor != activeBefore) {   // an answer that ends the turn (a square on the last attack): its card first
         Side who = activeBefore.other();
@@ -928,12 +965,16 @@ public class V4Play {
 
   void syncOrders(Side actor) throws Exception {
     for (Piece p : g.pieces()) {
-      String id = v4.get(p.id); if (id == null || p.gone) continue;
+      String id = v4.get(p.id); if (id == null || p.gone || theirs(p)) continue;   // (the live bridge: the v4 player orders their own)
       boolean want = p.ordered, shown = shownOrdered.contains(p.id);
       if (want == shown) continue;
       as(p.side);
       GamePiece v = byId(id);
-      key(v, "Order");
+      // a Leader ordered to detach from an unordered unit: Epic v4's "Detach Leader", as its tip says ("Order" on a Leader
+      // marks the unit he is with as well: Möckern, 22 Dec 2026)
+      Piece with = p.isLeader() ? g.unitAt(p.hex) : null;
+      if (want && with != null && !with.ordered && keyNamed(v, "Detach Leader") != null) key(v, "Detach Leader");
+      else key(v, "Order");
       if (want && p.march) marchMark(p, v);
       if (want) shownOrdered.add(p.id); else shownOrdered.remove(p.id);
     }
@@ -1151,7 +1192,11 @@ public class V4Play {
   void garrison(Piece u, Hex at) throws Exception {
     Piece gar = null;
     for (Piece q : g.pieces()) if (!q.gone && at.equals(q.hex) && q.type != null && q.type.is(Types.Trait.GARRISON) && !v4.containsKey(q.id)) gar = q;
-    if (u == null || gar == null || v4.get(u.id) == null) { problem("a Garrison v4 cannot place (no unit or Garrison)"); return; }
+    if (u == null || gar == null || v4.get(u.id) == null) {
+      StringBuilder at2 = new StringBuilder(); for (Piece q : g.pieces()) if (at.equals(q.hex)) at2.append(" #" + q.id + (q.gone ? " gone" : "") + (q.type == null ? "" : " " + q.type.code) + (v4.containsKey(q.id) ? " mapped@" + shownHex.get(q.id) : ""));
+      problem("a Garrison v4 cannot place (no unit or Garrison): unit " + (u == null ? "none" : "#" + u.id + (v4.get(u.id) == null ? " unmapped" : "")) + ", at " + at + ":" + at2);
+      return;
+    }
     if (!at.equals(shownHex.get(u.id))) { problem(u.label() + " left " + at + " in v4 before its Garrison was placed"); return; }
     Set<String> before = new HashSet<>(); for (GamePiece v : pieces(map(MAIN))) before.add(v.getId());
     as(u.side);
@@ -1203,6 +1248,7 @@ public class V4Play {
       as(p.side);
       int[] px = px(p.hex.c, p.hex.r);
       move(Collections.singletonList(v), map(MAIN), new Point(px[0], px[1]));
+      if (v.getId() != null) v4.put(p.id, v.getId());   // (a counter new from the palette has its id once placed)
       shownHex.put(p.id, p.hex);
       Object st = v.getProperty("Strength");
       if (!p.isLeader() && st != null && !String.valueOf(p.blocks).equals(String.valueOf(st))) problem(p.label() + " arrives with " + p.blocks + " blocks, v4's counter has " + st);
@@ -1433,10 +1479,22 @@ public class V4Play {
   void steerDraw(String deck, List<String> wanted) { rng.draws.add(new Object[] { deck, new ArrayList<>(wanted) }); }
   /** Steers every draw from this deck until these cards are dealt, in this order (a button that deals several hands
    *  and shuffles between them). */
-  void steerStream(String deck, List<String> wanted) {
+  void steerStream(String deck, List<String> wanted) { steerStream(deck, wanted, -1, null); }
+  /** As above, the cards from the hold-th on only once the other deck's stream is dealt (-1: no hold). */
+  void steerStream(String deck, List<String> wanted, int hold, String after) {
     Deck d = deck(deck);
     if (d == null) { problem("v4 has no deck " + deck); return; }
-    rng.streams.put(deck, new Object[] { new ArrayList<>(wanted), d.getPieceCount() });
+    rng.streams.put(deck, new Object[] { new ArrayList<>(wanted), d.getPieceCount(), hold, after });
+  }
+  /** A stream held until another deck's stream is dealt, while that deck holds as many cards as this shuffle's (else the
+   *  shuffle can only be this deck's: Epic v4 may leave a Tactician draw to the hand). */
+  @SuppressWarnings("unchecked")
+  boolean streamHeld(Object[] st, int drawn, int bound) {
+    if (st.length < 4 || st[3] == null || (Integer) st[2] < 0 || drawn < (Integer) st[2]) return false;
+    Object[] o = rng.streams.get((String) st[3]); Deck od = o == null ? null : deck((String) st[3]);
+    if (o == null || od == null || od.getPieceCount() != bound) return false;
+    int d = (Integer) o[1] - od.getPieceCount();
+    return d >= 0 && d < ((List<String>) o[0]).size();
   }
   /** How many of a stream's cards are dealt: the first k whose rest the deck still holds (a reshuffle, as Epic v4's
    *  Élan, brings the discards back into the deck between the draws, so the deck's size says nothing). */
@@ -1466,7 +1524,9 @@ public class V4Play {
     List<GamePiece> want = new ArrayList<>();
     for (String w : wanted) {
       GamePiece hit = null; for (GamePiece p : list) if (!want.contains(p) && norm(name(p)).equals(norm(w))) { hit = p; break; }
-      if (hit == null) { problem("v4's " + d.getDeckName() + " has no " + w + " to draw (" + list.size() + " cards in it)"); return; }
+      // not in the deck yet: a shuffle before the reshuffle that brings it (Élan), left unsteered; checkStreams and the
+      // hand checks still catch a real miss (core's V4Driver.plan does the same from its next release)
+      if (hit == null) { debug("v4's " + d.getDeckName() + " has no " + w + " to draw yet (" + list.size() + " cards in it): shuffle unsteered"); return; }
       want.add(hit);
     }
     int n = list.size(), k = want.size();

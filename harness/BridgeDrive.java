@@ -24,6 +24,8 @@ public class BridgeDrive {
 
   static final class Proc {
     final Process pr; final BlockingQueue<String> lines = new LinkedBlockingQueue<>(); final PrintWriter in; final String tag;
+    /** UE's hits the v4 player has still to take ("V4ROOM hits n"): the UE player waits for them, as the module does. */
+    volatile int hits;
     Proc(String tag, List<String> cmd, Path log) throws IOException {
       this.tag = tag;
       pr = new ProcessBuilder(cmd).redirectErrorStream(true).start();
@@ -31,7 +33,7 @@ public class BridgeDrive {
       PrintWriter lw = new PrintWriter(Files.newBufferedWriter(log), true);
       Thread t = new Thread(() -> {
         try (BufferedReader r = new BufferedReader(new InputStreamReader(pr.getInputStream(), StandardCharsets.UTF_8))) {
-          for (String l; (l = r.readLine()) != null; ) { lw.println(l); if (l.startsWith("V4ROOM") || l.startsWith("V4OPP") || l.startsWith("PROBLEM") || l.startsWith("UESIDE")) lines.add(l); }
+          for (String l; (l = r.readLine()) != null; ) { lw.println(l); if (l.startsWith("V4ROOM hits ")) try { hits = Integer.parseInt(l.substring(12).trim()); } catch (NumberFormatException e) { } if (l.startsWith("V4ROOM") || l.startsWith("V4OPP") || l.startsWith("PROBLEM") || l.startsWith("UESIDE")) lines.add(l); }
         } catch (IOException ignored) { }
       });
       t.setDaemon(true); t.start();
@@ -54,7 +56,7 @@ public class BridgeDrive {
   }
   static List<String> java(Path home, String main, String... args) {
     List<String> c = new ArrayList<>(Arrays.asList("xvfb-run", "-a", "java", "-Xss64m", "-Xmx1500m", "-Duser.home=" + home));
-    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server", "v4room.rejoin", "v4room.code", "v4room.secretFile", "v4room.play" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
+    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server", "v4room.rejoin", "v4room.code", "v4room.secretFile", "v4room.play", "v4play.debug", "v4room.debug" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
     if (System.getProperty("v4opp.ssEnemy") != null) c.add("-Dv4opp.ssEnemy=1");
     if (System.getProperty("x.v4opp.host") != null) c.add("-Dv4opp.host=1");
     c.add("-cp"); c.add(CP); c.add(main); c.addAll(Arrays.asList(args));
@@ -98,6 +100,26 @@ public class BridgeDrive {
       opp = new Proc("opp", java(w.resolve("ho"), "ccnue.vassal.V4Opp", v4.toString(), room, "localhost:" + port, oppV4, code, "" + rnd.nextLong()), w.resolve("opp.log"));
       if (opp.await(300_000, "V4OPP ready") == null) throw new IllegalStateException("v4 player never got ready");
       }
+      // the UE player's pre-battle steps (Mother Russia), made on the battle as shown before the deal, then made in v4
+      String pv = host.await(60_000, "V4ROOM preview");
+      if (pv != null) {
+        Game u0 = V4Opp.load(Paths.get(pv.substring("V4ROOM preview ".length())));
+        Side ue0 = null; for (Side s : Side.values()) { boolean fr = false; for (Piece q : u0.pieces()) if (q.side == s && q.nation == Types.Nation.FRENCH) fr = true; if (fr == ueV4.equals("French")) ue0 = s; }
+        int made = 0;
+        for (int k = 0; k < 50; k++) {
+          Decision d0 = u0.decision();
+          if (d0 == null || d0.side != ue0 || d0.msg == null || !d0.msg.key.startsWith("prompt.motherRussia")) break;
+          Action x = V4Opp.choose(u0, rnd); if (x == null) break; u0.apply(x); made++; System.out.println("UE  (pre-battle) " + x.encode());
+        }
+        if (made > 0) {
+          Path pf = w.resolve("pre.txt"); StringBuilder pb = new StringBuilder();
+          for (String x : u0.encodedHistory()) pb.append("H ").append(x).append('\n');
+          Files.write(pf, pb.toString().getBytes(StandardCharsets.UTF_8));
+          host.send("PRE " + pf);
+          String pd = host.await(120_000, "V4ROOM pre done", "V4ROOM pre refused");
+          System.out.println("  pre-battle in v4: " + pd);
+        }
+      }
       host.send("DRAW");   // the UE player draws with the v4 player in the room
       String st = host.await(120_000, "V4ROOM state");
       if (st == null) throw new IllegalStateException("the bridge never started");
@@ -134,6 +156,8 @@ public class BridgeDrive {
           continue;
         }
         if (d.side == ue) {
+          for (int i = 0; i < 450 && host.hits > 0; i++) Thread.sleep(200);   // boardgame pace: the v4 player takes UE's hits first
+          if (host.hits > 0) System.out.println("  (the v4 player has not taken " + host.hits + " hit(s))");
           Action rec = V4Opp.choose(u, rnd);
           if (rec == null) { System.out.println("UE: no move at " + d.kind); break; }
           host.send("ACT " + rec.encode());
