@@ -9,7 +9,7 @@ package ccnue.ui;
 public final class GameWindows {
   private GameWindows() { }
   public static void closeAll(GamePanel panel) {
-    PlayerAids.close(); BattleNotes.close(); DispatchWindow.close(); BannerTrack.closeAll();
+    PlayerAids.close(); BattleNotes.close(); DispatchWindow.close(); CommunityRules.close(); BannerTrack.closeAll();
     if (panel != null) { panel.cards.closeAll(); panel.handWin.close(); panel.rackWin.close(); }
   }
 }

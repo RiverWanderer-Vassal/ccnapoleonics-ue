@@ -769,6 +769,8 @@ public final class ScenarioBrowser extends JPanel {
     details.setEditable(false); details.setOpaque(false); details.setBorder(null); details.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
     details.setFont(new JLabel().getFont()); details.setForeground(INK);
     RuleTags.hover(details, () -> selected);   // the special-rule tags at the end of the rules: their rule on hover
+    // the Community rules this battle can add: their rules from the link beside each (CommunityRules; Mark, 22 Dec 2026)
+    details.addHyperlinkListener(e -> { if (e.getEventType() == javax.swing.event.HyperlinkEvent.EventType.ACTIVATED) CommunityRules.link(this, e.getDescription(), selected); });
     JScrollPane ds = new JScrollPane(details); ds.setBorder(null); ds.getViewport().setOpaque(false); ds.setOpaque(false);
     ds.getVerticalScrollBar().setUnitIncrement(16); ds.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
     ds.getViewport().addComponentListener(new java.awt.event.ComponentAdapter() { @Override public void componentResized(java.awt.event.ComponentEvent e) { showDetails(); } });
@@ -2347,6 +2349,11 @@ public final class ScenarioBrowser extends JPanel {
     // the army variants that apply to this battle, at the foot of the list
     if (s.baseDeckOnly) { lateWar.setEnabled(false); suvorov.setEnabled(false); }
     for (JCheckBox v : new JCheckBox[] { lateWar, suvorov }) { if (!v.isEnabled()) v.setSelected(false); if (v.isEnabled()) communityList.add(v); }
+    if (communityList.getComponentCount() > 0) {   // the rules themselves, not only each box's hover (Mark, 22 Dec 2026)
+      JButton read = new Flat(I18n.t("ui.crules.readAll")); read.setToolTipText(Tip.wrap(I18n.t("ui.crules.readAllTip")));
+      read.addActionListener(e -> { communityPopup.setVisible(false); List<CommunityRules.RuleSet> l = CommunityRules.sets(s); CommunityRules.show(this, l, CommunityRules.options(s), l.isEmpty() ? null : l.get(0).id); });
+      communityList.add(Box.createVerticalStrut(4)); communityList.add(read);
+    }
     corpsHandBox();
     communityButton.setVisible(communityList.getComponentCount() > 0); communityLabel();
     preview.setImage(previewImage(s)); SwingUtilities.invokeLater(this::fitMapSplit); battleWindow(); pieces.show(previewGame); ((CardLayout) previewCards.getLayout()).show(previewCards, listOn ? "pieces" : "map"); seatView();
@@ -2379,6 +2386,8 @@ public final class ScenarioBrowser extends JPanel {
       }
     }
     Set<String> types = RuleTypes.of(s);   // the scenario's special rule types, as in the filter
+    // the Community rules this battle can add, named here and readable from the link (not in a lesson, which picks its own)
+    if (Coach.coachWindow == null || !Coach.coachWindow.isShowing()) sb.append(CommunityRules.browserHtml(s));
     if (!types.isEmpty()) { List<String> names = new ArrayList<>(); for (String k : types) names.add(BattleNotes.esc(RuleTypes.label(k))); sb.append("<font color='#5a4a2a'>").append(I18n.t("ui.browser.rules.types", String.join(", ", names))).append("</font><br>"); }
     String hist = I18n.text().scenarioText(s, "history", s.history());   // Historical Background, as on the scenario page
     if (!hist.isEmpty()) { sb.append("<b>").append(I18n.t("ui.notes.history")).append("</b>"); for (String para : hist.split("\n\n")) sb.append("<p style='margin-top:4px'>").append(BattleNotes.esc(para)).append("</p>"); }

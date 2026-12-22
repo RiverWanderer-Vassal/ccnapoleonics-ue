@@ -1,3 +1,16 @@
+0.1.486 (22 Dec 2026) - Community rules named and readable
+- Choosing a battle in the scenario browser (not in a lesson) names the Community rules it can add, e.g. The Grumblers
+  where the French field the Old Guard, the Spanish Late War and Russian Suvorov variants, Dispatches, the Borodino and
+  Waterloo battle notes, Inspired Tacticians, each with "Read the rules" (Mark: "The rules for these need to be
+  accessible too, not just in the rules engine and a tooltip"). Community rules… › Read the rules… opens them too.
+- The Community rules window: a tab per rule set, a player aid in your language first, then the original pages as
+  their author published them (Mark Benson's The Grumblers 1.0, the Suvorov Variant 1.1 with its Army Reference Card,
+  the Borodino Battle Notes 3.1, Dispatches, the Inspired Tacticians Quatre Bras taster; the Spanish Late War Army
+  Reference Card). The Waterloo notes have the player aid only.
+- During a game: More… › Community rules… and a Community rules tab in the Player aids, for the rules in play.
+- Lessons (merged as #149): "Make yourself at home" opens Cards and orders; a tick box in the coach keeps a display
+  setting shown in a lesson (section lines, hover cards) as your own for every game; the alpha introduction is shorter.
+
 0.1.485 (22 Dec 2026) - Bernabotte; the key designers' most played battles
 - The computer opponent is called Bernabotte, after Marshal Bernadotte (Mark: "I like Bernabotte"), in every language,
   the scenario browser, Quick setup, Settings, Start here, the 12 Days window, Discord and the game folders' names.
