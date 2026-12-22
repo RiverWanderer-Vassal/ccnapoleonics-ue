@@ -1,4 +1,4 @@
-Next build - Community rules named and readable
+0.1.486 (22 Dec 2026) - Community rules named and readable
 - Choosing a battle in the scenario browser (not in a lesson) names the Community rules it can add, e.g. The Grumblers
   where the French field the Old Guard, the Spanish Late War and Russian Suvorov variants, Dispatches, the Borodino and
   Waterloo battle notes, Inspired Tacticians, each with "Read the rules" (Mark: "The rules for these need to be
