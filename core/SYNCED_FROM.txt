@@ -1,1 +1,1 @@
-cc-ue-core branch claude/days-lessons (2d75a2c, v0.112.0 before its tag): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
+cc-ue-core branch claude/days-lessons (4fb8bc4, v0.112.0 before its tag): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.

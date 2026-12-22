@@ -396,6 +396,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   void alphaChanged() { if (alphaDays() != null) { alphaRefreshed(); return; }
     try { GameModule.getGameModule().warn(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.restart")); } catch (RuntimeException e) { } }
   private boolean alphaChecked;
+  /** The 12 Days window waits for a first-run screen (the test notice, the Quick setup) that opens it when done (Marc,
+   *  tester, 22 Dec 2026: the window opened over them, and they could not be used until it was closed). */
+  private boolean alphaHeld;
   /** The public build (Mark, 23 Nov 2026, "I take the recommendation": vassalengine.org): `tools/package.sh <ver> --public`
    *  leaves the computer players out of the file, so it is found as the Guest is, by loading a class. No computer
    *  opponent (a full build's game against one opens with that seat empty), and none of the visual extras beyond v5's
@@ -1703,8 +1706,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       SwingUtilities.invokeLater(() -> { try { showGuestWelcome(() -> TestReports.notice(GameModule.getGameModule().getPlayerWindow(), this::showFront)); } catch (RuntimeException | LinkageError e) { e.printStackTrace(); show("start"); } });
       return true;
     }
-    if (TestReports.noticeNeeded()) { SwingUtilities.invokeLater(() -> TestReports.notice(GameModule.getGameModule().getPlayerWindow(), show ? door : null)); return show; }
-    if (show) { SwingUtilities.invokeLater(door); return true; }
+    // in the 12 Days trial the window waits for these screens: the notice, then the Quick setup's end, open it
+    if (TestReports.noticeNeeded()) {
+      Runnable after = show ? door : noStartScreen() ? this::alphaAtStart : null;
+      alphaHeld = noStartScreen();
+      SwingUtilities.invokeLater(() -> TestReports.notice(GameModule.getGameModule().getPlayerWindow(), after)); return show;
+    }
+    if (show) { alphaHeld = noStartScreen(); SwingUtilities.invokeLater(door); return true; }
     return false;
   }
   /** The Start Screen's words (core StartStrings: the game's translation, else English). */
@@ -3519,7 +3527,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // comes when it closes
     if (rebuilding) { if ("start".equals(shownCard)) show("start"); else { holder.revalidate(); holder.repaint(); } return; }
     show(maybeShowIntro() ? "empty" : "start");
-    if (noStartScreen()) alphaAtStart();   // the browser is the trial's first page: the 12 Days window over it
+    if (noStartScreen() && !alphaHeld) alphaAtStart();   // the browser is the trial's first page: the 12 Days window over it, after any first-run screen
   }
   /** The card the window shows now (not the empty one). */
   String shownCard;

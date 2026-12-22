@@ -1,3 +1,16 @@
+0.1.489 (22 Dec 2026) - Setting up the 12 Days: what testers found
+- A code accepted says so at the top of the 12 Days window: which days it opens early and until when; those days say
+  "early" on their tile, and the code box closes (Marc: "no obvious sign that it worked").
+- The 12 Days window waits until the test notice and the Quick setup of a new install are done, instead of opening over
+  them (Marc had to close it, finish the setup and start again).
+- Sign in with Discord carries on by itself: once you approve in the browser, the window shows "Signed in with Discord
+  as ..." and closes; no button to press. Before you start it says the sign-in page opens in your web browser, not the
+  Discord app, and that Discord's QR code login from the phone app saves typing a password.
+- Lessons: in Moving your units, a unit moved before pressing Next no longer jumps back; the first step says Press Next
+  (issue #151).
+- Lessons: the updated Short Supply card's picture shows the face chosen on hover: Classic the published card,
+  Updated Design the new one with its changed words marked (issue #153: both looked the same).
+
 0.1.488 (22 Dec 2026) - Squares hold with the first Community rules; battles' own notes beside their rules
 - Squares hold against cavalry fits any battle, so it is named only beside a battle's other Community rules, and its
   12 Days lesson moves to Day 2 with the Spanish Late War variant (Mark: "show this with the first community rules
