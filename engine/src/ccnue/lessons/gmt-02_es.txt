@@ -13,7 +13,7 @@ be7e5aa8: Cómo usar el módulo: Generals, Marshals & Tacticians
 05e2e2af: <b>Guarnición</b> y la <b>Gran Batería</b> (el registro de batalla lo indica al empezar la partida). Esta lección muestra ambas.
 
 # say: Play <b>Attack Center</b>: your Center has just three units, so the module orders all of them for you.
-aec11121: Juega <b>Ataque centro</b>: tu centro tiene solo tres unidades, así que el módulo les da orden a todas por ti.
+aec11121: Juega <b>Ataque centro</b>: tu centro tiene solo tres unidades, así que el módulo les da una orden a todas por ti.
 
 # done: The Line Infantry in the town and both Foot Artillery batteries are ordered.
 0ec25743: La infantería de línea del pueblo y las dos baterías de artillería a pie tienen orden.
@@ -58,7 +58,7 @@ d733df37: Batería (el panel cuenta los dados) y luego en la infantería de lín
 a0517cf4: Juega el turno otra vez: deja una guarnición en el pueblo y dispara las dos baterías juntas como Gran Batería.
 
 # hint: Attack Center orders all three of your Center units. Move the Line Infantry out of the town and press Leave a Garrison.
-7661c76c: Ataque centro da orden a tus tres unidades del centro. Saca la infantería de línea del pueblo y pulsa Dejar una guarnición.
+7661c76c: Ataque centro da una orden a tus tres unidades del centro. Saca la infantería de línea del pueblo y pulsa Dejar una guarnición.
 
 # hint: Click one battery, then the other battery ringed in gold, then the British unit.
 06ae4de6: Haz clic en una batería, luego en la otra, rodeada en dorado, y luego en la unidad británica.

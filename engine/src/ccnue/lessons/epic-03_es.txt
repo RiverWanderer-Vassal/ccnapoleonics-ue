@@ -10,7 +10,7 @@
 173a1ea3: Algunas cartas de mando llevan tres <b>estrellas de mando de cuerpo</b>: las cartas de Exploración, Élan, Liderazgo y las cartas
 
 # say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
-a94045c5: Tomar el mando. Además de sus propias órdenes, una carta así permite ordenar a hasta <b>3</b> unidades o Líderes más de su sección una
+a94045c5: Tomar el mando. Además de sus propias órdenes, una carta así permite dar una orden a hasta <b>3</b> unidades o Líderes más de su sección una
 
 # say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
 66dffbf0: <b>marcha</b>: se mueven como siempre, pero no pueden combatir, y ninguna puede empezar adyacente al enemigo.
@@ -25,7 +25,7 @@ cf64882c: Toma <b>Ataque flanco derecho</b> del Atril de correos: un clic.
 e957af56: Exploración centro da sus órdenes primero, porque se jugó primero.
 
 # say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
-d1374cbd: Exploración centro da orden a 1 unidad: haz clic en la <b>infantería ligera</b> de tu centro y luego pulsa <b>Terminar órdenes</b>.
+d1374cbd: Exploración centro da una orden a 1 unidad: haz clic en la <b>infantería ligera</b> de tu centro y luego pulsa <b>Terminar órdenes</b>.
 
 # say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
 02ee8e40: Ahora las estrellas. El módulo pide las unidades en marcha: las que pueden ir están resaltadas. Haz clic en <b>3</b> de las unidades de infantería
@@ -40,7 +40,7 @@ bdd94a70: Tres unidades con orden de marcha. Con menos, pulsa <b>Hecho</b>. Tamb
 db5d4373: mazo robas entonces una carta de Táctico al final del turno.
 
 # say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
-f816101c: Ataque flanco derecho puede dar orden a las dos unidades de tu flanco derecho, así que el módulo se la dio por ti. El movimiento ha
+f816101c: Ataque flanco derecho puede dar una orden a las dos unidades de tu flanco derecho, así que el módulo se la dio por ti. El movimiento ha
 
 # say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
 a40aacc7: empezado: mueve hacia delante al menos dos de tus unidades con orden y luego pulsa <b>Terminar movimiento</b>. Las unidades en marcha pueden
@@ -58,7 +58,7 @@ a40aacc7: empezado: mueve hacia delante al menos dos de tus unidades con orden y
 25de0709: Haz clic en la carta que quieras <b>conservar</b>; la otra se descarta.
 
 # say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
-b78143bf: Empieza el turno otra vez con <b>Exploración flanco izquierdo</b> de tu mano: da orden a 1 unidad con ella y luego pon en marcha <b>3</b>
+b78143bf: Empieza el turno otra vez con <b>Exploración flanco izquierdo</b> de tu mano: da una orden a 1 unidad con ella y luego pon en marcha <b>3</b>
 
 # say: units in your Left Flank. Take any Courier Rack card you like as the second card.
 c98787c6: unidades de tu flanco izquierdo. Toma como segunda carta la que quieras del Atril de correos.
@@ -67,7 +67,7 @@ c98787c6: unidades de tu flanco izquierdo. Toma como segunda carta la que quiera
 ed11aab3: Juega Exploración flanco izquierdo y luego haz clic en una carta resaltada del Atril de correos.
 
 # hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
-5080c3a5: Da orden a una unidad del flanco izquierdo, pulsa Terminar órdenes y luego haz clic en 3 unidades resaltadas para la marcha.
+5080c3a5: Da una orden a una unidad del flanco izquierdo, pulsa Terminar órdenes y luego haz clic en 3 unidades resaltadas para la marcha.
 
 # success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.
 d57b76e1: Vale la pena usar las estrellas: hasta 3 unidades más en movimiento cada vez que juegas una carta de tres estrellas.

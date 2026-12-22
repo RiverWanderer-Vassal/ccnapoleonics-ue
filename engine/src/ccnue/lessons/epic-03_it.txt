@@ -34,7 +34,7 @@ d1374cbd: Ricognizione al centro attiva 1 unità: fai clic sulla <b>fanteria leg
 e43df9d3: di linea del tuo centro.
 
 # done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
-bdd94a70: Tre unità hanno l'ordine di Marcia. Con meno unità, premi <b>Fatto</b>. È permesso anche non far marciare nessuna: con questo
+bdd94a70: Tre unità sono attivate per la Marcia. Con meno unità, premi <b>Fatto</b>. È permesso anche non far marciare nessuna: con questo
 
 # done: deck you then draw a Tactician card at the end of the turn instead.
 db5d4373: mazzo peschi invece una carta Tattico alla fine del turno.

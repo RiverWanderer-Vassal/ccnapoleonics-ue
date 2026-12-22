@@ -7,61 +7,61 @@
 be7e5aa8: モジュールの使い方：Generals, Marshals & Tacticians
 
 # say: With the <b>Generals, Marshals &amp; Tacticians</b> deck, two rules of that expansion are always in force: the
-1d012fc8: <b>Generals, Marshals &amp; Tacticians</b>のデッキでは、その拡張の2つのルールが常に適用される：
+1d012fc8: <b>Generals, Marshals &amp; Tacticians</b>のデッキでは、その拡張の2つのルールが常に適用されます：
 
 # say: <b>Garrison</b> and the <b>Grand Battery</b> (the battle log says so as the game begins). This lesson shows both.
-05e2e2af: <b>守備隊</b>と<b>大砲列</b>だ（ゲーム開始時に戦闘ログにそう記録される）。このレッスンでは両方を見る。
+05e2e2af: <b>守備隊</b>と<b>大砲列</b>です（ゲーム開始時に戦闘ログにそう記録されます）。このレッスンでは両方を見ていきます。
 
 # say: Play <b>Attack Center</b>: your Center has just three units, so the module orders all of them for you.
-aec11121: <b>中央攻撃</b>をプレイする：中央には3ユニットしかいないので、モジュールが全部に命令を出す。
+aec11121: <b>中央攻撃</b>をプレイしてください：中央には3ユニットしかいないので、モジュールが全部に命令を出します。
 
 # done: The Line Infantry in the town and both Foot Artillery batteries are ordered.
-0ec25743: 町の戦列歩兵と、徒歩砲兵の2個砲兵隊に命令が出た。
+0ec25743: 町の戦列歩兵と、徒歩砲兵の2個砲兵隊に命令が出ました。
 
 # say: Your Line Infantry stands in a <b>town</b>, where it began the turn. Move it <b>1 hex</b> forward out of the town,
-ee3c7966: 戦列歩兵はターン開始時から<b>町</b>にいる。町から左前方へ<b>1ヘクス</b>移動させ、
+ee3c7966: 戦列歩兵はターン開始時から<b>町</b>にいます。町から左前方へ<b>1ヘクス</b>移動させ、
 
 # say: to the left, clear of the batteries' line of fire.
-37e4bd21: 砲兵隊の射線から外す。
+37e4bd21: 砲兵隊の射線から外してください。
 
 # done: As it leaves the town, the module asks whether it leaves a Garrison behind.
-f227c954: 町を離れるとき、モジュールは守備隊を残すかを尋ねる。
+f227c954: 町を離れるとき、モジュールは守備隊を残すかを尋ねます。
 
 # say: A <b>Garrison</b> is one block of infantry, from the blocks not in the battle, that holds the building: it never
-b611599f: <b>守備隊</b>は、戦闘に出ていないブロックから出す歩兵ブロック1つで、建物を守る：決して
+b611599f: <b>守備隊</b>は、戦闘に出ていないブロックから出す歩兵ブロック1つで、建物を守ります：決して
 
 # say: moves, battles with 1 die, and still counts for any objective there. The unit that leaves it loses no block. Press
-fee8626d: 移動せず、ダイス1個で戦闘し、そこの目標にもカウントされる。守備隊を残したユニットはブロックを失わない。
+fee8626d: 移動せず、ダイス1個で戦闘し、そこの目標にもカウントされます。守備隊を残したユニットはブロックを失いません。
 
 # say: <b>Leave a Garrison</b>. (<b>Finish movement</b> would leave none, and end your movement.)
-013b04bc: <b>守備隊を残す</b>を押す。（<b>移動終了</b>なら守備隊を残さず、移動を終える。）
+013b04bc: <b>守備隊を残す</b>を押してください。（<b>移動終了</b>なら守備隊を残さず、移動を終えます。）
 
 # done: The Garrison holds the town. A friendly unit that moves in later takes its place.
-f2e515d3: 守備隊が町を守っている。あとで味方ユニットが入ると、その代わりになる。
+f2e515d3: 守備隊が町を守っています。あとで味方ユニットが入ると、その代わりになります。
 
 # say: The batteries stay where they are: press <b>Finish movement</b>.
-9b841ec7: 砲兵隊はその場にとどまる：<b>移動終了</b>を押す。
+9b841ec7: 砲兵隊はその場にとどまります：<b>移動終了</b>を押してください。
 
 # say: Two or more ordered batteries in hexes next to each other may fire together as a <b>Grand Battery</b>, all their
 e5c20b41: 隣接するヘクスにいる2個以上の命令済み砲兵隊は、<b>大砲列</b>としてまとめて射撃でき、全ダイスを
 
 # say: dice in one roll at one target. Click one battery: the other is ringed in gold. Click it to add it to the Grand
-2a52f2e4: 1つの目標に1回で振る。砲兵隊を1つクリックすると、もう1つが金色の輪で囲まれる。それをクリックして大砲列に
+2a52f2e4: 1つの目標に1回で振ります。砲兵隊を1つクリックすると、もう1つが金色の輪で囲まれます。それをクリックして大砲列に
 
 # say: Battery (the panel counts the dice), then click the British Line Infantry ahead of them.
-d733df37: 加え（パネルがダイスを数える）、正面のイギリス戦列歩兵をクリックする。
+d733df37: 加え（パネルがダイスを数えます）、正面のイギリス戦列歩兵をクリックしてください。
 
 # done: One roll for both batteries. A battery that moved, or one on a hill behind a friendly unit, cannot join.
-9ebdfa97: 2個砲兵隊で1回のロール。移動した砲兵隊や、丘の上で味方ユニットの後ろにいる砲兵隊は加われない。
+9ebdfa97: 2個砲兵隊で1回のロールです。移動した砲兵隊や、丘の上で味方ユニットの後ろにいる砲兵隊は加われません。
 
 # say: Play the turn again: leave a Garrison in the town and fire the two batteries together as a Grand Battery.
-a0517cf4: もう一度このターンを行う：町に守備隊を残し、2個砲兵隊を大砲列としてまとめて射撃する。
+a0517cf4: もう一度このターンを行ってください：町に守備隊を残し、2個砲兵隊を大砲列としてまとめて射撃します。
 
 # hint: Attack Center orders all three of your Center units. Move the Line Infantry out of the town and press Leave a Garrison.
-7661c76c: 中央攻撃は中央の3ユニットすべてに命令を出す。戦列歩兵を町から出し、守備隊を残すを押す。
+7661c76c: 中央攻撃は中央の3ユニットすべてに命令を出します。戦列歩兵を町から出し、守備隊を残すを押してください。
 
 # hint: Click one battery, then the other battery ringed in gold, then the British unit.
-06ae4de6: 砲兵隊を1つクリックし、金色の輪のもう1つ、次にイギリス軍ユニットをクリック。
+06ae4de6: 砲兵隊を1つクリックし、金色の輪のもう1つ、次にイギリス軍ユニットをクリックしてください。
 
 # success: Garrisons hold the buildings you leave, and a Grand Battery puts all your guns into one roll.
-b622ad0e: 守備隊は離れた建物を守り、大砲列は全砲を1回のロールに注ぎ込む。
+b622ad0e: 守備隊は離れた建物を守り、大砲列は全砲を1回のロールに注ぎ込みます。

@@ -43,7 +43,7 @@ d7400026: Uxbridge sobrevive. Siguen los dados de la caballería, y el turno bri
 083778bb: Tu turno. La caballería pesada británica sigue junto a tu cuadro: juega tus dos cartas y vuelve a golpearla.
 
 # hint: Probe Center orders your Center: the square and the artillery behind it may battle.
-170544e2: Sondeo centro da orden a tu centro: el cuadro y la artillería que tiene detrás pueden combatir.
+170544e2: Sondeo centro da una orden a tu centro: el cuadro y la artillería que tiene detrás pueden combatir.
 
 # hint: The Foot Artillery can fire at the cavalry; the unit in square battles with 1 die.
 238e9dd3: La artillería a pie puede disparar contra la caballería; la unidad en cuadro combate con 1 dado.

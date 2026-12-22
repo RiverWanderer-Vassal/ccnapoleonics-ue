@@ -34,7 +34,7 @@ d5da495e: 카드 면 목록에서 <b>개정 디자인</b>을 고르세요.
 613d8728: 설정에 있는 카드 면으로 시작합니다.
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
-23591df2: 카드 면 목록은 카드 상자의 지휘 카드 덱 목록 아래에 있습니다.
+23591df2: 카드 면 목록은 카드 상자의 명령 카드 덱 목록 아래에 있습니다.
 
 # success: You can play the designer's updated Short Supply in any battle.
 1342cca9: 이제 어떤 전투에서든 디자이너의 개정판 보급 부족을 플레이할 수 있습니다.

@@ -85,7 +85,7 @@ d29be9f6: Tutti gli ordini sono dati.
 30855f33: Con tutti gli ordini dati puoi ancora cambiare idea: un ordine può passare da un'unità a un'altra.
 
 # todo: Click a lit unit that has no order, then click the ordered unit that is to give its order up.
-3c4c1c9f: Fai clic su un'unità evidenziata senza ordine, poi sull'unità attivata che deve cedere il suo ordine.
+3c4c1c9f: Fai clic su un'unità evidenziata non attivata, poi sull'unità attivata che deve cedere il suo ordine.
 
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: L'ordine è passato. <b>◀ Indietro</b>, tra i pulsanti delle azioni, o la freccia curva a sinistra in basso a destra lo annullerebbe.

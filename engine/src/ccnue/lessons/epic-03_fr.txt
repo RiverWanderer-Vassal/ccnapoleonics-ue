@@ -10,7 +10,7 @@
 173a1ea3: Certaines cartes de commandement portent trois <b>étoiles de commandement de corps</b> : les cartes Éclaireurs, Élan, Meneurs d'hommes et les cartes
 
 # say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
-a94045c5: Prise de commandement. En plus de ses propres ordres, une telle carte vous permet d'ordonner à au plus <b>3</b> autres unités ou chefs de sa section une
+a94045c5: Prise de commandement. En plus de ses propres ordres, une telle carte vous permet de donner à au plus <b>3</b> autres unités ou chefs de sa section un ordre de
 
 # say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
 66dffbf0: <b>marche</b> : ils se déplacent comme d'habitude, mais ne peuvent pas combattre, et aucun ne peut commencer adjacent à l'ennemi.

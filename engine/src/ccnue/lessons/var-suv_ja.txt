@@ -7,31 +7,31 @@
 ab02aa18: モジュールの使い方：バリアントとオプション
 
 # say: The Community <b>Russian Suvorov</b> army changes some Russian units, for infantry trained in Suvorov's way. Its
-fdcd8644: Communityの<b>ロシア・スヴォーロフ</b>軍は、スヴォーロフ流に訓練された歩兵を表すため、一部のロシア軍ユニットを変更する。
+fdcd8644: Communityの<b>ロシア・スヴォーロフ</b>軍は、スヴォーロフ流に訓練された歩兵を表すため、一部のロシア軍ユニットを変更します。
 
 # say: own player aid replaces the official one. Choose a battle with Russian units.
-924d1782: 専用のプレイヤーエイドが公式のものに代わる。ロシア軍ユニットのいる戦闘を選ぶ。
+924d1782: 専用のプレイヤーエイドが公式のものに代わります。ロシア軍ユニットのいる戦闘を選んでください。
 
 # todo: Click a battle with Russian units.
-c9bd5f99: ロシア軍ユニットのいる戦闘をクリックする。
+c9bd5f99: ロシア軍ユニットのいる戦闘をクリックしてください。
 
 # say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
-91c1c97c: これは戦闘の<b>ルール</b>欄にあるCommunity ルールの中にある：<b>Community ルール…</b>を開く。
+91c1c97c: これは戦闘の<b>ルール</b>欄にあるCommunity ルールの中にあります：<b>Community ルール…</b>を開いてください。
 
 # say: where Russian units fight, and each battle starts with it off.
-4c91a389: ロシア軍ユニットが戦う戦闘でのみ表示され、各戦闘はオフで始まる。
+4c91a389: ロシア軍ユニットが戦う戦闘でのみ表示され、各戦闘はオフで始まります。
 
 # todo: Open <b>Community rules…</b> in the Rules box.
-fdd79fd1: 「ルール」欄の<b>Community ルール…</b>を開く。
+fdd79fd1: 「ルール」欄の<b>Community ルール…</b>を開いてください。
 
 # say: Tick <b>Russian Suvorov</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
-2f74c962: <b>ロシア・スヴォーロフ</b>にチェックを入れ、<b>終了</b>を押す。ゲームでは、プレイヤーエイドにバリアント
+2f74c962: <b>ロシア・スヴォーロフ</b>にチェックを入れ、<b>終了</b>を押してください。ゲームでは、プレイヤーエイドにバリアント
 
 # say: own reference card.
-05e93693: 専用の参照カードが表示される。
+05e93693: 専用の参照カードが表示されます。
 
 # hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Russian units if none is offered.
-3210d91e: 「ルール」欄のCommunity ルール…を開く：軍バリアントはリストの一番下。表示がなければロシア軍ユニットのいる戦闘を選ぶ。
+3210d91e: 「ルール」欄のCommunity ルール…を開いてください：軍バリアントはリストの一番下です。表示がなければロシア軍ユニットのいる戦闘を選んでください。
 
 # success: Suvorov Russians: tick it for any battle where the Russians fight.
-fdeb2d9c: スヴォーロフのロシア軍：ロシア軍が戦う戦闘ならどれでもチェックできる。
+fdeb2d9c: スヴォーロフのロシア軍：ロシア軍が戦う戦闘ならどれでもチェックできます。

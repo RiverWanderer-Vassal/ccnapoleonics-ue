@@ -16,7 +16,7 @@ c8ff53eb: muestra ese curso: el módulo se detiene en cada momento en que puedes
 cac05395: Ahora tienes una, <b>Cuadro apresurado</b>: fíjate en cuántas tienes al final del turno.
 
 # say: Play <b>Scout Center</b> from your hand and take <b>Attack Right Flank</b> from the Courier Rack. Scout Center orders
-8aea952b: Juega <b>Exploración centro</b> de tu mano y toma <b>Ataque flanco derecho</b> del Atril de correos. Exploración centro da orden
+8aea952b: Juega <b>Exploración centro</b> de tu mano y toma <b>Ataque flanco derecho</b> del Atril de correos. Exploración centro da una orden
 
 # say: 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
 60d99133: a 1 unidad: haz clic en la <b>infantería ligera</b> de tu centro y luego pulsa <b>Terminar órdenes</b>.
@@ -52,7 +52,7 @@ b6ac6637: Juega el turno otra vez con <b>Exploración flanco izquierdo</b> de tu
 5f54df89: con <b>3</b> cartas de Táctico.
 
 # hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
-2feba998: Da orden a 1 unidad con Exploración flanco izquierdo y luego pulsa Hecho cuando el módulo pida unidades para la marcha.
+2feba998: Da una orden a 1 unidad con Exploración flanco izquierdo y luego pulsa Hecho cuando el módulo pida unidades para la marcha.
 
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: Termina el movimiento y el combate, y luego pulsa Robar y terminar turno.

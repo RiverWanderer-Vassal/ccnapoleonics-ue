@@ -1,37 +1,37 @@
 # Lesson gmt-04 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: Tactician cards on your turn
-babb05e3: Taktikerkarten im eigenen Zug
+babb05e3: Taktikerkarten in deinem Zug
 
 # rules: Using the module: Generals, Marshals & Tacticians
 be7e5aa8: Das Modul benutzen: Generals, Marshals & Tacticians
 
 # say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
-b5a25017: Die eigenen <b>Taktikerkarten</b> liegen auf der Hand neben den Kommandokarten. Jede Armee beginnt mit so vielen, wie der
+b5a25017: Deine <b>Taktikerkarten</b> liegen auf deiner Hand neben deinen Kommandokarten. Jede Armee beginnt mit so vielen, wie der
 
 # say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
-38ffe1b5: Taktikerwert ihres Befehlshabers angibt (das Schlachtprotokoll zeigt das Austeilen). Die eigene Hand zählt sie unter <b>Taktiker</b>, und
+38ffe1b5: Taktikerwert ihres Befehlshabers angibt (das Schlachtprotokoll zeigt das Austeilen). Deine Hand zählt sie unter <b>Taktiker</b>, und
 
 # say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
-db721cfe: die Hand des Gegners zeigt, wie viele er hat. Mit der Maus über eine fahren, um sie zu lesen: Das Etikett auf jeder Karte sagt, wann sie gespielt werden darf.
+db721cfe: die Hand des Gegners zeigt, wie viele er hat. Fahre mit der Maus über eine, um sie zu lesen: Das Etikett auf jeder Karte sagt, wann sie gespielt werden darf.
 
 # say: You may play as many as you like in a turn, but only one on any unit or Leader.
-699fc8ff: In einem Zug dürfen beliebig viele gespielt werden, aber nur eine auf jede Einheit oder jeden Anführer.
+699fc8ff: Du darfst in einem Zug beliebig viele spielen, aber nur eine auf jede Einheit oder jeden Anführer.
 
 # say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
-4fb7f4a1: <b>Sondierung Zentrum</b> ausspielen, der <b>Linieninfanterie bei Ney</b> und der <b>Fußartillerie</b> Befehle erteilen, dann <b>Befehlsvergabe
+4fb7f4a1: Spiele <b>Sondierung Zentrum</b> aus, erteile der <b>Linieninfanterie bei Ney</b> und der <b>Fußartillerie</b> Befehle, dann drücke <b>Befehlsvergabe
 
 # say: ordering</b>.
-77fb2169: beenden</b> drücken.
+77fb2169: beenden</b>.
 
 # done: The module stops: you hold a card that may be played on an ordered unit now.
-2df73e81: Das Modul hält an: Auf der Hand ist eine Karte, die jetzt auf eine Einheit mit Befehl gespielt werden darf.
+2df73e81: Das Modul hält an: Du hast eine Karte auf der Hand, die jetzt auf eine Einheit mit Befehl gespielt werden darf.
 
 # say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
 8e3abc63: <b>Infanterieführer vor</b> lässt eine Infanterieeinheit mit Befehl und Anführer 1 Feld weiter ziehen und trotzdem kämpfen.
 
 # say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
-b6c68c66: Sie auf der Hand anklicken: Nur die Linieninfanterie bei Ney kann sie erhalten, also geht sie dorthin. (<b>Keine Taktikerkarte</b> würde sie
+b6c68c66: Klicke sie auf deiner Hand an: Nur die Linieninfanterie bei Ney kann sie erhalten, also geht sie dorthin. (<b>Keine Taktikerkarte</b> würde sie
 
 # say: it for later.)
 20cd8067: für später aufheben.)
@@ -40,46 +40,46 @@ b6c68c66: Sie auf der Hand anklicken: Nur die Linieninfanterie bei Ney kann sie 
 dcbb5ee4: Die Karte liegt für den Rest des Zuges auf der Einheit.
 
 # say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
-c4985970: Die Linieninfanterie bei Ney <b>2 Felder</b> ziehen, neben die britische Linieninfanterie vor ihr. Dann <b>Bewegung
+c4985970: Ziehe die Linieninfanterie bei Ney <b>2 Felder</b>, neben die britische Linieninfanterie vor ihr. Dann drücke <b>Bewegung
 
 # say: movement</b>: the artillery stays where it is.
-be6ab4f3: beenden</b> drücken: Die Artillerie bleibt, wo sie ist.
+be6ab4f3: beenden</b>: Die Artillerie bleibt, wo sie ist.
 
 # say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
-e5972578: Manche Karten werden gespielt, wenn eine Einheit kämpft. Mit der <b>Fußartillerie</b> auf die britische Linieninfanterie
+e5972578: Manche Karten werden gespielt, wenn eine Einheit kämpft. Feuere mit der <b>Fußartillerie</b> auf die britische Linieninfanterie
 
 # say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
-6464369a: <b>rechts</b> feuern: Vor den Würfeln bietet das Modul <b>Artillerie-Kampfbonus</b> an. Sie auf der Hand anklicken: Die Batterie
+6464369a: <b>rechts</b>: Vor den Würfeln bietet das Modul <b>Artillerie-Kampfbonus</b> an. Klicke sie auf deiner Hand an: Die Batterie
 
 # say: rolls 1 more die.
 2f7b8fc4: würfelt mit 1 Würfel mehr.
 
 # say: Now battle with the Line Infantry, and take the ground if you win it.
-799067de: Jetzt mit der Linieninfanterie kämpfen und bei einem Sieg Gelände gewinnen.
+799067de: Kämpfe jetzt mit der Linieninfanterie und gewinne bei einem Sieg Gelände.
 
 # say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
-77b47a5a: Der Zug endet, und auf der Hand ist noch <b>Kavallerie vor</b>: Das Modul bietet das Zugende-Fenster an (die nächste Lektion
+77b47a5a: Der Zug endet, und du hast noch <b>Kavallerie vor</b> auf der Hand: Das Modul bietet das Zugende-Fenster an (die nächste Lektion
 
 # say: shows what it is for). Press <b>Draw and end turn</b>.
-988116e2: zeigt, wozu es dient). <b>Ziehen und Zug beenden</b> drücken.
+988116e2: zeigt, wozu es dient). Drücke <b>Ziehen und Zug beenden</b>.
 
 # done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
 5a51a04f: Sondierung Zentrum zieht keine Taktikerkarte. Kundschafter-Karten, Élan, Führung, Sammeln, Gebt ihnen kalten Stahl und La Grande
 
 # done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
-3646be0b: Manoeuvre ziehen am Zugende je eine (Élan: beide Spieler). Eine gespielte Karte wird erst dann ersetzt.
+3646be0b: Manoeuvre ziehen am Ende deines Zuges je eine (Élan: beide Spieler). Eine gespielte Karte wird erst dann ersetzt.
 
 # say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
-9d92e2ca: Den Zug diesmal mit <b>Kundschafter Zentrum</b> spielen: der Linieninfanterie bei Ney Befehl erteilen, ihr <b>Infanterieführer
+9d92e2ca: Spiele den Zug diesmal mit <b>Kundschafter Zentrum</b>: Erteile der Linieninfanterie bei Ney Befehl, gib ihr <b>Infanterieführer
 
 # say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
-37cd6db6: vor</b> geben, kämpfen und <b>Ziehen und Zug beenden</b> drücken: Diesmal kommt eine Taktikerkarte dazu.
+37cd6db6: vor</b>, kämpfe und drücke <b>Ziehen und Zug beenden</b>: Diesmal kommt eine Taktikerkarte dazu.
 
 # hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
-b0d71631: Kundschafter Zentrum erteilt 1 Einheit Befehl: der bei Ney. Infanterieführer vor anklicken, wenn das Modul fragt.
+b0d71631: Kundschafter Zentrum erteilt 1 Einheit Befehl: der bei Ney. Klicke Infanterieführer vor an, wenn das Modul fragt.
 
 # hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
-0b796d10: Am Zugende Ziehen und Zug beenden drücken, dann eine der zwei Kommandokarten behalten, die der Kundschafter zieht.
+0b796d10: Drücke am Zugende Ziehen und Zug beenden, dann behalte eine der zwei Kommandokarten, die der Kundschafter zieht.
 
 # success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
-b219d4a3: Auf die Pausen des Moduls achten: Jede ist ein Moment, in dem eine eigene Taktikerkarte gespielt werden darf.
+b219d4a3: Achte auf die Pausen des Moduls: Jede ist ein Moment, in dem du eine deiner Taktikerkarten spielen darfst.

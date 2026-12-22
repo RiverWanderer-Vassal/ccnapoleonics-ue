@@ -31,10 +31,10 @@ bcf52e8a: Carga a la bayoneta va a tu centro. Hacer clic en la propia carta leva
 20ead788: Dos cartas tácticas, cada una en su propia sección.
 
 # say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
-ec1a4243: Carga a la bayoneta da orden a hasta 4 unidades de infantería, y tu centro tiene 3; Carga de caballería, a hasta 4 de caballería, y tu
+ec1a4243: Carga a la bayoneta da una orden a hasta 4 unidades de infantería, y tu centro tiene 3; Carga de caballería, a hasta 4 de caballería, y tu
 
 # say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
-224296e7: flanco derecho tiene 2. Cuando una carta puede dar orden a todas las unidades que le está permitido, el módulo da esas órdenes por ti y sigue
+224296e7: flanco derecho tiene 2. Cuando una carta puede dar una orden a todas las unidades que le está permitido, el módulo da esas órdenes por ti y sigue
 
 # say: straight on: the ordered units are marked, and movement has begun.
 5bae96ba: directamente: las unidades con orden quedan marcadas y el movimiento ha empezado.

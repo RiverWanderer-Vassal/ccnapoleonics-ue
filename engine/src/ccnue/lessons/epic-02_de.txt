@@ -7,67 +7,67 @@ bb02f52a: Taktikkarten und ihr Abschnitt
 76137fa7: Das Modul benutzen: EPIC mit 2 Spielern
 
 # say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
-7e9c29d7: <b>Bajonettangriff</b> ist eine <b>Taktikkarte</b>: Sie nennt keinen Abschnitt, also wird er beim Ausspielen gewählt. Sie anklicken:
+7e9c29d7: <b>Bajonettangriff</b> ist eine <b>Taktikkarte</b>: Sie nennt keinen Abschnitt, also wählst du ihn beim Ausspielen. Klicke sie an:
 
 # say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
-6ad4c3c3: Sie hebt sich, mit einer Schaltfläche für jeden Abschnitt an ihrem Fuß (mit der Maus darüber fahren für den Namen). Die Schaltfläche
+6ad4c3c3: Sie hebt sich, mit einer Schaltfläche für jeden Abschnitt an ihrem Fuß (fahre mit der Maus darüber für den Namen). Klicke die Schaltfläche
 
 # say: <b>Center</b> button.
-6d5f318c: <b>Zentrum</b> anklicken.
+6d5f318c: <b>Zentrum</b> an.
 
 # done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
-bcf52e8a: Bajonettangriff geht ins Zentrum. Ein Klick auf die angehobene Karte selbst, nicht auf eine Schaltfläche, legt sie zurück auf die Hand.
+bcf52e8a: Bajonettangriff geht in dein Zentrum. Ein Klick auf die angehobene Karte selbst, nicht auf eine Schaltfläche, legt sie zurück auf deine Hand.
 
 # say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
-828fba79: Eine Taktikkarte auf der Kurierleiste wird genauso gespielt. <b>Kavallerieattacke</b> anklicken: Sie hebt sich mit ihren Abschnittsschaltflächen,
+828fba79: Eine Taktikkarte auf der Kurierleiste wird genauso gespielt. Klicke <b>Kavallerieattacke</b> an: Sie hebt sich mit ihren Abschnittsschaltflächen,
 
 # say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
-15a6aa31: nur für die Abschnitte, in die sie noch darf (nicht das Zentrum: Dort liegt Bajonettangriff). Die Schaltfläche
+15a6aa31: nur für die Abschnitte, in die sie noch darf (nicht das Zentrum: Dort liegt Bajonettangriff). Klicke die Schaltfläche
 
 # say: <b>Right Flank</b> button.
-0a448953: <b>Rechte Flanke</b> anklicken.
+0a448953: <b>Rechte Flanke</b> an.
 
 # done: Two Tactic cards, each in its own section.
 20ead788: Zwei Taktikkarten, jede in ihrem eigenen Abschnitt.
 
 # say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
-ec1a4243: Bajonettangriff erteilt bis zu 4 Infanterieeinheiten Befehle, und das Zentrum hat 3; Kavallerieattacke bis zu 4 Kavallerieeinheiten, und die
+ec1a4243: Bajonettangriff erteilt bis zu 4 Infanterieeinheiten Befehle, und dein Zentrum hat 3; Kavallerieattacke bis zu 4 Kavallerieeinheiten, und deine
 
 # say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
-224296e7: rechte Flanke hat 2. Kann eine Karte allen möglichen Einheiten Befehle erteilen, erteilt das Modul sie selbst und macht
+224296e7: rechte Flanke hat 2. Kann eine Karte allen möglichen Einheiten Befehle erteilen, erteilt das Modul sie für dich und macht
 
 # say: straight on: the ordered units are marked, and movement has begun.
 5bae96ba: gleich weiter: Die Einheiten mit Befehl sind markiert, und die Bewegung hat begonnen.
 
 # say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
-a3bf7b27: Eine der Linieninfanterie-Einheiten und die Schwere Kavallerie vorziehen, in beliebiger Reihenfolge, dann
+a3bf7b27: Ziehe eine der Linieninfanterie-Einheiten und die Schwere Kavallerie vor, in beliebiger Reihenfolge, dann drücke
 
 # say: <b>Finish movement</b>.
-c5a5efcb: <b>Bewegung beenden</b> drücken.
+c5a5efcb: <b>Bewegung beenden</b>.
 
 # done: The turn ends, and the Austrians play theirs.
 2fb2d9e9: Der Zug endet, und die Österreicher spielen ihren.
 
 # say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
-005ed078: Noch eine Art zu spielen: Die Karte der Kurierleiste darf auch <b>zuerst</b> kommen. Zu Beginn eines Zuges eine Karte auf der
+005ed078: Noch eine Art zu spielen: Die Karte der Kurierleiste darf auch <b>zuerst</b> kommen. Klicke zu Beginn eines Zuges eine Karte auf der
 
 # say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
-de335721: Kurierleiste anklicken, bevor die Hand berührt wird (eine Taktikkarte zeigt wie zuvor ihre Abschnittsschaltflächen); dann eine Karte
+de335721: Kurierleiste an, bevor du deine Hand berührst (eine Taktikkarte zeigt wie zuvor ihre Abschnittsschaltflächen); dann spiele eine Karte
 
 # say: from your hand. The module lights only the hand cards that may go with it.
-fd37cae6: von der Hand ausspielen. Das Modul hebt nur die Handkarten hervor, die dazu passen.
+fd37cae6: von deiner Hand aus. Das Modul hebt nur die Handkarten hervor, die dazu passen.
 
 # say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
-0a9a0fe8: Diesen Zug noch einmal andersherum beginnen: zuerst <b>Kavallerieattacke</b> von der Kurierleiste nehmen, für die
+0a9a0fe8: Beginne diesen Zug noch einmal andersherum: Nimm zuerst <b>Kavallerieattacke</b> von der Kurierleiste, für deine
 
 # say: <b>Left Flank</b>, then play a card from your hand.
-fcd759f1: <b>Linke Flanke</b>, dann eine Karte von der Hand ausspielen.
+fcd759f1: <b>Linke Flanke</b>, dann spiele eine Karte von deiner Hand aus.
 
 # hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
-6ff14ea5: Kavallerieattacke auf der Kurierleiste anklicken, dann die Schaltfläche Linke Flanke an ihrem Fuß.
+6ff14ea5: Klicke Kavallerieattacke auf der Kurierleiste an, dann die Schaltfläche Linke Flanke an ihrem Fuß.
 
 # hint: Then click a lit card in your hand twice to play it.
-807b95e2: Dann eine hervorgehobene Karte auf der Hand zweimal anklicken, um sie auszuspielen.
+807b95e2: Klicke dann eine hervorgehobene Karte auf deiner Hand zweimal an, um sie auszuspielen.
 
 # success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.
-6f1f6060: In welcher Reihenfolge die zwei Karten genommen werden, ist frei; das Modul fragt beim Ausspielen nach dem Abschnitt jeder Karte.
+6f1f6060: In welcher Reihenfolge du die zwei Karten nimmst, ist dir überlassen; das Modul fragt beim Ausspielen nach dem Abschnitt jeder Karte.

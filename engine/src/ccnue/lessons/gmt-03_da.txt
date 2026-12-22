@@ -7,7 +7,7 @@
 be7e5aa8: Brug af modulet: Generals, Marshals & Tacticians
 
 # say: The Generals, Marshals &amp; Tacticians deck adds six <b>Take Command</b> cards. Each orders one <b>Leader</b> and the
-55f51532: Bunken Generals, Marshals &amp; Tacticians tilføjer seks <b>Tag kommandoen</b>-kort. Hvert giver ordre til én <b>Leder</b> og
+55f51532: Bunken Generals, Marshals &amp; Tacticians tilføjer seks <b>Tag kommandoen</b>-kort. Hvert giver ordre til én <b>leder</b> og
 
 # say: units in up to <b>3</b> hexes linked to him: each ordered hex next to the Leader or to another ordered hex. A unit the
 9430a397: enhederne på op til <b>3</b> felter forbundet med ham: hvert beordret felt ved siden af lederen eller et andet beordret felt. En enhed,

@@ -10,76 +10,76 @@ ab02aa18: モジュールの使い方：バリアントとオプション
 45f1448a: <b>Inspired Tacticians v6</b>はMark Bensonの非公式拡張で、Generals, Marshals &amp;
 
 # say: Tacticians deck. It is off unless you tick it in a battle's Rules box. A few famous Leaders are <b>Leaders of
-0aa0c6e6: Tacticiansのデッキでプレイする。戦闘の「ルール」欄でチェックを入れない限りオフ。何人かの有名な指揮官は<b>名誉
+0aa0c6e6: Tacticiansのデッキでプレイします。戦闘の「ルール」欄でチェックを入れない限りオフです。何人かの有名な指揮官は<b>名誉
 
 # say: Honor</b>, each with a two-sided <b>Personality card</b>: hover over Ney, or right-click him, to read his. Every cost is a Tactician card.
-206695c9: 指揮官</b>で、それぞれ両面の<b>パーソナリティカード</b>を持つ：Neyにマウスを重ねるか右クリックすると読める。コストはすべて戦術家カード1枚。
+206695c9: 指揮官</b>で、それぞれ両面の<b>パーソナリティカード</b>を持ちます：Neyにマウスを重ねるか右クリックすると読めます。コストはすべて戦術家カード1枚です。
 
 # say: Play <b>Take Command Center</b>.
-05d49488: <b>指揮掌握（中央）</b>をプレイする。
+05d49488: <b>指揮掌握（中央）</b>をプレイしてください。
 
 # say: Before you order, the module offers what Ney could do with a Tactician card (Leader Bonus Orders): press
-84abfd5c: 命令の前に、モジュールはNeyが戦術家カードでできること（指揮官の追加命令）を提示する：
+84abfd5c: 命令の前に、モジュールはNeyが戦術家カードでできること（指揮官の追加命令）を提示します：
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
-b93c9f73: <b>パス</b>を押す。次に<b>Ney</b>をクリックして命令を出す。
+b93c9f73: <b>パス</b>を押してください。次に<b>Ney</b>をクリックして命令を出してください。
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
-61e3e2a5: 名誉指揮官に指揮掌握カードを出すと、その<b>鼓舞アクション</b>が使える：Neyのものは<b>銃剣突撃</b>で、
+61e3e2a5: 名誉指揮官に指揮掌握カードを出すと、その<b>鼓舞アクション</b>が使えます：Neyのものは<b>銃剣突撃</b>で、
 
 # say: for up to 4 of the units he orders. Pay for it with a Tactician card, or spend nothing and draw a Tactician card at
-34e3bc44: 彼が命令を出すユニットのうち最大4つに効く。戦術家カードで支払うか、何も払わずに代わりにターン終了時に戦術家カードを
+34e3bc44: 彼が命令を出すユニットのうち最大4つに効きます。戦術家カードで支払うか、何も払わずに代わりにターン終了時に戦術家カードを
 
 # say: the end of the turn instead. Pay with <b>First Strike</b>.
-af659e81: 1枚引く。<b>先制攻撃</b>で支払う。
+af659e81: 1枚引きます。<b>先制攻撃</b>で支払ってください。
 
 # done: Paid: the Inspired Action, and one free <b>Signature Action</b> this turn.
-b0596d7e: 支払った：鼓舞アクションと、このターン無料の<b>固有アクション</b>1回。
+b0596d7e: 支払いました：鼓舞アクションと、このターン無料の<b>固有アクション</b>1回です。
 
 # say: Order the chain as usual: the <b>Line Infantry</b> to Ney's left, the <b>Light Infantry</b> next to it and the
-c58a090d: いつもどおり連鎖に命令を出す：Neyの左の<b>戦列歩兵</b>、その隣の<b>軽歩兵</b>、
+c58a090d: いつもどおり連鎖に命令を出してください：Neyの左の<b>戦列歩兵</b>、その隣の<b>軽歩兵</b>、
 
 # say: <b>Heavy Cavalry</b> beside him.
-60fbc303: 彼の横の<b>重騎兵</b>。
+60fbc303: 彼の横の<b>重騎兵</b>です。
 
 # say: Press <b>Done ordering</b>.
-0fd5b811: <b>命令終了</b>を押す。
+0fd5b811: <b>命令終了</b>を押してください。
 
 # say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.
-777042c8: 次は鼓舞アクション：Neyの<b>銃剣突撃</b>を受けるユニットを、そのカードで命令を受けたものとして選ぶ。
+777042c8: 次は鼓舞アクションです：Neyの<b>銃剣突撃</b>を受けるユニットを、そのカードで命令を受けたものとして選びます。
 
 # say: Only infantry may: click each of the three lit units.
-2b95d3f3: 受けられるのは歩兵だけ：光っている3ユニットをそれぞれクリックする。
+2b95d3f3: 受けられるのは歩兵だけです：光っている3ユニットをそれぞれクリックしてください。
 
 # say: The free Signature Action: Ney's is <b>Infantry Forward Leader</b>, on the Line Infantry he is with. Choose it.
-91e2095e: 無料の固有アクション：Neyのものは<b>歩兵指揮官前進</b>で、彼が付属する戦列歩兵に使う。これを選ぶ。
+91e2095e: 無料の固有アクションです：Neyのものは<b>歩兵指揮官前進</b>で、彼が付属する戦列歩兵に使います。これを選んでください。
 
 # say: A Leader of Honor takes one of his actions a turn: Inspired, Signature, his once-a-battle <b>Coup de Main</b>, which
-6a00f7ec: 名誉指揮官は1ターンに自分のアクションを1つ行う：鼓舞、固有、戦闘に1回の<b>クー・ド・マン</b>（カードを
+6a00f7ec: 名誉指揮官は1ターンに自分のアクションを1つ行います：鼓舞、固有、戦闘に1回の<b>クー・ド・マン</b>（カードを
 
 # say: turns his card to its <b>Fatigued</b> side, or Leader Bonus Orders.
-5d39d019: <b>疲労</b>面に裏返す）、または指揮官の追加命令。
+5d39d019: <b>疲労</b>面に裏返します）、または指揮官の追加命令です。
 
 # done: When his card is Fatigued his Inspired Action is one smaller, and <b>Death or Glory</b> or <b>Recover</b> can turn
 4bd4bb08: カードが疲労面のときは鼓舞アクションが1つ小さくなり、<b>死か栄光か</b>か<b>回復</b>で
 
 # done: it back.
-c99c2c4d: 表に戻せる。
+c99c2c4d: 表に戻せます。
 
 # say: Play Take Command Center again, and this time <b>spend nothing</b> for Ney's Inspired Action: you keep both
-03747f65: もう一度指揮掌握（中央）をプレイし、今度はNeyの鼓舞アクションに<b>何も払わない</b>：戦術家カードを
+03747f65: もう一度指揮掌握（中央）をプレイし、今度はNeyの鼓舞アクションに<b>何も払わないでください</b>：戦術家カードを
 
 # say: Tactician cards and draw another at the end of the turn. Order his chain, pass on the Tactician cards and go on
-a09cba75: 2枚とも残し、ターン終了時にもう1枚引く。連鎖に命令を出し、戦術家カードはパスして
+a09cba75: 2枚とも残し、ターン終了時にもう1枚引きます。連鎖に命令を出し、戦術家カードはパスして
 
 # say: to the movement.
-f193f7a7: 移動に進む。
+f193f7a7: 移動に進んでください。
 
 # hint: After you click Ney, choose the answer that spends nothing.
-3b479090: Neyをクリックしたら、何も払わない応答を選ぶ。
+3b479090: Neyをクリックしたら、何も払わない応答を選んでください。
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-e2a10e78: 命令終了のあとはパスを押す：今の固有アクションは戦術家カードがかかる。
+e2a10e78: 命令終了のあとはパスを押してください：今の固有アクションは戦術家カードがかかります。
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
-00072c40: 名誉指揮官：指揮掌握のたびに、戦術家カードを使うか、取っておくか。プレイするには戦闘の「ルール」欄でInspired Tacticians v6にチェックを入れる。
+00072c40: 名誉指揮官：指揮掌握のたびに、戦術家カードを使うか、取っておくか。プレイするには戦闘の「ルール」欄でInspired Tacticians v6にチェックを入れてください。

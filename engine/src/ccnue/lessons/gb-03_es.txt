@@ -31,10 +31,10 @@ d6b59cfe: El registro indica que tu carta sustituye a la del comandante en jefe.
 5fc632f4: puede tirar en su lugar los dos dados de iniciativa, como en el reglamento de la primera edición.
 
 # say: Order your units in that half, then press <b>Done ordering</b>.
-9b2e13da: Da orden a tus unidades en esa mitad y luego pulsa <b>Terminar órdenes</b>.
+9b2e13da: Da una orden a tus unidades en esa mitad y luego pulsa <b>Terminar órdenes</b>.
 
 # todo: Order the units you want in your half, then press <b>Done ordering</b>.
-bf7c8df0: Da orden a las unidades que quieras en tu mitad y luego pulsa <b>Terminar órdenes</b>.
+bf7c8df0: Da una orden a las unidades que quieras en tu mitad y luego pulsa <b>Terminar órdenes</b>.
 
 # say: Move your units, then press <b>Finished: over to the Commander in Chief</b>.
 8b93a73d: Mueve tus unidades y luego pulsa <b>Terminado: pasa al comandante en jefe</b>.

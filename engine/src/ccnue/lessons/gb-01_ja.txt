@@ -7,82 +7,82 @@
 e026c82e: モジュールの使い方：Grand Battles
 
 # say: A <b>Grand Battle</b> is fought on two EPIC boards side by side, 26 hexes across: three sections, each in two
-453be06b: <b>Grand Battle</b>は、EPICのボード2枚を横に並べた26ヘクス幅の戦場で戦う：3つのセクションはそれぞれ2つの
+453be06b: <b>Grand Battle</b>は、EPICのボード2枚を横に並べた26ヘクス幅の戦場で戦います：3つのセクションはそれぞれ2つの
 
 # say: halves, and a <b>Corps Commander</b> for each section. This course assumes the "EPIC with 4 to 8 players" course:
-af7cf11a: 半分に分かれ、各セクションに<b>軍団長</b>がいる。このコースは「4～8人用EPIC」コースを前提とする：
+af7cf11a: 半分に分かれ、各セクションに<b>軍団長</b>がいます。このコースは「4～8人用EPIC」コースを前提とします：
 
 # say: you are the French <b>Commander in Chief</b> at a table of 8 players.
-f5f52348: 自分は8人のテーブルのフランス軍<b>総司令官</b>だ。
+f5f52348: 自分は8人のテーブルのフランス軍<b>総司令官</b>です。
 
 # say: Each Corps Commander holds <b>Command cards of his own</b> as well as yours: the bar above the battlefield counts
-4a037800: 各軍団長は、総司令官の手札とは別に<b>独自の命令カード</b>を持つ：戦場の上のバーに席ごとの枚数が
+4a037800: 各軍団長は、総司令官の手札とは別に<b>独自の命令カード</b>を持ちます：戦場の上のバーに席ごとの枚数が
 
 # say: them by seat. You play two cards a turn, one from your hand and one from the Courier Rack, and give them to two
-dfc1bcc5: 表示される。毎ターン、手札から1枚、伝令ラックから1枚の2枚をプレイし、それぞれを別々の軍団長に
+dfc1bcc5: 表示されます。毎ターン、手札から1枚、伝令ラックから1枚の2枚をプレイし、それぞれを別々の軍団長に
 
 # say: different Corps Commanders: the section given with a card names its commander. Play <b>Probe Left Flank</b>.
-0fbfb842: 渡す：カードとともに指定するセクションで、その指揮官が決まる。<b>左翼偵察攻撃</b>をプレイする。
+0fbfb842: 渡します：カードとともに指定するセクションで、その指揮官が決まります。<b>左翼偵察攻撃</b>をプレイしてください。
 
 # done: It goes to the Left Corps Commander, to order across both halves of his section.
-f051a0df: カードは左翼軍団長に渡り、自分のセクションの両半分で命令を出す。
+f051a0df: カードは左翼軍団長に渡り、自分のセクションの両半分で命令を出します。
 
 # say: Take <b>Probe Right Flank</b> from the Courier Rack, for the Right Corps Commander.
-eba5f458: 伝令ラックから<b>右翼偵察攻撃</b>を取り、右翼軍団長に渡す。
+eba5f458: 伝令ラックから<b>右翼偵察攻撃</b>を取り、右翼軍団長に渡してください。
 
 # say: The Centre Corps Commander got no card from you, so he plays <b>one of his own</b>. His seat is empty here, so you
-643251d2: 中央軍団長はカードを受け取らなかったので、<b>自分のカード</b>を1枚プレイする。ここでは彼の席が空いているので、
+643251d2: 中央軍団長はカードを受け取らなかったので、<b>自分のカード</b>を1枚プレイします。ここでは彼の席が空いているので、
 
 # say: play it for him: the module shows his own cards.
-e23107d8: 代わりにプレイする：モジュールが彼自身のカードを表示する。
+e23107d8: 代わりにプレイしてください：モジュールが彼自身のカードを表示します。
 
 # todo: Choose <b>Probe Center</b>, one of the Centre Corps Commander's own cards.
-5c3dac6e: 中央軍団長自身のカードの1枚、<b>中央偵察攻撃</b>を選ぶ。
+5c3dac6e: 中央軍団長自身のカードの1枚、<b>中央偵察攻撃</b>を選んでください。
 
 # say: A Center card from a Corps Commander's own hand orders in <b>one half</b> of his section, the half he chooses. A
-849df2b2: 軍団長自身の手札の中央カードは、自分のセクションの<b>半分</b>、選んだ側で命令を出す。
+849df2b2: 軍団長自身の手札の中央カードは、自分のセクションの<b>半分</b>、選んだ側で命令を出します。
 
 # say: Left or Right card of his own orders in that half.
-5c509448: 自身の左翼か右翼のカードなら、その側の半分で命令を出す。
+5c509448: 自身の左翼か右翼のカードなら、その側の半分で命令を出します。
 
 # todo: Choose the half of the Center where Probe Center orders.
-f002b5dc: 中央偵察攻撃が命令を出す中央の半分を選ぶ。
+f002b5dc: 中央偵察攻撃が命令を出す中央の半分を選んでください。
 
 # done: The log says which card each commander plays and where.
-0adbf696: 各指揮官がどのカードをどこでプレイするかはログに出る。
+0adbf696: 各指揮官がどのカードをどこでプレイするかはログに出ます。
 
 # say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: 3枚のカードは、それぞれの指揮官によって1枚ずつ命令を出す：ここではすべての席が自分だ。ユニットを
+1fa38f64: 3枚のカードは、それぞれの指揮官によって1枚ずつ命令を出します：ここではすべての席が自分です。ユニットを
 
 # say: on a unit takes its order back.
-3f40f948: もう一度クリックすると命令が取り消される。
+3f40f948: もう一度クリックすると命令が取り消されます。
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
-8e95673d: 各カードの命令を出し、それぞれのあとに<b>命令終了</b>を押す。
+8e95673d: 各カードの命令を出し、それぞれのあとに<b>命令終了</b>を押してください。
 
 # say: Movement is for every commander at once, each with his own units. The Commander in Chief ends the phase.
-321b5f79: 移動は全指揮官が同時に、それぞれ自分のユニットで行う。フェイズを終えるのは総司令官。
+321b5f79: 移動は全指揮官が同時に、それぞれ自分のユニットで行います。フェイズを終えるのは総司令官です。
 
 # todo: Move at least one unit, then press <b>Finish movement</b>.
-091b3f98: 少なくとも1ユニットを移動し、<b>移動終了</b>を押す。
+091b3f98: 少なくとも1ユニットを移動し、<b>移動終了</b>を押してください。
 
 # done: No enemy is in reach, so the turn ends: you draw for your hand, the Courier Rack is filled up as needed, and the
-dd76601c: 届く敵がいないのでターンが終わる：手札に1枚引き、伝令ラックは必要なだけ補充され、
+dd76601c: 届く敵がいないのでターンが終わります：手札に1枚引き、伝令ラックは必要なだけ補充され、
 
 # done: Centre Corps Commander draws a card for the one of his own he played.
-9fb2ecc1: 中央軍団長はプレイした自分のカードの分を1枚引く。
+9fb2ecc1: 中央軍団長はプレイした自分のカードの分を1枚引きます。
 
 # say: Your turn as Commander in Chief: give two cards to two Corps Commanders; the third plays one of his own. Then order
-baca0815: 総司令官としての自分のターン：2枚のカードを2人の軍団長に渡す。3人目は自分のカードを1枚プレイする。その後命令を出し、
+baca0815: 総司令官としての自分のターンです：2枚のカードを2人の軍団長に渡してください。3人目は自分のカードを1枚プレイします。その後命令を出し、
 
 # say: and move.
-a477fc50: 移動する。
+a477fc50: 移動してください。
 
 # hint: A Section card goes to the commander of that section; a Tactic card to the section you give with it.
-24a5e031: セクションカードはそのセクションの指揮官へ。戦術カードは一緒に指定したセクションへ。
+24a5e031: セクションカードはそのセクションの指揮官へ、戦術カードは一緒に指定したセクションへ渡ります。
 
 # hint: The commander you gave nothing chooses one of his own cards, and its half if it is a Center card.
-7dcd719b: 何も渡さなかった指揮官は自分のカードを1枚選び、中央カードならその半分も選ぶ。
+7dcd719b: 何も渡さなかった指揮官は自分のカードを1枚選び、中央カードならその半分も選びます。
 
 # success: That is the Commander in Chief's turn at a Grand Battle.
-d25f7755: これがGrand Battleでの総司令官のターン。
+d25f7755: これがGrand Battleでの総司令官のターンです。

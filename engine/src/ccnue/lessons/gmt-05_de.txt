@@ -7,67 +7,67 @@
 be7e5aa8: Das Modul benutzen: Generals, Marshals & Tacticians
 
 # say: The British move first. Tactician cards are not only for your own turn: some are played on the enemy's, as an
-e473985a: Die Briten ziehen zuerst. Taktikerkarten gibt es nicht nur für den eigenen Zug: Manche werden im gegnerischen gespielt, als
+e473985a: Die Briten ziehen zuerst. Taktikerkarten gibt es nicht nur für deinen eigenen Zug: Manche werden im gegnerischen gespielt, als
 
 # say: answer to what he does. Press <b>Next</b> to watch the British turn.
-a83d827e: Antwort auf das, was er tut. <b>Weiter</b> drücken, um den britischen Zug anzusehen.
+a83d827e: Antwort auf das, was er tut. Drücke <b>Weiter</b>, um den britischen Zug anzusehen.
 
 # say: The British Heavy Cavalry, with Uxbridge, charges your Line Infantry. Before their dice the module stops and offers
-e5003cbe: Die britische Schwere Kavallerie greift mit Uxbridge die eigene Linieninfanterie an. Vor ihren Würfeln hält das Modul an und bietet
+e5003cbe: Die britische Schwere Kavallerie greift mit Uxbridge deine Linieninfanterie an. Vor ihren Würfeln hält das Modul an und bietet
 
 # say: your answers: <b>Form square</b>, <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click
-aec409b3: die Antworten an: <b>Karree bilden</b>, <b>Stellung halten und kämpfen</b> oder eine Taktikerkarte auf der Hand für diesen Moment.
+aec409b3: dir die Antworten an: <b>Karree bilden</b>, <b>Stellung halten und kämpfen</b> oder eine Taktikerkarte auf deiner Hand für diesen Moment. Klicke
 
 # say: <b>First Strike</b> in your hand: your Line Infantry battles first.
-dc422392: <b>Erstschlag</b> auf der Hand anklicken: Die eigene Linieninfanterie kämpft zuerst.
+dc422392: <b>Erstschlag</b> auf deiner Hand an: Deine Linieninfanterie kämpft zuerst.
 
 # done: Your unit rolls first; whatever is left of the cavalry battles after it.
-0f27e770: Die eigene Einheit würfelt zuerst; was von der Kavallerie übrig ist, kämpft danach.
+0f27e770: Deine Einheit würfelt zuerst; was von der Kavallerie übrig ist, kämpft danach.
 
 # say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-d29b4a25: Die eigene Linieninfanterie hat die Kavallerie getroffen, und Uxbridge ist bei ihr: seine <b>Verlustprobe des Anführers</b> würfeln (die Schaltfläche, oder
+d29b4a25: Deine Linieninfanterie hat die Kavallerie getroffen, und Uxbridge ist bei ihr: Würfle seine <b>Verlustprobe des Anführers</b> (die Schaltfläche, oder
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
-ea90442f: den Würfel auf dem Anführer anklicken). Dann den Rest des britischen Angriffs ausspielen: Das Modul fragt nur, was es muss, etwa wohin die eigene Einheit zurückweicht.
+ea90442f: klicke den Würfel auf dem Anführer an). Dann spiele den Rest des britischen Angriffs aus: Das Modul fragt dich nur, was es muss, etwa wohin deine Einheit zurückweicht.
 
 # say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
-cadba54d: Eigener Zug. <b>Sondierung Rechte Flanke</b> ausspielen: Sie erteilt der Linieninfanterie rechts Befehl. Sie 1 Feld vorziehen.
+cadba54d: Dein Zug. Spiele <b>Sondierung Rechte Flanke</b> aus: Sie erteilt deiner Linieninfanterie rechts Befehl. Ziehe sie 1 Feld vor.
 
 # done: Its only unit has moved and nothing is in reach, so the module ends movement and combat for you, and the end of
-c3037119: Ihre einzige Einheit ist gezogen und nichts ist in Reichweite, also beendet das Modul Bewegung und Kampf selbst, und das
+c3037119: Ihre einzige Einheit ist gezogen und nichts ist in Reichweite, also beendet das Modul Bewegung und Kampf für dich, und das
 
 # done: turn window opens: you hold a Tactician card.
-43c7ac54: Zugende-Fenster öffnet sich: Auf der Hand ist eine Taktikerkarte.
+43c7ac54: Zugende-Fenster öffnet sich: Du hast eine Taktikerkarte auf der Hand.
 
 # say: Every Tactician card has a <b>Default Action</b>: after all combat, instead of what the card says, you may discard
-306e767a: Jede Taktikerkarte hat eine <b>Standardaktion</b>: Nach allen Kämpfen darf sie, statt zu tun, was auf ihr steht, abgeworfen werden,
+306e767a: Jede Taktikerkarte hat eine <b>Standardaktion</b>: Nach allen Kämpfen darfst du sie, statt zu tun, was auf ihr steht, abwerfen,
 
 # say: it to move one Leader up to <b>3 hexes</b> (terrain still counts). Ney is far from the fighting: press
-a194127a: um einen Anführer bis zu <b>3 Felder</b> zu versetzen (das Gelände zählt weiter). Ney ist weit vom Kampf entfernt:
+a194127a: um einen Anführer bis zu <b>3 Felder</b> zu versetzen (das Gelände zählt weiter). Ney ist weit vom Kampf entfernt: Drücke
 
 # say: <b>Default Action…</b>, click <b>Sappers</b> in your hand, then click <b>Ney</b>.
-aa7578c6: <b>Standardaktion…</b> drücken, <b>Pioniere</b> auf der Hand anklicken, dann <b>Ney</b> anklicken.
+aa7578c6: <b>Standardaktion…</b>, klicke <b>Pioniere</b> auf deiner Hand an, dann <b>Ney</b>.
 
 # done: The hexes Ney may reach are lit.
 784557c1: Die Felder, die Ney erreichen kann, sind hervorgehoben.
 
 # say: Click the lit hex you want Ney in.
-b435f741: Das hervorgehobene Feld anklicken, auf das Ney soll.
+b435f741: Klicke das hervorgehobene Feld an, auf das Ney soll.
 
 # done: Sappers is discarded, Ney has moved, and your turn ends.
-123e20ca: Pioniere ist abgeworfen, Ney ist versetzt, und der eigene Zug endet.
+123e20ca: Pioniere ist abgeworfen, Ney ist versetzt, und dein Zug endet.
 
 # say: The British move again, then it is your turn. Answer their attacks as you like, play your turn, and at its end use a
-766a3d62: Die Briten ziehen wieder, dann ist der eigene Zug. Ihre Angriffe nach Belieben beantworten, den Zug spielen und am Ende die
+766a3d62: Die Briten ziehen wieder, dann bist du am Zug. Beantworte ihre Angriffe nach Belieben, spiele deinen Zug und nutze am Ende die
 
 # say: Tactician card's <b>Default Action</b> to move a Leader.
-49d5b1a0: <b>Standardaktion</b> einer Taktikerkarte nutzen, um einen Anführer zu versetzen.
+49d5b1a0: <b>Standardaktion</b> einer Taktikerkarte, um einen Anführer zu versetzen.
 
 # hint: First Strike may be kept for later: Stand and fight keeps it in your hand.
-a7aa74ce: Erstschlag lässt sich für später aufheben: Stellung halten und kämpfen behält ihn auf der Hand.
+a7aa74ce: Du kannst Erstschlag für später aufheben: Stellung halten und kämpfen behält ihn auf deiner Hand.
 
 # hint: After your combat, press Default Action…, click a Tactician card, click Ney, then a lit hex.
-9c9ba65f: Nach dem Kampf Standardaktion… drücken, eine Taktikerkarte anklicken, Ney anklicken, dann ein hervorgehobenes Feld.
+9c9ba65f: Drücke nach deinem Kampf Standardaktion…, klicke eine Taktikerkarte an, dann Ney, dann ein hervorgehobenes Feld.
 
 # success: Tactician cards give you moments on both turns, and a Leader move whenever a card is not worth playing.
-b26d96f9: Taktikerkarten bieten Momente in beiden Zügen und einen Anführerzug, wenn eine Karte das Ausspielen nicht lohnt.
+b26d96f9: Taktikerkarten geben dir Momente in beiden Zügen und einen Anführerzug, wenn sich eine Karte nicht lohnt.

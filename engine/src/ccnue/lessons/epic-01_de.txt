@@ -10,73 +10,73 @@
 fbcb2868: Ein EPIC-Schlachtfeld ist breiter: 20 Felder statt 13, weiterhin in drei <b>Abschnitten</b>, Linke Flanke, Zentrum und
 
 # say: Right Flank, seen from your side. Everything in the "Using the module" course works the same way here: this course
-1889cfed: Rechte Flanke, von der eigenen Seite aus gesehen. Alles aus dem Kurs „Das Modul benutzen“ funktioniert hier genauso: Dieser Kurs
+1889cfed: Rechte Flanke, von deiner Seite aus gesehen. Alles aus dem Kurs „Das Modul benutzen“ funktioniert hier genauso: Dieser Kurs
 
 # say: shows what EPIC adds.
 d765162a: zeigt, was EPIC hinzufügt.
 
 # say: Your <b>hand</b>, at your end of the bar above the battlefield. As Commander in Chief you hold more cards than in a
-47741524: Die eigene <b>Hand</b>, am eigenen Ende der Leiste über dem Schlachtfeld. Als Oberbefehlshaber hält man mehr Karten als in einer
+47741524: Deine <b>Hand</b>, an deinem Ende der Leiste über dem Schlachtfeld. Als Oberbefehlshaber hältst du mehr Karten als in einer
 
 # say: standard game. Hover over a card to read it.
-c044f1d9: Standardpartie. Mit der Maus über eine Karte fahren, um sie zu lesen.
+c044f1d9: Standardpartie. Fahre mit der Maus über eine Karte, um sie zu lesen.
 
 # say: In the middle, the <b>Courier Rack</b>: Command cards face up, shared by both players. Each turn you play
-fa8c683b: In der Mitte die <b>Kurierleiste</b>: offene Kommandokarten, die beide Spieler teilen. In jedem Zug werden
+fa8c683b: In der Mitte die <b>Kurierleiste</b>: offene Kommandokarten, die beide Spieler teilen. In jedem Zug spielst du
 
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
-069880d6: <b>zwei</b> Karten gespielt, eine von der Hand und eine von der Kurierleiste.
+069880d6: <b>zwei</b> Karten, eine von deiner Hand und eine von der Kurierleiste.
 
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
-73d8e11b: Mit der Hand beginnen: <b>Sondierung Linke Flanke</b> anklicken, um sie anzuheben, dann noch einmal anklicken, um sie auszuspielen. (Sie auf
+73d8e11b: Beginne mit deiner Hand: Klicke <b>Sondierung Linke Flanke</b> an, um sie anzuheben, dann noch einmal, um sie auszuspielen. (Sie auf
 
 # say: the battlefield does the same.)
 962ad7d0: das Schlachtfeld zu ziehen bewirkt dasselbe.)
 
 # done: Probe Left Flank goes to your Left Flank. Now the second card.
-f78fc1d0: Sondierung Linke Flanke geht auf die linke Flanke. Jetzt die zweite Karte.
+f78fc1d0: Sondierung Linke Flanke geht auf deine linke Flanke. Jetzt die zweite Karte.
 
 # say: The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
-856f9fd6: Die Karten der Kurierleiste, die jetzt genommen werden dürfen, sind hervorgehoben: keine für die linke Flanke, die schon eine Karte hat.
+856f9fd6: Die Karten der Kurierleiste, die du jetzt nehmen darfst, sind hervorgehoben: keine für die linke Flanke, die schon eine Karte hat.
 
 # say: <b>Probe Right Flank</b>: one click takes it.
-6c39aa72: <b>Sondierung Rechte Flanke</b> anklicken: Ein Klick nimmt sie.
+6c39aa72: Klicke <b>Sondierung Rechte Flanke</b> an: Ein Klick nimmt sie.
 
 # done: Two cards, each ordering in its own section.
 72ea3bb3: Zwei Karten, jede erteilt Befehle in ihrem eigenen Abschnitt.
 
 # say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
-44b068b3: Die zwei Karten erteilen ihre Befehle nacheinander, in der Reihenfolge, in der sie gespielt wurden: Die Einheiten, denen Sondierung Linke Flanke
+44b068b3: Die zwei Karten erteilen ihre Befehle nacheinander, in der Reihenfolge, in der du sie gespielt hast: Die Einheiten, denen Sondierung Linke Flanke
 
 # say: order are lit. Click
-caa68b2a: Befehle erteilen kann, sind hervorgehoben.
+caa68b2a: Befehle erteilen kann, sind hervorgehoben. Klicke
 
 # say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
-e76262fb: <b>2</b> Einheiten auf der linken Flanke anklicken, um ihnen Befehle zu erteilen. Ein zweiter Klick auf eine Einheit nimmt ihren Befehl zurück.
+e76262fb: <b>2</b> Einheiten auf deiner linken Flanke an, um ihnen Befehle zu erteilen. Ein zweiter Klick auf eine Einheit nimmt ihren Befehl zurück.
 
 # say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
-88bbe182: <b>Befehlsvergabe beenden</b> drücken oder eine der Einheiten mit Befehl anklicken. Danach werden die Einheiten der zweiten Karte hervorgehoben.
+88bbe182: Drücke <b>Befehlsvergabe beenden</b> oder klicke eine deiner Einheiten mit Befehl an. Danach werden die Einheiten der zweiten Karte hervorgehoben.
 
 # say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
-3a3973b1: Jetzt Sondierung Rechte Flanke: <b>2</b> Einheiten auf der rechten Flanke Befehle erteilen.
+3a3973b1: Jetzt Sondierung Rechte Flanke: Erteile <b>2</b> Einheiten auf deiner rechten Flanke Befehle.
 
 # say: Press <b>Done ordering</b> again. Movement begins, for every unit either card ordered.
-d109388d: Noch einmal <b>Befehlsvergabe beenden</b> drücken. Die Bewegung beginnt, für jede Einheit, der eine der beiden Karten Befehl erteilt hat.
+d109388d: Drücke noch einmal <b>Befehlsvergabe beenden</b>. Die Bewegung beginnt, für jede Einheit, der eine der beiden Karten Befehl erteilt hat.
 
 # say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
-e4ac6391: Alle vier Einheiten mit Befehl ziehen in derselben Bewegungsphase, wie in einer Standardpartie: eine Einheit aufnehmen, ein hervorgehobenes Feld anklicken,
+e4ac6391: Alle vier Einheiten mit Befehl ziehen in derselben Bewegungsphase, wie in einer Standardpartie: Nimm eine Einheit auf, klicke ein hervorgehobenes Feld an,
 
 # say: and its move is made when you pick up the next unit or finish movement. <b>◀ Back</b>, among the action buttons, or
-3d615a3d: und ihr Zug ist ausgeführt, sobald die nächste Einheit aufgenommen oder die Bewegung beendet wird. <b>◀ Zurück</b> bei den Aktionsschaltflächen oder
+3d615a3d: und ihr Zug ist ausgeführt, sobald du die nächste Einheit aufnimmst oder die Bewegung beendest. <b>◀ Zurück</b> bei den Aktionsschaltflächen oder
 
 # say: the left curly arrow at the bottom right takes back your last action.
-37f352c9: der linke gebogene Pfeil unten rechts nimmt die letzte Aktion zurück.
+37f352c9: der linke gebogene Pfeil unten rechts nimmt deine letzte Aktion zurück.
 
 # todo: Move at least one unit in your Left Flank and one in your Right Flank, then press <b>Finish movement</b>.
-5c65378f: Mindestens eine Einheit auf der linken und eine auf der rechten Flanke ziehen, dann <b>Bewegung beenden</b> drücken.
+5c65378f: Ziehe mindestens eine Einheit auf deiner linken und eine auf deiner rechten Flanke, dann drücke <b>Bewegung beenden</b>.
 
 # done: No enemy is in reach, so there are no battles and your turn ends: you draw a card for your hand, and the Courier
-e37cc333: Kein Feind ist in Reichweite, also gibt es keine Kämpfe, und der Zug endet: Eine Karte wird auf die Hand gezogen, und die Kurierleiste
+e37cc333: Kein Feind ist in Reichweite, also gibt es keine Kämpfe, und dein Zug endet: Du ziehst eine Karte auf die Hand, und die Kurierleiste
 
 # done: Rack is filled up to five cards again, as it is whenever only two are left on it. The British turn follows, played
 1ab0619f: wird wieder auf fünf Karten aufgefüllt, wie immer, wenn nur noch zwei darauf liegen. Der britische Zug folgt, genauso gespielt:
@@ -85,16 +85,16 @@ e37cc333: Kein Feind ist in Reichweite, also gibt es keine Kämpfe, und der Zug 
 fadf9d8f: eine Karte von ihrer Hand und eine von derselben Kurierleiste.
 
 # say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
-9724a51b: Wieder am Zug. Eine Karte von der Hand und eine von der Kurierleiste ausspielen, in zwei verschiedenen Abschnitten, dann
+9724a51b: Du bist wieder am Zug. Spiele eine Karte von deiner Hand und eine von der Kurierleiste aus, in zwei verschiedenen Abschnitten, dann
 
 # say: order their units and move at least two of them.
-178eb50e: ihren Einheiten Befehle erteilen und mindestens zwei davon ziehen.
+178eb50e: erteile ihren Einheiten Befehle und ziehe mindestens zwei davon.
 
 # hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
-32007be7: Eine Handkarte zweimal anklicken, um sie auszuspielen, dann eine hervorgehobene Karte auf der Kurierleiste anklicken.
+32007be7: Klicke eine Handkarte zweimal an, um sie auszuspielen, dann eine hervorgehobene Karte auf der Kurierleiste.
 
 # hint: Done ordering after each card's orders; then move the lit units.
-bc935eed: Nach den Befehlen jeder Karte Befehlsvergabe beenden; dann die hervorgehobenen Einheiten ziehen.
+bc935eed: Drücke nach den Befehlen jeder Karte Befehlsvergabe beenden; dann ziehe die hervorgehobenen Einheiten.
 
 # success: That is an EPIC turn: two cards, their orders one after the other, then one movement for all.
 5428beb8: Das ist ein EPIC-Zug: zwei Karten, ihre Befehle nacheinander, dann eine Bewegung für alle.

@@ -49,19 +49,19 @@ f78fc1d0: Sondeo flanco izquierdo va a tu flanco izquierdo. Ahora la segunda car
 44b068b3: Las dos cartas dan sus órdenes una tras otra, en el orden en que las jugaste: se resaltan las unidades a las que Sondeo flanco izquierdo
 
 # say: order are lit. Click
-caa68b2a: puede dar orden. Haz clic en
+caa68b2a: puede dar una orden. Haz clic en
 
 # say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
-e76262fb: <b>2</b> unidades de tu flanco izquierdo para darles orden. Un segundo clic en una unidad le retira la orden.
+e76262fb: <b>2</b> unidades de tu flanco izquierdo para darles una orden. Un segundo clic en una unidad le retira la orden.
 
 # say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
-88bbe182: Pulsa <b>Terminar órdenes</b> o haz clic en una de las unidades a las que diste orden. Después se resaltan las unidades de la segunda carta.
+88bbe182: Pulsa <b>Terminar órdenes</b> o haz clic en una de las unidades a las que diste una orden. Después se resaltan las unidades de la segunda carta.
 
 # say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
-3a3973b1: Ahora Sondeo flanco derecho: da orden a <b>2</b> unidades de tu flanco derecho.
+3a3973b1: Ahora Sondeo flanco derecho: da una orden a <b>2</b> unidades de tu flanco derecho.
 
 # say: Press <b>Done ordering</b> again. Movement begins, for every unit either card ordered.
-d109388d: Pulsa <b>Terminar órdenes</b> otra vez. Empieza el movimiento, para todas las unidades a las que dio orden cualquiera de las dos cartas.
+d109388d: Pulsa <b>Terminar órdenes</b> otra vez. Empieza el movimiento, para todas las unidades a las que dio una orden cualquiera de las dos cartas.
 
 # say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
 e4ac6391: Las cuatro unidades con orden se mueven en la misma fase de movimiento, como en una partida estándar: selecciona una unidad, haz clic en un hexágono resaltado,
@@ -88,7 +88,7 @@ fadf9d8f: igual: una carta de su mano y otra del mismo Atril de correos.
 9724a51b: Otra vez tu turno. Juega una carta de tu mano y otra del Atril de correos, en dos secciones distintas, y luego
 
 # say: order their units and move at least two of them.
-178eb50e: da orden a sus unidades y mueve al menos dos de ellas.
+178eb50e: da una orden a sus unidades y mueve al menos dos de ellas.
 
 # hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
 32007be7: Haz clic dos veces en una carta de la mano para jugarla y luego en una carta resaltada del Atril de correos.

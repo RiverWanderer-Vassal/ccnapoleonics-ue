@@ -31,7 +31,7 @@ d29b4a25: Tu infantería de línea ha impactado a la caballería, y Uxbridge est
 ea90442f: haz clic en el dado sobre el Líder). Luego resuelve el resto del ataque británico: el módulo solo te pregunta lo imprescindible, como adónde se retira tu unidad.
 
 # say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
-cadba54d: Tu turno. Juega <b>Sondeo flanco derecho</b>: da orden a tu infantería de línea de la derecha. Muévela 1 hexágono hacia delante.
+cadba54d: Tu turno. Juega <b>Sondeo flanco derecho</b>: da una orden a tu infantería de línea de la derecha. Muévela 1 hexágono hacia delante.
 
 # done: Its only unit has moved and nothing is in reach, so the module ends movement and combat for you, and the end of
 c3037119: Su única unidad se ha movido y no hay nada a su alcance, así que el módulo termina por ti el movimiento y el combate, y se abre la ventana de fin

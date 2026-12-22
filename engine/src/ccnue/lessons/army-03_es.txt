@@ -31,7 +31,7 @@ edc029c0: en ella. Pulsa <b>Formar cuadro</b>.
 cf0d4120: Resuelve la carga: el módulo solo te pregunta lo imprescindible, como un dado en el que hacer clic.
 
 # say: Your turn. Play <b>Probe Center</b>, order the unit in square and the Line Infantry beside it, and press <b>Done
-9dc92291: Tu turno. Juega <b>Sondeo centro</b>, da orden a la unidad en cuadro y a la infantería de línea de al lado, y pulsa <b>Terminar
+9dc92291: Tu turno. Juega <b>Sondeo centro</b>, da una orden a la unidad en cuadro y a la infantería de línea de al lado, y pulsa <b>Terminar
 
 # say: ordering</b>.
 77fb2169: órdenes</b>.
@@ -52,7 +52,7 @@ cc926402: haya caballería enemiga adyacente: haz clic en ella y el módulo te l
 11c0938d: Vuelve a formar la Masa de batallón y, en tu turno, combate contra la caballería con tus dos unidades del centro.
 
 # hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: Pulsa Formar cuadro cuando cargue la caballería. En tu turno, da orden a ambas unidades con Sondeo centro.
+8e471553: Pulsa Formar cuadro cuando cargue la caballería. En tu turno, da una orden a ambas unidades con Sondeo centro.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: Mueve la otra infantería de línea junto a la caballería, termina el movimiento y combate contra la caballería con cada unidad.

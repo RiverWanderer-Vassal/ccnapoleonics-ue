@@ -28,7 +28,7 @@ d9af389d: 카드 면 목록에서 <b>사용자 지정</b>을 고르세요.
 a40b568d: <b>사용자 지정</b>에서 <b>예비대 호출</b>만 체크한 다음 <b>완료</b>를 누르세요.
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
-23591df2: 카드 면 목록은 카드 상자의 지휘 카드 덱 목록 아래에 있습니다.
+23591df2: 카드 면 목록은 카드 상자의 명령 카드 덱 목록 아래에 있습니다.
 
 # success: Classic, Updated Design or your own mix: the cards play as their faces say.
 b8829cfb: 클래식, 개정 디자인, 또는 직접 섞은 조합: 카드는 앞면에 적힌 대로 작동합니다.

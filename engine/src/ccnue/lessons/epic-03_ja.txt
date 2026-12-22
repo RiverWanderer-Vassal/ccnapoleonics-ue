@@ -7,67 +7,67 @@
 76137fa7: モジュールの使い方：2人用EPIC
 
 # say: Some Command cards carry three <b>Corps Command Stars</b>: the Scout cards, Élan, Leadership and the Take Command
-173a1ea3: 一部の命令カードには3つの<b>軍団指揮の星</b>がある：斥候カード、エラン、統率、指揮掌握カードだ。
+173a1ea3: 一部の命令カードには3つの<b>軍団指揮の星</b>があります：斥候カード、エラン、統率、指揮掌握カードです。
 
 # say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
 a94045c5: このカードは、カード自体の命令に加えて、そのセクションのユニットか指揮官を最大<b>3</b>つ追加で
 
 # say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
-66dffbf0: <b>行軍</b>させられる：通常どおり移動するが戦闘はできず、敵に隣接した位置からは始められない。
+66dffbf0: <b>行軍</b>させられます：通常どおり移動しますが戦闘はできず、敵に隣接した位置からは始められません。
 
 # say: Play <b>Scout Center</b> from your hand: click it, then click it again.
-aa75cd8b: 手札から<b>中央斥候</b>をプレイする：クリックし、もう一度クリックする。
+aa75cd8b: 手札から<b>中央斥候</b>をプレイしてください：クリックし、もう一度クリックします。
 
 # say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
-cf64882c: 伝令ラックから<b>右翼攻撃</b>を取る：1回のクリック。
+cf64882c: 伝令ラックから<b>右翼攻撃</b>を取ってください：1回のクリックです。
 
 # done: Scout Center is ordered first, as it was played first.
-e957af56: 中央斥候が先にプレイされたので、先に命令を出す。
+e957af56: 中央斥候が先にプレイされたので、先に命令を出します。
 
 # say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
-d1374cbd: 中央斥候はユニット1つに命令を出す：中央の<b>軽歩兵</b>をクリックし、<b>命令終了</b>を押す。
+d1374cbd: 中央斥候はユニット1つに命令を出します：中央の<b>軽歩兵</b>をクリックし、<b>命令終了</b>を押してください。
 
 # say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
-02ee8e40: 次は星だ。モジュールが行軍させるユニットを尋ねる：行けるユニットが光っている。中央の戦列歩兵ユニットを<b>3</b>つ
+02ee8e40: 次は星です。モジュールが行軍させるユニットを尋ねます：行けるユニットが光っています。中央の戦列歩兵ユニットを<b>3</b>つ
 
 # say: Infantry units in your Center.
-e43df9d3: クリックする。
+e43df9d3: クリックしてください。
 
 # done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
-bdd94a70: 3ユニットに行軍の命令が出た。少なくするなら<b>完了</b>を押す。1つも行軍させなくてもよい：その場合
+bdd94a70: 3ユニットに行軍の命令が出ました。少なくするなら<b>完了</b>を押してください。1つも行軍させなくても構いません：その場合
 
 # done: deck you then draw a Tactician card at the end of the turn instead.
-db5d4373: このデッキでは、代わりにターン終了時に戦術家カードを1枚引く。
+db5d4373: このデッキでは、代わりにターン終了時に戦術家カードを1枚引きます。
 
 # say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
-f816101c: 右翼攻撃は右翼の2ユニット両方に命令を出せるので、モジュールが代わりに命令を出した。移動が
+f816101c: 右翼攻撃は右翼の2ユニット両方に命令を出せるので、モジュールが代わりに命令を出しました。移動が
 
 # say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
-a40aacc7: 始まっている：命令済みのユニットを少なくとも2つ前進させ、<b>移動終了</b>を押す。行軍するユニットは
+a40aacc7: 始まっています：命令済みのユニットを少なくとも2つ前進させ、<b>移動終了</b>を押してください。行軍するユニットは
 
 # say: move, but they will not battle this turn.
-3c8aa4b4: 移動できるが、このターンは戦闘しない。
+3c8aa4b4: 移動できますが、このターンは戦闘しません。
 
 # done: Nothing is in reach, so the turn ends. Scout Center lets you draw two Command cards and keep one: the module
-985cc03d: 届く相手がいないので、ターンが終わる。中央斥候では命令カードを2枚引いて1枚を残す：モジュールが
+985cc03d: 届く相手がいないので、ターンが終わります。中央斥候では命令カードを2枚引いて1枚を残します：モジュールが
 
 # done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
-2699cfaf: どちらかを尋ねる。斥候カードでは戦術家カードも1枚引く：次のレッスンはそれについて。
+2699cfaf: どちらかを尋ねます。斥候カードでは戦術家カードも1枚引きます：次のレッスンはそれについてです。
 
 # say: Click the card you want to <b>keep</b>; the other is discarded.
-25de0709: <b>残す</b>カードをクリックする。もう1枚は捨て札になる。
+25de0709: <b>残す</b>カードをクリックしてください。もう1枚は捨て札になります。
 
 # say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
-b78143bf: 手札の<b>左翼斥候</b>でターンをやり直す：それでユニット1つに命令を出し、左翼のユニット<b>3</b>つを
+b78143bf: 手札の<b>左翼斥候</b>でターンをやり直してください：それでユニット1つに命令を出し、左翼のユニット<b>3</b>つを
 
 # say: units in your Left Flank. Take any Courier Rack card you like as the second card.
-c98787c6: 行軍させる。2枚目には伝令ラックの好きなカードを取る。
+c98787c6: 行軍させます。2枚目には伝令ラックの好きなカードを取ってください。
 
 # hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
-ed11aab3: 左翼斥候をプレイし、伝令ラックの光ったカードをクリック。
+ed11aab3: 左翼斥候をプレイし、伝令ラックの光ったカードをクリックしてください。
 
 # hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
-5080c3a5: 左翼のユニット1つに命令、命令終了を押し、光ったユニット3つをクリックして行軍。
+5080c3a5: 左翼のユニット1つに命令し、命令終了を押し、光ったユニット3つをクリックして行軍させてください。
 
 # success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.
-d57b76e1: 星は使う価値がある：三つ星のカードをプレイするたびに、最大3ユニットを追加で動かせる。
+d57b76e1: 星は使う価値があります：三つ星のカードをプレイするたびに、最大3ユニットを追加で動かせます。

@@ -10,28 +10,28 @@ ab02aa18: Das Modul benutzen: Varianten und Optionen
 1526a8d0: Die Community-Armee <b>Spanier, späte Kriegsjahre</b> ändert einige spanische Einheiten, für die besser ausgebildeten Truppen
 
 # say: war. Its own player aid replaces the official one. Choose a battle with Spanish units.
-e5022d8f: der späteren Kriegsjahre. Ihre eigene Spielhilfe ersetzt die offizielle. Eine Schlacht mit spanischen Einheiten wählen.
+e5022d8f: der späteren Kriegsjahre. Ihre eigene Spielhilfe ersetzt die offizielle. Wähle eine Schlacht mit spanischen Einheiten.
 
 # todo: Click a battle with Spanish units.
-c90811ba: Eine Schlacht mit spanischen Einheiten anklicken.
+c90811ba: Klicke eine Schlacht mit spanischen Einheiten an.
 
 # say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
-91c1c97c: Sie steht bei den Community-Regeln, im Bereich <b>Regeln</b> der Schlacht: <b>Community-Regeln…</b> öffnen. Angeboten wird sie nur,
+91c1c97c: Sie steht bei den Community-Regeln, im Bereich <b>Regeln</b> der Schlacht: Öffne <b>Community-Regeln…</b>. Angeboten wird sie nur,
 
 # say: where Spanish units fight, and each battle starts with it off.
 2c4ce1cb: wo spanische Einheiten kämpfen, und jede Schlacht beginnt mit ihr ausgeschaltet.
 
 # todo: Open <b>Community rules…</b> in the Rules box.
-fdd79fd1: <b>Community-Regeln…</b> im Bereich Regeln öffnen.
+fdd79fd1: Öffne <b>Community-Regeln…</b> im Bereich Regeln.
 
 # say: Tick <b>Spanish Late War</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
-8ac71158: <b>Spanier, späte Kriegsjahre</b> ankreuzen, dann <b>Abschließen</b> drücken. Im Spiel zeigen die Spielhilfen die eigene
+8ac71158: Kreuze <b>Spanier, späte Kriegsjahre</b> an, dann drücke <b>Abschließen</b>. Im Spiel zeigen die Spielhilfen die eigene
 
 # say: own reference card.
 05e93693: Referenzkarte der Variante.
 
 # hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Spanish units if none is offered.
-85a04994: Community-Regeln… im Bereich Regeln öffnen: Die Armeevarianten stehen am Ende der Liste. Wird keine angeboten, eine Schlacht mit spanischen Einheiten wählen.
+85a04994: Öffne Community-Regeln… im Bereich Regeln: Die Armeevarianten stehen am Ende der Liste. Wird keine angeboten, wähle eine Schlacht mit spanischen Einheiten.
 
 # success: Late War Spanish: tick it for any battle where the Spanish fight.
-168de964: Spanier, späte Kriegsjahre: in jeder Schlacht ankreuzbar, in der die Spanier kämpfen.
+168de964: Spanier, späte Kriegsjahre: Kreuze sie in jeder Schlacht an, in der die Spanier kämpfen.

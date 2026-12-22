@@ -7,58 +7,58 @@
 be7e5aa8: モジュールの使い方：Generals, Marshals & Tacticians
 
 # say: The Generals, Marshals &amp; Tacticians deck adds six <b>Take Command</b> cards. Each orders one <b>Leader</b> and the
-55f51532: Generals, Marshals &amp; Tacticiansのデッキには6枚の<b>指揮掌握</b>カードが加わる。各カードは<b>指揮官</b>1人と、
+55f51532: Generals, Marshals &amp; Tacticiansのデッキには6枚の<b>指揮掌握</b>カードが加わります。各カードは<b>指揮官</b>1人と、
 
 # say: units in up to <b>3</b> hexes linked to him: each ordered hex next to the Leader or to another ordered hex. A unit the
-9430a397: 彼に連なる最大<b>3</b>ヘクスのユニットに命令を出す：命令を受ける各ヘクスは、指揮官か別の命令済みヘクスに隣接する。
+9430a397: 彼に連なる最大<b>3</b>ヘクスのユニットに命令を出します：命令を受ける各ヘクスは、指揮官か別の命令済みヘクスに隣接します。
 
 # say: Leader is with is ordered with him. Take Command Center needs a Leader in the Center; the linked units may stand in
-11484abf: 指揮官が付属しているユニットは彼とともに命令を受ける。指揮掌握（中央）には中央の指揮官が必要だが、連なるユニットはどのセクションにいてもよい。
+11484abf: 指揮官が付属しているユニットは彼とともに命令を受けます。指揮掌握（中央）には中央の指揮官が必要ですが、連なるユニットはどのセクションにいても構いません。
 
 # say: any section. Play <b>Take Command Center</b>.
-fc04e835: <b>指揮掌握（中央）</b>をプレイする。
+fc04e835: <b>指揮掌握（中央）</b>をプレイしてください。
 
 # say: Start with the Leader: click <b>Ney</b>. The Line Infantry he is with is ordered with him, and the units he may
-7826b528: まず指揮官から：<b>Ney</b>をクリックする。彼が付属する戦列歩兵は彼とともに命令を受け、
+7826b528: まず指揮官から：<b>Ney</b>をクリックしてください。彼が付属する戦列歩兵は彼とともに命令を受け、
 
 # say: take into his command light up.
-acf81bed: 彼の指揮下に入れられるユニットが光る。
+acf81bed: 彼の指揮下に入れられるユニットが光ります。
 
 # done: Ney and his Line Infantry are ordered. Their hex is not one of the 3.
-2f2608f6: Neyとその戦列歩兵に命令が出た。このヘクスは3つに数えない。
+2f2608f6: Neyとその戦列歩兵に命令が出ました。このヘクスは3つに数えません。
 
 # say: Now build the chain, one hex at a time: order the <b>Heavy Cavalry</b> beside Ney, the <b>Line Infantry</b> to his
-f4582ceb: 次に1ヘクスずつ連鎖を作る：Neyの横の<b>重騎兵</b>、彼の左の<b>戦列歩兵</b>、
+f4582ceb: 次に1ヘクスずつ連鎖を作ります：Neyの横の<b>重騎兵</b>、彼の左の<b>戦列歩兵</b>、
 
 # say: left, and the <b>Light Infantry</b> next to it, which stands in your Left Flank. After each click, look at what is
-ad70c82e: その隣の左翼にいる<b>軽歩兵</b>に命令を出す。クリックするたびに、何が光っているかを見る：
+ad70c82e: その隣の左翼にいる<b>軽歩兵</b>に命令を出してください。クリックするたびに、何が光っているかを見てください：
 
 # say: lit: only units linked to the chain are.
-63246fe6: 光るのは連鎖につながるユニットだけ。
+63246fe6: 光るのは連鎖につながるユニットだけです。
 
 # done: Three hexes: the command is full, and nothing more is lit.
-d9eec295: 3ヘクス：指揮はいっぱいで、もう何も光らない。
+d9eec295: 3ヘクス：指揮はいっぱいで、もう何も光りません。
 
 # say: Try to order the <b>Foot Artillery</b> on the right: the module refuses it and says why. Then press
-c5dd89c7: 右の<b>徒歩砲兵</b>に命令を出してみる：モジュールは拒否し、理由を伝える。その後
+c5dd89c7: 右の<b>徒歩砲兵</b>に命令を出してみてください：モジュールは拒否し、理由を伝えます。その後
 
 # say: <b>Done ordering</b>.
-6eefe3d0: <b>命令終了</b>を押す。
+6eefe3d0: <b>命令終了</b>を押してください。
 
 # say: Move as usual. Ney may stay with his Line Infantry or ride away from it: the unit stays ordered only while he is with
-11e273b7: いつもどおり移動する。Neyは戦列歩兵とともに残っても、離れて騎行してもよい：ユニットは彼が付属している間だけ
+11e273b7: いつもどおり移動します。Neyは戦列歩兵とともに残っても、離れて騎行しても構いません：ユニットは彼が付属している間だけ
 
 # say: it. Move at least two of your units forward, then press <b>Finish movement</b>.
-dc6ac691: 命令済みのまま。2つ以上のユニットを前進させ、<b>移動終了</b>を押す。
+dc6ac691: 命令済みのままです。2つ以上のユニットを前進させ、<b>移動終了</b>を押してください。
 
 # say: Play Take Command Center again, and this time order <b>Ney</b> with the Foot Artillery on the right in the chain.
-bc6ff4f6: もう一度指揮掌握（中央）をプレイし、今度は連鎖で<b>Ney</b>と右の徒歩砲兵に命令を出す。
+bc6ff4f6: もう一度指揮掌握（中央）をプレイし、今度は連鎖で<b>Ney</b>と右の徒歩砲兵に命令を出してください。
 
 # hint: Click Ney first. The artillery is not next to him: order a unit between them first.
-598daf6c: まずNeyをクリック。砲兵は彼の隣にない：先に間のユニットに命令を出す。
+598daf6c: まずNeyをクリックしてください。砲兵は彼の隣にありません：先に間のユニットに命令を出してください。
 
 # hint: The Heavy Cavalry beside Ney is next to the artillery too.
-cf55997e: Neyの横の重騎兵は砲兵にも隣接している。
+cf55997e: Neyの横の重騎兵は砲兵にも隣接しています。
 
 # success: Take Command puts a Leader at the head of his own little corps.
-a92322ba: 指揮掌握で、指揮官は自分だけの小さな軍団を率いる。
+a92322ba: 指揮掌握で、指揮官は自分だけの小さな軍団を率います。

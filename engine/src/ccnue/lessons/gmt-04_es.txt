@@ -19,7 +19,7 @@ db721cfe: la mano enemiga muestra cuántas tiene. Pasa el ratón sobre una para 
 699fc8ff: Puedes jugar tantas como quieras en un turno, pero solo una sobre cada unidad o Líder.
 
 # say: Play <b>Probe Center</b>, order the <b>Line Infantry with Ney</b> and the <b>Foot Artillery</b>, then press <b>Done
-4fb7f4a1: Juega <b>Sondeo centro</b>, da orden a la <b>infantería de línea con Ney</b> y a la <b>artillería a pie</b>, y pulsa <b>Terminar
+4fb7f4a1: Juega <b>Sondeo centro</b>, da una orden a la <b>infantería de línea con Ney</b> y a la <b>artillería a pie</b>, y pulsa <b>Terminar
 
 # say: ordering</b>.
 77fb2169: órdenes</b>.
@@ -70,13 +70,13 @@ e5972578: Algunas cartas se juegan cuando una unidad combate. Dispara con la <b>
 3646be0b: Manoeuvre roban una cada una al final de tu turno (Élan: ambos jugadores). Una carta que juegas no se repone hasta entonces.
 
 # say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
-9d92e2ca: Juega esta vez el turno con <b>Exploración centro</b>: da orden a la infantería de línea con Ney, dale <b>Líder de infantería
+9d92e2ca: Juega esta vez el turno con <b>Exploración centro</b>: da una orden a la infantería de línea con Ney, dale <b>Líder de infantería
 
 # say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
 37cd6db6: adelante</b>, combate y pulsa <b>Robar y terminar turno</b>: esta vez llega con él una carta de Táctico.
 
 # hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
-b0d71631: Exploración centro da orden a 1 unidad: la que está con Ney. Haz clic en Líder de infantería adelante cuando el módulo pregunte.
+b0d71631: Exploración centro da una orden a 1 unidad: la que está con Ney. Haz clic en Líder de infantería adelante cuando el módulo pregunte.
 
 # hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
 0b796d10: Al final del turno pulsa Robar y terminar turno y quédate con una de las dos cartas de mando que roba la carta de Exploración.

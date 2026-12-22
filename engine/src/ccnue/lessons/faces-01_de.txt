@@ -10,13 +10,13 @@ ab02aa18: Das Modul benutzen: Varianten und Optionen
 ed9d6eba: Richard Borg, der Autor des Spiels, hat eine Überarbeitung der Kommandokarte <b>Nachschubmangel</b> vorgeschlagen. Das Modul spielt sie
 
 # say: as published unless you choose otherwise. Choose any battle.
-61092755: wie veröffentlicht, solange nichts anderes gewählt ist. Eine beliebige Schlacht wählen.
+61092755: wie veröffentlicht, solange du nichts anderes wählst. Wähle eine beliebige Schlacht.
 
 # todo: Click a battle in the list.
-8b895820: Eine Schlacht in der Liste anklicken.
+8b895820: Klicke eine Schlacht in der Liste an.
 
 # say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
-b4a3b614: Die Liste <b>Kartenseiten</b> im Bereich Karten wählt <b>Klassisch</b> oder <b>Neue Gestaltung</b>. Mit der Maus über das Bild von
+b4a3b614: Die Liste <b>Kartenseiten</b> im Bereich Karten wählt <b>Klassisch</b> oder <b>Neue Gestaltung</b>. Fahre mit der Maus über das Bild von
 
 # say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
 6bf242a0: Nachschubmangel fahren, um die gewählte Seite zu lesen: Neue Gestaltung markiert die geänderten Wörter gelb. Die Regeln folgen der
@@ -25,10 +25,10 @@ b4a3b614: Die Liste <b>Kartenseiten</b> im Bereich Karten wählt <b>Klassisch</b
 7108bdc9: verwendeten Seite, im Spiel wie beim Spiel des Bots.
 
 # todo: Choose <b>Updated Design</b> in the Card faces list.
-d5da495e: In der Liste Kartenseiten <b>Neue Gestaltung</b> wählen.
+d5da495e: Wähle in der Liste Kartenseiten <b>Neue Gestaltung</b>.
 
 # say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
-0eca7ac2: Die Liste wieder auf <b>Klassisch</b> stellen, dann <b>Abschließen</b> drücken. Jede Schlacht beginnt mit den Kartenseiten aus den
+0eca7ac2: Stelle die Liste wieder auf <b>Klassisch</b>, dann drücke <b>Abschließen</b>. Jede Schlacht beginnt mit den Kartenseiten aus den
 
 # say: Settings.
 613d8728: Einstellungen des Moduls.
@@ -37,4 +37,4 @@ d5da495e: In der Liste Kartenseiten <b>Neue Gestaltung</b> wählen.
 23591df2: Die Liste Kartenseiten steht unter der Liste Befehlskartenstapel, im Bereich Karten.
 
 # success: You can play the designer's updated Short Supply in any battle.
-1342cca9: Das überarbeitete Nachschubmangel des Autors lässt sich in jeder Schlacht spielen.
+1342cca9: Du kannst das überarbeitete Nachschubmangel des Autors in jeder Schlacht spielen.

@@ -7,31 +7,31 @@
 ab02aa18: モジュールの使い方：バリアントとオプション
 
 # say: The Community <b>Spanish Late War</b> army changes some Spanish units, for the better trained troops of the later
-1526a8d0: Communityの<b>スペイン戦争後期</b>軍は、戦争後期のよく訓練された部隊を表すため、一部のスペイン軍ユニットを変更する。
+1526a8d0: Communityの<b>スペイン戦争後期</b>軍は、戦争後期のよく訓練された兵を表すため、一部のスペイン軍ユニットを変更します。
 
 # say: war. Its own player aid replaces the official one. Choose a battle with Spanish units.
-e5022d8f: 専用のプレイヤーエイドが公式のものに代わる。スペイン軍ユニットのいる戦闘を選ぶ。
+e5022d8f: 専用のプレイヤーエイドが公式のものに代わります。スペイン軍ユニットのいる戦闘を選んでください。
 
 # todo: Click a battle with Spanish units.
-c90811ba: スペイン軍ユニットのいる戦闘をクリックする。
+c90811ba: スペイン軍ユニットのいる戦闘をクリックしてください。
 
 # say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
-91c1c97c: これは戦闘の<b>ルール</b>欄にあるCommunity ルールの中にある：<b>Community ルール…</b>を開く。
+91c1c97c: これは戦闘の<b>ルール</b>欄にあるCommunity ルールの中にあります：<b>Community ルール…</b>を開いてください。
 
 # say: where Spanish units fight, and each battle starts with it off.
-2c4ce1cb: スペイン軍ユニットが戦う戦闘でのみ表示され、各戦闘はオフで始まる。
+2c4ce1cb: スペイン軍ユニットが戦う戦闘でのみ表示され、各戦闘はオフで始まります。
 
 # todo: Open <b>Community rules…</b> in the Rules box.
-fdd79fd1: 「ルール」欄の<b>Community ルール…</b>を開く。
+fdd79fd1: 「ルール」欄の<b>Community ルール…</b>を開いてください。
 
 # say: Tick <b>Spanish Late War</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
-8ac71158: <b>スペイン戦争後期</b>にチェックを入れ、<b>終了</b>を押す。ゲームでは、プレイヤーエイドにバリアント
+8ac71158: <b>スペイン戦争後期</b>にチェックを入れ、<b>終了</b>を押してください。ゲームでは、プレイヤーエイドにバリアント
 
 # say: own reference card.
-05e93693: 専用の参照カードが表示される。
+05e93693: 専用の参照カードが表示されます。
 
 # hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Spanish units if none is offered.
-85a04994: 「ルール」欄のCommunity ルール…を開く：軍バリアントはリストの一番下。表示がなければスペイン軍ユニットのいる戦闘を選ぶ。
+85a04994: 「ルール」欄のCommunity ルール…を開いてください：軍バリアントはリストの一番下です。表示がなければスペイン軍ユニットのいる戦闘を選んでください。
 
 # success: Late War Spanish: tick it for any battle where the Spanish fight.
-168de964: スペイン戦争後期：スペイン軍が戦う戦闘ならどれでもチェックできる。
+168de964: スペイン戦争後期：スペイン軍が戦う戦闘ならどれでもチェックできます。

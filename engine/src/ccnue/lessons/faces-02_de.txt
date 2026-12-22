@@ -10,25 +10,25 @@ ab02aa18: Das Modul benutzen: Varianten und Optionen
 506655db: Richard Borg hat auch Überarbeitungen von zwei Taktikerkarten aus Generals, Marshals &amp; Tacticians vorgeschlagen:
 
 # say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
-ca2fedda: <b>Nachschubmangel</b> und <b>Reserven heranführen</b>. Eine beliebige Schlacht wählen.
+ca2fedda: <b>Nachschubmangel</b> und <b>Reserven heranführen</b>. Wähle eine beliebige Schlacht.
 
 # todo: Click a battle in the list.
-8b895820: Eine Schlacht in der Liste anklicken.
+8b895820: Klicke eine Schlacht in der Liste an.
 
 # say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
-a91b71d7: <b>Neue Gestaltung</b> in der Liste <b>Kartenseiten</b> überarbeitet jede Karte, die eine neue Seite hat. <b>Benutzerdefiniert</b> lässt
+a91b71d7: <b>Neue Gestaltung</b> in der Liste <b>Kartenseiten</b> überarbeitet jede Karte, die eine neue Seite hat. Mit <b>Benutzerdefiniert</b>
 
 # say: you tick the ones you want. Hover over a card's picture to read either face.
-d09d06f8: die gewünschten ankreuzen. Mit der Maus über das Bild einer Karte fahren, um jede der beiden Seiten zu lesen.
+d09d06f8: kreuzt du die gewünschten an. Fahre mit der Maus über das Bild einer Karte, um jede der beiden Seiten zu lesen.
 
 # todo: Choose <b>Custom</b> in the Card faces list.
-d9af389d: In der Liste Kartenseiten <b>Benutzerdefiniert</b> wählen.
+d9af389d: Wähle in der Liste Kartenseiten <b>Benutzerdefiniert</b>.
 
 # say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
-a40b568d: Mit <b>Benutzerdefiniert</b> nur <b>Reserven heranführen</b> ankreuzen, dann <b>Abschließen</b> drücken.
+a40b568d: Kreuze mit <b>Benutzerdefiniert</b> nur <b>Reserven heranführen</b> an, dann drücke <b>Abschließen</b>.
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
 23591df2: Die Liste Kartenseiten steht unter der Liste Befehlskartenstapel, im Bereich Karten.
 
 # success: Classic, Updated Design or your own mix: the cards play as their faces say.
-b8829cfb: Klassisch, Neue Gestaltung oder eine eigene Mischung: Die Karten wirken so, wie ihre Seiten es sagen.
+b8829cfb: Klassisch, Neue Gestaltung oder deine eigene Mischung: Die Karten wirken so, wie ihre Seiten es sagen.

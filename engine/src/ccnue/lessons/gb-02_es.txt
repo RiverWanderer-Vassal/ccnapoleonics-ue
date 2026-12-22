@@ -31,10 +31,10 @@ ce8888de: Haz clic en una de tus propias cartas para jugarla y luego elige su mi
 e0d5a45b: cartas se jugaron primero; luego tú.
 
 # say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
-e0dd529b: Da orden a tus unidades en esa mitad; un segundo clic retira una orden. Luego pulsa <b>Terminar órdenes</b>.
+e0dd529b: Da una orden a tus unidades en esa mitad; un segundo clic retira una orden. Luego pulsa <b>Terminar órdenes</b>.
 
 # todo: Order the units you want in your half, then press <b>Done ordering</b>.
-bf7c8df0: Da orden a las unidades que quieras en tu mitad y luego pulsa <b>Terminar órdenes</b>.
+bf7c8df0: Da una orden a las unidades que quieras en tu mitad y luego pulsa <b>Terminar órdenes</b>.
 
 # say: Move your own units, then press <b>Finished: over to the Commander in Chief</b>. Your fellow commanders do the
 adafbba3: Mueve tus propias unidades y luego pulsa <b>Terminado: pasa al comandante en jefe</b>. Los demás comandantes hacen lo

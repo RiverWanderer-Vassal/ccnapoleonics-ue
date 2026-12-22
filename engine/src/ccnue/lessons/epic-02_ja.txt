@@ -7,67 +7,67 @@ bb02f52a: 戦術カードとそのセクション
 76137fa7: モジュールの使い方：2人用EPIC
 
 # say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
-7e9c29d7: <b>銃剣突撃</b>は<b>戦術カード</b>：セクションを指定しないので、プレイするときに選ぶ。クリックすると
+7e9c29d7: <b>銃剣突撃</b>は<b>戦術カード</b>です：セクションを指定しないので、プレイするときに選びます。クリックすると
 
 # say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
-6ad4c3c3: 持ち上がり、下端にセクションごとのボタンが並ぶ（マウスを重ねると名前が出る）。
+6ad4c3c3: 持ち上がり、下端にセクションごとのボタンが並びます（マウスを重ねると名前が出ます）。
 
 # say: <b>Center</b> button.
-6d5f318c: <b>中央</b>のボタンをクリックする。
+6d5f318c: <b>中央</b>のボタンをクリックしてください。
 
 # done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
-bcf52e8a: 銃剣突撃が中央に置かれた。ボタンではなく持ち上げたカード自体をクリックすると、手札に戻る。
+bcf52e8a: 銃剣突撃が中央に置かれました。ボタンではなく持ち上げたカード自体をクリックすると、手札に戻ります。
 
 # say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
-828fba79: 伝令ラックの戦術カードも同じようにプレイする。<b>騎兵突撃</b>をクリックすると、まだ置けるセクションの
+828fba79: 伝令ラックの戦術カードも同じようにプレイします。<b>騎兵突撃</b>をクリックすると、まだ置けるセクションの
 
 # say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
-15a6aa31: ボタンだけを付けて持ち上がる（中央は銃剣突撃があるので出ない）。
+15a6aa31: ボタンだけを付けて持ち上がります（中央は銃剣突撃があるので出ません）。
 
 # say: <b>Right Flank</b> button.
-0a448953: <b>右翼</b>のボタンをクリックする。
+0a448953: <b>右翼</b>のボタンをクリックしてください。
 
 # done: Two Tactic cards, each in its own section.
-20ead788: 2枚の戦術カードが、それぞれのセクションに置かれた。
+20ead788: 2枚の戦術カードが、それぞれのセクションに置かれました。
 
 # say: Bayonet Charge orders up to 4 infantry units, and your Center has 3; Cavalry Charge up to 4 cavalry units, and your
-ec1a4243: 銃剣突撃は歩兵ユニット4つまでに命令を出せ、中央には3ついる。騎兵突撃は騎兵ユニット4つまでで、
+ec1a4243: 銃剣突撃は歩兵ユニット4つまでに命令を出せ、中央には3ついます。騎兵突撃は騎兵ユニット4つまでで、
 
 # say: Right Flank has 2. When a card can order every unit it may, the module gives those orders for you and goes
-224296e7: 右翼には2つ。カードが出せる命令をすべてのユニットに出せるときは、モジュールが代わりに命令を出して
+224296e7: 右翼には2ついます。カードが出せる命令をすべてのユニットに出せるときは、モジュールが代わりに命令を出して
 
 # say: straight on: the ordered units are marked, and movement has begun.
-5bae96ba: そのまま進む：命令済みのユニットに印が付き、移動が始まっている。
+5bae96ba: そのまま進みます：命令済みのユニットに印が付き、移動が始まっています。
 
 # say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
 a3bf7b27: 戦列歩兵ユニット1つと重騎兵を、どちらの順でも前進させ、
 
 # say: <b>Finish movement</b>.
-c5a5efcb: <b>移動終了</b>を押す。
+c5a5efcb: <b>移動終了</b>を押してください。
 
 # done: The turn ends, and the Austrians play theirs.
-2fb2d9e9: ターンが終わり、オーストリア軍が自分のターンを行う。
+2fb2d9e9: ターンが終わり、オーストリア軍が自分のターンを行います。
 
 # say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
-005ed078: もう1つのプレイ方法：伝令ラックのカードを<b>先</b>にしてもよい。ターンの初めに、手札に触れる前に
+005ed078: もう1つのプレイ方法：伝令ラックのカードを<b>先</b>にしても構いません。ターンの初めに、手札に触れる前に
 
 # say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
-de335721: 伝令ラックのカードをクリックし（戦術カードなら、前と同じくセクションのボタンが出る）、次に
+de335721: 伝令ラックのカードをクリックし（戦術カードなら、前と同じくセクションのボタンが出ます）、次に
 
 # say: from your hand. The module lights only the hand cards that may go with it.
-fd37cae6: 手札からカードをプレイする。モジュールは、組み合わせられる手札のカードだけを光らせる。
+fd37cae6: 手札からカードをプレイします。モジュールは、組み合わせられる手札のカードだけを光らせます。
 
 # say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
-0a9a0fe8: このターンを逆の順でやり直す：まず伝令ラックから<b>騎兵突撃</b>を取り、
+0a9a0fe8: このターンを逆の順でやり直してください：まず伝令ラックから<b>騎兵突撃</b>を取り、
 
 # say: <b>Left Flank</b>, then play a card from your hand.
-fcd759f1: <b>左翼</b>に置いて、次に手札からカードをプレイする。
+fcd759f1: <b>左翼</b>に置いて、次に手札からカードをプレイしてください。
 
 # hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
-6ff14ea5: 伝令ラックの騎兵突撃をクリックし、下端の左翼ボタンをクリック。
+6ff14ea5: 伝令ラックの騎兵突撃をクリックし、下端の左翼ボタンをクリックしてください。
 
 # hint: Then click a lit card in your hand twice to play it.
-807b95e2: 次に手札の光ったカードを2回クリックしてプレイ。
+807b95e2: 次に手札の光ったカードを2回クリックしてプレイしてください。
 
 # success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.
-6f1f6060: 2枚のカードをどの順で取るかは自由。モジュールは各カードのプレイ時にセクションを尋ねる。
+6f1f6060: 2枚のカードをどの順で取るかは自由です。モジュールは各カードのプレイ時にセクションを尋ねます。
