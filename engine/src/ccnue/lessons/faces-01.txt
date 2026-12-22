@@ -18,7 +18,8 @@ todo: Click a battle in the list.
 step:
 point: name:coach.browser.faces
 say: The <b>Card faces</b> list, in the Cards box, chooses <b>Classic</b> or <b>Updated Design</b>. Hover over Short
-say: Supply's picture to read either face. The rules follow the face in use, in the game and in the bot's play.
+say: Supply's picture to read the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+say: face in use, in the game and in the bot's play.
 wait: browser.faces
 todo: Choose <b>Updated Design</b> in the Card faces list.
 

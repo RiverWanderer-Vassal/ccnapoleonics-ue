@@ -541,6 +541,9 @@ public final class ScenarioBrowser extends JPanel {
     // Call Forward Reserves: "a hex adjacent to a friendly Leader", with no terrain condition
     { {244, 257, 289, 273}, {98, 282, 278, 302}, {48, 306, 110, 324} } };
   BufferedImage marked(int i) {
+    // the face chosen: Classic shows the published card, unmarked, so switching the list compares the two (issue #153,
+    // 22 Dec 2026: "Both Short Supply card faces look identical to me when I hover over them": it was always the updated one)
+    if (!swapUpdated(i)) return swapFace(i, false);
     BufferedImage src = swapFace(i, true); if (src == null) return null;
     BufferedImage im = new BufferedImage(375, 525, BufferedImage.TYPE_INT_RGB);
     Graphics2D g = im.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);

@@ -94,6 +94,12 @@ public final class AlphaAccess {
       { "ui.alpha.d.inDays", "in {0} d {1} h" },
       { "ui.alpha.d.inHours", "in {0} h {1} min" },
       { "ui.alpha.d.inMinutes", "in {0} min" },
+      // a code entered, and who is signed in (Marc, tester, 22 Dec 2026: no sign the code worked; v0.112.0)
+      { "ui.alpha.d.codeOk", "✓ Code accepted." },
+      { "ui.alpha.d.codeOkEarly", "✓ Code accepted. Until {0} you can play {1} early, each day once the day before is done. Those days say \"early\" below." },
+      { "ui.alpha.d.codeOkSame", "✓ Code accepted. Your days are shown below." },
+      { "ui.alpha.d.stateEarlyOpen", "Open early for you. {0}" },
+      { "ui.alpha.d.stateEarly", "Opens early for you once the day before is done (until {0})" },
     };
     for (String[] e : s) EN.put(e[0], e[1]);
   }
