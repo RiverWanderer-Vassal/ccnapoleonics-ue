@@ -25,10 +25,10 @@ be60b8f5: Na pasku <b>Format</b> nad listą kliknij <b>EPIC</b>, a potem kliknij
 3559b65b: <b>Gracze</b> ustala wielkość stołu. Przy <b>4 graczy</b> każda strona ma <b>naczelnego wodza</b>, który trzyma
 
 # say: the Command cards, and one <b>sub-commander</b>. Each turn the Commander in Chief plays one of his two cards and
-ad66a941: karty rozkazu, i jednego <b>zastępcę</b>. W każdej turze naczelny wódz zagrywa jedną ze swoich dwóch kart, a
+ad66a941: karty rozkazu, i jednego <b>podkomendanta</b>. W każdej turze naczelny wódz zagrywa jedną ze swoich dwóch kart, a
 
 # say: gives the other to his sub-commander, who orders, moves and battles with it.
-bddce513: drugą daje zastępcy, który nią wydaje rozkazy, porusza się i walczy.
+bddce513: drugą daje podkomendantowi, który nią wydaje rozkazy, porusza się i walczy.
 
 # todo: Open the <b>Players</b> list and choose <b>4 players</b>.
 15c2cac1: Otwórz listę <b>Gracze</b> i wybierz <b>4 graczy</b>.

@@ -25,7 +25,7 @@ aec81112: モジュールの使い方：4～8人用EPIC
 32ed22bc: これは左翼軍団長に渡ります。
 
 # say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
-91fd4a82: 伝令ラックから<b>中央強襲</b>を取ってください：中央は自分のセクションなので、あなたの手元に残ります。戦術カードは、
+91fd4a82: 伝令ラックから<b>中央強襲</b>を取ってください：中央は自分のセクションなので、あなたの手元に残ります。タクティックカードは、
 
 # say: goes to the commander of the section you give with it.
 c105fcd6: 一緒に渡すカードのセクションの指揮官に渡ります。
