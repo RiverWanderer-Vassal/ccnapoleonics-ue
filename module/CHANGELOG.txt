@@ -1,11 +1,9 @@
-Next build - Maximise for battlefield lessons, the lesson text grows with the window
+0.1.501 (23 Dec 2026) - The lesson a battle asks for; tutorial windows that fit and maximise; Suvorov at Austerlitz
 - Tutorial: a lesson with its own battlefield now has Maximise on every system (on Windows it had only Close; Mark:
   "ok with that first type having maximise. As long as the window estate is utilised"). Made bigger, the coach's column,
   its text and its buttons grow with the board, up to a little over twice their size on a 4K screen. Left maximised, the
   next battlefield lesson opens maximised. It still closes with the module. "Using the module" lessons keep their narrow
   coach without Maximise.
-
-Next build - Lessons a battle asks for; Suvorov at Austerlitz; Battalion Mass lesson
 - 12 Days: a battle that asks for one lesson (Day 1 asks for the robust squares lesson) now opens that lesson; "Take
   the lessons" started the first lesson of all, one already done (#ccnue, Maida). With two or more it was right.
 - A battle no longer asks for a lesson the lessons list already ticks as done (the service's record counts too).
@@ -18,8 +16,6 @@ Next build - Lessons a battle asks for; Suvorov at Austerlitz; Battalion Mass le
 - Lessons in the module's own windows: what you do a step early now counts when the next step asks for it (opening
   Community rules before choosing the battle, say), so a lesson no longer waits for something you have already done
   (#ccnue, Allan: "if I don't follow the exact order it can stop progress"). Restart this step and Back forget it.
-
-Next build - tutorial windows open at a size that fits, and keep the size you give them
 - Tutorial: a lesson with a battlefield now opens filling the screen's room (never bigger), so the board, and the words
   on its cards and units, are as big as the screen allows (Marc Gliddon, alpha, issue 165: "I always need to resize them
   to comfortably see all the text"). A "Using the module" lesson's coach opens as a column at the screen's right edge,
