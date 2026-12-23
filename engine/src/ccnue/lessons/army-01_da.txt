@@ -9,11 +9,11 @@
 # say: Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
 8786a21c: Hver hærudvidelse tilføjer sine egne regler, og modulet spiller dem for dig: dette kursus viser, hvor de kommer
 
-# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
-7972a28a: ind i et spil. Først <b>Spanien</b>: den har <b>guerillamarkører</b>, der vises ved siden af slagmarken sammen med
+# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown in the bar above the battlefield beside
+14e45f70: ind i et spil. Først <b>Spanien</b>: den har <b>guerillamarkører</b>, der vises i bjælken over slagmarken ved siden af
 
-# say: other counters (hover over one to see it large).
-de82e0bf: de andre markører (hold musen over en for at se den stort).
+# say: your card count (hover over one to see it large).
+3db2c47f: dit kortantal (hold musen over en for at se den stort).
 
 # say: The French move first, and have played <b>Probe Center</b>. Before any unit is ordered, the module asks whether you
 d752bb3d: Frankrig rykker først og har spillet <b>Sondering centrum</b>. Før nogen enhed får ordre, spørger modulet, om du
