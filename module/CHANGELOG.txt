@@ -1,4 +1,8 @@
-Next build - a lesson's window close button
+0.1.500 (23 Dec 2026) - Community rules confirmed at the start; a lesson's window close button
+- Scenario browser: 0.1.499's two Community search changes are taken back (Mark: "it is confusing. just have community
+  ticked by default"): a search for a code follows Include community scenarios like any other search, and the 12 Days
+  window's Play leaves the tick as it is. Include community scenarios starts ticked, as before, for new players, for
+  players updating and at each start of the 12 Days alpha.
 - Tutorial: closing a lesson with its window's own close button now ends it as the lesson's Close button does, so the
   list of lessons comes back; before, the window was only hidden and the list stayed away.
 
