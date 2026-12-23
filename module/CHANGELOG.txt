@@ -1,4 +1,4 @@
-Next build
+0.1.503 (23 Dec 2026) - Lessons on any computer; lesson fixes for the side bars, Commander in Chief and Ney's chain
 - Inspired Tacticians v6 lesson: the Artillery beside the Heavy Cavalry, lit as the chain's next unit, may now join
   Ney's chain before Done ordering; the lesson refused it (#ccnue, Allan). All 10 translations updated.
 - 12 Days: every lesson you finish is kept with your Discord sign-in, not only the Christmas Eve ones, so the lessons
