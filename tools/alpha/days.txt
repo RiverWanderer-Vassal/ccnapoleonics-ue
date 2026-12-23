@@ -14,6 +14,9 @@
 # Inspired Tacticians can wait untl the end"): updated cards Day 1, army variants and robust squares Day 2 (Spanish; Mark,
 # 22 Dec 2026: Squares hold "with the first community rules (Spanish exp)").
 # Day 5 also shows a battle's own optional rule (Lützen's French Conscripts; Mark, 21 Dec 2026).
+# Two battles a day (Mark, 23 Dec 2026: "I expected 2 per day more or less"; "1 official for each expansion + 1
+# community. on exp 6; 1 std official scenario plus GG Epic Waterloo; exp 7: 1 Grand Battle (official) and 1 community
+# standard; then for subsequent days, fan scenarios only"): Days 9-12 one Community designer each, most prolific first.
 # "@lesson" on a day: the lessons for what the day brings, asked for before any of its battles (ccnue.ui.Training).
 start 2026-12-24
 0 module-02 module-05 module-05b module-06 module-10
@@ -23,9 +26,9 @@ start 2026-12-24
 4 A303 MM11
 5 @scen-01 P414 BH04
 6 @faces-02 M502 PD03
-7 E605 EPIC02 JM02
-8 EPIC16 GB07 AC02
-9 PS04 ML01 TC01 GG06 EA01
-10 PF04 KP02 WO04 PM04 CK01
-11 KB01 YK01 SS01 DM01 AK01
-12 @it6-01 EPIC21 GG03 MB02 JH01 HR01 MD20
+7 E605 GG03
+8 GB07 CK01
+9 MD20 PF04
+10 PS04 WO04
+11 PM04 KP02
+12 @it6-01 MB02 JM02

@@ -3,6 +3,11 @@
   special rules get their room again (Mark spotted it in 0.1.494).
 - Scenario text in 10 languages for the battles of Days 5 to 11, with corrections to Days 2 to 5 (FG01 and MM11 rules,
   BH04 rule 1, MD07's own historical background).
+- 12 Days: two battles a day (Mark: "I expected 2 per day more or less"): Days 1-6 a game box and a Community battle;
+  Day 7 Waterloo Epic beside Expansion 6; Day 8 a Grand Battle and a Community battle; Days 9-12 Community battles, one
+  designer each.
+- Translations: the agreed forms of address (German du, Italian tu, Spanish tú, Dutch je), French "hex" everywhere and
+  one word for each game term, in the module and the lessons.
 
 0.1.494 (22 Dec 2026) - Lessons in your language; the answers in one fixed spot; the game's questions are hard to miss
 - Lessons in the module's language (Mark: "given that we are headlining multi-language support, lessons in the selected
