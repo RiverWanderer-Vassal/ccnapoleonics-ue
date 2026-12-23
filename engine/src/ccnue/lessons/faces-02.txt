@@ -1,29 +1,38 @@
-# Course "Variants and options": the designer's updated Tactician cards and the Custom choice, with Generals, Marshals &
-# Tacticians (Mark, 22 Dec 2026: "Revisit for exp 5, and cover the two updated tactician cards and the \"Custom\" option
-# there"). Our own words.
+# Course "Variants and options": the designer's updated Call Forward Reserves card, with Generals, Marshals & Tacticians
+# (Mark, 22 Dec 2026: "Revisit for exp 5"). The designer's Short Supply faces, Command and Tactician, are withdrawn for
+# now (Mark, 23 Dec 2026: "not in the public domain"; Game.WITHDRAWN_FACES), and the Day 1 lesson on them with them
+# (withdrawn/lessons/faces-01): this is the only card with a choice of faces, so there is no Custom to show. Our own words.
 lesson: faces-02
 course: variants
-title: The designer's updated Tactician cards
+title: The designer's updated Call Forward Reserves card
 rules: Using the module: variants and options
 where: module
 
 step:
 open: browser
-say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
-say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
+say: Richard Borg, the designer, has proposed an update to the <b>Call Forward Reserves</b> Tactician card. The module plays it
+say: as published unless you choose otherwise. Choose any battle.
 wait: browser.select
 todo: Click a battle in the list.
 
 step:
+point: name:coach.browser.deck
+say: The card belongs to the Generals, Marshals &amp; Tacticians deck, so the choice of faces comes with that deck.
+wait: browser.deck
+todo: Choose <b>Generals, Marshals &amp; Tacticians</b> in the Command deck list.
+
+step:
 point: name:coach.browser.faces
-say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
-say: you tick the ones you want. Hover over a card's picture to read either face.
+say: The <b>Card faces</b> list chooses <b>Classic</b> or <b>Updated Design</b>. Hover over the card's picture to read
+say: the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+say: face in use, in the game and in the bot's play.
 wait: browser.faces
-todo: Choose <b>Custom</b> in the Card faces list.
+todo: Choose <b>Updated Design</b> in the Card faces list.
 
 try:
-say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
+say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+say: Settings.
 point: name:coach.browser.faces
-goal: seen browser.faces.swap
+goal: seen browser.faces.classic
 hint: The Card faces list is under the Command deck list, in the Cards box.
-success: Classic, Updated Design or your own mix: the cards play as their faces say.
+success: You can play the designer's updated Call Forward Reserves in any battle with Generals, Marshals &amp; Tacticians.

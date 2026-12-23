@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "Kartenseiten:",
  "ui.browser.faces.updated": "Neue Gestaltung",
  "ui.browser.faces.classic": "Klassisch",
- "ui.browser.facesTip": "Klassisch: die Karten wie veröffentlicht, mit klarerem Wortlaut. Neue Gestaltung: die vom Autor vorgeschlagene neue Bedeutung. Nur „Nachschubmangel“ und „Reserven heranführen“ unterscheiden sich; die Regeln folgen der verwendeten Seite.",
+ "ui.browser.facesTip": "Klassisch: die Karten wie veröffentlicht, mit klarerem Wortlaut. Neue Gestaltung: die vom Autor vorgeschlagene neue Bedeutung. Nur „Reserven heranführen“ (Generals, Marshals & Tacticians) unterscheidet sich; die Regeln folgen der verwendeten Seite.",
  "ui.browser.swap": "Andere Seite für:",
  "ui.browser.swapTip": "Angehakt: die Karte in Richard Borgs Änderung. Nicht angehakt: die klassische Karte.",
  "ui.browser.swap.SHORT_SUPPLY": "Nachschubmangel",

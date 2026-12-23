@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "カードの面：",
  "ui.browser.faces.updated": "改訂デザイン",
  "ui.browser.faces.classic": "クラシック",
- "ui.browser.facesTip": "クラシック：発売時のカード（文言を明確化）。改訂デザイン：デザイナーが提案する改訂された意味。違いがあるのは「補給不足」と「予備兵力の招集」だけで、使用中の面に従います。",
+ "ui.browser.facesTip": "クラシック：発売時のカード（文言を明確化）。改訂デザイン：デザイナーが提案する改訂された意味。違いがあるのは「予備兵力の招集」（Generals, Marshals & Tacticians）だけで、使用中の面に従います。",
  "ui.browser.swap": "別の面を使う：",
  "ui.browser.swapTip": "チェックあり：Richard Borgによる修正版。チェックなし：クラシック版。",
  "ui.browser.swap.SHORT_SUPPLY": "補給不足",

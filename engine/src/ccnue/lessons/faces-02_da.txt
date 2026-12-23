@@ -1,34 +1,46 @@
 # Lesson faces-02 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
-# title: The designer's updated Tactician cards
-5b4ff218: Designerens opdaterede taktikerkort
+# title: The designer's updated Call Forward Reserves card
+fa262990: Designerens opdaterede Kald reserverne frem-kort
 
 # rules: Using the module: variants and options
 ab02aa18: Brug af modulet: varianter og valgmuligheder
 
-# say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
-506655db: Richard Borg har også foreslået opdateringer af to taktikerkort fra Generals, Marshals &amp; Tacticians:
+# say: Richard Borg, the designer, has proposed an update to the <b>Call Forward Reserves</b> Tactician card. The module plays it
+8193785a: Richard Borg, spillets designer, har foreslået en opdatering af taktikerkortet <b>Kald reserverne frem</b>. Modulet spiller det
 
-# say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
-ca2fedda: <b>Forsyningsmangel</b> og <b>Kald reserverne frem</b>. Vælg et vilkårligt slag.
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: som udgivet, medmindre du vælger andet. Vælg et vilkårligt slag.
 
 # todo: Click a battle in the list.
 8b895820: Klik på et slag i listen.
 
-# say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
-a91b71d7: <b>Nyt design</b> i listen <b>Kortsider</b> opdaterer hvert kort, der har en ny side. Med <b>Tilpasset</b> kan
+# say: The card belongs to the Generals, Marshals &amp; Tacticians deck, so the choice of faces comes with that deck.
+152a87d0: Kortet hører til bunken Generals, Marshals &amp; Tacticians, så valget af kortsider følger med den bunke.
 
-# say: you tick the ones you want. Hover over a card's picture to read either face.
-d09d06f8: du sætte flueben ved dem, du vil have. Hold musen over et korts billede for at læse begge sider.
+# todo: Choose <b>Generals, Marshals &amp; Tacticians</b> in the Command deck list.
+38514f3f: Vælg <b>Generals, Marshals &amp; Tacticians</b> i listen Kommandobunke.
 
-# todo: Choose <b>Custom</b> in the Card faces list.
-d9af389d: Vælg <b>Tilpasset</b> i listen Kortsider.
+# say: The <b>Card faces</b> list chooses <b>Classic</b> or <b>Updated Design</b>. Hover over the card's picture to read
+89a27255: Listen <b>Kortsider</b> vælger <b>Klassisk</b> eller <b>Nyt design</b>. Hold musen over kortets billede for at læse
 
-# say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
-a40b568d: Med <b>Tilpasset</b> sætter du kun flueben ved <b>Kald reserverne frem</b> og trykker så på <b>Afslut</b>.
+# say: the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+45c6e39c: den valgte side: Nyt design markerer de ændrede ord med gult. Reglerne følger den
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: side, der er i brug, i spillet og i bottens spil.
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: Vælg <b>Nyt design</b> i listen Kortsider.
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: Sæt listen tilbage til <b>Klassisk</b>, og tryk så på <b>Afslut</b>. Hvert slag starter med kortsiderne fra modulets
+
+# say: Settings.
+613d8728: indstillinger.
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
 23591df2: Listen Kortsider står under listen Kommandobunke i boksen Kort.
 
-# success: Classic, Updated Design or your own mix: the cards play as their faces say.
-b8829cfb: Klassisk, Nyt design eller din egen blanding: kortene spilles, som deres sider siger.
+# success: You can play the designer's updated Call Forward Reserves in any battle with Generals, Marshals &amp; Tacticians.
+3188dedb: Du kan spille designerens opdaterede Kald reserverne frem i ethvert slag med Generals, Marshals &amp; Tacticians.

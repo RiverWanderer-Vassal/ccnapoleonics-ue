@@ -1,34 +1,46 @@
 # Lesson faces-02 in zh: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
-# title: The designer's updated Tactician cards
-5b4ff218: 设计者更新的战术家卡
+# title: The designer's updated Call Forward Reserves card
+fa262990: 设计者更新的召唤预备队卡
 
 # rules: Using the module: variants and options
 ab02aa18: 使用模块：变体与选项
 
-# say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
-506655db: Richard Borg 也提出了 Generals, Marshals &amp; Tacticians 中两张战术家卡的更新版：
+# say: Richard Borg, the designer, has proposed an update to the <b>Call Forward Reserves</b> Tactician card. The module plays it
+8193785a: 设计者 Richard Borg 提出了<b>召唤预备队</b>战术家卡的更新版。除非你另行选择，模块按
 
-# say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
-ca2fedda: <b>补给短缺</b>和<b>召唤预备队</b>。选择任意一场战役。
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: 已出版的版本进行。选择任意一场战役。
 
 # todo: Click a battle in the list.
 8b895820: 点击列表中的一场战役。
 
-# say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
-a91b71d7: <b>卡面</b>列表中的<b>更新设计</b>会更新所有有新卡面的卡。<b>自定义</b>让你
+# say: The card belongs to the Generals, Marshals &amp; Tacticians deck, so the choice of faces comes with that deck.
+152a87d0: 这张卡属于 Generals, Marshals &amp; Tacticians 牌堆，因此卡面选择随该牌堆出现。
 
-# say: you tick the ones you want. Hover over a card's picture to read either face.
-d09d06f8: 勾选想要的卡。将鼠标悬停在卡的图片上，可阅读任一卡面。
+# todo: Choose <b>Generals, Marshals &amp; Tacticians</b> in the Command deck list.
+38514f3f: 在命令卡牌堆列表中选择<b>Generals, Marshals &amp; Tacticians</b>。
 
-# todo: Choose <b>Custom</b> in the Card faces list.
-d9af389d: 在卡面列表中选择<b>自定义</b>。
+# say: The <b>Card faces</b> list chooses <b>Classic</b> or <b>Updated Design</b>. Hover over the card's picture to read
+89a27255: <b>卡面</b>列表可选择<b>经典</b>或<b>更新设计</b>。将鼠标悬停在卡的
 
-# say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
-a40b568d: 选择<b>自定义</b>后，只勾选<b>召唤预备队</b>，然后按<b>完成</b>。
+# say: the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+45c6e39c: 图片上，可阅读所选卡面：更新设计用黄色标出改动的文字。规则以使用中的
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: 卡面为准，无论在对局中还是机器人的打法中。
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: 在卡面列表中选择<b>更新设计</b>。
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: 把列表改回<b>经典</b>，然后按<b>完成</b>。每场战役开始时使用模块
+
+# say: Settings.
+613d8728: 设置中的卡面。
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
 23591df2: 卡面列表在卡牌栏中，位于命令卡牌堆列表下方。
 
-# success: Classic, Updated Design or your own mix: the cards play as their faces say.
-b8829cfb: 经典、更新设计或你自己的组合：卡牌按其卡面所写执行。
+# success: You can play the designer's updated Call Forward Reserves in any battle with Generals, Marshals &amp; Tacticians.
+3188dedb: 你可以在任何使用 Generals, Marshals &amp; Tacticians 的战役中使用设计者更新的召唤预备队。

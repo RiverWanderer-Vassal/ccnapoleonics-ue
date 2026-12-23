@@ -1,34 +1,46 @@
 # Lesson faces-02 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
-# title: The designer's updated Tactician cards
-5b4ff218: デザイナーによる戦術家カードの改訂
+# title: The designer's updated Call Forward Reserves card
+fa262990: デザイナーによる予備兵力の招集カードの改訂
 
 # rules: Using the module: variants and options
 ab02aa18: モジュールの使い方：バリアントとオプション
 
-# say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
-506655db: Richard Borgは、Generals, Marshals &amp; Tacticiansの戦術家カード2枚の改訂も提案しています：
+# say: Richard Borg, the designer, has proposed an update to the <b>Call Forward Reserves</b> Tactician card. The module plays it
+8193785a: デザイナーのRichard Borgが、<b>予備兵力の招集</b>戦術家カードの改訂を提案しています。
 
-# say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
-ca2fedda: <b>補給不足</b>と<b>予備兵力の招集</b>です。好きな戦闘を選んでください。
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: モジュールは、別に選ばない限り発売時のままでプレイします。好きな戦闘を選んでください。
 
 # todo: Click a battle in the list.
 8b895820: リストの戦闘をクリックしてください。
 
-# say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
-a91b71d7: <b>カードの面</b>リストの<b>改訂デザイン</b>は、新しい面を持つカードをすべて改訂します。<b>カスタム</b>なら
+# say: The card belongs to the Generals, Marshals &amp; Tacticians deck, so the choice of faces comes with that deck.
+152a87d0: このカードはGenerals, Marshals &amp; Tacticiansのデッキに含まれるので、面の選択もそのデッキとともに現れます。
 
-# say: you tick the ones you want. Hover over a card's picture to read either face.
-d09d06f8: 好きなカードにチェックを入れられます。カードの絵にマウスを重ねると、どちらの面も読めます。
+# todo: Choose <b>Generals, Marshals &amp; Tacticians</b> in the Command deck list.
+38514f3f: 命令カードデッキリストで<b>Generals, Marshals &amp; Tacticians</b>を選んでください。
 
-# todo: Choose <b>Custom</b> in the Card faces list.
-d9af389d: カードの面リストで<b>カスタム</b>を選んでください。
+# say: The <b>Card faces</b> list chooses <b>Classic</b> or <b>Updated Design</b>. Hover over the card's picture to read
+89a27255: <b>カードの面</b>リストで、<b>クラシック</b>か<b>改訂デザイン</b>を選びます。
 
-# say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
-a40b568d: <b>カスタム</b>で<b>予備兵力の招集</b>だけにチェックを入れ、<b>終了</b>を押してください。
+# say: the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+45c6e39c: カードの絵にマウスを重ねると、選んだ面が読めます：改訂デザインでは変わった文言が黄色で示されます。
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: ルールは、ゲームでもボットのプレイでも、使用中の面に従います。
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: カードの面リストで<b>改訂デザイン</b>を選んでください。
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: リストを<b>クラシック</b>に戻し、<b>終了</b>を押してください。各戦闘は、モジュールの
+
+# say: Settings.
+613d8728: 設定で選んだ面で始まります。
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
 23591df2: カードの面リストは、「カード」欄の「命令カードデッキ」リストの下にあります。
 
-# success: Classic, Updated Design or your own mix: the cards play as their faces say.
-b8829cfb: クラシック、改訂デザイン、自分好みの組み合わせ：カードはその面のとおりにプレイされます。
+# success: You can play the designer's updated Call Forward Reserves in any battle with Generals, Marshals &amp; Tacticians.
+3188dedb: デザイナーによる改訂版の予備兵力の招集を、Generals, Marshals &amp; Tacticiansを使うどの戦闘でもプレイできます。

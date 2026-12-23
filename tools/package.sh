@@ -88,6 +88,9 @@ cp $ROOT/art_extra/* $ROOT/build/vmod/art/ 2>/dev/null || true
 for x in wav mp3 ogg; do mv $ROOT/build/vmod/art/*.$x $ROOT/build/vmod/sounds/ 2>/dev/null || true; done
 [ -n "$PUB" ] && rm -f $ROOT/build/vmod/art/fig_* $ROOT/build/vmod/art/avatar_*
 [ -z "$DAYS" ] && rm -f $ROOT/build/vmod/art/alpha12_*   # the 12 Days banner ships only in the days alpha
+# the designer's Short Supply faces are withdrawn for now (Mark, 23 Dec 2026: "not in the public domain";
+# ccnue.engine.Game.WITHDRAWN_FACES): their pictures stay out of the module (their wording: tools/i18n/write_props.py)
+[ "${DESIGNER_SHORT_SUPPLY:-0}" = 1 ] || rm -f $ROOT/build/vmod/art/card_SHORT_SUPPLY_updated.* $ROOT/build/vmod/art/tac_SHORT_SUPPLY.* $ROOT/build/vmod/art/tac_SHORT_SUPPLY_blank.*
 [ -n "$GUEST" ] && rm -f $ROOT/build/vmod/art/box_*   # no box covers in the Guest (data only: GmtBoxes stays)
 # no GMT rule book, playbook or CDG Solo System PDF in any build (GMT's Fan Creation Policy; Mark, 12 Dec 2026): Help ›
 # Rules opens GMT's published copies

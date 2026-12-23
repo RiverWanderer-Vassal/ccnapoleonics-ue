@@ -3890,7 +3890,7 @@ public final class GamePanel extends JPanel {
    *  "Icons, Tactician card icons included, stay in scale with the buttons"). */
   JButton spend(JButton b, Tactician t) {
     if (t == null || classicLook || ccue.ui.PromptKit.role(b) == null) return b;
-    BufferedImage im = CardFaces.tactician(t.name(), false);
+    BufferedImage im = CardFaces.tactician(t);   // the face in play
     b.setIcon(im == null ? null : ccue.ui.PromptKit.picture(im));
     ccue.ui.PromptKit.setRole(b, ccue.ui.PromptKit.Role.OPTIONAL, false);
     return b;

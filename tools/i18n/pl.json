@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "Strony kart:",
  "ui.browser.faces.updated": "Nowy projekt",
  "ui.browser.faces.classic": "Klasyczna",
- "ui.browser.facesTip": "Klasyczna: karty jak wydano, z doprecyzowanym brzmieniem. Nowy projekt: zaktualizowane znaczenie proponowane przez autora. Różnią się tylko „Braki w zaopatrzeniu” i „Wezwanie odwodów”; zasady stosują używaną stronę.",
+ "ui.browser.facesTip": "Klasyczna: karty jak wydano, z doprecyzowanym brzmieniem. Nowy projekt: zaktualizowane znaczenie proponowane przez autora. Różni się tylko „Wezwanie odwodów” (Generals, Marshals & Tacticians); zasady stosują używaną stronę.",
  "ui.browser.swap": "Druga strona dla:",
  "ui.browser.swapTip": "Zaznaczona: karta zmodyfikowana przez Richarda Borga. Niezaznaczona: karta klasyczna.",
  "ui.browser.swap.SHORT_SUPPLY": "Braki w zaopatrzeniu",

@@ -1,34 +1,46 @@
 # Lesson faces-02 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
-# title: The designer's updated Tactician cards
-5b4ff218: 디자이너의 개정판 전술가 카드
+# title: The designer's updated Call Forward Reserves card
+fa262990: 디자이너의 개정판 예비대 호출 카드
 
 # rules: Using the module: variants and options
 ab02aa18: 모듈 사용법: 변형과 옵션
 
-# say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
-506655db: Richard Borg는 Generals, Marshals &amp; Tacticians의 전술가 카드 두 장도 개정안을 내놓았습니다.
+# say: Richard Borg, the designer, has proposed an update to the <b>Call Forward Reserves</b> Tactician card. The module plays it
+8193785a: 디자이너 Richard Borg가 <b>예비대 호출</b> 전술가 카드의 개정안을 내놓았습니다. 모듈은 따로 고르지 않으면
 
-# say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
-ca2fedda: <b>보급 부족</b>과 <b>예비대 호출</b>입니다. 아무 전투나 고르십시오.
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: 출간된 그대로 플레이합니다. 아무 전투나 고르십시오.
 
 # todo: Click a battle in the list.
 8b895820: 목록에서 전투를 클릭하십시오.
 
-# say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
-a91b71d7: <b>카드 면</b> 목록의 <b>개정 디자인</b>은 새 면이 있는 카드를 모두 바꿉니다. <b>사용자 지정</b>에서는
+# say: The card belongs to the Generals, Marshals &amp; Tacticians deck, so the choice of faces comes with that deck.
+152a87d0: 이 카드는 Generals, Marshals &amp; Tacticians 덱에 들어 있으므로, 면 선택도 그 덱과 함께 나옵니다.
 
-# say: you tick the ones you want. Hover over a card's picture to read either face.
-d09d06f8: 원하는 카드를 체크할 수 있습니다. 카드 그림에 마우스를 올리면 두 면을 모두 읽을 수 있습니다.
+# todo: Choose <b>Generals, Marshals &amp; Tacticians</b> in the Command deck list.
+38514f3f: 명령 카드 덱 목록에서 <b>Generals, Marshals &amp; Tacticians</b>를 고르십시오.
 
-# todo: Choose <b>Custom</b> in the Card faces list.
-d9af389d: 카드 면 목록에서 <b>사용자 지정</b>을 고르십시오.
+# say: The <b>Card faces</b> list chooses <b>Classic</b> or <b>Updated Design</b>. Hover over the card's picture to read
+89a27255: <b>카드 면</b> 목록에서 <b>클래식</b>이나 <b>개정 디자인</b>을 고릅니다. 카드 그림에
 
-# say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
-a40b568d: <b>사용자 지정</b>에서 <b>예비대 호출</b>만 체크한 다음 <b>완료</b>를 누르십시오.
+# say: the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+45c6e39c: 마우스를 올려 선택한 면을 읽어 보십시오. 개정 디자인은 바뀐 문구를 노란색으로 표시합니다. 규칙은 게임에서도
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: 봇의 플레이에서도 사용 중인 면을 따릅니다.
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: 카드 면 목록에서 <b>개정 디자인</b>을 고르십시오.
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: 목록을 다시 <b>클래식</b>으로 바꾼 다음 <b>완료</b>를 누르십시오. 각 전투는 모듈의
+
+# say: Settings.
+613d8728: 설정에 있는 카드 면으로 시작합니다.
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
 23591df2: 카드 면 목록은 카드 상자의 명령 카드 덱 목록 아래에 있습니다.
 
-# success: Classic, Updated Design or your own mix: the cards play as their faces say.
-b8829cfb: 클래식, 개정 디자인, 또는 직접 섞은 조합: 카드는 앞면에 적힌 대로 작동합니다.
+# success: You can play the designer's updated Call Forward Reserves in any battle with Generals, Marshals &amp; Tacticians.
+3188dedb: 이제 Generals, Marshals &amp; Tacticians를 쓰는 어떤 전투에서든 디자이너의 개정판 예비대 호출을 플레이할 수 있습니다.
