@@ -1357,7 +1357,17 @@ public final class ScenarioBrowser extends JPanel {
   /** A FlowLayout whose preferred height counts the lines it wraps onto (FlowLayout's own assumes one line). */
   static final class WrapLayout extends FlowLayout {
     WrapLayout(int align, int h, int v) { super(align, h, v); }
-    @Override public Dimension preferredLayoutSize(Container t) { return size(t, true); }
+    @Override public Dimension preferredLayoutSize(Container t) { Dimension d = size(t, true); asked.put(t, d); return d; }
+    /** The height each container was last given, worked out at the width it had then. */
+    private final java.util.Map<Container, Dimension> asked = new java.util.WeakHashMap<>();
+    /** The parent asks for the height before it sets the new width, so a row laid out narrow kept its narrow height
+     *  (Mark, 23 Dec 2026: empty space under the browser's buttons after the window grew). Once laid out at its own
+     *  width, ask again if the rows came out differently; settles at once, as the second answer is the same. */
+    @Override public void layoutContainer(Container t) {
+      super.layoutContainer(t);
+      Dimension was = asked.get(t);
+      if (was != null && !size(t, true).equals(was)) { asked.remove(t); SwingUtilities.invokeLater(() -> { t.invalidate(); if (t instanceof JComponent) ((JComponent) t).revalidate(); else t.validate(); }); }
+    }
     @Override public Dimension minimumLayoutSize(Container t) { Dimension d = size(t, false); d.width -= getHgap() + 1; return d; }
     Dimension size(Container t, boolean pref) {
       synchronized (t.getTreeLock()) {
