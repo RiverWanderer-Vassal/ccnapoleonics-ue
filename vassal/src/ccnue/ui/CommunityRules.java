@@ -52,7 +52,7 @@ public final class CommunityRules {
       new RuleSet("squares", l("SQUARE_ADJ"), "", "crule_borodino-4.jpg")));
 
   /** The unit types each army variant changes (as the browser offers them). */
-  static final List<String> LATE_WAR_TYPES = Arrays.asList("LN", "LT", "GR", "MI", "LC", "CU", "HC"), SUVOROV_TYPES = Arrays.asList("LN", "LT", "MI");
+  static final List<String> LATE_WAR_TYPES = Arrays.asList("LN", "LT", "GR", "MI", "LC", "CU", "HC"), SUVOROV_TYPES = Arrays.asList("LN", "LT", "GLT", "GG", "MI");   // every type the variant changes (Types.VARIANTS): Austerlitz, Russian Guardsmen has only Guard infantry
 
   /** The Community options this battle can be played with, as the browser offers them. */
   public static Set<String> options(Scenario s) {

@@ -21,8 +21,8 @@ fb645a1a: Los franceses han movido primero: su caballería pesada carga contra t
 # say: there. Press <b>Form square</b>.
 edc029c0: en ella. Pulsa <b>Formar cuadro</b>.
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: La ficha queda en tu registro de cuadros, donde iría una carta de mando; vuelve cuando la unidad deshace el
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: La ficha redonda de Masa de batallón va con la unidad, en lugar de un marcador de cuadro: ninguna carta va a tu registro de cuadros, y la barra de arriba cuenta una ficha menos. Vuelve cuando la unidad deshace el
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: cuadro. La unidad en cuadro replica primero, y la caballería tira menos dados.

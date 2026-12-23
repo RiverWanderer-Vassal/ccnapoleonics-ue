@@ -2508,5 +2508,5 @@ public final class ScenarioBrowser extends JPanel {
     detailsBody = sb.toString(); showDetails();
   }
   /** The unit types each army variant changes (Types: the Late War units; Suvorov per Mark, 22 Nov 2026). */
-  static final List<String> LATE_WAR_TYPES = Arrays.asList("LN", "LT", "GR", "MI", "LC", "CU", "HC"), SUVOROV_TYPES = Arrays.asList("LN", "LT", "MI");
+  static final List<String> LATE_WAR_TYPES = Arrays.asList("LN", "LT", "GR", "MI", "LC", "CU", "HC"), SUVOROV_TYPES = Arrays.asList("LN", "LT", "GLT", "GG", "MI");   // every type the variant changes (Types.VARIANTS): Austerlitz, Russian Guardsmen has only Guard infantry
 }

@@ -21,8 +21,8 @@ fb645a1a: Frankrig rykkede først: dets tunge kavaleri angriber dit linjeinfante
 # say: there. Press <b>Form square</b>.
 edc029c0: der. Tryk på <b>Dan karré</b>.
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: Markøren står på dit karréspor, hvor et kommandokort ellers ville ligge; den kommer tilbage, når enheden forlader
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: Den runde bataljonsmasse-markør lægges på enheden i stedet for en karrémarkør: intet kort går til dit karréspor, og bjælken ovenover tæller én markør mindre. Den kommer tilbage, når enheden forlader
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: karréen. Enheden i karré slår tilbage først, og kavaleriet slår færre terninger.

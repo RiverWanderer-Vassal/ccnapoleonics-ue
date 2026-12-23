@@ -21,8 +21,8 @@ fb645a1a: フランス軍が先攻です：その重騎兵が自分の戦列歩�
 # say: there. Press <b>Form square</b>.
 edc029c0: そのまま残ります。<b>方陣を組む</b>を押してください。
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: マーカーは、命令カードが置かれるはずの方陣トラックに置かれます。ユニットが方陣を解くと
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: 丸い大隊密集隊形マーカーは、方陣マーカーの代わりにユニットに置かれます。方陣トラックにカードは置かれず、上のバーのマーカー数が1つ減ります。ユニットが方陣を解くと
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: 戻ってきます。方陣のユニットは先に反撃し、騎兵が振るダイスは少なくなります。

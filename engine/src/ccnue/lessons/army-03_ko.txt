@@ -21,8 +21,8 @@ fb645a1a: 프랑스군이 먼저 움직였습니다. 프랑스 중기병이 아�
 # say: there. Press <b>Form square</b>.
 edc029c0: 그대로 남습니다. <b>방진 형성</b>을 누르십시오.
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: 마커는 명령 카드가 갈 자리인 방진 트랙에 놓이며, 부대가 방진을 풀면
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: 둥근 대대 밀집 대형 마커는 방진 마커 대신 부대에 놓입니다. 방진 트랙에는 카드가 가지 않고, 위쪽 막대의 마커 수가 하나 줄어듭니다. 부대가 방진을 풀면
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: 돌아옵니다. 방진 상태의 부대가 먼저 응전하고, 기병은 주사위를 더 적게 굴립니다.

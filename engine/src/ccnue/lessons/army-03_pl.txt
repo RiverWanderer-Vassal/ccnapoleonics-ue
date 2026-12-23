@@ -21,8 +21,8 @@ fb645a1a: Francuzi ruszyli pierwsi: ich ciężka kawaleria szarżuje na twoją p
 # say: there. Press <b>Form square</b>.
 edc029c0: zostaje. Naciśnij <b>Sformuj czworobok</b>.
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: Żeton stoi na twoim torze czworoboków, tam gdzie trafiłaby karta rozkazu; wraca, gdy jednostka wyjdzie
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: Okrągły żeton Masy batalionowej trafia na jednostkę zamiast znacznika czworoboku: żadna karta nie idzie na twój tor czworoboków, a pasek u góry liczy o jeden żeton mniej. Wraca, gdy jednostka wyjdzie
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: z czworoboku. Jednostka w czworoboku wyprowadza kontruderzenie pierwsza, a kawaleria rzuca mniejszą liczbą kości.

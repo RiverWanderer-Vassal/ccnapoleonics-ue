@@ -38,7 +38,7 @@ say: The French moved first: their Heavy Cavalry charges your Line Infantry. Bef
 say: <b>Form square</b>: for Austrian Line Infantry it takes a Battalion Mass counter, and every card in your hand stays
 say: there. Press <b>Form square</b>.
 do: RESPOND|SQUARE
-done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
+done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
 done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 
 step:

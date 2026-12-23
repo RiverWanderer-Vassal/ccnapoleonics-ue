@@ -21,8 +21,8 @@ fb645a1a: 法军先行动：他们的重骑兵冲向你的战列步兵。在他�
 # say: there. Press <b>Form square</b>.
 edc029c0: 手中。按<b>结成方阵</b>。
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: 标记放在你的方阵记录条上，即原本放命令卡的位置；部队解除方阵时，标记
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: 圆形的营密集阵标记放在部队上，代替方阵标记：没有卡牌进入你的方阵记录条，上方栏的标记数减少一个。部队解除方阵时，标记
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: 会回来。方阵中的部队先反击，骑兵掷的骰子也更少。

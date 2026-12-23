@@ -21,8 +21,8 @@ fb645a1a: I Francesi hanno mosso per primi: la loro cavalleria pesante carica la
 # say: there. Press <b>Form square</b>.
 edc029c0: lì. Premi <b>Formare il quadrato</b>.
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: Il segnalino è sul tuo tracciato dei quadrati, dove andrebbe una carta Comando; torna quando l'unità lascia
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: Il segnalino rotondo Massa di battaglione va sull'unità, al posto di un segnalino di quadrato: nessuna carta va sul tuo tracciato dei quadrati, e la barra in alto conta un segnalino in meno. Torna quando l'unità lascia
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: il quadrato. L'unità in quadrato risponde al combattimento per prima, e la cavalleria tira meno dadi.

@@ -21,8 +21,8 @@ fb645a1a: Die Franzosen haben zuerst gezogen: Ihre Schwere Kavallerie greift dei
 # say: there. Press <b>Form square</b>.
 edc029c0: Hand. Drücke <b>Karree bilden</b>.
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: Der Marker steht auf deiner Karree-Leiste, wo sonst eine Befehlskarte läge; er kehrt zurück, wenn die Einheit das Karree
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: Der runde Bataillonsmasse-Marker kommt zur Einheit, anstelle eines Karree-Markers: Keine Karte geht auf deine Karree-Leiste, und die Leiste oben zählt einen Marker weniger. Er kehrt zurück, wenn die Einheit das Karree
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: auflöst. Die Einheit im Karree schlägt zuerst zurück, und die Kavallerie würfelt mit weniger Würfeln.
