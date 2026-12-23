@@ -1,5 +1,630 @@
 Commands & Colors: Napoleonics - Ultimate Edition for Vassal (CCN UE), the rules-enforced Vassal module. This file is a source for the "using the module" notebook: questions about the module itself (menus, buttons, options, online play, the computer player, films and reports). Questions about the game's rules belong to the rules notebook.
 
+0.1.498 (23 Dec 2026) - Changed words marked on the words themselves
+- Scenario browser, Card faces: hovering the updated Call Forward Reserves card in another language marks the changed
+  words on that language's own wording; the yellow marks had been placed where the English words sit (Mark: "the
+  differences highlighting doesn't fully align to the actual new words"). English keeps its marks on the card's scan.
+
+0.1.497 (23 Dec 2026) - The designer's Short Supply faces withdrawn for now
+- The designer's updated Short Supply faces, the base game Command card and the Tactician card, are withdrawn for now
+  (Mark: "hide them from use for now"): both Short Supply cards play as published in every new game, the Card faces
+  list no longer offers them, and the module no longer carries their pictures or wording. With the base deck there is
+  no Card faces list; with Generals, Marshals & Tacticians it chooses the Call Forward Reserves face only. A game saved
+  before plays on as it was.
+- Lessons: Day 1's lesson on the updated Short Supply card is withdrawn with it; Day 6's lesson now teaches the
+  updated Call Forward Reserves card on its own (choose the Generals, Marshals & Tacticians deck, then the face).
+- The button that plays a Tactician card shows the card's face in play (Call Forward Reserves showed its updated face
+  in a Classic game).
+
+0.1.496 (23 Dec 2026) - The Christmas banner in your language; the whole translation review
+- 12 Days banner: the credits, the Module trial link and the picture notes in the player's language, the dates written
+  the language's way; each line shrinks to fit (Japanese, Korean and Chinese in a font that has their letters).
+- Translations: the line-by-line review of every text in 10 languages (prompts, set-up, options, logs, browser tips,
+  game terms as on the cards), and the lessons on the same words.
+- On macOS 13 and later the English texts name the module's Settings as its menu does (Preferences elsewhere).
+
+0.1.495 (23 Dec 2026) - The scenario browser fills its space; scenario text for Days 5 to 11
+- Scenario browser: no empty band under the Tutorial, Objectives… buttons after the window grows, so the map and the
+  special rules get their room again (Mark spotted it in 0.1.494).
+- Scenario text in 10 languages for the battles of Days 5 to 11, with corrections to Days 2 to 5 (FG01 and MM11 rules,
+  BH04 rule 1, MD07's own historical background).
+- 12 Days: two battles a day (Mark: "I expected 2 per day more or less"): Days 1-6 a game box and a Community battle;
+  Day 7 Waterloo Epic beside Expansion 6; Day 8 a Grand Battle and a Community battle; Days 9-12 Community battles, one
+  designer each.
+- Translations: the agreed forms of address (German du, Italian tu, Spanish tú, Dutch je), French "hex" everywhere and
+  one word for each game term, in the module and the lessons.
+
+0.1.494 (22 Dec 2026) - Lessons in your language; the answers in one fixed spot; the game's questions are hard to miss
+- Lessons in the module's language (Mark: "given that we are headlining multi-language support, lessons in the selected
+  language are pretty important"): all 66 lessons in Danish, German, Spanish, French, Italian,
+  Japanese, Korean, Dutch, Polish and Chinese. A lesson, or a line of one, not yet translated shows in English.
+- 110 texts that showed in English in every language are now translated: the 12 Days window, Discord sign-in,
+  Report an issue and feedback, the computer opponent's step bar and the roll preview. The build now fails if a
+  language lacks a text.
+- Translations: game terms that could mislead are fixed in 10 languages (battle back no longer named after the
+  Counter-Attack card, Tactician cards named by their translated titles in prompts, one name each for the Command and
+  Scout cards).
+- German: Befehlskarte for the Command card everywhere (Mark).
+- Inspired Tacticians lesson: it names the button as it reads, No Tactician card.
+- Scenario text in 10 languages for Days 1 to 4 (Maida, Day 2 and later battles' names, rules and history).
+- 12 Days: the module's words can come from the server with the lessons (i18n/ccnue_<lang>.properties in lessons.zip,
+  made for this module), so later days' scenario text and translation fixes reach testers without a new module.
+- Core v0.112.1 (released): with no internet the 12 Days window's heading says the server can't be reached (with
+  Refresh), not the checking line above it; that line now reads "Initialising…" in every language.
+- Tutorial: a Christmas Eve lesson the server counts as done is ticked on any computer, not only where it was played.
+- Settings: the What I've changed… button opens its window again (it opened hidden behind Settings).
+- The answers in one fixed spot (Updated look; Mark: "yes buttons should be in fixed locations"): the question strip
+  runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
+  button) always last, and the strip's height never changes in a game, so the battlefield never moves. A long question
+  is set a little smaller to stay in two lines. A red button just arrived in that spot ignores presses for half a second,
+  so a double click on the step before can't give something up. The Classic Vassal look is unchanged.
+- Settings, Game Display: "Answer buttons in the question strip", On the right (default) or On the left (left-handed),
+  which puts the way on first at the strip's left end.
+- Scout: the two cards are name buttons with a small face (the whole card on hover). French prompts lose their side
+  name like the other languages.
+- When the game stops for your answer (an attack on your unit, battle back, a Leader check, a retreat, take ground, the
+  end of your turn, or your turn passed over by the other player), the cream strip's edge pulses gold, then stays gold
+  until you answer: three pulses in your first 5 games, one after. Settings: "Draw my eye to the game's questions" (Yes,
+  strongly in my first games / Yes, always strongly / No). Nothing changes size (Marc: "once you get used to checking
+  the top bar"; issue #158).
+- Continue is the green button when it is the only way on (a defender with no reaction to make).
+- Ctrl+J (and F8) in a lesson's own window now opens the comment box. Before, the lesson's small battlefield took the
+  key and nothing seemed to happen (Allan).
+- Scenario browser: the filter labels (Search, Group by, Length, Balance, Special rules) are sized from their own text,
+  so they are no longer cut off with larger fonts or in other languages (Allan: "Group by" read "Group").
+- A battle of Day 1 seen before Christmas Eve's lessons are done now says it opens once those lessons are finished,
+  rather than after a game of the day before (Allan, 11 languages).
+- Cards and orders lesson: the click-through step says plainly that one click ends the ordering and picks the unit
+  up to move (Allan).
+- Scenario browser: on a large screen the facts under the armies (Victory, historical winner, commandsandcolors.net's
+  figures) are shown whole, the map giving up a little height (at most a tenth); laptop screens are unchanged (Allan).
+- The card shown ahead of the prompt when a card is clicked is sharp on screens scaled to 150% or 200% (Allan: "slight
+  pixelation on the cards when clicked"). Same size as before.
+
+0.1.491 (22 Dec 2026) - Finished games count in the 12 Days; a square no longer stops the orders being given for you
+- 12 Days: a finished game now counts as soon as it ends. Before, it counted only if Score… was pressed in the game-over
+  prompt (Marc: two Roliça games finished, "it still says i need to play one more game"). Opening a saved game that has
+  already finished counts it too, so games finished on earlier builds count once opened again. A game that cannot be
+  counted yet (offline, not signed in with Discord, or its day not open yet) is kept and sent again at every start
+  and after signing in, until it counts.
+- When every unit the card can order fits it, they are ordered for you even if one is in square (issue #157, Marc:
+  Assault Right Flank with four cards and four units on the right, one in square). If a spare order would let the
+  square's Leader leave it, the orders stay open for you to choose. New games, and games in progress from the next turn
+  when they take the newer rule handling.
+- A comment reported on the issue tracker (F8) now carries the game's moves so far, as a problem report does, besides
+  the picture of the battlefield, so it can be replayed at once (Mark: reports should carry the game).
+- 12 Days: when no day is open yet, the top of the window names the next day you have not done, never one you finished
+  early with a code (core v0.112.0).
+
+0.1.490 (22 Dec 2026) - Readable cards on big screens; lessons that never refuse the obvious next move
+- The hand column starts wider on a big screen (about 190 px on a 4K screen, as before on a laptop) and its cards grow in
+  height with it, keeping their shape; a full hand still fits, each title showing. The width you drag it to is kept for
+  each set of screens you use, with the chat place and the hand layout (Mark: "per screen setup"; issue #155).
+- Make yourself at home says how to widen the card column.
+- Lessons: doing what the next step asks before pressing Next now moves the lesson on instead of being refused (issue
+  #152: the battle back's Continue); the card faces lessons finish when you set the list back to Classic or tick a card
+  in Custom (issue #154).
+
+0.1.489 (22 Dec 2026) - Setting up the 12 Days: what testers found
+- A code accepted says so at the top of the 12 Days window: which days it opens early and until when; those days say
+  "early" on their tile, and the code box closes (Marc: "no obvious sign that it worked").
+- The 12 Days window waits until the test notice and the Quick setup of a new install are done, instead of opening over
+  them (Marc had to close it, finish the setup and start again).
+- Sign in with Discord carries on by itself: once you approve in the browser, the window shows "Signed in with Discord
+  as ..." and closes; no button to press. Before you start it says the sign-in page opens in your web browser, not the
+  Discord app, and that Discord's QR code login from the phone app saves typing a password.
+- Lessons: in Moving your units, a unit moved before pressing Next no longer jumps back; the first step says Press Next
+  (issue #151).
+- Lessons: the updated Short Supply card's picture shows the face chosen on hover: Classic the published card,
+  Updated Design the new one with its changed words marked (issue #153: both looked the same).
+
+0.1.488 (22 Dec 2026) - Squares hold with the first Community rules; battles' own notes beside their rules
+- Squares hold against cavalry fits any battle, so it is named only beside a battle's other Community rules, and its
+  12 Days lesson moves to Day 2 with the Spanish Late War variant (Mark: "show this with the first community rules
+  (Spanish exp)").
+- The Community rules window shows a battle's own notes beside its Community rules (Borodino, Waterloo, Inspired
+  Tacticians): a Battle notes tab, and the battle's page on commandsandcolors.net from the player aid (Mark: "Scenarios
+  all have battle notes in the module and - last resort - on C&C .net").
+
+0.1.487 (22 Dec 2026) - Paper Strength marker; round counters at their true size
+- Paper Strength (Mark: "the PS block is just an extra block. The unit needs to be marked with a PS marker"): a Russian
+  unit that gets its missing fourth block (Mother Russia, a Paper Strength upgrade, the scenario) has an ordinary block
+  and carries the round Paper Strength counter, so you can see it may be restored to four blocks, not three. With the
+  Suvorov variant the same counter marks the Line and Light Infantry with the extra melee or ranged combat die (it
+  replaces the small "PS" box). The battle log says "gains its missing block" and "takes the Paper Strength marker".
+- The Mother Russia lesson no longer says the extra block is lost first or worth no Victory Banner: it never was.
+- The counter lies flat on the board, out of the way: in a clear spot of the unit's hex where it shows whole, beside a
+  Square counter, never behind a block; in perspective when the battlefield is tilted (Conscript counters too).
+- Round counters at GMT's 3/4" size (Mark: "the conscript counter, Spanish Guerilla and Battalion Mass are all the same
+  size of the PS counter ... as is the +1 counter for Iconic Austrian Commander"): Conscript, Paper Strength, Battalion
+  Mass, Guerrilla and the Archduke's Hungarian +1, which is now a round counter placed like the others.
+
+0.1.486 (22 Dec 2026) - Community rules named and readable
+- Choosing a battle in the scenario browser (not in a lesson) names the Community rules it can add, e.g. The Grumblers
+  where the French field the Old Guard, the Spanish Late War and Russian Suvorov variants, Dispatches, the Borodino and
+  Waterloo battle notes, Inspired Tacticians, each with "Read the rules" (Mark: "The rules for these need to be
+  accessible too, not just in the rules engine and a tooltip"). Community rules… › Read the rules… opens them too.
+- The Community rules window: a tab per rule set, a player aid in your language first, then the original pages as
+  their author published them (Mark Benson's The Grumblers 1.0, the Suvorov Variant 1.1 with its Army Reference Card,
+  the Borodino Battle Notes 3.1, Dispatches, the Inspired Tacticians Quatre Bras taster; the Spanish Late War Army
+  Reference Card). The Waterloo notes have the player aid only.
+- During a game: More… › Community rules… and a Community rules tab in the Player aids, for the rules in play.
+- Lessons (merged as #149): "Make yourself at home" opens Cards and orders; a tick box in the coach keeps a display
+  setting shown in a lesson (section lines, hover cards) as your own for every game; the alpha introduction is shorter.
+
+0.1.485 (22 Dec 2026) - Bernabotte; the key designers' most played battles
+- The computer opponent is called Bernabotte, after Marshal Bernadotte (Mark: "I like Bernabotte"), in every language,
+  the scenario browser, Quick setup, Settings, Start here, the 12 Days window, Discord and the game folders' names.
+  Games, logs and saves from before carry on as they were: nothing reads the name back.
+- 12 Days: the key Community designers' most played battles (Mark: "show casing the most popular ... scenarios for key
+  designers"): Day 4 Jemappes (Mark McGilchrist) for Hohenlinden; Day 9 Fleurus (Guillaume Gleize) for Venta del Pozo;
+  Day 12 adds Waterloo Epic (Guillaume Gleize) beside Quatre Bras: 39 battles.
+
+0.1.484 (22 Dec 2026) - Play Epic v4 opponents
+- Join › Legacy (Epic v4): play an Epic v4 (4.0.8) player in a Vassal room the way you play a v4.2.11 player (Mark:
+  "i will need an epicv4 interface. work on that."). Two-player Epic battles; Grand Battles come later. Host an Epic
+  v4 game, play in an Epic v4 room someone else opened, or rejoin with your game. The hidden v4 player plays your steps
+  in the Epic v4 game; you see the v4 player's steps on the battlefield.
+- Before the deal, each side makes its own Mother Russia rolls and choices (the C&C.net FAQ: roll before drawing
+  Command cards): yours on the battlefield, then Draw your cards sends them into the v4 game; the v4 player's are read
+  from the room. Napoleon's deal discard (Iconic) is waited for before the first card.
+- Epic v4 games read from their logs: Courier Rack, two cards a turn, March Move stars, Élan's turn end, Counter-attack
+  copies (their end-of-turn actions as in standard games: Mark, 22 Dec 2026), Iron Will, Mother Russia counters and
+  Cossacks, Garrisons, Iconic Commanders as the game's Scenario Options set them.
+- UE games export to Epic v4 logs (Tools), for the v4 player to replay.
+
+0.1.483 (22 Dec 2026) - 12 Days: F8 holds the clocks; Ctrl/Cmd+J comments; shorter lessons
+- F8 holds the clocks in every look, as in v4 and v5 (Mark: "F8 for hold the clock, like in v4 / v5"); the next action
+  starts them again against the side the game waits on. A comment on the last action is now Ctrl/Cmd+J (also the
+  speech bubble and More…; Shift+F8 still works), and Ctrl/Cmd+J opens Feedback… in the scenario browser and the
+  lessons (F8 needs Fn on many keyboards; Ctrl/Cmd+J is free in every C&C module, classic and UE).
+- Translation: the Feedback… and Report an issue… category is called just that, and is offered only when the module is
+  in another language (Mark: "English is definitive"). The report records the language by itself.
+- Shorter lesson wording (Mark: "check for similar over verbose lesson material"): the Christmas Eve lessons, the
+  designer's updated cards and a battle's own options; the lessons point to the buttons first and no longer mention
+  GitHub. The army variants lesson is split: Late War Spanish on Day 2, Suvorov Russians on Day 3 (Mark: "hold
+  mentiond of Suvorov until the Russian expansion!").
+- The designer's updated cards: Day 1 teaches the Short Supply Command card only; Day 6 (Generals, Marshals &
+  Tacticians) has a new lesson for the two updated Tactician cards and Custom (Mark: "In base game - do this for
+  Command card short Supply only. Revisit for exp 5").
+- Lesson texts from the server are used only when written for this version or later, so an older set never covers
+  the module's own.
+
+0.1.482 (22 Dec 2026) - 12 Days: variants on the day they start to matter
+- Each variant's lesson now comes on the day it starts to matter (Mark: "introduce variants along with the actual place
+  they start to matter.... eg. Designer update to short supply Command card is in base game (day 1) Inspired
+  Tacticians can wait untl the end"): the designer's updated cards and robust squares on Day 1, the Late War Spanish
+  and Suvorov Russians on Day 2; Inspired Tacticians stays on Day 12. Days 9-11 keep their Community battles.
+- Have a code? shows to everyone signed in, with no ccue-developer.txt needed (Mark: "I thought we reverted to enter a
+  code for everyone, at least for this test exercise"). Joining still needs no code; the service checks each code.
+
+0.1.481 (22 Dec 2026) - 12 Days: each day's tile lists its lessons
+- Each day's tile in the 12 Days window lists the lessons that day brings, under its battles, a link each (Mark: "I
+  do not see lessons available in the 12 days panel beyond christmas eve"; "for testing, i need to access them before
+  the release"). With a code (early testers, developers) every day's lessons open before the day does; a finished
+  lesson is ticked. Core v0.112.0 (taken from its branch before the tag).
+
+0.1.480 (22 Dec 2026) - 12 Days: Lessons button
+- A Lessons button beside "Anyone up for a game?" under the 12 Days banner (Mark: "I do not see lessons available in
+  the 12 days panel beyond christmas eve"; "for testing, i need to access them before the release"). It closes the
+  12 Days window and opens the lessons; with a code (early testers, developers) they are listed in the order the
+  12 Days bring them, each day under its heading, and every one runs before its day.
+
+0.1.479 (22 Dec 2026) - 12 Days: Anyone up for a game?
+- "Anyone up for a game?" at the right of the bar under the 12 Days banner (Mark: "build it now, we can always
+  disable it if there are problems"): choose an open day's battle (or any), your side and a note, and the ask is posted
+  in #anyone-up-for-a-game on the Commands & Colors Discord server with your Discord name. It comes down after two
+  hours, when someone comes into the room of the game you host, when you take it down, or when you ask again. One ask
+  every five minutes. The server can switch it off at any time: the button then goes from the window.
+
+0.1.478 (22 Dec 2026) - 12 Days: Join a game from the calendar
+- The 12 Days of Christmas window has a "Join a game" button beside Refresh: it opens the module's Join, to join
+  another player's game without going through the scenario browser (Mark: "I think we'll need a join button here").
+- The game boxes at the top of Santa's sack in the 12 Days banner open Find a copy (GMT and the other sellers), as
+  the "Napoleonics" lettering does (Mark).
+- Christmas Eve's tile names only the lessons (Christmas Eve has no battle), and Roliça is spelled as GMT spells it on
+  Day 1 too. The scenario search ignores accents: Rolica finds Roliça, Lutzen finds Lützen (core v0.111.0).
+- The banner's portrait is repainted (Mark): the Santa hat sits on his head in the painting's light, and a fuller
+  painted beard and moustache frame his face without hiding his mouth (art from tools/make_alpha12_art.py).
+
+0.1.477 (21 Dec 2026) - 12 Days: early testers, every lesson in the days' order, lesson fixes from the server
+- Early testers (Mark): with the early testers' code (Have a code?, until noon 23 Dec UK time) Christmas Eve's lessons
+  open at once, and Christmas Day's battles once they are done; after that the code ends and the real calendar applies.
+- With a code (early testers, developers), Help › Tutorial lists every lesson in the order the 12 Days bring them:
+  Christmas Eve, then each day's new lessons, then the rest under their courses. Each lesson's battle can be looked at
+  before its day; it still starts only on its day.
+- The lessons' texts come from the server when they have changed (one small file, asked once a start), so a wording
+  or step fix during the 12 Days needs no new module. A text that does not read falls back to the module's own.
+
+0.1.476 (21 Dec 2026) - End turn before the draw; Short Supply mark goes on time
+- Every new game: when a turn's play is over, its player presses End turn (draw) before the card is drawn. Until then
+  Back can still take back the last step (a Short Supply placement, a move), which a card draw never allows. The computer
+  ends its own turns at once. In Tactician deck games the end-of-turn window's "Draw and end turn" is that press, so it
+  is not asked twice. Games saved before this build play on as they were.
+- Short Supply's amber ring and tag: the Command card's (base game) goes once that turn is over; the Tactician card's
+  (played before ordering) goes once ordering starts. Before, both stayed until the unit's own side's next turn was over.
+- The Command card's own unit that was short supplied says "may not battle" on its hover card (the card's rule, already
+  enforced). GMT's Tactician Short Supply bars no unit from battling, on either face, so nothing is tracked for it.
+
+0.1.475 (21 Dec 2026) - Join a v4 game under way
+- Join › Legacy (v4) › Play in this room, on a game already under way (Mark's test reports #146, #148): the game goes on
+  from where the room's game stands: the side on turn, the Command card already on the table (the opponent's Command
+  shows as hand + 1), the hands, discard pile and banners. Before, it began again at the first turn with "your move".
+  No Draw is asked for, and Draw never deals a second hand in v4.
+- Before the battle begins (cards not yet drawn) it is nobody's move: no "your move" prompt.
+- Leave the room needs one press (#147): the window goes at once and the chat says you left and where the log is saved.
+- The room window opens at the top right of the module window, off the battlefield.
+
+0.1.474 (21 Dec 2026) - Double-click a v4 room to play in it
+- Join › Legacy (v4): double-clicking a room now plays in it (Play in this room), with the side chosen beside "Your side
+  in v4"; before, it started Watch, which puts no battle on the board (Mark's test of the alpha: "ain't happening").
+  Watch is still its own button.
+
+0.1.473 (21 Dec 2026) - 12 Days: the v4 connection for developers
+- In the 12 Days of Christmas alpha, Join's "Legacy (v4)" tab (Rejoin, Play in this room, Host a v4 game, Watch) is
+  shown only to a developer: an account that entered a developer code under Have a code? in the 12 Days window
+  (Mark, so he can test the v4 connector alongside the 12 days). Testers never see it. The full module is unchanged.
+
+0.1.472 (21 Dec 2026) - Play in a v4 player's room
+- Join › Legacy (v4) › "Play in this room": select a room a v4 player opened, choose your side beside "Your side in
+  v4" and press it. UE takes that side in the room's v4 game (it must be free), reads the battle and the Command deck
+  from it and puts the battle on your board; press Draw your cards in the room window when you are ready, as when you
+  host, and play at boardgame pace as before. Before, UE could only watch such a room (Mark's live test: the v4 player
+  hosted, and "Watch" showed no battle). "Watch" still only reads the game and lists Rules notes.
+
+0.1.471 (21 Dec 2026) - 12 Days banner: Napoleonics opens Find a copy
+- In the 12 Days of Christmas window, the "Napoleonics" lettering opens the module's Find a copy page (GMT's page and
+  the other sellers: BoardGamePrices, GeekMarket, eBay) instead of going straight to GMT's page (Mark).
+
+0.1.470 (21 Dec 2026) - Lesson: a battle's own optional rules
+- New lesson in "Variants and options": a battle's own optional rules, with Lützen's French Conscripts (Mark: "Would be
+  useful to include a scenario option example"). In the 12 Days it comes with Day 5, where Lützen opens.
+
+0.1.469 (21 Dec 2026) - v4 games: Scout draws and Short Supply
+- A Scout played by you in a v4 game no longer reports "the Scout's other card is not in the UE discard pile": the two
+  cards now come from the Scout's own choice, so a second Scout card among them, or the End turn (draw) pause, no
+  longer hides the card you put back. v4 draws the same two cards and you keep the same one.
+- Short Supply in a v4 game, at boardgame pace (each player moves their own pieces): the unit is named with v4's
+  Target counter. When you play it, UE puts the Target counter on the v4 unit for its owner to move back; when the v4
+  player plays it on one of your units, UE waits for their Target counter on it and then asks you where it goes (before,
+  UE waited for the unit to move, and the game stalled).
+- A v4 player's flag answer is read as given: UE's own "no battle back" for them (after the quiet pause) no longer
+  stands in for their answer to the flags, which made their unit retreat instead of ignoring a flag.
+- In v4 games every battle back is asked and rolled by its own player: "Battle back for the rest of the turn" is not
+  offered (the v4 player's side was rolling those dice).
+
+0.1.468 (21 Dec 2026) - The 12 Days of Christmas, reworked; Classic card faces by default
+- The 12 Days alpha is smaller (Mark: "far too big for players to engage within the time frame"): Christmas Eve is
+  lessons only; Days 1-8 open one game box a day (Base Game, the expansions in turn, EPIC with a standard battle and an
+  Epic, the Grand Battles with an Epic and a Grand Battle), each with a Community battle for the same army; Days 9-12
+  bring a Community battle from every designer and the variants, from the most official to the least: the designer's
+  updated card faces, the Late War and Suvorov army variants, robust squares and Inspired Tacticians v6. 38 battles.
+- Roliça shows in full from Christmas Eve for the lessons, and starts on Christmas Day.
+- New course "Using the module: Variants and options": the designer's updated cards, the army variants, robust squares
+  and Inspired Tacticians v6 (Leaders of Honor, on the battlefield). A battle played with one of them asks for its
+  lesson first; in the alpha, each variant day's battles ask for that day's lesson.
+- Classic card faces are the default everywhere (Mark: "classic should be the default for the overall UE module, at
+  least until an official announcement"); Updated Design and Custom stay a choice. Everyone starts on Classic again.
+- The army variants start off for each battle chosen, instead of staying ticked from the battle before.
+
+0.1.467 (21 Dec 2026) - Rejoin a v4 room with your game
+- Join › Legacy (v4) › "Rejoin with your game": after leaving the room of a v4 game played on UE's board (or losing
+  the connection), select the room and rejoin. As on any Vassal join, the room's game comes in from the v4 player's
+  Vassal; UE checks it against your game (any difference is a Rules note in the chat, in words) and play goes on
+  where it stood, also in the middle of a turn (Mark: "A resync is what is needed").
+- Watching a v4 room reads its game again: the window no longer stays on "Waiting for the first move".
+
+0.1.466 (21 Dec 2026) - Hosting a v4 game: the battle at once, your own draw
+- Host a v4 game… now puts the battle on UE's board as soon as it is set up in v4 (Mark: "Can we have UE show the game
+  immediately on starting?"). The board's views (hovers, Objectives, Units, battle notes) work while you wait.
+- No automatic draw: your opening hand is drawn in v4 when you press "Draw your cards" in the room window, which works
+  only once a v4 player is in the room (Mark: "the v4 player is used to being present when the draw is made"). Game
+  steps wait, with a short note, until both of you have drawn.
+- The room window goes once the battle begins ("once v4 joins, remove that little window"); Rules notes from the
+  room now come in the game's chat, and the window comes back only if the room fails.
+- v4's pause before the turn-end draw: when your fights are over you press "End turn (draw)" yourself, so the v4
+  player can still take back a retreat in v4 without taking back your card draw (Mark, 21 Dec 2026).
+- The v4 player plays their own pieces as in any v4 game: no "Assume" in v4 games, and each player moves their own
+  retreats and rolls their own dice, Leader Casualty Checks included. The owner removes the blocks, as at the table
+  (Mark: "a way of keeping the players in step and acknowledging the effect"): UE removes yours in v4 once the v4
+  player's roll has shown, and the v4 player removes theirs in v4; until they have, your next step waits ("Waiting
+  for the v4 player to take the hits"), and a Leader Casualty Check on their leader waits for it too.
+- No more automatic flag answers for the v4 player: UE waits until they retreat or use v4's "ignore N flags". The one
+  pause kept is v4's own: a few seconds for First Strike before your dice are rolled, and after your attack, when the
+  v4 player has taken their hits and v4's board stays quiet without a battle back, play goes on (said in v4's chat).
+- A short roll by the v4 player is not just counted as misses: UE asks for the missing dice in v4's chat (saying how
+  many dice the attack rolls and why) and waits for them; dice they then add count, and if they answer in chat or
+  play on without them, the missing dice count as misses with a Rules note, as before (Mark, 21 Dec 2026).
+- The room window's button is now "Leave the room" (Mark: a Vassal room is not closed, it lasts while anyone is in it).
+
+0.1.465 (21 Dec 2026) - Play a v4 player from UE (live test build)
+- Join › Legacy (v4) › "Host a v4 game…": UE opens a v4 room for a battle with a v4 set-up, sets the battle up in v4
+  (deck, sides, opening hands) and waits; a player with the classic v4.2.11 module joins the room as usual.
+- The game is then played on UE's own board: your steps are done in v4 by UE's hidden v4 player with v4's own buttons
+  and keys, and the v4 player's are read from the room as they come (the v4 game is the truth; dice always stand).
+  The v4 player sees an ordinary v4 game. Each player ends only their own turn; an attack the v4 player lets pass, and a
+  unit that stays put under flags (or v4's "ignore N flags"), are read as v4 shows them; Short Supply's way back too.
+- Rules notes for anything v4 allowed that the rules don't appear in the room window, as when watching a room.
+- Fixes found by the end-to-end tests (a private Vassal server, UE's module against a scripted v4 player, both sides,
+  400 steps): the host waits to own the room before setting up; no "Enter File Comments" box on the room log; your
+  steps carry their own dice; flag questions are always asked in v4 games; no rule settings sent to v4.
+
+0.1.464 (20 Dec 2026) - Alpha: the v4 look comes at the end of the introduction
+- The classic v4 look (Quick setup's "Like the v4 module") is now an example at the end of the Christmas Eve lessons,
+  in "Getting help, and telling us", after testers have tried the new screens, not in the first lesson (Mark: "only as
+  an example at the end. I would like them to try the new UI too").
+
+0.1.463 (20 Dec 2026) - Alpha: the introduction shows the v4 look
+- "The 12 Days of Christmas" introduction says how to play with the classic v4 module's look: Quick setup's "Like the
+  v4 module", and how to reach Quick setup again from the browser (Mark: "Introducing v4 mode too").
+
+0.1.462 (20 Dec 2026) - Tutorial: the Christmas Eve lessons flow
+From an independent review of the Christmas Eve lessons (Mark: "the tutorial step 2-5 need to flow more easily ...
+get this working as a slick introduction to the module"):
+- Every lesson counts as done the moment its try succeeds, on the battlefield lessons too.
+- Cards and orders: a second order in the "order a unit" step is refused, so the next step (take it back) can always be
+  done; the click-through works in every lesson whatever the display option says; Full auto's own end of ordering no
+  longer jumps ahead in a lesson. The try says when the module orders a card's units for you.
+- Moving your units: Finish movement pressed too early no longer makes the waiting move, which left the step stuck;
+  changing a move's hex or picking up the next unit both complete those steps; Back's step says how to make it live.
+- Choosing a scenario: the first step no longer completes by itself, its words fit the trial (grouped by day, Roliça
+  open, a locked battle's card); the filter step asks for Length alone; the tour left running is ended before the
+  next steps; the try says to type Rol.
+- A step that only reads never holds Next back.
+- In the 12 Days trial each lesson goes straight on to the next one, without the list in between; the last one points
+  to the 12 Days window.
+
+0.1.461 (20 Dec 2026) - Alpha: lessons always counted
+- A lesson counts as done as soon as its "Try it yourself" succeeds, even if its window is closed instead of Finished
+  (Mark: "I did movement lesson but it didn't catch on that I'd completed it").
+- In the 12 Days trial, the Christmas Eve lessons ticked on this computer that the server has not counted (sent while
+  offline, before signing in, or from an earlier build) are told to it again at the next start, before the 12 Days
+  window opens.
+
+0.1.460 (20 Dec 2026) - Alpha: the 12 Days window wraps its text
+- Core v0.109.2: every text in the 12 Days window wraps to the room it has and never runs under a button (Mark: "always
+  wrap text or extend the window. never obscure text with a button or vice-versa"); it is laid out again when the
+  window is resized. Checked in all 11 languages.
+- The banner's "Play in your language" row wraps onto a second line in a narrow window instead of being cut off at
+  both ends.
+
+0.1.459 (20 Dec 2026) - Tutorial: a step stays done unless the next part can't go on
+- A lesson step's Next, once offered, is held again only while something you changed since stops the next part going
+  on: what the next step points at was there when the step was done and is now hidden, scrolled away or greyed out.
+  Its tooltip says so; put it back and Next comes back (Mark: "unless the change the user does prevents progress in
+  the next part of the lesson"). A next step that sets itself up (opens the browser afresh, say) never holds it.
+
+0.1.458 (20 Dec 2026) - Tutorial: a step stays done
+- In every lesson, once a step's Next is offered it stays offered until you move on, whatever you change after (Mark:
+  "make this a general rule for this type of lesson").
+- "Choosing a scenario": clearing the Search box, or setting Length back to Any, is enough on its own (the other
+  filters no longer have to be on All as well); the try asks for Roliça, the battle open on Christmas Eve, not Bussaco.
+
+0.1.457 (20 Dec 2026) - Tutorial: opening a group is enough
+- "Choosing a scenario", first step: opening any group in the browser's list (or clicking any battle, a locked 12 Days
+  one too) completes it, whatever is opened or closed after (Mark: "too pedantic. I opened, I am good to go").
+
+0.1.456 (20 Dec 2026) - Alpha: the 12 Days window at start; browser follows the keys
+- The 12 Days window opens at every start again, over the browser (Mark: "it is the main dashboard for the user during
+  this exercise"): from 0.1.452 the trial opened on the browser, and the window was asked for only from the Start Screen.
+- When the 12 Days keys change (a day opens, or keys held before server 0.6.29 are taken back), the scenario browser is
+  built again at once, so a battle of a day not open yet no longer shows in full until Vassal restarts (Mark: "every
+  scenario down to here is fully included. why?").
+- Files of a day not open to this player are deleted from the computer's cache; they come again when the day opens.
+
+0.1.455 (20 Dec 2026) - Alpha: locked battles named
+- A 12 days battle not open yet is listed with its own name, date and year, and marked as GMT's or Community, from
+  the module's heading of it (Mark: "even official scenarios should have battle names etc"): S101-S103, P401-P403 and
+  the other expansion battles no longer show only their code, and MD12 reads "Eggmühl (Day 2, ...)".
+
+0.1.454 (20 Dec 2026) - Alpha: nothing playable before its day; the Christmas Eve introduction
+- A battle's file and key come only when its day opens for the player (games server 0.6.29; Mark: "I trust that file
+  is not a playable scenario once the encryption is cracked"). Before then the browser's search, filters and
+  groupings still find it, and it shows a basic card: name, date, armies, format, Victory Banners, box, its special
+  rule types and the day it opens (Mark: "search will work and basic display, for the full range, use the active
+  scenarios"). Nothing on the card answers the pointer: no hover cards, magnifier or map buttons.
+- Christmas Eve opens with a new lesson, "The 12 Days of Christmas": how the days open (Lapland midnight, one finished
+  battle of the day before, catching up), what a locked battle shows, the 12 Days window, the lessons a battle asks
+  for, and how to tell us what you find (F8, Feedback…, Report an issue…, test reports, A translation is wrong).
+
+0.1.453 (20 Dec 2026) - Alpha: the 12 Days window first; every battle comes; wrong translations reported
+- The 12 Days of Christmas window opens first at every start of the alpha (Mark: "the is what should open
+  proceedings"), not only while the Christmas Eve lessons are unfinished.
+- A battle file that fails to download no longer stops the others, and the browser refreshes as files arrive (Mark:
+  "some scenarios are in the catalogue others still get the green screen treatment").
+- Feedback… and Help › Report an issue… have "A translation is wrong": the words exactly as shown, how they should
+  read, and the language, which the tracker checks by itself (the module text found, what fills in kept); the meaning
+  is checked at triage (Mark, 20 Dec 2026). Core v0.109.1.
+
+0.1.452 (20 Dec 2026) - Alpha: plainer wording, no Start Screen, every filter finds the 12 days
+- The 12 days alpha never opens the Start Screen by itself (Mark: "for 12 days, I don't want to see the normal start
+  screen"): after the Quick setup, at start-up and from About it goes to the scenario browser. Its ‹ Start Screen
+  button still leads there, and the lesson "Getting help, and telling us" now opens on the browser and says so.
+- Every search, filter and grouping of the browser finds the 12 days battles not open yet (Mark: "other scenarios are
+  not listing in filters eg.. Epic"): the module carries each one's heading, armies and rule types (no battlefield,
+  set-up or rule text), so Epic, length, balance, rule types and the other groupings list them, locked, as before.
+- Play in your language names the module's own Settings (Settings (Cmd+,) on newer Macs, Preferences (Cmd+,) on older
+  ones, File › Preferences elsewhere), not "Vassal's Preferences" (Mark: "it is the module preferences - and where are
+  they located? hint. i'm on a mac"). Each language also gives General › Language in English, as Vassal shows it then.
+- Help › Privacy, the 12 days alpha: the server keeps "which battle, and who won", with no mention of dice (Mark: "noone
+  will understand what dice have to do with anything here").
+
+0.1.451 (20 Dec 2026) - Alpha: the 12 Days of Christmas banner
+- The 12 Days window opens with Mark's banner: Lefèvre's 1809 Napoleon in a Santa hat and beard, "12 Days of Christmas
+  Napoleonics, Ultimate Edition for Vassal", the module trial's dates, a red sack of the game's boxes with Vassal's
+  logo, and the credits: Commands & Colors: Napoleonics is published by GMT Games, game design by Richard Borg, Vassal
+  module development by Mark Benson, not endorsed by GMT Games or Richard Borg. Links: Napoleonics to GMT's base game
+  page, Module trial to the Vassal library page, the Vassal logo to vassalengine.org, GMT Games to gmtgames.com.
+- Under it, "Play in your language": each of the module's 11 languages, clicked, says in that language how to switch
+  Vassal to it (Preferences, General, Language, then restart Vassal) and asks for problem reports in English (Mark:
+  "GitHub reports of course, should be managed in english"). The module never changes Vassal's settings itself.
+- The window's title is "12 Days of Christmas Napoleonics". Picture credits in CREDITS.txt (the hat photograph is CC BY
+  3.0, Vanessa Kay). Core v0.108.0.
+
+0.1.450 (20 Dec 2026) - Alpha: every 12 days battle shown in full before its day; lessons light in red
+- Mark, 20 Dec 2026: "do we have to hide the scenario details in the browser? Can't we just have the start (and any
+  other game opening options) disabled for scenarios that are locked?" A battle whose day has not opened for you is
+  listed (with a lock) and shown in full: battlefield, armies, special rules, tours, and every filter finds it (Mark:
+  "no battle shows when Epic is selected"). Start the battle is greyed with a line above it saying the day it opens.
+  Needs the games server's update (0.6.28); before it, the locked battles show as before.
+- The "Choosing a scenario" lesson has you clear the search and set Length back to All before moving on, and a lesson
+  that opens the browser starts with no search or filter left over (Mark: "I was still filtering on Rolica when I moved
+  on to try the next lesson").
+- A lesson's light round a button or panel is red, thicker and pulsing (Mark: "I'm not convinced that the blue is the
+  best colour to draw attention"); the battlefield's tour highlights stay medium blue (red there means a target).
+- The lesson window, dragged over what a step lights, goes back to where it stood, not across the screen (Mark:
+  "return the dragged window ... to its starting position, not just some fixed position miles away").
+- "Choosing a scenario" could not be finished in the alpha (issue #139): its last exercise asked for Vimeiro, which the
+  alpha has only as Epic Vimeiro on Day 8, shown without its tours. It now asks for Bussaco (Day 1, and in every build).
+  The lessons were checked for any other battle named that a build might not have: none. Length's setting is called
+  "Any", and the lesson says so.
+- The Players step says plainly that you choose your opponent with the Opponent list (issue #138).
+- The alpha's description in Vassal: "12 Days of Christmas Napoleonics fun!".
+
+0.1.449 (20 Dec 2026) - The training path; the alpha opens without the Start Screen
+- Mark, 20 Dec 2026: "I want players to be competent. Maybe the tutorial needs to be phased... first test could be blue
+  deck. once that is completed, players get option to complete tactician deck training and use that option in games";
+  "the same training programme that will eventually be deployed ... in the full release". The training path
+  (ccnue.ui.Training): five core lessons first (Choosing a scenario, Cards and orders, Moving your units, Battles,
+  Getting help). Then a battle asks for the lessons of what it uses before it starts: the Generals, Marshals &
+  Tacticians lessons for the GMT deck (and EPIC, which always uses it), the Spanish, Russian, Austrian or Prussian
+  lesson for that army's first battle, and the EPIC or Grand Battles lessons. "Take the lessons" opens them in order. In
+  the alpha they must be done; a full build also offers "Play anyway".
+- The 12 days alpha: Christmas Eve asks for the five core lessons (was all eleven), and the 12 Days window's Start the
+  course opens them. The alpha opens on the scenario browser and the 12 Days window, not the Start Screen ("an
+  unneeded distraction"); Tools still has it.
+
+0.1.448 (20 Dec 2026) - Alpha: the tutorial never stops on a button it can't show; every 12 days battle in the browser
+- Mark, 20 Dec 2026 (issue #136, "Choosing a scenario", step 4): "highlights a button that is somewhere else or simply
+  not available (though it should be!)". The coach now lights only the part of a button that can be seen, scrolls it
+  into view first, and when what a step waits on can't be found on the screen for 3 seconds, Next is offered (with a
+  tip saying why). Step 4 puts the filters back to All and chooses a battle first, so its Objectives tour always works
+  (a Length chosen in step 3 could leave the list empty in the alpha). Step 1 no longer names the Base Game box (the
+  alpha lists battles by day).
+- Mark (issue #137): "all the proposed scenarios for the 12 days [should be] listed, even though only released games
+  can be started". The alpha's browser lists every battle of the 12 days in its day: those not open yet are shown with
+  a lock, their name, date and the day they open, and can't be started.
+
+0.1.447 (20 Dec 2026) - Alpha: why Discord, privacy, and the code box for developers only
+- Mark, 20 Dec 2026: "somewhere, I assume we mention privacy and discord needs ?". The 12 Days window's sign-in card says
+  why Discord (your progress on any computer; each day opens once the one before is finished), its foot has a Privacy
+  link, and Help > Privacy has a section "The 12 days alpha": what the server keeps (Discord account number and name,
+  lessons finished, alpha games played) and that it is deleted by 6 April 2027 (Mark: "please keep track of the
+  deletion deadlines"). 11 languages (core v0.106.0).
+- Mark: "Have a code?" "should not even appear until the account is logged in"; tooltip "Developer access"; shown only
+  with a file `ccue-developer.txt` beside the .vmod, never part of the build (core v0.106.1 to v0.106.4). The
+  server still checks every code.
+
+0.1.446 (20 Dec 2026) - Alpha: the "12 Days of C&C Napoleonics on Vassal" window
+- Mark, 20 Dec 2026: the Alpha access window was "broken and fairly confusing"; "jazz it up with a Christmas themed
+  C&C Nap look". Tools > Alpha access... is now "12 Days of C&C Napoleonics on Vassal" (core v0.105.0): a Christmas
+  banner with the base game's box, a card that says what to do next with one button (Sign in, Start the course, Play
+  <battle>), and a tile for each day with its battles by name: open battles are buttons that open the scenario
+  browser on that battle, later days list theirs and the local time they open. The window scrolls and keeps its
+  buttons on any screen, and never mentions the dice service (Mark: it is internal).
+- Mark: "The module name should have (alpha) and description needs to be 12 Days of Christmas Testing". Vassal lists
+  the alpha as "Commands & Colors: Napoleonics - Ultimate Edition for Vassal (alpha)", described as "12 Days of
+  Christmas Testing" (its saves, logs and game rooms still match the full module's).
+
+0.1.445 (20 Dec 2026) - Alpha: open to everyone, no invite code in sight
+- Mark, 20 Dec 2026: "Why still the code???". The 12 days alpha is open to every tester signed in with Discord (Fair
+  Play server 0.6.24), so Tools > Alpha access... says so and keeps the invite code box behind "Have a code?" (core
+  v0.104.0).
+
+0.1.444 (20 Dec 2026) - Alpha: Day 3 and Day 7 scenarios changed
+- Mark, 19 Dec 2026: "substitute something else (fan) for GG00". Day 3 now opens CK01 Sahagun (Conrad Kinch, British v
+  French, 1808), the most played British v French Community scenario not already on the calendar.
+- Mark: "too much PF on 31 dec." Day 7 keeps two Pedro Fernández scenarios (Bubierca, Valmaseda); Invasion of Seville,
+  Vitoria Escape of the King and Vitoria the Zadorra Bridges give way to JM02 Medina de Rioseco (Spanish, large board),
+  PD02 Venta del Pozo and EA02 Castricum (British), so each army keeps its count.
+
+0.1.443 (20 Dec 2026) - Alpha: the 12 days of Christmas
+- The alpha build (tools/package.sh <ver> --alpha-days) follows Mark's plan of 19 Dec 2026: "start with module and
+  module/testing intro/tutorial only (say xmas eve) then 1,2,3 etc games per day for the 12 days. For those who
+  complete the previous strp."
+- No scenario travels in the module. Christmas Eve (24 Dec) opens the "Using the module" course and Roliça (its
+  lessons need a battle in the browser); Day 1 to Day 12 (25 Dec to 5 Jan) open 1 to 12 games, 78 in all, in
+  expansion order: British 17, Spanish, Russian, Austrian and Prussian 15 each, 3 GMT scenarios per army and the rest
+  Community, all against the French; Epic Vimeiro on Day 8 (New Year's Day). The list is tools/alpha/days.txt.
+- Each day's files are encrypted with that day's key and downloaded from the Fair Play server (0.6.21) once the day
+  has come and the tester has finished the step before: every lesson of the course, then one finished game of the
+  day before. A game counts only when the server's secure dice show it, so alpha games always roll on the server,
+  Bernabot games too (Mark's choice), and are labelled with their scenario code.
+- Tools > Alpha access... shows the calendar ("The 12 days of Christmas"). The scenario browser groups the library by
+  day of Christmas (Mark: "Categorise catalogue by day of christmas"), in all 11 languages.
+- The scenario builder is off in the alpha (Mark: "The scenario builder should be disabled in this release").
+- Core v0.103.0 (AlphaDays). Check: harness/AlphaDaysCheck in real Vassal against a local server.
+
+0.1.442 (20 Dec 2026) - Alpha test build: a sample of scenarios, locked until the tester signs in
+- A new build, CCNapoleonicsUltimate-Alpha.vmod (tools/package.sh <ver> --alpha), carries only the alpha sample
+  (Mark, 19 Dec 2026: five base game scenarios and the Vimeiro Epic): Roliça, Vimeiro, Corunna, Bussaco, Salamanca
+  and Epic Vimeiro. No other scenario is in the file.
+- The sample's scenario files are encrypted (AES-256-GCM, one key per wave). The keys come from the Fair Play server
+  after Discord sign-in, for everyone, an invited group (invite code) or named testers, and are kept for offline play.
+  Tools › Alpha access… signs in, enters an invite code or checks again; it opens by itself at start when no key is held.
+- Core v0.102.0 (AlphaContent, AlphaAccess). Full builds are unchanged.
+
+0.1.441 (19 Dec 2026) - Tutorial: Using the module for the Army expansions and Grand Battles first edition
+- Help › Tutorial has a new course, "Using the module: Army expansions", listed after the practice exercises and before
+  Generals, Marshals & Tacticians, in the order the expansions came out; four lessons, each with a Try it yourself:
+  1. The Spanish: Guerrilla counters, answering an enemy card, and a new counter taken with a Scout card.
+  2. The Russians: Mother Russia before the first turn, using each die and choosing its unit or hex.
+  3. The Austrians: forming square with a Battalion Mass counter in place of a Command card, and why a unit
+     cannot leave square while enemy cavalry is next to it.
+  4. The Prussians: Iron Will counters spent to ignore a flag, then battle back.
+- The Grand Battles course has a third lesson, "The first edition": with the first edition rules a
+  Corps Commander given a card by the Commander in Chief may play one of his own in its place.
+- The courses list no longer shows the "(coming)" lines: every expansion and format now has its course.
+- Lessons: a practice step can now offer taking a unit out of square (it was missing from the actions a step tries).
+
+0.1.440 (19 Dec 2026) - Tutorial: Using the module for Generals, Marshals & Tacticians; getting help and telling us
+- Help › Tutorial has a new course, "Using the module: Generals, Marshals & Tacticians" (Mark, 19 Dec 2026: "Do gm&t
+  next"; "It is prereq for epic and gb"), listed before the EPIC and Grand Battles courses, which take it as read; five
+  lessons in the order of the expansion's rule book, each with a Try it yourself:
+  1. Playing with Generals, Marshals & Tacticians: the scenario browser's Command deck list (90 or 75 cards), what the
+     deck brings, and each side's starting Tactician cards.
+  2. Garrisons and the Grand Battery: leaving a Garrison in a town, and two batteries firing as one.
+  3. Take Command cards: the Leader first, then a chain of up to 3 linked hexes, in any section.
+  4. Tactician cards on your turn: a card on an ordered unit after the orders, a card as a unit battles, one card a
+     unit, and which Command cards draw a Tactician card at the end of the turn.
+  5. The enemy's turn and the Default Action: First Strike against a charge, then a Leader moved up to 3 hexes for a
+     discarded card. The courses list no longer shows "Generals, Marshals & Tacticians (coming)".
+- The EPIC course's lesson 4 is now "Tactician cards in EPIC": what EPIC adds (Corps Command Stars left unused draw a
+  Tactician card), and no longer teaches the cards themselves.
+- The "Using the module" course ends with a new lesson, "Getting help, and telling us" (Mark, 19 Dec 2026: "a lesson in
+  getting help, submitting issues and suggestions and reporting game results"): Help › Rules and Help › Ask AI, F8
+  comments reported at once, Help › Report an issue…, Help › Submit and the Feedback… buttons, the test report offered
+  as a game closes, and Report a game. Lesson 8 no longer covers reporting an issue; lesson 9 leads on to the new one.
+- Lessons can wait for the scenario browser's Command deck list, Help › Ask AI, Report an issue… and Submit, check an
+  action made ("did"), and count the Tactician cards held ("tacheld"); a lesson's Grand Battery is offered like any
+  attack.
+- Built on 0.1.439.
+
+0.1.439 (19 Dec 2026) - Tutorial: Using the module for EPIC with 4 to 8 players, and for Grand Battles
+- Help › Tutorial has a new course, "Using the module: EPIC with 4 to 8 players" (Mark, 19 Dec 2026: lessons for the
+  other game formats), five lessons, each with a Try it yourself; each puts you in a seat of your own:
+  1. Setting up a team game: in the scenario browser, the EPIC battles, Players (4, 6 or 8), CIC commands, your Seat,
+     Real-time, Join a game…, the Commander's Guide and More… › Seats.
+  2. The Commander in Chief (4 players): two cards, Visit... to log the one commander you talk with, handing one card
+     to your sub-commander, orders for a seat nobody holds, and Finish movement.
+  3. The sub-commander (4 players): the Commander in Chief's hand shows only its backs, your card's orders, your own
+     units only, then Finished: over to the Commander in Chief.
+  4. Six players: a commander for each section: the card's section names its commander, your own section's card
+     stays with you, and the initiative roll of a commander with no card.
+  5. Eight players: a Corps Commander: your own Tactician cards, your initiative roll and units, and Finished.
+- And a course "Using the module: Grand Battles" (2nd edition rules, 8 players), two lessons with a Try it yourself:
+  1. The Commander in Chief: two cards for two Corps Commanders, the third playing one of his own cards (a Center
+     card in the half he chooses), every card's orders, and Finish movement.
+  2. A Corps Commander: your own hand, your own card and its half, your orders and units, Finished; what the first
+     edition changes. The courses list no longer shows "Grand Battles (2nd edition) (coming)".
+- EPIC with 4 players: the two buttons that hand out the cards read "Play <card>, give <card>" (the tooltip still says
+  "... to the sub-commander"), so both fit beside the question in a narrower window; the second was cut off beside the
+  tutorial's coach.
+- Lessons can now put the player in a seat (Commander in Chief, sub-commander or a Corps Commander), give one seat its
+  own Tactician or Command cards, and play the fellow commanders' part; the Commander's Guide no longer opens by
+  itself in a lesson.
+- Built on 0.1.438.
+
 0.1.438 (19 Dec 2026) - Tutorial: lessons in the rule book's order
 - "Using the module": Cards and orders is lesson 5 again and Moving your units follows it (Mark, 19 Dec 2026: the
   order of the lessons "should follow the logical flow of the rule book"; his focus on movement was about what the

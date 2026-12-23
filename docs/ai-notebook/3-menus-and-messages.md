@@ -192,7 +192,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0} plays a Guerrilla counter against {1}: {2} — no orders; the card is discarded and a new one drawn. [log.guerrillaStops]
 - {0} takes a Guerrilla counter instead of a second card ({1} held). [log.guerrillaGained]
 - {0}: pre-battle Mother Russia roll: {1}. [log.motherRussia]
-- {0} gains a paper-strength block ({1} blocks). [log.motherRussiaBlock]
+- {0} gains its missing block ({1} blocks). [log.motherRussiaBlock]
+- {0} takes the Paper Strength marker: it may be restored to {1} blocks. [log.paperStrength]
 - {0} joins the army on {1}. [log.motherRussiaCossack]
 - {0} builds field works on {1}. [log.motherRussiaWorks]
 - {0}: {1} has no effect in this battle. [log.motherRussiaIgnored]
@@ -527,6 +528,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0}: join two weakened units of the same type before playing a card? [prompt.merge]
 - {0}: choose the unit that joins another (it leaves the battlefield). [prompt.mergeUnit]
 - Choose the unit {0} joins. [prompt.mergeInto]
+- {0}: your fights are over. When the v4 player has finished their retreats and hits, end your turn to draw your card. [prompt.endTurnHold]
+- {0}: your turn is done. End it to draw; until then ◀ Back can still take back your last step. [prompt.endTurnConfirm]
 
 ## err
 
@@ -802,7 +805,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Click to choose this card: play it, or use it for the Default Action [ui.panel.tacCardTip]
 - Battle back with {0} [ui.panel.respond.BB_CARD]
 - Report an issue… [ui.panel.reportIssue]
-- Sends a report from the module: what you write, this game's log, a saved game and the debug details (every action, so it can be replayed) and a screenshot, each with a tick box. No GitHub account needed. [ui.panel.reportIssueTip]
+- Sends a report from the module: what you write, this game's log, a saved game and the debug details (every action, so it can be replayed) and a screenshot, each with a tick box. [ui.panel.reportIssueTip]
 - Display… [ui.panel.display]
 - Game options [ui.panel.gameOptions]
 - For this game only (the defaults are in Preferences) [ui.panel.optsSession]
@@ -1083,6 +1086,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Turn up slot E [ui.panel.respond.CDG_FLIP_E]
 - Join units [ui.panel.respond.MERGE_YES]
 - No [ui.panel.respond.MERGE_NO]
+- End turn (draw) [ui.panel.respond.END_TURN]
 - Infantry Forward Leader: pick up the Infantry unit with its Leader to move, then play the card on it. [ui.panel.iflPickUnit]
 - {0} can still be played on {1}, which has just moved: click the card (or drag it onto the unit), then move on and battle. [ui.panel.iflStill]
 - {0} was ordered by Leader Bonus Orders (or a special rule) and stays ordered: it can't be unordered. It is picked up to move when the ordering ends. [ui.panel.lboStays]
@@ -1156,6 +1160,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - R [ui.panel.seatCnt.tag.R]
 - Sub [ui.panel.seatCnt.tag.SUB]
 - Pru [ui.panel.seatCnt.tag.PRU]
+- Play {0}, give {1} [ui.panel.assignPlay]
 
 ## ui.dsp
 
@@ -1336,8 +1341,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Opponent: [ui.browser.opponent]
 - Human player [ui.browser.opponent.HUMAN]
 - Computer: OrangeBot (Standard) [ui.browser.opponent.STANDARD]
-- Computer: BernaBot (Stronger) [ui.browser.opponent.STRONGER]
-- Computer: BernaBot [ui.browser.opponent.BERNABOT]
+- Computer: Bernabotte (Stronger) [ui.browser.opponent.STRONGER]
+- Computer: Bernabotte [ui.browser.opponent.BERNABOT]
 - Play against the computer: choose French or Allies for yourself above. Standard answers at once; Stronger looks ahead and takes a few seconds over its card, orders, moves and battles. Dice are rolled on this computer (no secure dice server). Two-player games only (Grand Battles too, with 2 players). [ui.browser.opponentTip]
 - Historical command [ui.browser.historical]
 - Optional rule (from C&C: Ancients): the Commander in Chief briefs his commanders once before play; after that he gives out his cards without comment. [ui.browser.historicalTip]
@@ -1429,6 +1434,9 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Optional rules: [ui.browser.optionalRules]
 - Scenarios [ui.browser.scenarios]
 - No scenario matches. [ui.browser.noMatch]
+- Opens on {0} [ui.browser.lockedOpens]
+- Not open yet: it opens on {0}, for players who have finished a game of the day before. You can look ahead now, and play it then. [ui.browser.lockedDetail]
+- Not open yet: it opens on {0}, once you have finished the Christmas Eve lessons. You can look ahead now, and play it then. [ui.browser.lockedDetailEve]
 - {0|one:# Command card|other:# Command cards} [ui.browser.cards]
 - {0|one:# Command card|other:# Command cards}, moves first [ui.browser.cardsFirst]
 - Victory: {0|one:# Victory Banner|other:# Victory Banners} [ui.browser.victory]
@@ -1544,6 +1552,10 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Medium (20–80%) [ui.browser.bal.medium]
 - Low (one side over 80%) [ui.browser.bal.low]
 - Indeterminate (under {0} games) [ui.browser.bal.unknown]
+- Day of Christmas [ui.browser.by.day]
+- Christmas Eve ({0}) [ui.browser.day0]
+- Day {0}: {1} [ui.browser.dayN]
+- Day 12, Twelfth Night ({0}) [ui.browser.day12]
 
 ## opt.NAP_UNWELL
 
@@ -1935,7 +1947,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - CCN v4 module for _v4 logs (empty: the newest in Vassal's module library) [ui.prefs.v4Module]
 - CCN Epic v4 module for _v4 logs (empty: the newest in Vassal's module library) [ui.prefs.epic4Module]
 - Show the module's name in the Mac Dock (restarts the module once as it opens) [ui.prefs.dockName]
-- BernaBot: deeper search on a computer with more than 4 cores (it plays stronger) [ui.prefs.botDeeper]
+- Bernabotte: deeper search on a computer with more than 4 cores (it plays stronger) [ui.prefs.botDeeper]
 
 ## ui.log
 
@@ -2180,6 +2192,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Close [ui.bug.close]
 - Please attach the game log: {0} [ui.bug.attachLog]
 - The module file was replaced while Vassal had it open (a new version was installed), so parts of the game can no longer load and rules may be skipped. Please save, quit Vassal and start it again; your game log reopens the game. [ui.bug.moduleReplaced]
+- The module hit an error and reported it itself. [ui.bug.autoWhat]
+- The module hit an error and reported it itself: issue {0}, {1}. Play on, or undo the last step if something looks wrong. [ui.bug.autoReported]
 
 ## ui
 
@@ -2918,8 +2932,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 
 ## prompt.motherRussia
 
-- {0}: Mother Russia — choose a Line Infantry unit to gain a paper-strength block [prompt.motherRussia.INFANTRY]
-- {0}: Mother Russia — choose a Light Infantry unit to gain a paper-strength block [prompt.motherRussia.LIGHT]
+- {0}: Mother Russia — choose a Line Infantry unit to gain its missing block [prompt.motherRussia.INFANTRY]
+- {0}: Mother Russia — choose a Light Infantry unit to gain its missing block [prompt.motherRussia.LIGHT]
 - {0}: Mother Russia — choose an artillery unit to gain a block [prompt.motherRussia.ARTILLERY]
 - {0}: Mother Russia — choose an empty hex next to a Russian unit for a Cossack unit [prompt.motherRussia.CAVALRY]
 - {0}: Mother Russia — choose an infantry or artillery hex to fortify with field works [prompt.motherRussia.SABRE]
@@ -3122,7 +3136,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Time pressure objective: one army is under time pressure. When its opponent plays a Scout card, he may take a Permanent Victory Banner and draw only one card instead of two. [ui.ruleTag.timePressure]
 - Scouting victory: a side gains a Victory Banner for playing a Scout card, as the scenario says. [ui.ruleTag.scouting]
 - Breakthrough Victory: the side that holds more of the objective hexes than the enemy at the start of its turn wins the battle. [ui.ruleTag.breakthrough]
-- Mother Russia: before the battle the Russian player rolls dice, and each result strengthens his army (a paper-strength block for infantry, a block for artillery, a Cossack unit for cavalry, field works for a saber), unless the scenario says otherwise. [ui.ruleTag.motherRussia]
+- Mother Russia: before the battle the Russian player rolls dice, and each result strengthens his army (the missing block for infantry, a block for artillery, a Cossack unit for cavalry, field works for a saber), unless the scenario says otherwise. [ui.ruleTag.motherRussia]
 - Spanish Guerrilla Action: the Spanish player holds Guerrilla counters. When the French play a Command card he may spend one to try to stop its orders: unless a saber is rolled, the French order nothing. A Scout card may take a counter instead of its second card. [ui.ruleTag.guerrilla]
 - Prussian Iron Will: the Prussian player holds the Iron Will counters the scenario gives and spends them as the Prussian army rules allow. On a side whose army mixes nations, only its Prussian units may use them. [ui.ruleTag.ironWill]
 - Iconic Commander: a great commander (Napoleon, Wellington, Blücher, Archduke Charles or Kutuzov) gives his army the special advantage the scenario names. [ui.ruleTag.iconic]
@@ -3337,7 +3351,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 
 ## opt.TC01_HUNGARIAN
 
-- The battle notes' optional rule: the two Austrian Line Infantry units on the baseline (I9 and L9) are Hungarian regiments: 5 blocks and +1 die while they last (Expansion 7 rules, section 6). [opt.TC01_HUNGARIAN.tip]
+- The battle notes' optional rule: the two Austrian Line Infantry units on the baseline are Hungarian regiments: 5 blocks and +1 die while they last (Expansion 7 rules, section 6). [opt.TC01_HUNGARIAN.tip]
 
 ## ui.intro
 
@@ -3495,10 +3509,11 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Both seats are taken: you are watching this battle. [ui.join.full]
 - {0} — {1} ({2} in the room) · version {3} [ui.join.rowVersion]
 - Joining a game closes the one open here (it is kept in your logs). Go on? [ui.join.closesGame]
-- Your Vassal password is the same as {0}'s, who holds the {1} seat at this table, so Vassal cannot tell you apart. You are watching for now. To play, choose a password of your own in Vassal's Preferences (where your name is set), then Join again. [ui.join.samePassword]
+- Your Vassal password is the same as {0}'s, who holds the {1} seat at this table, so Vassal cannot tell you apart. You are watching for now. To play, choose a password of your own in the module's settings (where your name is set), then Join again. [ui.join.samePassword]
 - Same password [ui.join.samePasswordTitle]
 - Ultimate Edition [ui.join.tabUE]
 - Legacy (v4) [ui.join.tabV4]
+- Legacy (Epic v4) [ui.join.tabEpic]
 
 ## ui.email
 
@@ -3543,7 +3558,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 ## ui.seat
 
 - This game's {1} seat was taken by {0}, and your Vassal password matches theirs. Are you {0}? [ui.seat.areYou]
-- This game's {1} seat is {0}'s; Vassal gave it to you only because your password matches theirs. You are watching. To play, choose a password of your own in Vassal's Preferences (where your name is set), then open the game again and take your seat. [ui.seat.notYours]
+- This game's {1} seat is {0}'s; Vassal gave it to you only because your password matches theirs. You are watching. To play, choose a password of your own in the module's settings (where your name is set), then open the game again and take your seat. [ui.seat.notYours]
 
 ## ui.battleWin
 
@@ -3587,7 +3602,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 ## ui.test
 
 - Alpha test report [ui.test.title]
-- This is an alpha build: at the end of each game it sends a test report to the public issue tracker (cc-ue-issues on GitHub), so the game can be checked and replayed. The report holds the game's logs (the Vassal log, the chat, the battle log), the players' names, the comments made with F8, a picture of the battlefield, and the module, Vassal and computer details. Anyone can read it. Send this game's report, and send the next ones by themselves? (Preferences › Game Setup turns it off.) [ui.test.ask]
+- This is an alpha build: at the end of each game it sends a test report to the public issue tracker (cc-ue-issues on GitHub), so the game can be checked and replayed. The report holds the game's logs (the Vassal log, the chat, the battle log), the players' names, the comments made with Ctrl/Cmd+J, a picture of the battlefield, and the module, Vassal and computer details. Anyone can read it. Send this game's report, and send the next ones by themselves? (Preferences › Game Setup turns it off.) [ui.test.ask]
 - Send [ui.test.send]
 - Not this time [ui.test.notNow]
 - Never [ui.test.never]
@@ -3608,7 +3623,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Send [ui.comment.send]
 - Cancel [ui.comment.cancel]
 - Report it now on the issue tracker (its issue number goes into the chat) [ui.comment.reportNow]
-- Sends the comment at once as an issue on the modules' public issue tracker, with a picture of the battlefield; its number goes into the chat. Untick it to leave the comment in the chat and the game's test report only. [ui.comment.reportNowTip]
+- Sends the comment at once as an issue on the modules' public issue tracker, with a picture of the battlefield and the game's moves so far; its number goes into the chat. Untick it to leave the comment in the chat and the game's test report only. [ui.comment.reportNowTip]
 - No connection to the issue tracker just now: the comment goes into the chat and this game's test report. [ui.comment.offline]
 - The comment is in the chat, but it could not be reported now ({0}): it goes with this game's test report. [ui.comment.notSent]
 - A bug [ui.comment.kind.bug]
@@ -3753,9 +3768,11 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Our server, on Cloudflare, sees your internet address when the module contacts it. It uses it only to stop floods of requests and forgets it within 3 days. [ui.privacy.server]
 - Turn-based games and Discord [ui.privacy.whyHead]
 - Turn-based games are kept on our server, with the players' names and moves, until 60 days after the last move. You sign in with Discord to play them, and the server keeps your Discord name and account number so it knows your seats and can send your game notes, and forgets them once you have not used turn-based games for a year. Notes come by Discord message, or in a game channel on our Discord server where its members can see the players' names, the battle and whose turn it is. The channel closes 48 hours after the game ends. Your Discord status can also show the game and battle you are playing. The module tells the Discord app on your own computer, not our server, and Discord shows it to others unless you hide it in Discord's settings. [ui.privacy.why]
+- The 12 days alpha [ui.privacy.alphaHead]
+- To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (which battle, and who won). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027. [ui.privacy.alpha]
 - Your data [ui.privacy.rightsHead]
 - Questions about information held about you? Ask through Help › Report an issue (choose "Request"). [ui.privacy.rights]
-- Last updated: 13 December 2026. [ui.privacy.updated]
+- Last updated: 20 December 2026. [ui.privacy.updated]
 - Dice are rolled on a secure server and may be tracked against the game. [ui.privacy.fairNote]
 - What you send is shown on the public issue tracker, except your email and game files sent privately for support. [ui.privacy.reportNote]
 - How it is used [ui.privacy.useHead]
@@ -3774,6 +3791,22 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Copy details [ui.report.copy]
 - Cancel [ui.report.cancel]
 - The files could not all be prepared: {0} [ui.report.prepareFailed]
+- Translation [ui.report.kindTranslation]
+- Say what happened and press Send report. The report goes to the modules' public issue tracker with the files ticked below and the debug details (every action of this game, so it can be replayed). No GitHub account is needed; you get a link to follow it. Only files the module makes can go with it. Your home folder's name is left out of the text. [ui.report.introSend]
+- Title (optional): [ui.report.titleLabel]
+- What happened? (and what you expected) [ui.report.whatHappened]
+- Steps to make it happen again (optional): [ui.report.steps]
+- Your question or request: [ui.report.requestText]
+- Please say what happened (or what you would like) first. [ui.report.needText]
+- Send report [ui.report.send]
+- Sending your report… [ui.report.sending]
+- Report sent: issue {0}, {1} [ui.report.sent]
+- Thank you: your report is issue {0} on the public tracker: {1} Anyone can follow it there, with or without a GitHub account. [ui.report.sentLong]
+- Open the issue [ui.report.openIssue]
+- The report could not be sent ({0}). Its files are kept in {1}. Press Try again when you are back online. [ui.report.sendKept]
+- Try again [ui.report.retry]
+- {0} is larger than the report service takes ({1} MB), so it was left out. [ui.report.tooBigRelay]
+- This module cannot send reports yet. [ui.report.noRelay]
 
 ## ui.box
 
@@ -4005,11 +4038,11 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Who do you usually play against? [setup.opponent.head]
 - A person online [setup.opponent.ONLINE]
 - A person, turn-based [setup.opponent.EMAIL]
-- The computer (BernaBot) [setup.opponent.COMPUTER]
+- The computer (Bernabotte) [setup.opponent.COMPUTER]
 - Myself, both sides [setup.opponent.SOLO]
-- New games open on Online. [setup.opponent.ONLINE.text]
+- New games open on Real-time. [setup.opponent.ONLINE.text]
 - New games open on Turn-based. [setup.opponent.EMAIL.text]
-- New games open with BernaBot on the other side. [setup.opponent.COMPUTER.text]
+- New games open with Bernabotte on the other side. [setup.opponent.COMPUTER.text]
 - New games open as Solo. [setup.opponent.SOLO.text]
 
 ## setup.share
@@ -4088,6 +4121,9 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - The display [ui.feedback.kind.display]
 - An idea [ui.feedback.kind.idea]
 - Something else [ui.feedback.kind.other]
+- Translation [ui.feedback.kind.translation]
+- Your feedback could not be sent ({0}). Your text is also on the clipboard. Press Try again when you are back online. [ui.feedback.notSent]
+- Try again [ui.feedback.retry]
 
 ## ui.pieces52
 
@@ -4276,7 +4312,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 ## ui.v4keys
 
 - Mother Russia is counted for you. Shift+F5 is the next step. [ui.v4keys.f5]
-- This game has no clocks: they run in online games from their start. Shift+F8 comments on the last action. [ui.v4keys.f8]
+- This game has no clocks: they run in online games from their start. Ctrl/Cmd+J comments on the last action. [ui.v4keys.f8]
 - Hover aid: full. [ui.v4keys.hoverFull]
 - Hover aid: name and strength only. [ui.v4keys.hoverMin]
 - Hover aid: off. [ui.v4keys.hoverOff]
@@ -5047,8 +5083,15 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Show a hint [ui.coach.hint]
 - Hint: {0} [ui.coach.hintText]
 - Do it in the module: this step goes on by itself once you have. [ui.coach.waiting]
+- Can't find it on the screen? Press Next to go on. [ui.coach.unreachable]
 - Score: {0} (tries: {1}, hints: {2}) [ui.coach.score]
 - Using the module: EPIC with 2 players [ui.coach.courseEpic]
+- Using the module: EPIC with 4 to 8 players [ui.coach.courseTeam]
+- Using the module: Grand Battles [ui.coach.courseGb]
+- Using the module: Generals, Marshals & Tacticians [ui.coach.courseGmt]
+- Using the module: Army expansions [ui.coach.courseArmies]
+- The next step needs something you have changed or hidden since: put it back to go on. [ui.coach.nextBlocked]
+- Using the module: Variants and options [ui.coach.courseVariants]
 
 ## ui.tacWhy
 
@@ -5222,6 +5265,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Show the {0} cards [ui.handOver.show]
 - Only the {0} player presses this (Enter or Space). [ui.handOver.showTip]
 - Cards hidden until the {0} player takes the computer. [ui.handOver.hidden]
+- Pass and play: hide each side's cards until its player takes the computer [ui.handOver.option]
+- For two people playing both sides on one computer. When play passes to the other side the screen is covered until that side's player presses to see their cards. The other side's hand is never shown, not even face down. Not used when one person plays both sides (solo). [ui.handOver.optionTip]
 
 ## ui.names
 
@@ -5292,6 +5337,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - The server's room list could not be read: type the room's name below. [ui.joinLegacy.unreachable]
 - No open v4 games on the server right now. [ui.joinLegacy.none]
 - Or a room by name: [ui.joinLegacy.other]
+- Games open in rooms of the classic CCN Epic v4 module on the Vassal server. Watch one: UE joins it out of sight as a Epic v4 player and reads each turn as it is played, with a Rules note for any slip. [ui.joinLegacy.introEpic]
 
 ## ui.fairplay
 
@@ -5302,23 +5348,24 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Signed in with Discord: your next rolls use Fair Play dice again. [ui.fairplay.signedIn]
 - Fair Play: your Discord account is banned from the Vassal Integration Services server, so it can't use Fair Play dice. Your rolls are made on this computer and marked as not secured (⚠). Ask the module's maintainer if you think this is a mistake. [ui.fairplay.banned]
 - this Discord account is banned from Fair Play [ui.fairplay.bannedWhy]
+- Fair Play dice [ui.fairplay.secureTitle]
 
 ## ui.first
 
 - Start here [ui.first.button]
 - New to Commands & Colors: Napoleonics or to this module? Three short steps to your first battle. [ui.first.buttonTip]
 - Your first battle [ui.first.title]
-- Three steps to your first battle against Bernabot, the computer opponent. Take them in order, or go straight to step 3. [ui.first.intro]
+- Three steps to your first battle against Bernabotte, the computer opponent. Take them in order, or go straight to step 3. [ui.first.intro]
 - 1. Learn the rules [ui.first.step1]
 - The first five rules lessons: Command cards, orders, moving, firing and melee. About 20 minutes. [ui.first.step1Text]
 - 2. Learn the module [ui.first.step2]
 - A short course on this module's windows and controls, with practice exercises. [ui.first.step2Text]
 - 3. Fight your first battle [ui.first.step3]
-- Small, even battles from the base game. You get a side at random against Bernabot, with a hint for each step of your turn. [ui.first.step3Text]
+- Small, even battles from the base game. You get a side at random against Bernabotte, with a hint for each step of your turn. [ui.first.step3Text]
 - first to {0} banners [ui.first.scenario]
 - done [ui.first.done]
 - suggested for you [ui.first.suggested]
-- Hints in my first battle against Bernabot [ui.first.hints]
+- Hints in my first battle against Bernabotte [ui.first.hints]
 - Don't show Start here again [ui.first.never]
 - Close [ui.first.close]
 - Hints [ui.first.hintsTitle]
@@ -5339,7 +5386,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Bonus attack. Cavalry that took ground may battle once more. Pick a target, or press No Bonus Attack. [ui.first.hint.BONUS_ATTACK]
 - Choose a card. Pick the card to keep; the others are discarded. [ui.first.hint.CHOOSE_CARD]
 - Your answer. Read the question above the battlefield and pick a button; each button's tooltip explains it. [ui.first.hint.OTHER]
-- Bernabot's turn. Watch its card, moves and battles; the log beside the battlefield says what happened. Your turn starts when it is done. [ui.first.hint.WAIT]
+- Bernabotte's turn. Watch its card, moves and battles; the log beside the battlefield says what happened. Your turn starts when it is done. [ui.first.hint.WAIT]
 - The battle is over. Well fought! For your next battle, Browse scenarios: its Balance filter finds even ones. [ui.first.hint.OVER]
 - Start here · step {0} of 3 [ui.first.buttonStep]
 - Start here as a new player [ui.first.preview]
@@ -5383,6 +5430,19 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Light graphics: the heavy options are off [ui.light.menu]
 - This computer draws the battlefield slowly, so the heavy graphics are off (Preferences › Graphics). [ui.light.now]
 - Figures are off: blocks are shown. [ui.light.figures]
+
+## ui.attention
+
+- Draw my eye to the game's questions [ui.attention.pref]
+- Yes, strongly in my first games [ui.attention.FIRST_GAMES]
+- Yes, always strongly [ui.attention.ALWAYS]
+- No [ui.attention.NEVER]
+
+## ui.answers
+
+- Answer buttons in the question strip [ui.answers.pref]
+- On the right [ui.answers.RIGHT]
+- On the left (left-handed) [ui.answers.LEFT]
 
 ## log.src
 
@@ -5441,3 +5501,236 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - At the board game's pace: you drag the pieces and give each command, a clean board, dice in the tray, units as counters, in the classic Vassal layout. The rules are still checked. [setup.look.V4.text]
 - Customise… [setup.look.CUSTOM]
 - Choose each part yourself on the next pages: play style, automation, board help, show and sound, and how the units are drawn. [setup.look.CUSTOM.text]
+
+## ui.alpha
+
+- 12 Days of Christmas Napoleonics [ui.alpha.ccnTitle]
+- Play in your language: [ui.alpha.langs]
+- To play in English: open the module's {0}, choose General › Language, pick English, then restart Vassal. Please write problem reports in English. [ui.alpha.langHow]
+- Lessons [ui.alpha.lessons]
+- The lessons, in the order the 12 Days bring them [ui.alpha.lessonsTip]
+- Lessons: [ui.alpha.dayLessons]
+- A game counts once it is played to the end: then it counts for both players, against a friend or Bernabotte. [ui.alpha.daysRule]
+- Alpha access… [ui.alpha.menu]
+- The alpha's scenarios open for testers signed in with Discord: see what you can play, sign in, or enter an invite code. [ui.alpha.menuTip]
+- Initialising… [ui.alpha.checking]
+- This Discord account is banned from the Vassal Integration Services server, so the alpha can't open. [ui.alpha.banned]
+- That invite code isn't known. [ui.alpha.badCode]
+- The server could not be asked ({0}). [ui.alpha.failed]
+- Invite code: [ui.alpha.code]
+- Join [ui.alpha.join]
+- Sign in with Discord… [ui.alpha.signInButton]
+- Refresh [ui.alpha.refresh]
+- New scenarios are open: they show in the scenario browser the next time you open it. [ui.alpha.restart]
+- The 12 days of Christmas [ui.alpha.daysTitle]
+- Signed in as {0}. [ui.alpha.daysSignedIn]
+- Have a code? [ui.alpha.haveCode]
+- Developer access [ui.alpha.haveCodeTip]
+- Christmas Eve to Twelfth Night: a new day of battles every day [ui.alpha.d.tagline]
+- Close [ui.alpha.d.close]
+- Offline: this is the calendar as last seen. It updates when the server can be reached. [ui.alpha.d.offline]
+- The server can't be reached just now. Check your internet connection, then press Refresh. [ui.alpha.d.offlineNone]
+- Sign in with Discord to take part. [ui.alpha.d.signInFirst]
+- Not signed in. [ui.alpha.d.notSignedIn]
+- The alpha has not opened for this Discord account yet. [ui.alpha.d.notYet]
+- Sign in with Discord to join the 12 days: your account keeps your progress on any computer, and each day opens once you have finished the one before. [ui.alpha.d.headSignIn]
+- Your first step: the "Using the module" course. {0} of {1} lessons done; finish them all to open Day 1. [ui.alpha.d.headCourse]
+- Start the course [ui.alpha.d.startCourse]
+- Finish a game of Day {0} to open Day {2}: {1} to go. [ui.alpha.d.headGames]
+- Play {0} [ui.alpha.d.play]
+- Open {0} in the scenario browser [ui.alpha.d.playTip]
+- All done for now. {0} opens {1} ({2}). [ui.alpha.d.headWait]
+- All done for now. {0} opens when the day before is done. [ui.alpha.d.headWaitDone]
+- All twelve days done. Thank you for testing! [ui.alpha.d.headAllDone]
+- Christmas Eve [ui.alpha.d.eve]
+- Day {0} [ui.alpha.d.day]
+- Day {0} · {1} [ui.alpha.d.dayDate]
+- Done [ui.alpha.d.stateDone]
+- Open: {0} of {1} lessons done [ui.alpha.d.stateLessons]
+- Open: finish {0} more game to open the next day [ui.alpha.d.stateGames]
+- Opens {0} [ui.alpha.d.stateOpens]
+- Opens when the day before is done [ui.alpha.d.stateAfter]
+- The "Using the module" course ({0} lessons) [ui.alpha.d.course]
+- Join a game [ui.alpha.d.join]
+- Lessons: [ui.alpha.d.lessons]
+- any moment now [ui.alpha.d.soon]
+- in {0} d {1} h [ui.alpha.d.inDays]
+- in {0} h {1} min [ui.alpha.d.inHours]
+- in {0} min [ui.alpha.d.inMinutes]
+- ✓ Code accepted. [ui.alpha.d.codeOk]
+- ✓ Code accepted. Until {0} you can play {1} early, each day once the day before is done. Those days say "early" below. [ui.alpha.d.codeOkEarly]
+- ✓ Code accepted. Your days are shown below. [ui.alpha.d.codeOkSame]
+- Open early for you. {0} [ui.alpha.d.stateEarlyOpen]
+- Opens early for you once the day before is done (until {0}) [ui.alpha.d.stateEarly]
+- Module trial [ui.alpha.banner.trial]
+- Commands & Colors: Napoleonics is published by {0}. [ui.alpha.banner.published]
+- Game design by Richard Borg. [ui.alpha.banner.design]
+- Vassal module development by Mark Benson, not endorsed by GMT Games or Richard Borg. [ui.alpha.banner.module]
+- Robert Lefèvre, Napoleon in the uniform of a colonel of the Chasseurs of the Guard (1809), public domain. [ui.alpha.banner.portrait]
+- Santa hat after a photograph by Vanessa Kay (CC BY 3.0); beard after a Library of Congress Santa (public domain). [ui.alpha.banner.hat]
+
+## ui.train
+
+- Lessons first [ui.train.title]
+- This battle uses things the alpha teaches first. Take these lessons, then start it: [ui.train.intro]
+- These lessons teach what this battle uses. Take them first, or play now: [ui.train.introFull]
+- Take the lessons [ui.train.take]
+- Play anyway [ui.train.anyway]
+- Not now [ui.train.later]
+
+## ui.translate
+
+- Copy the words exactly as the module shows them, then write how they should read. Language: [ui.translate.intro]
+- The words shown now: [ui.translate.shown]
+- How they should read: [ui.translate.suggested]
+- Please fill in both: the words shown now, and how they should read. [ui.translate.needBoth]
+- Anything else (optional): [ui.translate.note]
+
+## ui.v4host
+
+- Host a v4 game… [ui.v4host.button]
+- Opens a room of the classic CCN v4.2.11 module on the Vassal server, out of sight, sets the battle up there as v4 does and takes your side, ready for a v4 player to join. A test of live play with v4. [ui.v4host.tip]
+- Host a v4 game [ui.v4host.title]
+- Battle: [ui.v4host.battle]
+- Your side: [ui.v4host.side]
+- Command deck: [ui.v4host.deck]
+- Base game (70 Command cards) [ui.v4host.deckBase]
+- GMT deck (75 Command cards) and Tactician cards [ui.v4host.deck75]
+- GMT deck (90 Command cards) and Tactician cards [ui.v4host.deck90]
+- Room name: [ui.v4host.room]
+- v4 players see an ordinary v4 game in this room, with you at your side. They take the other side and draw their own cards when they join. [ui.v4host.intro]
+- None of this module's battles has a set-up in your v4 module. [ui.v4host.none]
+- Opening the room "{0}" and setting the battle up… [ui.v4host.opening]
+- The room "{0}" is open and the battle is set up. Waiting for a v4 player to join… [ui.v4host.open]
+- In the room "{0}": {1}. [ui.v4host.arrived]
+- Leave the room [ui.v4host.stop]
+- Could not host the game: {0} [ui.v4host.failed]
+- The battle in the room "{0}" has begun: play it on this board. The v4 player sees your moves in v4, and their moves come to this board. [ui.v4host.playing]
+- The battle is set out in the room "{0}". When the v4 player is in the room, press Draw your cards in the room window; the battle begins once you have both drawn. [ui.v4host.waitingDraw]
+- Wait for the v4 player: once they are in the room, press Draw your cards in the room window. The battle begins when you have both drawn. [ui.v4host.notYet]
+- Draw your cards [ui.v4host.draw]
+- Draws your opening hand in v4, as a v4 player draws at the table with the opponent present. On once a v4 player is in the room. [ui.v4host.drawTip]
+- Press Draw your cards when you are ready. [ui.v4host.drawNow]
+- Waiting for the v4 player to take the hits in v4. Your next step goes on once they have. [ui.v4host.waitHits]
+- Rejoin with your game [ui.v4host.rejoin]
+- Joins this room again with the v4 game on your board: the room's game comes in from the v4 player's Vassal, is checked against yours (any difference is a Rules note), and play goes on. [ui.v4host.rejoinTip]
+- Rejoining the room "{0}": taking the game from it… [ui.v4host.rejoining]
+- Play in this room [ui.v4host.play]
+- Joins the v4 game a v4 player has set up in this room, at the side chosen beside "Your side in v4" (it must be free). The battle comes to your board from the room's game; draw your cards when you are ready, as v4 players do. [ui.v4host.playTip]
+- Joining the game in the room "{0}"… [ui.v4host.joining]
+- In the room "{0}" as {1}. Press Draw your cards when you are ready. [ui.v4host.inRoom]
+- Could not join the game: {0} [ui.v4host.joinFailed]
+- the {0} side is already taken in this room. Choose the other side, or ask the v4 player to free it. [ui.v4host.seatTaken]
+- the room's game is not a battle this module knows. [ui.v4host.notBattle]
+- In the room "{0}" as {1}. The game there is under way: it goes on from where it stands. [ui.v4host.inRoomDealt]
+- You left the v4 room "{0}". [ui.v4host.left]
+- Make your Mother Russia choices on the battlefield first, then press Draw your cards. [ui.v4host.preFirst]
+- Your Mother Russia choices are made. Press Draw your cards in the room window: they go into the v4 game before the deal. [ui.v4host.preDone]
+
+## ui.lfg
+
+- Anyone up for a game? [ui.lfg.button]
+- Ask on the Commands & Colors Discord server for an opponent [ui.lfg.tip]
+- Anyone up for a game? [ui.lfg.title]
+- Sign in with Discord in the 12 Days window first. [ui.lfg.signIn]
+- Your ask goes to the #anyone-up-for-a-game channel of the Commands & Colors Discord server, with your Discord name. It comes down after two hours, or once someone joins your game. [ui.lfg.intro]
+- Battle: [ui.lfg.battle]
+- Any open battle [ui.lfg.any]
+- Day {0}: {1} [ui.lfg.dayBattle]
+- Your side: [ui.lfg.side]
+- Either side [ui.lfg.either]
+- Note (optional): [ui.lfg.note]
+- Post on Discord [ui.lfg.post]
+- Take my ask down [ui.lfg.takeDown]
+- Your ask is on Discord. Now host the game so whoever answers can join it: Browse scenarios, choose Online on the Where row, then Start Game. [ui.lfg.posted]
+- Your ask is on Discord, with your room's name. Whoever answers presses Join a game and finds it there. [ui.lfg.postedRoom]
+- Your ask is down. [ui.lfg.down]
+- You asked less than five minutes ago. Wait a little, then ask again (a new ask replaces the old one). [ui.lfg.tooSoon]
+- Asking for a game is switched off just now. [ui.lfg.off]
+- The ask could not be posted just now. Check your internet connection and try again later. [ui.lfg.failed]
+
+## ui.crules
+
+- Community rules [ui.crules.title]
+- Community rules you can add: [ui.crules.browserHead]
+- (players' rules, not GMT's; off unless ticked under Community rules or Optional rules) [ui.crules.browserNote]
+- Read the rules [ui.crules.read]
+- Read the rules… [ui.crules.readAll]
+- The full rules of these Community rules: a player aid, then the original pages. [ui.crules.readAllTip]
+- Community rules… [ui.crules.menu]
+- The Community rules in play in this game, in full. [ui.crules.menuTip]
+- Player aid [ui.crules.aid]
+- Personality cards [ui.crules.cards]
+- Army Reference Card [ui.crules.arc]
+- Community rules are written by players, not by GMT Games. They apply only when the players choose them; otherwise the official rules apply. [ui.crules.intro]
+- The original rules follow, as their author published them (in English), on the tabs above. [ui.crules.pagesFollow]
+- There is no separate rules document: this player aid is the rule. [ui.crules.aidOnly]
+- The battle's own notes are on the Battle notes tab beside this one. [ui.crules.battleNotes]
+- The Grumblers (Old Guard) [ui.crules.set.grumblers]
+- Borodino Battle Notes [ui.crules.set.borodino]
+- Waterloo Battle Notes [ui.crules.set.waterloo]
+- Inspired Tacticians v6 (Leaders of Honor) [ui.crules.set.it6]
+- Spanish Late War [ui.crules.set.latewar]
+- Russian Suvorov [ui.crules.set.suvorov]
+- Dispatches [ui.crules.set.dispatches]
+- Corps Commander hand limit (Grand Battles, 1st edition) [ui.crules.set.corps]
+- Squares hold against cavalry [ui.crules.set.squares]
+- Mark Benson's mini-expansion for the French Old Guard (version 1.0). [ui.crules.by.grumblers]
+- Mark Benson's optional rules for the Grand Battle of Borodino (Battle Notes, version 3.1). [ui.crules.by.borodino]
+- Mark Benson's optional rules for the Grand Battle of Waterloo. [ui.crules.by.waterloo]
+- Mark Benson's Leaders of Honor expansion; the pages are the Quatre Bras taster pack. [ui.crules.by.it6]
+- Community army variant: a veteran Spanish army. [ui.crules.by.latewar]
+- Community army variant for the Russians, proposed by Ben Greaves and refined by Mark McGilchrist (version 1.1). [ui.crules.by.suvorov]
+- Mark Benson's pilot expansion for Epic and Grand Battles with 6 or 8 players. [ui.crules.by.dispatches]
+- From Mark Benson's Borodino Battle Notes; any 1st-edition Grand Battle with 8 players. [ui.crules.by.corps]
+- From Mark Benson's Borodino Battle Notes; any battle. [ui.crules.by.squares]
+
+## ui.rollPreview
+
+- Click to Roll [ui.rollPreview.heading]
+- {0|one:# die|other:# dice} to roll [ui.rollPreview.dice]
+- Hits on: [ui.rollPreview.hits]
+- {0|one:Roll # die|other:Roll # dice} [ui.rollPreview.roll]
+- Cancel [ui.rollPreview.cancel]
+- Nothing is rolled: choose another target, or another unit. [ui.rollPreview.cancelTip]
+- Click to Roll: see the dice and the symbols that hit before each of your attacks is rolled [ui.rollPreview.pref]
+
+## ui.botSteps
+
+- {0} is playing. [ui.botSteps.playing]
+- {0} is thinking… [ui.botSteps.thinking]
+- {0} has chosen its next step: press Next move to see it. [ui.botSteps.held]
+- {0} is paused: press Next move for its next step, or Auto to let it play on. [ui.botSteps.paused]
+- Pause [ui.botSteps.pause]
+- Next move [ui.botSteps.next]
+- Auto [ui.botSteps.auto]
+- Stop {0} after the step it is making, so you can take in each one. [ui.botSteps.pauseTip]
+- Let {0} make one more step, then pause again. [ui.botSteps.nextTip]
+- Let {0} play on by itself at the speed chosen. [ui.botSteps.autoTip]
+- Speed [ui.botSteps.speed]
+- Slow [ui.botSteps.slow]
+- Normal [ui.botSteps.normal]
+- Fast [ui.botSteps.fast]
+- How long {0} waits after each step (also in the module's settings). [ui.botSteps.speedTip]
+
+## ui.signin
+
+- Sign in with Discord… [ui.signin.menu]
+- Sign in with Discord: Fair Play dice know who started a game, as the Vassal Integration Services server's rules need. [ui.signin.menuTip]
+- Sign in with Discord [ui.signin.title]
+- Asking the server… [ui.signin.checking]
+- Signed in with Discord as {0}. [ui.signin.signedInAs]
+- Not signed in with Discord. [ui.signin.notSignedIn]
+- Discord sign-in is not switched on on the server yet. [ui.signin.notSetUp]
+- Sign in with Discord [ui.signin.link]
+- Unlink [ui.signin.unlink]
+- Refresh [ui.signin.refresh]
+- Approve in your browser. This window sees it by itself and closes. [ui.signin.opened]
+- Discord's own sign-in page opens in your web browser, not in the Discord app. If it asks for your Discord password and you don't have it to hand, choose Log in with QR Code there and scan the code with the Discord app on your phone. [ui.signin.browser]
+- Close [ui.signin.close]
+- The server could not be asked ({0}). [ui.signin.failed]
+- Fair Play dice use your Discord account to know who started a game. Only your Discord name and id are kept, never your Vassal name or password. Unlink signs this account out on every computer. [ui.signin.why]
+
+## cardmark
+
+- a hex adjacent to a friendly Leader [cardmark.CALL_FORWARD_RESERVES]
