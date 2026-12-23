@@ -32,17 +32,24 @@ public final class Overrides {
     List<String> l = new ArrayList<>();
     if (!g.gmtDeck()) { l.add("GRAND_BATTERY"); l.add("GARRISON"); }
     if (inSetUp(g)) for (String v : Types.ARMY_VARIANTS) if (variantApplies(g, v)) l.add(v);   // they change units: only until the set-up is done
-    l.add("CLASSIC_CARDS");
     // a game begun before 0.1.312 can take up the corrected square rule (a block for each hex of retreat) from here on,
     // never back (Mark, 3 Dec 2026, d9c25e: "Reserve inf in square - only 1 hit from a flag!!!!! should have been 2")
     if (!g.option(Game.SQ_HEXES)) l.add(Game.SQ_HEXES);
-    if (g.gmtDeck()) { l.add("SWAP_FACE:TACTICIAN_SHORT_SUPPLY"); l.add("SWAP_FACE:CALL_FORWARD_RESERVES"); }
-    else l.add("SWAP_FACE:SHORT_SUPPLY");
+    // the faces in this deck that may still be chosen (the designer's Short Supply faces are withdrawn for now: Game.WITHDRAWN_FACES)
+    List<String> faces = new ArrayList<>();
+    for (String c : g.gmtDeck() ? new String[] { "TACTICIAN_SHORT_SUPPLY", "CALL_FORWARD_RESERVES" } : new String[] { "SHORT_SUPPLY" })
+      if (Game.faceOffered(c)) faces.add("SWAP_FACE:" + c);
+    if (!faces.isEmpty()) { l.add("CLASSIC_CARDS"); l.addAll(faces); }
     return l;
   }
   /** The text key naming an option ("opt.GRAND_BATTERY", "opt.SWAP_FACE.SHORT_SUPPLY"). */
   public static String optKey(String o) { return "opt." + o.replace(':', '.'); }
-  static boolean changeable(Game g, String o) { return changeableOptions(g).contains(o); }
+  static boolean changeable(Game g, String o) {
+    if (changeableOptions(g).contains(o)) return true;
+    // a game saved before the designer's Short Supply faces were withdrawn replays its face changes as they were made
+    if (g.option(Game.FACES_WITHDRAWN)) return false;
+    return o.equals("CLASSIC_CARDS") || o.equals(g.gmtDeck() ? "SWAP_FACE:TACTICIAN_SHORT_SUPPLY" : "SWAP_FACE:SHORT_SUPPLY");
+  }
   /**
    * Still in the pre-battle set-up (Mother Russia and the like): no Command card has been asked for or played yet. Army
    * variants change unit sizes, so they can only be changed until then (Mark, 3 Nov 2026: the Suvorov milestone is the

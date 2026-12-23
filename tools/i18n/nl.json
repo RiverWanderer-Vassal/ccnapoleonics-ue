@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "Kaartzijden:",
  "ui.browser.faces.updated": "Nieuw ontwerp",
  "ui.browser.faces.classic": "Klassiek",
- "ui.browser.facesTip": "Klassiek: de kaarten zoals uitgegeven, met verduidelijkte tekst. Nieuw ontwerp: de bijgewerkte betekenis die de ontwerper voorstelt. Alleen \"Bevoorradingstekort\" en \"Reserves oproepen\" verschillen; de regels volgen de gebruikte zijde.",
+ "ui.browser.facesTip": "Klassiek: de kaarten zoals uitgegeven, met verduidelijkte tekst. Nieuw ontwerp: de bijgewerkte betekenis die de ontwerper voorstelt. Alleen \"Reserves oproepen\" (Generals, Marshals & Tacticians) verschilt; de regels volgen de gebruikte zijde.",
  "ui.browser.swap": "Andere zijde voor:",
  "ui.browser.swapTip": "Aangevinkt: de kaart zoals aangepast door Richard Borg. Niet aangevinkt: de klassieke kaart.",
  "ui.browser.swap.SHORT_SUPPLY": "Bevoorradingstekort",

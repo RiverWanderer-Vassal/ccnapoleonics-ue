@@ -7,6 +7,11 @@ d = json.load(open(src))
 # fetches them from the private art repo into tools/i18n/gmt/<lang>.gmt.json, merged in here.
 _g = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gmt', '%s.gmt.json' % lang)
 if os.path.isfile(_g): d.update(json.load(open(_g, encoding='utf-8')))
+# The designer's Short Supply wording (Command and Tactician) is withdrawn for now (Mark, 23 Dec 2026: "not in the public
+# domain"; ccnue.engine.Game.WITHDRAWN_FACES): left out of the module unless DESIGNER_SHORT_SUPPLY=1.
+WITHDRAWN = ('cardtext.SHORT_SUPPLY_updated', 'tactext.SHORT_SUPPLY')
+if os.environ.get('DESIGNER_SHORT_SUPPLY') != '1':
+    for k in WITHDRAWN: d.pop(k, None)
 elif lang == 'en' or os.environ.get('CCN_REQUIRE_GMT'): sys.exit('missing %s: run tools/get-scenarios.sh' % _g)
 out = os.path.join(os.path.dirname(__file__), '..', '..', 'engine', 'src', 'ccnue', 'i18n', 'ccnue_%s.properties' % lang)
 os.makedirs(os.path.dirname(out), exist_ok=True)

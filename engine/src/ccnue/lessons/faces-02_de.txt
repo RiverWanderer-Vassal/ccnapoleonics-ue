@@ -1,34 +1,46 @@
 # Lesson faces-02 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
-# title: The designer's updated Tactician cards
-5b4ff218: Die überarbeiteten Taktikerkarten des Autors
+# title: The designer's updated Call Forward Reserves card
+fa262990: Die überarbeitete Karte Reserven heranführen des Autors
 
 # rules: Using the module: variants and options
 ab02aa18: Das Modul benutzen: Varianten und Optionen
 
-# say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
-506655db: Richard Borg hat auch Überarbeitungen von zwei Taktikerkarten aus Generals, Marshals &amp; Tacticians vorgeschlagen:
+# say: Richard Borg, the designer, has proposed an update to the <b>Call Forward Reserves</b> Tactician card. The module plays it
+8193785a: Richard Borg, der Autor des Spiels, hat eine Überarbeitung der Taktikerkarte <b>Reserven heranführen</b> vorgeschlagen. Das Modul spielt sie
 
-# say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
-ca2fedda: <b>Nachschubmangel</b> und <b>Reserven heranführen</b>. Wähle eine beliebige Schlacht.
+# say: as published unless you choose otherwise. Choose any battle.
+61092755: wie veröffentlicht, solange du nichts anderes wählst. Wähle eine beliebige Schlacht.
 
 # todo: Click a battle in the list.
 8b895820: Klicke eine Schlacht in der Liste an.
 
-# say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
-a91b71d7: <b>Neue Gestaltung</b> in der Liste <b>Kartenseiten</b> überarbeitet jede Karte, die eine neue Seite hat. Mit <b>Benutzerdefiniert</b>
+# say: The card belongs to the Generals, Marshals &amp; Tacticians deck, so the choice of faces comes with that deck.
+152a87d0: Die Karte gehört zum Stapel Generals, Marshals &amp; Tacticians, daher gibt es die Wahl der Kartenseiten nur mit diesem Stapel.
 
-# say: you tick the ones you want. Hover over a card's picture to read either face.
-d09d06f8: kreuzt du die gewünschten an. Fahre mit der Maus über das Bild einer Karte, um jede der beiden Seiten zu lesen.
+# todo: Choose <b>Generals, Marshals &amp; Tacticians</b> in the Command deck list.
+38514f3f: Wähle in der Liste Befehlskartenstapel <b>Generals, Marshals &amp; Tacticians</b>.
 
-# todo: Choose <b>Custom</b> in the Card faces list.
-d9af389d: Wähle in der Liste Kartenseiten <b>Benutzerdefiniert</b>.
+# say: The <b>Card faces</b> list chooses <b>Classic</b> or <b>Updated Design</b>. Hover over the card's picture to read
+89a27255: Die Liste <b>Kartenseiten</b> wählt <b>Klassisch</b> oder <b>Neue Gestaltung</b>. Fahre mit der Maus über das Bild der Karte,
 
-# say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
-a40b568d: Kreuze mit <b>Benutzerdefiniert</b> nur <b>Reserven heranführen</b> an, dann drücke <b>Abschließen</b>.
+# say: the face chosen: Updated Design marks the changed words in yellow. The rules follow the
+45c6e39c: um die gewählte Seite zu lesen: Neue Gestaltung markiert die geänderten Wörter gelb. Die Regeln folgen der
+
+# say: face in use, in the game and in the bot's play.
+7108bdc9: verwendeten Seite, im Spiel wie beim Spiel des Bots.
+
+# todo: Choose <b>Updated Design</b> in the Card faces list.
+d5da495e: Wähle in der Liste Kartenseiten <b>Neue Gestaltung</b>.
+
+# say: Set the list back to <b>Classic</b>, then press <b>Finish</b>. Each battle starts with the faces in the module's
+0eca7ac2: Stelle die Liste wieder auf <b>Klassisch</b>, dann drücke <b>Abschließen</b>. Jede Schlacht beginnt mit den Kartenseiten aus den
+
+# say: Settings.
+613d8728: Einstellungen des Moduls.
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
 23591df2: Die Liste Kartenseiten steht unter der Liste Befehlskartenstapel, im Bereich Karten.
 
-# success: Classic, Updated Design or your own mix: the cards play as their faces say.
-b8829cfb: Klassisch, Neue Gestaltung oder deine eigene Mischung: Die Karten wirken so, wie ihre Seiten es sagen.
+# success: You can play the designer's updated Call Forward Reserves in any battle with Generals, Marshals &amp; Tacticians.
+3188dedb: Du kannst das überarbeitete Reserven heranführen des Autors in jeder Schlacht mit Generals, Marshals &amp; Tacticians spielen.

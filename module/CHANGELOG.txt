@@ -1,3 +1,14 @@
+0.1.497 (23 Dec 2026) - The designer's Short Supply faces withdrawn for now
+- The designer's updated Short Supply faces, the base game Command card and the Tactician card, are withdrawn for now
+  (Mark: "hide them from use for now"): both Short Supply cards play as published in every new game, the Card faces
+  list no longer offers them, and the module no longer carries their pictures or wording. With the base deck there is
+  no Card faces list; with Generals, Marshals & Tacticians it chooses the Call Forward Reserves face only. A game saved
+  before plays on as it was.
+- Lessons: Day 1's lesson on the updated Short Supply card is withdrawn with it; Day 6's lesson now teaches the
+  updated Call Forward Reserves card on its own (choose the Generals, Marshals & Tacticians deck, then the face).
+- The button that plays a Tactician card shows the card's face in play (Call Forward Reserves showed its updated face
+  in a Classic game).
+
 0.1.496 (23 Dec 2026) - The Christmas banner in your language; the whole translation review
 - 12 Days banner: the credits, the Module trial link and the picture notes in the player's language, the dates written
   the language's way; each line shrinks to fit (Japanese, Korean and Chinese in a font that has their letters).

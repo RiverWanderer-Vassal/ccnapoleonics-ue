@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "卡面：",
  "ui.browser.faces.updated": "更新设计",
  "ui.browser.faces.classic": "经典",
- "ui.browser.facesTip": "经典：按出版原样的卡牌（措辞已澄清）。更新设计：设计师建议的更新含义。只有“补给短缺”与“召唤预备队”不同；规则按所用卡面执行。",
+ "ui.browser.facesTip": "经典：按出版原样的卡牌（措辞已澄清）。更新设计：设计师建议的更新含义。只有“召唤预备队”（Generals, Marshals & Tacticians）不同；规则按所用卡面执行。",
  "ui.browser.swap": "改用另一面：",
  "ui.browser.swapTip": "勾选：Richard Borg 修改后的卡牌。不勾选：经典卡牌。",
  "ui.browser.swap.SHORT_SUPPLY": "补给短缺",

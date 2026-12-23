@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "Caras de las cartas:",
  "ui.browser.faces.updated": "Diseño actualizado",
  "ui.browser.faces.classic": "Clásica",
- "ui.browser.facesTip": "Clásica: las cartas tal como se publicaron, con la redacción aclarada. Diseño actualizado: el significado actualizado que propone el autor. Solo difieren «Falta de suministros» y «Llamar a la reserva»; las reglas siguen la cara en uso.",
+ "ui.browser.facesTip": "Clásica: las cartas tal como se publicaron, con la redacción aclarada. Diseño actualizado: el significado actualizado que propone el autor. Solo difiere «Llamar a la reserva» (Generals, Marshals & Tacticians); las reglas siguen la cara en uso.",
  "ui.browser.swap": "Otra cara para:",
  "ui.browser.swapTip": "Marcada: la carta modificada por Richard Borg. Sin marcar: la carta clásica.",
  "ui.browser.swap.SHORT_SUPPLY": "Falta de suministros",

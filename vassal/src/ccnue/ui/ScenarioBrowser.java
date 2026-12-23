@@ -508,6 +508,7 @@ public final class ScenarioBrowser extends JPanel {
   public boolean gmtDeckChosen() { return gmtChosen(); }
   /** Whether any card shows the designer's updated face in the game set up (Updated Design, or Custom with a card ticked). */
   public boolean updatedFacesChosen() {
+    if (shownSwaps().isEmpty()) return false;   // no changed card in this deck (the base deck's Short Supply is withdrawn)
     int f = faceChoice.getSelectedIndex(); if (f == 0) return true; if (f != 2) return false;
     for (int i = 0; i < swaps.length; i++) if (swapTiles[i] != null && swapTiles[i].isVisible() && swaps[i].isSelected()) return true;
     return false;
@@ -515,6 +516,8 @@ public final class ScenarioBrowser extends JPanel {
   final JLabel[] swapThumbs = new JLabel[3], swapNames = new JLabel[3]; final JPanel[] swapTiles = new JPanel[3];
   /** The Updated cards heading row, and the line below it that takes the cards when there are two or more. */
   JPanel swapRow, swapLine; JLabel swapHead;
+  /** The Card faces list's row and the line explaining it: hidden when the deck has no changed card. */
+  JPanel facesRow, facesInfoRow;
   /** The face card i will have in play: updated when ticked (in Updated Design), classic otherwise. */
   BufferedImage swapFace(int i, boolean updated) {
     switch (SWAPPABLE[i]) {
@@ -932,7 +935,7 @@ public final class ScenarioBrowser extends JPanel {
     deckChoice.addActionListener(e -> deckChoice.setToolTipText(Tip.wrap(String.valueOf(deckChoice.getSelectedItem()))));
     faceInfo.setFont(faceInfo.getFont().deriveFont(Font.ITALIC, faceInfo.getFont().getSize2D() - 1)); faceInfo.setForeground(new Color(0x5a4a2a));
     faceInfo.setToolTipText(Tip.wrap(I18n.t("ui.browser.facesTip")));
-    JPanel faces = row(new JLabel(I18n.t("ui.browser.faces")), faceChoice);
+    JPanel faces = row(new JLabel(I18n.t("ui.browser.faces")), faceChoice); facesRow = faces;
     faceChoice.setRenderer(new DefaultListCellRenderer() {   // each choice explained on hover in the list
       @Override public Component getListCellRendererComponent(JList<?> l, Object v, int i, boolean sel, boolean foc) {
         JLabel c = (JLabel) super.getListCellRendererComponent(l, v, i, sel, foc);
@@ -975,7 +978,7 @@ public final class ScenarioBrowser extends JPanel {
     faceChoice.setName("coach.browser.faces");   // the card faces lesson's anchor
     // the face's meaning, wrapped to the box (Mark, 11 Nov 2026: "'As published' truncates"), then the changed cards on
     // the line under it: the meaning says what they are, so they have no heading of their own ("Updated cards (redundant?)")
-    JPanel infoRow = new JPanel(new BorderLayout()); infoRow.setOpaque(false); infoRow.setBorder(new EmptyBorder(0, 14, 0, 6)); infoRow.add(faceInfo);
+    JPanel infoRow = new JPanel(new BorderLayout()); facesInfoRow = infoRow; infoRow.setOpaque(false); infoRow.setBorder(new EmptyBorder(0, 14, 0, 6)); infoRow.add(faceInfo);
     JPanel cards = group(I18n.t("ui.browser.grp.cards"), decks, faces, infoRow, swapRow, swapLine);
     layoutSwaps();
     // stacked down the right, each group full width; the column scrolls if a scenario's options outgrow it
@@ -1583,9 +1586,13 @@ public final class ScenarioBrowser extends JPanel {
     manualStart.setEnabled(!competitive.isSelected());
     // only the cards in the chosen deck: the base deck's Short Supply Command card; the GMT deck's Tactician Short Supply
     // and Call Forward Reserves (Mark, 8 Nov 2026: shown with the green deck, not with the blue)
+    // and only the faces that may be chosen: the designer's Short Supply faces are withdrawn for now (Mark, 23 Dec 2026;
+    // Game.WITHDRAWN_FACES), so the base deck has no changed card and the Card faces list is not shown with it
     boolean[] inDeck = { !gmt, gmt, gmt };
-    for (int i = 0; i < swaps.length; i++) if (swapTiles[i] != null) swapTiles[i].setVisible(inDeck[i]);
+    for (int i = 0; i < swaps.length; i++) if (swapTiles[i] != null) swapTiles[i].setVisible(inDeck[i] && Game.faceOffered(SWAPPABLE[i]));
     layoutSwaps();
+    boolean anyFace = !shownSwaps().isEmpty();
+    if (facesRow != null) { facesRow.setVisible(anyFace); facesInfoRow.setVisible(anyFace); }
     // Updated Design and Classic decide every changed card; Custom (Mark, 10 Nov 2026: a deck with two or more changed
     // cards) gives each a tick box, starting from the choice before it: all ticked after Updated Design, the first
     // (alphabetically) after Classic. Unticking the last one is Classic.

@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "Kortsider:",
  "ui.browser.faces.updated": "Nyt design",
  "ui.browser.faces.classic": "Klassisk",
- "ui.browser.facesTip": "Klassisk: kortene som udgivet, med præciseret ordlyd. Nyt design: den opdaterede betydning, som designeren foreslår. Kun \"Forsyningsmangel\" og \"Kald reserverne frem\" er forskellige; reglerne følger den side, der bruges.",
+ "ui.browser.facesTip": "Klassisk: kortene som udgivet, med præciseret ordlyd. Nyt design: den opdaterede betydning, som designeren foreslår. Kun \"Kald reserverne frem\" (Generals, Marshals & Tacticians) er forskellig; reglerne følger den side, der bruges.",
  "ui.browser.swap": "Anden side for:",
  "ui.browser.swapTip": "Markeret: kortet som ændret af Richard Borg. Ikke markeret: det klassiske kort.",
  "ui.browser.swap.SHORT_SUPPLY": "Forsyningsmangel",

@@ -279,24 +279,45 @@ public final class EngineTest {
     eq(Combat.retreatHexes(ln, 0), 0, "no flags, no retreat");
   }
 
-  /** Short Supply: the Updated Design face bars an enemy unit with an attached Leader; the Classic face allows it. */
+  /** Short Supply: the Updated Design face bars an enemy unit with an attached Leader; the Classic face allows it. The
+   *  designer's Short Supply faces are withdrawn for now (Mark, 23 Dec 2026): a new game always plays Classic, whatever its
+   *  options; a game saved before (no FACES_WITHDRAWN in its start) plays on as it was. */
   static void shortSupplyFaces() {
-    for (boolean classic : new boolean[] { false, true }) {
-      Game g = new Game(Scenario.parse(Scenario.ROLICA), new Random(1));
-      g.start(classic ? Collections.singleton("CLASSIC_CARDS") : Collections.emptySet());
-      Side me = g.active, foe = me.other();
-      Piece withLeader = null;
-      for (Piece p : g.pieces) if (!p.isLeader() && p.side == foe && g.onField(p) && g.leaderAt(p.hex) != null) withLeader = p;
-      check(withLeader != null, "Rolica has an enemy unit with an attached Leader");
-      if (withLeader == null) return;
-      Orders.shortSupplyPick(g);
-      boolean offered = g.decision.pieces.contains(withLeader.id);
-      eq(offered, classic, (classic ? "Classic" : "Updated") + " Short Supply: enemy unit with attached Leader eligible");
-    }
+    for (boolean old : new boolean[] { false, true })
+      for (boolean classic : new boolean[] { false, true }) {
+        Game g = new Game(Scenario.parse(Scenario.ROLICA), new Random(1));
+        Set<String> o = classic ? Collections.singleton("CLASSIC_CARDS") : Collections.emptySet();
+        if (old) startBeforeWithdrawal(g, o); else g.start(o);
+        Side me = g.active, foe = me.other();
+        Piece withLeader = null;
+        for (Piece p : g.pieces) if (!p.isLeader() && p.side == foe && g.onField(p) && g.leaderAt(p.hex) != null) withLeader = p;
+        check(withLeader != null, "Rolica has an enemy unit with an attached Leader");
+        if (withLeader == null) return;
+        Orders.shortSupplyPick(g);
+        boolean offered = g.decision.pieces.contains(withLeader.id);
+        eq(offered, classic || !old, (old ? "saved game, " : "new game, ") + (classic ? "Classic" : "Updated") + " Short Supply: enemy unit with attached Leader eligible");
+        // and the replay of the saved game agrees
+        eq(Game.replay(g.scenario, g.encodedHistory()).updatedFace("SHORT_SUPPLY"), old && !classic, (old ? "saved" : "new") + " game replays its Short Supply face");
+      }
     Game g = new Game(Scenario.parse(Scenario.ROLICA), new Random(1));
     g.start(new HashSet<>(Arrays.asList("CLASSIC_CARDS", "SWAP_FACE:SHORT_SUPPLY")));
-    check(g.updatedFace("SHORT_SUPPLY") && !g.updatedFace("CALL_FORWARD_RESERVES"), "a single card can be swapped back to the Updated face");
+    check(!g.updatedFace("SHORT_SUPPLY") && !g.updatedFace("CALL_FORWARD_RESERVES"), "a withdrawn face cannot be swapped back to the Updated face");
     check(g.updatedFace("BREAK_THE_SQUARE") && g.updatedFace("LEADER_UNIT_REFORM"), "redrawn cards always use their new face");
+    Game c = new Game(Scenario.parse(Scenario.ROLICA), new Random(1)); c.start(new HashSet<>(Arrays.asList("DECK:GMT90", "CLASSIC_CARDS", "SWAP_FACE:CALL_FORWARD_RESERVES")));
+    check(c.updatedFace("CALL_FORWARD_RESERVES") && !c.updatedFace("TACTICIAN_SHORT_SUPPLY"), "Call Forward Reserves can still be swapped to its Updated face");
+    check(!Game.faceOffered("SHORT_SUPPLY") && !Game.faceOffered("TACTICIAN_SHORT_SUPPLY") && Game.faceOffered("CALL_FORWARD_RESERVES"), "only Call Forward Reserves offers a choice of faces");
+    List<String> ch = Overrides.changeableOptions(g);
+    check(!ch.contains("SWAP_FACE:SHORT_SUPPLY") && !ch.contains("CLASSIC_CARDS"), "base deck: no card faces to change in the game: " + ch);
+    List<String> cg = Overrides.changeableOptions(c);
+    check(cg.contains("SWAP_FACE:CALL_FORWARD_RESERVES") && cg.contains("CLASSIC_CARDS") && !cg.contains("SWAP_FACE:TACTICIAN_SHORT_SUPPLY"), "GMT deck: only Call Forward Reserves changes face in the game: " + cg);
+    // a saved game that swapped its Short Supply face during play still replays
+    Game s = new Game(Scenario.parse(Scenario.ROLICA), new Random(1)); startBeforeWithdrawal(s, Collections.emptySet());
+    s.apply(new Action(Action.Type.OVERRIDE, "BOTTOM", "OPTION", "SWAP_FACE:SHORT_SUPPLY", "1", "try the other face"));
+    check(!s.updatedFace("SHORT_SUPPLY") && !Game.replay(s.scenario, s.encodedHistory()).updatedFace("SHORT_SUPPLY"), "a saved game's face swap replays");
+  }
+  /** A game started as before 0.1.497, when the designer's Short Supply faces could be chosen. */
+  static void startBeforeWithdrawal(Game g, Set<String> o) {
+    Action a = Game.startAction(o); a.args.remove(Game.FACES_WITHDRAWN); g.apply(a);
   }
 
   /** Garrison: an infantry unit leaving a building may leave a 1-block Garrison; it gives no banner; a friendly unit
@@ -417,8 +438,9 @@ public final class EngineTest {
     g.apply(new Action(Action.Type.OVERRIDE, "BOTTOM", "OPTION", "GRAND_BATTERY", "1", "agreed before the game"));
     check(g.option("GRAND_BATTERY"), "Grand Battery switched on in the game");
     check(g.log().get(g.log().size() - 1).contains("OVERRIDE") || g.log().get(g.log().size() - 1).contains("Grand Battery"), "logged as an override: " + g.log().get(g.log().size() - 1));
-    g.apply(new Action(Action.Type.OVERRIDE, "BOTTOM", "OPTION", "SWAP_FACE:SHORT_SUPPLY", "1", "try the other face"));
-    check(!g.updatedFace("SHORT_SUPPLY"), "Short Supply face swapped in the game");
+    boolean swapRefused = false;   // the designer's Short Supply faces are withdrawn: nothing to swap in a new game
+    try { g.apply(new Action(Action.Type.OVERRIDE, "BOTTOM", "OPTION", "SWAP_FACE:SHORT_SUPPLY", "1", "try the other face")); } catch (IllegalArgumentException e) { swapRefused = true; }
+    check(swapRefused && !g.updatedFace("SHORT_SUPPLY"), "no Short Supply face swap in a new game");
     boolean refused = false;
     try { g.apply(new Action(Action.Type.OVERRIDE, "BOTTOM", "OPTION", "DECK:GMT90", "1", "no")); } catch (IllegalArgumentException e) { refused = true; }
     check(refused && !g.option("DECK:GMT90"), "the deck cannot be changed in the game");
@@ -606,7 +628,15 @@ public final class EngineTest {
       for (Piece p : x.pieces) if (p.side == foe && !p.isLeader() && x.onField(p) && x.leaderAt(p.hex) != null) fu = p;
       tacHand(x, x.active(), Tactician.SHORT_SUPPLY);
       playCard(x, Card.PROBE_CENTER);
-      eq(tacOpt(x, "TAC:SHORT_SUPPLY:" + fu.id) != null, classic, (classic ? "Classic" : "Updated") + " Tactician Short Supply on an enemy unit with a Leader");
+      eq(tacOpt(x, "TAC:SHORT_SUPPLY:" + fu.id) != null, true, (classic ? "Classic" : "Updated (withdrawn: plays Classic)") + " Tactician Short Supply on an enemy unit with a Leader");
+    }
+    {   // a game saved before the designer's faces were withdrawn plays the Updated face it was started with
+      Game x = new Game(Scenario.parse(Scenario.ROLICA), new Random(10)); startBeforeWithdrawal(x, new HashSet<>(Arrays.asList("DECK:GMT90")));
+      Side foe = x.active().other(); Piece fu = null;
+      for (Piece p : x.pieces) if (p.side == foe && !p.isLeader() && x.onField(p) && x.leaderAt(p.hex) != null) fu = p;
+      tacHand(x, x.active(), Tactician.SHORT_SUPPLY);
+      playCard(x, Card.PROBE_CENTER);
+      eq(tacOpt(x, "TAC:SHORT_SUPPLY:" + fu.id) != null, false, "saved game: Updated Tactician Short Supply on an enemy unit with a Leader");
     }
   }
 

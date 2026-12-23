@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "Faces des cartes :",
  "ui.browser.faces.updated": "Nouvelle version",
  "ui.browser.faces.classic": "Classique",
- "ui.browser.facesTip": "Classique : les cartes telles que publiées, avec une formulation clarifiée. Nouvelle version : le sens mis à jour proposé par l'auteur. Seules « Manque de ravitaillement » et « Appel des réserves » diffèrent ; les règles suivent la face utilisée.",
+ "ui.browser.facesTip": "Classique : les cartes telles que publiées, avec une formulation clarifiée. Nouvelle version : le sens mis à jour proposé par l'auteur. Seule « Appel des réserves » (Generals, Marshals & Tacticians) diffère ; les règles suivent la face utilisée.",
  "ui.browser.swap": "Autre face pour :",
  "ui.browser.swapTip": "Cochée : la carte modifiée par Richard Borg. Décochée : la carte classique.",
  "ui.browser.swap.SHORT_SUPPLY": "Manque de ravitaillement",

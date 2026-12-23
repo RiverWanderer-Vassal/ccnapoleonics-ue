@@ -27,8 +27,9 @@ public final class CardFaces {
   /** The deck in play (the green GMT deck has its own faces) and the redrawn faces in use; set from the game shown. */
   private static boolean gmt; private static boolean updatedShortSupply = true, updatedTacSupply = true, updatedReserves = true;
   public static void use(ccnue.engine.Game g) {
-    if (g == null) return; gmt = g.gmtDeck(); updatedShortSupply = g.updatedFace("SHORT_SUPPLY");
-    updatedTacSupply = g.updatedFace("TACTICIAN_SHORT_SUPPLY"); updatedReserves = g.updatedFace("CALL_FORWARD_RESERVES");
+    // a withdrawn face is never shown, even in a game saved before it was withdrawn: the build leaves its art and wording out
+    if (g == null) return; gmt = g.gmtDeck(); updatedShortSupply = g.updatedFace("SHORT_SUPPLY") && ccnue.engine.Game.faceOffered("SHORT_SUPPLY");
+    updatedTacSupply = g.updatedFace("TACTICIAN_SHORT_SUPPLY") && ccnue.engine.Game.faceOffered("TACTICIAN_SHORT_SUPPLY"); updatedReserves = g.updatedFace("CALL_FORWARD_RESERVES");
   }
   /** A Tactician card's face as in play (the alternating cards follow the chosen face). */
   public static BufferedImage tactician(ccnue.engine.Tactician t) {
@@ -66,6 +67,7 @@ public final class CardFaces {
   public static BufferedImage back() { BufferedImage g = gmt ? Art.get("gmt_BACK.jpg") : null; return g != null ? g : scan("card_BACK"); }
   /** A Tactician card face (Updated Design or Classic as in play) and the Tactician back. */
   public static synchronized BufferedImage tactician(String name, boolean classic) {
+    if (!classic && ccnue.engine.Game.ALTERNATE_FACES.contains("TACTICIAN_" + name) && !ccnue.engine.Game.faceOffered("TACTICIAN_" + name)) classic = true;   // withdrawn (Game.WITHDRAWN_FACES)
     BufferedImage im = classic ? Art.get("tac_" + name + "_classic.jpg") : null;
     boolean alt = im != null;
     if (im == null) im = Art.get("tac_" + name + ".jpg");

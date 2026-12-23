@@ -17,10 +17,12 @@
 # Two battles a day (Mark, 23 Dec 2026: "I expected 2 per day more or less"; "1 official for each expansion + 1
 # community. on exp 6; 1 std official scenario plus GG Epic Waterloo; exp 7: 1 Grand Battle (official) and 1 community
 # standard; then for subsequent days, fan scenarios only"): Days 9-12 one Community designer each, most prolific first.
+# The designer's Short Supply faces are withdrawn for now (Mark, 23 Dec 2026), and Day 1's lesson on them (faces-01) with
+# them; Day 6 keeps the Call Forward Reserves lesson (faces-02).
 # "@lesson" on a day: the lessons for what the day brings, asked for before any of its battles (ccnue.ui.Training).
 start 2026-12-24
 0 module-02 module-05 module-05b module-06 module-10
-1 @faces-01 B001 LC01
+1 B001 LC01
 2 @var-lw @squares-01 S107 FG01
 3 @var-suv R214 MD07
 4 A303 MM11

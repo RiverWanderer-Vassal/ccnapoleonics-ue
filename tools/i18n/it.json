@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "Facce delle carte:",
  "ui.browser.faces.updated": "Design aggiornato",
  "ui.browser.faces.classic": "Classica",
- "ui.browser.facesTip": "Classica: le carte come pubblicate, con la formulazione chiarita. Design aggiornato: il significato aggiornato proposto dall'autore. Differiscono solo «Rifornimenti scarsi» e «Chiamare le riserve»; le regole seguono la faccia in uso.",
+ "ui.browser.facesTip": "Classica: le carte come pubblicate, con la formulazione chiarita. Design aggiornato: il significato aggiornato proposto dall'autore. Differisce solo «Chiamare le riserve» (Generals, Marshals & Tacticians); le regole seguono la faccia in uso.",
  "ui.browser.swap": "Altra faccia per:",
  "ui.browser.swapTip": "Spuntata: la carta modificata da Richard Borg. Non spuntata: la carta classica.",
  "ui.browser.swap.SHORT_SUPPLY": "Rifornimenti scarsi",

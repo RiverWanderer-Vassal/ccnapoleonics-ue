@@ -1821,7 +1821,7 @@
  "ui.browser.faces": "카드 면:",
  "ui.browser.faces.updated": "개정 디자인",
  "ui.browser.faces.classic": "클래식",
- "ui.browser.facesTip": "클래식: 출시된 그대로의 카드 (문구 명확화). 개정 디자인: 디자이너가 제안한 개정된 의미. '보급 부족'과 '예비대 호출'만 다르며, 사용 중인 면을 따릅니다.",
+ "ui.browser.facesTip": "클래식: 출시된 그대로의 카드 (문구 명확화). 개정 디자인: 디자이너가 제안한 개정된 의미. '예비대 호출'(Generals, Marshals & Tacticians)만 다르며, 사용 중인 면을 따릅니다.",
  "ui.browser.swap": "다른 면 사용:",
  "ui.browser.swapTip": "선택: Richard Borg가 수정한 카드. 선택 해제: 클래식 카드.",
  "ui.browser.swap.SHORT_SUPPLY": "보급 부족",
