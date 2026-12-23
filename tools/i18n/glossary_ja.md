@@ -2,7 +2,7 @@
 
 ## Style decisions
 
-- **Register: plain form (常体), not 〜してください.** Japanese wargame rulebooks and card texts (e.g. Game Journal, 国際通信社 style) write rules in plain dictionary form: 「左翼のユニット1つに命令を出す。」. The same form is used for prompts and buttons (「残すカードを選ぶ」「方陣を組む」) and for errors (「方陣を組めない」), so the whole module reads as one rulebook voice. The polite 〜してください form was not used anywhere.
+- **Register (Mark, 22 Dec 2026): polite sentences where the module speaks to the player, short labels on buttons.** Prompts, pop-ups, hints, tours and status messages use です／ます, and an instruction is 〜してください (「移動先のヘクスを選んでください。」). Buttons, menu items and headings stay short: a noun or the dictionary form (「方陣を組む」「完了」). Rule statements keep the plain rulebook voice used by Japanese wargame rules and card texts: card and rule texts, option descriptions, charts, and the short reasons why something is not allowed (「方陣を組めない」). Noun-ended fragments (「特別ルールなし。」) are fine in either.
 - **Battle log: plain past tense** (〜した): 「{0}は{1}へ退却した。」. Static rule statements (notes, card texts) stay in the present: 〜する／〜できない.
 - **Punctuation:** full-width 、。：（）！？. `list.sep` = 「、」. Em dash — kept as in the source. Card titles in log text are put in 「」.
 - **Plurals:** only `other`. A counter word goes after the number (`{1|other:#ヘクス}`, `ダイス{2|other:#個}`, `{6|other:#命中}`, `{7|other:旗#}`).
