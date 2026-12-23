@@ -34,6 +34,23 @@ final class PersonalityCards {
 
   PersonalityCards(GamePanel panel) { this.panel = panel; }
 
+  /** The card at W x H, drawn from its full picture on a scaled (HiDPI) screen, so it stays sharp there (#ccnue, Allan,
+   *  23 Dec 2026: "the Ney card looks a bit blurry"; it was scaled down to W x H first, then the screen scaled it up). */
+  static Icon sharp(BufferedImage im) {
+    Image small = im.getScaledInstance(W, H, Image.SCALE_SMOOTH);
+    new ImageIcon(small);   // loaded now, not at the first paint
+    return new Icon() {
+      @Override public int getIconWidth() { return W; }
+      @Override public int getIconHeight() { return H; }
+      @Override public void paintIcon(Component c, Graphics g, int x, int y) {
+        Graphics2D g2 = (Graphics2D) g.create();
+        double s = g2.getTransform().getScaleX();
+        if (s > 1.05) { g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC); g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY); g2.drawImage(im, x, y, W, H, null); }
+        else g2.drawImage(small, x, y, c);
+        g2.dispose();
+      }
+    };
+  }
   static BufferedImage image(String name, boolean back) { return Art.get("pc_" + HonorPanel.key(name) + (back ? "_B" : "_F") + ".png"); }
 
   /** The card's row in the game's list (side, name, leader, fatigued, coupUsed, out, ...), or null. */
@@ -138,7 +155,7 @@ final class PersonalityCards {
       Object[] r = row(leader); if (r == null) return;
       boolean fat = (Boolean) r[3], coup = (Boolean) r[4], out = (Boolean) r[5], tucked = (Boolean) r[10];
       BufferedImage im = image(name, fat);
-      if (im != null) face.setIcon(new ImageIcon(im.getScaledInstance(W, H, Image.SCALE_SMOOTH)));
+      if (im != null) face.setIcon(sharp(im));
       else { face.setIcon(null); face.setText("<html><div style='padding:12px'><b>" + name + "</b><br>" + I18n.t("ui.pc.noArt") + "</div></html>"); face.setVerticalAlignment(SwingConstants.TOP); }
       tab.setText(I18n.t(fat ? "ui.pc.showFront" : "ui.pc.showFatigued"));
       tab.setBounds(4, H - 22, tab.getPreferredSize().width + 16, 18);
