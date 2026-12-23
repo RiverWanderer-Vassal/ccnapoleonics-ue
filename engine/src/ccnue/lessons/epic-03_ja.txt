@@ -43,7 +43,7 @@ db5d4373: このデッキでは、代わりにターン終了時に戦術家カ�
 f816101c: 右翼攻撃は右翼の2ユニット両方に命令を出せるので、モジュールが代わりに命令を出しました。移動が
 
 # say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
-a40aacc7: 始まっています：命令済みのユニットを少なくとも2つ前進させ、<b>移動終了</b>を押してください。行軍するユニットは
+a40aacc7: 始まっています：命令を受けたユニットを少なくとも2つ前進させ、<b>移動終了</b>を押してください。行軍するユニットは
 
 # say: move, but they will not battle this turn.
 3c8aa4b4: 移動できますが、このターンは戦闘しません。

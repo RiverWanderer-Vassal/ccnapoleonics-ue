@@ -16,13 +16,13 @@ d66f47db: 사령관</b>입니다. 손패는 당신만의 것으로, 부사령관
 4b8c3b8f: 2인 게임처럼 함께 씁니다.
 
 # say: You play two cards, exactly as with 2 players. Play <b>Probe Left Flank</b> from your hand.
-110227a9: 2인 게임과 똑같이 카드 두 장을 냅니다. 손패에서 <b>좌익 탐색</b>을 내세요.
+110227a9: 2인 게임과 똑같이 카드 두 장을 냅니다. 손패에서 <b>좌익 탐색</b>을 내십시오.
 
 # done: Now the second card.
 4010d32b: 이제 두 번째 카드입니다.
 
 # say: Take <b>Probe Right Flank</b> from the Courier Rack.
-84038edc: 전령 거치대에서 <b>우익 탐색</b>을 가져오세요.
+84038edc: 전령 거치대에서 <b>우익 탐색</b>을 가져오십시오.
 
 # say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
 a98dd2b5: 카드를 나눠 주기 전에 이번 턴에는 지휘관 <b>한</b> 명과 적이 듣지 못하게 이야기할 수 있습니다(방법은
@@ -31,19 +31,19 @@ a98dd2b5: 카드를 나눠 주기 전에 이번 턴에는 지휘관 <b>한</b> �
 45f8dbd7: 지휘관 가이드에 있습니다). 행동 버튼 사이의 <b>방문…</b>은 누구와 이야기하는지 기록하므로, 다른 지휘관은
 
 # say: their cards came without a word. Press it and choose your sub-commander.
-c7e4f633: 아무 말 없이 카드를 받았음을 알게 됩니다. 눌러서 부사령관을 고르세요.
+c7e4f633: 아무 말 없이 카드를 받았음을 알게 됩니다. 눌러서 부사령관을 고르십시오.
 
 # done: The log says you rode to your Corps Commander this turn.
 ff265195: 이번 턴에 당신이 군단장에게 말을 달려 갔다고 기록에 남습니다.
 
 # say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
-d182ee43: 이제 카드를 나눠 주세요. 버튼에 당신이 낼 카드와 부사령관에게 갈 카드가 적혀 있습니다. 여러 구역에
+d182ee43: 이제 카드를 나눠 주십시오. 버튼에 당신이 낼 카드와 부사령관에게 갈 카드가 적혀 있습니다. 여러 구역에
 
 # say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
 ddbc4884: 한꺼번에 명령하는 카드(예: 위력 정찰)는 넘겨주지 않고 총사령관이 냅니다.
 
 # todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
-d9af0850: 두 버튼 <b>… 사용, …는 부사령관에게</b> 중 하나를 누르세요. 넘겨준 카드는 부사령관에게 갑니다.
+d9af0850: 두 버튼 <b>… 사용, …는 부사령관에게</b> 중 하나를 누르십시오. 넘겨준 카드는 부사령관에게 갑니다.
 
 # done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
 0c81ab85: 누가 어느 카드를 내는지 기록에 남습니다. 턴 중에 부대에 마우스를 올리면 누구의 카드로 명령받았는지 나옵니다.
@@ -55,7 +55,7 @@ d9af0850: 두 버튼 <b>… 사용, …는 부사령관에게</b> 중 하나를 
 92452f08: 부사령관의 명령도 당신이 내립니다. 부대를 한 번 더 클릭하면 명령이 취소됩니다.
 
 # todo: Order <b>2</b> units for each card, pressing <b>Done ordering</b> after each card.
-922b38fd: 카드마다 부대 <b>2</b>개에 명령하고, 카드마다 <b>명령 완료</b>를 누르세요.
+922b38fd: 카드마다 부대 <b>2</b>개에 명령하고, 카드마다 <b>명령 완료</b>를 누르십시오.
 
 # say: Movement is for every seat at once, each commander with his own units. Your sub-commander presses
 a14ade0e: 이동은 모든 자리가 동시에 하며, 각 지휘관은 자기 부대를 움직입니다. 부사령관은 자기 부대가 이동을 마치면
@@ -64,13 +64,13 @@ a14ade0e: 이동은 모든 자리가 동시에 하며, 각 지휘관은 자기 �
 010b0cb4: <b>완료</b>를 누르고, 총사령관이 <b>이동 종료</b>로 단계를 끝냅니다.
 
 # todo: Move a unit in each flank, then press <b>Finish movement</b>.
-a80a18cb: 양쪽 측면에서 부대를 하나씩 옮긴 다음 <b>이동 종료</b>를 누르세요.
+a80a18cb: 양쪽 측면에서 부대를 하나씩 옮긴 다음 <b>이동 종료</b>를 누르십시오.
 
 # done: No enemy is in reach, so the turn ends. The British team plays its turn the same way.
 b5373e96: 닿는 적이 없으므로 턴이 끝납니다. 영국군 팀도 같은 방식으로 턴을 진행합니다.
 
 # say: Your turn as Commander in Chief: play two cards, hand one to your sub-commander, then order and move.
-18037c72: 총사령관으로서 당신의 턴입니다. 카드 두 장을 내고, 한 장을 부사령관에게 준 뒤 명령하고 이동하세요.
+18037c72: 총사령관으로서 당신의 턴입니다. 카드 두 장을 내고, 한 장을 부사령관에게 준 뒤 명령하고 이동하십시오.
 
 # hint: A hand card first (two clicks), then a lit card on the Courier Rack.
 8afdd108: 먼저 손패 카드(두 번 클릭), 다음에 전령 거치대의 밝은 카드.

@@ -1,13 +1,13 @@
 # Lesson team-03 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: The sub-commander
-f6c20ffc: Zastępca
+f6c20ffc: Podkomendant
 
 # rules: Using the module: EPIC with 4 to 8 players
 aec81112: Korzystanie z modułu: EPIC dla 4–8 graczy
 
 # say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
-c3fe99bb: Teraz siedzisz na drugim miejscu: jako francuski <b>zastępca</b>. Ręka twojego naczelnego wodza pokazuje tylko rewersy
+c3fe99bb: Teraz siedzisz na drugim miejscu: jako francuski <b>podkomendant</b>. Ręka twojego naczelnego wodza pokazuje tylko rewersy
 
 # say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
 bd2cefc3: jego kart. Sam zagrał <b>Sondowanie na lewym skrzydle</b>, wydał nim rozkazy dwóm jednostkom i dał ci <b>Sondowanie
@@ -61,4 +61,4 @@ d2e6ed18: fazę. W turze wroga to naczelny wódz udziela odpowiedzi strony, np. 
 8fc7b17a: Podnieś jedną z nich, kliknij podświetlony heks, potem naciśnij Gotowe.
 
 # success: That is a sub-commander's turn: your card, your units, then Finished.
-e59a2595: Tak wygląda tura zastępcy: twoja karta, twoje jednostki, potem Gotowe.
+e59a2595: Tak wygląda tura podkomendanta: twoja karta, twoje jednostki, potem Gotowe.

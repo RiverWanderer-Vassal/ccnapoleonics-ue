@@ -25,7 +25,7 @@ c5ddfbd8: de ligne attaque la vôtre. Appuyez sur <b>Tenir et combattre</b> pour
 4016f399: Une unité qui tient son hex après un corps à corps riposte : cliquez sur le dé de l'unité française (ou sur son bouton).
 
 # say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
-3cc5e688: La même attaque encore, avec de nouveaux dés : si des drapeaux sortent, décidez si votre unité tient avec Volonté de fer ou recule
+3cc5e688: La même attaque encore, avec de nouveaux dés : si des drapeaux sortent, décidez si votre unité tient avec Volonté de fer ou bat en retraite
 
 # say: back and keeps the counters.
 6ce8c74d: et garde les pions.
@@ -34,4 +34,4 @@ c5ddfbd8: de ligne attaque la vôtre. Appuyez sur <b>Tenir et combattre</b> pour
 387093d9: Les pions Volonté de fer sont rares et ne reviennent pas : gardez-les pour une unité qui doit tenir.
 
 # success: Iron Will: the Prussians hold where others fall back.
-33f2dc2e: Volonté de fer : les Prussiens tiennent là où d'autres reculent.
+33f2dc2e: Volonté de fer : les Prussiens tiennent là où d'autres battent en retraite.

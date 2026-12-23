@@ -10,7 +10,7 @@ f7505ee2: Das Modul benutzen
 8b26c867: Im Spiel sitzt der <b>Chat</b> neben dem Schlachtfeld (du kannst wählen, wo, oder ihm ein eigenes Fenster geben). Tippe eine Zeile und drücke Enter, um sie an alle am Tisch zu senden. <b>F4</b> springt direkt in die Eingabezeile.
 
 # say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
-e563a237: Eine Zeile, die mit <b>#</b> beginnt, ist ein Kommentar zur Partie: Er wird mit dem Log der Partie gespeichert, damit du, dein Gegner und die Entwickler des Moduls ihn später finden.
+e563a237: Eine Zeile, die mit <b>#</b> beginnt, ist ein Kommentar zur Partie: Er wird mit dem Protokoll der Partie gespeichert, damit du, dein Gegner und die Entwickler des Moduls ihn später finden.
 
 # say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
 abe9addc: <b>Einem Spiel beitreten</b> verbindet mit dem Vassal-Server. Tritt im Main Room einem Spielraum bei oder erstelle einen; nimm darin einen Platz ein, und das Modul baut die Schlacht für beide Spieler auf.

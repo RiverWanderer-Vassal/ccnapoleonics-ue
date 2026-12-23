@@ -7,7 +7,7 @@
 be7e5aa8: Utiliser le module : Generals, Marshals & Tacticians
 
 # say: The Generals, Marshals &amp; Tacticians deck adds six <b>Take Command</b> cards. Each orders one <b>Leader</b> and the
-55f51532: Le paquet Generals, Marshals &amp; Tacticians ajoute six cartes <b>Prise de commandement</b>. Chacune donne un ordre à un <b>Chef</b> et aux
+55f51532: Le paquet Generals, Marshals &amp; Tacticians ajoute six cartes <b>Prise de commandement</b>. Chacune donne un ordre à un <b>chef</b> et aux
 
 # say: units in up to <b>3</b> hexes linked to him: each ordered hex next to the Leader or to another ordered hex. A unit the
 9430a397: unités d'au plus <b>3</b> hex liés à lui : chaque hex ayant reçu un ordre est adjacent au chef ou à un autre hex ayant reçu un ordre. L'unité

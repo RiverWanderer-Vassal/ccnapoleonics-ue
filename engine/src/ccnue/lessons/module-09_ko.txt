@@ -19,10 +19,10 @@ abe9addc: <b>게임 참가</b>는 Vassal 서버에 연결합니다. Main Room에
 92246ace: <b>확인 후 굴리기</b>(온라인에서 일반적인 선택)를 쓰면 탁자에서처럼 주사위를 굴리기 전에 각 공격을 상대에게 보여 줍니다.
 
 # say: You can also play <b>by email</b>: open the file your opponent sent (Open a file), play your turn, and send the saved file back. The module may answer some of the absent player's choices for them, such as a retreat with only one way to go.
-face186a: <b>이메일로</b> 플레이할 수도 있습니다. 상대가 보낸 파일을 열고(파일 열기), 턴을 진행한 뒤 저장한 파일을 돌려보내세요. 모듈은 갈 곳이 하나뿐인 후퇴처럼 자리에 없는 플레이어의 선택 일부를 대신 할 수 있습니다.
+face186a: <b>이메일로</b> 플레이할 수도 있습니다. 상대가 보낸 파일을 열고(파일 열기), 턴을 진행한 뒤 저장한 파일을 돌려보내십시오. 모듈은 갈 곳이 하나뿐인 후퇴처럼 자리에 없는 플레이어의 선택 일부를 대신 할 수 있습니다.
 
 # say: Press <b>Finish</b>. The last lesson of this course shows where to get help, and how to tell us what you find.
-f9f5a8e0: <b>완료</b>를 누르세요. 이 과정의 마지막 레슨은 도움을 얻는 곳과 발견한 것을 알려 주는 방법을 보여 줍니다.
+f9f5a8e0: <b>완료</b>를 누르십시오. 이 과정의 마지막 레슨은 도움을 얻는 곳과 발견한 것을 알려 주는 방법을 보여 줍니다.
 
 # success: You can play online and by email.
 57edfe1b: 이제 온라인과 이메일로 플레이할 수 있습니다.

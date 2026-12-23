@@ -10,28 +10,28 @@ ab02aa18: 모듈 사용법: 변형과 옵션
 fdcd8644: Community <b>러시아 수보로프</b> 군대는 수보로프 방식으로 훈련된 보병을 반영해 일부 러시아 부대를 바꿉니다.
 
 # say: own player aid replaces the official one. Choose a battle with Russian units.
-924d1782: 전용 플레이어 보조 자료가 공식 자료를 대신합니다. 러시아 부대가 있는 전투를 고르세요.
+924d1782: 전용 플레이어 보조 자료가 공식 자료를 대신합니다. 러시아 부대가 있는 전투를 고르십시오.
 
 # todo: Click a battle with Russian units.
-c9bd5f99: 러시아 부대가 있는 전투를 클릭하세요.
+c9bd5f99: 러시아 부대가 있는 전투를 클릭하십시오.
 
 # say: It is with the Community rules, in the battle's <b>Rules</b> box: open <b>Community rules…</b>. It is offered only
-91c1c97c: 이 변형은 Community 규칙에 있습니다. 전투의 <b>규칙</b> 상자에서 <b>Community 규칙…</b>을 여세요. 이 변형은
+91c1c97c: 이 변형은 Community 규칙에 있습니다. 전투의 <b>규칙</b> 상자에서 <b>Community 규칙…</b>을 여십시오. 이 변형은
 
 # say: where Russian units fight, and each battle starts with it off.
 4c91a389: 러시아 부대가 싸우는 전투에서만 제공되며, 각 전투는 꺼진 상태로 시작합니다.
 
 # todo: Open <b>Community rules…</b> in the Rules box.
-fdd79fd1: 규칙 상자에서 <b>Community 규칙…</b>을 여세요.
+fdd79fd1: 규칙 상자에서 <b>Community 규칙…</b>을 여십시오.
 
 # say: Tick <b>Russian Suvorov</b>, then press <b>Finish</b>. In the game, the Player Aids show the variant's
-2f74c962: <b>러시아 수보로프</b>를 체크한 다음 <b>완료</b>를 누르세요. 게임에서는 플레이어 보조 자료에 변형의
+2f74c962: <b>러시아 수보로프</b>를 체크한 다음 <b>완료</b>를 누르십시오. 게임에서는 플레이어 보조 자료에 변형의
 
 # say: own reference card.
 05e93693: 전용 참조 카드가 나옵니다.
 
 # hint: Open Community rules… in the Rules box: the army variants are at the foot of the list. Choose a battle with Russian units if none is offered.
-3210d91e: 규칙 상자에서 Community 규칙…을 여세요. 군대 변형은 목록 맨 아래에 있습니다. 제공되지 않으면 러시아 부대가 있는 전투를 고르세요.
+3210d91e: 규칙 상자에서 Community 규칙…을 여십시오. 군대 변형은 목록 맨 아래에 있습니다. 제공되지 않으면 러시아 부대가 있는 전투를 고르십시오.
 
 # success: Suvorov Russians: tick it for any battle where the Russians fight.
-fdeb2d9c: 러시아 수보로프: 러시아군이 싸우는 어떤 전투에서든 체크하세요.
+fdeb2d9c: 러시아 수보로프: 러시아군이 싸우는 어떤 전투에서든 체크하십시오.

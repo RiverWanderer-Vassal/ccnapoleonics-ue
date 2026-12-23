@@ -1,13 +1,13 @@
 # Lesson base-16 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: Tactic cards: command
-d716f469: 戦術カード：指揮
+d716f469: タクティックカード：指揮
 
 # rules: Rule book (6th printing), pages 25–27
 83fac0c8: ルールブック（第6刷）、25～27ページ
 
 # say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.
-241eb3f3: イギリス軍は<b>中央偵察攻撃</b>をプレイし、何もしませんでした。戦術カードには指揮に関するものもあります：誰に、どのように命令を出せるかです。手札の各カードにマウスを重ねてください。
+241eb3f3: イギリス軍は<b>中央偵察攻撃</b>をプレイし、何もしませんでした。タクティックカードには指揮に関するものもあります：誰に、どのように命令を出せるかです。手札の各カードにマウスを重ねてください。
 
 # say: <b>Counter-attack</b> plays as the card your opponent played last turn, here Probe Center. Play it.
 ac6daea8: <b>逆襲</b>は、前のターンに相手がプレイしたカード（ここでは中央偵察攻撃）としてプレイされます。プレイしてください。

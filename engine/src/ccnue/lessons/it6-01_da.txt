@@ -1,7 +1,7 @@
 # Lesson it6-01 in da: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: Inspired Tacticians v6: Leaders of Honor
-33f7d947: Inspired Tacticians v6: æresførere
+33f7d947: Inspired Tacticians v6: æresledere
 
 # rules: Using the module: variants and options
 ab02aa18: Brug af modulet: varianter og valgmuligheder
@@ -10,7 +10,7 @@ ab02aa18: Brug af modulet: varianter og valgmuligheder
 45f1448a: <b>Inspired Tacticians v6</b> er Mark Bensons uofficielle udvidelse, der spilles med bunken Generals, Marshals &amp;
 
 # say: Tacticians deck. It is off unless you tick it in a battle's Rules box. A few famous Leaders are <b>Leaders of
-0aa0c6e6: Tacticians. Den er slået fra, medmindre du sætter flueben i et slags boks Regler. Nogle få berømte ledere er <b>æresførere (Leaders
+0aa0c6e6: Tacticians. Den er slået fra, medmindre du sætter flueben i et slags boks Regler. Nogle få berømte ledere er <b>æresledere (Leaders
 
 # say: Honor</b>, each with a two-sided <b>Personality card</b>: hover over Ney, or right-click him, to read his. Every cost is a Tactician card.
 206695c9: of Honor)</b>, hver med et tosidet <b>personlighedskort</b>: hold musen over Ney, eller højreklik på ham, for at læse hans. Hver pris er et taktikerkort.
@@ -25,7 +25,7 @@ ab02aa18: Brug af modulet: varianter og valgmuligheder
 11ee13b1: <b>Intet taktikerkort</b>. Klik så på <b>Ney</b> for at give ham ordre.
 
 # say: A Take Command card issued to a Leader of Honor brings his <b>Inspired Action</b>: Ney's is <b>Bayonet Charge</b>,
-61e3e2a5: Et Tag kommandoen-kort givet til en æresfører bringer hans <b>inspirerede handling</b>: Neys er <b>Bajonetangreb</b>
+61e3e2a5: Et Tag kommandoen-kort givet til en æresleder bringer hans <b>inspirerede handling</b>: Neys er <b>Bajonetangreb</b>
 
 # say: for up to 4 of the units he orders. Pay for it with a Tactician card, or spend nothing and draw a Tactician card at
 34e3bc44: for op til 4 af de enheder, han giver ordre. Betal for den med et taktikerkort, eller betal intet, og træk i stedet et taktikerkort
@@ -55,7 +55,7 @@ c58a090d: Giv ordre til kæden som sædvanlig: <b>linjeinfanteriet</b> til Neys 
 91e2095e: Den gratis kendetegnende handling: Neys er <b>Infanterileder frem</b> på linjeinfanteriet, han står hos. Vælg den.
 
 # say: A Leader of Honor takes one of his actions a turn: Inspired, Signature, his once-a-battle <b>Coup de Main</b>, which
-6a00f7ec: En æresfører udfører én af sine handlinger pr. tur: inspireret, kendetegnende, sit <b>Coup de main</b> én gang pr. slag, som
+6a00f7ec: En æresleder udfører én af sine handlinger pr. tur: inspireret, kendetegnende, sit <b>Coup de main</b> én gang pr. slag, som
 
 # say: turns his card to its <b>Fatigued</b> side, or Leader Bonus Orders.
 5d39d019: vender hans kort til siden <b>Udmattet</b>, eller Lederens ekstra ordre.
@@ -82,4 +82,4 @@ f193f7a7: til bevægelsen.
 d00ad2a0: Tryk efter Færdig med ordrer på Intet taktikerkort: en kendetegnende handling nu ville koste et taktikerkort.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
-00072c40: Æresførere: et taktikerkort brugt eller sparet ved hvert Tag kommandoen. Sæt flueben ved Inspired Tacticians v6 i et slags boks Regler for at spille det.
+00072c40: Æresledere: et taktikerkort brugt eller sparet ved hvert Tag kommandoen. Sæt flueben ved Inspired Tacticians v6 i et slags boks Regler for at spille det.

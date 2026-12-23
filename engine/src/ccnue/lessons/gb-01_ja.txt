@@ -79,7 +79,7 @@ baca0815: 総司令官としての自分のターンです：2枚のカードを
 a477fc50: 移動してください。
 
 # hint: A Section card goes to the commander of that section; a Tactic card to the section you give with it.
-24a5e031: セクションカードはそのセクションの指揮官へ、戦術カードは一緒に指定したセクションへ渡ります。
+24a5e031: セクションカードはそのセクションの指揮官へ、タクティックカードは一緒に指定したセクションへ渡ります。
 
 # hint: The commander you gave nothing chooses one of his own cards, and its half if it is a Center card.
 7dcd719b: 何も渡さなかった指揮官は自分のカードを1枚選び、中央カードならその半分も選びます。

@@ -10,7 +10,7 @@ aec81112: Korzystanie z modułu: EPIC dla 4–8 graczy
 76532cf5: Przy <b>6 graczy</b> każda sekcja ma własnego dowódcę. Jesteś francuskim <b>naczelnym wodzem</b> i
 
 # say: command the <b>Center</b> yourself; a <b>Left</b> and a <b>Right Corps Commander</b> command the flanks. Each
-873f8910: osobiście dowodzisz <b>centrum</b>; skrzydłami dowodzą <b>lewy</b> i <b>prawy dowódca korpusu</b>. Każdy
+873f8910: osobiście dowodzisz <b>centrum</b>; skrzydłami dowodzą <b>dowódca korpusu lewego skrzydła</b> i <b>dowódca korpusu prawego skrzydła</b>. Każdy
 
 # say: commander orders, moves and battles only in his own section.
 83c5fe63: dowódca wydaje rozkazy, porusza się i walczy tylko w swojej sekcji.

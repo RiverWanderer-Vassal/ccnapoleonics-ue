@@ -16,25 +16,25 @@ a94045c5: 카드입니다. 이런 카드는 자체 명령 외에도 그 구역�
 66dffbf0: <b>행군</b>시킬 수 있습니다. 평소처럼 이동하지만 전투할 수 없고, 적과 인접한 곳에서 출발할 수 없습니다.
 
 # say: Play <b>Scout Center</b> from your hand: click it, then click it again.
-aa75cd8b: 손패에서 <b>중앙 정찰</b>을 내세요. 클릭한 다음 다시 클릭하세요.
+aa75cd8b: 손패에서 <b>중앙 정찰</b>을 내십시오. 클릭한 다음 다시 클릭하십시오.
 
 # say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
-cf64882c: 전령 거치대에서 <b>우익 공격</b>을 가져오세요. 한 번 클릭합니다.
+cf64882c: 전령 거치대에서 <b>우익 공격</b>을 가져오십시오. 한 번 클릭합니다.
 
 # done: Scout Center is ordered first, as it was played first.
 e957af56: 중앙 정찰을 먼저 냈으므로 먼저 명령합니다.
 
 # say: Scout Center orders 1 unit: click the <b>Light Infantry</b> in your Center, then press <b>Done ordering</b>.
-d1374cbd: 중앙 정찰은 부대 1개에 명령합니다. 중앙의 <b>경보병</b>을 클릭한 다음 <b>명령 완료</b>를 누르세요.
+d1374cbd: 중앙 정찰은 부대 1개에 명령합니다. 중앙의 <b>경보병</b>을 클릭한 다음 <b>명령 완료</b>를 누르십시오.
 
 # say: Now the stars. The module asks for the March Move units: the ones that may go are lit. Click <b>3</b> of the Line
 02ee8e40: 이제 별입니다. 모듈이 행군할 부대를 묻습니다. 갈 수 있는 부대가 밝게 표시됩니다. 중앙의 전열보병 부대 <b>3</b>개를
 
 # say: Infantry units in your Center.
-e43df9d3: 클릭하세요.
+e43df9d3: 클릭하십시오.
 
 # done: Three units ordered to March Move. With fewer, press <b>Done</b>. Marching none at all is allowed too: with this
-bdd94a70: 부대 3개에 행군을 명령했습니다. 더 적게 고르려면 <b>완료</b>를 누르세요. 하나도 행군시키지 않아도 됩니다. 이
+bdd94a70: 부대 3개에 행군을 명령했습니다. 더 적게 고르려면 <b>완료</b>를 누르십시오. 하나도 행군시키지 않아도 됩니다. 이
 
 # done: deck you then draw a Tactician card at the end of the turn instead.
 db5d4373: 덱에서는 그 대신 턴이 끝날 때 전술가 카드를 한 장 뽑습니다.
@@ -43,7 +43,7 @@ db5d4373: 덱에서는 그 대신 턴이 끝날 때 전술가 카드를 한 장 
 f816101c: 우익 공격은 우익의 두 부대 모두에 명령할 수 있으므로 모듈이 대신 명령했습니다. 이동이
 
 # say: begun: move at least two of your ordered units forward, then press <b>Finish movement</b>. The marching units may
-a40aacc7: 시작되었습니다. 명령받은 부대를 2개 이상 앞으로 옮긴 다음 <b>이동 종료</b>를 누르세요. 행군하는 부대는
+a40aacc7: 시작되었습니다. 명령받은 부대를 2개 이상 앞으로 옮긴 다음 <b>이동 종료</b>를 누르십시오. 행군하는 부대는
 
 # say: move, but they will not battle this turn.
 3c8aa4b4: 이동할 수 있지만 이번 턴에 전투하지 않습니다.
@@ -55,19 +55,19 @@ a40aacc7: 시작되었습니다. 명령받은 부대를 2개 이상 앞으로 �
 2699cfaf: 어느 쪽인지 묻습니다. 정찰 카드는 전술가 카드도 한 장 뽑습니다. 다음 레슨에서 다룹니다.
 
 # say: Click the card you want to <b>keep</b>; the other is discarded.
-25de0709: <b>가질</b> 카드를 클릭하세요. 다른 카드는 버려집니다.
+25de0709: <b>가질</b> 카드를 클릭하십시오. 다른 카드는 버려집니다.
 
 # say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
-b78143bf: 손패의 <b>좌익 정찰</b>로 턴을 다시 시작하세요. 이 카드로 부대 1개에 명령한 다음, 좌익의 부대 <b>3</b>개를
+b78143bf: 손패의 <b>좌익 정찰</b>로 턴을 다시 시작하십시오. 이 카드로 부대 1개에 명령한 다음, 좌익의 부대 <b>3</b>개를
 
 # say: units in your Left Flank. Take any Courier Rack card you like as the second card.
-c98787c6: 행군시키세요. 두 번째 카드는 전령 거치대에서 아무거나 가져오세요.
+c98787c6: 행군시키십시오. 두 번째 카드는 전령 거치대에서 아무거나 가져오십시오.
 
 # hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
-ed11aab3: 좌익 정찰을 낸 다음 전령 거치대의 밝은 카드를 클릭하세요.
+ed11aab3: 좌익 정찰을 낸 다음 전령 거치대의 밝은 카드를 클릭하십시오.
 
 # hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
-5080c3a5: 좌익 부대 하나에 명령하고 명령 완료를 누른 다음, 행군할 밝은 부대 3개를 클릭하세요.
+5080c3a5: 좌익 부대 하나에 명령하고 명령 완료를 누른 다음, 행군할 밝은 부대 3개를 클릭하십시오.
 
 # success: The stars are worth using: up to 3 extra units on the move each time you play a three-star card.
 d57b76e1: 별은 쓸 만합니다. 별 세 개짜리 카드를 낼 때마다 최대 3개 부대를 더 움직일 수 있습니다.

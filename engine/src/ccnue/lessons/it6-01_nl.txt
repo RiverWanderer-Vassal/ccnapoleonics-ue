@@ -13,13 +13,13 @@ ab02aa18: De module gebruiken: varianten en opties
 0aa0c6e6: Tacticians. Hij staat uit tenzij je hem aanvinkt in het vak Regels van een slag. Een paar beroemde aanvoerders zijn <b>ere-
 
 # say: Honor</b>, each with a two-sided <b>Personality card</b>: hover over Ney, or right-click him, to read his. Every cost is a Tactician card.
-206695c9: generaals</b>, elk met een tweezijdige <b>persoonlijkheidskaart</b>: beweeg over Ney, of klik er met de rechtermuisknop op, om de zijne te lezen. Alles kost een tacticuskaart.
+206695c9: generaals</b>, elk met een tweezijdige <b>persoonlijkheidskaart</b>: beweeg over Ney, of klik er met de rechtermuisknop op, om de zijne te lezen. Alles kost een Tacticuskaart.
 
 # say: Play <b>Take Command Center</b>.
 05d49488: Speel <b>Neem het commando – centrum</b>.
 
 # say: Before you order, the module offers what Ney could do with a Tactician card (Leader Bonus Orders): press
-84abfd5c: Voordat je bevelen geeft, biedt de module aan wat Ney met een tacticuskaart zou kunnen doen (Extra bevel van de aanvoerder): druk op
+84abfd5c: Voordat je bevelen geeft, biedt de module aan wat Ney met een Tacticuskaart zou kunnen doen (Extra bevel van de aanvoerder): druk op
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
 11ee13b1: <b>Geen Tacticuskaart</b>. Klik dan op <b>Ney</b> om hem een bevel te geven.
@@ -28,10 +28,10 @@ ab02aa18: De module gebruiken: varianten en opties
 61e3e2a5: Een Neem het commando-kaart voor een eregeneraal brengt zijn <b>Geïnspireerde actie</b>: die van Ney is <b>Bajonetcharge</b>,
 
 # say: for up to 4 of the units he orders. Pay for it with a Tactician card, or spend nothing and draw a Tactician card at
-34e3bc44: voor hoogstens 4 van de eenheden die hij een bevel geeft. Betaal ervoor met een tacticuskaart, of geef niets uit en trek in plaats daarvan aan het einde
+34e3bc44: voor hoogstens 4 van de eenheden die hij een bevel geeft. Betaal ervoor met een Tacticuskaart, of geef niets uit en trek in plaats daarvan aan het einde
 
 # say: the end of the turn instead. Pay with <b>First Strike</b>.
-af659e81: van de beurt een tacticuskaart. Betaal met <b>Eerste slag</b>.
+af659e81: van de beurt een Tacticuskaart. Betaal met <b>Eerste slag</b>.
 
 # done: Paid: the Inspired Action, and one free <b>Signature Action</b> this turn.
 b0596d7e: Betaald: de Geïnspireerde actie, en deze beurt één gratis <b>Kenmerkende actie</b>.
@@ -70,7 +70,7 @@ c99c2c4d: terugdraaien.
 03747f65: Speel Neem het commando – centrum opnieuw, en geef deze keer <b>niets uit</b> voor Neys Geïnspireerde actie: je houdt beide
 
 # say: Tactician cards and draw another at the end of the turn. Order his chain, pass on the Tactician cards and go on
-a09cba75: tacticuskaarten en trekt er nog een aan het einde van de beurt. Geef zijn keten bevelen, sla de tacticuskaarten over en ga door
+a09cba75: Tacticuskaarten en trekt er nog een aan het einde van de beurt. Geef zijn keten bevelen, sla de Tacticuskaarten over en ga door
 
 # say: to the movement.
 f193f7a7: naar de beweging.
@@ -79,7 +79,7 @@ f193f7a7: naar de beweging.
 3b479090: Kies na de klik op Ney het antwoord dat niets uitgeeft.
 
 # hint: After Done ordering, press Pass: a Signature Action now would cost a Tactician card.
-d00ad2a0: Druk na Klaar met bevelen op Geen Tacticuskaart: een Kenmerkende actie zou nu een tacticuskaart kosten.
+d00ad2a0: Druk na Klaar met bevelen op Geen Tacticuskaart: een Kenmerkende actie zou nu een Tacticuskaart kosten.
 
 # success: Leaders of Honor: a Tactician card spent, or saved, at every Take Command. Tick Inspired Tacticians v6 in a battle's Rules box to play it.
-00072c40: Eregeneraals: bij elke Neem het commando een tacticuskaart uitgegeven, of bewaard. Vink Inspired Tacticians v6 aan in het vak Regels van een slag om het te spelen.
+00072c40: Eregeneraals: bij elke Neem het commando een Tacticuskaart uitgegeven, of bewaard. Vink Inspired Tacticians v6 aan in het vak Regels van een slag om het te spelen.

@@ -7,7 +7,7 @@ d582eaf7: Preussen: jernvilje
 1227c65a: Brug af modulet: hærudvidelser
 
 # say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
-2330b1ee: <b>Preussen</b> har <b>Jernvilje</b>-markører (ved siden af slagmarken sammen med de andre markører). Når der slås flag
+2330b1ee: <b>Preussen</b> har <b>jernviljemarkører</b> (ved siden af slagmarken sammen med de andre markører). Når der slås flag
 
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: mod en preussisk enhed, ignorerer hver brugt markør ét flag mere. Frankrig rykker først: dets
@@ -16,7 +16,7 @@ d8616eba: mod en preussisk enhed, ignorerer hver brugt markør ét flag mere. Fr
 c5ddfbd8: linjeinfanteri angriber dit. Tryk på <b>Stå og kæmp</b> for at lade dem slå.
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
-0fc64ee6: Et flag: modulet spørger, om din enhed ignorerer det. Tryk på knappen, der bruger en <b>Jernvilje</b>-markør.
+0fc64ee6: Et flag: modulet spørger, om din enhed ignorerer det. Tryk på knappen, der bruger en <b>jernviljemarkør</b>.
 
 # done: Your unit holds its ground, and the counter is spent: the number beside the counters goes down.
 6add1a95: Din enhed holder sit felt, og markøren er brugt: tallet ved markørerne falder.

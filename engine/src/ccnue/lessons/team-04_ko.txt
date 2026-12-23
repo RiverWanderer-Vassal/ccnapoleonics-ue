@@ -19,13 +19,13 @@ aec81112: 모듈 사용법: 4~8인 EPIC
 4c37caa4: 두 카드는 여전히 당신이 고릅니다. 카드가 명령하는 구역이 그 카드를 받을 지휘관을 정하므로, 따로
 
 # say: more to hand out. Play <b>Probe Left Flank</b>.
-20237c1d: 나눠 줄 것이 없습니다. <b>좌익 탐색</b>을 내세요.
+20237c1d: 나눠 줄 것이 없습니다. <b>좌익 탐색</b>을 내십시오.
 
 # done: It goes to the Left Corps Commander.
 32ed22bc: 좌익 군단장에게 갑니다.
 
 # say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
-91fd4a82: 전령 거치대에서 <b>중앙 강습</b>을 가져오세요. 중앙은 당신의 구역이므로 당신이 가집니다. 전술 카드는
+91fd4a82: 전령 거치대에서 <b>중앙 강습</b>을 가져오십시오. 중앙은 당신의 구역이므로 당신이 가집니다. 전술 카드는
 
 # say: goes to the commander of the section you give with it.
 c105fcd6: 함께 내는 카드의 구역 지휘관에게 갑니다.
@@ -37,13 +37,13 @@ c105fcd6: 함께 내는 카드의 구역 지휘관에게 갑니다.
 9fcdea89: 여기서는 좌익 군단장 자리가 비어 있으므로 그의 명령도 당신이 내립니다. 그다음 중앙 강습이 중앙의
 
 # say: units of your Center for you: confirm them.
-1a6475a6: 부대 넷 모두에 대신 명령합니다. 확인하세요.
+1a6475a6: 부대 넷 모두에 대신 명령합니다. 확인하십시오.
 
 # todo: Order <b>2</b> units in the Left Flank and press <b>Done ordering</b>; then press <b>Done ordering</b> again for
-539007c5: 좌익의 부대 <b>2</b>개에 명령하고 <b>명령 완료</b>를 누르세요. 그런 다음 중앙에 대해 다시 <b>명령 완료</b>를
+539007c5: 좌익의 부대 <b>2</b>개에 명령하고 <b>명령 완료</b>를 누르십시오. 그런 다음 중앙에 대해 다시 <b>명령 완료</b>를
 
 # todo: the Center.
-e9e7717f: 누르세요.
+e9e7717f: 누르십시오.
 
 # say: The Right Corps Commander got no card this turn. He may act on his own <b>initiative</b>: two dice, each symbol
 02ff2468: 우익 군단장은 이번 턴에 카드를 받지 못했습니다. 자기 <b>주도권</b>으로 움직일 수 있습니다. 주사위 2개를 굴려 나온
@@ -52,31 +52,31 @@ e9e7717f: 누르세요.
 c76e0902: 기호마다 그 종류의 자기 부대 하나에 명령합니다(깃발은 행군, 사브르는 적과 인접한 부대의 근접전).
 
 # say: Roll, then click the units the dice order, in the Right Flank; a unit not wanted can be left out with the button.
-3c86c128: 굴린 다음, 우익에서 주사위가 명령하는 부대를 클릭하세요. 원하지 않는 부대는 버튼으로 뺄 수 있습니다.
+3c86c128: 굴린 다음, 우익에서 주사위가 명령하는 부대를 클릭하십시오. 원하지 않는 부대는 버튼으로 뺄 수 있습니다.
 
 # todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
-dad0e5af: <b>주도권 굴리기</b>를 누른 다음, 주사위가 명령하는 밝은 부대를 클릭하세요.
+dad0e5af: <b>주도권 굴리기</b>를 누른 다음, 주사위가 명령하는 밝은 부대를 클릭하십시오.
 
 # say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
 1395dc67: 모든 지휘관이 동시에 자기 부대를 옮깁니다. 아무도 앉지 않은 자리는 당신 몫이므로 명령받은 부대를 모두
 
 # say: move. End the phase with <b>Finish movement</b>.
-2ff0a7dd: 당신이 옮깁니다. <b>이동 종료</b>로 단계를 끝내세요.
+2ff0a7dd: 당신이 옮깁니다. <b>이동 종료</b>로 단계를 끝내십시오.
 
 # todo: Move at least one unit, then press <b>Finish movement</b>.
-091b3f98: 부대를 하나 이상 옮긴 다음 <b>이동 종료</b>를 누르세요.
+091b3f98: 부대를 하나 이상 옮긴 다음 <b>이동 종료</b>를 누르십시오.
 
 # done: The turn ends. The British team plays the same way.
 3885defe: 턴이 끝납니다. 영국군 팀도 같은 방식으로 플레이합니다.
 
 # say: Your turn as Commander in Chief: play two cards so that a Corps Commander gets one, order, and move.
-968b805b: 총사령관으로서 당신의 턴입니다. 군단장 한 명이 한 장을 받도록 카드 두 장을 내고, 명령하고, 이동하세요.
+968b805b: 총사령관으로서 당신의 턴입니다. 군단장 한 명이 한 장을 받도록 카드 두 장을 내고, 명령하고, 이동하십시오.
 
 # hint: A Section card goes to the commander of that section; your own section's card stays with you.
 9ae47fdc: 구역 카드는 그 구역 지휘관에게, 당신 구역의 카드는 당신에게 남습니다.
 
 # hint: A commander with no card may roll for initiative: let him.
-67403584: 카드가 없는 지휘관은 주도권을 굴릴 수 있습니다. 굴리게 하세요.
+67403584: 카드가 없는 지휘관은 주도권을 굴릴 수 있습니다. 굴리게 하십시오.
 
 # success: You can run a six-player table: cards to the sections' commanders, and initiative where no card went.
 f475c4b2: 이제 6인 탁자를 운영할 수 있습니다. 카드는 구역 지휘관에게, 카드가 가지 않은 곳에는 주도권.

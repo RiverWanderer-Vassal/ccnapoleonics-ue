@@ -7,7 +7,7 @@
 a74d5a7e: Regelboek (6e druk), pagina's 15–16
 
 # say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
-faea3693: Beide Britse eenheden voor je hebben nog maar 1 blok. Als een aanval in handgemeen de verdediger uitschakelt of tot terugtrekken dwingt, mag de aanvaller oprukken naar de hex die ze verliet.
+faea3693: Beide Britse eenheden voor je hebben nog maar 1 blok. Als een aanval in handgemeen de verdediger vernietigt of tot terugtrekken dwingt, mag de aanvaller oprukken naar de hex die ze verliet.
 
 # say: Attack the British Line Infantry with your Line Infantry.
 821b1de6: Val de Britse linie-infanterie aan met je linie-infanterie.

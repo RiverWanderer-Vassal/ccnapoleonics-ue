@@ -10,7 +10,7 @@ f7505ee2: モジュールの使い方
 90de595f: <b>クリスマスの12日間</b>トライアルへようこそ。クリスマスイブはこのレッスンの日です。
 
 # say: day opens a game box, from the Base Game to the Grand Battles, with a Community battle for the same army. From
-3b7b3eb8: クリスマス当日からは毎日、基本ゲームからグランドバトルまでのゲームボックスが1つずつ開き、同じ軍のコミュニティ戦闘も付きます。
+3b7b3eb8: クリスマス当日からは毎日、基本ゲームからGrand Battlesまでのゲームボックスが1つずつ開き、同じ軍のコミュニティ戦闘も付きます。
 
 # say: the ninth day come Community battles from every designer.
 d775cacb: 9日目からは、すべてのデザイナーのコミュニティ戦闘が登場します。

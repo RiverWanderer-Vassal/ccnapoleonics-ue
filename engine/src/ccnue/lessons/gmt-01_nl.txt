@@ -28,16 +28,16 @@ f7393266: Beweeg over de lijst voor een geheugensteun over wat de stapel brengt.
 61abbd2e: Met deze stapel zet de module ook de regels van de uitbreiding in werking: <b>Neem het commando</b>-kaarten, de <b>Grote
 
 # say: Battery</b> and <b>Garrisons</b>. First Strike and Short Supply become Tactician cards. Each side starts with as
-2e63e3e6: Batterij</b> en <b>Garnizoenen</b>. Eerste slag en Bevoorradingstekort worden tacticuskaarten. Elke kant begint met zoveel
+2e63e3e6: Batterij</b> en <b>Garnizoenen</b>. Eerste slag en Bevoorradingstekort worden Tacticuskaarten. Elke kant begint met zoveel
 
 # say: many Tactician cards as its commander's <b>Tactician rating</b>: the expansion's battles give it in their notes, and
-5a648196: tacticuskaarten als de <b>tacticuswaarde</b> van zijn bevelhebber: de slagen van de uitbreiding geven die in hun notities, en
+5a648196: Tacticuskaarten als de <b>tacticuswaarde</b> van zijn bevelhebber: de slagen van de uitbreiding geven die in hun notities, en
 
 # say: for older battles the module takes it from GMT's Commander Tactician Rating reference card.
 d61771c1: voor oudere slagen neemt de module hem van GMT's overzichtskaart Commander Tactician Rating.
 
 # say: In the game, your Tactician cards sit in your hand under your Command cards, and the module stops at each moment
-1cd5e481: In het spel liggen je tacticuskaarten in je hand onder je bevelkaarten, en de module stopt op elk moment dat
+1cd5e481: In het spel liggen je Tacticuskaarten in je hand onder je bevelkaarten, en de module stopt op elk moment dat
 
 # say: one of yours may be played: on your turn and on the enemy's. The next lessons show each of these, in the order of
 97d56ffd: je er een mag spelen: in je eigen beurt en in die van de vijand. De volgende lessen tonen elk daarvan, in de volgorde van

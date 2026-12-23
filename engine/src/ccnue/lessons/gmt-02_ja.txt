@@ -43,7 +43,7 @@ f2e515d3: 守備隊が町を守っています。あとで味方ユニットが�
 9b841ec7: 砲兵隊はその場にとどまります：<b>移動終了</b>を押してください。
 
 # say: Two or more ordered batteries in hexes next to each other may fire together as a <b>Grand Battery</b>, all their
-e5c20b41: 隣接するヘクスにいる2個以上の命令済み砲兵隊は、<b>大砲列</b>としてまとめて射撃でき、全ダイスを
+e5c20b41: 隣接するヘクスにいる2個以上の命令を受けた砲兵隊は、<b>大砲列</b>としてまとめて射撃でき、全ダイスを
 
 # say: dice in one roll at one target. Click one battery: the other is ringed in gold. Click it to add it to the Grand
 2a52f2e4: 1つの目標に1回で振ります。砲兵隊を1つクリックすると、もう1つが金色の輪で囲まれます。それをクリックして大砲列に

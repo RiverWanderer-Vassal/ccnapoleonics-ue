@@ -25,13 +25,13 @@ a917ea41: Votre unité peut ignorer 1 drapeau parce qu'un <b>chef</b> lui est ra
 519d552d: L'unité britannique n'avait ni unité amie adjacente ni chef : elle ne pouvait ignorer aucun des drapeaux que vous avez obtenus.
 
 # say: A unit retreats towards its own baseline. If it cannot retreat, because of the battlefield edge, impassable terrain or other units in the way, it loses 1 block for each hex it cannot retreat.
-8c554d71: Une unité bat en retraite vers sa propre ligne de base. Si elle ne peut pas reculer, à cause du bord du champ de bataille, d'un terrain infranchissable ou d'autres unités sur son chemin, elle perd 1 bloc par hex de retraite impossible.
+8c554d71: Une unité bat en retraite vers sa propre ligne de base. Si elle ne peut pas battre en retraite, à cause du bord du champ de bataille, d'un terrain infranchissable ou d'autres unités sur son chemin, elle perd 1 bloc par hex de retraite impossible.
 
 # say: The British Light Infantry stands on its own baseline, with nowhere to retreat to.
-f7cc8320: L'infanterie légère britannique se tient sur sa propre ligne de base, sans nulle part où reculer.
+f7cc8320: L'infanterie légère britannique se tient sur sa propre ligne de base, sans nulle part où battre en retraite.
 
 # say: In your turn, attack the British Light Infantry on the edge with your Light Cavalry: every flag you roll costs it a block. Remove at least 1 block from it.
 9d46588c: À votre tour, attaquez l'infanterie légère britannique au bord avec votre cavalerie légère : chaque drapeau obtenu lui coûte un bloc. Retirez-lui au moins 1 bloc.
 
 # success: It could not retreat, so the flag cost it a block too.
-4b3df0fe: Elle ne pouvait pas reculer : le drapeau lui a donc coûté un bloc de plus.
+4b3df0fe: Elle ne pouvait pas battre en retraite : le drapeau lui a donc coûté un bloc de plus.

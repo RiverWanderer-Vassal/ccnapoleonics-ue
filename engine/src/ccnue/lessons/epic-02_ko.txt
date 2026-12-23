@@ -7,25 +7,25 @@ bb02f52a: 전술 카드와 그 구역
 76137fa7: 모듈 사용법: 2인 EPIC
 
 # say: <b>Bayonet Charge</b> is a <b>Tactic card</b>: it names no section, so you choose one as you play it. Click it:
-7e9c29d7: <b>총검 돌격</b>은 <b>전술 카드</b>입니다. 구역이 정해져 있지 않으므로 낼 때 고릅니다. 클릭하세요.
+7e9c29d7: <b>총검 돌격</b>은 <b>전술 카드</b>입니다. 구역이 정해져 있지 않으므로 낼 때 고릅니다. 클릭하십시오.
 
 # say: it lifts, with a button for each section across its foot (hover over a button for its name). Click the
 6ad4c3c3: 카드가 들어 올려지고 아래쪽에 구역마다 버튼이 나옵니다(버튼에 마우스를 올리면 이름이 나옵니다).
 
 # say: <b>Center</b> button.
-6d5f318c: <b>중앙</b> 버튼을 클릭하세요.
+6d5f318c: <b>중앙</b> 버튼을 클릭하십시오.
 
 # done: Bayonet Charge goes to your Center. Clicking the lifted card itself, not a button, puts it back in your hand.
 bcf52e8a: 총검 돌격이 중앙에 놓입니다. 버튼이 아니라 들어 올린 카드 자체를 클릭하면 손패로 돌아갑니다.
 
 # say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
-828fba79: 전령 거치대의 전술 카드도 같은 방식으로 냅니다. <b>기병 돌격</b>을 클릭하세요. 아직 갈 수 있는 구역의
+828fba79: 전령 거치대의 전술 카드도 같은 방식으로 냅니다. <b>기병 돌격</b>을 클릭하십시오. 아직 갈 수 있는 구역의
 
 # say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
 15a6aa31: 버튼만 나옵니다(중앙은 총검 돌격이 차지했으므로 없습니다).
 
 # say: <b>Right Flank</b> button.
-0a448953: <b>우익</b> 버튼을 클릭하세요.
+0a448953: <b>우익</b> 버튼을 클릭하십시오.
 
 # done: Two Tactic cards, each in its own section.
 20ead788: 전술 카드 두 장이 각자의 구역에 있습니다.
@@ -43,7 +43,7 @@ ec1a4243: 총검 돌격은 보병 부대를 최대 4개 명령하는데 중앙�
 a3bf7b27: 전열보병 부대 하나와 중기병을 순서에 상관없이 앞으로 옮긴 다음
 
 # say: <b>Finish movement</b>.
-c5a5efcb: <b>이동 종료</b>를 누르세요.
+c5a5efcb: <b>이동 종료</b>를 누르십시오.
 
 # done: The turn ends, and the Austrians play theirs.
 2fb2d9e9: 턴이 끝나고 오스트리아군이 자기 턴을 진행합니다.
@@ -52,22 +52,22 @@ c5a5efcb: <b>이동 종료</b>를 누르세요.
 005ed078: 다른 방법도 있습니다. 전령 거치대의 카드를 <b>먼저</b> 낼 수도 있습니다. 턴을 시작할 때 손패를 건드리기 전에
 
 # say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
-de335721: 전령 거치대의 카드를 클릭하세요(전술 카드는 앞에서처럼 구역 버튼이 나옵니다). 그다음 손패에서 카드를
+de335721: 전령 거치대의 카드를 클릭하십시오(전술 카드는 앞에서처럼 구역 버튼이 나옵니다). 그다음 손패에서 카드를
 
 # say: from your hand. The module lights only the hand cards that may go with it.
-fd37cae6: 내세요. 모듈은 함께 낼 수 있는 손패 카드만 밝게 표시합니다.
+fd37cae6: 내십시오. 모듈은 함께 낼 수 있는 손패 카드만 밝게 표시합니다.
 
 # say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
-0a9a0fe8: 이번 턴을 반대 순서로 다시 하세요. 먼저 전령 거치대에서 <b>기병 돌격</b>을 가져와
+0a9a0fe8: 이번 턴을 반대 순서로 다시 하십시오. 먼저 전령 거치대에서 <b>기병 돌격</b>을 가져와
 
 # say: <b>Left Flank</b>, then play a card from your hand.
-fcd759f1: <b>좌익</b>에 두고, 그다음 손패에서 카드를 내세요.
+fcd759f1: <b>좌익</b>에 두고, 그다음 손패에서 카드를 내십시오.
 
 # hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
-6ff14ea5: 전령 거치대의 기병 돌격을 클릭한 다음, 아래쪽의 좌익 버튼을 클릭하세요.
+6ff14ea5: 전령 거치대의 기병 돌격을 클릭한 다음, 아래쪽의 좌익 버튼을 클릭하십시오.
 
 # hint: Then click a lit card in your hand twice to play it.
-807b95e2: 그다음 손패의 밝은 카드를 두 번 클릭해 내세요.
+807b95e2: 그다음 손패의 밝은 카드를 두 번 클릭해 내십시오.
 
 # success: The order you take your two cards in is up to you; the module asks for each card's section as you play it.
 6f1f6060: 두 카드를 어떤 순서로 낼지는 당신이 정합니다. 모듈은 카드를 낼 때마다 구역을 묻습니다.

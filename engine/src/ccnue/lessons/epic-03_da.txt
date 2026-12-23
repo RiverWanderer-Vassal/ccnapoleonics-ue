@@ -10,7 +10,7 @@
 173a1ea3: Nogle kommandokort har tre <b>korpskommandostjerner</b>: opklaringskortene, Élan, Lederskab og
 
 # say: cards. Besides its own orders, such a card lets you order up to <b>3</b> more units or Leaders in its section to
-a94045c5: Tag kommandoen-kortene. Ud over sine egne ordrer lader et sådant kort dig beordre op til <b>3</b> enheder eller ledere mere i sin sektion til
+a94045c5: Tag kommandoen-kortene. Ud over sine egne ordrer lader et sådant kort dig give ordre til op til <b>3</b> enheder eller ledere mere i sin sektion til
 
 # say: <b>March Move</b>: they move as usual, but may not battle, and none may start next to the enemy.
 66dffbf0: <b>march</b>: de rykker som sædvanlig, men må ikke kæmpe, og ingen må starte ved siden af fjenden.
@@ -58,7 +58,7 @@ a40aacc7: begyndt: ryk mindst to af dine beordrede enheder frem, og tryk så på
 25de0709: Klik på det kort, du vil <b>beholde</b>; det andet kasseres.
 
 # say: Start the turn again with <b>Scout Left Flank</b> from your hand: order 1 unit with it, then March Move <b>3</b>
-b78143bf: Start turen igen med <b>Opklaring venstre fløj</b> fra din hånd: giv ordre til 1 enhed med det, og beordr så <b>3</b>
+b78143bf: Start turen igen med <b>Opklaring venstre fløj</b> fra din hånd: giv ordre til 1 enhed med det, og giv så ordre til <b>3</b>
 
 # say: units in your Left Flank. Take any Courier Rack card you like as the second card.
 c98787c6: enheder på din venstre fløj til march. Tag et vilkårligt kort fra kurerholderen som det andet kort.

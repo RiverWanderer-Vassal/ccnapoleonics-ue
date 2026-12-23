@@ -1,13 +1,13 @@
 # Lesson module-03 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: How much the module does for you
-75cf4bf8: 모듈이 얼마나 대신 해 줄까요
+75cf4bf8: 모듈이 대신 해 주는 범위
 
 # rules: Using the module
 f7505ee2: 모듈 사용법
 
 # say: The module knows the rules, so it can do as much or as little of the work as you like. You choose a <b>play level</b>:
-9787ee3d: 모듈은 규칙을 알고 있으므로 원하는 만큼 일을 많이 또는 적게 맡을 수 있습니다. <b>플레이 수준</b>을 고르세요.
+9787ee3d: 모듈은 규칙을 알고 있으므로 원하는 만큼 일을 많이 또는 적게 맡을 수 있습니다. <b>플레이 수준</b>을 고르십시오.
 
 # say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
 28ed4187: <b>직접 조작</b>: 모든 단계를 직접 하고, 모듈은 규칙이 금지하는 것만 막습니다. <b>표준</b>: 모듈이 명중이나 갈 곳이 하나뿐인 후퇴 같은 뻔한 처리를 합니다. <b>완전 자동</b>: 더 많은 반복 작업을 대신 해 주므로 게임이 당신의 결정 속도로 진행됩니다.
@@ -16,13 +16,13 @@ f7505ee2: 모듈 사용법
 6f826df6: <b>수동</b>도 있습니다. 규칙 검사가 꺼지고, 탁자에서처럼 끌어서 놓기와 오른쪽 클릭 메뉴로 플레이합니다.
 
 # say: The <b>Quick setup</b> asks how you like to play and sets the module up to suit you: your name, how much the module does, how the battlefield looks and sounds. Open it now.
-60bbdde2: <b>빠른 설정</b>은 어떻게 플레이하고 싶은지 묻고 그에 맞게 모듈을 설정합니다. 이름, 모듈이 얼마나 대신 할지, 전장의 모습과 소리입니다. 지금 열어 보세요.
+60bbdde2: <b>빠른 설정</b>은 어떻게 플레이하고 싶은지 묻고 그에 맞게 모듈을 설정합니다. 이름, 모듈이 얼마나 대신 할지, 전장의 모습과 소리입니다. 지금 열어 보십시오.
 
 # todo: Click the <b>Quick setup…</b> button, lit in the window.
-1d4f8151: 창에서 밝게 표시된 <b>빠른 설정…</b> 버튼을 클릭하세요.
+1d4f8151: 창에서 밝게 표시된 <b>빠른 설정…</b> 버튼을 클릭하십시오.
 
 # done: Walk through its pages, choosing what suits you. Each answer marked with a star is the usual choice. It ends on the About page.
-3317a20f: 페이지를 차례로 넘기며 원하는 것을 고르세요. 별표가 붙은 답이 일반적인 선택입니다. 마지막은 정보 페이지입니다.
+3317a20f: 페이지를 차례로 넘기며 원하는 것을 고르십시오. 별표가 붙은 답이 일반적인 선택입니다. 마지막은 정보 페이지입니다.
 
 # say: You can change everything later. In a game, <b>Display…</b> holds every look option for that game, and <b>More…</b> the rest. The defaults for new games are this module's own settings, in <b>{settings}</b>.
 bb183fcb: 모든 것은 나중에 바꿀 수 있습니다. 게임 중에는 <b>표시…</b>에 그 게임의 모든 표시 옵션이, <b>더 보기…</b>에 나머지가 있습니다. 새 게임의 기본값은 <b>{settings}</b>에 있는 이 모듈의 설정입니다.
@@ -31,7 +31,7 @@ bb183fcb: 모든 것은 나중에 바꿀 수 있습니다. 게임 중에는 <b>�
 eff9ff7d: 게임 중 <b>규칙 끄기…</b>는 잠시 수동으로 바꿨다가(예를 들어 무언가를 손으로 고칠 때) 다시 돌아옵니다. 온라인에서는 상대에게 먼저 묻습니다.
 
 # say: Run the <b>Quick setup</b> through to the end, then press <b>Finish</b>.
-5c7e122e: <b>빠른 설정</b>을 끝까지 진행한 다음 <b>완료</b>를 누르세요.
+5c7e122e: <b>빠른 설정</b>을 끝까지 진행한 다음 <b>완료</b>를 누르십시오.
 
 # success: The module is now set up the way you like to play.
 5a84a5ad: 이제 모듈이 당신이 좋아하는 플레이 방식대로 설정되었습니다.

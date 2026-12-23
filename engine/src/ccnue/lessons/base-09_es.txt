@@ -16,7 +16,7 @@
 f6566037: La unidad ha perdido al menos 1 bloque, así que su Líder debe pasar una <b>tirada de bajas de Líder</b>.
 
 # say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
-133477d5: La tirada la hace el atacante. Pulsa <b>Chequeo de baja del líder</b>: el Líder cae solo si todos los dados muestran un sable.
+133477d5: La tirada la hace el atacante. Pulsa <b>Tirada de bajas de Líder</b>: el Líder cae solo si todos los dados muestran un sable.
 
 # done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
 7844a3cb: Eliminar a un Líder enemigo te da un estandarte de victoria, igual que eliminar una unidad.

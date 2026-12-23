@@ -31,7 +31,7 @@ a834e796: mano: l'unità forma il quadrato senza cedere una carta Comando.
 eb8d33ae: senza fermarsi a momenti come questo, per far scorrere una lunga battaglia.)
 
 # say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-343693cc: Il dado del tuo quadrato ha colpito la cavalleria, e Uxbridge è con essa: tira la sua <b>Verifica perdita del capo</b> (il pulsante, o
+343693cc: Il dado del tuo quadrato ha colpito la cavalleria, e Uxbridge è con essa: tira la sua <b>Verifica perdite del Generale</b> (il pulsante, o
 
 # say: click the die on the Leader).
 338bf110: fai clic sul dado sul Generale).

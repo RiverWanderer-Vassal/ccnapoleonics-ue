@@ -28,7 +28,7 @@ af8642d1: Alleen vuur op afstand: het doelwit vecht niet terug. Een artillerie-e
 4d642a93: Gooi je aanval: klik op de dobbelsteen op de Britse eenheid (of druk op <b>Klaar: gooien</b>).
 
 # done: The British unit held its hex: it was neither eliminated nor forced to retreat.
-667e10c3: De Britse eenheid hield haar hex: ze werd niet uitgeschakeld en niet tot terugtrekken gedwongen.
+667e10c3: De Britse eenheid hield haar hex: ze werd niet vernietigd en niet tot terugtrekken gedwongen.
 
 # say: So it <b>battles back</b>: a unit attacked in melee that holds its hex rolls its own melee dice against the attacker straight away. Press <b>Continue</b> to see its roll.
 a6702cd0: Dus ze <b>vecht terug</b>: een eenheid die in handgemeen wordt aangevallen en haar hex houdt, gooit meteen haar eigen dobbelstenen voor handgemeen tegen de aanvaller. Druk op <b>Doorgaan</b> om haar worp te zien.

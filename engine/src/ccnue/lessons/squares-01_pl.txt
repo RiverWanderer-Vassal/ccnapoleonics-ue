@@ -7,7 +7,7 @@
 ab02aa18: Korzystanie z modułu: Warianty i opcje
 
 # say: In the published rules a square is a desperate measure. Mark Benson's battle notes make squares more robust:
-64dc4001: W wydanych zasadach czworobok to środek ostateczny. Notatki do bitew Marka Bensona czynią czworoboki wytrzymalszymi:
+64dc4001: W wydanych zasadach czworobok to środek ostateczny. Notatki bitewne Marka Bensona czynią czworoboki wytrzymalszymi:
 
 # say: with <b>Squares hold against cavalry</b>, infantry in square ignore <b>1 more flag</b> in combat against
 27b440af: z zasadą <b>Czworoboki trwają wobec kawalerii</b> piechota w czworoboku ignoruje <b>1 flagę więcej</b> w walce z

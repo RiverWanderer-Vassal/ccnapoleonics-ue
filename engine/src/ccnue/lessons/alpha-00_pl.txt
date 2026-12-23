@@ -10,10 +10,10 @@ f7505ee2: Korzystanie z modułu
 90de595f: Witaj w teście <b>12 dni świąt</b>. Wigilia jest na te lekcje. Od Bożego Narodzenia każdy
 
 # say: day opens a game box, from the Base Game to the Grand Battles, with a Community battle for the same army. From
-3b7b3eb8: dzień otwiera jedno pudełko gry, od Gry podstawowej po Grand Battles, z bitwą społeczności dla tej samej armii. Od
+3b7b3eb8: dzień otwiera jedno pudełko gry, od Gry podstawowej po Grand Battles, z bitwą Community dla tej samej armii. Od
 
 # say: the ninth day come Community battles from every designer.
-d775cacb: dziewiątego dnia dochodzą bitwy społeczności wszystkich autorów.
+d775cacb: dziewiątego dnia dochodzą bitwy Community wszystkich autorów.
 
 # say: Each day opens at midnight in Lapland (10 pm the evening before in the UK), once you have finished a battle of
 a524c096: Każdy dzień otwiera się o północy w Laponii (o 22:00 poprzedniego wieczoru w Wielkiej Brytanii), gdy ukończysz bitwę

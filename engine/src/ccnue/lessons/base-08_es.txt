@@ -49,7 +49,7 @@ d341169d: Los británicos responden con <b>Primer golpe</b>, una carta que se ju
 38dcf5ec: Tu caballería pesada debe retirarse 2 hexágonos hacia tu propia línea de base: haz clic en uno de los hexágonos resaltados. Una unidad rechazada por Primer golpe no ataca.
 
 # done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
-ac9282f4: Primer golpe puede dar la vuelta a un ataque. Tenerlo en la mano hace que tu oponente se lo piense dos veces antes de acercarse.
+ac9282f4: Primer golpe puede dar la vuelta a un ataque. Tenerlo en la mano hace que tu rival se lo piense dos veces antes de acercarse.
 
 # say: Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
 e5fb884d: Gana un cuerpo a cuerpo con tu caballería pesada y usa su irrupción de caballería para volver a atacar.

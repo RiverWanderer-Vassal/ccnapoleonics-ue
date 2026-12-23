@@ -13,10 +13,10 @@ b59297e3: ルールブック（第6刷）、6ページ
 d22cec44: 中央セクションのいちばん左の戦列歩兵ユニットをクリックして<b>命令を出して</b>ください。
 
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
-c9730a2d: 青い枠は命令済みのユニットを示します。1つのユニットに出せる命令は1ターンに1つだけです。
+c9730a2d: 青い枠は命令を受けたユニットを示します。1つのユニットに出せる命令は1ターンに1つだけです。
 
 # say: To cancel an order, click the ordered unit again.
-54d9d826: 命令を取り消すには、命令済みのユニットをもう一度クリックします。
+54d9d826: 命令を取り消すには、命令を受けたユニットをもう一度クリックします。
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: 命令が取り消されました：カードは再び3つの命令を出せます。
@@ -37,7 +37,7 @@ b07ec3c3: 付属している<b>指揮官</b>はユニットと一緒に命令を
 4aefe7d7: 3つのユニットに命令を出しました：中央攻撃で出せる最大数です。これより少なくてもかまいません。
 
 # say: Press <b>Done ordering</b>, or double-click one of your ordered units, to end ordering and begin movement.
-7b35eced: <b>命令終了</b>を押すか、命令済みのユニットをダブルクリックして、命令を終えて移動を始めてください。
+7b35eced: <b>命令終了</b>を押すか、命令を受けたユニットをダブルクリックして、命令を終えて移動を始めてください。
 
 # done: Ordering is finished for this turn: movement is next.
 d975f123: このターンの命令は終わりました：次は移動です。

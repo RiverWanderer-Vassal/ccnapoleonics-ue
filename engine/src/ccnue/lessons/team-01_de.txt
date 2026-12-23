@@ -25,10 +25,10 @@ be60b8f5: Klicke in der Leiste <b>Format</b> über der Liste auf <b>EPIC</b>, da
 3559b65b: <b>Spieler</b> legt die Größe des Tisches fest. Mit <b>4 Spieler</b> hat jede Seite einen <b>Oberbefehlshaber</b>, der
 
 # say: the Command cards, and one <b>sub-commander</b>. Each turn the Commander in Chief plays one of his two cards and
-ad66a941: die Befehlskarten hält, und einen <b>Korpskommandeur</b>. In jedem Zug spielt der Oberbefehlshaber eine seiner zwei Karten und
+ad66a941: die Befehlskarten hält, und einen <b>Unterbefehlshaber</b>. In jedem Zug spielt der Oberbefehlshaber eine seiner zwei Karten und
 
 # say: gives the other to his sub-commander, who orders, moves and battles with it.
-bddce513: gibt die andere seinem Korpskommandeur, der damit Befehle erteilt, zieht und kämpft.
+bddce513: gibt die andere seinem Unterbefehlshaber, der damit Befehle erteilt, zieht und kämpft.
 
 # todo: Open the <b>Players</b> list and choose <b>4 players</b>.
 15c2cac1: Öffne die Liste <b>Spieler</b> und wähle <b>4 Spieler</b>.
