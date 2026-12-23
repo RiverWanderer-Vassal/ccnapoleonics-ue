@@ -1,3 +1,9 @@
+0.1.495 (23 Dec 2026) - The scenario browser fills its space; scenario text for Days 5 to 11
+- Scenario browser: no empty band under the Tutorial, Objectives… buttons after the window grows, so the map and the
+  special rules get their room again (Mark spotted it in 0.1.494).
+- Scenario text in 10 languages for the battles of Days 5 to 11, with corrections to Days 2 to 5 (FG01 and MM11 rules,
+  BH04 rule 1, MD07's own historical background).
+
 0.1.494 (22 Dec 2026) - Lessons in your language; the answers in one fixed spot; the game's questions are hard to miss
 - Lessons in the module's language (Mark: "given that we are headlining multi-language support, lessons in the selected
   language are pretty important"): all 66 lessons in Danish, German, Spanish, French, Italian,
