@@ -21,8 +21,8 @@ fb645a1a: フランス軍が先攻です：その重騎兵が自分の戦列歩�
 # say: there. Press <b>Form square</b>.
 edc029c0: そのまま残ります。<b>方陣を組む</b>を押してください。
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: マーカーは、命令カードが置かれるはずの方陣トラックに置かれます。ユニットが方陣を解くと
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: 丸い大隊密集隊形マーカーは、方陣マーカーの代わりにユニットに置かれます。方陣トラックにカードは置かれず、上のバーのマーカー数が1つ減ります。ユニットが方陣を解くと
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: 戻ってきます。方陣のユニットは先に反撃し、騎兵が振るダイスは少なくなります。
@@ -48,11 +48,11 @@ cc926402: 敵騎兵が隣接している間はできません：クリックす�
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: 方陣のユニットは少ないダイスで戦闘しますが、持ちこたえます。
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: もう一度大隊密集隊形を組み、自分のターンに中央の2ユニットで騎兵と戦闘してください。
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: もう一度大隊密集隊形を組んでください。自分のターンに、中央の戦列歩兵2ユニット（方陣のユニットともう1つ。砲兵ではありません）で騎兵と戦闘してください。
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: 騎兵が突撃してきたら方陣を組むを押してください。自分のターンに中央偵察攻撃で両ユニットに命令を出してください。
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: 騎兵が突撃してきたら方陣を組むを押してください。自分のターンに、中央偵察攻撃で方陣のユニットともう1つの戦列歩兵に命令を出します。
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: もう1つの戦列歩兵を騎兵の隣へ移動し、移動を終えてから、各ユニットで騎兵と戦闘してください。

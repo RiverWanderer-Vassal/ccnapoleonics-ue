@@ -21,8 +21,8 @@ fb645a1a: De Fransen zetten eerst: hun zware cavalerie chargeert je linie-infant
 # say: there. Press <b>Form square</b>.
 edc029c0: daar. Druk op <b>Carré vormen</b>.
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: Het fiche staat op je carréspoor, waar anders een bevelkaart zou liggen; het komt terug wanneer de eenheid het carré
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: Het ronde bataljonsmassafiche gaat bij de eenheid, in plaats van een carrémarker: er gaat geen kaart naar je carréspoor, en de balk boven telt één fiche minder. Het komt terug wanneer de eenheid het carré
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: verlaat. De eenheid in carré vecht eerst terug, en de cavalerie gooit minder dobbelstenen.
@@ -48,11 +48,11 @@ cc926402: vijandelijke cavalerie ernaast staat: klik erop, en de module zegt het
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: Een eenheid in carré vecht met minder dobbelstenen, maar ze houdt stand.
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: Vorm opnieuw de bataljonsmassa, en vecht in je beurt met beide eenheden in je centrum tegen de cavalerie.
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: Vorm opnieuw de bataljonsmassa. Vecht in je beurt tegen de cavalerie met je twee eenheden linie-infanterie in het centrum, die in carré en de andere (niet de artillerie).
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: Druk op Carré vormen wanneer de cavalerie chargeert. Geef in je beurt beide eenheden een bevel met Aftasten Centrum.
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: Druk op Carré vormen wanneer de cavalerie chargeert. In je beurt geeft Aftasten Centrum de eenheid in carré en de andere linie-infanterie een bevel.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: Verplaats de andere linie-infanterie naast de cavalerie, beëindig de beweging en vecht dan met elke eenheid tegen de cavalerie.

@@ -21,8 +21,8 @@ fb645a1a: 法军先行动：他们的重骑兵冲向你的战列步兵。在他�
 # say: there. Press <b>Form square</b>.
 edc029c0: 手中。按<b>结成方阵</b>。
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: 标记放在你的方阵记录条上，即原本放命令卡的位置；部队解除方阵时，标记
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: 圆形的营密集阵标记放在部队上，代替方阵标记：没有卡牌进入你的方阵记录条，上方栏的标记数减少一个。部队解除方阵时，标记
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: 会回来。方阵中的部队先反击，骑兵掷的骰子也更少。
@@ -48,11 +48,11 @@ cc926402: 不行：点击它，模块会告诉你。按<b>结束移动</b>，然
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: 方阵中的部队战斗时骰子更少，但它守得住。
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: 再次结成营密集阵，并在你的回合用中央的两个部队与骑兵战斗。
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: 再次结成营密集阵。在你的回合，用中央的两个战列步兵部队与骑兵战斗：方阵中的那个和另一个（不是炮兵）。
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: 骑兵冲锋时按结成方阵。在你的回合，用中央试探命令两个部队。
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: 骑兵冲锋时按结成方阵。在你的回合，中央试探命令方阵中的部队和另一个战列步兵。
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: 把另一个战列步兵移到骑兵旁，结束移动，然后用每个部队与骑兵战斗。

@@ -2056,6 +2056,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (v != null) for (String x : v.split(",")) if (!x.trim().isEmpty()) done.add(x.trim());
     return done;
   }
+  /** The lessons done, as the lessons list ticks them: this computer's record and, in the days alpha, what the service
+   *  counted (a battle no longer asks for a lesson the list shows as done). */
+  Set<String> lessonsDoneAll() { Set<String> d = lessonsDone(); d.addAll(alphaLessonsDoneOnServer()); return d; }
   boolean knowsBoardGame() {
     try { return new QuickSetupCcn(this).read().experience == ccue.setup.Profile.Experience.BOARD_GAME; } catch (RuntimeException e) { return false; }
   }
@@ -2129,7 +2132,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Scenario sc; try { sc = Scenario.parse(text); } catch (RuntimeException e) { return true; }
     Set<String> opts = new TreeSet<>(); if (b != null) { opts.addAll(b.chosenOptions()); if (b.updatedFacesChosen()) opts.add("UPDATED_FACES"); }
     java.util.List<String> miss = ccnue.ui.Training.missing(sc, b != null && b.gmtDeckChosen(), opts,
-        alphaDays() == null ? java.util.Collections.emptyList() : ALPHA_DAY_LESSONS.getOrDefault(sc.code, java.util.Collections.emptyList()), lessonsDone());
+        alphaDays() == null ? java.util.Collections.emptyList() : ALPHA_DAY_LESSONS.getOrDefault(sc.code, java.util.Collections.emptyList()), lessonsDoneAll());
     if (miss.isEmpty()) return true;
     boolean must = alpha();
     StringBuilder html = new StringBuilder("<html><body style='width:420px'><p>").append(I18n.t(must ? "ui.train.intro" : "ui.train.introFull")).append("</p><ul>");

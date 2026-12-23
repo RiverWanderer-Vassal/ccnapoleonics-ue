@@ -533,7 +533,10 @@ public final class LessonWindow implements Controller {
       @Override public void setSelectionInterval(int a, int b) { if (m.getElementAt(b) instanceof Lesson) super.setSelectionInterval(a, b); }
     });
     // a course, or a list of lessons ("module-02,module-05": the training path's next lessons, Training)
-    java.util.function.Predicate<Lesson> in = course == null ? l -> true : course.contains(",") ? l -> Arrays.asList(course.split(",")).contains(l.id) : l -> l.course.equals(course);
+    // one lesson alone is a list too ("squares-01": a battle that asks for one lesson; it was read as a course, so the
+    // list started the first lesson of all, one already done: #ccnue, Marc, 23 Dec 2026, Maida)
+    final boolean ids = course != null && (course.contains(",") || all.stream().anyMatch(l -> l.id.equals(course)));
+    java.util.function.Predicate<Lesson> in = course == null ? l -> true : ids ? l -> Arrays.asList(course.split(",")).contains(l.id) : l -> l.course.equals(course);
     for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && !done.contains(((Lesson) m.get(i)).id) && in.test((Lesson) m.get(i))) { list.setSelectedIndex(i); break; }
     if (course != null && list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && in.test((Lesson) m.get(i))) { list.setSelectedIndex(i); break; }
     if (list.getSelectedIndex() < 0) for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson) { list.setSelectedIndex(i); break; }
@@ -546,7 +549,7 @@ public final class LessonWindow implements Controller {
         done.add(id); if (markDone != null) markDone.accept(id); justDone[0] = true;
         // finished: the list moves on to the next lesson (Mark, 13 Nov 2026: "bump the lesson number on")
         int at = -1; for (int i = 0; i < m.size(); i++) if (m.get(i) instanceof Lesson && ((Lesson) m.get(i)).id.equals(id)) at = i;
-        for (int i = at + 1; at >= 0 && i < m.size(); i++) if (m.get(i) instanceof Lesson && (course == null || !course.contains(",") || (in.test((Lesson) m.get(i)) && !done.contains(((Lesson) m.get(i)).id)))) { list.setSelectedIndex(i); list.ensureIndexIsVisible(i); break; }
+        for (int i = at + 1; at >= 0 && i < m.size(); i++) if (m.get(i) instanceof Lesson && (course == null || !ids || (in.test((Lesson) m.get(i)) && !done.contains(((Lesson) m.get(i)).id)))) { list.setSelectedIndex(i); list.ensureIndexIsVisible(i); break; }
         list.repaint();
       });
       // the list steps aside while a lesson runs (it sat over the Start Screen the module course points at) and comes
@@ -556,7 +559,7 @@ public final class LessonWindow implements Controller {
           if (listClosed[0]) return;
           // a course of set lessons (the 12 Days trial's Christmas Eve): a lesson done goes straight on to the next one not
           // done, without the list in between (the Christmas Eve review, 20 Dec 2026: "get this working as a slick introduction")
-          boolean chain = justDone[0] && course != null && course.contains(",") && list.getSelectedValue() instanceof Lesson && !done.contains(((Lesson) list.getSelectedValue()).id);
+          boolean chain = justDone[0] && ids && list.getSelectedValue() instanceof Lesson && !done.contains(((Lesson) list.getSelectedValue()).id);
           justDone[0] = false;
           if (chain) { SwingUtilities.invokeLater(goRef[0]); return; }
           d.setVisible(true); d.toFront(); start.requestFocusInWindow();

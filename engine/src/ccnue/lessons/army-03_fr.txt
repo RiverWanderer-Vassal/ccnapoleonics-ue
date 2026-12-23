@@ -21,8 +21,8 @@ fb645a1a: Les Français ont joué en premier : leur cavalerie lourde charge votr
 # say: there. Press <b>Form square</b>.
 edc029c0: restent. Appuyez sur <b>Former le carré</b>.
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: Le pion se place sur votre piste des carrés, là où irait une carte de commandement ; il revient quand l'unité quitte le
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: Le pion rond Masse de bataillon se place sur l'unité, à la place d'un marqueur de carré : aucune carte ne va sur votre piste des carrés, et la barre du haut compte un pion de moins. Il revient quand l'unité quitte le
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: carré. L'unité en carré riposte en premier, et la cavalerie lance moins de dés.
@@ -48,11 +48,11 @@ cc926402: de la cavalerie ennemie lui est adjacente : cliquez dessus, et le modu
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: Une unité en carré combat avec moins de dés, mais elle tient.
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: Reformez la Masse de bataillon, et à votre tour combattez la cavalerie avec vos deux unités du centre.
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: Reformez la Masse de bataillon. À votre tour, combattez la cavalerie avec vos deux unités d'infanterie de ligne du centre, celle en carré et l'autre (pas l'artillerie).
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: Appuyez sur Former le carré quand la cavalerie charge. À votre tour, donnez un ordre aux deux unités avec Sondage au centre.
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: Appuyez sur Former le carré quand la cavalerie charge. À votre tour, Sondage au centre donne un ordre à l'unité en carré et à l'autre infanterie de ligne.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: Placez l'autre infanterie de ligne à côté de la cavalerie, terminez le mouvement, puis combattez la cavalerie avec chaque unité.
