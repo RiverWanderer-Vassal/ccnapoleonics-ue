@@ -1,4 +1,4 @@
-Next build - Mother Russia lesson: fresh dice in the try
+0.1.498 (23 Dec 2026) - Mother Russia lesson: fresh dice in the try
 - Lessons, The Russians: Mother Russia: Try it yourself now rolls Mother Russia again with fresh dice, as it says; it
   showed the lesson's own dice once more (Infantry, Flag and Artillery), so the try looked stuck (vassal-module-issues
   #163). Any lesson whose try starts from the beginning now rolls its own dice from the first roll.
