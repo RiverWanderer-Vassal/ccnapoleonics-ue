@@ -50,7 +50,7 @@ public final class LessonShot {
     });
   }
   static void snap(LessonWindow w, String f) throws Exception {
-    w.refresh(); Container c = w.win.getContentPane(); c.setSize(1440, 875); Standalone.layout(c);
+    w.refresh(); Container c = ((RootPaneContainer) w.win).getContentPane(); c.setSize(1440, 875); Standalone.layout(c);
     BufferedImage im = new BufferedImage(1440, 875, BufferedImage.TYPE_INT_RGB); Graphics2D g = im.createGraphics(); c.printAll(g); g.dispose();
     ImageIO.write(im, "png", new File(f)); System.out.println(f);
   }

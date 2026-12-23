@@ -1,3 +1,10 @@
+Next build - Maximise for battlefield lessons, the lesson text grows with the window
+- Tutorial: a lesson with its own battlefield now has Maximise on every system (on Windows it had only Close; Mark:
+  "ok with that first type having maximise. As long as the window estate is utilised"). Made bigger, the coach's column,
+  its text and its buttons grow with the board, up to a little over twice their size on a 4K screen. Left maximised, the
+  next battlefield lesson opens maximised. It still closes with the module. "Using the module" lessons keep their narrow
+  coach without Maximise.
+
 Next build - Lessons a battle asks for; Suvorov at Austerlitz; Battalion Mass lesson
 - 12 Days: a battle that asks for one lesson (Day 1 asks for the robust squares lesson) now opens that lesson; "Take
   the lessons" started the first lesson of all, one already done (#ccnue, Maida). With two or more it was right.
