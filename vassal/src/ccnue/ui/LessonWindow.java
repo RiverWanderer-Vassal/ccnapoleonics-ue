@@ -21,7 +21,7 @@ import javax.swing.border.*;
 public final class LessonWindow implements Controller {
   final LessonGame lg; final Consumer<String> onFinished;
   /** The lesson's battlefield (null in the module course: the coach stands beside the module's own windows). */
-  final JDialog win; final GamePanel panel;
+  final Window win; final GamePanel panel;
   final JButton hintBtn = button(I18n.t("ui.coach.hint"));
   /** The hints shown in this try. */
   final List<String> hintsShown = new ArrayList<>();
@@ -69,13 +69,29 @@ public final class LessonWindow implements Controller {
   public LessonWindow(Window owner, Lesson l, Consumer<String> onFinished) {
     this.lg = new LessonGame(l); this.onFinished = onFinished;
     lg.resolveWait = LessonWindow::waitWords;
-    win = new JDialog(owner, I18n.t("ui.lessons.title") + " — " + l.title, Dialog.ModalityType.MODELESS);
-    win.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);   // the title bar's close ends the lesson as Close does (it only hid it: the lesson list stayed away)
+    String title = I18n.t("ui.lessons.title") + " — " + l.title;
+    // a lesson with its own battlefield is a window of its own, with Maximise on every system (a dialog has only Close on
+    // Windows; Marc Gliddon, alpha, issue 165; Mark, 23 Dec 2026: "ok with that first type having maximise. As long as the
+    // window estate is utilised"): it closes with the module's window, as the dialog did. The module course's coach stays a
+    // narrow dialog beside the module's own windows.
+    if (l.inModule()) win = new JDialog(owner, title, Dialog.ModalityType.MODELESS);
+    else {
+      JFrame f = new JFrame(title, owner != null ? owner.getGraphicsConfiguration() : null);
+      if (owner != null && !owner.getIconImages().isEmpty()) f.setIconImages(owner.getIconImages());
+      if (owner != null) {
+        java.awt.event.WindowAdapter ownerGone = new java.awt.event.WindowAdapter() { @Override public void windowClosed(java.awt.event.WindowEvent e) { f.dispose(); } };
+        owner.addWindowListener(ownerGone);
+        f.addWindowListener(new java.awt.event.WindowAdapter() { @Override public void windowClosed(java.awt.event.WindowEvent e) { owner.removeWindowListener(ownerGone); } });
+      }
+      win = f;
+    }
+    // the title bar's close ends the lesson as Close does (it only hid it: the lesson list stayed away)
+    if (win instanceof JDialog) ((JDialog) win).setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE); else ((JFrame) win).setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     panel = l.inModule() ? null : new GamePanel(this);
     JPanel coach = new JPanel(new BorderLayout(0, 8));
     coach.setBackground(new Color(0xfbf6e8)); coach.setBorder(new CompoundBorder(new MatteBorder(0, 2, 0, 0, new Color(0xc9a640)), new EmptyBorder(12, 14, 12, 14)));
     coach.setPreferredSize(new Dimension(340, 600));
-    head.setText("<html><b style='font-size:15px'>" + l.title + "</b><br><span style='color:#6b5a37'>" + l.rules + "</span></html>");
+    this.coach = coach; setHead();
     JPanel top = new JPanel(new BorderLayout(0, 6)); top.setOpaque(false); top.add(head, BorderLayout.NORTH); top.add(stepNo, BorderLayout.SOUTH);
     stepNo.setForeground(new Color(0x6b5a37));
     text.setEditable(false); text.setOpaque(false); text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
@@ -110,7 +126,7 @@ public final class LessonWindow implements Controller {
       Coach.signal("option:" + keepOpt.name() + (v ? ":on" : ":off"));
     });
     for (JButton b : new JButton[] { next, hintBtn, tryAgain, finish, back, restartStep, restartLesson, close, feedback }) {
-      b.setAlignmentX(Component.LEFT_ALIGNMENT); b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30)); buttons.add(b); buttons.add(Box.createVerticalStrut(6));
+      b.setAlignmentX(Component.LEFT_ALIGNMENT); b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30)); buttons.add(b); buttons.add(Box.createVerticalStrut(6)); coachButtons.add(b);
     }
     coach.add(top, BorderLayout.NORTH); coach.add(sp, BorderLayout.CENTER); coach.add(buttons, BorderLayout.SOUTH);
     next.addActionListener(e -> { lg.next(); outcome = 0; refresh(); });
@@ -136,7 +152,7 @@ public final class LessonWindow implements Controller {
     // with no battlefield the coach is the whole window, so a coach dragged wider gives its text the room (an empty grey
     // area beside a narrow column before: Mark, 23 Dec 2026)
     JPanel root = new JPanel(new BorderLayout()); if (panel != null) { root.add(panel, BorderLayout.CENTER); root.add(coach, BorderLayout.EAST); } else root.add(coach, BorderLayout.CENTER);
-    win.setContentPane(root);
+    ((RootPaneContainer) win).setContentPane(root);
     if (panel == null) {
       // the module course: a narrow coach, kept in front, the module's windows beside it
       coach.setPreferredSize(new Dimension(330, 560));
@@ -171,6 +187,7 @@ public final class LessonWindow implements Controller {
     Rectangle r;
     if (board) {
       r = kept != null ? kept : new Rectangle(scr.x, scr.y, scr.width, scr.height);
+      if (keptMax(board ? "board" : "coach")) SwingUtilities.invokeLater(() -> ((Frame) win).setExtendedState(Frame.MAXIMIZED_BOTH));
     } else {
       // the room the text needs: the coach laid out at its width, with the tallest step's text in place of this one's
       int cw = kept != null ? kept.width : 340, ch = 620;
@@ -182,7 +199,14 @@ public final class LessonWindow implements Controller {
       r = kept != null ? new Rectangle(kept.x, kept.y, kept.width, h) : new Rectangle(scr.x + scr.width - 340 - 12, scr.y + 60, 340, h);
     }
     r = within(r, scr);
-    win.setBounds(r); opened = new Rectangle(r);
+    win.setBounds(r); opened = new Rectangle(r); normal = new Rectangle(r);
+    if (board) {
+      rezoom();
+      win.addComponentListener(new java.awt.event.ComponentAdapter() {
+        @Override public void componentResized(java.awt.event.ComponentEvent e) { if (!maximised()) normal = win.getBounds(); rezoom(); }
+        @Override public void componentMoved(java.awt.event.ComponentEvent e) { if (!maximised()) normal = win.getBounds(); }
+      });
+    }
     win.addWindowListener(new java.awt.event.WindowAdapter() {
       @Override public void windowClosed(java.awt.event.WindowEvent e) { keep(board ? "board" : "coach"); }
     });
@@ -209,6 +233,7 @@ public final class LessonWindow implements Controller {
   static Rectangle kept(String kind) {
     try {
       String v = java.util.prefs.Preferences.userRoot().node(NODE).get(kind, null); if (v == null) return null;
+      if (v.startsWith("max,")) v = v.substring(4);
       String[] q = v.split(","); Rectangle r = new Rectangle(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]));
       if (GraphicsEnvironment.isHeadless() || r.width < 200 || r.height < 200) return null;
       for (GraphicsDevice d : GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()) {
@@ -218,12 +243,49 @@ public final class LessonWindow implements Controller {
     } catch (RuntimeException ignored) { }
     return null;
   }
+  /** Whether this kind of window was left maximised. */
+  static boolean keptMax(String kind) { String v = java.util.prefs.Preferences.userRoot().node(NODE).get(kind, null); return v != null && v.startsWith("max,") && kept(kind) != null; }
   /** Keeps the window's bounds for its kind, when the player moved or resized it. */
   void keep(String kind) {
-    Rectangle r = win.getBounds();
-    if (opened == null || r.equals(opened) || r.width < 200 || r.height < 200) return;
-    java.util.prefs.Preferences.userRoot().node(NODE).put(kind, r.x + "," + r.y + "," + r.width + "," + r.height);
+    boolean max = maximised();
+    Rectangle r = max && normal != null ? normal : win.getBounds();   // maximised: kept with the size it comes back to
+    if (opened == null || (r.equals(opened) && !max) || r.width < 200 || r.height < 200) return;
+    java.util.prefs.Preferences.userRoot().node(NODE).put(kind, (max ? "max," : "") + r.x + "," + r.y + "," + r.width + "," + r.height);
   }
+  boolean maximised() { return win instanceof Frame && (((Frame) win).getExtendedState() & Frame.MAXIMIZED_BOTH) == Frame.MAXIMIZED_BOTH; }
+  /** The window's last bounds while not maximised. */
+  Rectangle normal;
+
+  // ------------------------------------------------------------------------------------- the coach grows with the window
+  /** The coach column, its buttons, and how much it is grown: 1 at the 13" benchmark (1440 × 875) and below, more as a
+   *  battlefield lesson's window is made bigger (maximised on a big screen), up to 2.2, so the text and its column use
+   *  the room as the board does (Mark, 23 Dec 2026: "As long as the window estate is utilised"). */
+  JPanel coach;
+  final List<JComponent> coachButtons = new ArrayList<>();
+  float zoom = 1f;
+  static float zoomFor(int w, int h) { return Math.max(1f, Math.min(2.2f, Math.min(w / 1440f, h / 875f))); }
+  void setHead() {
+    head.setText("<html><b style='font-size:" + Math.round(15 * zoom) + "px'>" + lg.lesson.title + "</b><br><span style='color:#6b5a37;font-size:" + Math.round(11 * zoom) + "px'>" + lg.lesson.rules + "</span></html>");
+  }
+  /** The window's size changed: the coach's column, type and buttons follow (a battlefield lesson only). */
+  void rezoom() {
+    if (panel == null || coach == null) return;
+    float z = zoomFor(win.getWidth(), win.getHeight());
+    if (Math.abs(z - zoom) < 0.02f) return;
+    zoom = z;
+    coach.setPreferredSize(new Dimension(Math.round(340 * z), 600));
+    setHead();
+    Font sf = stepNo.getFont(); if (baseStep == null) baseStep = sf; stepNo.setFont(baseStep.deriveFont(baseStep.getSize2D() * z));
+    text.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, Math.round(14 * z)));
+    for (JComponent b : coachButtons) {
+      Font f = baseFonts.computeIfAbsent(b, k -> k.getFont());
+      b.setFont(f.deriveFont(f.getSize2D() * z)); b.setMaximumSize(new Dimension(Integer.MAX_VALUE, Math.round(30 * z)));
+    }
+    refresh();
+    coach.revalidate(); coach.repaint();
+  }
+  Font baseStep;
+  final Map<JComponent, Font> baseFonts = new HashMap<>();
   public void show() { ccue.ui.OneWindow.track("ccn.lesson", win); win.setVisible(true); }
 
   /** Ctrl/Cmd+J presses a Feedback… button in its window, as it comments on the last action in a game (Mark, 22 Dec 2026:
@@ -301,7 +363,7 @@ public final class LessonWindow implements Controller {
     if (tryShown && openedFor != -2) { openedFor = -2; hintsShown.clear(); }
     String point = tryShown ? (lg.lesson.tryIt == null || outcome == 1 ? "" : lg.lesson.tryIt.point) : st.point;
     Coach.light(point, LessonWindow::words);
-    StringBuilder b = new StringBuilder("<html><body style='font-family:sans-serif;font-size:13px'>");
+    StringBuilder b = new StringBuilder("<html><body style='font-family:sans-serif;font-size:" + Math.round(13 * zoom) + "px'>");
     if (!tryShown) {
       stepNo.setText(I18n.t("ui.lessons.step", lg.step + 1, lg.lesson.steps.size()));
       b.append(st.say);

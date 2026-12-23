@@ -33,12 +33,12 @@ public final class LessonFeedbackKeyCheck {
       Thread.sleep(1500);
       pressed = 0; commented = 0;
       SwingUtilities.invokeAndWait(() -> {
-        AbstractButton fb = find(w[0].win.getContentPane(), ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, () -> "").getText());
+        AbstractButton fb = find(((RootPaneContainer) w[0].win).getContentPane(), ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, () -> "").getText());
         for (ActionListener x : fb.getActionListeners()) fb.removeActionListener(x);
         fb.addActionListener(e -> pressed++);
       });
       Component f = KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
-      Component target = f != null && SwingUtilities.getWindowAncestor(f) == w[0].win ? f : w[0].win.getRootPane();
+      Component target = f != null && SwingUtilities.getWindowAncestor(f) == w[0].win ? f : ((RootPaneContainer) w[0].win).getRootPane();
       check(w[0].win.isFocused(), id + ": the lesson window has the focus");
       int mask = Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx();
       Toolkit.getDefaultToolkit().getSystemEventQueue().postEvent(new KeyEvent(target, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), mask, KeyEvent.VK_J, 'j'));   // through the key dispatchers, as a real press

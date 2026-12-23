@@ -1,3 +1,10 @@
+Next build - Maximise for battlefield lessons, the lesson text grows with the window
+- Tutorial: a lesson with its own battlefield now has Maximise on every system (on Windows it had only Close; Mark:
+  "ok with that first type having maximise. As long as the window estate is utilised"). Made bigger, the coach's column,
+  its text and its buttons grow with the board, up to a little over twice their size on a 4K screen. Left maximised, the
+  next battlefield lesson opens maximised. It still closes with the module. "Using the module" lessons keep their narrow
+  coach without Maximise.
+
 Next build - tutorial windows open at a size that fits, and keep the size you give them
 - Tutorial: a lesson with a battlefield now opens filling the screen's room (never bigger), so the board, and the words
   on its cards and units, are as big as the screen allows (Marc Gliddon, alpha, issue 165: "I always need to resize them

@@ -34,6 +34,11 @@ public final class LessonPlaceCheck {
         // a battlefield lesson: the screen's room, and a shot
         LessonWindow b = new LessonWindow(null, lesson("army-03"), null); b.show(); b.win.validate();
         check(b.win.getBounds().equals(scr), "+army-03 opens at the screen's room: " + b.win.getBounds());
+        check(b.win instanceof Frame, "+a battlefield lesson is a window with Maximise (a Frame)");
+        // the coach grows with a big window (Mark, 23 Dec 2026: "As long as the window estate is utilised")
+        float z = LessonWindow.zoomFor(scr.width, scr.height);
+        check(Math.abs(b.zoom - z) < 0.03f && b.coach.getWidth() >= Math.round(340 * z) - 4 && b.text.getFont().getSize() == Math.round(14 * z),
+          "+the coach grows with the window: zoom " + b.zoom + ", column " + b.coach.getWidth() + " px, text " + b.text.getFont().getSize() + " pt");
         if (a.length > 0) shot(a[0] + "/after-army-03-" + scr.width + ".png");
         b.win.dispose();
         // the coach alone: every step's text fits without scrolling, the window the same size at every step
@@ -44,6 +49,7 @@ public final class LessonPlaceCheck {
             Lesson l = lesson(id); if (l == null) { check(false, id + " missing"); continue; }
             LessonWindow w = new LessonWindow(null, l, null); w.show(); w.win.validate();
             Rectangle at = w.win.getBounds();
+            check(w.win instanceof Dialog, lang + " " + id + ": the coach stays a dialog (no Maximise)");
             check(scr.contains(at), lang + " " + id + " within the screen: " + at);
             if (lang.equals("en") && id.equals("alpha-00") && a.length > 0) shot(a[0] + "/after-alpha-00-" + scr.width + ".png");
             for (int i = 0; i < l.steps.size(); i++) {
@@ -88,6 +94,16 @@ public final class LessonPlaceCheck {
       check(d2.win.getBounds().equals(small), "+a battlefield lesson comes back as it was left: " + d2.win.getBounds());
     });
     SwingUtilities.invokeAndWait(() -> k[0].win.dispose());
+    // left maximised: kept so, with the size it comes back to
+    SwingUtilities.invokeAndWait(() -> { k[0] = new LessonWindow(null, lesson("army-03"), null); k[0].show(); });
+    Thread.sleep(300); SwingUtilities.invokeAndWait(() -> k[0].win.setBounds(small)); Thread.sleep(300);
+    SwingUtilities.invokeAndWait(() -> { ((Frame) k[0].win).setExtendedState(Frame.MAXIMIZED_BOTH); });
+    Thread.sleep(500);
+    boolean maxed = ((Frame) k[0].win).getExtendedState() == Frame.MAXIMIZED_BOTH;
+    SwingUtilities.invokeAndWait(() -> k[0].win.dispose());
+    String v = java.util.prefs.Preferences.userRoot().node(LessonWindow.NODE).get("board", "");
+    if (maxed) check(v.startsWith("max,") && v.endsWith(small.x + "," + small.y + "," + small.width + "," + small.height), "+left maximised, kept so with its normal size: " + v);
+    else System.out.println("note: no window manager here can maximise; kept " + v);
     SwingUtilities.invokeAndWait(() -> {
       try {
       } catch (Exception ex) { ex.printStackTrace(); fails++; }
