@@ -73,10 +73,11 @@ https://github.com/RiverWanderer-Vassal/ccnapoleonics-ue, whose LICENSE says
 which files each licence covers.
 
 The built module file (the .vmod) carries GMT Games' material under section 1,
-so it is published only on its page in the Vassal Game Library at
-vassalengine.org: do not publish or share copies of it anywhere else, and
-point other players to that page. Owning a copy of the game is required to
-play (section 1).
+so it is published only by Mark Benson, within the Vassal community: on its
+page in the Vassal Game Library at vassalengine.org, as a release of the
+source repository on GitHub, or by his own Dropbox links. Do not publish or
+share copies of it anywhere else; point other players to one of those.
+Owning a copy of the game is required to play (section 1).
 
 Vassal is separate software, licensed under the GNU LGPL 2.1 by its developers
 (https://vassalengine.org).
