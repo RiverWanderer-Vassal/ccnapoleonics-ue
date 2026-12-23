@@ -21,8 +21,8 @@ fb645a1a: Los franceses han movido primero: su caballería pesada carga contra t
 # say: there. Press <b>Form square</b>.
 edc029c0: en ella. Pulsa <b>Formar cuadro</b>.
 
-# done: The counter stands on your Square Track, where a Command card would go; it comes back when the unit leaves
-64162d09: La ficha queda en tu registro de cuadros, donde iría una carta de mando; vuelve cuando la unidad deshace el
+# done: The round Battalion Mass counter goes on the unit, in place of a Square marker: no card goes to your Square Track, and the bar above counts one counter fewer. It comes back when the unit leaves
+ffa9c79c: La ficha redonda de Masa de batallón va con la unidad, en lugar de un marcador de cuadro: ninguna carta va a tu registro de cuadros, y la barra de arriba cuenta una ficha menos. Vuelve cuando la unidad deshace el
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
 2f5162d8: cuadro. La unidad en cuadro replica primero, y la caballería tira menos dados.
@@ -48,11 +48,11 @@ cc926402: haya caballería enemiga adyacente: haz clic en ella y el módulo te l
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: Una unidad en cuadro combate con menos dados, pero aguanta.
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: Vuelve a formar la Masa de batallón y, en tu turno, combate contra la caballería con tus dos unidades del centro.
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: Vuelve a formar la Masa de batallón. En tu turno, combate contra la caballería con tus dos unidades de infantería de línea del centro, la que está en cuadro y la otra (no la artillería).
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: Pulsa Formar cuadro cuando cargue la caballería. En tu turno, da una orden a ambas unidades con Sondeo centro.
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: Pulsa Formar cuadro cuando cargue la caballería. En tu turno, Sondeo centro da una orden a la unidad en cuadro y a la otra infantería de línea.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: Mueve la otra infantería de línea junto a la caballería, termina el movimiento y combate contra la caballería con cada unidad.
