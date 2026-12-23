@@ -19,7 +19,7 @@ aec11121: Jouez <b>Attaque au centre</b> : votre centre n'a que trois unités, l
 0ec25743: L'infanterie de ligne dans la ville et les deux batteries d'artillerie à pied ont reçu un ordre.
 
 # say: Your Line Infantry stands in a <b>town</b>, where it began the turn. Move it <b>1 hex</b> forward out of the town,
-ee3c7966: Votre infanterie de ligne est dans une <b>ville</b>, où elle a commencé le tour. Avancez-la de <b>1 hexagone</b> hors de la ville,
+ee3c7966: Votre infanterie de ligne est dans une <b>ville</b>, où elle a commencé le tour. Avancez-la de <b>1 hex</b> hors de la ville,
 
 # say: to the left, clear of the batteries' line of fire.
 37e4bd21: vers la gauche, hors de la ligne de tir des batteries.
@@ -43,7 +43,7 @@ f2e515d3: La garnison tient la ville. Une unité amie qui y entre plus tard pren
 9b841ec7: Les batteries restent où elles sont : appuyez sur <b>Terminer le mouvement</b>.
 
 # say: Two or more ordered batteries in hexes next to each other may fire together as a <b>Grand Battery</b>, all their
-e5c20b41: Deux batteries ou plus ayant reçu un ordre, dans des hexagones adjacents, peuvent tirer ensemble en <b>Grande batterie</b>, tous leurs
+e5c20b41: Deux batteries ou plus ayant reçu un ordre, dans des hex adjacents, peuvent tirer ensemble en <b>Grande batterie</b>, tous leurs
 
 # say: dice in one roll at one target. Click one battery: the other is ringed in gold. Click it to add it to the Grand
 2a52f2e4: dés en un seul jet sur une seule cible. Cliquez sur une batterie : l'autre est entourée d'or. Cliquez dessus pour l'ajouter à la Grande

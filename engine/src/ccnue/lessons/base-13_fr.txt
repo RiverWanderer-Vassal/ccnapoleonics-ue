@@ -25,7 +25,7 @@ e2bde949: Maintenant l'infanterie de ligne britannique attaque votre cavalerie l
 c497d734: L'infanterie a lancé ses dés : seuls ses symboles de cavalerie pouvaient toucher votre cavalerie.
 
 # say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
-0005a903: Votre cavalerie légère se replie maintenant de 2 hexagones vers votre propre ligne de base : cliquez sur l'un des hexagones éclairés.
+0005a903: Votre cavalerie légère se replie maintenant de 2 hex vers votre propre ligne de base : cliquez sur l'un des hex éclairés.
 
 # done: Your cavalry is back out of the infantry's reach, ready to return to the fight.
 bc344f2b: Votre cavalerie est de nouveau hors de portée de l'infanterie, prête à revenir au combat.

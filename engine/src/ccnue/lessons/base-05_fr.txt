@@ -7,16 +7,16 @@
 9ed83381: Livret de règles (6e édition), pages 8–10
 
 # say: In <b>ranged combat</b> an ordered unit fires at an enemy unit within its <b>range</b>: infantry up to 2 hexes, Foot Artillery up to 5.
-1ebcde95: Au <b>tir</b>, une unité ayant reçu un ordre tire sur une unité ennemie à sa <b>portée</b> : l'infanterie jusqu'à 2 hexagones, l'artillerie à pied jusqu'à 5.
+1ebcde95: Au <b>tir</b>, une unité ayant reçu un ordre tire sur une unité ennemie à sa <b>portée</b> : l'infanterie jusqu'à 2 hex, l'artillerie à pied jusqu'à 5.
 
 # say: The target must also be in <b>line of sight</b>: a unit or blocking terrain in a hex between the two units blocks it (page 9).
-0112b8af: La cible doit aussi être en <b>ligne de vue</b> : une unité ou un terrain bloquant dans un hexagone entre les deux unités la bloque (page 9).
+0112b8af: La cible doit aussi être en <b>ligne de vue</b> : une unité ou un terrain bloquant dans un hex entre les deux unités la bloque (page 9).
 
 # say: Click your Line Infantry unit: each target it may fire at is outlined in red, with the number of battle dice shown on it. Click the British Line Infantry unit to fire. Infantry rolls 1 die for each block, but only half (rounded up) after moving, as here.
 917545ef: Cliquez sur votre unité d'infanterie de ligne : chaque cible sur laquelle elle peut tirer est entourée de rouge, avec le nombre de dés de combat affiché dessus. Cliquez sur l'unité d'infanterie de ligne britannique pour tirer. L'infanterie lance 1 dé par bloc, mais seulement la moitié (arrondie au supérieur) après un mouvement, comme ici.
 
 # done: Each die showing the target's unit symbol (infantry here) scores 1 hit, and each hit removes 1 block. Each flag forces the target to retreat 1 hex.
-84b46993: Chaque dé montrant le symbole d'unité de la cible (ici l'infanterie) inflige 1 touche, et chaque touche retire 1 bloc. Chaque drapeau force la cible à battre en retraite d'1 hexagone.
+84b46993: Chaque dé montrant le symbole d'unité de la cible (ici l'infanterie) inflige 1 touche, et chaque touche retire 1 bloc. Chaque drapeau force la cible à battre en retraite d'1 hex.
 
 # say: Now the Foot Artillery. Your own units block its line of sight to the British Line Infantry, but the British Heavy Cavalry is in range and in sight: fire at it. Artillery rolls fewer battle dice at longer range.
 b49068bf: Maintenant l'artillerie à pied. Vos propres unités bloquent sa ligne de vue vers l'infanterie de ligne britannique, mais la cavalerie lourde britannique est à portée et en vue : tirez sur elle. L'artillerie lance moins de dés de combat à longue portée.

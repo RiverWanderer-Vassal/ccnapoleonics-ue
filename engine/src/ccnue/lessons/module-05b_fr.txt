@@ -13,28 +13,28 @@ be779bdc: Attaque au centre est jouée et trois unités ont <b>reçu un ordre</b
 cff6545a: <b>Suivant</b> pour commencer à les déplacer.
 
 # say: Click an ordered unit to <b>pick it up</b>: the hexes it may move to are lit. Click a lit hex and the unit goes there. Dragging the unit to a lit hex does the same.
-d7692039: Cliquez sur une unité ayant reçu un ordre pour la <b>prendre</b> : les hexagones où elle peut aller sont éclairés. Cliquez sur un hexagone éclairé et l'unité s'y rend. Faire glisser l'unité sur un hexagone éclairé revient au même.
+d7692039: Cliquez sur une unité ayant reçu un ordre pour la <b>prendre</b> : les hex où elle peut aller sont éclairés. Cliquez sur un hex éclairé et l'unité s'y rend. Faire glisser l'unité sur un hex éclairé revient au même.
 
 # todo: Click the Line Infantry unit on the left of the pair, then click a lit hex.
-d24890e7: Cliquez sur l'unité d'infanterie de ligne de gauche de la paire, puis sur un hexagone éclairé.
+d24890e7: Cliquez sur l'unité d'infanterie de ligne de gauche de la paire, puis sur un hex éclairé.
 
 # done: The unit stands on its new hex, still picked up: its move is not made yet.
-ccf4c650: L'unité est sur son nouvel hexagone, toujours prise : son mouvement n'est pas encore fait.
+ccf4c650: L'unité est sur son nouvel hex, toujours prise : son mouvement n'est pas encore fait.
 
 # say: Changed your mind? While a unit is still picked up, click another lit hex and it goes there instead. A click on the hex it started from puts it back.
-cbbe7065: Changé d'avis ? Tant que l'unité est prise, cliquez sur un autre hexagone éclairé et elle y va à la place. Un clic sur son hexagone de départ l'y remet.
+cbbe7065: Changé d'avis ? Tant que l'unité est prise, cliquez sur un autre hex éclairé et elle y va à la place. Un clic sur son hex de départ l'y remet.
 
 # todo: Click a different lit hex for the same unit.
-964639af: Cliquez sur un autre hexagone éclairé pour la même unité.
+964639af: Cliquez sur un autre hex éclairé pour la même unité.
 
 # done: You may do this as often as you like until the move is made.
 90a2a6bd: Vous pouvez le faire aussi souvent que vous voulez tant que le mouvement n'est pas fait.
 
 # say: A move is <b>made</b> when you pick up the next unit, or finish movement. The Light Cavalry may move up to 3 hexes: its lit hexes show exactly where.
-e1721b7b: Un mouvement est <b>fait</b> quand vous prenez l'unité suivante ou terminez le mouvement. La cavalerie légère peut se déplacer de 3 hexagones au plus : ses hexagones éclairés montrent exactement où.
+e1721b7b: Un mouvement est <b>fait</b> quand vous prenez l'unité suivante ou terminez le mouvement. La cavalerie légère peut se déplacer de 3 hex au plus : ses hex éclairés montrent exactement où.
 
 # todo: Click the Light Cavalry, then click one of its lit hexes.
-0be3e15f: Cliquez sur la cavalerie légère, puis sur l'un de ses hexagones éclairés.
+0be3e15f: Cliquez sur la cavalerie légère, puis sur l'un de ses hex éclairés.
 
 # done: The Line Infantry's move is made. The cavalry is still picked up.
 b75d8cec: Le mouvement de l'infanterie de ligne est fait. La cavalerie est toujours prise.
@@ -43,7 +43,7 @@ b75d8cec: Le mouvement de l'infanterie de ligne est fait. La cavalerie est toujo
 342bc674: Appuyez sur <b>◀ Retour</b> ou sur la <b>flèche courbe gauche</b> en bas à droite pour annuler votre dernière action.
 
 # todo: Press <b>◀ Back</b> or the left curly arrow. (If <b>◀ Back</b> is grey, pick up a unit and click a lit hex first.)
-f443ec85: Appuyez sur <b>◀ Retour</b> ou sur la flèche courbe gauche. (Si <b>◀ Retour</b> est grisé, prenez une unité et cliquez d'abord sur un hexagone éclairé.)
+f443ec85: Appuyez sur <b>◀ Retour</b> ou sur la flèche courbe gauche. (Si <b>◀ Retour</b> est grisé, prenez une unité et cliquez d'abord sur un hex éclairé.)
 
 # done: Each press takes back one more action, as far back as the last dice roll or card drawn: those stay. The right curly arrow puts an action back.
 b745511c: Chaque appui annule une action de plus, jusqu'au dernier jet de dés ou à la dernière carte piochée : ceux-là restent. La flèche courbe droite rétablit une action.
@@ -61,7 +61,7 @@ d471552e: Déplacez maintenant les trois unités ayant reçu un ordre où vous v
 eef903bc: Encore une fois, sans le coach : déplacez les trois unités ayant reçu un ordre, puis terminez le mouvement.
 
 # hint: Click a unit, then a lit hex. Picking up the next unit makes the move.
-ae37fcc9: Cliquez sur une unité, puis sur un hexagone éclairé. Prendre l'unité suivante fait le mouvement.
+ae37fcc9: Cliquez sur une unité, puis sur un hex éclairé. Prendre l'unité suivante fait le mouvement.
 
 # hint: The last unit's move is made when you press <b>Finish movement</b>.
 20e8bbc2: Le mouvement de la dernière unité est fait quand vous appuyez sur <b>Terminer le mouvement</b>.

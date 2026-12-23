@@ -22,7 +22,7 @@ e8a86c63: Cette fois, renoncez à prendre le terrain : appuyez sur <b>Rester</b>
 144feb8a: Appuyez sur <b>Terminer le combat</b>. À la fin de votre tour, vous piochez une nouvelle carte de commandement : votre main retrouve sa taille.
 
 # done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
-eaab4e67: Puis c'est le tour britannique. Certains scénarios donnent aussi des bannières de victoire pour la tenue d'hexagones objectifs : leurs règles sont dans les Notes de bataille.
+eaab4e67: Puis c'est le tour britannique. Certains scénarios donnent aussi des bannières de victoire pour la tenue d'hex objectifs : leurs règles sont dans les Notes de bataille.
 
 # say: Win the battle this turn: eliminate both British units.
 f144e596: Gagnez la bataille ce tour : éliminez les deux unités britanniques.

@@ -19,7 +19,7 @@ b59297e3: Livret de règles (6e édition), page 6
 2def133e: et <b>Assaut</b> un par carte dans votre main, carte Assaut comprise.
 
 # say: A unit in a hex crossed by a section line, like your Light Cavalry here, is in both sections: a card for either section may order it.
-3639e525: Une unité dans un hexagone traversé par une ligne de section, comme votre cavalerie légère ici, est dans les deux sections : une carte de l'une ou l'autre section peut lui donner un ordre.
+3639e525: Une unité dans un hex traversé par une ligne de section, comme votre cavalerie légère ici, est dans les deux sections : une carte de l'une ou l'autre section peut lui donner un ordre.
 
 # say: Play <b>Probe Center</b>: click the card in your hand, or drag it onto the battlefield.
 5307c6ff: Jouez <b>Sondage au centre</b> : cliquez sur la carte dans votre main, ou faites-la glisser sur le champ de bataille.
