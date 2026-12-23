@@ -325,7 +325,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         before.addAll(plan.get(i).getValue());
       }
       if (ids == null) return null;
-      CCNUEModule m = getInstance(); Set<String> done = m == null ? java.util.Collections.emptySet() : m.lessonsDone();
+      CCNUEModule m = getInstance(); Set<String> done = m == null ? java.util.Collections.emptySet() : m.lessonsDoneAll();
       List<String[]> out = new ArrayList<>();
       for (String id : ids) if (!before.contains(id)) out.add(new String[]{ id, ccnue.ui.Training.title(id), done.contains(id) ? "done" : "" });
       return out;
@@ -373,12 +373,27 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       ccue.vassal.AlphaDays d = alphaDays(); ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
       if (st != null) for (ccue.vassal.AlphaDays.Step x : st.steps)
         if ("lessons".equals(x.kind) && (x.done || x.need > 0 && x.have >= x.need)) out.addAll(x.lessons.isEmpty() && x.day(st.steps) == 0 ? ALPHA_LESSONS : x.lessons);
+      List<String> all = serverLessons(st); if (all != null) out.addAll(all);
     } catch (RuntimeException e) { /* no ticks from the server: this computer's own record still shows */ }
     return out;
   }
+  /** Every lesson the service holds for this player, done on any computer (fairplay-service 0.6.43, "lessonsDone"; #ccnue,
+   *  Allan, 23 Dec 2026: "Am now on a different PC. The stuff I did this afternoon hasn't transfered"), or null from a
+   *  service that does not list them (it then takes only the Christmas Eve lessons). */
+  static List<String> serverLessons(ccue.vassal.AlphaDays.Status st) {
+    if (st == null || st.json == null) return null;
+    java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"lessonsDone\"\\s*:\\s*\\[([^\\]]*)\\]").matcher(st.json);
+    if (!m.find()) return null;
+    List<String> l = new ArrayList<>();
+    java.util.regex.Matcher q = java.util.regex.Pattern.compile("\"([a-z0-9][a-z0-9-]{0,39})\"").matcher(m.group(1));
+    while (q.find()) l.add(q.group(1));
+    return l;
+  }
+  /** Whether the service keeps every lesson (and not only the Christmas Eve ones). */
+  static boolean serverKeepsAllLessons(ccue.vassal.AlphaDays d) { return d != null && serverLessons(d.last()) != null; }
   static void alphaLessonDone(String id) {
     ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null;
-    if (d == null || !ALPHA_LESSONS.contains(id)) return;
+    if (d == null || !ALPHA_LESSONS.contains(id) && !serverKeepsAllLessons(d)) return;
     new Thread(() -> { try { d.lessonDone(ccue.vassal.DiceService.url, ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()), id);
         SwingUtilities.invokeLater(() -> { CCNUEModule m = getInstance(); if (m != null) m.alphaRefreshed(); }); }
       catch (Exception e) { LOG.info("CCNue: alpha: lesson " + id + " not counted yet (told again at the next start): " + e); } }, "ccnue-alpha-lesson").start();
@@ -468,8 +483,22 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Tools › Alpha access… (core AlphaAccess). */
   void alphaAccess() { ccue.vassal.AlphaAccess.window("CCNue", GameModule.getGameModule().getPlayerWindow(), (k, x) -> I18n.t(k, x), this::alphaChanged); }
   /** New keys: the browser lists the newly opened scenarios. */
-  void alphaChanged() { if (alphaDays() != null) { alphaRefreshed(); alphaResend(); return; }
+  void alphaChanged() { if (alphaDays() != null) { alphaRefreshed(); alphaResend(); alphaTellLessons(); return; }
     try { GameModule.getGameModule().warn(ccue.vassal.AlphaAccess.t((k, x) -> I18n.t(k, x), "ui.alpha.restart")); } catch (RuntimeException e) { } }
+  /** Once a session, after the service has answered: the lessons done on this computer that a service keeping every
+   *  lesson (0.6.43) does not hold yet, so they are ticked on any computer (#ccnue, Allan, 23 Dec 2026). */
+  void alphaTellLessons() {
+    ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; List<String> onServer = d == null ? null : serverLessons(d.last());
+    if (onServer == null || alphaLessonsTold) return;
+    alphaLessonsTold = true;
+    List<String> todo = new ArrayList<>(); for (String id : lessonsDone()) if (!onServer.contains(id) && id.matches("[a-z0-9][a-z0-9-]{0,39}") && todo.size() < 150) todo.add(id);
+    if (todo.isEmpty()) return;
+    new Thread(() -> {
+      for (String id : todo) try { d.lessonDone(ccue.vassal.DiceService.url, ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()), id); }
+        catch (Exception e) { LOG.info("CCNue: alpha: lesson " + id + " not told: " + e.getMessage()); if (e instanceof ccue.vassal.DiceService.Refused) break; }
+    }, "ccnue-alpha-all-lessons").start();
+  }
+  private boolean alphaLessonsTold;
   private boolean alphaChecked;
   /** The 12 Days window waits for a first-run screen (the test notice, the Quick setup) that opens it when done (Marc,
    *  tester, 22 Dec 2026: the window opened over them, and they could not be used until it was closed). */
@@ -1941,7 +1970,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     java.util.List<String> again = new java.util.ArrayList<>();
     ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
     boolean counted = st != null && !st.steps.isEmpty() && st.steps.get(0).done;
-    if (d != null && !counted) for (String id : lessonsDone()) if (ALPHA_LESSONS.contains(id)) again.add(id);
+    List<String> onServer = serverLessons(st);
+    // a service that keeps every lesson (0.6.43) is told each lesson done here that it does not hold yet, those done
+    // before it kept them too, so they are ticked on any computer (#ccnue, Allan, 23 Dec 2026)
+    if (d != null && onServer != null) { alphaLessonsTold = true; for (String id : lessonsDone()) if (!onServer.contains(id) && id.matches("[a-z0-9][a-z0-9-]{0,39}") && again.size() < 150) again.add(id); }
+    else if (d != null && !counted) for (String id : lessonsDone()) if (ALPHA_LESSONS.contains(id)) again.add(id);
     if (again.isEmpty()) { open.run(); return; }
     new Thread(() -> {
       for (String id : again) try { d.lessonDone(ccue.vassal.DiceService.url, ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current()), id); }

@@ -1,4 +1,8 @@
 Next build
+- 12 Days: every lesson you finish is kept with your Discord sign-in, not only the Christmas Eve ones, so the lessons
+  list, the 12 Days window and the battles see them on any computer (#ccnue, Allan: "Am now on a different PC. The
+  stuff I did this afternoon hasn't transfered"). Lessons already done on a computer are sent the next time it starts.
+  Needs the games server's update; until then nothing changes.
 - EPIC team lessons: The Commander in Chief says that Visit… and the buttons that hand out the cards are at the top of
   the screen (it said "among the action buttons"; #ccnue, Allan). All 10 translations updated.
 - Side bars: on a narrow window (a Windows laptop with large text), the "Victory Banners" heading shrinks to the room
