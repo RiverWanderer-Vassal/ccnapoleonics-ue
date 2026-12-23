@@ -12,8 +12,8 @@ d582eaf7: Les Prussiens : Volonté de fer
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: sont obtenus contre une unité prussienne, chaque pion dépensé ignore un drapeau de plus. Les Français jouent en premier : leur infanterie
 
-# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
-c5ddfbd8: de ligne attaque la vôtre. Appuyez sur <b>Tenir et combattre</b> pour les laisser lancer les dés.
+# say: Infantry attacks yours. Press <b>Continue</b> to let them roll.
+1c93bf7d: de ligne attaque la vôtre. Appuyez sur <b>Continuer</b> pour les laisser lancer les dés.
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
 0fc64ee6: Un drapeau : le module demande si votre unité l'ignore. Appuyez sur le bouton qui dépense un pion <b>Volonté de fer</b>.

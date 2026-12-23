@@ -12,8 +12,8 @@ d582eaf7: I Prussiani: la Volontà di ferro
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: si tirano bandiere contro un'unità prussiana, ogni segnalino speso ignora una bandiera in più. I Francesi muovono per primi: la loro
 
-# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
-c5ddfbd8: fanteria di linea attacca la tua. Premi <b>Resistere e combattere</b> per lasciarli tirare.
+# say: Infantry attacks yours. Press <b>Continue</b> to let them roll.
+1c93bf7d: fanteria di linea attacca la tua. Premi <b>Continua</b> per lasciarli tirare.
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
 0fc64ee6: Una bandiera: il modulo chiede se la tua unità la ignora. Premi il pulsante che spende un segnalino <b>Volontà di ferro</b>.

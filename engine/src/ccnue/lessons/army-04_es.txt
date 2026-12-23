@@ -12,8 +12,8 @@ d582eaf7: Los prusianos: Voluntad de hierro
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: contra una unidad prusiana, cada ficha gastada ignora una bandera más. Los franceses mueven primero: su infantería de línea
 
-# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
-c5ddfbd8: ataca a la tuya. Pulsa <b>Resistir y combatir</b> para dejarles tirar.
+# say: Infantry attacks yours. Press <b>Continue</b> to let them roll.
+1c93bf7d: ataca a la tuya. Pulsa <b>Continuar</b> para dejarles tirar.
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
 0fc64ee6: Una bandera: el módulo pregunta si tu unidad la ignora. Pulsa el botón que gasta una ficha de <b>Voluntad de hierro</b>.

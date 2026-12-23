@@ -1,3 +1,12 @@
+Next build
+- The Prussians: Iron Will lesson: its Try it yourself no longer says "Not this time" while Ignore 1 flag and Retreat
+  in full are still asked: a try that begins with the other side's attack goes on until you have answered it, so Try
+  again works too (#ccnue, Allan). The Spanish and Austrian lessons' tries, which also begin with the other side's
+  attack, had the same fault. The last practice battle no longer ends when the other side's Short Supply asks you for a
+  baseline hex.
+- The Iron Will lesson's first step says to press Continue (it named a Stand and fight button the step does not show;
+  #ccnue, Allan). All 10 translations updated.
+
 0.1.501 (23 Dec 2026) - The lesson a battle asks for; tutorial windows that fit and maximise; Suvorov at Austerlitz
 - Tutorial: a lesson with its own battlefield now has Maximise on every system (on Windows it had only Close; Mark:
   "ok with that first type having maximise. As long as the window estate is utilised"). Made bigger, the coach's column,
