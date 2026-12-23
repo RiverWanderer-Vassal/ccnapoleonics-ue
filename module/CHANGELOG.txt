@@ -1,3 +1,7 @@
+Next build - a lesson's window close button
+- Tutorial: closing a lesson with its window's own close button now ends it as the lesson's Close button does, so the
+  list of lessons comes back; before, the window was only hidden and the list stayed away.
+
 Next build - Community battles easy to find; Community rules confirmed at the start
 - Scenario browser: Start Game with Community rules ticked (Squares hold against cavalry, Spanish Late War, The
   Grumblers...) now asks first (Mark: "when a variant is selected, the opening of the battle should ask for
