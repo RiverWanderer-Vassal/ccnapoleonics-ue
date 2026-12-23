@@ -16,7 +16,7 @@
 f6566037: Die Einheit hat mindestens 1 Block verloren, also muss ihr Anführer eine <b>Verlustprüfung für Anführer</b> ablegen.
 
 # say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
-133477d5: Der Angreifer würfelt die Prüfung. Drücke <b>Verlustprobe des Anführers</b>: Der Anführer fällt nur, wenn jeder Würfel einen Säbel zeigt.
+133477d5: Der Angreifer würfelt die Prüfung. Drücke <b>Verlustprüfung für Anführer</b>: Der Anführer fällt nur, wenn jeder Würfel einen Säbel zeigt.
 
 # done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
 7844a3cb: Für einen vernichteten feindlichen Anführer erhältst du ein Siegesbanner, genau wie für eine vernichtete Einheit.
