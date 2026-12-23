@@ -58,7 +58,7 @@ c76e0902: 出たシンボル1つごとにその種類のユニット1つに命�
 dad0e5af: <b>イニシアチブを振る</b>を押し、ダイスが命令する光っているユニットをクリックしてください。
 
 # say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
-1395dc67: 各指揮官が同時に自分のユニットを移動させます。誰も座っていない席はあなたのものなので、命令済みのユニットはすべて
+1395dc67: 各指揮官が同時に自分のユニットを移動させます。誰も座っていない席はあなたのものなので、命令を受けたユニットはすべて
 
 # say: move. End the phase with <b>Finish movement</b>.
 2ff0a7dd: あなたが移動させます。<b>移動終了</b>でフェイズを終えてください。

@@ -37,7 +37,7 @@ ec1a4243: 銃剣突撃は歩兵ユニット4つまでに命令を出せ、中央
 224296e7: 右翼には2ついます。カードが出せる命令をすべてのユニットに出せるときは、モジュールが代わりに命令を出して
 
 # say: straight on: the ordered units are marked, and movement has begun.
-5bae96ba: そのまま進みます：命令済みのユニットに印が付き、移動が始まっています。
+5bae96ba: そのまま進みます：命令を受けたユニットに印が付き、移動が始まっています。
 
 # say: Move one of the Line Infantry units and the Heavy Cavalry forward, in either order, then press
 a3bf7b27: 戦列歩兵ユニット1つと重騎兵を、どちらの順でも前進させ、

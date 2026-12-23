@@ -25,7 +25,7 @@ db721cfe: 相手の手札には相手の持つ枚数が出ます。マウスを�
 77fb2169: 終了</b>を押してください。
 
 # done: The module stops: you hold a card that may be played on an ordered unit now.
-2df73e81: モジュールが止まります：命令済みのユニットに今プレイできるカードを持っています。
+2df73e81: モジュールが止まります：命令を受けたユニットに今プレイできるカードを持っています。
 
 # say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
 8e3abc63: <b>歩兵指揮官前進</b>では、指揮官のいる命令済みの歩兵ユニットが1ヘクス多く移動しても戦闘できます。

@@ -64,7 +64,7 @@ f9dbce98: 光っているユニットをクリックして<b>命令を出して<
 2651414d: 命令済み：ユニットに印が付きました。
 
 # say: A second click on an ordered unit takes its order back.
-57b262b8: 命令済みのユニットをもう一度クリックすると、命令が取り消されます。
+57b262b8: 命令を受けたユニットをもう一度クリックすると、命令が取り消されます。
 
 # todo: Click the unit you ordered once more.
 5d1a0217: 命令したユニットをもう一度クリックしてください。
@@ -85,16 +85,16 @@ d29be9f6: すべての命令を出しました。
 30855f33: 命令をすべて出しても、まだ考え直せます。命令はユニットからユニットへ移せます。
 
 # todo: Click a lit unit that has no order, then click the ordered unit that is to give its order up.
-3c4c1c9f: 命令のない光っているユニットをクリックし、次に命令を手放す命令済みのユニットをクリックしてください。
+3c4c1c9f: 命令のない光っているユニットをクリックし、次に命令を手放す命令を受けたユニットをクリックしてください。
 
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: 命令が移りました。アクションボタンの中の<b>◀ 戻る</b>か、右下の左向きの曲がった矢印で取り消せます。
 
 # say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: 次は<b>クリックスルー</b>です。命令をすべて出したあと、命令済みのユニットを1回クリックすると2つのことが起きます：命令の段階が終わり、それ以上命令を出したり移したりできなくなります。そしてそのユニットが持ち上がり、移動できる状態になります。
+d0efa9ee: 次は<b>クリックスルー</b>です。命令をすべて出したあと、命令を受けたユニットを1回クリックすると2つのことが起きます：命令の段階が終わり、それ以上命令を出したり移したりできなくなります。そしてそのユニットが持ち上がり、移動できる状態になります。
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
-583eb902: 命令済みのユニットを1つクリックしてください。（<b>命令終了</b>を押すか、命令済みのユニットをダブルクリックしても同じです。）
+583eb902: 命令を受けたユニットを1つクリックしてください。（<b>命令終了</b>を押すか、命令を受けたユニットをダブルクリックしても同じです。）
 
 # done: Movement has begun. The next lesson is about moving your units.
 44b41723: 移動が始まりました。次のレッスンはユニットの移動についてです。
@@ -106,7 +106,7 @@ d6e186e8: 再び自分のターンです：好きなカードをプレイし、�
 c0e66e04: 各カードには、命令を出せるユニットの数とセクションが書いてあります。光っているユニットが命令を出せるユニットです。
 
 # hint: With the orders given, click an ordered unit, or press <b>Done ordering</b>.
-688f853c: 命令を出したら、命令済みのユニットをクリックするか、<b>命令終了</b>を押してください。
+688f853c: 命令を出したら、命令を受けたユニットをクリックするか、<b>命令終了</b>を押してください。
 
 # success: Card, orders, click-through: every turn in the module starts this way.
 4ac6527f: カード、命令、クリックスルー：モジュールのターンはいつもこう始まります。
