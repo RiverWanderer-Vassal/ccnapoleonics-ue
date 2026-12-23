@@ -80,6 +80,29 @@ public final class CardFaces {
     }
     return im;
   }
+  /** The highlighter's colour and how it lies on the words (the scenario browser's changed cards). */
+  static void highlight(Graphics2D g, List<java.awt.geom.Rectangle2D> boxes, double scale) {
+    Graphics2D h = (Graphics2D) g.create(); h.setTransform(new AffineTransform());
+    h.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    h.setComposite(java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 0.45f)); h.setColor(new Color(255, 215, 0));
+    double px = 3 * scale, py = 1 * scale, rr = 8 * scale;
+    for (java.awt.geom.Rectangle2D r : boxes)
+      h.fill(new java.awt.geom.RoundRectangle2D.Double(r.getX() - px, r.getY() - py, r.getWidth() + 2 * px, r.getHeight() + 2 * py, rr, rr));
+    h.dispose();
+  }
+  /** A Tactician card's updated face in the current language with the words whose meaning changed marked (text
+   *  cardmark.&lt;card&gt;: the phrase as the face prints it), drawn as the face is, so the marks sit on the words in
+   *  every language; null in English (the scan: ScenarioBrowser.CHANGED) or when there is no phrase or face. */
+  public static synchronized BufferedImage markedTactician(String name) {
+    if (I18n.language().equals("en")) return null;
+    ccnue.engine.Text t = I18n.text();
+    String mark = t.rawOr("cardmark." + name, null), body = t.rawOr("tactext." + name + "_updated", t.rawOr("tactext." + name, ""));
+    if (mark == null || mark.isEmpty() || body.replace("*", "").indexOf(mark) < 0) return null;
+    String key = I18n.language() + ":marked:" + name;
+    BufferedImage b = CACHE.get(key);
+    if (b == null) { b = drawFace("tac_" + name, t.rawOr("tac." + name, name), body, mark); if (b != null) CACHE.put(key, b); }
+    return b;
+  }
   public static BufferedImage tacticianBack() { return Art.get("tac_BACK.jpg"); }
 
   static synchronized Map<String, int[][]> layout() {
@@ -149,7 +172,9 @@ public final class CardFaces {
   static final double PITCH = 0.84;
 
   /** Title and text drawn onto the face's blank in the card's style: at the printed size, smaller only to fit. */
-  static BufferedImage drawFace(String stem, String title, String body) {
+  static BufferedImage drawFace(String stem, String title, String body) { return drawFace(stem, title, body, null); }
+  /** The same, with the words of mark (a phrase of body) marked as with a highlighter, as the English scans are. */
+  static BufferedImage drawFace(String stem, String title, String body, String mark) {
     BufferedImage blank = Art.get(stem + "_blank.png");
     Face f = gmtLayout().get(stem);
     if (blank == null || f == null || f.room == null) return null;
@@ -185,7 +210,9 @@ public final class CardFaces {
       if (h <= y1 - y0 && !t.brokeWord) { fits = true; break; }
       ts *= 0.97; bs *= 0.97;
     }
+    t.mark = mark;
     t.layout(g, x1 - x0, ts, bs, true, x0, y0);
+    if (mark != null) highlight(g, t.marks, blank.getWidth() / 375.0);
     g.dispose();
     synchronized (FIT) { FIT.put(I18n.language() + " " + stem, new double[] { bs / bs0, fits ? 1 : 0 }); }
     return out;
@@ -227,6 +254,8 @@ public final class CardFaces {
     final String title, body; int badgeInset;
     /** Green and Tactician faces: the art the lines go round (x0,y0,x1,y1,...), the title's own width, a word broken. */
     int[] keep; double titleWidth; boolean brokeWord;
+    /** Words to mark as with a highlighter (the card's changed meaning) and, once painted, the boxes they took. */
+    String mark; final List<java.awt.geom.Rectangle2D> marks = new ArrayList<>();
     Text(String title, String body) { this.title = title; this.body = body; }
 
     double layout(Graphics2D g, double width, double ts, double bs, boolean paint, double x, double y) {
@@ -285,6 +314,15 @@ public final class CardFaces {
         int to = lbm.getPosition();
         if (keep != null && to < plain.length() && to > at && wordChar(plain.charAt(to - 1)) && wordChar(plain.charAt(to))) brokeWord = true;
         cy += tl.getAscent();
+        if (paint && mark != null && col == BODY) {   // the marked words on this line, as the line sets them
+          int m0 = plain.indexOf(mark), m1 = m0 + mark.length();
+          if (m0 >= 0 && m0 < to && m1 > at) {
+            double lineX = keep != null ? lx + (lw - tl.getAdvance()) / 2 : (float) (lx + (lw - tl.getAdvance()) / 2);
+            java.awt.Shape hs = tl.getLogicalHighlightShape(Math.max(m0, at) - at, Math.min(m1, to) - at);
+            java.awt.geom.Rectangle2D r = AffineTransform.getTranslateInstance(lineX, cy).createTransformedShape(hs).getBounds2D();
+            marks.add(g.getTransform().createTransformedShape(r).getBounds2D());
+          }
+        }
         if (paint && keep != null) {   // as outlines: the same letter shapes at every size (no small-size hinting)
           g.setColor(col); g.fill(tl.getOutline(AffineTransform.getTranslateInstance(lx + (lw - tl.getAdvance()) / 2, cy)));
         } else if (paint) tl.draw(g, (float) (lx + (lw - tl.getAdvance()) / 2), (float) cy);

@@ -4836,5 +4836,6 @@
  "ui.signin.browser": "<html><body style='width:420px'>La pagina di accesso di Discord si apre nel tuo <b>browser web</b>, non nell'app Discord. Se chiede la password di Discord e non l'hai sottomano, scegli lì <b>Accedi con codice QR</b> e inquadra il codice con l'app Discord del telefono.</body></html>",
  "ui.signin.close": "Chiudi",
  "ui.signin.failed": "Non è stato possibile interrogare il server ({0}).",
- "ui.signin.why": "<html><body style='width:420px;color:#555'>I dadi Fair Play usano il tuo account Discord per sapere chi ha avviato una partita. Vengono conservati solo il tuo nome e il tuo ID Discord, mai il tuo nome o la tua password di Vassal. Scollega disconnette questo account su tutti i computer.</body></html>"
+ "ui.signin.why": "<html><body style='width:420px;color:#555'>I dadi Fair Play usano il tuo account Discord per sapere chi ha avviato una partita. Vengono conservati solo il tuo nome e il tuo ID Discord, mai il tuo nome o la tua password di Vassal. Scollega disconnette questo account su tutti i computer.</body></html>",
+ "cardmark.CALL_FORWARD_RESERVES": "un esagono adiacente a un Generale amico"
 }

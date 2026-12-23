@@ -4836,5 +4836,6 @@
  "ui.signin.browser": "<html><body style='width:420px'>La page de connexion de Discord s'ouvre dans votre <b>navigateur web</b>, pas dans l'application Discord. Si elle demande votre mot de passe Discord et que vous ne l'avez pas sous la main, choisissez-y <b>Se connecter avec un code QR</b> et scannez le code avec l'application Discord de votre téléphone.</body></html>",
  "ui.signin.close": "Fermer",
  "ui.signin.failed": "Le serveur n'a pas pu être interrogé ({0}).",
- "ui.signin.why": "<html><body style='width:420px;color:#555'>Les dés Fair Play utilisent votre compte Discord pour savoir qui a lancé une partie. Seuls votre nom et votre identifiant Discord sont conservés, jamais votre nom ni votre mot de passe Vassal. Délier déconnecte ce compte sur tous les ordinateurs.</body></html>"
+ "ui.signin.why": "<html><body style='width:420px;color:#555'>Les dés Fair Play utilisent votre compte Discord pour savoir qui a lancé une partie. Seuls votre nom et votre identifiant Discord sont conservés, jamais votre nom ni votre mot de passe Vassal. Délier déconnecte ce compte sur tous les ordinateurs.</body></html>",
+ "cardmark.CALL_FORWARD_RESERVES": "un hex adjacent à un chef ami"
 }
