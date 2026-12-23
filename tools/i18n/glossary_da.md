@@ -29,7 +29,7 @@ Draft for reviewer approval. Plurals: one / other.
 | battle (verb / noun) | kæmpe / kamp | |
 | ranged combat | fjernkamp | |
 | melee | nærkamp | |
-| battle back | kæmpe tilbage | |
+| battle back | slå tilbage | as on the Army Reference Cards; not "kæmpe tilbage" or "modangreb" |
 | retreat (noun / verb) | tilbagetog / trække sig tilbage | |
 | hit | træffer | pl. træffere |
 | flag (die face) | flag | pl. flag |
@@ -107,3 +107,26 @@ No Danish edition of CCN exists, so these are natural translations kept short fo
 | La Grande Manoeuvre | La Grande Manoeuvre | kept in French, as in English |
 | Rally | Samling | |
 | Short Supply | Forsyningsmangel | |
+
+## Settled in the December 2026 review
+One word per game term, matching the card (Mark, 22 Dec 2026). These rows are in force across the module and the private card and scenario text; where a row above differs, this section wins.
+
+| English | Dansk | Note |
+|---|---|---|
+| block | klods |  |
+| section | sektion |  |
+| baseline | baglinje |  |
+| battle back | slå tilbage |  |
+| ranged combat | fjernkamp |  |
+| Leader of Honor | æresleder |  |
+| Leader casualty check | tabsprøve | "tabsprøve for leder" in full. |
+| Commander in Chief; Iconic commander | øverstkommanderende |  |
+| battle notes | slagnoter |  |
+| Prussians | preussere |  |
+| dice roll | slag | "Moder Rusland-slag", "forstærkningsslag"; not "kast". |
+| Scout (card) | Opklaring (opklaringskort) |  |
+| Iron Will counter | jernviljemarkør |  |
+| Guerrilla counter | guerillamarkør |  |
+| Command card / Tactician card | kommandokort / taktikerkort | Lower case inside a sentence. |
+| Take Command (card) | Tag kommandoen |  |
+| Grand Battles; Generals, Marshals & Tacticians | (kept in English) | Product names: never translated. |

@@ -97,3 +97,24 @@ Army names are plural nouns ("Français", "Britanniques", "Portugais") used with
 | La Grande Manoeuvre | La Grande Manœuvre | already French |
 | Rally | Ralliement | |
 | Short Supply | Manque de ravitaillement | |
+
+## Settled in the December 2026 review
+One word per game term, matching the card (Mark, 22 Dec 2026). These rows are in force across the module and the private card and scenario text; where a row above differs, this section wins.
+
+| English | Français | Note |
+|---|---|---|
+| address | vous |  |
+| hex | hex | Everywhere; never "hexagone". |
+| order (verb) | donner un ordre à … / ayant reçu un ordre | Never "activer" or "ordonner une unité". |
+| attached | rattaché |  |
+| Leader | chef | Lower case. |
+| Leader casualty check | test de perte du chef |  |
+| Iconic Commander | Commandant iconique | Not "emblématique". |
+| Victory Banner | bannière de victoire | Lower case inside a sentence. |
+| Grand Battery | Grande batterie |  |
+| Iron Will counter | pion Volonté de fer |  |
+| Guerrilla counter | pion Guérilla |  |
+| sub-commander | sous-commandant |  |
+| Give Them the Cold Steel | À l'arme blanche | "à la baïonnette" belongs to Bayonet Charge only. |
+| Take Command (card) | Prise de commandement |  |
+| Grand Battles; Generals, Marshals & Tacticians | (kept in English) | Product names: never translated. |
