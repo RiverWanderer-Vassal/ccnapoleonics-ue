@@ -1368,6 +1368,12 @@ public final class GamePanel extends JPanel {
 
   void startTour(int mode) { Game g = c.game(); if (g != null) { tourMode = mode; tourStep = 0; refresh(); } }
 
+  /** The set-out prompt's line naming the Community rules in play ("" without), so they show before the battle starts
+   *  and the Special rules tour covers them (Mark, 23 Dec 2026). */
+  static String readyVariants(Game g) {
+    List<String> n = new ArrayList<>(); for (String k : CommunityRules.variants(g.options())) n.add(BattleNotes.esc(CommunityRules.name(k)));
+    return n.isEmpty() ? "" : " " + I18n.t("ui.crules.ready", String.join(", ", n));
+  }
   /** The tour mode on show (Tour.NORMAL special rules, TUTORIAL, UNITS, TERRAIN). */
   int tourMode = Tour.NORMAL;
   List<String[]> tourSteps(Game g) { return Tour.steps(g, tourMode); }
@@ -2148,7 +2154,7 @@ public final class GamePanel extends JPanel {
       // a copy that came from the host (Mark, 14 Nov 2026: "Start" did nothing there): the host starts the battle
       boolean startHere = c.canStartGame();
       promptText.setText(I18n.t("ui.panel.ready", I18n.text().scenarioPart(g.scenario, "name"), nr > 0 ? I18n.t("ui.panel.readyRules", nr) : I18n.t("ui.panel.readyNoRules"))
-        + (startHere ? "" : " " + I18n.t("ui.panel.readyHost")));
+        + readyVariants(g) + (startHere ? "" : " " + I18n.t("ui.panel.readyHost")));
       if (nr > 0) button(I18n.t("ui.module.playerAids"), () -> PlayerAids.toggle(this), false);   // the Battle notes are its first tab
       if (extras) {   // the tours: a UE extra (CCN 5.2 has v5's Scenario Notes instead)
         button(I18n.t("ui.tour.modeNormal"), () -> startTour(Tour.NORMAL), false);

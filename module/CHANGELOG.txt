@@ -1,4 +1,11 @@
-Next build - Community battles easy to find
+Next build - Community battles easy to find; Community rules confirmed at the start
+- Scenario browser: Start Game with Community rules ticked (Squares hold against cavalry, Spanish Late War, The
+  Grumblers...) now asks first (Mark: "when a variant is selected, the opening of the battle should ask for
+  confirmation"). It names each rule with what it does, has a tick to start without any Community rules (the official
+  rules only), and Cancel goes back to the browser with the ticks as they were.
+- Special rules tour (and the Tutorial tour): a step for each Community rule in play, after the battle's own special
+  rules (Mark: "the special rules walkthrough should cover the variant(s) as well"). The line shown before Start game
+  names them too ("Community rules in play: ..."). All 10 translations.
 - Scenario browser: a search for a battle's code (LC01) finds it even while Include community scenarios is unticked
   (Mark: "i don't find it by searching LC01"); other searches still follow the tick.
 - 12 Days window: Play on a Community battle ticks Include community scenarios, so the browser opens on that battle.
