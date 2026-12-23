@@ -10,7 +10,7 @@ f7505ee2: Usare il modulo
 9787ee3d: Il modulo conosce le regole, quindi può fare tanto o poco del lavoro, come preferisci. Scegli un <b>livello di gioco</b>:
 
 # say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
-f43fe10a: <b>Tutto a mano</b>: fai tu ogni passaggio; il modulo blocca solo ciò che le regole vietano. <b>Standard</b>: il modulo si occupa della contabilità ovvia, come i colpi e le ritirate con una sola via possibile. <b>Assistito</b> e <b>Tutto automatico</b>: una parte maggiore della routine è fatta per te, così la partita va al ritmo delle tue decisioni.
+28ed4187: <b>Tutto a mano</b>: fai tu ogni passaggio; il modulo blocca solo ciò che le regole vietano. <b>Standard</b>: il modulo si occupa della contabilità ovvia, come i colpi e le ritirate con una sola via possibile. <b>Tutto automatico</b>: una parte maggiore della routine è fatta per te, così la partita va al ritmo delle tue decisioni.
 
 # say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 6f826df6: C'è anche <b>Manuale</b>: il controllo delle regole è disattivato e giochi come al tavolo, trascinando i pezzi e con i menu del clic destro.

@@ -10,7 +10,7 @@ f7505ee2: 使用模块
 9787ee3d: 模块了解规则，因此可以按你的意愿承担或多或少的工作。你可以选择一个<b>游戏级别</b>：
 
 # say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
-f43fe10a: <b>亲自动手</b>：每一步都由你自己完成；模块只阻止规则禁止的操作。<b>标准</b>：模块完成显而易见的记录工作，例如命中，以及只有一条路可退的撤退。<b>辅助</b>和<b>全自动</b>：更多常规工作由模块替你完成，游戏节奏取决于你做决定的速度。
+28ed4187: <b>亲自动手</b>：每一步都由你自己完成；模块只阻止规则禁止的操作。<b>标准</b>：模块完成显而易见的记录工作，例如命中，以及只有一条路可退的撤退。<b>全自动</b>：更多常规工作由模块替你完成，游戏节奏取决于你做决定的速度。
 
 # say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 6f826df6: 还有<b>手动</b>：关闭规则检查，你像在桌面上一样，通过拖放和右键菜单进行游戏。

@@ -10,7 +10,7 @@ f7505ee2: De module gebruiken
 9787ee3d: De module kent de regels, dus ze kan zo veel of zo weinig van het werk doen als je wilt. Je kiest een <b>speelniveau</b>:
 
 # say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
-f43fe10a: <b>Zelf aan de slag</b>: je doet elke stap zelf; de module houdt alleen tegen wat de regels verbieden. <b>Standaard</b>: de module doet de voor de hand liggende boekhouding, zoals treffers en terugtochten met maar één mogelijke weg. <b>Met hulp</b> en <b>Volautomatisch</b>: meer routine wordt voor je gedaan, zodat het spel gaat in het tempo van je beslissingen.
+28ed4187: <b>Zelf aan de slag</b>: je doet elke stap zelf; de module houdt alleen tegen wat de regels verbieden. <b>Standaard</b>: de module doet de voor de hand liggende boekhouding, zoals treffers en terugtochten met maar één mogelijke weg. <b>Volautomatisch</b>: meer routine wordt voor je gedaan, zodat het spel gaat in het tempo van je beslissingen.
 
 # say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 6f826df6: Er is ook <b>Handmatig</b>: de regelcontrole staat uit en je speelt zoals aan tafel, met slepen en neerzetten en de rechtsklikmenu's.
