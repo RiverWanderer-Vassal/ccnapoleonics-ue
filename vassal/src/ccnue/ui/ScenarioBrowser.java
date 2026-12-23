@@ -2237,8 +2237,9 @@ public final class ScenarioBrowser extends JPanel {
     preview.probe = null; preview.hoverHex = null; previewGame = null; Magnifier.hide(); mapButtons.setVisible(false);
     if (listOn) { listOn = false; listZoom.setVisible(false); }
     int w = Math.max(640, preview.getWidth()), h = Math.max(400, preview.getHeight());
-    BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
-    Graphics2D g = im.createGraphics();
+    // drawn at twice the size (the preview fits it to the pane), so its lettering stays sharp on a scaled screen
+    BufferedImage im = new BufferedImage(w * 2, h * 2, BufferedImage.TYPE_INT_RGB);
+    Graphics2D g = im.createGraphics(); g.scale(2, 2);
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     g.setPaint(new GradientPaint(0, 0, new Color(0x1f5130), 0, h, new Color(0x0f2d1a))); g.fillRect(0, 0, w, h);
     g.setColor(new Color(0xd8b25a)); g.setStroke(new BasicStroke(3f)); g.drawRect(12, 12, w - 24, h - 24);

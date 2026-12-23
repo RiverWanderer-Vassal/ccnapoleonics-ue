@@ -1,6 +1,12 @@
 Next build
 - Personality cards (Inspired Tacticians v6) are sharp on a scaled screen (Windows at 125-200 %, Retina): the card is
   drawn from its full picture, not scaled down and then up again (#ccnue, Allan: "the Ney card looks a bit blurry").
+- Sharp on scaled screens everywhere else too (Mark: "Anything else blurry on scaled screens??"): the player aid and
+  rules pages, the card pictures on prompt buttons (Scout-type choices, the Tactician cards offered), the hover cards
+  (enlarged cards, unit labels, Leaders, square and Conscript counters, terrain tiles), the dice in a manual roll's
+  result, the off-board units window, the v5 toolbar icons, the card dragged from the hand, the Attacker/Target counters
+  and the scenario editor's palette are drawn from their full art at the screen's own size; a 12 Days battle that has
+  not opened yet shows its lettering sharp in the browser. Nothing changes at 100 %.
 - "How much the module does for you": its Try it yourself shows the Start Screen again, so its Quick setup… button can
   be clicked and Finish lights; in the 12 Days build the Quick setup had ended in the battle browser and Finish stayed
   grey (#ccnue, Allan). The Start Screen lessons' tries ("The Start Screen", "Reports and logs") open it too.
