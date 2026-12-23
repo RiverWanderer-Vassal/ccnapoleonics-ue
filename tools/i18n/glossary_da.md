@@ -29,7 +29,7 @@ Draft for reviewer approval. Plurals: one / other.
 | battle (verb / noun) | kæmpe / kamp | |
 | ranged combat | fjernkamp | |
 | melee | nærkamp | |
-| battle back | kæmpe tilbage | |
+| battle back | slå tilbage | as on the Army Reference Cards; not "kæmpe tilbage" or "modangreb" |
 | retreat (noun / verb) | tilbagetog / trække sig tilbage | |
 | hit | træffer | pl. træffere |
 | flag (die face) | flag | pl. flag |
