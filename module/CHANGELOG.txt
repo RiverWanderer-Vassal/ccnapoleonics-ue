@@ -1,4 +1,4 @@
-Next build - Community battles easy to find; Community rules confirmed at the start
+0.1.499 (23 Dec 2026) - Community battles easy to find; Community rules confirmed at the start
 - Scenario browser: Start Game with Community rules ticked (Squares hold against cavalry, Spanish Late War, The
   Grumblers...) now asks first (Mark: "when a variant is selected, the opening of the battle should ask for
   confirmation"). It names each rule with what it does, has a tick to start without any Community rules (the official
