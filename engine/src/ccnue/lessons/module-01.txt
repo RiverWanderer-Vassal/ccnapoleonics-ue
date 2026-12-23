@@ -35,6 +35,7 @@ point: key:setup.aboutButton key:start.about
 say: <b>Quick setup…</b> asks a few questions about how you like to play and sets the module up to suit you; you can run it again at any time. <b>About…</b> has the version, the credits, and where to buy the game.
 
 try:
+open: front
 say: Open the <b>About</b> page, have a look, then come back here and press <b>Finish</b>.
 point: key:start.about
 goal: seen click:key:start.about

@@ -23,6 +23,7 @@ say: You can change everything later. In a game, <b>Display…</b> holds every l
 say: <b>Turn rules off…</b>, in a game, switches to Manual for a moment (to fix something by hand, say) and back again. Online, your opponent is asked first.
 
 try:
+open: front
 say: Run the <b>Quick setup</b> through to the end, then press <b>Finish</b>.
 point: key:setup.aboutButton
 goal: seen click:key:setup.aboutButton

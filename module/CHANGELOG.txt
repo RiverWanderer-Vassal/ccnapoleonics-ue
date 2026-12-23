@@ -1,4 +1,7 @@
 Next build
+- "How much the module does for you": its Try it yourself shows the Start Screen again, so its Quick setup… button can
+  be clicked and Finish lights; in the 12 Days build the Quick setup had ended in the battle browser and Finish stayed
+  grey (#ccnue, Allan). The Start Screen lessons' tries ("The Start Screen", "Reports and logs") open it too.
 - Licence note (LICENSE.txt): the module may also be shared as a release of its GitHub repository and by Mark's own
   Dropbox links, as well as on its Vassal Game Library page (Mark: "these are all part of an extended vassal ecosystem").
 

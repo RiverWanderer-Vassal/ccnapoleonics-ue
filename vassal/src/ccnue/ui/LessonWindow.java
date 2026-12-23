@@ -360,7 +360,13 @@ public final class LessonWindow implements Controller {
     Lesson.Step st = lg.current();
     boolean tryShown = lg.inTry();
     if (st != null && openedFor != lg.step) { openedFor = lg.step; if (!st.open.isEmpty() && opener != null) { String o = st.open; SwingUtilities.invokeLater(() -> opener.accept(o)); } }
-    if (tryShown && openedFor != -2) { openedFor = -2; hintsShown.clear(); }
+    if (tryShown && openedFor != -2) {
+      openedFor = -2; hintsShown.clear();
+      // the try's own window (#ccnue, Allan, 23 Dec 2026: "How much the module does for you": the Quick setup had ended in
+      // the battle browser, so the Start Screen's Quick setup… button the try waits for was not on screen)
+      Lesson.Try t0 = lg.lesson.tryIt;
+      if (t0 != null && !t0.open.isEmpty() && opener != null) { String o = t0.open; SwingUtilities.invokeLater(() -> opener.accept(o)); }
+    }
     String point = tryShown ? (lg.lesson.tryIt == null || outcome == 1 ? "" : lg.lesson.tryIt.point) : st.point;
     Coach.light(point, LessonWindow::words);
     StringBuilder b = new StringBuilder("<html><body style='font-family:sans-serif;font-size:" + Math.round(13 * zoom) + "px'>");
