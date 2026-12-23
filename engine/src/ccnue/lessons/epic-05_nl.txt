@@ -19,7 +19,7 @@ ab42fda7: De Britten speelden Aftasten Centrum en Aftasten Linkerflank, en hun z
 c79649fa: hun dobbelstenen vraagt de module hoe je antwoordt: <b>Carré vormen</b> (een bevelkaart uit je hand gaat naar je carré-
 
 # say: Track), <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click <b>Hasty Square</b> in your
-afff4ea6: spoor), <b>Standhouden en vechten</b>, of een tacticuskaart die je voor dit moment hebt. Klik op <b>Haastig carré</b> in je
+afff4ea6: spoor), <b>Standhouden en vechten</b>, of een Tacticuskaart die je voor dit moment hebt. Klik op <b>Haastig carré</b> in je
 
 # say: hand: the unit forms square without giving up a Command card.
 a834e796: hand: de eenheid vormt een carré zonder een bevelkaart op te geven.

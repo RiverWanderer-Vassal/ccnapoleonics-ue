@@ -22,13 +22,13 @@ b59297e3: 규칙서(6쇄), 6쪽
 3639e525: 여기 있는 경기병처럼 구역선이 지나는 헥스의 부대는 양쪽 구역에 모두 속하므로, 어느 구역의 카드로도 명령할 수 있습니다.
 
 # say: Play <b>Probe Center</b>: click the card in your hand, or drag it onto the battlefield.
-5307c6ff: <b>중앙 탐색</b>을 내세요. 손패에서 카드를 클릭하거나 전장으로 끌어다 놓으세요.
+5307c6ff: <b>중앙 탐색</b>을 내십시오. 손패에서 카드를 클릭하거나 전장으로 끌어다 놓으십시오.
 
 # done: Probe Center is played: it orders up to 2 of your units in the Center section. The next lesson covers ordering units.
 0c28215f: 중앙 탐색을 냈습니다. 중앙 구역의 부대 2개까지 명령할 수 있습니다. 다음 레슨은 부대에 명령 내리기를 다룹니다.
 
 # say: Which card in your hand orders the most units in this position? Count your units in each section, then play that card.
-b95e8b44: 이 상황에서 손패의 어느 카드가 가장 많은 부대에 명령할까요? 구역별로 부대를 세어 본 다음 그 카드를 내세요.
+b95e8b44: 이 상황에서 손패의 어느 카드가 가장 많은 부대에 명령합니까? 구역별로 부대를 세어 본 다음 그 카드를 내십시오.
 
 # success: Correct: Attack Center orders 3 of your 5 units in the Center section. Each of the other cards orders only 1 or 2 units in this position.
 048a9bfd: 정답입니다. 중앙 공격은 중앙 구역의 부대 5개 중 3개에 명령합니다. 다른 카드는 이 상황에서 1개나 2개에만 명령합니다.

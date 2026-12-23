@@ -19,7 +19,7 @@ d765162a: EPIC이 더하는 것을 보여 줍니다.
 47741524: 전장 위 막대의 당신 쪽 끝에 있는 것이 <b>손패</b>입니다. 총사령관으로서 일반 게임보다 카드를 더 많이
 
 # say: standard game. Hover over a card to read it.
-c044f1d9: 가집니다. 카드에 마우스를 올려 읽어 보세요.
+c044f1d9: 가집니다. 카드에 마우스를 올려 읽어 보십시오.
 
 # say: In the middle, the <b>Courier Rack</b>: Command cards face up, shared by both players. Each turn you play
 fa8c683b: 가운데에는 <b>전령 거치대</b>가 있습니다. 두 플레이어가 함께 쓰는 앞면이 보이는 명령 카드입니다. 매 턴 카드를
@@ -28,7 +28,7 @@ fa8c683b: 가운데에는 <b>전령 거치대</b>가 있습니다. 두 플레이
 069880d6: <b>두</b> 장 냅니다. 손패에서 한 장, 전령 거치대에서 한 장입니다.
 
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
-73d8e11b: 손패부터 시작하세요. <b>좌익 탐색</b>을 클릭해 들어 올린 다음, 다시 클릭해 내세요. (전장으로
+73d8e11b: 손패부터 시작하십시오. <b>좌익 탐색</b>을 클릭해 들어 올린 다음, 다시 클릭해 내십시오. (전장으로
 
 # say: the battlefield does the same.)
 962ad7d0: 끌어다 놓아도 같습니다.)
@@ -40,7 +40,7 @@ f78fc1d0: 좌익 탐색이 좌익에 놓입니다. 이제 두 번째 카드입�
 856f9fd6: 지금 가져갈 수 있는 전령 거치대 카드가 밝게 표시됩니다. 이미 카드가 있는 좌익용 카드는 표시되지 않습니다.
 
 # say: <b>Probe Right Flank</b>: one click takes it.
-6c39aa72: <b>우익 탐색</b>을 클릭하세요. 한 번 클릭하면 가져옵니다.
+6c39aa72: <b>우익 탐색</b>을 클릭하십시오. 한 번 클릭하면 가져옵니다.
 
 # done: Two cards, each ordering in its own section.
 72ea3bb3: 카드 두 장이 각자의 구역에서 명령합니다.
@@ -52,16 +52,16 @@ f78fc1d0: 좌익 탐색이 좌익에 놓입니다. 이제 두 번째 카드입�
 caa68b2a: 좌익의 부대
 
 # say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
-e76262fb: <b>2</b>개를 클릭해 명령하세요. 부대를 한 번 더 클릭하면 명령이 취소됩니다.
+e76262fb: <b>2</b>개를 클릭해 명령하십시오. 부대를 한 번 더 클릭하면 명령이 취소됩니다.
 
 # say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
-88bbe182: <b>명령 완료</b>를 누르거나 명령한 부대 하나를 클릭하세요. 이어서 두 번째 카드의 부대가 밝게 표시됩니다.
+88bbe182: <b>명령 완료</b>를 누르거나 명령한 부대 하나를 클릭하십시오. 이어서 두 번째 카드의 부대가 밝게 표시됩니다.
 
 # say: Now Probe Right Flank: order <b>2</b> units in your Right Flank.
-3a3973b1: 이제 우익 탐색입니다. 우익의 부대 <b>2</b>개에 명령하세요.
+3a3973b1: 이제 우익 탐색입니다. 우익의 부대 <b>2</b>개에 명령하십시오.
 
 # say: Press <b>Done ordering</b> again. Movement begins, for every unit either card ordered.
-d109388d: 다시 <b>명령 완료</b>를 누르세요. 두 카드로 명령받은 모든 부대의 이동이 시작됩니다.
+d109388d: 다시 <b>명령 완료</b>를 누르십시오. 두 카드로 명령받은 모든 부대의 이동이 시작됩니다.
 
 # say: All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
 e4ac6391: 일반 게임처럼 명령받은 네 부대가 모두 같은 이동 단계에 움직입니다. 부대를 집어 들고 밝은 헥스를 클릭하면,
@@ -73,7 +73,7 @@ e4ac6391: 일반 게임처럼 명령받은 네 부대가 모두 같은 이동 �
 37f352c9: 오른쪽 아래의 왼쪽 굽은 화살표로 마지막 행동을 되돌릴 수 있습니다.
 
 # todo: Move at least one unit in your Left Flank and one in your Right Flank, then press <b>Finish movement</b>.
-5c65378f: 좌익과 우익에서 각각 부대를 하나 이상 옮긴 다음 <b>이동 종료</b>를 누르세요.
+5c65378f: 좌익과 우익에서 각각 부대를 하나 이상 옮긴 다음 <b>이동 종료</b>를 누르십시오.
 
 # done: No enemy is in reach, so there are no battles and your turn ends: you draw a card for your hand, and the Courier
 e37cc333: 닿는 적이 없으므로 전투 없이 턴이 끝납니다. 손패용 카드를 한 장 뽑고, 전령 거치대는
@@ -88,13 +88,13 @@ fadf9d8f: 같은 방식입니다. 손패에서 한 장, 같은 전령 거치대�
 9724a51b: 다시 당신의 턴입니다. 손패에서 한 장, 전령 거치대에서 한 장을 서로 다른 구역에 낸 다음,
 
 # say: order their units and move at least two of them.
-178eb50e: 그 부대들에 명령하고 2개 이상 옮기세요.
+178eb50e: 그 부대들에 명령하고 2개 이상 옮기십시오.
 
 # hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
-32007be7: 손패의 카드를 두 번 클릭해 내고, 전령 거치대의 밝은 카드를 클릭하세요.
+32007be7: 손패의 카드를 두 번 클릭해 내고, 전령 거치대의 밝은 카드를 클릭하십시오.
 
 # hint: Done ordering after each card's orders; then move the lit units.
-bc935eed: 카드마다 명령을 내린 뒤 명령 완료를 누르고, 밝게 표시된 부대를 옮기세요.
+bc935eed: 카드마다 명령을 내린 뒤 명령 완료를 누르고, 밝게 표시된 부대를 옮기십시오.
 
 # success: That is an EPIC turn: two cards, their orders one after the other, then one movement for all.
 5428beb8: 이것이 EPIC의 턴입니다. 카드 두 장, 차례로 내리는 명령, 그리고 모두를 위한 한 번의 이동.

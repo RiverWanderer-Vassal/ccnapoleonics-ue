@@ -10,16 +10,16 @@ f7505ee2: Cómo usar el módulo
 8b26c867: En una partida, el <b>Chat</b> está junto al campo de batalla (puedes elegir dónde, o darle su propia ventana). Escribe una línea y pulsa Intro para enviarla a todos los de la mesa. <b>F4</b> va directo a la línea de escritura.
 
 # say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
-e563a237: Una línea que empieza por <b>#</b> es un comentario sobre la partida: se guarda con el registro de la partida, para que tú, tu oponente y los desarrolladores del módulo podáis encontrarlo después.
+e563a237: Una línea que empieza por <b>#</b> es un comentario sobre la partida: se guarda con el registro de la partida, para que tú, tu rival y los desarrolladores del módulo podáis encontrarlo después.
 
 # say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
 abe9addc: <b>Unirse a una partida</b> conecta con el servidor de Vassal. En la sala principal, únete a una sala de partida o crea una; ocupa un puesto en ella y el módulo prepara la batalla para ambos jugadores.
 
 # say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
-92246ace: Con <b>Tiradas confirmadas</b> (la opción habitual en línea) cada ataque se muestra a tu oponente antes de tirar los dados, como en la mesa.
+92246ace: Con <b>Tiradas confirmadas</b> (la opción habitual en línea) cada ataque se muestra a tu rival antes de tirar los dados, como en la mesa.
 
 # say: You can also play <b>by email</b>: open the file your opponent sent (Open a file), play your turn, and send the saved file back. The module may answer some of the absent player's choices for them, such as a retreat with only one way to go.
-face186a: También puedes jugar <b>por correo</b>: abre el archivo que te envió tu oponente (Abrir un archivo), juega tu turno y devuelve el archivo guardado. El módulo puede responder por el jugador ausente a algunas de sus decisiones, como una retirada con un solo camino posible.
+face186a: También puedes jugar <b>por correo</b>: abre el archivo que te envió tu rival (Abrir un archivo), juega tu turno y devuelve el archivo guardado. El módulo puede responder por el jugador ausente a algunas de sus decisiones, como una retirada con un solo camino posible.
 
 # say: Press <b>Finish</b>. The last lesson of this course shows where to get help, and how to tell us what you find.
 f9f5a8e0: Pulsa <b>Terminar</b>. La última lección de este curso muestra dónde conseguir ayuda y cómo contarnos lo que encuentres.

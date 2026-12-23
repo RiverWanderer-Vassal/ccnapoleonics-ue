@@ -13,19 +13,19 @@ f7505ee2: 모듈 사용법
 602c0e0f: 전장 위의 줄은 항상 다음에 할 일을 알려 줍니다.
 
 # say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its pop-up shows how it moves and battles.
-20df4548: <b>명령 카드</b>는 손패에 있습니다. 전장의 아무 부대에나 마우스를 올려 보세요. 팝업에 이동과 전투 방식이 나옵니다.
+20df4548: <b>명령 카드</b>는 손패에 있습니다. 전장의 아무 부대에나 마우스를 올려 보십시오. 팝업에 이동과 전투 방식이 나옵니다.
 
 # todo: Move the pointer over any block on the battlefield and keep it still for a moment.
-25f2870a: 전장의 아무 블록에나 포인터를 올리고 잠시 멈추세요.
+25f2870a: 전장의 아무 블록에나 포인터를 올리고 잠시 멈추십시오.
 
 # done: Hovering works on units, Leaders, terrain, cards and objectives. How much it shows is a Display choice.
 842f9783: 부대, 지휘관, 지형, 카드, 목표에 마우스를 올릴 수 있습니다. 얼마나 보일지는 표시에서 고릅니다.
 
 # say: The buttons down the right edge of the battlefield are the <b>map buttons</b>. Zoom in with <b>+</b> (or Ctrl/Cmd + scroll wheel; drag the battlefield to move it).
-2c9cde36: 전장 오른쪽 가장자리를 따라 있는 버튼들이 <b>지도 버튼</b>입니다. <b>+</b>로 확대하세요(또는 Ctrl/Cmd + 마우스 휠, 전장을 끌어서 옮기기).
+2c9cde36: 전장 오른쪽 가장자리를 따라 있는 버튼들이 <b>지도 버튼</b>입니다. <b>+</b>로 확대하십시오(또는 Ctrl/Cmd + 마우스 휠, 전장을 끌어서 옮기기).
 
 # todo: Click <b>+</b>, the top button down the right edge of the battlefield.
-4b54ad23: 전장 오른쪽 가장자리 맨 위 버튼인 <b>+</b>를 클릭하세요.
+4b54ad23: 전장 오른쪽 가장자리 맨 위 버튼인 <b>+</b>를 클릭하십시오.
 
 # done: Zoomed in.
 4f994879: 확대했습니다.
@@ -34,25 +34,25 @@ f7505ee2: 모듈 사용법
 1cd7948c: 세 번째 버튼은 <b>전장 전체</b>를 다시 보여 줍니다.
 
 # todo: Click the third button down the right edge of the battlefield.
-6ddaff72: 전장 오른쪽 가장자리의 세 번째 버튼을 클릭하세요.
+6ddaff72: 전장 오른쪽 가장자리의 세 번째 버튼을 클릭하십시오.
 
 # done: The one below it puts the battlefield in a window of its own, for a second screen. To bring it back, click <b>Put it back here</b> in the main window.
-a41280a1: 그 아래 버튼은 전장을 별도 창으로 띄워 두 번째 화면에 쓸 수 있게 합니다. 되돌리려면 주 창에서 <b>여기로 되돌리기</b>를 클릭하세요.
+a41280a1: 그 아래 버튼은 전장을 별도 창으로 띄워 두 번째 화면에 쓸 수 있게 합니다. 되돌리려면 주 창에서 <b>여기로 되돌리기</b>를 클릭하십시오.
 
 # say: The eye is the <b>line of sight</b> tool: click it, then drag from one hex to another. The line is blue where the view is clear and red where it is blocked. Try it.
-4a3d2104: 눈 모양은 <b>시야</b> 도구입니다. 클릭한 다음 한 헥스에서 다른 헥스로 끄세요. 시야가 트인 곳은 파란 선, 막힌 곳은 빨간 선입니다. 해 보세요.
+4a3d2104: 눈 모양은 <b>시야</b> 도구입니다. 클릭한 다음 한 헥스에서 다른 헥스로 끄십시오. 시야가 트인 곳은 파란 선, 막힌 곳은 빨간 선입니다. 해 보십시오.
 
 # todo: Click the eye button down the right edge of the battlefield, then drag from one hex to another.
-6b8c570e: 전장 오른쪽 가장자리의 눈 버튼을 클릭한 다음 한 헥스에서 다른 헥스로 끄세요.
+6b8c570e: 전장 오른쪽 가장자리의 눈 버튼을 클릭한 다음 한 헥스에서 다른 헥스로 끄십시오.
 
 # done: Click the eye again to put it away.
 f6c3a933: 눈을 다시 클릭하면 치워집니다.
 
 # say: <b>Display…</b> holds every choice about how the battlefield looks for this game: blocks or figures, the 3D battlefield, the pop-ups, animations, sounds. Open it and have a look.
-09c7421f: <b>표시…</b>에는 이 게임의 전장 모습에 관한 모든 선택이 있습니다. 블록 또는 피규어, 3D 전장, 팝업, 애니메이션, 소리입니다. 열어서 둘러보세요.
+09c7421f: <b>표시…</b>에는 이 게임의 전장 모습에 관한 모든 선택이 있습니다. 블록 또는 피규어, 3D 전장, 팝업, 애니메이션, 소리입니다. 열어서 둘러보십시오.
 
 # todo: Click <b>Display…</b>, under the battle log on the right.
-13172e83: 오른쪽 전투 기록 아래의 <b>표시…</b>를 클릭하세요.
+13172e83: 오른쪽 전투 기록 아래의 <b>표시…</b>를 클릭하십시오.
 
 # done: A choice made here is for this game; the defaults for new games are this module's own settings, in {settings}.
 a2d8382f: 여기서 고른 것은 이 게임에만 적용됩니다. 새 게임의 기본값은 {settings}에 있는 이 모듈의 설정입니다.
@@ -61,7 +61,7 @@ a2d8382f: 여기서 고른 것은 이 게임에만 적용됩니다. 새 게임�
 4d177a3c: <b>더 보기…</b>에는 나머지가 있습니다. 플레이어 보조 자료, 게임 옵션, 별도 창의 전장 등입니다.
 
 # todo: Click <b>More…</b>, under the battle log on the right.
-62643580: 오른쪽 전투 기록 아래의 <b>더 보기…</b>를 클릭하세요.
+62643580: 오른쪽 전투 기록 아래의 <b>더 보기…</b>를 클릭하십시오.
 
 # say: The curly arrows at the bottom right: the left one takes back your last action (Ctrl/Cmd + Z does the same, and so does <b>◀ Back</b> among the action buttons); the right one puts it back. An action that showed new information, such as a dice roll or a card drawn, can't be taken back. You will use them in the next lesson.
 e3c7380b: 오른쪽 아래의 굽은 화살표: 왼쪽 화살표는 마지막 행동을 되돌리고(Ctrl/Cmd + Z, 행동 버튼 사이의 <b>◀ 뒤로</b>도 같습니다), 오른쪽 화살표는 다시 실행합니다. 주사위 굴림이나 카드 뽑기처럼 새 정보가 드러난 행동은 되돌릴 수 없습니다. 다음 레슨에서 쓰게 됩니다.
@@ -70,7 +70,7 @@ e3c7380b: 오른쪽 아래의 굽은 화살표: 왼쪽 화살표는 마지막 �
 53d40c07: <b>규칙 끄기…</b>는 수동 모드입니다. 탁자에서처럼 무언가를 손으로 고칠 때 씁니다.
 
 # say: Look around as long as you like: hover over the units and terrain, zoom, open the menus. Then press <b>Finish</b>.
-7807a0c7: 마음껏 둘러보세요. 부대와 지형에 마우스를 올리고, 확대하고, 메뉴를 열어 보세요. 그런 다음 <b>완료</b>를 누르세요.
+7807a0c7: 마음껏 둘러보십시오. 부대와 지형에 마우스를 올리고, 확대하고, 메뉴를 열어 보십시오. 그런 다음 <b>완료</b>를 누르십시오.
 
 # success: Next: playing a turn.
 101dedfa: 다음: 턴 진행하기.

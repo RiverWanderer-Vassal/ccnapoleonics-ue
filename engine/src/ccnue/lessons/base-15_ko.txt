@@ -7,22 +7,22 @@
 83fac0c8: 규칙서(6쇄), 25–27쪽
 
 # say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
-cdf8afc8: <b>전술 카드</b>에는 구역이 없습니다. 각 카드는 전장 어디서든 한 종류 또는 한 목적의 부대에 명령하고 보너스를 줍니다. 손패의 각 카드에 마우스를 올려 읽어 보세요.
+cdf8afc8: <b>전술 카드</b>에는 구역이 없습니다. 각 카드는 전장 어디서든 한 종류 또는 한 목적의 부대에 명령하고 보너스를 줍니다. 손패의 각 카드에 마우스를 올려 읽어 보십시오.
 
 # say: <b>Fire and Hold</b> orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
-733c3f4e: <b>사격 후 고수</b>는 적과 인접하지 않은 보병이나 포병 부대 4개까지 명령합니다. 이동할 수 없고, 주사위 1개를 더해 사격합니다. 사격 후 고수를 내세요.
+733c3f4e: <b>사격 후 고수</b>는 적과 인접하지 않은 보병이나 포병 부대 4개까지 명령합니다. 이동할 수 없고, 주사위 1개를 더해 사격합니다. 사격 후 고수를 내십시오.
 
 # done: You have only 3 infantry and artillery units, so all of them were ordered at once. There is no movement under Fire and Hold: combat comes straight away.
 d67532bb: 보병과 포병 부대가 3개뿐이라 모두 한 번에 명령받았습니다. 사격 후 고수에는 이동이 없어 곧바로 전투입니다.
 
 # say: Fire with both units at the British infantry in front of them.
-cade50aa: 두 부대로 앞의 영국군 보병에 사격하세요.
+cade50aa: 두 부대로 앞의 영국군 보병에 사격하십시오.
 
 # done: Each rolled 1 more die than usual. The other combat cards: <b>Cavalry Charge</b> (cavalry battle with 1 more die all turn), <b>Bayonet Charge</b> (infantry may move 2 hexes and still melee, but may not fire), <b>Bombard</b> (artillery move up to 3 hexes, or stay and battle with 2 more dice) and <b>Give Them the Cold Steel</b> (every unit adjacent to the enemy melees with 1 more die, without moving first).
 7efccb9c: 각각 평소보다 주사위를 1개 더 굴렸습니다. 다른 전투 카드: <b>기병 돌격</b>(턴 내내 기병이 주사위 1개를 더해 전투), <b>총검 돌격</b>(보병이 2헥스 이동하고도 근접전 가능, 사격은 불가), <b>포격</b>(포병이 3헥스까지 이동하거나, 머물러 주사위 2개를 더해 전투), <b>냉병기를 맛보여라</b>(적과 인접한 모든 부대가 먼저 이동하지 않고 주사위 1개를 더해 근접전).
 
 # say: Play Cavalry Charge and attack a British unit with your Light Cavalry. Remove at least 1 block.
-93236f42: 기병 돌격을 내고 경기병으로 영국군 부대를 공격하세요. 블록을 1개 이상 제거하세요.
+93236f42: 기병 돌격을 내고 경기병으로 영국군 부대를 공격하십시오. 블록을 1개 이상 제거하십시오.
 
 # success: Cavalry Charge gives your cavalry the extra die in melee.
 143c200f: 기병 돌격은 근접전에서 기병에게 주사위 1개를 더 줍니다.

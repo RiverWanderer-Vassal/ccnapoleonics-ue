@@ -10,25 +10,25 @@
 3be214b6: Wellesley는 영국군 전열보병에 배속되어 있습니다. 그가 함께 있는 동안 부대는 깃발 1개를 무시할 수 있습니다. 지휘관 자신도 목표가 됩니다. 그의 부대가 명중을 받으면 쓰러질 수 있습니다.
 
 # say: Attack the British Line Infantry in melee with your Line Infantry.
-60da55ce: 전열보병으로 영국군 전열보병을 근접전으로 공격하세요.
+60da55ce: 전열보병으로 영국군 전열보병을 근접전으로 공격하십시오.
 
 # done: The unit lost at least 1 block, so its Leader must take a <b>Leader casualty check</b>.
 f6566037: 부대가 블록을 1개 이상 잃었으므로 지휘관은 <b>지휘관 사상 판정</b>을 받아야 합니다.
 
 # say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
-133477d5: 판정은 공격자가 굴립니다. <b>지휘관 사상 판정</b>을 누르세요. 모든 주사위가 사브르일 때만 지휘관이 쓰러집니다.
+133477d5: 판정은 공격자가 굴립니다. <b>지휘관 사상 판정</b>을 누르십시오. 모든 주사위가 사브르일 때만 지휘관이 쓰러집니다.
 
 # done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
 7844a3cb: 적 지휘관을 제거하면 부대를 전멸시킬 때처럼 승리 깃발을 얻습니다.
 
 # say: The hex in front of your infantry is now empty, so it may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>.
-fac2ed0d: 보병 앞의 헥스가 이제 비었으므로 <b>점령 전진</b>할 수 있습니다. 헥스를 클릭해 전진하거나 <b>머무르기</b>를 누르세요.
+fac2ed0d: 보병 앞의 헥스가 이제 비었으므로 <b>점령 전진</b>할 수 있습니다. 헥스를 클릭해 전진하거나 <b>머무르기</b>를 누르십시오.
 
 # say: A Leader on his own in a hex may be attacked too. Units roll only their sabres against him, so a lone Leader is hard to hit, but he must retreat if he is attacked.
 b952f333: 헥스에 혼자 있는 지휘관도 공격받을 수 있습니다. 부대는 그에게 사브르만 굴리므로 혼자 있는 지휘관은 명중시키기 어렵지만, 공격받으면 후퇴해야 합니다.
 
 # say: Attack Wellesley's unit with both of your ordered units. Remove at least 1 block from it.
-119e7195: 명령받은 부대 둘 다로 Wellesley의 부대를 공격하세요. 블록을 1개 이상 제거하세요.
+119e7195: 명령받은 부대 둘 다로 Wellesley의 부대를 공격하십시오. 블록을 1개 이상 제거하십시오.
 
 # success: Every hit on his unit puts the Leader at risk.
 82fb2c50: 그의 부대가 명중을 받을 때마다 지휘관이 위험해집니다.

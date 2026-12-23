@@ -22,19 +22,19 @@ c6937266: 이번 턴에 총사령관은 두 카드를 좌익 군단장과 우익
 3b0ea66c: 명령을 내렸습니다. 당신은 카드를 받지 못했으므로 <b>주도권</b>을 굴릴 수 있습니다.
 
 # say: Roll, then order the units the dice give you, in your Center.
-1c595ee8: 굴린 다음, 중앙에서 주사위가 주는 부대에 명령하세요.
+1c595ee8: 굴린 다음, 중앙에서 주사위가 주는 부대에 명령하십시오.
 
 # todo: Press <b>Roll for initiative</b>, then click the lit units the dice order.
-dad0e5af: <b>주도권 굴리기</b>를 누른 다음, 주사위가 명령하는 밝은 부대를 클릭하세요.
+dad0e5af: <b>주도권 굴리기</b>를 누른 다음, 주사위가 명령하는 밝은 부대를 클릭하십시오.
 
 # say: Move your own units, the ones in your section; the module tells you when a unit is another commander's. Then
-2010de0f: 자기 구역에 있는 자기 부대를 옮기세요. 다른 지휘관의 부대이면 모듈이 알려 줍니다. 그런 다음
+2010de0f: 자기 구역에 있는 자기 부대를 옮기십시오. 다른 지휘관의 부대이면 모듈이 알려 줍니다. 그런 다음
 
 # say: press <b>Finished: over to the Commander in Chief</b>.
-883d2d4b: <b>완료: 총사령관에게 넘김</b>을 누르세요.
+883d2d4b: <b>완료: 총사령관에게 넘김</b>을 누르십시오.
 
 # todo: Move your Infantry unit, then press <b>Finished: over to the Commander in Chief</b>.
-c0f043e1: 보병 부대를 옮긴 다음 <b>완료: 총사령관에게 넘김</b>을 누르세요.
+c0f043e1: 보병 부대를 옮긴 다음 <b>완료: 총사령관에게 넘김</b>을 누르십시오.
 
 # done: The log says you have finished; the Commander in Chief ends the movement once all have.
 f9e99cbc: 당신이 마쳤다고 기록에 남습니다. 모두 마치면 총사령관이 이동을 끝냅니다.
@@ -52,13 +52,13 @@ ff9b74ba: 총사령관이 창을 닫습니다.
 630b54c5: 다시 당신의 주도권입니다(주사위는 달라집니다). 굴리고, 주사위가 주는 부대에 명령하고, 하나를 옮긴 다음
 
 # say: <b>Finished</b>.
-49d62368: <b>완료</b>를 누르세요.
+49d62368: <b>완료</b>를 누르십시오.
 
 # hint: Roll for initiative; a symbol with no unit of yours is passed by itself.
-455a95d2: 주도권을 굴리세요. 해당 부대가 없는 기호는 저절로 넘어갑니다.
+455a95d2: 주도권을 굴리십시오. 해당 부대가 없는 기호는 저절로 넘어갑니다.
 
 # hint: Move a unit, then press Finished.
-a19f5dd4: 부대를 옮긴 다음 완료를 누르세요.
+a19f5dd4: 부대를 옮긴 다음 완료를 누르십시오.
 
 # success: That is a Corps Commander's turn without a card: initiative, your own units, then Finished.
 81a58929: 이것이 카드 없는 군단장의 턴입니다. 주도권, 자기 부대, 그리고 완료.

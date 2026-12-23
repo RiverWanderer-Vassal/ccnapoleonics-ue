@@ -10,7 +10,7 @@ d716f469: Cartas tácticas: mando
 241eb3f3: Los británicos han jugado <b>Sondeo centro</b> y no han hecho nada con ella. Algunas cartas tácticas tratan del mando: quién puede recibir una orden, y cómo. Pasa el ratón sobre cada carta de tu mano.
 
 # say: <b>Counter-attack</b> plays as the card your opponent played last turn, here Probe Center. Play it.
-ac6daea8: <b>Contraataque</b> se juega como la carta que tu oponente jugó en el turno anterior, aquí Sondeo centro. Juégala.
+ac6daea8: <b>Contraataque</b> se juega como la carta que tu rival jugó en el turno anterior, aquí Sondeo centro. Juégala.
 
 # done: Counter-attack became Probe Center: it orders up to 2 units in your Center section.
 21d92170: Contraataque se ha convertido en Sondeo centro: da una orden a hasta 2 unidades de tu sección centro.

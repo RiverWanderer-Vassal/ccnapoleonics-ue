@@ -19,7 +19,7 @@ f7505ee2: Das Modul benutzen
 db5fe841: <b>Einem Spiel beitreten</b> bringt dich auf den Vassal-Server, um online gegen jemanden zu spielen: Such dir einen Spielraum, nimm einen Platz ein, und die Schlacht wird für euch beide aufgebaut.
 
 # say: <b>Open a file</b> opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
-f4b03fe1: <b>Datei öffnen</b> öffnet ein gespeichertes Spiel oder ein Log: eine Partie, die du früher gespeichert hast, einen Zug, den dir jemand per E-Mail geschickt hat, oder eine beendete Partie, die du Schritt für Schritt nachspielen kannst.
+f4b03fe1: <b>Datei öffnen</b> öffnet ein gespeichertes Spiel oder ein Protokoll: eine Partie, die du früher gespeichert hast, einen Zug, den dir jemand per E-Mail geschickt hat, oder eine beendete Partie, die du Schritt für Schritt nachspielen kannst.
 
 # say: <b>Report a game</b> makes a battle report of a finished game: the result, a picture of the battlefield and the story of the battle, ready to share.
 9826942d: <b>Spielbericht</b> erstellt einen Schlachtbericht einer beendeten Partie: das Ergebnis, ein Bild des Schlachtfelds und die Geschichte der Schlacht, bereit zum Teilen.

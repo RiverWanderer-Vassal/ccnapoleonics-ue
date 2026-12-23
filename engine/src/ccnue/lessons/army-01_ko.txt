@@ -19,7 +19,7 @@ de82e0bf: 다른 마커와 함께 표시됩니다(마우스를 올리면 크게 
 d752bb3d: 프랑스군이 먼저 움직이며 <b>중앙 탐색</b>을 냈습니다. 부대에 명령하기 전에 모듈은 게릴라 마커로
 
 # say: answer it with a Guerrilla counter. Press <b>Guerrilla Action</b>. (<b>Let it pass</b> keeps the counter.)
-bb6a8b98: 대응할지 묻습니다. <b>게릴라 활동</b>을 누르세요. (<b>넘어가기</b>를 누르면 마커를 지킵니다.)
+bb6a8b98: 대응할지 묻습니다. <b>게릴라 활동</b>을 누르십시오. (<b>넘어가기</b>를 누르면 마커를 지킵니다.)
 
 # done: The French roll 1 die against it: a sabre foils the Guerrilla Action and the card is carried out; anything else
 6fb37d60: 프랑스군이 이에 맞서 주사위 1개를 굴립니다. 사브르가 나오면 게릴라 활동이 실패하고 카드가 실행되며, 그 밖에는
@@ -31,28 +31,28 @@ b78b64d8: 카드가 저지되어 아무 부대에도 명령하지 못하고 프�
 76722e71: 주사위가 프랑스군 카드를 저지했습니다. 프랑스군의 턴이 끝나고 당신의 턴입니다. <b>좌익 정찰</b>을 내고, 좌익의
 
 # say: <b>Light Infantry</b> in your Left Flank, and press <b>Done ordering</b>.
-b5b577d4: <b>경보병</b>에 명령한 뒤 <b>명령 완료</b>를 누르세요.
+b5b577d4: <b>경보병</b>에 명령한 뒤 <b>명령 완료</b>를 누르십시오.
 
 # say: Move the Light Infantry forward if you like, then finish movement and combat.
-7fc04d73: 원하면 경보병을 앞으로 옮긴 다음, 이동과 전투를 끝내세요.
+7fc04d73: 원하면 경보병을 앞으로 옮긴 다음, 이동과 전투를 끝내십시오.
 
 # say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
 a862f514: 스페인군의 <b>정찰</b> 카드는 새 게릴라 마커를 받을 수 있습니다. 그러면 명령 카드를 두 장이 아니라 한 장만 뽑아
 
 # say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
-c1aaa645: 고릅니다. <b>게릴라 활동</b>을 눌러 마커를 받으세요. (<b>카드 두 장 뽑기</b>는 일반 정찰입니다.)
+c1aaa645: 고릅니다. <b>게릴라 활동</b>을 눌러 마커를 받으십시오. (<b>카드 두 장 뽑기</b>는 일반 정찰입니다.)
 
 # done: You hold two counters again: the battle log says so.
 ec550ccc: 다시 마커 2개를 가졌습니다. 전투 기록에도 나옵니다.
 
 # say: The French have played their next card, and the module asks again: answer it as you like.
-e849d148: 프랑스군이 다음 카드를 냈고, 모듈이 다시 묻습니다. 원하는 대로 대응하세요.
+e849d148: 프랑스군이 다음 카드를 냈고, 모듈이 다시 묻습니다. 원하는 대로 대응하십시오.
 
 # say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
-b867a5ba: 처음부터 다시 하되, 이번에는 프랑스군 카드를 넘어가세요. 그다음에 오는 프랑스군 카드를 게릴라 마커로 저지하세요.
+b867a5ba: 처음부터 다시 하되, 이번에는 프랑스군 카드를 넘어가십시오. 그다음에 오는 프랑스군 카드를 게릴라 마커로 저지하십시오.
 
 # hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
-c1e8a4a5: 모듈은 프랑스군이 카드를 낼 때마다 묻습니다. 게릴라 활동이나 넘어가기를 누르세요.
+c1e8a4a5: 모듈은 프랑스군이 카드를 낼 때마다 묻습니다. 게릴라 활동이나 넘어가기를 누르십시오.
 
 # hint: A sabre on the French die foils the Guerrilla Action, and the counter is spent.
 29fc59b6: 프랑스군 주사위에 사브르가 나오면 게릴라 활동이 실패하고 마커는 소모됩니다.

@@ -1,13 +1,13 @@
 # Lesson faces-02 in nl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: The designer's updated Tactician cards
-5b4ff218: De bijgewerkte tacticuskaarten van de ontwerper
+5b4ff218: De bijgewerkte Tacticuskaarten van de ontwerper
 
 # rules: Using the module: variants and options
 ab02aa18: De module gebruiken: varianten en opties
 
 # say: Richard Borg has also proposed updates to two Tactician cards of Generals, Marshals &amp; Tacticians:
-506655db: Richard Borg heeft ook bijgewerkte versies voorgesteld van twee tacticuskaarten uit Generals, Marshals &amp; Tacticians:
+506655db: Richard Borg heeft ook bijgewerkte versies voorgesteld van twee Tacticuskaarten uit Generals, Marshals &amp; Tacticians:
 
 # say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
 ca2fedda: <b>Bevoorradingstekort</b> en <b>Reserves oproepen</b>. Kies een willekeurige slag.

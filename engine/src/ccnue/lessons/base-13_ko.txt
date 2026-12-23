@@ -13,22 +13,22 @@ cdcce00d: 방진, 퇴각 재편
 caa235dc: 방진 상태에서는 기병이 굴리기 전에 먼저 전투합니다. 하지만 주사위를 적게 굴리고, 지휘관이 배속되어 있을 때만 깃발을 무시하며, 손패에서 무작위 카드 1장이 방진이 풀릴 때까지 방진 마커 아래에 놓입니다.
 
 # say: Press <b>Form square</b>.
-3c838537: <b>방진 형성</b>을 누르세요.
+3c838537: <b>방진 형성</b>을 누르십시오.
 
 # done: Your infantry is in square. A unit in square may not move until it leaves square, and is ordered to do so.
 0396d5bf: 보병이 방진 상태가 되었습니다. 방진 상태의 부대는 방진을 풀 때까지 이동할 수 없으며, 방진을 풀려면 명령을 받아야 합니다.
 
 # say: Now the British Line Infantry attacks your Light Cavalry. Cavalry attacked by infantry may <b>Retire and Reform</b>: the infantry still rolls, but only the cavalry symbols score hits, and then your cavalry retires. Press <b>Retire and Reform</b>.
-e2bde949: 이제 영국군 전열보병이 당신의 경기병을 공격합니다. 보병에게 공격받은 기병은 <b>퇴각 재편</b>을 할 수 있습니다. 보병은 그대로 굴리지만 기병 기호만 명중이 되고, 그 뒤 기병이 퇴각합니다. <b>퇴각 재편</b>을 누르세요.
+e2bde949: 이제 영국군 전열보병이 당신의 경기병을 공격합니다. 보병에게 공격받은 기병은 <b>퇴각 재편</b>을 할 수 있습니다. 보병은 그대로 굴리지만 기병 기호만 명중이 되고, 그 뒤 기병이 퇴각합니다. <b>퇴각 재편</b>을 누르십시오.
 
 # done: The infantry rolled: only its cavalry symbols could hit your cavalry.
 c497d734: 보병이 굴렸습니다. 기병 기호만 당신의 기병에 명중할 수 있었습니다.
 
 # say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
-0005a903: 이제 경기병이 아군 기준선 쪽으로 2헥스 퇴각합니다. 밝게 표시된 헥스 하나를 클릭하세요.
+0005a903: 이제 경기병이 아군 기준선 쪽으로 2헥스 퇴각합니다. 밝게 표시된 헥스 하나를 클릭하십시오.
 
 # done: Your cavalry is back out of the infantry's reach, ready to return to the fight.
 bc344f2b: 기병이 보병의 손이 닿지 않는 곳으로 물러나 다시 싸울 준비가 되었습니다.
 
 # say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
-af53b0a9: 이제 당신의 턴입니다. 방진과 기병에 마우스를 올려 무엇을 할 수 있는지 보세요. 준비가 되면 완료를 누르세요.
+af53b0a9: 이제 당신의 턴입니다. 방진과 기병에 마우스를 올려 무엇을 할 수 있는지 보십시오. 준비가 되면 완료를 누르십시오.

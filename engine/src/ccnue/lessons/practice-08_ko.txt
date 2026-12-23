@@ -7,16 +7,16 @@
 3e15ac78: 연습
 
 # say: A small battle: win <b>3 Victory Banners</b> within 6 of your turns. The British hold their ground and only battle back (in a real game they would attack too).
-f83e93c4: 작은 전투입니다. 당신의 턴 6번 안에 <b>승리 깃발 3개</b>를 얻으세요. 영국군은 자리를 지키며 응전만 합니다(실제 게임에서는 공격도 합니다).
+f83e93c4: 작은 전투입니다. 당신의 턴 6번 안에 <b>승리 깃발 3개</b>를 얻으십시오. 영국군은 자리를 지키며 응전만 합니다(실제 게임에서는 공격도 합니다).
 
 # hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
-1ff1a7af: 약해진 영국군 부대가 가장 빠른 승리 깃발입니다. 블록이 1~2개인 부대를 찾으세요.
+1ff1a7af: 약해진 영국군 부대가 가장 빠른 승리 깃발입니다. 블록이 1~2개인 부대를 찾으십시오.
 
 # hint: Cavalry that wins a melee may Breakthrough and attack again.
 255ae4f5: 근접전에서 이긴 기병은 돌파로 다시 공격할 수 있습니다.
 
 # hint: Keep your units supported: a unit with 2 friends beside it may ignore a flag.
-3b6c5cbb: 부대가 지원받게 하세요. 옆에 아군 2개가 있으면 깃발 1개를 무시합니다.
+3b6c5cbb: 부대가 지원받게 하십시오. 옆에 아군 2개가 있으면 깃발 1개를 무시합니다.
 
 # success: Victory! You are ready for a real battle: Browse scenarios on the Start Screen.
-c0302db9: 승리! 실제 전투를 할 준비가 되었습니다. 시작 화면의 시나리오 둘러보기로 가세요.
+c0302db9: 승리! 실제 전투를 할 준비가 되었습니다. 시작 화면의 시나리오 둘러보기로 가십시오.

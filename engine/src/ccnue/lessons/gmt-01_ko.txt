@@ -19,7 +19,7 @@ be7e5aa8: 모듈 사용법: Generals, Marshals & Tacticians
 65f3ffec: 먼저 나옵니다.
 
 # todo: Open the <b>Command deck</b> list and choose <b>Generals, Marshals &amp; Tacticians</b>.
-ed4d1db4: <b>명령 카드 덱</b> 목록을 열고 <b>Generals, Marshals &amp; Tacticians</b>를 고르세요.
+ed4d1db4: <b>명령 카드 덱</b> 목록을 열고 <b>Generals, Marshals &amp; Tacticians</b>를 고르십시오.
 
 # done: Hover over the list for a reminder of what the deck brings.
 f7393266: 목록에 마우스를 올리면 이 덱이 더하는 것을 다시 볼 수 있습니다.
@@ -46,7 +46,7 @@ d61771c1: 이전 전투는 모듈이 GMT의 지휘관 전술가 등급 참조 �
 8af1d6cb: 하나씩 보여 줍니다.
 
 # say: Choose the <b>compact</b> deck of 75 cards, then press <b>Finish</b>: there is no need to start a battle.
-9ea8536a: 75장짜리 <b>소형</b> 덱을 고른 다음 <b>완료</b>를 누르세요. 전투를 시작할 필요는 없습니다.
+9ea8536a: 75장짜리 <b>소형</b> 덱을 고른 다음 <b>완료</b>를 누르십시오. 전투를 시작할 필요는 없습니다.
 
 # hint: The Command deck list is in the Cards box on the right of the scenario browser.
 1beecea3: 명령 카드 덱 목록은 시나리오 브라우저 오른쪽의 카드 상자에 있습니다.

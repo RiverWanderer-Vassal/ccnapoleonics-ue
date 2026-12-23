@@ -10,7 +10,7 @@ aec81112: De module gebruiken: EPIC met 4 tot 8 spelers
 6f721e84: Met <b>8 spelers</b> heeft elke sectie een korpscommandant en kiest de opperbevelhebber alleen de kaarten en deelt ze uit.
 
 # say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
-fc47ede9: Jij bent de <b>korpscommandant midden</b>. Je <b>tacticuskaarten</b> zijn van jou: elke commandant heeft en
+fc47ede9: Jij bent de <b>korpscommandant midden</b>. Je <b>Tacticuskaarten</b> zijn van jou: elke commandant heeft en
 
 # say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
 1502acd8: speelt zijn eigen, gemarkeerd met zijn plaats. De bevelkaarten van de opperbevelhebber tonen alleen hun achterkant.
@@ -40,10 +40,10 @@ c0f043e1: Beweeg je infanterie-eenheid en druk dan op <b>Klaar: door naar de opp
 f9e99cbc: Het log zegt dat je klaar bent; de opperbevelhebber beëindigt de beweging zodra iedereen klaar is.
 
 # say: A Tactician card of yours is played as in a game with 2 players, when its moment comes: its buttons are yours alone.
-ff43f34e: Een tacticuskaart van jou wordt gespeeld zoals in een spel met 2 spelers, als haar moment komt: haar knoppen zijn alleen van jou.
+ff43f34e: Een Tacticuskaart van jou wordt gespeeld zoals in een spel met 2 spelers, als haar moment komt: haar knoppen zijn alleen van jou.
 
 # say: At the end of the turn each commander with Tactician cards presses <b>Finished</b> in the end of turn window, and
-9190ed1e: Aan het einde van de beurt drukt elke commandant met tacticuskaarten op <b>Klaar</b> in het venster voor het einde van de beurt, en
+9190ed1e: Aan het einde van de beurt drukt elke commandant met Tacticuskaarten op <b>Klaar</b> in het venster voor het einde van de beurt, en
 
 # say: the Commander in Chief closes it.
 ff9b74ba: de opperbevelhebber sluit het.
