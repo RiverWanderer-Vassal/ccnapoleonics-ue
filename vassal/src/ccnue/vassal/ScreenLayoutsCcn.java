@@ -44,7 +44,13 @@ final class ScreenLayoutsCcn {
       if (v == null || v.isEmpty()) Preferences.userRoot().node(ccnue.ui.GamePanel.HAND_NODE).remove("w"); else putNode(ccnue.ui.GamePanel.HAND_NODE, v);
       if (m.panel != null) SwingUtilities.invokeLater(m.panel::applyHandWidth);
     }));
+    // the tutorial's windows as the player left them (with a battlefield, and the coach on its own; Marc Gliddon, alpha,
+    // 23 Dec 2026, issue 165): a set of screens with none kept opens them at their own fitted size
+    ScreenLayouts.add(ScreenLayouts.part("lessonWindows", () -> node(ccnue.ui.LessonWindow.NODE), v -> {
+      if (v == null || v.isEmpty()) clearNode(ccnue.ui.LessonWindow.NODE); else putNode(ccnue.ui.LessonWindow.NODE, v);
+    }));
     ScreenLayouts.firstTime = sig -> {
+      clearNode(ccnue.ui.LessonWindow.NODE);   // another set of screens' lesson windows would not fit these
       // a set of screens seen for the first time: the hand column starts from its height, not another set's width
       Preferences.userRoot().node(ccnue.ui.GamePanel.HAND_NODE).remove("w");
       if (m.panel != null) SwingUtilities.invokeLater(m.panel::applyHandWidth);
@@ -110,6 +116,7 @@ final class ScreenLayoutsCcn {
       return b.toString();
     } catch (Exception e) { return null; }
   }
+  static void clearNode(String path) { try { Preferences.userRoot().node(path).clear(); } catch (Exception ignored) { } }
   static void putNode(String path, String v) {
     if (v == null || v.isEmpty()) return;
     Preferences p = Preferences.userRoot().node(path);
