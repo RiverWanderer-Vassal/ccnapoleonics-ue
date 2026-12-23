@@ -42,8 +42,8 @@ c58a090d: Donnez les ordres de la chaîne comme d'habitude : l'<b>infanterie de 
 # say: <b>Heavy Cavalry</b> beside him.
 60fbc303: <b>cavalerie lourde</b> à côté de lui.
 
-# say: Press <b>Done ordering</b>.
-0fd5b811: Appuyez sur <b>Ordres terminés</b>.
+# say: The chain may go on: the <b>Artillery</b> beside the Heavy Cavalry can join it too, if you like. Then press <b>Done ordering</b>.
+06395c53: La chaîne peut continuer : l'<b>artillerie</b> à côté de la cavalerie lourde peut s'y joindre aussi, si vous le souhaitez. Puis appuyez sur <b>Ordres terminés</b>.
 
 # say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.
 777042c8: Maintenant l'Action inspirée : choisissez les unités qui reçoivent la <b>Charge à la baïonnette</b> de Ney, comme si cette carte leur avait donné un ordre.

@@ -42,8 +42,8 @@ c58a090d: いつもどおり連鎖に命令を出してください：Neyの左�
 # say: <b>Heavy Cavalry</b> beside him.
 60fbc303: 彼の横の<b>重騎兵</b>です。
 
-# say: Press <b>Done ordering</b>.
-0fd5b811: <b>命令終了</b>を押してください。
+# say: The chain may go on: the <b>Artillery</b> beside the Heavy Cavalry can join it too, if you like. Then press <b>Done ordering</b>.
+06395c53: 連鎖はさらに続けられます：重騎兵の隣の<b>砲兵</b>も加えられます（任意）。それから<b>命令終了</b>を押してください。
 
 # say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.
 777042c8: 次は鼓舞アクションです：Neyの<b>銃剣突撃</b>を受けるユニットを、そのカードで命令を受けたものとして選びます。

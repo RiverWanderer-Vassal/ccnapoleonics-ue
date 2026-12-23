@@ -63,8 +63,11 @@ do: ORDER|@5,8 or ORDER|@4,8 or ORDER|@6,8 x3
 
 step:
 point: key:ui.panel.doneOrdering
-say: Press <b>Done ordering</b>.
-do: ORDERS_DONE
+say: The chain may go on: the <b>Artillery</b> beside the Heavy Cavalry can join it too, if you like. Then press <b>Done ordering</b>.
+free: ORDER
+free: ORDERS_DONE
+until: not deciding ORDER
+solve: ORDERS_DONE
 
 step:
 say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.

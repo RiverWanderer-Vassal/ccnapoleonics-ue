@@ -42,8 +42,8 @@ c58a090d: Giv ordre til kæden som sædvanlig: <b>linjeinfanteriet</b> til Neys 
 # say: <b>Heavy Cavalry</b> beside him.
 60fbc303: <b>tunge kavaleri</b> ved siden af ham.
 
-# say: Press <b>Done ordering</b>.
-0fd5b811: Tryk på <b>Færdig med ordrer</b>.
+# say: The chain may go on: the <b>Artillery</b> beside the Heavy Cavalry can join it too, if you like. Then press <b>Done ordering</b>.
+06395c53: Kæden kan fortsætte: <b>artilleriet</b> ved siden af det tunge kavaleri kan også komme med, hvis du vil. Tryk så på <b>Færdig med ordrer</b>.
 
 # say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.
 777042c8: Nu den inspirerede handling: vælg de enheder, der får Neys <b>Bajonetangreb</b>, som om det kort havde givet dem ordre.
