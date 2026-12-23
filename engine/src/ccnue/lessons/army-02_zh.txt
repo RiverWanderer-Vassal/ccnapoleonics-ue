@@ -9,8 +9,8 @@
 # say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
 6d6bcdc9: <b>俄军</b>以<b>俄罗斯母亲</b>开始战斗：第一回合前，他们为手中的每张命令卡
 
-# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
-eef1566d: 掷 1 颗骰子，每颗骰子都会加强军队。模块已替你掷好：骰子在骰盘中。
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: each die is one of the action buttons.
+1c454e48: 掷 1 颗骰子，每颗骰子都会加强军队。模块已替你掷好：每颗骰子都是一个行动按钮。
 
 # say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
 daa7b68d: 由你决定顺序。<b>步兵</b>骰为一个战列步兵部队补上缺少的第四个方块：按
@@ -42,8 +42,8 @@ ac21e970: 还剩一颗骰子，又是步兵骰，所以模块直接询问它给�
 # done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
 dc5b38f4: 骰子已用完，手牌已发好：战斗开始。战斗日志列出了俄罗斯母亲带来的一切。
 
-# say: Roll Mother Russia again (fresh dice) and use every die.
-ce0f1628: 再掷一次俄罗斯母亲（新的骰子），用掉每一颗骰子。
+# say: The module has rolled Mother Russia again, with fresh dice: use every die, in any order.
+d828c312: 模块已用新的骰子再次掷出俄罗斯母亲：按你想要的顺序用掉每一颗骰子。
 
 # hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
 02f5d570: 按某颗骰子的按钮，再点击高亮的部队或格。旗骰会先询问它变成什么。

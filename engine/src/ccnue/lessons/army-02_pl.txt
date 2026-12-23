@@ -9,8 +9,8 @@
 # say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
 6d6bcdc9: <b>Rosjanie</b> zaczynają bitwę od <b>Matki Rosji</b>: przed pierwszą turą rzucają jedną kością za każdą
 
-# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
-eef1566d: kartę rozkazu na ręce, a każda kość wzmacnia armię. Moduł już nimi rzucił: leżą na tacy na kości.
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: each die is one of the action buttons.
+1c454e48: kartę rozkazu na ręce, a każda kość wzmacnia armię. Moduł już nimi rzucił: każda kość to jeden z przycisków akcji.
 
 # say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
 daa7b68d: Kolejność wybierasz ty. Kość <b>piechoty</b> daje jednostce piechoty liniowej brakujący czwarty blok: naciśnij
@@ -42,8 +42,8 @@ ac21e970: Została jedna kość, znów kość piechoty, więc moduł od razu pyt
 # done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
 dc5b38f4: Kości są użyte, a karty rozdane: bitwa się zaczyna. Dziennik bitwy wymienia, co dała Matka Rosja.
 
-# say: Roll Mother Russia again (fresh dice) and use every die.
-ce0f1628: Rzuć jeszcze raz na Matkę Rosję (nowe kości) i użyj każdej kości.
+# say: The module has rolled Mother Russia again, with fresh dice: use every die, in any order.
+d828c312: Moduł rzucił jeszcze raz na Matkę Rosję, nowymi kośćmi: użyj każdej kości, w dowolnej kolejności.
 
 # hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
 02f5d570: Naciśnij przycisk kości, a potem kliknij podświetloną jednostkę lub heks. Kość flagi najpierw pyta, czym ma się stać.

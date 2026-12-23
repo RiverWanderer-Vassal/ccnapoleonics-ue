@@ -9,8 +9,8 @@
 # say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
 6d6bcdc9: I <b>Russi</b> iniziano una battaglia con <b>Madre Russia</b>: prima del primo turno tirano un dado per ogni
 
-# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
-eef1566d: carta Comando che hanno, e ogni dado rafforza l'esercito. Il modulo li ha tirati: sono nel vassoio dei dadi.
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: each die is one of the action buttons.
+1c454e48: carta Comando che hanno, e ogni dado rafforza l'esercito. Il modulo li ha tirati: ogni dado è uno dei pulsanti delle azioni.
 
 # say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
 daa7b68d: Scegli tu l'ordine. Un dado <b>Fanteria</b> dà a un'unità di fanteria di linea il quarto blocco mancante: premi
@@ -42,8 +42,8 @@ ac21e970: Resta un dado, un altro dado Fanteria, quindi il modulo chiede subito 
 # done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
 dc5b38f4: I dadi sono usati e le mani distribuite: la battaglia inizia. Il diario di battaglia elenca cosa ha dato Madre Russia.
 
-# say: Roll Mother Russia again (fresh dice) and use every die.
-ce0f1628: Tira di nuovo Madre Russia (dadi nuovi) e usa tutti i dadi.
+# say: The module has rolled Mother Russia again, with fresh dice: use every die, in any order.
+d828c312: Il modulo ha tirato di nuovo Madre Russia, con dadi nuovi: usa tutti i dadi, nell'ordine che preferisci.
 
 # hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
 02f5d570: Premi il pulsante di un dado, poi fai clic sull'unità o sull'esagono evidenziato. Un dado Bandiera chiede prima cosa diventa.

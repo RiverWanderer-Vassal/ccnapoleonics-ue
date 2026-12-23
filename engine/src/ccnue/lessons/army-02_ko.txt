@@ -9,8 +9,8 @@
 # say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
 6d6bcdc9: <b>러시아군</b>은 <b>어머니 러시아</b>로 전투를 시작합니다. 첫 턴 전에 가진 명령 카드 한 장마다
 
-# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
-eef1566d: 주사위 1개를 굴리고, 주사위마다 군대가 강해집니다. 모듈이 이미 굴렸으며, 주사위는 주사위 트레이에 있습니다.
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: each die is one of the action buttons.
+1c454e48: 주사위 1개를 굴리고, 주사위마다 군대가 강해집니다. 모듈이 이미 굴렸으며, 주사위 하나하나가 행동 버튼입니다.
 
 # say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
 daa7b68d: 순서는 당신이 정합니다. <b>보병</b> 주사위는 전열보병 부대에 빠진 네 번째 블록을 줍니다.
@@ -42,8 +42,8 @@ ac21e970: 주사위가 하나 남았는데 또 보병 주사위이므로 모듈�
 # done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
 dc5b38f4: 주사위를 모두 쓰고 카드를 나눠 받았습니다. 전투가 시작됩니다. 어머니 러시아로 얻은 것은 전투 기록에 나옵니다.
 
-# say: Roll Mother Russia again (fresh dice) and use every die.
-ce0f1628: 어머니 러시아를 다시 굴리고(새 주사위) 주사위를 모두 쓰십시오.
+# say: The module has rolled Mother Russia again, with fresh dice: use every die, in any order.
+d828c312: 모듈이 새 주사위로 어머니 러시아를 다시 굴렸습니다. 주사위를 원하는 순서로 모두 쓰십시오.
 
 # hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
 02f5d570: 주사위 버튼을 누른 다음 밝게 표시된 부대나 헥스를 클릭하십시오. 깃발 주사위는 먼저 무엇이 될지 묻습니다.

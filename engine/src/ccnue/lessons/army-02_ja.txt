@@ -9,8 +9,8 @@
 # say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
 6d6bcdc9: <b>ロシア軍</b>は<b>母なるロシア</b>で戦闘を始めます：最初のターンの前に、持っている命令カード1枚につき
 
-# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
-eef1566d: ダイスを1個振り、各ダイスが軍を強化します。モジュールがすでに振りました：ダイスはダイストレイにあります。
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: each die is one of the action buttons.
+1c454e48: ダイスを1個振り、各ダイスが軍を強化します。モジュールがすでに振りました：各ダイスはアクションボタンの1つです。
 
 # say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
 daa7b68d: 使う順番は自分で選びます。<b>歩兵</b>のダイスは、戦列歩兵ユニット1つに欠けている4つ目のブロックを与えます：
@@ -42,8 +42,8 @@ ac21e970: 残るダイスは1個、もう1つの歩兵のダイスなので、�
 # done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
 dc5b38f4: ダイスを使い終え、手札が配られました：戦闘開始です。母なるロシアで得たものは戦闘ログに記録されます。
 
-# say: Roll Mother Russia again (fresh dice) and use every die.
-ce0f1628: 母なるロシアをもう一度振り（新しいダイス）、すべてのダイスを使ってください。
+# say: The module has rolled Mother Russia again, with fresh dice: use every die, in any order.
+d828c312: モジュールが新しいダイスで母なるロシアをもう一度振りました：すべてのダイスを、好きな順番で使ってください。
 
 # hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
 02f5d570: ダイスのボタンを押し、光ったユニットかヘクスをクリックしてください。旗のダイスはまず何にするかを尋ねます。

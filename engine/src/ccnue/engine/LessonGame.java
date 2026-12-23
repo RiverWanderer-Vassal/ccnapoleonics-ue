@@ -149,6 +149,9 @@ public final class LessonGame {
   Game fresh() {
     if (lesson.inModule()) return null;   // the module course: no battlefield of the lesson's own
     dice = new ccue.engine.LessonDice(lesson.seed);
+    // a try "from: start" rolls its own dice from the very start, so a roll made as the battle is set up (Mother Russia)
+    // is fresh too (vassal-module-issues #163, 0.1.496: army-02's try showed the lesson's own Mother Russia dice again)
+    if (tryFromStart()) dice.switchTo(trySeed);
     Game g = new Game(Scenario.parse(lesson.scenario), dice);
     g.noRestore = true;
     g.start(new TreeSet<>(lesson.options));
@@ -181,11 +184,13 @@ public final class LessonGame {
     if (game == null) return;
     for (String a : lesson.pre) game.apply(Action.decode(resolve(a)));
     for (Action a : keep) {
-      if (inTry() && applied.size() == tryFrom) dice.switchTo(trySeed);
+      if (inTry() && !tryFromStart() && applied.size() == tryFrom) dice.switchTo(trySeed);
       game.apply(Action.decode(a.core())); applied.add(a);
     }
-    if (inTry() && applied.size() <= tryFrom) dice.switchTo(trySeed);
+    if (inTry() && !tryFromStart() && applied.size() <= tryFrom) dice.switchTo(trySeed);
   }
+  /** The try under way begins at the very start ("from: start"): its dice are its own from the first roll. */
+  boolean tryFromStart() { return inTry() && tryFixed && lesson.tryIt != null && "start".equals(lesson.tryIt.from); }
   /** "@x,y" (the unit that starts on x,y) and "@L x,y"-style "@Lx,y" (the Leader) as piece numbers, also after a prefix
    *  ("TAC:CARD:@x,y"). */
   public String resolve(String pattern) {
