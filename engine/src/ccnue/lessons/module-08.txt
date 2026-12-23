@@ -22,6 +22,7 @@ todo: Click <b>Report a game</b>, lit in the window.
 done: Choose a finished game to report, or close it for now.
 
 try:
+open: front
 say: Open <b>Report a game</b> once more, then press <b>Finish</b>.
 point: key:start.report
 goal: seen report.open

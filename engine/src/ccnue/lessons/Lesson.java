@@ -114,6 +114,8 @@ public final class Lesson {
   }
   public static final class Try {
     public String from = "here", say = "", goal = "none", success = "", point = "";
+    /** The module window the try shows as it begins ("front", "about"...), as a step's "open:". */
+    public String open = "";
     /** Team play: the seat the player holds in the try (null: the lesson's). */
     public String seat;
     /** The player's turns the try lasts (the other side plays its turns between them by the fixed, passive policy). */
@@ -146,6 +148,7 @@ public final class Lesson {
           case "hint": tr.hints.add(v); break;
           case "turns": tr.turns = Math.max(1, Integer.parseInt(v)); break;
           case "point": tr.point = v; break;
+          case "open": tr.open = v; break;
           case "seat": tr.seat = v; break;
           case "success": tr.success = join(tr.success, v); break;
           default:
