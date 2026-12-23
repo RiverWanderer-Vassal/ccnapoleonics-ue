@@ -12,8 +12,8 @@ d582eaf7: Preussen: jernvilje
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: mod en preussisk enhed, ignorerer hver brugt markør ét flag mere. Frankrig rykker først: dets
 
-# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
-c5ddfbd8: linjeinfanteri angriber dit. Tryk på <b>Stå og kæmp</b> for at lade dem slå.
+# say: Infantry attacks yours. Press <b>Continue</b> to let them roll.
+1c93bf7d: linjeinfanteri angriber dit. Tryk på <b>Fortsæt</b> for at lade dem slå.
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
 0fc64ee6: Et flag: modulet spørger, om din enhed ignorerer det. Tryk på knappen, der bruger en <b>jernviljemarkør</b>.

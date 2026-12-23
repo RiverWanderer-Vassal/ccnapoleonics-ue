@@ -34,7 +34,7 @@ end
 step:
 say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
 say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
-say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
+say: Infantry attacks yours. Press <b>Continue</b> to let them roll.
 do: RESPOND|NONE
 
 step:

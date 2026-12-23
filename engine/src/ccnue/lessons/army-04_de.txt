@@ -12,8 +12,8 @@ d582eaf7: Die Preußen: Eiserner Wille
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: gegen eine preußische Einheit gewürfelt, ignoriert jeder eingesetzte Marker eine Flagge mehr. Die Franzosen ziehen zuerst:
 
-# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
-c5ddfbd8: Ihre Linieninfanterie greift deine an. Drücke <b>Stellung halten und kämpfen</b>, um sie würfeln zu lassen.
+# say: Infantry attacks yours. Press <b>Continue</b> to let them roll.
+1c93bf7d: Ihre Linieninfanterie greift deine an. Drücke <b>Weiter</b>, um sie würfeln zu lassen.
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
 0fc64ee6: Eine Flagge: Das Modul fragt, ob deine Einheit sie ignoriert. Drücke die Schaltfläche, die einen <b>Eiserner Wille</b>-Marker einsetzt.

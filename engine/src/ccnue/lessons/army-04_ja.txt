@@ -12,8 +12,8 @@ d582eaf7: プロイセン軍：鉄の意志
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: プロイセン軍ユニットに対して旗が出たとき、マーカーを1つ使うごとに旗をもう1つ無視できます。フランス軍が先攻です：その戦列
 
-# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
-c5ddfbd8: 歩兵が自分の戦列歩兵を攻撃します。<b>踏みとどまって戦う</b>を押して相手にダイスを振らせてください。
+# say: Infantry attacks yours. Press <b>Continue</b> to let them roll.
+1c93bf7d: 歩兵が自分の戦列歩兵を攻撃します。<b>続ける</b>を押して相手にダイスを振らせてください。
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
 0fc64ee6: 旗が出ました：モジュールが自分のユニットで無視するかを尋ねます。<b>鉄の意志</b>マーカーを使うボタンを押してください。

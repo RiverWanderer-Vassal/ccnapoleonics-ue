@@ -12,8 +12,8 @@ d582eaf7: Prusacy: Żelazna wola
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: wypadną flagi, każdy zużyty żeton ignoruje jedną flagę więcej. Francuzi ruszają pierwsi: ich piechota liniowa
 
-# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
-c5ddfbd8: atakuje twoją. Naciśnij <b>Przyjmij walkę</b>, by pozwolić im rzucić.
+# say: Infantry attacks yours. Press <b>Continue</b> to let them roll.
+1c93bf7d: atakuje twoją. Naciśnij <b>Dalej</b>, by pozwolić im rzucić.
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
 0fc64ee6: Flaga: moduł pyta, czy twoja jednostka ją zignoruje. Naciśnij przycisk, który zużywa żeton <b>Żelaznej woli</b>.

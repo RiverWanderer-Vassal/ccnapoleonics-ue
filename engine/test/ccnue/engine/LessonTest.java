@@ -100,6 +100,37 @@ public final class LessonTest {
       LessonGame f = new LessonGame(l); f.signal("browser.select"); f.next();
       check(!f.stepDone, "var-suv: nothing done early, the step still waits");
     }
+    // a try that begins with the other side's attack goes on while the player answers it (#ccnue, Allan, 23 Dec 2026:
+    // Iron Will's try said "Not this time" while Ignore 1 flag / Retreat in full were still asked); and Try again works
+    for (String id : new String[] { "army-01", "army-03", "army-04" }) {
+      if (!ids.contains(id)) continue;
+      Lesson l = Lesson.parse(new String(Files.readAllBytes(dir.resolve(id + ".txt")), "UTF-8"));
+      LessonGame g = new LessonGame(l);
+      for (int guard = 0; !g.inTry() && guard < 200; guard++) {
+        if (g.canNext()) { g.next(); continue; }
+        Lesson.Step st = g.current();
+        if (g.line >= st.lines.size()) { for (String sv : st.solve) g.act(Action.decode(g.resolve(sv))); continue; }
+        Action pick = null;
+        for (Action c : g.candidates()) { for (String pt : st.lines.get(g.line).alternatives) if (Lesson.matches(c.core(), g.resolve(pt))) { pick = c; break; } if (pick != null) break; }
+        if (pick == null) break;
+        g.act(pick);
+      }
+      int early = 0, played = 0;
+      for (int s = 0; s < 20 && g.inTry(); s++) {
+        LessonGame.TRY_SEEDS = new Random(s); g.startTry();
+        if (g.game.active() == g.player) continue;
+        played++; Random r = new Random(s);
+        for (int k = 0; k < 200 && g.trying; k++) {
+          List<Action> cs = g.candidates(); if (cs.isEmpty()) break;
+          if (g.act(cs.get(r.nextInt(cs.size()))) != LessonGame.Result.TRY_OVER) continue;
+          Decision d = g.game.decision();
+          boolean noTarget = d != null && d.kind == Decision.Kind.COMBAT && d.pieces.stream().allMatch(pid -> Combat.targets(g.game, g.game.piece(pid)).isEmpty());
+          if (g.game.phase() != Game.Phase.OVER && d != null && d.side == g.player && g.game.active() != g.player && !noTarget) early++;
+          break;
+        }
+      }
+      check(played > 0 && early == 0, id + ": the try, begun on the other side's turn, is not judged while the player still answers it (" + played + " tries)");
+    }
     // #152 (0.1.485): a scripted step done, the next step's action taken before Next (the battle back's Continue in
     // "Battles, dice and retreats") moves the lesson on to that step and is taken, in every lesson where it can happen
     int early = 0; List<String> refusedEarly = new ArrayList<>();

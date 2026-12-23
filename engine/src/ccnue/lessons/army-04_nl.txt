@@ -12,8 +12,8 @@ d582eaf7: De Pruisen: IJzeren wil
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: gegooid tegen een Pruisische eenheid, dan negeert elk gebruikt fiche één vlag extra. De Fransen zetten eerst: hun linie-
 
-# say: Infantry attacks yours. Press <b>Stand and fight</b> to let them roll.
-c5ddfbd8: infanterie valt de jouwe aan. Druk op <b>Standhouden en vechten</b> om ze te laten gooien.
+# say: Infantry attacks yours. Press <b>Continue</b> to let them roll.
+1c93bf7d: infanterie valt de jouwe aan. Druk op <b>Doorgaan</b> om ze te laten gooien.
 
 # say: A flag: the module asks whether your unit ignores it. Press the button that spends an <b>Iron Will</b> counter.
 0fc64ee6: Een vlag: de module vraagt of je eenheid die negeert. Druk op de knop die een <b>IJzeren wil</b>-fiche gebruikt.

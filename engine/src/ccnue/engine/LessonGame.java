@@ -399,6 +399,7 @@ public final class LessonGame {
     trySeed = TRY_SEEDS.nextLong();   // fresh dice each time the try is begun
     tries++; trySeen.clear(); turnsLeft = t.turns; taken.clear();
     rebuild(tryFrom); answerOthers();
+    tryActive = game == null ? null : game.active(); tryOwnTurn = false;
     trying = !"none".equals(t.goal);
   }
   /** Back (Mark, 19 Dec 2026: "lesson steps should have a back button surely? Including the final step."): to the step
@@ -490,11 +491,19 @@ public final class LessonGame {
 
   // ---------------------------------------------------------------- goals and checks
 
+  /** The side whose turn it was as the try began, and whether the player's own turn has come since. */
+  Side tryActive; boolean tryOwnTurn;
   /** The try is over: its turn has passed to the other side, or the game ended without the goal. */
   boolean tryOver() {
     if (game == null) return false;   // the module course: a try ends only when its goal is met
     Decision d = game.decision();
-    if (game.phase() == Game.Phase.OVER || d == null || d.side != player || game.active() != player) return true;
+    // a try that begins with the other side's attack (army-04 Iron Will, army-01, army-03) goes on while the player
+    // answers it (#ccnue, Allan, 23 Dec 2026: "Not this time" came while Ignore 1 flag / Retreat in full were still
+    // asked), and so does a try of several turns while the player answers the other side's card in between (practice-08:
+    // Short Supply's baseline hex); a one-turn try is over once the turn has passed on after the player's own
+    if (game.active() == player) tryOwnTurn = true;
+    boolean otherTurnOver = tryOwnTurn ? lesson.tryIt.turns <= 1 : game.active() != tryActive;
+    if (game.phase() == Game.Phase.OVER || d == null || d.side != player || game.active() != player && otherTurnOver) return true;
     // in combat with nothing left to fire at (Mark, 20 Nov 2026, Lesson 5: a flag took the target out of range, and the try
     // could neither be met nor end): over, so Try again is offered
     if (d.kind == Decision.Kind.COMBAT) { for (int id : d.pieces) if (!Combat.targets(game, game.piece(id)).isEmpty()) return false; return true; }
