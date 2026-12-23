@@ -42,8 +42,8 @@ c58a090d: Bilde die Kette wie gewohnt: Erteile der <b>Linieninfanterie</b> links
 # say: <b>Heavy Cavalry</b> beside him.
 60fbc303: <b>Schweren Kavallerie</b> neben ihm Befehle.
 
-# say: Press <b>Done ordering</b>.
-0fd5b811: Drücke <b>Befehlsvergabe beenden</b>.
+# say: The chain may go on: the <b>Artillery</b> beside the Heavy Cavalry can join it too, if you like. Then press <b>Done ordering</b>.
+06395c53: Die Kette kann weitergehen: Die <b>Artillerie</b> neben der schweren Kavallerie kann auch dazu, wenn du willst. Drücke dann <b>Befehlsvergabe beenden</b>.
 
 # say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.
 777042c8: Jetzt die Inspirierte Aktion: Wähle die Einheiten, die Neys <b>Bajonettangriff</b> erhalten, als hätte diese Karte ihnen Befehle erteilt.

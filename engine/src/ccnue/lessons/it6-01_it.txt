@@ -42,8 +42,8 @@ c58a090d: Attiva la catena come al solito: la <b>fanteria di linea</b> a sinistr
 # say: <b>Heavy Cavalry</b> beside him.
 60fbc303: <b>cavalleria pesante</b> accanto a lui.
 
-# say: Press <b>Done ordering</b>.
-0fd5b811: Premi <b>Attivazioni terminate</b>.
+# say: The chain may go on: the <b>Artillery</b> beside the Heavy Cavalry can join it too, if you like. Then press <b>Done ordering</b>.
+06395c53: La catena può proseguire: anche l'<b>artiglieria</b> accanto alla cavalleria pesante può unirsi, se vuoi. Poi premi <b>Attivazioni terminate</b>.
 
 # say: Now the Inspired Action: choose the units that take Ney's <b>Bayonet Charge</b>, as if that card had ordered them.
 777042c8: Ora l'Azione ispirata: scegli le unità che ricevono la <b>Carica alla baionetta</b> di Ney, come se le avesse attivate quella carta.
