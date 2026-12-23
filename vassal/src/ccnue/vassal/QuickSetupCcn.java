@@ -124,7 +124,10 @@ final class QuickSetupCcn implements QuickSetupGame {
       set(Opt.ORDER_HINTS, !clean); set(Opt.DICE_PREVIEW, !clean && p.style != Profile.Style.TABLE);   // (the board game's pace: no counts)
       set(Opt.MOVE_SIGNS, full); set(Opt.ARROWS, full); set(Opt.CARD_HINTS, full);
       choose("ccnue.HOVER_PIECES", full ? HOVER_FULL : clean ? HOVER_NONE : HOVER_SUMMARY);
-      set(Opt.CARD_ZOOM, !clean);
+      // a card pointed at is still shown large on a clean board (Allan, #ccnue 23 Dec 2026: after choosing it, the cards in
+      // the hand and the Scout's choice could not be read without detaching the hand); the clean board's "no pop-ups" are
+      // the battlefield's
+      set(Opt.CARD_ZOOM, true);
     }
     // the play style (core v0.45.0; Mark, 24 Nov 2026: "Not pure manual no. but drag and drop and commands etc, as long as
     // rules are not broken"): the board game's pace drags the pieces, makes each roll by its count (no counts shown before
