@@ -19,7 +19,7 @@ c4dc568f: Deze eerste les is een rondleiding over het slagveld: druk op <b>Volge
 c1582642: De meeste bevelkaarten geven bevelen aan eenheden in één sectie, dus de sectie waarin een eenheid staat, bepaalt welke kaarten haar een bevel mogen geven.
 
 # say: These are your <b>units</b>. Each unit is made up of blocks: it loses a block for each hit and is eliminated when its last block is removed.
-3671318b: Dit zijn je <b>eenheden</b>. Elke eenheid bestaat uit blokken: ze verliest een blok per treffer en wordt uitgeschakeld als haar laatste blok verwijderd is.
+3671318b: Dit zijn je <b>eenheden</b>. Elke eenheid bestaat uit blokken: ze verliest een blok per treffer en wordt vernietigd als haar laatste blok verwijderd is.
 
 # say: Hover over any unit to see its pop-up: its movement and the battle dice it rolls.
 51c76a3c: Beweeg over een eenheid om haar pop-up te zien: haar beweging en de gevechtsdobbelstenen die ze gooit.
@@ -43,7 +43,7 @@ ed73cf2f: <b>Lichte cavalerie</b> (hier 4 blokken) beweegt tot 3 hexen en mag ve
 fb718135: <b>Terrein</b> beïnvloedt beweging en gevecht: hier een heuvel, twee boshexen en een dorp. Beweeg over een terreinhex om de effecten te zien.
 
 # say: <b>Victory:</b> the first side to gain the number of Victory Banners the scenario sets (4 here) wins. You gain 1 Victory Banner for each enemy unit or Leader eliminated (pages 5 and 16).
-cefa28fb: <b>Overwinning:</b> de kant die als eerste het aantal overwinningsbanieren haalt dat het scenario vastlegt (hier 4), wint. Je krijgt 1 overwinningsbanier voor elke uitgeschakelde vijandelijke eenheid of aanvoerder (pagina's 5 en 16).
+cefa28fb: <b>Overwinning:</b> de kant die als eerste het aantal overwinningsbanieren haalt dat het scenario vastlegt (hier 4), wint. Je krijgt 1 overwinningsbanier voor elke vernietigde vijandelijke eenheid of uitgeschakelde aanvoerder (pagina's 5 en 16).
 
 # say: The <b>Player Aids</b> button at the bottom right opens the full reference charts.
 4cad0db7: De knop <b>Spelershulpen</b> rechtsonder opent de volledige overzichtstabellen.

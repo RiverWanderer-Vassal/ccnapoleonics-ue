@@ -13,7 +13,7 @@
 36047754: Comptez vos unités dans chaque section. Une unité sur une ligne de section compte pour les deux.
 
 # hint: Assault Left orders one unit for each card in your hand, but only in the Left section.
-9c32fa70: Assaut sur le flanc gauche donne un ordre par carte en main, mais seulement sur le flanc gauche.
+9c32fa70: Assaut sur le flanc gauche donne un ordre par carte en main, mais seulement dans la section gauche.
 
 # success: Attack Center: 3 orders, and 3 good units in the Center to use them.
 e59a7b20: Attaque au centre : 3 ordres, et 3 bonnes unités au centre pour les utiliser.

@@ -10,7 +10,7 @@ fda80e22: Regelbog (6. oplag), side 13–14
 86f0d5a3: Det er briternes tur: deres linjeinfanteri har angrebet dit linjeinfanteri i nærkamp. Se på terningerne: hvert <b>flag</b> tvinger enheden 1 felt tilbage mod sin egen side af slagmarken.
 
 # say: The attack scored a hit with a Leader in the hex, so the British also rolled a <b>Leader casualty check</b> for Delaborde (the 2 dice below it): he survives.
-416b4af3: Angrebet gav en træffer med en leder i feltet, så briterne slog også en <b>tabsprøve for leder</b> for Delaborde (de 2 terninger under ham): han overlever.
+416b4af3: Angrebet gav en træffer med en leder i feltet, så briterne slog også <b>lederens tabsprøve</b> for Delaborde (de 2 terninger under ham): han overlever.
 
 # say: Your unit may ignore 1 flag because a <b>Leader</b> is attached to it, and 1 more because it is <b>supported</b>: 2 friendly units are adjacent to it. Press <b>Ignore 1 flag</b>.
 a917ea41: Din enhed kan ignorere 1 flag, fordi en <b>leder</b> er tilknyttet den, og 1 mere, fordi den er <b>støttet</b>: 2 venlige enheder står op ad den. Tryk på <b>Ignorér 1 flag</b>.

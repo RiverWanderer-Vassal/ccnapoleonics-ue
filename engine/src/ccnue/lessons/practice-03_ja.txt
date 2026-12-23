@@ -16,4 +16,4 @@
 2a2fb26d: 複数のユニットが届く目標を選びましょう。
 
 # success: Two blocks gone. Keep it up and the banners follow.
-f1094b20: ブロックを2つ取り除きました。この調子ならバナーもついてきます。
+f1094b20: ブロックを2つ取り除きました。この調子なら勝利バナーもついてきます。

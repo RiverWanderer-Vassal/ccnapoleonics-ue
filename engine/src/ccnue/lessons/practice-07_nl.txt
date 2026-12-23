@@ -7,7 +7,7 @@
 3e15ac78: Oefening
 
 # say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
-6cac22ab: Win deze beurt een <b>overwinningsbanier</b>: schakel een Britse eenheid uit.
+6cac22ab: Win deze beurt een <b>overwinningsbanier</b>: vernietig een Britse eenheid.
 
 # hint: The British Line Infantry has only 1 block left.
 c38bc555: De Britse linie-infanterie heeft nog maar 1 blok.

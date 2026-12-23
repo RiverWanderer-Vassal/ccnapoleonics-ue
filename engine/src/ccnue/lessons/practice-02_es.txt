@@ -19,4 +19,4 @@ aec95a59: La infantería dispara hasta 2 hexágonos; la caballería debe termina
 17fa79a3: Ojo a la línea de visión: una unidad tuya entre tu artillería y su objetivo bloquea el disparo.
 
 # success: Three units in reach: every order counts.
-db6f4e5c: Tres unidades a alcance: cada orden cuenta.
+db6f4e5c: Tres unidades al alcance: cada orden cuenta.

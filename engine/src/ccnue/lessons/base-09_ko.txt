@@ -25,7 +25,7 @@ f6566037: 부대가 블록을 1개 이상 잃었으므로 지휘관은 <b>지휘
 fac2ed0d: 보병 앞의 헥스가 이제 비었으므로 <b>점령 전진</b>할 수 있습니다. 헥스를 클릭해 전진하거나 <b>머무르기</b>를 누르세요.
 
 # say: A Leader on his own in a hex may be attacked too. Units roll only their sabres against him, so a lone Leader is hard to hit, but he must retreat if he is attacked.
-b952f333: 헥스에 혼자 있는 지휘관도 공격받을 수 있습니다. 부대는 그에게 사브르만 굴리므로 혼자 있는 지휘관은 맞히기 어렵지만, 공격받으면 후퇴해야 합니다.
+b952f333: 헥스에 혼자 있는 지휘관도 공격받을 수 있습니다. 부대는 그에게 사브르만 굴리므로 혼자 있는 지휘관은 명중시키기 어렵지만, 공격받으면 후퇴해야 합니다.
 
 # say: Attack Wellesley's unit with both of your ordered units. Remove at least 1 block from it.
 119e7195: 명령받은 부대 둘 다로 Wellesley의 부대를 공격하세요. 블록을 1개 이상 제거하세요.

@@ -31,7 +31,7 @@ cac0e5de: Zuletzt die Leichte Infanterie: Sie hat sich auch bewegt, würfelt als
 1d4494ef: Das ist der Fernkampf. Der Nahkampf gegen eine benachbarte feindliche Einheit folgt in der nächsten Lektion.
 
 # say: Score at least 2 hits on the British Line Infantry unit with the ranged combat of your 2 infantry units. A flag makes it retreat, maybe out of range: then press <b>Try again</b>.
-1d719b38: Erziele mit dem Fernkampf deiner 2 Infanterieeinheiten mindestens 2 Treffer gegen die britische Linieninfanterie. Eine Flagge lässt sie zurückweichen, vielleicht außer Reichweite: Dann drücke <b>Noch einmal</b>.
+1d719b38: Erziele mit dem Fernkampf deiner 2 Infanterieeinheiten mindestens 2 Treffer gegen die britische Linieninfanterie. Eine Flagge zwingt sie zum Rückzug, vielleicht außer Reichweite: Dann drücke <b>Noch einmal</b>.
 
 # success: 2 blocks removed. Eliminate its last block and you gain a Victory Banner.
 d932cc61: 2 Blöcke entfernt. Vernichte ihren letzten Block, und du erhältst ein Siegesbanner.

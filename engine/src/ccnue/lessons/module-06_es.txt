@@ -52,7 +52,7 @@ cd642de0: El módulo también te avisa cuando se puede ignorar una bandera, y of
 0d60d2f7: Combate otra vez con las tres unidades y elimina al menos 2 bloques británicos en total.
 
 # hint: Fire the Foot Artillery first: the cavalry can't attack the same unit after a flag pushes it away.
-29932fee: Dispara primero con la artillería a pie: la caballería no puede atacar a la misma unidad si una bandera la ha hecho retroceder.
+29932fee: Dispara primero con la artillería a pie: la caballería no puede atacar a la misma unidad si una bandera la ha obligado a retirarse.
 
 # success: Click the unit, click the target, roll: every battle in the module works this way.
 3f70d9de: Haz clic en la unidad, haz clic en el objetivo, tira: todos los combates del módulo funcionan así.

@@ -70,7 +70,7 @@ a774d822: <b>빠른 설정…</b>을 클릭하세요.
 22fbb267: 닫으세요. 그다음 <b>완료</b>를 누르세요.
 
 # hint: Submit is in the Help menu, below Rules and Ask AI.
-caf89427: 제출은 Help 메뉴의 규칙과 AI에게 질문 아래에 있습니다.
+caf89427: 제출은 도움말 메뉴의 규칙과 AI에게 질문 아래에 있습니다.
 
 # success: Thank you: every report and idea makes the module better. In the 12 Days trial that is the Christmas Eve training done: the <b>12 Days of Christmas</b> window shows what opens next. Otherwise, try the Practice exercises next, or the rules course if you are new to the game.
-c1e6000b: 감사합니다. 모든 보고와 아이디어가 모듈을 더 좋게 만듭니다. 12일 체험에서는 이것으로 크리스마스이브 훈련이 끝났습니다. <b>크리스마스의 12일</b> 창에서 다음에 열리는 것을 확인하세요. 그 밖의 경우에는 다음으로 연습 문제를, 게임이 처음이라면 규칙 과정을 해 보세요.
+c1e6000b: 감사합니다. 모든 보고와 아이디어가 모듈을 더 좋게 만듭니다. 12일 체험에서는 이것으로 크리스마스이브 훈련이 끝났습니다. <b>크리스마스 12일</b> 창에서 다음에 열리는 것을 확인하세요. 그 밖의 경우에는 다음으로 연습 문제를, 게임이 처음이라면 규칙 과정을 해 보세요.

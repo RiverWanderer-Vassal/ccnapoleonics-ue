@@ -28,7 +28,7 @@ dc422392: <b>Erstschlag</b> auf deiner Hand an: Deine Linieninfanterie kämpft z
 d29b4a25: Deine Linieninfanterie hat die Kavallerie getroffen, und Uxbridge ist bei ihr: Würfle seine <b>Verlustprobe des Anführers</b> (die Schaltfläche, oder
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
-ea90442f: klicke den Würfel auf dem Anführer an). Dann spiele den Rest des britischen Angriffs aus: Das Modul fragt dich nur, was es muss, etwa wohin deine Einheit zurückweicht.
+ea90442f: klicke den Würfel auf dem Anführer an). Dann spiele den Rest des britischen Angriffs aus: Das Modul fragt dich nur, was es muss, etwa wohin sich deine Einheit zurückzieht.
 
 # say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
 cadba54d: Dein Zug. Spiele <b>Sondierung Rechte Flanke</b> aus: Sie erteilt deiner Linieninfanterie rechts Befehl. Ziehe sie 1 Feld vor.

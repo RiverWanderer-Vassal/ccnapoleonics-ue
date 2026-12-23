@@ -31,7 +31,7 @@ a834e796: ręce: jednostka formuje czworobok bez oddawania karty rozkazu.
 eb8d33ae: bez zatrzymywania się w takich chwilach, by długa bitwa szła sprawnie.)
 
 # say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-343693cc: Kość twojego czworoboku trafiła kawalerię, a jest z nią Uxbridge: rzuć jego <b>test strat dowódcy</b> (przycisk albo
+343693cc: Kość twojego czworoboku trafiła kawalerię, a jest z nią Uxbridge: rzuć jego test strat dowódcy (przycisk <b>Test straty dowódcy</b> albo
 
 # say: click the die on the Leader).
 338bf110: kliknij kość na dowódcy).

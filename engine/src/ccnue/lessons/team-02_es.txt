@@ -67,7 +67,7 @@ a14ade0e: El movimiento es para todos los puestos a la vez, cada comandante con 
 a80a18cb: Mueve una unidad en cada flanco y pulsa <b>Terminar movimiento</b>.
 
 # done: No enemy is in reach, so the turn ends. The British team plays its turn the same way.
-b5373e96: No hay ningún enemigo a alcance, así que el turno termina. El equipo británico juega su turno del mismo modo.
+b5373e96: No hay ningún enemigo al alcance, así que el turno termina. El equipo británico juega su turno del mismo modo.
 
 # say: Your turn as Commander in Chief: play two cards, hand one to your sub-commander, then order and move.
 18037c72: Tu turno como comandante en jefe: juega dos cartas, da una a tu subcomandante, y luego da órdenes y mueve.

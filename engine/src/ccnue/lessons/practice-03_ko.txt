@@ -16,4 +16,4 @@
 2a2fb26d: 여러 부대가 닿는 목표를 고르세요.
 
 # success: Two blocks gone. Keep it up and the banners follow.
-f1094b20: 블록 2개 제거. 이대로 가면 깃발이 따라옵니다.
+f1094b20: 블록 2개 제거. 이대로 가면 승리 깃발이 따라옵니다.

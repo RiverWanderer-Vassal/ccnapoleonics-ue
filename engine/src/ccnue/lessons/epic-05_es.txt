@@ -31,7 +31,7 @@ a834e796: mano: la unidad forma cuadro sin ceder una carta de mando.
 eb8d33ae: sin detenerse en momentos como este, para que una batalla larga avance.)
 
 # say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-343693cc: El dado de tu cuadro ha impactado a la caballería, y Uxbridge está con ella: haz su <b>Chequeo de baja del líder</b> (el botón, o
+343693cc: El dado de tu cuadro ha impactado a la caballería, y Uxbridge está con ella: haz su <b>Tirada de bajas de Líder</b> (el botón, o
 
 # say: click the die on the Leader).
 338bf110: haz clic en el dado sobre el Líder).

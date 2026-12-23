@@ -25,7 +25,7 @@ dc422392: <b>Primer golpe</b> en tu mano: tu infantería de línea combate prime
 0f27e770: Tu unidad tira primero; lo que quede de la caballería combate después.
 
 # say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-d29b4a25: Tu infantería de línea ha impactado a la caballería, y Uxbridge está con ella: haz su <b>Chequeo de baja del líder</b> (el botón, o
+d29b4a25: Tu infantería de línea ha impactado a la caballería, y Uxbridge está con ella: haz su <b>Tirada de bajas de Líder</b> (el botón, o
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
 ea90442f: haz clic en el dado sobre el Líder). Luego resuelve el resto del ataque británico: el módulo solo te pregunta lo imprescindible, como adónde se retira tu unidad.

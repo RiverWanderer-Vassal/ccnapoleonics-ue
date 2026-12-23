@@ -19,7 +19,7 @@ ab02aa18: Cómo usar el módulo: Variantes y opciones
 05d49488: Juega <b>Tomar el mando – centro</b>.
 
 # say: Before you order, the module offers what Ney could do with a Tactician card (Leader Bonus Orders): press
-84abfd5c: Antes de dar órdenes, el módulo ofrece lo que Ney podría hacer con una carta de Táctico (Órdenes adicionales del líder): pulsa
+84abfd5c: Antes de dar órdenes, el módulo ofrece lo que Ney podría hacer con una carta de Táctico (Órdenes adicionales del Líder): pulsa
 
 # say: <b>Pass</b>. Then click <b>Ney</b> to order him.
 11ee13b1: <b>Ninguna carta de Táctico</b>. Luego haz clic en <b>Ney</b> para darle una orden.
@@ -58,7 +58,7 @@ c58a090d: Da una orden a la cadena como siempre: la <b>infantería de línea</b>
 6a00f7ec: Un Líder de honor realiza una de sus acciones por turno: inspirada, distintiva, su <b>Coup de main</b> una vez por batalla, que
 
 # say: turns his card to its <b>Fatigued</b> side, or Leader Bonus Orders.
-5d39d019: gira su carta a la cara <b>Fatigado</b>, u Órdenes adicionales del líder.
+5d39d019: gira su carta a la cara <b>Fatigado</b>, u Órdenes adicionales del Líder.
 
 # done: When his card is Fatigued his Inspired Action is one smaller, and <b>Death or Glory</b> or <b>Recover</b> can turn
 4bd4bb08: Cuando su carta está en Fatigado, su Acción inspirada es una unidad menor, y <b>Muerte o gloria</b> o <b>Recuperar</b> pueden volverla

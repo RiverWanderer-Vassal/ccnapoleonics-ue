@@ -25,7 +25,7 @@ dc422392: <b>Pierwsze uderzenie</b> na ręce: twoja piechota liniowa walczy pier
 0f27e770: Twoja jednostka rzuca pierwsza; to, co zostanie z kawalerii, walczy po niej.
 
 # say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-d29b4a25: Twoja piechota liniowa trafiła kawalerię, a jest z nią Uxbridge: rzuć jego <b>test strat dowódcy</b> (przycisk albo
+d29b4a25: Twoja piechota liniowa trafiła kawalerię, a jest z nią Uxbridge: rzuć jego test strat dowódcy (przycisk <b>Test straty dowódcy</b> albo
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
 ea90442f: kliknij kość na dowódcy). Potem rozegraj resztę brytyjskiego ataku: moduł pyta tylko o to, co musi, na przykład dokąd cofa się twoja jednostka.

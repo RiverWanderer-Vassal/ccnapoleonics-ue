@@ -16,7 +16,7 @@
 f6566037: L'unità ha perso almeno 1 blocco, quindi il suo Generale deve affrontare una <b>verifica perdite del Generale</b>.
 
 # say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
-133477d5: È l'attaccante a tirare la verifica. Premi <b>Verifica perdita del capo</b>: il Generale cade solo se ogni dado mostra una sciabola.
+133477d5: È l'attaccante a tirare la verifica. Premi <b>Verifica perdite del Generale</b>: il Generale cade solo se ogni dado mostra una sciabola.
 
 # done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
 7844a3cb: Eliminare un Generale nemico ti fa ottenere uno Stendardo della Vittoria, proprio come eliminare un'unità.

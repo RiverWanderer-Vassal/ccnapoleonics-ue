@@ -46,7 +46,7 @@ d2b670d2: Führe den Bonusangriff im Nahkampf aus: Klicke die britische Fußarti
 d341169d: Die Briten antworten mit <b>Erstschlag</b>, einer Karte, die aus der Hand gespielt wird, wenn eine ihrer Einheiten im Nahkampf angegriffen wird: Der Verteidiger kämpft zuerst, bevor der Angreifer würfelt. Die Fußartillerie hat 2 Flaggen gewürfelt.
 
 # say: Your Heavy Cavalry must retreat 2 hexes toward your own baseline: click one of the lit hexes. A unit forced back by First Strike makes no attack.
-38dcf5ec: Deine Schwere Kavallerie muss sich 2 Felder in Richtung deiner eigenen Grundlinie zurückziehen: Klicke eines der hervorgehobenen Felder an. Eine durch Erstschlag zurückgeworfene Einheit greift nicht an.
+38dcf5ec: Deine Schwere Kavallerie muss sich 2 Felder in Richtung deiner eigenen Grundlinie zurückziehen: Klicke eines der hervorgehobenen Felder an. Eine durch Erstschlag zum Rückzug gezwungene Einheit greift nicht an.
 
 # done: First Strike can turn an attack around. Holding it makes your opponent think twice before closing in.
 ac9282f4: Erstschlag kann einen Angriff umkehren. Wer ihn auf der Hand hat, lässt den Gegner zweimal überlegen, bevor er heranrückt.

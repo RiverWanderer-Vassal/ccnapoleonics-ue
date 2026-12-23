@@ -19,7 +19,7 @@ ac6daea8: <b>Contraataque</b> se juega como la carta que tu oponente jugó en el
 0a3b1cb0: Da una orden a tus dos unidades de infantería de línea del centro y pulsa <b>Terminar órdenes</b>.
 
 # say: This lesson is about the cards, so press <b>Finish movement</b>: with no target in reach, your turn then ends.
-8b6105fd: Esta lección trata de las cartas, así que pulsa <b>Terminar movimiento</b>: sin ningún objetivo a alcance, tu turno termina entonces.
+8b6105fd: Esta lección trata de las cartas, así que pulsa <b>Terminar movimiento</b>: sin ningún objetivo al alcance, tu turno termina entonces.
 
 # done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
 b91d3e39: Las otras cartas de mando: <b>Liderazgo</b> da una orden a todos tus Líderes y a las unidades a las que están agregados, y esas unidades combaten con 1 dado más; <b>Marcha forzada</b> da una orden a la infantería de una sección y permite a muchas de ellas mover 2 hexágonos y combatir; <b>Élan</b> y <b>Reagrupar</b> tiran tantos dados como tu valor de mando: Élan da una orden a una unidad por cada símbolo obtenido, Reagrupar devuelve bloques. <b>Primer golpe</b> y <b>Falta de suministros</b> se juegan en momentos especiales: sus cartas dicen cuándo.

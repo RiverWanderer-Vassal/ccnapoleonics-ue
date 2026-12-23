@@ -34,4 +34,4 @@ cac0e5de: Als laatste de lichte infanterie: ze bewoog ook, dus ze gooit voor de 
 1d719b38: Breng de Britse linie-infanterie minstens 2 treffers toe met het afstandsgevecht van je 2 infanterie-eenheden. Een vlag laat haar terugtrekken, misschien buiten bereik: druk dan op <b>Opnieuw proberen</b>.
 
 # success: 2 blocks removed. Eliminate its last block and you gain a Victory Banner.
-d932cc61: 2 blokken verwijderd. Schakel haar laatste blok uit en je krijgt een overwinningsbanier.
+d932cc61: 2 blokken verwijderd. Verwijder haar laatste blok: de eenheid is vernietigd en je krijgt een overwinningsbanier.

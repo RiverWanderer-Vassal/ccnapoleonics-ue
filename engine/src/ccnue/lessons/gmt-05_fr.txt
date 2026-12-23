@@ -25,10 +25,10 @@ dc422392: <b>Frapper le premier</b> dans votre main : votre infanterie de ligne 
 0f27e770: Votre unité lance les dés en premier ; ce qui reste de la cavalerie combat après elle.
 
 # say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-d29b4a25: Votre infanterie de ligne a touché la cavalerie, et Uxbridge est avec elle : lancez son <b>Test de perte du chef</b> (le bouton, ou
+d29b4a25: Votre infanterie de ligne a touché la cavalerie, et Uxbridge est avec elle : lancez son <b>test de perte du chef</b> (le bouton, ou
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
-ea90442f: cliquez sur le dé sur le chef). Puis jouez le reste de l'attaque britannique : le module ne vous demande que le nécessaire, par exemple où votre unité retraite.
+ea90442f: cliquez sur le dé sur le chef). Puis jouez le reste de l'attaque britannique : le module ne vous demande que le nécessaire, par exemple où votre unité bat en retraite.
 
 # say: Your turn. Play <b>Probe Right Flank</b>: it orders your Line Infantry on the right. Move it 1 hex forward.
 cadba54d: À vous. Jouez <b>Sondage sur le flanc droit</b> : elle donne un ordre à votre infanterie de ligne de droite. Avancez-la d'1 hex.

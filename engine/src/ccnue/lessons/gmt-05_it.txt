@@ -25,7 +25,7 @@ dc422392: <b>Colpire per primi</b> nella tua mano: la tua fanteria di linea comb
 0f27e770: La tua unità tira per prima; ciò che resta della cavalleria combatte dopo.
 
 # say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-d29b4a25: La tua fanteria di linea ha colpito la cavalleria, e Uxbridge è con essa: tira la sua <b>Verifica perdita del capo</b> (il pulsante, o
+d29b4a25: La tua fanteria di linea ha colpito la cavalleria, e Uxbridge è con essa: tira la sua <b>Verifica perdite del Generale</b> (il pulsante, o
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
 ea90442f: fai clic sul dado sul Generale). Poi gioca il resto dell'attacco britannico: il modulo ti chiede solo il necessario, come dove si ritira la tua unità.

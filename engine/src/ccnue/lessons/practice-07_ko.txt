@@ -1,7 +1,7 @@
 # Lesson practice-07 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: A banner in one turn
-0262099d: 한 턴에 깃발 하나
+0262099d: 한 턴에 승리 깃발 하나
 
 # rules: Practice
 3e15ac78: 연습

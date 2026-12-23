@@ -22,7 +22,7 @@ caa235dc: 방진 상태에서는 기병이 굴리기 전에 먼저 전투합니�
 e2bde949: 이제 영국군 전열보병이 당신의 경기병을 공격합니다. 보병에게 공격받은 기병은 <b>퇴각 재편</b>을 할 수 있습니다. 보병은 그대로 굴리지만 기병 기호만 명중이 되고, 그 뒤 기병이 퇴각합니다. <b>퇴각 재편</b>을 누르세요.
 
 # done: The infantry rolled: only its cavalry symbols could hit your cavalry.
-c497d734: 보병이 굴렸습니다. 기병 기호만 당신의 기병을 맞힐 수 있었습니다.
+c497d734: 보병이 굴렸습니다. 기병 기호만 당신의 기병에 명중할 수 있었습니다.
 
 # say: Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
 0005a903: 이제 경기병이 아군 기준선 쪽으로 2헥스 퇴각합니다. 밝게 표시된 헥스 하나를 클릭하세요.
