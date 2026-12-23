@@ -6,6 +6,8 @@
   before plays on as it was.
 - Lessons: Day 1's lesson on the updated Short Supply card is withdrawn with it; Day 6's lesson now teaches the
   updated Call Forward Reserves card on its own (choose the Generals, Marshals & Tacticians deck, then the face).
+- 12 Days: the robust squares lesson (Squares hold against cavalry, from Mark Benson's battle notes) comes on Day 1
+  (Mark: "bump my alternative square rule into Dec 25th").
 - The button that plays a Tactician card shows the card's face in play (Call Forward Reserves showed its updated face
   in a Classic game).
 
