@@ -1131,6 +1131,12 @@ public final class ScenarioBrowser extends JPanel {
   static String firstBattle;
   public static void presetFirstBattle(String code) { firstBattle = code; firstBattleChooseOnly = false; }
   /** The 12 Days window's Play button (alpha): the next browser opens on this scenario, the rest as the player left it. */
+  /** Whether the battle with this code (open or still locked) is a Community one. */
+  boolean isCommunity(String code) {
+    for (Scenario s : all) if (s.code.equals(code)) return !s.official;
+    for (Locked lk : locked) if (lk.code.equals(code)) return !lk.official;
+    return false;
+  }
   public static void presetScenario(String code) { firstBattle = code; firstBattleChooseOnly = true; }
   static boolean firstBattleChooseOnly;
   void applyFirstBattle() {
@@ -1138,6 +1144,8 @@ public final class ScenarioBrowser extends JPanel {
     if (code == null) return;
     boolean only = firstBattleChooseOnly; firstBattleChooseOnly = false;
     search.setText(""); formatFilter.setSelectedIndex(0); lengthFilter.setSelectedIndex(0); balanceFilter.setSelectedIndex(0); setRuleFilter("", false);
+    // a Community battle asked for by code (the 12 Days window's Play) shows even when Community scenarios were left out
+    if (!fanToo.isSelected() && isCommunity(code)) fanToo.setSelected(true);
     selected = null; SESSION_SCENARIO = code; restoring = true; rebuild(); restoring = false;
     TreePath p = tree.getSelectionPath();
     if (p != null) { tree.expandPath(p.getParentPath()); tree.scrollPathToVisible(p); }
@@ -2251,6 +2259,11 @@ public final class ScenarioBrowser extends JPanel {
           + (c == null ? "" : " " + c[1] + " " + c[8] + " " + c[9] + " " + c[10] + " " + c[11] + " " + c[12] + " " + c[14] + " " + c[16]) + " " + String.join(" ", s.specialRules)
           + (it.l == null ? "" : " " + it.l.name + " " + it.l.date)).toLowerCase(Locale.ROOT);
       if (!q.isEmpty() && !fold(hay).contains(q)) continue;
+      // a search for a battle's exact code finds it whatever the filters say (Mark, 23 Dec 2026: a search for LC01 found
+      // nothing while Community scenarios were left out)
+      boolean exact = !q.isEmpty() && q.equals(s.code.toLowerCase(Locale.ROOT));
+      if (exact) { DefaultMutableTreeNode g = groups.computeIfAbsent(groupKey(s, by), k -> { DefaultMutableTreeNode n = new DefaultMutableTreeNode(groupLabel(k, by)); root.add(n); return n; });
+        DefaultMutableTreeNode leaf = new DefaultMutableTreeNode(it); g.add(leaf); if (first == null && it.s != null) first = leaf; if (firstAny == null) firstAny = leaf; continue; }
       if (!s.official && !fanToo.isSelected()) continue;
       if (formatFilter.getSelectedIndex() > 0 && format(s) != formatFilter.getSelectedIndex()) continue;
       if (lengthFilter.getSelectedIndex() > 0 && length(s) != lengthFilter.getSelectedIndex()) continue;

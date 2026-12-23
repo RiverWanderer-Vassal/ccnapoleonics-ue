@@ -1,3 +1,8 @@
+Next build - Community battles easy to find
+- Scenario browser: a search for a battle's code (LC01) finds it even while Include community scenarios is unticked
+  (Mark: "i don't find it by searching LC01"); other searches still follow the tick.
+- 12 Days window: Play on a Community battle ticks Include community scenarios, so the browser opens on that battle.
+
 0.1.498 (23 Dec 2026) - Mother Russia lesson: fresh dice in the try
 - Lessons, The Russians: Mother Russia: Try it yourself now rolls Mother Russia again with fresh dice, as it says; it
   showed the lesson's own dice once more (Infantry, Flag and Artillery), so the try looked stuck (vassal-module-issues
