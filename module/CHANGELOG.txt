@@ -1,4 +1,6 @@
 Next build
+- Personality cards (Inspired Tacticians v6) are sharp on a scaled screen (Windows at 125-200 %, Retina): the card is
+  drawn from its full picture, not scaled down and then up again (#ccnue, Allan: "the Ney card looks a bit blurry").
 - "How much the module does for you": its Try it yourself shows the Start Screen again, so its Quick setup… button can
   be clicked and Finish lights; in the 12 Days build the Quick setup had ended in the battle browser and Finish stayed
   grey (#ccnue, Allan). The Start Screen lessons' tries ("The Start Screen", "Reports and logs") open it too.
