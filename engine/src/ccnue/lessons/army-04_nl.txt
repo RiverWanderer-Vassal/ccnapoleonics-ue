@@ -6,8 +6,8 @@ d582eaf7: De Pruisen: IJzeren wil
 # rules: Using the module: Army expansions
 1227c65a: De module gebruiken: legeruitbreidingen
 
-# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
-2330b1ee: De <b>Pruisen</b> hebben <b>IJzeren wil</b>-fiches (naast het slagveld, bij de andere fiches). Worden er vlaggen
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (in the bar above the battlefield, beside your card count). When flags
+c32ebe88: De <b>Pruisen</b> hebben <b>IJzeren wil</b>-fiches (in de balk boven het slagveld, naast je aantal kaarten). Worden er vlaggen
 
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: gegooid tegen een Pruisische eenheid, dan negeert elk gebruikt fiche één vlag extra. De Fransen zetten eerst: hun linie-

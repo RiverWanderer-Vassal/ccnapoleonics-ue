@@ -6,8 +6,8 @@ d582eaf7: Los prusianos: Voluntad de hierro
 # rules: Using the module: Army expansions
 1227c65a: Cómo usar el módulo: Expansiones de ejércitos
 
-# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
-2330b1ee: Los <b>prusianos</b> tienen fichas de <b>Voluntad de hierro</b> (junto al campo de batalla, con las demás fichas). Cuando salen banderas
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (in the bar above the battlefield, beside your card count). When flags
+c32ebe88: Los <b>prusianos</b> tienen fichas de <b>Voluntad de hierro</b> (en la barra sobre el campo de batalla, junto a tu número de cartas). Cuando salen banderas
 
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: contra una unidad prusiana, cada ficha gastada ignora una bandera más. Los franceses mueven primero: su infantería de línea

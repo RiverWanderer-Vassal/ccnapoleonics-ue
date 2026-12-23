@@ -6,8 +6,8 @@ d582eaf7: Les Prussiens : Volonté de fer
 # rules: Using the module: Army expansions
 1227c65a: Utiliser le module : Extensions d’armée
 
-# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
-2330b1ee: Les <b>Prussiens</b> détiennent des pions <b>Volonté de fer</b> (à côté du champ de bataille, avec les autres pions). Quand des drapeaux
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (in the bar above the battlefield, beside your card count). When flags
+c32ebe88: Les <b>Prussiens</b> détiennent des pions <b>Volonté de fer</b> (dans la barre au-dessus du champ de bataille, à côté de votre nombre de cartes). Quand des drapeaux
 
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: sont obtenus contre une unité prussienne, chaque pion dépensé ignore un drapeau de plus. Les Français jouent en premier : leur infanterie

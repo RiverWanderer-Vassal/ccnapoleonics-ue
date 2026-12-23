@@ -1,3 +1,10 @@
+Next build
+- Side bars: on a narrow window (a Windows laptop with large text), the "Victory Banners" heading shrinks to the room
+  left, or is left out, instead of being cut to "VICTORY BANN" at the bar's edge, and the banner count's panel stays
+  inside its own side's bar (#ccnue, Allan).
+- The Prussians: Iron Will and the Spanish lesson say where their counters are: in the bar above the battlefield, beside
+  the card count (they said "beside the battlefield"; #ccnue, Allan). All 10 translations updated.
+
 0.1.502 (23 Dec 2026) - Lesson tries that begin with the other side's attack
 - The Prussians: Iron Will lesson: its Try it yourself no longer says "Not this time" while Ignore 1 flag and Retreat
   in full are still asked: a try that begins with the other side's attack goes on until you have answered it, so Try

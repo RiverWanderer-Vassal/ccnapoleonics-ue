@@ -6,8 +6,8 @@ d582eaf7: Die Preußen: Eiserner Wille
 # rules: Using the module: Army expansions
 1227c65a: Das Modul benutzen: Armee-Erweiterungen
 
-# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
-2330b1ee: Die <b>Preußen</b> haben <b>Eiserner Wille</b>-Marker (neben dem Schlachtfeld, bei den anderen Markern). Werden Flaggen
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (in the bar above the battlefield, beside your card count). When flags
+c32ebe88: Die <b>Preußen</b> haben <b>Eiserner Wille</b>-Marker (in der Leiste über dem Schlachtfeld, neben deiner Kartenzahl). Werden Flaggen
 
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: gegen eine preußische Einheit gewürfelt, ignoriert jeder eingesetzte Marker eine Flagge mehr. Die Franzosen ziehen zuerst:

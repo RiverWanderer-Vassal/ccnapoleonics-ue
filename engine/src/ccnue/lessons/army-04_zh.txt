@@ -6,8 +6,8 @@ d582eaf7: 普军：钢铁意志
 # rules: Using the module: Army expansions
 1227c65a: 使用模块：军队扩展
 
-# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
-2330b1ee: <b>普军</b>持有<b>钢铁意志</b>标记（在战场旁，与其他标记在一起）。当对普军部队掷出
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (in the bar above the battlefield, beside your card count). When flags
+c32ebe88: <b>普军</b>持有<b>钢铁意志</b>标记（在战场上方的栏中，紧挨你的卡牌数）。当对普军部队掷出
 
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: 旗时，每使用一个标记就可多忽略一面旗。法军先行动：他们的战列

@@ -4451,9 +4451,15 @@ public final class GamePanel extends JPanel {
       int numW = gr.getFontMetrics(bigF).stringWidth(num), ofW = gr.getFontMetrics(ofF).stringWidth(of);
       int countW = iw + 5 + numW + 4 + ofW;
       String title = I18n.t("ui.panel.vbTitle");
-      int titleW = gr.getFontMetrics(lab).stringWidth(title), blockW = Math.max(countW, compact || tall() ? 0 : titleW);
+      // on a narrow bar the heading fits the room left before the bar's edge: smaller type, then left out (#ccnue, Allan,
+      // 23 Dec 2026: "VICTORY BANN" was cut at the edge on a Windows laptop, and the count's panel ran into the other side's bar)
+      int edgeRoom = mirror ? squareX - bgap - 4 : getWidth() - 4 - (squareX + tr.length * sqStep + bgap);
+      Font titleF = lab;
+      while (gr.getFontMetrics(titleF).stringWidth(title) > Math.max(countW, edgeRoom) && titleF.getSize2D() > 7.5f) titleF = titleF.deriveFont(titleF.getSize2D() - 0.5f);
+      boolean showTitle = !compact && !tall() && gr.getFontMetrics(titleF).stringWidth(title) <= Math.max(countW, edgeRoom);
+      int titleW = gr.getFontMetrics(titleF).stringWidth(title), blockW = Math.max(countW, showTitle ? titleW : 0);
       int bx = mirror ? squareX - bgap - blockW : squareX + tr.length * sqStep + bgap;
-      if (!compact && !tall()) { gr.setFont(lab); gr.setColor(Color.WHITE); gr.drawString(title, mirror ? bx + blockW - titleW : bx, 12); }
+      if (showTitle) { gr.setFont(titleF); gr.setColor(Color.WHITE); gr.drawString(title, mirror ? bx + blockW - titleW : bx, 12); }
       int cx = mirror ? bx + blockW - countW : bx, base = by + ih - 3;
       if (tr.length > 0) tip(new Rectangle(squareX - 2, 0, trackW + 4, getHeight()), I18n.t("ui.panel.squaresTip"));
       vbArea = new Rectangle(bx - 4, 0, blockW + 8, getHeight());
@@ -4502,6 +4508,7 @@ public final class GamePanel extends JPanel {
         int ox = mirror ? ox0 - total - (chip == null ? 0 : chipW + 8) : ox0;
         // the victory block on a dark panel, as in the videos (#101216 at 88%), so the side-coloured hexes stand out
         int px0 = mirror ? (total == 0 && chip == null ? cx - 15 : ox - 7) : cx - 7, px1 = mirror ? cx + countW + 7 : ox0 + total + (chip == null ? 0 : chipW + 8) + 1;
+        px0 = Math.max(px0, 2); px1 = Math.min(px1, getWidth() - 3);   // the panel stays inside this side's bar
         int py0 = compact ? 15 : 14, py1 = getHeight() - (compact ? 3 : 6);
         Graphics2D pg = (Graphics2D) gr.create(); pg.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         pg.setColor(new Color(16, 18, 22, 225)); pg.fillRoundRect(px0, py0, px1 - px0, py1 - py0, 12, 12);

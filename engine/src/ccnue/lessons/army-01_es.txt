@@ -9,11 +9,11 @@
 # say: Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
 8786a21c: Cada expansión de ejército añade reglas propias, y el módulo las juega por ti: este curso muestra dónde entran
 
-# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
-7972a28a: en una partida. Primero los <b>españoles</b>: tienen <b>fichas de Guerrilla</b>, que se muestran junto al campo de batalla con las
+# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown in the bar above the battlefield beside
+14e45f70: en una partida. Primero los <b>españoles</b>: tienen <b>fichas de Guerrilla</b>, que se muestran en la barra sobre el campo de batalla junto a
 
-# say: other counters (hover over one to see it large).
-de82e0bf: demás fichas (pasa el ratón sobre una para verla en grande).
+# say: your card count (hover over one to see it large).
+3db2c47f: tu número de cartas (pasa el ratón sobre una para verla en grande).
 
 # say: The French move first, and have played <b>Probe Center</b>. Before any unit is ordered, the module asks whether you
 d752bb3d: Los franceses mueven primero y han jugado <b>Sondeo centro</b>. Antes de dar una orden a ninguna unidad, el módulo te pregunta si

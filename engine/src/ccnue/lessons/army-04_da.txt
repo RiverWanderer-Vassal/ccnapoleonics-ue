@@ -6,8 +6,8 @@ d582eaf7: Preussen: jernvilje
 # rules: Using the module: Army expansions
 1227c65a: Brug af modulet: hærudvidelser
 
-# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (beside the battlefield, with the other counters). When flags
-2330b1ee: <b>Preussen</b> har <b>jernviljemarkører</b> (ved siden af slagmarken sammen med de andre markører). Når der slås flag
+# say: The <b>Prussians</b> hold <b>Iron Will</b> counters (in the bar above the battlefield, beside your card count). When flags
+c32ebe88: <b>Preussen</b> har <b>jernviljemarkører</b> (i bjælken over slagmarken, ved siden af dit kortantal). Når der slås flag
 
 # say: are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
 d8616eba: mod en preussisk enhed, ignorerer hver brugt markør ét flag mere. Frankrig rykker først: dets

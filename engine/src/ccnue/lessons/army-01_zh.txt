@@ -9,11 +9,11 @@
 # say: Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
 8786a21c: 每个军队扩展都有自己的规则，模块会替你执行：本课程展示它们在对局中
 
-# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
-7972a28a: 出现的位置。先看<b>西班牙</b>：他们持有<b>游击标记</b>，与其他标记一起显示在战场旁
+# say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown in the bar above the battlefield beside
+14e45f70: 出现的位置。先看<b>西班牙</b>：他们持有<b>游击标记</b>，显示在战场上方的栏中
 
-# say: other counters (hover over one to see it large).
-de82e0bf: （将鼠标悬停在标记上可放大查看）。
+# say: your card count (hover over one to see it large).
+3db2c47f: 你的卡牌数旁边（将鼠标悬停在标记上可放大查看）。
 
 # say: The French move first, and have played <b>Probe Center</b>. Before any unit is ordered, the module asks whether you
 d752bb3d: 法军先行动，已打出<b>中央试探</b>。在命令任何部队之前，模块会询问你是否
