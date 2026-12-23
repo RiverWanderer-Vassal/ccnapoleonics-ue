@@ -27,8 +27,8 @@ d66f47db: øverstkommanderende</b>. Hånden er din alene: din underkommandør se
 # say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
 a98dd2b5: Før du deler kortene ud, kan du tale med <b>én</b> chef denne tur, uden at fjenden hører det
 
-# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
-45f8dbd7: (Vejledning for chefer siger hvordan). <b>Besøg…</b> blandt handlingsknapperne noterer, hvem du taler med, så de andre ved,
+# say: Commander's Guide says how). <b>Visit...</b>, at the top of the screen with the card buttons, logs whom you talk with, so the others know
+1a9abda0: (Vejledning for chefer siger hvordan). <b>Besøg…</b> øverst på skærmen ved kortknapperne noterer, hvem du taler med, så de andre ved,
 
 # say: their cards came without a word. Press it and choose your sub-commander.
 c7e4f633: at deres kort kom uden et ord. Tryk på den, og vælg din underkommandør.
@@ -36,14 +36,14 @@ c7e4f633: at deres kort kom uden et ord. Tryk på den, og vælg din underkommand
 # done: The log says you rode to your Corps Commander this turn.
 ff265195: Loggen siger, at du red ud til din korpschef denne tur.
 
-# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
-d182ee43: Del nu kortene ud: knapperne siger, hvilket kort du spiller, og hvilket der går til din underkommandør. Et kort, der giver ordre
+# say: Now hand out the cards: the buttons at the top of the screen say which card you play and which goes to your sub-commander. A card ordering
+6190df89: Del nu kortene ud: knapperne øverst på skærmen siger, hvilket kort du spiller, og hvilket der går til din underkommandør. Et kort, der giver ordre
 
 # say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
 ddbc4884: i flere sektioner på én gang (f.eks. Voldsom rekognoscering), gives aldrig væk: den øverstkommanderende spiller det.
 
-# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
-d9af0850: Tryk på en af de to knapper, <b>Spil …, giv …</b>: det kort, du giver, går til din underkommandør.
+# todo: Press one of the two buttons at the top of the screen, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+69077af1: Tryk på en af de to knapper øverst på skærmen, <b>Spil …, giv …</b>: det kort, du giver, går til din underkommandør.
 
 # done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
 0c81ab85: Loggen siger, hvem der spiller hvilket kort. Hold senere i turen musen over en enhed: den siger, hvis kort der gav den ordre.

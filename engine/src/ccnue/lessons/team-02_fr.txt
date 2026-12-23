@@ -27,8 +27,8 @@ d66f47db: chef</b> français. La main est à vous seul : votre sous-commandant n
 # say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
 a98dd2b5: Avant de distribuer les cartes, vous pouvez parler à <b>un</b> commandant ce tour, hors de portée de l'ennemi (le
 
-# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
-45f8dbd7: Guide du commandant dit comment). <b>Visite…</b>, parmi les boutons d'action, note au journal à qui vous parlez : les autres savent ainsi
+# say: Commander's Guide says how). <b>Visit...</b>, at the top of the screen with the card buttons, logs whom you talk with, so the others know
+1a9abda0: Guide du commandant dit comment). <b>Visite…</b>, en haut de l'écran avec les boutons des cartes, note au journal à qui vous parlez : les autres savent ainsi
 
 # say: their cards came without a word. Press it and choose your sub-commander.
 c7e4f633: que leurs cartes sont arrivées sans un mot. Appuyez dessus et choisissez votre sous-commandant.
@@ -36,14 +36,14 @@ c7e4f633: que leurs cartes sont arrivées sans un mot. Appuyez dessus et choisis
 # done: The log says you rode to your Corps Commander this turn.
 ff265195: Le journal indique que vous vous êtes rendu auprès de votre commandant de corps ce tour.
 
-# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
-d182ee43: Distribuez maintenant les cartes : les boutons disent quelle carte vous jouez et laquelle va à votre sous-commandant. Une carte qui donne des ordres
+# say: Now hand out the cards: the buttons at the top of the screen say which card you play and which goes to your sub-commander. A card ordering
+6190df89: Distribuez maintenant les cartes : les boutons en haut de l'écran disent quelle carte vous jouez et laquelle va à votre sous-commandant. Une carte qui donne des ordres
 
 # say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
 ddbc4884: à plusieurs sections à la fois (Reconnaissance en force, par exemple) n'est jamais donnée : le commandant en chef la joue.
 
-# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
-d9af0850: Appuyez sur l'un des deux boutons <b>Jouer …, donner …</b> : la carte que vous donnez va à votre sous-commandant.
+# todo: Press one of the two buttons at the top of the screen, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+69077af1: Appuyez sur l'un des deux boutons en haut de l'écran <b>Jouer …, donner …</b> : la carte que vous donnez va à votre sous-commandant.
 
 # done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
 0c81ab85: Le journal indique qui joue quelle carte. Survolez une unité plus tard dans le tour : elle indique de qui vient la carte qui lui a donné un ordre.

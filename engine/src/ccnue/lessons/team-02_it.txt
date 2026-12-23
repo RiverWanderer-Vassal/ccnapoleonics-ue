@@ -27,8 +27,8 @@ d66f47db: in capo</b> francese. La mano è solo tua: il tuo sottocomandante vede
 # say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
 a98dd2b5: Prima di distribuire le carte puoi parlare con <b>un solo</b> comandante in questo turno, senza che il nemico senta (la
 
-# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
-45f8dbd7: Guida del comandante spiega come). <b>Visita…</b>, tra i pulsanti delle azioni, registra con chi parli, così gli altri sanno
+# say: Commander's Guide says how). <b>Visit...</b>, at the top of the screen with the card buttons, logs whom you talk with, so the others know
+1a9abda0: Guida del comandante spiega come). <b>Visita…</b>, in alto sullo schermo con i pulsanti delle carte, registra con chi parli, così gli altri sanno
 
 # say: their cards came without a word. Press it and choose your sub-commander.
 c7e4f633: che le loro carte sono arrivate senza una parola. Premilo e scegli il tuo sottocomandante.
@@ -36,14 +36,14 @@ c7e4f633: che le loro carte sono arrivate senza una parola. Premilo e scegli il 
 # done: The log says you rode to your Corps Commander this turn.
 ff265195: Il diario dice che in questo turno hai cavalcato dal tuo comandante di corpo.
 
-# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
-d182ee43: Ora distribuisci le carte: i pulsanti dicono quale carta giochi e quale va al tuo sottocomandante. Una carta che attiva
+# say: Now hand out the cards: the buttons at the top of the screen say which card you play and which goes to your sub-commander. A card ordering
+6190df89: Ora distribuisci le carte: i pulsanti in alto sullo schermo dicono quale carta giochi e quale va al tuo sottocomandante. Una carta che attiva
 
 # say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
 ddbc4884: più settori insieme (Ricognizione in forze, per esempio) non si dà mai via: la gioca il comandante in capo.
 
-# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
-d9af0850: Premi uno dei due pulsanti, <b>Gioca …, dai …</b>: la carta che dai va al tuo sottocomandante.
+# todo: Press one of the two buttons at the top of the screen, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+69077af1: Premi uno dei due pulsanti in alto sullo schermo, <b>Gioca …, dai …</b>: la carta che dai va al tuo sottocomandante.
 
 # done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
 0c81ab85: Il diario dice chi gioca quale carta. Più avanti nel turno, passa il mouse su un'unità: dice quale carta l'ha attivata.

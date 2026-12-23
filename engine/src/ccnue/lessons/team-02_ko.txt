@@ -27,8 +27,8 @@ d66f47db: 사령관</b>입니다. 손패는 당신만의 것으로, 부사령관
 # say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
 a98dd2b5: 카드를 나눠 주기 전에 이번 턴에는 지휘관 <b>한</b> 명과 적이 듣지 못하게 이야기할 수 있습니다(방법은
 
-# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
-45f8dbd7: 지휘관 가이드에 있습니다). 행동 버튼 사이의 <b>방문…</b>은 누구와 이야기하는지 기록하므로, 다른 지휘관은
+# say: Commander's Guide says how). <b>Visit...</b>, at the top of the screen with the card buttons, logs whom you talk with, so the others know
+1a9abda0: 지휘관 가이드에 있습니다). 화면 위쪽 카드 버튼 옆의 <b>방문…</b>은 누구와 이야기하는지 기록하므로, 다른 지휘관은
 
 # say: their cards came without a word. Press it and choose your sub-commander.
 c7e4f633: 아무 말 없이 카드를 받았음을 알게 됩니다. 눌러서 부사령관을 고르십시오.
@@ -36,14 +36,14 @@ c7e4f633: 아무 말 없이 카드를 받았음을 알게 됩니다. 눌러서 �
 # done: The log says you rode to your Corps Commander this turn.
 ff265195: 이번 턴에 당신이 군단장에게 말을 달려 갔다고 기록에 남습니다.
 
-# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
-d182ee43: 이제 카드를 나눠 주십시오. 버튼에 당신이 낼 카드와 부사령관에게 갈 카드가 적혀 있습니다. 여러 구역에
+# say: Now hand out the cards: the buttons at the top of the screen say which card you play and which goes to your sub-commander. A card ordering
+6190df89: 이제 카드를 나눠 주십시오. 화면 위쪽 버튼에 당신이 낼 카드와 부사령관에게 갈 카드가 적혀 있습니다. 여러 구역에
 
 # say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
 ddbc4884: 한꺼번에 명령하는 카드(예: 위력 정찰)는 넘겨주지 않고 총사령관이 냅니다.
 
-# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
-d9af0850: 두 버튼 <b>… 사용, …는 부사령관에게</b> 중 하나를 누르십시오. 넘겨준 카드는 부사령관에게 갑니다.
+# todo: Press one of the two buttons at the top of the screen, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+69077af1: 화면 위쪽의 두 버튼 <b>… 사용, …는 부사령관에게</b> 중 하나를 누르십시오. 넘겨준 카드는 부사령관에게 갑니다.
 
 # done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
 0c81ab85: 누가 어느 카드를 내는지 기록에 남습니다. 턴 중에 부대에 마우스를 올리면 누구의 카드로 명령받았는지 나옵니다.
