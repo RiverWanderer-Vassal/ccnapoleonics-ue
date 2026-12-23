@@ -7,7 +7,7 @@ a5a8f512: Ein Szenario wählen
 f7505ee2: Das Modul benutzen
 
 # say: This is the <b>scenario browser</b>. The list on the left holds every battle, in groups (in the 12 Days trial, the days; <b>Group by</b> above the list changes that).
-6a76df3b: Das ist der <b>Szenario-Browser</b>. Die Liste links enthält alle Schlachten in Gruppen (im Test der 12 Weihnachtstage die Tage; <b>Gruppieren nach</b> über der Liste ändert das).
+6a76df3b: Das ist die <b>Szenarioauswahl</b>. Die Liste links enthält alle Schlachten in Gruppen (im Test der 12 Weihnachtstage die Tage; <b>Gruppieren nach</b> über der Liste ändert das).
 
 # say: Open a group with the small triangle beside its name, and click a battle in it to see it.
 b6d0fd8b: Öffne eine Gruppe mit dem kleinen Dreieck neben ihrem Namen und klicke eine Schlacht darin an, um sie anzusehen.

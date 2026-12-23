@@ -73,4 +73,4 @@ a774d822: i browseren og derefter på <b>Hurtig opsætning…</b>.
 caf89427: Indsend er i menuen Hjælp under Regler og Spørg AI.
 
 # success: Thank you: every report and idea makes the module better. In the 12 Days trial that is the Christmas Eve training done: the <b>12 Days of Christmas</b> window shows what opens next. Otherwise, try the Practice exercises next, or the rules course if you are new to the game.
-c1e6000b: Tak: hver rapport og idé gør modulet bedre. I testen 12 juledage er juleaftenens træning hermed slut: vinduet <b>12 juledage</b> viser, hvad der åbner næste gang. Ellers kan du prøve Øvelser bagefter, eller regelkurset, hvis du er ny i spillet.
+c1e6000b: Tak: hver rapport og idé gør modulet bedre. I testen 12 juledage er juleaftenens træning hermed slut: vinduet <b>Julens 12 dage</b> viser, hvad der åbner næste gang. Ellers kan du prøve Øvelser bagefter, eller regelkurset, hvis du er ny i spillet.

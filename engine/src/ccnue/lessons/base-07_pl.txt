@@ -19,7 +19,7 @@ a917ea41: Twoja jednostka może zignorować 1 flagę, bo jest do niej przyłącz
 0b92efc2: Zignorowana flaga nie ma skutku. Flaga niezignorowana to odwrót: 1 heks za każdą flagę.
 
 # say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
-6ab6c2ac: Twoja jednostka utrzymała swój heks, więc może wyprowadzić <b>kontruderzenie</b>. Naciśnij <b>Odpowiedzieć walką</b>.
+6ab6c2ac: Twoja jednostka utrzymała swój heks, więc może wyprowadzić <b>kontruderzenie</b>. Naciśnij <b>Kontruderzenie</b>.
 
 # done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
 519d552d: Jednostka brytyjska nie miała obok żadnych własnych jednostek ani dowódcy, więc nie mogła zignorować żadnej z wyrzuconych przez ciebie flag.

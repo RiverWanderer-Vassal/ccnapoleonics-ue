@@ -10,7 +10,7 @@ aec81112: Das Modul benutzen: EPIC mit 4 bis 8 Spielern
 9feeef76: EPIC-Schlachten können von einem <b>Team</b> auf jeder Seite gespielt werden: 4, 6 oder 8 Spieler. Dieser Kurs zeigt, was das Modul
 
 # say: does for each seat; it assumes the "EPIC with 2 players" course. Start in the scenario browser: show the EPIC
-2d9ff40b: für jeden Platz tut; er setzt den Kurs „EPIC mit 2 Spielern“ voraus. Beginne im Szenario-Browser: Zeige nur die EPIC-
+2d9ff40b: für jeden Platz tut; er setzt den Kurs „EPIC mit 2 Spielern“ voraus. Beginne in der Szenarioauswahl: Zeige nur die EPIC-
 
 # say: battles only, then click one of them.
 0664b00c: Schlachten an und klicke dann eine davon an.

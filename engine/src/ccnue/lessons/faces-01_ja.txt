@@ -34,7 +34,7 @@ d5da495e: カードの面リストで<b>改訂デザイン</b>を選んでくだ
 613d8728: 設定で選んだ面で始まります。
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
-23591df2: カードの面リストは、「カード」欄の「指揮カードデッキ」リストの下にあります。
+23591df2: カードの面リストは、「カード」欄の「命令カードデッキ」リストの下にあります。
 
 # success: You can play the designer's updated Short Supply in any battle.
 1342cca9: デザイナーによる改訂版の補給不足を、どの戦闘でもプレイできます。

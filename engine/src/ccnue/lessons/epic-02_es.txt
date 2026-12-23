@@ -19,7 +19,7 @@ bb02f52a: Las cartas tácticas y su sección
 bcf52e8a: Carga a la bayoneta va a tu centro. Hacer clic en la propia carta levantada, no en un botón, la devuelve a tu mano.
 
 # say: A Tactic card on the Courier Rack is played the same way. Click <b>Cavalry Charge</b>: it lifts with its section
-828fba79: Una carta táctica del Atril de correos se juega igual. Haz clic en <b>Carga de caballería</b>: se levanta con sus botones
+828fba79: Una carta táctica del atril de correos se juega igual. Haz clic en <b>Carga de caballería</b>: se levanta con sus botones
 
 # say: buttons, only for the sections it may still go to (not the Center: Bayonet Charge has it). Click the
 15a6aa31: de sección, solo para las secciones a las que aún puede ir (no el centro: lo tiene Carga a la bayoneta). Haz clic en el
@@ -49,22 +49,22 @@ c5a5efcb: <b>Terminar movimiento</b>.
 2fb2d9e9: El turno termina, y los austriacos juegan el suyo.
 
 # say: One more way to play: the Courier Rack card may come <b>first</b>. At the start of a turn, click a card on the
-005ed078: Otra forma de jugar: la carta del Atril de correos puede ir <b>primero</b>. Al empezar un turno, haz clic en una carta del
+005ed078: Otra forma de jugar: la carta del atril de correos puede ir <b>primero</b>. Al empezar un turno, haz clic en una carta del
 
 # say: Courier Rack before you touch your hand (a Tactic card shows its section buttons, as before); then play a card
-de335721: Atril de correos antes de tocar tu mano (una carta táctica muestra sus botones de sección, como antes); luego juega una carta
+de335721: atril de correos antes de tocar tu mano (una carta táctica muestra sus botones de sección, como antes); luego juega una carta
 
 # say: from your hand. The module lights only the hand cards that may go with it.
 fd37cae6: de tu mano. El módulo resalta solo las cartas de la mano que pueden acompañarla.
 
 # say: Start this turn again, the other way round: take <b>Cavalry Charge</b> from the Courier Rack first, for your
-0a9a0fe8: Empieza este turno de nuevo, al revés: toma primero <b>Carga de caballería</b> del Atril de correos, para el
+0a9a0fe8: Empieza este turno de nuevo, al revés: toma primero <b>Carga de caballería</b> del atril de correos, para el
 
 # say: <b>Left Flank</b>, then play a card from your hand.
 fcd759f1: <b>Flanco izquierdo</b>, y luego juega una carta de tu mano.
 
 # hint: Click Cavalry Charge on the Courier Rack, then the Left Flank button across its foot.
-6ff14ea5: Haz clic en Carga de caballería en el Atril de correos y luego en el botón Flanco izquierdo, al pie de la carta.
+6ff14ea5: Haz clic en Carga de caballería en el atril de correos y luego en el botón Flanco izquierdo, al pie de la carta.
 
 # hint: Then click a lit card in your hand twice to play it.
 807b95e2: Luego haz clic dos veces en una carta resaltada de tu mano para jugarla.

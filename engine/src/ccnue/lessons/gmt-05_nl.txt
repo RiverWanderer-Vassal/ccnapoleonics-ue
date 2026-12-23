@@ -25,7 +25,7 @@ dc422392: op <b>Eerste slag</b> in je hand: je linie-infanterie vecht eerst.
 0f27e770: Je eenheid gooit eerst; wat er van de cavalerie over is, vecht daarna.
 
 # say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-d29b4a25: Je linie-infanterie raakte de cavalerie, en Uxbridge is erbij: gooi voor hem de <b>Verliescontrole van de leider</b> (de knop, of
+d29b4a25: Je linie-infanterie raakte de cavalerie, en Uxbridge is erbij: gooi voor hem de <b>Verliescontrole van de aanvoerder</b> (de knop, of
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
 ea90442f: klik op de dobbelsteen op de aanvoerder). Speel dan de rest van de Britse aanval uit: de module vraagt alleen wat nodig is, zoals waarheen je eenheid terugtrekt.

@@ -10,7 +10,7 @@ be7e5aa8: Das Modul benutzen: Generals, Marshals & Tacticians
 7297836e: <b>Generals, Marshals &amp; Tacticians</b> bringt einen eigenen Stapel Befehlskarten und einen Stapel <b>Taktikerkarten
 
 # say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
-63513695: </b>mit. Du kannst jede Schlacht damit spielen: Im Szenario-Browser wählt die Liste <b>Befehlskartenstapel</b>. Der
+63513695: </b>mit. Du kannst jede Schlacht damit spielen: In der Szenarioauswahl wählt die Liste <b>Befehlskartenstapel</b>. Der
 
 # say: full deck has 90 cards; the compact one, 75. EPIC and Grand Battles always use it, so this course comes before
 9a4659d2: volle Stapel hat 90 Karten, der kompakte 75. EPIC und Grand Battles verwenden ihn immer, daher kommt dieser Kurs vor
@@ -49,7 +49,7 @@ d61771c1: für ältere Schlachten nimmt das Modul ihn von GMTs Referenzkarte Com
 9ea8536a: Wähle den <b>kompakten</b> Stapel mit 75 Karten, dann drücke <b>Abschließen</b>: Du musst keine Schlacht starten.
 
 # hint: The Command deck list is in the Cards box on the right of the scenario browser.
-1beecea3: Die Liste Befehlskartenstapel steht im Bereich Karten rechts im Szenario-Browser.
+1beecea3: Die Liste Befehlskartenstapel steht im Bereich Karten rechts in der Szenarioauswahl.
 
 # success: You can play any battle with Generals, Marshals &amp; Tacticians.
 2a445076: Du kannst jede Schlacht mit Generals, Marshals &amp; Tacticians spielen.

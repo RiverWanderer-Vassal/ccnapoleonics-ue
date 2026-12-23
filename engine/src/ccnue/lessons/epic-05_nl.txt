@@ -31,7 +31,7 @@ a834e796: hand: de eenheid vormt een carré zonder een bevelkaart op te geven.
 eb8d33ae: zonder te stoppen bij momenten als dit, om een lange slag vlot te houden.)
 
 # say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-343693cc: De dobbelsteen van je carré raakte de cavalerie, en Uxbridge is erbij: gooi voor hem de <b>Verliescontrole van de leider</b> (de knop, of
+343693cc: De dobbelsteen van je carré raakte de cavalerie, en Uxbridge is erbij: gooi voor hem de <b>Verliescontrole van de aanvoerder</b> (de knop, of
 
 # say: click the die on the Leader).
 338bf110: klik op de dobbelsteen op de aanvoerder).

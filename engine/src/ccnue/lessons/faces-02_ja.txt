@@ -28,7 +28,7 @@ d9af389d: カードの面リストで<b>カスタム</b>を選んでください
 a40b568d: <b>カスタム</b>で<b>予備兵力の招集</b>だけにチェックを入れ、<b>終了</b>を押してください。
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
-23591df2: カードの面リストは、「カード」欄の「指揮カードデッキ」リストの下にあります。
+23591df2: カードの面リストは、「カード」欄の「命令カードデッキ」リストの下にあります。
 
 # success: Classic, Updated Design or your own mix: the cards play as their faces say.
 b8829cfb: クラシック、改訂デザイン、自分好みの組み合わせ：カードはその面のとおりにプレイされます。

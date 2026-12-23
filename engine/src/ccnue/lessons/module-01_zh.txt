@@ -25,7 +25,7 @@ f4b03fe1: <b>打开文件</b>打开存档或日志：你之前保存的对局、
 9826942d: <b>对局报告</b>为已结束的对局制作战报：结果、战场图片和战斗经过，随时可以分享。
 
 # say: <b>Learn</b> is where you found this tutorial. It also holds the <b>How to play</b> video. The tutorial has three courses: this one, <b>The base game</b> (the rules, one short lesson at a time) and <b>Practice exercises</b>.
-9aee5bbb: 你正是在<b>学习</b>中找到本教程的。那里还有<b>如何游玩</b>视频。本教程有三门课程：本课程、<b>基础游戏</b>（规则，每次一节短课）和<b>练习</b>。
+9aee5bbb: 你正是在<b>学习</b>中找到本教程的。那里还有<b>如何游玩（视频）</b>。本教程有三门课程：本课程、<b>基础游戏</b>（规则，每次一节短课）和<b>练习</b>。
 
 # say: <b>Quick setup…</b> asks a few questions about how you like to play and sets the module up to suit you; you can run it again at any time. <b>About…</b> has the version, the credits, and where to buy the game.
 cfc2e916: <b>快速设置…</b>询问几个关于你游戏偏好的问题，并据此设置模块；你可以随时再次运行。<b>关于…</b>包含版本、制作人员名单以及游戏的购买途径。

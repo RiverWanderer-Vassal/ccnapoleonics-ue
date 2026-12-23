@@ -25,7 +25,7 @@ dc422392: 手札の<b>先制攻撃</b>をクリックしてください：自分
 0f27e770: 自分のユニットが先に振り、騎兵の残りはそのあとで戦闘します。
 
 # say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-d29b4a25: 戦列歩兵が騎兵に命中させ、Uxbridgeがそこにいます：彼の<b>指揮官の損害チェック</b>を振ってください（ボタンを押すか、
+d29b4a25: 戦列歩兵が騎兵に命中させ、Uxbridgeがそこにいます：彼の<b>指揮官損害判定</b>を振ってください（ボタンを押すか、
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
 ea90442f: 指揮官の上のダイスをクリック）。その後イギリス軍の攻撃の残りを最後まで行ってください：モジュールは、ユニットの退却先など必要なことだけを尋ねます。

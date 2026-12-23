@@ -22,7 +22,7 @@ ac6daea8: <b>逆袭</b>当作对手上回合打出的卡使用，这里是中央
 8b6105fd: 这一课讲的是卡牌，所以按<b>结束移动</b>：射程内没有目标，你的回合随即结束。
 
 # done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
-b91d3e39: 其他指挥卡：<b>统率</b>命令你所有的将领及其附属的部队，这些部队战斗时多掷 1 颗骰子；<b>强行军</b>命令一个区域的步兵，并让其中许多部队移动 2 格后仍可战斗；<b>锐气</b>和<b>集结</b>掷与你指挥值相等数量的骰子：锐气每掷出一个符号命令一个部队，集结则恢复方块。<b>先发制人</b>和<b>补给短缺</b>在特殊时机打出：卡上写明何时使用。
+b91d3e39: 其他命令卡：<b>统率</b>命令你所有的将领及其附属的部队，这些部队战斗时多掷 1 颗骰子；<b>强行军</b>命令一个区域的步兵，并让其中许多部队移动 2 格后仍可战斗；<b>锐气</b>和<b>集结</b>掷与你指挥值相等数量的骰子：锐气每掷出一个符号命令一个部队，集结则恢复方块。<b>先发制人</b>和<b>补给短缺</b>在特殊时机打出：卡上写明何时使用。
 
 # say: Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
 de13e6f4: 打出统率：它命令 Delaborde 以及他所附属的轻步兵。

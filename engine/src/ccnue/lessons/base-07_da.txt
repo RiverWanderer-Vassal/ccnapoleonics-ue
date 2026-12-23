@@ -19,7 +19,7 @@ a917ea41: Din enhed kan ignorere 1 flag, fordi en <b>leder</b> er tilknyttet den
 0b92efc2: Et ignoreret flag har ingen virkning. Et flag, der ikke ignoreres, er et tilbagetog: 1 felt for hvert flag.
 
 # say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
-6ab6c2ac: Din enhed holdt sit felt, så den kan <b>kæmpe tilbage</b>. Tryk på <b>Slå tilbage</b>.
+6ab6c2ac: Din enhed holdt sit felt, så den kan <b>slå tilbage</b>. Tryk på <b>Slå tilbage</b>.
 
 # done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
 519d552d: Den britiske enhed havde ingen venlige enheder ved siden af og ingen leder, så den kunne ikke ignorere nogen af de flag, du slog.

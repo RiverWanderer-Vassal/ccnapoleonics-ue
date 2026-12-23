@@ -22,7 +22,7 @@ c5ddfbd8: linjeinfanteri angriber dit. Tryk på <b>Stå og kæmp</b> for at lade
 6add1a95: Din enhed holder sit felt, og markøren er brugt: tallet ved markørerne falder.
 
 # say: A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
-4016f399: En enhed, der holder sit felt efter en nærkamp, kæmper tilbage: klik på terningen på den franske enhed (eller dens knap).
+4016f399: En enhed, der holder sit felt efter en nærkamp, slår tilbage: klik på terningen på den franske enhed (eller dens knap).
 
 # say: The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
 3cc5e688: Samme angreb igen med nye terninger: kommer der flag, så beslut, om din enhed holder med jernvilje eller trækker sig
