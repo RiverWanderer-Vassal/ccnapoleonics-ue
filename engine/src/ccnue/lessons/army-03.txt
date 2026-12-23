@@ -66,8 +66,8 @@ done: A unit in square battles with fewer dice, but it holds.
 
 try:
 from: pre
-say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
 goal: did RESPOND|SQUARE and did ATTACK|@7,7|* and did ATTACK|@5,7|*
-hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
+hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
 hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 success: Battalion Mass keeps an Austrian hand full while its infantry stands firm.

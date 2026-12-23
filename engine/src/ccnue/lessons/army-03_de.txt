@@ -48,11 +48,11 @@ cc926402: feindliche Kavallerie neben ihr steht: Klicke sie an, und das Modul sa
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: Eine Einheit im Karree kämpft mit weniger Würfeln, aber sie hält stand.
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: Bilde die Bataillonsmasse noch einmal und kämpfe in deinem Zug mit beiden Einheiten im Zentrum gegen die Kavallerie.
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: Bilde die Bataillonsmasse noch einmal. Kämpfe in deinem Zug mit deinen beiden Linieninfanterie-Einheiten im Zentrum gegen die Kavallerie, der im Karree und der anderen (nicht der Artillerie).
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: Drücke Karree bilden, wenn die Kavallerie angreift. Erteile in deinem Zug beiden Einheiten mit Sondierung Zentrum Befehle.
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: Drücke Karree bilden, wenn die Kavallerie angreift. In deinem Zug erteilt Sondierung Zentrum der Einheit im Karree und der anderen Linieninfanterie Befehle.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: Ziehe die andere Linieninfanterie neben die Kavallerie, beende die Bewegung, dann kämpfe mit jeder Einheit gegen die Kavallerie.

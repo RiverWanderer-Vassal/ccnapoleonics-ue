@@ -48,11 +48,11 @@ cc926402: 동안은 안 됩니다. 클릭하면 모듈이 알려 줍니다. <b>�
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: 방진 상태의 부대는 주사위를 더 적게 굴리지만 버팁니다.
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: 다시 대대 밀집 대형을 형성하고, 당신의 턴에 중앙의 두 부대로 기병과 전투하십시오.
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: 다시 대대 밀집 대형을 형성하십시오. 당신의 턴에 중앙의 전열보병 두 부대(방진 상태의 부대와 다른 하나, 포병 아님)로 기병과 전투하십시오.
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: 기병이 돌격하면 방진 형성을 누르십시오. 당신의 턴에는 중앙 탐색으로 두 부대에 명령하십시오.
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: 기병이 돌격하면 방진 형성을 누르십시오. 당신의 턴에는 중앙 탐색으로 방진 상태의 부대와 다른 전열보병에 명령하십시오.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: 다른 전열보병을 기병 옆으로 옮기고 이동을 끝낸 다음, 각 부대로 기병과 전투하십시오.

@@ -48,11 +48,11 @@ cc926402: la cavalleria nemica le è accanto: fai clic su di essa, e il modulo t
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: Un'unità in quadrato combatte con meno dadi, ma tiene.
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: Forma di nuovo la Massa di battaglione e, nel tuo turno, combatti la cavalleria con entrambe le tue unità del centro.
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: Forma di nuovo la Massa di battaglione. Nel tuo turno, combatti la cavalleria con le tue due unità di fanteria di linea del centro, quella in quadrato e l'altra (non l'artiglieria).
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: Premi Formare il quadrato quando la cavalleria carica. Nel tuo turno, attiva entrambe le unità con Scaramuccia al centro.
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: Premi Formare il quadrato quando la cavalleria carica. Nel tuo turno, Scaramuccia al centro attiva l'unità in quadrato e l'altra fanteria di linea.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: Muovi l'altra fanteria di linea accanto alla cavalleria, termina il movimento, poi combatti la cavalleria con ogni unità.

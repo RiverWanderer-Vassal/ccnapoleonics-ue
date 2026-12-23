@@ -48,11 +48,11 @@ cc926402: haya caballería enemiga adyacente: haz clic en ella y el módulo te l
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: Una unidad en cuadro combate con menos dados, pero aguanta.
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: Vuelve a formar la Masa de batallón y, en tu turno, combate contra la caballería con tus dos unidades del centro.
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: Vuelve a formar la Masa de batallón. En tu turno, combate contra la caballería con tus dos unidades de infantería de línea del centro, la que está en cuadro y la otra (no la artillería).
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: Pulsa Formar cuadro cuando cargue la caballería. En tu turno, da una orden a ambas unidades con Sondeo centro.
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: Pulsa Formar cuadro cuando cargue la caballería. En tu turno, Sondeo centro da una orden a la unidad en cuadro y a la otra infantería de línea.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: Mueve la otra infantería de línea junto a la caballería, termina el movimiento y combate contra la caballería con cada unidad.

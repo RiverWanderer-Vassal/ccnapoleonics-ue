@@ -48,11 +48,11 @@ cc926402: obok stoi kawaleria wroga: kliknij ją, a moduł to powie. Naciśnij <
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: Jednostka w czworoboku walczy mniejszą liczbą kości, ale trwa.
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: Znów utwórz Masę batalionową, a w swojej turze walcz z kawalerią obiema jednostkami z centrum.
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: Znów utwórz Masę batalionową. W swojej turze walcz z kawalerią dwiema jednostkami piechoty liniowej z centrum: tą w czworoboku i drugą (nie artylerią).
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: Naciśnij Sformuj czworobok, gdy kawaleria szarżuje. W swojej turze wydaj rozkaz obu jednostkom kartą Sondowanie w centrum.
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: Naciśnij Sformuj czworobok, gdy kawaleria szarżuje. W swojej turze Sondowanie w centrum wydaje rozkaz jednostce w czworoboku i drugiej piechocie liniowej.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: Przesuń drugą piechotę liniową obok kawalerii, zakończ ruch, a potem walcz z kawalerią każdą jednostką.

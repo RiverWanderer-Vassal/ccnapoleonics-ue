@@ -48,11 +48,11 @@ cc926402: 不行：点击它，模块会告诉你。按<b>结束移动</b>，然
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: 方阵中的部队战斗时骰子更少，但它守得住。
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: 再次结成营密集阵，并在你的回合用中央的两个部队与骑兵战斗。
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: 再次结成营密集阵。在你的回合，用中央的两个战列步兵部队与骑兵战斗：方阵中的那个和另一个（不是炮兵）。
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: 骑兵冲锋时按结成方阵。在你的回合，用中央试探命令两个部队。
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: 骑兵冲锋时按结成方阵。在你的回合，中央试探命令方阵中的部队和另一个战列步兵。
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: 把另一个战列步兵移到骑兵旁，结束移动，然后用每个部队与骑兵战斗。

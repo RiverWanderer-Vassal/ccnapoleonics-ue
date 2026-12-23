@@ -1,12 +1,13 @@
 Next build - Lessons a battle asks for; Suvorov at Austerlitz; Battalion Mass lesson
 - 12 Days: a battle that asks for one lesson (Day 1 asks for the robust squares lesson) now opens that lesson; "Take
-  the lessons" started the first lesson of all, one already done (#ccnue, Marc, Maida). With two or more it was right.
+  the lessons" started the first lesson of all, one already done (#ccnue, Maida). With two or more it was right.
 - A battle no longer asks for a lesson the lessons list already ticks as done (the service's record counts too).
 - Community rules: the Russian Suvorov army is offered wherever the Russians field infantry it changes, Guard Light
   Infantry and Guard Grenadiers too: Austerlitz (Russian Guardsmen) did not offer it (#ccnue, Allan).
 - The Austrians: Battalion Mass lesson says where the counter goes: on the unit, in place of a Square marker, with no
   card on the Square Track (it said the counter stood on the Square Track, so the track's markers seemed stuck; #ccnue,
-  Allan). All 10 translations updated.
+  Allan). Its Try it yourself names the two units to battle with: the unit in square and the other Center Line
+  Infantry, not the artillery (#ccnue, Allan). All 10 translations updated.
 
 Next build - tutorial windows open at a size that fits, and keep the size you give them
 - Tutorial: a lesson with a battlefield now opens filling the screen's room (never bigger), so the board, and the words

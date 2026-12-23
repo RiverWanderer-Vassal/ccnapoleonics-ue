@@ -48,11 +48,11 @@ cc926402: fjendtligt kavaleri står ved siden af den: klik på den, så siger mo
 # done: A unit in square battles with fewer dice, but it holds.
 6043ad39: En enhed i karré kæmper med færre terninger, men den holder.
 
-# say: Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
-11c0938d: Dan bataljonsmasse igen, og kæmp i din tur mod kavaleriet med begge dine enheder i centrum.
+# say: Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
+7deb3155: Dan bataljonsmasse igen. Kæmp i din tur mod kavaleriet med dine to linjeinfanterienheder i centrum, den i karré og den anden (ikke artilleriet).
 
-# hint: Press Form square when the cavalry charges. On your turn, order both units with Probe Center.
-8e471553: Tryk på Dan karré, når kavaleriet angriber. Giv i din tur ordre til begge enheder med Sondering centrum.
+# hint: Press Form square when the cavalry charges. On your turn, Probe Center orders the unit in square and the other Line Infantry.
+0f5a53ac: Tryk på Dan karré, når kavaleriet angriber. I din tur giver Sondering centrum ordre til enheden i karré og det andet linjeinfanteri.
 
 # hint: Move the other Line Infantry next to the cavalry, finish movement, then battle the cavalry with each unit.
 3d14d435: Ryk det andet linjeinfanteri hen ved siden af kavaleriet, afslut bevægelsen, og kæmp så mod kavaleriet med hver enhed.
