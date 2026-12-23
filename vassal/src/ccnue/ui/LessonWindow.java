@@ -133,20 +133,96 @@ public final class LessonWindow implements Controller {
     win.addWindowListener(new java.awt.event.WindowAdapter() {
       @Override public void windowClosed(java.awt.event.WindowEvent e) { if (nextWatch != null) nextWatch.stop(); if (unlisten != null) unlisten.run(); unlisten = null; Coach.clear(); }
     });
-    JPanel root = new JPanel(new BorderLayout()); if (panel != null) root.add(panel, BorderLayout.CENTER); root.add(coach, BorderLayout.EAST);
+    // with no battlefield the coach is the whole window, so a coach dragged wider gives its text the room (an empty grey
+    // area beside a narrow column before: Mark, 23 Dec 2026)
+    JPanel root = new JPanel(new BorderLayout()); if (panel != null) { root.add(panel, BorderLayout.CENTER); root.add(coach, BorderLayout.EAST); } else root.add(coach, BorderLayout.CENTER);
     win.setContentPane(root);
-    Rectangle scr = owner != null ? owner.getGraphicsConfiguration().getBounds() : new Rectangle(0, 0, 1440, 875);
     if (panel == null) {
-      // the module course: a narrow coach at the screen's right edge, kept in front, the module's windows beside it
+      // the module course: a narrow coach, kept in front, the module's windows beside it
       coach.setPreferredSize(new Dimension(330, 560));
       win.setAlwaysOnTop(true); win.setFocusableWindowState(true);
-      win.setSize(340, Math.min(620, scr.height - 80));
-      win.setLocation(scr.x + scr.width - win.getWidth() - 12, scr.y + 60);
       Coach.coachWindow = win;
-    } else {
-      win.setSize(Math.min(1440, scr.width - 40), Math.min(875, scr.height - 60)); win.setLocationRelativeTo(owner);
     }
     refresh();
+    place(owner, coach);
+  }
+
+  /** Where each kind of lesson window was left ("board" with a battlefield, "coach" without), "x,y,w,h": kept for each set
+   *  of screens with the module's other layouts (ScreenLayoutsCcn), apart from Vassal's settings. */
+  public static final String NODE = "ccnue/lessonWindows";
+  /** The bounds the window opened with: kept on closing only when the player moved or resized it. */
+  Rectangle opened;
+
+  /**
+   * The window's size and place as it opens, never changed by the steps after (Marc Gliddon, alpha, 23 Dec 2026, issue
+   * 165: "I always need to resize them to comfortably see all the text (in particular on cards and units on map)"; Mark:
+   * open at a size that fits, never bigger than the screen, and remember the size dragged to). As the player last left
+   * this kind of window on these screens; else a battlefield lesson takes the screen's room (the board, and the words on
+   * its cards and units, grow with it), and the coach on its own is a narrow column at the screen's right edge, tall
+   * enough for the longest step of this lesson in the player's language (so no step needs scrolling, and the window does
+   * not jump from step to step). Always within the screen.
+   */
+  void place(Window owner, JPanel coach) {
+    GraphicsConfiguration gc = owner != null ? owner.getGraphicsConfiguration() : GraphicsEnvironment.isHeadless() ? null : GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDefaultConfiguration();
+    Rectangle scr = gc != null ? gc.getBounds() : new Rectangle(0, 0, 1440, 875);
+    if (gc != null) { Insets i = Toolkit.getDefaultToolkit().getScreenInsets(gc); scr = new Rectangle(scr.x + i.left, scr.y + i.top, scr.width - i.left - i.right, scr.height - i.top - i.bottom); }
+    boolean board = panel != null;
+    Rectangle kept = kept(board ? "board" : "coach");
+    Rectangle r;
+    if (board) {
+      r = kept != null ? kept : new Rectangle(scr.x, scr.y, scr.width, scr.height);
+    } else {
+      // the room the text needs: the coach laid out at its width, with the tallest step's text in place of this one's
+      int cw = kept != null ? kept.width : 340, ch = 620;
+      win.setSize(cw, ch); win.addNotify(); win.validate();   // laid out as it will show (a window without its peer is not)
+      Container vp = text.getParent();
+      int tw = vp != null && vp.getWidth() > 0 ? vp.getWidth() : 300, now = vp != null && vp.getHeight() > 0 ? vp.getHeight() : 300;
+      int need = ch - now + tallestText(tw) + 72;   // 72: the buttons a try adds (Hint, Try again)
+      int h = Math.max(kept != null ? kept.height : 0, Math.max(420, need));
+      r = kept != null ? new Rectangle(kept.x, kept.y, kept.width, h) : new Rectangle(scr.x + scr.width - 340 - 12, scr.y + 60, 340, h);
+    }
+    r = within(r, scr);
+    win.setBounds(r); opened = new Rectangle(r);
+    win.addWindowListener(new java.awt.event.WindowAdapter() {
+      @Override public void windowClosed(java.awt.event.WindowEvent e) { keep(board ? "board" : "coach"); }
+    });
+  }
+  /** {@code r} moved and shrunk to lie within {@code scr}. */
+  static Rectangle within(Rectangle r, Rectangle scr) {
+    int w = Math.min(r.width, scr.width), h = Math.min(r.height, scr.height);
+    int x = Math.max(scr.x, Math.min(r.x, scr.x + scr.width - w)), y = Math.max(scr.y, Math.min(r.y, scr.y + scr.height - h));
+    return new Rectangle(x, y, w, h);
+  }
+  /** The tallest text of this lesson's steps and its try at the text's width {@code w}, in the language the lesson shows. */
+  int tallestText(int w) {
+    JEditorPane p = new JEditorPane("text/html", ""); p.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE); p.setFont(text.getFont());
+    int max = 0; String open = "<html><body style='font-family:sans-serif;font-size:13px'>", end = "</body></html>";
+    List<String> bodies = new ArrayList<>();
+    for (Lesson.Step st : lg.lesson.steps) {
+      bodies.add(st.say + "<p><b>" + st.todo + "</b></p>"); bodies.add(st.say + "<p><b>" + st.done + "</b></p>");
+    }
+    if (lg.lesson.tryIt != null) bodies.add(lg.lesson.tryIt.say + "<p><b>" + lg.lesson.tryIt.success + "</b></p><p>" + I18n.t("ui.lessons.notThisTime") + "</p>");
+    for (String b : bodies) { p.setText(open + b + end); p.setSize(w, Short.MAX_VALUE); max = Math.max(max, p.getPreferredSize().height); }
+    return max;
+  }
+  /** The bounds this kind of window was left with on these screens, or null (none kept, or no longer on a screen). */
+  static Rectangle kept(String kind) {
+    try {
+      String v = java.util.prefs.Preferences.userRoot().node(NODE).get(kind, null); if (v == null) return null;
+      String[] q = v.split(","); Rectangle r = new Rectangle(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]));
+      if (GraphicsEnvironment.isHeadless() || r.width < 200 || r.height < 200) return null;
+      for (GraphicsDevice d : GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()) {
+        Rectangle i = d.getDefaultConfiguration().getBounds().intersection(r);
+        if (!i.isEmpty() && i.width >= 120 && i.height >= 80) return r;
+      }
+    } catch (RuntimeException ignored) { }
+    return null;
+  }
+  /** Keeps the window's bounds for its kind, when the player moved or resized it. */
+  void keep(String kind) {
+    Rectangle r = win.getBounds();
+    if (opened == null || r.equals(opened) || r.width < 200 || r.height < 200) return;
+    java.util.prefs.Preferences.userRoot().node(NODE).put(kind, r.x + "," + r.y + "," + r.width + "," + r.height);
   }
   public void show() { ccue.ui.OneWindow.track("ccn.lesson", win); win.setVisible(true); }
 

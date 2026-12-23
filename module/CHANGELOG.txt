@@ -1,3 +1,13 @@
+Next build - tutorial windows open at a size that fits, and keep the size you give them
+- Tutorial: a lesson with a battlefield now opens filling the screen's room (never bigger), so the board, and the words
+  on its cards and units, are as big as the screen allows (Marc Gliddon, alpha, issue 165: "I always need to resize them
+  to comfortably see all the text"). A "Using the module" lesson's coach opens as a column at the screen's right edge,
+  tall enough for its longest step in your language, so no step needs scrolling.
+- Both stay resizable, never change size from step to step, and the size and place you leave them at comes back for
+  the next lesson of the same kind, kept for each set of screens with the module's other layouts. Restore default
+  settings forgets it. No Maximise button (Mark).
+- A coach dragged wider gives its text the room, rather than an empty area beside a narrow column.
+
 0.1.500 (23 Dec 2026) - Community rules confirmed at the start; a lesson's window close button
 - Scenario browser: 0.1.499's two Community search changes are taken back (Mark: "it is confusing. just have community
   ticked by default"): a search for a code follows Include community scenarios like any other search, and the 12 Days

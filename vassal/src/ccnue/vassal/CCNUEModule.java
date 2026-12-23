@@ -2542,6 +2542,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       b.addActionListener(e -> {
         for (Object[] d : restorable) ((VASSAL.configure.Configurer) d[0]).setValue(d[1]);
         ccue.ui.ScreenLayouts.forget();   // the layouts kept for each set of screens too (core v0.49.0)
+        try { java.util.prefs.Preferences.userRoot().node(ccnue.ui.LessonWindow.NODE).clear(); } catch (Exception ignored) { }   // and the lesson windows' sizes
         done.setText(I18n.t("ui.prefs.restored"));
       });
       p.setOpaque(false); p.add(b); p.add(done);

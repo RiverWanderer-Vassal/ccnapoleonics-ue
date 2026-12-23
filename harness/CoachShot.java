@@ -28,6 +28,7 @@ public final class CoachShot {
   public static void main(String[] a) throws Exception {
     out = a.length > 0 ? a[0] : "build/coach"; new File(out).mkdirs();
     Standalone.setArt(System.getProperty("ccnue.art", "art"));
+    java.util.prefs.Preferences.userRoot().node(LessonWindow.NODE).clear();   // the coach where it opens of itself, not where another check left it
     robot = new Robot(); robot.setAutoDelay(40);
     Map<String, Lesson> by = new HashMap<>(); for (Lesson l : LessonGame.library()) by.put(l.id, l);
 
