@@ -13,7 +13,7 @@ e026c82e: Cómo usar el módulo: Grand Battles
 d3870a4d: las elige antes de empezar la partida, y el registro lo indica al principio. Vuelves a ser el <b>comandante de cuerpo
 
 # say: Commander</b>, and this turn the Commander in Chief gave you <b>Scout Center</b> from the Courier Rack.
-c3094519: del centro</b> francés, y este turno el comandante en jefe te ha dado <b>Exploración centro</b> del Atril de correos.
+c3094519: del centro</b> francés, y este turno el comandante en jefe te ha dado <b>Exploración centro</b> del atril de correos.
 
 # say: Under the first edition you may play one of <b>your own</b> cards in its place; his card is then discarded. Or keep
 5e16eda9: Con la primera edición puedes jugar una de <b>tus propias</b> cartas en su lugar; su carta se descarta entonces. O conserva

@@ -10,7 +10,7 @@ be7e5aa8: 使用模块：Generals, Marshals & Tacticians
 7297836e: <b>Generals, Marshals &amp; Tacticians</b>带来一套自己的命令卡和一套<b>战术家
 
 # say: cards</b>. Any battle can be played with them: in the scenario browser, the <b>Command deck</b> list chooses. The
-63513695: 卡</b>。任何战役都可以用它们来玩：在剧本选择中，由<b>指挥卡牌堆</b>列表决定。
+63513695: 卡</b>。任何战役都可以用它们来玩：在剧本选择中，由<b>命令卡牌堆</b>列表决定。
 
 # say: full deck has 90 cards; the compact one, 75. EPIC and Grand Battles always use it, so this course comes before
 9a4659d2: 完整牌堆有 90 张卡；精简牌堆有 75 张。EPIC 和 Grand Battles 总是使用它，所以本课程排在
@@ -19,7 +19,7 @@ be7e5aa8: 使用模块：Generals, Marshals & Tacticians
 65f3ffec: 它们的课程之前。
 
 # todo: Open the <b>Command deck</b> list and choose <b>Generals, Marshals &amp; Tacticians</b>.
-ed4d1db4: 打开<b>指挥卡牌堆</b>列表，选择<b>Generals, Marshals &amp; Tacticians</b>。
+ed4d1db4: 打开<b>命令卡牌堆</b>列表，选择<b>Generals, Marshals &amp; Tacticians</b>。
 
 # done: Hover over the list for a reminder of what the deck brings.
 f7393266: 将鼠标悬停在列表上，可查看该牌堆带来的内容。
@@ -49,7 +49,7 @@ d61771c1: 较早的战役则由模块从 GMT 的统帅战术家等级参考卡�
 9ea8536a: 选择 75 张的<b>精简</b>牌堆，然后按<b>完成</b>：不需要开始战役。
 
 # hint: The Command deck list is in the Cards box on the right of the scenario browser.
-1beecea3: 指挥卡牌堆列表在剧本选择右侧的卡牌栏中。
+1beecea3: 命令卡牌堆列表在剧本选择右侧的卡牌栏中。
 
 # success: You can play any battle with Generals, Marshals &amp; Tacticians.
 2a445076: 你可以用 Generals, Marshals &amp; Tacticians 进行任何战役。

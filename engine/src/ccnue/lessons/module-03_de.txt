@@ -10,7 +10,7 @@ f7505ee2: Das Modul benutzen
 9787ee3d: Das Modul kennt die Regeln, also kann es so viel oder so wenig der Arbeit übernehmen, wie du willst. Du wählst eine <b>Spielstufe</b>:
 
 # say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
-f43fe10a: <b>Selbst Hand anlegen</b>: Du machst jeden Schritt selbst; das Modul verhindert nur, was die Regeln verbieten. <b>Standard</b>: Das Modul erledigt die offensichtliche Buchführung, etwa Treffer und Rückzüge mit nur einem möglichen Weg. <b>Unterstützt</b> und <b>Vollautomatisch</b>: Mehr Routine wird dir abgenommen, sodass das Spiel im Tempo deiner Entscheidungen läuft.
+28ed4187: <b>Selbst Hand anlegen</b>: Du machst jeden Schritt selbst; das Modul verhindert nur, was die Regeln verbieten. <b>Standard</b>: Das Modul erledigt die offensichtliche Buchführung, etwa Treffer und Rückzüge mit nur einem möglichen Weg. <b>Vollautomatisch</b>: Mehr Routine wird dir abgenommen, sodass das Spiel im Tempo deiner Entscheidungen läuft.
 
 # say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 6f826df6: Außerdem gibt es <b>Manuell</b>: Die Regelprüfung ist aus, und du spielst wie am Tisch, per Ziehen und Ablegen und über die Rechtsklick-Menüs.

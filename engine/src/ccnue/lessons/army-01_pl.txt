@@ -1,7 +1,7 @@
 # Lesson army-01 in pl: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: The Spanish: Guerrilla counters
-3bd045d6: Hiszpanie: żetony partyzanckie
+3bd045d6: Hiszpanie: żetony Partyzantki
 
 # rules: Using the module: Army expansions
 1227c65a: Korzystanie z modułu: Dodatki armii
@@ -10,7 +10,7 @@
 8786a21c: Każdy dodatek armii wnosi własne zasady, a moduł je za ciebie stosuje: ten kurs pokazuje, gdzie pojawiają się
 
 # say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
-7972a28a: w grze. Najpierw <b>Hiszpania</b>: Hiszpanie mają <b>żetony partyzanckie</b>, pokazane obok pola bitwy razem z
+7972a28a: w grze. Najpierw <b>Hiszpania</b>: Hiszpanie mają <b>żetony Partyzantki</b>, pokazane obok pola bitwy razem z
 
 # say: other counters (hover over one to see it large).
 de82e0bf: innymi żetonami (najedź na jeden, by zobaczyć go w powiększeniu).
@@ -19,7 +19,7 @@ de82e0bf: innymi żetonami (najedź na jeden, by zobaczyć go w powiększeniu).
 d752bb3d: Francuzi ruszają pierwsi i zagrali <b>Sondowanie w centrum</b>. Zanim jakakolwiek jednostka dostanie rozkaz, moduł pyta, czy
 
 # say: answer it with a Guerrilla counter. Press <b>Guerrilla Action</b>. (<b>Let it pass</b> keeps the counter.)
-bb6a8b98: odpowiesz na to żetonem partyzanckim. Naciśnij <b>Akcja partyzancka</b>. (<b>Przepuść</b> zachowuje żeton.)
+bb6a8b98: odpowiesz na to żetonem Partyzantki. Naciśnij <b>Akcja partyzancka</b>. (<b>Przepuść</b> zachowuje żeton.)
 
 # done: The French roll 1 die against it: a sabre foils the Guerrilla Action and the card is carried out; anything else
 6fb37d60: Francuzi rzucają przeciw niej 1 kością: szabla udaremnia akcję partyzancką i karta zostaje wykonana; każdy inny wynik
@@ -37,7 +37,7 @@ b5b577d4: <b>piechocie lekkiej</b> na lewym skrzydle i naciśnij <b>Zakończ roz
 7fc04d73: Jeśli chcesz, przesuń piechotę lekką naprzód, a potem zakończ ruch i walkę.
 
 # say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
-a862f514: Hiszpańska karta <b>Zwiad</b> może wziąć nowy żeton partyzancki: wtedy dobierasz do wyboru jedną kartę rozkazu zamiast
+a862f514: Hiszpańska karta <b>Zwiad</b> może wziąć nowy żeton Partyzantki: wtedy dobierasz do wyboru jedną kartę rozkazu zamiast
 
 # say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
 c1aaa645: dwóch. Naciśnij <b>Akcja partyzancka</b>, by wziąć żeton. (<b>Dobierz dwie karty</b> to zwykły Zwiad.)
@@ -49,7 +49,7 @@ ec550ccc: Znów masz dwa żetony: tak podaje dziennik bitwy.
 e849d148: Francuzi zagrali następną kartę, a moduł znów pyta: odpowiedz, jak chcesz.
 
 # say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
-b867a5ba: Zacznij od nowa i tym razem przepuść francuską kartę. Potem zablokuj następną francuską kartę żetonem partyzanckim.
+b867a5ba: Zacznij od nowa i tym razem przepuść francuską kartę. Potem zablokuj następną francuską kartę żetonem Partyzantki.
 
 # hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
 c1e8a4a5: Moduł pyta po każdej zagranej francuskiej karcie: naciśnij Akcja partyzancka albo Przepuść.

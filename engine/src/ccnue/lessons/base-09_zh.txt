@@ -16,7 +16,7 @@
 f6566037: 该部队至少失去了 1 个方块，因此它的将领必须进行<b>将领伤亡检定</b>。
 
 # say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
-133477d5: 由攻击方掷检定骰。按<b>指挥官伤亡检定</b>：只有每颗骰子都显示军刀时，将领才会阵亡。
+133477d5: 由攻击方掷检定骰。按<b>将领伤亡检定</b>：只有每颗骰子都显示军刀时，将领才会阵亡。
 
 # done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
 7844a3cb: 消灭一名敌方将领能让你获得一面胜利旗，与消灭一个部队相同。

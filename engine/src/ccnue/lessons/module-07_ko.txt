@@ -10,10 +10,10 @@ f7505ee2: 모듈 사용법
 c7a4f6be: 탁자에서 찾아볼 만한 것은 모두 모듈 안에 있습니다. 화면 위쪽(Mac에서는 메뉴 막대)의 <b>Help</b> 메뉴에 <b>규칙</b>이 있습니다. GMT 규칙서, EPIC과 Grand Battles 규칙 등입니다.
 
 # say: Open <b>Help › Rules</b> and choose any rule book.
-336298ee: <b>Help › 규칙</b>을 열고 아무 규칙서나 고르세요.
+336298ee: <b>도움말 › 규칙</b>을 열고 아무 규칙서나 고르세요.
 
 # todo: In the menu bar, choose <b>Help › Rules</b>, then any rule book.
-8c78c27b: 메뉴 막대에서 <b>Help › 규칙</b>을 고른 다음 아무 규칙서나 고르세요.
+8c78c27b: 메뉴 막대에서 <b>도움말 › 규칙</b>을 고른 다음 아무 규칙서나 고르세요.
 
 # done: The rule books open beside the game, so you can keep playing while you read.
 8c769405: 규칙서는 게임 옆에 열리므로 읽으면서 계속 플레이할 수 있습니다.
@@ -22,7 +22,7 @@ c7a4f6be: 탁자에서 찾아볼 만한 것은 모두 모듈 안에 있습니다
 934cf52d: <b>플레이어 보조 자료</b>(역시 Help 메뉴)는 참조 카드입니다. 각 군대의 부대, 지형 효과표, 전투표가 있습니다. 열어 보세요.
 
 # todo: In the menu bar, choose <b>Help › Player Aids</b>.
-717023af: 메뉴 막대에서 <b>Help › 플레이어 보조 자료</b>를 고르세요.
+717023af: 메뉴 막대에서 <b>도움말 › 플레이어 보조 자료</b>를 고르세요.
 
 # done: In a game, the pop-ups on the battlefield show the same facts for the unit or hex under the pointer.
 bbfb8b45: 게임 중에는 전장의 팝업이 포인터 아래 부대나 헥스에 대해 같은 정보를 보여 줍니다.

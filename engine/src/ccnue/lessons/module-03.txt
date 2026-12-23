@@ -8,7 +8,7 @@ where: module
 step:
 open: front
 say: The module knows the rules, so it can do as much or as little of the work as you like. You choose a <b>play level</b>:
-say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
+say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
 say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 
 step:

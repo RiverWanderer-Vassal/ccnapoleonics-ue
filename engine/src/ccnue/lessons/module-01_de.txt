@@ -13,7 +13,7 @@ f7505ee2: Das Modul benutzen
 2aa5a859: Dieser Coach bleibt am rechten Bildschirmrand. Ein Schritt, der dich um etwas bittet, geht von selbst weiter, sobald du es getan hast; sonst drücke <b>Weiter</b>. Der Teil des Moduls, um den es in einem Schritt geht, ist blau umrandet.
 
 # say: <b>Browse scenarios</b> opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
-28796680: <b>Szenarien durchsehen</b> öffnet den Szenario-Browser: jede Schlacht des Moduls, mit einer Vorschau ihres Schlachtfelds, ihren Sonderregeln und den Optionen, sie zu spielen. Die nächste Lektion führt dich hindurch.
+28796680: <b>Szenarien durchsehen</b> öffnet die Szenarioauswahl: jede Schlacht des Moduls, mit einer Vorschau ihres Schlachtfelds, ihren Sonderregeln und den Optionen, sie zu spielen. Die nächste Lektion führt dich hindurch.
 
 # say: <b>Join a game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
 db5fe841: <b>Einem Spiel beitreten</b> bringt dich auf den Vassal-Server, um online gegen jemanden zu spielen: Such dir einen Spielraum, nimm einen Platz ein, und die Schlacht wird für euch beide aufgebaut.

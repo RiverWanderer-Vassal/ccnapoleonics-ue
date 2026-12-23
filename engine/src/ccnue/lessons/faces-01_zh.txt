@@ -34,7 +34,7 @@ d5da495e: 在卡面列表中选择<b>更新设计</b>。
 613d8728: 设置中的卡面。
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
-23591df2: 卡面列表在卡牌栏中，位于指挥卡牌堆列表下方。
+23591df2: 卡面列表在卡牌栏中，位于命令卡牌堆列表下方。
 
 # success: You can play the designer's updated Short Supply in any battle.
 1342cca9: 你可以在任何战役中使用设计者更新的补给短缺。

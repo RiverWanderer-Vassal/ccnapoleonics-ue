@@ -19,7 +19,7 @@ f7505ee2: モジュールの使い方
 db5fe841: <b>ゲームに参加</b>はVassalのサーバーに移り、オンラインで誰かと対戦します：ゲームルームを見つけて席に着けば、二人のための戦闘が準備されます。
 
 # say: <b>Open a file</b> opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
-f4b03fe1: <b>ファイルを開く</b>は保存したゲームやログを開きます：以前に保存したゲーム、メールで届いた手番、手順を追って再生する終了済みのゲームなどです。
+f4b03fe1: <b>ファイルを開く</b>は保存したゲームやログを開きます：以前に保存したゲーム、メールで届いたターン、手順を追って再生する終了済みのゲームなどです。
 
 # say: <b>Report a game</b> makes a battle report of a finished game: the result, a picture of the battlefield and the story of the battle, ready to share.
 9826942d: <b>ゲームのレポート</b>は終了したゲームの戦闘レポートを作ります：結果、戦場の画像、戦闘の経過がまとまり、すぐに共有できます。

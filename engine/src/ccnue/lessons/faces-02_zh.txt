@@ -28,7 +28,7 @@ d9af389d: 在卡面列表中选择<b>自定义</b>。
 a40b568d: 选择<b>自定义</b>后，只勾选<b>召唤预备队</b>，然后按<b>完成</b>。
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
-23591df2: 卡面列表在卡牌栏中，位于指挥卡牌堆列表下方。
+23591df2: 卡面列表在卡牌栏中，位于命令卡牌堆列表下方。
 
 # success: Classic, Updated Design or your own mix: the cards play as their faces say.
 b8829cfb: 经典、更新设计或你自己的组合：卡牌按其卡面所写执行。

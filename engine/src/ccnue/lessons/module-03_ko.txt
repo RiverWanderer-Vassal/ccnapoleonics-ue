@@ -10,7 +10,7 @@ f7505ee2: 모듈 사용법
 9787ee3d: 모듈은 규칙을 알고 있으므로 원하는 만큼 일을 많이 또는 적게 맡을 수 있습니다. <b>플레이 수준</b>을 고르세요.
 
 # say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
-f43fe10a: <b>직접 조작</b>: 모든 단계를 직접 하고, 모듈은 규칙이 금지하는 것만 막습니다. <b>표준</b>: 모듈이 명중이나 갈 곳이 하나뿐인 후퇴 같은 뻔한 처리를 합니다. <b>보조</b>와 <b>완전 자동</b>: 더 많은 반복 작업을 대신 해 주므로 게임이 당신의 결정 속도로 진행됩니다.
+28ed4187: <b>직접 조작</b>: 모든 단계를 직접 하고, 모듈은 규칙이 금지하는 것만 막습니다. <b>표준</b>: 모듈이 명중이나 갈 곳이 하나뿐인 후퇴 같은 뻔한 처리를 합니다. <b>완전 자동</b>: 더 많은 반복 작업을 대신 해 주므로 게임이 당신의 결정 속도로 진행됩니다.
 
 # say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 6f826df6: <b>수동</b>도 있습니다. 규칙 검사가 꺼지고, 탁자에서처럼 끌어서 놓기와 오른쪽 클릭 메뉴로 플레이합니다.

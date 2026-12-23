@@ -25,7 +25,7 @@ c044f1d9: partida estándar. Pasa el ratón sobre una carta para leerla.
 fa8c683b: En medio, el <b>Atril de correos</b>: cartas de mando boca arriba, compartidas por ambos jugadores. Cada turno juegas
 
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
-069880d6: <b>dos</b> cartas, una de tu mano y otra del Atril de correos.
+069880d6: <b>dos</b> cartas, una de tu mano y otra del atril de correos.
 
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Empieza por tu mano: haz clic en <b>Sondeo flanco izquierdo</b> para levantarla y vuelve a hacer clic para jugarla. (Arrastrarla al
@@ -37,7 +37,7 @@ fa8c683b: En medio, el <b>Atril de correos</b>: cartas de mando boca arriba, com
 f78fc1d0: Sondeo flanco izquierdo va a tu flanco izquierdo. Ahora la segunda carta.
 
 # say: The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
-856f9fd6: Se resaltan las cartas del Atril de correos que puedes tomar ahora: ninguna para el flanco izquierdo, que ya tiene carta. Haz clic en
+856f9fd6: Se resaltan las cartas del atril de correos que puedes tomar ahora: ninguna para el flanco izquierdo, que ya tiene carta. Haz clic en
 
 # say: <b>Probe Right Flank</b>: one click takes it.
 6c39aa72: <b>Sondeo flanco derecho</b>: un clic la toma.
@@ -76,22 +76,22 @@ e4ac6391: Las cuatro unidades con orden se mueven en la misma fase de movimiento
 5c65378f: Mueve al menos una unidad de tu flanco izquierdo y una de tu flanco derecho, y luego pulsa <b>Terminar movimiento</b>.
 
 # done: No enemy is in reach, so there are no battles and your turn ends: you draw a card for your hand, and the Courier
-e37cc333: No hay ningún enemigo al alcance, así que no hay combates y tu turno termina: robas una carta para tu mano, y el Atril
+e37cc333: No hay ningún enemigo al alcance, así que no hay combates y tu turno termina: robas una carta para tu mano, y el atril
 
 # done: Rack is filled up to five cards again, as it is whenever only two are left on it. The British turn follows, played
 1ab0619f: de correos se rellena de nuevo hasta cinco cartas, como siempre que solo quedan dos. Sigue el turno británico, jugado
 
 # done: the same way: a card from their hand and one from the same Courier Rack.
-fadf9d8f: igual: una carta de su mano y otra del mismo Atril de correos.
+fadf9d8f: igual: una carta de su mano y otra del mismo atril de correos.
 
 # say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
-9724a51b: Otra vez tu turno. Juega una carta de tu mano y otra del Atril de correos, en dos secciones distintas, y luego
+9724a51b: Otra vez tu turno. Juega una carta de tu mano y otra del atril de correos, en dos secciones distintas, y luego
 
 # say: order their units and move at least two of them.
 178eb50e: da una orden a sus unidades y mueve al menos dos de ellas.
 
 # hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.
-32007be7: Haz clic dos veces en una carta de la mano para jugarla y luego en una carta resaltada del Atril de correos.
+32007be7: Haz clic dos veces en una carta de la mano para jugarla y luego en una carta resaltada del atril de correos.
 
 # hint: Done ordering after each card's orders; then move the lit units.
 bc935eed: Terminar órdenes tras las órdenes de cada carta; luego mueve las unidades resaltadas.

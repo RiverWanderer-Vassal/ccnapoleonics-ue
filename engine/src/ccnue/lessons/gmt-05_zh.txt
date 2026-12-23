@@ -25,7 +25,7 @@ dc422392: <b>先发制人</b>：你的战列步兵先战斗。
 0f27e770: 你的部队先掷骰；骑兵剩下的部分随后战斗。
 
 # say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-d29b4a25: 你的战列步兵命中了骑兵，而 Uxbridge 与之同格：为他进行<b>指挥官伤亡检定</b>（按按钮，或
+d29b4a25: 你的战列步兵命中了骑兵，而 Uxbridge 与之同格：为他进行<b>将领伤亡检定</b>（按按钮，或
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
 ea90442f: 点击将领上的骰子）。然后完成英军剩下的攻击：模块只会询问必要的事，比如你的部队撤退到哪里。

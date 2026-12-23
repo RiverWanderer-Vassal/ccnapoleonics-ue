@@ -10,7 +10,7 @@ f7505ee2: モジュールの使い方
 9787ee3d: モジュールはルールを知っているので、作業をどこまで任せるかは自由です。<b>プレイレベル</b>を選びます：
 
 # say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
-f43fe10a: <b>すべて手動</b>：すべての手順を自分で行い、モジュールはルールで禁じられたことだけを止めます。<b>標準</b>：命中や、退路が1つしかない退却など、わかりきった処理をモジュールが行います。<b>アシスト</b>と<b>フルオート</b>：決まりきった作業をさらに任せられるので、ゲームは自分の判断のペースで進みます。
+28ed4187: <b>すべて手動</b>：すべての手順を自分で行い、モジュールはルールで禁じられたことだけを止めます。<b>標準</b>：命中や、退路が1つしかない退却など、わかりきった処理をモジュールが行います。<b>フルオート</b>：決まりきった作業をさらに任せられるので、ゲームは自分の判断のペースで進みます。
 
 # say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 6f826df6: <b>手動</b>もあります：ルールのチェックがオフになり、ドラッグ＆ドロップと右クリックメニューで、テーブルと同じようにプレイします。

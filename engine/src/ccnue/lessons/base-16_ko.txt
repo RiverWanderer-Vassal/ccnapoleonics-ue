@@ -22,7 +22,7 @@ ac6daea8: <b>반격</b>은 상대가 지난 턴에 낸 카드, 여기서는 중�
 8b6105fd: 이 레슨은 카드에 관한 것이니 <b>이동 종료</b>를 누르세요. 닿는 목표가 없으므로 턴이 끝납니다.
 
 # done: The other command cards: <b>Leadership</b> orders all your Leaders and the units they are attached to, and those units battle with 1 more die; <b>Force March</b> orders the infantry of one section and lets many of them move 2 hexes and battle; <b>Élan</b> and <b>Rally</b> roll dice equal to your command: Élan orders a unit for each symbol rolled, Rally returns blocks. <b>First Strike</b> and <b>Short Supply</b> are played at special moments: their cards say when.
-b91d3e39: 다른 지휘 카드: <b>통솔</b>은 모든 지휘관과 그가 배속된 부대에 명령하고, 그 부대는 주사위 1개를 더해 전투합니다. <b>강행군</b>은 한 구역의 보병에 명령하고 그중 다수가 2헥스 이동하고 전투하게 합니다. <b>엘랑</b>과 <b>재집결</b>은 지휘력만큼 주사위를 굴립니다. 엘랑은 나온 기호마다 부대 하나에 명령하고, 재집결은 블록을 되돌립니다. <b>선제공격</b>과 <b>보급 부족</b>은 특별한 순간에 냅니다. 언제인지는 카드에 적혀 있습니다.
+b91d3e39: 다른 명령 카드: <b>통솔</b>은 모든 지휘관과 그가 배속된 부대에 명령하고, 그 부대는 주사위 1개를 더해 전투합니다. <b>강행군</b>은 한 구역의 보병에 명령하고 그중 다수가 2헥스 이동하고 전투하게 합니다. <b>엘랑</b>과 <b>재집결</b>은 지휘력만큼 주사위를 굴립니다. 엘랑은 나온 기호마다 부대 하나에 명령하고, 재집결은 블록을 되돌립니다. <b>선제공격</b>과 <b>보급 부족</b>은 특별한 순간에 냅니다. 언제인지는 카드에 적혀 있습니다.
 
 # say: Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
 de13e6f4: 통솔을 내세요. Delaborde와 그가 배속된 경보병에 명령합니다.

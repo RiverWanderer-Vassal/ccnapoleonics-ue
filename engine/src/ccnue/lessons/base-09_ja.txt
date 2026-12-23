@@ -16,7 +16,7 @@
 f6566037: ユニットがブロックを1つ以上失ったので、指揮官は<b>指揮官損害判定</b>を受けます。
 
 # say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
-133477d5: 判定は攻撃側が振ります。<b>指揮官の損害チェック</b>を押してください：すべてのダイスがサーベルのときだけ、指揮官は倒れます。
+133477d5: 判定は攻撃側が振ります。<b>指揮官損害判定</b>を押してください：すべてのダイスがサーベルのときだけ、指揮官は倒れます。
 
 # done: Eliminating an enemy Leader gains you a Victory Banner, just as eliminating a unit does.
 7844a3cb: 敵の指揮官を除去すると、ユニットを除去したときと同じく勝利バナーを1つ獲得します。

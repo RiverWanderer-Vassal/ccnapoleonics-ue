@@ -25,10 +25,10 @@ a22ac0b3: linjeinfanteri foran dit kavaleri. <b>Slå</b> så: klik på terningen
 cc21df42: Slå.
 
 # done: The British unit held its hex, so it may battle back.
-3c3b1c8e: Den britiske enhed holdt sit felt, så den må kæmpe tilbage.
+3c3b1c8e: Den britiske enhed holdt sit felt, så den må slå tilbage.
 
 # say: The module stops before the battle back is rolled: press <b>Continue</b> when you are ready to see it.
-5dc873d0: Modulet stopper, før der slås for at kæmpe tilbage: tryk på <b>Fortsæt</b>, når du er klar til at se det.
+5dc873d0: Modulet stopper, før der slås tilbage: tryk på <b>Fortsæt</b>, når du er klar til at se det.
 
 # done: Every roll is in the battle log, the record of the game kept beside the battlefield.
 926000fe: Hvert slag står i slagloggen, spillets protokol ved siden af slagmarken.
@@ -37,7 +37,7 @@ cc21df42: Slå.
 04f09a7f: Angrib med dit lette kavaleri, og slå.
 
 # say: Press <b>Continue</b> for the battle back.
-32f6069c: Tryk på <b>Fortsæt</b> for at kæmpe tilbage.
+32f6069c: Tryk på <b>Fortsæt</b> for at slå tilbage.
 
 # say: A flag on your cavalry: the hexes it may retreat to are lit. Click one. When there is only one way to go, the module retreats the unit for you.
 d4ef9957: Et flag mod dit kavaleri: de felter, det kan trække sig tilbage til, er oplyst. Klik på et. Er der kun én vej, trækker modulet enheden tilbage for dig.

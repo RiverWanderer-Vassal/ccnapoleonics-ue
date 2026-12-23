@@ -31,7 +31,7 @@ a834e796: ：该部队结成方阵，而无需交出命令卡。
 eb8d33ae: 不在这样的时机暂停，让长时间的战斗保持进行。）
 
 # say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-343693cc: 你的方阵的骰子命中了骑兵，而 Uxbridge 与之同格：为他进行<b>指挥官伤亡检定</b>（按按钮，或
+343693cc: 你的方阵的骰子命中了骑兵，而 Uxbridge 与之同格：为他进行<b>将领伤亡检定</b>（按按钮，或
 
 # say: click the die on the Leader).
 338bf110: 点击将领上的骰子）。

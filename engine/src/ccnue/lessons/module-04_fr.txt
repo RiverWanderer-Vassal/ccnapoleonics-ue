@@ -13,7 +13,7 @@ f7505ee2: Utiliser le module
 602c0e0f: La ligne au-dessus du champ de bataille dit toujours quoi faire ensuite.
 
 # say: Your <b>Command cards</b> are in your hand. Hover over any unit on the battlefield: its pop-up shows how it moves and battles.
-20df4548: Vos <b>Cartes de commandement</b> sont dans votre main. Survolez une unité sur le champ de bataille : sa fenêtre montre comment elle se déplace et combat.
+20df4548: Vos <b>cartes de commandement</b> sont dans votre main. Survolez une unité sur le champ de bataille : sa fenêtre montre comment elle se déplace et combat.
 
 # todo: Move the pointer over any block on the battlefield and keep it still for a moment.
 25f2870a: Placez le pointeur sur un bloc du champ de bataille et gardez-le immobile un instant.

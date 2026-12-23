@@ -1,7 +1,7 @@
 # Lesson army-01 in es: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: The Spanish: Guerrilla counters
-3bd045d6: Los españoles: fichas de guerrilla
+3bd045d6: Los españoles: fichas de Guerrilla
 
 # rules: Using the module: Army expansions
 1227c65a: Cómo usar el módulo: Expansiones de ejércitos
@@ -10,7 +10,7 @@
 8786a21c: Cada expansión de ejército añade reglas propias, y el módulo las juega por ti: este curso muestra dónde entran
 
 # say: into a game. The <b>Spanish</b> first: they hold <b>Guerrilla counters</b>, shown beside the battlefield with the
-7972a28a: en una partida. Primero los <b>españoles</b>: tienen <b>fichas de guerrilla</b>, que se muestran junto al campo de batalla con las
+7972a28a: en una partida. Primero los <b>españoles</b>: tienen <b>fichas de Guerrilla</b>, que se muestran junto al campo de batalla con las
 
 # say: other counters (hover over one to see it large).
 de82e0bf: demás fichas (pasa el ratón sobre una para verla en grande).
@@ -19,7 +19,7 @@ de82e0bf: demás fichas (pasa el ratón sobre una para verla en grande).
 d752bb3d: Los franceses mueven primero y han jugado <b>Sondeo centro</b>. Antes de dar una orden a ninguna unidad, el módulo te pregunta si
 
 # say: answer it with a Guerrilla counter. Press <b>Guerrilla Action</b>. (<b>Let it pass</b> keeps the counter.)
-bb6a8b98: respondes con una ficha de guerrilla. Pulsa <b>Acción guerrillera</b>. (<b>Dejarla pasar</b> conserva la ficha.)
+bb6a8b98: respondes con una ficha de Guerrilla. Pulsa <b>Acción guerrillera</b>. (<b>Dejarla pasar</b> conserva la ficha.)
 
 # done: The French roll 1 die against it: a sabre foils the Guerrilla Action and the card is carried out; anything else
 6fb37d60: Los franceses tiran 1 dado contra ella: un sable frustra la Acción guerrillera y la carta se ejecuta; cualquier otro resultado
@@ -37,7 +37,7 @@ b5b577d4: <b>infantería ligera</b> de tu flanco izquierdo y pulsa <b>Terminar �
 7fc04d73: Mueve la infantería ligera hacia delante si quieres y luego termina el movimiento y el combate.
 
 # say: A Spanish <b>Scout</b> card may take a new Guerrilla counter: you then draw one Command card instead of two to choose
-a862f514: Una carta de <b>Exploración</b> española puede tomar una nueva ficha de guerrilla: entonces robas una carta de mando en lugar de dos
+a862f514: Una carta de <b>Exploración</b> española puede tomar una nueva ficha de Guerrilla: entonces robas una carta de mando en lugar de dos
 
 # say: from. Press <b>Guerrilla Action</b> to take the counter. (<b>Draw two cards</b> is the usual Scout.)
 c1aaa645: para elegir. Pulsa <b>Acción guerrillera</b> para tomar la ficha. (<b>Robar dos cartas</b> es la Exploración habitual.)
@@ -49,7 +49,7 @@ ec550ccc: Vuelves a tener dos fichas: el registro de batalla lo indica.
 e849d148: Los franceses han jugado su siguiente carta, y el módulo vuelve a preguntar: responde como quieras.
 
 # say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
-b867a5ba: Empieza de nuevo, y esta vez deja pasar la carta francesa. Luego detén la siguiente carta francesa con una ficha de guerrilla.
+b867a5ba: Empieza de nuevo, y esta vez deja pasar la carta francesa. Luego detén la siguiente carta francesa con una ficha de Guerrilla.
 
 # hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
 c1e8a4a5: El módulo pregunta tras cada carta francesa jugada: pulsa Acción guerrillera o Dejarla pasar.
