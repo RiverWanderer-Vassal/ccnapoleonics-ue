@@ -1,7 +1,7 @@
 # CCN v6 — Italian glossary (it)
 
 Draft for review. "Ref" = the 2011 Italian fan translation of the Command cards (ref_cards_it.txt); terms marked **ref** are taken from it.
-Conventions: voi-imperative on cards and prompts ("Attivate…", "Giocate…"), as in the ref.
+Conventions (Mark, 22 Dec 2026): tu-imperative in the module's prompts and help ("Attiva…", "Gioca…", "la tua mano"); voi only where two players are really meant ("vi consultate"). The Command and Tactician card text in the private art repository still uses voi, as in the ref.
 Pieces are inserted without an article and capitalised (`Unità di fanteria di linea francese`, `Generale francese`, `Wellesley`), like the English log.
 All unit names start with "Unità" so they are always feminine singular; Generali are masculine.
 Army names are plural nouns ("Francesi", "Britannici", "Portoghesi") used with "I {0} …" + plural verb, and "dei {0}".

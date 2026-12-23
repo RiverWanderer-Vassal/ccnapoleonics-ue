@@ -1,6 +1,6 @@
 # CCN v6 — German glossary (de)
 
-**Address form:** infinitive imperative throughout ("Befehlskarte ausspielen", "1 Einheit … einen Befehl erteilen"), never Sie/du. It is the usual German rulebook/UI convention, is formal-neutral, and fits short buttons. Possessives ("your hand", "your unit") become neutral: "auf der Hand", "eigene Einheit".
+**Address form (Mark, 22 Dec 2026):** short commands in the infinitive on buttons, menus and cards ("Befehlskarte ausspielen", "1 Einheit … einen Befehl erteilen"); where a sentence speaks to the player, informal du ("Klicke auf die Karte", "deine Einheit"), never Sie. "Sie/Ihre" appears only as third person (a unit, a side).
 
 **Grammar strategy (important for reviewers):** placeholders cannot inflect, so:
 - Unit names (`unit.*`) are all **feminine singular** ("Französische Linieninfanterie", "Britische Grenadiereinheit"), so nominative = accusative and the verb is always singular. Plural types (Grenadiere, Kürassiere, Lanciers, Schützen, Garde-Grenadiere) take "-einheit". Templates never put a unit in the dative.

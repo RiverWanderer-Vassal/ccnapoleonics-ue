@@ -1728,7 +1728,7 @@
  "ui.aid.losExceptions": "(예외는 규칙 참조)",
  "ui.aid.mOnly": "M = 근접전만",
  "ui.aid.rOnly": "R = 원거리 사격만",
- "ui.aid.noLancerReroll": "창기병은 이 유닛을 상대로 깃발을 다시 굴리지 않음",
+ "ui.aid.noLancerReroll": "창기병은 이 부대를 상대로 깃발을 다시 굴리지 않음",
  "ui.aid.conscripts": "징집병: 깃발 1개당 2헥스 퇴각. 근접전에서 보병 상대 추가 주사위 없음.",
  "ui.aid.tacOn": "이번 턴에 이 부대에 {0} 사용 (이번 턴에는 다른 전술가 카드 불가)",
  "ui.aid.noInfBonus": "근접전에서 보병 상대 추가 주사위 없음.",
