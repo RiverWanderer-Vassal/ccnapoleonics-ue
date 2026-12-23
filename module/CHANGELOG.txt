@@ -1,3 +1,8 @@
+0.1.498 (23 Dec 2026) - Changed words marked on the words themselves
+- Scenario browser, Card faces: hovering the updated Call Forward Reserves card in another language marks the changed
+  words on that language's own wording; the yellow marks had been placed where the English words sit (Mark: "the
+  differences highlighting doesn't fully align to the actual new words"). English keeps its marks on the card's scan.
+
 0.1.497 (23 Dec 2026) - The designer's Short Supply faces withdrawn for now
 - The designer's updated Short Supply faces, the base game Command card and the Tactician card, are withdrawn for now
   (Mark: "hide them from use for now"): both Short Supply cards play as published in every new game, the Card faces

@@ -4836,5 +4836,6 @@
  "ui.signin.browser": "<html><body style='width:420px'>Discord 로그인 페이지는 Discord 앱이 아니라 <b>웹 브라우저</b>에서 열립니다. Discord 비밀번호를 묻는데 바로 떠오르지 않으면, 그 페이지에서 <b>QR 코드로 로그인</b>을 골라 휴대폰의 Discord 앱으로 코드를 스캔하십시오.</body></html>",
  "ui.signin.close": "닫기",
  "ui.signin.failed": "서버에 물을 수 없었습니다({0}).",
- "ui.signin.why": "<html><body style='width:420px;color:#555'>페어 플레이 주사위는 누가 게임을 시작했는지 알기 위해 Discord 계정을 사용합니다. Discord 이름과 ID만 보관하며, Vassal 이름이나 비밀번호는 보관하지 않습니다. ‘연결 해제’를 누르면 이 계정이 모든 컴퓨터에서 로그아웃됩니다.</body></html>"
+ "ui.signin.why": "<html><body style='width:420px;color:#555'>페어 플레이 주사위는 누가 게임을 시작했는지 알기 위해 Discord 계정을 사용합니다. Discord 이름과 ID만 보관하며, Vassal 이름이나 비밀번호는 보관하지 않습니다. ‘연결 해제’를 누르면 이 계정이 모든 컴퓨터에서 로그아웃됩니다.</body></html>",
+ "cardmark.CALL_FORWARD_RESERVES": "아군 지휘관과 인접한 헥스"
 }

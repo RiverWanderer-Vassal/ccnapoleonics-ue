@@ -4836,5 +4836,6 @@
  "ui.signin.browser": "<html><body style='width:420px'>Strona logowania Discorda otwiera się w twojej <b>przeglądarce internetowej</b>, a nie w aplikacji Discord. Jeśli poprosi o hasło do Discorda, a nie masz go pod ręką, wybierz tam <b>Zaloguj się kodem QR</b> i zeskanuj kod aplikacją Discord w telefonie.</body></html>",
  "ui.signin.close": "Zamknij",
  "ui.signin.failed": "Nie udało się zapytać serwera ({0}).",
- "ui.signin.why": "<html><body style='width:420px;color:#555'>Kości Fair Play korzystają z twojego konta Discord, aby wiedzieć, kto rozpoczął grę. Przechowywane są tylko twoja nazwa i identyfikator Discord, nigdy nazwa ani hasło Vassal. Rozłącz wylogowuje to konto na każdym komputerze.</body></html>"
+ "ui.signin.why": "<html><body style='width:420px;color:#555'>Kości Fair Play korzystają z twojego konta Discord, aby wiedzieć, kto rozpoczął grę. Przechowywane są tylko twoja nazwa i identyfikator Discord, nigdy nazwa ani hasło Vassal. Rozłącz wylogowuje to konto na każdym komputerze.</body></html>",
+ "cardmark.CALL_FORWARD_RESERVES": "heksie sąsiadującym z własnym dowódcą"
 }
