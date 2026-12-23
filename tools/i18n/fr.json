@@ -4644,7 +4644,7 @@
  "ui.alpha.daysRule": "Une partie compte une fois jouée jusqu'au bout : elle compte alors pour les deux joueurs, contre un ami ou contre Bernabotte.",
  "ui.alpha.menu": "Accès à l'alpha…",
  "ui.alpha.menuTip": "Les scénarios de l'alpha s'ouvrent pour les testeurs connectés avec Discord : voyez ce que vous pouvez jouer, connectez-vous ou saisissez un code d'invitation.",
- "ui.alpha.checking": "Interrogation du serveur…",
+ "ui.alpha.checking": "Initialisation…",
  "ui.alpha.banned": "Ce compte Discord est banni du serveur Vassal Integration Services : l'alpha ne peut donc pas s'ouvrir.",
  "ui.alpha.badCode": "Ce code d'invitation est inconnu.",
  "ui.alpha.failed": "Le serveur n'a pas pu être interrogé ({0}).",

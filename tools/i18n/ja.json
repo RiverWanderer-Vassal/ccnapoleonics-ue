@@ -4644,7 +4644,7 @@
  "ui.alpha.daysRule": "ゲームは最後までプレイすると数えられます。そのとき両方のプレイヤーに数えられます。相手は友人でもBernabotteでもかまいません。",
  "ui.alpha.menu": "アルファ版へのアクセス…",
  "ui.alpha.menuTip": "アルファ版のシナリオは、Discord でサインインしたテスターに開放されます。プレイできるものの確認、サインイン、招待コードの入力ができます。",
- "ui.alpha.checking": "サーバーに問い合わせ中…",
+ "ui.alpha.checking": "初期化中…",
  "ui.alpha.banned": "この Discord アカウントは Vassal Integration Services サーバーから締め出されているため、アルファ版を開けません。",
  "ui.alpha.badCode": "その招待コードは登録されていません。",
  "ui.alpha.failed": "サーバーに問い合わせできませんでした（{0}）。",

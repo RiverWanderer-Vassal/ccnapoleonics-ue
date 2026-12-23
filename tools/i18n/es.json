@@ -4644,7 +4644,7 @@
  "ui.alpha.daysRule": "Una partida cuenta cuando se juega hasta el final: entonces cuenta para los dos jugadores, contra un amigo o contra Bernabotte.",
  "ui.alpha.menu": "Acceso a la alfa…",
  "ui.alpha.menuTip": "Los escenarios de la alfa se abren para los probadores que han iniciado sesión con Discord: mira qué puedes jugar, inicia sesión o introduce un código de invitación.",
- "ui.alpha.checking": "Consultando al servidor…",
+ "ui.alpha.checking": "Inicializando…",
  "ui.alpha.banned": "Esta cuenta de Discord está vetada en el servidor Vassal Integration Services, así que la alfa no puede abrirse.",
  "ui.alpha.badCode": "Ese código de invitación no se reconoce.",
  "ui.alpha.failed": "No se pudo consultar al servidor ({0}).",

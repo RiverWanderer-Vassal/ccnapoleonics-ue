@@ -35,7 +35,7 @@ public final class AlphaAccess {
       { "ui.alpha.menuTip", "The alpha's scenarios open for testers signed in with Discord: see what you can play, sign in, or enter an invite code." },
       { "ui.alpha.title", "Alpha access" },
       { "ui.alpha.intro", "<html><body style='width:440px'>This is an alpha test build. Its scenarios are locked, and open for testers they have been released to. Sign in with Discord, and enter an invite code if you were given one.</body></html>" },
-      { "ui.alpha.checking", "Asking the server…" },
+      { "ui.alpha.checking", "Initialising…" },
       { "ui.alpha.open", "Open for you: {0} of the alpha''s waves ({1}). Signed in as {2}." },
       { "ui.alpha.openOffline", "Open on this computer: {0} wave(s) ({1}). The server could not be asked ({2})." },
       { "ui.alpha.none", "Nothing is open on this computer yet." },

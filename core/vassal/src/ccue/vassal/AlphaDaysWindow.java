@@ -151,6 +151,7 @@ final class AlphaDaysWindow {
   /** Asks the server (joining with {@code code} first when given) off the event thread, then draws what it says. */
   private void load(String code) {
     footer.setText(t("ui.alpha.checking"));
+    if (shown == null && !signedOut && dialog != null && dialog.isDisplayable()) render(null, t("ui.alpha.checking"));   // Refresh after a failure: says it is asking again
     final List<String> before = waves();
     new Thread(() -> {
       AlphaDays.Status st = null; String note = null; boolean out = false, joined = false;
@@ -218,7 +219,10 @@ final class AlphaDaysWindow {
     int inner = bodyW() - 6 - 28, goMax = Math.max(160, inner * 2 / 5);   // the card's border and padding; a button at most two fifths
     AlphaDays.Step cur = st == null ? null : st.current();
     if (st == null) {
-      head = signedOut ? t("ui.alpha.d.headSignIn") : t("ui.alpha.checking");
+      // not signed out and nothing heard: the note is the heading ("Initialising…" while asking, then why it failed, such as
+      // no internet), never "Initialising…" above the failure (Mark, 22 Dec 2026: "An error will be ok if no internet access, right?")
+      if (signedOut) head = t("ui.alpha.d.headSignIn");
+      else { head = note != null ? note : t("ui.alpha.checking"); text = null; }
       if (signedOut) { act = go(goMax, t("ui.alpha.signInButton")); act.addActionListener(e -> FairPlaySignIn.window(dialog, s, () -> load(null))); }
     } else if (cur != null && "lessons".equals(cur.kind)) {
       head = t("ui.alpha.d.headCourse", cur.have, cur.need);

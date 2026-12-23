@@ -362,6 +362,20 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** The days alpha: each battle's day lessons ("@lesson" on its day in alpha-days.txt: the variants of Days 9-12). */
   static final Map<String, List<String>> ALPHA_DAY_LESSONS = new HashMap<>();
   /** A lesson finished: told to the service in the days alpha (off the event thread). */
+  /**
+   * The 12 Days trial's lessons the server counts as done, for the Tutorial's ticks on any computer (Mark, 22 Dec 2026:
+   * "it resolves a potential confusion"): every lesson of a lessons step the server calls done, from its last answer.
+   * The server says how many of a step's lessons are done, not which, so a step part done ticks only what this computer did.
+   */
+  static Set<String> alphaLessonsDoneOnServer() {
+    Set<String> out = new TreeSet<>();
+    try {
+      ccue.vassal.AlphaDays d = alphaDays(); ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
+      if (st != null) for (ccue.vassal.AlphaDays.Step x : st.steps)
+        if ("lessons".equals(x.kind) && (x.done || x.need > 0 && x.have >= x.need)) out.addAll(x.lessons.isEmpty() && x.day(st.steps) == 0 ? ALPHA_LESSONS : x.lessons);
+    } catch (RuntimeException e) { /* no ticks from the server: this computer's own record still shows */ }
+    return out;
+  }
   static void alphaLessonDone(String id) {
     ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null;
     if (d == null || !ALPHA_LESSONS.contains(id)) return;
@@ -2101,6 +2115,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Set<String> done = new TreeSet<>();
     String v = lessonsDonePref == null ? null : lessonsDonePref.getValueString();
     if (v != null) for (String x : v.split(",")) if (!x.trim().isEmpty()) done.add(x.trim());
+    done.addAll(alphaLessonsDoneOnServer());
     LessonWindow.showCourses(GameModule.getGameModule().getPlayerWindow(), done, id -> { done.add(id); if (lessonsDonePref != null) lessonsDonePref.setValue(String.join(",", done)); alphaLessonDone(id); }, course,
         course == null ? null : () -> { if (offerFirstBattle()) showFirstBattle(); });   // from Start here: back to it, the step ticked
   }
