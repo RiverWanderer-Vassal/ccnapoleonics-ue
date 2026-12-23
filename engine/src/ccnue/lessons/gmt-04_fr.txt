@@ -28,7 +28,7 @@ db721cfe: la main ennemie montre combien il en détient. Survolez-en une pour la
 2df73e81: Le module s'arrête : vous détenez une carte qui peut maintenant être jouée sur une unité ayant reçu un ordre.
 
 # say: <b>Infantry Forward Leader</b> lets an ordered infantry unit with a Leader move 1 hex further and still battle.
-8e3abc63: <b>Chef d'infanterie en avant</b> permet à une unité d'infanterie ayant reçu un ordre et accompagnée d'un chef d'avancer d'1 hexagone de plus et de combattre quand même.
+8e3abc63: <b>Chef d'infanterie en avant</b> permet à une unité d'infanterie ayant reçu un ordre et accompagnée d'un chef d'avancer d'1 hex de plus et de combattre quand même.
 
 # say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
 b6c68c66: Cliquez dessus dans votre main : seule l'infanterie de ligne avec Ney peut la recevoir, elle y va donc. (<b>Pas de carte Tacticien</b> la garderait
@@ -40,7 +40,7 @@ b6c68c66: Cliquez dessus dans votre main : seule l'infanterie de ligne avec Ney 
 dcbb5ee4: La carte reste sur l'unité pour le reste du tour.
 
 # say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
-c4985970: Déplacez l'infanterie de ligne avec Ney de <b>2 hexagones</b>, à côté de l'infanterie de ligne britannique devant elle. Puis appuyez sur <b>Terminer
+c4985970: Déplacez l'infanterie de ligne avec Ney de <b>2 hex</b>, à côté de l'infanterie de ligne britannique devant elle. Puis appuyez sur <b>Terminer
 
 # say: movement</b>: the artillery stays where it is.
 be6ab4f3: le mouvement</b> : l'artillerie reste où elle est.

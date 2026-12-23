@@ -52,7 +52,7 @@ c01f8dd9: <b>Ayuda › Informar de un problema…</b> funciona en cualquier mome
 739467ea: Una última cosa, ahora que has probado la nueva forma de jugar. Quienes juegan con el <b>módulo v4</b> clásico pueden conservar
 
 # say: the look they know: the <b>Quick setup</b> offers <b>Like the v4 module</b>, with units as counters you drag, dice
-b9792a4c: el aspecto que conocen: la <b>Configuración rápida</b> ofrece <b>prefiero el módulo v4</b>, con unidades como fichas que arrastras, dados
+b9792a4c: el aspecto que conocen: la <b>Configuración rápida</b> ofrece <b>Como el módulo v4</b>, con unidades como fichas que arrastras, dados
 
 # say: in the tray and the classic Vassal layout, and the rules still checked. Give the new screens a few games first,
 a8d859c4: en la bandeja y la disposición clásica de Vassal, y con control de reglas. Antes, juega unas cuantas partidas con las nuevas pantallas,

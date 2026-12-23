@@ -28,10 +28,10 @@ c5ddfbd8: Ihre Linieninfanterie greift deine an. Drücke <b>Stellung halten und 
 3cc5e688: Derselbe Angriff noch einmal, mit neuen Würfeln: Kommen Flaggen, entscheide, ob deine Einheit mit Eisernem Willen hält oder
 
 # say: back and keeps the counters.
-6ce8c74d: zurückweicht und die Marker behält.
+6ce8c74d: sich zurückzieht und die Marker behält.
 
 # hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
 387093d9: Eiserner-Wille-Marker sind wenige, und sie kommen nicht zurück: Heb sie für eine Einheit auf, die halten muss.
 
 # success: Iron Will: the Prussians hold where others fall back.
-33f2dc2e: Eiserner Wille: Die Preußen halten, wo andere zurückweichen.
+33f2dc2e: Eiserner Wille: Die Preußen halten, wo andere sich zurückziehen.

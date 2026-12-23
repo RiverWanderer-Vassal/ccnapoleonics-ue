@@ -10,7 +10,7 @@ aec81112: Utiliser le module : EPIC de 4 à 8 joueurs
 6f721e84: À <b>8 joueurs</b>, chaque section a un commandant de corps et le commandant en chef ne fait que choisir et distribuer les
 
 # say: cards. You are the <b>Centre Corps Commander</b>. Your <b>Tactician cards</b> are your own: each commander holds and
-fc47ede9: cartes. Vous êtes le <b>commandant de corps du centre</b>. Vos <b>Cartes Tacticien</b> sont à vous : chaque commandant détient et
+fc47ede9: cartes. Vous êtes le <b>commandant de corps du centre</b>. Vos <b>cartes Tacticien</b> sont à vous : chaque commandant détient et
 
 # say: plays his own, marked with his seat. The Commander in Chief's Command cards show only their backs.
 1502acd8: joue les siennes, marquées de sa place. Les cartes de commandement du commandant en chef ne montrent que leur dos.

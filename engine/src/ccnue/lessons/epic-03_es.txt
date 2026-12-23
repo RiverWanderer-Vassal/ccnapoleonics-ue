@@ -19,7 +19,7 @@ a94045c5: Tomar el mando. Además de sus propias órdenes, una carta así permit
 aa75cd8b: Juega <b>Exploración centro</b> de tu mano: haz clic en ella y luego otra vez.
 
 # say: Take <b>Attack Right Flank</b> from the Courier Rack: one click.
-cf64882c: Toma <b>Ataque flanco derecho</b> del Atril de correos: un clic.
+cf64882c: Toma <b>Ataque flanco derecho</b> del atril de correos: un clic.
 
 # done: Scout Center is ordered first, as it was played first.
 e957af56: Exploración centro da sus órdenes primero, porque se jugó primero.
@@ -61,10 +61,10 @@ a40aacc7: empezado: mueve hacia delante al menos dos de tus unidades con orden y
 b78143bf: Empieza el turno otra vez con <b>Exploración flanco izquierdo</b> de tu mano: da una orden a 1 unidad con ella y luego pon en marcha <b>3</b>
 
 # say: units in your Left Flank. Take any Courier Rack card you like as the second card.
-c98787c6: unidades de tu flanco izquierdo. Toma como segunda carta la que quieras del Atril de correos.
+c98787c6: unidades de tu flanco izquierdo. Toma como segunda carta la que quieras del atril de correos.
 
 # hint: Play Scout Left Flank, then click a lit card on the Courier Rack.
-ed11aab3: Juega Exploración flanco izquierdo y luego haz clic en una carta resaltada del Atril de correos.
+ed11aab3: Juega Exploración flanco izquierdo y luego haz clic en una carta resaltada del atril de correos.
 
 # hint: Order one Left Flank unit, press Done ordering, then click 3 lit units for the March Move.
 5080c3a5: Da una orden a una unidad del flanco izquierdo, pulsa Terminar órdenes y luego haz clic en 3 unidades resaltadas para la marcha.

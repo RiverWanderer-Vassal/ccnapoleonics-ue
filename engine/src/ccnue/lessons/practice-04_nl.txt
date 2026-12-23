@@ -10,7 +10,7 @@
 268d1285: Je eenheden hebben een bevel. Verdrijf de Britten van de <b>heuvel</b> en <b>neem hem in</b> met een van je eenheden.
 
 # hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
-0af0345a: Win een handgemeen tegen de eenheid op de heuvel: wordt ze uitgeschakeld of trekt ze terug, dan kun je met terrein winnen oprukken.
+0af0345a: Win een handgemeen tegen de eenheid op de heuvel: wordt ze vernietigd of trekt ze terug, dan kun je met terrein winnen oprukken.
 
 # hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
 59a9ad75: Cavalerie die ernaast een handgemeen wint, mag ook met een doorbraak de heuvel op.

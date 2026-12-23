@@ -10,7 +10,7 @@ f7505ee2: Korzystanie z modułu
 9787ee3d: Moduł zna zasady, więc może wykonywać tyle pracy, ile chcesz. Wybierasz <b>poziom automatyzacji</b>:
 
 # say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
-f43fe10a: <b>Wszystko samemu</b>: każdy krok wykonujesz samodzielnie; moduł blokuje tylko to, czego zabraniają zasady. <b>Standard</b>: moduł prowadzi oczywiste rozliczenia, np. trafienia i odwroty, które mają tylko jedną drogę. <b>Z pomocą</b> i <b>Pełna automatyka</b>: więcej rutyny dzieje się za ciebie, więc gra toczy się w tempie twoich decyzji.
+28ed4187: <b>Wszystko samemu</b>: każdy krok wykonujesz samodzielnie; moduł blokuje tylko to, czego zabraniają zasady. <b>Standard</b>: moduł prowadzi oczywiste rozliczenia, np. trafienia i odwroty, które mają tylko jedną drogę. <b>Pełna automatyka</b>: więcej rutyny dzieje się za ciebie, więc gra toczy się w tempie twoich decyzji.
 
 # say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 6f826df6: Jest też tryb <b>Ręczny</b>: kontrola zasad jest wyłączona i grasz jak przy stole, przeciągając pionki i używając menu prawego przycisku.

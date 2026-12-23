@@ -16,7 +16,7 @@ a83d827e: antwoord op wat hij doet. Druk op <b>Volgende</b> om de Britse beurt t
 e5003cbe: De Britse zware cavalerie, met Uxbridge, chargeert je linie-infanterie. Vóór hun dobbelstenen stopt de module en biedt
 
 # say: your answers: <b>Form square</b>, <b>Stand and fight</b>, or a Tactician card you hold for this moment. Click
-aec409b3: je antwoorden aan: <b>Carré vormen</b>, <b>Standhouden en vechten</b>, of een tacticuskaart die je voor dit moment hebt. Klik
+aec409b3: je antwoorden aan: <b>Carré vormen</b>, <b>Standhouden en vechten</b>, of een Tacticuskaart die je voor dit moment hebt. Klik
 
 # say: <b>First Strike</b> in your hand: your Line Infantry battles first.
 dc422392: op <b>Eerste slag</b> in je hand: je linie-infanterie vecht eerst.
@@ -25,7 +25,7 @@ dc422392: op <b>Eerste slag</b> in je hand: je linie-infanterie vecht eerst.
 0f27e770: Je eenheid gooit eerst; wat er van de cavalerie over is, vecht daarna.
 
 # say: Your Line Infantry hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-d29b4a25: Je linie-infanterie raakte de cavalerie, en Uxbridge is erbij: gooi voor hem de <b>Verliescontrole van de leider</b> (de knop, of
+d29b4a25: Je linie-infanterie raakte de cavalerie, en Uxbridge is erbij: gooi voor hem de <b>Verliescontrole van de aanvoerder</b> (de knop, of
 
 # say: click the die on the Leader). Then play out the rest of the British attack: the module asks you only what it must, such as where your unit retreats.
 ea90442f: klik op de dobbelsteen op de aanvoerder). Speel dan de rest van de Britse aanval uit: de module vraagt alleen wat nodig is, zoals waarheen je eenheid terugtrekt.
@@ -37,10 +37,10 @@ cadba54d: Jouw beurt. Speel <b>Aftasten Rechterflank</b>: die geeft je linie-inf
 c3037119: Haar enige eenheid is verplaatst en er is niets binnen bereik, dus de module beëindigt beweging en gevecht voor je, en het venster voor het einde
 
 # done: turn window opens: you hold a Tactician card.
-43c7ac54: van de beurt opent: je hebt een tacticuskaart.
+43c7ac54: van de beurt opent: je hebt een Tacticuskaart.
 
 # say: Every Tactician card has a <b>Default Action</b>: after all combat, instead of what the card says, you may discard
-306e767a: Elke tacticuskaart heeft een <b>standaardactie</b>: na alle gevechten mag je hem afleggen in plaats van te doen wat erop staat,
+306e767a: Elke Tacticuskaart heeft een <b>standaardactie</b>: na alle gevechten mag je hem afleggen in plaats van te doen wat erop staat,
 
 # say: it to move one Leader up to <b>3 hexes</b> (terrain still counts). Ney is far from the fighting: press
 a194127a: om één aanvoerder tot <b>3 hexen</b> te verplaatsen (terrein telt nog steeds). Ney is ver van de strijd: druk op
@@ -61,13 +61,13 @@ b435f741: Klik op de oplichtende hex waar je Ney wilt hebben.
 766a3d62: De Britten zetten opnieuw, daarna is het jouw beurt. Beantwoord hun aanvallen zoals je wilt, speel je beurt, en gebruik aan het einde de
 
 # say: Tactician card's <b>Default Action</b> to move a Leader.
-49d5b1a0: <b>standaardactie</b> van een tacticuskaart om een aanvoerder te verplaatsen.
+49d5b1a0: <b>standaardactie</b> van een Tacticuskaart om een aanvoerder te verplaatsen.
 
 # hint: First Strike may be kept for later: Stand and fight keeps it in your hand.
 a7aa74ce: Eerste slag mag je bewaren: Standhouden en vechten houdt hem in je hand.
 
 # hint: After your combat, press Default Action…, click a Tactician card, click Ney, then a lit hex.
-9c9ba65f: Druk na je gevechten op Standaardactie…, klik op een tacticuskaart, op Ney en dan op een oplichtende hex.
+9c9ba65f: Druk na je gevechten op Standaardactie…, klik op een Tacticuskaart, op Ney en dan op een oplichtende hex.
 
 # success: Tactician cards give you moments on both turns, and a Leader move whenever a card is not worth playing.
 b26d96f9: Tacticuskaarten geven je momenten in beide beurten, en een aanvoerdersverplaatsing wanneer een kaart niet de moeite waard is.

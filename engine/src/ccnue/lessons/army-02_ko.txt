@@ -16,16 +16,16 @@ eef1566d: 주사위 1개를 굴리고, 주사위마다 군대가 강해집니다
 daa7b68d: 순서는 당신이 정합니다. <b>보병</b> 주사위는 전열보병 부대에 빠진 네 번째 블록을 줍니다.
 
 # say: <b>Infantry die</b>.
-fb3dd4cc: <b>보병 주사위</b>를 누르세요.
+fb3dd4cc: <b>보병 주사위</b>를 누르십시오.
 
 # say: The Line Infantry units that may take the block are lit: click one. It is an ordinary block. The unit's
-2604f1f3: 블록을 받을 수 있는 전열보병 부대가 밝게 표시됩니다. 하나를 클릭하세요. 일반 블록입니다. 부대의
+2604f1f3: 블록을 받을 수 있는 전열보병 부대가 밝게 표시됩니다. 하나를 클릭하십시오. 일반 블록입니다. 부대의
 
 # say: <b>Paper Strength</b> marker shows it may be restored to four blocks, not three.
 85788ecb: <b>Paper Strength</b> 마커는 블록 3개가 아니라 4개까지 회복할 수 있음을 나타냅니다.
 
 # say: An <b>Artillery</b> die gives a battery a block: press <b>Artillery die</b>, then click your Foot Artillery.
-a24a3707: <b>포병</b> 주사위는 포대에 블록을 줍니다. <b>포병 주사위</b>를 누른 다음 도보 포병을 클릭하세요.
+a24a3707: <b>포병</b> 주사위는 포대에 블록을 줍니다. <b>포병 주사위</b>를 누른 다음 도보 포병을 클릭하십시오.
 
 # say: A <b>Flag</b> die is yours to choose. A <b>Cavalry</b> die would put a <b>Cossack</b> unit in an empty hex next to a
 ceb4f18c: <b>깃발</b> 주사위는 당신이 고릅니다. <b>기병</b> 주사위라면 러시아군 부대 옆의 빈 헥스에 <b>코사크</b> 부대를
@@ -34,19 +34,19 @@ ceb4f18c: <b>깃발</b> 주사위는 당신이 고릅니다. <b>기병</b> 주�
 94d0a2f6: 놓고, <b>사브르</b>는 헥스를 야전 축성으로 강화합니다. <b>깃발 주사위</b>를 누르고 <b>코사크 기병 부대</b>를 고른 다음,
 
 # say: then click one of the lit hexes.
-ce259a45: 밝게 표시된 헥스 하나를 클릭하세요.
+ce259a45: 밝게 표시된 헥스 하나를 클릭하십시오.
 
 # say: One die is left, another Infantry die, so the module asks for its unit at once: click a Line Infantry unit.
-ac21e970: 주사위가 하나 남았는데 또 보병 주사위이므로 모듈이 바로 부대를 묻습니다. 전열보병 부대를 클릭하세요.
+ac21e970: 주사위가 하나 남았는데 또 보병 주사위이므로 모듈이 바로 부대를 묻습니다. 전열보병 부대를 클릭하십시오.
 
 # done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
 dc5b38f4: 주사위를 모두 쓰고 카드를 나눠 받았습니다. 전투가 시작됩니다. 어머니 러시아로 얻은 것은 전투 기록에 나옵니다.
 
 # say: Roll Mother Russia again (fresh dice) and use every die.
-ce0f1628: 어머니 러시아를 다시 굴리고(새 주사위) 주사위를 모두 쓰세요.
+ce0f1628: 어머니 러시아를 다시 굴리고(새 주사위) 주사위를 모두 쓰십시오.
 
 # hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
-02f5d570: 주사위 버튼을 누른 다음 밝게 표시된 부대나 헥스를 클릭하세요. 깃발 주사위는 먼저 무엇이 될지 묻습니다.
+02f5d570: 주사위 버튼을 누른 다음 밝게 표시된 부대나 헥스를 클릭하십시오. 깃발 주사위는 먼저 무엇이 될지 묻습니다.
 
 # success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
 4cef5b0f: 어머니 러시아: 러시아군의 모든 전투는 조금 더 강하게, 매번 조금씩 다르게 시작합니다.

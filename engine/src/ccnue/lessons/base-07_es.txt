@@ -19,7 +19,7 @@ a917ea41: Tu unidad puede ignorar 1 bandera porque tiene un <b>Líder</b> agrega
 0b92efc2: Una bandera ignorada no tiene efecto. Una bandera no ignorada es una retirada: 1 hexágono por bandera.
 
 # say: Your unit held its hex, so it may <b>battle back</b>. Press <b>Battle back</b>.
-6ab6c2ac: Tu unidad ha mantenido su hexágono, así que puede <b>replicar</b>. Pulsa <b>Devolver el combate</b>.
+6ab6c2ac: Tu unidad ha mantenido su hexágono, así que puede <b>replicar</b>. Pulsa <b>Replicar</b>.
 
 # done: The British unit had no friendly units adjacent and no Leader, so it could ignore none of the flags you rolled.
 519d552d: La unidad británica no tenía unidades amigas adyacentes ni Líder, así que no podía ignorar ninguna de las banderas que sacaste.

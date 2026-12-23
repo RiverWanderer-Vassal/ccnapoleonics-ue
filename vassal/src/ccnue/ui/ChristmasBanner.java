@@ -50,7 +50,8 @@ public final class ChristmasBanner extends JComponent {
   private ChristmasBanner(BufferedImage bust, BufferedImage sack, BufferedImage script, Font bold, Font regular, Font italic, LocalDate start) {
     this.bust = bust; this.sack = sack; this.script = script; this.bold = bold; this.regular = regular; this.italic = italic;
     this.logo = vassalLogo();
-    DateTimeFormatter f = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
+    // the dates in the player's language (24 déc. 2026, 2026/12/24 ...)
+    DateTimeFormatter f = DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(I18n.language() == null || "en".equals(I18n.language()) ? Locale.UK : Locale.forLanguageTag(I18n.language()));
     LocalDate s = start == null ? LocalDate.of(2026, 12, 24) : start;
     dates = s.format(f) + " – " + s.plusDays(12).format(f);
     setPreferredSize(new Dimension(900, 255));
@@ -120,8 +121,7 @@ public final class ChristmasBanner extends JComponent {
   @Override public String getToolTipText(MouseEvent e) {
     String u = link(e.getPoint()); if (FIND.equals(u)) return I18n.t("ui.box.find"); if (u != null) return u;
     double s = scale(), x = (e.getX() - ox()) / s, y = e.getY() / s;
-    return bustBox.contains(x, y) ? "<html>Robert Lefèvre, Napoleon in the uniform of a colonel of the Chasseurs of the Guard (1809), public domain.<br>"
-        + "Santa hat after a photograph by Vanessa Kay (CC BY 3.0); beard after a Library of Congress Santa (public domain).</html>" : null;
+    return bustBox.contains(x, y) ? "<html>" + esc(I18n.t("ui.alpha.banner.portrait")) + "<br>" + esc(I18n.t("ui.alpha.banner.hat")) + "</html>" : null;
   }
   private static void open(String u) {
     new Thread(() -> { try { Desktop.getDesktop().browse(new URI(u)); } catch (Exception e) { } }, "ccnue-banner-link").start();
@@ -166,19 +166,19 @@ public final class ChristmasBanner extends JComponent {
 
     g.setFont(bold.deriveFont(26f)); g.setColor(CREAM); g.drawString("Ultimate Edition for Vassal", x0, 152);
 
-    g.setFont(regular.deriveFont(23f));
-    double x = linked(g, "Module trial", x0, 212, MODULE_PAGE);
+    fit(g, regular, 23f, I18n.t("ui.alpha.banner.trial") + "  ·  " + dates, 640);
+    double x = linked(g, I18n.t("ui.alpha.banner.trial"), x0, 212, MODULE_PAGE);
     g.setColor(SOFT); g.drawString("  ·  " + dates, (float) x, 212);
 
-    g.setFont(italic.deriveFont(17f));
-    String p1 = "Commands & Colors: Napoleonics is published by ";
+    // the credits in the player's language; "GMT Games" stays a link inside its sentence
+    String pub = I18n.t("ui.alpha.banner.published", "\u0001"); int at = pub.indexOf('\u0001');
+    String p1 = at < 0 ? pub : pub.substring(0, at), p2 = at < 0 ? "" : pub.substring(at + 1);
+    fit(g, italic, 17f, p1 + "GMT Games" + p2, 560);
     g.setColor(CREDIT); g.drawString(p1, x0, 269);
-    x = linked(g, "GMT Games", x0 + g.getFontMetrics().getStringBounds(p1, g).getWidth(), 269, GMT_HOME);
-    g.setColor(CREDIT); g.drawString(".", (float) x, 269);
-    g.drawString("Game design by Richard Borg.", x0, 291);
-    String mc = "Vassal module development by Mark Benson, not endorsed by GMT Games or Richard Borg.";
-    float sz = 17f; g.setFont(italic.deriveFont(sz));
-    while (g.getFontMetrics().getStringBounds(mc, g).getWidth() > 560 && sz > 10) g.setFont(italic.deriveFont(sz -= 0.5f));
+    x = at < 0 ? x0 + g.getFontMetrics().getStringBounds(p1, g).getWidth() : linked(g, "GMT Games", x0 + g.getFontMetrics().getStringBounds(p1, g).getWidth(), 269, GMT_HOME);
+    g.setColor(CREDIT); g.drawString(p2, (float) x, 269);
+    String gd = I18n.t("ui.alpha.banner.design"); fit(g, italic, 17f, gd, 560); g.drawString(gd, x0, 291);
+    String mc = I18n.t("ui.alpha.banner.module"); fit(g, italic, 17f, mc, 560);
     g.drawString(mc, x0, 314);
 
     double hh = DH - 24, ww = sack.getWidth() * hh / sack.getHeight();
@@ -191,6 +191,15 @@ public final class ChristmasBanner extends JComponent {
       g.drawImage(logo, 1063, 243, 58, 58, null); g.setComposite(c);
       links.add(new Object[]{new Rectangle2D.Double(1063, 243, 58, 58), VASSAL_HOME});
     }
+  }
+
+  private static String esc(String t) { return t.replace("&", "&amp;").replace("<", "&lt;"); }
+
+  /** Sets the font at {@code size}, smaller (to 10) until {@code text} fits {@code room} design units. */
+  private static void fit(Graphics2D g, Font f, float size, String text, double room) {
+    if (f.canDisplayUpTo(text) != -1) f = new Font(Font.SERIF, f.getStyle(), f.getSize());   // Japanese, Korean, Chinese: the banner's fonts have no such letters
+    float sz = size; g.setFont(f.deriveFont(sz));
+    while (g.getFontMetrics().getStringBounds(text, g).getWidth() > room && sz > 10) g.setFont(f.deriveFont(sz -= 0.5f));
   }
 
   /** Draws a gold, underlined link at x (baseline y) and returns the x after it. */

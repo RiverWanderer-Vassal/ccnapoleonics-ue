@@ -25,7 +25,7 @@ edc029c0: der. Tryk på <b>Dan karré</b>.
 64162d09: Markøren står på dit karréspor, hvor et kommandokort ellers ville ligge; den kommer tilbage, når enheden forlader
 
 # done: square. The unit in square battles back first, and the cavalry rolls fewer dice.
-2f5162d8: karréen. Enheden i karré kæmper tilbage først, og kavaleriet slår færre terninger.
+2f5162d8: karréen. Enheden i karré slår tilbage først, og kavaleriet slår færre terninger.
 
 # say: Play out the charge: the module asks only what it must, such as a die to click.
 cf0d4120: Spil angrebet til ende: modulet spørger kun om det nødvendige, fx en terning, der skal klikkes på.

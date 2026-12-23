@@ -7,10 +7,10 @@
 be7e5aa8: Utiliser le module : Generals, Marshals & Tacticians
 
 # say: The Generals, Marshals &amp; Tacticians deck adds six <b>Take Command</b> cards. Each orders one <b>Leader</b> and the
-55f51532: Le paquet Generals, Marshals &amp; Tacticians ajoute six cartes <b>Prise de commandement</b>. Chacune donne un ordre à un <b>Chef</b> et aux
+55f51532: Le paquet Generals, Marshals &amp; Tacticians ajoute six cartes <b>Prise de commandement</b>. Chacune donne un ordre à un <b>chef</b> et aux
 
 # say: units in up to <b>3</b> hexes linked to him: each ordered hex next to the Leader or to another ordered hex. A unit the
-9430a397: unités d'au plus <b>3</b> hexagones liés à lui : chaque hexagone ayant reçu un ordre est adjacent au chef ou à un autre hexagone ayant reçu un ordre. L'unité
+9430a397: unités d'au plus <b>3</b> hex liés à lui : chaque hex ayant reçu un ordre est adjacent au chef ou à un autre hex ayant reçu un ordre. L'unité
 
 # say: Leader is with is ordered with him. Take Command Center needs a Leader in the Center; the linked units may stand in
 11484abf: avec laquelle se trouve le chef reçoit un ordre avec lui. Prise de commandement – centre exige un chef au centre ; les unités liées peuvent être dans
@@ -25,10 +25,10 @@ fc04e835: n'importe quelle section. Jouez <b>Prise de commandement – centre</b
 acf81bed: prendre sous son commandement s'éclairent.
 
 # done: Ney and his Line Infantry are ordered. Their hex is not one of the 3.
-2f2608f6: Ney et son infanterie de ligne ont reçu un ordre. Leur hexagone ne compte pas parmi les 3.
+2f2608f6: Ney et son infanterie de ligne ont reçu un ordre. Leur hex ne compte pas parmi les 3.
 
 # say: Now build the chain, one hex at a time: order the <b>Heavy Cavalry</b> beside Ney, the <b>Line Infantry</b> to his
-f4582ceb: Construisez maintenant la chaîne, un hexagone à la fois : donnez un ordre à la <b>cavalerie lourde</b> à côté de Ney, à l'<b>infanterie de ligne</b> à sa
+f4582ceb: Construisez maintenant la chaîne, un hex à la fois : donnez un ordre à la <b>cavalerie lourde</b> à côté de Ney, à l'<b>infanterie de ligne</b> à sa
 
 # say: left, and the <b>Light Infantry</b> next to it, which stands in your Left Flank. After each click, look at what is
 ad70c82e: gauche, et à l'<b>infanterie légère</b> à côté d'elle, qui se trouve sur votre flanc gauche. Après chaque clic, regardez ce qui est
@@ -37,7 +37,7 @@ ad70c82e: gauche, et à l'<b>infanterie légère</b> à côté d'elle, qui se tr
 63246fe6: éclairé : seules les unités liées à la chaîne le sont.
 
 # done: Three hexes: the command is full, and nothing more is lit.
-d9eec295: Trois hexagones : le commandement est complet, et plus rien n'est éclairé.
+d9eec295: Trois hex : le commandement est complet, et plus rien n'est éclairé.
 
 # say: Try to order the <b>Foot Artillery</b> on the right: the module refuses it and says why. Then press
 c5dd89c7: Essayez de donner un ordre à l'<b>artillerie à pied</b> à droite : le module refuse et dit pourquoi. Puis appuyez sur

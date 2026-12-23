@@ -1,13 +1,13 @@
 # Lesson base-15 in ja: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: Tactic cards: combat
-01282eac: 戦術カード：戦闘
+01282eac: タクティックカード：戦闘
 
 # rules: Rule book (6th printing), pages 25–27
 83fac0c8: ルールブック（第6刷）、25～27ページ
 
 # say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
-cdf8afc8: <b>戦術カード</b>はセクションを指定しません：それぞれ戦場のどこでも、ある種類のユニットや、ある目的のユニットに命令を出し、ボーナスを与えます。手札の各カードにマウスを重ねて読んでください。
+cdf8afc8: <b>タクティックカード</b>はセクションを指定しません：それぞれ戦場のどこでも、ある種類のユニットや、ある目的のユニットに命令を出し、ボーナスを与えます。手札の各カードにマウスを重ねて読んでください。
 
 # say: <b>Fire and Hold</b> orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
 733c3f4e: <b>停止射撃</b>は、敵に隣接していない歩兵か砲兵のユニット4つまでに命令を出します：移動できませんが、ダイスを1個多く振って射撃します。停止射撃をプレイしてください。

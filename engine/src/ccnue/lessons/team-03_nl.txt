@@ -46,7 +46,7 @@ dcd3a1f0: In het gevecht is het hetzelfde: je vecht met je eigen eenheden en dru
 d2e6ed18: de fase. In de beurt van de vijand geeft de opperbevelhebber de antwoorden van de kant, bijvoorbeeld een terugtocht of een
 
 # say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
-90846e21: tacticuskaart. Praat met je team in privéberichten, nooit in het chatvenster: de vijand leest dat mee.
+90846e21: Tacticuskaart. Praat met je team in privéberichten, nooit in het chatvenster: de vijand leest dat mee.
 
 # say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
 25a59761: Weer jouw kaart: geef twee eenheden op je rechterflank een bevel, beweeg er minstens één en zeg dan tegen je opperbevelhebber

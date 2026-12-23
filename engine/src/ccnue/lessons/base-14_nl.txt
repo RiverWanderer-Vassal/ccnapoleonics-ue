@@ -7,13 +7,13 @@ bfbe4e40: Overwinning en het einde van de beurt
 28ccda08: Regelboek (6e druk), pagina 16
 
 # say: You gain 1 <b>Victory Banner</b> for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.
-7c6328a7: Je krijgt 1 <b>overwinningsbanier</b> voor elke vijandelijke eenheid of aanvoerder die je uitschakelt. Hier heb je 2 overwinningsbanieren nodig om te winnen, en twee Britse eenheden hebben nog maar 1 blok.
+7c6328a7: Je krijgt 1 <b>overwinningsbanier</b> voor elke vijandelijke eenheid die je vernietigt of aanvoerder die je uitschakelt. Hier heb je 2 overwinningsbanieren nodig om te winnen, en twee Britse eenheden hebben nog maar 1 blok.
 
 # say: Attack the British Line Infantry with your Line Infantry.
 821b1de6: Val de Britse linie-infanterie aan met je linie-infanterie.
 
 # done: Eliminated: its last block is now a Victory Banner on your side of the score.
-10eb7fd0: Uitgeschakeld: haar laatste blok is nu een overwinningsbanier aan jouw kant van de stand.
+10eb7fd0: Vernietigd: haar laatste blok is nu een overwinningsbanier aan jouw kant van de stand.
 
 # say: Decline to take ground this time: press <b>Stay</b>.
 e8a86c63: Win deze keer geen terrein: druk op <b>Blijven staan</b>.
@@ -25,7 +25,7 @@ e8a86c63: Win deze keer geen terrein: druk op <b>Blijven staan</b>.
 eaab4e67: Dan is het de beurt van de Britten. Sommige scenario's geven ook overwinningsbanieren voor het bezetten van doelhexen: hun regels staan in de slagnotities.
 
 # say: Win the battle this turn: eliminate both British units.
-f144e596: Win de slag deze beurt: schakel beide Britse eenheden uit.
+f144e596: Win de slag deze beurt: vernietig beide Britse eenheden.
 
 # success: Victory! The first side to gain the Victory Banners the scenario sets wins at once.
 d58b4f9b: Overwinning! De kant die als eerste de overwinningsbanieren van het scenario haalt, wint meteen.

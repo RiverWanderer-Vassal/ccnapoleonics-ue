@@ -10,13 +10,13 @@ aec81112: 모듈 사용법: 4~8인 EPIC
 9feeef76: EPIC 전투는 각 진영을 <b>팀</b>으로 플레이할 수 있습니다. 4, 6, 8인입니다. 이 과정은 모듈이 각 자리에서
 
 # say: does for each seat; it assumes the "EPIC with 2 players" course. Start in the scenario browser: show the EPIC
-2d9ff40b: 무엇을 해 주는지 보여 주며, "2인 EPIC" 과정을 마쳤다고 가정합니다. 시나리오 브라우저에서 시작하세요. EPIC
+2d9ff40b: 무엇을 해 주는지 보여 주며, "2인 EPIC" 과정을 마쳤다고 가정합니다. 시나리오 브라우저에서 시작하십시오. EPIC
 
 # say: battles only, then click one of them.
-0664b00c: 전투만 표시한 다음 그중 하나를 클릭하세요.
+0664b00c: 전투만 표시한 다음 그중 하나를 클릭하십시오.
 
 # todo: In the <b>Format</b> bar above the list, click <b>EPIC</b>, then click any battle in the list.
-be60b8f5: 목록 위의 <b>형식</b> 막대에서 <b>EPIC</b>을 클릭한 다음 목록의 아무 전투나 클릭하세요.
+be60b8f5: 목록 위의 <b>형식</b> 막대에서 <b>EPIC</b>을 클릭한 다음 목록의 아무 전투나 클릭하십시오.
 
 # done: An EPIC battle is chosen: the <b>Players</b> box on the right now offers team play.
 5a13ee7a: EPIC 전투를 골랐습니다. 이제 오른쪽 <b>플레이어</b> 상자에서 팀 플레이를 고를 수 있습니다.
@@ -31,7 +31,7 @@ ad66a941: <b>부사령관</b> 한 명이 있습니다. 매 턴 총사령관은 �
 bddce513: 다른 한 장을 부사령관에게 주며, 부사령관은 그 카드로 명령하고 이동하고 전투합니다.
 
 # todo: Open the <b>Players</b> list and choose <b>4 players</b>.
-15c2cac1: <b>플레이어</b> 목록을 열고 <b>4인</b>을 고르세요.
+15c2cac1: <b>플레이어</b> 목록을 열고 <b>4인</b>을 고르십시오.
 
 # done: Hover over the list for a reminder of what each table size means.
 789d3725: 목록에 마우스를 올리면 각 인원이 무엇을 뜻하는지 다시 볼 수 있습니다.
@@ -49,7 +49,7 @@ efacecee: 중앙). <b>8인</b>이면 구역마다 자기 군단장이 있고, �
 9af6b0b7: 합니다.
 
 # todo: Choose <b>6 players</b> in the <b>Players</b> list and look at <b>CIC commands</b> beside it.
-f937a955: <b>플레이어</b> 목록에서 <b>6인</b>을 고르고 옆의 <b>총사령관 지휘</b>를 보세요.
+f937a955: <b>플레이어</b> 목록에서 <b>6인</b>을 고르고 옆의 <b>총사령관 지휘</b>를 보십시오.
 
 # say: <b>Seat</b> is the seat you take yourself: Commander in Chief, or one of the commanders. A seat that nobody takes is
 07f4d78b: <b>자리</b>는 당신이 직접 앉는 자리입니다. 총사령관이나 지휘관 중 하나입니다. 아무도 앉지 않은 자리는
@@ -58,10 +58,10 @@ f937a955: <b>플레이어</b> 목록에서 <b>6인</b>을 고르고 옆의 <b>�
 ac83cb5d: 총사령관이 플레이하므로, 두 명으로 된 팀도 6인 전투를 할 수 있습니다.
 
 # todo: Open the <b>Seat</b> list and choose a seat.
-790d2474: <b>자리</b> 목록을 열고 자리를 고르세요.
+790d2474: <b>자리</b> 목록을 열고 자리를 고르십시오.
 
 # say: For a team, choose <b>Real-time</b> on the <b>Where</b> row before you start: the battle opens on the server in a
-1ee29692: 팀으로 할 때는 시작하기 전에 <b>장소</b> 줄에서 <b>실시간</b>을 고르세요. 전투가 서버에서 그 이름을 딴
+1ee29692: 팀으로 할 때는 시작하기 전에 <b>장소</b> 줄에서 <b>실시간</b>을 고르십시오. 전투가 서버에서 그 이름을 딴
 
 # say: room named for it. The other players choose <b>More… › Join a game…</b>, then take a free seat: Vassal lists the
 fa467ae8: 방으로 열립니다. 다른 플레이어는 <b>더 보기… › 게임 참가…</b>를 고른 뒤 빈 자리에 앉습니다. Vassal은 자리를
@@ -79,13 +79,13 @@ fcff6f82: 말해도 되는지, 적이 읽지 못하게 Vassal에서 대화하는
 3d26e209: 있습니다. <b>더 보기… › 좌석</b>에서 플레이어는 자기 진영의 빈 자리에 잠시 앉았다가 자기 자리로 돌아올 수 있습니다.
 
 # say: Set up an EPIC battle for <b>8 players</b> and take the seat of a <b>Corps Commander</b>. Then press <b>Finish</b>:
-d4206a4b: <b>8인</b> EPIC 전투를 준비하고 <b>군단장</b> 자리에 앉으세요. 그런 다음 <b>완료</b>를 누르세요.
+d4206a4b: <b>8인</b> EPIC 전투를 준비하고 <b>군단장</b> 자리에 앉으십시오. 그런 다음 <b>완료</b>를 누르십시오.
 
 # say: there is no need to start it.
 bcb1b792: 전투를 시작할 필요는 없습니다.
 
 # hint: Show the EPIC battles only, click one, then choose 8 players in the Players list.
-864448ce: EPIC 전투만 표시하고 하나를 클릭한 다음 플레이어 목록에서 8인을 고르세요.
+864448ce: EPIC 전투만 표시하고 하나를 클릭한 다음 플레이어 목록에서 8인을 고르십시오.
 
 # hint: The Seat list is under the Players list.
 6a5f8410: 자리 목록은 플레이어 목록 아래에 있습니다.

@@ -7,7 +7,7 @@
 e026c82e: Das Modul benutzen: Grand Battles
 
 # say: This battle is played under the Grand Battles <b>first edition</b> rules: in the scenario browser, <b>Edition</b>
-1da17bd8: Diese Schlacht wird nach den Regeln der <b>1. Edition</b> der Grand Battles gespielt: Im Szenario-Browser wählt <b>Edition</b>
+1da17bd8: Diese Schlacht wird nach den Regeln der <b>1. Edition</b> der Grand Battles gespielt: In der Szenarioauswahl wählt <b>Edition</b>
 
 # say: chooses them before the game starts, and the log says so at the start. You are again the French <b>Centre Corps
 d3870a4d: sie vor Spielbeginn, und das Protokoll meldet es zu Beginn. Du bist wieder der französische <b>Korpskommandeur

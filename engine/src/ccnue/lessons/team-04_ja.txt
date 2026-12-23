@@ -25,7 +25,7 @@ aec81112: モジュールの使い方：4～8人用EPIC
 32ed22bc: これは左翼軍団長に渡ります。
 
 # say: Take <b>Assault Center</b> from the Courier Rack: the Center is your own section, so you keep it. A Tactic card
-91fd4a82: 伝令ラックから<b>中央強襲</b>を取ってください：中央は自分のセクションなので、あなたの手元に残ります。戦術カードは、
+91fd4a82: 伝令ラックから<b>中央強襲</b>を取ってください：中央は自分のセクションなので、あなたの手元に残ります。タクティックカードは、
 
 # say: goes to the commander of the section you give with it.
 c105fcd6: 一緒に渡すカードのセクションの指揮官に渡ります。
@@ -58,7 +58,7 @@ c76e0902: 出たシンボル1つごとにその種類のユニット1つに命�
 dad0e5af: <b>イニシアチブを振る</b>を押し、ダイスが命令する光っているユニットをクリックしてください。
 
 # say: Every commander moves his own units at once. The seats nobody holds are yours, so all ordered units are yours to
-1395dc67: 各指揮官が同時に自分のユニットを移動させます。誰も座っていない席はあなたのものなので、命令済みのユニットはすべて
+1395dc67: 各指揮官が同時に自分のユニットを移動させます。誰も座っていない席はあなたのものなので、命令を受けたユニットはすべて
 
 # say: move. End the phase with <b>Finish movement</b>.
 2ff0a7dd: あなたが移動させます。<b>移動終了</b>でフェイズを終えてください。

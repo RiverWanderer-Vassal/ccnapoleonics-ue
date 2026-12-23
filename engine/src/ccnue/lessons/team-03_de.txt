@@ -1,13 +1,13 @@
 # Lesson team-03 in de: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: The sub-commander
-f6c20ffc: Der Korpskommandeur
+f6c20ffc: Der Unterbefehlshaber
 
 # rules: Using the module: EPIC with 4 to 8 players
 aec81112: Das Modul benutzen: EPIC mit 4 bis 8 Spielern
 
 # say: Now you sit in the other seat: the French <b>sub-commander</b>. Your Commander in Chief's hand shows only the backs
-c3fe99bb: Jetzt sitzt du auf dem anderen Platz: der französische <b>Korpskommandeur</b>. Die Hand deines Oberbefehlshabers zeigt nur die Rückseiten
+c3fe99bb: Jetzt sitzt du auf dem anderen Platz: der französische <b>Unterbefehlshaber</b>. Die Hand deines Oberbefehlshabers zeigt nur die Rückseiten
 
 # say: of his cards. He has played <b>Probe Left Flank</b> himself, ordered two units with it, and given you <b>Probe
 bd2cefc3: seiner Karten. Er hat <b>Sondierung Linke Flanke</b> selbst gespielt, damit zwei Einheiten Befehle erteilt und dir <b>Sondierung
@@ -61,4 +61,4 @@ d2e6ed18: die Phase. Im Zug des Feindes gibt der Oberbefehlshaber die Antworten 
 8fc7b17a: Nimm eine davon auf, klicke ein hervorgehobenes Feld an, dann drücke Fertig.
 
 # success: That is a sub-commander's turn: your card, your units, then Finished.
-e59a2595: Das ist der Zug eines Korpskommandeurs: deine Karte, deine Einheiten, dann Fertig.
+e59a2595: Das ist der Zug eines Unterbefehlshabers: deine Karte, deine Einheiten, dann Fertig.

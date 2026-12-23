@@ -37,7 +37,7 @@ c01f8dd9: <b>Hilfe › Problem melden…</b> geht jederzeit: Beschreib, was pass
 76a059f1: Ideen sind ebenso willkommen. <b>Hilfe › Einreichen</b> sendet dein eigenes Szenario, eine Variante (eine optionale Regel) oder einen
 
 # say: <b>feature request</b>. The <b>Feedback…</b> button, in this window and in the scenario browser, tells us what is
-39e6fde9: <b>Funktionswunsch</b>. Die Schaltfläche <b>Feedback…</b>, in diesem Fenster und im Szenario-Browser, sagt uns, was
+39e6fde9: <b>Funktionswunsch</b>. Die Schaltfläche <b>Feedback…</b>, in diesem Fenster und in der Szenarioauswahl, sagt uns, was
 
 # say: unclear, wrong or missing in what you are looking at.
 16ddc0a5: an dem, was du gerade siehst, unklar, falsch oder lückenhaft ist.

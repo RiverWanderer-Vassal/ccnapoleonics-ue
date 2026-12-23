@@ -31,7 +31,7 @@ a24a3707: <b>炮兵</b>骰为一个炮兵部队增加一个方块：按<b>炮兵
 ceb4f18c: <b>旗</b>骰由你选择。<b>骑兵</b>骰会把一个<b>哥萨克骑兵</b>部队放在俄军部队旁的空格中，
 
 # say: Russian unit, and a <b>Sabre</b> fortifies a hex with field works. Press <b>Flag die</b>, choose <b>Cossack unit</b>,
-94d0a2f6: <b>军刀</b>则用野战工事加固一格。按<b>旗帜骰</b>，选择<b>哥萨克骑兵部队</b>，
+94d0a2f6: <b>军刀</b>则用野战工事加固一格。按<b>旗骰</b>，选择<b>哥萨克骑兵部队</b>，
 
 # say: then click one of the lit hexes.
 ce259a45: 再点击一个高亮格。
@@ -46,7 +46,7 @@ dc5b38f4: 骰子已用完，手牌已发好：战斗开始。战斗日志列出�
 ce0f1628: 再掷一次俄罗斯母亲（新的骰子），用掉每一颗骰子。
 
 # hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
-02f5d570: 按某颗骰子的按钮，再点击高亮的部队或格。旗帜骰会先询问它变成什么。
+02f5d570: 按某颗骰子的按钮，再点击高亮的部队或格。旗骰会先询问它变成什么。
 
 # success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
 4cef5b0f: 俄罗斯母亲：每场俄军战斗开局都会更强一点，而且每次都不一样。

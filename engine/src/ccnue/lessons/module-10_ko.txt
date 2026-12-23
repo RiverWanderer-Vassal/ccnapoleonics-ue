@@ -7,7 +7,7 @@
 f7505ee2: 모듈 사용법
 
 # say: Stuck on a rule, or on the module? <b>Help › Rules</b> opens GMT's rule books, and <b>Help › Ask AI</b> opens an AI
-59bc7cfa: 규칙이나 모듈 때문에 막혔나요? <b>Help › 규칙</b>은 GMT 규칙서를 열고, <b>Help › AI에게 질문</b>은 브라우저에서 AI
+59bc7cfa: 규칙이나 모듈 때문에 막혔습니까? <b>도움말 › 규칙</b>은 GMT 규칙서를 열고, <b>도움말 › AI에게 질문</b>은 브라우저에서 AI
 
 # say: notebook in your browser (a Google account is needed): <b>Ask about the rules…</b> knows the rules of the game you are
 f6a106e7: 노트북을 엽니다(Google 계정이 필요합니다). <b>규칙에 대해 질문…</b>은 지금 플레이하는 게임의 규칙을,
@@ -16,31 +16,31 @@ f6a106e7: 노트북을 엽니다(Google 계정이 필요합니다). <b>규칙에
 6ae2cb89: <b>이 모듈 사용법에 대해 질문…</b>은 이 모듈을 압니다. 둘 다 무엇을 플레이 중인지 적힌 한 줄을 복사하니,
 
 # say: paste it ahead of your question.
-6dc7ffa7: 질문 앞에 붙여 넣으세요.
+6dc7ffa7: 질문 앞에 붙여 넣으십시오.
 
 # todo: Open <b>Help › Ask AI › Ask about using this module…</b> (or Help › Rules, if you have no Google account).
-5121ef13: <b>Help › AI에게 질문 › 이 모듈 사용법에 대해 질문…</b>을 여세요(Google 계정이 없으면 Help › 규칙).
+5121ef13: <b>도움말 › AI에게 질문 › 이 모듈 사용법에 대해 질문…</b>을 여십시오(Google 계정이 없으면 도움말 › 규칙).
 
 # say: Something looks wrong in a game? Press the speech bubble among the map buttons [Ctrl/Cmd+J] and say what is wrong
-d75cbfdd: 게임에서 뭔가 잘못된 것 같나요? 지도 버튼 사이의 말풍선 [Ctrl/Cmd+J]을 누르고 방금 한 행동의 무엇이
+d75cbfdd: 게임에서 뭔가 잘못된 것 같습니까? 지도 버튼 사이의 말풍선 [Ctrl/Cmd+J]을 누르고 방금 한 행동의 무엇이
 
 # say: with the action just made. It is reported at once, and its number comes back into the chat.
-6b273f7f: 잘못됐는지 적으세요. 바로 보고되며, 그 번호가 채팅에 표시됩니다.
+6b273f7f: 잘못됐는지 적으십시오. 바로 보고되며, 그 번호가 채팅에 표시됩니다.
 
 # say: <b>Help › Report an issue…</b> works at any time: say what happened, and tick what goes with it.
-c01f8dd9: <b>Help › 문제 보고…</b>는 언제든 쓸 수 있습니다. 무슨 일이 있었는지 적고, 함께 보낼 것을 체크하세요.
+c01f8dd9: <b>도움말 › 문제 보고…</b>는 언제든 쓸 수 있습니다. 무슨 일이 있었는지 적고, 함께 보낼 것을 체크하십시오.
 
 # todo: Open <b>Help › Report an issue…</b> and look at what it can send. Close it without sending.
-50161365: <b>Help › 문제 보고…</b>를 열어 무엇을 보낼 수 있는지 살펴보세요. 보내지 말고 닫으세요.
+50161365: <b>도움말 › 문제 보고…</b>를 열어 무엇을 보낼 수 있는지 살펴보십시오. 보내지 말고 닫으십시오.
 
 # say: Ideas are welcome too. <b>Help › Submit</b> sends a scenario of your own, a variation (an optional rule) or a
-76a059f1: 아이디어도 환영합니다. <b>Help › 제출</b>로 직접 만든 시나리오, 변형(선택 규칙), 또는
+76a059f1: 아이디어도 환영합니다. <b>도움말 › 제출</b>로 직접 만든 시나리오, 변형(선택 규칙), 또는
 
 # say: <b>feature request</b>. The <b>Feedback…</b> button, in this window and in the scenario browser, tells us what is
 39e6fde9: <b>기능 요청</b>을 보낼 수 있습니다. 이 창과 시나리오 브라우저에 있는 <b>피드백…</b> 버튼으로는 지금 보고 있는 것에서
 
 # say: unclear, wrong or missing in what you are looking at.
-16ddc0a5: 불분명하거나, 틀렸거나, 빠진 점을 알려 주세요.
+16ddc0a5: 불분명하거나, 틀렸거나, 빠진 점을 알려 주십시오.
 
 # say: When you close a game, press <b>Send</b> to give us its test report. <b>Report a game</b>, on the Start Screen,
 4dcf80a5: 게임을 닫을 때 <b>보내기</b>를 누르면 테스트 보고서가 전달됩니다. 시작 화면의 <b>게임 보고서</b>는
@@ -55,22 +55,22 @@ c01f8dd9: <b>Help › 문제 보고…</b>는 언제든 쓸 수 있습니다. �
 b9792a4c: 모습을 유지할 수 있습니다. <b>빠른 설정</b>에 <b>v4 모듈처럼</b>이 있어, 끌어 옮기는 말 형태의 부대, 트레이의
 
 # say: in the tray and the classic Vassal layout, and the rules still checked. Give the new screens a few games first,
-a8d859c4: 주사위, 클래식 Vassal 화면 배치를 쓰면서도 규칙은 계속 검사됩니다. 다만 먼저 새 화면으로 몇 게임 해 보세요.
+a8d859c4: 주사위, 클래식 Vassal 화면 배치를 쓰면서도 규칙은 계속 검사됩니다. 다만 먼저 새 화면으로 몇 게임 해 보십시오.
 
 # say: please: that is what we most want to hear about. To change at any time, click <b>‹ Start Screen</b> at the
 65b128a1: 저희가 가장 듣고 싶은 것이 그것입니다. 언제든 바꾸려면 브라우저 왼쪽 위의 <b>‹ 시작 화면</b>을 클릭한 다음
 
 # say: browser's top left, then <b>Quick setup…</b>.
-a774d822: <b>빠른 설정…</b>을 클릭하세요.
+a774d822: <b>빠른 설정…</b>을 클릭하십시오.
 
 # say: Open <b>Help › Submit</b> and choose <b>A feature request…</b>: close it without sending if you have nothing to
-9677dcba: <b>Help › 제출</b>을 열고 <b>기능 요청…</b>을 고르세요. 아직 요청할 것이 없으면 보내지 말고
+9677dcba: <b>도움말 › 제출</b>을 열고 <b>기능 요청…</b>을 고르십시오. 아직 요청할 것이 없으면 보내지 말고
 
 # say: ask for yet. Then press <b>Finish</b>.
-22fbb267: 닫으세요. 그다음 <b>완료</b>를 누르세요.
+22fbb267: 닫으십시오. 그다음 <b>완료</b>를 누르십시오.
 
 # hint: Submit is in the Help menu, below Rules and Ask AI.
-caf89427: 제출은 Help 메뉴의 규칙과 AI에게 질문 아래에 있습니다.
+caf89427: 제출은 도움말 메뉴의 규칙과 AI에게 질문 아래에 있습니다.
 
 # success: Thank you: every report and idea makes the module better. In the 12 Days trial that is the Christmas Eve training done: the <b>12 Days of Christmas</b> window shows what opens next. Otherwise, try the Practice exercises next, or the rules course if you are new to the game.
-c1e6000b: 감사합니다. 모든 보고와 아이디어가 모듈을 더 좋게 만듭니다. 12일 체험에서는 이것으로 크리스마스이브 훈련이 끝났습니다. <b>크리스마스 12일</b> 창에서 다음에 열리는 것을 확인하세요. 그 밖의 경우에는 다음으로 연습 문제를, 게임이 처음이라면 규칙 과정을 해 보세요.
+c1e6000b: 감사합니다. 모든 보고와 아이디어가 모듈을 더 좋게 만듭니다. 12일 체험에서는 이것으로 크리스마스이브 훈련이 끝났습니다. <b>크리스마스 12일</b> 창에서 다음에 열리는 것을 확인하십시오. 그 밖의 경우에는 다음으로 연습 문제를, 게임이 처음이라면 규칙 과정을 해 보십시오.

@@ -31,7 +31,7 @@ a834e796: main : l'unité forme le carré sans céder de carte de commandement.
 eb8d33ae: sans s'arrêter à des moments comme celui-ci, pour qu'une longue bataille avance.)
 
 # say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-343693cc: Le dé de votre carré a touché la cavalerie, et Uxbridge est avec elle : lancez son <b>Test de perte du chef</b> (le bouton, ou
+343693cc: Le dé de votre carré a touché la cavalerie, et Uxbridge est avec elle : lancez son <b>test de perte du chef</b> (le bouton, ou
 
 # say: click the die on the Leader).
 338bf110: cliquez sur le dé sur le chef).

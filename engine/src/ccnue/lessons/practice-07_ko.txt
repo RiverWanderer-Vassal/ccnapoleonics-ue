@@ -1,19 +1,19 @@
 # Lesson practice-07 in ko: tools/i18n/lessons.py (one line per English line, by its key; untranslated lines stay English)
 
 # title: A banner in one turn
-0262099d: 한 턴에 깃발 하나
+0262099d: 한 턴에 승리 깃발 하나
 
 # rules: Practice
 3e15ac78: 연습
 
 # say: Win a <b>Victory Banner</b> this turn: eliminate a British unit.
-6cac22ab: 이번 턴에 <b>승리 깃발</b>을 얻으세요. 영국군 부대 하나를 전멸시키세요.
+6cac22ab: 이번 턴에 <b>승리 깃발</b>을 얻으십시오. 영국군 부대 하나를 전멸시키십시오.
 
 # hint: The British Line Infantry has only 1 block left.
 c38bc555: 영국군 전열보병은 블록이 1개만 남았습니다.
 
 # hint: Move next to it and battle in melee: more dice than firing after a move.
-08a61536: 옆으로 가서 근접전을 하세요. 이동 후 사격보다 주사위가 많습니다.
+08a61536: 옆으로 가서 근접전을 하십시오. 이동 후 사격보다 주사위가 많습니다.
 
 # success: A banner! Most battles are won 4, 5 or 6 banners at a time... one turn at a time.
 2f9181b4: 승리 깃발! 대부분의 전투는 깃발 4, 5, 6개로 승부가 납니다… 한 턴씩.

@@ -37,7 +37,7 @@ e43df9d3: infanterie-eenheden in je centrum.
 bdd94a70: Drie eenheden hebben een marsbevel. Met minder druk je op <b>Klaar</b>. Helemaal geen marsbevel mag ook: met deze
 
 # done: deck you then draw a Tactician card at the end of the turn instead.
-db5d4373: stapel trek je dan in plaats daarvan aan het einde van de beurt een tacticuskaart.
+db5d4373: stapel trek je dan in plaats daarvan aan het einde van de beurt een Tacticuskaart.
 
 # say: Attack Right Flank can order both units in your Right Flank, so the module ordered them for you. Movement has
 f816101c: Aanval Rechterflank kan beide eenheden op je rechterflank een bevel geven, dus de module deed dat voor je. De beweging is
@@ -52,7 +52,7 @@ a40aacc7: begonnen: verplaats minstens twee van je bevolen eenheden naar voren e
 985cc03d: Er is niets binnen bereik, dus de beurt eindigt. Met Verkenning Centrum trek je twee bevelkaarten en houd je er één: de module
 
 # done: asks which. A Scout card also draws a Tactician card: the next lesson is about those.
-2699cfaf: vraagt welke. Een Verkenningskaart trekt ook een tacticuskaart: daarover gaat de volgende les.
+2699cfaf: vraagt welke. Een Verkenningskaart trekt ook een Tacticuskaart: daarover gaat de volgende les.
 
 # say: Click the card you want to <b>keep</b>; the other is discarded.
 25de0709: Klik op de kaart die je wilt <b>houden</b>; de andere wordt afgelegd.

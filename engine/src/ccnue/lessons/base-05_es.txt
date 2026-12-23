@@ -19,7 +19,7 @@
 84b46993: Cada dado que muestra el símbolo de unidad del objetivo (aquí infantería) causa 1 impacto, y cada impacto retira 1 bloque. Cada bandera obliga al objetivo a retirarse 1 hexágono.
 
 # say: Now the Foot Artillery. Your own units block its line of sight to the British Line Infantry, but the British Heavy Cavalry is in range and in sight: fire at it. Artillery rolls fewer battle dice at longer range.
-b49068bf: Ahora la artillería a pie. Tus propias unidades bloquean su línea de visión hacia la infantería de línea británica, pero la caballería pesada británica está a alcance y a la vista: dispara contra ella. La artillería tira menos dados de combate a mayor distancia.
+b49068bf: Ahora la artillería a pie. Tus propias unidades bloquean su línea de visión hacia la infantería de línea británica, pero la caballería pesada británica está al alcance y a la vista: dispara contra ella. La artillería tira menos dados de combate a mayor distancia.
 
 # done: Hover over a unit at any time: its pop-up shows the battle dice it rolls.
 5900d382: Pasa el ratón sobre una unidad en cualquier momento: su ventana emergente muestra los dados de combate que tira.

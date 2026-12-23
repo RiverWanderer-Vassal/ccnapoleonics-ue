@@ -19,7 +19,7 @@ f5f52348: eres el <b>comandante en jefe</b> francés en una mesa de 8 jugadores.
 4a037800: Cada comandante de cuerpo tiene <b>cartas de mando propias</b> además de las tuyas: la barra sobre el campo de batalla las cuenta
 
 # say: them by seat. You play two cards a turn, one from your hand and one from the Courier Rack, and give them to two
-dfc1bcc5: por puesto. Juegas dos cartas por turno, una de tu mano y otra del Atril de correos, y se las das a dos comandantes de cuerpo
+dfc1bcc5: por puesto. Juegas dos cartas por turno, una de tu mano y otra del atril de correos, y se las das a dos comandantes de cuerpo
 
 # say: different Corps Commanders: the section given with a card names its commander. Play <b>Probe Left Flank</b>.
 0fbfb842: distintos: la sección indicada con una carta designa a su comandante. Juega <b>Sondeo flanco izquierdo</b>.
@@ -28,7 +28,7 @@ dfc1bcc5: por puesto. Juegas dos cartas por turno, una de tu mano y otra del Atr
 f051a0df: Va al comandante de cuerpo de la izquierda, que da órdenes en las dos mitades de su sección.
 
 # say: Take <b>Probe Right Flank</b> from the Courier Rack, for the Right Corps Commander.
-eba5f458: Toma <b>Sondeo flanco derecho</b> del Atril de correos, para el comandante de cuerpo de la derecha.
+eba5f458: Toma <b>Sondeo flanco derecho</b> del atril de correos, para el comandante de cuerpo de la derecha.
 
 # say: The Centre Corps Commander got no card from you, so he plays <b>one of his own</b>. His seat is empty here, so you
 643251d2: El comandante de cuerpo del centro no ha recibido carta tuya, así que juega <b>una de las suyas</b>. Aquí su puesto está vacío, así que
@@ -67,7 +67,7 @@ f002b5dc: Elige la mitad del centro en la que da órdenes Sondeo centro.
 091b3f98: Mueve al menos una unidad y luego pulsa <b>Terminar movimiento</b>.
 
 # done: No enemy is in reach, so the turn ends: you draw for your hand, the Courier Rack is filled up as needed, and the
-dd76601c: No hay ningún enemigo al alcance, así que el turno termina: robas para tu mano, el Atril de correos se rellena según haga falta, y el
+dd76601c: No hay ningún enemigo al alcance, así que el turno termina: robas para tu mano, el atril de correos se rellena según haga falta, y el
 
 # done: Centre Corps Commander draws a card for the one of his own he played.
 9fb2ecc1: comandante de cuerpo del centro roba una carta por la propia que jugó.

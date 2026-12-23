@@ -7,10 +7,10 @@
 3e15ac78: 연습
 
 # say: Your units are ordered. Drive the British off the <b>hill</b> and <b>take it</b> with one of your units.
-268d1285: 부대가 명령받았습니다. 영국군을 <b>언덕</b>에서 몰아내고 부대 하나로 <b>점령하세요</b>.
+268d1285: 부대가 명령받았습니다. 영국군을 <b>언덕</b>에서 몰아내고 부대 하나로 <b>점령하십시오</b>.
 
 # hint: Win a melee against the unit on the hill: if it is eliminated or retreats, Take Ground lets you move in.
-0af0345a: 언덕의 부대와 근접전에서 이기세요. 전멸하거나 후퇴하면 점령 전진으로 들어갈 수 있습니다.
+0af0345a: 언덕의 부대와 근접전에서 이기십시오. 전멸하거나 후퇴하면 점령 전진으로 들어갈 수 있습니다.
 
 # hint: Cavalry that wins a melee next door may Breakthrough onto the hill too.
 59a9ad75: 옆에서 근접전에 이긴 기병도 돌파로 언덕에 오를 수 있습니다.

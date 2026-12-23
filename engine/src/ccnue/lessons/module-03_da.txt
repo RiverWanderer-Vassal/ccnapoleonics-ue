@@ -10,7 +10,7 @@ f7505ee2: Brug af modulet
 9787ee3d: Modulet kender reglerne, så det kan klare så meget eller så lidt af arbejdet, som du vil. Du vælger et <b>spilniveau</b>:
 
 # say: <b>Hands on</b>: you do every step yourself; the module only stops what the rules forbid. <b>Standard</b>: the module does the obvious book-keeping, such as hits and retreats with only one way to go. <b>Assisted</b> and <b>Full auto</b>: more of the routine is done for you, so the game moves at the pace of your decisions.
-f43fe10a: <b>Selv ved roret</b>: du gør hvert trin selv; modulet stopper kun det, reglerne forbyder. <b>Standard</b>: modulet klarer det oplagte bogholderi, såsom træffere og tilbagetog med kun én vej. <b>Assisteret</b> og <b>Fuldautomatisk</b>: mere af rutinen klares for dig, så spillet går i takt med dine beslutninger.
+28ed4187: <b>Selv ved roret</b>: du gør hvert trin selv; modulet stopper kun det, reglerne forbyder. <b>Standard</b>: modulet klarer det oplagte bogholderi, såsom træffere og tilbagetog med kun én vej. <b>Fuldautomatisk</b>: mere af rutinen klares for dig, så spillet går i takt med dine beslutninger.
 
 # say: There is also <b>Manual</b>: the rules checking is off and you play as at the table, by drag and drop and the right-click menus.
 6f826df6: Der er også <b>Manuel</b>: regelkontrollen er slået fra, og du spiller som ved bordet med træk og slip og højrekliksmenuerne.

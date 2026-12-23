@@ -31,7 +31,7 @@ bd363a36: La <b>artillería a pie</b> puede mover 1 hexágono o combatir, no amb
 c5ed23c0: El movimiento ha terminado: ahora toca el combate.
 
 # say: Move so that all 3 ordered units can battle a British unit this turn: within range for ranged combat, or adjacent to it for melee.
-55a075f0: Mueve de forma que las 3 unidades con orden puedan combatir contra una unidad británica este turno: a alcance para el combate a distancia, o adyacentes a ella para el cuerpo a cuerpo.
+55a075f0: Mueve de forma que las 3 unidades con orden puedan combatir contra una unidad británica este turno: al alcance para el combate a distancia, o adyacentes a ella para el cuerpo a cuerpo.
 
 # success: All 3 units can battle. The Foot Artillery was already within range without moving.
-7275154d: Las 3 unidades pueden combatir. La artillería a pie ya estaba a alcance sin mover.
+7275154d: Las 3 unidades pueden combatir. La artillería a pie ya estaba al alcance sin mover.

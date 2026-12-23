@@ -52,7 +52,7 @@ c060088e: dasselbe mit ihren, und der Oberbefehlshaber beendet die Phase.
 6cb80aaf: In einem Zug, in dem dir der Oberbefehlshaber eine Karte gibt, erteilst du damit in beiden Hälften deines Abschnitts Befehle, und
 
 # say: your own cards wait. Under the <b>first edition</b> rules (Edition, in the scenario browser) you may play one of
-ae1d4b99: deine eigenen Karten warten. Nach den Regeln der <b>1. Edition</b> (Edition, im Szenario-Browser) darfst du statt seiner eine
+ae1d4b99: deine eigenen Karten warten. Nach den Regeln der <b>1. Edition</b> (Edition, in der Szenarioauswahl) darfst du statt seiner eine
 
 # say: your own cards in place of his, and a Corps Commander with no cards at all may roll for initiative.
 1661d633: deiner eigenen Karten spielen, und ein Korpskommandeur ganz ohne Karten darf um die Initiative würfeln.

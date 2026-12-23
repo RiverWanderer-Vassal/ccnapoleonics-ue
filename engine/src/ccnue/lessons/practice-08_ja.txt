@@ -10,7 +10,7 @@
 f83e93c4: 小さな戦闘です：自分のターン6回以内に<b>勝利バナー3つ</b>を獲得してください。イギリス軍はその場を守り、反撃だけを行います（実際のゲームでは攻撃もしてきます）。
 
 # hint: The weakened British units are the quickest banners: look for the ones with 1 or 2 blocks.
-1ff1a7af: 弱ったイギリス軍ユニットが最も早くバナーになります：ブロックが1つか2つのユニットを探しましょう。
+1ff1a7af: 弱ったイギリス軍ユニットが最も早く勝利バナーになります：ブロックが1つか2つのユニットを探しましょう。
 
 # hint: Cavalry that wins a melee may Breakthrough and attack again.
 255ae4f5: 白兵戦に勝った騎兵は、騎兵突破でもう一度攻撃できます。

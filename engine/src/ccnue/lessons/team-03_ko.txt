@@ -16,25 +16,25 @@ bd2cefc3: 보입니다. 총사령관은 <b>좌익 탐색</b>을 직접 내서 �
 8bd2b7c9: 탐색</b>을 주었습니다. 전투 기록에 그렇게 나옵니다.
 
 # say: Your card is yours to use as you see fit. Order <b>2</b> units in your Right Flank; a second click takes an order
-0c0afc99: 당신의 카드는 당신 뜻대로 쓰면 됩니다. 우익의 부대 <b>2</b>개에 명령하세요. 한 번 더 클릭하면 명령이
+0c0afc99: 당신의 카드는 당신 뜻대로 쓰면 됩니다. 우익의 부대 <b>2</b>개에 명령하십시오. 한 번 더 클릭하면 명령이
 
 # say: back. Then press <b>Done ordering</b>.
-beba8380: 취소됩니다. 그런 다음 <b>명령 완료</b>를 누르세요.
+beba8380: 취소됩니다. 그런 다음 <b>명령 완료</b>를 누르십시오.
 
 # todo: Order <b>2</b> units in your Right Flank, then press <b>Done ordering</b>.
-6972d2a0: 우익의 부대 <b>2</b>개에 명령한 다음 <b>명령 완료</b>를 누르세요.
+6972d2a0: 우익의 부대 <b>2</b>개에 명령한 다음 <b>명령 완료</b>를 누르십시오.
 
 # say: Everyone moves at once, each commander with <b>his own units</b>: those his card ordered. Try to pick up a unit in
 8b24f673: 모두 동시에 이동하며, 각 지휘관은 <b>자기 부대</b>, 즉 자기 카드로 명령받은 부대를 움직입니다. 좌익의
 
 # say: the Left Flank: the module says it is not yours. Move your own units, then press <b>Finished: over to the Commander
-807a545f: 부대를 집어 들어 보세요. 모듈이 당신의 부대가 아니라고 알려 줍니다. 자기 부대를 옮긴 다음 <b>완료: 총사령관에게
+807a545f: 부대를 집어 들어 보십시오. 모듈이 당신의 부대가 아니라고 알려 줍니다. 자기 부대를 옮긴 다음 <b>완료: 총사령관에게
 
 # say: in Chief</b>. Only the Commander in Chief ends the phase.
-fe7139f6: 넘김</b>을 누르세요. 단계는 총사령관만 끝낼 수 있습니다.
+fe7139f6: 넘김</b>을 누르십시오. 단계는 총사령관만 끝낼 수 있습니다.
 
 # todo: Move at least one of your units, then press <b>Finished: over to the Commander in Chief</b>.
-4a20d6bc: 자기 부대를 하나 이상 옮긴 다음 <b>완료: 총사령관에게 넘김</b>을 누르세요.
+4a20d6bc: 자기 부대를 하나 이상 옮긴 다음 <b>완료: 총사령관에게 넘김</b>을 누르십시오.
 
 # done: The log says you have finished. Your Commander in Chief moves his units and ends the movement.
 80b3bdb2: 당신이 마쳤다고 기록에 남습니다. 총사령관이 자기 부대를 옮기고 이동을 끝냅니다.
@@ -46,19 +46,19 @@ dcd3a1f0: 전투도 같습니다. 자기 부대로 전투하고 <b>완료</b>를
 d2e6ed18: 단계를 끝냅니다. 적의 턴에는 총사령관이 진영의 대응, 예를 들어 후퇴나 전술가 카드를
 
 # say: example. Talk with your team in private messages, never in the chat window: the enemy reads it.
-90846e21: 정합니다. 팀과는 개인 메시지로 이야기하고, 채팅 창은 쓰지 마세요. 적이 읽습니다.
+90846e21: 정합니다. 팀과는 개인 메시지로 이야기하고, 채팅 창은 쓰지 마십시오. 적이 읽습니다.
 
 # say: Your card again: order two units in your Right Flank, move at least one of them, then tell your Commander in Chief
 25a59761: 다시 당신의 카드입니다. 우익의 부대 둘에 명령하고 하나 이상 옮긴 다음, 총사령관에게
 
 # say: you have finished.
-005b8b5b: 마쳤다고 알리세요.
+005b8b5b: 마쳤다고 알리십시오.
 
 # hint: Click two lit units in your Right Flank, then Done ordering.
 94fa4940: 우익의 밝은 부대 둘을 클릭한 다음 명령 완료.
 
 # hint: Pick up one of them, click a lit hex, then press Finished.
-8fc7b17a: 그중 하나를 집어 밝은 헥스를 클릭한 다음 완료를 누르세요.
+8fc7b17a: 그중 하나를 집어 밝은 헥스를 클릭한 다음 완료를 누르십시오.
 
 # success: That is a sub-commander's turn: your card, your units, then Finished.
 e59a2595: 이것이 부사령관의 턴입니다. 자기 카드, 자기 부대, 그리고 완료.

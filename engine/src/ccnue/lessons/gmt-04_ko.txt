@@ -13,7 +13,7 @@ b5a25017: <b>전술가 카드</b>는 손패에 명령 카드와 나란히 있습
 38ffe1b5: 가지고 시작합니다(전투 기록에 나눠 받은 내용이 나옵니다). 손패는 <b>전술가</b> 항목에 그 수를 세고,
 
 # say: the enemy's hand shows how many he holds. Hover over one to read it: the tag on each card says when it may be played.
-db721cfe: 적의 손패는 적이 몇 장 가졌는지 보여 줍니다. 카드에 마우스를 올려 읽어 보세요. 각 카드의 태그에 언제 낼 수 있는지 적혀 있습니다.
+db721cfe: 적의 손패는 적이 몇 장 가졌는지 보여 줍니다. 카드에 마우스를 올려 읽어 보십시오. 각 카드의 태그에 언제 낼 수 있는지 적혀 있습니다.
 
 # say: You may play as many as you like in a turn, but only one on any unit or Leader.
 699fc8ff: 한 턴에 원하는 만큼 낼 수 있지만, 한 부대나 지휘관에는 한 장만 낼 수 있습니다.
@@ -22,7 +22,7 @@ db721cfe: 적의 손패는 적이 몇 장 가졌는지 보여 줍니다. 카드�
 4fb7f4a1: <b>중앙 탐색</b>을 내고 <b>Ney와 함께 있는 전열보병</b>과 <b>도보 포병</b>에 명령한 뒤 <b>명령
 
 # say: ordering</b>.
-77fb2169: 완료</b>를 누르세요.
+77fb2169: 완료</b>를 누르십시오.
 
 # done: The module stops: you hold a card that may be played on an ordered unit now.
 2df73e81: 모듈이 멈춥니다. 지금 명령받은 부대에 낼 수 있는 카드를 가지고 있습니다.
@@ -31,7 +31,7 @@ db721cfe: 적의 손패는 적이 몇 장 가졌는지 보여 줍니다. 카드�
 8e3abc63: <b>보병 지휘관 전진</b>은 지휘관이 있는 명령받은 보병 부대가 1헥스 더 이동하고도 전투할 수 있게 합니다.
 
 # say: Click it in your hand: only the Line Infantry with Ney may take it, so it goes there. (<b>No Tactician card</b> would keep
-b6c68c66: 손패에서 클릭하세요. Ney와 함께 있는 전열보병만 받을 수 있으므로 그 부대에 놓입니다. (<b>전술가 카드 없음</b>을 누르면
+b6c68c66: 손패에서 클릭하십시오. Ney와 함께 있는 전열보병만 받을 수 있으므로 그 부대에 놓입니다. (<b>전술가 카드 없음</b>을 누르면
 
 # say: it for later.)
 20cd8067: 나중을 위해 남겨 둡니다.)
@@ -40,28 +40,28 @@ b6c68c66: 손패에서 클릭하세요. Ney와 함께 있는 전열보병만 받
 dcbb5ee4: 카드는 턴이 끝날 때까지 부대 위에 놓입니다.
 
 # say: Move the Line Infantry with Ney <b>2 hexes</b>, next to the British Line Infantry ahead of it. Then press <b>Finish
-c4985970: Ney와 함께 있는 전열보병을 <b>2헥스</b> 옮겨 앞의 영국군 전열보병 옆에 두세요. 그다음 <b>이동
+c4985970: Ney와 함께 있는 전열보병을 <b>2헥스</b> 옮겨 앞의 영국군 전열보병 옆에 두십시오. 그다음 <b>이동
 
 # say: movement</b>: the artillery stays where it is.
-be6ab4f3: 종료</b>를 누르세요. 포병은 제자리에 둡니다.
+be6ab4f3: 종료</b>를 누르십시오. 포병은 제자리에 둡니다.
 
 # say: Some cards are played as a unit battles. Fire the <b>Foot Artillery</b> at the British Line Infantry on the
 e5972578: 어떤 카드는 부대가 전투할 때 냅니다. <b>도보 포병</b>으로
 
 # say: <b>right</b>: before the dice, the module offers <b>Artillery Combat Bonus</b>. Click it in your hand: the battery
-6464369a: <b>오른쪽</b>의 영국군 전열보병을 사격하세요. 주사위를 굴리기 전에 모듈이 <b>포병 전투 보너스</b>를 제안합니다. 손패에서 클릭하세요. 포대가
+6464369a: <b>오른쪽</b>의 영국군 전열보병을 사격하십시오. 주사위를 굴리기 전에 모듈이 <b>포병 전투 보너스</b>를 제안합니다. 손패에서 클릭하십시오. 포대가
 
 # say: rolls 1 more die.
 2f7b8fc4: 주사위를 1개 더 굴립니다.
 
 # say: Now battle with the Line Infantry, and take the ground if you win it.
-799067de: 이제 전열보병으로 전투하고, 이기면 점령 전진하세요.
+799067de: 이제 전열보병으로 전투하고, 이기면 점령 전진하십시오.
 
 # say: The turn ends, and you still hold <b>Cavalry Forward</b>: the module offers the end of turn window (the next lesson
 77b47a5a: 턴이 끝났지만 아직 <b>기병 전진</b>을 가지고 있어 모듈이 턴 종료 창을 엽니다(무엇을 위한 것인지는 다음 레슨에서
 
 # say: shows what it is for). Press <b>Draw and end turn</b>.
-988116e2: 보여 드립니다). <b>카드 뽑고 턴 종료</b>를 누르세요.
+988116e2: 보여 드립니다). <b>카드 뽑고 턴 종료</b>를 누르십시오.
 
 # done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
 5a51a04f: 중앙 탐색으로는 전술가 카드를 뽑지 않습니다. 정찰 카드, 엘랑, 통솔, 재집결, 냉병기를 맛보여라, 라 그랑드
@@ -70,16 +70,16 @@ e5972578: 어떤 카드는 부대가 전투할 때 냅니다. <b>도보 포병</
 3646be0b: 마뇌브르는 각각 턴이 끝날 때 한 장을 뽑습니다(엘랑은 두 플레이어 모두). 낸 카드는 그때까지 보충되지 않습니다.
 
 # say: Play the turn with <b>Scout Center</b> this time: order the Line Infantry with Ney, give it <b>Infantry Forward
-9d92e2ca: 이번에는 <b>중앙 정찰</b>로 턴을 진행하세요. Ney와 함께 있는 전열보병에 명령하고, <b>보병 지휘관
+9d92e2ca: 이번에는 <b>중앙 정찰</b>로 턴을 진행하십시오. Ney와 함께 있는 전열보병에 명령하고, <b>보병 지휘관
 
 # say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
-37cd6db6: 전진</b>을 준 뒤 전투하고 <b>카드 뽑고 턴 종료</b>를 누르세요. 이번에는 전술가 카드도 함께 옵니다.
+37cd6db6: 전진</b>을 준 뒤 전투하고 <b>카드 뽑고 턴 종료</b>를 누르십시오. 이번에는 전술가 카드도 함께 옵니다.
 
 # hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
-b0d71631: 중앙 정찰은 Ney가 있는 부대 1개에 명령합니다. 모듈이 물으면 보병 지휘관 전진을 클릭하세요.
+b0d71631: 중앙 정찰은 Ney가 있는 부대 1개에 명령합니다. 모듈이 물으면 보병 지휘관 전진을 클릭하십시오.
 
 # hint: At the end of the turn press Draw and end turn, then keep one of the two Command cards the Scout card draws.
-0b796d10: 턴이 끝나면 카드 뽑고 턴 종료를 누른 다음, 정찰 카드로 뽑은 명령 카드 두 장 중 한 장을 고르세요.
+0b796d10: 턴이 끝나면 카드 뽑고 턴 종료를 누른 다음, 정찰 카드로 뽑은 명령 카드 두 장 중 한 장을 고르십시오.
 
 # success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
-b219d4a3: 모듈이 멈추는 순간을 눈여겨보세요. 그때마다 당신의 전술가 카드를 낼 수 있습니다.
+b219d4a3: 모듈이 멈추는 순간을 눈여겨보십시오. 그때마다 당신의 전술가 카드를 낼 수 있습니다.

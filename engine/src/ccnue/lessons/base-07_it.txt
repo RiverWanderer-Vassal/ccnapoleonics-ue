@@ -10,7 +10,7 @@ fda80e22: Regolamento (6ª stampa), pagine 13–14
 86f0d5a3: È il turno britannico: la loro fanteria di linea ha attaccato in corpo a corpo la tua fanteria di linea. Guarda i dadi: ogni <b>bandiera</b> costringe l'unità a ritirarsi di 1 esagono verso il proprio lato del campo di battaglia.
 
 # say: The attack scored a hit with a Leader in the hex, so the British also rolled a <b>Leader casualty check</b> for Delaborde (the 2 dice below it): he survives.
-416b4af3: L'attacco ha segnato un colpo con un Generale nell'esagono, quindi i Britannici hanno tirato anche una <b>verifica perdite del Generale</b> per Delaborde (i 2 dadi sotto di lui): sopravvive.
+416b4af3: L'attacco ha segnato un colpo con un Generale nell'esagono, quindi i Britannici hanno tirato anche una <b>Verifica perdite del Generale</b> per Delaborde (i 2 dadi sotto di lui): sopravvive.
 
 # say: Your unit may ignore 1 flag because a <b>Leader</b> is attached to it, and 1 more because it is <b>supported</b>: 2 friendly units are adjacent to it. Press <b>Ignore 1 flag</b>.
 a917ea41: La tua unità può ignorare 1 bandiera perché ha un <b>Generale</b> aggregato, e 1 in più perché è <b>sostenuta</b>: 2 unità amiche le sono adiacenti. Premi <b>Ignora 1 bandiera</b>.

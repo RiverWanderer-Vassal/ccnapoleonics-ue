@@ -10,22 +10,22 @@ bfbe4e40: 승리와 턴 종료
 7c6328a7: 적 부대나 지휘관을 제거할 때마다 <b>승리 깃발</b> 1개를 얻습니다. 여기서는 승리 깃발 2개가 있어야 이기며, 영국군 부대 둘은 블록이 1개만 남았습니다.
 
 # say: Attack the British Line Infantry with your Line Infantry.
-821b1de6: 전열보병으로 영국군 전열보병을 공격하세요.
+821b1de6: 전열보병으로 영국군 전열보병을 공격하십시오.
 
 # done: Eliminated: its last block is now a Victory Banner on your side of the score.
 10eb7fd0: 전멸했습니다. 마지막 블록이 이제 점수판 당신 쪽의 승리 깃발이 됩니다.
 
 # say: Decline to take ground this time: press <b>Stay</b>.
-e8a86c63: 이번에는 점령 전진을 하지 마세요. <b>머무르기</b>를 누르세요.
+e8a86c63: 이번에는 점령 전진을 하지 마십시오. <b>머무르기</b>를 누르십시오.
 
 # say: Press <b>Finish combat</b>. At the end of your turn you draw a new Command card, so your hand is back to its size.
-144feb8a: <b>전투 종료</b>를 누르세요. 턴이 끝나면 새 명령 카드를 뽑아 손패가 원래 장수로 돌아옵니다.
+144feb8a: <b>전투 종료</b>를 누르십시오. 턴이 끝나면 새 명령 카드를 뽑아 손패가 원래 장수로 돌아옵니다.
 
 # done: Then it is the British turn. Some scenarios also give Victory Banners for holding objective hexes: their rules are in the Battle Notes.
 eaab4e67: 그다음은 영국군의 턴입니다. 어떤 시나리오는 목표 헥스를 점령해도 승리 깃발을 줍니다. 그 규칙은 전투 노트에 있습니다.
 
 # say: Win the battle this turn: eliminate both British units.
-f144e596: 이번 턴에 전투에서 이기세요. 영국군 부대 둘을 모두 전멸시키세요.
+f144e596: 이번 턴에 전투에서 이기십시오. 영국군 부대 둘을 모두 전멸시키십시오.
 
 # success: Victory! The first side to gain the Victory Banners the scenario sets wins at once.
 d58b4f9b: 승리! 시나리오가 정한 승리 깃발을 먼저 얻는 쪽이 즉시 이깁니다.

@@ -7,7 +7,7 @@
 3e15ac78: 연습
 
 # say: From the Start Screen: open <b>Report a game</b>, and look at <b>Open a file</b>, where your games are kept.
-d153a46a: 시작 화면에서 <b>게임 보고서</b>를 열고, 게임이 보관되는 <b>파일 열기</b>도 살펴보세요.
+d153a46a: 시작 화면에서 <b>게임 보고서</b>를 열고, 게임이 보관되는 <b>파일 열기</b>도 살펴보십시오.
 
 # hint: Both are on the Start Screen; Learn › Tutorial brings you back here.
 ab4bd29d: 둘 다 시작 화면에 있습니다. 배우기 › 튜토리얼로 여기에 돌아옵니다.

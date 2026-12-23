@@ -13,10 +13,10 @@ d7adee9f: Een beurt heeft vijf delen: een bevelkaart spelen, bevelen geven, bewe
 a65a5c9d: In deze laatste les speel je zelf een hele beurt.
 
 # say: The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.
-2c0851c6: De Britse linie-infanterie in het centrum heeft nog maar 1 blok. Schakel haar deze beurt uit om de 1 overwinningsbanier te halen die deze slag vraagt.
+2c0851c6: De Britse linie-infanterie in het centrum heeft nog maar 1 blok. Vernietig haar deze beurt om de 1 overwinningsbanier te halen die deze slag vraagt.
 
 # say: Play a card, order, move and battle as you choose. Eliminate the weakened British Line Infantry.
-a3edcf6c: Speel een kaart, geef bevelen, beweeg en vecht zoals je wilt. Schakel de verzwakte Britse linie-infanterie uit.
+a3edcf6c: Speel een kaart, geef bevelen, beweeg en vecht zoals je wilt. Vernietig de verzwakte Britse linie-infanterie.
 
 # success: Victory! You have finished the base game course. The other courses, for the army expansions and the other rules, are coming.
 50683056: Overwinning! Je hebt de cursus over het basisspel afgerond. De andere cursussen, voor de legeruitbreidingen en de andere regels, komen eraan.

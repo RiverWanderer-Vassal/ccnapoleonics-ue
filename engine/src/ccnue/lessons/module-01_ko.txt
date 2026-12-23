@@ -10,7 +10,7 @@ f7505ee2: 모듈 사용법
 652b504f: <b>Commands &amp; Colors: Napoleonics, Ultimate Edition</b>에 오신 것을 환영합니다. 이 짧은 과정은 모듈 자체를 안내합니다. 전투를 시작하는 법, 전장에서 길을 찾는 법, 게임을 저장하고 보고하고 공유하는 법입니다.
 
 # say: This coach stays at the right of the screen. A step that asks you to do something goes on by itself as soon as you have done it; otherwise press <b>Next</b>. The part of the module a step is about is outlined in blue.
-2aa5a859: 이 코치 창은 화면 오른쪽에 머뭅니다. 무언가를 하라는 단계는 그것을 하는 즉시 저절로 넘어가고, 그렇지 않으면 <b>다음</b>을 누르세요. 단계가 다루는 모듈 부분은 파란색 테두리로 표시됩니다.
+2aa5a859: 이 코치 창은 화면 오른쪽에 머뭅니다. 무언가를 하라는 단계는 그것을 하는 즉시 저절로 넘어가고, 그렇지 않으면 <b>다음</b>을 누르십시오. 단계가 다루는 모듈 부분은 파란색 테두리로 표시됩니다.
 
 # say: <b>Browse scenarios</b> opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
 28796680: <b>시나리오 둘러보기</b>는 시나리오 브라우저를 엽니다. 모듈의 모든 전투가 전장 미리보기, 특수 규칙, 플레이 옵션과 함께 있습니다. 다음 레슨에서 차근차근 살펴봅니다.
@@ -31,7 +31,7 @@ f4b03fe1: <b>파일 열기</b>는 저장된 게임이나 로그를 엽니다. �
 cfc2e916: <b>빠른 설정…</b>은 어떻게 플레이하고 싶은지 몇 가지 묻고 그에 맞게 모듈을 설정합니다. 언제든 다시 실행할 수 있습니다. <b>정보…</b>에는 버전, 제작진, 게임 구입처가 있습니다.
 
 # say: Open the <b>About</b> page, have a look, then come back here and press <b>Finish</b>.
-68dbc916: <b>정보</b> 페이지를 열어 둘러본 다음, 여기로 돌아와 <b>완료</b>를 누르세요.
+68dbc916: <b>정보</b> 페이지를 열어 둘러본 다음, 여기로 돌아와 <b>완료</b>를 누르십시오.
 
 # success: That is the Start Screen. Next lesson: choosing a battle.
 490012cb: 이것이 시작 화면입니다. 다음 레슨: 전투 고르기.

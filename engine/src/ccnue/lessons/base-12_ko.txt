@@ -10,16 +10,16 @@ e72c854f: 규칙서(6쇄), 19–20쪽
 ec8979b9: 전열보병과 도보 포병이 모두 명령받았습니다. 보병이나 기병이 근접전으로 공격할 때, 같은 목표에 사격할 수 있는 명령받은 포병 부대가 공격에 가담할 수 있습니다. <b>제병 협동</b>입니다.
 
 # say: Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press <b>Battle!</b>
-3393de4b: 전열보병을 클릭한 다음 영국군 전열보병을 클릭하세요. 도보 포병을 체크해 공격에 가담시킨 뒤 <b>전투!</b>를 누르세요.
+3393de4b: 전열보병을 클릭한 다음 영국군 전열보병을 클릭하십시오. 도보 포병을 체크해 공격에 가담시킨 뒤 <b>전투!</b>를 누르십시오.
 
 # done: The artillery's dice were rolled with the infantry's, as one attack. Both units have now battled.
 51161f09: 포병의 주사위가 보병의 주사위와 함께 한 번의 공격으로 굴려졌습니다. 이제 두 부대 모두 전투했습니다.
 
 # say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
-9ec6e59d: 영국군 부대가 헥스를 떠났으므로 보병은 <b>점령 전진</b>할 수 있습니다. 헥스를 클릭해 전진하거나 <b>머무르기</b>를 누르세요. 포병은 제자리에 남습니다.
+9ec6e59d: 영국군 부대가 헥스를 떠났으므로 보병은 <b>점령 전진</b>할 수 있습니다. 헥스를 클릭해 전진하거나 <b>머무르기</b>를 누르십시오. 포병은 제자리에 남습니다.
 
 # say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
-fd705e99: 다시 제병 협동으로 공격해 영국군 전열보병에서 블록을 2개 이상 제거하세요.
+fd705e99: 다시 제병 협동으로 공격해 영국군 전열보병에서 블록을 2개 이상 제거하십시오.
 
 # success: More dice in one attack: that is what Combined Arms is for.
 c71c9f06: 한 번의 공격에 더 많은 주사위: 그것이 제병 협동의 목적입니다.

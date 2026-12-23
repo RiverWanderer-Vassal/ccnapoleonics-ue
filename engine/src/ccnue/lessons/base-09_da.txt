@@ -13,7 +13,7 @@
 60da55ce: Angrib det britiske linjeinfanteri i nærkamp med dit linjeinfanteri.
 
 # done: The unit lost at least 1 block, so its Leader must take a <b>Leader casualty check</b>.
-f6566037: Enheden mistede mindst 1 klods, så dens leder skal tage en <b>tabsprøve for leder</b>.
+f6566037: Enheden mistede mindst 1 klods, så der skal slås <b>lederens tabsprøve</b> for dens leder.
 
 # say: The attacker rolls the check. Press <b>Leader Casualty Check</b>: the Leader falls only if every die shows a sabre.
 133477d5: Angriberen slår prøven. Tryk på <b>Lederens tabsprøve</b>: lederen falder kun, hvis hver terning viser en sabel.

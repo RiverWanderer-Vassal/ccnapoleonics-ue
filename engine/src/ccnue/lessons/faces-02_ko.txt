@@ -10,10 +10,10 @@ ab02aa18: 모듈 사용법: 변형과 옵션
 506655db: Richard Borg는 Generals, Marshals &amp; Tacticians의 전술가 카드 두 장도 개정안을 내놓았습니다.
 
 # say: <b>Short Supply</b> and <b>Call Forward Reserves</b>. Choose any battle.
-ca2fedda: <b>보급 부족</b>과 <b>예비대 호출</b>입니다. 아무 전투나 고르세요.
+ca2fedda: <b>보급 부족</b>과 <b>예비대 호출</b>입니다. 아무 전투나 고르십시오.
 
 # todo: Click a battle in the list.
-8b895820: 목록에서 전투를 클릭하세요.
+8b895820: 목록에서 전투를 클릭하십시오.
 
 # say: <b>Updated Design</b>, in the <b>Card faces</b> list, updates every card that has a new face. <b>Custom</b> lets
 a91b71d7: <b>카드 면</b> 목록의 <b>개정 디자인</b>은 새 면이 있는 카드를 모두 바꿉니다. <b>사용자 지정</b>에서는
@@ -22,10 +22,10 @@ a91b71d7: <b>카드 면</b> 목록의 <b>개정 디자인</b>은 새 면이 있�
 d09d06f8: 원하는 카드를 체크할 수 있습니다. 카드 그림에 마우스를 올리면 두 면을 모두 읽을 수 있습니다.
 
 # todo: Choose <b>Custom</b> in the Card faces list.
-d9af389d: 카드 면 목록에서 <b>사용자 지정</b>을 고르세요.
+d9af389d: 카드 면 목록에서 <b>사용자 지정</b>을 고르십시오.
 
 # say: With <b>Custom</b>, tick only <b>Call Forward Reserves</b>, then press <b>Finish</b>.
-a40b568d: <b>사용자 지정</b>에서 <b>예비대 호출</b>만 체크한 다음 <b>완료</b>를 누르세요.
+a40b568d: <b>사용자 지정</b>에서 <b>예비대 호출</b>만 체크한 다음 <b>완료</b>를 누르십시오.
 
 # hint: The Card faces list is under the Command deck list, in the Cards box.
 23591df2: 카드 면 목록은 카드 상자의 명령 카드 덱 목록 아래에 있습니다.

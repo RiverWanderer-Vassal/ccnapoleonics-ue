@@ -10,19 +10,19 @@
 a5c766ee: Delaborde는 전열보병에 배속되어 있습니다. 지휘관은 혼자 명령받을 수도 있습니다. 그러면 <b>분리</b>되어 부대 없이 이동합니다.
 
 # say: Play <b>Probe Center</b>.
-1b48d6be: <b>중앙 탐색</b>을 내세요.
+1b48d6be: <b>중앙 탐색</b>을 내십시오.
 
 # say: Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
-4f11758b: 부대가 아니라 Delaborde 자신을 클릭해 그에게만 명령하세요. 카드의 명령 2개 중 1개를 씁니다.
+4f11758b: 부대가 아니라 Delaborde 자신을 클릭해 그에게만 명령하십시오. 카드의 명령 2개 중 1개를 씁니다.
 
 # done: Only the Leader is ordered: the unit stays where it is.
 2e854f3d: 지휘관만 명령받았습니다. 부대는 제자리에 남습니다.
 
 # say: Press <b>Done ordering</b>.
-0fd5b811: <b>명령 완료</b>를 누르세요.
+0fd5b811: <b>명령 완료</b>를 누르십시오.
 
 # say: A Leader moves up to 3 hexes. Move Delaborde onto the Light Infantry: he becomes attached to it.
-a489dc88: 지휘관은 3헥스까지 이동합니다. Delaborde를 경보병 위로 옮기세요. 그 부대에 배속됩니다.
+a489dc88: 지휘관은 3헥스까지 이동합니다. Delaborde를 경보병 위로 옮기십시오. 그 부대에 배속됩니다.
 
 # done: A Leader may end his move in a hex with a friendly unit, and is attached to it from then on.
 01b6e4f4: 지휘관은 아군 부대가 있는 헥스에서 이동을 마칠 수 있으며, 그때부터 그 부대에 배속됩니다.
@@ -31,7 +31,7 @@ a489dc88: 지휘관은 3헥스까지 이동합니다. Delaborde를 경보병 위
 88550514: 혼자 있는 지휘관은 전투하지 않으므로, 더 이동하거나 전투할 것이 없어 턴이 끝납니다.
 
 # say: Order Delaborde on his own again and attach him to the Light Cavalry.
-db9c503d: 다시 Delaborde에게만 명령하고 경기병에 배속시키세요.
+db9c503d: 다시 Delaborde에게만 명령하고 경기병에 배속시키십시오.
 
 # success: The Light Cavalry now has a Leader: it may ignore 1 flag.
 5666fe3c: 이제 경기병에 지휘관이 있습니다. 깃발 1개를 무시할 수 있습니다.

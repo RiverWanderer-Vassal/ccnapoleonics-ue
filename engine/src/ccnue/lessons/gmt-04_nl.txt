@@ -7,7 +7,7 @@ babb05e3: Tacticuskaarten in je eigen beurt
 be7e5aa8: De module gebruiken: Generals, Marshals & Tacticians
 
 # say: Your <b>Tactician cards</b> sit in your hand beside your Command cards. Each army starts with as many as its
-b5a25017: Je <b>tacticuskaarten</b> liggen in je hand naast je bevelkaarten. Elk leger begint met zoveel als de
+b5a25017: Je <b>Tacticuskaarten</b> liggen in je hand naast je bevelkaarten. Elk leger begint met zoveel als de
 
 # say: commander's Tactician rating (the battle log shows them dealt). Your hand counts them under <b>Tacticians</b>, and
 38ffe1b5: tacticuswaarde van zijn bevelhebber (het gevechtslog toont hoe ze worden gedeeld). Je hand telt ze onder <b>Tactici</b>, en
@@ -64,7 +64,7 @@ e5972578: Sommige kaarten worden gespeeld wanneer een eenheid vecht. Vuur met de
 988116e2: toont waarvoor). Druk op <b>Trekken en beurt beëindigen</b>.
 
 # done: Probe Center draws no Tactician card. A Scout card, Élan, Leadership, Rally, Give Them Cold Steel and La Grande
-5a51a04f: Aftasten Centrum trekt geen tacticuskaart. Een Verkenningskaart, Élan, Leiderschap, Verzamelen, Geef ze het koude staal en La Grande
+5a51a04f: Aftasten Centrum trekt geen Tacticuskaart. Een Verkenningskaart, Élan, Leiderschap, Verzamelen, Geef ze het koude staal en La Grande
 
 # done: Manoeuvre each draw one at the end of your turn (Élan: both players). A card you play is not replaced until then.
 3646be0b: Manoeuvre trekken er elk één aan het einde van je beurt (Élan: beide spelers). Een gespeelde kaart wordt pas dan vervangen.
@@ -73,7 +73,7 @@ e5972578: Sommige kaarten worden gespeeld wanneer een eenheid vecht. Vuur met de
 9d92e2ca: Speel de beurt deze keer met <b>Verkenning Centrum</b>: geef de linie-infanterie bij Ney een bevel, geef haar <b>Infanterieaanvoerder
 
 # say: Leader</b>, battle, and press <b>Draw and end turn</b>: this time a Tactician card comes with it.
-37cd6db6: voorwaarts</b>, vecht en druk op <b>Trekken en beurt beëindigen</b>: deze keer komt er een tacticuskaart bij.
+37cd6db6: voorwaarts</b>, vecht en druk op <b>Trekken en beurt beëindigen</b>: deze keer komt er een Tacticuskaart bij.
 
 # hint: Scout Center orders 1 unit: the one with Ney. Click Infantry Forward Leader when the module asks.
 b0d71631: Verkenning Centrum geeft 1 eenheid een bevel: die bij Ney. Klik op Infanterieaanvoerder voorwaarts als de module erom vraagt.
@@ -82,4 +82,4 @@ b0d71631: Verkenning Centrum geeft 1 eenheid een bevel: die bij Ney. Klik op Inf
 0b796d10: Druk aan het einde van de beurt op Trekken en beurt beëindigen en houd dan een van de twee bevelkaarten die de Verkenningskaart trekt.
 
 # success: Watch for the module's pauses: each one is a moment a Tactician card of yours may be played.
-b219d4a3: Let op de pauzes van de module: elke pauze is een moment waarop je een tacticuskaart mag spelen.
+b219d4a3: Let op de pauzes van de module: elke pauze is een moment waarop je een Tacticuskaart mag spelen.

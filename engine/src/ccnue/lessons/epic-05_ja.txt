@@ -31,7 +31,7 @@ a834e796: クリックしてください：命令カードを手放さずに方�
 eb8d33ae: 踏みとどまって戦い、長い戦闘をテンポよく進められます。）
 
 # say: Your square's die hit the cavalry, and Uxbridge is with it: roll his <b>Leader casualty check</b> (the button, or
-343693cc: 方陣のダイスが騎兵に命中し、Uxbridgeがそこにいます：彼の<b>指揮官の損害チェック</b>を振ってください（ボタンを押すか、
+343693cc: 方陣のダイスが騎兵に命中し、Uxbridgeがそこにいます：彼の<b>指揮官損害判定</b>を振ってください（ボタンを押すか、
 
 # say: click the die on the Leader).
 338bf110: 指揮官の上のダイスをクリック）。

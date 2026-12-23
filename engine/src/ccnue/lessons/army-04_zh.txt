@@ -28,10 +28,10 @@ c5ddfbd8: 步兵攻击你的战列步兵。按<b>坚守迎战</b>让他们掷骰
 3cc5e688: 再来一次同样的攻击，用新的骰子：如果掷出旗，决定你的部队是用钢铁意志坚守，还是
 
 # say: back and keeps the counters.
-6ce8c74d: 后退并保留标记。
+6ce8c74d: 撤退并保留标记。
 
 # hint: Iron Will counters are few, and they do not come back: keep them for a unit that must hold.
 387093d9: 钢铁意志标记很少，用掉就不会回来：留给必须坚守的部队。
 
 # success: Iron Will: the Prussians hold where others fall back.
-33f2dc2e: 钢铁意志：别人后退时，普军坚守。
+33f2dc2e: 钢铁意志：别人撤退时，普军坚守。
