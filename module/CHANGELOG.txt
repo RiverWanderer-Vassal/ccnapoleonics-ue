@@ -7,6 +7,8 @@ Next build
   result, the off-board units window, the v5 toolbar icons, the card dragged from the hand, the Attacker/Target counters
   and the scenario editor's palette are drawn from their full art at the screen's own size; a 12 Days battle that has
   not opened yet shows its lettering sharp in the browser. Nothing changes at 100 %.
+- Core v0.113.0: the Start Screen and About pictures, the box covers, the card chooser and core's hover card are sharp
+  on scaled screens too (Mark: "Fix the rest of the blurriness in core").
 - "How much the module does for you": its Try it yourself shows the Start Screen again, so its Quick setup… button can
   be clicked and Finish lights; in the 12 Days build the Quick setup had ended in the battle browser and Finish stayed
   grey (#ccnue, Allan). The Start Screen lessons' tries ("The Start Screen", "Reports and logs") open it too.
