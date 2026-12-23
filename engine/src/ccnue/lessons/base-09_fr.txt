@@ -22,10 +22,10 @@ f6566037: L'unité a perdu au moins 1 bloc : son chef doit donc subir un <b>test
 7844a3cb: Éliminer un chef ennemi vous fait gagner une bannière de victoire, tout comme éliminer une unité.
 
 # say: The hex in front of your infantry is now empty, so it may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>.
-fac2ed0d: L'hexagone devant votre infanterie est maintenant vide : elle peut donc <b>prendre le terrain</b>. Cliquez sur l'hexagone pour avancer, ou appuyez sur <b>Rester</b>.
+fac2ed0d: L'hex devant votre infanterie est maintenant vide : elle peut donc <b>prendre le terrain</b>. Cliquez sur l'hex pour avancer, ou appuyez sur <b>Rester</b>.
 
 # say: A Leader on his own in a hex may be attacked too. Units roll only their sabres against him, so a lone Leader is hard to hit, but he must retreat if he is attacked.
-b952f333: Un chef seul dans un hexagone peut aussi être attaqué. Les unités ne comptent contre lui que leurs sabres : un chef seul est donc difficile à toucher, mais il doit battre en retraite s'il est attaqué.
+b952f333: Un chef seul dans un hex peut aussi être attaqué. Les unités ne comptent contre lui que leurs sabres : un chef seul est donc difficile à toucher, mais il doit battre en retraite s'il est attaqué.
 
 # say: Attack Wellesley's unit with both of your ordered units. Remove at least 1 block from it.
 119e7195: Attaquez l'unité de Wellesley avec vos deux unités ayant reçu un ordre. Retirez-lui au moins 1 bloc.

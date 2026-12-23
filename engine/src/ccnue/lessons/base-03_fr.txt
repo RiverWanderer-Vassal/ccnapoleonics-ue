@@ -31,7 +31,7 @@ ae79cb57: 2 unités ont reçu un ordre : il reste 1 ordre.
 b07ec3c3: Un <b>chef</b> rattaché reçoit l'ordre avec son unité et n'utilise pas d'ordre propre. Cliquer sur le chef lui-même lui donne un ordre à lui seul, pour se détacher : cela utilise 1 ordre.
 
 # say: Give the last order to the Light Cavalry unit in the hex crossed by the section line: a Center card may order it.
-4255b336: Donnez le dernier ordre à l'unité de cavalerie légère dans l'hexagone traversé par la ligne de section : une carte du centre peut lui donner un ordre.
+4255b336: Donnez le dernier ordre à l'unité de cavalerie légère dans l'hex traversé par la ligne de section : une carte du centre peut lui donner un ordre.
 
 # done: 3 units ordered: the most Attack Center allows. You may always order fewer.
 4aefe7d7: 3 unités ont reçu un ordre : le maximum permis par Attaque au centre. Vous pouvez toujours en donner moins.
@@ -43,7 +43,7 @@ b07ec3c3: Un <b>chef</b> rattaché reçoit l'ordre avec son unité et n'utilise 
 d975f123: Les ordres sont terminés pour ce tour : place au mouvement.
 
 # say: Order 3 units with Attack Center again, one of them the Light Cavalry unit in the hex crossed by the section line.
-f635c612: Donnez de nouveau un ordre à 3 unités avec Attaque au centre, dont l'unité de cavalerie légère dans l'hexagone traversé par la ligne de section.
+f635c612: Donnez de nouveau un ordre à 3 unités avec Attaque au centre, dont l'unité de cavalerie légère dans l'hex traversé par la ligne de section.
 
 # success: Well done: 3 units ordered, the Light Cavalry among them.
 34f3baa2: Bien joué : 3 unités ont reçu un ordre, dont la cavalerie légère.

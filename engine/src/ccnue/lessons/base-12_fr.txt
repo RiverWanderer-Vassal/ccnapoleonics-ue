@@ -16,7 +16,7 @@ ec8979b9: Votre infanterie de ligne et votre artillerie à pied ont toutes deux 
 51161f09: Les dés de l'artillerie ont été lancés avec ceux de l'infanterie, en une seule attaque. Les deux unités ont maintenant combattu.
 
 # say: The British unit has left its hex, so your infantry may <b>take ground</b>: click the hex to advance, or press <b>Stay</b>. The artillery stays where it is.
-9ec6e59d: L'unité britannique a quitté son hexagone : votre infanterie peut donc <b>prendre le terrain</b>. Cliquez sur l'hexagone pour avancer, ou appuyez sur <b>Rester</b>. L'artillerie reste sur place.
+9ec6e59d: L'unité britannique a quitté son hex : votre infanterie peut donc <b>prendre le terrain</b>. Cliquez sur l'hex pour avancer, ou appuyez sur <b>Rester</b>. L'artillerie reste sur place.
 
 # say: Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
 fd705e99: Attaquez de nouveau avec les armes combinées et retirez au moins 2 blocs à l'infanterie de ligne britannique.

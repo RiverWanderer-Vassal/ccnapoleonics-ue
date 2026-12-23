@@ -28,13 +28,13 @@ fb3dd4cc: <b>Dé d'infanterie</b>.
 a24a3707: Un dé <b>Artillerie</b> donne un bloc à une batterie : appuyez sur <b>Dé d'artillerie</b>, puis cliquez sur votre artillerie à pied.
 
 # say: A <b>Flag</b> die is yours to choose. A <b>Cavalry</b> die would put a <b>Cossack</b> unit in an empty hex next to a
-ceb4f18c: Un dé <b>Drapeau</b> est à votre choix. Un dé <b>Cavalerie</b> placerait une unité de <b>cosaques</b> dans un hexagone vide adjacent à une
+ceb4f18c: Un dé <b>Drapeau</b> est à votre choix. Un dé <b>Cavalerie</b> placerait une unité de <b>cosaques</b> dans un hex vide adjacent à une
 
 # say: Russian unit, and a <b>Sabre</b> fortifies a hex with field works. Press <b>Flag die</b>, choose <b>Cossack unit</b>,
-94d0a2f6: unité russe, et un <b>Sabre</b> fortifie un hexagone avec des retranchements. Appuyez sur <b>Dé drapeau</b>, choisissez <b>Unité de cosaques</b>,
+94d0a2f6: unité russe, et un <b>Sabre</b> fortifie un hex avec des retranchements. Appuyez sur <b>Dé drapeau</b>, choisissez <b>Unité de cosaques</b>,
 
 # say: then click one of the lit hexes.
-ce259a45: puis cliquez sur l'un des hexagones éclairés.
+ce259a45: puis cliquez sur l'un des hex éclairés.
 
 # say: One die is left, another Infantry die, so the module asks for its unit at once: click a Line Infantry unit.
 ac21e970: Il reste un dé, un autre dé Infanterie : le module demande donc aussitôt son unité. Cliquez sur une unité d'infanterie de ligne.
@@ -46,7 +46,7 @@ dc5b38f4: Les dés sont utilisés et les mains distribuées : la bataille commen
 ce0f1628: Relancez Mère Russie (nouveaux dés) et utilisez chaque dé.
 
 # hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
-02f5d570: Appuyez sur le bouton d'un dé, puis cliquez sur l'unité ou l'hexagone éclairé. Un dé Drapeau demande d'abord ce qu'il devient.
+02f5d570: Appuyez sur le bouton d'un dé, puis cliquez sur l'unité ou l'hex éclairé. Un dé Drapeau demande d'abord ce qu'il devient.
 
 # success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
 4cef5b0f: Mère Russie : chaque bataille russe commence un peu plus forte, et jamais tout à fait pareille.
