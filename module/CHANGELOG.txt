@@ -9,6 +9,9 @@ Next build
   not opened yet shows its lettering sharp in the browser. Nothing changes at 100 %.
 - Core v0.113.0: the Start Screen and About pictures, the box covers, the card chooser and core's hover card are sharp
   on scaled screens too (Mark: "Fix the rest of the blurriness in core").
+- Quick setup's "Clean board" no longer turns off the enlarged card on hover: the cards in the hand, the Scout's choice
+  and the Tactician cards show large again when pointed at (#ccnue, Allan: "mouse over cards doesnt bring the card up",
+  "i needed to detach to do it"). Running the Quick setup again, or Display… › Hover: enlarged cards, turns it back on.
 - "How much the module does for you": its Try it yourself shows the Start Screen again, so its Quick setup… button can
   be clicked and Finish lights; in the 12 Days build the Quick setup had ended in the battle browser and Finish stayed
   grey (#ccnue, Allan). The Start Screen lessons' tries ("The Start Screen", "Reports and logs") open it too.
