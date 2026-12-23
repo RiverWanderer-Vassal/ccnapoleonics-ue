@@ -22,7 +22,7 @@
   tall enough for its longest step in your language, so no step needs scrolling.
 - Both stay resizable, never change size from step to step, and the size and place you leave them at comes back for
   the next lesson of the same kind, kept for each set of screens with the module's other layouts. Restore default
-  settings forgets it. No Maximise button (Mark).
+  settings forgets it.
 - A coach dragged wider gives its text the room, rather than an empty area beside a narrow column.
 
 0.1.500 (23 Dec 2026) - Community rules confirmed at the start; a lesson's window close button
