@@ -228,7 +228,23 @@ public final class LessonGame {
     return p.side == player && (seat().equals(game.seatOfPiece(p)) || game.sectionNear(seat(), p.hex, p.side));
   }
   /** The lesson's own actions at the start of a line ("auto"), and the other side's answers, until the player is asked. */
-  void enterStep() { stepDone = false; line = 0; made = 0; waitsSeen.clear(); taken.clear(); advanceAutos(); }
+  void enterStep() {
+    stepDone = false; line = 0; made = 0; waitsSeen.clear(); taken.clear();
+    List<String> before = new ArrayList<>(early); early.clear();
+    advanceAutos();
+    // what the player did in the module during the step before, ahead of this one, counts here (coordinator, 23 Dec
+    // 2026, #ccnue: "doing things early can't leave a lesson looking stuck"; a window opened before the step asked for it)
+    Lesson.Step st = current();
+    if (st != null && !st.waits.isEmpty()) for (String sig : before) for (int i = 0; i < st.waits.size(); i++) {
+      if (waitsSeen.contains(i)) continue;
+      boolean hit = false; for (String p : st.waits.get(i)) if (Lesson.signalMatches(sig, resolveWait.apply(p))) { hit = true; break; }
+      if (hit) { waitsSeen.add(i); break; }
+    }
+    settle();
+  }
+  /** Signals the module gave during this step that it did not wait for (distinct, the latest 50): the next step counts them. */
+  final LinkedHashSet<String> early = new LinkedHashSet<>();
+  void early(String sig) { early.remove(sig); early.add(sig); if (early.size() > 50) early.remove(early.iterator().next()); }
   /** Every wait line of the step seen. */
   boolean waitsMet() { Lesson.Step st = current(); return st == null || waitsSeen.size() >= st.waits.size(); }
   /**
@@ -244,14 +260,15 @@ public final class LessonGame {
       return Result.ACCEPTED;
     }
     if (readLeadsOn(null, sig)) next();   // a read step that leads into practice: what the practice waits for moves on to it (#151)
-    Lesson.Step st = current(); if (st == null || stepDone) return Result.REFUSED;
+    Lesson.Step st = current(); if (st == null) return Result.REFUSED;
+    if (stepDone) { early(sig); return Result.REFUSED; }
     boolean hit = false;
     for (int i = 0; i < st.waits.size(); i++) {
       if (waitsSeen.contains(i)) continue;
       for (String p : st.waits.get(i)) if (Lesson.signalMatches(sig, resolveWait.apply(p))) { waitsSeen.add(i); hit = true; break; }
       if (hit) break;
     }
-    if (!hit) return Result.REFUSED;
+    if (!hit) { early(sig); return Result.REFUSED; }
     settle();
     return stepDone ? Result.STEP_DONE : Result.ACCEPTED;
   }
@@ -392,12 +409,12 @@ public final class LessonGame {
     if (!canBack()) return;
     step = Math.min(step, lesson.steps.size()) - 1;
     while (stepFrom.size() > step + 1) stepFrom.remove(stepFrom.size() - 1);
-    trying = false; tryFixed = false;
+    trying = false; tryFixed = false; early.clear();
     rebuild(stepFrom.get(step)); enterStep();
     if (game == null) stepDone = true;
   }
-  public void restartStep() { if (inTry()) { startTry(); return; } int from = stepFrom.get(step); rebuild(from); enterStep(); }
-  public void restartLesson() { applied.clear(); step = 0; stepFrom.clear(); stepFrom.add(0); tryFrom = 0; tryFixed = false; trying = false; rebuild(0); if (inTry()) startTry(); else enterStep(); }
+  public void restartStep() { early.clear(); if (inTry()) { startTry(); return; } int from = stepFrom.get(step); rebuild(from); enterStep(); }
+  public void restartLesson() { early.clear(); applied.clear(); step = 0; stepFrom.clear(); stepFrom.add(0); tryFrom = 0; tryFixed = false; trying = false; rebuild(0); if (inTry()) startTry(); else enterStep(); }
 
   // ---------------------------------------------------------------- the other side
 
