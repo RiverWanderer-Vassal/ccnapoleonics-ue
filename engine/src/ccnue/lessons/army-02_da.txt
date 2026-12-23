@@ -9,8 +9,8 @@
 # say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
 6d6bcdc9: <b>Rusland</b> begynder et slag med <b>Moder Rusland</b>: før første tur slås én terning for hvert
 
-# say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
-eef1566d: kommandokort på hånden, og hver terning styrker hæren. Modulet har slået dem: de ligger i terningbakken.
+# say: Command card they hold, and each die strengthens the army. The module has rolled them: each die is one of the action buttons.
+1c454e48: kommandokort på hånden, og hver terning styrker hæren. Modulet har slået dem: hver terning er en af handlingsknapperne.
 
 # say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
 daa7b68d: Du vælger rækkefølgen. En <b>Infanteri</b>-terning giver en linjeinfanterienhed dens manglende fjerde klods: tryk på
@@ -42,8 +42,8 @@ ac21e970: Én terning er tilbage, endnu en infanteriterning, så modulet beder s
 # done: The dice are used and the hands are dealt: the battle begins. The battle log lists what Mother Russia gave.
 dc5b38f4: Terningerne er brugt, og kortene er givet: slaget begynder. Slagloggen viser, hvad Moder Rusland gav.
 
-# say: Roll Mother Russia again (fresh dice) and use every die.
-ce0f1628: Slå Moder Rusland igen (nye terninger), og brug hver terning.
+# say: The module has rolled Mother Russia again, with fresh dice: use every die, in any order.
+d828c312: Modulet har slået Moder Rusland igen med nye terninger: brug hver terning, i den rækkefølge du vil.
 
 # hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
 02f5d570: Tryk på en ternings knap, og klik så på den oplyste enhed eller det oplyste felt. En flagterning spørger først, hvad den bliver.

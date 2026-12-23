@@ -30,7 +30,7 @@ end
 
 step:
 say: The <b>Russians</b> begin a battle with <b>Mother Russia</b>: before the first turn they roll one die for each
-say: Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
+say: Command card they hold, and each die strengthens the army. The module has rolled them: each die is one of the action buttons.
 say: You choose the order. An <b>Infantry</b> die gives a Line Infantry unit its missing fourth block: press
 say: <b>Infantry die</b>.
 do: RESPOND|MRD_INFANTRY
@@ -60,7 +60,7 @@ done: The dice are used and the hands are dealt: the battle begins. The battle l
 
 try:
 from: start
-say: Roll Mother Russia again (fresh dice) and use every die.
+say: The module has rolled Mother Russia again, with fresh dice: use every die, in any order.
 goal: deciding PLAY_CARD
 hint: Press a die's button, then click the lit unit or hex. A Flag die asks what it becomes first.
 success: Mother Russia: every Russian battle starts a little stronger, and never quite the same.
