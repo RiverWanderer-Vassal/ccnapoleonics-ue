@@ -112,3 +112,24 @@ Decyzje dotyczące struktury (polska odmiana a wstawiane wartości):
 | La Grande Manoeuvre | La Grande Manoeuvre | Francuski w oryginale. |
 | Rally | Zebranie sił | Nie «Przegrupowanie» — to część «Wycofanie i przegrupowanie». |
 | Short Supply | Braki w zaopatrzeniu | |
+
+## Settled in the December 2026 review
+One word per game term, matching the card (Mark, 22 Dec 2026). These rows are in force across the module and the private card and scenario text; where a row above differs, this section wins.
+
+| English | Polski | Note |
+|---|---|---|
+| Command card | karta rozkazu | Leadership card = Dowodzenie; hand size = wielkość dowodzenia. |
+| section | sekcja | Never "sektor". |
+| block | blok | Never "klocek". |
+| Leader casualty check | Test strat dowódcy |  |
+| Victory Banner | Sztandar Zwycięstwa | Capitals. |
+| Commander in Chief | naczelny wódz |  |
+| sub-commander | podkomendant |  |
+| battle notes | notatki bitewne |  |
+| edition | edycja | Not "wydanie". |
+| Expansion 7 | Dodatek 7 |  |
+| Iron Will counter | żeton Żelaznej woli |  |
+| Guerrilla counter | żeton Partyzantki |  |
+| Give Them the Cold Steel | „Na białą broń!” |  |
+| Take Command (card) | Przejęcie dowodzenia |  |
+| Grand Battles; Generals, Marshals & Tacticians | (kept in English) | Product names: never translated. |

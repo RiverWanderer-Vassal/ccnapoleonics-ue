@@ -78,7 +78,7 @@
 | observer | Beobachter | |
 | Allies | Alliierte | |
 | player aid | Spielhilfe | |
-| 2026 revision | Auflage 2026 | |
+| 2026 revision | Überarbeitung 2026 | Editions of the rules are "1. Edition", "2. Edition". |
 
 ## Card titles
 There is no German edition of CCN, so the titles are translated: short, heading style.
@@ -106,3 +106,22 @@ There is no German edition of CCN, so the titles are translated: short, heading 
 | La Grande Manoeuvre | La Grande Manoeuvre (kept, French in the original too) |
 | Rally | Sammeln |
 | Short Supply | Nachschubmangel |
+
+## Settled in the December 2026 review
+One word per game term, matching the card (Mark, 22 Dec 2026). These rows are in force across the module and the private card and scenario text; where a row above differs, this section wins.
+
+| English | Deutsch | Note |
+|---|---|---|
+| eliminated (unit / Leader) | vernichtet / ausgeschaltet | A block is "entfernt" or "verloren". |
+| Fall Back (card) | zurückweichen | Only for this card; every other retreat is "sich zurückziehen". |
+| discard | abwerfen |  |
+| game log | Protokoll | Not "Log". |
+| Garrison | Besatzung | Not "Garnison". |
+| edition | Edition | "1. Edition", "2. Edition". |
+| Tactician card | Taktikerkarte | Apart from Taktikkarte (EPIC Tactic card). |
+| sub-commander | Unterbefehlshaber |  |
+| Leader of Honor | Ehrenführer |  |
+| Iron Will counter | Eiserner-Wille-Marker |  |
+| Guerrilla counter | Guerilla-Marker |  |
+| Take Command (card) | Kommando übernehmen | Named so in log lines too. |
+| Grand Battles; Generals, Marshals & Tacticians | (kept in English) | Product names: never translated. |

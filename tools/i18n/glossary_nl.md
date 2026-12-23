@@ -105,3 +105,24 @@ There is no Dutch edition of CCN, so the titles are translated: short, heading s
 | La Grande Manoeuvre | La Grande Manoeuvre (kept) |
 | Rally | Verzamelen |
 | Short Supply | Bevoorradingstekort |
+
+## Settled in the December 2026 review
+One word per game term, matching the card (Mark, 22 Dec 2026). These rows are in force across the module and the private card and scenario text; where a row above differs, this section wins.
+
+| English | Nederlands | Note |
+|---|---|---|
+| address | je | Never u. |
+| section | sectie |  |
+| Command card | bevelkaart | Lower case. |
+| Tactician card | Tacticuskaart |  |
+| Victory Banner | overwinningsbanier | "vlag" is only the die face. |
+| eliminated (unit / Leader) | vernietigd / uitgeschakeld |  |
+| battle back | terugvechten |  |
+| Leader of Honor | eregeneraal |  |
+| Scout / Probe (cards) | Verkenning (Verkenningskaart) / Aftasten |  |
+| Leader casualty check | verliescontrole |  |
+| Iron Will counter | IJzeren-wil-fiche |  |
+| Mother Russia | Moedertje Rusland |  |
+| Give Them the Cold Steel | Geef ze het koude staal |  |
+| Take Command (card) | Neem het commando |  |
+| Grand Battles; Generals, Marshals & Tacticians | (kept in English) | Product names: never translated. |

@@ -106,3 +106,21 @@
 | La Grande Manoeuvre | 大机动 | |
 | Rally | 集结 | Kept separate from Retire and Reform (后撤重整). |
 | Short Supply | 补给短缺 | |
+
+## Settled in the December 2026 review
+One word per game term, matching the card (Mark, 22 Dec 2026). These rows are in force across the module and the private card and scenario text; where a row above differs, this section wins.
+
+| English | 中文 | Note |
+|---|---|---|
+| address | 你 | Not 您. |
+| battle notes | 战役笔记 |  |
+| Corps Commander | 军团长 |  |
+| ignore (flags) | 忽略 |  |
+| click | 点击 |  |
+| Combined Arms | 多兵种协同 |  |
+| retreat | 撤退 | 后撤 only for Retire and Reform and Fall Back. |
+| Leader casualty check | 伤亡检定 |  |
+| Élan | 锐气 |  |
+| initiative die | 主动骰 |  |
+| Take Command (card) | 接掌指挥 |  |
+| Grand Battles; Generals, Marshals & Tacticians | (kept in English) | Product names: never translated. |
