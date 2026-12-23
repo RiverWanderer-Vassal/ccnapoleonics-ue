@@ -108,3 +108,25 @@ Decisiones de estructura:
 | La Grande Manoeuvre | La Grande Manoeuvre | Francés en el original; se conserva. |
 | Rally | Reagrupar | |
 | Short Supply | Falta de suministros | |
+
+## Settled in the December 2026 review
+One word per game term, matching the card (Mark, 22 Dec 2026). These rows are in force across the module and the private card and scenario text; where a row above differs, this section wins.
+
+| English | Español | Note |
+|---|---|---|
+| address | tú | Never usted. |
+| Command card | carta de mando |  |
+| Leader | Líder | Capital. |
+| Leader casualty check | Tirada de bajas de Líder |  |
+| ordered | con orden; recibir orden |  |
+| attached | agregado |  |
+| Scout (card) | carta de Exploración |  |
+| Victory Banner | estandarte de victoria | Lower case. |
+| opponent | rival |  |
+| Grand Battery | Gran Batería |  |
+| Iron Will counter | ficha de Voluntad de hierro |  |
+| Guerrilla counter | ficha de Guerrilla |  |
+| Retire and Reform | replegarse y reorganizarse | "retirarse" is the flag retreat. |
+| Give Them the Cold Steel | ¡Que prueben el acero! |  |
+| Take Command (card) | Tomar el mando |  |
+| Grand Battles; Generals, Marshals & Tacticians | (kept in English) | Product names: never translated. |

@@ -1,7 +1,7 @@
 # CCN v6 — Italian glossary (it)
 
 Draft for review. "Ref" = the 2011 Italian fan translation of the Command cards (ref_cards_it.txt); terms marked **ref** are taken from it.
-Conventions (Mark, 22 Dec 2026): tu-imperative in the module's prompts and help ("Attiva…", "Gioca…", "la tua mano"); voi only where two players are really meant ("vi consultate"). The Command and Tactician card text in the private art repository still uses voi, as in the ref.
+Conventions (Mark, 22 Dec 2026): tu-imperative in the module's prompts and help ("Attiva…", "Gioca…", "la tua mano"); voi only where two players are really meant ("vi consultate"). The Command and Tactician card text in the private art repository uses tu as well (23 Dec 2026).
 Pieces are inserted without an article and capitalised (`Unità di fanteria di linea francese`, `Generale francese`, `Wellesley`), like the English log.
 All unit names start with "Unità" so they are always feminine singular; Generali are masculine.
 Army names are plural nouns ("Francesi", "Britannici", "Portoghesi") used with "I {0} …" + plural verb, and "dei {0}".
@@ -40,7 +40,7 @@ Army names are plural nouns ("Francesi", "Britannici", "Portoghesi") used with "
 | Combined Arms (Combat) | Armi combinate | f. pl. |
 | Grand Battery | Grande Batteria | f.; expansion title "Generals, Marshals & Tacticians" left in English |
 | Courier Rack | Portacarte dei Corrieri | m. EPIC: 5 carte Comando scoperte comuni ai due schieramenti. |
-| Leader casualty check | verifica perdite del Generale | f. |
+| Leader casualty check | Verifica perdite del Generale | f.; short "Verifica perdite" |
 | Leader escape | fuga del Generale / tentare la fuga | f. |
 | baseline | linea di fondo | f.; from ref "fondo mappa" |
 | hex | esagono | m.; **ref** |
@@ -97,3 +97,20 @@ Army names are plural nouns ("Francesi", "Britannici", "Portoghesi") used with "
 | La Grande Manoeuvre | Grande manovra | **ref** |
 | Rally | Rinforzi | **ref** (log verb: "recupera 1 blocco") |
 | Short Supply | Rifornimenti scarsi | ref "Riordino" rejected: it means "reordering" and would clash with "Ripiegare e riordinarsi" |
+
+## Settled in the December 2026 review
+One word per game term, matching the card (Mark, 22 Dec 2026). These rows are in force across the module and the private card and scenario text; where a row above differs, this section wins.
+
+| English | Italiano | Note |
+|---|---|---|
+| order (verb) | attivare / attivata | The noun "ordini" may stay. |
+| section | settore | m.; never "sezione". |
+| baseline | linea di fondo |  |
+| Victory Banner | Stendardo della Vittoria | Capitals, as on the card. |
+| Scout (card) | carta Ricognizione |  |
+| Rally | Rinforzi |  |
+| retreat / Fall Back | ritirarsi / ripiegare | "ripiegare" also in Retire and Reform. |
+| Iron Will counter | segnalino Volontà di ferro |  |
+| Guerrilla counter | segnalino Guerriglia |  |
+| Take Command (card) | Assumi il comando |  |
+| Grand Battles; Generals, Marshals & Tacticians | (kept in English) | Product names: never translated. |

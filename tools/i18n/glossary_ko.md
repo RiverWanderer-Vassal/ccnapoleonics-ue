@@ -108,3 +108,20 @@ No Korean edition of CCN exists, so these are natural translations kept short fo
 | La Grande Manoeuvre | 라 그랑드 마뇌브르 | French title transliterated, as English keeps it in French |
 | Rally | 재집결 | |
 | Short Supply | 보급 부족 | |
+
+## Settled in the December 2026 review
+One word per game term, matching the card (Mark, 22 Dec 2026). These rows are in force across the module and the private card and scenario text; where a row above differs, this section wins.
+
+| English | 한국어 | Note |
+|---|---|---|
+| Victory Banner | 승리 깃발 | Not 배너. |
+| turn | 턴 | 차례 only in 차례로 and "선택할 차례". |
+| melee | 근접전 |  |
+| retreat | 후퇴 | 퇴각 only for Retire and Reform and the PF04 evacuation. |
+| Corps Commander | 군단장 |  |
+| battle notes | 전투 노트 |  |
+| counter / marker | 마커 | Not 표지. |
+| Give Them the Cold Steel | 냉병기를 맛보여라 |  |
+| Take Command (card) | 지휘권 장악 |  |
+| register | every sentence in 합니다 style, requests in 십시오; buttons stay short |  |
+| Grand Battles; Generals, Marshals & Tacticians | (kept in English) | Product names: never translated. |
