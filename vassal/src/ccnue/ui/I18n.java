@@ -42,7 +42,15 @@ public final class I18n {
     if (key == null || !COUNTED.contains(key) || !noCounts.getAsBoolean()) return key;
     return tablePace.getAsBoolean() && T.has(key + ".p") ? key + ".p" : key + ".n";
   }
-  public static String t(String key, Object... args) { key = uncounted(key); String s = T.t(key, args); return brand == null || s == null ? s : brand.apply(s); }
+  public static String t(String key, Object... args) { key = uncounted(key); String s = settingsWord(T.t(key, args)); return brand == null || s == null ? s : brand.apply(s); }
+  /** macOS 13 and later name the module's settings window Settings (its menu item reads Settings…), elsewhere Preferences:
+   *  English texts follow the menu (Mark, 20 Dec 2026: player text names the module's settings as the player sees them). */
+  static final boolean SETTINGS_MAC = settingsMac(System.getProperty("os.name"), System.getProperty("os.version"));
+  static boolean settingsMac(String os, String ver) {
+    if (os == null || !os.startsWith("Mac")) return false;
+    try { return Integer.parseInt(String.valueOf(ver).split("\\.")[0]) >= 13; } catch (NumberFormatException e) { return false; }
+  }
+  static String settingsWord(String s) { return s != null && SETTINGS_MAC && "en".equals(T.lang) ? s.replace("Preferences", "Settings") : s; }
   /** The edition's own names in place of the UE build's (CCN 5.2, Mark 20 Nov 2026: "Do not use the terms ultimate
    *  edition"); null leaves the text as it is. */
   public static java.util.function.UnaryOperator<String> brand;

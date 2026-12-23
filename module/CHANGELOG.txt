@@ -1,3 +1,10 @@
+0.1.496 (23 Dec 2026) - The Christmas banner in your language; the whole translation review
+- 12 Days banner: the credits, the Module trial link and the picture notes in the player's language, the dates written
+  the language's way; each line shrinks to fit (Japanese, Korean and Chinese in a font that has their letters).
+- Translations: the line-by-line review of every text in 10 languages (prompts, set-up, options, logs, browser tips,
+  game terms as on the cards), and the lessons on the same words.
+- On macOS 13 and later the English texts name the module's Settings as its menu does (Preferences elsewhere).
+
 0.1.495 (23 Dec 2026) - The scenario browser fills its space; scenario text for Days 5 to 11
 - Scenario browser: no empty band under the Tutorial, Objectives… buttons after the window grows, so the map and the
   special rules get their room again (Mark spotted it in 0.1.494).
