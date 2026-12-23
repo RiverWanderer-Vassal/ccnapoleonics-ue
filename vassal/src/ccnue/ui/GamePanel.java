@@ -1925,7 +1925,7 @@ public final class GamePanel extends JPanel {
       mid.removeAll();
       for (Face f : r.faces) {
         BufferedImage im = Art.get("die_" + f.name() + ".png");
-        JLabel die = im != null ? new JLabel(SharpIcon.of(im, 34, 34)) : new JLabel(f.sym());
+        JLabel die = im != null ? new JLabel(ccue.ui.SharpIcon.of(im, 34, 34)) : new JLabel(f.sym());
         boolean hit = r.hitFaces != null && r.hitFaces.contains(f);
         die.setBorder(hit ? BorderFactory.createLineBorder(new Color(0xc0392b), 3) : BorderFactory.createEmptyBorder(3, 3, 3, 3));
         mid.add(die);
@@ -2753,7 +2753,7 @@ public final class GamePanel extends JPanel {
   static ImageIcon icon(BufferedImage im, int h) {
     if (im == null) return null;
     int w = im.getWidth() * h / im.getHeight();
-    return SharpIcon.of(im, w, h);   // sharp on a scaled screen (Mark, 23 Dec 2026)
+    return ccue.ui.SharpIcon.of(im, w, h);   // sharp on a scaled screen (Mark, 23 Dec 2026)
   }
   /**
    * An icon of h pixels that stays sharp on a scaled screen (Allan, 22 Dec 2026: the card ahead of the prompt looked
@@ -3673,7 +3673,7 @@ public final class GamePanel extends JPanel {
     /** One of v4's combat counters, to drag onto the battlefield. */
     JLabel v4Counter(boolean attacker) {
       BufferedImage im = Art.get(attacker ? "v4_attacker.png" : "v4_target.png");
-      JLabel l = new JLabel(im == null ? I18n.t(attacker ? "ui.v4counter.attacker" : "ui.v4counter.target") : null, im == null ? null : SharpIcon.of(im, 28, 28), SwingConstants.CENTER);
+      JLabel l = new JLabel(im == null ? I18n.t(attacker ? "ui.v4counter.attacker" : "ui.v4counter.target") : null, im == null ? null : ccue.ui.SharpIcon.of(im, 28, 28), SwingConstants.CENTER);
       l.setBorder(BorderFactory.createEmptyBorder(2, 6, 2, 6));
       l.setToolTipText(Tip.wrap(I18n.t(attacker ? "ui.v4counter.attackerTip" : "ui.v4counter.targetTip")));
       MouseAdapter m = new MouseAdapter() {
@@ -6398,7 +6398,7 @@ public final class GamePanel extends JPanel {
         hide();
         Window ow = SwingUtilities.getWindowAncestor(owner);
         win = new JWindow(ow); win.setFocusableWindowState(false);
-        JLabel l = new JLabel(SharpIcon.of(im, w, h)); l.setBorder(BorderFactory.createLineBorder(new Color(0xc9a640), 2));
+        JLabel l = new JLabel(ccue.ui.SharpIcon.of(im, w, h)); l.setBorder(BorderFactory.createLineBorder(new Color(0xc9a640), 2));
         win.setContentPane(l); win.pack();
         try { win.setOpacity(0.85f); } catch (RuntimeException | Error ignored) { }   // where translucency is supported
         shown = im; shownW = w;

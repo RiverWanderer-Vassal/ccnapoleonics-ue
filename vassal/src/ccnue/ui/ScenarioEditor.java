@@ -193,7 +193,7 @@ public final class ScenarioEditor extends JDialog {
     JPanel pieces = new JPanel(new GridLayout(0, 5, 2, 2));
     for (String pc : PIECES) {
       java.awt.image.BufferedImage im = Art.get(pc);
-      JToggleButton b = new ccue.ui.ReadableButton.Toggle(im == null ? new ImageIcon(new java.awt.image.BufferedImage(36, 40, java.awt.image.BufferedImage.TYPE_INT_ARGB)) : SharpIcon.of(im, 36, 40));
+      JToggleButton b = new ccue.ui.ReadableButton.Toggle(im == null ? new ImageIcon(new java.awt.image.BufferedImage(36, 40, java.awt.image.BufferedImage.TYPE_INT_ARGB)) : ccue.ui.SharpIcon.of(im, 36, 40));
       b.setMargin(new Insets(1, 1, 1, 1)); b.setToolTipText(pieceName(pc));
       b.addActionListener(e -> { piece = pc; tool.setSelectedItem(T_WATER); });
       if (pc.equals(piece)) b.setSelected(true);
