@@ -683,7 +683,7 @@ public final class V4Replay {
     }
     // v4.2.x prints the Classic faces of Short Supply and Call Forward Reserves (an attached Leader goes with a short
     // supplied unit; reserves onto a hex with no terrain, next to a friendly Leader or onto a lone one): judged by them
-    // (Epic v4 4.0.7+ carries GMT's 2026 cards, with the updated faces: judged by those)
+    // (Epic v4 logs: by the faces the import's game gives them)
     if (!log.epic && !conv.options.contains("CLASSIC_CARDS")) conv.options.add("CLASSIC_CARDS");
     // the optional Grand Battery rule (base deck), when the log forms one
     if (!conv.options.contains("GRAND_BATTERY")) for (V4Turns.Ev e : log.events) if (e.text != null && e.text.contains("to Grand Battery attack")) { conv.options.add("GRAND_BATTERY"); break; }

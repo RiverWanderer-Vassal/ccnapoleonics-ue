@@ -1462,7 +1462,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Card faces: [ui.browser.faces]
 - Updated Design [ui.browser.faces.updated]
 - Classic [ui.browser.faces.classic]
-- Classic: the cards as published, with clarified wording. Updated Design: the updated meaning the designer suggests. Only Short Supply and Call Forward Reserves differ; the rules follow the face in use. [ui.browser.facesTip]
+- Classic: the cards as published, with clarified wording. Updated Design: the updated meaning the designer suggests. Only Call Forward Reserves (Generals, Marshals & Tacticians) differs; the rules follow the face in use. [ui.browser.facesTip]
 - Other face for: [ui.browser.swap]
 - Ticked: the card as modified by Richard Borg. Unticked: the classic card. [ui.browser.swapTip]
 - Short Supply [ui.browser.swap.SHORT_SUPPLY]

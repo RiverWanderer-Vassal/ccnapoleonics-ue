@@ -4836,5 +4836,6 @@
  "ui.signin.browser": "<html><body style='width:420px'>Discord 的登录页面会在你的<b>网页浏览器</b>中打开，而不是在 Discord 应用中。如果它要求输入 Discord 密码而你一时想不起来，请在该页面选择<b>使用二维码登录</b>，再用手机上的 Discord 应用扫描二维码。</body></html>",
  "ui.signin.close": "关闭",
  "ui.signin.failed": "无法询问服务器（{0}）。",
- "ui.signin.why": "<html><body style='width:420px;color:#555'>公平骰子通过你的 Discord 账号得知是谁开始了一局游戏。只保存你的 Discord 名称和 ID，绝不保存你的 Vassal 名称或密码。“取消关联”会让此账号在所有电脑上退出登录。</body></html>"
+ "ui.signin.why": "<html><body style='width:420px;color:#555'>公平骰子通过你的 Discord 账号得知是谁开始了一局游戏。只保存你的 Discord 名称和 ID，绝不保存你的 Vassal 名称或密码。“取消关联”会让此账号在所有电脑上退出登录。</body></html>",
+ "cardmark.CALL_FORWARD_RESERVES": "与己方将领相邻的格"
 }

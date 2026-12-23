@@ -537,14 +537,17 @@ public final class ScenarioBrowser extends JPanel {
     Magnifier.show(at, "face" + i, z, new Point(Math.max(4, p.x - d.width - 16), p.y + at.getHeight() / 2 - d.height / 2));
   }
   /**
-   * The words whose meaning the designer changed, on the modified card (375 x 525): {x0, y0, x1, y1} in pixels, one box
-   * per line of a phrase (Mark, 4 Nov 2026: mark the change of meaning, not every reworded line, so it stands out).
+   * The words whose meaning the designer changed, on the modified card's English scan (375 x 525): {x0, y0, x1, y1} in
+   * pixels, one box per line of a phrase (Mark, 4 Nov 2026: mark the change of meaning, not every reworded line, so it
+   * stands out). Other languages mark the phrase cardmark.<card> on the face drawn in that language
+   * (CardFaces.markedTactician). The two Short Supply rows are withdrawn with their faces (Game.WITHDRAWN_FACES); the
+   * Command card's boxes fit its older 375 x 525 face, not the 2026 print face (750 x 1050) that replaced it on 18 Dec
+   * 2026, so they must be measured again on that face if it comes back.
    */
   static final int[][][] CHANGED = {
-    // Short Supply (Command): placed "directly" (not moved back); an "enterable" hex one row forward (was vacant);
-    // "An enemy unit with an attached Leader, a lone Leader" may not be short supplied (the Leader no longer goes with it)
+    // Short Supply (Command), withdrawn
     { {217, 203, 276, 222}, {43, 319, 113, 333}, {31, 387, 341, 406}, {49, 410, 157, 428} },
-    // Short Supply (Tactician): "directly"; "enterable" twice (was vacant); "An enemy unit with an attached Leader, a lone Leader"
+    // Short Supply (Tactician), withdrawn
     { {197, 218, 258, 236}, {58, 242, 134, 256}, {141, 314, 218, 328}, {131, 338, 320, 356}, {39, 360, 298, 382} },
     // Call Forward Reserves: "a hex adjacent to a friendly Leader", with no terrain condition
     { {244, 257, 289, 273}, {98, 282, 278, 302}, {48, 306, 110, 324} } };
@@ -552,7 +555,14 @@ public final class ScenarioBrowser extends JPanel {
     // the face chosen: Classic shows the published card, unmarked, so switching the list compares the two (issue #153,
     // 22 Dec 2026: "Both Short Supply card faces look identical to me when I hover over them": it was always the updated one)
     if (!swapUpdated(i)) return swapFace(i, false);
+    // another language: the face is drawn with the language's wording, so the marks are found on its own words (Mark,
+    // 23 Dec 2026: "the differences highlighting doesn't fully align to the actual new words"); English: the scan's boxes
+    if (i > 0 && !I18n.language().equals("en")) {
+      BufferedImage m = CardFaces.markedTactician(SWAPPABLE[i].replace("TACTICIAN_", ""));
+      if (m != null) return m;
+    }
     BufferedImage src = swapFace(i, true); if (src == null) return null;
+    if (!I18n.language().equals("en")) return src;   // no boxes for a drawn face: unmarked rather than marked in the wrong place
     BufferedImage im = new BufferedImage(375, 525, BufferedImage.TYPE_INT_RGB);
     Graphics2D g = im.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);

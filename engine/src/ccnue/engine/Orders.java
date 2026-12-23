@@ -412,7 +412,7 @@ final class Orders {
   static void shortSupplyPick(Game g) {
     Side s = g.active;
     Decision d = g.dec(Kind.SELECT_PIECE, s, "prompt.shortSupply", s);
-    // Updated Design face: an enemy unit with an attached Leader may not be short supplied either
+    // the Updated Design face (withdrawn for now: Game.WITHDRAWN_FACES; a game saved before may use it) has its own condition
     boolean upd = g.updatedFace("SHORT_SUPPLY");
     for (Piece p : g.pieces) if (g.onField(p) && Epic.inPlay(g, p) && !p.isLeader() && !Game.isGarrison(p) && !p.inSquare() && !shortSupplyHexes(g, p).isEmpty()
         && !(upd && p.side != s && g.leaderAt(p.hex) != null && g.leaderAt(p.hex).side == p.side) && !g.shortSupplyBarred(s, p)) d.pieces.add(p.id);

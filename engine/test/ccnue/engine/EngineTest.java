@@ -279,7 +279,7 @@ public final class EngineTest {
     eq(Combat.retreatHexes(ln, 0), 0, "no flags, no retreat");
   }
 
-  /** Short Supply: the Updated Design face bars an enemy unit with an attached Leader; the Classic face allows it. The
+  /** Short Supply: an enemy unit with an attached Leader under the Classic face and the Updated Design face. The
    *  designer's Short Supply faces are withdrawn for now (Mark, 23 Dec 2026): a new game always plays Classic, whatever its
    *  options; a game saved before (no FACES_WITHDRAWN in its start) plays on as it was. */
   static void shortSupplyFaces() {
@@ -295,7 +295,7 @@ public final class EngineTest {
         if (withLeader == null) return;
         Orders.shortSupplyPick(g);
         boolean offered = g.decision.pieces.contains(withLeader.id);
-        eq(offered, classic || !old, (old ? "saved game, " : "new game, ") + (classic ? "Classic" : "Updated") + " Short Supply: enemy unit with attached Leader eligible");
+        eq(offered, classic || !old, (old ? "saved game, " : "new game, ") + (classic ? "Classic" : "Updated") + " Short Supply: enemy unit with attached Leader");
         // and the replay of the saved game agrees
         eq(Game.replay(g.scenario, g.encodedHistory()).updatedFace("SHORT_SUPPLY"), old && !classic, (old ? "saved" : "new") + " game replays its Short Supply face");
       }
@@ -620,7 +620,7 @@ public final class EngineTest {
     eq(ldr.hex, to, "Leader moved");
     check(g.tacticianDiscard().contains(Tactician.SAPPERS), "card discarded");
 
-    // Tactician Short Supply: Updated face bars an enemy unit with an attached Leader; Classic allows it
+    // Tactician Short Supply on an enemy unit with an attached Leader, Classic and Updated faces
     for (boolean classic : new boolean[] { false, true }) {
       Set<String> o = new HashSet<>(Arrays.asList("DECK:GMT90")); if (classic) o.add("CLASSIC_CARDS");
       Game x = new Game(Scenario.parse(Scenario.ROLICA), new Random(10)); x.start(o);

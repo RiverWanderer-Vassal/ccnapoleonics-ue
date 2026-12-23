@@ -4836,5 +4836,6 @@
  "ui.signin.browser": "<html><body style='width:420px'>Die Anmeldeseite von Discord öffnet sich in deinem <b>Webbrowser</b>, nicht in der Discord-App. Wenn sie nach deinem Discord-Passwort fragt und du es nicht zur Hand hast, wähle dort <b>Mit QR-Code anmelden</b> und scanne den Code mit der Discord-App auf deinem Handy.</body></html>",
  "ui.signin.close": "Schließen",
  "ui.signin.failed": "Der Server konnte nicht gefragt werden ({0}).",
- "ui.signin.why": "<html><body style='width:420px;color:#555'>Die Fair-Play-Würfel nutzen dein Discord-Konto, um zu wissen, wer eine Partie begonnen hat. Gespeichert werden nur dein Discord-Name und deine Discord-ID, nie dein Vassal-Name oder dein Passwort. Trennen meldet dieses Konto auf jedem Computer ab.</body></html>"
+ "ui.signin.why": "<html><body style='width:420px;color:#555'>Die Fair-Play-Würfel nutzen dein Discord-Konto, um zu wissen, wer eine Partie begonnen hat. Gespeichert werden nur dein Discord-Name und deine Discord-ID, nie dein Vassal-Name oder dein Passwort. Trennen meldet dieses Konto auf jedem Computer ab.</body></html>",
+ "cardmark.CALL_FORWARD_RESERVES": "ein Feld neben einem eigenen Anführer"
 }

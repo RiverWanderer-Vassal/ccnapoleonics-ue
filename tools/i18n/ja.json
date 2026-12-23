@@ -4836,5 +4836,6 @@
  "ui.signin.browser": "<html><body style='width:420px'>Discord のサインインページは Discord アプリではなく <b>ウェブブラウザー</b>で開きます。Discord のパスワードを求められて手元にない場合は、そのページで<b>QRコードでログイン</b>を選び、スマートフォンの Discord アプリでコードを読み取ってください。</body></html>",
  "ui.signin.close": "閉じる",
  "ui.signin.failed": "サーバーに問い合わせできませんでした（{0}）。",
- "ui.signin.why": "<html><body style='width:420px;color:#555'>フェアプレイ・ダイスは、誰がゲームを始めたかを知るために Discord アカウントを使います。保存されるのは Discord の名前と ID だけで、Vassal の名前やパスワードは保存されません。「連携を解除」すると、このアカウントはすべてのコンピューターでサインアウトされます。</body></html>"
+ "ui.signin.why": "<html><body style='width:420px;color:#555'>フェアプレイ・ダイスは、誰がゲームを始めたかを知るために Discord アカウントを使います。保存されるのは Discord の名前と ID だけで、Vassal の名前やパスワードは保存されません。「連携を解除」すると、このアカウントはすべてのコンピューターでサインアウトされます。</body></html>",
+ "cardmark.CALL_FORWARD_RESERVES": "味方の指揮官に隣接するヘクス"
 }

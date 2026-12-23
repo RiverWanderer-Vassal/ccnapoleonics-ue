@@ -4836,5 +4836,6 @@
  "ui.signin.browser": "<html><body style='width:420px'>La página de inicio de sesión de Discord se abre en tu <b>navegador web</b>, no en la aplicación de Discord. Si te pide la contraseña de Discord y no la tienes a mano, elige allí <b>Iniciar sesión con código QR</b> y escanea el código con la aplicación de Discord de tu teléfono.</body></html>",
  "ui.signin.close": "Cerrar",
  "ui.signin.failed": "No se pudo consultar al servidor ({0}).",
- "ui.signin.why": "<html><body style='width:420px;color:#555'>Los dados Fair Play usan tu cuenta de Discord para saber quién empezó una partida. Solo se guardan tu nombre y tu identificador de Discord, nunca tu nombre ni tu contraseña de Vassal. Desvincular cierra la sesión de esta cuenta en todos los ordenadores.</body></html>"
+ "ui.signin.why": "<html><body style='width:420px;color:#555'>Los dados Fair Play usan tu cuenta de Discord para saber quién empezó una partida. Solo se guardan tu nombre y tu identificador de Discord, nunca tu nombre ni tu contraseña de Vassal. Desvincular cierra la sesión de esta cuenta en todos los ordenadores.</body></html>",
+ "cardmark.CALL_FORWARD_RESERVES": "un hexágono adyacente a un Líder propio"
 }

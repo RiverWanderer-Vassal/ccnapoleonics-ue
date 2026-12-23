@@ -4836,5 +4836,6 @@
  "ui.signin.browser": "<html><body style='width:420px'>Discords egen login-side åbner i din <b>webbrowser</b>, ikke i Discord-appen. Hvis den beder om din Discord-adgangskode, og du ikke har den ved hånden, så vælg <b>Log ind med QR-kode</b> dér, og scan koden med Discord-appen på din telefon.</body></html>",
  "ui.signin.close": "Luk",
  "ui.signin.failed": "Serveren kunne ikke spørges ({0}).",
- "ui.signin.why": "<html><body style='width:420px;color:#555'>Fair Play-terningerne bruger din Discord-konto til at vide, hvem der startede et spil. Kun dit Discord-navn og -id gemmes, aldrig dit Vassal-navn eller din adgangskode. Afbryd logger denne konto ud på alle computere.</body></html>"
+ "ui.signin.why": "<html><body style='width:420px;color:#555'>Fair Play-terningerne bruger din Discord-konto til at vide, hvem der startede et spil. Kun dit Discord-navn og -id gemmes, aldrig dit Vassal-navn eller din adgangskode. Afbryd logger denne konto ud på alle computere.</body></html>",
+ "cardmark.CALL_FORWARD_RESERVES": "et felt ved siden af en venlig leder"
 }

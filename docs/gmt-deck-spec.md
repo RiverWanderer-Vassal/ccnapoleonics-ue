@@ -88,13 +88,9 @@ Cavalry Leader (2: when a melee is announced; cavalry with attached Leader +1 di
 - **Short Supply** exists twice: the **base game Command card** (blue deck; Updated face = the beige card) and the
   **Tactician card** (GMT deck; Updated face = the red card). Only the cards Mark sent are redrawn: Short Supply (both),
   Leader Orders a Fall Back, Superb Infantry Training, Leader Unit Reform, Call Forward Reserves, Break the Square.
-  Engine: `Game.updatedFace(card)` (options `CLASSIC_CARDS`, `SWAP_FACE:<card>`); done for the base Short Supply
-  (Updated: an enemy unit with an attached Leader may not be short supplied). Faces are in `art_src/cards/` (git-ignored).
-- Earlier notes on the two Short Supply wordings:
-  - printed: before ordering, 1 unit friend or foe to an enterable baseline hex of its section (owner's choice), else
-    one row forward; not an enemy unit with an attached Leader, a lone Leader, or a unit in square;
-  - alternative: as printed, and if the short-supplied unit is your own it may not battle this turn; not an enemy unit
-    with an attached Leader, a lone Leader, or an infantry unit in square.
+  Engine: `Game.updatedFace(card)` (options `CLASSIC_CARDS`, `SWAP_FACE:<card>`). Faces are in `art_src/cards/`
+  (git-ignored). The designer's Short Supply faces are withdrawn for now (Mark, 23 Dec 2026; `withdrawn/README.md`), so
+  their wording is not described here.
 - **Call Forward Reserves** (designer-approved alternative card): end of turn before drawing, one friendly unit from your
   baseline to a hex in the same section: a hex with no terrain adjacent to a friendly Leader, or any hex with a lone
   friendly Leader (the Leader stays with an attached unit).
