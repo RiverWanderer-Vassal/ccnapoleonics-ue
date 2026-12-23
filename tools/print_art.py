@@ -10,8 +10,9 @@ the project's ccn-sources/gmt-print-art; its SOURCES.md says where each came fro
                                                             their own vector box (LDR: the general)
 
 Cards: written into <art> as JPEG (as the print's own pictures), replacing the 400 x 560 scans and their inpainted
-blanks (card_<ID>.png / _blank.png); CardFaces draws translated faces on the blanks at the blank's own scale. The print
-carries the Updated Short Supply wording, so its face is card_SHORT_SUPPLY_updated.jpg and the older scan stays.
+blanks (card_<ID>.png / _blank.png); CardFaces draws translated faces on the blanks at the blank's own scale. The print's
+Short Supply goes to card_SHORT_SUPPLY_updated.jpg and the older scan stays (that face is withdrawn for now and left out
+of the module: tools/package.sh).
 Stickers: copied to <sticker dir>, to be given to build_nations.py as the first arc26 source (before art_src/arc_art and
 art_src/arc); the Portuguese foot artillery is left out (the print sheet's gunners differ from the 2026 Army Reference
 Card's, which the module keeps).

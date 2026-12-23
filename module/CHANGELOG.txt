@@ -4249,7 +4249,7 @@ Rules review of 18 Nov 2026, with Mark's rulings (new games; saved games replay 
 - New optional rule in the chooser: Garrison (always in play with the Generals, Marshals & Tacticians deck, as Grand Battery).
 0.1.46 (4 Nov 2026)
 - Tooltips wrap into balanced lines (two for most, more only for long ones) instead of one long line; hover cards on the battlefield wrap long lines too.
-- Updated cards in the chooser: the highlighting marks just the words whose meaning changed (Short Supply: "directly", "enterable", and the Leaders who may not be short supplied; Call Forward Reserves: "a hex adjacent to a friendly Leader", with no terrain condition), not every reworded line.
+- Updated cards in the chooser: the highlighting marks just the words whose meaning changed (Call Forward Reserves: "a hex adjacent to a friendly Leader", with no terrain condition), not every reworded line.
 0.1.45 (4 Nov 2026)
 - Licence: the module is always downloaded from its page in the VASSAL Game Library (vassalengine.org); owners of the game point other players to that page rather than passing the file on (Mark, 4 Nov 2026).
 0.1.44 (4 Nov 2026)
@@ -4431,7 +4431,7 @@ Rules review of 18 Nov 2026, with Mark's rulings (new games; saved games replay 
 - About screen: "Ultimate Edition · v0.0.0".
 6.0.0a37 (2 Nov 2026)
 - About screen: the Prussian Army box (Expansion 4) was hidden behind the base game; the fan now shows all seven expansions.
-- Short Supply (base game Command card): the redrawn card's wording is the default; an enemy unit with an attached Leader may not be short supplied. (The printed wording will be a setup option, with the GMT deck work.)
+- Short Supply (base game Command card): the redrawn card's face is the default. (The printed wording will be a setup option, with the GMT deck work.)
 6.0.0a36 (2 Nov 2026)
 - About screen (Help › About): the base game box at the top with the seven expansion boxes fanned out behind it, and the Commands & Colors: Napoleonics logotype from the 2026 combat tables player aid.
 6.0.0a35 (2 Nov 2026)
