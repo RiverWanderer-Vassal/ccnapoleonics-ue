@@ -27,8 +27,8 @@ d66f47db: 司令</b>。手牌只属于你：你的副指挥官只能看到卡背
 # say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
 a98dd2b5: 分发卡牌前，你本回合可以与<b>一名</b>指挥官交谈，不让敌方听到（
 
-# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
-45f8dbd7: 指挥官指南说明了方法）。行动按钮中的<b>探访…</b>会在日志中记录你与谁交谈，让其他人知道
+# say: Commander's Guide says how). <b>Visit...</b>, at the top of the screen with the card buttons, logs whom you talk with, so the others know
+1a9abda0: 指挥官指南说明了方法）。屏幕顶部卡牌按钮旁的<b>探访…</b>会在日志中记录你与谁交谈，让其他人知道
 
 # say: their cards came without a word. Press it and choose your sub-commander.
 c7e4f633: 他们的卡是在没有交代的情况下送来的。按下它，选择你的副指挥官。
@@ -36,14 +36,14 @@ c7e4f633: 他们的卡是在没有交代的情况下送来的。按下它，选�
 # done: The log says you rode to your Corps Commander this turn.
 ff265195: 日志显示你本回合骑马去见了你的军团长。
 
-# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
-d182ee43: 现在分发卡牌：按钮写明你打出哪张卡、哪张交给副指挥官。同时命令
+# say: Now hand out the cards: the buttons at the top of the screen say which card you play and which goes to your sub-commander. A card ordering
+6190df89: 现在分发卡牌：屏幕顶部的按钮写明你打出哪张卡、哪张交给副指挥官。同时命令
 
 # say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
 ddbc4884: 多个区域的卡（例如武力侦察）永远不会交出：由总司令打出。
 
-# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
-d9af0850: 按下两个<b>打出…，交出…</b>按钮之一：你交出的卡会交给你的副指挥官。
+# todo: Press one of the two buttons at the top of the screen, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+69077af1: 按下屏幕顶部两个<b>打出…，交出…</b>按钮之一：你交出的卡会交给你的副指挥官。
 
 # done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
 0c81ab85: 日志显示谁打出哪张卡。在本回合稍后将鼠标悬停在部队上：它会显示是谁的卡命令了它。

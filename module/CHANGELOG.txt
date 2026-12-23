@@ -1,4 +1,6 @@
 Next build
+- EPIC team lessons: The Commander in Chief says that Visit… and the buttons that hand out the cards are at the top of
+  the screen (it said "among the action buttons"; #ccnue, Allan). All 10 translations updated.
 - Side bars: on a narrow window (a Windows laptop with large text), the "Victory Banners" heading shrinks to the room
   left, or is left out, instead of being cut to "VICTORY BANN" at the bar's edge, and the banner count's panel stays
   inside its own side's bar (#ccnue, Allan).

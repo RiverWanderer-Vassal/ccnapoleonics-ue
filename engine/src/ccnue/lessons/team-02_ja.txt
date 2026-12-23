@@ -27,8 +27,8 @@ d66f47db: 司令官</b>です。手札はあなただけのもので、副司令
 # say: Before you hand out the cards you may talk with <b>one</b> commander this turn, out of the enemy's hearing (the
 a98dd2b5: カードを配る前に、このターンは<b>1人</b>の指揮官とだけ、敵に聞かれずに話せます（方法は
 
-# say: Commander's Guide says how). <b>Visit...</b>, among the action buttons, logs whom you talk with, so the others know
-45f8dbd7: 指揮官ガイドにあります）。アクションボタンの中の<b>訪問…</b>は誰と話したかを記録するので、ほかの指揮官は
+# say: Commander's Guide says how). <b>Visit...</b>, at the top of the screen with the card buttons, logs whom you talk with, so the others know
+1a9abda0: 指揮官ガイドにあります）。画面上部のカードのボタンと並ぶ<b>訪問…</b>は誰と話したかを記録するので、ほかの指揮官は
 
 # say: their cards came without a word. Press it and choose your sub-commander.
 c7e4f633: 自分のカードが言葉なしで届いたと分かります。押して、副司令官を選んでください。
@@ -36,14 +36,14 @@ c7e4f633: 自分のカードが言葉なしで届いたと分かります。押�
 # done: The log says you rode to your Corps Commander this turn.
 ff265195: ログに、このターンあなたが軍団長のもとへ赴いたと記録されました。
 
-# say: Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
-d182ee43: 次はカードを配ります：ボタンには、自分がプレイするカードと副司令官に渡すカードが示されます。一度に複数の
+# say: Now hand out the cards: the buttons at the top of the screen say which card you play and which goes to your sub-commander. A card ordering
+6190df89: 次はカードを配ります：画面上部のボタンには、自分がプレイするカードと副司令官に渡すカードが示されます。一度に複数の
 
 # say: several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
 ddbc4884: セクションに命令を出すカード（たとえば威力偵察）は渡せません：総司令官がプレイします。
 
-# todo: Press one of the two buttons, <b>Play …, give …</b>: the card you give goes to your sub-commander.
-d9af0850: 2つのボタン<b>…を使い、…を渡す</b>のどちらかを押してください：渡したカードは副司令官のものになります。
+# todo: Press one of the two buttons at the top of the screen, <b>Play …, give …</b>: the card you give goes to your sub-commander.
+69077af1: 画面上部の2つのボタン<b>…を使い、…を渡す</b>のどちらかを押してください：渡したカードは副司令官のものになります。
 
 # done: The log says who plays which card. Hover over a unit later in the turn: it says whose card ordered it.
 0c81ab85: ログに、誰がどのカードをプレイするかが記録されます。ターンの後でユニットにマウスを重ねると、誰のカードで命令を受けたかが表示されます。
