@@ -70,6 +70,7 @@ public final class LessonWindow implements Controller {
     this.lg = new LessonGame(l); this.onFinished = onFinished;
     lg.resolveWait = LessonWindow::waitWords;
     win = new JDialog(owner, I18n.t("ui.lessons.title") + " — " + l.title, Dialog.ModalityType.MODELESS);
+    win.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);   // the title bar's close ends the lesson as Close does (it only hid it: the lesson list stayed away)
     panel = l.inModule() ? null : new GamePanel(this);
     JPanel coach = new JPanel(new BorderLayout(0, 8));
     coach.setBackground(new Color(0xfbf6e8)); coach.setBorder(new CompoundBorder(new MatteBorder(0, 2, 0, 0, new Color(0xc9a640)), new EmptyBorder(12, 14, 12, 14)));
