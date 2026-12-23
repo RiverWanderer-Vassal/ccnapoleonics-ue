@@ -254,6 +254,6 @@ final class V5Toolbar {
     BufferedImage im = Art.get(name); if (im == null) return null;
     if (classic && name.startsWith("v4tb_")) return new ImageIcon(im);   // v4's icons at their own size (32 pixels)
     int h = 24, w = im.getWidth() * h / im.getHeight();
-    return new ImageIcon(im.getScaledInstance(w, h, Image.SCALE_SMOOTH));
+    return ccnue.ui.SharpIcon.of(im, w, h);   // sharp on a scaled screen
   }
 }

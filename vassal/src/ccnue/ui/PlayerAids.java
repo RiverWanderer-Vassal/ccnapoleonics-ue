@@ -180,7 +180,21 @@ public final class PlayerAids {
     }
     @Override protected void paintComponent(Graphics g0) {
       double z = cur();
-      BufferedImage s = at(Math.max(1, (int) (w * z)), Math.max(1, (int) (h * z)));
+      int sw = Math.max(1, (int) (w * z)), sh = Math.max(1, (int) (h * z));
+      // on a scaled (HiDPI) screen the page is made at the screen's own pixel size (never larger than the page itself),
+      // so its small print is as sharp as at 100% (Mark, 23 Dec 2026: "Anything else blurry on scaled screens??")
+      double ds = g0 instanceof Graphics2D ? ((Graphics2D) g0).getTransform().getScaleX() : 1;
+      if (ds > 1.05 && sw < w) {
+        int dw = Math.min(w, (int) Math.round(sw * ds)), dh = Math.min(h, (int) Math.round(sh * ds));
+        BufferedImage s = at(dw, dh);
+        if (s != null) {
+          Graphics2D g2 = (Graphics2D) g0.create();
+          g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+          g2.drawImage(s, 0, 0, sw, sh, null); g2.dispose();
+        }
+        return;
+      }
+      BufferedImage s = at(sw, sh);
       if (s != null) g0.drawImage(s, 0, 0, null);
     }
   }
