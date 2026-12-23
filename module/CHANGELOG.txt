@@ -8,6 +8,9 @@ Next build - Lessons a battle asks for; Suvorov at Austerlitz; Battalion Mass le
   card on the Square Track (it said the counter stood on the Square Track, so the track's markers seemed stuck; #ccnue,
   Allan). Its Try it yourself names the two units to battle with: the unit in square and the other Center Line
   Infantry, not the artillery (#ccnue, Allan). All 10 translations updated.
+- Lessons in the module's own windows: what you do a step early now counts when the next step asks for it (opening
+  Community rules before choosing the battle, say), so a lesson no longer waits for something you have already done
+  (#ccnue, Allan: "if I don't follow the exact order it can stop progress"). Restart this step and Back forget it.
 
 Next build - tutorial windows open at a size that fits, and keep the size you give them
 - Tutorial: a lesson with a battlefield now opens filling the screen's room (never bigger), so the board, and the words

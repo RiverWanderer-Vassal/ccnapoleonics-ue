@@ -87,6 +87,19 @@ public final class LessonTest {
       LessonGame s3 = new LessonGame(l);
       check(s3.signal("map.fit") == LessonGame.Result.REFUSED && s3.step == 0, "module-05b: what the practice does not wait for leaves the first step as it is");
     }
+    // done early counts (#ccnue, 23 Dec 2026): Community rules opened before the battle was chosen still counts once the
+    // next step asks for it; going back or restarting the step forgets it
+    if (ids.contains("var-suv")) {
+      Lesson l = Lesson.parse(new String(Files.readAllBytes(dir.resolve("var-suv.txt")), "UTF-8"));
+      LessonGame e = new LessonGame(l);
+      LessonGame.Result r1 = e.signal("browser.community"), r2 = e.signal("browser.select");
+      boolean d0 = e.stepDone; e.next();
+      check(r1 == LessonGame.Result.REFUSED && r2 == LessonGame.Result.STEP_DONE && d0 && e.step == 1 && e.stepDone && e.canNext(), "var-suv: Community rules opened early counts on the step that asks for it");
+      e.restartStep();
+      check(!e.stepDone, "var-suv: restarting the step forgets what was done early");
+      LessonGame f = new LessonGame(l); f.signal("browser.select"); f.next();
+      check(!f.stepDone, "var-suv: nothing done early, the step still waits");
+    }
     // #152 (0.1.485): a scripted step done, the next step's action taken before Next (the battle back's Continue in
     // "Battles, dice and retreats") moves the lesson on to that step and is taken, in every lesson where it can happen
     int early = 0; List<String> refusedEarly = new ArrayList<>();
