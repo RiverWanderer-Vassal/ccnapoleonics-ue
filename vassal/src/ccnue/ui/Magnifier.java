@@ -101,7 +101,7 @@ public final class Magnifier {
   }
   public static JComponent card(BufferedImage im, int w) {
     int h = im.getHeight() * w / im.getWidth();
-    return frame(new JLabel(SharpIcon.of(im, w, h)));
+    return frame(new JLabel(ccue.ui.SharpIcon.of(im, w, h)));
   }
   static final int WRAP_PX = 300;
   /** The narrowest a card with terrain notes is drawn, so its notes have room beside the terrain table. */
@@ -211,7 +211,7 @@ public final class Magnifier {
     BufferedImage im = BoardCanvas.markerArt(u); if (im == null) return null;
     double sticker = u.type.arm == ccnue.engine.Types.Arm.INFANTRY ? 16 : u.type.arm == ccnue.engine.Types.Arm.CAVALRY ? 20 : 26;
     int d = Math.max(16, (int) Math.round(labelW * BoardCanvas.counterMm(u) / sticker));
-    return new JLabel(SharpIcon.of(im, d, d));
+    return new JLabel(ccue.ui.SharpIcon.of(im, d, d));
   }
   /** The counters under a unit's label on the hover card: its square (or Battalion Mass) counter (Mark, EPIC15 Friedland,
    *  30 Nov 2026 [t7.1.125]: "Square - show below unit label in a mouseover"; 1 Dec 2026: "the square icon ... below the Inf
@@ -221,7 +221,7 @@ public final class Magnifier {
     BufferedImage sq = BoardCanvas.squareCounter(PlayerAids.game.get(), u);
     if (sq == null) return cc;
     int d = Math.max(36, (int) Math.round(labelW * 0.55));   // about the size of the GMT counter against the label
-    JLabel sl = new JLabel(SharpIcon.of(sq, d, d));
+    JLabel sl = new JLabel(ccue.ui.SharpIcon.of(sq, d, d));
     sl.setToolTipText(null);
     if (cc == null) return sl;
     JPanel both = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 0)); both.setOpaque(false); both.add(sl); both.add(cc);
@@ -230,7 +230,7 @@ public final class Magnifier {
   /** The gap between a unit's label and its Conscript counter (px). */
   static final int COUNTER_GAP = 8;
   static JLabel scaled(BufferedImage im, double s) {
-    return new JLabel(SharpIcon.of(im, (int) Math.round(im.getWidth() * s), (int) Math.round(im.getHeight() * s)));
+    return new JLabel(ccue.ui.SharpIcon.of(im, (int) Math.round(im.getWidth() * s), (int) Math.round(im.getHeight() * s)));
   }
   public static JComponent piece(BufferedImage unit, BufferedImage leader, String html) { return piece(unit, leader, html, null); }
   /** u: the unit, whose blocks are drawn beside its label as on the Army Reference Cards. */
@@ -246,7 +246,7 @@ public final class Magnifier {
       // taller than the shortest unit description (a light cavalry unit's)
       double s = unitScale(BoardCanvas.blockNation(u), leader);
       int ref = blockRef();   // one block size for every army: the British Light Infantry's (Mark, 4 Nov 2026)
-      JLabel ul = unit == null ? null : new JLabel(SharpIcon.of(unit, (int) Math.round(unit.getWidth() * s), (int) Math.round(unit.getHeight() * s)));
+      JLabel ul = unit == null ? null : new JLabel(ccue.ui.SharpIcon.of(unit, (int) Math.round(unit.getWidth() * s), (int) Math.round(unit.getHeight() * s)));
       cc = unit == null ? null : underLabel(u, unit.getWidth() * s);
       if (cc != null) {
         // a Conscript: the counter under the label, centred on it (Mark, 11 Nov 2026: "better the counter is below the
@@ -263,12 +263,12 @@ public final class Magnifier {
         imgs.add(ul);
         imgs.add(new Blocks(BoardCanvas.blockNation(u), u.blocks, fullBlocks(u), ref));
       }
-      if (leader != null && cc == null) imgs.add(new JLabel(SharpIcon.of(leader, (int) Math.round(leader.getWidth() * s), (int) Math.round(leader.getHeight() * s))));
+      if (leader != null && cc == null) imgs.add(new JLabel(ccue.ui.SharpIcon.of(leader, (int) Math.round(leader.getWidth() * s), (int) Math.round(leader.getHeight() * s))));
     } else {
       if (unit != null) imgs.add(new JLabel(new ImageIcon(unit.getScaledInstance(unit.getWidth() * 2, unit.getHeight() * 2, Image.SCALE_SMOOTH))));
       if (leader != null) {
         double s = leader.getHeight() > 0 ? Math.min(1.5, (double) COLUMN_H / leader.getHeight()) : 1.5;   // a lone Leader: the same height limit
-        imgs.add(new JLabel(SharpIcon.of(leader, (int) Math.round(leader.getWidth() * s), (int) Math.round(leader.getHeight() * s))));
+        imgs.add(new JLabel(ccue.ui.SharpIcon.of(leader, (int) Math.round(leader.getWidth() * s), (int) Math.round(leader.getHeight() * s))));
       }
     }
     JComponent nameComp = null; JPanel westPanel = null;
@@ -281,7 +281,7 @@ public final class Magnifier {
       JPanel stack = new JPanel(); stack.setOpaque(false); stack.setLayout(new BoxLayout(stack, BoxLayout.Y_AXIS));
       // drawn here, whole, at once (Mark, 18 Dec 2026: the Hill + Field Works tile came up cut off at the bottom; a
       // getScaledInstance picture is made in the background and can be shown before it is finished)
-      JLabel tl = new JLabel(SharpIcon.of(tile, scaledNow(tile, tw, th))); tl.setAlignmentX(0.5f); stack.add(tl);
+      JLabel tl = new JLabel(ccue.ui.SharpIcon.of(tile, scaledNow(tile, tw, th))); tl.setAlignmentX(0.5f); stack.add(tl);
       if (place != null) {
         JComponent nl = placeName(place, Math.max(tw, 170)); nl.setAlignmentX(0.5f); stack.add(Box.createVerticalStrut(2)); stack.add(nl); nameComp = nl;
       }

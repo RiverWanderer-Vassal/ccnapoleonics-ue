@@ -74,7 +74,7 @@ final class OffBoardWindow {
   private static JComponent tile(Game g, Piece p, boolean track) {
     String code = p.isLeader() ? "LDR" : p.type.code;
     BufferedImage im = Art.get("mini_" + BoardCanvas.prefix(p.nation) + "_" + BannerTrack.art(code, p.nation) + ".png");
-    JLabel l = new JLabel(im == null ? null : SharpIcon.high(im, 52));
+    JLabel l = new JLabel(im == null ? null : ccue.ui.SharpIcon.high(im, 52));
     if (im == null) l.setText(code);
     l.setPreferredSize(new Dimension(58, 60)); l.setHorizontalAlignment(SwingConstants.CENTER);
     l.setOpaque(true); l.setBackground(track ? new Color(0x5a, 0x4a, 0x20) : new Color(0x3a, 0x40, 0x38));
