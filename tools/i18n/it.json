@@ -4644,7 +4644,7 @@
  "ui.alpha.daysRule": "Una partita conta quando è giocata fino alla fine: allora conta per entrambi i giocatori, contro un amico o contro Bernabotte.",
  "ui.alpha.menu": "Accesso all'alpha…",
  "ui.alpha.menuTip": "Gli scenari dell'alpha si aprono ai tester che hanno effettuato l'accesso con Discord: guarda cosa puoi giocare, accedi o inserisci un codice d'invito.",
- "ui.alpha.checking": "Interrogo il server…",
+ "ui.alpha.checking": "Inizializzazione…",
  "ui.alpha.banned": "Questo account Discord è bandito dal server Vassal Integration Services, quindi l'alpha non può aprirsi.",
  "ui.alpha.badCode": "Questo codice d'invito non è riconosciuto.",
  "ui.alpha.failed": "Non è stato possibile interrogare il server ({0}).",

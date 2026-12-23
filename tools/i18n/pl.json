@@ -4644,7 +4644,7 @@
  "ui.alpha.daysRule": "Gra liczy się, gdy zostanie rozegrana do końca: wtedy liczy się obu graczom, z przyjacielem lub z Bernabotte'em.",
  "ui.alpha.menu": "Dostęp do alfy…",
  "ui.alpha.menuTip": "Scenariusze alfy otwierają się dla testerów zalogowanych przez Discord: zobacz, w co możesz zagrać, zaloguj się albo wpisz kod zaproszenia.",
- "ui.alpha.checking": "Pytam serwer…",
+ "ui.alpha.checking": "Inicjalizacja…",
  "ui.alpha.banned": "To konto Discord jest zablokowane na serwerze Vassal Integration Services, więc alfa nie może się otworzyć.",
  "ui.alpha.badCode": "Ten kod zaproszenia nie jest znany.",
  "ui.alpha.failed": "Nie udało się zapytać serwera ({0}).",

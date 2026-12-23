@@ -4644,7 +4644,7 @@
  "ui.alpha.daysRule": "Et spil tæller, når det er spillet til ende: så tæller det for begge spillere, mod en ven eller Bernabotte.",
  "ui.alpha.menu": "Alpha-adgang…",
  "ui.alpha.menuTip": "Alphaens scenarier åbner for testere, der er logget ind med Discord: se, hvad du kan spille, log ind, eller indtast en invitationskode.",
- "ui.alpha.checking": "Spørger serveren…",
+ "ui.alpha.checking": "Initialiserer…",
  "ui.alpha.banned": "Denne Discord-konto er udelukket fra serveren Vassal Integration Services, så alphaen kan ikke åbne.",
  "ui.alpha.badCode": "Den invitationskode kendes ikke.",
  "ui.alpha.failed": "Serveren kunne ikke spørges ({0}).",

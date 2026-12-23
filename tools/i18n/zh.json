@@ -4644,7 +4644,7 @@
  "ui.alpha.daysRule": "一局游戏下到结束才算数：届时对双方玩家都算数，无论对手是朋友还是 Bernabotte。",
  "ui.alpha.menu": "Alpha 测试资格…",
  "ui.alpha.menuTip": "Alpha 测试的剧本向用 Discord 登录的测试者开放：查看可以玩什么、登录，或输入邀请码。",
- "ui.alpha.checking": "正在询问服务器…",
+ "ui.alpha.checking": "正在初始化…",
  "ui.alpha.banned": "此 Discord 账号已被 Vassal Integration Services 服务器封禁，因此无法开启 Alpha 测试。",
  "ui.alpha.badCode": "该邀请码无效。",
  "ui.alpha.failed": "无法询问服务器（{0}）。",

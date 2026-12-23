@@ -92,6 +92,13 @@ with zipfile.ZipFile(os.path.join(out, "lessons.zip"), "w", zipfile.ZIP_DEFLATED
         if n.endswith(".txt"):
             zi = zipfile.ZipInfo(n, (2026, 12, 21, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(zi, open(os.path.join(ldir, n), "rb").read())
+    # the module's language files too (Mark, 22 Dec 2026: the 12 Days' scenario text and translation fixes reach the
+    # testers without a new module): CCNUEModule.alphaLessonsFromCache layers them over the module's own
+    idir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "engine", "src", "ccnue", "i18n")
+    for n in sorted(os.listdir(idir)) if os.path.isdir(idir) else []:
+        if _re.fullmatch(r"ccnue_[a-z]{2}\.properties", n):
+            zi = zipfile.ZipInfo("i18n/" + n, (2026, 12, 21, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(zi, open(os.path.join(idir, n), "rb").read())
 put = 'npx wrangler r2 object put "commandsandcolors-reports/alpha/CCNue/lessons.zip" --file "$D/lessons.zip" ${R2_TARGET:---remote}\n'
 with open(os.path.join(out, "upload.sh"), "a") as f: f.write(put)
 with open(os.path.join(out, "lessons.sh"), "w") as f:

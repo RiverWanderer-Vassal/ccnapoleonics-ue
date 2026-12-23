@@ -10,6 +10,13 @@
   Scout cards).
 - German: Befehlskarte for the Command card everywhere (Mark).
 - Inspired Tacticians lesson: it names the button as it reads, No Tactician card.
+- Scenario text in 10 languages for Days 1 to 4 (Maida, Day 2 and later battles' names, rules and history).
+- 12 Days: the module's words can come from the server with the lessons (i18n/ccnue_<lang>.properties in lessons.zip,
+  made for this module), so later days' scenario text and translation fixes reach testers without a new module.
+- Core v0.112.1 (released): with no internet the 12 Days window's heading says the server can't be reached (with
+  Refresh), not the checking line above it; that line now reads "Initialising…" in every language.
+- Tutorial: a Christmas Eve lesson the server counts as done is ticked on any computer, not only where it was played.
+- Settings: the What I've changed… button opens its window again (it opened hidden behind Settings).
 - The answers in one fixed spot (Updated look; Mark: "yes buttons should be in fixed locations"): the question strip
   runs the full width of the window, the answers sit together at its right end with the way on (Go, or a red Costly
   button) always last, and the strip's height never changes in a game, so the battlefield never moves. A long question

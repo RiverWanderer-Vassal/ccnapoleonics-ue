@@ -4644,7 +4644,7 @@
  "ui.alpha.daysRule": "A game counts once it is played to the end: then it counts for both players, against a friend or Bernabotte.",
  "ui.alpha.menu": "Alpha access…",
  "ui.alpha.menuTip": "The alpha's scenarios open for testers signed in with Discord: see what you can play, sign in, or enter an invite code.",
- "ui.alpha.checking": "Asking the server…",
+ "ui.alpha.checking": "Initialising…",
  "ui.alpha.banned": "This Discord account is banned from the Vassal Integration Services server, so the alpha can't open.",
  "ui.alpha.badCode": "That invite code isn't known.",
  "ui.alpha.failed": "The server could not be asked ({0}).",

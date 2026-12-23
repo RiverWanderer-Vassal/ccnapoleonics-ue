@@ -4644,7 +4644,7 @@
  "ui.alpha.daysRule": "Een spel telt zodra het is uitgespeeld: dan telt het voor beide spelers, tegen een vriend of tegen Bernabotte.",
  "ui.alpha.menu": "Alfatoegang…",
  "ui.alpha.menuTip": "De scenario's van de alfa gaan open voor testers die met Discord zijn ingelogd: bekijk wat je kunt spelen, log in of voer een uitnodigingscode in.",
- "ui.alpha.checking": "Server wordt gevraagd…",
+ "ui.alpha.checking": "Initialiseren…",
  "ui.alpha.banned": "Dit Discord-account is verbannen van de server Vassal Integration Services, dus de alfa kan niet open.",
  "ui.alpha.badCode": "Die uitnodigingscode is niet bekend.",
  "ui.alpha.failed": "De server kon niet worden gevraagd ({0}).",

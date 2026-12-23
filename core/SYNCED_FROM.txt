@@ -1,1 +1,1 @@
-cc-ue-core branch claude/prompt-attention (893b4bf: v0.112.0 before its tag, with PromptAttention, core PR 41 on PR 40): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
+cc-ue-core v0.112.1 (a45ca2d): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
