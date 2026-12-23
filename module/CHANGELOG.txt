@@ -1,4 +1,4 @@
-Next build
+0.1.502 (23 Dec 2026) - Lesson tries that begin with the other side's attack
 - The Prussians: Iron Will lesson: its Try it yourself no longer says "Not this time" while Ignore 1 flag and Retreat
   in full are still asked: a try that begins with the other side's attack goes on until you have answered it, so Try
   again works too (#ccnue, Allan). The Spanish and Austrian lessons' tries, which also begin with the other side's
