@@ -78,6 +78,26 @@ public final class CommunityRules {
     return having(on);
   }
   public static boolean anyInPlay(Game g) { return !inPlay(g).isEmpty(); }
+  /**
+   * The Community rules among these options, in the sets' order (Mark, 23 Dec 2026: "when a variant is selected, the
+   * opening of the battle should ask for confirmation ... The special rules walkthrough should cover the variant(s) as
+   * well"): what the start asks about and what the Special rules tour adds.
+   */
+  public static List<String> variants(Set<String> opts) {
+    List<String> l = new ArrayList<>(); if (opts == null) return l;
+    for (RuleSet r : SETS) for (String k : r.opts) if (opts.contains(k) && !l.contains(k)) l.add(k);
+    return l;
+  }
+  /** Whether an option is a Community rule (a variant the player adds when choosing a battle). */
+  public static boolean isVariant(String k) { for (RuleSet r : SETS) if (r.opts.contains(k)) return true; return false; }
+  /** A Community rule's name, as its tick box gives it. */
+  public static String name(String k) { return I18n.t(Overrides.optKey(k)); }
+  /** A Community rule in a sentence, as its hover and the player aid give it ("" when it has none). */
+  public static String rule(String k) {
+    String key = Overrides.optKey(k) + ".tip";
+    if (I18n.has(key)) return I18n.t(key);
+    return "LATE_WAR".equals(k) || "SUVOROV".equals(k) ? I18n.t("ui.browser.variantTip") : "";
+  }
   static List<RuleSet> having(Set<String> opts) {
     List<RuleSet> l = new ArrayList<>();
     for (RuleSet r : SETS) for (String k : r.opts) if (opts.contains(k)) { l.add(r); break; }

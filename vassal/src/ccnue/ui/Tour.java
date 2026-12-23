@@ -240,7 +240,17 @@ public final class Tour {
       if (spec.startsWith("WATER:")) { l.add(waterStep(g, sc, i, spec)); continue; }
       l.add(new String[] { spec, txt });
     }
+    // the Community rules this game is played with, a step each after the scenario's own (Mark, 23 Dec 2026: "The
+    // "special" rules walkthrough should cover the variant(s) as well"); nothing lit, the rule as its hover gives it
+    l.addAll(variantSteps(g));
     if (l.isEmpty() && !inTutorial) l.add(new String[] { "", I18n.t("ui.tour.noRules") });
+    return l;
+  }
+  /** A step for each Community rule in play (none for a game without them, such as the browser's preview). */
+  static List<String[]> variantSteps(Game g) {
+    List<String[]> l = new ArrayList<>();
+    for (String k : CommunityRules.variants(g.options()))
+      l.add(new String[] { "", I18n.t("ui.crules.tourStep", "<b>" + BattleNotes.esc(CommunityRules.name(k)) + "</b>", BattleNotes.esc(CommunityRules.rule(k))) });
     return l;
   }
   // ------------------------------------------------------------------ two-phase watercourse steps (Mark, 10 Nov 2026)

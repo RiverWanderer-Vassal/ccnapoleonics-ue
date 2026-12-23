@@ -590,6 +590,55 @@ public final class ScenarioBrowser extends JPanel {
       if (swapNames[i] != null) swapNames[i].setForeground(swapUpdated(i) ? new Color(0x2a1d0a) : new Color(0x9a9080));
     }
   }
+  /** The confirmation for a battle started with Community rules: 0 start with them, 1 start without any, -1 Cancel. The
+   *  rules are named, each with its rule on hover; Start is the default button, Escape cancels. */
+  int confirmVariants(String battle, List<String> vs) {
+    if (GraphicsEnvironment.isHeadless()) return 0;
+    // each rule named, with what it does under it (its hover text), so the player sees what they are starting with
+    StringBuilder h = new StringBuilder("<html><div style='width:460px'>").append(BattleNotes.esc(I18n.t("ui.crules.confirmText", battle))).append("<ul style='margin-left:16px'>");
+    for (String k : vs) {
+      String r = CommunityRules.rule(k);
+      h.append("<li style='margin-top:4px'><b>").append(BattleNotes.esc(CommunityRules.name(k))).append("</b>");
+      if (!r.isEmpty()) h.append("<br><span style='color:#5a4a2a'>").append(BattleNotes.esc(r)).append("</span>");
+      h.append("</li>");
+    }
+    h.append("</ul></div></html>");
+    JLabel text = new JLabel(h.toString());
+    JCheckBox none = new JCheckBox(I18n.t("ui.crules.confirmNone"), false); none.setOpaque(false); none.setName("ui.crules.confirmNone");
+    Window owner = SwingUtilities.getWindowAncestor(this);
+    JDialog d = new JDialog(owner, I18n.t("ui.crules.confirmTitle"), Dialog.ModalityType.APPLICATION_MODAL);
+    int[] r = { -1 };
+    JButton go = new Flat(I18n.t("ui.browser.start"), INK, CREAM), cancel = new Flat(I18n.t("ui.browser.tours.cancel"));
+    go.setName("ui.crules.confirmStart"); cancel.setName("ui.crules.confirmCancel");
+    go.addActionListener(e -> { r[0] = none.isSelected() ? 1 : 0; d.dispose(); });
+    cancel.addActionListener(e -> d.dispose());
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0)); buttons.setOpaque(false); buttons.add(cancel); buttons.add(go);
+    JPanel body = new JPanel(new BorderLayout(0, 10)); body.setBackground(CREAM); body.setBorder(new EmptyBorder(14, 16, 12, 16));
+    // many rules (Borodino's notes): the list scrolls, so the buttons stay on a 13" screen
+    JScrollPane sp = new JScrollPane(text, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    sp.setBorder(null); sp.setOpaque(false); sp.getViewport().setOpaque(false); sp.getVerticalScrollBar().setUnitIncrement(16);
+    Dimension tp = text.getPreferredSize(); if (tp.height > 480) sp.setPreferredSize(new Dimension(tp.width + 18, 480));
+    body.add(sp, BorderLayout.NORTH); body.add(none, BorderLayout.CENTER); body.add(buttons, BorderLayout.SOUTH);
+    d.setContentPane(body);
+    d.getRootPane().setDefaultButton(go);
+    d.getRootPane().registerKeyboardAction(e -> d.dispose(), KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_IN_FOCUSED_WINDOW);
+    d.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    d.pack(); d.setResizable(false); d.setLocationRelativeTo(owner != null ? owner : this);
+    confirmDialog = d;
+    d.setVisible(true);
+    confirmDialog = null;
+    return r[0];
+  }
+  /** The confirmation on show (for the harness), or null. */
+  JDialog confirmDialog;
+  /** Every Community rule unticked (the start's "without any Community rules"). */
+  void clearVariants() {
+    for (JCheckBox b : communityBoxes) b.setSelected(false);
+    lateWar.setSelected(false); suvorov.setSelected(false);
+    for (JCheckBox b : scenBoxes) if (CommunityRules.isVariant(b.getActionCommand()) && b.isSelected()) b.doClick();   // a sub-option follows its parent
+    for (JCheckBox b : scenBoxes) if (CommunityRules.isVariant(b.getActionCommand())) b.setSelected(false);
+    variantsChanged(); communityLabel();
+  }
   /** Optional rules ticked when Start was pressed. */
   public Set<String> chosenOptions() {
     Set<String> o = new TreeSet<>();
@@ -1011,6 +1060,15 @@ public final class ScenarioBrowser extends JPanel {
       }
       String seat = seatCodes.get(Math.max(0, seatChoice.getSelectedIndex()));   // multiplayer: the seat on that side
       if ((FRENCH.equals(side) || ALLIES.equals(side)) && seatChoice.isVisible() && !"CIC".equals(seat)) side = side + seatSuffix(seat);
+      // Community rules ticked: asked first, with a tick to start without any of them, or Cancel (Mark, 23 Dec 2026: "when
+      // a variant is selected, the opening of the battle should ask for confirmation, with the checkbox option to start
+      // without any variants or cancel")
+      List<String> vs = CommunityRules.variants(chosenOptions());
+      if (!vs.isEmpty()) {
+        int k = confirmVariants(name(selected), vs);
+        if (k < 0) return;
+        if (k == 1) clearVariants();
+      }
       saveSession();
       onStart.accept(selected.source, side);
     });
