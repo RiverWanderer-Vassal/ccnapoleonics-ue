@@ -21,7 +21,7 @@ import javax.swing.border.*;
 public final class LessonWindow implements Controller {
   final LessonGame lg; final Consumer<String> onFinished;
   /** The lesson's battlefield (null in the module course: the coach stands beside the module's own windows). */
-  final JDialog win; final GamePanel panel;
+  final Window win; final GamePanel panel;
   final JButton hintBtn = button(I18n.t("ui.coach.hint"));
   /** The hints shown in this try. */
   final List<String> hintsShown = new ArrayList<>();
@@ -69,7 +69,29 @@ public final class LessonWindow implements Controller {
   public LessonWindow(Window owner, Lesson l, Consumer<String> onFinished) {
     this.lg = new LessonGame(l); this.onFinished = onFinished;
     lg.resolveWait = LessonWindow::waitWords;
-    win = new JDialog(owner, I18n.t("ui.lessons.title") + " — " + l.title, Dialog.ModalityType.MODELESS);
+    String title = I18n.t("ui.lessons.title") + " — " + l.title;
+    // a battlefield lesson is a window of its own, with Minimise and Maximise on every system (Marc Gliddon, alpha, 23 Dec
+    // 2026: "Any chance of a Maximise button on the tutorial windows?"): a dialog has only Close on Windows. It closes with
+    // the module's window, as the dialog did. The module course's coach stays a narrow dialog kept in front.
+    // Its Close button disposes of it (a dialog's hid it, so the lesson list stayed away and the lesson's end went unheard).
+    if (l.inModule()) { JDialog d = new JDialog(owner, title, Dialog.ModalityType.MODELESS); d.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE); win = d; }
+    else {
+      JFrame f = new JFrame(title, owner != null ? owner.getGraphicsConfiguration() : null);
+      if (owner != null && !owner.getIconImages().isEmpty()) f.setIconImages(owner.getIconImages());
+      f.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+      // maximised or not, the next lesson opens as the player left the last one
+      f.addWindowStateListener(e -> prefs().putBoolean("maximised", (e.getNewState() & Frame.MAXIMIZED_BOTH) == Frame.MAXIMIZED_BOTH));
+      if (owner != null) {
+        java.awt.event.WindowAdapter ownerGone = new java.awt.event.WindowAdapter() {
+          @Override public void windowClosed(java.awt.event.WindowEvent e) { f.dispose(); }
+        };
+        owner.addWindowListener(ownerGone);
+        f.addWindowListener(new java.awt.event.WindowAdapter() {
+          @Override public void windowClosed(java.awt.event.WindowEvent e) { owner.removeWindowListener(ownerGone); }
+        });
+      }
+      win = f;
+    }
     panel = l.inModule() ? null : new GamePanel(this);
     JPanel coach = new JPanel(new BorderLayout(0, 8));
     coach.setBackground(new Color(0xfbf6e8)); coach.setBorder(new CompoundBorder(new MatteBorder(0, 2, 0, 0, new Color(0xc9a640)), new EmptyBorder(12, 14, 12, 14)));
@@ -133,20 +155,26 @@ public final class LessonWindow implements Controller {
       @Override public void windowClosed(java.awt.event.WindowEvent e) { if (nextWatch != null) nextWatch.stop(); if (unlisten != null) unlisten.run(); unlisten = null; Coach.clear(); }
     });
     JPanel root = new JPanel(new BorderLayout()); if (panel != null) root.add(panel, BorderLayout.CENTER); root.add(coach, BorderLayout.EAST);
-    win.setContentPane(root);
+    ((RootPaneContainer) win).setContentPane(root);
     Rectangle scr = owner != null ? owner.getGraphicsConfiguration().getBounds() : new Rectangle(0, 0, 1440, 875);
     if (panel == null) {
       // the module course: a narrow coach at the screen's right edge, kept in front, the module's windows beside it
       coach.setPreferredSize(new Dimension(330, 560));
       win.setAlwaysOnTop(true); win.setFocusableWindowState(true);
+      // a fixed narrow column: made bigger (the Mac's green button) it only gained an empty grey area, and full screen it
+      // would cover the windows it points at (Mark, 23 Dec 2026: "This is not what Marc meant by Maximise")
+      ((JDialog) win).setResizable(false);
       win.setSize(340, Math.min(620, scr.height - 80));
       win.setLocation(scr.x + scr.width - win.getWidth() - 12, scr.y + 60);
       Coach.coachWindow = win;
     } else {
       win.setSize(Math.min(1440, scr.width - 40), Math.min(875, scr.height - 60)); win.setLocationRelativeTo(owner);
+      if (prefs().getBoolean("maximised", false)) ((JFrame) win).setExtendedState(Frame.MAXIMIZED_BOTH);
     }
     refresh();
   }
+  /** The lesson window's own remembered state (maximised or not), apart from Vassal's settings. */
+  static java.util.prefs.Preferences prefs() { return java.util.prefs.Preferences.userRoot().node("ccnue/lessonWindow"); }
   public void show() { ccue.ui.OneWindow.track("ccn.lesson", win); win.setVisible(true); }
 
   /** Ctrl/Cmd+J presses a Feedback… button in its window, as it comments on the last action in a game (Mark, 22 Dec 2026:
