@@ -261,8 +261,7 @@ public final class Text {
    *  Leadership, Rally, Give Them the Cold Steel, La Grande Manoeuvre; Élan: each side draws). Where the green card's
    *  wording differs from the base card's (Élan, Cold Steel, Take Command), its own text is cardtext.gmt.NAME. */
   public String cardText(Card c, boolean gmt) { return cardText(c, gmt, false); }
-  /** updated: the card's Updated Design face where it has one (Short Supply: the 6th printing's wording,
-   *  cardtext.SHORT_SUPPLY_updated; Mark, 18 Nov 2026). */
+  /** updated: the card's Updated Design face where it has one (cardtext.NAME_updated; Mark, 18 Nov 2026). */
   public String cardText(Card c, boolean gmt, boolean updated) {
     String base = updated ? rawOr("cardtext." + c.name() + "_updated", cardText(c)) : cardText(c);
     String t = gmt ? rawOr("cardtext.gmt." + c.name(), base) : base;

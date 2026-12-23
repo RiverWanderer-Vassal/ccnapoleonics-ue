@@ -436,8 +436,8 @@ final class Tactics {
     for (Hex n : g.board.neighbours(p.hex)) { Piece l = g.leaderAt(n); if (l != null && l.side == p.side && SpecialRules.commands(g, l, p)) return true; }
     return false;
   }
-  /** Tactician Short Supply: a unit friend or foe; not a lone Leader or a unit in square; Updated face: not an enemy unit
-   *  with an attached Leader (the Classic face allows it; its Leader goes with it). */
+  /** Tactician Short Supply: a unit friend or foe; not a lone Leader or a unit in square; the Updated face (withdrawn for
+   *  now: Game.WITHDRAWN_FACES; a game saved before may use it) has its own condition. */
   static boolean shortSuppliable(Game g, Side s, Piece p) {
     if (p.isLeader() || Game.isGarrison(p) || !g.onField(p) || p.inSquare() || !freeFor(g, s, p)) return false;
     if (g.updatedFace("TACTICIAN_SHORT_SUPPLY") && p.side != s && attachedLeader(g, p) != null) return false;

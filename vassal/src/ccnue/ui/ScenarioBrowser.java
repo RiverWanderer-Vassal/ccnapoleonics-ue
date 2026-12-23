@@ -545,10 +545,9 @@ public final class ScenarioBrowser extends JPanel {
    * 2026, so they must be measured again on that face if it comes back.
    */
   static final int[][][] CHANGED = {
-    // Short Supply (Command): placed "directly" (not moved back); an "enterable" hex one row forward (was vacant);
-    // "An enemy unit with an attached Leader, a lone Leader" may not be short supplied (the Leader no longer goes with it)
+    // Short Supply (Command), withdrawn
     { {217, 203, 276, 222}, {43, 319, 113, 333}, {31, 387, 341, 406}, {49, 410, 157, 428} },
-    // Short Supply (Tactician): "directly"; "enterable" twice (was vacant); "An enemy unit with an attached Leader, a lone Leader"
+    // Short Supply (Tactician), withdrawn
     { {197, 218, 258, 236}, {58, 242, 134, 256}, {141, 314, 218, 328}, {131, 338, 320, 356}, {39, 360, 298, 382} },
     // Call Forward Reserves: "a hex adjacent to a friendly Leader", with no terrain condition
     { {244, 257, 289, 273}, {98, 282, 278, 302}, {48, 306, 110, 324} } };
