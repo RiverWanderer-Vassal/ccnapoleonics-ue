@@ -1,4 +1,4 @@
-Next build
+0.1.504 (23 Dec 2026) - Sharp pictures on scaled screens; enlarged cards on hover with a clean board; Start Screen lesson tries
 - Personality cards (Inspired Tacticians v6) are sharp on a scaled screen (Windows at 125-200 %, Retina): the card is
   drawn from its full picture, not scaled down and then up again (#ccnue, Allan: "the Ney card looks a bit blurry").
 - Sharp on scaled screens everywhere else too (Mark: "Anything else blurry on scaled screens??"): the player aid and
