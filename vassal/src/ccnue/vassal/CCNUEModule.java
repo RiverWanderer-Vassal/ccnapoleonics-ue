@@ -573,7 +573,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.514";
+  public static final String VERSION = "0.1.515";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -4242,8 +4242,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    */
   /** The 12 Days alpha's public download (the GitHub "alpha" release, replaced in place at each build). */
   static final String ALPHA_DOWNLOAD = "https://github.com/RiverWanderer-Vassal/ccnapoleonics-ue/releases/download/alpha/CCNapoleonicsUltimate-Alpha.vmod";
-  /** The Vassal Integration Services Discord (Mark's permanent invite), home of #12-days-of-napoleonics. */
-  static final String ALPHA_DISCORD = "https://discord.gg/qRaz8XsRjk";
+  /** The Vassal Integration Services Discord (Mark's permanent invite, to #welcome), home of #12-days-of-napoleonics. */
+  static final String ALPHA_DISCORD_SERVER = "https://discord.gg/qRaz8XsRjk";
+  /** Mark's invite straight to #12-days-of-napoleonics (24 Dec 2026), which Discord ends on 23 Jan 2027 21:37 UTC. */
+  static final String ALPHA_DISCORD_CHANNEL = "https://discord.gg/W9FskVVQ6";
+  static final java.time.Instant ALPHA_DISCORD_CHANNEL_ENDS = java.time.Instant.parse("2027-01-23T21:00:00Z");
+  /** Find a game in the alpha: the 12 Days channel while its invite lasts, then the server's permanent invite. */
+  static String alphaDiscord() { return java.time.Instant.now().isBefore(ALPHA_DISCORD_CHANNEL_ENDS) ? ALPHA_DISCORD_CHANNEL : ALPHA_DISCORD_SERVER; }
   void startDiscord() {
     ccue.vassal.UeDiscordStatus.Config c = new ccue.vassal.UeDiscordStatus.Config();
     c.name = "C&C Napoleonics";
@@ -4253,9 +4258,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (alpha()) {
       // the 12 Days (Mark, 24 Dec 2026: "Anyone up for a game/ Find a game... ???" then "build the fixes"): the profile's
       // buttons lead to the alpha, not the Guest page and the C&C Discord: Get the module = the public alpha download,
-      // Find a game = the Vassal Integration Services server, where the 12 Days asks are posted (#12-days-of-napoleonics)
+      // Find a game = #12-days-of-napoleonics on Vassal Integration Services, where the 12 Days asks are posted
       c.moduleUrl = ALPHA_DOWNLOAD;
-      c.findGameUrl = ALPHA_DISCORD;
+      c.findGameUrl = alphaDiscord();
     }
     c.prefsTab = SYSTEM_TAB;
     c.strings = I18n::t;
