@@ -1,3 +1,9 @@
+Next build - Leaving square in the lessons (Marc, 24 Dec 2026)
+- The Squares, Retire and Reform lesson ends with a point on your own turn: an ordered unit comes out of square in the
+  movement phase, even without moving, with its "Take ... out of square" button (or a click); left in square it may
+  still battle. The Austrian Battalion Mass lesson names the button too. All 11 languages (Marc: fine if it is
+  "highlighted in the course somewhere").
+
 Next build - Leaving square without moving (vassal-module-issues #183, #184, Marc)
 - An ordered unit in square that may leave it is named in the movement prompt, with a "Take ... out of square" button:
   it comes out (its Command card back to the hand) without moving, and may then move and battle normally. Left alone it

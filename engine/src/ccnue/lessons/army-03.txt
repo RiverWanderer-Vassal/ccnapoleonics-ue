@@ -57,7 +57,7 @@ do: ORDER|@7,7 or ORDER|@5,7 x2
 do: ORDERS_DONE
 
 step:
-say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+say: An ordered unit leaves square in the movement phase (its <b>Take … out of square</b> button, or a click on it), and its counter goes back. But not while
 say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
 say: battle the cavalry.
 do: MOVES_DONE
