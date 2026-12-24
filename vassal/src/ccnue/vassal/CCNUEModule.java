@@ -2217,7 +2217,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     b.append("<h2>Ultimate Edition for Vassal</h2>");
     b.append("<p class='names'>Module: Mark Benson, with Claude</p>");
     b.append("<h2>Ultimate Edition play-testing</h2>");
-    b.append("<p class='names'>").append(twoUp("Lars-Peder Jensen", "Nick Parry")).append("</p>");   // (Mark, 16 Nov 2026: two to a line)
+    b.append("<p class='names'>").append(twoUp("Allan Blackwell", "Marc Gliddon", "Lars-Peder Jensen", "Nick Parry")).append("</p>");   // (Mark, 16 Nov 2026: two to a line; Allan and Marc, 24 Dec 2026)
     // the computer opponent and the sources its play draws on (Mark, 13 Nov 2026: credit them with every bot change)
     if (!PUBLIC) {   // the public build has no computer opponent
     b.append("<h2>Computer opponent</h2>");
@@ -3638,6 +3638,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ((CardLayout) holder.getLayout()).show(holder, hold ? "empty" : card); holder.revalidate(); holder.repaint();
     PreGameBar.card(card);   // the game toolbar on the battlefield only; the pre-game bar elsewhere (Mark, 9 Dec 2026)
     if (!"empty".equals(card)) { shownCard = card; SwingUtilities.invokeLater(() -> fitWindow(card)); }
+    // the 12 Days window no longer holds the module up (core v0.114.1), so a battle started, opened or joined from a menu
+    // while it shows closes it, never left over the battlefield (Mark, 24 Dec 2026)
+    if ("game".equals(card) && alpha()) ccue.vassal.AlphaAccess.closeDays();
     if (!"front".equals(card)) try { GameModule.getGameModule().getPlayerWindow().getRootPane().setDefaultButton(null); } catch (RuntimeException e) { }   // Enter is the Start Screen's only there
   }
 

@@ -45,6 +45,16 @@ final class AlphaDaysWindow {
   private volatile boolean signedOut;
   /** The confirmation of a code just accepted, shown at the top until the window closes (null: none). */
   private String codeOk;
+  /** The window open now (one at a time): it no longer holds the module up, so the menu opens it again while it shows. */
+  private static AlphaDaysWindow open;
+
+  /** Closes the window if it is open: a game shown on the battlefield (started, opened or joined from a menu) is not
+   *  left under it (Mark, 24 Dec 2026). */
+  static void closeOpen() {
+    AlphaDaysWindow w = open;
+    if (w != null && w.dialog != null && w.dialog.isDisplayable()) w.dialog.dispose();
+    open = null;
+  }
 
   AlphaDaysWindow(String module, Component near, ccue.ui.Strings s, AlphaDays days, AlphaAccess.DaysHost host, Runnable changed) {
     this.module = module; this.near = near; this.s = s; this.days = days; this.host = host; this.changed = changed;
@@ -54,8 +64,17 @@ final class AlphaDaysWindow {
 
   void show() {
     Window owner = near == null ? null : (near instanceof Window ? (Window) near : SwingUtilities.getWindowAncestor(near));
-    dialog = new JDialog(owner, title(), Dialog.ModalityType.APPLICATION_MODAL);
+    AlphaDaysWindow was = open;
+    if (was != null && was.dialog != null && was.dialog.isDisplayable()) { was.dialog.toFront(); was.load(null); return; }
+    // not modal (Mark, 24 Dec 2026, 0.1.511: "disables all the menus until 12 days is closed, but allows \"About\" but
+    // that popup appears below 12days and the About window buttons not useable"): the menus stay usable while it shows,
+    // and what they open (About, Settings, Help, a report) comes up in front of it
+    dialog = new JDialog(owner, title(), Dialog.ModalityType.MODELESS);
     dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    open = this;
+    dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+      @Override public void windowClosed(java.awt.event.WindowEvent e) { if (open == AlphaDaysWindow.this) open = null; }
+    });
     JPanel root = new JPanel(new BorderLayout());
     root.setBackground(GREEN);
     JComponent own = null;

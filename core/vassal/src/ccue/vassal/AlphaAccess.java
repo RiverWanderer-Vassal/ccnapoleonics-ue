@@ -187,7 +187,10 @@ public final class AlphaAccess {
     }, "ccue-alpha-start").start();
   }
 
-  /** Tools › Alpha access…: modal. */
+  /** Closes the days alpha's window if it shows; a game calls it as a battle comes on screen (core v0.114.1). */
+  public static void closeDays() { AlphaDaysWindow.closeOpen(); }
+
+  /** Tools › Alpha access…: the days alpha's window does not hold the module up (v0.114.1); the older waves window is modal. */
   public static void window(String module, Component near, Strings s, Runnable changed) {
     if (days != null) { new AlphaDaysWindow(module, near, s, days, daysHost, changed).show(); return; }
     final String url = DiceService.url;

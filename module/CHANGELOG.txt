@@ -1,3 +1,10 @@
+Next build - Menus while the 12 Days window shows (Mark, 24 Dec 2026)
+- The 12 Days window no longer holds the module up: every menu works while it is open, and what a menu opens (About,
+  Settings, Help, a report) comes up in front of it with its buttons usable; before, the menus were greyed until the
+  window was closed, and About opened under it. Tools > Alpha access... brings the open window forward. A battle
+  started, opened or joined from a menu closes the window, so it is not left over the battlefield (core v0.114.1).
+- Credits: Allan Blackwell and Marc Gliddon join the Ultimate Edition play-testers.
+
 Next build - Leaving square in the lessons (Marc, 24 Dec 2026)
 - The Squares, Retire and Reform lesson ends with a point on your own turn: an ordered unit comes out of square in the
   movement phase, even without moving, with its "Take ... out of square" button (or a click); left in square it may
