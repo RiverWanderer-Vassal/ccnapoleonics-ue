@@ -1255,6 +1255,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (VERSION.contains("test")) {
       boxesAsNewPref = new VASSAL.configure.BooleanConfigurer("ccnue.BOXES_AS_NEW", I18n.t("ui.boxes.asNew"), Boolean.FALSE);
       opt(gm, SYSTEM_TAB, boxesAsNewPref, Boolean.FALSE);
+      // ticking it forgets this computer's boxes answer, as a new player's would be, so the question comes at the next start
+      boxesAsNewPref.addPropertyChangeListener(e -> {
+        if (!Boolean.TRUE.equals(e.getNewValue()) || quickSetup == null) return;
+        ccue.setup.Profile pr = quickSetup.stored(); pr.ownedAsked = false; pr.owned = new java.util.TreeSet<>(); quickSetup.store(pr);
+        boxesAskedThisRun = false;
+        LOG.info("CCNue: boxes: test copy as a new player; the boxes answer is forgotten");
+      });
     }
     if (!Boolean.TRUE.equals(boxesSeen.getValue())) {
       if (quickSetup != null && exemptAtFirstStart(quickSetup.answered(), quickSetup.owned())) boxesExemptPref.setValue(Boolean.TRUE);
@@ -2267,9 +2274,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (boxesAskedThisRun || quickSetup == null || guest() || GraphicsEnvironment.isHeadless()) return false;
     // a player set up before the question (a registered tester) is asked only in Quick setup… (Mark, 24 Dec 2026: "testers
     // only get asked if they go back into quick setup"), and nothing is locked for them meanwhile
-    if (boxesExempt()) return false;
+    if (boxesExempt()) { LOG.info("CCNue: boxes: not asked at start (set up before the question)"); return false; }
     QuickSetupCcn g = new QuickSetupCcn(this);
-    if (!quickSetup.askBoxesAtStart(g)) return false;
+    // a test copy acting as a new player's computer is asked whether or not its Quick setup was answered before (Mark,
+    // 24 Dec 2026, testing 0.1.506-test: the 12 Days window opened and the question never came)
+    boolean asNew = boxesAsNewPref != null && Boolean.TRUE.equals(boxesAsNewPref.getValue());
+    boolean ask = asNew ? !g.boxes().isEmpty() && !quickSetup.stored().ownedAsked : quickSetup.askBoxesAtStart(g);
+    LOG.info("CCNue: boxes: " + (ask ? "asked at start" : "not asked at start") + (asNew ? " (test copy as a new player)" : "")
+        + " answered=" + quickSetup.answered() + " boxesAsked=" + quickSetup.stored().ownedAsked);
+    if (!ask) return false;
     boxesAskedThisRun = true;
     quickSetup.askBoxes(GameModule.getGameModule().getPlayerWindow(), g, o -> { alphaBoxesSend(o); SwingUtilities.invokeLater(then); });
     return true;
