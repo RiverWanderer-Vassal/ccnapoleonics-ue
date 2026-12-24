@@ -4518,6 +4518,7 @@
  "ui.browser.day0": "Kerstavond ({0})",
  "ui.browser.dayN": "Dag {0}: {1}",
  "ui.browser.day12": "Dag 12, Driekoningenavond ({0})",
+ "ui.browser.fixedBot": "In deze 12 Days-slag voert Bernabotte altijd de zijde die de slag bevoordeelt, en jij neemt de andere.",
  "ui.first.button": "Begin hier",
  "ui.first.buttonTip": "Nieuw bij Commands & Colors: Napoleonics of bij deze module? Drie korte stappen naar je eerste veldslag.",
  "ui.first.title": "Je eerste veldslag",

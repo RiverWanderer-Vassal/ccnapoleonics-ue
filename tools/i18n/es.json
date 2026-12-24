@@ -4518,6 +4518,7 @@
  "ui.browser.day0": "Nochebuena ({0})",
  "ui.browser.dayN": "Día {0}: {1}",
  "ui.browser.day12": "Día 12, víspera de Reyes ({0})",
+ "ui.browser.fixedBot": "En esta batalla de los 12 Days, Bernabotte siempre manda el bando favorecido y usted toma el otro.",
  "ui.first.button": "Empieza aquí",
  "ui.first.buttonTip": "¿Nuevo en Commands & Colors: Napoleonics o en este módulo? Tres pasos cortos hasta tu primera batalla.",
  "ui.first.title": "Tu primera batalla",

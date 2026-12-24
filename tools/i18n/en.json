@@ -4518,6 +4518,7 @@
  "ui.browser.day0": "Christmas Eve ({0})",
  "ui.browser.dayN": "Day {0}: {1}",
  "ui.browser.day12": "Day 12, Twelfth Night ({0})",
+ "ui.browser.fixedBot": "In this 12 Days battle Bernabotte always commands the side the battle favours, and you take the other.",
  "ui.first.button": "Start here",
  "ui.first.buttonTip": "New to Commands & Colors: Napoleonics or to this module? Three short steps to your first battle.",
  "ui.first.title": "Your first battle",

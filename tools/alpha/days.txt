@@ -20,9 +20,14 @@
 # The designer's Short Supply faces are withdrawn for now (Mark, 23 Dec 2026), and Day 1's lesson on them (faces-01) with
 # them; Day 6 keeps the Call Forward Reserves lesson (faces-02).
 # Robust squares on Day 1 (Mark, 23 Dec 2026: "bump my alternative square rule into Dec 25th").
+# The Lost Battle on Christmas Eve, with the first lessons, for everyone (Mark, 24 Dec 2026: "Fixed with bern[a]botte on
+# the favoured side"; "lost battle goes in with [the] initial tutorial for christmas eve"). Optional: the lessons alone
+# still complete Christmas Eve ("Do not inhibit testers' progress"). A day-0 word starting with a capital is a battle.
+# "CODE:bot=SIDE" fixes Bernabotte to that side (GG00: the French, 6 cards to 4, 78% on commandsandcolors.net); the
+# player commands the British and Portuguese, here.
 # "@lesson" on a day: the lessons for what the day brings, asked for before any of its battles (ccnue.ui.Training).
 start 2026-12-24
-0 module-02 module-05 module-05b module-06 module-10
+0 module-02 module-05 module-05b module-06 module-10 GG00:bot=BOTTOM
 1 @squares-01 B001 LC01
 2 @var-lw S107 FG01
 3 @var-suv R214 MD07

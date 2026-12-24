@@ -39,7 +39,7 @@ public final class CommunityRulesCheck {
     for (String line : Files.readAllLines(Paths.get("tools/alpha/days.txt"))) {
       if (line.startsWith("#") || line.startsWith("start") || line.trim().isEmpty()) continue;
       String[] w = line.trim().split("\\s+"); StringBuilder b = new StringBuilder("day " + w[0] + ":");
-      for (int i = 1; i < w.length; i++) { Scenario s = all.get(w[i]); if (s == null) continue; List<String> ids = new ArrayList<>(); for (CommunityRules.RuleSet r : CommunityRules.sets(s)) ids.add(r.id); b.append(" ").append(w[i]).append(ids); }
+      for (int i = 1; i < w.length; i++) { Scenario s = all.get(w[i].split(":")[0]); if (s == null) continue; List<String> ids = new ArrayList<>(); for (CommunityRules.RuleSet r : CommunityRules.sets(s)) ids.add(r.id); b.append(" ").append(w[i]).append(ids); }
       System.out.println(b);
     }
     if (a.length > 0) {

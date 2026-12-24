@@ -4518,6 +4518,7 @@
  "ui.browser.day0": "Juleaften ({0})",
  "ui.browser.dayN": "Dag {0}: {1}",
  "ui.browser.day12": "Dag 12, helligtrekongersaften ({0})",
+ "ui.browser.fixedBot": "I dette 12 Days-slag fører Bernabotte altid den side, slaget favoriserer, og du tager den anden.",
  "ui.first.button": "Start her",
  "ui.first.buttonTip": "Ny i Commands & Colors: Napoleonics eller i dette modul? Tre korte trin til dit første slag.",
  "ui.first.title": "Dit første slag",

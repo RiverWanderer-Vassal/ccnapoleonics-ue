@@ -4518,6 +4518,7 @@
  "ui.browser.day0": "크리스마스 이브 ({0})",
  "ui.browser.dayN": "{0}일째: {1}",
  "ui.browser.day12": "12일째, 십이야 ({0})",
+ "ui.browser.fixedBot": "이 12 Days 전투에서는 Bernabotte가 항상 유리한 쪽을 지휘하고 당신은 다른 쪽을 맡습니다.",
  "ui.first.button": "여기서 시작",
  "ui.first.buttonTip": "Commands & Colors: Napoleonics나 이 모듈이 처음인가요? 첫 전투까지 짧은 3단계.",
  "ui.first.title": "첫 전투",

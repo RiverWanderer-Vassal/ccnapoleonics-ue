@@ -4518,6 +4518,7 @@
  "ui.browser.day0": "クリスマスイブ（{0}）",
  "ui.browser.dayN": "{0}日目：{1}",
  "ui.browser.day12": "12日目、十二夜（{0}）",
+ "ui.browser.fixedBot": "この12 Daysの戦いでは、Bernabotteが常に有利な側を指揮し、あなたはもう一方を担当します。",
  "ui.first.button": "ここから始める",
  "ui.first.buttonTip": "Commands & Colors: Napoleonics やこのモジュールは初めて？ 最初の戦いまで短い3ステップ。",
  "ui.first.title": "はじめての戦い",
