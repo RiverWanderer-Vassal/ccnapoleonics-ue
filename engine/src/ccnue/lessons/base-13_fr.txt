@@ -32,3 +32,12 @@ bc344f2b: Votre cavalerie est de nouveau hors de portée de l'infanterie, prête
 
 # say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
 af53b0a9: À vous de jouer. Regardez votre carré et votre cavalerie : survolez-les pour voir ce qu'ils peuvent faire. Appuyez sur Terminer quand vous êtes prêt.
+
+# say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
+097b7d3d: À votre tour, une unité ayant reçu un ordre quitte le carré pendant la <b>phase de mouvement</b>, même si elle ne se
+
+# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
+db36551b: déplace pas : appuyez sur son bouton <b>Faire sortir … du carré</b> à côté de <b>Terminer le mouvement</b>, ou cliquez sur l'unité. Sa carte revient dans
+
+# say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
+1f9fd168: votre main. Laissée en carré, elle ne peut pas se déplacer, mais peut encore combattre ; tant que de la cavalerie ennemie lui est adjacente, elle ne peut pas en sortir.

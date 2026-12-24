@@ -36,8 +36,8 @@ cf0d4120: Spiele die Attacke aus: Das Modul fragt nur, was es muss, etwa einen a
 # say: ordering</b>.
 77fb2169: beenden</b>.
 
-# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
-c51b2a3e: Eine Einheit mit Befehl löst das Karree auf, wenn du sie in der Bewegungsphase anklickst, und ihr Marker kehrt zurück. Aber nicht, solange
+# say: An ordered unit leaves square in the movement phase (its <b>Take … out of square</b> button, or a click on it), and its counter goes back. But not while
+7f7cc3a7: Eine Einheit mit Befehl löst das Karree in der Bewegungsphase auf (mit ihrer Schaltfläche <b>Karree von … auflösen</b> oder einem Klick auf sie), und ihr Marker kehrt zurück. Aber nicht, solange
 
 # say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
 cc926402: feindliche Kavallerie neben ihr steht: Klicke sie an, und das Modul sagt es. Drücke <b>Bewegung beenden</b>, dann lass das Karree

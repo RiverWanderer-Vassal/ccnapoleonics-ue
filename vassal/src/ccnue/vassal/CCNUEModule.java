@@ -825,8 +825,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     });
     holder = new JPanel(new CardLayout());
     holder.setMinimumSize(new Dimension(300, 200));   // lets VASSAL's server controls split open beside the game
-    // the blank page, also shown while the window is fitted at launch (heldCard): the Start Screen's colour, no text
-    JPanel empty = new JPanel(); empty.setBackground(new Color(0x2f3b2a)); holder.add(empty, "empty");
+    // the blank page, also shown while the window is fitted at launch (heldCard): white, so the window growing goes unnoticed (Mark, 24 Dec 2026)
+    JPanel empty = new JPanel(); empty.setBackground(Color.WHITE); holder.add(empty, "empty");
     // VASSAL's chat (server play, PBEM messages) where the player chose: below the game (a slim strip until playing online,
     // when it opens to a few lines), beside it, in its own window or folded to the typing line (core v0.46.0 ChatPlace;
     // Mark, 24 Nov 2026: "I think we need detach and/or placement options"; it replaces CCN's own chat window)
@@ -2388,7 +2388,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     b.append("<h2>Ultimate Edition for Vassal</h2>");
     b.append("<p class='names'>Module: Mark Benson, with Claude</p>");
     b.append("<h2>Ultimate Edition play-testing</h2>");
-    b.append("<p class='names'>").append(twoUp("Lars-Peder Jensen", "Nick Parry")).append("</p>");   // (Mark, 16 Nov 2026: two to a line)
+    b.append("<p class='names'>").append(twoUp("Allan Blackwell", "Marc Gliddon", "Lars-Peder Jensen", "Nick Parry")).append("</p>");   // (Mark, 16 Nov 2026: two to a line; Allan and Marc, 24 Dec 2026)
     // the computer opponent and the sources its play draws on (Mark, 13 Nov 2026: credit them with every bot change)
     if (!PUBLIC) {   // the public build has no computer opponent
     b.append("<h2>Computer opponent</h2>");
@@ -3809,6 +3809,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ((CardLayout) holder.getLayout()).show(holder, hold ? "empty" : card); holder.revalidate(); holder.repaint();
     PreGameBar.card(card);   // the game toolbar on the battlefield only; the pre-game bar elsewhere (Mark, 9 Dec 2026)
     if (!"empty".equals(card)) { shownCard = card; SwingUtilities.invokeLater(() -> fitWindow(card)); }
+    // the 12 Days window no longer holds the module up (core v0.114.1), so a battle started, opened or joined from a menu
+    // while it shows closes it, never left over the battlefield (Mark, 24 Dec 2026)
+    if ("game".equals(card) && alpha()) ccue.vassal.AlphaAccess.closeDays();
     if (!"front".equals(card)) try { GameModule.getGameModule().getPlayerWindow().getRootPane().setDefaultButton(null); } catch (RuntimeException e) { }   // Enter is the Start Screen's only there
   }
 
