@@ -1056,6 +1056,11 @@ public final class Game {
     return m == 3 || (m == 1 && fsSkipLeft.getOrDefault(s, 0) > 0) || (m == 2 && fsSkipTurn.getOrDefault(s, -1) == turn);
   }
   /** The side's standing First Strike choice: 0 ask, 1 next combat, 2 this turn, 3 until it asks again. */
+  /** WO02 (SCEN_1117): the raft bridge's hex while it stands (its explosive marker is drawn there), or null. */
+  public Board.Hex raftBridge() { return scenario.raft == null || !option(SCEN_1117) || marks.containsKey("RAFT_DOWN") ? null : (Board.Hex) scenario.raft[0]; }
+  /** WO02: the sabres rolled on the raft bridge so far, and the number that destroys it. */
+  public int raftSabres() { return marks.getOrDefault("RAFT", 0); }
+  public int raftSabresNeeded() { return scenario.raft == null ? 0 : (Integer) scenario.raft[2]; }
   /** True when, this turn, that side was not asked about a reaction card because it chose not to be (Marc, #188). */
   public boolean reactionSkippedThisTurn(Side s) { return skippingFirstStrike(s) && fsSkippedTurn.getOrDefault(s, -1) == turn; }
   public int firstStrikeSkipMode(Side s) { return skippingFirstStrike(s) ? fsSkip.getOrDefault(s, 0) : 0; }
