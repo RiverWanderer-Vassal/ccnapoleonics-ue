@@ -4753,7 +4753,7 @@
  "ui.lfg.tip": "Auf dem Discord-Server Vassal Integration Services nach einem Gegner fragen",
  "ui.lfg.title": "Lust auf ein Spiel?",
  "ui.lfg.signIn": "Melde dich zuerst im Fenster der 12 Tage mit Discord an.",
- "ui.lfg.intro": "Deine Anfrage erscheint mit deinem Discord-Namen im Kanal #12-days-test des Discord-Servers Vassal Integration Services. Sie verschwindet nach zwei Stunden oder sobald jemand deinem Spiel beitritt.",
+ "ui.lfg.intro": "Deine Anfrage erscheint mit deinem Discord-Namen im Kanal #12-days-of-napoleonics des Discord-Servers Vassal Integration Services. Sie verschwindet nach zwei Stunden oder sobald jemand deinem Spiel beitritt.",
  "ui.lfg.battle": "Schlacht:",
  "ui.lfg.any": "Jede offene Schlacht",
  "ui.lfg.dayBattle": "Tag {0}: {1}",

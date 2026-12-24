@@ -4753,7 +4753,7 @@
  "ui.lfg.tip": "Søg en modstander på Discordserveren Vassal Integration Services",
  "ui.lfg.title": "Nogen frisk på et spil?",
  "ui.lfg.signIn": "Log først ind med Discord i 12 dage-vinduet.",
- "ui.lfg.intro": "Din forespørgsel sendes til kanalen #12-days-test på Discordserveren Vassal Integration Services med dit Discord-navn. Den fjernes efter to timer, eller når nogen slutter sig til dit spil.",
+ "ui.lfg.intro": "Din forespørgsel sendes til kanalen #12-days-of-napoleonics på Discordserveren Vassal Integration Services med dit Discord-navn. Den fjernes efter to timer, eller når nogen slutter sig til dit spil.",
  "ui.lfg.battle": "Slag:",
  "ui.lfg.any": "Ethvert åbent slag",
  "ui.lfg.dayBattle": "Dag {0}: {1}",
