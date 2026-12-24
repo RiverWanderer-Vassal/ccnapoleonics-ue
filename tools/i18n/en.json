@@ -3041,7 +3041,7 @@
   "ui.privacy.sum.ask": "Questions about your data? Ask through Help › Report an issue (choose \"Request\").",
   "ui.privacy.full": "Full details",
   "ui.privacy.back": "Back to the summary",
-  "ui.privacy.sum.alpha": "The 12 Days: your lessons, alpha games and the GMT boxes you say you own are kept with your Discord sign-in until 6 April 2027.",
+  "ui.privacy.sum.alpha": "The 12 Days: your lessons, alpha games and the GMT boxes you say you own are kept with your Discord sign-in until a year passes without use.",
  "ui.report.title": "Report an issue",
  "ui.report.kindProblem": "Something went wrong (a fault, crash or wrong result)",
  "ui.report.kindRequest": "A rules question, or something you would like added or changed",

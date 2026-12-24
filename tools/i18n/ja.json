@@ -3041,7 +3041,7 @@
   "ui.privacy.sum.ask": "データについての質問は、ヘルプ › 問題を報告（「依頼」を選択）からどうぞ。",
   "ui.privacy.full": "詳細をすべて見る",
   "ui.privacy.back": "要点に戻る",
-  "ui.privacy.sum.alpha": "12日間：レッスン、アルファ版のゲーム、お持ちと答えたGMTボックスは、2027年4月6日まで Discord のサインインとともに保存されます。",
+  "ui.privacy.sum.alpha": "12日間：レッスン、アルファ版のゲーム、お持ちと答えたGMTボックスは、1年間使われなくなるまで Discord のサインインとともに保存されます。",
  "ui.report.title": "問題を報告",
  "ui.report.kindProblem": "不具合が起きた（エラー、クラッシュ、誤った結果）",
  "ui.report.kindRequest": "ルールの質問、または追加・変更してほしいこと",

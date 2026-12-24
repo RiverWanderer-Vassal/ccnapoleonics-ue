@@ -3041,7 +3041,7 @@
   "ui.privacy.sum.ask": "¿Preguntas sobre tus datos? Pregunta en Ayuda › Informar de un problema (elige «Solicitud»).",
   "ui.privacy.full": "Todos los detalles",
   "ui.privacy.back": "Volver al resumen",
-  "ui.privacy.sum.alpha": "Los 12 días: tus lecciones, tus partidas de la alfa y las cajas de GMT que dices tener se guardan con tu sesión de Discord hasta el 6 de abril de 2027.",
+  "ui.privacy.sum.alpha": "Los 12 días: tus lecciones, tus partidas de la alfa y las cajas de GMT que dices tener se guardan con tu sesión de Discord hasta que pase un año sin uso.",
  "ui.report.title": "Informar de un problema",
  "ui.report.kindProblem": "Algo ha ido mal (un fallo, un cierre inesperado o un resultado erróneo)",
  "ui.report.kindRequest": "Una duda de reglas, o algo que te gustaría que se añadiera o cambiara",

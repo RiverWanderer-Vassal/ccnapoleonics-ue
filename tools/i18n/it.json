@@ -3041,7 +3041,7 @@
   "ui.privacy.sum.ask": "Domande sui tuoi dati? Chiedi da Aiuto › Segnala un problema (scegli «Richiesta»).",
   "ui.privacy.full": "Tutti i dettagli",
   "ui.privacy.back": "Torna al riepilogo",
-  "ui.privacy.sum.alpha": "I 12 giorni: le tue lezioni, le partite dell'alpha e le scatole GMT che dichiari di possedere sono conservate con il tuo accesso Discord fino al 6 aprile 2027.",
+  "ui.privacy.sum.alpha": "I 12 giorni: le tue lezioni, le partite dell'alpha e le scatole GMT che dichiari di possedere sono conservate con il tuo accesso Discord finché non passa un anno senza uso.",
  "ui.report.title": "Segnala un problema",
  "ui.report.kindProblem": "Qualcosa è andato storto (un difetto, un crash o un risultato sbagliato)",
  "ui.report.kindRequest": "Una domanda sulle regole, o qualcosa che vorresti aggiunto o cambiato",

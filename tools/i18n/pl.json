@@ -3041,7 +3041,7 @@
   "ui.privacy.sum.ask": "Pytania o twoje dane? Zapytaj przez Pomoc › Zgłoś problem (wybierz „Prośba”).",
   "ui.privacy.full": "Wszystkie szczegóły",
   "ui.privacy.back": "Powrót do podsumowania",
-  "ui.privacy.sum.alpha": "12 dni: twoje lekcje, partie alfy i pudełka GMT, które według ciebie posiadasz, są przechowywane z twoim logowaniem Discord do 6 kwietnia 2027.",
+  "ui.privacy.sum.alpha": "12 dni: twoje lekcje, partie alfy i pudełka GMT, które według ciebie posiadasz, są przechowywane z twoim logowaniem Discord do upływu roku bez używania.",
  "ui.report.title": "Zgłoś problem",
  "ui.report.kindProblem": "Coś poszło nie tak (błąd, awaria lub zły wynik)",
  "ui.report.kindRequest": "Pytanie o zasady albo coś, co chcesz dodać lub zmienić",

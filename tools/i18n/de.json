@@ -3041,7 +3041,7 @@
   "ui.privacy.sum.ask": "Fragen zu deinen Daten? Frag über Hilfe › Problem melden (wähle „Anfrage“).",
   "ui.privacy.full": "Alle Einzelheiten",
   "ui.privacy.back": "Zurück zur Zusammenfassung",
-  "ui.privacy.sum.alpha": "Die 12 Tage: Deine Lektionen, Alpha-Partien und die GMT-Schachteln, die du nach eigener Angabe besitzt, werden mit deiner Discord-Anmeldung bis zum 6. April 2027 gespeichert.",
+  "ui.privacy.sum.alpha": "Die 12 Tage: Deine Lektionen, Alpha-Partien und die GMT-Schachteln, die du nach eigener Angabe besitzt, werden mit deiner Discord-Anmeldung bis ein Jahr ohne Nutzung vergangen ist gespeichert.",
  "ui.report.title": "Problem melden",
  "ui.report.kindProblem": "Etwas ist schiefgegangen (ein Fehler, ein Absturz oder ein falsches Ergebnis)",
  "ui.report.kindRequest": "Eine Regelfrage oder ein Wunsch nach Ergänzung oder Änderung",
