@@ -34,6 +34,7 @@ public final class PrivacyNotice {
     { "ui.privacy.useHead", "ui.privacy.use" },   // v0.41.0 (Mark, 23 Nov 2026); English below until a game translates it
     { "ui.privacy.serverHead", "ui.privacy.server" },
     { "ui.privacy.whyHead", "ui.privacy.why" },
+    { "ui.privacy.keptHead", "ui.privacy.kept" },   // v0.115.0 (Mark, 24 Dec 2026: "this is a general feature, not just for 12 days")
     { "ui.privacy.rightsHead", "ui.privacy.rights" },
   };
   /** Sections a module part adds while it runs (the 12 days alpha, v0.106.0), shown before "Your data": heading key,
@@ -47,7 +48,7 @@ public final class PrivacyNotice {
   /** The summary's points, in order (v0.115.0; Mark, 24 Dec 2026: "I need a user-friendly summary of the policy with
    *  the option read the full details"): the window opens on these, with Full details for the notice itself. A section
    *  a module part adds may give its own point (addSummary), shown before the last. */
-  static final String[] SUMMARY = { "ui.privacy.sum.sold", "ui.privacy.sum.dice", "ui.privacy.sum.discord",
+  static final String[] SUMMARY = { "ui.privacy.sum.sold", "ui.privacy.sum.dice", "ui.privacy.sum.discord", "ui.privacy.sum.kept",
       "ui.privacy.sum.report", "ui.privacy.sum.files", "ui.privacy.sum.address", "ui.privacy.sum.ask" };
   static final java.util.List<String> EXTRA_SUMMARY = new java.util.concurrent.CopyOnWriteArrayList<>();
   public static void addSummary(String key, String en) {
@@ -66,6 +67,9 @@ public final class PrivacyNotice {
     NEW_KEYS.put("ui.privacy.sum.report", "Reports and feedback go on a public issue. An email you give stays private.");
     NEW_KEYS.put("ui.privacy.sum.files", "Game files you send for support are kept privately, seen only by those fixing the modules.");
     NEW_KEYS.put("ui.privacy.sum.address", "Our server forgets your internet address within 3 days.");
+    NEW_KEYS.put("ui.privacy.sum.kept", "Your progress and the GMT boxes you say you own are kept with your Discord sign-in, and deleted once a year passes without use.");
+    NEW_KEYS.put("ui.privacy.keptHead", "Kept with your Discord sign-in");
+    NEW_KEYS.put("ui.privacy.kept", "When you sign in with Discord, our server keeps your progress (for example, the lessons you finished and the games of a test you played) and the GMT boxes you say you own with your account, so they follow you from computer to computer. They are used only to run these features, never shared, and deleted with your account once a year passes without your using the modules signed in.");
     NEW_KEYS.put("ui.privacy.sum.ask", "Questions about your data? Ask through Help › Report an issue (choose \"Request\").");
     NEW_KEYS.put("ui.privacy.full", "Full details");
     NEW_KEYS.put("ui.privacy.back", "Back to the summary");
