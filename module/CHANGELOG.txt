@@ -1,4 +1,4 @@
-Next build - The Lost Battle on Christmas Eve (12 Days alpha)
+0.1.505 (24 Dec 2026) - The Lost Battle on Christmas Eve, against Bernabotte
 - The Lost Battle (GG00, Guillaume Gleize's teaching battle, base game only) is on Christmas Eve with the first lessons,
   for everyone (Mark: "lost battle goes in with [the] initial tutorial for christmas eve"). Bernabotte always commands
   the favoured French (6 Command cards to 4; French 78% on commandsandcolors.net) and the player the British and
