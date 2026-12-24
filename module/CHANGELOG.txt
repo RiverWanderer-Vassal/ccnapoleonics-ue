@@ -1,3 +1,9 @@
+Next build - 12 Days asks for a game in their own channel (Mark, 24 Dec 2026)
+- "Anyone up for a game?" names where the ask goes: the #12-days-test channel of the Vassal Integration Services
+  Discord server (Mark: "a 12 Days Test channel on the VIS would be better"), in all 11 languages. The server picks the
+  channel (fairplay ALPHA.CCNue.lfg.channel); before, the window said the Commands & Colors server, though the asks
+  were already on VIS, in #anyone-up-for-a-game, shared with the other modules' asks.
+
 Next build - 12 Days Play button (#ccnue, Marc, 24 Dec 2026)
 - The 12 Days window's Play button (Play Alcañiz...) opens the scenario browser on that battle when the browser was
   already open earlier in the session; before, it came back as it was left (still on The Lost Battle). A Community
