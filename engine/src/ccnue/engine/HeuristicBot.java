@@ -48,7 +48,8 @@ public final class HeuristicBot {
   /**
    * Mark's artillery rule (24 Dec 2026, after Marc's Alentejo game, light cavalry charging guns "do or die"): close combat
    * against an artillery unit only when the battery is unsupported (no other unit of its side next to it), or when two or
-   * more full-strength attacks on it are ready this turn. Off by default until paired games say it does no harm.
+   * more full-strength attacks on it are ready this turn. BernaBot switches it on ({@link Ismcts#artyGate}): paired, rule on v off,
+   * 203-209 of 412 games (level), charges at supported guns 14 v 162; Alentejo 23-17 of 40.
    */
   public boolean artyGate = false;
   /** Whether Mark's artillery rule allows p's close combat against the unit at h ({@code ready}: the units that may still battle). */

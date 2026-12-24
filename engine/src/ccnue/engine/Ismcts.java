@@ -55,8 +55,8 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
 
   /** Scenario aims: exit moves among the candidates and units near a paying baseline in the score ({@code ai.mc.exit}, blocks for a unit on it: 2; 0 off). */
   public double exitWeight = Double.parseDouble(sp("exit", "2"));
-  /** Mark's artillery rule ({@code ai.mc.artillery}, 0 off; {@link HeuristicBot#artyGate}): in the candidates, in this side's play-outs and in Stronger's fallback. */
-  public boolean artyGate = !"0".equals(sp("artillery", "0"));
+  /** Mark's artillery rule ({@code ai.mc.artillery}, on; 0 switches it off; {@link HeuristicBot#artyGate}): in the candidates, in this side's play-outs and in Stronger's fallback. */
+  public boolean artyGate = !"0".equals(sp("artillery", "1"));
   private final LookaheadBot base = aimed(LookaheadBot.stronger());
   /** Mark's artillery rule on or off for this bot (its trees' Strongers too). */
   public Ismcts withArtyGate(boolean on) { artyGate = on; base.withArtyGate(on); for (LookaheadBot h : helpers) h.withArtyGate(on); return this; }
