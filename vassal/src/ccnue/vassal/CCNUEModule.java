@@ -825,7 +825,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     });
     holder = new JPanel(new CardLayout());
     holder.setMinimumSize(new Dimension(300, 200));   // lets VASSAL's server controls split open beside the game
-    holder.add(new JPanel(), "empty");
+    // the blank page, also shown while the window is fitted at launch (heldCard): the Start Screen's colour, no text
+    JPanel empty = new JPanel(); empty.setBackground(new Color(0x2f3b2a)); holder.add(empty, "empty");
     // VASSAL's chat (server play, PBEM messages) where the player chose: below the game (a slim strip until playing online,
     // when it opens to a few lines), beside it, in its own window or folded to the typing line (core v0.46.0 ChatPlace;
     // Mark, 24 Nov 2026: "I think we need detach and/or placement options"; it replaces CCN's own chat window)
@@ -3797,7 +3798,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   void show(String card) {
     if ("start".equals(card) && startBrowser != null) startBrowser.applyFirstBattle();   // a scenario preset since the browser was built
     SwingUtilities.invokeLater(ccue.vassal.UeDiscordStatus::changed);   // the Start Screen, the browser or the battle: the Discord status follows (once the card shows)
-    ((CardLayout) holder.getLayout()).show(holder, card); holder.revalidate(); holder.repaint();
+    // at launch a page waits, blank, until the window is fitted to it (fitWindow): laid out first in the window's old
+    // size, the browser squeezed its parts on top of each other until the fit (Mark, 24 Dec 2026: "misformatted
+    // (overprinting) text on text until it fully initialises")
+    boolean hold = !launchFitted && !"game".equals(card) && !"empty".equals(card) && !GraphicsEnvironment.isHeadless();
+    heldCard = hold ? card : null;
+    if (hold && holdTimer == null) { holdTimer = new javax.swing.Timer(8000, e -> revealHeld()); holdTimer.setRepeats(false); holdTimer.start(); }   // never longer than this
+    ((CardLayout) holder.getLayout()).show(holder, hold ? "empty" : card); holder.revalidate(); holder.repaint();
     PreGameBar.card(card);   // the game toolbar on the battlefield only; the pre-game bar elsewhere (Mark, 9 Dec 2026)
     if (!"empty".equals(card)) { shownCard = card; SwingUtilities.invokeLater(() -> fitWindow(card)); }
     if (!"front".equals(card)) try { GameModule.getGameModule().getPlayerWindow().getRootPane().setDefaultButton(null); } catch (RuntimeException e) { }   // Enter is the Start Screen's only there
@@ -3853,11 +3860,25 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    */
   void fitWindow(String card) {
     if (!layoutsStarted) return;   // ScreenLayoutsCcn calls again once the kept layouts are back
+    try { fitTo(card); } finally { revealHeld(); }   // the page waiting for the launch fit shows now, at its size
+  }
+  /** The page shown at launch waits behind the blank card until the window has its launch size (show). */
+  String heldCard; javax.swing.Timer holdTimer;
+  void revealHeld() {
+    String c = heldCard; if (c == null) return;
+    heldCard = null;
+    ((CardLayout) holder.getLayout()).show(holder, c); holder.revalidate(); holder.repaint();
+    JButton def = GameModule.getGameModule().getPlayerWindow().getRootPane().getDefaultButton();
+    if (def != null) SwingUtilities.invokeLater(def::requestFocusInWindow);   // the Start Screen's focus, asked while it was hidden
+  }
+  /** A page by its card name (it may be hidden). */
+  Component cardPage(String card) { return "start".equals(card) ? startCard : "front".equals(card) ? frontCard : "game".equals(card) ? panel : null; }
+  void fitTo(String card) {
     if ("game".equals(card)) { maximiseOnce(); return; }
     JFrame w = GameModule.getGameModule().getPlayerWindow();
     if (w == null || !w.isShowing() || (w.getExtendedState() & Frame.MAXIMIZED_BOTH) != 0 && launchFitted) return;
-    Component page = null;
-    for (Component c : holder.getComponents()) if (c.isVisible()) page = c;
+    Component page = heldCard != null ? cardPage(heldCard) : null;
+    if (page == null) for (Component c : holder.getComponents()) if (c.isVisible()) page = c;
     if (page == null || holder.getWidth() <= 0) return;
     Dimension want = page.getPreferredSize(), now = w.getSize();
     int ww = now.width - holder.getWidth() + want.width, wh = now.height - holder.getHeight() + want.height;
