@@ -82,7 +82,6 @@ public final class AlphaDays {
   public AlphaDays(String module, File dir, AlphaContent content) {
     this.module = module; this.dir = dir; this.content = content;
     ccue.ui.PrivacyNotice.addSection("ui.privacy.alphaHead", "ui.privacy.alpha", AlphaAccess.PRIVACY_HEAD, AlphaAccess.PRIVACY);
-    ccue.ui.PrivacyNotice.addSummary("ui.privacy.sum.alpha", AlphaAccess.PRIVACY_SUM);
     try { File f = new File(dir, "status.json"); if (f.isFile()) last = new Status(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8)); }
     catch (Exception ignored) { }
   }
