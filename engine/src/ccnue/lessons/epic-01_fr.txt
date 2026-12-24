@@ -27,6 +27,10 @@ fa8c683b: Au milieu, le <b>Présentoir des courriers</b> : des cartes de command
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
 069880d6: <b>deux</b> cartes, une de votre main et une du présentoir des courriers.
 
+# say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
+8a42a583: Vous jouez sur deux écrans ? Le petit bouton au coin extérieur de votre main, et du présentoir des courriers, l'ouvre dans une
+# say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
+fa1e1302: fenêtre à part, que vous pouvez déplacer où vous voulez et redimensionner par ses bords. Fermez cette fenêtre pour le remettre.
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Commencez par votre main : cliquez sur <b>Sondage sur le flanc gauche</b> pour la soulever, puis cliquez de nouveau pour la jouer. (La faire glisser sur
 
@@ -45,9 +49,8 @@ f78fc1d0: Sondage sur le flanc gauche va sur votre flanc gauche. Maintenant la s
 # done: Two cards, each ordering in its own section.
 72ea3bb3: Deux cartes, chacune donnant ses ordres dans sa propre section.
 
-# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
-44b068b3: Les deux cartes donnent leurs ordres l'une après l'autre, dans l'ordre où vous les avez jouées : les unités auxquelles Sondage sur le flanc gauche peut
-
+# say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
+52c9d7c3: Les deux cartes donnent leurs ordres l'une après l'autre, d'abord la carte de votre main (même si vous prenez d'abord celle du présentoir des courriers) : les unités auxquelles Sondage sur le flanc gauche peut
 # say: order are lit. Click
 caa68b2a: donner un ordre sont éclairées. Cliquez sur
 
@@ -84,9 +87,10 @@ e37cc333: Aucun ennemi n'est à portée : il n'y a donc pas de combat et votre t
 # done: the same way: a card from their hand and one from the same Courier Rack.
 fadf9d8f: de la même façon : une carte de leur main et une du même présentoir des courriers.
 
-# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
-9724a51b: De nouveau à vous. Jouez une carte de votre main et une du présentoir des courriers, dans deux sections différentes, puis
-
+# say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
+d43aed60: De nouveau à vous. Jouez une carte de votre main et une du présentoir des courriers (deux cartes de section vont dans deux
+# say: different sections; Recon in Force and the other multi-section cards may go with any card), then
+02404095: sections différentes ; Reconnaissance en force et les autres cartes de plusieurs sections vont avec n'importe quelle carte), puis
 # say: order their units and move at least two of them.
 178eb50e: donnez un ordre à leurs unités et déplacez-en au moins deux.
 

@@ -59,7 +59,7 @@ done: The module asks for the units to March Move with the card's Corps Command 
 
 step:
 point: key:ui.panel.done
-say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
+say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
 say: the end of the turn.
 do: DECLINE
 done: The battle log notes the unused stars.
@@ -90,4 +90,4 @@ say: holding <b>3</b> Tactician cards.
 goal: tacheld 3
 hint: Order 1 unit with Scout Left Flank, then press Done when the module asks for March Move units.
 hint: Finish movement and combat, then press Draw and end turn.
-success: In EPIC, a star you do not need for a march is a Tactician card in hand.
+success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.

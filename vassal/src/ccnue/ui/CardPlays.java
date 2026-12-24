@@ -29,7 +29,9 @@ import java.util.List;
  *     drag elsewhere moves it aside, off the units being ordered, and it stays where it is dropped. A card this screen's
  *     player plays from the hand's own window is not landed on his battlefield ({@link #ownWindow}).</li>
  * <li>A Tactician card played comes in the same way, is held a moment, then shrinks onto the unit or Leader it was played
- *     on (in the combat phase) or goes off again. The piece's hover says, for the rest of the turn, which card it has had.</li>
+ *     on, where it stays until its dice are rolled (played in combat) or until the turn ends (played as units are ordered
+ *     or move, #168); a card played on no piece goes off again. The piece's hover says, for the rest of the turn, which
+ *     card it has had.</li>
  * </ul>
  * Only what the rules make public is shown: the cards come from the log lines that name them as they are played (Command
  * cards played, Tactician cards played face up). A card in a hand, a Tactician card paid face down or a Dispatch is never
@@ -59,6 +61,9 @@ final class CardPlays {
      *  position on the unit, and stay until the dice are rolled"): its option while it waits on the unit; and, once it is
      *  played (or played by the other side, in combat), the number of rolls then: it stays on the unit until the next roll. */
     String localOpt; int rollsAt = -1;
+    /** Played on a unit or Leader outside combat (Infantry Forward Leader, Cavalry Forward...): it stays on the piece
+     *  until the turn ends (#168, Marc, 24 Dec 2026: "i cant see on Neys hex any indication that the card is applied"). */
+    boolean turnLong;
     /** Its dice were rolled in the same step as it was played (no pause before the roll): it goes once it has landed. */
     boolean rolled;
     /** How long it is held in view once landed (a card whose dice roll at once: until the dice have been shown; Mark, 16 Nov
@@ -82,6 +87,7 @@ final class CardPlays {
       if (offAt > 0) return now - offAt > OFF_MS;
       if (command) return false;
       if (ack) return false;   // waiting for its viewer's click
+      if (turnLong) return false;   // on its piece until the turn ends (sendOffAll)
       if (rollsAt >= 0) return (rolled || g != null && g.rolls.size() != rollsAt) && now > t0 + FLY_MS + hold + SHRINK_MS;   // until the dice are rolled
       if (localOpt != null) return false;   // waiting on its unit: until it is played or taken back
       long end = t0 + FLY_MS + hold + (shrink ? SHRINK_MS : OFF_MS);
@@ -90,7 +96,7 @@ final class CardPlays {
     /** Moving now (the timer is needed). */
     boolean moving(long now) { return offAt > 0 || autoOffAt > 0 || now < t0 + FLY_MS || (!command && !ack && (kept() ? now < t0 + FLY_MS + hold + SHRINK_MS : true)); }
     /** It stays on its unit once it has shrunk there. */
-    boolean kept() { return localOpt != null || rollsAt >= 0; }
+    boolean kept() { return localOpt != null || rollsAt >= 0 || turnLong; }
   }
 
   final BoardCanvas bc;
@@ -189,9 +195,10 @@ final class CardPlays {
           if (here != null) { here.localOpt = null; here.rollsAt = g.rolls.size(); playedAt.put(here, i); break; }   // set on its unit here already: it stays until the roll
           Play p = new Play(CardFaces.tactician((Tactician) a[1]), (Side) a[0], false, null, (Tactician) a[1]);
           if (p.im == null) break;
-          p.pieceId = pid; p.shrink = pid >= 0 && m.key.equals("log.tacPlayed") && g.phase() == Game.Phase.COMBAT;
+          p.pieceId = pid; p.shrink = pid >= 0 && m.key.equals("log.tacPlayed");
           p.ack = theirs((Side) a[0]);
-          if (p.shrink) { p.rollsAt = g.rolls.size(); playedAt.put(p, i); }   // on the unit until the dice are rolled
+          if (p.shrink && g.phase() == Game.Phase.COMBAT) { p.rollsAt = g.rolls.size(); playedAt.put(p, i); }   // on the unit until the dice are rolled
+          else if (p.shrink) p.turnLong = true;   // played as units are ordered or move: on the piece for the rest of the turn
           p.t0 = tacAt; tacAt += STAGGER_MS;
           plays.add(p);
           break;
@@ -284,7 +291,7 @@ final class CardPlays {
     release(now()); for (Play p : plays) if (p.command && !p.auto && !theirs(p.side)) sendOff(p);   // the opponent's stays until this viewer clicks it
     // a Tactician card played on a unit goes with its turn, rolled or not (Mark, 15 Nov 2026: one stayed on its unit across
     // the turn's end until an undo)
-    plays.removeIf(p -> !p.command && p.rollsAt >= 0 && !p.ack);
+    plays.removeIf(p -> !p.command && (p.rollsAt >= 0 || p.turnLong) && !p.ack);
     if (!ViewOptions.on(Opt.ANIMATION)) plays.removeIf(p -> p.done(now()));
   }
   /**
@@ -512,6 +519,7 @@ final class CardPlays {
     double cx, cy, w = cw, h = ch; float alpha = 1;
     long hold = p.hold;
     if (p.ack) el = Math.min(el, FLY_MS + hold - 1);   // held in view until its viewer clicks it
+    if (p.turnLong && unit == null && el >= FLY_MS + hold) return;   // its piece has gone: so has the card
     if (p.kept() && unit != null && el >= FLY_MS + hold + SHRINK_MS) {   // on its unit: the small card, until the roll
       Rectangle2D mini = miniRect(unit);
       drawCard(g0, p.shown, mini, new Color(240, 200, 60), 1f, 2f);

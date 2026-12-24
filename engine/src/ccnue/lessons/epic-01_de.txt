@@ -27,6 +27,10 @@ fa8c683b: In der Mitte die <b>Kurierleiste</b>: offene Befehlskarten, die beide 
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
 069880d6: <b>zwei</b> Karten, eine von deiner Hand und eine von der Kurierleiste.
 
+# say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
+8a42a583: Spielst du mit zwei Bildschirmen? Der kleine Knopf an der äußeren Ecke deiner Hand und der Kurierleiste öffnet sie in einem
+# say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
+fa1e1302: eigenen Fenster, das du überallhin schieben und an den Rändern in der Größe ändern kannst. Schließe das Fenster, um sie zurückzuholen.
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Beginne mit deiner Hand: Klicke <b>Sondierung Linke Flanke</b> an, um sie anzuheben, dann noch einmal, um sie auszuspielen. (Sie auf
 
@@ -45,9 +49,8 @@ f78fc1d0: Sondierung Linke Flanke geht auf deine linke Flanke. Jetzt die zweite 
 # done: Two cards, each ordering in its own section.
 72ea3bb3: Zwei Karten, jede erteilt Befehle in ihrem eigenen Abschnitt.
 
-# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
-44b068b3: Die zwei Karten erteilen ihre Befehle nacheinander, in der Reihenfolge, in der du sie gespielt hast: Die Einheiten, denen Sondierung Linke Flanke
-
+# say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
+52c9d7c3: Die zwei Karten erteilen ihre Befehle nacheinander, zuerst die Karte von deiner Hand (auch wenn du die Karte der Kurierleiste zuerst nimmst): Die Einheiten, denen Sondierung Linke Flanke
 # say: order are lit. Click
 caa68b2a: Befehle erteilen kann, sind hervorgehoben. Klicke
 
@@ -84,9 +87,10 @@ e37cc333: Kein Feind ist in Reichweite, also gibt es keine Kämpfe, und dein Zug
 # done: the same way: a card from their hand and one from the same Courier Rack.
 fadf9d8f: eine Karte von ihrer Hand und eine von derselben Kurierleiste.
 
-# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
-9724a51b: Du bist wieder am Zug. Spiele eine Karte von deiner Hand und eine von der Kurierleiste aus, in zwei verschiedenen Abschnitten, dann
-
+# say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
+d43aed60: Du bist wieder am Zug. Spiele eine Karte von deiner Hand und eine von der Kurierleiste aus (zwei Abschnittskarten gehen in zwei
+# say: different sections; Recon in Force and the other multi-section cards may go with any card), then
+02404095: verschiedene Abschnitte; Gewaltsame Aufklärung und die anderen Karten für mehrere Abschnitte passen zu jeder Karte), dann
 # say: order their units and move at least two of them.
 178eb50e: erteile ihren Einheiten Befehle und ziehe mindestens zwei davon.
 
