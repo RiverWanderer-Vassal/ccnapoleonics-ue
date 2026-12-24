@@ -2092,6 +2092,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     GameState gs = GameModule.getGameModule().getGameState();
     if (!gs.isGameStarted()) gs.setup(true); else if (startCard != null) show("start"); else showStart();
   }
+  /** The browser on the start card now, so that a scenario preset after it was built (the 12 Days window's Play) is taken. */
+  ScenarioBrowser startBrowser;
   /** The button at the browser's top left and on the toolbar: back to the Start Screen. */
   JComponent backToFront() { return ccue.ui.FrontDoor.backButton(st("start.back"), st("start.backTip"), this::showFront); }
   /** The start-up check for a newer version (core ModuleUpdate; on by default, Preferences › Game System), once a session. */
@@ -3788,6 +3790,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   // ---------------------------------------------------------------- UI
 
   void show(String card) {
+    if ("start".equals(card) && startBrowser != null) startBrowser.applyFirstBattle();   // a scenario preset since the browser was built
     SwingUtilities.invokeLater(ccue.vassal.UeDiscordStatus::changed);   // the Start Screen, the browser or the battle: the Discord status follows (once the card shows)
     ((CardLayout) holder.getLayout()).show(holder, card); holder.revalidate(); holder.repaint();
     PreGameBar.card(card);   // the game toolbar on the battlefield only; the pre-game bar elsewhere (Mark, 9 Dec 2026)
@@ -3815,7 +3818,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           if (ScenarioBrowser.ONLINE.equals(where) && game != null) SwingUtilities.invokeLater(() -> OnlineTable.host(holder, game.scenario.name, this::playOnline));
           // By email: held on the server (no files to swap) once the game starts; the log file still as before
           else if (ScenarioBrowser.EMAIL.equals(where)) { server.wanted = aiSide() == null; if (!server.wanted) SwingUtilities.invokeLater(this::byEmailNote); } });
-    ref[0] = b;
+    ref[0] = b; startBrowser = b;
     // the browser fills the window (with a margin), so the battlefield preview is as large as the screen allows
     // ‹ Start Screen at its top left (core standards, "The Start Screen and About")
     GridBagConstraints bc = new GridBagConstraints(); bc.gridy = 0; bc.anchor = GridBagConstraints.WEST; bc.insets = new Insets(8, 10, 0, 10);
