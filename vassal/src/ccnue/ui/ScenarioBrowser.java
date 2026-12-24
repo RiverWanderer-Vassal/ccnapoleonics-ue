@@ -1211,12 +1211,18 @@ public final class ScenarioBrowser extends JPanel {
   /** The 12 Days window's Play button (alpha): the next browser opens on this scenario, the rest as the player left it. */
   public static void presetScenario(String code) { firstBattle = code; firstBattleChooseOnly = true; }
   static boolean firstBattleChooseOnly;
-  void applyFirstBattle() {
+  /** Takes a preset scenario now (presetScenario/presetFirstBattle), when one waits: also for a browser built before it
+   *  was set, which the module shows again as it is (#ccnue, Marc, 24 Dec 2026: "Play Alcañiz" opened the browser still
+   *  on The Lost Battle). Nothing changes when none waits. */
+  public void applyFirstBattle() {
     String code = firstBattle; firstBattle = null;
     if (code == null) return;
     boolean only = firstBattleChooseOnly; firstBattleChooseOnly = false;
     search.setText(""); formatFilter.setSelectedIndex(0); lengthFilter.setSelectedIndex(0); balanceFilter.setSelectedIndex(0); setRuleFilter("", false);
     selected = null; SESSION_SCENARIO = code; restoring = true; rebuild(); restoring = false;
+    if ((selected == null || !code.equals(selected.code)) && !fanToo.isSelected()) {   // a Community battle, hidden while unticked
+      fanToo.setSelected(true); selected = null; SESSION_SCENARIO = code; restoring = true; rebuild(); restoring = false;
+    }
     TreePath p = tree.getSelectionPath();
     if (p != null) { tree.expandPath(p.getParentPath()); tree.scrollPathToVisible(p); }
     if (only) { updateStart(); return; }
