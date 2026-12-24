@@ -36,8 +36,8 @@ af53b0a9: 이제 당신의 턴입니다. 방진과 기병에 마우스를 올려
 # say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
 097b7d3d: 자신의 차례에 명령받은 방진 부대는 <b>이동 단계</b>에서 방진을 풀 수 있습니다. 이동하지 않아도
 
-# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
-db36551b: 됩니다. <b>이동 종료</b> 옆의 <b>… 방진 해제</b> 버튼을 누르거나 부대를 클릭하십시오. 그 카드는
+# say: move: click the unit. Its card goes back to
+b5888ad2: 됩니다. 부대를 클릭하십시오. 그 카드는
 
 # say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
 1f9fd168: 손으로 돌아옵니다. 방진을 유지하면 이동할 수 없지만 전투는 할 수 있습니다. 적 기병이 옆에 있는 동안에는 방진을 풀 수 없습니다.

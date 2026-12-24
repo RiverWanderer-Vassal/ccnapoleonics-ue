@@ -36,8 +36,8 @@ af53b0a9: 自分のターンです。方陣と騎兵を見てください：マ�
 # say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
 097b7d3d: 自分の手番では、命令を受けた方陣のユニットは<b>移動フェイズ</b>に方陣を解けます。移動しなくても
 
-# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
-db36551b: かまいません。<b>移動終了</b>の横の<b>…の方陣を解く</b>ボタンを押すか、ユニットをクリックします。カードは
+# say: move: click the unit. Its card goes back to
+b5888ad2: かまいません。ユニットをクリックします。カードは
 
 # say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
 1f9fd168: 手札に戻ります。方陣のままなら移動できませんが、戦闘はできます。敵騎兵が隣にいる間は方陣を解けません。

@@ -1,4 +1,5 @@
-Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
+0.1.512 (24 Dec 2026) - The GMT boxes you own, a base-game battle every day, menus beside the 12 Days window
+* The GMT boxes you own; a base-game battle every day (12 Days alpha)
 - Boxes before lessons (Mark: "if I take the lessons, my guess is that I still won't be able to play"): a battle your
   boxes don't cover shows the boxes window first, and the lessons are offered only for a battle you could then play.
 - The GMT boxes you own (Mark: GMT asks that at least one player in each game owns the game; "This will need to be part
@@ -20,7 +21,7 @@ Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
   fine. And that will apply to existing users"), no longer to 6 April 2027: Help › Privacy says so, and the Christmas Eve
   welcome lesson no longer gives a date. Ships with the server change (Mark: no separate notice; one line in the build's note).
 
-Next build - Menus while the 12 Days window shows (Mark, 24 Dec 2026)
+* Menus while the 12 Days window shows (Mark, 24 Dec 2026)
 - The 12 Days window no longer holds the module up: every menu works while it is open, and what a menu opens (About,
   Settings, Help, a report) comes up in front of it with its buttons usable; before, the menus were greyed until the
   window was closed, and About opened under it. Tools > Alpha access... brings the open window forward. A battle
@@ -29,30 +30,24 @@ Next build - Menus while the 12 Days window shows (Mark, 24 Dec 2026)
 - Credits: the Vassal development team are thanked "for Vassal, the platform this module runs on" (was "for the engine",
   which could be read as the module's own rules engine).
 
-Next build - Leaving square in the lessons (Marc, 24 Dec 2026)
+* Leaving square in the lessons (Marc, 24 Dec 2026)
 - The Squares, Retire and Reform lesson ends with a point on your own turn: an ordered unit comes out of square in the
-  movement phase, even without moving, with its "Take ... out of square" button (or a click); left in square it may
-  still battle. The Austrian Battalion Mass lesson names the button too. All 11 languages (Marc: fine if it is
-  "highlighted in the course somewhere").
+  movement phase, even without moving, by a click on it; left in square it may still battle. All 11 languages (Marc:
+  fine if it is "highlighted in the course somewhere"). The "Take ... out of square" button (PR 227) is not in this
+  build (Mark: "no button, lesson.").
 
-Next build - Leaving square without moving (vassal-module-issues #183, #184, Marc)
-- An ordered unit in square that may leave it is named in the movement prompt, with a "Take ... out of square" button:
-  it comes out (its Command card back to the hand) without moving, and may then move and battle normally. Left alone it
-  stays in square, as the rules allow (it may still battle from the square); a click on it still takes it out too.
-  (vassal-module-issues #183, #184, Marc, Alentejo; harness/SquareLeaveCheck)
-
-Next build - Tidy start-up (Mark, 24 Dec 2026)
+* Tidy start-up (Mark, 24 Dec 2026)
 - At start-up the scenario browser (and the Start Screen) no longer shows for a moment with its text printed over
   itself: it was laid out in the window's old size until the window was fitted to it. The page now waits behind a
   plain white background until the window has its size, then shows at once, laid out (at most 8 seconds).
 
-Next build - 12 Days asks for a game in their own channel (Mark, 24 Dec 2026)
+* 12 Days asks for a game in their own channel (Mark, 24 Dec 2026)
 - "Anyone up for a game?" names where the ask goes: the #12-days-of-napoleonics channel of the Vassal Integration Services
   Discord server (Mark: "a 12 Days Test channel on the VIS would be better", then "call it #12-days-of-napoleonics"), in all 11 languages. The server picks the
   channel (fairplay ALPHA.CCNue.lfg.channel); before, the window said the Commands & Colors server, though the asks
   were already on VIS, in #anyone-up-for-a-game, shared with the other modules' asks.
 
-Next build - 12 Days Play button (#ccnue, Marc, 24 Dec 2026)
+* 12 Days Play button (#ccnue, Marc, 24 Dec 2026)
 - The 12 Days window's Play button (Play Alcañiz...) opens the scenario browser on that battle when the browser was
   already open earlier in the session; before, it came back as it was left (still on The Lost Battle). A Community
   battle ticks "Include community scenarios" when it was unticked. Checked for every battle of the 12 days

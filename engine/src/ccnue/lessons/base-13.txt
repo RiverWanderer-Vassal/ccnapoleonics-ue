@@ -53,5 +53,5 @@ goal: none
 
 step:
 say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
-say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
+say: move: click the unit. Its card goes back to
 say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
