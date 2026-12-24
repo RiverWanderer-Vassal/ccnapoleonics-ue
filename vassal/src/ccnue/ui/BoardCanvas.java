@@ -1941,6 +1941,7 @@ public final class BoardCanvas extends JComponent {
     paintTourOutlines(g, null);
     paintFlankMarch(g);   // over the terrain tiles: the closed hexes read as closed
     paintFlankForce(g);   // R204: the Flanking Force marker on the enemy baseline
+    paintRaftBridge(g);   // WO02: the raft bridge's explosive marker
     if (ViewOptions.on(Opt.EDGE_BANNERS)) paintEdgeBanners(g);
     paintBatteryPartners(g);
     paintV4Counters(g);
@@ -2135,6 +2136,7 @@ public final class BoardCanvas extends JComponent {
       paintLabels(pg, true);
       paintFlankMarch(pg);
       paintFlankForce(pg);
+      paintRaftBridge(pg);
       if (ViewOptions.on(Opt.EDGE_BANNERS)) { standRaw = g; try { paintEdgeBanners(pg); } finally { standRaw = null; } }   // lying on the edge (see stand)
       paintGuerrillas(pg);   // lying on the margin, in perspective
       paintBatteryPartners(pg);
@@ -3639,6 +3641,39 @@ public final class BoardCanvas extends JComponent {
       }
     }
     trackShown = now; return now;
+  }
+
+  /** WO02 Crossing the Douro (raft:, SCEN_1117): the raft bridge's explosive marker, as the scenario's notes place it (Marc,
+   *  #186): a round counter with a powder bomb on the bridge's upper corner while it stands, and a sabre die beside it for
+   *  each sabre rolled on it so far (the notes' pennies). Gone with the bridge. */
+  void paintRaftBridge(Graphics2D g) {
+    Game gm = g();
+    if (gm == null) return;
+    Hex h = gm.raftBridge(); if (h == null) return;
+    Point2D p = centre(h);
+    double r = R * 0.27, cx = p.getX() + R * 0.42, cy = p.getY() - R * 0.50;
+    Object aa = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    java.awt.Stroke st0 = g.getStroke();
+    g.setColor(new Color(0, 0, 0, 90)); g.fill(new java.awt.geom.Ellipse2D.Double(cx - r + 1.5, cy - r + 2, 2 * r, 2 * r));   // shadow
+    g.setColor(new Color(0xF1E6C8)); g.fill(new java.awt.geom.Ellipse2D.Double(cx - r, cy - r, 2 * r, 2 * r));
+    g.setColor(new Color(0x9A1F14)); g.setStroke(new BasicStroke((float) (r * 0.16))); g.draw(new java.awt.geom.Ellipse2D.Double(cx - r * 0.92, cy - r * 0.92, r * 1.84, r * 1.84));
+    double br = r * 0.42, bx = cx - r * 0.08, by = cy + r * 0.14;   // the bomb, its fuse and spark
+    g.setColor(new Color(0x1A1A1A)); g.fill(new java.awt.geom.Ellipse2D.Double(bx - br, by - br, 2 * br, 2 * br));
+    g.fill(new java.awt.geom.Rectangle2D.Double(bx + br * 0.35, by - br * 1.2, br * 0.55, br * 0.5));
+    g.setColor(new Color(255, 255, 255, 110)); g.fill(new java.awt.geom.Ellipse2D.Double(bx - br * 0.6, by - br * 0.6, br * 0.55, br * 0.45));
+    g.setColor(new Color(0x6B4A2B)); g.setStroke(new BasicStroke((float) (r * 0.09), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+    Path2D fuse = new Path2D.Double(); fuse.moveTo(bx + br * 0.62, by - br * 1.15); fuse.quadTo(bx + br * 1.0, by - br * 1.9, bx + br * 1.45, by - br * 1.55); g.draw(fuse);
+    g.setColor(new Color(0xF2A21B)); double sx = bx + br * 1.5, sy = by - br * 1.6, sr = r * 0.17;
+    Path2D sp = new Path2D.Double();
+    for (int i = 0; i < 12; i++) { double an = i * Math.PI / 6, rr = i % 2 == 0 ? sr : sr * 0.45; double x = sx + rr * Math.cos(an), y = sy + rr * Math.sin(an); if (i == 0) sp.moveTo(x, y); else sp.lineTo(x, y); }
+    sp.closePath(); g.fill(sp);
+    int n = Math.min(gm.raftSabres(), gm.raftSabresNeeded());
+    BufferedImage die = n > 0 ? Art.get("die_SABRE.png") : null;
+    if (die != null) {   // a sabre die for each sabre so far, in a row under the counter
+      double d = r * 0.95, x0 = cx - (n * d + (n - 1) * 2) / 2, y0 = cy + r + 2;
+      for (int i = 0; i < n; i++) g.drawImage(die, (int) Math.round(x0 + i * (d + 2)), (int) Math.round(y0), (int) Math.round(d), (int) Math.round(d), null);
+    }
+    g.setStroke(st0); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, aa);
   }
 
   /** R204 Mohrungen (flankforce:, SCEN_1113): the Flanking Force, a Leader block of its side on its path along the

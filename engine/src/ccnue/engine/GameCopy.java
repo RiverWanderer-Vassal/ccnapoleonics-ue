@@ -50,7 +50,7 @@ public final class GameCopy {
     g.lastPlayed.clear(); g.lastPlayed.putAll(s.lastPlayed); g.lastSection.clear(); g.lastSection.putAll(s.lastSection);
     g.lastEpicCards.clear(); g.lastEpicCards.putAll(s.lastEpicCards); g.lastEpicSecs.clear(); g.lastEpicSecs.putAll(s.lastEpicSecs);
     g.firstStrikeDraws.clear(); g.firstStrikeDraws.addAll(s.firstStrikeDraws); g.solo = s.solo == null ? null : s.solo.copy();
-    g.fsSkip.clear(); g.fsSkip.putAll(s.fsSkip); g.fsSkipLeft.clear(); g.fsSkipLeft.putAll(s.fsSkipLeft); g.fsSkipTurn.clear(); g.fsSkipTurn.putAll(s.fsSkipTurn); g.bbTurn.clear(); g.bbTurn.putAll(s.bbTurn);
+    g.fsSkip.clear(); g.fsSkip.putAll(s.fsSkip); g.fsSkipLeft.clear(); g.fsSkipLeft.putAll(s.fsSkipLeft); g.fsSkipTurn.clear(); g.fsSkipTurn.putAll(s.fsSkipTurn); g.bbTurn.clear(); g.bbTurn.putAll(s.bbTurn); g.fsSkippedTurn.clear(); g.fsSkippedTurn.putAll(s.fsSkippedTurn);
     g.standing.clear(); for (Map.Entry<Side, TreeMap<String, String>> e : s.standing.entrySet()) g.standing.put(e.getKey(), new TreeMap<>(e.getValue()));
     // procs: none (checked above); history, log, logMsgs, logMark, rolls, chainHeads: left empty (a record, not state the rules read)
     g.board.copyFieldWorks(s.board);
