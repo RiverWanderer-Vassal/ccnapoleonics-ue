@@ -2322,6 +2322,24 @@ public final class GamePanel extends JPanel {
           String base = promptText.getText(); if (base.startsWith("<html>")) base = base.substring(6).replace("</html>", "");
           promptText.setText("<html>" + base + "<br><b>" + I18n.t("ui.panel.iflStill", I18n.text().tactician(Tactician.INFANTRY_FORWARD_LEADER), I18n.piece(g, jm)) + "</b></html>");
         }
+        // an ordered unit in square that may leave it: said, with a button (#183, #184, Marc, Alentejo [t22.5.377]: "I didnt
+        // want to move them but did want to come out of square ... i couldnt see any way"). The rules leave it to the player
+        // (rule book, "Coming out of Square": it may come out; in square it may still battle), so it stays in square unless
+        // taken out; a click on it in the battlefield does the same.
+        if (mine && board.selected == null) {
+          List<Piece> sq = squaresToLeave(g, d);
+          if (!sq.isEmpty()) {
+            String base = promptText.getText(); if (base.startsWith("<html>")) base = base.substring(6).replace("</html>", "");
+            String names = sq.size() == 1 ? I18n.piece(g, sq.get(0)) : I18n.t("ui.panel.squareLeaveN", sq.size());
+            if (!base.isEmpty() && !base.matches("(?s).*[.!?:。！？]\\s*$")) base += ".";   // its own sentence when the bar runs the lines on
+            promptText.setText("<html>" + base + "<br>" + I18n.t(sq.size() == 1 ? "ui.panel.squareLeave" : "ui.panel.squareLeaveMany", names) + "</html>");
+            for (Piece q : sq) {
+              final int id = q.id;
+              JButton b = button(I18n.t("ui.panel.squareLeaveButton", I18n.piece(g, q)), () -> { board.commitPending(); board.selected = null; act(new Action(Action.Type.MOVE, String.valueOf(id), "unsquare")); }, ccue.ui.PromptKit.Role.OPTIONAL);
+              b.setToolTipText(Tip.wrap(I18n.t("ui.panel.squareLeaveTip")));
+            }
+          }
+        }
       }
         if (!c.isCic()) {   // a sub-commander reports that he has finished; his Commander in Chief ends the phase
           button(I18n.t("ui.panel.seatReady"), () -> { board.commitPending(); board.selected = null; act(new Action(Action.Type.SETTING, d.side.name(), "READY", c.mySeatName())); }, true);
@@ -2722,6 +2740,15 @@ public final class GamePanel extends JPanel {
     Graphics2D g = im.createGraphics(); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     BoardCanvas.paintDie(g, w / 2.0, h / 2.0, size, label); g.dispose();
     return new ImageIcon(im);
+  }
+  /** The ordered units in square this player may take out of square now, in the movement phase: not moved, no enemy
+   *  cavalry next to them (Game.mayLeaveSquare), in this player's command. */
+  List<Piece> squaresToLeave(Game g, Decision d) {
+    List<Piece> out = new ArrayList<>();
+    if (d == null || d.kind != Kind.MOVE) return out;
+    for (Piece p : g.pieces())
+      if (!p.gone && p.hex != null && p.side == d.side && p.inSquare() && p.ordered && p.moved == 0 && !p.moveDone && c.canActPiece(p) && g.mayLeaveSquare(p)) out.add(p);
+    return out;
   }
   JButton button(String s, Runnable r, boolean primary) { return button(s, r, primary ? ccue.ui.PromptKit.Role.GO : ccue.ui.PromptKit.Role.DECLINE); }
   /**

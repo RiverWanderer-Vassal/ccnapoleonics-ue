@@ -15,6 +15,17 @@ Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
   deck says the base deck opens it.
 - A battle whose army arrives later asks for that army's lesson too (Waterloo Epic: Iron Will for the Prussians).
 
+Next build - Leaving square without moving (vassal-module-issues #183, #184, Marc)
+- An ordered unit in square that may leave it is named in the movement prompt, with a "Take ... out of square" button:
+  it comes out (its Command card back to the hand) without moving, and may then move and battle normally. Left alone it
+  stays in square, as the rules allow (it may still battle from the square); a click on it still takes it out too.
+  (vassal-module-issues #183, #184, Marc, Alentejo; harness/SquareLeaveCheck)
+
+Next build - Tidy start-up (Mark, 24 Dec 2026)
+- At start-up the scenario browser (and the Start Screen) no longer shows for a moment with its text printed over
+  itself: it was laid out in the window's old size until the window was fitted to it. The page now waits behind a
+  plain background until the window has its size, then shows at once, laid out (at most 8 seconds).
+
 Next build - 12 Days asks for a game in their own channel (Mark, 24 Dec 2026)
 - "Anyone up for a game?" names where the ask goes: the #12-days-of-napoleonics channel of the Vassal Integration Services
   Discord server (Mark: "a 12 Days Test channel on the VIS would be better", then "call it #12-days-of-napoleonics"), in all 11 languages. The server picks the
