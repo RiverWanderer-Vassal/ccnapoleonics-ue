@@ -1,4 +1,5 @@
-Next build - Links the server can change (Mark, 24 Dec 2026)
+0.1.516 (24 Dec 2026) - Module trial opens the 12 Days channel
+* Links the server can change (Mark, 24 Dec 2026)
 - The 12 Days banner's "Module trial" link opens the 12 Days Discord channel (Mark: "maybe discord channel would be
   better ... 12 days channel ?"), like Find a game: Mark's invite to #12-days-of-napoleonics until it ends on 23 January
   2027, then the Vassal Integration Services server. It was the module's Vassal library page.
