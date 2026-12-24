@@ -4648,7 +4648,7 @@
  "setup.look.CUSTOM.text": "Choose each part yourself on the next pages: play style, automation, board help, show and sound, and how the units are drawn.",
  "setup.field.look": "How to play",
  "setup.boxes.head": "Which of these boxes do you own?",
- "setup.boxes.text": "GMT Games asks that at least one player in each game owns the boxes the battle uses. Battles against the computer, and battles you play on your own, are open when you own their boxes. Playing a person, either player's copy is enough.",
+ "setup.boxes.text": "GMT Games asks that at least one player in each game owns the boxes the battle uses. Battles against the computer, and battles you play on your own, are open when you own their boxes. Playing others, the players' boxes together are enough.",
  "setup.boxes.note": "Kept on this computer only. Change it any time with Quick setup… on the Start Screen. Lessons are open to everyone.",
  "setup.boxes.step": "GMT's requirement for Vassal play",
  "setup.boxes.title": "Your GMT boxes",
@@ -4865,12 +4865,12 @@
  "cardmark.CALL_FORWARD_RESERVES": "a hex adjacent to a friendly Leader",
  "ui.boxes.lockTitle": "Your GMT boxes",
  "ui.boxes.lockIntro": "Playing this battle on your own or against Bernabotte needs these boxes, which you haven't said you own:",
- "ui.boxes.lockPerson": "Against another player it's open: either player's copy is enough. The lessons are open to everyone.",
+ "ui.boxes.lockPerson": "Against another player it's open: the players' boxes together are enough. The lessons are open to everyone.",
  "ui.boxes.find": "Find a copy…",
  "ui.boxes.change": "Change my boxes…",
  "ui.boxes.close": "Close",
  "ui.boxes.noteAlpha": "Saved on our server with your Discord sign-in, so it follows you to any computer. During the 12 Days you can change it until the end of Christmas Day (25 December, 23:59 by this computer's clock); after that it stays as it is until Twelfth Night. Lessons are open to everyone.",
-  "ui.boxes.textAlpha": "GMT Games asks that at least one player in each game owns the boxes the battle uses. Please answer accurately: it keeps this project within GMT's requirements.\n• Playing with others: any battle is open if one of you owns its boxes.\n• On your own or against Bernabotte: a battle is open if you own its boxes.\n• Own the Base Game? You'll have a battle to play on each of the 12 Days.",
+  "ui.boxes.textAlpha": "GMT Games asks that at least one player in each game owns the boxes the battle uses. Please answer accurately: it keeps this project within GMT's requirements.\n• Playing with others: any battle is open if, between you, the players own its boxes.\n• On your own or against Bernabotte: a battle is open if you own its boxes.\n• Own the Base Game? You'll have a battle to play on each of the 12 Days.",
  "ui.boxes.noteFixed": "Kept by the games server with your Discord sign-in. For the 12 Days your answer stays as you gave it by the end of Christmas Day; you can change it again afterwards. Lessons are open to everyone.",
  "ui.boxes.asNew": "Test copy: treat this computer as a new player's for the GMT boxes"
 }
