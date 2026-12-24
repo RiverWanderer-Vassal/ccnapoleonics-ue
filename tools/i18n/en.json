@@ -4650,7 +4650,7 @@
  "setup.boxes.head": "Which of these boxes do you own?",
  "setup.boxes.text": "GMT Games asks that at least one player in each game owns the boxes the battle uses. Battles against the computer, and battles you play on your own, are open when you own their boxes. Playing a person, either player's copy is enough.",
  "setup.boxes.note": "Kept on this computer only. Change it any time with Quick setup… on the Start Screen. Lessons are open to everyone.",
- "setup.boxes.step": "One new question",
+ "setup.boxes.step": "GMT's requirement for Vassal play",
  "setup.boxes.title": "Your GMT boxes",
  "setup.boxes.save": "Save",
  "setup.field.owned": "Boxes you own",
