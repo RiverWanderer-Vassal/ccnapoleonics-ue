@@ -639,7 +639,12 @@ final class Orders {
     if (g.effective.isTakeCommand() && g.option(Game.TC_1110) && g.tcLeader != null && p.isLeader() && g.unitAt(p.hex) != null && g.unitAt(p.hex).side == p.side) p.detachOrdered = true;   // a Leader in the chain with a unit: ordered to detach (TC_1110)
     if (g.effective.isTakeCommand()) { tcOrdered(g, p); return; }
     if (p.isLeader() && g.unitAt(p.hex) != null) p.detachOrdered = true;
-    if ("unsquare".equals(a.arg(1))) {
+    if ("unsquare".equals(a.arg(1)) && g.option(Game.SQ_DEFER)) {   // marked to come out of square at the start of movement (in the movement phase, a spare order: at once)
+      if (!p.inSquare()) throw g.err("err.notInSquare");
+      if (g.adjacentEnemyCavalry(p.hex, p.side)) throw g.err("err.cavalryAdjacentSquare");
+      if (g.phase == Game.Phase.ORDER) { g.marks.put(Game.SQOUT + p.id, 1); g.log("log.sqOutPending", Msg.p(p)); }
+      else g.outOfSquareDeferred(p);
+    } else if ("unsquare".equals(a.arg(1))) {
       if (!p.inSquare()) throw g.err("err.notInSquare");
       if (g.adjacentEnemyCavalry(p.hex, p.side)) throw g.err("err.cavalryAdjacentSquare");
       g.returnSquareCard(p);
@@ -649,6 +654,7 @@ final class Orders {
   /** Take one piece's order back. */
   static void unorderOne(Game g, Piece p) {
     p.ordered = false; p.detachOrdered = false;
+    if (g.option(Game.SQ_DEFER)) g.squareBackIn(p);   // out of square by its order (or to be): in square again
     if (p.squareSlot < 0) p.squareSlot = -p.squareSlot; // undo a pending un-square
     if (g.effective.isTakeCommand()) { tcUnordered(g, p); if (g.option(Game.TC_1115)) tcToLeader(g, p); }
   }

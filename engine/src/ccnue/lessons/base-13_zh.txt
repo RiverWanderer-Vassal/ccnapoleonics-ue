@@ -33,11 +33,11 @@ bc344f2b: 你的骑兵已退出步兵的攻击范围，准备重返战斗。
 # say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
 af53b0a9: 现在轮到你了。看看你的方阵和骑兵：将鼠标悬停在它们上面，查看它们可以做什么。准备好后按“完成”。
 
-# say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
-097b7d3d: 在你自己的回合，已受命的方阵部队在<b>移动阶段</b>解除方阵，即使它不
+# say: On your own turn an ordered unit in square leaves it as soon as you move it. One that does not move is asked about
+576f1d3b: 在你自己的回合，已受命的方阵部队一移动就解除方阵。对于不移动的部队，
 
-# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
-db36551b: 移动也可以：按<b>结束移动</b>旁的<b>解除…的方阵</b>按钮，或点击该部队。它的卡牌回到
+# say: when you press <b>Finish movement</b>: take it out of square, or keep it in square, where it may still battle. Its card
+d4b9fe2e: 你按<b>结束移动</b>时会询问：解除方阵，还是保持方阵（仍可战斗）。它的卡牌
 
-# say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
-1f9fd168: 你的手牌。保持方阵则不能移动，但仍可战斗；敌方骑兵与它相邻时，不能解除方阵。
+# say: goes back to your hand once combat begins; while enemy cavalry is next to it, it cannot come out.
+c9934a90: 在战斗开始时回到你的手牌；敌方骑兵与它相邻时，不能解除方阵。

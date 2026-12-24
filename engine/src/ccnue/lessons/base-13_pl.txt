@@ -33,11 +33,11 @@ bc344f2b: Twoja kawaleria jest znów poza zasięgiem piechoty, gotowa wrócić d
 # say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
 af53b0a9: Teraz twoja tura. Spójrz na swój czworobok i kawalerię: najedź na nie, by zobaczyć, co mogą zrobić. Na koniec naciśnij Zakończ.
 
-# say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
-097b7d3d: W swojej turze jednostka z rozkazem w czworoboku wychodzi z niego w <b>fazie ruchu</b>, nawet jeśli się nie
+# say: On your own turn an ordered unit in square leaves it as soon as you move it. One that does not move is asked about
+576f1d3b: W swojej turze jednostka z rozkazem w czworoboku wychodzi z niego, gdy tylko ją ruszysz. O jednostkę, która się nie rusza, moduł pyta,
 
-# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
-db36551b: rusza: naciśnij jej przycisk <b>Wyprowadź … z czworoboku</b> obok <b>Zakończ ruch</b> albo kliknij jednostkę. Jej karta wraca na
+# say: when you press <b>Finish movement</b>: take it out of square, or keep it in square, where it may still battle. Its card
+d4b9fe2e: gdy naciśniesz <b>Zakończ ruch</b>: wyprowadzić ją z czworoboku czy zostawić w nim, gdzie nadal może walczyć. Jej karta
 
-# say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
-1f9fd168: twoją rękę. Pozostawiona w czworoboku nie może się ruszać, ale może walczyć; dopóki obok stoi wroga kawaleria, nie może z niego wyjść.
+# say: goes back to your hand once combat begins; while enemy cavalry is next to it, it cannot come out.
+c9934a90: wraca na twoją rękę, gdy zacznie się walka; dopóki obok stoi wroga kawaleria, nie może z niego wyjść.

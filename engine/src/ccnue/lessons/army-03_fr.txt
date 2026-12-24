@@ -36,8 +36,8 @@ cf0d4120: Jouez la charge : le module ne demande que le nécessaire, par exemple
 # say: ordering</b>.
 77fb2169: terminés</b>.
 
-# say: An ordered unit leaves square in the movement phase (its <b>Take … out of square</b> button, or a click on it), and its counter goes back. But not while
-7f7cc3a7: Une unité ayant reçu un ordre quitte le carré pendant la phase de mouvement (son bouton <b>Faire sortir … du carré</b>, ou un clic dessus), et son pion revient. Mais pas tant que
+# say: An ordered unit leaves square in the movement phase (as it moves, or as you finish movement), and its counter goes back. But not while
+0ff0c784: Une unité ayant reçu un ordre quitte le carré pendant la phase de mouvement (en se déplaçant, ou quand vous terminez le mouvement), et son pion revient. Mais pas tant que
 
 # say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
 cc926402: de la cavalerie ennemie lui est adjacente : cliquez dessus, et le module vous le dit. Appuyez sur <b>Terminer le mouvement</b>, puis laissez le carré

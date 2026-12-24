@@ -36,8 +36,8 @@ cf0d4120: Resuelve la carga: el módulo solo te pregunta lo imprescindible, como
 # say: ordering</b>.
 77fb2169: órdenes</b>.
 
-# say: An ordered unit leaves square in the movement phase (its <b>Take … out of square</b> button, or a click on it), and its counter goes back. But not while
-7f7cc3a7: Una unidad con orden deshace el cuadro en la fase de movimiento (con su botón <b>Deshacer el cuadro de …</b> o haciendo clic en ella), y su ficha vuelve. Pero no mientras
+# say: An ordered unit leaves square in the movement phase (as it moves, or as you finish movement), and its counter goes back. But not while
+0ff0c784: Una unidad con orden deshace el cuadro en la fase de movimiento (al moverse, o al terminar tú el movimiento), y su ficha vuelve. Pero no mientras
 
 # say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
 cc926402: haya caballería enemiga adyacente: haz clic en ella y el módulo te lo indica. Pulsa <b>Terminar movimiento</b> y luego deja que el cuadro

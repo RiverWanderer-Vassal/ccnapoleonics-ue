@@ -75,6 +75,7 @@ final class Versions {
     OPTION.put("MANUAL_ALL", "0.1.160");     // Manual for both sides together   // not room to retreat in full: the free flags ignored first     // the combat Tactician cards count for one battle // Leader Orders a Fall Back: dice and hits first, then the fall back   // Leader Bonus Orders while ordering, until movement starts      // no Take Ground out of terrain that stopped the unit's move  // Capable Tactician may take the other Capable Tactician card
     OPTION.put("BLOCKED_IGNORE", "0.1.157"); // no room to retreat: every flag it may ignore, without asking
     OPTION.put("HTL_NEEDED", "0.1.156"); // Hold the Line Leader offered only when it would save a flag
+    OPTION.put("SQ_DEFER", "0.1.513");   // a square's card back to the hand only once combat begins (Mark, 24 Dec 2026)
     OPTION.put("SQ_1115", "0.1.153");    // leaving square in the movement phase    // Take Command: an order taken back goes to the Leader
     OVERRIDE.put("MANUAL", "0.1.146");   // Manual mode (#282)
     OVERRIDE.put("ROLL", "0.1.146");     // Manual: dice rolled by hand (#282 stage 2)

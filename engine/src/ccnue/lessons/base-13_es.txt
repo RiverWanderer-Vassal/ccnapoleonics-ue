@@ -33,11 +33,11 @@ bc344f2b: Tu caballería vuelve a estar fuera del alcance de la infantería, lis
 # say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
 af53b0a9: Ahora es tu turno. Mira tu cuadro y tu caballería: pasa el ratón sobre ellos para ver qué pueden hacer. Pulsa Terminar cuando estés listo.
 
-# say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
-097b7d3d: En tu propio turno, una unidad con orden en cuadro deshace el cuadro en la <b>fase de movimiento</b>, aunque no
+# say: On your own turn an ordered unit in square leaves it as soon as you move it. One that does not move is asked about
+576f1d3b: En tu propio turno, una unidad con orden en cuadro lo deshace en cuanto la mueves. Por una que no se mueve se te pregunta
 
-# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
-db36551b: se mueva: pulsa su botón <b>Deshacer el cuadro de …</b> junto a <b>Terminar movimiento</b>, o haz clic en la unidad. Su carta vuelve a
+# say: when you press <b>Finish movement</b>: take it out of square, or keep it in square, where it may still battle. Its card
+d4b9fe2e: al pulsar <b>Terminar movimiento</b>: deshacer el cuadro o mantenerlo, y en cuadro aún puede combatir. Su carta
 
-# say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
-1f9fd168: tu mano. Si sigue en cuadro no puede moverse, pero sí combatir; mientras haya caballería enemiga adyacente, no puede deshacerlo.
+# say: goes back to your hand once combat begins; while enemy cavalry is next to it, it cannot come out.
+c9934a90: vuelve a tu mano en cuanto empieza el combate; mientras haya caballería enemiga adyacente, no puede deshacerlo.

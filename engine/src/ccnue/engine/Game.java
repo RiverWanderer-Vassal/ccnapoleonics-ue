@@ -445,7 +445,7 @@ public final class Game {
   public void start(Set<String> options) { apply(startAction(options)); }
   /** The action that starts a game with these options (the host may give it a seed before applying it). */
   public static Action startAction(Set<String> options) {
-    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SCEN_1214); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); o.add(Epic.GU_ORDERS_ONLY); o.add(Epic.GU_FIRST); o.add(Epic.ONE_PASS); o.add(Epic.ONE_PASS_ALL); o.add(SQ_SPARE); o.add(Epic.CA_END); o.add(SQ_AUTO); o.add(FACES_WITHDRAWN); }   // rule handling that changed: new games use the new way, saved games replay as they were
+    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SCEN_1214); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); o.add(Epic.GU_ORDERS_ONLY); o.add(Epic.GU_FIRST); o.add(Epic.ONE_PASS); o.add(Epic.ONE_PASS_ALL); o.add(SQ_SPARE); o.add(Epic.CA_END); o.add(SQ_AUTO); o.add(FACES_WITHDRAWN); o.add(SQ_DEFER); }   // rule handling that changed: new games use the new way, saved games replay as they were
     List<String> a = new ArrayList<>(); a.add("START"); a.addAll(o);
     return new Action(Action.Type.CONCEDE, a.toArray(new String[0]));
   }
@@ -1020,7 +1020,7 @@ public final class Game {
    * replay as they were played. Options that only act at the start of a game do nothing once it has begun.
    */
   public static final List<String> UPGRADABLE = Collections.unmodifiableList(Arrays.asList(Tactics.TAC_TIMING, Tactics.TAC_TIMING2, Tactics.CFR_HEXES,
-      Combat.FALLBACK_STAY, Combat.FW_HALT, Tactics.CT_LAST, Combat.SQUARE_KEEPS_CARD, "ICONIC", "OBJ_HELD_START", Epic.ELAN_FIRST, "GU_ROLL", Combat.ROCKETS, Orders.ELAN_WILD, Combat.RU_MI_DOWN, Combat.CARDS_2611, Game.CA_COPY, Combat.LEADER_ONE, Combat.FW_TERRAIN, Overrides.PLACE_MOVES, Tactics.LIS_MOVE, Game.SHAKEDOWN_1110, Game.RULES_1110B, Game.SHAKEDOWN_1110C, Game.TC_1110, Game.ANSWERS_1110, Game.ANSWERS_1110B, Game.SCEN_1110, Game.IW_PRUSSIAN, Game.SCEN_1113, Game.SCEN_1114, Game.SCEN_1115, Game.SCEN_1116, Game.SCEN_1117, Game.SCEN_1118, Game.SCEN_1123, Game.SCEN_1123B, Game.SCEN_1123C, Game.FIX_1111, Game.FIX_1111B, Game.IFL_ENGINE, Game.IFL_HOLD, Game.FIX_1111C, Game.ANSWERS_1112, Game.VB_REOCCUPY, Game.TC_1115, Game.SQ_1115, Game.HTL_NEEDED, Game.FALLBACK_ONCE, Game.BLOCKED_IGNORE, Game.CT_OTHER_COPY, Game.STOP_HALT, Game.LBO_ORDERING, Game.FALLBACK_AFTER, Game.ONE_BATTLE, Game.SHORT_IGNORE, Game.MANUAL_ALL, Game.REACT_FIT, Game.SQ_FH, Game.TC_REVERT, Game.TAC_ENABLES, Game.MR_ANY_ORDER, Game.MANUAL_TOOLS, Game.MAJ_MORE, Game.CFR_ONE_LEADER, Game.TC_CHOICE, Game.OWN_STRENGTH, Game.REVIEW_1118, Game.FW_OUT, Game.FW_FRONT, Game.ROLL_FIRST, Game.GAR_FLAGS, Game.GAR_RETREAT, Game.LBO_CONVERT, Game.BB_NOCONFIRM, Game.ARR_FIRSTHEX, Game.IMP_KEEP, Game.ARR_MOVED, Epic.ELAN_FIRST_CA, GrandBattle.LEADERSHIP_SEC, Game.IIL_GROUND, Game.IIL_LIGHT, Epic.GU_ORDERS_ONLY, Epic.GU_FIRST, Epic.ONE_PASS, Epic.ONE_PASS_ALL, Game.SQ_SPARE, Epic.CA_END, Game.SQ_AUTO));
+      Combat.FALLBACK_STAY, Combat.FW_HALT, Tactics.CT_LAST, Combat.SQUARE_KEEPS_CARD, "ICONIC", "OBJ_HELD_START", Epic.ELAN_FIRST, "GU_ROLL", Combat.ROCKETS, Orders.ELAN_WILD, Combat.RU_MI_DOWN, Combat.CARDS_2611, Game.CA_COPY, Combat.LEADER_ONE, Combat.FW_TERRAIN, Overrides.PLACE_MOVES, Tactics.LIS_MOVE, Game.SHAKEDOWN_1110, Game.RULES_1110B, Game.SHAKEDOWN_1110C, Game.TC_1110, Game.ANSWERS_1110, Game.ANSWERS_1110B, Game.SCEN_1110, Game.IW_PRUSSIAN, Game.SCEN_1113, Game.SCEN_1114, Game.SCEN_1115, Game.SCEN_1116, Game.SCEN_1117, Game.SCEN_1118, Game.SCEN_1123, Game.SCEN_1123B, Game.SCEN_1123C, Game.FIX_1111, Game.FIX_1111B, Game.IFL_ENGINE, Game.IFL_HOLD, Game.FIX_1111C, Game.ANSWERS_1112, Game.VB_REOCCUPY, Game.TC_1115, Game.SQ_1115, Game.HTL_NEEDED, Game.FALLBACK_ONCE, Game.BLOCKED_IGNORE, Game.CT_OTHER_COPY, Game.STOP_HALT, Game.LBO_ORDERING, Game.FALLBACK_AFTER, Game.ONE_BATTLE, Game.SHORT_IGNORE, Game.MANUAL_ALL, Game.REACT_FIT, Game.SQ_FH, Game.TC_REVERT, Game.TAC_ENABLES, Game.MR_ANY_ORDER, Game.MANUAL_TOOLS, Game.MAJ_MORE, Game.CFR_ONE_LEADER, Game.TC_CHOICE, Game.OWN_STRENGTH, Game.REVIEW_1118, Game.FW_OUT, Game.FW_FRONT, Game.ROLL_FIRST, Game.GAR_FLAGS, Game.GAR_RETREAT, Game.LBO_CONVERT, Game.BB_NOCONFIRM, Game.ARR_FIRSTHEX, Game.IMP_KEEP, Game.ARR_MOVED, Epic.ELAN_FIRST_CA, GrandBattle.LEADERSHIP_SEC, Game.IIL_GROUND, Game.IIL_LIGHT, Epic.GU_ORDERS_ONLY, Epic.GU_FIRST, Epic.ONE_PASS, Epic.ONE_PASS_ALL, Game.SQ_SPARE, Epic.CA_END, Game.SQ_AUTO, Game.SQ_DEFER));
   /** The newer rule handling this game does not have yet (empty for games started on the current version). */
   public List<String> missingUpgrades() { List<String> l = new ArrayList<>(); if (turn > 0) for (String o : UPGRADABLE) if (!options.contains(o)) l.add(o); return l; }
   /** Tactician cards played in place (the UI's hand): see Tactics.inPlace / inPlaceWindow. */
@@ -1387,6 +1387,7 @@ public final class Game {
         need(a.type == Action.Type.ATTACK, "err.battleOrFinish");
         List<Integer> cac = new ArrayList<>();
         for (int i = 2; i < a.args.size(); i++) cac.add(Integer.parseInt(a.args.get(i)));
+        squareCardsBack();   // SQ_DEFER: the first combat: out-of-square cards go back to the hand
         Combat.declare(this, piece(a.intArg(0)), Board.parse(a.arg(1)), cac);
         break;
       default: throw new IllegalArgumentException("Unexpected action " + a);
@@ -1932,6 +1933,7 @@ public final class Game {
   boolean overrideHold;
 
   void beginMovement() {
+    if (option(SQ_DEFER)) squaresOutAtMovement();   // the squares ordered out (ORDER|id|unsquare) come out as movement starts
     if (Epic.ordersDone(this)) return;
     if (Breakthrough.offer(this)) return;   // the Breakthrough maps' "on the move" orders
     seatIdx = 0;
@@ -1994,6 +1996,7 @@ public final class Game {
   boolean endHeld;
   void endTurn() {
     overrideHold = false;
+    squareCardsBack();   // SQ_DEFER: a turn with no combat: the cards go back as it ends
     if (option(HOLD_END) && !endHeld && phase != Phase.OVER) { Proc p = new HoldEndProc(); procs.clear(); push(p); decision = p.run(this); return; }
     if (!tacEndDone && phase != Phase.OVER) {
       tacEndDone = true; procs.clear(); phase = Phase.END;
@@ -2213,6 +2216,19 @@ public final class Game {
   /** Leaving square is a move (Mark, 15 Nov 2026): an ordered unit in square that may leave it is offered in the movement
    *  phase (a click takes it out, MOVE|id|unsquare), so that phase is not skipped for it. Games from 0.1.153. */
   public static final String SQ_1115 = "SQ_1115";
+  /**
+   * Leaving square as Mark set out (24 Dec 2026, after #183/#184: "the actual card recovery should [be done] only at the
+   * end of movement, once the first combat occurs"; "movement will auto take the unit out of square, it's a unit that
+   * isn't moved that will need checking"): an ordered unit leaves square in the movement phase (MOVE|id|unsquare: by
+   * moving it, or, for one that does not move, when movement is finished), and its Command card stays on the Square
+   * Track until the first combat of the turn (else the end of the turn); only then does it return to the hand. Until
+   * then Back, Reset or a spare order taken back (LATE_ORDERS) put the unit back in square with nothing to undo in the
+   * hand. ORDER|id|unsquare (the computer players) marks it to come out as movement starts. Logged: out of square with
+   * the card still on the track, card back, cancelled. New games, and games in progress from a turn's start (UPGRADABLE).
+   */
+  public static final String SQ_DEFER = "SQ_DEFER";
+  /** marks: SQOUT:id = to come out of square at the start of movement; SQBACK:id = out of square, its card (slot) still on the track. */
+  static final String SQOUT = "SQOUT:", SQBACK = "SQBACK:";
   /** An ordered unit in square may leave it under Fire and Hold too (squareToLeave). */
   public static final String SQ_FH = "SQ_FH";
   /** Hasty Square on a spare square marker (Mark, 19 Dec 2026, Richard Borg's ruling): a Hasty Square never takes a place
@@ -2635,9 +2651,50 @@ public final class Game {
   void leaveSquare(Piece p) {
     need(p.side == active && p.ordered && p.inSquare() && p.moved == 0 && !p.moveDone, "err.notInSquare");
     need(!adjacentEnemyCavalry(p.hex, p.side), "err.cavalryAdjacentSquare");
+    if (option(SQ_DEFER)) { outOfSquareDeferred(p); return; }
     returnSquareCard(p);
     if (option(LATE_ORDERS)) marks.put("UNSQ:" + turn + ":" + p.id, 1);   // its order may no longer be taken back
     log("log.outOfSquare", Msg.p(p));
+  }
+  /** SQ_DEFER: p leaves square now; a Command card under it stays on the Square Track until {@link #squareCardsBack}. */
+  void outOfSquareDeferred(Piece p) {
+    marks.remove(SQOUT + p.id);
+    if (p.squareSlot >= 100 || Solo.cdg(this)) { returnSquareCard(p); log("log.outOfSquare", Msg.p(p)); return; }   // a counter, not a card (Battalion Mass, Hasty Square); CDG refills at once
+    marks.put(SQBACK + p.id, p.squareSlot); p.squareSlot = 0;
+    log("log.sqOutNow", Msg.p(p));
+  }
+  /** SQ_DEFER: is p to come out of square at the start of movement (ordered so, while ordering)? */
+  public boolean squareOutPending(Piece p) { return marks.containsKey(SQOUT + p.id); }
+  /** SQ_DEFER: is p out of square with its card still on the Square Track (back to the hand once combat begins)? */
+  public boolean squareCardPending(Piece p) { return marks.containsKey(SQBACK + p.id); }
+  /** SQ_DEFER: may p be marked, while ordering, to come out of square? */
+  public boolean mayOrderOutOfSquare(Piece p) {
+    return option(SQ_DEFER) && p != null && !p.isLeader() && p.hex != null && p.side == active && p.inSquare() && !adjacentEnemyCavalry(p.hex, p.side);
+  }
+  /** SQ_DEFER: the start of movement: every unit marked to come out of square does (none while enemy cavalry is next to it). */
+  void squaresOutAtMovement() {
+    for (Piece p : pieces) if (marks.containsKey(SQOUT + p.id)) {
+      marks.remove(SQOUT + p.id);
+      if (p.gone || !p.ordered || !p.inSquare()) continue;
+      if (adjacentEnemyCavalry(p.hex, p.side)) { log("log.sqOutBlocked", Msg.p(p)); continue; }
+      outOfSquareDeferred(p);
+    }
+  }
+  /** SQ_DEFER: a unit out of square whose order is taken back (or Keep in square) before its card went back: in square again. */
+  boolean squareBackIn(Piece p) {
+    if (marks.remove(SQOUT + p.id) != null) { log("log.sqOutCancelled", Msg.p(p)); return true; }
+    Integer slot = marks.remove(SQBACK + p.id);
+    if (slot == null) return false;
+    p.squareSlot = slot; log("log.sqOutCancelled", Msg.p(p)); return true;
+  }
+  /** SQ_DEFER: the first combat of the turn (or its end): the cards of the units that came out of square go back to the hand. */
+  void squareCardsBack() {
+    for (Piece p : pieces) {
+      Integer slot = marks.remove(SQBACK + p.id);
+      if (slot == null) continue;
+      p.squareSlot = slot; int keep = p.squareSlot; returnSquareCard(p);
+      if (keep > 0) log("log.sqCardBack", Msg.p(p));
+    }
   }
   public boolean adjacentEnemyCavalry(Hex h, Side s) { for (Hex n : board.neighbours(h)) { Piece u = unitAt(n); if (u != null && u.side != s && u.arm() == Arm.CAVALRY) return true; } return false; }
 

@@ -2322,22 +2322,32 @@ public final class GamePanel extends JPanel {
           String base = promptText.getText(); if (base.startsWith("<html>")) base = base.substring(6).replace("</html>", "");
           promptText.setText("<html>" + base + "<br><b>" + I18n.t("ui.panel.iflStill", I18n.text().tactician(Tactician.INFANTRY_FORWARD_LEADER), I18n.piece(g, jm)) + "</b></html>");
         }
-        // an ordered unit in square that may leave it: said, with a button (#183, #184, Marc, Alentejo [t22.5.377]: "I didnt
-        // want to move them but did want to come out of square ... i couldnt see any way"). The rules leave it to the player
-        // (rule book, "Coming out of Square": it may come out; in square it may still battle), so it stays in square unless
-        // taken out; a click on it in the battlefield does the same.
-        if (mine && board.selected == null) {
+        // an ordered unit in square that has not moved, as movement is finished (Mark, 24 Dec 2026, after #183/#184: "movement
+        // will auto take the unit out of square, it's a unit that isn't moved that will need checking"): Finish movement
+        // asks first, for each one that may leave (no enemy cavalry next to it): out of square, though it does not move,
+        // or kept in square, where it may still battle (rule book, "Coming out of Square"). Under SQ_DEFER its Command card
+        // stays on the Square Track until the first combat, so Back puts it in square again with nothing to undo.
+        if (mine && board.selected == null && squareAskAt == g.historySize()) {
           List<Piece> sq = squaresToLeave(g, d);
-          if (!sq.isEmpty()) {
-            String base = promptText.getText(); if (base.startsWith("<html>")) base = base.substring(6).replace("</html>", "");
+          if (sq.isEmpty()) squareAskAt = -1;
+          else {
             String names = sq.size() == 1 ? I18n.piece(g, sq.get(0)) : I18n.t("ui.panel.squareLeaveN", sq.size());
-            if (!base.isEmpty() && !base.matches("(?s).*[.!?:。！？]\\s*$")) base += ".";   // its own sentence when the bar runs the lines on
-            promptText.setText("<html>" + base + "<br>" + I18n.t(sq.size() == 1 ? "ui.panel.squareLeave" : "ui.panel.squareLeaveMany", names) + "</html>");
+            promptText.setText(I18n.t(sq.size() == 1 ? "ui.panel.squareAsk" : "ui.panel.squareAskMany", names));
             for (Piece q : sq) {
               final int id = q.id;
-              JButton b = button(I18n.t("ui.panel.squareLeaveButton", I18n.piece(g, q)), () -> { board.commitPending(); board.selected = null; act(new Action(Action.Type.MOVE, String.valueOf(id), "unsquare")); }, ccue.ui.PromptKit.Role.OPTIONAL);
+              JButton b = button(I18n.t("ui.panel.squareLeaveButton", I18n.piece(g, q)), () -> {
+                board.commitPending(); board.selected = null; act(new Action(Action.Type.MOVE, String.valueOf(id), "unsquare"));
+                Game ng = c.game(); Decision nd = ng.decision();
+                if (nd != null && nd.kind == Kind.MOVE && squaresToLeave(ng, nd).isEmpty()) { squareAskAt = -1; act(new Action(Action.Type.MOVES_DONE)); }   // the last one out: movement ends, as asked
+                else if (nd != null && nd.kind == Kind.MOVE) { squareAskAt = ng.historySize(); refresh(); }
+                else squareAskAt = -1;
+              }, ccue.ui.PromptKit.Role.OPTIONAL);
               b.setToolTipText(Tip.wrap(I18n.t("ui.panel.squareLeaveTip")));
             }
+            button(I18n.t(sq.size() == 1 ? "ui.panel.squareKeep" : "ui.panel.squareKeepMany"), () -> { squareAskAt = -1; Decision n = c.game().decision(); if (n != null && n.kind == Kind.MOVE) act(new Action(Action.Type.MOVES_DONE)); }, true)
+              .setToolTipText(Tip.wrap(I18n.t("ui.panel.squareKeepTip")));
+            button(I18n.t("ui.panel.cancel"), () -> { squareAskAt = -1; refresh(); }, false);
+            break;
           }
         }
       }
@@ -2349,7 +2359,10 @@ public final class GamePanel extends JPanel {
           // a lesson that is not ready to end movement says what it wants, and the move picked up stays undecided (the
           // Christmas Eve review, 20 Dec 2026: committing it first left the step with nothing to take back)
           if (!c.accepts(new Action(Action.Type.MOVES_DONE))) { act(new Action(Action.Type.MOVES_DONE)); return; }
-          board.commitPending(); board.selected = null; if (c.game().decision() != null && c.game().decision().kind == Kind.MOVE) act(new Action(Action.Type.MOVES_DONE)); }, true).setToolTipText(Tip.wrap(I18n.t("ui.panel.finishMovementTip")));
+          board.commitPending(); board.selected = null;
+          Game ng = c.game(); Decision nd = ng.decision();
+          if (nd != null && nd.kind == Kind.MOVE && !squaresToLeave(ng, nd).isEmpty()) { squareAskAt = ng.historySize(); refresh(); return; }   // an unmoved square: asked first
+          if (nd != null && nd.kind == Kind.MOVE) act(new Action(Action.Type.MOVES_DONE)); }, true).setToolTipText(Tip.wrap(I18n.t("ui.panel.finishMovementTip")));
         break;
       case COMBAT:
         if (board.pendingTarget != null && board.selected != null) {
@@ -2741,6 +2754,8 @@ public final class GamePanel extends JPanel {
     BoardCanvas.paintDie(g, w / 2.0, h / 2.0, size, label); g.dispose();
     return new ImageIcon(im);
   }
+  /** The history size at which Finish movement asked about the unmoved squares (-1: not asking); any other action ends the question. */
+  int squareAskAt = -1;
   /** The ordered units in square this player may take out of square now, in the movement phase: not moved, no enemy
    *  cavalry next to them (Game.mayLeaveSquare), in this player's command. */
   List<Piece> squaresToLeave(Game g, Decision d) {

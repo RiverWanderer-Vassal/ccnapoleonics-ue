@@ -1,3 +1,15 @@
+Next build - Leaving square as Mark set out (24 Dec 2026, after vassal-module-issues #183, #184)
+- Moving an ordered unit in square takes it out of square, as before. An ordered unit in square that has not moved is
+  asked about when Finish movement is pressed: "Take ... out of square" (it need not move) or "Keep in square" (it
+  may still battle), or Cancel to go on moving. None is asked about while enemy cavalry is next to it. This replaces
+  the "Take ... out of square" button that stood in the movement prompt (Mark: "it's a unit that isn't moved that will
+  need checking").
+- Its Command card stays on the Square Track until the first combat of the turn (or the turn's end when there is no
+  combat), then returns to the hand: until then Back, Reset or a spare order taken back put the unit back in square
+  with the hand untouched. The log says each step: out of square with its card still on the track, the card back in
+  the hand, back in square. New games, and games in progress from the start of a turn (SQ_DEFER); old logs replay as
+  they were played. The squares lessons (Squares, Retire and Reform; the Austrian Battalion Mass) say so, 11 languages.
+
 Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
 - Boxes before lessons (Mark: "if I take the lessons, my guess is that I still won't be able to play"): a battle your
   boxes don't cover shows the boxes window first, and the lessons are offered only for a battle you could then play.

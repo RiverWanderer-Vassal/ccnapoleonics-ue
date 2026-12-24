@@ -33,11 +33,11 @@ bc344f2b: Dit kavaleri er igen uden for infanteriets rækkevidde, klar til at ve
 # say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
 af53b0a9: Nu er det din tur. Se på din karré og dit kavaleri: hold musen over dem for at se, hvad de kan. Tryk på Afslut, når du er klar.
 
-# say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
-097b7d3d: I din egen tur kommer en beordret enhed i karré ud af karréen i <b>bevægelsesfasen</b>, også selv om den ikke
+# say: On your own turn an ordered unit in square leaves it as soon as you move it. One that does not move is asked about
+576f1d3b: I din egen tur forlader en beordret enhed i karré karréen, så snart du bevæger den. Om en, der ikke bevæger sig, bliver du spurgt,
 
-# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
-db36551b: bevæger sig: tryk på dens knap <b>Tag … ud af karré</b> ved siden af <b>Afslut bevægelse</b>, eller klik på enheden. Dens kort går tilbage til
+# say: when you press <b>Finish movement</b>: take it out of square, or keep it in square, where it may still battle. Its card
+d4b9fe2e: når du trykker på <b>Afslut bevægelse</b>: tag den ud af karré, eller lad den blive i karré, hvor den stadig kan kæmpe. Dens kort
 
-# say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
-1f9fd168: din hånd. Bliver den i karré, kan den ikke bevæge sig, men kan stadig kæmpe; mens fjendtligt kavaleri står ved siden af, kan den ikke komme ud.
+# say: goes back to your hand once combat begins; while enemy cavalry is next to it, it cannot come out.
+c9934a90: går tilbage til din hånd, når kampen begynder; mens fjendtligt kavaleri står ved siden af den, kan den ikke komme ud.

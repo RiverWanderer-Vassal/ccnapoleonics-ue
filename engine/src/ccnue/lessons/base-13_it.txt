@@ -33,11 +33,11 @@ bc344f2b: La tua cavalleria è di nuovo fuori portata della fanteria, pronta a t
 # say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
 af53b0a9: Ora è il tuo turno. Guarda il tuo quadrato e la tua cavalleria: passa il mouse su di essi per vedere cosa possono fare. Premi Fine quando sei pronto.
 
-# say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
-097b7d3d: Nel tuo turno un'unità attivata in quadrato esce dal quadrato nella <b>fase di movimento</b>, anche se non
+# say: On your own turn an ordered unit in square leaves it as soon as you move it. One that does not move is asked about
+576f1d3b: Nel tuo turno un'unità attivata in quadrato ne esce appena la muovi. Per una che non muove ti viene chiesto,
 
-# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
-db36551b: muove: premi il suo pulsante <b>Fai uscire … dal quadrato</b> accanto a <b>Termina il movimento</b>, o fai clic sull'unità. La sua carta torna nella
+# say: when you press <b>Finish movement</b>: take it out of square, or keep it in square, where it may still battle. Its card
+d4b9fe2e: quando premi <b>Termina il movimento</b>, se farla uscire dal quadrato o tenerla in quadrato, dove può ancora combattere. La sua carta
 
-# say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
-1f9fd168: tua mano. Lasciata in quadrato non può muovere, ma può ancora combattere; finché la cavalleria nemica le è adiacente, non può uscire.
+# say: goes back to your hand once combat begins; while enemy cavalry is next to it, it cannot come out.
+c9934a90: torna nella tua mano appena inizia il combattimento; finché la cavalleria nemica le è adiacente, non può uscire.

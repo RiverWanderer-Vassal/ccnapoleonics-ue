@@ -36,8 +36,8 @@ cf0d4120: 完成这次冲锋：模块只会询问必要的操作，比如点击�
 # say: ordering</b>.
 77fb2169: 命令</b>。
 
-# say: An ordered unit leaves square in the movement phase (its <b>Take … out of square</b> button, or a click on it), and its counter goes back. But not while
-7f7cc3a7: 已受命的部队在移动阶段解除方阵（用它的<b>解除…的方阵</b>按钮，或点击它），标记也会回来。但敌方骑兵与它相邻时
+# say: An ordered unit leaves square in the movement phase (as it moves, or as you finish movement), and its counter goes back. But not while
+0ff0c784: 已受命的部队在移动阶段解除方阵（移动时，或你结束移动时），标记也会回来。但敌方骑兵与它相邻时
 
 # say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
 cc926402: 不行：点击它，模块会告诉你。按<b>结束移动</b>，然后让方阵

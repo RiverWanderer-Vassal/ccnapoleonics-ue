@@ -232,7 +232,7 @@ public final class EngineTest {
     if (cards != 70 && g.phase() != Game.Phase.OVER) throw new IllegalStateException("card count " + cards + " phase " + g.phase() + " " + g.decision().kind);
     for (Side s : Side.values()) {
       int sq = 0; for (Card c : g.squareTrack(s)) if (c != null) sq++;
-      int ps = 0; for (Piece p : g.pieces()) if (p.side == s && !p.gone && p.inSquare()) ps++;
+      int ps = 0; for (Piece p : g.pieces()) if (p.side == s && (!p.gone && p.inSquare() || g.squareCardPending(p))) ps++;   // SQ_DEFER: out of square, its card still on the track until combat begins
       if (sq != ps) throw new IllegalStateException("square track mismatch");
     }
   }
