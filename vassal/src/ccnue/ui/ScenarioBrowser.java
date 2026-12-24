@@ -891,7 +891,9 @@ public final class ScenarioBrowser extends JPanel {
     split.setResizeWeight(1.0); split.setOneTouchExpandable(true); split.setBorder(null); split.setOpaque(false); split.setDividerSize(8);
     right.add(split, BorderLayout.CENTER);
     heading.setVerticalAlignment(SwingConstants.TOP); right.add(heading, BorderLayout.NORTH);
-    online.addActionListener(e -> { String[] c = selected == null ? null : selected.catalogue(); if (c != null && !c[2].isEmpty()) try { java.awt.Desktop.getDesktop().browse(new java.net.URI(c[2])); } catch (Exception ex) { } });
+    // the page of the battle on show, a 12 Days battle not open yet too (Mark, 24 Dec 2026: "clicking on ccn .net does
+    // nothing": the button stayed lit on a locked battle, with nothing to open); opened off the Swing thread
+    online.addActionListener(e -> { String u = onlineUrl; if (u != null) openPage(u); });
     // under the battlefield: its tour, the battle notes (with the history) and the scenario's page online
     tourButton.addActionListener(e -> startTour(Tour.OBJECTIVES, e)); tutorialButton.addActionListener(e -> startTour(Tour.TUTORIAL, e));
     unitsTour.addActionListener(e -> startTour(Tour.UNITS, e)); leadersTour.addActionListener(e -> startTour(Tour.LEADERS, e)); terrainTour.addActionListener(e -> startTour(Tour.TERRAIN, e));
@@ -2015,6 +2017,21 @@ public final class ScenarioBrowser extends JPanel {
     if (!vassalLogoTried) { vassalLogoTried = true; try { java.net.URL u = ScenarioBrowser.class.getClassLoader().getResource("images/VASSAL-256x256.png"); if (u != null) vassalLogo = javax.imageio.ImageIO.read(u); } catch (Exception e) { vassalLogo = null; } }
     return vassalLogo;
   }
+  /** The commandsandcolors.net page the logo button opens, or null (the button greyed). */
+  String onlineUrl;
+  /** The logo button for the scenario {@code code}: its page in the catalogue, else greyed. */
+  void setOnline(String code) {
+    String[] c = ccnue.engine.Scenario.catalogue(code);
+    onlineUrl = c != null && c.length > 2 && !c[2].isEmpty() ? c[2] : null;
+    online.setEnabled(onlineUrl != null);
+  }
+  /** Opens a web page in the player's browser, off the Swing thread; a failure shows the address to copy, never silent. */
+  void openPage(String u) {
+    new Thread(() -> {
+      try { java.awt.Desktop.getDesktop().browse(new java.net.URI(u)); }
+      catch (Exception ex) { SwingUtilities.invokeLater(() -> { JTextField f = new JTextField(u, 40); f.setEditable(false); JOptionPane.showMessageDialog(this, f, I18n.t("ui.notes.online"), JOptionPane.INFORMATION_MESSAGE); }); }
+    }, "ccnue-scenario-page").start();
+  }
   /** A small button with commandsandcolors.net's own logo (white on the screen's ink), not GMT's art. */
   static final class LogoButton extends JButton {
     LogoButton() {
@@ -2264,7 +2281,7 @@ public final class ScenarioBrowser extends JPanel {
   JPanel ob;
   /** A 12 days battle not open yet: its name, date and the day it opens on the preview; nothing to start or tour. */
   void selectLocked(Locked lk) {
-    selected = null; if (tourStep >= 0) tour(-1); ob.setVisible(false);
+    selected = null; if (tourStep >= 0) tour(-1); ob.setVisible(false); setOnline(lk.code);
     // nothing on the card answers the pointer (Mark, 20 Dec 2026: "let's also not have mouseover working through the
     // green screen"): no hover cards of the battle shown before, no map buttons
     preview.probe = null; preview.hoverHex = null; previewGame = null; Magnifier.hide(); mapButtons.setVisible(false);
@@ -2429,7 +2446,7 @@ public final class ScenarioBrowser extends JPanel {
     // scenario opens on GMT's setup sheet with its pieces on it, drawn as blocks, whatever the last one was left on
     view = 1; preview.sheet = true; listOn = false; terrainOnly = false; previewFigures = false; Magnifier.hide();
     listZoom.setVisible(false); mapButtons.setVisible(true); mapButtons.repaint();
-    String[] cat = s.catalogue(); online.setEnabled(cat != null && !cat[2].isEmpty());
+    setOnline(s.code);
     // a scenario fixed to the base (blue) deck (Mark, 8 Nov 2026: GG00 The Lost Battle): that deck, no GMT expansion rules,
     // no Community options; any other scenario brings the defaults back
     if (s.baseDeckOnly) {

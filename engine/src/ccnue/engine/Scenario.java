@@ -1319,10 +1319,12 @@ public final class Scenario {
    * null. Fields: code, title, url, games, top%, bottom%, avgVpTop, avgVpBottom, author, box, category, armies(;),
    * tags(;), v5 set, v5 period, v5 type, historical winner, last game.
    */
-  public String[] catalogue() {
-    Map<String, String[]> c = catalogueAll();
+  public String[] catalogue() { return catalogue(code); }
+  /** The catalogue entry for a scenario code (also a 12 Days battle not open yet, known only by its code), or null. */
+  public static String[] catalogue(String code) {
+    if (code == null) return null;
     String k = code.matches("[A-Z]\\d{3}") ? code.substring(1) : code;   // B001 -> 001, S101 -> 101; EPIC01 as is
-    return c.get(k);
+    return catalogueAll().get(k);
   }
   private static Map<String, String[]> catalogue;
   public static synchronized Map<String, String[]> catalogueAll() {
