@@ -642,6 +642,11 @@ public final class Combat {
     return null;
   }
   /** The side's standing instruction: no reaction cards (so no pause for them either). */
+  /**
+   * A hidden reaction (First Strike and the like) not offered because of the side's own "don't ask" choice: noted for this
+   * turn, so that side's player can be told and offered the choice back (Marc, #188). Never logged: it says nothing of a hand.
+   */
+  static void fsSkipped(Game g, Side s) { if (g.skippingFirstStrike(s)) g.fsSkippedTurn.put(s, g.turn); }
   static boolean noCards(Game g, Side s) { return "NEVER".equals(g.standing(s, "CARDS")); }
   static boolean strikesFirst(String r) {
     return r.equals("FIRST_STRIKE") || r.startsWith("TAC:FIRST_STRIKE") || r.startsWith("TAC:INFANTRY_COMBAT_FIRST") || r.startsWith("TAC:ARTILLERY_CANISTER")
@@ -893,7 +898,7 @@ public final class Combat {
         List<String> r = g.option(Game.SHAKEDOWN_1110) && rawDice(g, a) > 2 ? smokeOptions(g, a, def) : new ArrayList<>();
         if (noCards(g, def.side)) r.clear();   // a standing instruction: no reaction cards (fix 6)
         boolean skip = !confirm && g.option(REACT_PAUSE) && (g.skippingFirstStrike(def.side) || noCards(g, def.side));   // the player's standing choice: no pauses
-        if (skip) { r.clear(); if (g.fsSkip.getOrDefault(def.side, 0) == 1) g.fsSkipLeft.merge(def.side, -1, Integer::sum); }
+        if (skip) { fsSkipped(g, def.side); r.clear(); if (g.fsSkip.getOrDefault(def.side, 0) == 1) g.fsSkipLeft.merge(def.side, -1, Integer::sum); }
         if (confirm || !r.isEmpty() || (!skip && g.option(REACT_PAUSE) && smokePublic(g, a, def))) {
           stage = 2;
           Decision d = g.dec(Kind.RESPOND, def.side, "prompt.respondAttack", def.side, Msg.p(def), Msg.p(a), confirm ? rawDice(g, a) : MeleeProc.attackDice(g, a, target));
@@ -1816,7 +1821,7 @@ public final class Combat {
                 return d;
               }
               boolean skip = g.option(REACT_PAUSE) && (g.skippingFirstStrike(dl.side) || noCards(g, dl.side));
-              if (skip) { r.clear(); if (g.fsSkip.getOrDefault(dl.side, 0) == 1) g.fsSkipLeft.merge(dl.side, -1, Integer::sum); }
+              if (skip) { fsSkipped(g, dl.side); r.clear(); if (g.fsSkip.getOrDefault(dl.side, 0) == 1) g.fsSkipLeft.merge(dl.side, -1, Integer::sum); }
               boolean more = dice(g, a, a.hex, target, true, true, null) + cacDice(g, target) > 2;
               if (r.isEmpty() && (skip || !g.option(REACT_PAUSE) || !more || !RangedProc.smokePublic(g, a, dl))) { stage = 2; break; }
               stage = 1;
@@ -1841,6 +1846,7 @@ public final class Combat {
             if (g.option(REACT_PAUSE) && du != null) {
               boolean skip = g.skippingFirstStrike(du.side) || noCards(g, du.side);
               if (skip) {   // the player's standing choice: no pause for hidden reactions; public ones (square, retire) still asked
+                fsSkipped(g, du.side);
                 r.removeIf(x -> !x.equals("SQUARE") && !x.equals("RETIRE"));
                 if (g.fsSkip.getOrDefault(du.side, 0) == 1) g.fsSkipLeft.merge(du.side, -1, Integer::sum);
               }

@@ -123,6 +123,8 @@ public final class Game {
    * during that turn. They come from the player's own answers (actions), so every client agrees.
    */
   final EnumMap<Side, Integer> fsSkip = new EnumMap<>(Side.class), fsSkipLeft = new EnumMap<>(Side.class), fsSkipTurn = new EnumMap<>(Side.class), bbTurn = new EnumMap<>(Side.class);
+  /** The turn in which a hidden reaction of that side was last left unasked by its standing choice (Combat.fsSkipped). */
+  final EnumMap<Side, Integer> fsSkippedTurn = new EnumMap<>(Side.class);
   /**
    * Standing instructions (CCN 5.2, the v4 profile, audit fix 6, Mark 23 Nov 2026: "standing instructions set at the
    * start ... that the engine applies"), per side: SQUARE and RETIRE (ASK, ALWAYS or NEVER) and CARDS (ASK or NEVER: no
@@ -1054,6 +1056,8 @@ public final class Game {
     return m == 3 || (m == 1 && fsSkipLeft.getOrDefault(s, 0) > 0) || (m == 2 && fsSkipTurn.getOrDefault(s, -1) == turn);
   }
   /** The side's standing First Strike choice: 0 ask, 1 next combat, 2 this turn, 3 until it asks again. */
+  /** True when, this turn, that side was not asked about a reaction card because it chose not to be (Marc, #188). */
+  public boolean reactionSkippedThisTurn(Side s) { return skippingFirstStrike(s) && fsSkippedTurn.getOrDefault(s, -1) == turn; }
   public int firstStrikeSkipMode(Side s) { return skippingFirstStrike(s) ? fsSkip.getOrDefault(s, 0) : 0; }
   /** Did step i roll dice, draw cards or show hidden information (a face-down card turned up)? */
   public boolean stepRevealed(int i) { if (i < 0 || i >= history.size()) return false; Action a = history.get(i); return !a.rolls.isEmpty() || a.seed != null || stepShown.contains(i); }
@@ -1141,7 +1145,7 @@ public final class Game {
     lastPlayed.clear(); lastPlayed.putAll(g.lastPlayed); lastSection.clear(); lastSection.putAll(g.lastSection);
     lastEpicCards.clear(); lastEpicCards.putAll(g.lastEpicCards); lastEpicSecs.clear(); lastEpicSecs.putAll(g.lastEpicSecs);
     firstStrikeDraws.clear(); firstStrikeDraws.addAll(g.firstStrikeDraws); solo = g.solo == null ? null : g.solo.copy();
-    fsSkip.clear(); fsSkip.putAll(g.fsSkip); fsSkipLeft.clear(); fsSkipLeft.putAll(g.fsSkipLeft); fsSkipTurn.clear(); fsSkipTurn.putAll(g.fsSkipTurn); bbTurn.clear(); bbTurn.putAll(g.bbTurn);
+    fsSkip.clear(); fsSkip.putAll(g.fsSkip); fsSkipLeft.clear(); fsSkipLeft.putAll(g.fsSkipLeft); fsSkipTurn.clear(); fsSkipTurn.putAll(g.fsSkipTurn); bbTurn.clear(); bbTurn.putAll(g.bbTurn); fsSkippedTurn.clear(); fsSkippedTurn.putAll(g.fsSkippedTurn);
     standing.clear(); for (Map.Entry<Side, TreeMap<String, String>> e : g.standing.entrySet()) standing.put(e.getKey(), new TreeMap<>(e.getValue()));
     procs.clear(); for (Proc p : g.procs) procs.addLast(p.rebind(this));
     history.clear(); history.addAll(g.history);

@@ -1965,6 +1965,15 @@ public final class GamePanel extends JPanel {
    * attack and the dice coming, and why he is not asked (no reaction is possible, or his standing choice not to be asked).
    * Null when this player is not the defender of a battle in progress, or is the one deciding.
    */
+  /**
+   * A side this player plays that holds First Strike but, this turn, was not asked about it because the player chose not to
+   * be (Marc, #188: the attack rolls at once, so nothing else says so). Only this player's own hand is looked at. Null if none.
+   */
+  Side fsNotOffered(Game g) {
+    if (g == null || c.replayingLog()) return null;
+    for (Side s : Side.values()) if (c.canAct(s) && s != g.active() && g.reactionSkippedThisTurn(s) && g.hand(s).contains(Card.FIRST_STRIKE)) return s;
+    return null;
+  }
   String attackComing(Game g, Decision d) {
     Object[] bp = g.battleInProgress(); if (bp == null) return null;
     Side ds = defenderSide(g); if (ds == null || !c.canAct(ds) || (d != null && d.side == ds)) return null;
@@ -2206,6 +2215,11 @@ public final class GamePanel extends JPanel {
       String badge = I18n.t("ui.manual.badge", I18n.side(g, d.side)) + " ";
       text = text.startsWith("<html>") ? "<html><b>" + badge + "</b>" + text.substring(6) : badge + text;
     }
+    Side unasked = flashText == null ? fsNotOffered(g) : null;
+    if (unasked != null) {   // First Strike held but not offered, by the player's own "don't ask" choice (Marc, #188)
+      String note = "<i>" + I18n.t("ui.panel.fsNotOffered", I18n.side(g, unasked)) + "</i>";
+      text = text.startsWith("<html>") ? text.replaceFirst("(?i)</html>\\s*$", "") + "<br>" + note + "</html>" : "<html>" + text + "<br>" + note + "</html>";
+    }
     promptText.setText(text);
     // play by email (Mark, 3 Nov 2026): the sender may assume the opponent's reaction and play on; the receiver, stepping
     // through the log, may answer differently instead
@@ -2215,10 +2229,15 @@ public final class GamePanel extends JPanel {
       wrapPrompt(); prompt.revalidate(); prompt.repaint();
       return;
     }
-    if (!mine && attackComing(g, d) != null) {   // not asked because of a standing choice: "Block" asks again from the next combat
+    Side askBack = null;
+    if (!mine && attackComing(g, d) != null) {   // not asked because of a standing choice: the button asks again from the next combat
       Side ds = defenderSide(g);
-      if (ds != null && g.firstStrikeSkipMode(ds) > 0 && !c.replayingLog())
-        button(I18n.t("ui.panel.blockBtn"), () -> act(new Action(Action.Type.SETTING, ds.name(), "FS_ASK")), false).setToolTipText(Tip.wrap(I18n.t("ui.panel.blockTip")));
+      if (ds != null && g.firstStrikeSkipMode(ds) > 0 && !c.replayingLog()) askBack = ds;
+    }
+    if (askBack == null) askBack = fsNotOffered(g);   // or First Strike held but not offered this turn (Marc, #188)
+    if (askBack != null) {
+      Side ab = askBack;
+      button(I18n.t("ui.panel.blockBtn"), () -> act(new Action(Action.Type.SETTING, ab.name(), "FS_ASK")), false).setToolTipText(Tip.wrap(I18n.t("ui.panel.blockTip")));
     }
     // a choice that follows the dice waits for them and their hits to be shown (Eylau playtest, 11 Nov 2026): the text now,
     // the buttons when the board has finished
