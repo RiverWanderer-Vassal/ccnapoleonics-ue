@@ -4865,11 +4865,11 @@
  "cardmark.CALL_FORWARD_RESERVES": "a hex adjacent to a friendly Leader",
  "ui.boxes.lockTitle": "Your GMT boxes",
  "ui.boxes.lockIntro": "Playing this battle on your own or against Bernabotte needs these boxes, which you haven't said you own:",
- "ui.boxes.lockPerson": "Against another player it's open: either player's copy is enough. The base-game battles and the lessons are open to everyone.",
+ "ui.boxes.lockPerson": "Against another player it's open: either player's copy is enough. The lessons are open to everyone.",
  "ui.boxes.find": "Find a copy…",
  "ui.boxes.change": "Change my boxes…",
  "ui.boxes.close": "Close",
- "ui.boxes.noteAlpha": "Kept on this computer only. During the 12 Days you can change it until the end of Christmas Day (25 December, 23:59 by this computer's clock); after that it stays as it is until Twelfth Night. Lessons are open to everyone.",
- "ui.boxes.noteFixed": "Kept on this computer only. For the 12 Days your answer stays as you gave it by the end of Christmas Day; you can change it again afterwards. Lessons are open to everyone.",
+ "ui.boxes.noteAlpha": "Kept by the games server with your Discord sign-in. During the 12 Days you can change it until the end of Christmas Day (25 December, 23:59 by this computer's clock); after that it stays as it is until Twelfth Night. Lessons are open to everyone.",
+ "ui.boxes.noteFixed": "Kept by the games server with your Discord sign-in. For the 12 Days your answer stays as you gave it by the end of Christmas Day; you can change it again afterwards. Lessons are open to everyone.",
  "ui.boxes.asNew": "Test copy: treat this computer as a new player's for the GMT boxes"
 }

@@ -4865,11 +4865,11 @@
  "cardmark.CALL_FORWARD_RESERVES": "een hex naast een eigen aanvoerder",
  "ui.boxes.lockTitle": "Je GMT-dozen",
  "ui.boxes.lockIntro": "Deze slag alleen of tegen Bernabotte spelen vraagt deze dozen, waarvan je niet hebt aangegeven dat je ze hebt:",
- "ui.boxes.lockPerson": "Tegen een andere speler is hij open: het exemplaar van een van beiden is genoeg. De slagen van het basisspel en de lessen zijn voor iedereen open.",
+ "ui.boxes.lockPerson": "Tegen een andere speler is hij open: het exemplaar van een van beiden is genoeg. De lessen zijn voor iedereen open.",
  "ui.boxes.find": "Een exemplaar zoeken…",
  "ui.boxes.change": "Mijn dozen wijzigen…",
  "ui.boxes.close": "Sluiten",
- "ui.boxes.noteAlpha": "Alleen op deze computer bewaard. Tijdens de 12 Days kun je het wijzigen tot het einde van eerste kerstdag (25 december, 23:59 volgens de klok van deze computer); daarna blijft het zo tot Driekoningen. De lessen zijn voor iedereen open.",
- "ui.boxes.noteFixed": "Alleen op deze computer bewaard. Tijdens de 12 Days blijft je antwoord zoals het aan het einde van eerste kerstdag was; daarna kun je het weer wijzigen. De lessen zijn voor iedereen open.",
+ "ui.boxes.noteAlpha": "Bewaard door de spelserver bij je Discord-aanmelding. Tijdens de 12 Days kun je het wijzigen tot het einde van eerste kerstdag (25 december, 23:59 volgens de klok van deze computer); daarna blijft het zo tot Driekoningen. De lessen zijn voor iedereen open.",
+ "ui.boxes.noteFixed": "Bewaard door de spelserver bij je Discord-aanmelding. Tijdens de 12 Days blijft je antwoord zoals het aan het einde van eerste kerstdag was; daarna kun je het weer wijzigen. De lessen zijn voor iedereen open.",
  "ui.boxes.asNew": "Testkopie: deze computer voor de GMT-dozen behandelen als die van een nieuwe speler"
 }

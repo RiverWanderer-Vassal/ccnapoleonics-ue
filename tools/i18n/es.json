@@ -4865,11 +4865,11 @@
  "cardmark.CALL_FORWARD_RESERVES": "un hexágono adyacente a un Líder propio",
  "ui.boxes.lockTitle": "Sus cajas de GMT",
  "ui.boxes.lockIntro": "Jugar esta batalla solo o contra Bernabotte requiere estas cajas, que no ha indicado tener:",
- "ui.boxes.lockPerson": "Contra otro jugador está abierta: basta con el ejemplar de cualquiera de los dos. Las batallas del juego básico y las lecciones están abiertas a todos.",
+ "ui.boxes.lockPerson": "Contra otro jugador está abierta: basta con el ejemplar de cualquiera de los dos. Las lecciones están abiertas a todos.",
  "ui.boxes.find": "Buscar un ejemplar…",
  "ui.boxes.change": "Cambiar mis cajas…",
  "ui.boxes.close": "Cerrar",
- "ui.boxes.noteAlpha": "Se guarda solo en este ordenador. Durante los 12 Days puede cambiarlo hasta el final del día de Navidad (25 de diciembre, 23:59 según el reloj de este ordenador); después queda así hasta Reyes. Las lecciones están abiertas a todos.",
- "ui.boxes.noteFixed": "Se guarda solo en este ordenador. Durante los 12 Days su respuesta queda como estaba al final del día de Navidad; después podrá cambiarla. Las lecciones están abiertas a todos.",
+ "ui.boxes.noteAlpha": "Lo guarda el servidor de juego con tu sesión de Discord. Durante los 12 Days puedes cambiarlo hasta el final del día de Navidad (25 de diciembre, 23:59 según el reloj de este ordenador); después queda así hasta Reyes. Las lecciones están abiertas a todos.",
+ "ui.boxes.noteFixed": "Lo guarda el servidor de juego con tu sesión de Discord. Durante los 12 Days tu respuesta queda como estaba al final del día de Navidad; después podrás cambiarla. Las lecciones están abiertas a todos.",
  "ui.boxes.asNew": "Copia de prueba: tratar este ordenador como el de un jugador nuevo para las cajas de GMT"
 }

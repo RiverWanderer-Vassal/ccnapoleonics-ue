@@ -4865,11 +4865,11 @@
  "cardmark.CALL_FORWARD_RESERVES": "un hex adjacent à un chef ami",
  "ui.boxes.lockTitle": "Vos boîtes GMT",
  "ui.boxes.lockIntro": "Jouer cette bataille seul ou contre Bernabotte demande ces boîtes, que vous n'avez pas indiquées :",
- "ui.boxes.lockPerson": "Contre un autre joueur, elle est ouverte : l'exemplaire de l'un ou l'autre suffit. Les batailles du jeu de base et les leçons sont ouvertes à tous.",
+ "ui.boxes.lockPerson": "Contre un autre joueur, elle est ouverte : l'exemplaire de l'un ou l'autre suffit. Les leçons sont ouvertes à tous.",
  "ui.boxes.find": "Trouver un exemplaire…",
  "ui.boxes.change": "Modifier mes boîtes…",
  "ui.boxes.close": "Fermer",
- "ui.boxes.noteAlpha": "Conservé sur cet ordinateur uniquement. Pendant les 12 Days, vous pouvez le modifier jusqu'à la fin du jour de Noël (25 décembre, 23h59 à l'horloge de cet ordinateur) ; ensuite il reste tel quel jusqu'à l'Épiphanie. Les leçons sont ouvertes à tous.",
- "ui.boxes.noteFixed": "Conservé sur cet ordinateur uniquement. Pendant les 12 Days, votre réponse reste celle donnée avant la fin du jour de Noël ; vous pourrez la modifier ensuite. Les leçons sont ouvertes à tous.",
+ "ui.boxes.noteAlpha": "Conservé par le serveur de jeu avec votre connexion Discord. Pendant les 12 Days, vous pouvez le modifier jusqu'à la fin du jour de Noël (25 décembre, 23h59 à l'horloge de cet ordinateur) ; ensuite il reste tel quel jusqu'à l'Épiphanie. Les leçons sont ouvertes à tous.",
+ "ui.boxes.noteFixed": "Conservé par le serveur de jeu avec votre connexion Discord. Pendant les 12 Days, votre réponse reste celle donnée avant la fin du jour de Noël ; vous pourrez la modifier ensuite. Les leçons sont ouvertes à tous.",
  "ui.boxes.asNew": "Copie de test : traiter cet ordinateur comme celui d'un nouveau joueur pour les boîtes GMT"
 }
