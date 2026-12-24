@@ -43,7 +43,8 @@ public final class ChristmasBanner extends JComponent {
   private final BufferedImage bust, sack, script, logo;
   private final Font bold, regular, italic;
   private final String dates;
-  /** Module trial: the link the games server names (its "trial"), else the module's Vassal library page; looked up at
+  /** Module trial: the link the games server names (its "trial"), else the 12 Days Discord channel (Mark, 24 Dec 2026:
+   *  "maybe discord channel would be better ... 12 days channel ?"; after its invite ends, the server); looked up at
    *  the click, so a link the server changes later is followed (Mark, 24 Dec 2026: "should also back link to bgg"). */
   static final String TRIAL = "alpha-link:trial";
   /** The links as drawn, in design units. */
@@ -61,7 +62,7 @@ public final class ChristmasBanner extends JComponent {
     setToolTipText("");
     MouseAdapter m = new MouseAdapter() {
       @Override public void mouseMoved(MouseEvent e) { setCursor(Cursor.getPredefinedCursor(link(e.getPoint()) != null ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR)); }
-      @Override public void mouseClicked(MouseEvent e) { String u = link(e.getPoint()); if (FIND.equals(u)) GmtBoxes.show(ChristmasBanner.this); else if (TRIAL.equals(u)) open(ccnue.vassal.CCNUEModule.alphaLink("trial", MODULE_PAGE)); else if (u != null) open(u); }
+      @Override public void mouseClicked(MouseEvent e) { String u = link(e.getPoint()); if (FIND.equals(u)) GmtBoxes.show(ChristmasBanner.this); else if (TRIAL.equals(u)) open(ccnue.vassal.CCNUEModule.alphaLink("trial", ccnue.vassal.CCNUEModule.alphaDiscord())); else if (u != null) open(u); }
     };
     addMouseListener(m); addMouseMotionListener(m);
   }

@@ -4263,7 +4263,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static final String ALPHA_DISCORD_CHANNEL = "https://discord.gg/W9FskVVQ6";
   static final java.time.Instant ALPHA_DISCORD_CHANNEL_ENDS = java.time.Instant.parse("2027-01-23T21:00:00Z");
   /** Find a game in the alpha: the 12 Days channel while its invite lasts, then the server's permanent invite. */
-  static String alphaDiscord() { return java.time.Instant.now().isBefore(ALPHA_DISCORD_CHANNEL_ENDS) ? ALPHA_DISCORD_CHANNEL : ALPHA_DISCORD_SERVER; }
+  public static String alphaDiscord() { return java.time.Instant.now().isBefore(ALPHA_DISCORD_CHANNEL_ENDS) ? ALPHA_DISCORD_CHANNEL : ALPHA_DISCORD_SERVER; }
   void startDiscord() {
     ccue.vassal.UeDiscordStatus.Config c = new ccue.vassal.UeDiscordStatus.Config();
     c.name = "C&C Napoleonics";
