@@ -4872,7 +4872,7 @@
  "ui.boxes.baseDeck": "Con el mazo de cartas de Mando del juego básico está abierta: el mazo que elegiste necesita la expansión n.º 5.",
   "ui.boxes.change": "Cambiar mis cajas…",
  "ui.boxes.close": "Cerrar",
- "ui.boxes.noteAlpha": "Se guarda en nuestro servidor, así que te acompaña a cualquier ordenador. Durante los 12 Days puedes cambiarlo hasta el final del día de Navidad (25 de diciembre, 23:59 según el reloj de este ordenador); después queda así hasta Reyes. Las lecciones están abiertas a todos.",
+ "ui.boxes.noteAlpha": "Se guarda en nuestro servidor, así que te acompaña a cualquier ordenador. Durante los 12 Days puedes cambiarlo hasta el final del día de Navidad (25 de diciembre, 23:59); después queda así hasta Reyes. Las lecciones están abiertas a todos.",
   "ui.boxes.textAlpha": "GMT Games pide que al menos un jugador de cada partida tenga las cajas que usa la batalla. Responde con exactitud, para que este proyecto cumpla los requisitos de GMT.\n• Con otros jugadores: cualquier batalla está abierta si, entre todos, tenéis sus cajas.\n• Solo o contra Bernabotte: una batalla está abierta si tienes sus cajas.",
  "ui.boxes.noteFixed": "Se guarda en nuestro servidor. Durante los 12 Days tu respuesta queda como estaba al final del día de Navidad; después podrás cambiarla. Las lecciones están abiertas a todos.",
  "ui.boxes.asNew": "Copia de prueba: tratar este ordenador como el de un jugador nuevo para las cajas de GMT"

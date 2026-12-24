@@ -4872,7 +4872,7 @@
  "ui.boxes.baseDeck": "Avec le paquet de cartes Commandement du jeu de base, elle est ouverte : le paquet choisi nécessite l'extension n°5.",
   "ui.boxes.change": "Modifier mes boîtes…",
  "ui.boxes.close": "Fermer",
- "ui.boxes.noteAlpha": "Enregistré sur notre serveur, il vous suit donc sur n'importe quel ordinateur. Pendant les 12 Days, vous pouvez le modifier jusqu'à la fin du jour de Noël (25 décembre, 23h59 à l'horloge de cet ordinateur) ; ensuite il reste tel quel jusqu'à l'Épiphanie. Les leçons sont ouvertes à tous.",
+ "ui.boxes.noteAlpha": "Enregistré sur notre serveur, il vous suit donc sur n'importe quel ordinateur. Pendant les 12 Days, vous pouvez le modifier jusqu'à la fin du jour de Noël (25 décembre, 23h59) ; ensuite il reste tel quel jusqu'à l'Épiphanie. Les leçons sont ouvertes à tous.",
   "ui.boxes.textAlpha": "GMT Games demande qu'au moins un joueur de chaque partie possède les boîtes utilisées par la bataille. Merci de répondre avec exactitude, afin que ce projet respecte les exigences de GMT.\n• Avec d'autres joueurs : toute bataille est ouverte si, à vous tous, vous possédez ses boîtes.\n• Seul ou contre Bernabotte : une bataille est ouverte si vous possédez ses boîtes.",
  "ui.boxes.noteFixed": "Enregistré sur notre serveur. Pendant les 12 Days, votre réponse reste celle donnée avant la fin du jour de Noël ; vous pourrez la modifier ensuite. Les leçons sont ouvertes à tous.",
  "ui.boxes.asNew": "Copie de test : traiter cet ordinateur comme celui d'un nouveau joueur pour les boîtes GMT"

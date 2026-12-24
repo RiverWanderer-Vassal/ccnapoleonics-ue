@@ -1,3 +1,7 @@
+Next build - Boxes deadline wording (Mark, 24 Dec 2026)
+- The 12 Days boxes note gives the deadline in local time without "by this computer's clock" (Mark: "do not mention
+  that, local can be assumed"), all 11 languages. The deadline is checked by the games server against its own time.
+
 0.1.512 (24 Dec 2026) - The GMT boxes you own, a base-game battle every day, menus beside the 12 Days window
 * The GMT boxes you own; a base-game battle every day (12 Days alpha)
 - Boxes before lessons (Mark: "if I take the lessons, my guess is that I still won't be able to play"): a battle your
