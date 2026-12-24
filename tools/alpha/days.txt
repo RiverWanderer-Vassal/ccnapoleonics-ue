@@ -25,18 +25,22 @@
 # still complete Christmas Eve ("Do not inhibit testers' progress"). A day-0 word starting with a capital is a battle.
 # "CODE:bot=SIDE" fixes Bernabotte to that side (GG00: the French, 6 cards to 4, 78% on commandsandcolors.net); the
 # player commands the British and Portuguese, here.
+# A base-game battle on every day, for everyone (Mark, 24 Dec 2026: "an alternative game for non owners each day? Ideally
+# from the community scenarios"; "Offer the base game option to all too"; Day 7 the base game's Waterloo, Mark "Ok"):
+# French against British and Portuguese, base game only by units, arrivals and terrain (Scenario.boxesNeeded). Days 1, 6
+# and 8 already have one (Maida, Sorauren, Sahagún).
 # "@lesson" on a day: the lessons for what the day brings, asked for before any of its battles (ccnue.ui.Training).
 start 2026-12-24
 0 module-02 module-05 module-05b module-06 module-10 GG00:bot=BOTTOM
 1 @squares-01 B001 LC01
-2 @var-lw S107 FG01
-3 @var-suv R214 MD07
-4 A303 MM11
-5 @scen-01 P414 BH04
+2 @var-lw S107 FG01 WO02
+3 @var-suv R214 MD07 PD02
+4 A303 MM11 EA02
+5 @scen-01 P414 BH04 PD04
 6 @faces-02 M502 PD03
-7 E605 GG03
+7 E605 GG03 B015
 8 GB07 CK01
-9 MD20 PF04
-10 PS04 WO04
-11 PM04 KP02
-12 @it6-01 MB02 JM02
+9 MD20 PF04 PM02
+10 PS04 WO04 WO01
+11 PM04 KP02 PD01
+12 @it6-01 MB02 JM02 WO03

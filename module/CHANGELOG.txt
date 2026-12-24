@@ -1,3 +1,22 @@
+Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
+- Boxes before lessons (Mark: "if I take the lessons, my guess is that I still won't be able to play"): a battle your
+  boxes don't cover shows the boxes window first, and the lessons are offered only for a battle you could then play.
+- The GMT boxes you own (Mark: GMT asks that at least one player in each game owns the game; "This will need to be part
+  of the setup"): Quick setup asks which of the Base Game and Expansions #1-7 you own (core v0.114.0). Battles you play
+  alone or against Bernabotte need your boxes, worked out from the blocks each battle uses (Mark's sheets' inventory),
+  units that arrive later, terrain tiles (not the Walled Farm), the GMT deck, EPIC and Grand Battles; against another
+  player the players' boxes together are enough, and the lessons are open to everyone. A locked battle lists the boxes it needs, with
+  Find a copy… and Change my boxes…. In the 12 Days the answer is kept by the games server with your Discord sign-in
+  (no IP address) and may be changed until the end of Christmas Day on your computer's clock. Testers who set the
+  module up before the question are asked only if they open Quick setup… again, and nothing is locked for them.
+- A base-game battle on every day of the 12 Days, for everyone (Mark: "an alternative game for non owners each day";
+  "Offer the base game option to all too"): Crossing the Douro (Day 2), Venta del Pozo (3), Castricum (4), Roncesvalles
+  (5), Waterloo 11AM to 3PM (7), Foz do Arouce (9), Fuentes de Oñoro (10), Orthez (11), The Bridge at Almaraz (12); any
+  one of a day's battles opens the next day, as before.
+- A player who hasn't said they own Expansion #5 starts with the Base Game's Command deck; a battle locked only by the GMT
+  deck says the base deck opens it.
+- A battle whose army arrives later asks for that army's lesson too (Waterloo Epic: Iron Will for the Prussians).
+
 Next build - Menus while the 12 Days window shows (Mark, 24 Dec 2026)
 - The 12 Days window no longer holds the module up: every menu works while it is open, and what a menu opens (About,
   Settings, Help, a report) comes up in front of it with its buttons usable; before, the menus were greyed until the

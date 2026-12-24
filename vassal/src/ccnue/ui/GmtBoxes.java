@@ -44,6 +44,10 @@ public final class GmtBoxes {
   /** The base game's page at GMT (the About picture opens it). */
   public static String baseUrl() { return BOXES[0][2]; }
   /** The box's name in the player's language: "Commands & Colors: Napoleonics (Base Game)", "… Expansion #6: EPIC Napoleonics". */
+  /** The boxes' short names, 0 the Base Game, for the Quick setup's boxes question. */
+  public static List<String> names() {
+    List<String> l = new java.util.ArrayList<>(); for (String[] b : BOXES) l.add(b[1] == null ? I18n.t("ui.box.base") : b[1]); return l;
+  }
   public static String title(int box) {
     String[] b = BOXES[Math.max(0, Math.min(box, BOXES.length - 1))];
     return b[1] == null ? GAME + " (" + I18n.t("ui.box.base") + ")" : GAME + " " + b[1];

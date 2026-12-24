@@ -504,6 +504,11 @@ public final class ScenarioBrowser extends JPanel {
   /** The Command deck: base (blue), or the Generals, Marshals & Tacticians green deck (90 or 75) with the Tactician deck. */
   /** The deck and card faces the chooser starts with (Preferences › Game Defaults): indexes into the two lists. */
   public static int defaultDeck, defaultFaces = 1;   // Classic (Mark, 21 Dec 2026)
+  /** Whether the player may use the GMT (green) Command deck: false once they have said they don't own Expansion #5
+   *  (GMT asks that a player owns the boxes a game uses; Mark, 24 Dec 2026), and then the deck starts as the base deck.
+   *  Set by the module from the boxes answer. */
+  public static java.util.function.BooleanSupplier gmtDeckOwned = () -> true;
+  static int startDeck() { return gmtDeckOwned.getAsBoolean() ? Math.max(0, Math.min(2, defaultDeck)) : 0; }
   /** What a new game starts with (Preferences › Game set-up, Mark 5 Nov 2026); the chooser may change any of it for
    *  that game, and nothing chosen here goes back to the preferences. */
   public static boolean defaultGmtRules, defaultCompetitive, defaultTouchMove, defaultHistorical, defaultCommunity = true;
@@ -1049,7 +1054,7 @@ public final class ScenarioBrowser extends JPanel {
       name.addMouseListener(thumb.getMouseListeners()[0]);
       tile.setOpaque(false); tile.add(c); tile.add(thumb); tile.add(name); swapTiles[i] = tile;
     }
-    deckChoice.setSelectedIndex(Math.max(0, Math.min(2, defaultDeck))); faceChoice.setSelectedIndex(Math.max(0, Math.min(1, defaultFaces)));
+    deckChoice.setSelectedIndex(startDeck()); faceChoice.setSelectedIndex(Math.max(0, Math.min(1, defaultFaces)));
     deckChoice.addActionListener(e -> { deckChanged(); Coach.signal("browser.deck"); }); deckChoice.setName("coach.browser.deck");   // the GM&T course's anchor
     // the lessons: a face chosen (Updated Design, Custom), or Classic chosen again (#154, 0.1.488: Finish stayed grey when
     // the try's "set it back to Classic" was done, as Classic sent no signal)
@@ -1611,7 +1616,9 @@ public final class ScenarioBrowser extends JPanel {
   /** Where follows the players (Mark, 14 Nov 2026): solo or against the computer is played here, never online or by
    *  email; against a person it opens on the Players preference (Online unless changed), and Here is pass and play. */
   Boolean whereSolo;
-  boolean playsSolo() {
+  /** Start Game pressed again (a lock lifted after the player said which boxes they own). */
+  public void pressStart() { if (start.isEnabled()) start.doClick(); }
+  public boolean playsSolo() {
     JRadioButton s = sideButtons.get(SOLO);
     return (s != null && s.isSelected()) || (sideChosen() && opponentAllowed() && opponent.getSelectedIndex() != 0);
   }
@@ -2430,7 +2437,7 @@ public final class ScenarioBrowser extends JPanel {
       gmtRules.setSelected(false); fixedBase = true;
     } else if (fixedBase) {
       fixedBase = false; deckChoice.setEnabled(true);
-      deckChoice.setSelectedIndex(Math.max(0, Math.min(2, defaultDeck))); gmtRules.setSelected(defaultGmtRules);
+      deckChoice.setSelectedIndex(startDeck()); gmtRules.setSelected(defaultGmtRules);
       grandBattery.setSelected(true); garrison.setSelected(true); faceChoice.setSelectedIndex(Math.max(0, Math.min(1, defaultFaces)));
     }
     fixedBotView(s);
