@@ -55,7 +55,11 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
 
   /** Scenario aims: exit moves among the candidates and units near a paying baseline in the score ({@code ai.mc.exit}, blocks for a unit on it: 2; 0 off). */
   public double exitWeight = Double.parseDouble(sp("exit", "2"));
+  /** Mark's artillery rule ({@code ai.mc.artillery}, 0 off; {@link HeuristicBot#artyGate}): in the candidates, in this side's play-outs and in Stronger's fallback. */
+  public boolean artyGate = !"0".equals(sp("artillery", "0"));
   private final LookaheadBot base = aimed(LookaheadBot.stronger());
+  /** Mark's artillery rule on or off for this bot (its trees' Strongers too). */
+  public Ismcts withArtyGate(boolean on) { artyGate = on; base.withArtyGate(on); for (LookaheadBot h : helpers) h.withArtyGate(on); return this; }
   /** Closing with the enemy ({@code ai.mc.hunt}, blocks per hex beyond 2 between each unit and the nearest enemy, up to 6; 0 off). */
   public double huntWeight = Double.parseDouble(sp("hunt", "0.2191"));
   /**
@@ -66,7 +70,7 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   static final double[] MC_DELTA = { 0.9388, 0.2079, 0.0766, 0.3708, 0.1886, -0.0561, -0.0891, -0.0505, -0.0160, -0.0212,
     -0.7284, -0.0293, 0.1749, -0.3826, -0.0514 };
   public boolean tuned = !"0".equals(sp("tuned", "1"));
-  private LookaheadBot aimed(LookaheadBot b) { b.exitAim = exitWeight > 0; b.hunt = huntWeight > 0; return b; }
+  private LookaheadBot aimed(LookaheadBot b) { b.exitAim = exitWeight > 0; b.hunt = huntWeight > 0; b.withArtyGate(artyGate); return b; }
   /**
    * Whole-turn style ({@code ai.mc.stance}, 0 off; Mark, 15 Dec 2026, "plan whole turns"): the first level of every search
    * chooses how the rest of this side's turn is played in the iterations, one of Standard's {@link HeuristicBot#stance stances}
@@ -177,7 +181,7 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
     Random rr = new Random(seed);
     Game c = GameCopy.copy(g, rr); GameCopy.redeal(c, me, rr);
     HeuristicBot[] pol = new HeuristicBot[2];
-    for (Side s : Side.values()) { HeuristicBot b = HeuristicBot.standard(); b.wertingen = s == me; b.cardKeep = b.spareReal = b.realReach = true; pol[s.ordinal()] = b; }
+    for (Side s : Side.values()) { HeuristicBot b = HeuristicBot.standard(); b.wertingen = s == me; b.artyGate = s == me && artyGate; b.cardKeep = b.spareReal = b.realReach = true; pol[s.ordinal()] = b; }
     List<Edge> path = new ArrayList<>(); List<Boolean> mine = new ArrayList<>();
     Node node = root; boolean inTree = true;
     if (stances) {   // the turn's style: a bandit over the stances at the top of the tree
@@ -185,7 +189,7 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
       for (int i = 0; i < HeuristicBot.STANCES; i++) { final int ii = i; root.edges.computeIfAbsent("stance" + i, k -> new Edge(null, STYLE[ii], 0)); }
       for (Edge e : root.edges.values()) { double u = e.n == 0 ? 1e9 - e.why.length() : q(e, true) + cx * Math.sqrt(Math.log(Math.max(1, e.avail)) / e.n); if (u > bv) { bv = u; pick = e; } }
       for (Edge e : root.edges.values()) e.avail++;
-      HeuristicBot b = HeuristicBot.stance(Arrays.asList(STYLE).indexOf(pick.why)); b.wertingen = true; b.cardKeep = b.spareReal = b.realReach = true; pol[me.ordinal()] = b;
+      HeuristicBot b = HeuristicBot.stance(Arrays.asList(STYLE).indexOf(pick.why)); b.wertingen = true; b.artyGate = artyGate; b.cardKeep = b.spareReal = b.realReach = true; pol[me.ordinal()] = b;
       path.add(pick); mine.add(true); if (pick.next == null) pick.next = new Node(); node = pick.next;
     } Side act = c.active(); int changes = 0, steps = 0, fails = 0;
     synchronized (this) { iterations++; }
