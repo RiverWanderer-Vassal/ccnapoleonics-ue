@@ -30,8 +30,8 @@ dd52fb40: ブラウザには12日間のすべての戦闘が日ごとに並び�
 # say: The <b>12 Days of Christmas</b> window opens when the module starts, with your calendar. <b>Tools › Alpha
 f8c51d65: <b>クリスマスの12日間</b>のウィンドウは、モジュールの起動時にカレンダーとともに開きます。<b>ツール ›
 
-# say: access…</b> opens it again. Sign in with Discord so your progress is kept (until 6 April 2027).
-4cef375f: アルファ版へのアクセス…</b>で再び開きます。進行を保存するには Discord でサインインしてください（2027年4月6日まで）。
+# say: access…</b> opens it again. Sign in with Discord so your progress is kept.
+1d9bc1e6: アルファ版へのアクセス…</b>で再び開きます。進行を保存するには Discord でサインインしてください。
 
 # say: Before a battle that uses something new, the module offers its short lesson first.
 1362c73e: 新しい要素を使う戦闘の前には、モジュールがまずその短いレッスンを勧めます。
