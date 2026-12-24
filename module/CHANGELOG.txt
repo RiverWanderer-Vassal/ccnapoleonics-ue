@@ -1,3 +1,10 @@
+Next build - Find an opponent (Mark, 24 Dec 2026)
+- The 12 Days window's "Anyone up for a game?" is now "Find an opponent" (Mark: "Anyone up for a game/ Find a game... ???"),
+  and its hover says it asks in #12-days-of-napoleonics on the Vassal Integration Services Discord, 11 languages.
+- Alpha builds: the buttons on a player's Discord profile while the module runs lead to the alpha: Get the module opens
+  the public alpha download (was the Guest releases page) and Find a game opens the Vassal Integration Services server,
+  where the 12 Days asks are posted (was the Commands & Colors Discord).
+
 0.1.513 (24 Dec 2026) - Marc's Crossing the Douro reports, boxes wording
 * Marc's Crossing the Douro reports (24 Dec 2026)
 - First Strike held but not offered (#188): a player who answered "Stand and fight, and skip pauses until I ask again"
