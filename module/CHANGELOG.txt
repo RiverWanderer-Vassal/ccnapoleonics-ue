@@ -1,9 +1,4 @@
-Next build - The Lost Battle on Christmas Eve; the GMT boxes you own; a base-game battle every day (12 Days alpha)
-- The Lost Battle (GG00, Guillaume Gleize's teaching battle, base game only) is on Christmas Eve with the first lessons,
-  for everyone (Mark: "lost battle goes in with [the] initial tutorial for christmas eve"). Bernabotte always commands
-  the favoured French (6 Command cards to 4; French 78% on commandsandcolors.net) and the player the British and
-  Portuguese, here (Mark: "Fixed with bern[a]botte on the favoured side"). It is optional: the lessons alone still
-  finish Christmas Eve, and nobody's progress changes. tools/alpha/days.txt: "CODE:bot=SIDE"; harness/FixedBotCheck.
+Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
 - The GMT boxes you own (Mark: GMT asks that at least one player in each game owns the game; "This will need to be part
   of the setup"): Quick setup asks which of the Base Game and Expansions #1-7 you own (core v0.114.0). Battles you play
   alone or against Bernabotte need your boxes, worked out from the blocks each battle uses (Mark's sheets' inventory),
@@ -17,6 +12,13 @@ Next build - The Lost Battle on Christmas Eve; the GMT boxes you own; a base-gam
   (5), Waterloo 11AM to 3PM (7), Foz do Arouce (9), Fuentes de Oñoro (10), Orthez (11), The Bridge at Almaraz (12); any
   one of a day's battles opens the next day, as before.
 - A battle whose army arrives later asks for that army's lesson too (Waterloo Epic: Iron Will for the Prussians).
+
+0.1.505 (24 Dec 2026) - The Lost Battle on Christmas Eve, against Bernabotte
+- The Lost Battle (GG00, Guillaume Gleize's teaching battle, base game only) is on Christmas Eve with the first lessons,
+  for everyone (Mark: "lost battle goes in with [the] initial tutorial for christmas eve"). Bernabotte always commands
+  the favoured French (6 Command cards to 4; French 78% on commandsandcolors.net) and the player the British and
+  Portuguese, here (Mark: "Fixed with bern[a]botte on the favoured side"). It is optional: the lessons alone still
+  finish Christmas Eve, and nobody's progress changes. tools/alpha/days.txt: "CODE:bot=SIDE"; harness/FixedBotCheck.
 
 0.1.504 (23 Dec 2026) - Sharp pictures on scaled screens; enlarged cards on hover with a clean board; Start Screen lesson tries
 - Personality cards (Inspired Tacticians v6) are sharp on a scaled screen (Windows at 125-200 %, Retina): the card is
