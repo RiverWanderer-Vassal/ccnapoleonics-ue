@@ -3,7 +3,7 @@ Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
   of the setup"): Quick setup asks which of the Base Game and Expansions #1-7 you own (core v0.114.0). Battles you play
   alone or against Bernabotte need your boxes, worked out from the blocks each battle uses (Mark's sheets' inventory),
   units that arrive later, terrain tiles (not the Walled Farm), the GMT deck, EPIC and Grand Battles; against another
-  player either copy is enough, and the lessons are open to everyone. A locked battle lists the boxes it needs, with
+  player the players' boxes together are enough, and the lessons are open to everyone. A locked battle lists the boxes it needs, with
   Find a copy… and Change my boxes…. In the 12 Days the answer is kept by the games server with your Discord sign-in
   (no IP address) and may be changed until the end of Christmas Day on your computer's clock. Testers who set the
   module up before the question are asked only if they open Quick setup… again, and nothing is locked for them.
@@ -15,6 +15,18 @@ Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
 - 12 Days progress is kept until your account goes a year without use (Mark: "The deletion - after a year of no use,
   fine. And that will apply to existing users"), no longer to 6 April 2027: Help › Privacy says so, and the Christmas Eve
   welcome lesson no longer gives a date. Ships with the server change (Mark: no separate notice; one line in the build's note).
+
+Next build - 12 Days asks for a game in their own channel (Mark, 24 Dec 2026)
+- "Anyone up for a game?" names where the ask goes: the #12-days-test channel of the Vassal Integration Services
+  Discord server (Mark: "a 12 Days Test channel on the VIS would be better"), in all 11 languages. The server picks the
+  channel (fairplay ALPHA.CCNue.lfg.channel); before, the window said the Commands & Colors server, though the asks
+  were already on VIS, in #anyone-up-for-a-game, shared with the other modules' asks.
+
+Next build - 12 Days Play button (#ccnue, Marc, 24 Dec 2026)
+- The 12 Days window's Play button (Play Alcañiz...) opens the scenario browser on that battle when the browser was
+  already open earlier in the session; before, it came back as it was left (still on The Lost Battle). A Community
+  battle ticks "Include community scenarios" when it was unticked. Checked for every battle of the 12 days
+  (harness/DaysPlayCheck).
 
 0.1.507 (24 Dec 2026) - Marc's lesson reports (vassal-module-issues #166-#180)
 - A Try it yourself whose goal is met part-way through a turn lets the turn be played out: a unit moved after the goal
