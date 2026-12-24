@@ -16,8 +16,8 @@ Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
 - A battle whose army arrives later asks for that army's lesson too (Waterloo Epic: Iron Will for the Prussians).
 
 Next build - 12 Days asks for a game in their own channel (Mark, 24 Dec 2026)
-- "Anyone up for a game?" names where the ask goes: the #12-days-test channel of the Vassal Integration Services
-  Discord server (Mark: "a 12 Days Test channel on the VIS would be better"), in all 11 languages. The server picks the
+- "Anyone up for a game?" names where the ask goes: the #12-days-of-napoleonics channel of the Vassal Integration Services
+  Discord server (Mark: "a 12 Days Test channel on the VIS would be better", then "call it #12-days-of-napoleonics"), in all 11 languages. The server picks the
   channel (fairplay ALPHA.CCNue.lfg.channel); before, the window said the Commands & Colors server, though the asks
   were already on VIS, in #anyone-up-for-a-game, shared with the other modules' asks.
 

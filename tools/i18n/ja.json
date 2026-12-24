@@ -4772,7 +4772,7 @@
  "ui.lfg.tip": "Vassal Integration Services の Discord サーバーで対戦相手を募集します",
  "ui.lfg.title": "誰か対戦しませんか？",
  "ui.lfg.signIn": "まず 12 日間のウィンドウで Discord にサインインしてください。",
- "ui.lfg.intro": "募集は Discord 名とともに Vassal Integration Services の Discord サーバーの #12-days-test チャンネルに投稿されます。2 時間後、または誰かがあなたのゲームに参加した時点で削除されます。",
+ "ui.lfg.intro": "募集は Discord 名とともに Vassal Integration Services の Discord サーバーの #12-days-of-napoleonics チャンネルに投稿されます。2 時間後、または誰かがあなたのゲームに参加した時点で削除されます。",
  "ui.lfg.battle": "戦い：",
  "ui.lfg.any": "公開中のどの戦いでも",
  "ui.lfg.dayBattle": "{0} 日目：{1}",

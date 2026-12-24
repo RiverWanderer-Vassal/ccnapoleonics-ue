@@ -4772,7 +4772,7 @@
  "ui.lfg.tip": "Ask on the Vassal Integration Services Discord server for an opponent",
  "ui.lfg.title": "Anyone up for a game?",
  "ui.lfg.signIn": "Sign in with Discord in the 12 Days window first.",
- "ui.lfg.intro": "Your ask goes to the #12-days-test channel of the Vassal Integration Services Discord server, with your Discord name. It comes down after two hours, or once someone joins your game.",
+ "ui.lfg.intro": "Your ask goes to the #12-days-of-napoleonics channel of the Vassal Integration Services Discord server, with your Discord name. It comes down after two hours, or once someone joins your game.",
  "ui.lfg.battle": "Battle:",
  "ui.lfg.any": "Any open battle",
  "ui.lfg.dayBattle": "Day {0}: {1}",

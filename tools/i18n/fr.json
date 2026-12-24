@@ -4772,7 +4772,7 @@
  "ui.lfg.tip": "Chercher un adversaire sur le serveur Discord Vassal Integration Services",
  "ui.lfg.title": "Quelqu'un pour une partie ?",
  "ui.lfg.signIn": "Connectez-vous d'abord avec Discord dans la fenêtre des 12 jours.",
- "ui.lfg.intro": "Votre demande est publiée avec votre nom Discord dans le salon #12-days-test du serveur Discord Vassal Integration Services. Elle est retirée au bout de deux heures, ou dès que quelqu'un rejoint votre partie.",
+ "ui.lfg.intro": "Votre demande est publiée avec votre nom Discord dans le salon #12-days-of-napoleonics du serveur Discord Vassal Integration Services. Elle est retirée au bout de deux heures, ou dès que quelqu'un rejoint votre partie.",
  "ui.lfg.battle": "Bataille :",
  "ui.lfg.any": "N'importe quelle bataille ouverte",
  "ui.lfg.dayBattle": "Jour {0} : {1}",

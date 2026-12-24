@@ -4772,7 +4772,7 @@
  "ui.lfg.tip": "Vassal Integration Services 디스코드 서버에서 상대를 찾습니다",
  "ui.lfg.title": "게임하실 분?",
  "ui.lfg.signIn": "먼저 12일 창에서 디스코드로 로그인하십시오.",
- "ui.lfg.intro": "요청은 디스코드 이름과 함께 Vassal Integration Services 디스코드 서버의 #12-days-test 채널에 올라갑니다. 2시간이 지나거나 누군가 게임에 참가하면 내려갑니다.",
+ "ui.lfg.intro": "요청은 디스코드 이름과 함께 Vassal Integration Services 디스코드 서버의 #12-days-of-napoleonics 채널에 올라갑니다. 2시간이 지나거나 누군가 게임에 참가하면 내려갑니다.",
  "ui.lfg.battle": "전투:",
  "ui.lfg.any": "열린 전투 아무거나",
  "ui.lfg.dayBattle": "{0}일차: {1}",

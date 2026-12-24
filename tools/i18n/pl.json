@@ -4772,7 +4772,7 @@
  "ui.lfg.tip": "Poszukaj przeciwnika na serwerze Discord Vassal Integration Services",
  "ui.lfg.title": "Ktoś chętny na grę?",
  "ui.lfg.signIn": "Najpierw zaloguj się przez Discord w oknie 12 dni.",
- "ui.lfg.intro": "Twoje ogłoszenie trafi z Twoją nazwą z Discorda na kanał #12-days-test serwera Discord Vassal Integration Services. Zniknie po dwóch godzinach lub gdy ktoś dołączy do Twojej gry.",
+ "ui.lfg.intro": "Twoje ogłoszenie trafi z Twoją nazwą z Discorda na kanał #12-days-of-napoleonics serwera Discord Vassal Integration Services. Zniknie po dwóch godzinach lub gdy ktoś dołączy do Twojej gry.",
  "ui.lfg.battle": "Bitwa:",
  "ui.lfg.any": "Dowolna otwarta bitwa",
  "ui.lfg.dayBattle": "Dzień {0}: {1}",
