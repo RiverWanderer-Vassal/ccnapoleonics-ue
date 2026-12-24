@@ -32,3 +32,12 @@ bc344f2b: Deine Kavallerie ist wieder außer Reichweite der Infanterie, bereit, 
 
 # say: Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
 af53b0a9: Jetzt bist du am Zug. Sieh dir dein Karree und deine Kavallerie an: Fahre mit der Maus über sie, um zu sehen, was sie tun dürfen. Drücke Abschließen, wenn du bereit bist.
+
+# say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
+097b7d3d: In deinem eigenen Zug löst eine Einheit mit Befehl ihr Karree in der <b>Bewegungsphase</b> auf, auch wenn sie sich nicht
+
+# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
+db36551b: bewegt: Drücke ihre Schaltfläche <b>Karree von … auflösen</b> neben <b>Bewegung beenden</b> oder klicke die Einheit an. Ihre Karte kommt zurück auf
+
+# say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
+1f9fd168: deine Hand. Bleibt sie im Karree, darf sie sich nicht bewegen, aber kämpfen; solange feindliche Kavallerie neben ihr steht, kann sie das Karree nicht auflösen.

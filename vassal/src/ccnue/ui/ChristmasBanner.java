@@ -86,7 +86,7 @@ public final class ChristmasBanner extends JComponent {
     JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0)); right.setOpaque(false);
     if (lessons != null) {
       JButton lb = new ccue.ui.ReadableButton(I18n.t("ui.alpha.lessons")); lb.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.alpha.lessonsTip")));
-      // the 12 Days window is modal: it closes first, as Join does, so the lessons can be used
+      // the 12 Days window closes first, as Join does, so the lessons are not under it
       lb.addActionListener(e -> { Window w = SwingUtilities.getWindowAncestor(lb); if (w != null) w.dispose(); SwingUtilities.invokeLater(lessons); });
       JPanel lp = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 3)); lp.setOpaque(false); lp.add(lb); right.add(lp);
     }
