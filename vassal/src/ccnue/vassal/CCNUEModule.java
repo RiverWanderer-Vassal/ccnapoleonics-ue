@@ -573,7 +573,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.513";
+  public static final String VERSION = "0.1.514";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -4240,12 +4240,23 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    * "C&C Napoleonics · Ligny (1815)" and "Solo · vs Bernabot · Turn 6 · French 3 – 2 British" (the battle and score from
    * the level "The game and the battle" up; the other players' names only at "Everything"). Set in Game System.
    */
+  /** The 12 Days alpha's public download (the GitHub "alpha" release, replaced in place at each build). */
+  static final String ALPHA_DOWNLOAD = "https://github.com/RiverWanderer-Vassal/ccnapoleonics-ue/releases/download/alpha/CCNapoleonicsUltimate-Alpha.vmod";
+  /** The Vassal Integration Services Discord (Mark's permanent invite), home of #12-days-of-napoleonics. */
+  static final String ALPHA_DISCORD = "https://discord.gg/qRaz8XsRjk";
   void startDiscord() {
     ccue.vassal.UeDiscordStatus.Config c = new ccue.vassal.UeDiscordStatus.Config();
     c.name = "C&C Napoleonics";
     c.discordAsset = DISCORD_ASSET;
     c.moduleUrl = ccue.vassal.UeDiscordStatus.releasesPage(DISCORD_ASSET);   // Get the module: the Guest releases (Mark, 27 Nov 2026)
     // Find a game: core's default, the C&C Discord
+    if (alpha()) {
+      // the 12 Days (Mark, 24 Dec 2026: "Anyone up for a game/ Find a game... ???" then "build the fixes"): the profile's
+      // buttons lead to the alpha, not the Guest page and the C&C Discord: Get the module = the public alpha download,
+      // Find a game = the Vassal Integration Services server, where the 12 Days asks are posted (#12-days-of-napoleonics)
+      c.moduleUrl = ALPHA_DOWNLOAD;
+      c.findGameUrl = ALPHA_DISCORD;
+    }
     c.prefsTab = SYSTEM_TAB;
     c.strings = I18n::t;
     c.game = new ccue.vassal.UeDiscordStatus.Game() {

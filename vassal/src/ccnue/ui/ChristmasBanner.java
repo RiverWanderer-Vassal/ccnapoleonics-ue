@@ -65,7 +65,7 @@ public final class ChristmasBanner extends JComponent {
 
   /** The banner with its language row, or null when this build has no banner art. start: the alpha's first day. */
   public static JComponent create(LocalDate start) { return create(start, null, null); }
-  /** As above, with "Anyone up for a game?" at the right of the language row while {@code askOn} says so (the service's
+  /** As above, with "Find an opponent" at the right of the language row while {@code askOn} says so (the service's
    *  off switch; Mark, 22 Dec 2026: "we can always disable it if there are problems"). */
   public static JComponent create(LocalDate start, java.util.function.Consumer<Component> ask, java.util.function.BooleanSupplier askOn) { return create(start, ask, askOn, null); }
   /** As above, with a Lessons button that opens the lessons in the days' order (Mark, 22 Dec 2026: "I do not see lessons
