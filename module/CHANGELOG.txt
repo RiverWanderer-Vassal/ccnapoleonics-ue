@@ -1,4 +1,6 @@
 Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
+- Boxes before lessons (Mark: "if I take the lessons, my guess is that I still won't be able to play"): a battle your
+  boxes don't cover shows the boxes window first, and the lessons are offered only for a battle you could then play.
 - The GMT boxes you own (Mark: GMT asks that at least one player in each game owns the game; "This will need to be part
   of the setup"): Quick setup asks which of the Base Game and Expansions #1-7 you own (core v0.114.0). Battles you play
   alone or against Bernabotte need your boxes, worked out from the blocks each battle uses (Mark's sheets' inventory),

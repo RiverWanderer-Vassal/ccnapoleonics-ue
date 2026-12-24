@@ -2322,6 +2322,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    */
   /** What starting a battle does about the boxes: "play", "ask" (the question first: never answered) or "lock". Played
    *  with a person, by a player set up before the question (exempt) or with early access by a code: play. */
+  /** A battle starts once the boxes allow it, then the lessons: the lessons are never asked for while the boxes lock it. */
+  static boolean mayStart(java.util.function.BooleanSupplier boxes, java.util.function.BooleanSupplier lessons) { return boxes.getAsBoolean() && lessons.getAsBoolean(); }
   static String boxesDecision(boolean alone, boolean exempt, boolean early, Scenario sc, Set<Integer> owned, boolean gmt) {
     if (!alone || exempt || early || (COMMUNITY_OPEN && !sc.official)) return "play";
     if (sc.boxesMissing(owned == null ? java.util.Collections.singleton(0) : owned, gmt).isEmpty()) return "play";
@@ -3819,8 +3821,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ScenarioBrowser[] ref = new ScenarioBrowser[1];
     ScenarioBrowser b = new ScenarioBrowser(new ArrayList<>(scenarios().values()), currentChoice(), takenChoices(), VERSION,
         (text, side) -> {
-          if (!trainedFor(text, ref[0])) return;   // the training path: the lessons this battle uses come first (ccnue.ui.Training)
-          if (!ownsBoxesFor(text, ref[0])) return;   // GMT: solo and computer battles need the player's own boxes
+          // GMT: solo and computer battles need the player's own boxes; then the training path: the lessons this battle
+          // uses come first (ccnue.ui.Training). Boxes first, so lessons are never offered for a battle the boxes would
+          // still lock (Mark, 24 Dec 2026: "if I take the lessons ... I still won't be able to play")
+          if (!mayStart(() -> ownsBoxesFor(text, ref[0]), () -> trainedFor(text, ref[0]))) return;
           GameState gs = GameModule.getGameModule().getGameState();
           if (!gs.isGameStarted()) gs.setup(true);   // shown after a game was closed: VASSAL's new game first, so it is logged and saved
           claimSide(side, false); startNew(keyOf(text), ref[0].chosenOptions());

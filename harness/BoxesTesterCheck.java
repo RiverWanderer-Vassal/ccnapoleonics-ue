@@ -28,6 +28,14 @@ public final class BoxesTesterCheck {
     check("early-access tester, base only: plays", CCNUEModule.boxesDecision(true, false, true, gg02, base, false).equals("play"));
     check("new player, never answered: asked", CCNUEModule.boxesDecision(true, false, false, gg02, null, false).equals("ask"));
     check("new player, base only: locked", CCNUEModule.boxesDecision(true, false, false, gg02, base, false).equals("lock"));
+    // Maida with the GMT deck, base only (Mark, 24 Dec 2026): the boxes lock comes first, the lessons never asked for
+    check("new player, base only, Maida with the GMT deck v Bernabotte: locked", CCNUEModule.boxesDecision(true, false, false, lc01, base, true).equals("lock"));
+    check("new player, base only, Maida with the base deck v Bernabotte: plays", CCNUEModule.boxesDecision(true, false, false, lc01, base, false).equals("play"));
+    check("new player, base only, Maida with the GMT deck against a person: plays", CCNUEModule.boxesDecision(false, false, false, lc01, base, true).equals("play"));
+    boolean[] asked = { false };
+    check("boxes lock: the lessons are not asked for", !CCNUEModule.mayStart(() -> false, () -> { asked[0] = true; return true; }) && !asked[0]);
+    check("boxes allow: the lessons are asked for", !CCNUEModule.mayStart(() -> true, () -> { asked[0] = true; return false; }) && asked[0]);
+    check("boxes and lessons allow: starts", CCNUEModule.mayStart(() -> true, () -> true));
     check("new player, owns Exp 4: plays", CCNUEModule.boxesDecision(true, false, false, gg02, new TreeSet<>(Arrays.asList(0, 4)), false).equals("play"));
     check("new player, never answered, a base-game battle: plays, not asked", CCNUEModule.boxesDecision(true, false, false, lc01, null, false).equals("play"));
     check("against a person: plays whatever is owned", CCNUEModule.boxesDecision(false, false, false, gg02, base, false).equals("play"));
