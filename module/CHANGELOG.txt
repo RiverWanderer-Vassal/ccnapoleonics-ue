@@ -1,4 +1,5 @@
-Next build - Find an opponent (Mark, 24 Dec 2026)
+0.1.514 (24 Dec 2026) - Find an opponent
+* Find an opponent (Mark, 24 Dec 2026)
 - The 12 Days window's "Anyone up for a game?" is now "Find an opponent" (Mark: "Anyone up for a game/ Find a game... ???"),
   and its hover says it asks in #12-days-of-napoleonics on the Vassal Integration Services Discord, 11 languages.
 - Alpha builds: the buttons on a player's Discord profile while the module runs lead to the alpha: Get the module opens
