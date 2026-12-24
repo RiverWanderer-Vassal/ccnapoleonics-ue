@@ -36,8 +36,8 @@ af53b0a9: Nu er det din tur. Se på din karré og dit kavaleri: hold musen over 
 # say: On your own turn an ordered unit in square comes out of square in the <b>movement phase</b>, even if it does not
 097b7d3d: I din egen tur kommer en beordret enhed i karré ud af karréen i <b>bevægelsesfasen</b>, også selv om den ikke
 
-# say: move: press its <b>Take … out of square</b> button beside <b>Finish movement</b>, or click the unit. Its card goes back to
-db36551b: bevæger sig: tryk på dens knap <b>Tag … ud af karré</b> ved siden af <b>Afslut bevægelse</b>, eller klik på enheden. Dens kort går tilbage til
+# say: move: click the unit. Its card goes back to
+b5888ad2: bevæger sig: klik på enheden. Dens kort går tilbage til
 
 # say: your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
 1f9fd168: din hånd. Bliver den i karré, kan den ikke bevæge sig, men kan stadig kæmpe; mens fjendtligt kavaleri står ved siden af, kan den ikke komme ud.

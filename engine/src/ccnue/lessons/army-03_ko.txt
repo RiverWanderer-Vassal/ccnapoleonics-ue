@@ -36,8 +36,8 @@ cf0d4120: 돌격을 끝까지 진행하십시오. 모듈은 클릭할 주사위�
 # say: ordering</b>.
 77fb2169: 완료</b>를 누르십시오.
 
-# say: An ordered unit leaves square in the movement phase (its <b>Take … out of square</b> button, or a click on it), and its counter goes back. But not while
-7f7cc3a7: 명령받은 부대는 이동 단계에서 방진을 풀고(<b>… 방진 해제</b> 버튼 또는 부대 클릭), 마커가 돌아갑니다. 하지만 적 기병이 옆에 있는
+# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
+c51b2a3e: 명령받은 부대는 이동 단계에서 클릭하면 방진을 풀고, 마커가 돌아갑니다. 하지만 적 기병이 옆에 있는
 
 # say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
 cc926402: 동안은 안 됩니다. 클릭하면 모듈이 알려 줍니다. <b>이동 종료</b>를 누른 다음, 방진 상태의 부대로
