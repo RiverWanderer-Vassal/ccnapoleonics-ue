@@ -24,9 +24,8 @@ cac05395: Ahora tienes una, <b>Cuadro apresurado</b>: fíjate en cuántas tienes
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: El módulo pide las unidades que marcharán con las estrellas de mando de cuerpo de la carta.
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: Esta vez no pongas en marcha <b>ninguna</b>: pulsa <b>Hecho</b> sin hacer clic en ninguna unidad. Las estrellas sin usar roban una carta de Táctico al
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: Esta vez no pongas en marcha <b>ninguna</b>: pulsa <b>Hecho</b> sin hacer clic en ninguna unidad. Una carta cuyas estrellas no ponen a nadie en marcha roba una carta de Táctico al
 # say: the end of the turn.
 1d92604b: final del turno.
 
@@ -57,5 +56,5 @@ b6ac6637: Juega el turno otra vez con <b>Exploración flanco izquierdo</b> de tu
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: Termina el movimiento y el combate, y luego pulsa Robar y terminar turno.
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: En EPIC, una estrella que no necesitas para una marcha es una carta de Táctico en la mano.
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: En EPIC, las estrellas de una carta que no ponen en marcha a nadie son una carta de Táctico en la mano.

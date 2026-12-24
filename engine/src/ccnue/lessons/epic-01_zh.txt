@@ -27,6 +27,10 @@ fa8c683b: 中间是<b>传令架</b>：正面朝上的命令卡，由双方共用
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
 069880d6: <b>两</b>张卡，一张来自手牌，一张来自传令架。
 
+# say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
+8a42a583: 用两个屏幕玩吗？手牌和传令架外侧角上的小按钮，会把它们
+# say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
+fa1e1302: 在独立窗口中打开，窗口可以移到任何地方，拖动边缘即可调整大小。关闭该窗口即放回原处。
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: 先从手牌开始：点击<b>左翼试探</b>将其拿起，再点击一次打出。（把它拖到
 
@@ -45,9 +49,8 @@ f78fc1d0: 左翼试探放到你的左翼。现在是第二张卡。
 # done: Two cards, each ordering in its own section.
 72ea3bb3: 两张卡，各自在自己的区域下令。
 
-# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
-44b068b3: 两张卡按你打出的顺序依次下令：左翼试探可以命令的部队
-
+# say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
+52c9d7c3: 两张卡依次下令，先是手牌中的那张（即使你先拿了传令架上的卡）：左翼试探可以命令的部队
 # say: order are lit. Click
 caa68b2a: 已高亮。点击
 
@@ -84,9 +87,10 @@ e37cc333: 没有敌人在攻击范围内，所以没有战斗，你的回合结�
 # done: the same way: a card from their hand and one from the same Courier Rack.
 fadf9d8f: 相同：一张来自他们的手牌，一张来自同一个传令架。
 
-# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
-9724a51b: 又轮到你了。从手牌和传令架各打出一张卡，放在两个不同的区域，然后
-
+# say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
+d43aed60: 又轮到你了。从手牌和传令架各打出一张卡（两张区域卡要放在两个
+# say: different sections; Recon in Force and the other multi-section cards may go with any card), then
+02404095: 不同的区域；武力侦察等多区域卡可与任何卡同打），然后
 # say: order their units and move at least two of them.
 178eb50e: 命令它们的部队，并至少移动其中两个。
 

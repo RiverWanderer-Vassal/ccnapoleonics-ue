@@ -27,6 +27,10 @@ fa8c683b: En medio, el <b>Atril de correos</b>: cartas de mando boca arriba, com
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
 069880d6: <b>dos</b> cartas, una de tu mano y otra del atril de correos.
 
+# say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
+8a42a583: ¿Juegas con dos pantallas? El pequeño botón de la esquina exterior de tu mano, y del atril de correos, lo abre en una
+# say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
+fa1e1302: ventana propia que puedes mover a cualquier sitio y cambiar de tamaño por sus bordes. Cierra esa ventana para devolverlo.
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Empieza por tu mano: haz clic en <b>Sondeo flanco izquierdo</b> para levantarla y vuelve a hacer clic para jugarla. (Arrastrarla al
 
@@ -45,9 +49,8 @@ f78fc1d0: Sondeo flanco izquierdo va a tu flanco izquierdo. Ahora la segunda car
 # done: Two cards, each ordering in its own section.
 72ea3bb3: Dos cartas, cada una da órdenes en su propia sección.
 
-# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
-44b068b3: Las dos cartas dan sus órdenes una tras otra, en el orden en que las jugaste: se resaltan las unidades a las que Sondeo flanco izquierdo
-
+# say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
+52c9d7c3: Las dos cartas dan sus órdenes una tras otra, primero la carta de tu mano (aunque tomes antes la del atril de correos): se resaltan las unidades a las que Sondeo flanco izquierdo
 # say: order are lit. Click
 caa68b2a: puede dar una orden. Haz clic en
 
@@ -84,9 +87,10 @@ e37cc333: No hay ningún enemigo al alcance, así que no hay combates y tu turno
 # done: the same way: a card from their hand and one from the same Courier Rack.
 fadf9d8f: igual: una carta de su mano y otra del mismo atril de correos.
 
-# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
-9724a51b: Otra vez tu turno. Juega una carta de tu mano y otra del atril de correos, en dos secciones distintas, y luego
-
+# say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
+d43aed60: Otra vez tu turno. Juega una carta de tu mano y otra del atril de correos (dos cartas de sección van a dos
+# say: different sections; Recon in Force and the other multi-section cards may go with any card), then
+02404095: secciones distintas; Reconocimiento en fuerza y las demás cartas de varias secciones pueden ir con cualquier carta), y luego
 # say: order their units and move at least two of them.
 178eb50e: da una orden a sus unidades y mueve al menos dos de ellas.
 

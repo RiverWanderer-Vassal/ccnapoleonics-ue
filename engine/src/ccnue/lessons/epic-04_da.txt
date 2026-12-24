@@ -24,9 +24,8 @@ cac05395: dem på. Du har ét nu, <b>Hastig karré</b>: se, hvor mange du har ve
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: Modulet beder om de enheder, der skal marchere med kortets korpskommandostjerner.
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: Marchér denne gang med <b>ingen</b>: tryk på <b>Færdig</b> uden at klikke på en enhed. Ubrugte stjerner trækker et taktikerkort ved
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: Marchér denne gang med <b>ingen</b>: tryk på <b>Færdig</b> uden at klikke på en enhed. Et kort, hvis stjerner ikke lader nogen marchere, trækker et taktikerkort ved
 # say: the end of the turn.
 1d92604b: turens slutning.
 
@@ -57,5 +56,5 @@ b6ac6637: Spil turen igen med <b>Opklaring venstre fløj</b> fra din hånd, marc
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: Afslut bevægelse og kamp, og tryk så på Træk og afslut tur.
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: I EPIC er en stjerne, du ikke skal bruge til march, et taktikerkort på hånden.
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: I EPIC er et korts stjerner, der slet ikke lader nogen marchere, et taktikerkort på hånden.

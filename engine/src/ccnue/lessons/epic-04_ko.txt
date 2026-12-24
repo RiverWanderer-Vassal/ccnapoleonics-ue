@@ -24,9 +24,8 @@ cac05395: 있습니다. 지금 <b>급조 방진</b>을 한 장 가지고 있습�
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: 모듈이 카드의 군단 지휘 별로 행군할 부대를 묻습니다.
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: 이번에는 하나도 행군시키지 <b>마십시오</b>. 부대를 클릭하지 말고 <b>완료</b>를 누르십시오. 쓰지 않은 별은 턴이 끝날 때
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: 이번에는 하나도 행군시키지 <b>마십시오</b>. 부대를 클릭하지 말고 <b>완료</b>를 누르십시오. 별로 아무도 행군시키지 않은 카드는 턴이 끝날 때
 # say: the end of the turn.
 1d92604b: 전술가 카드를 한 장 뽑게 합니다.
 
@@ -57,5 +56,5 @@ b6ac6637: 손패의 <b>좌익 정찰</b>로 턴을 다시 하십시오. 별로 �
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: 이동과 전투를 끝낸 다음 카드 뽑고 턴 종료를 누르십시오.
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: EPIC에서는 행군에 쓰지 않은 별이 손패의 전술가 카드가 됩니다.
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: EPIC에서는 카드의 별로 아무도 행군시키지 않으면 손패의 전술가 카드 한 장이 됩니다.

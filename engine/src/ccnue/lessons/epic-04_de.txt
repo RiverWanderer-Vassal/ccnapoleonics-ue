@@ -24,9 +24,8 @@ cac05395: Du hast jetzt eine auf der Hand, <b>Hastiges Karree</b>: Achte darauf,
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: Das Modul fragt nach den Einheiten, denen die Korpskommandosterne der Karte einen Marsch befehlen.
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: Lass diesmal <b>keine</b> marschieren: Drücke <b>Fertig</b>, ohne eine Einheit anzuklicken. Ungenutzte Sterne ziehen am Zugende
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: Lass diesmal <b>keine</b> marschieren: Drücke <b>Fertig</b>, ohne eine Einheit anzuklicken. Eine Karte, deren Sterne niemanden marschieren lassen, zieht am Zugende
 # say: the end of the turn.
 1d92604b: eine Taktikerkarte.
 
@@ -57,5 +56,5 @@ b6ac6637: Spiele den Zug noch einmal mit <b>Kundschafter Linke Flanke</b> von de
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: Beende Bewegung und Kampf, dann drücke Ziehen und Zug beenden.
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: In EPIC ist ein Stern, den du für keinen Marsch brauchst, eine Taktikerkarte auf der Hand.
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: In EPIC sind die Sterne einer Karte, die überhaupt niemanden marschieren lassen, eine Taktikerkarte auf der Hand.
