@@ -132,7 +132,7 @@ def day_ids(days):
         w = l.split()
         if not w or w[0].startswith("#") or w[0] == "start": continue
         if w[0] in days:
-            out += [x[1:] if x.startswith("@") else x for x in w[1:] if w[0] == "0" or x.startswith("@")]
+            out += [x[1:] if x.startswith("@") else x for x in w[1:] if (w[0] == "0" and not x[0].isupper()) or x.startswith("@")]   # day 0: lessons, not its battle
     return out
 
 

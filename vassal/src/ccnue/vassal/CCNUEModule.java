@@ -267,6 +267,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       alphaLessonsFromCache();
     } catch (Exception e) { LOG.info("CCNue: alpha: lessons not fetched: " + e.getMessage()); }
   }
+  /** One battle of the calendar: "CODE", or "CODE:bot=SIDE" when Bernabotte always plays that side (ScenarioBrowser.FIXED_BOT). */
+  static void alphaDayBattle(String word, int d, List<String> dayLessons) {
+    String[] cw = word.split(":"); String c = cw[0];
+    for (int q = 1; q < cw.length; q++) if (cw[q].startsWith("bot=")) try { ccnue.ui.ScenarioBrowser.FIXED_BOT.put(c, ccue.engine.Side.valueOf(cw[q].substring(4))); } catch (IllegalArgumentException x) { }
+    ccnue.ui.ScenarioBrowser.DAYS.put(c, d); if (!dayLessons.isEmpty()) ALPHA_DAY_LESSONS.put(c, dayLessons);
+  }
   static synchronized ccue.vassal.AlphaDays alphaDays() {
     if (!alphaDaysRead) { alphaDaysRead = true;
       String t = null;
@@ -289,10 +295,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           if (w[0].equals("start")) { start = java.time.LocalDate.parse(w[1]); ALPHA_START = start; continue; }
           int d; try { d = Integer.parseInt(w[0]); } catch (NumberFormatException e) { continue; }
           if (start != null) ccnue.ui.ScenarioBrowser.DAY_DATES.put(d, start.plusDays(d).format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ENGLISH)));
-          if (d == 0) { for (int i = 1; i < w.length; i++) ALPHA_LESSONS.add(w[i]); continue; }
+          if (d == 0) {   // the lessons; a word starting with a capital is an optional Christmas Eve battle (GG00, Mark 24 Dec 2026)
+            for (int i = 1; i < w.length; i++) if (!Character.isUpperCase(w[i].charAt(0))) ALPHA_LESSONS.add(w[i]); else alphaDayBattle(w[i], 0, java.util.Collections.emptyList());
+            continue;
+          }
           List<String> dayLessons = new ArrayList<>();   // "@lesson": what the day brings, asked for before its battles
           for (int i = 1; i < w.length; i++) if (w[i].startsWith("@")) dayLessons.add(w[i].substring(1));
-          for (int i = 1; i < w.length; i++) if (!w[i].startsWith("@")) { ccnue.ui.ScenarioBrowser.DAYS.put(w[i], d); if (!dayLessons.isEmpty()) ALPHA_DAY_LESSONS.put(w[i], dayLessons); }
+          for (int i = 1; i < w.length; i++) if (!w[i].startsWith("@")) alphaDayBattle(w[i], d, dayLessons);
         }
       }
     }

@@ -4518,6 +4518,7 @@
  "ui.browser.day0": "平安夜（{0}）",
  "ui.browser.dayN": "第{0}天：{1}",
  "ui.browser.day12": "第12天，第十二夜（{0}）",
+ "ui.browser.fixedBot": "在这场 12 Days 战役中，Bernabotte 始终指挥占优的一方，你指挥另一方。",
  "ui.first.button": "从这里开始",
  "ui.first.buttonTip": "初次接触 Commands & Colors: Napoleonics 或本模块？三个简短步骤带你进入第一场战斗。",
  "ui.first.title": "你的第一场战斗",

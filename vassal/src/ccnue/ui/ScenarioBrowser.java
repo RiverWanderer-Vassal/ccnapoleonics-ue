@@ -90,6 +90,26 @@ public final class ScenarioBrowser extends JPanel {
   /** The alpha's 12 days of Christmas (Mark, 19 Dec 2026: "Categorise catalogue by day of christmas"): scenario code to its
    *  day (0 Christmas Eve, 1 to 12), set by the module from its ccnue/alpha-days.txt; empty in every other build. */
   public static final Map<String, Integer> DAYS = new LinkedHashMap<>();
+  /** A 12 Days battle played only against Bernabotte, which takes this side (Mark, 24 Dec 2026, of The Lost Battle on Day
+   *  1: "Fixed with bern[a]botte on the favoured side"): days.txt "GG00:bot=BOTTOM". The player takes the other side, here. */
+  public static final Map<String, Side> FIXED_BOT = new HashMap<>();
+  /** The side Bernabotte is fixed to in the chosen battle, or null. */
+  Side fixedBot;
+  void fixedBotView(Scenario s) {
+    Side bot = FIXED_BOT.get(s.code);
+    if (bot == null || !opponentAllowed() || s.frenchSide() == null) {
+      if (fixedBot != null) { fixedBot = null; for (String sd : new String[] { FRENCH, ALLIES, RANDOM, SOLO, OBSERVER }) { JRadioButton b = sideButtons.get(sd); if (b != null) b.setEnabled(!taken.contains(sd) && (!RANDOM.equals(sd) || !taken.contains(FRENCH) || !taken.contains(ALLIES))); } opponent.setToolTipText(Tip.wrap(I18n.t("ui.browser.opponentTip"))); opponentView(); }
+      return;
+    }
+    fixedBot = bot;
+    String player = bot == s.frenchSide() ? ALLIES : FRENCH;
+    for (Map.Entry<String, JRadioButton> e : sideButtons.entrySet()) e.getValue().setEnabled(e.getKey().equals(player));
+    JRadioButton b = sideButtons.get(player); if (b != null) b.setSelected(true);
+    if (opponent.getItemCount() > 1) opponent.setSelectedIndex(1);
+    whereHere.setSelected(true);
+    opponentView(); confirmRollsDefault();
+    opponent.setToolTipText(Tip.wrap(I18n.t("ui.browser.fixedBot")));
+  }
   /** Whether a day of the 12 days is open to this player (Mark, 20 Dec 2026: "Can't we just have the start (and any other
    *  game opening options) disabled for scenarios that are locked?"): a battle of a day not open yet is listed and shown
    *  in full, filters and all, but cannot be started. Set by the module from the service's calendar. */
@@ -1578,7 +1598,7 @@ public final class ScenarioBrowser extends JPanel {
     if (soloRow != null) { soloRow.setVisible(true); boolean on = soloAllowed(); soloMode.setEnabled(on); soloModeLabel.setEnabled(on); }
     if (opponentRow == null) return;
     opponentRow.setVisible(opponentAllowed());
-    boolean on = sideChosen(); opponent.setEnabled(on); opponentLabel.setEnabled(on);
+    boolean on = sideChosen() && fixedBot == null; opponent.setEnabled(on); opponentLabel.setEnabled(on);
     whereView();
     fairNoteView();
   }
@@ -2407,6 +2427,7 @@ public final class ScenarioBrowser extends JPanel {
       deckChoice.setSelectedIndex(Math.max(0, Math.min(2, defaultDeck))); gmtRules.setSelected(defaultGmtRules);
       grandBattery.setSelected(true); garrison.setSelected(true); faceChoice.setSelectedIndex(Math.max(0, Math.min(1, defaultFaces)));
     }
+    fixedBotView(s);
     boolean epic = s.cols >= 20;   // EPIC / Grand Battles: the GMT deck (and so Grand Battery) is always in play
     if (epic && deckChoice.getSelectedIndex() == 0) deckChoice.setSelectedIndex(1);
     grandSelected = s.cols >= 26;   // Grand Battles: eight players (one may hot-seat several)

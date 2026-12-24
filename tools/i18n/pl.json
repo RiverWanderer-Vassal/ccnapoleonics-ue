@@ -4518,6 +4518,7 @@
  "ui.browser.day0": "Wigilia ({0})",
  "ui.browser.dayN": "Dzień {0}: {1}",
  "ui.browser.day12": "Dzień 12, wigilia Trzech Króli ({0})",
+ "ui.browser.fixedBot": "W tej bitwie 12 Days Bernabotte zawsze dowodzi stroną faworyzowaną, a ty bierzesz drugą.",
  "ui.first.button": "Zacznij tutaj",
  "ui.first.buttonTip": "Nowy w Commands & Colors: Napoleonics lub w tym module? Trzy krótkie kroki do pierwszej bitwy.",
  "ui.first.title": "Twoja pierwsza bitwa",

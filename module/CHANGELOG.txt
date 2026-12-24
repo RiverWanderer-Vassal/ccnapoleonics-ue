@@ -1,3 +1,10 @@
+Next build - The Lost Battle on Christmas Eve (12 Days alpha)
+- The Lost Battle (GG00, Guillaume Gleize's teaching battle, base game only) is on Christmas Eve with the first lessons,
+  for everyone (Mark: "lost battle goes in with [the] initial tutorial for christmas eve"). Bernabotte always commands
+  the favoured French (6 Command cards to 4; French 78% on commandsandcolors.net) and the player the British and
+  Portuguese, here (Mark: "Fixed with bern[a]botte on the favoured side"). It is optional: the lessons alone still
+  finish Christmas Eve, and nobody's progress changes. tools/alpha/days.txt: "CODE:bot=SIDE"; harness/FixedBotCheck.
+
 0.1.504 (23 Dec 2026) - Sharp pictures on scaled screens; enlarged cards on hover with a clean board; Start Screen lesson tries
 - Personality cards (Inspired Tacticians v6) are sharp on a scaled screen (Windows at 125-200 %, Retina): the card is
   drawn from its full picture, not scaled down and then up again (#ccnue, Allan: "the Ney card looks a bit blurry").

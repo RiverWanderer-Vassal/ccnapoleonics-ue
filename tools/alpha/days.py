@@ -17,17 +17,19 @@ vmod, keys_file, cp, days_file, out = sys.argv[1:6]
 store = json.load(open(keys_file)) if os.path.exists(keys_file) else {}
 keys = store.setdefault("CCNue", {})
 sc = os.path.join(vmod, "ccnue", "scenarios")
-start, lessons, days, day_lessons = None, [], {}, {}
+start, lessons, days, day_lessons, marks, eve = None, [], {}, {}, {}, []
 for line in open(days_file, encoding="utf-8"):
     line = line.split("#", 1)[0].strip()
     if not line: continue
     w = line.split()
     if w[0] == "start": start = w[1]; continue
-    if w[0] == "0": lessons = w[1:]; continue
-    days[int(w[0])] = [x for x in w[1:] if not x.startswith("@")]   # "@lesson": the day's lessons (the module's Training)
+    if w[0] == "0":   # the lessons, and any optional battle (a code: starts with a capital) for Christmas Eve
+        lessons = [x for x in w[1:] if not x[0].isupper()]; eve = [x for x in w[1:] if x[0].isupper()]; continue
+    days[int(w[0])] = [x.split(":")[0] for x in w[1:] if not x.startswith("@")]   # "@lesson": the day's lessons (the module's Training)
+    marks[int(w[0])] = [x for x in w[1:] if not x.startswith("@")]   # with "CODE:bot=SIDE" kept for the module's calendar
     day_lessons[int(w[0])] = [x[1:] for x in w[1:] if x.startswith("@")]
 if not start or not lessons or sorted(days) != list(range(1, 13)): sys.exit("days.txt needs start, day 0 lessons and days 1-12")
-codes = [c for d in sorted(days) for c in days[d]]
+codes = [x.split(":")[0] for x in eve] + [c for d in sorted(days) for c in days[d]]
 if len(set(codes)) != len(codes): sys.exit("a scenario is on two days")
 made = []
 for step in ["s0"] + [f"d{d}" for d in sorted(days)]:
@@ -39,6 +41,7 @@ if made:
     print(f"alpha days: new keys {', '.join(made)} written to {keys_file}")
 os.makedirs(out, exist_ok=True)
 step_of = {c: f"d{d}" for d in days for c in days[d]}
+for x in eve: step_of[x.split(":")[0]] = "s0"   # locked with Christmas Eve's key
 locked, missing = [], []
 for c in codes:
     for f in (c + ".txt", c + ".notes.txt"):
@@ -68,9 +71,9 @@ if os.path.isdir(plans):
         if f.split("-")[0] not in step_of: os.remove(os.path.join(plans, f))
 open(os.path.join(vmod, "ccnue", "alpha.txt"), "w").write("CCNue alpha: the 12 days of Christmas\n")
 with open(os.path.join(vmod, "ccnue", "alpha-days.txt"), "w", encoding="utf-8") as f:
-    f.write(f"start {start}\n0 {' '.join(lessons)}\n" + "".join(f"{d} {' '.join(['@' + x for x in day_lessons.get(d, [])] + days[d])}\n" for d in sorted(days)))
+    f.write(f"start {start}\n0 {' '.join(lessons + eve)}\n" + "".join(f"{d} {' '.join(['@' + x for x in day_lessons.get(d, [])] + marks[d])}\n" for d in sorted(days)))
 cfg = {"start": start, "who": {"everyone": False, "groups": ["testers"], "discord": []}, "gate": 1, "minRolls": 10,
-       "steps": [{"id": "s0", "lessons": lessons}] + [{"id": f"d{d}", "scenarios": days[d]} for d in sorted(days)]}
+       "steps": [dict({"id": "s0", "lessons": lessons}, **({"scenarios": [x.split(":")[0] for x in eve], "optional": True} if eve else {}))] + [{"id": f"d{d}", "scenarios": days[d]} for d in sorted(days)]}
 json.dump(cfg, open(os.path.join(out, "ALPHA-days.json"), "w"), indent=1)
 with open(os.path.join(out, "upload.sh"), "w") as f:
     f.write("#!/bin/bash\n# Puts the alpha's locked files in R2 (run in fairplay-service, wrangler signed in). R2_TARGET='--local --persist-to X' for a dev server.\n"
