@@ -4859,5 +4859,6 @@
  "ui.boxes.change": "Cambiar mis cajas…",
  "ui.boxes.close": "Cerrar",
  "ui.boxes.noteAlpha": "Se guarda solo en este ordenador. Durante los 12 Days puede cambiarlo hasta el final del día de Navidad (25 de diciembre, 23:59 según el reloj de este ordenador); después queda así hasta Reyes. Las lecciones están abiertas a todos.",
- "ui.boxes.noteFixed": "Se guarda solo en este ordenador. Durante los 12 Days su respuesta queda como estaba al final del día de Navidad; después podrá cambiarla. Las lecciones están abiertas a todos."
+ "ui.boxes.noteFixed": "Se guarda solo en este ordenador. Durante los 12 Days su respuesta queda como estaba al final del día de Navidad; después podrá cambiarla. Las lecciones están abiertas a todos.",
+ "ui.boxes.asNew": "Copia de prueba: tratar este ordenador como el de un jugador nuevo para las cajas de GMT"
 }

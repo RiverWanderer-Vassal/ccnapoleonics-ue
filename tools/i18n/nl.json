@@ -4859,5 +4859,6 @@
  "ui.boxes.change": "Mijn dozen wijzigen…",
  "ui.boxes.close": "Sluiten",
  "ui.boxes.noteAlpha": "Alleen op deze computer bewaard. Tijdens de 12 Days kun je het wijzigen tot het einde van eerste kerstdag (25 december, 23:59 volgens de klok van deze computer); daarna blijft het zo tot Driekoningen. De lessen zijn voor iedereen open.",
- "ui.boxes.noteFixed": "Alleen op deze computer bewaard. Tijdens de 12 Days blijft je antwoord zoals het aan het einde van eerste kerstdag was; daarna kun je het weer wijzigen. De lessen zijn voor iedereen open."
+ "ui.boxes.noteFixed": "Alleen op deze computer bewaard. Tijdens de 12 Days blijft je antwoord zoals het aan het einde van eerste kerstdag was; daarna kun je het weer wijzigen. De lessen zijn voor iedereen open.",
+ "ui.boxes.asNew": "Testkopie: deze computer voor de GMT-dozen behandelen als die van een nieuwe speler"
 }

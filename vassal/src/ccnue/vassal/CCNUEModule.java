@@ -1250,6 +1250,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     gm.getPrefs().addOption(null, boxesExemptPref);
     VASSAL.configure.BooleanConfigurer boxesSeen = new VASSAL.configure.BooleanConfigurer("ccnue.BOXES_SEEN", "", Boolean.FALSE);
     gm.getPrefs().addOption(null, boxesSeen);
+    // a test copy (version "...-test"; Mark, 24 Dec 2026: "I need to test this setup before it goes live to testers"): a tick
+    // on the System tab treats this computer as a new player's for the boxes, without touching its settings or progress
+    if (VERSION.contains("test")) {
+      boxesAsNewPref = new VASSAL.configure.BooleanConfigurer("ccnue.BOXES_AS_NEW", I18n.t("ui.boxes.asNew"), Boolean.FALSE);
+      opt(gm, SYSTEM_TAB, boxesAsNewPref, Boolean.FALSE);
+    }
     if (!Boolean.TRUE.equals(boxesSeen.getValue())) {
       if (quickSetup != null && exemptAtFirstStart(quickSetup.answered(), quickSetup.owned())) boxesExemptPref.setValue(Boolean.TRUE);
       boxesSeen.setValue(Boolean.TRUE);
@@ -2248,7 +2254,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (pick[0] == 1) SwingUtilities.invokeLater(() -> showTutorial(String.join(",", miss)));
     return pick[0] == 2;
   }
-  VASSAL.configure.BooleanConfigurer boxesExemptPref;
+  VASSAL.configure.BooleanConfigurer boxesExemptPref, boxesAsNewPref;
+  /** Set up before the boxes question (a registered tester), unless a test copy is told to act as a new player. */
+  boolean boxesExempt() {
+    if (boxesAsNewPref != null && Boolean.TRUE.equals(boxesAsNewPref.getValue())) return false;
+    return boxesExemptPref != null && Boolean.TRUE.equals(boxesExemptPref.getValue());
+  }
   boolean boxesAskedThisRun;
   /** The boxes question on its own, once a start, until it is answered (Mark, 24 Dec 2026: "This will need to be part
    *  of the setup"): a player whose Quick setup came before it, or who skipped the setup. {@code then} runs after. */
@@ -2256,7 +2267,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (boxesAskedThisRun || quickSetup == null || guest() || GraphicsEnvironment.isHeadless()) return false;
     // a player set up before the question (a registered tester) is asked only in Quick setup… (Mark, 24 Dec 2026: "testers
     // only get asked if they go back into quick setup"), and nothing is locked for them meanwhile
-    if (boxesExemptPref != null && Boolean.TRUE.equals(boxesExemptPref.getValue())) return false;
+    if (boxesExempt()) return false;
     QuickSetupCcn g = new QuickSetupCcn(this);
     if (!quickSetup.askBoxesAtStart(g)) return false;
     boxesAskedThisRun = true;
@@ -2305,7 +2316,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Scenario sc; try { sc = Scenario.parse(text); } catch (RuntimeException e) { return true; }
     boolean gmt = b.gmtDeckChosen();
     Set<Integer> owned = quickSetup.owned();
-    String how = boxesDecision(b.playsSolo(), boxesExemptPref != null && Boolean.TRUE.equals(boxesExemptPref.getValue()), st != null && st.earlyUpTo > 0, sc, owned, gmt);
+    String how = boxesDecision(b.playsSolo(), boxesExempt(), st != null && st.earlyUpTo > 0 && !(boxesAsNewPref != null && Boolean.TRUE.equals(boxesAsNewPref.getValue())), sc, owned, gmt);
     if ("play".equals(how)) return true;
     java.util.SortedSet<Integer> miss = sc.boxesMissing(owned == null ? java.util.Collections.singleton(0) : owned, gmt);
     java.awt.Window w = GameModule.getGameModule().getPlayerWindow();

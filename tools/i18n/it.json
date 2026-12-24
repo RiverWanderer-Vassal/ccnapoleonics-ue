@@ -4859,5 +4859,6 @@
  "ui.boxes.change": "Modifica le mie scatole…",
  "ui.boxes.close": "Chiudi",
  "ui.boxes.noteAlpha": "Salvato solo su questo computer. Durante i 12 Days puoi modificarlo fino alla fine del giorno di Natale (25 dicembre, 23:59 secondo l'orologio di questo computer); poi resta così fino all'Epifania. Le lezioni sono aperte a tutti.",
- "ui.boxes.noteFixed": "Salvato solo su questo computer. Durante i 12 Days la tua risposta resta quella data entro la fine del giorno di Natale; dopo potrai modificarla. Le lezioni sono aperte a tutti."
+ "ui.boxes.noteFixed": "Salvato solo su questo computer. Durante i 12 Days la tua risposta resta quella data entro la fine del giorno di Natale; dopo potrai modificarla. Le lezioni sono aperte a tutti.",
+ "ui.boxes.asNew": "Copia di prova: tratta questo computer come quello di un nuovo giocatore per le scatole GMT"
 }

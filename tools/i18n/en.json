@@ -4859,5 +4859,6 @@
  "ui.boxes.change": "Change my boxes…",
  "ui.boxes.close": "Close",
  "ui.boxes.noteAlpha": "Kept on this computer only. During the 12 Days you can change it until the end of Christmas Day (25 December, 23:59 by this computer's clock); after that it stays as it is until Twelfth Night. Lessons are open to everyone.",
- "ui.boxes.noteFixed": "Kept on this computer only. For the 12 Days your answer stays as you gave it by the end of Christmas Day; you can change it again afterwards. Lessons are open to everyone."
+ "ui.boxes.noteFixed": "Kept on this computer only. For the 12 Days your answer stays as you gave it by the end of Christmas Day; you can change it again afterwards. Lessons are open to everyone.",
+ "ui.boxes.asNew": "Test copy: treat this computer as a new player's for the GMT boxes"
 }

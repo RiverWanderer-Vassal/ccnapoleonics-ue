@@ -4859,5 +4859,6 @@
  "ui.boxes.change": "Modifier mes boîtes…",
  "ui.boxes.close": "Fermer",
  "ui.boxes.noteAlpha": "Conservé sur cet ordinateur uniquement. Pendant les 12 Days, vous pouvez le modifier jusqu'à la fin du jour de Noël (25 décembre, 23h59 à l'horloge de cet ordinateur) ; ensuite il reste tel quel jusqu'à l'Épiphanie. Les leçons sont ouvertes à tous.",
- "ui.boxes.noteFixed": "Conservé sur cet ordinateur uniquement. Pendant les 12 Days, votre réponse reste celle donnée avant la fin du jour de Noël ; vous pourrez la modifier ensuite. Les leçons sont ouvertes à tous."
+ "ui.boxes.noteFixed": "Conservé sur cet ordinateur uniquement. Pendant les 12 Days, votre réponse reste celle donnée avant la fin du jour de Noël ; vous pourrez la modifier ensuite. Les leçons sont ouvertes à tous.",
+ "ui.boxes.asNew": "Copie de test : traiter cet ordinateur comme celui d'un nouveau joueur pour les boîtes GMT"
 }

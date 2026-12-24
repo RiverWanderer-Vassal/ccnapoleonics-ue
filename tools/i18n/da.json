@@ -4859,5 +4859,6 @@
  "ui.boxes.change": "Skift mine æsker…",
  "ui.boxes.close": "Luk",
  "ui.boxes.noteAlpha": "Gemmes kun på denne computer. I de 12 Days kan du ændre det til udgangen af juledag (25. december, 23:59 efter denne computers ur); derefter står det fast til helligtrekonger. Lektionerne er åbne for alle.",
- "ui.boxes.noteFixed": "Gemmes kun på denne computer. I de 12 Days står dit svar, som det var ved udgangen af juledag; bagefter kan du ændre det igen. Lektionerne er åbne for alle."
+ "ui.boxes.noteFixed": "Gemmes kun på denne computer. I de 12 Days står dit svar, som det var ved udgangen af juledag; bagefter kan du ændre det igen. Lektionerne er åbne for alle.",
+ "ui.boxes.asNew": "Testkopi: behandl denne computer som en ny spillers for GMT-æskerne"
 }
