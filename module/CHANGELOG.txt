@@ -16,6 +16,9 @@ Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
 - A player who hasn't said they own Expansion #5 starts with the Base Game's Command deck; a battle locked only by the GMT
   deck says the base deck opens it.
 - A battle whose army arrives later asks for that army's lesson too (Waterloo Epic: Iron Will for the Prussians).
+- 12 Days progress is kept until your account goes a year without use (Mark: "The deletion - after a year of no use,
+  fine. And that will apply to existing users"), no longer to 6 April 2027: Help › Privacy says so, and the Christmas Eve
+  welcome lesson no longer gives a date. Ships with the server change (Mark: no separate notice; one line in the build's note).
 
 Next build - Menus while the 12 Days window shows (Mark, 24 Dec 2026)
 - The 12 Days window no longer holds the module up: every menu works while it is open, and what a menu opens (About,

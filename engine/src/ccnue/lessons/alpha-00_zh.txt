@@ -30,8 +30,8 @@ dd52fb40: 剧本选择按天列出 12 天的所有战役。某天开放后，其
 # say: The <b>12 Days of Christmas</b> window opens when the module starts, with your calendar. <b>Tools › Alpha
 f8c51d65: 模块启动时会打开<b>圣诞十二天</b>窗口，显示你的日程。<b>工具 › Alpha
 
-# say: access…</b> opens it again. Sign in with Discord so your progress is kept (until 6 April 2027).
-4cef375f: access…</b>可再次打开它。用 Discord 登录以保存你的进度（保存至 2027年4月6日）。
+# say: access…</b> opens it again. Sign in with Discord so your progress is kept.
+1d9bc1e6: access…</b>可再次打开它。用 Discord 登录以保存你的进度。
 
 # say: Before a battle that uses something new, the module offers its short lesson first.
 1362c73e: 在用到新内容的战役之前，模块会先提供相应的简短课程。

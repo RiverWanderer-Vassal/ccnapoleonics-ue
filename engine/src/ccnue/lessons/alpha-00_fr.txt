@@ -30,8 +30,8 @@ dd52fb40: Le navigateur de scénarios liste toutes les batailles des 12 jours, p
 # say: The <b>12 Days of Christmas</b> window opens when the module starts, with your calendar. <b>Tools › Alpha
 f8c51d65: La fenêtre des <b>12 jours de Noël</b> s'ouvre au démarrage du module, avec votre calendrier. <b>Outils › Alpha
 
-# say: access…</b> opens it again. Sign in with Discord so your progress is kept (until 6 April 2027).
-4cef375f: access…</b> la rouvre. Connectez-vous avec Discord pour conserver votre progression (jusqu'au 6 avril 2027).
+# say: access…</b> opens it again. Sign in with Discord so your progress is kept.
+1d9bc1e6: access…</b> la rouvre. Connectez-vous avec Discord pour conserver votre progression.
 
 # say: Before a battle that uses something new, the module offers its short lesson first.
 1362c73e: Avant une bataille qui utilise quelque chose de nouveau, le module vous propose d'abord sa courte leçon.
