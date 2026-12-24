@@ -27,6 +27,10 @@ fa8c683b: Pośrodku jest <b>stojak kurierski</b>: odkryte karty rozkazu, wspóln
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
 069880d6: <b>dwie</b> karty, jedną z ręki i jedną ze stojaka kurierskiego.
 
+# say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
+8a42a583: Grasz na dwóch ekranach? Mały przycisk w zewnętrznym rogu twojej ręki i stojaka kurierskiego otwiera je we
+# say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
+fa1e1302: własnym oknie, które możesz przesunąć gdziekolwiek i zmienić jego rozmiar, ciągnąc za krawędzie. Zamknij to okno, aby je przywrócić.
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Zacznij od ręki: kliknij <b>Sondowanie na lewym skrzydle</b>, by ją podnieść, a potem kliknij ją znowu, by ją zagrać. (Przeciągnięcie jej na
 
@@ -45,9 +49,8 @@ f78fc1d0: Sondowanie na lewym skrzydle trafia na twoje lewe skrzydło. Teraz dru
 # done: Two cards, each ordering in its own section.
 72ea3bb3: Dwie karty, każda wydaje rozkazy we własnej sekcji.
 
-# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
-44b068b3: Rozkazy z obu kart wydaje się po kolei, w kolejności zagrania: jednostki, którym Sondowanie na lewym skrzydle może
-
+# say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
+52c9d7c3: Rozkazy z obu kart wydaje się po kolei, najpierw z karty z ręki (nawet gdy najpierw weźmiesz kartę ze stojaka kurierskiego): jednostki, którym Sondowanie na lewym skrzydle może
 # say: order are lit. Click
 caa68b2a: wydać rozkaz, są podświetlone. Kliknij
 
@@ -84,9 +87,10 @@ e37cc333: Żaden wróg nie jest w zasięgu, więc nie ma walki i twoja tura się
 # done: the same way: a card from their hand and one from the same Courier Rack.
 fadf9d8f: tak samo: karta z ich ręki i jedna z tego samego stojaka kurierskiego.
 
-# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
-9724a51b: Znów twoja tura. Zagraj jedną kartę z ręki i jedną ze stojaka kurierskiego, w dwóch różnych sekcjach, potem
-
+# say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
+d43aed60: Znów twoja tura. Zagraj jedną kartę z ręki i jedną ze stojaka kurierskiego (dwie karty sekcji idą do dwóch
+# say: different sections; Recon in Force and the other multi-section cards may go with any card), then
+02404095: różnych sekcji; Rozpoznanie walką i inne karty kilku sekcji pasują do każdej karty), potem
 # say: order their units and move at least two of them.
 178eb50e: wydaj rozkazy ich jednostkom i przesuń co najmniej dwie z nich.
 

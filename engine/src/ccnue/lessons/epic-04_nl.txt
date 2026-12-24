@@ -24,9 +24,8 @@ cac05395: Je hebt er nu één, <b>Haastig carré</b>: let op hoeveel je er aan h
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: De module vraagt om de eenheden die een marsbevel krijgen met de korpscommandosterren van de kaart.
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: Geef deze keer <b>geen</b> marsbevel: druk op <b>Klaar</b> zonder op een eenheid te klikken. Ongebruikte sterren trekken een Tacticuskaart aan
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: Geef deze keer <b>geen</b> marsbevel: druk op <b>Klaar</b> zonder op een eenheid te klikken. Een kaart waarvan de sterren niemand laten marcheren, trekt een Tacticuskaart aan
 # say: the end of the turn.
 1d92604b: het einde van de beurt.
 
@@ -57,5 +56,5 @@ b6ac6637: Speel de beurt opnieuw met <b>Verkenning Linkerflank</b> uit je hand, 
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: Beëindig beweging en gevecht en druk dan op Trekken en beurt beëindigen.
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: In EPIC is een ster die je niet voor een mars nodig hebt een Tacticuskaart in je hand.
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: In EPIC zijn de sterren van een kaart die helemaal niemand laten marcheren een Tacticuskaart in je hand.

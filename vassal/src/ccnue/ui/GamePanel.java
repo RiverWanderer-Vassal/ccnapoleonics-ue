@@ -3306,6 +3306,8 @@ public final class GamePanel extends JPanel {
    */
   /** The Courier Rack window's banner: blue, its name in gold script; drag it to move the window, × closes it (the rack
    *  goes back to the band), and the grip at the right end resizes it. */
+  /** The Courier Rack window's frame: the width of the edge that resizes it. */
+  static final int RACK_EDGE = 5;
   final class RackBanner extends JComponent {
     static final int BH = 26;
     Point press; Rectangle startBounds; boolean resizing;
@@ -3445,8 +3447,10 @@ public final class GamePanel extends JPanel {
       if (role == 6) {   // the Courier Rack: a blue banner with its name in gold, in place of the system title bar (Mark, 9 Nov 2026)
         win.setUndecorated(true);
         JPanel content = new JPanel(new BorderLayout()); content.setBackground(RACK_BLUE.darker());
-        content.setBorder(BorderFactory.createLineBorder(new Color(0x0a1430), 1));
+        // a frame of its own that resizes it from its sides and bottom corners, as the hand's window resizes (#172, Marc)
+        content.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(0x0a1430), 1), BorderFactory.createMatteBorder(0, RACK_EDGE, RACK_EDGE, RACK_EDGE, RACK_BLUE.darker())));
         content.add(new RackBanner(), BorderLayout.NORTH); content.add(bar, BorderLayout.CENTER);
+        EdgeResize.install(content, RACK_EDGE + 1, 220, 90);
         win.setContentPane(content);
       } else if (role == 5 && bar.fixed != null) {   // v4's hand window: its toolbar over the hand, the hand scrolled over its painting
         JPanel content = new JPanel(new BorderLayout());

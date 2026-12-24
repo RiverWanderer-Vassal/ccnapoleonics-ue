@@ -57,6 +57,11 @@ say: <b>two</b> cards, one from your hand and one from the Courier Rack.
 
 step:
 point: name:coach.hand
+say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
+say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
+
+step:
+point: name:coach.hand
 say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 say: the battlefield does the same.)
 do: PLAY_CARD|PROBE_LEFT
@@ -70,7 +75,7 @@ do: CHOOSE_CARD|PROBE_RIGHT
 done: Two cards, each ordering in its own section.
 
 step:
-say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
+say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
 say: order are lit. Click
 say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
 free: ORDER or UNORDER
@@ -112,7 +117,8 @@ done: Rack is filled up to five cards again, as it is whenever only two are left
 done: the same way: a card from their hand and one from the same Courier Rack.
 try:
 from: here
-say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
+say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
+say: different sections; Recon in Force and the other multi-section cards may go with any card), then
 say: order their units and move at least two of them.
 goal: cards 2 and moves 2
 hint: Click a hand card twice to play it, then click a lit card on the Courier Rack.

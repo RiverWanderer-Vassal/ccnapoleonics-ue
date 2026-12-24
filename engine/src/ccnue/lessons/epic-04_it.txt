@@ -24,9 +24,8 @@ cac05395: Ora ne hai una, <b>Quadrato affrettato</b>: guarda quante ne avrai all
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: Il modulo chiede le unità da far marciare con le stelle di comando di corpo della carta.
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: Questa volta non farne marciare <b>nessuna</b>: premi <b>Fatto</b> senza fare clic su un'unità. Le stelle non usate fanno pescare una carta Tattico alla
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: Questa volta non farne marciare <b>nessuna</b>: premi <b>Fatto</b> senza fare clic su un'unità. Una carta le cui stelle non fanno marciare nessuno fa pescare una carta Tattico alla
 # say: the end of the turn.
 1d92604b: fine del turno.
 
@@ -57,5 +56,5 @@ b6ac6637: Rigioca il turno con <b>Ricognizione a sinistra</b> dalla tua mano, no
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: Termina movimento e combattimento, poi premi Pesca e termina il turno.
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: In EPIC, una stella che non ti serve per una marcia è una carta Tattico in mano.
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: In EPIC, le stelle di una carta che non fanno marciare nessuno valgono una carta Tattico in mano.

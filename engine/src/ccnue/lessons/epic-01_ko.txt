@@ -27,6 +27,10 @@ fa8c683b: 가운데에는 <b>전령 거치대</b>가 있습니다. 두 플레이
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
 069880d6: <b>두</b> 장 냅니다. 손패에서 한 장, 전령 거치대에서 한 장입니다.
 
+# say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
+8a42a583: 화면 두 개로 플레이하십니까? 손패와 전령 거치대의 바깥쪽 모서리에 있는 작은 버튼을 누르면 각각
+# say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
+fa1e1302: 별도 창으로 열 수 있습니다. 창은 어디로든 옮길 수 있고 가장자리를 끌어 크기를 바꿀 수 있습니다. 그 창을 닫으면 제자리로 돌아갑니다.
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: 손패부터 시작하십시오. <b>좌익 탐색</b>을 클릭해 들어 올린 다음, 다시 클릭해 내십시오. (전장으로
 
@@ -45,9 +49,8 @@ f78fc1d0: 좌익 탐색이 좌익에 놓입니다. 이제 두 번째 카드입�
 # done: Two cards, each ordering in its own section.
 72ea3bb3: 카드 두 장이 각자의 구역에서 명령합니다.
 
-# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
-44b068b3: 두 카드는 낸 순서대로 하나씩 명령합니다. 좌익 탐색으로 명령할 수 있는 부대가 밝게 표시됩니다.
-
+# say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
+52c9d7c3: 두 카드는 하나씩 명령하며, 손패의 카드가 먼저입니다(전령 거치대의 카드를 먼저 가져와도 같습니다). 좌익 탐색으로 명령할 수 있는 부대가 밝게 표시됩니다.
 # say: order are lit. Click
 caa68b2a: 좌익의 부대
 
@@ -84,9 +87,10 @@ e37cc333: 닿는 적이 없으므로 전투 없이 턴이 끝납니다. 손패�
 # done: the same way: a card from their hand and one from the same Courier Rack.
 fadf9d8f: 같은 방식입니다. 손패에서 한 장, 같은 전령 거치대에서 한 장입니다.
 
-# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
-9724a51b: 다시 당신의 턴입니다. 손패에서 한 장, 전령 거치대에서 한 장을 서로 다른 구역에 낸 다음,
-
+# say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
+d43aed60: 다시 당신의 턴입니다. 손패에서 한 장, 전령 거치대에서 한 장을 낸 다음(구역 카드 두 장은
+# say: different sections; Recon in Force and the other multi-section cards may go with any card), then
+02404095: 서로 다른 구역에 냅니다. 위력 정찰 같은 여러 구역 카드는 어떤 카드와도 함께 낼 수 있습니다),
 # say: order their units and move at least two of them.
 178eb50e: 그 부대들에 명령하고 2개 이상 옮기십시오.
 

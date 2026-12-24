@@ -27,6 +27,12 @@ public final class LessonGame {
   public boolean stepDone;
   /** The try: under way, and where it began (applied.size()). */
   public boolean trying; int tryFrom; boolean tryFixed;
+  /** The try's goal is met, and the player may still finish the turn it was met in (#171, #175, Marc, 24 Dec 2026: the
+   *  goal came with a Leader's move half made, or with units still to move, and every later click was refused, so a unit
+   *  moved jumped back when the next was picked up). Nothing more counts: the try is already done. */
+  boolean playOn;
+  /** After the goal: the player's own turn still going on, so the module takes his actions as in a game. */
+  boolean playingOn() { return playOn && game != null && !tryOver(); }
   /** Pieces by the hex they start on ("x,y" -> id; leaders under "L x,y"). */
   final Map<String, Integer> startIds = new HashMap<>();
   /** Where each step began (applied.size()). */
@@ -256,7 +262,7 @@ public final class LessonGame {
     if (inTry()) {
       if (!trying) return Result.REFUSED;
       trySeen.add(sig);
-      if (goalMet()) { trying = false; return Result.TRY_SUCCESS; }
+      if (goalMet()) { trying = false; playOn = true; return Result.TRY_SUCCESS; }
       return Result.ACCEPTED;
     }
     if (readLeadsOn(null, sig)) next();   // a read step that leads into practice: what the practice waits for moves on to it (#151)
@@ -303,11 +309,16 @@ public final class LessonGame {
     if (game == null || game.decision() == null || game.decision().side != player) { hint = ""; return Result.REFUSED; }
     if (!seatAnswers() && a.type != Action.Type.SETTING) { hint = ""; return Result.REFUSED; }   // team play: another commander's decision
     if (inTry()) {
+      if (!trying && playingOn()) {   // the goal met: the turn is played out as the player likes
+        apply(a); answerOthers();
+        if (!playingOn()) playOn = false;
+        return Result.ACCEPTED;
+      }
       if (!trying) { hint = ""; return Result.REFUSED; }
       remember();
       try { apply(a); } catch (RuntimeException e) { taken.removeLast(); throw e; }
       answerOthers();
-      if (goalMet()) { trying = false; return Result.TRY_SUCCESS; }
+      if (goalMet()) { trying = false; playOn = true; return Result.TRY_SUCCESS; }
       if (tryOver()) { trying = false; return Result.TRY_OVER; }
       return Result.ACCEPTED;
     }
@@ -325,6 +336,11 @@ public final class LessonGame {
       answerOthers(true);   // the other side's answers, never its turn
       settle();
       return stepDone ? Result.STEP_DONE : Result.ACCEPTED;
+    }
+    if (stepDone && !st.isRead() && step + 1 < lesson.steps.size() && !lesson.steps.get(step + 1).lines.isEmpty()) {
+      // a scripted step done while the module already asks the next one's question (#178, Marc, 24 Dec 2026: epic-04's
+      // March Move units were refused with "press Next"): say what the next step wants; its own action moves on to it
+      Lesson.Step nx = lesson.steps.get(step + 1); hint = nx.todo.isEmpty() ? nx.say : nx.todo; return Result.REFUSED;
     }
     if (stepDone || st.isRead()) { hint = "next"; return Result.REFUSED; }
     if (line >= st.lines.size()) { hint = ask; return Result.REFUSED; }   // its actions made: it waits for something in the module
@@ -367,7 +383,7 @@ public final class LessonGame {
   public boolean wouldAccept(Action a, boolean anyWhen) {
     if (game == null || game.decision() == null || game.decision().side != player) return false;
     if (!seatAnswers() && a.type != Action.Type.SETTING) return false;
-    if (inTry()) return trying;
+    if (inTry()) return trying || playingOn();
     if (readLeadsOn(a, null)) return true;
     Lesson.Step st = current(); if (st == null) return false;
     String core = a.core();
@@ -394,13 +410,13 @@ public final class LessonGame {
   public static Random TRY_SEEDS = new Random();
   public void startTry() {
     Lesson.Try t = lesson.tryIt;
-    if (t == null) { trying = false; return; }
+    if (t == null) { trying = false; playOn = false; return; }
     if (!tryFixed) { tryFrom = "start".equals(t.from) || "pre".equals(t.from) ? 0 : applied.size(); tryFixed = true; }
     trySeed = TRY_SEEDS.nextLong();   // fresh dice each time the try is begun
     tries++; trySeen.clear(); turnsLeft = t.turns; taken.clear();
     rebuild(tryFrom); answerOthers();
     tryActive = game == null ? null : game.active(); tryOwnTurn = false;
-    trying = !"none".equals(t.goal);
+    trying = !"none".equals(t.goal); playOn = false;
   }
   /** Back (Mark, 19 Dec 2026: "lesson steps should have a back button surely? Including the final step."): to the step
    *  before, set out as it began; from the try, to the last step. In the module course nothing on the battlefield is set
@@ -410,12 +426,12 @@ public final class LessonGame {
     if (!canBack()) return;
     step = Math.min(step, lesson.steps.size()) - 1;
     while (stepFrom.size() > step + 1) stepFrom.remove(stepFrom.size() - 1);
-    trying = false; tryFixed = false; early.clear();
+    trying = false; playOn = false; tryFixed = false; early.clear();
     rebuild(stepFrom.get(step)); enterStep();
     if (game == null) stepDone = true;
   }
   public void restartStep() { early.clear(); if (inTry()) { startTry(); return; } int from = stepFrom.get(step); rebuild(from); enterStep(); }
-  public void restartLesson() { early.clear(); applied.clear(); step = 0; stepFrom.clear(); stepFrom.add(0); tryFrom = 0; tryFixed = false; trying = false; rebuild(0); if (inTry()) startTry(); else enterStep(); }
+  public void restartLesson() { early.clear(); applied.clear(); step = 0; stepFrom.clear(); stepFrom.add(0); tryFrom = 0; tryFixed = false; trying = false; playOn = false; rebuild(0); if (inTry()) startTry(); else enterStep(); }
 
   // ---------------------------------------------------------------- the other side
 

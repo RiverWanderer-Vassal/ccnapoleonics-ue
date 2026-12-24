@@ -24,9 +24,8 @@ cac05395: Masz teraz jedną, <b>Pospieszny czworobok</b>: zobacz, ile ich będzi
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: Moduł pyta o jednostki do marszu dzięki gwiazdom dowodzenia korpusu tej karty.
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: Tym razem nie maszeruj <b>wcale</b>: naciśnij <b>Gotowe</b>, nie klikając żadnej jednostki. Niewykorzystane gwiazdy dobierają kartę Taktyka na
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: Tym razem nie maszeruj <b>wcale</b>: naciśnij <b>Gotowe</b>, nie klikając żadnej jednostki. Karta, której gwiazdy nikogo nie wysłały w marsz, dobiera kartę Taktyka na
 # say: the end of the turn.
 1d92604b: koniec tury.
 
@@ -57,5 +56,5 @@ b6ac6637: Rozegraj turę jeszcze raz z kartą <b>Zwiad na lewym skrzydle</b> z r
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: Zakończ ruch i walkę, a potem naciśnij Dobierz i zakończ turę.
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: W EPIC gwiazda niepotrzebna do marszu to karta Taktyka na ręce.
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: W EPIC gwiazdy karty, które nikogo nie wysłały w marsz, to karta Taktyka na ręce.
