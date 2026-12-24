@@ -1,1 +1,1 @@
-cc-ue-core v0.114.0 (eb0eddf): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
+cc-ue-core v0.114.0 (eb0eddf) + branch claude/privacy-summary (6214291, PrivacyNotice/AlphaAccess/AlphaDays; until its release tag, then re-sync to the tag): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.

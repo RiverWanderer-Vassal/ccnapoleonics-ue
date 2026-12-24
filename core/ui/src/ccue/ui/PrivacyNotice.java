@@ -44,11 +44,31 @@ public final class PrivacyNotice {
     NEW_KEYS.put(headKey, enHead); NEW_KEYS.put(textKey, enText);
     EXTRA.add(new String[] { headKey, textKey });
   }
+  /** The summary's points, in order (v0.115.0; Mark, 24 Dec 2026: "I need a user-friendly summary of the policy with
+   *  the option read the full details"): the window opens on these, with Full details for the notice itself. A section
+   *  a module part adds may give its own point (addSummary), shown before the last. */
+  static final String[] SUMMARY = { "ui.privacy.sum.sold", "ui.privacy.sum.dice", "ui.privacy.sum.discord",
+      "ui.privacy.sum.report", "ui.privacy.sum.files", "ui.privacy.sum.address", "ui.privacy.sum.ask" };
+  static final java.util.List<String> EXTRA_SUMMARY = new java.util.concurrent.CopyOnWriteArrayList<>();
+  public static void addSummary(String key, String en) {
+    if (!EXTRA_SUMMARY.contains(key)) EXTRA_SUMMARY.add(key);
+    NEW_KEYS.put(key, en);
+  }
   private static JDialog open;
   /** English for keys added after games first took the notice (v0.41.0), used while a game has no text for them. */
   static final java.util.Map<String, String> NEW_KEYS = new java.util.concurrent.ConcurrentHashMap<>();
   static {
     NEW_KEYS.put("ui.privacy.useHead", "How it is used");
+    NEW_KEYS.put("ui.privacy.sumHead", "Privacy in short");
+    NEW_KEYS.put("ui.privacy.sum.sold", "Nothing about you is ever sold. What the modules keep is used only to run their features and to improve them.");
+    NEW_KEYS.put("ui.privacy.sum.dice", "Secure dice: each game's rolls are kept for 12 months, without your name, so the players can check them.");
+    NEW_KEYS.put("ui.privacy.sum.discord", "Turn-based games: you sign in with Discord. Your Discord name and number are kept while you play, and forgotten after a year without use. A game is deleted 60 days after its last move.");
+    NEW_KEYS.put("ui.privacy.sum.report", "Reports and feedback go on a public issue. An email you give stays private.");
+    NEW_KEYS.put("ui.privacy.sum.files", "Game files you send for support are kept privately, seen only by those fixing the modules.");
+    NEW_KEYS.put("ui.privacy.sum.address", "Our server forgets your internet address within 3 days.");
+    NEW_KEYS.put("ui.privacy.sum.ask", "Questions about your data? Ask through Help › Report an issue (choose \"Request\").");
+    NEW_KEYS.put("ui.privacy.full", "Full details");
+    NEW_KEYS.put("ui.privacy.back", "Back to the summary");
     NEW_KEYS.put("ui.privacy.use", "What you send is never sold. It is used only to improve the modules and to help you with what you reported, and, in anonymised form with nothing that identifies you, to share what is learned with the community of players.");
   }
   static Function<String, String> withNew(Function<String, String> t) {
@@ -71,15 +91,36 @@ public final class PrivacyNotice {
     return b.toString();
   }
 
-  /** Opens the window (one at a time; a second call brings it to the front). */
+  /** The summary as HTML: a short list, then a line saying the full details follow the button. */
+  public static String summaryHtml(Function<String, String> game) {
+    Function<String, String> t = withNew(game);
+    StringBuilder b = new StringBuilder("<html><body style='font-family:sans-serif;font-size:13pt;margin:10px'>");
+    b.append("<h2 style='margin-top:0'>").append(esc(t.apply("ui.privacy.sumHead"))).append("</h2><ul>");
+    java.util.List<String> all = new java.util.ArrayList<>(java.util.Arrays.asList(SUMMARY));
+    all.addAll(all.size() - 1, EXTRA_SUMMARY);   // before "Questions about your data?"
+    for (String k : all) b.append("<li style='margin-bottom:8px'>").append(esc(t.apply(k))).append("</li>");
+    b.append("</ul><p><i>").append(esc(t.apply("ui.privacy.updated"))).append("</i></p></body></html>");
+    return b.toString();
+  }
+  /** Opens the window on the summary, with Full details (one at a time; a second call brings it to the front). */
   public static void show(Window owner, Function<String, String> t) {
     if (open != null && open.isDisplayable()) { open.toFront(); return; }
     JDialog d = new JDialog(owner, t.apply("ui.privacy.title"), java.awt.Dialog.ModalityType.MODELESS);
-    JEditorPane text = new JEditorPane("text/html", html(t));
+    final Function<String, String> tn = withNew(t);
+    final String summary = summaryHtml(t), full = html(t);
+    JEditorPane text = new JEditorPane("text/html", summary);
     text.setEditable(false); text.setCaretPosition(0);
     JScrollPane sp = new JScrollPane(text); sp.setPreferredSize(new Dimension(620, 520));
     JButton close = new ReadableButton(t.apply("ui.about.close")); close.addActionListener(e -> d.dispose());
-    JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT)); south.add(close);
+    JButton more = new ReadableButton(tn.apply("ui.privacy.full"));
+    final boolean[] showingFull = { false };
+    more.addActionListener(e -> {
+      boolean toFull = !showingFull[0]; showingFull[0] = toFull;
+      text.setText(toFull ? full : summary); text.setCaretPosition(0);
+      more.setText(tn.apply(toFull ? "ui.privacy.back" : "ui.privacy.full"));
+      SwingUtilities.invokeLater(() -> text.scrollRectToVisible(new java.awt.Rectangle(0, 0, 1, 1)));
+    });
+    JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT)); south.add(more); south.add(close);
     JPanel p = new JPanel(new BorderLayout()); p.add(sp, BorderLayout.CENTER); p.add(south, BorderLayout.SOUTH);
     d.setContentPane(p); d.pack(); d.setLocationRelativeTo(owner);
     d.getRootPane().setDefaultButton(close);
