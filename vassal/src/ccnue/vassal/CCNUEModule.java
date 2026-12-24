@@ -2415,7 +2415,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     b.append("<p class='note'>&hellip;and everyone who has used the beta modules and earlier versions. Thank you!</p>");
     b.append("<h2>Earlier versions</h2>");
     b.append("<p class='names'>Version 3 module design &amp; development: Michel Dippel</p>");
-    b.append("<p class='sub'>The Vassal development team, for the engine the module runs on.</p>");
+    b.append("<p class='sub'>The Vassal development team, for Vassal, the platform this module runs on.</p>");
     b.append("<hr>");
     b.append("<h2>Art</h2><p class='sub'>Game and box art &copy; GMT Games, used with GMT&rsquo;s permission for Vassal modules.</p>");
     b.append("<p class='sub'>").append(I18n.t("ui.about.creditsPortraits")).append("</p>");
