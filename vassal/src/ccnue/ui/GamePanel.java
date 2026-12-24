@@ -6317,9 +6317,13 @@ public final class GamePanel extends JPanel {
             return;
           }
           if (cd == null) { Magnifier.hide(); return; }
-          BufferedImage im = cd == Card.COUNTER_ATTACK && cd == g.played() && !twoCards(g) ? CardFaces.counterPlayedZoom(g) : CardFaces.image(cd); if (im == null) return;   // #158: the card it became, laid over it
+          // a Counter-Attack in play: the card it copied, on its own and as large as any hovered card, in colour (Marc,
+          // #187: laid over the Counter-Attack it was too small to read; Mark 24 Dec 2026 "yes")
+          Card copied = cd == Card.COUNTER_ATTACK && cd == g.played() && !twoCards(g) ? g.effectiveCard() : null;
+          if (copied == Card.COUNTER_ATTACK) copied = null;
+          BufferedImage im = CardFaces.image(copied != null ? copied : cd); if (im == null) return;
           Point p = new Point(0, 0); SwingUtilities.convertPointToScreen(p, CardTable.this);
-          Magnifier.show(CardTable.this, "table" + cd, Magnifier.card(im, 300), new Point(p.x - 330, p.y));
+          Magnifier.show(CardTable.this, "table" + cd + (copied != null ? ":" + copied : ""), Magnifier.card(im, 300), new Point(p.x - 330, p.y));
         }
         @Override public void mouseExited(MouseEvent e) { Magnifier.hide(); }
       };
