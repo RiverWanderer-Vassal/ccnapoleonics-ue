@@ -32,6 +32,8 @@ public final class BoxesCheck {
     check("GG00 (base deck only) stays base with the GMT deck chosen", all.get("GG00").boxesNeeded(true).toString().equals("[0]"));
     check("a player with Exp 4 may play Waterloo (All in One)", all.get("GG02").boxesMissing(new HashSet<>(Arrays.asList(0, 4)), false).isEmpty());
     check("a base-only player may not", all.get("GG02").boxesMissing(Collections.singleton(0), false).toString().equals("[4]"));
+    if (all.get("S107") != null) check("Alcañiz (Day 2) needs Exp 1, and Exp 5 with the GMT deck", all.get("S107").boxesNeeded(false).toString().equals("[0, 1]") && all.get("S107").boxesNeeded(true).contains(5));
+    check("Maida (Day 1) is base-only with the base deck, Exp 5 with the GMT deck", all.get("LC01").boxesMissing(Collections.singleton(0), false).isEmpty() && all.get("LC01").boxesMissing(Collections.singleton(0), true).toString().equals("[5]"));
     // every day has a battle anyone can play with the base game alone (Mark: "an alternative game for non owners each day")
     for (String line : Files.readAllLines(Paths.get("tools/alpha/days.txt"))) {
       line = line.replaceAll("#.*", "").trim(); String[] w = line.split("\\s+");
