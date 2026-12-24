@@ -43,6 +43,9 @@ public final class ChristmasBanner extends JComponent {
   private final BufferedImage bust, sack, script, logo;
   private final Font bold, regular, italic;
   private final String dates;
+  /** Module trial: the link the games server names (its "trial"), else the module's Vassal library page; looked up at
+   *  the click, so a link the server changes later is followed (Mark, 24 Dec 2026: "should also back link to bgg"). */
+  static final String TRIAL = "alpha-link:trial";
   /** The links as drawn, in design units. */
   private final List<Object[]> links = new ArrayList<>();
   private Rectangle2D bustBox = new Rectangle2D.Double(10, 10, 320, 320);
@@ -58,7 +61,7 @@ public final class ChristmasBanner extends JComponent {
     setToolTipText("");
     MouseAdapter m = new MouseAdapter() {
       @Override public void mouseMoved(MouseEvent e) { setCursor(Cursor.getPredefinedCursor(link(e.getPoint()) != null ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR)); }
-      @Override public void mouseClicked(MouseEvent e) { String u = link(e.getPoint()); if (FIND.equals(u)) GmtBoxes.show(ChristmasBanner.this); else if (u != null) open(u); }
+      @Override public void mouseClicked(MouseEvent e) { String u = link(e.getPoint()); if (FIND.equals(u)) GmtBoxes.show(ChristmasBanner.this); else if (TRIAL.equals(u)) open(ccnue.vassal.CCNUEModule.alphaLink("trial", MODULE_PAGE)); else if (u != null) open(u); }
     };
     addMouseListener(m); addMouseMotionListener(m);
   }
@@ -167,7 +170,7 @@ public final class ChristmasBanner extends JComponent {
     g.setFont(bold.deriveFont(26f)); g.setColor(CREAM); g.drawString("Ultimate Edition for Vassal", x0, 152);
 
     fit(g, regular, 23f, I18n.t("ui.alpha.banner.trial") + "  ·  " + dates, 640);
-    double x = linked(g, I18n.t("ui.alpha.banner.trial"), x0, 212, MODULE_PAGE);
+    double x = linked(g, I18n.t("ui.alpha.banner.trial"), x0, 212, TRIAL);
     g.setColor(SOFT); g.drawString("  ·  " + dates, (float) x, 212);
 
     // the credits in the player's language; "GMT Games" stays a link inside its sentence

@@ -1,3 +1,9 @@
+Next build - Links the server can change (Mark, 24 Dec 2026)
+- The 12 Days banner's "Module trial" link opens the address the games server names for it (Mark: "Module trial link
+  should also back link to bgg", for the BoardGameGeek announcement), else the module's Vassal library page as before;
+  looked up at the click, so a link changed on the server is followed with no new build. The alpha's "Find a game" on
+  a player's Discord profile can be changed the same way (else the 12 Days channel, then the server's invite).
+
 0.1.515 (24 Dec 2026) - Find a game opens the 12 Days channel
 - Alpha builds: Find a game on a player's Discord profile opens #12-days-of-napoleonics itself (Mark's invite), until
   that invite ends on 23 January 2027; after that, the Vassal Integration Services server as before.
