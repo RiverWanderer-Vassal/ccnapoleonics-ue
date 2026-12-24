@@ -4865,11 +4865,11 @@
  "cardmark.CALL_FORWARD_RESERVES": "heksie sąsiadującym z własnym dowódcą",
  "ui.boxes.lockTitle": "Twoje pudełka GMT",
  "ui.boxes.lockIntro": "Rozegranie tej bitwy samodzielnie lub z Bernabotte wymaga tych pudełek, których posiadania nie zaznaczyłeś:",
- "ui.boxes.lockPerson": "Z innym graczem jest dostępna: wystarczy egzemplarz jednego z was. Bitwy z gry podstawowej i lekcje są dostępne dla wszystkich.",
+ "ui.boxes.lockPerson": "Z innym graczem jest dostępna: wystarczy egzemplarz jednego z was. Lekcje są dostępne dla wszystkich.",
  "ui.boxes.find": "Znajdź egzemplarz…",
  "ui.boxes.change": "Zmień moje pudełka…",
  "ui.boxes.close": "Zamknij",
- "ui.boxes.noteAlpha": "Zapisywane tylko na tym komputerze. W czasie 12 Days możesz to zmienić do końca Bożego Narodzenia (25 grudnia, 23:59 według zegara tego komputera); potem pozostaje bez zmian do Trzech Króli. Lekcje są dostępne dla wszystkich.",
- "ui.boxes.noteFixed": "Zapisywane tylko na tym komputerze. W czasie 12 Days twoja odpowiedź pozostaje taka, jak na koniec Bożego Narodzenia; później możesz ją znowu zmienić. Lekcje są dostępne dla wszystkich.",
+ "ui.boxes.noteAlpha": "Zapisywane przez serwer gry wraz z twoim logowaniem Discord. W czasie 12 Days możesz to zmienić do końca Bożego Narodzenia (25 grudnia, 23:59 według zegara tego komputera); potem pozostaje bez zmian do Trzech Króli. Lekcje są dostępne dla wszystkich.",
+ "ui.boxes.noteFixed": "Zapisywane przez serwer gry wraz z twoim logowaniem Discord. W czasie 12 Days twoja odpowiedź pozostaje taka, jak na koniec Bożego Narodzenia; później możesz ją znowu zmienić. Lekcje są dostępne dla wszystkich.",
  "ui.boxes.asNew": "Kopia testowa: traktuj ten komputer jak komputer nowego gracza w sprawie pudełek GMT"
 }

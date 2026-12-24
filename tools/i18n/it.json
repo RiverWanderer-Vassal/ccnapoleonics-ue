@@ -4865,11 +4865,11 @@
  "cardmark.CALL_FORWARD_RESERVES": "un esagono adiacente a un Generale amico",
  "ui.boxes.lockTitle": "Le tue scatole GMT",
  "ui.boxes.lockIntro": "Giocare questa battaglia da solo o contro Bernabotte richiede queste scatole, che non hai indicato di possedere:",
- "ui.boxes.lockPerson": "Contro un altro giocatore è aperta: basta la copia di uno dei due. Le battaglie del gioco base e le lezioni sono aperte a tutti.",
+ "ui.boxes.lockPerson": "Contro un altro giocatore è aperta: basta la copia di uno dei due. Le lezioni sono aperte a tutti.",
  "ui.boxes.find": "Trova una copia…",
  "ui.boxes.change": "Modifica le mie scatole…",
  "ui.boxes.close": "Chiudi",
- "ui.boxes.noteAlpha": "Salvato solo su questo computer. Durante i 12 Days puoi modificarlo fino alla fine del giorno di Natale (25 dicembre, 23:59 secondo l'orologio di questo computer); poi resta così fino all'Epifania. Le lezioni sono aperte a tutti.",
- "ui.boxes.noteFixed": "Salvato solo su questo computer. Durante i 12 Days la tua risposta resta quella data entro la fine del giorno di Natale; dopo potrai modificarla. Le lezioni sono aperte a tutti.",
+ "ui.boxes.noteAlpha": "Salvato dal server di gioco con il tuo accesso Discord. Durante i 12 Days puoi modificarlo fino alla fine del giorno di Natale (25 dicembre, 23:59 secondo l'orologio di questo computer); poi resta così fino all'Epifania. Le lezioni sono aperte a tutti.",
+ "ui.boxes.noteFixed": "Salvato dal server di gioco con il tuo accesso Discord. Durante i 12 Days la tua risposta resta quella data entro la fine del giorno di Natale; dopo potrai modificarla. Le lezioni sono aperte a tutti.",
  "ui.boxes.asNew": "Copia di prova: tratta questo computer come quello di un nuovo giocatore per le scatole GMT"
 }

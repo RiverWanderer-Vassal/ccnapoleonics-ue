@@ -4865,11 +4865,11 @@
  "cardmark.CALL_FORWARD_RESERVES": "与己方将领相邻的格",
  "ui.boxes.lockTitle": "你的 GMT 盒装",
  "ui.boxes.lockIntro": "独自或与 Bernabotte 进行这场战役需要以下盒装，而你尚未表示拥有：",
- "ui.boxes.lockPerson": "与其他玩家对战则可以进行：任一方拥有即可。基础游戏的战役和课程对所有人开放。",
+ "ui.boxes.lockPerson": "与其他玩家对战则可以进行：任一方拥有即可。课程对所有人开放。",
  "ui.boxes.find": "寻找购买渠道…",
  "ui.boxes.change": "更改我的盒装…",
  "ui.boxes.close": "关闭",
- "ui.boxes.noteAlpha": "仅保存在这台电脑上。12 Days 期间可更改至圣诞节当天结束（12月25日23:59，以这台电脑的时钟为准）；之后保持不变直至主显节。课程对所有人开放。",
- "ui.boxes.noteFixed": "仅保存在这台电脑上。12 Days 期间，你的答案保持为圣诞节当天结束时的答案；之后可以再次更改。课程对所有人开放。",
+ "ui.boxes.noteAlpha": "随你的 Discord 登录保存在游戏服务器上。12 Days 期间可更改至圣诞节当天结束（12月25日23:59，以这台电脑的时钟为准）；之后保持不变直至主显节。课程对所有人开放。",
+ "ui.boxes.noteFixed": "随你的 Discord 登录保存在游戏服务器上。12 Days 期间，你的答案保持为圣诞节当天结束时的答案；之后可以再次更改。课程对所有人开放。",
  "ui.boxes.asNew": "测试版：在 GMT 盒装方面，将这台电脑视为新玩家的电脑"
 }

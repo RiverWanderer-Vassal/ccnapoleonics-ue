@@ -4865,11 +4865,11 @@
  "cardmark.CALL_FORWARD_RESERVES": "ein Feld neben einem eigenen Anführer",
  "ui.boxes.lockTitle": "Ihre GMT-Schachteln",
  "ui.boxes.lockIntro": "Allein oder gegen Bernabotte braucht diese Schlacht diese Schachteln, deren Besitz Sie nicht angegeben haben:",
- "ui.boxes.lockPerson": "Gegen einen anderen Spieler ist sie offen: das Exemplar eines der beiden genügt. Die Schlachten des Grundspiels und die Lektionen sind für alle offen.",
+ "ui.boxes.lockPerson": "Gegen einen anderen Spieler ist sie offen: das Exemplar eines der beiden genügt. Die Lektionen sind für alle offen.",
  "ui.boxes.find": "Ein Exemplar finden…",
  "ui.boxes.change": "Meine Schachteln ändern…",
  "ui.boxes.close": "Schließen",
- "ui.boxes.noteAlpha": "Nur auf diesem Computer gespeichert. Während der 12 Days können Sie es bis zum Ende des ersten Weihnachtstags ändern (25. Dezember, 23:59 nach der Uhr dieses Computers); danach bleibt es bis Dreikönig so. Die Lektionen sind für alle offen.",
- "ui.boxes.noteFixed": "Nur auf diesem Computer gespeichert. Während der 12 Days bleibt Ihre Antwort so, wie sie am Ende des ersten Weihnachtstags war; danach können Sie sie wieder ändern. Die Lektionen sind für alle offen.",
+ "ui.boxes.noteAlpha": "Vom Spielserver mit deiner Discord-Anmeldung gespeichert. Während der 12 Days kannst du es bis zum Ende des ersten Weihnachtstags ändern (25. Dezember, 23:59 nach der Uhr dieses Computers); danach bleibt es bis Dreikönig so. Die Lektionen sind für alle offen.",
+ "ui.boxes.noteFixed": "Vom Spielserver mit deiner Discord-Anmeldung gespeichert. Während der 12 Days bleibt deine Antwort so, wie sie am Ende des ersten Weihnachtstags war; danach kannst du sie wieder ändern. Die Lektionen sind für alle offen.",
  "ui.boxes.asNew": "Testkopie: diesen Computer bei den GMT-Schachteln wie den eines neuen Spielers behandeln"
 }
