@@ -4,7 +4,7 @@ Commands & Colors: Napoleonics - UE: credits (licence terms: LICENSE.txt)
 - Derived from the rules logic and UI design of the CCN Vassal module version 5, whose credits still apply:
   - Module design & development: Mark Benson. commandsandcolors.net integration & v5 game piece graphics: Alessandro Crespi. Scenario Browser: Bart de Groot.
   - Module play-testing & creative input: Marianne Benson, Alessandro Crespi, Paul Evans, Jim Fardette, Jarib Flores, Guillaume Gleize, Marc Gliddon, Vince Hughes, Lars-Peder Jensen, Josh Kelso, Thomas Kenny, Richard Levell, Grant Linneberg, Torbjörn Lundberg, Dorian M, Mark McGilchrist, Minakami Yuki, Nick Parry, Robin Reeves, Bill Simoni, Stephen Thompson, Paul Tomlinson, Renaud Verlaque; and everyone who has used the beta modules and earlier versions.
-  - Version 3 module design & development: Michel Dippel. The Vassal development team, for the engine.
+  - Version 3 module design & development: Michel Dippel. The Vassal development team, for Vassal, the platform this module runs on.
 - Unit stickers, board, tiles and cards: GMT Games art (Pascal Da Silva, Mark Simonitch, Rodger B. MacGowan, Donal Hegarty) from Mark Benson's CCN module sources.
 - Illustrated leader portraits: Source Files/Leaders (CCN module art).
 - Historical portraits (optional), public domain via Wikimedia Commons:
