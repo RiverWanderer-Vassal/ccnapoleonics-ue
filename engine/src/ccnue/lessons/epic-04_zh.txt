@@ -24,9 +24,8 @@ cac05395: 战术家卡的方式。你现在持有一张<b>仓促方阵</b>：留
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: 模块询问用该卡的军团指挥星行军的部队。
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: 这次<b>无</b>部队行军：不点击任何部队，直接按<b>完成</b>。未使用的星会在回合结束时
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: 这次<b>无</b>部队行军：不点击任何部队，直接按<b>完成</b>。星没有让任何部队行军的卡，会在回合结束时
 # say: the end of the turn.
 1d92604b: 抽一张战术家卡。
 
@@ -57,5 +56,5 @@ b6ac6637: 用手牌中的<b>左翼侦察</b>再进行一次这个回合，不用
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: 结束移动和战斗，然后按抽牌并结束回合。
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: 在 EPIC 中，行军用不上的星就是手中的一张战术家卡。
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: 在 EPIC 中，一张卡的星若完全不用于行军，就是手中的一张战术家卡。

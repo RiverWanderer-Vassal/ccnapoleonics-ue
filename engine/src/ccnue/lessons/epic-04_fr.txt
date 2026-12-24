@@ -24,9 +24,8 @@ cac05395: Vous en détenez une maintenant, <b>Carré précipité</b> : regardez 
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: Le module demande les unités à faire marcher avec les étoiles de commandement de corps de la carte.
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: Cette fois, ne faites marcher <b>aucune</b> unité : appuyez sur <b>Terminé</b> sans cliquer sur une unité. Les étoiles inutilisées font piocher une carte Tacticien à
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: Cette fois, ne faites marcher <b>aucune</b> unité : appuyez sur <b>Terminé</b> sans cliquer sur une unité. Une carte dont les étoiles ne font marcher personne fait piocher une carte Tacticien à
 # say: the end of the turn.
 1d92604b: la fin du tour.
 
@@ -57,5 +56,5 @@ b6ac6637: Rejouez le tour avec <b>Éclaireurs sur le flanc gauche</b> depuis vot
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: Terminez le mouvement et le combat, puis appuyez sur Piocher et finir le tour.
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: En EPIC, une étoile dont vous n'avez pas besoin pour une marche est une carte Tacticien en main.
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: En EPIC, les étoiles d'une carte qui ne font marcher personne valent une carte Tacticien en main.

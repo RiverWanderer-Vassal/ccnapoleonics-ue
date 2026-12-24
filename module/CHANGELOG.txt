@@ -16,6 +16,22 @@ Next build - The GMT boxes you own; a base-game battle every day (12 Days alpha)
   fine. And that will apply to existing users"), no longer to 6 April 2027: Help › Privacy says so, and the Christmas Eve
   welcome lesson no longer gives a date. Ships with the server change (Mark: no separate notice; one line in the build's note).
 
+0.1.507 (24 Dec 2026) - Marc's lesson reports (vassal-module-issues #166-#180)
+- A Try it yourself whose goal is met part-way through a turn lets the turn be played out: a unit moved after the goal
+  no longer jumps back when the next is picked up (epic-01, #175, #177), and the Default Action's Leader move finishes
+  once its hex is clicked (gmt-05, #171). The goal still counts the moment it is met.
+- EPIC Tactician lesson (epic-04): the March Move units clicked while the step is done are answered with the next
+  step's words ("march none: press Done"), not "press Next", and Done moves on (#178).
+- A Tactician card played as units are ordered or move (Infantry Forward Leader, Cavalry Forward...) stays on its unit
+  or Leader, as a small card, until the turn ends; before, it flew off and only the hover named it (#168).
+- The Courier Rack's own window resizes from its sides and bottom corners, as the hand's window does; the grip in its
+  banner still works (#172).
+- Lesson wording, all 11 languages: "Two cards a turn" says the hand card is ordered first even when the Courier Rack
+  card is taken first (#173, #174), that Recon in Force and the other multi-section cards may go with any card (#174,
+  Grand Battles rules p. 8), and has a new step on opening the hand and the Courier Rack in windows of their own for a
+  second screen (#ccnue, Marc). "Tactician cards in EPIC" says a card draws its Tactician card only when its stars
+  march no one at all (#180, rules: "Stars Not Used").
+
 0.1.505 (24 Dec 2026) - The Lost Battle on Christmas Eve, against Bernabotte
 - The Lost Battle (GG00, Guillaume Gleize's teaching battle, base game only) is on Christmas Eve with the first lessons,
   for everyone (Mark: "lost battle goes in with [the] initial tutorial for christmas eve"). Bernabotte always commands

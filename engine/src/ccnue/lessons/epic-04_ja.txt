@@ -24,9 +24,8 @@ cac05395: 方法が増えます。今は<b>急造方陣</b>を1枚持ってい�
 # done: The module asks for the units to March Move with the card's Corps Command Stars.
 d6b346c3: モジュールが、カードの軍団指揮の星で行軍させるユニットを尋ねます。
 
-# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. Stars left unused draw a Tactician card at
-44942510: 今回は<b>1つも</b>行軍させません：ユニットをクリックせずに<b>完了</b>を押してください。使わなかった星は、ターン終了時に
-
+# say: This time march <b>none</b>: press <b>Done</b> without clicking a unit. A card whose stars march no one draws a Tactician card at
+411586b2: 今回は<b>1つも</b>行軍させません：ユニットをクリックせずに<b>完了</b>を押してください。星で1つも行軍させなかったカードは、ターン終了時に
 # say: the end of the turn.
 1d92604b: 戦術家カードを1枚引かせます。
 
@@ -57,5 +56,5 @@ b6ac6637: 手札の<b>左翼斥候</b>でこのターンをやり直し、その
 # hint: Finish movement and combat, then press Draw and end turn.
 68a3676b: 移動と戦闘を終え、引いてターン終了を押してください。
 
-# success: In EPIC, a star you do not need for a march is a Tactician card in hand.
-7666515e: EPICでは、行軍に使わない星は手札の戦術家カードになります。
+# success: In EPIC, a card's stars that march no one at all are a Tactician card in hand.
+877f1d61: EPICでは、カードの星で1つも行軍させなければ、手札の戦術家カードが1枚になります。

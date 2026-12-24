@@ -27,6 +27,10 @@ fa8c683b: In het midden het <b>koeriersrek</b>: open bevelkaarten, gedeeld door 
 # say: <b>two</b> cards, one from your hand and one from the Courier Rack.
 069880d6: <b>twee</b> kaarten, één uit je hand en één uit het koeriersrek.
 
+# say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
+8a42a583: Speel je op twee schermen? Het knopje in de buitenste hoek van je hand, en van het koeriersrek, opent het in een
+# say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
+fa1e1302: eigen venster dat je overal heen kunt schuiven en aan de randen groter of kleiner kunt maken. Sluit dat venster om het terug te zetten.
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Begin met je hand: klik op <b>Aftasten Linkerflank</b> om hem op te tillen en klik er nog eens op om hem te spelen. (Hem naar
 
@@ -45,9 +49,8 @@ f78fc1d0: Aftasten Linkerflank gaat naar je linkerflank. Nu de tweede kaart.
 # done: Two cards, each ordering in its own section.
 72ea3bb3: Twee kaarten, elk met bevelen in een eigen sectie.
 
-# say: The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
-44b068b3: De twee kaarten worden na elkaar uitgevoerd, in de volgorde waarin je ze speelde: de eenheden waaraan Aftasten Linkerflank een bevel
-
+# say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
+52c9d7c3: De twee kaarten worden na elkaar uitgevoerd, eerst de kaart uit je hand (ook als je de kaart uit het koeriersrek eerst neemt): de eenheden waaraan Aftasten Linkerflank een bevel
 # say: order are lit. Click
 caa68b2a: mag geven, lichten op. Klik op
 
@@ -84,9 +87,10 @@ e37cc333: Er is geen vijand binnen bereik, dus er zijn geen gevechten en je beur
 # done: the same way: a card from their hand and one from the same Courier Rack.
 fadf9d8f: manier gespeeld: een kaart uit hun hand en een uit hetzelfde koeriersrek.
 
-# say: Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
-9724a51b: Weer jouw beurt. Speel één kaart uit je hand en één uit het koeriersrek, in twee verschillende secties, geef dan
-
+# say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
+d43aed60: Weer jouw beurt. Speel één kaart uit je hand en één uit het koeriersrek (twee sectiekaarten gaan naar twee
+# say: different sections; Recon in Force and the other multi-section cards may go with any card), then
+02404095: verschillende secties; Gewelddadige verkenning en de andere kaarten voor meerdere secties passen bij elke kaart), geef dan
 # say: order their units and move at least two of them.
 178eb50e: hun eenheden een bevel en verplaats er minstens twee.
 
