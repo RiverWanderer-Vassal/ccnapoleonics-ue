@@ -1,3 +1,10 @@
+Next build - Links the server can change (Mark, 24 Dec 2026)
+- The 12 Days banner's "Module trial" link opens the 12 Days Discord channel (Mark: "maybe discord channel would be
+  better ... 12 days channel ?"), like Find a game: Mark's invite to #12-days-of-napoleonics until it ends on 23 January
+  2027, then the Vassal Integration Services server. It was the module's Vassal library page.
+- Both links can be changed from the games server with no new build (its 12 Days status names "trial" and "findGame";
+  fairplay-service 0.6.56); looked up at the click, so a change on the server is followed at once.
+
 0.1.515 (24 Dec 2026) - Find a game opens the 12 Days channel
 - Alpha builds: Find a game on a player's Discord profile opens #12-days-of-napoleonics itself (Mark's invite), until
   that invite ends on 23 January 2027; after that, the Vassal Integration Services server as before.
