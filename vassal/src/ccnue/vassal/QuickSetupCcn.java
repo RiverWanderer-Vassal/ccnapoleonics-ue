@@ -191,6 +191,8 @@ final class QuickSetupCcn implements QuickSetupGame {
   @Override public boolean prefersV4Look() {
     return !CCNUEModule.guest() && (m.quickSetup == null || !m.quickSetup.answered()) && EarlierModules.v4NotV5(EarlierModules.foundAll(1500));
   }
+  /** The GMT boxes (core v0.114.0; Mark, 24 Dec 2026: GMT asks that one player in each game owns the game). */
+  @Override public java.util.List<String> boxes() { return CCNUEModule.guest() ? java.util.Collections.emptyList() : ccnue.ui.GmtBoxes.names(); }
   @Override public boolean offersKeyMoments() { return true; }
   @Override public boolean offersScreen() { return true; }
   @Override public boolean offersOpponent() { return !CCNUEModule.guest(); }

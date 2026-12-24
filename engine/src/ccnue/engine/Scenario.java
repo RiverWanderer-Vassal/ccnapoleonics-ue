@@ -114,6 +114,116 @@ public final class Scenario {
     }
     return best;
   }
+  /**
+   * The GMT boxes a game of this scenario uses (Mark, 24 Dec 2026: "Gmt requir[e] a player to have the game", "One
+   * player"; the boxes a player owns are asked in the Quick setup): always the Base Game (0); a GMT book's scenario, its
+   * book's box; the expansion of every army on the map (1 Spanish, 2 Russian, 3 Austrian, 4 Prussian); Generals, Marshals
+   * & Tacticians (5) when the game is played with GMT's green deck and Tactician cards ({@code gmtDeck}; a scenario's
+   * Tactician counts are only for that deck); EPIC
+   * (6) on an EPIC board, The Grand Battles (7) on a Grand Battles board, and Expansion #5 for either (Mark, 24 Dec 2026);
+   * a unit whose blocks come in another box adds that box ({@link #INVENTORY}). Community rules (Inspired Tacticians, The
+   * Grumblers ...) need no box. Sorted, smallest first.
+   */
+  public java.util.SortedSet<Integer> boxesNeeded(boolean gmtDeck) {
+    java.util.SortedSet<Integer> b = new java.util.TreeSet<>();
+    List<java.util.SortedSet<Integer>> needs = boxNeeds(gmtDeck);
+    for (java.util.SortedSet<Integer> n : needs) if (n.size() == 1) b.addAll(n);
+    for (java.util.SortedSet<Integer> n : needs) if (java.util.Collections.disjoint(n, b)) b.add(n.first());   // a unit in several boxes: one already needed will do
+    return b;
+  }
+  /** What a game of this scenario needs, each as the boxes any one of which will do (a unit type that comes in more than
+   *  one box, e.g. French Lancers in Expansions #1, #4 and #7). */
+  public List<java.util.SortedSet<Integer>> boxNeeds(boolean gmtDeck) {
+    List<java.util.SortedSet<Integer>> l = new ArrayList<>();
+    l.add(one(0));
+    if (official) l.add(one(box()));
+    for (Side s : Side.values()) for (Nation n : armies(s)) { int e = expansionOf(n); if (e > 0) l.add(one(e)); }
+    // units that can come on during play too (arrivals, reinforcement rolls; entry: groups are already unit: lines),
+    // and the Leaders of armies with no unit set out (coordinator, 24 Dec 2026: GG02's Prussians arrive on turn 10)
+    Set<String> types = new java.util.TreeSet<>(); for (String[] u : units) types.add(blocks(code, u[1], u[2]));
+    Set<Nation> more = EnumSet.noneOf(Nation.class);
+    for (Arrival a : arrivals) { more.add(a.nation); for (String c : a.units) types.add(blocks(code, a.nation.name(), c)); }
+    for (Reinforce r : reinforce.values()) { more.add(r.nation); for (String c : r.table.values()) types.add(blocks(code, r.nation.name(), c)); }
+    for (String[] ld : leaders) try { more.add(Nation.valueOf(ld[1])); } catch (IllegalArgumentException x) { }
+    for (Nation n : more) { int e = expansionOf(n); if (e > 0) l.add(one(e)); }
+    for (String t : types) { Map<Integer, Integer> in = INVENTORY.get(t); if (in != null && !in.isEmpty()) l.add(new java.util.TreeSet<>(in.keySet())); }
+    // terrain (Mark, 24 Dec 2026: "Do terrain as well, except for farmhouse"): each tile kind from the boxes that hold it
+    Set<String> tiles = new java.util.TreeSet<>();
+    for (Board.Terrain t : terrain.values()) tiles.add(t.name());
+    for (String[] r : riverTiles.values()) if (r[0].startsWith("tile_RiverFork")) tiles.add("RIVER_FORK_Y");
+    for (Map.Entry<Hex, List<String>> e : fieldWorks.entrySet()) {
+      int n = e.getValue().size(); Board.Terrain under = terrain.get(e.getKey());
+      String on = under == Board.Terrain.HILL || under == Board.Terrain.RUGGED_HILL ? "_HILL" : under == Board.Terrain.FOREST ? "_FOREST" : under == Board.Terrain.TOWN ? "_TOWN" : "";
+      tiles.add(n <= 2 ? "FW2" + on : n == 3 ? "FW3" + (on.equals("_HILL") ? on : "") : "FW4" + (on.equals("_HILL") ? on : ""));
+    }
+    for (String t : tiles) { java.util.SortedSet<Integer> in = TILES.get(t); if (in != null) l.add(in); }
+    if (gmtDeck && !baseDeckOnly) l.add(one(5));
+    if (cols >= 26) l.add(one(7)); else if (cols >= 20) l.add(one(6));
+    if (cols >= 20) l.add(one(5));   // Mark, 24 Dec 2026: "no expansion 5 means no epic or gb either"
+    return l;
+  }
+  static java.util.SortedSet<Integer> one(int b) { java.util.SortedSet<Integer> s = new java.util.TreeSet<>(); s.add(b); return s; }
+  /** The boxes still missing for a player who owns {@code owned}: for each need not met, its first box. Empty: playable. */
+  public java.util.SortedSet<Integer> boxesMissing(Set<Integer> owned, boolean gmtDeck) {
+    java.util.SortedSet<Integer> m = new java.util.TreeSet<>();
+    for (java.util.SortedSet<Integer> n : boxNeeds(gmtDeck)) if (java.util.Collections.disjoint(n, owned) && java.util.Collections.disjoint(n, m)) m.add(n.first());
+    return m;
+  }
+  /**
+   * Units by box, from Mark's sheets inventory (CCN_Units_Terrain_V5.4, "Units by Expansion"; Mark, 24 Dec 2026:
+   * "Rocket battery is only in exp 5 though. There are several instances like that which you can look up on the sheets
+   * inventory"): nation.code to {box: units}. A type not listed (the Swiss, Garrisons) adds no box beyond its army's.
+   */
+  /**
+   * Terrain tiles by box, from the same sheet ("Terrain by Type"; the Austrian expansion's replacement tiles, sent with
+   * Expansion #4, count for both #3 and #4): each tile kind not in the Base Game, to the boxes that hold it. The Walled Farm adds
+   * no box (Mark, 24 Dec 2026: "except for farmhouse- as that can be a special rule that allows a unit on a town hex to
+   * ignore a flag"). FW2/FW3/FW4: Field Works by the sides they cover, on a hill, in a forest or on a town; three
+   * sides on open ground or a hill are in the Base Game. A frozen lake is a Lake tile; tile_RiverFork the River Fork (Y).
+   */
+  static final Map<String, java.util.SortedSet<Integer>> TILES = new java.util.HashMap<>();
+  static {
+    String[][] t = { { "MARSH", "2,3,4,5" }, { "CHURCH", "2,3,4,5,6" }, { "ORCHARD", "5" }, { "WALLED_GARDEN", "3,4,5,6" },
+      { "LAKE", "2,3" }, { "FROZEN_LAKE", "2,3" }, { "CASTLE", "3,4" }, { "RIVER_FORK_Y", "3,4" },
+      { "FW2", "1,2,3,4" }, { "FW2_HILL", "1,2,3,4" }, { "FW2_FOREST", "2,3,4" }, { "FW2_TOWN", "2,3,4" }, { "FW4", "1,3,4,5,7" }, { "FW4_HILL", "1,2,3,4,7" } };
+    for (String[] x : t) { java.util.SortedSet<Integer> b = new java.util.TreeSet<>(); for (String n : x[1].split(",")) b.add(Integer.parseInt(n)); TILES.put(x[0], b); }
+  }
+  /** The blocks a unit is played with, as nation.code in {@link #INVENTORY}: its own, or the stand-in its scenario names
+   *  (Mark's sheets, "Units by Scenario"; Mark, 24 Dec 2026, of the Swiss: "right for the scenario but wrong for the
+   *  blocks"): Bailén's Swiss on line blocks of the Base Game (French Swiss British, Spanish Swiss Portuguese), Quatre
+   *  Bras (EPIC21)'s Allied contingent on Prussian (gray) blocks. */
+  public static String blocks(String scenario, String nation, String type) {
+    String k = nation + "." + type;
+    if ("FRENCH.SW".equals(k)) return "BRITISH.LN";
+    if ("SPANISH.SW".equals(k)) return "PORTUGUESE.LN";
+    if ("EPIC21".equals(scenario) && "PORTUGUESE".equals(nation)) return "PRUSSIAN." + type;
+    return k;
+  }
+  public static final Map<String, Map<Integer, Integer>> INVENTORY = new java.util.HashMap<>();
+  static {
+    String inv =
+      "AUSTRIAN.CU=3:4 AUSTRIAN.FA=3:3,6:1 AUSTRIAN.GR=3:5 AUSTRIAN.GRZ=3:4 AUSTRIAN.HA=3:2 AUSTRIAN.HC=3:1,6:1 " +
+      "AUSTRIAN.LC=3:4,6:1,7:1 AUSTRIAN.LN=3:11,6:5,7:4 AUSTRIAN.LNCR=3:1 AUSTRIAN.LT=3:2,6:1 AUSTRIAN.MC=7:3 " +
+      "AUSTRIAN.MI=3:3,6:1,7:1 BRITISH.FA=0:3,7:1 BRITISH.GG=0:2 BRITISH.GHC=0:1 BRITISH.GR=0:1,6:1 BRITISH.HA=0:2 " +
+      "BRITISH.HC=0:4 BRITISH.HI=7:2 BRITISH.LC=0:6,5:4 BRITISH.LN=0:9,5:3,6:3,7:5 BRITISH.LT=0:2,6:1,7:1 " +
+      "BRITISH.RB=5:1 BRITISH.RL=0:2 FRENCH.CU=0:2,3:4 FRENCH.FA=0:3,3:1,4:1,7:1 FRENCH.GFA=0:1,2:1 FRENCH.GHA=5:1 " +
+      "FRENCH.GHC=0:1,5:1 FRENCH.GLC=1:2,4:1 FRENCH.GR=0:1,1:2,3:1 FRENCH.HA=0:2,4:1 FRENCH.HC=0:2,1:4,3:2,4:4 " +
+      "FRENCH.LC=0:3,1:2,3:1,4:3 FRENCH.LN=0:10,1:4,2:2,3:2,4:1,6:3,7:3 FRENCH.LNCR=1:1,4:1,7:1 FRENCH.LT=0:5,6:4 " +
+      "FRENCH.MI=0:2,7:1 FRENCH.OG=0:1,2:3,4:2 FRENCH.YG=0:1,2:2,4:2 PORTUGUESE.FA=0:2 PORTUGUESE.HC=0:2 " +
+      "PORTUGUESE.LC=0:2,7:1 PORTUGUESE.LN=0:6,5:1 PORTUGUESE.LT=0:2,5:1,7:2 PORTUGUESE.MI=0:1,7:4 " +
+      "PRUSSIAN.CU=4:2,5:1 PRUSSIAN.FA=4:4,6:1 PRUSSIAN.GG=4:1 PRUSSIAN.GR=4:2,6:1 PRUSSIAN.HA=4:2 PRUSSIAN.HC=4:3 " +
+      "PRUSSIAN.LC=4:3,7:1 PRUSSIAN.LN=4:9,6:2,7:1 PRUSSIAN.LNCR=4:1,7:1 PRUSSIAN.LT=4:5 PRUSSIAN.MI=4:4 " +
+      "PRUSSIAN.MLNCR=4:3 PRUSSIAN.RI=4:5,6:2 RUSSIAN.COS=2:3,7:2 RUSSIAN.CU=2:2 RUSSIAN.FA=2:4,7:3 RUSSIAN.GCU=7:1 " +
+      "RUSSIAN.GFA=2:1 RUSSIAN.GG=2:2,6:2 RUSSIAN.GHA=6:1 RUSSIAN.GHC=2:1 RUSSIAN.GLC=2:1,6:1 RUSSIAN.GLT=2:2 " +
+      "RUSSIAN.GR=2:4,6:1 RUSSIAN.HA=2:1,5:1 RUSSIAN.HC=2:2,7:1 RUSSIAN.LC=2:3,5:1,7:1 RUSSIAN.LN=2:9,6:2,7:4 " +
+      "RUSSIAN.LNCR=5:1 RUSSIAN.LT=2:6 RUSSIAN.MI=2:2,7:1 RUSSIAN.MLNCR=5:2 SPANISH.CU=1:1 SPANISH.FA=1:3 " +
+      "SPANISH.GR=1:2,7:2 SPANISH.HC=1:5,7:1 SPANISH.LC=1:7 SPANISH.LN=1:12 SPANISH.LT=1:3 SPANISH.MI=1:3,7:1 ";
+    for (String e : inv.trim().split(" +")) {
+      int i = e.indexOf('='); Map<Integer, Integer> m = new java.util.TreeMap<>();
+      for (String x : e.substring(i + 1).split(",")) { String[] kv = x.split(":"); m.put(Integer.parseInt(kv[0]), Integer.parseInt(kv[1])); }
+      INVENTORY.put(e.substring(0, i), m);
+    }
+  }
   /** The expansion that brings this nation's army (0: the Base Game's French, British and Portuguese). */
   public static int expansionOf(Nation n) {
     switch (n) { case SPANISH: return 1; case RUSSIAN: return 2; case AUSTRIAN: return 3; case PRUSSIAN: return 4; default: return 0; }

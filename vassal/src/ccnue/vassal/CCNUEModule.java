@@ -199,7 +199,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static int alphaPost(String path, String fields) {
     try {
       String secret = ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current());
-      String body = "{\"module\":\"CCNue\",\"secret\":" + jsonStr(secret) + fields + "}";
+      String body = "{\"module\":\"" + ccue.engine.Fair.SERVICE_MODULE + "\",\"secret\":" + jsonStr(secret) + fields + "}";
       return java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(5)).build().send(
           java.net.http.HttpRequest.newBuilder(java.net.URI.create(ccue.vassal.DiceService.url.replaceAll("/+$", "") + "/alpha/" + path))
               .timeout(java.time.Duration.ofSeconds(20)).header("content-type", "application/json").POST(java.net.http.HttpRequest.BodyPublishers.ofString(body)).build(),
@@ -255,7 +255,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       String have = "";
       if (f.isFile()) { java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256"); for (byte b : md.digest(java.nio.file.Files.readAllBytes(f.toPath()))) have += String.format("%02x", b); }
       String secret = ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current());
-      String body = "{\"module\":\"CCNue\",\"secret\":\"" + secret + "\",\"have\":\"" + have + "\"}";
+      String body = "{\"module\":\"" + ccue.engine.Fair.SERVICE_MODULE + "\",\"secret\":\"" + secret + "\",\"have\":\"" + have + "\"}";
       java.net.http.HttpResponse<byte[]> r = java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(5)).build().send(
           java.net.http.HttpRequest.newBuilder(java.net.URI.create(ccue.vassal.DiceService.url.replaceAll("/+$", "") + "/alpha/lessons"))
               .timeout(java.time.Duration.ofSeconds(15)).header("content-type", "application/json").POST(java.net.http.HttpRequest.BodyPublishers.ofString(body)).build(),
@@ -465,7 +465,44 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** New steps may be open, or keys gone: the library is read again and a browser already built is built afresh, so it
    *  shows them at once (Mark, 20 Dec 2026: battles of days not open yet were listed in full from files and keys
    *  held before server 0.6.29, until Vassal was restarted). */
-  void alphaRefreshed() { alphaPurge(); reloadScenarios(); rebuildBrowser(); }
+  void alphaRefreshed() { alphaPurge(); reloadScenarios(); rebuildBrowser(); alphaBoxesSync(); }
+  /** The boxes answer kept by the service with the player's Discord sign-in (fairplay-service 0.6.45; Mark, 24 Dec 2026:
+   *  "The data needs to be server based and associated with discord id"): the service's answer wins on every computer;
+   *  an answer only here is sent. An older service sends none, and the answer stays here. */
+  void alphaBoxesSync() {
+    ccue.vassal.AlphaDays d = alpha() ? alphaDays() : null; ccue.vassal.AlphaDays.Status st = d == null ? null : d.last();
+    if (st == null || quickSetup == null || st.json == null) return;
+    java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"boxes\"\\s*:\\s*(null|\"([0-7,]*)\")").matcher(st.json);
+    if (!m.find()) return;   // a service before 0.6.45
+    java.util.SortedSet<Integer> server = m.group(2) == null ? null : boxesOf(m.group(2)), local = quickSetup.owned();
+    if (server != null && !server.equals(local)) { ccue.setup.Profile p = quickSetup.stored(); p.owned = server; p.ownedAsked = true; quickSetup.store(p); }
+    else if (server == null && local != null) alphaBoxesSend(local);
+  }
+  static java.util.SortedSet<Integer> boxesOf(String item) {
+    java.util.SortedSet<Integer> o = new java.util.TreeSet<>(); for (String x : item.split(",")) if (x.matches("[0-7]")) o.add(Integer.parseInt(x)); return o;
+  }
+  /** Tells the service the boxes this player owns; refused after Christmas Day for a change (the next status puts the
+   *  service's answer back here). */
+  static void alphaBoxesSend(java.util.SortedSet<Integer> owned) {
+    if (owned == null || !alpha() || alphaDays() == null) return;
+    StringBuilder id = new StringBuilder(); for (int b : owned) id.append(id.length() == 0 ? "" : ",").append(b);
+    int tz = java.time.ZonedDateTime.now().getOffset().getTotalSeconds() / 60;
+    new Thread(() -> {
+      try {
+        String secret = ccue.vassal.AccountIdentity.serviceSecret(ccue.vassal.AccountIdentity.get().current());
+        if (secret == null) return;
+        String body = "{\"module\":\"" + ccue.engine.Fair.SERVICE_MODULE + "\",\"secret\":\"" + secret.replace("\\", "").replace("\"", "") + "\",\"kind\":\"boxes\",\"id\":\"" + id + "\",\"tz\":" + tz + "}";
+        java.net.http.HttpResponse<String> r = java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(5)).build().send(
+          java.net.http.HttpRequest.newBuilder(java.net.URI.create(ccue.vassal.DiceService.url.replaceAll("/+$", "") + "/alpha/progress")).timeout(java.time.Duration.ofSeconds(20))
+            .header("content-type", "application/json").POST(java.net.http.HttpRequest.BodyPublishers.ofString(body)).build(), java.net.http.HttpResponse.BodyHandlers.ofString());
+        if (r.statusCode() != 200) LOG.info("CCNue: alpha: boxes not kept by the service (" + r.statusCode() + "): " + r.body());
+        if (r.statusCode() == 200 || r.statusCode() == 409) {   // the service's answer, back on this computer
+          alphaDays().sync(ccue.vassal.DiceService.url, secret);
+          SwingUtilities.invokeLater(() -> { CCNUEModule m = getInstance(); if (m != null) m.alphaBoxesSync(); });
+        }
+      } catch (Exception e) { LOG.info("CCNue: alpha: boxes not sent yet (sent again at the next start): " + e); }
+    }, "ccnue-alpha-boxes").start();
+  }
   /** The cached files of the steps not open to this player and with no key: not held before their day (they come
    *  again when it opens; Mark, 20 Dec 2026: "I trust that file is not a playable scenario"). */
   static void alphaPurge() {
@@ -1203,9 +1240,20 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       opt(gm, SYSTEM_TAB, updateCheckPref, Boolean.TRUE);
     }
     // the Quick setup (core v0.40.0, Mark 22 Nov 2026): its answers (hidden) and the player's names on this tab
-    quickSetup = ccue.vassal.QuickSetupLink.install("ccnue", SYSTEM_TAB, I18n::t);
+    quickSetup = ccue.vassal.QuickSetupLink.install("ccnue", SYSTEM_TAB, CCNUEModule::setupText);
     // not answered yet: look for a classic CCN module in the background, for the Quick setup's Experience answer (Mark, 19 Dec 2026)
     if (quickSetup != null && !quickSetup.answered() && !guest() && !java.awt.GraphicsEnvironment.isHeadless()) EarlierModules.start();
+    // a player who set the module up before the boxes question (a registered tester) is never locked out of a battle
+    // (Mark, 24 Dec 2026: "We do not want to punish people who do answer"; the coordinator's reading, Mark's thumbs up)
+    // decided once, on the first start of a build with the question: Quick setup answered before it = set up before
+    boxesExemptPref = new VASSAL.configure.BooleanConfigurer("ccnue.BOXES_EXEMPT", "", Boolean.FALSE);
+    gm.getPrefs().addOption(null, boxesExemptPref);
+    VASSAL.configure.BooleanConfigurer boxesSeen = new VASSAL.configure.BooleanConfigurer("ccnue.BOXES_SEEN", "", Boolean.FALSE);
+    gm.getPrefs().addOption(null, boxesSeen);
+    if (!Boolean.TRUE.equals(boxesSeen.getValue())) {
+      if (quickSetup != null && exemptAtFirstStart(quickSetup.answered(), quickSetup.owned())) boxesExemptPref.setValue(Boolean.TRUE);
+      boxesSeen.setValue(Boolean.TRUE);
+    }
     { // the Fair Play service's address (Mark, 5 Nov 2026: kept, so it can be changed should the service move; left as it is)
       VASSAL.configure.StringConfigurer du = new VASSAL.configure.StringConfigurer("ccnue.DICE_URL", I18n.t("ui.prefs.fairPlayUrl"), DiceService.HOME);
       opt(gm, SYSTEM_TAB, du, DiceService.HOME);
@@ -1775,7 +1823,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (quickSetup == null) { frontOrBrowser(); return; }
     java.awt.image.BufferedImage pic = null;
     try (InputStream in = GameModule.getGameModule().getDataArchive().getInputStream("images/about.png")) { pic = javax.imageio.ImageIO.read(in); } catch (IOException | RuntimeException e) { }
-    quickSetup.open(GameModule.getGameModule().getPlayerWindow(), new QuickSetupCcn(this), k -> I18n.t(k), pic, p -> SwingUtilities.invokeLater(this::frontOrBrowser));
+    java.util.SortedSet<Integer> before = quickSetup.owned(); boolean fixed = boxesFixed();
+    quickSetup.open(GameModule.getGameModule().getPlayerWindow(), new QuickSetupCcn(this), k -> setupText(k), pic, p -> {
+      // the 12 Days: the boxes are fixed after Christmas Day (Mark, 24 Dec 2026): an answer given before stays
+      if (p != null && fixed && before != null && !before.equals(p.owned)) { p.owned = new java.util.TreeSet<>(before); p.ownedAsked = true; quickSetup.store(p); }
+      if (p != null && p.ownedAsked) alphaBoxesSend(p.owned);
+      SwingUtilities.invokeLater(this::frontOrBrowser);
+    });
   }
   /**
    * The Guest welcome (core GuestIntro v0.75.0; Mark, 3 Dec 2026: "an intro to the module for the guest users. fire it
@@ -1867,7 +1921,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   boolean noStartScreen() { return alpha() && alphaDays() != null; }
   /** Where the module goes by itself (after the Quick setup, at start-up): the Start Screen, or in the 12 days alpha the
    *  scenario browser. */
-  void frontOrBrowser() { if (!noStartScreen()) showFront(); else { if (game == null && startCard != null) show("start"); else browseFromFront(); alphaAtStart(); } }
+  void frontOrBrowser() { if (boxesFirst(this::frontOrBrowser)) return; if (!noStartScreen()) showFront(); else { if (game == null && startCard != null) show("start"); else browseFromFront(); alphaAtStart(); } }
   java.awt.image.BufferedImage aboutPicture() {
     // the stream closed once read (ImageIO.read does not close it): an archive stream left open holds the module file's
     // read lock, and VASSAL's quit then waited for ever to close the module (the exit hang, Rolica playtest, 13 Nov 2026)
@@ -1969,6 +2023,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    *  exercise"; 0.1.452 to 0.1.455 asked it only from the Start Screen, which the trial no longer shows). */
   void alphaAtStart() {
     if (!alpha() || alphaChecked || GraphicsEnvironment.isHeadless()) return;
+    if (boxesFirst(this::alphaAtStart)) return;
     alphaChecked = true; ccue.vassal.AlphaDays d = alphaDays();   // the days calendar known to core before it asks
     new Thread(CCNUEModule::alphaLessonsFetch, "ccnue-alpha-lesson-texts").start();
     if (d != null && !alphaPending().isEmpty()) new Thread(() -> alphaSendPending(d), "ccnue-alpha-games").start();   // finished games not counted yet
@@ -2192,6 +2247,88 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     d.pack(); d.setLocationRelativeTo(GameModule.getGameModule().getPlayerWindow()); d.setVisible(true);
     if (pick[0] == 1) SwingUtilities.invokeLater(() -> showTutorial(String.join(",", miss)));
     return pick[0] == 2;
+  }
+  VASSAL.configure.BooleanConfigurer boxesExemptPref;
+  boolean boxesAskedThisRun;
+  /** The boxes question on its own, once a start, until it is answered (Mark, 24 Dec 2026: "This will need to be part
+   *  of the setup"): a player whose Quick setup came before it, or who skipped the setup. {@code then} runs after. */
+  boolean boxesFirst(Runnable then) {
+    if (boxesAskedThisRun || quickSetup == null || guest() || GraphicsEnvironment.isHeadless()) return false;
+    // a player set up before the question (a registered tester) is asked only in Quick setup… (Mark, 24 Dec 2026: "testers
+    // only get asked if they go back into quick setup"), and nothing is locked for them meanwhile
+    if (boxesExemptPref != null && Boolean.TRUE.equals(boxesExemptPref.getValue())) return false;
+    QuickSetupCcn g = new QuickSetupCcn(this);
+    if (!quickSetup.askBoxesAtStart(g)) return false;
+    boxesAskedThisRun = true;
+    quickSetup.askBoxes(GameModule.getGameModule().getPlayerWindow(), g, o -> { alphaBoxesSend(o); SwingUtilities.invokeLater(then); });
+    return true;
+  }
+  /** In the 12 Days, the boxes may be changed until the end of Christmas Day on this computer's clock; an answer not yet
+   *  given may still be given (Mark, 24 Dec 2026: "only amendable up to the end of xmas day, local time"). */
+  boolean boxesFixed() {
+    java.time.LocalDate start = ALPHA_START;
+    if (!alpha() || start == null || quickSetup == null || quickSetup.owned() == null) return false;
+    return !java.time.LocalDate.now().isBefore(start.plusDays(2));   // 24 Dec start: fixed from 26 Dec 00:00
+  }
+  /** The game's words for core's Quick setup: in the 12 Days the boxes note says until when the answer may change. */
+  static String setupText(String key, Object... args) {
+    if ("setup.boxes.note".equals(key) && alpha() && ALPHA_START != null) {
+      CCNUEModule m = getInstance();
+      return I18n.t(m != null && m.boxesFixed() ? "ui.boxes.noteFixed" : "ui.boxes.noteAlpha");
+    }
+    return I18n.t(key, args);
+  }
+  /** Community battles open to everyone whatever boxes they own: false (Mark, 24 Dec 2026, asked whether they stay open:
+   *  "I guess not"). One switch, should that change. */
+  static final boolean COMMUNITY_OPEN = false;
+  /**
+   * GMT asks that at least one player in each game owns the game (Mark, 24 Dec 2026: "One player"). A battle played alone
+   * (solo or against Bernabotte) needs the player's own boxes (Scenario.boxesMissing: units, arrivals, terrain, the GMT
+   * deck, EPIC and Grand Battles); against a person nothing is asked (either player's copy will do). Lessons never ask.
+   * Never locked: a player who set the module up before the question (BOXES_EXEMPT), or one with early access to the 12
+   * Days by a code. Not answered yet: the question comes now, so skipping it gains nothing (Mark, 24 Dec 2026: "We do not
+   * want to punish people who do answer"). True: start the battle.
+   */
+  /** What starting a battle does about the boxes: "play", "ask" (the question first: never answered) or "lock". Played
+   *  with a person, by a player set up before the question (exempt) or with early access by a code: play. */
+  static String boxesDecision(boolean alone, boolean exempt, boolean early, Scenario sc, Set<Integer> owned, boolean gmt) {
+    if (!alone || exempt || early || (COMMUNITY_OPEN && !sc.official)) return "play";
+    if (sc.boxesMissing(owned == null ? java.util.Collections.singleton(0) : owned, gmt).isEmpty()) return "play";
+    return owned == null ? "ask" : "lock";
+  }
+  /** Decided once, on the first start of a build with the boxes question: a Quick setup answered (or skipped) before it,
+   *  with no boxes answer, is a player set up before the question (a registered tester), never locked out. */
+  static boolean exemptAtFirstStart(boolean answered, Set<Integer> owned) { return answered && owned == null; }
+  boolean ownsBoxesFor(String text, ScenarioBrowser b) {
+    if (guest() || GraphicsEnvironment.isHeadless() || quickSetup == null || b == null) return true;
+    ccue.vassal.AlphaDays ad = alpha() ? alphaDays() : null; ccue.vassal.AlphaDays.Status st = ad == null ? null : ad.last();
+    Scenario sc; try { sc = Scenario.parse(text); } catch (RuntimeException e) { return true; }
+    boolean gmt = b.gmtDeckChosen();
+    Set<Integer> owned = quickSetup.owned();
+    String how = boxesDecision(b.playsSolo(), boxesExemptPref != null && Boolean.TRUE.equals(boxesExemptPref.getValue()), st != null && st.earlyUpTo > 0, sc, owned, gmt);
+    if ("play".equals(how)) return true;
+    java.util.SortedSet<Integer> miss = sc.boxesMissing(owned == null ? java.util.Collections.singleton(0) : owned, gmt);
+    java.awt.Window w = GameModule.getGameModule().getPlayerWindow();
+    if ("ask".equals(how)) {   // never asked: ask now, then try the battle again
+      quickSetup.askBoxes(w, new QuickSetupCcn(this), o -> { alphaBoxesSend(o); if (o != null) SwingUtilities.invokeLater(b::pressStart); });
+      return false;
+    }
+    StringBuilder html = new StringBuilder("<html><body style='width:420px'><p>").append(I18n.t("ui.boxes.lockIntro")).append("</p><ul>");
+    for (int i : miss) html.append("<li>").append(ccnue.ui.GmtBoxes.title(i).replace("&", "&amp;").replace("<", "&lt;")).append("</li>");
+    html.append("</ul><p>").append(I18n.t("ui.boxes.lockPerson")).append("</p></body></html>");
+    JDialog d = new JDialog(w, I18n.t("ui.boxes.lockTitle"), java.awt.Dialog.ModalityType.APPLICATION_MODAL);
+    JPanel p = new JPanel(new BorderLayout(10, 10)); p.setBorder(BorderFactory.createEmptyBorder(14, 16, 12, 16));
+    p.add(new JLabel(html.toString()), BorderLayout.CENTER);
+    JPanel bs = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+    int[] pick = { 0 };
+    JButton find = new ccue.ui.ReadableButton(I18n.t("ui.boxes.find")), change = new ccue.ui.ReadableButton(I18n.t("ui.boxes.change")), close = new ccue.ui.ReadableButton(I18n.t("ui.boxes.close"));
+    find.addActionListener(e -> ccnue.ui.GmtBoxes.show(find));
+    change.addActionListener(e -> { pick[0] = 1; d.dispose(); }); close.addActionListener(e -> d.dispose());
+    bs.add(find); if (!boxesFixed()) bs.add(change); bs.add(close);
+    p.add(bs, BorderLayout.SOUTH); d.setContentPane(p); d.getRootPane().setDefaultButton(close);
+    d.pack(); d.setLocationRelativeTo(w); d.setVisible(true);
+    if (pick[0] == 1) quickSetup.askBoxes(w, new QuickSetupCcn(this), o -> { alphaBoxesSend(o); if (o != null && sc.boxesMissing(o, gmt).isEmpty()) SwingUtilities.invokeLater(b::pressStart); });
+    return false;
   }
   /** What's new: this version's change log entry, then the earlier ones newest first (CHANGELOG.txt in the module), or null. */
   String whatsNew() {
@@ -3641,6 +3778,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ScenarioBrowser b = new ScenarioBrowser(new ArrayList<>(scenarios().values()), currentChoice(), takenChoices(), VERSION,
         (text, side) -> {
           if (!trainedFor(text, ref[0])) return;   // the training path: the lessons this battle uses come first (ccnue.ui.Training)
+          if (!ownsBoxesFor(text, ref[0])) return;   // GMT: solo and computer battles need the player's own boxes
           GameState gs = GameModule.getGameModule().getGameState();
           if (!gs.isGameStarted()) gs.setup(true);   // shown after a game was closed: VASSAL's new game first, so it is logged and saved
           claimSide(side, false); startNew(keyOf(text), ref[0].chosenOptions());

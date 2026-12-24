@@ -37,6 +37,9 @@ public final class Training {
     boolean epic = s.cols >= 20, grand = s.cols >= 26;
     if (gmtDeck || epic) out.addAll(GMT);
     Set<String> nations = new HashSet<>(); for (String[] u : s.units) nations.add(u[1]);
+    // armies that come on later count too (GG03 Waterloo Epic: the Prussians arrive, so Iron Will; Mark, 24 Dec 2026)
+    for (Scenario.Arrival a : s.arrivals) if (a.nation != null) nations.add(a.nation.name());
+    for (Scenario.Reinforce r : s.reinforce.values()) nations.add(r.nation.name());
     for (Map.Entry<String, String> e : ARMY.entrySet()) if (nations.contains(e.getKey())) out.add(e.getValue());
     if (grand) out.addAll(ids("gb")); else if (epic) out.addAll(ids("epic"));
     for (Map.Entry<String, String> e : VARIANT.entrySet()) if (options.contains(e.getKey()) && !out.contains(e.getValue())) out.add(e.getValue());

@@ -1605,7 +1605,9 @@ public final class ScenarioBrowser extends JPanel {
   /** Where follows the players (Mark, 14 Nov 2026): solo or against the computer is played here, never online or by
    *  email; against a person it opens on the Players preference (Online unless changed), and Here is pass and play. */
   Boolean whereSolo;
-  boolean playsSolo() {
+  /** Start Game pressed again (a lock lifted after the player said which boxes they own). */
+  public void pressStart() { if (start.isEnabled()) start.doClick(); }
+  public boolean playsSolo() {
     JRadioButton s = sideButtons.get(SOLO);
     return (s != null && s.isSelected()) || (sideChosen() && opponentAllowed() && opponent.getSelectedIndex() != 0);
   }
