@@ -13,7 +13,7 @@ Next build - Leaving square without moving (vassal-module-issues #183, #184, Mar
 Next build - Tidy start-up (Mark, 24 Dec 2026)
 - At start-up the scenario browser (and the Start Screen) no longer shows for a moment with its text printed over
   itself: it was laid out in the window's old size until the window was fitted to it. The page now waits behind a
-  plain background until the window has its size, then shows at once, laid out (at most 8 seconds).
+  plain white background until the window has its size, then shows at once, laid out (at most 8 seconds).
 
 Next build - 12 Days asks for a game in their own channel (Mark, 24 Dec 2026)
 - "Anyone up for a game?" names where the ask goes: the #12-days-of-napoleonics channel of the Vassal Integration Services

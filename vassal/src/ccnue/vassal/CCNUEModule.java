@@ -788,8 +788,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     });
     holder = new JPanel(new CardLayout());
     holder.setMinimumSize(new Dimension(300, 200));   // lets VASSAL's server controls split open beside the game
-    // the blank page, also shown while the window is fitted at launch (heldCard): the Start Screen's colour, no text
-    JPanel empty = new JPanel(); empty.setBackground(new Color(0x2f3b2a)); holder.add(empty, "empty");
+    // the blank page, also shown while the window is fitted at launch (heldCard): white, so the window growing goes unnoticed (Mark, 24 Dec 2026)
+    JPanel empty = new JPanel(); empty.setBackground(Color.WHITE); holder.add(empty, "empty");
     // VASSAL's chat (server play, PBEM messages) where the player chose: below the game (a slim strip until playing online,
     // when it opens to a few lines), beside it, in its own window or folded to the typing line (core v0.46.0 ChatPlace;
     // Mark, 24 Nov 2026: "I think we need detach and/or placement options"; it replaces CCN's own chat window)
