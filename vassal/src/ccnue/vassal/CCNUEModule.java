@@ -1263,6 +1263,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         LOG.info("CCNue: boxes: test copy as a new player; the boxes answer is forgotten");
       });
     }
+    ScenarioBrowser.gmtDeckOwned = () -> { if (boxesExempt() || quickSetup == null) return true; Set<Integer> o = quickSetup.owned(); return o == null || o.contains(5); };
     if (!Boolean.TRUE.equals(boxesSeen.getValue())) {
       if (quickSetup != null && exemptAtFirstStart(quickSetup.answered(), quickSetup.owned())) boxesExemptPref.setValue(Boolean.TRUE);
       boxesSeen.setValue(Boolean.TRUE);
@@ -2344,7 +2345,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     StringBuilder html = new StringBuilder("<html><body style='width:420px'><p>").append(I18n.t("ui.boxes.lockIntro")).append("</p><ul>");
     for (int i : miss) html.append("<li>").append(ccnue.ui.GmtBoxes.title(i).replace("&", "&amp;").replace("<", "&lt;")).append("</li>");
-    html.append("</ul><p>").append(I18n.t("ui.boxes.lockPerson")).append("</p></body></html>");
+    html.append("</ul>");
+    // only the GMT deck missing: say the base deck opens it (the deck chosen, not the battle, needs Expansion #5)
+    if (gmt && !sc.boxesNeeded(false).contains(5) && sc.boxesMissing(owned == null ? java.util.Collections.singleton(0) : owned, false).isEmpty())
+      html.append("<p>").append(I18n.t("ui.boxes.baseDeck")).append("</p>");
+    html.append("<p>").append(I18n.t("ui.boxes.lockPerson")).append("</p></body></html>");
     JDialog d = new JDialog(w, I18n.t("ui.boxes.lockTitle"), java.awt.Dialog.ModalityType.APPLICATION_MODAL);
     JPanel p = new JPanel(new BorderLayout(10, 10)); p.setBorder(BorderFactory.createEmptyBorder(14, 16, 12, 16));
     p.add(new JLabel(html.toString()), BorderLayout.CENTER);
