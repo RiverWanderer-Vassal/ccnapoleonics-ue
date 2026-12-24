@@ -36,8 +36,8 @@ cf0d4120: Spil angrebet til ende: modulet spørger kun om det nødvendige, fx en
 # say: ordering</b>.
 77fb2169: med ordrer</b>.
 
-# say: An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
-c51b2a3e: En beordret enhed forlader karréen, når du klikker på den i bevægelsesfasen, og dens markør går tilbage. Men ikke mens
+# say: An ordered unit leaves square in the movement phase (its <b>Take … out of square</b> button, or a click on it), and its counter goes back. But not while
+7f7cc3a7: En beordret enhed forlader karréen i bevægelsesfasen (dens knap <b>Tag … ud af karré</b> eller et klik på den), og dens markør går tilbage. Men ikke mens
 
 # say: enemy cavalry is next to it: click it, and the module says so. Press <b>Finish movement</b>, then let the square
 cc926402: fjendtligt kavaleri står ved siden af den: klik på den, så siger modulet det. Tryk på <b>Afslut bevægelse</b>, og lad så karréen
