@@ -1,4 +1,5 @@
-Next build - Marc's Crossing the Douro reports (24 Dec 2026)
+0.1.513 (24 Dec 2026) - Marc's Crossing the Douro reports, boxes wording
+* Marc's Crossing the Douro reports (24 Dec 2026)
 - First Strike held but not offered (#188): a player who answered "Stand and fight, and skip pauses until I ask again"
   is no longer left wondering why First Strike never comes up. When an enemy attack rolls at once while that player holds
   First Strike, their next prompt says so and offers "Ask me about First Strike again" (the button that was called
@@ -8,7 +9,7 @@ Next build - Marc's Crossing the Douro reports (24 Dec 2026)
 - Hovering the Counter-Attack in play shows the card it copied on its own, full size and in colour (#187: laid over the
   Counter-Attack it was too small to read).
 
-Next build - Boxes deadline wording (Mark, 24 Dec 2026)
+* Boxes deadline wording (Mark, 24 Dec 2026)
 - The 12 Days boxes note gives the deadline in local time without "by this computer's clock" (Mark: "do not mention
   that, local can be assumed"), all 11 languages. The deadline is checked by the games server against its own time.
 - The scenario browser's commandsandcolors.net button works on a 12 Days battle that has not opened yet (Mark: "clicking
