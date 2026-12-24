@@ -4869,7 +4869,8 @@
  "ui.boxes.find": "Find a copy…",
  "ui.boxes.change": "Change my boxes…",
  "ui.boxes.close": "Close",
- "ui.boxes.noteAlpha": "Kept by the games server with your Discord sign-in. During the 12 Days you can change it until the end of Christmas Day (25 December, 23:59 by this computer's clock); after that it stays as it is until Twelfth Night. Lessons are open to everyone.",
+ "ui.boxes.noteAlpha": "Saved on our server with your Discord sign-in, so it follows you to any computer. During the 12 Days you can change it until the end of Christmas Day (25 December, 23:59 by this computer's clock); after that it stays as it is until Twelfth Night. Lessons are open to everyone.",
+  "ui.boxes.textAlpha": "GMT Games asks that at least one player in each game owns the boxes the battle uses. Please answer accurately: it keeps this project within GMT's requirements.\n• Playing with others: any battle is open if one of you owns its boxes.\n• On your own or against Bernabotte: a battle is open if you own its boxes.\n• Own the Base Game? You'll have a battle to play on each of the 12 Days.",
  "ui.boxes.noteFixed": "Kept by the games server with your Discord sign-in. For the 12 Days your answer stays as you gave it by the end of Christmas Day; you can change it again afterwards. Lessons are open to everyone.",
  "ui.boxes.asNew": "Test copy: treat this computer as a new player's for the GMT boxes"
 }

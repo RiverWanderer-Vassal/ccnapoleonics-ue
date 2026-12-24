@@ -296,7 +296,8 @@ public final class QuickSetup extends JPanel {
     l.setFont(l.getFont().deriveFont(Font.BOLD, 19f)); l.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0)); l.setAlignmentX(LEFT_ALIGNMENT); return l;
   }
   static JComponent text(String s, Color colour) {
-    JLabel l = new JLabel("<html><body style='width:" + css(TEXT_W) + "px'>" + esc(s) + "</body></html>"); l.setForeground(colour);
+    // a line break in the text starts a new line (a game's list of points; v0.115.0)
+    JLabel l = new JLabel("<html><body style='width:" + css(TEXT_W) + "px'>" + esc(s).replace("\n", "<br>") + "</body></html>"); l.setForeground(colour);
     l.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 0)); l.setAlignmentX(LEFT_ALIGNMENT); return l;
   }
   /** Swing's HTML reads a CSS width in points (4/3 of a pixel): the width to write for {@code px} screen pixels. */

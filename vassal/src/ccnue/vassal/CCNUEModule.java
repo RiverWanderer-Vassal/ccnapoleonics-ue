@@ -2296,6 +2296,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** The game's words for core's Quick setup: in the 12 Days the boxes note says until when the answer may change. */
   static String setupText(String key, Object... args) {
+    // the 12 Days' own question (Mark, 24 Dec 2026: "ask people to answer accurately ... emphasising that playing with
+    // others is still possible and that owners of the base game will still get a playable scenario each day")
+    if ("setup.boxes.text".equals(key) && alpha() && ALPHA_START != null) return I18n.t("ui.boxes.textAlpha");
     if ("setup.boxes.note".equals(key) && alpha() && ALPHA_START != null) {
       CCNUEModule m = getInstance();
       return I18n.t(m != null && m.boxesFixed() ? "ui.boxes.noteFixed" : "ui.boxes.noteAlpha");
