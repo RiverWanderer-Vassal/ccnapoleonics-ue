@@ -1,4 +1,4 @@
-Next build - Marc's lesson reports (vassal-module-issues #166-#180)
+0.1.507 (24 Dec 2026) - Marc's lesson reports (vassal-module-issues #166-#180)
 - A Try it yourself whose goal is met part-way through a turn lets the turn be played out: a unit moved after the goal
   no longer jumps back when the next is picked up (epic-01, #175, #177), and the Default Action's Leader move finishes
   once its hex is clicked (gmt-05, #171). The goal still counts the moment it is met.
