@@ -28,3 +28,8 @@ zoom.png
 zoomIn.png
 zoomOut.png
 commandsandcolors.net
+# core v0.114.0's boxes question: shown only by a game that names its boxes (QuickSetupGame.boxes()); CCN does not yet
+# (its boxes work, which brings the translations, is waiting on Mark)
+setup.boxes.*
+setup.field.owned
+setup.field.ownedAsked
