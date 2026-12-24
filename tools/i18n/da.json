@@ -4872,7 +4872,7 @@
  "ui.boxes.baseDeck": "Med grundspillets kommandokort er det åbent: det valgte kortspil kræver udvidelse #5.",
   "ui.boxes.change": "Skift mine æsker…",
  "ui.boxes.close": "Luk",
- "ui.boxes.noteAlpha": "Gemmes på vores server, så det følger dig til enhver computer. I de 12 Days kan du ændre det til udgangen af juledag (25. december, 23:59 efter denne computers ur); derefter står det fast til helligtrekonger. Lektionerne er åbne for alle.",
+ "ui.boxes.noteAlpha": "Gemmes på vores server, så det følger dig til enhver computer. I de 12 Days kan du ændre det til udgangen af juledag (25. december, 23:59); derefter står det fast til helligtrekonger. Lektionerne er åbne for alle.",
   "ui.boxes.textAlpha": "GMT Games beder om, at mindst én spiller i hvert spil ejer de æsker, slaget bruger. Svar venligst nøjagtigt, så dette projekt holder sig inden for GMT's krav.\n• Med andre: ethvert slag er åbent, hvis I tilsammen ejer dets æsker.\n• Alene eller mod Bernabotte: et slag er åbent, hvis du ejer dets æsker.",
  "ui.boxes.noteFixed": "Gemmes på vores server. I de 12 Days står dit svar, som det var ved udgangen af juledag; bagefter kan du ændre det igen. Lektionerne er åbne for alle.",
  "ui.boxes.asNew": "Testkopi: behandl denne computer som en ny spillers for GMT-æskerne"
