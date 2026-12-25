@@ -1,4 +1,4 @@
-Next build
+0.1.518 (25 Dec 2026) - Reports: graphics card and Direct3D
 - Reports: the hover-card line also says how the screen is drawn (Direct3D, Vassal's default on Windows, or not), for
   blank hover boxes (vassal-module-issues #179, #193).
 - Reports: the computer details name the graphics card(s) and driver, read in the background when the module starts (a
