@@ -3,6 +3,8 @@
   panel of their own laid over it. Some Windows players saw blank white boxes in battles (vassal-module-issues #179,
   #193); the separate panel is the part of a hover card that was not drawn with the rest of the window. A card too big
   for its window still opens in a window of its own.
+- Reports: the hover-card line now tells boxes that closed before the screen first drew them (the pointer moved on) from
+  boxes painted, so a count of unpainted boxes no longer reads as blanks.
 
 0.1.519 (25 Dec 2026) - A unit with no battle dice says why it can't battle
 - Clicking an ordered unit that would roll no battle dice now says why it can't battle (its blocks and the terrain), and

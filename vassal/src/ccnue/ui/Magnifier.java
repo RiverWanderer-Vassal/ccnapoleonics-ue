@@ -40,19 +40,22 @@ public final class Magnifier {
   // ---- what the hover cards did this session, for the debug details of a report (vassal-module-issues #193, 0.1.516:
   // "the popups for hovering over a card were blank as well as the full unit info ... Just big white boxes", Windows 11,
   // Java 27; not seen on any other computer, and nothing in that report said why)
-  static int shown, painted; static String lastKind = "", lastScale = "";
+  static int shown, painted, boxesPainted, closedUnpainted; static String lastKind = "", lastScale = "";
   static final java.util.List<String> paintErrors = new java.util.ArrayList<>();
   /** One line on the hover cards: how many were shown and painted, at what screen scale, and any error painting one. */
   public static String debugLine() {
-    return "Hover cards: " + shown + " shown, " + painted + " painted" + (lastKind.isEmpty() ? "" : ", last " + lastKind)
+    int open = shownContent instanceof Guarded && !((Guarded) shownContent).done ? 1 : 0;
+    return "Hover cards: " + shown + " shown, " + boxesPainted + " of them painted, " + closedUnpainted + " closed before their first paint"
+        + (open > 0 ? ", 1 open and not painted yet" : "") + " (" + painted + " paints)" + (lastKind.isEmpty() ? "" : ", last " + lastKind)
         + (lastScale.isEmpty() ? "" : ", screen scale " + lastScale) + ", Java2D " + System.getProperty("sun.java2d.d3d", "-") + "/" + System.getProperty("sun.java2d.opengl", "-") + " " + GraphicsCards.pipeline()
         + (paintErrors.isEmpty() ? "" : "\n  errors painting them: " + String.join("\n  ", paintErrors));
   }
   /** The hover card as shown: paints it, noting that it was painted and any error (the first few, each once). */
   static final class Guarded extends JPanel {
+    boolean done;   // painted at least once
     Guarded(JComponent c) { super(new BorderLayout()); setOpaque(false); add(c); }
     @Override public void paint(Graphics g) {
-      painted++;
+      painted++; if (!done) { done = true; boxesPainted++; }
       if (g instanceof Graphics2D) { java.awt.geom.AffineTransform t = ((Graphics2D) g).getTransform(); lastScale = String.format(java.util.Locale.ROOT, "%.2f", t.getScaleX()); }
       try { super.paint(g); }
       catch (RuntimeException | Error e) {
@@ -146,7 +149,9 @@ public final class Magnifier {
   static Point pointer() { try { PointerInfo pi = MouseInfo.getPointerInfo(); return pi == null ? null : pi.getLocation(); } catch (RuntimeException e) { return null; } }
   /** What is shown (null: nothing). */
   public static Object key() { return key; }
-  public static void hide() { if (popup != null) popup.hide(); popup = null; key = null; shownContent = null; }
+  public static void hide() {
+    if (shownContent instanceof Guarded && !((Guarded) shownContent).done) closedUnpainted++;   // gone before the screen drew it: not a blank
+    if (popup != null) popup.hide(); popup = null; key = null; shownContent = null; }
 
   static JComponent frame(JComponent inner) {
     JPanel p = new JPanel(new BorderLayout());
