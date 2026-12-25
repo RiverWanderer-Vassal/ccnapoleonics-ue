@@ -1,7 +1,7 @@
 Next build - GMT boxes: one change a month after the 12 Days (Mark, 25 Dec 2026)
 - Mark: "I will want to open up the ability for a user to change their box settings once per month". The 12 Days answer
   stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January a change can be made, then one
-  a month (the service decides in the 12 Days, by its clock: fairplay 0.6.59). Every other build: one change a month,
+  a month (the service decides in the 12 Days, by its clock: fairplay 0.6.60). Every other build: one change a month,
   by this computer's dates. The boxes note and the locked-battle window say from when the next change can be made.
 
 0.1.519 (25 Dec 2026) - A unit with no battle dice says why it can't battle

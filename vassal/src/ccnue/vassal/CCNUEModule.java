@@ -2303,7 +2303,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /**
    * The first day the boxes answer may change again, or null when it may change now (a first answer always may).
    * Once a month (Mark, 25 Dec 2026: "I will want to open up the ability for a user to change their box settings once
-   * per month"). In the 12 Days the service decides (its clock, the player's first time zone; fairplay 0.6.59
+   * per month"). In the 12 Days the service decides (its clock, the player's first time zone; fairplay 0.6.60
    * boxesNext); without its word, this computer's dates, the same rule ({@link #boxesNext}).
    */
   java.time.LocalDate boxesNextChange() {
