@@ -57,9 +57,13 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   public double exitWeight = Double.parseDouble(sp("exit", "2"));
   /** Mark's artillery rule ({@code ai.mc.artillery}, on; 0 switches it off; {@link HeuristicBot#artyGate}): in the candidates, in this side's play-outs and in Stronger's fallback. */
   public boolean artyGate = !"0".equals(sp("artillery", "1"));
+  /** {@code ai.mc.artillery=2}: the whole assault on a battery judged ({@link ArtyAssault}) in the tree's choices; the play-outs keep the plain rule. */
+  public boolean artyJudge = "2".equals(sp("artillery", "1"));
   private final LookaheadBot base = aimed(LookaheadBot.stronger());
   /** Mark's artillery rule on or off for this bot (its trees' Strongers too). */
   public Ismcts withArtyGate(boolean on) { artyGate = on; base.withArtyGate(on); for (LookaheadBot h : helpers) h.withArtyGate(on); return this; }
+  /** The whole assault on a battery judged (with the plain rule in the play-outs). */
+  public Ismcts withArtyJudge(boolean on) { artyJudge = on; if (on) withArtyGate(true); base.artyJudge = on; for (LookaheadBot h : helpers) h.artyJudge = on; return this; }
   /** Closing with the enemy ({@code ai.mc.hunt}, blocks per hex beyond 2 between each unit and the nearest enemy, up to 6; 0 off). */
   public double huntWeight = Double.parseDouble(sp("hunt", "0.2191"));
   /**
@@ -70,7 +74,7 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   static final double[] MC_DELTA = { 0.9388, 0.2079, 0.0766, 0.3708, 0.1886, -0.0561, -0.0891, -0.0505, -0.0160, -0.0212,
     -0.7284, -0.0293, 0.1749, -0.3826, -0.0514 };
   public boolean tuned = !"0".equals(sp("tuned", "1"));
-  private LookaheadBot aimed(LookaheadBot b) { b.exitAim = exitWeight > 0; b.hunt = huntWeight > 0; b.withArtyGate(artyGate); return b; }
+  private LookaheadBot aimed(LookaheadBot b) { b.exitAim = exitWeight > 0; b.hunt = huntWeight > 0; b.withArtyGate(artyGate); b.artyJudge = artyJudge; return b; }
   /**
    * Whole-turn style ({@code ai.mc.stance}, 0 off; Mark, 15 Dec 2026, "plan whole turns"): the first level of every search
    * chooses how the rest of this side's turn is played in the iterations, one of Standard's {@link HeuristicBot#stance stances}

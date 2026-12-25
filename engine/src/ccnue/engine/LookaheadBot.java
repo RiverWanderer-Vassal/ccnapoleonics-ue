@@ -359,7 +359,7 @@ public final class LookaheadBot {
             // never a battle that rolls no dice (Eylau playtest, 11 Nov 2026: a square attacked cavalry uphill with 0 dice);
             // a square's 0 dice may still be worth a battle with artillery joining it (Combined Arms)
             if (wertingen && HeuristicBot.squareMelee(g, p, h)) continue;
-            if (artyGate && !HeuristicBot.artyAttackOk(g, p, h, d.pieces)) continue;   // Mark's artillery rule (HeuristicBot.artyGate)
+            if (artyJudge ? !artyCharge(g, p, h, d.pieces) : artyGate && !HeuristicBot.artyAttackOk(g, p, h, d.pieces)) continue;   // Mark's artillery rule (HeuristicBot.artyGate, ArtyAssault)
             if (HeuristicBot.dice(g, p, p.hex, h, Board.distance(p.hex, h) == 1) > 0) l.add(new Cand(new Action(Action.Type.ATTACK, String.valueOf(id), h.toString()), what, 0));
             List<Integer> cac = Combat.combinedArmsCandidates(g, p, h);   // artillery joining the melee (Combined Arms)
             if (!cac.isEmpty() && Combat.meleeDiceWith(g, p, h, cac) > 0) { List<String> args = new ArrayList<>(Arrays.asList(String.valueOf(id), h.toString())); for (int a : cac) args.add(String.valueOf(a)); l.add(new Cand(new Action(Action.Type.ATTACK, args.toArray(new String[0])), what + " with Combined Arms", 0)); }
@@ -379,6 +379,13 @@ public final class LookaheadBot {
 
   /** Mark's artillery rule on the combat candidates ({@link HeuristicBot#artyGate}). */
   public boolean artyGate;
+  /** The whole assault on a battery judged before a close combat against it ({@link ArtyAssault}; in place of the plain rule). */
+  public boolean artyJudge;
+  static boolean artyCharge(Game g, Piece p, Hex h, List<Integer> ready) {
+    Piece t = g.unitAt(h);
+    if (t == null || t.arm() != Types.Arm.ARTILLERY || p.hex == null || Board.distance(p.hex, h) != 1) return true;
+    return ArtyAssault.judge(g, p, h, ready).charge();
+  }
   /** Exit moves among the move candidates ({@link Ismcts}; off in Stronger until measured). */
   public boolean exitAim;
   /** Units out of contact stay among the order candidates even when the heuristic would not move them ({@link Ismcts}). */
