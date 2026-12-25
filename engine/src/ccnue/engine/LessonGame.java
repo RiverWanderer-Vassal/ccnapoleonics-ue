@@ -54,7 +54,7 @@ public final class LessonGame {
    * with them, at the cost of a star); never past a roll or a card drawn, and never into the step before.
    */
   final Deque<int[]> taken = new ArrayDeque<>();
-  void remember() { taken.addLast(new int[] { applied.size(), game.historySize(), line, made, turnsLeft }); }
+  void remember() { fwd = null; taken.addLast(new int[] { applied.size(), game.historySize(), line, made, turnsLeft }); }
   /** The player's last action can be taken back. */
   public boolean canUndo() { return game != null && !taken.isEmpty() && !game.lastStepRevealed() && (!inTry() || trying); }
   /** The shortest history Back and Reset may go to (the game's history as this step, or try, began for the player). */
@@ -398,13 +398,44 @@ public final class LessonGame {
   /** Next: on to the next step (or the try). */
   public void next() {
     if (inTry()) return;
+    if (canForward()) { forward(); return; }
     // a practice step leaves the other side's turn unplayed; before the try it is played, as after a scripted step
     if (game != null && step + 1 >= lesson.steps.size() && current().isFree()) answerOthers(false);
     step++; stepFrom.add(applied.size());
     if (inTry()) startTry(); else enterStep();
   }
   /** A read-only step, or one whose actions are made: Next is offered. */
-  public boolean canNext() { Lesson.Step st = current(); return st != null && (st.isRead() || stepDone); }
+  public boolean canNext() { Lesson.Step st = current(); return st != null && (st.isRead() || stepDone || canForward()); }
+  /**
+   * Back, then Next again (vassal-module-issues #192, 0.1.516: Back on "Cards and orders" took the player a step back,
+   * Next went grey and "things froze and I couldn't redo a move or move back forward to continue"): the lesson as it
+   * stood before Back (its actions and where each step began), and the step it was on. Next goes forward over the steps
+   * already done and puts the battlefield back as it was left; anything the player does after Back forgets it.
+   */
+  List<Action> fwd; List<Integer> fwdFrom; int fwdStep, fwdLine, fwdMade; Set<Integer> fwdWaits = new HashSet<>();
+  /** Next would go forward to where the lesson stood before Back. */
+  public boolean canForward() { return fwd != null && game != null && !inTry() && step < fwdStep; }
+  void forward() {
+    int to = step + 1;
+    List<Action> all = fwd; List<Integer> from = fwdFrom; int last = fwdStep;
+    step = to; while (stepFrom.size() > step) stepFrom.remove(stepFrom.size() - 1); stepFrom.add(from.get(to));
+    early.clear();
+    if (to < last || inTry()) {   // a step on the way (or the try): as it began, as Next made it
+      applied.clear(); applied.addAll(all.subList(0, from.get(to)));
+      rebuild(applied.size());
+      if (inTry()) { fwd = null; startTry(); return; }
+      Set<Integer> waits = fwdWaits; int ln = fwdLine, md = fwdMade;
+      enterStep();
+      fwd = all; fwdFrom = from; fwdStep = last; fwdWaits = waits; fwdLine = ln; fwdMade = md;
+      return;
+    }
+    // the step the player was on: exactly as it was left (its actions, its lines made, the signals seen)
+    applied.clear(); applied.addAll(all);
+    rebuild(applied.size());
+    stepDone = false; taken.clear(); waitsSeen.clear(); waitsSeen.addAll(fwdWaits); line = fwdLine; made = fwdMade;
+    fwd = null;
+    settle();
+  }
   /** Start (or start again) the try: from the start, the set-up, or where the steps left the battlefield. */
   /** Where each try's seed comes from; tests may set it to repeat a try. */
   public static Random TRY_SEEDS = new Random();
@@ -424,14 +455,15 @@ public final class LessonGame {
   public boolean canBack() { return step > 0 && !lesson.steps.isEmpty(); }
   public void back() {
     if (!canBack()) return;
+    if (game != null && (fwd == null || step >= fwdStep)) { fwd = new ArrayList<>(applied); fwdFrom = new ArrayList<>(stepFrom); fwdStep = Math.min(step, lesson.steps.size()); fwdWaits = new HashSet<>(waitsSeen); fwdLine = line; fwdMade = made; }
     step = Math.min(step, lesson.steps.size()) - 1;
     while (stepFrom.size() > step + 1) stepFrom.remove(stepFrom.size() - 1);
     trying = false; playOn = false; tryFixed = false; early.clear();
     rebuild(stepFrom.get(step)); enterStep();
     if (game == null) stepDone = true;
   }
-  public void restartStep() { early.clear(); if (inTry()) { startTry(); return; } int from = stepFrom.get(step); rebuild(from); enterStep(); }
-  public void restartLesson() { early.clear(); applied.clear(); step = 0; stepFrom.clear(); stepFrom.add(0); tryFrom = 0; tryFixed = false; trying = false; playOn = false; rebuild(0); if (inTry()) startTry(); else enterStep(); }
+  public void restartStep() { fwd = null; early.clear(); if (inTry()) { startTry(); return; } int from = stepFrom.get(step); rebuild(from); enterStep(); }
+  public void restartLesson() { fwd = null; early.clear(); applied.clear(); step = 0; stepFrom.clear(); stepFrom.add(0); tryFrom = 0; tryFixed = false; trying = false; playOn = false; rebuild(0); if (inTry()) startTry(); else enterStep(); }
 
   // ---------------------------------------------------------------- the other side
 
