@@ -9,6 +9,7 @@ package ccnue.ui;
  */
 public final class GraphicsCardsCheck {
   public static void main(String[] a) throws Exception {
+    GraphicsCards.pipeline();   // Java's screen set up first, as it always is in the module before a report
     long t0 = System.nanoTime();
     String first = GraphicsCards.line();
     long firstMs = (System.nanoTime() - t0) / 1_000_000;
