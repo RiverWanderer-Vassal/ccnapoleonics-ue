@@ -201,6 +201,7 @@ final class V4Watch {
             else if (l.startsWith("V4ROOM preview ") && bridged()) { CCNUEModule.bridgeWaiting = true; bridgeState(Paths.get(l.substring(15).trim()), true); }
             else if (l.startsWith("V4ROOM state ") && bridged()) { CCNUEModule.bridgeWaiting = false; bridgeState(Paths.get(l.substring(13).trim()), false); }
             else if (l.startsWith("V4ROOM hits ") && bridged()) CCNUEModule.bridgeHits = !l.substring(12).trim().equals("0");
+            else if (l.startsWith("V4ROOM backLate") && bridged()) SwingUtilities.invokeLater(() -> GameModule.getGameModule().warn(I18n.t("ui.v4host.backLate")));
             else if (l.startsWith("V4ROOM act ") && bridged()) { String x = l.substring(11).trim(); SwingUtilities.invokeLater(() -> CCNUEModule.bridgeAct(x, null)); }
             else if (l.startsWith("V4ROOM note ") && bridged()) { String n = note(null, l.substring(12).trim()); if (n != null) SwingUtilities.invokeLater(() -> { notes.append(n + "\n"); GameModule.getGameModule().warn(n); }); }   // (the room window is out of sight while playing: the game's chat has it)
             else if (l.startsWith("V4ROOM log ") && !bridged()) read();

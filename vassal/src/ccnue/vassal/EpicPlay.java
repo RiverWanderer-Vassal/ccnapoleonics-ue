@@ -394,6 +394,23 @@ public class EpicPlay extends V4Play {
     for (int i = msgsSeen; i < msgs.size(); i++) if (msgs.get(i).key.equals("log.handsDealt")) dealt = true;   // (dealt in v4 already)
     msgsSeen = msgs.size();
   }
+  /** The live bridge, Back: the turn's cards and their end-of-turn notes as they were before the step (a step taken
+   *  back and made again would count a card's unused stars twice: the bridge test, 25 Dec 2026). */
+  @Override Object[] snapshot() {
+    Object[] b = super.snapshot();
+    Object[] e = { handCard, rackCard, played, turnBegun, scoutPlace, napScout, zoneDrawLost, handEnd, rackEnd, ueEnds == null ? null : ueEnds.clone(),
+      new ArrayList<>(starsUnusedBy), new ArrayList<>(turnStartHand), dealt };
+    return new Object[] { b, e };
+  }
+  @SuppressWarnings("unchecked")
+  @Override void restore(Object[] s, Game back) {
+    Object[] e = (Object[]) s[1];
+    handCard = (Card) e[0]; rackCard = (Card) e[1]; played = (Boolean) e[2]; turnBegun = (Boolean) e[3]; scoutPlace = (String) e[4]; napScout = (Boolean) e[5];
+    zoneDrawLost = (Integer) e[6]; handEnd = (Card) e[7]; rackEnd = (Card) e[8]; ueEnds = (Card[]) e[9];
+    starsUnusedBy.clear(); starsUnusedBy.addAll((List<Card>) e[10]); turnStartHand = new ArrayList<>((List<Card>) e[11]); dealt = (Boolean) e[12];
+    super.restore((Object[]) s[0], back);   // (its seen() counts the log lines of the game without the step)
+  }
+  @Override String drawOneText() { return "Draw Command card"; }   // (Epic v4: the hand's "Draw a Command Card")
   @Override void otherTurnOver() {
     turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; ueEnds = null; starsUnusedBy.clear();
   }

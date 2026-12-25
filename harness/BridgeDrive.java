@@ -58,11 +58,14 @@ public class BridgeDrive {
     List<String> c = new ArrayList<>(Arrays.asList("xvfb-run", "-a", "java", "-Xss64m", "-Xmx1500m", "-Duser.home=" + home));
     for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server", "v4room.rejoin", "v4room.code", "v4room.secretFile", "v4room.play", "v4play.debug", "v4room.debug" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
     if (System.getProperty("v4opp.ssEnemy") != null) c.add("-Dv4opp.ssEnemy=1");
+    if (Boolean.getBoolean("v4opp.waitReact")) c.add("-Dv4opp.waitReact=true");
+    if (Boolean.getBoolean("v4opp.aggr")) c.add("-Dv4opp.aggr=true");
     if (System.getProperty("x.v4opp.host") != null) c.add("-Dv4opp.host=1");
     c.add("-cp"); c.add(CP); c.add(main); c.addAll(Arrays.asList(args));
     return c;
   }
 
+  static final double BACK = Double.parseDouble(System.getProperty("bridge.back", "0"));
   public static void main(String[] a) throws Exception {
     Path v4 = Paths.get(a[0]), w = Paths.get(a[1]); String code = a[2], ueV4 = a[3]; int steps = Integer.parseInt(a[4]);
     Random rnd = new Random(a.length > 5 ? Long.parseLong(a[5]) : 11);
@@ -128,7 +131,7 @@ public class BridgeDrive {
       System.out.println("bridge started: " + u.historySize() + " steps, UE is " + ue + " (" + ueV4 + ")");
       opp.send(st.replace("V4ROOM state", "STATE"));
       opp.await(60_000, "V4OPP adopted");
-      int done = 0, oppTurns = 0, diffs = 0, notes = 0, stuck = 0, uediffs = 0;
+      int done = 0, oppTurns = 0, diffs = 0, notes = 0, stuck = 0, uediffs = 0, backs = 0, fsAnswers = 0;
       int rejoinAt = Integer.getInteger("bridge.rejoinAt", 0); boolean rejoined = false;
       while (done < steps && u.phase() != Game.Phase.OVER) {
         Decision d = u.decision(); if (d == null) break;
@@ -160,6 +163,37 @@ public class BridgeDrive {
           if (host.hits > 0) System.out.println("  (the v4 player has not taken " + host.hits + " hit(s))");
           Action rec = V4Opp.choose(u, rnd);
           if (rec == null) { System.out.println("UE: no move at " + d.kind); break; }
+          // -Dbridge.ueFs: First Strike whenever the hand has it against the v4 player's attack
+          if (Boolean.getBoolean("bridge.ueFs") && d.kind == Decision.Kind.RESPOND && u.active() != ue && d.options.contains("FIRST_STRIKE")) rec = new Action(Action.Type.RESPOND, "FIRST_STRIKE");
+          if (ueMod == null && d.kind == Decision.Kind.RESPOND && u.active() != ue && d.msg != null && "prompt.respondAttack".equals(d.msg.key)) {
+            // the answer to the v4 player's attack: sent only, as the module does; the step comes back from the room with the
+            // v4 player's dice (rolled before the answer or after it)
+            Action bare = rec.fresh(); int h1 = u.historySize();
+            host.send("ACT " + bare.encode());
+            String faces = "-";
+            for (String l; (l = host.await(180_000, "V4ROOM done", "V4ROOM bridge refused", "V4ROOM answered")) != null; ) {
+              if (l.startsWith("V4ROOM answered ")) { String[] x = l.substring(16).trim().split(" "); faces = x.length > 1 ? x[1] : "-"; continue; }
+              if (l.startsWith("V4ROOM bridge refused")) System.out.println("  " + l);
+              break;
+            }
+            System.out.println("UE  " + bare.encode() + " (answer to the v4 attack" + (faces.equals("-") ? "" : ", its dice " + faces) + ")");
+            if (bare.arg(0).contains("FIRST_STRIKE")) fsAnswers++;
+            opp.send("ANSWER " + bare.encode() + " " + faces);
+            String oa = opp.await(120_000, "V4OPP answered", "V4OPP error");
+            System.out.println("v4  " + (oa == null ? "(no answer)" : oa.substring(6)));
+            long end2 = System.currentTimeMillis() + 120_000;
+            while (System.currentTimeMillis() < end2 && u.historySize() <= h1) {
+              String l = host.await(2_000, "V4ROOM act", "V4ROOM state", "V4ROOM note", "V4ROOM waiting");
+              if (l == null) continue;
+              if (l.startsWith("V4ROOM act ")) u.applyRecorded(Action.decode(l.substring(11)));
+              else if (l.startsWith("V4ROOM state ")) { u = V4Opp.load(Paths.get(l.substring(13))); System.out.println("  bridge sent the whole game (" + u.historySize() + ")"); }
+              else if (l.startsWith("V4ROOM note ")) { notes++; System.out.println("  NOTE " + l.substring(12)); }
+              else if (l.startsWith("V4ROOM waiting")) System.out.println("  " + l);
+            }
+            if (u.historySize() <= h1) { System.out.println("STUCK the answer never came back from the room"); stuck++; break; }
+            done++;
+            continue;
+          }
           host.send("ACT " + rec.encode());
           if (ueMod != null) {   // the module rolls its own dice: its step as recorded
             String r = host.await(60_000, "UESIDE did", "UESIDE held", "UESIDE refused");
@@ -169,6 +203,16 @@ public class BridgeDrive {
           u.applyRecorded(rec); done++;
           System.out.println("UE  " + rec.encode());
           if (host.await(180_000, "V4ROOM done", "V4ROOM bridge refused") == null) System.out.println("  (no answer from the bridge)");
+          // -Dbridge.back=chance: the UE player's Back now and then, on a step of their own that UE's rule lets them take back
+          int n = u.historySize();
+          if (BACK > 0 && ueMod == null && rnd.nextDouble() < BACK && u.decision() != null && u.decision().side == ue && n > u.undoLimit(ue)) {
+            List<String> back = new ArrayList<>(u.encodedHistory().subList(0, n - 1));
+            host.send("ACT UNDO " + back.size());
+            String l = host.await(120_000, "V4ROOM undone", "V4ROOM backLate", "V4ROOM note");
+            System.out.println("UE  Back (" + rec.encode() + "): " + l);
+            if (l != null && l.startsWith("V4ROOM undone")) { u = Game.replay(u.scenario, back); backs++; continue; }
+            if (l != null) notes++;
+          }
           opp.send("ACT " + rec.encode());   // the v4 player sees the step once it is done in v4 (a battle back's hits before its End Turn)
           continue;
         }
@@ -249,7 +293,7 @@ public class BridgeDrive {
           if (r == null || !r.startsWith("UESIDE same")) { uediffs++; System.out.println("  UE " + r); }
         }
       }
-      System.out.println("RESULT steps " + done + " v4 turns " + oppTurns + " diffs " + diffs + " notes " + notes + " stuck " + stuck + (ueMod != null ? " module differs " + uediffs : "") + " | T" + u.turnNumber() + " " + u.phase());
+      System.out.println("RESULT steps " + done + " v4 turns " + oppTurns + " diffs " + diffs + " notes " + notes + " stuck " + stuck + (ueMod != null ? " module differs " + uediffs : "") + " backs " + backs + " first strikes " + fsAnswers + " | T" + u.turnNumber() + " " + u.phase());
       code0 = diffs == 0 && notes == 0 && stuck == 0 && uediffs == 0 ? 0 : 2;
     } finally {
       Files.write(w.resolve("stop"), new byte[0]);

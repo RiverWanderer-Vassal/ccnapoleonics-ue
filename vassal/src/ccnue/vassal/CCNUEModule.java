@@ -4723,10 +4723,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   int bridgeNoneAt = -1;
   void actLocal(Action a) {
     Decision d = game.decision();
-    if (bridgeOut != null && a.type == Action.Type.RESPOND && "NONE".equals(a.arg(0)) && d != null && d.side != null && game.active() != d.side) {
-      // no reaction to the v4 player's attack: the dice are theirs, rolled in v4, and come back with the step as read
-      // from the room (so it is not made here, where it would roll its own)
-      if (bridgeNoneAt != game.historySize()) { bridgeNoneAt = game.historySize(); bridgeOut.accept(a.encode()); }
+    if (bridgeOut != null && a.type == Action.Type.RESPOND && d != null && d.side != null && game.active() != d.side
+        && ("NONE".equals(a.arg(0)) || d.kind == Decision.Kind.RESPOND && d.msg != null && "prompt.respondAttack".equals(d.msg.key) && d.options.contains(a.arg(0)))) {
+      // the answer to the v4 player's attack: the attack's dice are theirs, rolled in v4 (before the answer or after it),
+      // and come back with the step as read from the room, so it is not made here, where it would roll its own. A First
+      // Strike, a square or a Tactician card is played in v4 at once, with its own dice (Mark, 25 Dec 2026)
+      if (bridgeNoneAt != game.historySize()) {
+        bridgeNoneAt = game.historySize(); bridgeOut.accept(a.encode());
+        if (!String.valueOf(a.arg(0)).startsWith("NONE")) panelFlash(I18n.t("ui.v4host.answerSent"));
+      }
       return;
     }
     if (bridgeOut != null && bridgePre) {   // this player's Mother Russia before the deal: made here, sent with the Draw
@@ -4889,6 +4894,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Why the last step can't be undone here, or null if it can. */
   String undoRefusal() {
     if (game == null || game.historySize() <= 1 || replayingLog()) return "";
+    if (bridgeOut != null && bridgeWaiting) return "";   // a v4 game not begun
     if (observer() || seatQuestion) return I18n.t("ui.module.undoOwnOnly");
     if (game.option("TOUCH_MOVE")) return I18n.t("ui.module.undoTouchMove");   // touch move: nothing is taken back, card play included
     Side me = undoSide();
@@ -4916,6 +4922,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (why != null) { if (!why.isEmpty()) panelFlash(why); return; }
     if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
     List<String> h = game.encodedHistory();
+    if (bridgeOut != null) {   // a v4 game: taken back here and in v4, by the hidden v4 player (no Redo: make the step again)
+      List<String> back = new ArrayList<>(h.subList(0, h.size() - 1));
+      noteUndo(back, mySide() == null ? "" : mySide().name());
+      undoing = true;
+      try { loadState(scenarioName, back); } finally { undoing = false; }
+      bridgeOut.accept("UNDO " + back.size());
+      GameModule.getGameModule().warn(I18n.t("ui.module.undone"));
+      return;
+    }
     String first = h.get(0);
     redo.undone(h.get(h.size() - 1), h.size());
     undoing = true;

@@ -4771,6 +4771,8 @@
  "ui.v4host.left": "Du hast den v4-Raum \"{0}\" verlassen.",
  "ui.v4host.preFirst": "Triff zuerst deine Entscheidungen für Mütterchen Russland auf dem Schlachtfeld und drücke dann Karten ziehen.",
  "ui.v4host.preDone": "Deine Entscheidungen für Mütterchen Russland sind getroffen. Drücke im Raumfenster Karten ziehen: Sie gehen vor dem Austeilen ins v4-Spiel.",
+ "ui.v4host.answerSent": "Deine Antwort wird in v4 gespielt. Der Kampf kommt mit den Würfeln des v4-Spielers auf dieses Brett zurück.",
+ "ui.v4host.backLate": "Zu spät, um diesen Schritt zurückzunehmen: Das v4-Spiel ist seitdem weitergegangen. Dein Brett zeigt wieder das Spiel des Raums.",
  "ui.lfg.button": "Gegner finden",
  "ui.lfg.tip": "Fragt in #12-days-of-napoleonics auf dem Discord-Server Vassal Integration Services nach einem Gegner",
  "ui.lfg.title": "Gegner finden",

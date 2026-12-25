@@ -4771,6 +4771,8 @@
  "ui.v4host.left": "Vous avez quitté la salle v4 « {0} ».",
  "ui.v4host.preFirst": "Faites d'abord vos choix de Mère Russie sur le champ de bataille, puis cliquez sur Piocher vos cartes.",
  "ui.v4host.preDone": "Vos choix de Mère Russie sont faits. Cliquez sur Piocher vos cartes dans la fenêtre de la salle : ils passent dans la partie v4 avant la donne.",
+ "ui.v4host.answerSent": "Votre réponse est jouée dans v4. Le combat revient sur ce plateau avec les dés du joueur v4.",
+ "ui.v4host.backLate": "Trop tard pour reprendre ce pas : la partie v4 a continué depuis. Votre plateau montre de nouveau la partie de la salle.",
  "ui.lfg.button": "Trouver un adversaire",
  "ui.lfg.tip": "Cherche un adversaire dans #12-days-of-napoleonics sur le serveur Discord Vassal Integration Services",
  "ui.lfg.title": "Trouver un adversaire",

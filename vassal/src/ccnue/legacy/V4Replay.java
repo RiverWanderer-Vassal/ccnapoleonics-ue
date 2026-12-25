@@ -362,7 +362,7 @@ public final class V4Replay {
       }
       for (Fight x : t.fights) if (x.rolls.isEmpty()) {
         Set<Roll> inFight = new HashSet<>(); for (Fight y : t.fights) inFight.addAll(y.rolls);
-        for (Roll r : t.rolls) if (!r.check && !inFight.contains(r) && r.ev.step < x.from && r.ev.step >= x.from - 4) x.rolls.add(r);
+        for (Roll r : t.rolls) if (!r.check && !inFight.contains(r) && r.ev.step < x.from && r.ev.step >= x.from - 4 && !playRoll(t, r)) x.rolls.add(r);
       }
       // (live: the last fight of the log's last turn is still being fought, its dice to come: the bridge test, 21 Dec 2026)
       final Fight going = live && k == spans.size() - 1 && !t.fights.isEmpty() ? t.fights.get(t.fights.size() - 1) : null;
@@ -861,6 +861,10 @@ public final class V4Replay {
       V4Turns.CardMove c = log.cards.get(i);
       if (c.step > last || dealDiscards.contains(i) || !c.cardType.equals("Command") || !v4side(d.side).equals(V4Turns.handSide(c.fromMap)) || c.toDeck == null || !c.toDeck.contains("Discard")) continue;
       Card k = card(c.name); if (k == null || !d.cards.contains(k)) continue;
+      // taken back (an Undo in v4, the bridge's Back: the card goes back to the hand): not the discard
+      boolean back = false;
+      for (int j = i + 1; j < log.cards.size() && !back; j++) { V4Turns.CardMove b = log.cards.get(j); if (b.step <= last && b.name.equals(c.name) && b.fromDeck != null && b.fromDeck.contains("Discard") && V4Turns.handSide(c.fromMap).equals(V4Turns.handSide(b.toMap))) back = true; }
+      if (back) { dealDiscards.add(i); continue; }
       dealDiscards.add(i); return new Action(Action.Type.CHOOSE_CARD, k.name());
     }
     return null;
@@ -880,11 +884,20 @@ public final class V4Replay {
     }
     return false;
   }
+  /** A roll the turn's card makes as it is played (Rally's, Élan's), not a fight's: a fight with no dice yet does not
+   *  take it (the bridge test, 25 Dec 2026: Rally, a move, then an attack whose dice wait for the v4 player's answer). */
+  boolean playRoll(Turn t, Roll r) {
+    for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY && e.step < r.ev.step && r.ev.step - e.step <= 3) { Card c = card(e.what); if (c == Card.RALLY || c == Card.ELAN) return true; }
+    return false;
+  }
   static boolean ended(Turn t) { for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.END && t.v4side.equals(e.side)) return true; return false; }
   /** An open turn's fights that are over in the log: all but the last one begun, which may still be rolling. */
   int doneFights(Turn t) {
     if (open && ueSide != null) {   // the bridge: a fight is read once its attack is rolled (the rest waits on evidence)
-      int n = 0; for (Fight f : t.fights) { if (f.attackRoll == null) break; n++; }
+      // (or once the log goes on past it: a later fight, or the v4 player's End Turn: an attacker that First Strike took
+      // off the battlefield rolls nothing; the bridge test, 25 Dec 2026)
+      int n = 0; boolean over = ended(t);
+      for (int i = 0; i < t.fights.size(); i++) { if (t.fights.get(i).attackRoll == null && !over && i == t.fights.size() - 1) break; n++; }
       return n;
     }
     return open ? Math.max(0, t.fights.size() - 1) : t.fights.size();
@@ -1157,7 +1170,7 @@ public final class V4Replay {
 
   /** The engine's decisions answered from the log until the turn is over. False if a step had to be guessed. */
   boolean drive(Turn t) {
-    rollIx = 0; fight = null; fightIx = 0; moved.clear(); unordered.clear(); lboHold.clear(); battleBackDone.clear();
+    rollIx = 0; fight = null; fightIx = 0; moved.clear(); unordered.clear(); lboHold.clear(); battleBackDone.clear(); heldRoll = null;
     boolean ok = true; int guard = 0; Set<String> refused = new HashSet<>();
     if (TRACE != null && TRACE.equals(t.v4side + t.number)) System.out.println("    banners " + g.banners(Side.BOTTOM) + "/" + g.banners(Side.TOP) + " phase " + g.phase() + " tacs T" + g.tacticianHand(Side.TOP) + " B" + g.tacticianHand(Side.BOTTOM) + " discard " + g.tacticianDiscard() + " hands T" + g.hand(Side.TOP) + " B" + g.hand(Side.BOTTOM) + (log.epic ? " rack " + g.rack() : ""));
     while (g.phase() != Game.Phase.OVER && g.active() == t.side && guard++ < 600) {
@@ -1166,10 +1179,18 @@ public final class V4Replay {
       if (ueSide != null) {   // the bridge: the UE player's own answers from the queue; the v4 player's only on the log's evidence
         String head = ueQueue.peekFirst();
         boolean mine = d.side == ueSide, forThem = head != null && head.startsWith("*") && fitsThem(head, d);
+        // the UE player's own answer to the v4 player's attack (no reaction, First Strike, a square, a Tactician card): its
+        // dice and the attack's are the log's (Mark, 25 Dec 2026; as CCA 0.1.315)
+        if (mine && d.kind == Decision.Kind.RESPOND && t.side != ueSide && fight != null && answersAttack(head, d)) {
+          if (!answerAttack(t, d)) { ok = false; break; }
+          if (res.waiting != null) break;
+          continue;
+        }
         // the v4 player's attack on a UE unit: a v4 attacker rolls without waiting for a reaction, so once the log has the
-        // roll the UE player's answer is no reaction (one UE sent is taken with it); the dice are the log's
+        // roll the UE player's answer is no reaction when they have none to make (only the hidden "no reaction" choices);
+        // one they could make (First Strike, a square, a Tactician card) is theirs to give, the roll held till then
         if (mine && d.kind == Decision.Kind.RESPOND && t.side != ueSide && d.options.contains("NONE") && fight != null && fight.attackRoll != null
-            && !reaction(head, d)) {
+            && !reaction(head, d) && !realReaction(d)) {
           if (open && shortWait(t, fight)) { res.waiting = "v4 dice"; stopped = true; break; }   // the missing dice first
           if (head != null && head.startsWith("RESPOND|NONE")) { ueQueue.pollFirst(); res.queueUsed++; }   // (a later answer, battle back, waits its turn)
           if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
@@ -1185,9 +1206,14 @@ public final class V4Replay {
         if (open && !evidence(t, d)) { res.waiting = "v4 " + d.kind; stopped = true; break; }
       }
       if (open && horizon(t, d)) { stopped = true; break; }
+      boolean early = d.kind == Decision.Kind.COMBAT && early(t);
       Action a = choose(t, d, refused);
       if (a == null) a = passive(d);
       if (a == null) { note("no answer to " + d); return false; }
+      if (early && !earlyOk(a)) { res.waiting = "v4 dice"; stopped = true; break; }   // the attack marked, not rolled: the UE player answers it first, else its dice
+      // the bridge, the v4 player's turn still open: dice the log does not have yet are never made up here (they would be
+      // the reader's own, not the v4 player's): the reading waits for the roll (a v4 attacker after a First Strike)
+      if (open && ueSide != null && t.side != ueSide && d.side != ueSide && !ended(t) && dice.isEmpty() && fight != null && mayRoll(d) && needsDice(a, dice)) { res.waiting = "v4 dice"; stopped = true; break; }
       int left = dice.size();
       if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
       boolean applied = tryApply(a);
@@ -1203,6 +1229,7 @@ public final class V4Replay {
         if (r == null || !tryApply(r)) return false;
       }
     }
+    if (!stopped) heldOver();
     return ok;
   }
   static final String TRACE = System.getProperty("v4.trace");
@@ -1234,6 +1261,84 @@ public final class V4Replay {
     }
     return true;
   }
+  /** The bridge, the v4 player's open turn: their next attack is marked on the board (Attacker and Target counters) and
+   *  not rolled yet, so it is read from its markers and the UE player may answer it before its dice (CCA 0.1.315). */
+  boolean early(Turn t) {
+    if (!live || !open || ueSide == null || t.side == ueSide || ended(t)) return false;
+    int n = doneFights(t);
+    if (fightIx != n || n != t.fights.size() - 1) return false;
+    Fight f = t.fights.get(n);
+    // (its own Target counter put down: one read from where the counter still lies may be the last fight's target, not
+    // moved yet: the bridge test, 25 Dec 2026; the v4 player's dice then say which attack it is)
+    return f.attackRoll == null && f.attack != null && f.attack.hex != null && f.target != null && f.target.hex != null && f.target.step != f.attack.step;
+  }
+  /** The attack read from its markers goes ahead only if it waits for the UE player's answer, with no dice yet. */
+  boolean earlyOk(Action a) {
+    if (a.type != Action.Type.ATTACK) return false;
+    Game c = g.quickCopy();
+    if (c == null) try { c = Game.replay(g.scenario, g.encodedHistory()); } catch (RuntimeException e) { return false; }
+    c.steerDie = () -> { throw new NeedDice(); };
+    try { c.apply(a.fresh()); } catch (RuntimeException e) { return false; }
+    Decision cd = c.decision();
+    return cd != null && cd.kind == Decision.Kind.RESPOND && cd.side == ueSide && realReaction(cd);
+  }
+  /** A decision whose answer may roll dice in a fight (the attack's, after its flags or an answer). */
+  static boolean mayRoll(Decision d) {
+    switch (d.kind) { case IGNORE_FLAGS: case RETREAT: case LEADER_RETREAT: case RESPOND: case ADVANCE: case BATTLE_BACK: return true; default: return false; }
+  }
+  /** A reaction the UE player could make to this attack besides the "no reaction" choices. */
+  static boolean realReaction(Decision d) { for (String o : d.options) if (!o.startsWith("NONE")) return true; return false; }
+  /** The queue's next step is the UE player's own answer to this attack (one of its choices, not one given for the v4
+   *  player). */
+  static boolean answersAttack(String head, Decision d) {
+    if (head == null || head.startsWith("*") || !head.startsWith("RESPOND|") || d.msg == null || !"prompt.respondAttack".equals(d.msg.key)) return false;
+    try { String r = Action.decode(head).arg(0); return r != null && d.options.contains(r); } catch (RuntimeException e) { return false; }
+  }
+  /** The bridge: the UE player's answer to the v4 player's attack, from the queue. Its own dice (a First Strike's, a
+   *  square's), rolled in v4 by the hidden player once the UE player answered, come first, then the attack's, whether
+   *  the v4 player rolled before the answer or after it; a roll made before a First Strike counts only if the attacker
+   *  stays (the dice stand: Mark, 6 Dec 2026). Dice the log does not have yet are never made up: the reading waits. */
+  boolean answerAttack(Turn t, Decision d) {
+    Action q = Action.decode(ueQueue.peekFirst());
+    Fight f = fight;
+    boolean own = !String.valueOf(q.arg(0)).startsWith("NONE");
+    List<Roll> ueR = new ArrayList<>(), v4R = new ArrayList<>();
+    for (Roll r : f.rolls) if (!r.check) (r.side == ueSide ? ueR : v4R).add(r);
+    if (own && !ueR.isEmpty()) {   // the answer's own dice first, before what the fight's start loaded (the attack's)
+      List<Face> q2 = new ArrayList<>(); List<int[]> s2 = new ArrayList<>();
+      for (Roll r : ueR) { r.used = true; q2.addAll(r.ev.faces); if (!r.ev.faces.isEmpty()) s2.add(new int[] { r.ev.faces.size(), 0 }); }
+      q2.addAll(dice); s2.addAll(segs); dice.clear(); dice.addAll(q2); segs.clear(); segs.addAll(s2);
+    }
+    if (open && !ended(t) && needsDice(q, dice)) {
+      res.waiting = own && ueR.isEmpty() && needsDice(q, Collections.emptyList()) ? "ue ROLL" : "v4 dice"; stopped = true; return true;
+    }
+    if (open && !own && v4R.size() > 0 && shortWait(t, f)) { res.waiting = "v4 dice"; stopped = true; return true; }   // the missing dice first
+    if (open) { lastStep = g.encodedHistory().size(); turnAt = g.turnNumber(); }
+    int g0 = g.rolls.size();
+    if (!tryApply(q)) { note("bridge: UE answer " + q.encode() + " refused"); res.waiting = "refused"; return false; }
+    ueQueue.pollFirst(); res.queueUsed++;
+    if (own && !v4R.isEmpty() && !ueR.isEmpty() && v4R.get(0).ev.step < ueR.get(0).ev.step && strikesFirst(q.arg(0).split("@")[0])) { heldRoll = v4R.get(0); heldFrom = g0; heldSide = t.side; }
+    return true;
+  }
+  /** The v4 attacker's roll made before the UE player's First Strike, and where the game's rolls stood then: it counts
+   *  only if the attacker stays (checked once the fight is over). */
+  Roll heldRoll; int heldFrom; Side heldSide;
+  void heldOver() {
+    if (heldRoll == null) return;
+    boolean took = false; for (int i = heldFrom; i < g.rolls.size(); i++) if (g.rolls.get(i).side == heldSide) took = true;
+    if (!took) note("the attack's roll " + heldRoll.ev.faces + ", made before the First Strike, did not count: the attacker did not stay");
+    heldRoll = null;
+  }
+  /** Whether step a, made now, would roll more dice than have (tried on a copy whose dice throw when they run out). */
+  boolean needsDice(Action a, Collection<Face> have) {
+    Game c = g.quickCopy();
+    if (c == null) try { c = Game.replay(g.scenario, g.encodedHistory()); } catch (RuntimeException e) { return false; }
+    Deque<Face> q = new ArrayDeque<>(have);
+    c.steerDie = () -> { Face x = q.pollFirst(); if (x == null) throw new NeedDice(); return x; };
+    try { c.apply(a.fresh()); return false; }
+    catch (RuntimeException e) { for (Throwable x = e; x != null; x = x.getCause()) if (x instanceof NeedDice) return true; return false; }
+  }
+  static final class NeedDice extends RuntimeException { NeedDice() { super(null, null, false, false); } }
   /** The UE player's next step is a reaction to this attack (First Strike, a square, a Tactician card), not no reaction. */
   static boolean reaction(String head, Decision d) {
     if (head == null || !head.startsWith("RESPOND|")) return false;
@@ -1272,7 +1377,7 @@ public final class V4Replay {
       return true;
     }
     if ((ph == Game.Phase.ORDER || ph == Game.Phase.MOVE) && t.fights.isEmpty()) return true;   // still moving: no fight marked yet
-    if (d.kind == Decision.Kind.COMBAT && fightIx >= doneFights(t)) return true;                // the next fight is not over in the log yet
+    if (d.kind == Decision.Kind.COMBAT && fightIx >= doneFights(t) && !early(t)) return true;   // the next fight is not over in the log yet
     if (d.kind == Decision.Kind.COMBAT && fightIx < t.fights.size() && shortWait(t, t.fights.get(fightIx))) { res.waiting = "v4 dice"; return true; }
     if (d.kind == Decision.Kind.BONUS_ATTACK && fightIx >= doneFights(t)) return true;
     if (ph == Game.Phase.END) return true;                                                      // the turn's end has not come
@@ -2189,6 +2294,7 @@ public final class V4Replay {
     return best;
   }
   void startFight(Fight f, int i) {
+    heldOver();
     fight = f; fightIx = i; clearDice(); fightDice = 0;
     // every roll of the fight, in the log's order (First Strike's and a square's before the attacker's, a battle back
     // after), each read left to right; Leader casualty checks are put first when the engine asks for one

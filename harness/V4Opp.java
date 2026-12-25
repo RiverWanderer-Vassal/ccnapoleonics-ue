@@ -78,6 +78,25 @@ public class V4Opp {
           p.adopt(g, null);
           if (matched) p.ownLosses();   // the UE player's hits on its pieces: its own to take in v4
           say("adopted " + g.historySize());
+        } else if (line.startsWith("ANSWER ")) {   // the UE player's answer to its attack: its dice, then the attack's (held, or rolled now)
+          String[] x = line.substring(7).trim().split(" ");
+          Action ans = Action.decode(x[0]);
+          Deque<Types.Face> steer = new ArrayDeque<>();
+          if (x.length > 1 && !x[1].equals("-")) for (String f : x[1].split(",")) steer.add(Types.Face.valueOf(f));
+          int ueDice = steer.size();
+          Game c = Game.replay(p.g.scenario, p.g.encodedHistory(), new Random(rnd.nextLong()));
+          c.steerDie = () -> { Types.Face f = steer.pollFirst(); return f != null ? f : held.pollFirst(); };
+          int r0 = p.g.rolls.size();
+          c.apply(ans.fresh());
+          List<String> hh = c.encodedHistory(); Action rec = Action.decode(hh.get(hh.size() - 1));
+          boolean usedHeld = heldWas != null && held.isEmpty();
+          p.step = p.g.historySize(); p.followed(rec);
+          // its own dice of the step, not rolled yet (the attack's, when it waited for the answer)
+          boolean skip = usedHeld;
+          for (int i = r0; i < p.g.rolls.size(); i++) { Combat.Roll r = p.g.rolls.get(i); if (r.side != p.hostSide) continue; if (skip && r.faces.equals(heldWas)) { skip = false; continue; } p.roll(r); }
+          if (usedHeld) heldWas = null;
+          p.waitQuiet(300);
+          say("answered " + rec.encode() + " (UE dice " + ueDice + ")");
         } else if (line.startsWith("ACT ")) {
           String e = line.substring(4).trim(); if (e.startsWith("*")) e = e.substring(1);
           p.followed(Action.decode(e));
@@ -92,6 +111,17 @@ public class V4Opp {
             }
           for (int k = 0; k < limit; k++) {
             Decision d = p.g.decision();
+            if (d != null && d.side != p.hostSide && d.kind == Decision.Kind.RESPOND && d.options.contains("NONE") && p.g.active() == p.hostSide && realReaction(d)) {
+              // its own attack, which the UE player may answer (First Strike, a square, a Tactician card): the v4 player waits
+              // for the answer (-Dv4opp.waitReact), or rolls at once and keeps that roll for the attack (the dice stand)
+              if (!Boolean.getBoolean("v4opp.waitReact")) {
+                p.step = p.g.historySize(); p.answerOnly(new Action(Action.Type.RESPOND, "NONE"), p.hostSide);
+                held.clear(); held.addAll(p.answerFaces); heldWas = new ArrayList<>(p.answerFaces);
+                say("rolled " + held);
+              }
+              say("react");
+              break;
+            }
             if (d != null && d.side != p.hostSide && d.kind == Decision.Kind.RESPOND && d.options.contains("NONE") && p.g.active() == p.hostSide) {
               // its own attack: a v4 attacker rolls at once, without waiting for a reaction (the UE side's no reaction, with the dice)
               Game c = Game.replay(p.g.scenario, p.g.encodedHistory(), new Random(rnd.nextLong()));
@@ -105,11 +135,14 @@ public class V4Opp {
             // no reaction: a v4 player just lets the attack come (the other player's attack; its own turn's questions,
             // a garrison left in a town, it answers)
             if (d.kind == Decision.Kind.RESPOND && d.options.contains("NONE") && p.g.active() != p.hostSide) break;
+            if (d.kind == Decision.Kind.COMBAT || d.kind == Decision.Kind.PLAY_CARD) { held.clear(); heldWas = null; }   // a roll held for an attack that did not go on: set aside
             Action rec = choose(p.g, rnd);
             if (rec == null) { say("no move at " + d.kind); break; }
             Side activeWas = p.g.active(); int turnWas = p.g.turnNumber();
             p.step = p.g.historySize();
-            p.mirror(rec);
+            List<Types.Face> hw = heldWas; boolean[] skipped = { false };
+            if (hw != null && held.isEmpty()) p.skipRoll = r -> { if (skipped[0] || r.side != p.hostSide || !r.faces.equals(hw)) return false; skipped[0] = true; return true; };   // rolled already, before the answer
+            try { p.mirror(rec); } finally { p.skipRoll = null; if (skipped[0]) heldWas = null; }
             p.waitQuiet(300);
             say("did " + rec.encode());
             // an answer that ended the other player's turn: their End Turn comes first (a v4 player waits for it)
@@ -121,6 +154,9 @@ public class V4Opp {
     }
   }
 
+  /** The attack's roll made before the UE player's answer, not yet used, and as it was rolled. */
+  static final Deque<Types.Face> held = new ArrayDeque<>(); static List<Types.Face> heldWas;
+  static boolean realReaction(Decision d) { for (String o : d.options) if (!o.startsWith("NONE")) return true; return false; }
   /** A random legal step, with the dice and draws it makes recorded. */
   static Action choose(Game g, Random rnd) {
     // -Dv4opp.ssEnemy: Short Supply played whenever in hand, always on an enemy unit (the test of the owner moving it back)
@@ -136,9 +172,14 @@ public class V4Opp {
     for (int t = 0; t < 20; t++) {
       Action x = RandomPlayer.choose(g, new Random(rnd.nextLong()));
       if (x == null) return null;
-      if (x.type == Action.Type.PLAY_CARD && "FIRST_STRIKE".equals(x.arg(0)) && t < 19) continue;   // its turn-less play: the v4 reader takes First Strike as a reply only
+      if (x.type == Action.Type.PLAY_CARD && "FIRST_STRIKE".equals(x.arg(0)) && t < 19) continue;
+      // -Dv4opp.aggr: fights wanted (First Strike tests): passing on orders, moves or fights only after 12 tries
+      if (Boolean.getBoolean("v4opp.aggr") && t < 12 && (x.type == Action.Type.COMBAT_DONE || x.type == Action.Type.MOVES_DONE || x.type == Action.Type.ORDERS_DONE)) continue;   // its turn-less play: the v4 reader takes First Strike as a reply only
       Game c = Game.replay(g.scenario, g.encodedHistory(), new Random(rnd.nextLong()));
+      Deque<Types.Face> hq = new ArrayDeque<>(held);
+      if (!hq.isEmpty()) c.steerDie = hq::pollFirst;   // the attack's dice, rolled already
       try { c.apply(x); } catch (RuntimeException e) { continue; }
+      if (!held.isEmpty() && hq.size() < held.size()) held.clear();
       List<String> h = c.encodedHistory();
       return Action.decode(h.get(h.size() - 1));
     }

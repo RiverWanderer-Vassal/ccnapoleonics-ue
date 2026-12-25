@@ -4771,6 +4771,8 @@
  "ui.v4host.left": "v4 방 \"{0}\"에서 나왔습니다.",
  "ui.v4host.preFirst": "먼저 전장에서 어머니 러시아 선택을 마친 뒤 카드 뽑기를 누르십시오.",
  "ui.v4host.preDone": "어머니 러시아 선택이 끝났습니다. 방 창에서 카드 뽑기를 누르십시오. 카드를 나누기 전에 v4 게임에 반영됩니다.",
+ "ui.v4host.answerSent": "당신의 응답은 v4에서 플레이됩니다. 전투는 v4 플레이어의 주사위와 함께 이 보드로 돌아옵니다.",
+ "ui.v4host.backLate": "그 단계를 되돌리기에는 너무 늦었습니다. v4 게임이 그 뒤로 진행되었습니다. 보드에 방의 게임이 다시 표시됩니다.",
  "ui.lfg.button": "상대 찾기",
  "ui.lfg.tip": "Vassal Integration Services 디스코드 서버의 #12-days-of-napoleonics에서 상대를 찾습니다",
  "ui.lfg.title": "상대 찾기",

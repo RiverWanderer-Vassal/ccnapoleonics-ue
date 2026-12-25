@@ -1,3 +1,18 @@
+(next version) - Playing a v4 opponent: Back and First Strike
+* Back and First Strike in the v4 bridge (Mark, 25 Dec 2026; as CCA 0.1.315)
+- Back in a game with a v4 player (v4.2.11 or Epic v4): the step is taken back in the v4 game too (only your own
+  v4 commands of that step are undone there, and the room's chat says so). A Back the v4 game has gone past is
+  refused with a note and your board shows the room's game again. Never past dice, a draw or an answer, as before.
+- First Strike against the v4 player's attack: the card is played and its dice rolled in v4 at once, the replacement
+  drawn there straight after it, and the fight comes back from the room's log with the v4 player's dice. A v4 attack
+  roll made before the First Strike counts only if the attacker is still there; an attacker removed by the First
+  Strike rolls nothing. The same for a square or a Tactician card given as the answer.
+- The attack marked in v4 but not yet rolled is read from its markers, so you can answer before the v4 player rolls;
+  the reading never makes up the v4 player's dice or ends their turn before their End Turn.
+- Reading fixes: a Rally or Élan roll is no longer taken as the next attack's dice; a second attack is read from its
+  own Target counter; a deal discard taken back in v4 is not read as the discard; an Epic turn end taken back and
+  made again no longer counts unused March Moves twice.
+
 0.1.516 (24 Dec 2026) - Module trial opens the 12 Days channel
 * Links the server can change (Mark, 24 Dec 2026)
 - The 12 Days banner's "Module trial" link opens the 12 Days Discord channel (Mark: "maybe discord channel would be

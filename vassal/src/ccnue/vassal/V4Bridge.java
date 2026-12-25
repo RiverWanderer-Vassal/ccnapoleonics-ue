@@ -99,7 +99,10 @@ final class V4Bridge {
   /** One line from UE. */
   void input(String line) throws Exception {
     if (!line.startsWith("ACT ")) return;
-    if (started && (!held.isEmpty() || v4TurnOpen())) {
+    if (line.startsWith("ACT UNDO ") && !held.isEmpty()) {   // Back on a step still held for v4's End Turn: never done in v4
+      held.pollLast(); V4Room.say("undone held"); return;
+    }
+    if (started && !line.startsWith("ACT UNDO ") && (!held.isEmpty() || v4TurnOpen())) {
       if (held.isEmpty()) V4Room.say("waiting v4 EndTurn");
       held.add(line); return;
     }
@@ -108,15 +111,29 @@ final class V4Bridge {
   void act(String line) throws Exception {
     String enc = line.substring(4).trim();
     if (!started) { V4Room.say("bridge refused (not started) " + enc); return; }
+    if (enc.startsWith("UNDO ")) { undo(Integer.parseInt(enc.substring(5).trim())); return; }
     boolean forThem = enc.startsWith("*");
     Action a = Action.decode(forThem ? enc.substring(1) : enc);
-    if (!forThem && a.type == Action.Type.RESPOND && "NONE".equals(a.arg(0)) && p.g.active() != ue) {
-      // no reaction to the v4 player's attack: nothing to do in v4 (the v4 player rolls); the reading takes it with
-      // the v4 player's dice
+    if (!forThem && answersTheirAttack(p.g, a)) {
+      // the UE player's answer to the v4 player's attack: the attack's dice are the v4 player's, rolled in v4 (before the
+      // answer or after it), so the step comes back from the room's log with them. No reaction: nothing to do in v4. A
+      // First Strike, a square, a Tactician card: played in v4 now, with its own dice (Mark, 25 Dec 2026)
+      if (answeredAt == p.g.historySize()) return;
+      answeredAt = p.g.historySize();
+      if (!String.valueOf(a.arg(0)).startsWith("NONE")) {
+        try {
+          Action made = p.answerOnly(a);
+          StringBuilder fx = new StringBuilder(); for (ccnue.engine.Types.Face f : p.answerFaces) fx.append(fx.length() == 0 ? "" : ",").append(f.name());
+          V4Room.say("answered " + made.encode() + " " + (fx.length() == 0 ? "-" : fx));
+        }
+        catch (RuntimeException e) { answeredAt = -1; V4Room.say("bridge refused " + enc + ": " + e.getMessage()); return; }
+      }
       queue.add(a.encode());
       V4Room.say("done " + ueHist.size());
+      reread = true;   // (no reaction, the attack rolled already: v4's log need not move again; the bridge test, 25 Dec 2026)
       return;
     }
+    Object[] before = p.snapshot(); int mark = V4Room.mark();
     try {
       // (an answer the UE player gave for the v4 player is done in v4 too: the v4 player left it to them)
       p.noteTheirHexes(); p.step = p.g.historySize(); p.mirror(a); p.waitQuiet(300);
@@ -126,11 +143,49 @@ final class V4Bridge {
     }
     ueHist.add(a.encode());
     queue.add(forThem ? "*" + a.encode() : a.encode());
+    if (!forThem) backs.put(ueHist.size(), new Object[] { mark, before });
     V4Room.say("done " + ueHist.size());   // done in v4
+    pending();
+  }
+  /** The UE player's answer to the v4 player's attack, in the v4 player's turn (the attack's dice are theirs). */
+  boolean answersTheirAttack(Game g, Action a) {
+    ccnue.engine.Decision d = g.decision();
+    return a.type == Action.Type.RESPOND && d != null && d.kind == ccnue.engine.Decision.Kind.RESPOND && d.side == ue && g.active() != ue
+        && d.msg != null && "prompt.respondAttack".equals(d.msg.key) && d.options.contains(a.arg(0));
+  }
+  int answeredAt = -1;
+
+  /** Where the hidden player's own v4 commands stood before each of the UE player's steps, and the board as v4 showed it
+   *  then (by the step's number in the game UE holds). */
+  final Map<Integer, Object[]> backs = new HashMap<>();
+  /** The UE player's Back (their own last step, one that rolled no dice, drew no card and revealed nothing: UE's own rule
+   *  decides; CCA 0.1.315): what the step did in v4 is taken back with v4's own undo, the step leaves the reader's queue,
+   *  and the v4 player is told in the chat. Too late once the v4 game has gone on since: UE is given the room's game
+   *  again. n: the game's number of steps after the Back. */
+  void undo(int n) throws Exception {
+    String last = ueHist.size() == n + 1 ? ueHist.get(n) : null;
+    Object[] b = backs.get(n + 1);
+    String queued = queue.isEmpty() ? null : queue.get(queue.size() - 1);
+    if (last == null || b == null || queued == null || queued.startsWith("*") || !bare(queued).equals(bare(last))) {
+      V4Room.say("backLate");   // (the UE player is told; their board is given the room's game again)
+      state(ueHist, Game.replay(p.g.scenario, ueHist));
+      return;
+    }
+    queue.remove(queue.size() - 1); ueHist.remove(n); backs.keySet().removeIf(k -> k > n);
+    int mark = (Integer) b[0];
+    p.as(ue);
+    int undone = (Integer) p.onEdt(() -> V4Room.undoTo(mark));
+    p.onEdt(() -> { p.say(ue, "Back: I take back my last step"); return null; });
+    p.waitQuiet(300);
+    p.restore((Object[]) b[1], Game.replay(p.g.scenario, ueHist));
+    answeredAt = -1;
+    V4Room.say("undone " + ueHist.size() + " (" + undone + " v4 commands)");
     pending();
   }
   /** Hits of UE's dice the v4 player has still to take in v4: UE's next step waits for them ("V4ROOM hits n"). */
   int pendingSaid = 0;
+  /** UE's answer queued with nothing done in v4: the log is read again at once. */
+  boolean reread;
   void pending() throws Exception {
     int n = p.hitsPending();
     if (n != pendingSaid) { pendingSaid = n; V4Room.say("hits " + n); }
@@ -146,6 +201,7 @@ final class V4Bridge {
   String askedDice;
   /** Nothing new in the room: an attack the v4 player has let pass is made without a reaction. */
   void idle() throws Exception {
+    if (reread) { reread = false; tick(); return; }
     if (!started) return;
     flush();
     pending();
