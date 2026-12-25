@@ -186,7 +186,8 @@ final class BugReports implements BugHandler {
       + "\nVassal " + VASSAL.Info.getVersion()
       + "\nJava " + System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + ")"
       + "\nOS " + System.getProperty("os.name") + " " + System.getProperty("os.version") + " " + System.getProperty("os.arch")
-      + "\nMax heap " + (Runtime.getRuntime().maxMemory() / 1048576) + " MB";
+      + "\nMax heap " + (Runtime.getRuntime().maxMemory() / 1048576) + " MB"
+      + "\n" + ccnue.ui.GraphicsCards.line();
   }
 
   static String scenario() {
