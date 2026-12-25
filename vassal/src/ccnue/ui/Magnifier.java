@@ -31,7 +31,7 @@ public final class Magnifier {
     Point at = clear(sb, Math.min(maxRight, sb.x + sb.width - 4), d, pointer(), x, y); x = at.x; y = at.y;
     JComponent guarded = new Guarded(content);
     shownOwner = owner; shownContent = guarded; shownRight = maxRight; dodged = false;
-    popup = PopupFactory.getSharedInstance().getPopup(owner, guarded, x, y);
+    popup = popupAt(owner, guarded, x, y);
     popup.show();
     shown++;
     Window ow = owner == null ? null : SwingUtilities.getWindowAncestor(owner), pw = SwingUtilities.getWindowAncestor(guarded);
@@ -63,6 +63,32 @@ public final class Magnifier {
       }
     }
   }
+  /**
+   * The card at screen (x, y): a card inside its window is drawn in the window's own popup layer, painted with the rest of
+   * the window; only a card too big for its window gets a window of its own. Swing's popups put a card that fits into an
+   * AWT panel of its own inside the window (a "medium-weight" popup: a native child window with its own drawing surface),
+   * and some Windows players saw those as blank white boxes in battles (vassal-module-issues #179, #193; Grant, GeForce
+   * 3070, 25 Dec 2026: "they worked fine in the tutorials"), while everything drawn in the window itself showed.
+   */
+  static Popup popupAt(Component owner, JComponent c, int x, int y) {
+    Window w = owner == null ? null : (owner instanceof Window ? (Window) owner : SwingUtilities.getWindowAncestor(owner));
+    if (w instanceof RootPaneContainer && w.isShowing()) {
+      JLayeredPane lp = ((RootPaneContainer) w).getLayeredPane();
+      if (lp != null && lp.isShowing()) {
+        Dimension d = c.getPreferredSize(); Point o = lp.getLocationOnScreen();
+        Rectangle r = new Rectangle(x - o.x, y - o.y, d.width, d.height);
+        if (new Rectangle(lp.getSize()).contains(r)) return new InLayer(lp, c, r);
+      }
+    }
+    return PopupFactory.getSharedInstance().getPopup(owner, c, x, y);
+  }
+  /** A card in its window's popup layer: an ordinary Swing component, drawn by the window like everything else in it. */
+  static final class InLayer extends Popup {
+    final JLayeredPane lp; final JComponent c; final Rectangle r;
+    InLayer(JLayeredPane lp, JComponent c, Rectangle r) { this.lp = lp; this.c = c; this.r = r; }
+    @Override public void show() { c.setBounds(r); lp.add(c, JLayeredPane.POPUP_LAYER, 0); c.validate(); lp.repaint(r); }
+    @Override public void hide() { if (c.getParent() == lp) { lp.remove(c); lp.repaint(r); } }
+  }
   /** A place for a card of size d at (x, y), moved off the pointer if it would lie under it: above, left, right or below. */
   static Point clear(Rectangle sb, int right, Dimension d, Point ptr, int x, int y) {
     if (ptr == null || !new Rectangle(x - 6, y - 6, d.width + 12, d.height + 12).contains(ptr)) return new Point(x, y);
@@ -91,7 +117,7 @@ public final class Magnifier {
     dodged = true;
     Rectangle sb = inWindow(shownOwner, r.getSize());
     Point at = clear(sb, Math.min(shownRight, sb.x + sb.width - 4), r.getSize(), ptr, r.x, r.y);
-    popup.hide(); popup = PopupFactory.getSharedInstance().getPopup(shownOwner, shownContent, at.x, at.y); popup.show();
+    popup.hide(); popup = popupAt(shownOwner, shownContent, at.x, at.y); popup.show();
     return true;
   }
   /** The screen the owner is on, less the menu bar and the Dock or task bar: macOS moves a window that would reach under
