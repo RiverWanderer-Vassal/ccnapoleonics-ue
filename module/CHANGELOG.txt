@@ -1,3 +1,7 @@
+Next build
+- Reports: the hover-card line also says how the screen is drawn (Direct3D, Vassal's default on Windows, or not), for
+  blank hover boxes (vassal-module-issues #179, #193).
+
 0.1.517 (25 Dec 2026) - Lessons: Next after Back; hover card details in reports
 - Lessons: after the lesson's ◀ Back, Next goes forward again, over the steps already done, to the step you were on, the
   battlefield as you left it. Back had taken you a step back with Next greyed until that step was done again, which
