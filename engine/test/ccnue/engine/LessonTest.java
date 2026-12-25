@@ -165,6 +165,13 @@ public final class LessonTest {
     LessonGame lg = new LessonGame(l);
     for (int si = 0; si < l.steps.size(); si++) {
       Lesson.Step st = l.steps.get(si);
+      // Back, then Next (#192): Next goes forward to this step again, the battlefield as it was
+      if (si > 0 && lg.game != null) {
+        int h = lg.game.historySize(); lg.back();
+        if (!lg.canNext()) return "step " + (si + 1) + ": no Next after Back";
+        lg.next();
+        if (lg.step != si || lg.game.historySize() != h) return "step " + (si + 1) + ": Next after Back did not come back (step " + (lg.step + 1) + ", " + lg.game.historySize() + " of " + h + " actions)";
+      }
       int guard = 0, solved = 0;   // (a step may make its do: lines first, then practise)
       while (!lg.canNext()) {
         if (++guard > 50) return "step " + (si + 1) + " never done (decision " + (lg.game == null ? "none" : lg.game.decision()) + ")";
@@ -196,6 +203,10 @@ public final class LessonTest {
         if (r == LessonGame.Result.REFUSED) return "step " + (si + 1) + ": refused " + pick.core();
       }
       for (String c : st.checks) if (!lg.holds(c)) return "step " + (si + 1) + ": check failed: " + c;
+      if (lg.game != null && si > 0 && st.lines.isEmpty() && st.isFree()) {   // a practice step done: Back, then Next, and it is done as it was left
+        int h = lg.game.historySize(); lg.back(); lg.next();
+        if (lg.step != si || lg.game.historySize() != h || !lg.canNext()) return "step " + (si + 1) + ": Back then Next did not bring the step back as it was left (step " + (lg.step + 1) + ", " + lg.game.historySize() + " of " + h + ", next " + lg.canNext() + ", decision " + lg.game.decision() + ")";
+      }
       if (lg.game == null) { lg.next(); continue; }
       // a step ending mid-action (a retreat or advance to click, say) must be followed by a step that asks for it, or
       // the player is stuck: his click is refused (Mark, 13 Nov 2026: Retire and Reform's retreat in lesson 13)

@@ -14,6 +14,14 @@
   made again no longer counts unused March Moves twice; a card on the Square Track no longer holds back the v4
   player's End Turn.
 
+Next build
+- Lessons: after the lesson's ◀ Back, Next goes forward again, over the steps already done, to the step you were on, the
+  battlefield as you left it. Back had taken you a step back with Next greyed until that step was done again, which
+  looked frozen (vassal-module-issues #192, "Cards and orders").
+- Reports: the debug details say how many hover cards were shown and painted, at what screen scale, and any error
+  painting one, so blank hover boxes can be traced (vassal-module-issues #193: "Just big white boxes", Windows 11, Java
+  27). An error painting a hover card no longer stops the rest of the screen being painted.
+
 0.1.516 (24 Dec 2026) - Module trial opens the 12 Days channel
 * Links the server can change (Mark, 24 Dec 2026)
 - The 12 Days banner's "Module trial" link opens the 12 Days Discord channel (Mark: "maybe discord channel would be

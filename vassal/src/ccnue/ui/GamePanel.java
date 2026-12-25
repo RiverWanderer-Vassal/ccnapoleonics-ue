@@ -1117,6 +1117,7 @@ public final class GamePanel extends JPanel {
     for (String e : h) sb.append(e).append("\n");
     String u = undoneText.get();
     if (u != null && !u.isEmpty()) sb.append("\nActions undone:\n").append(u);
+    sb.append("\n").append(Magnifier.debugLine()).append("\n");
     return sb.toString();
   }
   /** The history size at which "Done ordering" was clicked with orders to spare: the bar asks to confirm (-1: not asked). */
