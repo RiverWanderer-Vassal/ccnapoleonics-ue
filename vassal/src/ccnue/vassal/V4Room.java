@@ -244,9 +244,37 @@ public final class V4Room {
     f.set(gm, (VASSAL.command.Logger) c -> {
       boolean forwarded = false;
       for (StackTraceElement e : new Throwable().getStackTrace()) if (e.getClassName().startsWith("VASSAL.chat.CommandDecoder")) { forwarded = true; break; }
-      if (!forwarded) live.own(c);
+      if (!forwarded) { live.own(c); if (!undoing && c != null && !c.isNull()) synchronized (mine) { mine.add(c); } }
       if (was != null) was.log(c);
     });
+  }
+  /** This player's own commands, in order: a step of the UE player's is taken back by undoing its own (the Back button;
+   *  as CCA 0.1.315's OwnLogger, a core candidate). */
+  static final List<VASSAL.command.Command> mine = new ArrayList<>();
+  static volatile boolean undoing;
+  static int mark() { synchronized (mine) { return mine.size(); } }
+  /** Takes back this player's own commands from mark on, last first, as Vassal's Undo does (on the EDT): each undo is
+   *  done here, sent to the room and kept in the room's log. Never the other player's: Vassal's own Undo takes back the
+   *  last command logged, which may be theirs. Returns how many were taken back. */
+  static int undoTo(int mark) {
+    List<VASSAL.command.Command> back;
+    synchronized (mine) { int from = Math.min(mark, mine.size()); back = new ArrayList<>(mine.subList(from, mine.size())); mine.subList(from, mine.size()).clear(); }
+    GameModule gm = GameModule.getGameModule(); int n = 0;
+    undoing = true;
+    try {
+      for (int i = back.size() - 1; i >= 0; i--) {
+        VASSAL.command.Command u = back.get(i).getUndoCommand();
+        if (u == null || u.isNull()) continue;
+        // (done here without Vassal's undo markers: this player's logger is the stand-in above, so Vassal has no BasicLogger
+        // for them to flag; the room gets them, as from any player's Undo)
+        u.execute();
+        VASSAL.command.Command c = new VASSAL.build.module.BasicLogger.UndoCommand(true).append(u).append(new VASSAL.build.module.BasicLogger.UndoCommand(false));
+        gm.getServer().sendToOthers(c);
+        gm.getLogger().log(c);
+        n++;
+      }
+    } finally { undoing = false; }
+    return n;
   }
 
   /** The other players in this player's room, by name. */

@@ -4771,6 +4771,8 @@
  "ui.v4host.left": "你已离开 v4 房间“{0}”。",
  "ui.v4host.preFirst": "请先在战场上完成你的俄罗斯母亲选择，然后按“抽牌”。",
  "ui.v4host.preDone": "你的俄罗斯母亲选择已完成。请在房间窗口中按“抽牌”：它们会在发牌前进入 v4 游戏。",
+ "ui.v4host.answerSent": "你的应对在 v4 中打出。战斗将带着 v4 玩家的骰子回到此棋盘。",
+ "ui.v4host.backLate": "来不及撤回这一步：v4 对局此后已继续。你的棋盘重新显示房间中的对局。",
  "ui.lfg.button": "寻找对手",
  "ui.lfg.tip": "在 Vassal Integration Services Discord 服务器的 #12-days-of-napoleonics 频道寻找对手",
  "ui.lfg.title": "寻找对手",

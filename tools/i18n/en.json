@@ -4771,6 +4771,8 @@
  "ui.v4host.left": "You left the v4 room \"{0}\".",
  "ui.v4host.preFirst": "Make your Mother Russia choices on the battlefield first, then press Draw your cards.",
  "ui.v4host.preDone": "Your Mother Russia choices are made. Press Draw your cards in the room window: they go into the v4 game before the deal.",
+ "ui.v4host.answerSent": "Your answer is played in v4. The fight comes back to this board with the v4 player's dice.",
+ "ui.v4host.backLate": "Too late to take that step back: the v4 game has gone on since. Your board shows the room's game again.",
  "ui.lfg.button": "Find an opponent",
  "ui.lfg.tip": "Asks for an opponent in #12-days-of-napoleonics on the Vassal Integration Services Discord server",
  "ui.lfg.title": "Find an opponent",

@@ -834,8 +834,12 @@ public class V4Play {
     // the card into the hand masked by them, and its owner could not play it)
     boolean turnEnded = g.turnNumber() != turnBefore || g.active() != activeBefore;
     if (turnEnded && bridgeSide != null && activeBefore == bridgeSide) endTurn(activeBefore, handsBefore, discardBefore, a, tacBefore);
-    else if (turnEnded) { turnCard = null; shownOrdered.clear(); otherTurnOver(); }
+    else if (turnEnded) {
+      turnCard = null; shownOrdered.clear(); otherTurnOver();
+    }
   }
+  /** The hand's button that draws one Command card (a First Strike's replacement). */
+  String drawOneText() { return "Draw Command Card x1"; }
   /** The live bridge: the other player's turn is over (their cards' per-turn state, kept by a module's player, cleared). */
   void otherTurnOver() { }
 
@@ -903,7 +907,7 @@ public class V4Play {
       for (; msgSeen < msgs.size(); msgSeen++) {
         Msg m = msgs.get(msgSeen);
         boolean dice = false; for (Object o : m.args) if (o instanceof Msg.Dice) dice = true;
-        if (dice && rollSeen < g.rolls.size()) { Combat.Roll r = g.rolls.get(rollSeen++); roll(r); }
+        if (dice && rollSeen < g.rolls.size()) { Combat.Roll r = g.rolls.get(rollSeen++); if (skipRoll == null || !skipRoll.test(r)) roll(r); }
         if (m.key.equals("log.losesLeft") || m.key.equals("log.loses")) hits(piece(m.args[0]), ((Number) m.args[1]).intValue());
         else if (m.key.equals("log.retreatsTo") || m.key.equals("log.retreatOnlyWay")) retreat(piece(m.args[0]), (Hex) m.args[1]);
         else if (m.key.equals("log.ignoresFlags")) ignoreFlags(piece(m.args[0]), ((Number) m.args[1]).intValue());
@@ -914,7 +918,7 @@ public class V4Play {
         else if (m.key.equals("log.timelineRoll") && m.args.length > 2 && m.args[2] instanceof Number) timeline((Side) m.args[0], ((Number) m.args[2]).intValue());
         else otherMsg(m);
       }
-      for (; rollSeen < g.rolls.size(); rollSeen++) roll(g.rolls.get(rollSeen));   // a roll without a log line
+      for (; rollSeen < g.rolls.size(); rollSeen++) if (skipRoll == null || !skipRoll.test(g.rolls.get(rollSeen))) roll(g.rolls.get(rollSeen));   // a roll without a log line
       // a square's card back in the hand without v4's UnSquare (the unit in square eliminated): taken back from the Square Track
       boolean unsquared = (act.type == Action.Type.MOVE || act.type == Action.Type.ORDER) && "unsquare".equals(act.arg(1));
       for (Side s : Side.values()) {
@@ -1115,6 +1119,59 @@ public class V4Play {
       }
       return n;
     });
+  }
+  /** The live bridge, Back: what this player keeps of the board as shown in v4, before one of the UE player's steps. */
+  Object[] snapshot() {
+    return new Object[] { new HashMap<>(shownHex), new HashMap<>(shownBlocks), new HashSet<>(shownGone), new HashSet<>(shownOrdered), new HashMap<>(theirHex), turnCard, lastAttacker };
+  }
+  /** The live bridge, Back: the UE player's step taken back in v4 (its own commands undone there): the game without it,
+   *  and the board as v4 showed it before the step. */
+  @SuppressWarnings("unchecked")
+  void restore(Object[] s, Game back) {
+    g = back;
+    shownHex.clear(); shownHex.putAll((Map<Integer, Hex>) s[0]);
+    shownBlocks.clear(); shownBlocks.putAll((Map<Integer, Integer>) s[1]);
+    shownGone.clear(); shownGone.addAll((Set<Integer>) s[2]);
+    shownOrdered.clear(); shownOrdered.addAll((Set<Integer>) s[3]);
+    theirHex.clear(); theirHex.putAll((Map<Integer, Hex>) s[4]);
+    turnCard = (Card) s[5]; lastAttacker = (Integer) s[6];
+    seen();
+  }
+  /** The live bridge: the UE player's answer to the v4 player's attack (First Strike, a square, a Tactician card), done
+   *  in v4 as far as it is this player's own: its card played and its own dice rolled (a First Strike's, a square's),
+   *  as a player answers at the table. The attack's dice are the v4 player's, rolled in v4 (before the answer or after
+   *  it): the step comes back from the room's log with them, so this player's game is left as it was. Returns the
+   *  answer as made here, with its own dice (refused: an exception). */
+  Action answerOnly(Action act) throws Exception { return answerOnly(act, null); }
+  /** The dice the last answerOnly rolled in v4 (its own side's), in order. */
+  final List<Types.Face> answerFaces = new ArrayList<>();
+  /** Tests (harness/V4Opp): a roll of the mirrored step not rolled in v4 (it was rolled there already). */
+  java.util.function.Predicate<Combat.Roll> skipRoll;
+  /** roller: whose dice are rolled in v4 (null: the side that answers). */
+  Action answerOnly(Action act, Side roller) throws Exception {
+    Game real = g; int ms = msgSeen, rs = rollSeen, st = step;
+    Game c = Game.replay(g.scenario, g.encodedHistory(), new java.security.SecureRandom());
+    Side who = c.decision() == null ? bridgeSide : c.decision().side;
+    Map<Side, List<Card>> handsBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) handsBefore.put(s, new ArrayList<>(c.hand(s)));
+    Map<Side, List<Tactician>> tacBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) tacBefore.put(s, new ArrayList<>(c.tacticianHand(s)));
+    int r0 = c.rolls.size();
+    c.apply(act);
+    g = c; step = c.historySize() - 1;
+    try {
+      String r = String.valueOf(act.arg(0));
+      if (r.equals("FIRST_STRIKE") || r.equals("SQUARE")) handChanges(Collections.singletonMap(who, handsBefore.get(who)), act);
+      if (r.startsWith("TAC:")) playTacsNow(tacBefore);
+      // its own dice: the step's rolls of this side, up to the first of the other side's (the attack's own)
+      Side by = roller == null ? who : roller; answerFaces.clear();
+      for (int i = r0; i < c.rolls.size(); i++) { Combat.Roll x = c.rolls.get(i); if (x.side != by) break; roll(x); answerFaces.addAll(x.faces); }
+      waitQuiet(300);
+      // First Strike's replacement, drawn now from v4's deck as the card goes (as a v4 player does, and before the v4
+      // player's End Turn deals theirs: the order the Rules give, a replacement before the opponent's draw; the reading
+      // gives the UE game the card the log shows: the bridge test, 25 Dec 2026)
+      if (r.equals("FIRST_STRIKE")) { as(who); showHand(who); press(handMap(who), drawOneText()); waitQuiet(500); }
+    } finally { g = real; msgSeen = ms; rollSeen = rs; step = st; }
+    List<String> h = c.encodedHistory();
+    return Action.decode(h.get(h.size() - 1));
   }
   /** v4's Leader Check (its Combat Tools menu item). */
   void leaderCheck(Combat.Roll r) throws Exception { pressText("Leader Check"); }

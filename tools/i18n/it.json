@@ -4771,6 +4771,8 @@
  "ui.v4host.left": "Hai lasciato la stanza v4 \"{0}\".",
  "ui.v4host.preFirst": "Fai prima le tue scelte di Madre Russia sul campo di battaglia, poi premi Pesca le tue carte.",
  "ui.v4host.preDone": "Le tue scelte di Madre Russia sono fatte. Premi Pesca le tue carte nella finestra della stanza: entrano nella partita v4 prima della distribuzione.",
+ "ui.v4host.answerSent": "La tua risposta viene giocata in v4. Il combattimento torna su questa mappa con i dadi del giocatore v4.",
+ "ui.v4host.backLate": "Troppo tardi per annullare quel passo: la partita v4 è andata avanti da allora. La tua mappa mostra di nuovo la partita della stanza.",
  "ui.lfg.button": "Trova un avversario",
  "ui.lfg.tip": "Cerca un avversario in #12-days-of-napoleonics sul server Discord Vassal Integration Services",
  "ui.lfg.title": "Trova un avversario",
