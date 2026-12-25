@@ -26,6 +26,12 @@ public final class HoverWinCheck {
       f[0] = new JFrame("hover check"); f[0].setBounds(0, 0, 700, 650);
       JPanel p = new JPanel(); p.setBackground(new Color(0x40, 0x60, 0x40)); f[0].setContentPane(p); f[0].setVisible(true);
     });
+    // a small window of its own (a detached hand, a dialog): a hover box bigger than it gets a window of its own
+    JDialog[] small = new JDialog[1];
+    SwingUtilities.invokeAndWait(() -> {
+      small[0] = new JDialog(f[0], "small", false); small[0].setBounds(720, 40, 220, 160);
+      JPanel p = new JPanel(); p.setBackground(new Color(0x60, 0x40, 0x40)); small[0].setContentPane(p); small[0].setVisible(true);
+    });
     Thread.sleep(1500);
     BufferedImage art = new BufferedImage(750, 1050, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g = art.createGraphics();
@@ -41,11 +47,12 @@ public final class HoverWinCheck {
     };
     int bad = 0;
     for (Object[] k : kinds) {
-      for (String where : new String[] {"inside", "past-edge"}) {
+      for (String where : new String[] {"inside", "own-window"}) {
         @SuppressWarnings("unchecked") java.util.function.Supplier<JComponent> mk = (java.util.function.Supplier<JComponent>) k[1];
-        Point at = where.equals("inside") ? new Point(60, 80) : new Point(560, 80);
+        boolean in = where.equals("inside");
+        Point at = in ? new Point(60, 80) : new Point(740, 60);
         String name = k[0] + "-" + where;
-        SwingUtilities.invokeAndWait(() -> Magnifier.show(f[0].getContentPane(), name, mk.get(), at));
+        SwingUtilities.invokeAndWait(() -> Magnifier.show(in ? f[0].getContentPane() : small[0].getContentPane(), name, mk.get(), at));
         Thread.sleep(1200);
         Rectangle[] r = new Rectangle[1]; String[] kind = new String[1];
         SwingUtilities.invokeAndWait(() -> {
