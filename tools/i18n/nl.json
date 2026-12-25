@@ -4877,6 +4877,8 @@
  "ui.boxes.close": "Sluiten",
  "ui.boxes.noteAlpha": "Bewaard op onze server, dus het volgt je naar elke computer. Tijdens de 12 Days kun je het wijzigen tot het einde van eerste kerstdag (25 december, 23:59); daarna blijft het zo tot Driekoningen. De lessen zijn voor iedereen open.",
   "ui.boxes.textAlpha": "GMT Games vraagt dat in elke partij minstens één speler de dozen bezit die de slag gebruikt. Antwoord alsjeblieft nauwkeurig, zodat dit project binnen GMT's eisen blijft.\n• Met anderen: elke slag is open als jullie samen de dozen ervan hebben.\n• Alleen of tegen Bernabotte: een slag is open als je de dozen ervan hebt.",
- "ui.boxes.noteFixed": "Bewaard op onze server. Tijdens de 12 Days blijft je antwoord zoals het aan het einde van eerste kerstdag was; daarna kun je het weer wijzigen. De lessen zijn voor iedereen open.",
- "ui.boxes.asNew": "Testkopie: deze computer voor de GMT-dozen behandelen als die van een nieuwe speler"
+ "ui.boxes.noteFixed": "Bewaard op onze server. Tijdens de 12 Days blijft je antwoord zoals het aan het einde van eerste kerstdag was; vanaf {0} kun je het weer wijzigen. De lessen zijn voor iedereen open.",
+ "ui.boxes.asNew": "Testkopie: deze computer voor de GMT-dozen behandelen als die van een nieuwe speler",
+ "ui.boxes.noteAny": "Bewaard op onze server, dus het volgt je naar elke computer. Altijd te wijzigen met Snelle instelling… op het startscherm. De lessen zijn voor iedereen open.",
+ "ui.boxes.nextChange": "Vanaf {0} kun je je dozen weer wijzigen."
 }

@@ -2294,19 +2294,48 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** In the 12 Days, the boxes may be changed until the end of Christmas Day on this computer's clock; an answer not yet
    *  given may still be given (Mark, 24 Dec 2026: "only amendable up to the end of xmas day, local time"). */
-  boolean boxesFixed() {
-    java.time.LocalDate start = ALPHA_START;
-    if (!alpha() || start == null || quickSetup == null || quickSetup.owned() == null) return false;
-    return !java.time.LocalDate.now().isBefore(start.plusDays(2));   // 24 Dec start: fixed from 26 Dec 00:00
+  boolean boxesFixed() { return boxesNextChange() != null; }
+  /**
+   * The first day the boxes answer may change again, or null when it may change now (a first answer always may). In the
+   * 12 Days it is fixed from the end of Christmas Day until Twelfth Night is over (Mark, 24 Dec 2026); otherwise free
+   * (Mark, 25 Dec 2026: "Dont bother and dont impose a restriction"). The service's word first (its clock, the player's
+   * first time zone; fairplay 0.6.60 boxesNext), else this computer's dates ({@link #boxesNext}).
+   */
+  java.time.LocalDate boxesNextChange() {
+    if (quickSetup == null || quickSetup.owned() == null || !alpha() || ALPHA_START == null) return null;
+    ccue.vassal.AlphaDays ad = alphaDays(); ccue.vassal.AlphaDays.Status st = ad == null ? null : ad.last();
+    if (st != null && st.json != null) {
+      java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"boxesNext\"\\s*:\\s*(null|\"(\\d{4}-\\d\\d-\\d\\d)\")").matcher(st.json);
+      if (m.find()) {
+        java.time.LocalDate next = m.group(2) == null ? null : java.time.LocalDate.parse(m.group(2));
+        return next == null || !java.time.LocalDate.now().isBefore(next) ? null : next;   // past it here, the service's next status agrees
+      }
+    }
+    return boxesNext(ALPHA_START, java.time.LocalDate.now());
+  }
+  /** The 12 Days rule on this computer's dates: fixed from start + 2 (the day after Christmas Day) until start + 13
+   *  (6 January, Twelfth Night over); null (a change may be made) before and after. */
+  static java.time.LocalDate boxesNext(java.time.LocalDate start, java.time.LocalDate today) {
+    if (start == null || today.isBefore(start.plusDays(2))) return null;
+    java.time.LocalDate reopen = start.plusDays(13);
+    return today.isBefore(reopen) ? reopen : null;
+  }
+  /** A day for the boxes notes, in the module's language ("6 January 2027"). */
+  static String boxesDay(java.time.LocalDate d) {
+    String l = I18n.language();
+    return d.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG).withLocale(l == null || l.isEmpty() || l.startsWith("en") ? java.util.Locale.UK : java.util.Locale.forLanguageTag(l)));
   }
   /** The game's words for core's Quick setup: in the 12 Days the boxes note says until when the answer may change. */
   static String setupText(String key, Object... args) {
     // the 12 Days' own question (Mark, 24 Dec 2026: "ask people to answer accurately ... emphasising that playing with
     // others is still possible and that owners of the base game will still get a playable scenario each day")
     if ("setup.boxes.text".equals(key) && alpha() && ALPHA_START != null) return I18n.t("ui.boxes.textAlpha");
-    if ("setup.boxes.note".equals(key) && alpha() && ALPHA_START != null) {
+    if ("setup.boxes.note".equals(key)) {
       CCNUEModule m = getInstance();
-      return I18n.t(m != null && m.boxesFixed() ? "ui.boxes.noteFixed" : "ui.boxes.noteAlpha");
+      java.time.LocalDate next = m == null ? null : m.boxesNextChange();
+      boolean xmas = alpha() && ALPHA_START != null && java.time.LocalDate.now().isBefore(ALPHA_START.plusDays(13));   // until Twelfth Night is over
+      if (xmas) return next != null ? I18n.t("ui.boxes.noteFixed", boxesDay(next)) : I18n.t("ui.boxes.noteAlpha");
+      if (alpha() && ALPHA_START != null) return I18n.t("ui.boxes.noteAny");   // after Twelfth Night: any time, still on the service
     }
     return I18n.t(key, args);
   }
@@ -2353,7 +2382,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // only the GMT deck missing: say the base deck opens it (the deck chosen, not the battle, needs Expansion #5)
     if (gmt && !sc.boxesNeeded(false).contains(5) && sc.boxesMissing(owned == null ? java.util.Collections.singleton(0) : owned, false).isEmpty())
       html.append("<p>").append(I18n.t("ui.boxes.baseDeck")).append("</p>");
-    html.append("<p>").append(I18n.t("ui.boxes.lockPerson")).append("</p></body></html>");
+    html.append("<p>").append(I18n.t("ui.boxes.lockPerson")).append("</p>");
+    java.time.LocalDate nextChange = boxesNextChange();   // once a month: when "Change my boxes…" comes back
+    if (nextChange != null) html.append("<p>").append(I18n.t("ui.boxes.nextChange", boxesDay(nextChange))).append("</p>");
+    html.append("</body></html>");
     JDialog d = new JDialog(w, I18n.t("ui.boxes.lockTitle"), java.awt.Dialog.ModalityType.APPLICATION_MODAL);
     JPanel p = new JPanel(new BorderLayout(10, 10)); p.setBorder(BorderFactory.createEmptyBorder(14, 16, 12, 16));
     p.add(new JLabel(html.toString()), BorderLayout.CENTER);

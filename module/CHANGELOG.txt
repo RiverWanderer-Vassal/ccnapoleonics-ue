@@ -1,3 +1,8 @@
+Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
+- The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
+  changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
+  unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.60).
+
 0.1.520 (25 Dec 2026) - Hover cards drawn by the window itself
 - Hover cards that fit in their window are now drawn by the window itself, as part of it, rather than in a separate
   panel of their own laid over it. Some Windows players saw blank white boxes in battles (vassal-module-issues #179,
