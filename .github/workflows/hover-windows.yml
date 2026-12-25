@@ -48,7 +48,7 @@ jobs:
         shell: bash
         run: |
           find engine/src core vassal/src -name '*.java' > /tmp/src.txt; echo harness/win/HoverWinCheck.java >> /tmp/src.txt
-          javac -nowarn -Xlint:-options --release 11 -cp "C:/VASSAL/lib/*" -d build/hw @/tmp/src.txt 2>&1 | grep -v "^Note" || true
+          javac -encoding UTF-8 -nowarn -Xlint:-options --release 11 -cp "C:/VASSAL/lib/*" -d build/hw @/tmp/src.txt 2>&1 | grep -v "^Note" || true
           ls build/hw/ccnue/ui/HoverWinCheck.class
       - name: Hover boxes with Vassal's Java
         shell: bash
