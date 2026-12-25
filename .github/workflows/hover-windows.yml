@@ -70,6 +70,21 @@ jobs:
           J="$JAVA_HOME_21_X64/bin/java.exe"; [ -x "$J" ] || J="$(ls -d /c/hostedtoolcache/windows/Java_Temurin-Hotspot_jdk/21*/x64/bin/java.exe | head -1)"
           echo "java 21: $J"; "$J" -version 2>&1 || exit 0
           "$J" -Dsun.java2d.d3d=false -Dsun.java2d.uiScale=1.5 -cp "build/hw;C:/VASSAL/lib/*" ccnue.ui.HoverWinCheck hover-out j21-d3d-off-150 2>&1 | tee -a hover-out/summary.txt || true
+      - name: The real module (the public alpha) with Vassal's Java
+        shell: bash
+        run: |
+          curl -sSfL -o /c/vdl/m.vmod https://github.com/RiverWanderer-Vassal/ccnapoleonics-ue/releases/download/alpha/CCNapoleonicsUltimate-Alpha.vmod
+          mkdir -p /c/vdl/m && (cd /c/vdl/m && unzip -q ../m.vmod 'art/*' 'buildFile.xml' && grep -o 'version="[^"]*"' buildFile.xml | head -1)
+          javac -encoding UTF-8 -nowarn --release 11 -cp "C:/vdl/m.vmod;C:/VASSAL/lib/*" -d build/rh harness/win/RealHoverCheck.java
+          mkdir -p real-out
+          run() { echo "=== $1"; "$JAVA_VASSAL" $2 -Dccnue.art=C:/vdl/m/art -cp "build/rh;C:/vdl/m.vmod;C:/VASSAL/lib/*" ccnue.ui.RealHoverCheck real-out "$1" 2>&1 | tee -a hover-out/summary.txt || true; }
+          run real-plain ""
+          run real-d3d-off "-Dsun.java2d.d3d=false"
+          run real-d3d-off-150 "-Dsun.java2d.d3d=false -Dsun.java2d.uiScale=1.5"
+          run real-windows-look "-Dsun.java2d.d3d=false -Dhw.laf=system"
+          run real-windows-look-150 "-Dsun.java2d.d3d=false -Dhw.laf=system -Dsun.java2d.uiScale=1.5"
+          # only a box found white is kept (the module's pictures are GMT's and stay out of the run's artifact)
+          for f in real-out/*.png; do grep -q "$(basename "$f" .png | sed 's/-\([a-z]*\)$/ \1/'): WHITE" hover-out/summary.txt && cp "$f" hover-out/ || true; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: hover-windows, path: hover-out }
