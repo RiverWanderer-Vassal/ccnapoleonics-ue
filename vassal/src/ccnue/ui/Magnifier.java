@@ -45,8 +45,14 @@ public final class Magnifier {
   /** One line on the hover cards: how many were shown and painted, at what screen scale, and any error painting one. */
   public static String debugLine() {
     return "Hover cards: " + shown + " shown, " + painted + " painted" + (lastKind.isEmpty() ? "" : ", last " + lastKind)
-        + (lastScale.isEmpty() ? "" : ", screen scale " + lastScale) + ", Java2D " + System.getProperty("sun.java2d.d3d", "-") + "/" + System.getProperty("sun.java2d.opengl", "-")
+        + (lastScale.isEmpty() ? "" : ", screen scale " + lastScale) + ", Java2D " + System.getProperty("sun.java2d.d3d", "-") + "/" + System.getProperty("sun.java2d.opengl", "-") + " " + pipeline()
         + (paintErrors.isEmpty() ? "" : "\n  errors painting them: " + String.join("\n  ", paintErrors));
+  }
+  /** How the screen is drawn: Direct3D (D3DGraphicsConfig, Vassal's default on Windows), GDI (Win32GraphicsConfig), Metal,
+   *  OpenGL or X11 (the blank boxes of #179 and #193 were never seen without Direct3D: GitHub's Windows machines cannot start it). */
+  static String pipeline() {
+    try { return GraphicsEnvironment.isHeadless() ? "headless" : GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDefaultConfiguration().getClass().getSimpleName(); }
+    catch (RuntimeException e) { return "?"; }
   }
   /** The hover card as shown: paints it, noting that it was painted and any error (the first few, each once). */
   static final class Guarded extends JPanel {
