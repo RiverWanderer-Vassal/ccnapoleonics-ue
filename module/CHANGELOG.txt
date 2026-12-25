@@ -11,7 +11,8 @@
   the reading never makes up the v4 player's dice or ends their turn before their End Turn.
 - Reading fixes: a Rally or Élan roll is no longer taken as the next attack's dice; a second attack is read from its
   own Target counter; a deal discard taken back in v4 is not read as the discard; an Epic turn end taken back and
-  made again no longer counts unused March Moves twice.
+  made again no longer counts unused March Moves twice; a card on the Square Track no longer holds back the v4
+  player's End Turn.
 
 0.1.516 (24 Dec 2026) - Module trial opens the 12 Days channel
 * Links the server can change (Mark, 24 Dec 2026)

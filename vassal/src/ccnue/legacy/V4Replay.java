@@ -873,13 +873,16 @@ public final class V4Replay {
   /** At the log's end a side's Command hand is short: the turn's draws (End Turn, First Strike's replacement) are still to come. */
   /** The card on the table when the room was joined, and its side (v4's), else null. */
   Card joinCard; String joinV4;
-  boolean drawsDue() {
+  boolean drawsDue() { return drawsDue(null); }
+  /** The same, a card on a Square Track (out of the hand, not a draw due) counted as held, as the game shows it. */
+  boolean drawsDue(Game held) {
     int end = Integer.MAX_VALUE - 1;
     // (the side whose card was on the table when the room was joined holds it until its turn ends)
     boolean joinOpen = joinV4 != null; if (joinOpen) for (V4Turns.Ev e : log.events) if (e.kind == V4Turns.Kind.END && joinV4.equals(e.side)) joinOpen = false;
     for (Side sd : Side.values()) {
       int n = 0; for (String w : log.handAt(v4side(sd), end)) if (w.startsWith("C:")) n++;
       if (joinOpen && v4side(sd).equals(joinV4)) n++;
+      if (held != null) { Card[] sq = held.squareTrack(sd); if (sq != null) for (Card c : sq) if (c != null) n++; }
       if (legalHand(sd) > 0 && n < legalHand(sd)) return true;
     }
     return false;
@@ -1068,7 +1071,9 @@ public final class V4Replay {
     int before = g.encodedHistory().size(); lastStep = before; turnAt = g.turnNumber();
     if (ok) ok = drive(t);
     // (the bridge, the UE player's own turn: its end is the hidden player's to make, once the reading has it)
-    if (open && g.phase() != Game.Phase.OVER && (g.active() != t.side || g.turnNumber() != turnAt) && !(ueSide != null && t.side == ueSide)) {
+    // (not when the log has that End Turn and every draw of it: a hand short only by a card on the Square Track kept the
+    // turn open: the bridge test, 25 Dec 2026)
+    if (open && g.phase() != Game.Phase.OVER && (g.active() != t.side || g.turnNumber() != turnAt) && !(ueSide != null && t.side == ueSide) && !(ended(t) && !drawsDue(g))) {
       // the turn ended by itself (no fight left to make): its end is the player's own, still to come in the log (his End
       // Turn, the cards he draws), so the game is taken back to just before the step that ended it
       List<String> h = g.encodedHistory();
