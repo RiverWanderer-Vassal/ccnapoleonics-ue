@@ -49,12 +49,21 @@ public final class VassalHoverCheck {
     back(p);
     shot(main, "/tmp/vh_battle.png");
     report("battle", p);
+    sweep(p, "battle");
     Lesson l = null; for (Lesson x : LessonGame.library()) if (x.id.equals(System.getProperty("hw.lesson", "base-05"))) l = x;
     final Lesson lesson = l; LessonWindow[] lw = new LessonWindow[1];
     SwingUtilities.invokeAndWait(() -> { lw[0] = new LessonWindow(main, lesson, null); lw[0].win.setBounds(scr); lw[0].show(); });
     Thread.sleep(3000);
     System.out.println("lesson window " + lw[0].win.getClass().getName() + " " + lw[0].win.getBounds() + ", heavyweight parts: " + heavy(lw[0].win));
     reportPanel("lesson", lw[0].panel);
+  }
+  /** The pointer swept fast over the battlefield, as a player crossing it: boxes that come and go before the screen draws
+   *  them show as "closed before their first paint" in the report line, and none stays unpainted. */
+  static void sweep(GamePanel p, String where) throws Exception {
+    back(p); Robot r = new Robot(); BoardCanvas bc = p.board(); Point o = bc.getLocationOnScreen(); int w = bc.getWidth(), h = bc.getHeight();
+    for (int pass = 0; pass < 3; pass++) for (int i = 0; i <= 80; i++) { r.mouseMove(o.x + w * i / 80, o.y + h * (1 + pass) / 4); Thread.sleep(pass == 0 ? 8 : pass == 1 ? 40 : 120); }
+    Thread.sleep(1500);
+    SwingUtilities.invokeAndWait(() -> System.out.println(where + " sweep: " + Magnifier.debugLine().replace('\n', ' ')));
   }
   static void back(GamePanel p) throws Exception {
     for (int i = 0; i < 3 && !p.board().isShowing(); i++) {
