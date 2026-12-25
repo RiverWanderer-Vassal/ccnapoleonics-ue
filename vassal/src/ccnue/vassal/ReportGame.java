@@ -315,6 +315,15 @@ final class ReportGame {
     String text = ccue.results.GameLog.decode(file);
     ccue.results.GameLog gl = ccue.results.GameLog.parse(text, h.stateTag(), h.actionTag());
     if (gl == null || gl.scenarioRef == null) throw new java.io.IOException(file.getFileName() + ": no CCN UE game in it");
+    String carried = carried(text);
+    // Vassal escapes the separators of commands nested in a log with backslashes: a step read straight out of the
+    // file can end with them (the START step's seed did, in Mark's Rolica log 22ec58), so they come off here
+    List<String> steps = new ArrayList<>(); for (String x : gl.history) steps.add(x.replaceAll("\\\\+$", ""));
+    return new Object[] { ccnue.engine.Scenario.parse(carried != null ? carried : CcnResults.scenarioText(gl.scenarioRef.replaceAll("\\\\+$", ""))), steps };
+  }
+
+  /** The scenario text a game carried (CCN6V, #360) in a save's or log's decoded text, or null (an older game). */
+  static String carried(String text) {
     String carried = null;
     for (String part : text.split("\u001b")) {
       int i = part.indexOf(CCNUEModule.P_VERSION); if (i < 0) continue;
@@ -322,10 +331,14 @@ final class ReportGame {
       java.util.regex.Matcher b64 = java.util.regex.Pattern.compile("^[A-Za-z0-9+/=]+").matcher(f.length == 4 ? f[3] : "");
       if (b64.find()) try { carried = new String(java.util.Base64.getDecoder().decode(b64.group()), StandardCharsets.UTF_8); } catch (IllegalArgumentException e) { /* the built-in one */ }
     }
-    // Vassal escapes the separators of commands nested in a log with backslashes: a step read straight out of the
-    // file can end with them (the START step's seed did, in Mark's Rolica log 22ec58), so they come off here
-    List<String> steps = new ArrayList<>(); for (String x : gl.history) steps.add(x.replaceAll("\\\\+$", ""));
-    return new Object[] { ccnue.engine.Scenario.parse(carried != null ? carried : CcnResults.scenarioText(gl.scenarioRef.replaceAll("\\\\+$", ""))), steps };
+    return carried;
+  }
+  /** A save's or log's scenario text: the one it carried (CCN6V), else the built-in one by its state-line key. A 12 Days
+   *  battle is in the module only encrypted, and a hidden v4 player (V4Play, a process of its own) has no key for it:
+   *  the game's own copy lets the _v4 log be written (Mark's The Lost Battle, 24 Dec 2026: "no built-in scenario"). */
+  static String scenarioText(Path file, String ref) throws java.io.IOException {
+    String c = carried(ccue.results.GameLog.decode(file));
+    return c != null ? c : CcnResults.scenarioText(ref == null ? null : ref.replaceAll("\\\\+$", ""));
   }
 
   /** The battle report cut to the level: Overview stops before the turn by turn, Full adds the whole battle log. */
