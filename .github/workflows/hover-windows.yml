@@ -91,6 +91,15 @@ jobs:
           run real-d3d-off-150 "-Dsun.java2d.d3d=false -Dsun.java2d.uiScale=1.5"
           run real-windows-look "-Dsun.java2d.d3d=false -Dhw.laf=system"
           run real-windows-look-150 "-Dsun.java2d.d3d=false -Dhw.laf=system -Dsun.java2d.uiScale=1.5"
+          # the same module with this branch's classes first (its pictures and scenarios, the branch's code)
+          runb() { echo "=== $1"; "$JAVA_VASSAL" $2 -Dccnue.art=C:/vdl/m/art -cp "build/rh;build/hw;C:/vdl/m.vmod;C:/VASSAL/lib/*" ccnue.ui.RealHoverCheck real-out "$1" 2>&1 | tee -a hover-out/summary.txt || true; }
+          runb branch-plain ""
+          runb branch-d3d-forced "-Dsun.java2d.d3d=True"
+          runb branch-d3d-off-150 "-Dsun.java2d.d3d=false -Dsun.java2d.uiScale=1.5"
+          runb branch-windows-look "-Dsun.java2d.d3d=false -Dhw.laf=system"
+          runb branch-d3d-off-175 "-Dsun.java2d.d3d=false -Dsun.java2d.uiScale=1.75"
+          runb branch-plain-175 "-Dsun.java2d.uiScale=1.75"
+          runb branch-windows-look-175 "-Dsun.java2d.d3d=false -Dhw.laf=system -Dsun.java2d.uiScale=1.75"
           # only a box found white is kept (the module's pictures are GMT's and stay out of the run's artifact)
           for f in real-out/*.png; do grep -q "$(basename "$f" .png | sed 's/-\([a-z]*\)$/ \1/'): WHITE" hover-out/summary.txt && cp "$f" hover-out/ || true; done
       - uses: actions/upload-artifact@v4

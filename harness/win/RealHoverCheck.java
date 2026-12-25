@@ -78,6 +78,8 @@ public final class RealHoverCheck {
         box[0] = new Rectangle(c.getLocationOnScreen(), c.getSize());
         Window w = SwingUtilities.getWindowAncestor(c);
         kind[0] = w instanceof JFrame ? "in the window" : "own window " + (w == null ? "?" : w.getClass().getSimpleName());
+        java.lang.reflect.Field fp = Magnifier.class.getDeclaredField("popup"); fp.setAccessible(true); Object pop = fp.get(null);
+        kind[0] += ", " + (pop == null ? "no popup" : pop.getClass().getName().replace("javax.swing.PopupFactory$", "").replace("ccnue.ui.Magnifier$", ""));
       } catch (Exception e) { throw new RuntimeException(e); }
     });
     if (box[0] == null) { System.out.println(label + " " + name + ": NO BOX at " + at.x + "," + at.y); return false; }

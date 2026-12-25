@@ -31,7 +31,7 @@ public final class Magnifier {
     Point at = clear(sb, Math.min(maxRight, sb.x + sb.width - 4), d, pointer(), x, y); x = at.x; y = at.y;
     JComponent guarded = new Guarded(content);
     shownOwner = owner; shownContent = guarded; shownRight = maxRight; dodged = false;
-    popup = PopupFactory.getSharedInstance().getPopup(owner, guarded, x, y);
+    popup = popupAt(owner, guarded, x, y);
     popup.show();
     shown++;
     Window ow = owner == null ? null : SwingUtilities.getWindowAncestor(owner), pw = SwingUtilities.getWindowAncestor(guarded);
@@ -40,19 +40,22 @@ public final class Magnifier {
   // ---- what the hover cards did this session, for the debug details of a report (vassal-module-issues #193, 0.1.516:
   // "the popups for hovering over a card were blank as well as the full unit info ... Just big white boxes", Windows 11,
   // Java 27; not seen on any other computer, and nothing in that report said why)
-  static int shown, painted; static String lastKind = "", lastScale = "";
+  static int shown, painted, boxesPainted, closedUnpainted; static String lastKind = "", lastScale = "";
   static final java.util.List<String> paintErrors = new java.util.ArrayList<>();
   /** One line on the hover cards: how many were shown and painted, at what screen scale, and any error painting one. */
   public static String debugLine() {
-    return "Hover cards: " + shown + " shown, " + painted + " painted" + (lastKind.isEmpty() ? "" : ", last " + lastKind)
+    int open = shownContent instanceof Guarded && !((Guarded) shownContent).done ? 1 : 0;
+    return "Hover cards: " + shown + " shown, " + boxesPainted + " of them painted, " + closedUnpainted + " closed before their first paint"
+        + (open > 0 ? ", 1 open and not painted yet" : "") + " (" + painted + " paints)" + (lastKind.isEmpty() ? "" : ", last " + lastKind)
         + (lastScale.isEmpty() ? "" : ", screen scale " + lastScale) + ", Java2D " + System.getProperty("sun.java2d.d3d", "-") + "/" + System.getProperty("sun.java2d.opengl", "-") + " " + GraphicsCards.pipeline()
         + (paintErrors.isEmpty() ? "" : "\n  errors painting them: " + String.join("\n  ", paintErrors));
   }
   /** The hover card as shown: paints it, noting that it was painted and any error (the first few, each once). */
   static final class Guarded extends JPanel {
+    boolean done;   // painted at least once
     Guarded(JComponent c) { super(new BorderLayout()); setOpaque(false); add(c); }
     @Override public void paint(Graphics g) {
-      painted++;
+      painted++; if (!done) { done = true; boxesPainted++; }
       if (g instanceof Graphics2D) { java.awt.geom.AffineTransform t = ((Graphics2D) g).getTransform(); lastScale = String.format(java.util.Locale.ROOT, "%.2f", t.getScaleX()); }
       try { super.paint(g); }
       catch (RuntimeException | Error e) {
@@ -62,6 +65,32 @@ public final class Magnifier {
         if (paintErrors.size() < 5 && !paintErrors.contains(line)) { paintErrors.add(line); e.printStackTrace(); }
       }
     }
+  }
+  /**
+   * The card at screen (x, y): a card inside its window is drawn in the window's own popup layer, painted with the rest of
+   * the window; only a card too big for its window gets a window of its own. Swing's popups put a card that fits into an
+   * AWT panel of its own inside the window (a "medium-weight" popup: a native child window with its own drawing surface),
+   * and some Windows players saw those as blank white boxes in battles (vassal-module-issues #179, #193; Grant, GeForce
+   * 3070, 25 Dec 2026: "they worked fine in the tutorials"), while everything drawn in the window itself showed.
+   */
+  static Popup popupAt(Component owner, JComponent c, int x, int y) {
+    Window w = owner == null ? null : (owner instanceof Window ? (Window) owner : SwingUtilities.getWindowAncestor(owner));
+    if (w instanceof RootPaneContainer && w.isShowing()) {
+      JLayeredPane lp = ((RootPaneContainer) w).getLayeredPane();
+      if (lp != null && lp.isShowing()) {
+        Dimension d = c.getPreferredSize(); Point o = lp.getLocationOnScreen();
+        Rectangle r = new Rectangle(x - o.x, y - o.y, d.width, d.height);
+        if (new Rectangle(lp.getSize()).contains(r)) return new InLayer(lp, c, r);
+      }
+    }
+    return PopupFactory.getSharedInstance().getPopup(owner, c, x, y);
+  }
+  /** A card in its window's popup layer: an ordinary Swing component, drawn by the window like everything else in it. */
+  static final class InLayer extends Popup {
+    final JLayeredPane lp; final JComponent c; final Rectangle r;
+    InLayer(JLayeredPane lp, JComponent c, Rectangle r) { this.lp = lp; this.c = c; this.r = r; }
+    @Override public void show() { c.setBounds(r); lp.add(c, JLayeredPane.POPUP_LAYER, 0); c.validate(); lp.repaint(r); }
+    @Override public void hide() { if (c.getParent() == lp) { lp.remove(c); lp.repaint(r); } }
   }
   /** A place for a card of size d at (x, y), moved off the pointer if it would lie under it: above, left, right or below. */
   static Point clear(Rectangle sb, int right, Dimension d, Point ptr, int x, int y) {
@@ -91,7 +120,7 @@ public final class Magnifier {
     dodged = true;
     Rectangle sb = inWindow(shownOwner, r.getSize());
     Point at = clear(sb, Math.min(shownRight, sb.x + sb.width - 4), r.getSize(), ptr, r.x, r.y);
-    popup.hide(); popup = PopupFactory.getSharedInstance().getPopup(shownOwner, shownContent, at.x, at.y); popup.show();
+    popup.hide(); popup = popupAt(shownOwner, shownContent, at.x, at.y); popup.show();
     return true;
   }
   /** The screen the owner is on, less the menu bar and the Dock or task bar: macOS moves a window that would reach under
@@ -120,7 +149,9 @@ public final class Magnifier {
   static Point pointer() { try { PointerInfo pi = MouseInfo.getPointerInfo(); return pi == null ? null : pi.getLocation(); } catch (RuntimeException e) { return null; } }
   /** What is shown (null: nothing). */
   public static Object key() { return key; }
-  public static void hide() { if (popup != null) popup.hide(); popup = null; key = null; shownContent = null; }
+  public static void hide() {
+    if (shownContent instanceof Guarded && !((Guarded) shownContent).done) closedUnpainted++;   // gone before the screen drew it: not a blank
+    if (popup != null) popup.hide(); popup = null; key = null; shownContent = null; }
 
   static JComponent frame(JComponent inner) {
     JPanel p = new JPanel(new BorderLayout());

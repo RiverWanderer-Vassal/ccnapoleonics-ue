@@ -4879,9 +4879,6 @@
   "ui.boxes.textAlpha": "GMT Games chiede che almeno un giocatore di ogni partita possieda le scatole usate dalla battaglia. Rispondi con precisione, per mantenere questo progetto entro i requisiti di GMT.\n• Con altri giocatori: ogni battaglia è aperta se, tra tutti, possedete le sue scatole.\n• Da solo o contro Bernabotte: una battaglia è aperta se possiedi le sue scatole.",
  "ui.boxes.noteFixed": "Salvato sul nostro server. Durante i 12 Days la tua risposta resta quella data entro la fine del giorno di Natale; potrai modificarla di nuovo dal {0}. Le lezioni sono aperte a tutti.",
  "ui.boxes.asNew": "Copia di prova: tratta questo computer come quello di un nuovo giocatore per le scatole GMT",
- "ui.boxes.noteMonth": "Salvato sul nostro server, così ti segue su qualsiasi computer. Puoi modificarlo una volta al mese con Impostazione rapida… nella schermata iniziale. Le lezioni sono aperte a tutti.",
- "ui.boxes.noteMonthFixed": "Salvato sul nostro server. Puoi modificarlo una volta al mese; la prossima modifica sarà possibile dal {0}. Le lezioni sono aperte a tutti.",
- "ui.boxes.noteLocal": "Salvato solo su questo computer. Puoi modificarlo una volta al mese con Impostazione rapida… nella schermata iniziale. Le lezioni sono aperte a tutti.",
- "ui.boxes.noteLocalFixed": "Salvato solo su questo computer. Puoi modificarlo una volta al mese; la prossima modifica sarà possibile dal {0}. Le lezioni sono aperte a tutti.",
- "ui.boxes.nextChange": "Puoi modificare le tue scatole una volta al mese: la prossima modifica sarà possibile dal {0}."
+ "ui.boxes.noteAny": "Salvato sul nostro server, così ti segue su qualsiasi computer. Modificabile in qualsiasi momento con Impostazione rapida… nella schermata iniziale. Le lezioni sono aperte a tutti.",
+ "ui.boxes.nextChange": "Potrai modificare di nuovo le tue scatole dal {0}."
 }

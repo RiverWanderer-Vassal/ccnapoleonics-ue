@@ -1,8 +1,15 @@
-Next build - GMT boxes: one change a month after the 12 Days (Mark, 25 Dec 2026)
-- Mark: "I will want to open up the ability for a user to change their box settings once per month". The 12 Days answer
-  stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January a change can be made, then one
-  a month (the service decides in the 12 Days, by its clock: fairplay 0.6.60). Every other build: one change a month,
-  by this computer's dates. The boxes note and the locked-battle window say from when the next change can be made.
+Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
+- The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
+  changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
+  unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.60).
+
+0.1.520 (25 Dec 2026) - Hover cards drawn by the window itself
+- Hover cards that fit in their window are now drawn by the window itself, as part of it, rather than in a separate
+  panel of their own laid over it. Some Windows players saw blank white boxes in battles (vassal-module-issues #179,
+  #193); the separate panel is the part of a hover card that was not drawn with the rest of the window. A card too big
+  for its window still opens in a window of its own.
+- Reports: the hover-card line now tells boxes that closed before the screen first drew them (the pointer moved on) from
+  boxes painted, so a count of unpainted boxes no longer reads as blanks.
 
 0.1.519 (25 Dec 2026) - A unit with no battle dice says why it can't battle
 - Clicking an ordered unit that would roll no battle dice now says why it can't battle (its blocks and the terrain), and

@@ -573,7 +573,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.519";
+  public static final String VERSION = "0.1.520";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -1218,8 +1218,6 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       gm.getPrefs().addOption(null, introSeenPref);
       lessonsDonePref = new VASSAL.configure.StringConfigurer("ccnue.LESSONS_DONE", "", "");   // the lessons finished (hidden)
       gm.getPrefs().addOption(null, lessonsDonePref);
-      boxesChangedPref = new VASSAL.configure.StringConfigurer("ccnue.BOXES_CHANGED", "", "");   // the day the boxes answer last changed (hidden)
-      gm.getPrefs().addOption(null, boxesChangedPref);
       // the First battle path (FirstBattle; Mark, 13 Dec 2026): a battle against Bernabot finished, its hints wanted,
       // Start here no longer wanted (all hidden)
       firstDonePref = new VASSAL.configure.BooleanConfigurer("ccnue.FIRST_BATTLE_DONE", "", Boolean.FALSE);
@@ -1261,7 +1259,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       // ticking it forgets this computer's boxes answer, as a new player's would be, so the question comes at the next start
       boxesAsNewPref.addPropertyChangeListener(e -> {
         if (!Boolean.TRUE.equals(e.getNewValue()) || quickSetup == null) return;
-        ccue.setup.Profile pr = quickSetup.stored(); pr.ownedAsked = false; pr.owned = new java.util.TreeSet<>(); quickSetup.store(pr); if (boxesChangedPref != null) boxesChangedPref.setValue("");
+        ccue.setup.Profile pr = quickSetup.stored(); pr.ownedAsked = false; pr.owned = new java.util.TreeSet<>(); quickSetup.store(pr);
         boxesAskedThisRun = false;
         LOG.info("CCNue: boxes: test copy as a new player; the boxes answer is forgotten");
       });
@@ -1845,7 +1843,6 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     quickSetup.open(GameModule.getGameModule().getPlayerWindow(), new QuickSetupCcn(this), k -> setupText(k), pic, p -> {
       // the 12 Days: the boxes are fixed after Christmas Day (Mark, 24 Dec 2026): an answer given before stays
       if (p != null && fixed && before != null && !before.equals(p.owned)) { p.owned = new java.util.TreeSet<>(before); p.ownedAsked = true; quickSetup.store(p); }
-      if (p != null && p.ownedAsked) boxesAnswered(before, p.owned);
       if (p != null && p.ownedAsked) alphaBoxesSend(p.owned);
       SwingUtilities.invokeLater(this::frontOrBrowser);
     });
@@ -2292,56 +2289,36 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         + " answered=" + quickSetup.answered() + " boxesAsked=" + quickSetup.stored().ownedAsked);
     if (!ask) return false;
     boxesAskedThisRun = true;
-    quickSetup.askBoxes(GameModule.getGameModule().getPlayerWindow(), g, o -> { boxesAnswered(null, o); alphaBoxesSend(o); SwingUtilities.invokeLater(then); });
+    quickSetup.askBoxes(GameModule.getGameModule().getPlayerWindow(), g, o -> { alphaBoxesSend(o); SwingUtilities.invokeLater(then); });
     return true;
   }
   /** In the 12 Days, the boxes may be changed until the end of Christmas Day on this computer's clock; an answer not yet
    *  given may still be given (Mark, 24 Dec 2026: "only amendable up to the end of xmas day, local time"). */
   boolean boxesFixed() { return boxesNextChange() != null; }
-  /** The day this player's boxes answer last changed (yyyy-mm-dd), kept hidden in the module's settings. */
-  VASSAL.configure.StringConfigurer boxesChangedPref;
   /**
-   * The first day the boxes answer may change again, or null when it may change now (a first answer always may).
-   * Once a month (Mark, 25 Dec 2026: "I will want to open up the ability for a user to change their box settings once
-   * per month"). In the 12 Days the service decides (its clock, the player's first time zone; fairplay 0.6.60
-   * boxesNext); without its word, this computer's dates, the same rule ({@link #boxesNext}).
+   * The first day the boxes answer may change again, or null when it may change now (a first answer always may). In the
+   * 12 Days it is fixed from the end of Christmas Day until Twelfth Night is over (Mark, 24 Dec 2026); otherwise free
+   * (Mark, 25 Dec 2026: "Dont bother and dont impose a restriction"). The service's word first (its clock, the player's
+   * first time zone; fairplay 0.6.60 boxesNext), else this computer's dates ({@link #boxesNext}).
    */
   java.time.LocalDate boxesNextChange() {
-    if (quickSetup == null || quickSetup.owned() == null) return null;
-    ccue.vassal.AlphaDays ad = alpha() && ALPHA_START != null ? alphaDays() : null; ccue.vassal.AlphaDays.Status st = ad == null ? null : ad.last();
+    if (quickSetup == null || quickSetup.owned() == null || !alpha() || ALPHA_START == null) return null;
+    ccue.vassal.AlphaDays ad = alphaDays(); ccue.vassal.AlphaDays.Status st = ad == null ? null : ad.last();
     if (st != null && st.json != null) {
       java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"boxesNext\"\\s*:\\s*(null|\"(\\d{4}-\\d\\d-\\d\\d)\")").matcher(st.json);
       if (m.find()) {
         java.time.LocalDate next = m.group(2) == null ? null : java.time.LocalDate.parse(m.group(2));
-        return next == null || !java.time.LocalDate.now().isBefore(next) ? null : next;   // the service's day; past it on this computer, its next status agrees
+        return next == null || !java.time.LocalDate.now().isBefore(next) ? null : next;   // past it here, the service's next status agrees
       }
     }
-    java.time.LocalDate changed = null;
-    try { Object v = boxesChangedPref == null ? null : boxesChangedPref.getValue(); if (v != null && !v.toString().isEmpty()) changed = java.time.LocalDate.parse(v.toString()); } catch (RuntimeException e) { }
-    return boxesNext(alpha() ? ALPHA_START : null, changed, java.time.LocalDate.now());
+    return boxesNext(ALPHA_START, java.time.LocalDate.now());
   }
-  /**
-   * The rule on this computer's dates: in the 12 Days (start given) the answer may change until the end of Christmas Day
-   * (start + 1), then stays until Twelfth Night is over (start + 13, 6 January); a change made in the 12 Days does not
-   * count. After that, and in every other build, one change a month: the next on the same day of the following month
-   * (its last day when shorter). Null: a change may be made today.
-   */
-  static java.time.LocalDate boxesNext(java.time.LocalDate start, java.time.LocalDate changed, java.time.LocalDate today) {
-    java.time.LocalDate next;
-    if (start != null) {
-      if (today.isBefore(start.plusDays(2))) return null;
-      java.time.LocalDate reopen = start.plusDays(13);
-      next = changed == null || changed.isBefore(reopen) ? reopen : changed.plusMonths(1);
-    } else {
-      if (changed == null) return null;
-      next = changed.plusMonths(1);
-    }
-    return today.isBefore(next) ? next : null;
-  }
-  /** A boxes answer given: a changed (or first) one is dated, for the once-a-month rule. */
-  void boxesAnswered(java.util.SortedSet<Integer> before, java.util.SortedSet<Integer> after) {
-    if (after == null || after.equals(before) || boxesChangedPref == null) return;
-    boxesChangedPref.setValue(java.time.LocalDate.now().toString());
+  /** The 12 Days rule on this computer's dates: fixed from start + 2 (the day after Christmas Day) until start + 13
+   *  (6 January, Twelfth Night over); null (a change may be made) before and after. */
+  static java.time.LocalDate boxesNext(java.time.LocalDate start, java.time.LocalDate today) {
+    if (start == null || today.isBefore(start.plusDays(2))) return null;
+    java.time.LocalDate reopen = start.plusDays(13);
+    return today.isBefore(reopen) ? reopen : null;
   }
   /** A day for the boxes notes, in the module's language ("6 January 2027"). */
   static String boxesDay(java.time.LocalDate d) {
@@ -2357,11 +2334,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       CCNUEModule m = getInstance();
       java.time.LocalDate next = m == null ? null : m.boxesNextChange();
       boolean xmas = alpha() && ALPHA_START != null && java.time.LocalDate.now().isBefore(ALPHA_START.plusDays(13));   // until Twelfth Night is over
-      boolean server = alpha() && ALPHA_START != null;   // the 12 Days keep it on the service
       if (xmas) return next != null ? I18n.t("ui.boxes.noteFixed", boxesDay(next)) : I18n.t("ui.boxes.noteAlpha");
-      // once a month (Mark, 25 Dec 2026)
-      if (next != null) return I18n.t(server ? "ui.boxes.noteMonthFixed" : "ui.boxes.noteLocalFixed", boxesDay(next));
-      return I18n.t(server ? "ui.boxes.noteMonth" : "ui.boxes.noteLocal");
+      if (alpha() && ALPHA_START != null) return I18n.t("ui.boxes.noteAny");   // after Twelfth Night: any time, still on the service
     }
     return I18n.t(key, args);
   }
@@ -2399,7 +2373,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     java.util.SortedSet<Integer> miss = sc.boxesMissing(owned == null ? java.util.Collections.singleton(0) : owned, gmt);
     java.awt.Window w = GameModule.getGameModule().getPlayerWindow();
     if ("ask".equals(how)) {   // never asked: ask now, then try the battle again
-      quickSetup.askBoxes(w, new QuickSetupCcn(this), o -> { boxesAnswered(null, o); alphaBoxesSend(o); if (o != null) SwingUtilities.invokeLater(b::pressStart); });
+      quickSetup.askBoxes(w, new QuickSetupCcn(this), o -> { alphaBoxesSend(o); if (o != null) SwingUtilities.invokeLater(b::pressStart); });
       return false;
     }
     StringBuilder html = new StringBuilder("<html><body style='width:420px'><p>").append(I18n.t("ui.boxes.lockIntro")).append("</p><ul>");
@@ -2423,8 +2397,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     bs.add(find); if (!boxesFixed()) bs.add(change); bs.add(close);
     p.add(bs, BorderLayout.SOUTH); d.setContentPane(p); d.getRootPane().setDefaultButton(close);
     d.pack(); d.setLocationRelativeTo(w); d.setVisible(true);
-    java.util.SortedSet<Integer> had = owned == null ? null : new java.util.TreeSet<>(owned);
-    if (pick[0] == 1) quickSetup.askBoxes(w, new QuickSetupCcn(this), o -> { boxesAnswered(had, o); alphaBoxesSend(o); if (o != null && sc.boxesMissing(o, gmt).isEmpty()) SwingUtilities.invokeLater(b::pressStart); });
+    if (pick[0] == 1) quickSetup.askBoxes(w, new QuickSetupCcn(this), o -> { alphaBoxesSend(o); if (o != null && sc.boxesMissing(o, gmt).isEmpty()) SwingUtilities.invokeLater(b::pressStart); });
     return false;
   }
   /** What's new: this version's change log entry, then the earlier ones newest first (CHANGELOG.txt in the module), or null. */

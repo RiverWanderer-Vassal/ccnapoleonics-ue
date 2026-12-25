@@ -4879,9 +4879,6 @@
   "ui.boxes.textAlpha": "GMT Games pide que al menos un jugador de cada partida tenga las cajas que usa la batalla. Responde con exactitud, para que este proyecto cumpla los requisitos de GMT.\n• Con otros jugadores: cualquier batalla está abierta si, entre todos, tenéis sus cajas.\n• Solo o contra Bernabotte: una batalla está abierta si tienes sus cajas.",
  "ui.boxes.noteFixed": "Se guarda en nuestro servidor. Durante los 12 Days tu respuesta queda como estaba al final del día de Navidad; podrás cambiarla de nuevo a partir del {0}. Las lecciones están abiertas a todos.",
  "ui.boxes.asNew": "Copia de prueba: tratar este ordenador como el de un jugador nuevo para las cajas de GMT",
- "ui.boxes.noteMonth": "Se guarda en nuestro servidor, así que te acompaña a cualquier ordenador. Puedes cambiarlo una vez al mes con Configuración rápida… en la pantalla de inicio. Las lecciones están abiertas a todos.",
- "ui.boxes.noteMonthFixed": "Se guarda en nuestro servidor. Puedes cambiarlo una vez al mes; tu próximo cambio será posible a partir del {0}. Las lecciones están abiertas a todos.",
- "ui.boxes.noteLocal": "Se guarda solo en este ordenador. Puedes cambiarlo una vez al mes con Configuración rápida… en la pantalla de inicio. Las lecciones están abiertas a todos.",
- "ui.boxes.noteLocalFixed": "Se guarda solo en este ordenador. Puedes cambiarlo una vez al mes; tu próximo cambio será posible a partir del {0}. Las lecciones están abiertas a todos.",
- "ui.boxes.nextChange": "Puedes cambiar tus cajas una vez al mes: tu próximo cambio será posible a partir del {0}."
+ "ui.boxes.noteAny": "Se guarda en nuestro servidor, así que te acompaña a cualquier ordenador. Puedes cambiarlo cuando quieras con Configuración rápida… en la pantalla de inicio. Las lecciones están abiertas a todos.",
+ "ui.boxes.nextChange": "Podrás cambiar tus cajas de nuevo a partir del {0}."
 }

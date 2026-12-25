@@ -4879,9 +4879,6 @@
   "ui.boxes.textAlpha": "GMT Games beder om, at mindst én spiller i hvert spil ejer de æsker, slaget bruger. Svar venligst nøjagtigt, så dette projekt holder sig inden for GMT's krav.\n• Med andre: ethvert slag er åbent, hvis I tilsammen ejer dets æsker.\n• Alene eller mod Bernabotte: et slag er åbent, hvis du ejer dets æsker.",
  "ui.boxes.noteFixed": "Gemmes på vores server. I de 12 Days står dit svar, som det var ved udgangen af juledag; du kan ændre det igen fra {0}. Lektionerne er åbne for alle.",
  "ui.boxes.asNew": "Testkopi: behandl denne computer som en ny spillers for GMT-æskerne",
- "ui.boxes.noteMonth": "Gemmes på vores server, så det følger dig til enhver computer. Du kan ændre det én gang om måneden med Hurtig opsætning… på startskærmen. Lektionerne er åbne for alle.",
- "ui.boxes.noteMonthFixed": "Gemmes på vores server. Du kan ændre det én gang om måneden; din næste ændring kan foretages fra {0}. Lektionerne er åbne for alle.",
- "ui.boxes.noteLocal": "Gemmes kun på denne computer. Du kan ændre det én gang om måneden med Hurtig opsætning… på startskærmen. Lektionerne er åbne for alle.",
- "ui.boxes.noteLocalFixed": "Gemmes kun på denne computer. Du kan ændre det én gang om måneden; din næste ændring kan foretages fra {0}. Lektionerne er åbne for alle.",
- "ui.boxes.nextChange": "Du kan ændre dine æsker én gang om måneden: din næste ændring kan foretages fra {0}."
+ "ui.boxes.noteAny": "Gemmes på vores server, så det følger dig til enhver computer. Kan ændres når som helst med Hurtig opsætning… på startskærmen. Lektionerne er åbne for alle.",
+ "ui.boxes.nextChange": "Du kan ændre dine æsker igen fra {0}."
 }
