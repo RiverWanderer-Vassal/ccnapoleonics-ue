@@ -74,7 +74,7 @@ jobs:
         shell: bash
         run: |
           curl -sSfL -o /c/vdl/m.vmod https://github.com/RiverWanderer-Vassal/ccnapoleonics-ue/releases/download/alpha/CCNapoleonicsUltimate-Alpha.vmod
-          mkdir -p /c/vdl/m && (cd /c/vdl/m && unzip -q ../m.vmod 'art/*' 'buildFile.xml' && grep -o 'version="[^"]*"' buildFile.xml | head -1)
+          mkdir -p /c/vdl/m && (cd /c/vdl/m && jar xf ../m.vmod art buildFile.xml && grep -o 'version="[^"]*"' buildFile.xml | head -1)
           javac -encoding UTF-8 -nowarn --release 11 -cp "C:/vdl/m.vmod;C:/VASSAL/lib/*" -d build/rh harness/win/RealHoverCheck.java
           mkdir -p real-out
           run() { echo "=== $1"; "$JAVA_VASSAL" $2 -Dccnue.art=C:/vdl/m/art -cp "build/rh;C:/vdl/m.vmod;C:/VASSAL/lib/*" ccnue.ui.RealHoverCheck real-out "$1" 2>&1 | tee -a hover-out/summary.txt || true; }
