@@ -4877,6 +4877,11 @@
  "ui.boxes.close": "Zamknij",
  "ui.boxes.noteAlpha": "Zapisywane na naszym serwerze, więc idzie za tobą na każdy komputer. W czasie 12 Days możesz to zmienić do końca Bożego Narodzenia (25 grudnia, 23:59); potem pozostaje bez zmian do Trzech Króli. Lekcje są dostępne dla wszystkich.",
   "ui.boxes.textAlpha": "GMT Games prosi, by co najmniej jeden gracz w każdej partii posiadał pudełka używane przez bitwę. Odpowiedz dokładnie, aby ten projekt spełniał wymogi GMT.\n• Z innymi: każda bitwa jest dostępna, jeśli razem posiadacie jej pudełka.\n• Samodzielnie lub z Bernabotte: bitwa jest dostępna, jeśli posiadasz jej pudełka.",
- "ui.boxes.noteFixed": "Zapisywane na naszym serwerze. W czasie 12 Days twoja odpowiedź pozostaje taka, jak na koniec Bożego Narodzenia; później możesz ją znowu zmienić. Lekcje są dostępne dla wszystkich.",
- "ui.boxes.asNew": "Kopia testowa: traktuj ten komputer jak komputer nowego gracza w sprawie pudełek GMT"
+ "ui.boxes.noteFixed": "Zapisywane na naszym serwerze. W czasie 12 Days twoja odpowiedź pozostaje taka, jak na koniec Bożego Narodzenia; od {0} możesz ją znowu zmienić. Lekcje są dostępne dla wszystkich.",
+ "ui.boxes.asNew": "Kopia testowa: traktuj ten komputer jak komputer nowego gracza w sprawie pudełek GMT",
+ "ui.boxes.noteMonth": "Zapisywane na naszym serwerze, więc idzie za tobą na każdy komputer. Możesz to zmienić raz w miesiącu przez Szybką konfigurację… na ekranie startowym. Lekcje są dostępne dla wszystkich.",
+ "ui.boxes.noteMonthFixed": "Zapisywane na naszym serwerze. Możesz to zmienić raz w miesiącu; następna zmiana będzie możliwa od {0}. Lekcje są dostępne dla wszystkich.",
+ "ui.boxes.noteLocal": "Zapisywane tylko na tym komputerze. Możesz to zmienić raz w miesiącu przez Szybką konfigurację… na ekranie startowym. Lekcje są dostępne dla wszystkich.",
+ "ui.boxes.noteLocalFixed": "Zapisywane tylko na tym komputerze. Możesz to zmienić raz w miesiącu; następna zmiana będzie możliwa od {0}. Lekcje są dostępne dla wszystkich.",
+ "ui.boxes.nextChange": "Swoje pudełka możesz zmienić raz w miesiącu: następna zmiana będzie możliwa od {0}."
 }

@@ -4877,6 +4877,11 @@
  "ui.boxes.close": "Schließen",
  "ui.boxes.noteAlpha": "Auf unserem Server gespeichert, damit es dich an jeden Computer begleitet. Während der 12 Days kannst du es bis zum Ende des ersten Weihnachtstags ändern (25. Dezember, 23:59); danach bleibt es bis Dreikönig so. Die Lektionen sind für alle offen.",
   "ui.boxes.textAlpha": "GMT Games bittet darum, dass in jeder Partie mindestens ein Spieler die Schachteln besitzt, die die Schlacht verwendet. Bitte antworte genau, damit dieses Projekt GMTs Vorgaben einhält.\n• Mit anderen Spielern: Jede Schlacht ist offen, wenn ihr zusammen ihre Schachteln besitzt.\n• Allein oder gegen Bernabotte: Eine Schlacht ist offen, wenn du ihre Schachteln besitzt.",
- "ui.boxes.noteFixed": "Auf unserem Server gespeichert. Während der 12 Days bleibt deine Antwort so, wie sie am Ende des ersten Weihnachtstags war; danach kannst du sie wieder ändern. Die Lektionen sind für alle offen.",
- "ui.boxes.asNew": "Testkopie: diesen Computer bei den GMT-Schachteln wie den eines neuen Spielers behandeln"
+ "ui.boxes.noteFixed": "Auf unserem Server gespeichert. Während der 12 Days bleibt deine Antwort so, wie sie am Ende des ersten Weihnachtstags war; ab {0} kannst du sie wieder ändern. Die Lektionen sind für alle offen.",
+ "ui.boxes.asNew": "Testkopie: diesen Computer bei den GMT-Schachteln wie den eines neuen Spielers behandeln",
+ "ui.boxes.noteMonth": "Auf unserem Server gespeichert, damit es dich an jeden Computer begleitet. Du kannst es einmal im Monat mit Schnelleinrichtung… im Startbildschirm ändern. Die Lektionen sind für alle offen.",
+ "ui.boxes.noteMonthFixed": "Auf unserem Server gespeichert. Du kannst es einmal im Monat ändern; deine nächste Änderung ist ab {0} möglich. Die Lektionen sind für alle offen.",
+ "ui.boxes.noteLocal": "Nur auf diesem Computer gespeichert. Du kannst es einmal im Monat mit Schnelleinrichtung… im Startbildschirm ändern. Die Lektionen sind für alle offen.",
+ "ui.boxes.noteLocalFixed": "Nur auf diesem Computer gespeichert. Du kannst es einmal im Monat ändern; deine nächste Änderung ist ab {0} möglich. Die Lektionen sind für alle offen.",
+ "ui.boxes.nextChange": "Du kannst deine Schachteln einmal im Monat ändern: deine nächste Änderung ist ab {0} möglich."
 }
