@@ -1,3 +1,8 @@
+Next build
+- Lessons: after the lesson's ◀ Back, Next goes forward again, over the steps already done, to the step you were on, the
+  battlefield as you left it. Back had taken you a step back with Next greyed until that step was done again, which
+  looked frozen (vassal-module-issues #192, "Cards and orders").
+
 0.1.516 (24 Dec 2026) - Module trial opens the 12 Days channel
 * Links the server can change (Mark, 24 Dec 2026)
 - The 12 Days banner's "Module trial" link opens the 12 Days Discord channel (Mark: "maybe discord channel would be
