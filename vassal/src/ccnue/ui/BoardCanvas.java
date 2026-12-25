@@ -7040,7 +7040,16 @@ public final class BoardCanvas extends JComponent {
             Piece op = latePick(gm, d, u, l, h, e);
             if (op != null && !d.pieces.contains(op.id) && c.canActPiece(op)) {
               if (!op.ordered && gm.lateOrderable().contains(op.id)) { act(new Action(Action.Type.ORDER, String.valueOf(op.id))); pickUp(op.id); return; }
-              if (op.ordered && gm.lateMovable(op)) { act(new Action(Action.Type.MOVE, String.valueOf(op.id), "reopen")); pickUp(op.id); return; }
+              if (op.ordered && gm.lateMovable(op)) {
+                // a unit next to an enemy that would roll no dice (one block in a fordable river): say why it cannot battle
+                // first; a second click on it opens movement (Marc, Crossing the Douro, vassal-module-issues #195: each
+                // click opened movement again, unexplained, and it looked like a loop)
+                Msg why = Combat.noDiceWhy(gm, op);
+                if (why != null && noDiceWarned == op.id && e != null && e.getClickCount() >= 2) return;   // the warning click's double
+                if (why != null && noDiceWarned != op.id) { noDiceWarned = op.id; selected = null; panel.flash(I18n.r(gm, why) + " " + I18n.t("ui.board.noDiceMove")); repaint(); panel.refresh(); return; }
+                noDiceWarned = -1;
+                act(new Action(Action.Type.MOVE, String.valueOf(op.id), "reopen")); pickUp(op.id); return;
+              }
             }
           }
           // a unit left selected from the move phase is marked as the attacker: a click on a target it can reach attacks with
@@ -7102,6 +7111,7 @@ public final class BoardCanvas extends JComponent {
           // the attacker clicked again (Mark, 19 Nov 2026: the combat "can be canceled ... from the main attacker"): what was
           // being set up (its target, its artillery) is cancelled; clicked again with nothing set up, it is put down
           if (u != null && u.id == (selected == null ? -1 : selected) && pendingTarget == null && cacChosen.isEmpty()) { selected = null; pickedInCombat = null; repaint(); panel.refresh(); return; }
+          if (u != null && u.side == d.side && !d.pieces.contains(u.id)) { Msg why = Combat.noDiceWhy(gm, u); if (why != null) panel.flash(I18n.r(gm, why)); }   // #195: why it cannot battle
           selected = (u != null && d.pieces.contains(u.id)) ? u.id : null; pendingTarget = null; cacChosen.clear(); pickedInCombat = selected; pickedTurn = gm.turn();
           repaint(); panel.refresh(); return;
         }
@@ -7930,6 +7940,8 @@ public final class BoardCanvas extends JComponent {
     pickUp(op.id); return true;
   }
   /** The piece a click means for a spare order: the Leader when his own figure is clicked, else the unit. */
+  /** The unit whose "no battle dice" reason was just shown in the combat phase: a second click on it opens movement (#195). */
+  int noDiceWarned = -1;
   Piece latePick(Game gm, Decision d, Piece u, Piece l, Hex h, MouseEvent e) {
     if (l != null && l.side == d.side && (u == null || (e != null && onLeader(h, e) && u.side == l.side))) return l;
     return u != null && u.side == d.side ? u : null;
