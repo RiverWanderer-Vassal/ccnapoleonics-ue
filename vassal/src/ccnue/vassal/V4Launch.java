@@ -216,7 +216,7 @@ final class V4Launch {
     try {
       ccue.results.GameLog gl = ccue.results.GameLog.read(log, "CCN6S", "CCN6A");
       if (gl == null) return false;
-      return new ccnue.engine.Game(ccnue.engine.Scenario.parse(ccnue.results.CcnResults.scenarioText(gl.scenarioRef)), new Random(0)).board.isEpic();
+      return new ccnue.engine.Game(ccnue.engine.Scenario.parse(ReportGame.scenarioText(log, gl.scenarioRef)), new Random(0)).board.isEpic();
     } catch (Exception | LinkageError e) { return false; }
   }
 
@@ -225,7 +225,7 @@ final class V4Launch {
     try {
       ccue.results.GameLog gl = ccue.results.GameLog.read(log, "CCN6S", "CCN6A");
       if (gl == null) return I18n.t("ui.v4log.notUe", log.getFileName().toString());
-      ccnue.engine.Scenario sc = ccnue.engine.Scenario.parse(ccnue.results.CcnResults.scenarioText(gl.scenarioRef));
+      ccnue.engine.Scenario sc = ccnue.engine.Scenario.parse(ReportGame.scenarioText(log, gl.scenarioRef));
       new ccnue.engine.Game(sc, new Random(0));
       return null;
     } catch (Exception | LinkageError e) { return String.valueOf(e.getMessage()); }

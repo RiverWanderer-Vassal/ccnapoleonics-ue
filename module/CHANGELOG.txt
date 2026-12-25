@@ -1,3 +1,10 @@
+Next build - The _v4 log for 12 Days battles
+- 12 Days battles get their classic v4 log at the game's end again: the hidden v4 replay now reads the battle from the
+  game's own copy, as 12 Days battles are in the module only locked. Before, it stopped with "no built-in scenario"
+  (Mark's The Lost Battle). Tools › Make a v4 log of a game… reads them the same way.
+- The Lost Battle: v4's set-up for it comes with its deck already made up, and the replay now uses that deck rather than
+  stopping for a deck choice that isn't there.
+
 0.1.520 (25 Dec 2026) - Hover cards drawn by the window itself
 - Hover cards that fit in their window are now drawn by the window itself, as part of it, rather than in a separate
   panel of their own laid over it. Some Windows players saw blank white boxes in battles (vassal-module-issues #179,
