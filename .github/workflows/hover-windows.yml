@@ -57,6 +57,7 @@ jobs:
           run() { echo "=== $1"; "$JAVA_VASSAL" $2 -cp "$CP" ccnue.ui.HoverWinCheck hover-out "$1" 2>&1 | tee -a hover-out/summary.txt || true; }
           mkdir -p hover-out
           run plain ""
+          run d3d-forced "-Dsun.java2d.d3d=True"
           run d3d-off "-Dsun.java2d.d3d=false"
           run d3d-off-125 "-Dsun.java2d.d3d=false -Dsun.java2d.uiScale=1.25"
           run d3d-off-150 "-Dsun.java2d.d3d=false -Dsun.java2d.uiScale=1.5"
@@ -79,6 +80,7 @@ jobs:
           mkdir -p real-out
           run() { echo "=== $1"; "$JAVA_VASSAL" $2 -Dccnue.art=C:/vdl/m/art -cp "build/rh;C:/vdl/m.vmod;C:/VASSAL/lib/*" ccnue.ui.RealHoverCheck real-out "$1" 2>&1 | tee -a hover-out/summary.txt || true; }
           run real-plain ""
+          run real-d3d-forced "-Dsun.java2d.d3d=True"
           run real-d3d-off "-Dsun.java2d.d3d=false"
           run real-d3d-off-150 "-Dsun.java2d.d3d=false -Dsun.java2d.uiScale=1.5"
           run real-windows-look "-Dsun.java2d.d3d=false -Dhw.laf=system"

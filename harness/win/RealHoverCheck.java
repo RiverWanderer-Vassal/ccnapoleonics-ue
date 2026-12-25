@@ -22,7 +22,8 @@ public final class RealHoverCheck {
     String label = a.length > 1 ? a[1] : "real";
     if ("system".equals(System.getProperty("hw.laf"))) UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
     System.out.println(label + ": Java " + System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + "), "
-        + System.getProperty("os.name") + ", look " + UIManager.getLookAndFeel().getName() + ", d3d=" + System.getProperty("sun.java2d.d3d", "-") + ", uiScale=" + System.getProperty("sun.java2d.uiScale", "-"));
+        + System.getProperty("os.name") + ", look " + UIManager.getLookAndFeel().getName() + ", d3d=" + System.getProperty("sun.java2d.d3d", "-") + ", uiScale=" + System.getProperty("sun.java2d.uiScale", "-")
+        + ", pipeline " + GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDefaultConfiguration().getClass().getSimpleName());
     Thread.setDefaultUncaughtExceptionHandler((t, e) -> { System.out.println("UNCAUGHT " + e); e.printStackTrace(System.out); });
     Standalone.setArt(System.getProperty("ccnue.art", "art"));
     Game g = new Game(Scenario.parse(Scenario.ROLICA)); g.start();

@@ -19,7 +19,8 @@ public final class HoverWinCheck {
     File out = new File(a.length > 0 ? a[0] : "hover-out"); out.mkdirs();
     String label = a.length > 1 ? a[1] : "run";
     System.out.println(label + ": Java " + System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + "), "
-        + System.getProperty("os.name") + ", d3d=" + System.getProperty("sun.java2d.d3d", "-") + ", uiScale=" + System.getProperty("sun.java2d.uiScale", "-"));
+        + System.getProperty("os.name") + ", d3d=" + System.getProperty("sun.java2d.d3d", "-") + ", uiScale=" + System.getProperty("sun.java2d.uiScale", "-")
+        + ", pipeline " + GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDefaultConfiguration().getClass().getSimpleName());
     Thread.setDefaultUncaughtExceptionHandler((t, e) -> { System.out.println("UNCAUGHT " + e); e.printStackTrace(System.out); });
     JFrame[] f = new JFrame[1];
     SwingUtilities.invokeAndWait(() -> {
