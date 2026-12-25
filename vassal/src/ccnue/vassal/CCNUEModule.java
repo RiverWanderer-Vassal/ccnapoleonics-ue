@@ -1367,6 +1367,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ScenarioBrowser.onOpen = () -> openFile(holder);   // Here: VASSAL's "Load Game or Log" (not the legacy continuation); or Online
     ccnue.ui.GamePanel.reportIssue = txt -> BugReports.reportIssue(txt);
     ccnue.ui.GamePanel.comment = () -> ActionComments.show(this);   // F8, the battlefield's comment button, More… (Mark, 15 Nov 2026)
+    ccnue.ui.GraphicsCards.start();   // the graphics card(s) for reports, read in the background (Mark, 25 Dec 2026)
     ccnue.ui.GamePanel.debugHeader = () -> "[" + BugReports.MODULE + " " + VERSION + "]\n" + BugReports.environment() + "\nScenario: " + BugReports.scenario() + "\nGame log: " + BugReports.logPath();
     ccnue.ui.GamePanel.undoneText = () -> String.join("", AutoLog.undoRecord);
     ccnue.ui.GamePanel.botWhyText = g -> { try { return BotWhy.last(AiRecord.gameKey(g.encodedHistory()), g.historySize(), 25); } catch (RuntimeException e) { return java.util.Collections.emptyList(); } };

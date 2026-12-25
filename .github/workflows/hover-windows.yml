@@ -47,9 +47,15 @@ jobs:
       - name: Build
         shell: bash
         run: |
-          find engine/src core vassal/src -name '*.java' > /tmp/src.txt; echo harness/win/HoverWinCheck.java >> /tmp/src.txt
+          find engine/src core vassal/src -name '*.java' > /tmp/src.txt; echo harness/win/HoverWinCheck.java >> /tmp/src.txt; echo harness/win/GraphicsCardsCheck.java >> /tmp/src.txt
           javac -encoding UTF-8 -nowarn -Xlint:-options --release 11 -cp "C:/VASSAL/lib/*" -d build/hw @/tmp/src.txt 2>&1 | grep -v "^Note" || true
           ls build/hw/ccnue/ui/HoverWinCheck.class
+      - name: The report's graphics line with Vassal's Java
+        shell: bash
+        run: |
+          mkdir -p hover-out
+          "$JAVA_VASSAL" -cp "build/hw;C:/VASSAL/lib/*" ccnue.ui.GraphicsCardsCheck 2>&1 | tee -a hover-out/summary.txt
+          "$JAVA_VASSAL" -Dsun.java2d.d3d=false -cp "build/hw;C:/VASSAL/lib/*" ccnue.ui.GraphicsCardsCheck 2>&1 | tee -a hover-out/summary.txt
       - name: Hover boxes with Vassal's Java
         shell: bash
         run: |
