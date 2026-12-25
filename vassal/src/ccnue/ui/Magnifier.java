@@ -29,9 +29,39 @@ public final class Magnifier {
     // never under the pointer (Mark, 14 Nov 2026: near the screen's foot or side the card, pushed back on screen, came up
     // under the pointer; the board then lost the pointer, closed the card, found the pointer again and reopened it, fast)
     Point at = clear(sb, Math.min(maxRight, sb.x + sb.width - 4), d, pointer(), x, y); x = at.x; y = at.y;
-    shownOwner = owner; shownContent = content; shownRight = maxRight; dodged = false;
-    popup = PopupFactory.getSharedInstance().getPopup(owner, content, x, y);
+    JComponent guarded = new Guarded(content);
+    shownOwner = owner; shownContent = guarded; shownRight = maxRight; dodged = false;
+    popup = PopupFactory.getSharedInstance().getPopup(owner, guarded, x, y);
     popup.show();
+    shown++;
+    Window ow = owner == null ? null : SwingUtilities.getWindowAncestor(owner), pw = SwingUtilities.getWindowAncestor(guarded);
+    lastKind = pw == null ? "none" : pw == ow ? "in the window" : "own window";
+  }
+  // ---- what the hover cards did this session, for the debug details of a report (vassal-module-issues #193, 0.1.516:
+  // "the popups for hovering over a card were blank as well as the full unit info ... Just big white boxes", Windows 11,
+  // Java 27; not seen on any other computer, and nothing in that report said why)
+  static int shown, painted; static String lastKind = "", lastScale = "";
+  static final java.util.List<String> paintErrors = new java.util.ArrayList<>();
+  /** One line on the hover cards: how many were shown and painted, at what screen scale, and any error painting one. */
+  public static String debugLine() {
+    return "Hover cards: " + shown + " shown, " + painted + " painted" + (lastKind.isEmpty() ? "" : ", last " + lastKind)
+        + (lastScale.isEmpty() ? "" : ", screen scale " + lastScale) + ", Java2D " + System.getProperty("sun.java2d.d3d", "-") + "/" + System.getProperty("sun.java2d.opengl", "-")
+        + (paintErrors.isEmpty() ? "" : "\n  errors painting them: " + String.join("\n  ", paintErrors));
+  }
+  /** The hover card as shown: paints it, noting that it was painted and any error (the first few, each once). */
+  static final class Guarded extends JPanel {
+    Guarded(JComponent c) { super(new BorderLayout()); setOpaque(false); add(c); }
+    @Override public void paint(Graphics g) {
+      painted++;
+      if (g instanceof Graphics2D) { java.awt.geom.AffineTransform t = ((Graphics2D) g).getTransform(); lastScale = String.format(java.util.Locale.ROOT, "%.2f", t.getScaleX()); }
+      try { super.paint(g); }
+      catch (RuntimeException | Error e) {
+        StackTraceElement[] st = e.getStackTrace(); StringBuilder b = new StringBuilder(e.toString());
+        for (int i = 0; i < Math.min(4, st.length); i++) b.append(" at ").append(st[i]);
+        String line = b.toString();
+        if (paintErrors.size() < 5 && !paintErrors.contains(line)) { paintErrors.add(line); e.printStackTrace(); }
+      }
+    }
   }
   /** A place for a card of size d at (x, y), moved off the pointer if it would lie under it: above, left, right or below. */
   static Point clear(Rectangle sb, int right, Dimension d, Point ptr, int x, int y) {
