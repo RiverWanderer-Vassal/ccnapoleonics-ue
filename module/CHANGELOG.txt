@@ -1,4 +1,4 @@
-Next build
+0.1.520 (25 Dec 2026) - Hover cards drawn by the window itself
 - Hover cards that fit in their window are now drawn by the window itself, as part of it, rather than in a separate
   panel of their own laid over it. Some Windows players saw blank white boxes in battles (vassal-module-issues #179,
   #193); the separate panel is the part of a hover card that was not drawn with the rest of the window. A card too big
