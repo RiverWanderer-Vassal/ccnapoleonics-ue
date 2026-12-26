@@ -55,10 +55,10 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
 
   /** Scenario aims: exit moves among the candidates and units near a paying baseline in the score ({@code ai.mc.exit}, blocks for a unit on it: 2; 0 off). */
   public double exitWeight = Double.parseDouble(sp("exit", "2"));
-  /** Mark's artillery rule ({@code ai.mc.artillery}, on; 0 switches it off; {@link HeuristicBot#artyGate}): in the candidates, in this side's play-outs and in Stronger's fallback. */
-  public boolean artyGate = !"0".equals(sp("artillery", "1"));
-  /** {@code ai.mc.artillery=2}: the whole assault on a battery judged ({@link ArtyAssault}) in the tree's choices; the play-outs keep the plain rule. */
-  public boolean artyJudge = "2".equals(sp("artillery", "1"));
+  /** Mark's artillery rule ({@code ai.mc.artillery}: 2, the default, judges the whole assault; 1 the plain rule alone; 0 off; {@link HeuristicBot#artyGate}): in the candidates, in this side's play-outs and in Stronger's fallback. */
+  public boolean artyGate = !"0".equals(sp("artillery", "2"));
+  /** {@code ai.mc.artillery=2} (default; blunder-fix bar, 26 Dec 2026: charges at supported guns down two thirds, 1,040-1,025 over 2,068 paired games v off): the whole assault on a battery judged ({@link ArtyAssault}) in the tree's choices; the play-outs keep the plain rule. */
+  public boolean artyJudge = "2".equals(sp("artillery", "2"));
   private final LookaheadBot base = aimed(LookaheadBot.stronger());
   /** Mark's artillery rule on or off for this bot (its trees' Strongers too). */
   public Ismcts withArtyGate(boolean on) { artyGate = on; base.withArtyGate(on); for (LookaheadBot h : helpers) h.withArtyGate(on); return this; }
