@@ -31,12 +31,21 @@ public final class PrivacyNotice {
     { "ui.privacy.fairHead", "ui.privacy.fair" },
     { "ui.privacy.reportHead", "ui.privacy.report" },
     { "ui.privacy.testHead", "ui.privacy.test" },
+    { "ui.privacy.learnHead", "ui.privacy.learn" },   // v0.117.0 (Mark, 26 Dec 2026): teaching the computer opponent from game files
     { "ui.privacy.useHead", "ui.privacy.use" },   // v0.41.0 (Mark, 23 Nov 2026); English below until a game translates it
     { "ui.privacy.serverHead", "ui.privacy.server" },
     { "ui.privacy.whyHead", "ui.privacy.why" },
     { "ui.privacy.keptHead", "ui.privacy.kept" },   // v0.115.0 (Mark, 24 Dec 2026: "this is a general feature, not just for 12 days")
     { "ui.privacy.rightsHead", "ui.privacy.rights" },
   };
+  /** The game teaches its computer opponent from game files sent for support (v0.117.0; Mark, 26 Dec 2026): only then
+   *  are the section "Teaching the computer opponent" ({@code ui.privacy.learnHead}, {@code .learn}) and its summary point
+   *  ({@code ui.privacy.sum.learn}) shown. A game that sets it also says so in its {@code ui.privacy.test} text. */
+  private static volatile boolean learnsFromGames;
+  public static void learnFromGames() { learnsFromGames = true; }
+  static boolean shown(String key) {
+    return learnsFromGames || !(key.equals("ui.privacy.learn") || key.equals("ui.privacy.sum.learn"));
+  }
   /** Sections a module part adds while it runs (the 12 days alpha, v0.106.0), shown before "Your data": heading key,
    *  text key; their English is in NEW_KEYS until the game translates them. */
   static final java.util.List<String[]> EXTRA = new java.util.concurrent.CopyOnWriteArrayList<>();
@@ -49,7 +58,7 @@ public final class PrivacyNotice {
    *  the option read the full details"): the window opens on these, with Full details for the notice itself. A section
    *  a module part adds may give its own point (addSummary), shown before the last. */
   static final String[] SUMMARY = { "ui.privacy.sum.sold", "ui.privacy.sum.dice", "ui.privacy.sum.discord", "ui.privacy.sum.kept",
-      "ui.privacy.sum.report", "ui.privacy.sum.files", "ui.privacy.sum.address", "ui.privacy.sum.ask" };
+      "ui.privacy.sum.report", "ui.privacy.sum.files", "ui.privacy.sum.learn", "ui.privacy.sum.address", "ui.privacy.sum.ask" };
   static final java.util.List<String> EXTRA_SUMMARY = new java.util.concurrent.CopyOnWriteArrayList<>();
   public static void addSummary(String key, String en) {
     if (!EXTRA_SUMMARY.contains(key)) EXTRA_SUMMARY.add(key);
@@ -70,6 +79,9 @@ public final class PrivacyNotice {
     NEW_KEYS.put("ui.privacy.sum.kept", "Your progress and the GMT boxes you say you own are kept with your Discord sign-in, and deleted once a year passes without use.");
     NEW_KEYS.put("ui.privacy.keptHead", "Kept with your Discord sign-in");
     NEW_KEYS.put("ui.privacy.kept", "When you sign in with Discord, our server keeps your progress (for example, the lessons you finished and the games of a test you played) and the GMT boxes you say you own with your account, so they follow you from computer to computer. They are used only to run these features, never shared, and deleted with your account once a year passes without your using the modules signed in.");
+    NEW_KEYS.put("ui.privacy.learnHead", "Teaching the computer opponent");
+    NEW_KEYS.put("ui.privacy.learn", "Game files sent for support may also be used to teach the module's computer opponent how people play. Only the moves are used (which units were ordered and where they went), turned into counts with no names, and the counts that go into the module cannot be traced back to any player or game. To give more weight to stronger play, a player's Vassal name may be matched with published league and tournament results while this is done. The files are not used to train any outside AI model, and they are kept no longer than they would be for support. To leave your games out, turn test reports off, or ask through Help › Report an issue (choose \"Request\"); games already counted cannot be taken out, because the counts hold no names.");
+    NEW_KEYS.put("ui.privacy.sum.learn", "Game files sent for support may also teach the computer opponent how people play: only the moves are used, as counts with no names.");
     NEW_KEYS.put("ui.privacy.sum.ask", "Questions about your data? Ask through Help › Report an issue (choose \"Request\").");
     NEW_KEYS.put("ui.privacy.full", "Full details");
     NEW_KEYS.put("ui.privacy.back", "Back to the summary");
@@ -87,6 +99,7 @@ public final class PrivacyNotice {
     java.util.List<String[]> all = new java.util.ArrayList<>(java.util.Arrays.asList(SECTIONS));
     all.addAll(all.size() - 1, EXTRA);   // before "Your data"
     for (String[] s : all) {
+      if (!shown(s[1])) continue;
       b.append("<p>");
       if (s[0] != null) b.append("<b>").append(esc(t.apply(s[0]))).append(".</b> ");
       b.append(esc(t.apply(s[1]))).append("</p>");
@@ -102,7 +115,7 @@ public final class PrivacyNotice {
     b.append("<h2 style='margin-top:0'>").append(esc(t.apply("ui.privacy.sumHead"))).append("</h2><ul>");
     java.util.List<String> all = new java.util.ArrayList<>(java.util.Arrays.asList(SUMMARY));
     all.addAll(all.size() - 1, EXTRA_SUMMARY);   // before "Questions about your data?"
-    for (String k : all) b.append("<li style='margin-bottom:8px'>").append(esc(t.apply(k))).append("</li>");
+    for (String k : all) if (shown(k)) b.append("<li style='margin-bottom:8px'>").append(esc(t.apply(k))).append("</li>");
     b.append("</ul><p><i>").append(esc(t.apply("ui.privacy.updated"))).append("</i></p></body></html>");
     return b.toString();
   }
