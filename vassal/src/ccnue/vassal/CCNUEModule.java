@@ -789,6 +789,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // itself with the fix?"): on stock Vassal the Player restarts once through a link named after the module
     if (ccue.vassal.DockName.restart(GameModule.getGameModule().getGameName(), DOCK_NAME_PREF)) return;
     instance = this;
+    // Bernabotte may learn from game files sent for support (core v0.117.0; Mark, 26 Dec 2026): the notice says so
+    ccue.ui.PrivacyNotice.learnFromGames();
     ccnue.ui.BoardCanvas.stepsWaiting = this::stepsWaiting;   // the board is busy while received steps wait their turn
     dropSideWizard();
     BugReports.install(); BugReports.installFeedback();   // + Feedback… in the tutorial and the scenario browser (core v0.41.0)   // errors in this module's code come to its own issue form first (VASSAL 3.8 bug handlers)
