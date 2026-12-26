@@ -71,13 +71,15 @@ public final class WholeTurn {
     List<Hex> targets = new ArrayList<>(pressure.keySet());
     targets.sort(Comparator.comparingDouble(t -> -pressure.get(t) / Math.max(1, g.unitAt(t).blocks)));
     for (int i = 0; i < Math.min(4, targets.size()); i++) { Plan f = new Plan("most attackers on one unit"); fill(f, opts, k, targets.get(i), pre, g); if (!f.jobs.isEmpty() && seen.add(f.key())) out.add(f); }
+    Plan cu = new Plan("close up"); fill(cu, opts, k, null, pre, g, true); if (!cu.jobs.isEmpty() && seen.add(cu.key())) out.add(cu);
     return out;
   }
 
   /** Give jobs: first the units that can battle {@code focus} (most hits first), then each other unit's best battle; distinct hexes. */
-  static void fill(Plan pl, Map<Integer, List<Opt>> opts, int k, Hex focus, Set<Integer> pre, Game g) {
+  static void fill(Plan pl, Map<Integer, List<Opt>> opts, int k, Hex focus, Set<Integer> pre, Game g) { fill(pl, opts, k, focus, pre, g, false); }
+  static void fill(Plan pl, Map<Integer, List<Opt>> opts, int k, Hex focus, Set<Integer> pre, Game g, boolean onlyClose) {
     Set<Hex> taken = new HashSet<>(); Set<Integer> done = new HashSet<>();
-    for (int round = focus == null ? 1 : 0; round < 2; round++) {
+    for (int round = focus == null ? 1 : 0; round < 2 && !onlyClose; round++) {
       while (pl.jobs.size() < k) {
         Job best = null;
         for (Map.Entry<Integer, List<Opt>> e : opts.entrySet()) { if (done.contains(e.getKey())) continue;
@@ -89,8 +91,32 @@ public final class WholeTurn {
         pl.jobs.put(best.id, best); done.add(best.id); taken.add(best.to);
       }
     }
+    // close up (Fable, 26 Dec 2026): a unit with no battle moves to the reachable place nearest the plan's main target that
+    // is outside enemy fire reach (or in cover if none is), if that is nearer than where it stands; otherwise no job
+    Hex main = focus; if (main == null) { double bh = 0; for (Job j : pl.jobs.values()) if (j.target != null && j.hits > bh) { bh = j.hits; main = j.target; } }
+    if (closeUp) for (Map.Entry<Integer, List<Opt>> e : opts.entrySet()) { if (pl.jobs.size() >= k) break; if (done.contains(e.getKey())) continue;
+      Piece p = g.piece(e.getKey()); Hex aim = main != null ? main : nearestEnemy(g, p); if (aim == null) continue;
+      int here = Board.distance(p.hex, aim); Opt best = null; int bd = here; boolean bSafe = false; int bCover = -1;
+      for (Opt o : e.getValue()) { if (o.at.equals(p.hex) || taken.contains(o.at)) continue; int dd = Board.distance(o.at, aim); if (dd >= here) continue;
+        boolean safe = !inFire(g, o.at, p.side); int cov = HeuristicBot.terrainCover(g, o.at);
+        boolean better = best == null || (safe && !bSafe) || (safe == bSafe && (safe ? dd < bd : cov > bCover || (cov == bCover && dd < bd)));
+        if (better) { best = o; bd = dd; bSafe = safe; bCover = cov; } }
+      if (best == null || (!bSafe && bCover <= 0 && !closeAny)) continue;
+      pl.jobs.put(e.getKey(), new Job(e.getKey(), best.at, null, 0)); done.add(e.getKey()); taken.add(best.at); }
     // units the card has already ordered keep a job (stay) so the executor knows them
     for (int id : pre) if (!pl.jobs.containsKey(id)) pl.jobs.put(id, new Job(id, g.piece(id).hex, null, 0));
+  }
+
+  public static boolean closeUp = !"0".equals(System.getProperty("ai.wt.close", "1"));
+  /** Close up even when every nearer place is in enemy fire and open ground (off: no job then). */
+  static boolean closeAny = Boolean.getBoolean("ai.wt.closeAny");
+  static Hex nearestEnemy(Game g, Piece p) { Hex b = null; int bd = 99; for (Piece e : g.pieces()) if (e.side != p.side && e.hex != null && !e.gone && !e.isLeader()) { int d = Board.distance(p.hex, e.hex); if (d < bd) { bd = d; b = e.hex; } } return b; }
+  /** An enemy unit could battle a unit on h from where it stands (melee next to it, or fire in range with line of sight). */
+  static boolean inFire(Game g, Hex h, Side me) {
+    for (Piece e : g.pieces()) { if (e.side == me || e.hex == null || e.gone || e.isLeader()) continue; int d = Board.distance(e.hex, h);
+      if (d == 1) return true; if (d < 2 || e.arm() == Types.Arm.CAVALRY) continue; int r; try { r = SpecialRules.range(g, e); } catch (RuntimeException x) { continue; }
+      if (r >= d && Combat.los(g, e.hex, h, false)) return true; }
+    return false;
   }
 
   /** Plays a plan for the rest of its side's turn; everything else to {@code fallback}. */
