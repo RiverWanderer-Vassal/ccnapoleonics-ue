@@ -4,6 +4,10 @@ Next build - The _v4 log for 12 Days battles
   (Mark's The Lost Battle). Tools › Make a v4 log of a game… reads them the same way.
 - The Lost Battle: v4's set-up for it comes with its deck already made up, and the replay now uses that deck rather than
   stopping for a deck choice that isn't there.
+- Lessons: once a practice step is done (the orders given, say), the next step's first action (moving a unit) moves the
+  lesson on and is taken. It was refused with a beep and the unit went back until Next was pressed (vassal-module-issues
+  #199, Marc, The Commander in Chief step 6). Sixteen lessons had such a step; the lesson test now checks every one.
+- Lessons: the battlefield's speech-bubble button opens the lesson's Feedback… (it did nothing in a lesson, #199).
 
 0.1.520 (25 Dec 2026) - Hover cards drawn by the window itself
 - Hover cards that fit in their window are now drawn by the window itself, as part of it, rather than in a separate
