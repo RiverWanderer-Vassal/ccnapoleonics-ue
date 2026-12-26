@@ -3676,6 +3676,7 @@
  "prompt.mergeInto": "Choose the unit {0} joins.",
  "prompt.endTurnHold": "{0}: your fights are over. When the v4 player has finished their retreats and hits, end your turn to draw your card.",
  "prompt.endTurnConfirm": "{0}: your turn is done. End it to draw; until then ◀ Back can still take back your last step.",
+ "prompt.endTurnConfirmNoBack": "{0}: your turn is done. End it to draw.",
  "prompt.noBattleDice": "{0} cannot battle {1}: it would roll no dice ({2}).",
  "log.onTheMove": "{0} orders {1} on the move.",
  "log.optOtmMarch": "Optional rule in force: \"on the move\" orders are played as March Moves.",

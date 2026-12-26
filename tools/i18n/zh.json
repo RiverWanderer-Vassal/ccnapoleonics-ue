@@ -3676,6 +3676,7 @@
  "prompt.mergeInto": "选择{0}并入的部队。",
  "prompt.endTurnHold": "{0}：你的战斗已结束。待 v4 玩家完成撤退和损失后，结束你的回合并抽牌。",
  "prompt.endTurnConfirm": "{0}：你的回合行动已完成。结束回合即抽牌；在此之前，◀ 返回 仍可撤回你的上一步。",
+ "prompt.endTurnConfirmNoBack": "{0}：你的回合行动已完成。结束回合即抽牌。",
  "prompt.noBattleDice": "{0}不能与{1}战斗：它没有可掷的骰子（{2}）。",
  "log.onTheMove": "{0} 命令 {1} 行进中。",
  "log.optOtmMarch": "可选规则生效：“行进中”命令按行军进行。",

@@ -3676,6 +3676,7 @@
  "prompt.mergeInto": "Wybierz jednostkę, do której dołącza {0}.",
  "prompt.endTurnHold": "{0}: twoje walki się skończyły. Gdy gracz v4 wykona odwroty i straty, zakończ turę, aby dobrać kartę.",
  "prompt.endTurnConfirm": "{0}: twoja tura jest skończona. Zakończ ją, aby dobrać; do tego czasu ◀ Wstecz może jeszcze cofnąć twój ostatni krok.",
+ "prompt.endTurnConfirmNoBack": "{0}: twoja tura jest skończona. Zakończ ją, aby dobrać.",
  "prompt.noBattleDice": "{0} nie może walczyć z {1}: nie rzuciłaby żadną kością ({2}).",
  "log.onTheMove": "{0} wydaje rozkaz ruchu: {1}.",
  "log.optOtmMarch": "Obowiązuje zasada opcjonalna: rozkazy „w ruchu” rozgrywa się jako marsz.",
