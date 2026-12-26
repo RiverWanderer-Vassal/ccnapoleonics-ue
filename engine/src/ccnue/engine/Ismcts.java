@@ -170,6 +170,8 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
   /** The share of the best follow-up in a choice's value ({@code ai.mc.mix}, 0.5): the mean alone is too shy of busy choices, the best alone too fond of them (noise). */
   static final double MIX = Double.parseDouble(sp("mix", "0.5"));
 
+  /** The position's score for a side (the search's own, before squashing): whole-turn plans are judged on it. */
+  double valueOf(Game c, Side me) { return value(base, c, me); }
   /** The position, squashed to (0, 1) around the root's score. */
   private double value(LookaheadBot lb, Game c, Side me) {
     if (c.phase() == Game.Phase.OVER) return c.winner() == me ? 1000 : c.winner() == null ? 0 : -1000;
