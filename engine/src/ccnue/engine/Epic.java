@@ -101,8 +101,8 @@ final class Epic {
     T priv = privately(g, eval);
     Object seenPub = pub instanceof List ? hh.cmd.seen((List<Card>) pub) : pub;
     if (Objects.equals(seenPub, priv)) return pub;
-    List<Integer> ks = new ArrayList<>(); List<ccue.engine.Side> who = new ArrayList<>();
-    for (Card c : h) if (c.isHidden()) { ks.add(hh.cmd.live.get(c)); who.add(g.active); }
+    List<Integer> ks = new ArrayList<>(); List<String> who = new ArrayList<>();
+    for (Card c : h) if (c.isHidden()) { int k = hh.cmd.live.get(c); ks.add(k); who.add(hh.cmd.holderOf(k)); }
     throw new HiddenHands.NeedReveal('H', ks, who, "the hand is shown (Epic pair rule)");
   }
   /** The same worked out on the active hand as this computer knows it (its own cards as they are). */

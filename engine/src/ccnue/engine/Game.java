@@ -474,14 +474,21 @@ public final class Game {
   }
   /** Hidden hands: a side's hidden Command cards held now (their slots, as the service dealt them). */
   public List<ccue.engine.Hands.Slot> hiddenHeld(Side s) { return hiddenHeld('H', s); }
-  public List<ccue.engine.Hands.Slot> hiddenHeld(char pile, Side s) { return hh == null || hh.pile(pile) == null ? Collections.emptyList() : hh.pile(pile).held(s); }
+  public List<ccue.engine.Hands.Slot> hiddenHeld(char pile, Side s) { return hiddenHeld(pile, HiddenHands.seat(s)); }
+  /** Hidden hands: the hidden cards a service seat holds. */
+  public List<ccue.engine.Hands.Slot> hiddenHeld(char pile, String seat) { return hh == null || hh.pile(pile) == null ? Collections.emptyList() : hh.pile(pile).held(seat); }
   /** Hidden hands: card k's slot as dealt (fingerprint, locked copy), its seat's side, and the last deal applied, in a
    *  pile (H the Command cards, T the Tactician cards). */
   public ccue.engine.Hands.Slot hiddenSlot(char pile, int k) { return hh == null || hh.pile(pile) == null ? null : hh.pile(pile).slots.get(k); }
-  public Side hiddenOwner(char pile, int k) { return hh == null || hh.pile(pile) == null ? null : hh.pile(pile).owner.get(k); }
+  /** Hidden hands: the service seat holding card k (its lock and fingerprint name it), or null. */
+  public String hiddenOwner(char pile, int k) { return hh == null || hh.pile(pile) == null ? null : hh.pile(pile).owner.get(k); }
+  /** Every service seat of this game (hidden hands), e.g. "TOP" and, where commanders hold their own cards, "TOP.L". */
+  public List<String> hiddenSeats() { return HiddenHands.seats(this); }
+  /** The service seat of a side's seat ("CIC" or a commander's). */
+  public String hiddenSeatOf(Side s, String sub) { return HiddenHands.seatOf(this, s, sub); }
   public int hiddenLastDeal(char pile) { return hh == null || hh.pile(pile) == null ? 0 : hh.pile(pile).lastDeal; }
   public ccue.engine.Hands.Slot hiddenSlot(int k) { return hiddenSlot('H', k); }
-  public Side hiddenOwner(int k) { return hiddenOwner('H', k); }
+  public String hiddenOwner(int k) { return hiddenOwner('H', k); }
   public int hiddenLastDeal() { return hiddenLastDeal('H'); }
   /** Hidden hands: the card number of a stand-in held now, or -1. */
   public int hiddenK(Card standIn) { return hh == null ? -1 : hh.kOf(standIn); }
@@ -644,7 +651,10 @@ public final class Game {
     if (!filter) d.options.addAll(decision.options);
     else {   // the Tactician options of the cards this player holds (the rules offer every card a hidden one could be)
       List<Tactician> mine = hh.seenTac(tacHands.get(hh.viewer));
-      for (String o : decision.options) { Tactician t = HiddenHands.tacNamed(o); if (t == null || mine.contains(t)) d.options.add(o); }
+      for (String o : decision.options) {
+        Tactician t = HiddenHands.tacNamed(o); int at = o.indexOf('@');
+        if (t == null || (at >= 0 && privateTac() ? hh.seenTac(tacticianHand(hh.viewer, o.substring(at + 1))).contains(t) : mine.contains(t))) d.options.add(o);
+      }
       if (decision.kind == Kind.IGNORE_FLAGS && !mine.contains(Tactician.HOLD_THE_LINE_LEADER)) {   // beyond the usual flags only with Hold the Line Leader
         int normal = -1, iw = 0;
         for (String o : decision.options) { if (o.startsWith("NORMAL:")) normal = Integer.parseInt(o.substring(7)); else if (o.startsWith("IW:")) iw = Integer.parseInt(o.substring(3)); }
@@ -655,8 +665,13 @@ public final class Game {
   }
   /** Hidden hands: this player's answer when its own decision offered only Tactician cards it does not hold besides one
    *  other choice (pass, or go on): that choice, so the player is not asked a question with one answer; else null. */
-  public Action hiddenOnlyChoice() {
+  public Action hiddenOnlyChoice() { return hiddenOnlyChoice(x -> true); }
+  /** The same where each commander holds his own Tactician cards: only when every seat the question offers cards of is
+   *  one this computer holds (holds: by service seat), so no teammate's card is passed over for him. */
+  public Action hiddenOnlyChoice(java.util.function.Predicate<String> holds) {
     if (hh == null || hh.tac == null || decision == null || hh.viewer == null || decision.side != hh.viewer || decision.kind != Kind.RESPOND) return null;
+    for (String o : decision.options) { int at = o.indexOf('@'); if (at >= 0 && HiddenHands.tacNamed(o) != null && !holds.test(HiddenHands.seatOf(this, hh.viewer, o.substring(at + 1)))) return null; }
+    if (HiddenHands.perSeat(this) && !holds.test(HiddenHands.seatOf(this, hh.viewer, seatNow()))) { boolean any = false; for (String o : decision.options) if (o.indexOf('@') >= 0) any = true; if (!any) return null; }
     Decision v = decision();
     if (v.options.size() != 1 || decision.options.size() <= 1 || !v.hexes.isEmpty()) return null;
     return new Action(Action.Type.RESPOND, v.options.get(0));
@@ -807,7 +822,7 @@ public final class Game {
     for (int i = 0; i < h.size(); i++) if (h.get(i) == t && (seat == null || seat.equals(o.get(i)))) { h.remove(i); o.remove(i); return true; }
     if (hh != null && hh.tac != null && !t.isHidden()) {   // hidden hands: a card played must have been shown; this computer's own is shown now
       Integer k = hh.tac.ownK(t, h);
-      if (k != null) throw new HiddenHands.NeedReveal('T', Collections.singletonList(k), Collections.singletonList(s), "played");
+      if (k != null) throw new HiddenHands.NeedReveal('T', Collections.singletonList(k), Collections.singletonList(hh.tac.holderOf(k)), "played");
       throw err("err.notLegalNow");
     }
     return false;
@@ -1959,7 +1974,7 @@ public final class Game {
     if (tacDeck.isEmpty()) reshuffleTac();
     if (tacDeck.isEmpty()) return;
     if (hh != null && hh.tac != null) {   // hidden hands: the service picks the card (the deck here only counts)
-      Tactician t = hh.drawTac(s, Math.min(want, tacDeck.size()));
+      Tactician t = hh.drawTac(this, s, seat, Math.min(want, tacDeck.size()));
       tacDeck.remove(tacDeck.size() - 1); addTac(s, t, seat); return;
     }
     int ti = -1; if ((steerTac != null || steerTacFor != null) && !recordedLeft()) { Tactician w = steerTacFor != null ? steerTacFor.apply(s) : steerTac.get(); if (w != null) ti = tacDeck.indexOf(w); }
@@ -1969,18 +1984,25 @@ public final class Game {
   /** Any Command card left to draw (the deck, or the discards to reshuffle)? Grand Battles' many hands can hold them all. */
   boolean cardsLeft() { return !deck.isEmpty() || !discard.isEmpty(); }
   /** Draw a card into a hand if any is left (logged when none). */
-  void drawTo(List<Card> hand) { if (cardsLeft()) hand.add(drawCard(listSide(hand), 1)); else log("log.noCardsLeft"); }
+  void drawTo(List<Card> hand) { if (cardsLeft()) hand.add(drawCard(listSide(hand), listSeat(hand), 1)); else log("log.noCardsLeft"); }
+  /** The seat whose hand a list is ("CIC", or a Corps Commander's). */
+  private String listSeat(List<Card> l) {
+    for (Side s : Side.values()) { EnumMap<Flank, List<Card>> m = corpsHands.get(s); if (m != null) for (Map.Entry<Flank, List<Card>> e : m.entrySet()) if (e.getValue() == l) return GrandBattle.seat(e.getKey()); }
+    return "CIC";
+  }
   /** The side whose hand (or Scout draw) a list is, or null. */
   private Side listSide(List<Card> l) {
     for (Side s : Side.values()) { if (hands.get(s) == l) return s; EnumMap<Flank, List<Card>> m = corpsHands.get(s); if (m != null) for (List<Card> x : m.values()) if (x == l) return s; }
     return l == scoutDraw ? active() : null;
   }
   /** A card drawn into side s's hand; want: how many this draw is the first of (hidden hands: one deal for them all). */
-  Card drawCard(Side s, int want) {
+  Card drawCard(Side s, int want) { return drawCard(s, "CIC", want); }
+  /** A card drawn into the hand of side s's seat (a Grand Battle Corps Commander's own: "L", "C", "R"). */
+  Card drawCard(Side s, String seat, int want) {
     if (hh == null) return drawCard();
     if (deck.isEmpty()) reshuffleDiscards("log.deckExhausted");
     if (deck.isEmpty()) throw new IllegalStateException("No cards left");
-    Card c = hh.draw(this, s, Math.min(want, deck.size()));
+    Card c = hh.draw(this, s, seat, Math.min(want, deck.size()));
     deck.remove(deck.size() - 1);   // (the service picks the card: the deck here only counts)
     return c;
   }

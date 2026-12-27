@@ -34,7 +34,7 @@ public final class Action {
    *  this action ("d!seat!slots!sig"), the hidden cards it reveals ("k!card!salt") and the played cards it gave back to
    *  the service's deck for a reshuffle ("k,k,.."). Carried after the seed as {@code |~HD..}, {@code |~HR..},
    *  {@code |~HB..} (and {@code |~TD..} ...); not part of core(), which the deals are bound to. */
-  final TreeMap<Character, List<String>> hdeals = new TreeMap<>(), hreveals = new TreeMap<>();
+  final TreeMap<Character, List<String>> hdeals = new TreeMap<>(), hreveals = new TreeMap<>(), hgives = new TreeMap<>();
   final TreeMap<Character, String> hback = new TreeMap<>();
   /** The piles' tags, in the order their parts are written. */
   static final char[] PILES = { 'H', 'T' };
@@ -53,17 +53,21 @@ public final class Action {
       for (String d : hdeals.getOrDefault(p, Collections.emptyList())) b.append("|~").append(p).append('D').append(d);
       for (String r : hreveals.getOrDefault(p, Collections.emptyList())) b.append("|~").append(p).append('R').append(r);
       if (hback.containsKey(p)) b.append("|~").append(p).append('B').append(hback.get(p));
+      for (String x : hgives.getOrDefault(p, Collections.emptyList())) b.append("|~").append(p).append('G').append(x);
     }
     return b.toString();
   }
   /** Hidden hands: this action carries deals, reveals or cards given back. */
-  public boolean hiddenParts() { return !hdeals.isEmpty() || !hreveals.isEmpty() || !hback.isEmpty(); }
+  public boolean hiddenParts() { return !hdeals.isEmpty() || !hreveals.isEmpty() || !hback.isEmpty() || !hgives.isEmpty(); }
   public List<String> hiddenDeals() { return hiddenDeals('H'); }
   public List<String> hiddenReveals() { return hiddenReveals('H'); }
   public String hiddenBack() { return hiddenBack('H'); }
   public List<String> hiddenDeals(char pile) { return Collections.unmodifiableList(hdeals.getOrDefault(pile, Collections.emptyList())); }
   public List<String> hiddenReveals(char pile) { return Collections.unmodifiableList(hreveals.getOrDefault(pile, Collections.emptyList())); }
   public String hiddenBack(char pile) { return hback.get(pile); }
+  /** Hidden cards handed to another seat of the side: "k!seat!locked copy". */
+  public List<String> hiddenHandOvers(char pile) { return Collections.unmodifiableList(hgives.getOrDefault(pile, Collections.emptyList())); }
+  public Action withHandOver(char pile, String x) { List<String> l = hgives.computeIfAbsent(pile, z -> new ArrayList<>()); if (!l.contains(x)) l.add(x); return this; }
   /** Adds a deal the service made for this action (HiddenHands.dealText). */
   public Action withDeal(String d) { return withDeal('H', d); }
   public Action withDeal(char pile, String d) { hdeals.computeIfAbsent(pile, x -> new ArrayList<>()).add(d); return this; }
@@ -93,7 +97,7 @@ public final class Action {
   public static Action decode(String s) {
     Action h = new Action(Type.CONCEDE);   // (holds the hidden parts while the rest is read)
     int at = -1;
-    for (char p : PILES) { int i = s.indexOf("|~" + p); if (i >= 0 && i + 3 < s.length() && "DRB".indexOf(s.charAt(i + 3)) >= 0 && (at < 0 || i < at)) at = i; }
+    for (char p : PILES) { int i = s.indexOf("|~" + p); if (i >= 0 && i + 3 < s.length() && "DRBG".indexOf(s.charAt(i + 3)) >= 0 && (at < 0 || i < at)) at = i; }
     if (at >= 0) {   // hidden hands' parts come last
       for (String p : s.substring(at + 1).split("\\|")) {
         if (p.length() < 3 || p.charAt(0) != '~' || new String(PILES).indexOf(p.charAt(1)) < 0) throw new IllegalArgumentException("bad action: " + s);
@@ -102,6 +106,7 @@ public final class Action {
           case 'D': h.withDeal(pile, v); break;
           case 'R': h.withReveal(pile, v); break;
           case 'B': h.withBack(pile, v); break;
+          case 'G': h.withHandOver(pile, v); break;
           default: throw new IllegalArgumentException("bad action: " + s);
         }
       }
@@ -110,7 +115,7 @@ public final class Action {
     ccue.engine.Wire.Parts w = ccue.engine.Wire.decode(s);
     Action x = new Action(Type.valueOf(w.type), w.args, w.rolls);
     if (w.seed != null) x.withSeed(w.prov, w.seed, w.proof);
-    x.hdeals.putAll(h.hdeals); x.hreveals.putAll(h.hreveals); x.hback.putAll(h.hback);
+    x.hdeals.putAll(h.hdeals); x.hreveals.putAll(h.hreveals); x.hback.putAll(h.hback); x.hgives.putAll(h.hgives);
     return x;
   }
   /** A copy without recorded randomness (for re-validation). */
