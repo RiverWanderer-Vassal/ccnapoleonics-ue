@@ -1,3 +1,8 @@
+Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
+- The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
+  changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
+  unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
+
 Next build - Grand Battles first edition: Corps Commander hand limit (Community rule)
 - The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
   Reference: a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand, at most 6.

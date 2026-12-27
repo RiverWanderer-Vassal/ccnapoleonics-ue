@@ -4885,8 +4885,10 @@
  "ui.boxes.close": "Close",
  "ui.boxes.noteAlpha": "Saved on our server, so it follows you to any computer. During the 12 Days you can change it until the end of Christmas Day (25 December, 23:59); after that it stays as it is until Twelfth Night. Lessons are open to everyone.",
   "ui.boxes.textAlpha": "GMT Games asks that at least one player in each game owns the boxes the battle uses. Please answer accurately, to keep this project within GMT's requirements.\n• Playing with others: any battle is open if, between you, the players own its boxes.\n• On your own or against Bernabotte: a battle is open if you own its boxes.",
- "ui.boxes.noteFixed": "Saved on our server. For the 12 Days your answer stays as you gave it by the end of Christmas Day; you can change it again afterwards. Lessons are open to everyone.",
+ "ui.boxes.noteFixed": "Saved on our server. For the 12 Days your answer stays as you gave it by the end of Christmas Day; you can change it again from {0}. Lessons are open to everyone.",
  "ui.boxes.asNew": "Test copy: treat this computer as a new player's for the GMT boxes",
+ "ui.boxes.noteAny": "Saved on our server, so it follows you to any computer. Change it any time with Quick setup… on the Start Screen. Lessons are open to everyone.",
+ "ui.boxes.nextChange": "You can change your boxes again from {0}.",
  "ui.hidden.claimRefused": "Another computer has already claimed your hand in this game, so your cards cannot be shown here.",
  "ui.hidden.serviceDown": "The dice service, which deals the cards in this game, could not be reached ({0}). Nothing was played: try again in a moment.",
  "ui.hidden.notUsed": "Hidden hands are not in use for this game: the dice service could not take the cards. Both hands are held on both computers, as before."

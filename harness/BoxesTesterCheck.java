@@ -32,6 +32,14 @@ public final class BoxesTesterCheck {
     check("new player, base only, Maida with the GMT deck v Bernabotte: locked", CCNUEModule.boxesDecision(true, false, false, lc01, base, true).equals("lock"));
     check("new player, base only, Maida with the base deck v Bernabotte: plays", CCNUEModule.boxesDecision(true, false, false, lc01, base, false).equals("play"));
     check("new player, base only, Maida with the GMT deck against a person: plays", CCNUEModule.boxesDecision(false, false, false, lc01, base, true).equals("play"));
+    // fixed from the end of Christmas Day until Twelfth Night is over (Mark, 24 Dec 2026), then free (25 Dec 2026)
+    java.time.LocalDate start = java.time.LocalDate.of(2026, 12, 24), xmas = java.time.LocalDate.of(2026, 12, 25), jan6 = java.time.LocalDate.of(2027, 1, 6);
+    check("12 Days, Christmas Day: a change is taken", CCNUEModule.boxesNext(start, xmas) == null);
+    check("12 Days, 26 December: fixed until 6 January", jan6.equals(CCNUEModule.boxesNext(start, xmas.plusDays(1))));
+    check("12 Days, 5 January: still fixed", jan6.equals(CCNUEModule.boxesNext(start, jan6.minusDays(1))));
+    check("6 January: free again", CCNUEModule.boxesNext(start, jan6) == null);
+    check("7 February: still free (no monthly limit)", CCNUEModule.boxesNext(start, java.time.LocalDate.of(2027, 2, 7)) == null);
+    check("another build: always free", CCNUEModule.boxesNext(null, xmas.plusDays(1)) == null);
     boolean[] asked = { false };
     check("boxes lock: the lessons are not asked for", !CCNUEModule.mayStart(() -> false, () -> { asked[0] = true; return true; }) && !asked[0]);
     check("boxes allow: the lessons are asked for", !CCNUEModule.mayStart(() -> true, () -> { asked[0] = true; return false; }) && asked[0]);
