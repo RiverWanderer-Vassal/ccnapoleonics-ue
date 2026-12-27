@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "Po lewej (dla leworęcznych)",
  "log.src.hand": "ręki",
  "log.src.rack": "stojaka kurierskiego",
+ "log.handsPublished": "Gra skończona: pokazano wszystkie karty z obu rąk.",
  "ui.window.menu": "Okno",
  "ui.window.none": "Brak otwartych okien",
  "ui.askNb.menu": "Zapytaj AI",

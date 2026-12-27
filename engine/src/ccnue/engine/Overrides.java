@@ -180,7 +180,7 @@ public final class Overrides {
     Object who = Msg.k("seat." + seat);
     if (tac) {
       if ("DRAW".equals(op)) { if (g.tacDeck.isEmpty() && g.tacDiscard.isEmpty()) throw g.err("err.notLegalNow"); g.drawTactician(s, seat); return Msg.of("ov.drawnTacSeat", s, who); }
-      List<Tactician> h = g.tacticianHand(s, seat); if (h.isEmpty()) throw g.err("err.notLegalNow");
+      List<Tactician> h = g.privateTac() ? g.tacticianHand(s, seat) : g.tacHands.get(s); if (h.isEmpty()) throw g.err("err.notLegalNow");
       Tactician t = h.get(g.rand(h.size())); g.removeTac(s, t, g.privateTac() ? seat : null); g.tacDiscard.add(t);
       return Msg.of("ov.discardRandomSeat", t, s, who);
     }
@@ -205,7 +205,7 @@ public final class Overrides {
     Msg monitor = g.supervised(by) ? monitor(g, op, a) : null;
     // hidden hands: the service deals and holds the cards, so no correction may name a card in a hand or the deck (a
     // random draw or discard, or a discarded card taken back, still works: the service deals or shows the card)
-    if (g.hiddenHands() && ("CONVERT".equals(op) || "RETURNC".equals(op) || "DISCARDC".equals(op)
+    if (g.hiddenHands() && ("CONVERT".equals(op) || "RETURNC".equals(op) || "DISCARDC".equals(op) || "DISCARDT".equals(op)
         || ("CARD".equals(op) && a.args.size() > 5 && "DECK".equals(a.arg(4))))) throw g.err("err.notLegalNow");
     switch (op) {
       case "CATCHUP": {   // the side whose turn has just ended completes what it was still entitled to (Mark, 3 Nov 2026)

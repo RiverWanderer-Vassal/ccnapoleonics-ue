@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "왼쪽 (왼손잡이용)",
  "log.src.hand": "손패",
  "log.src.rack": "전령 거치대",
+ "log.handsPublished": "게임이 끝났습니다: 양측 손패의 모든 카드가 공개됩니다.",
  "ui.window.menu": "창",
  "ui.window.none": "열린 창 없음",
  "ui.askNb.menu": "AI에게 질문",

@@ -468,22 +468,28 @@ public final class Game {
   public boolean hiddenHands() { return hh != null; }
   /** Hidden hands: this computer's own cards (k to {card, salt}, or null) and its side, so its own hand shows the cards
    *  they are; omniscient once the game's cards are published (replays and films then show every card). */
-  public void hiddenView(java.util.function.IntFunction<String[]> opener, Side viewer, boolean omniscient) {
-    HiddenHands v = new HiddenHands("", ""); v.opener = opener; v.viewer = viewer; v.omniscient = omniscient; hhBefore = v;
+  public void hiddenView(HiddenHands.Opener opener, Side viewer, boolean omniscient) {
+    HiddenHands v = new HiddenHands("", "", null); v.opener = opener; v.viewer = viewer; v.omniscient = omniscient; hhBefore = v;
     if (hh != null) hh.keep(v);
   }
-  /** Hidden hands: a side's hidden cards held now (their slots, as the service dealt them). */
-  public List<ccue.engine.Hands.Slot> hiddenHeld(Side s) { return hh == null ? Collections.emptyList() : hh.held(s); }
-  /** Hidden hands: card k's slot as dealt (fingerprint, locked copy), its seat's side, and the last deal applied. */
-  public ccue.engine.Hands.Slot hiddenSlot(int k) { return hh == null ? null : hh.slots.get(k); }
-  public Side hiddenOwner(int k) { return hh == null ? null : hh.owner.get(k); }
-  public int hiddenLastDeal() { return hh == null ? 0 : hh.lastDeal; }
+  /** Hidden hands: a side's hidden Command cards held now (their slots, as the service dealt them). */
+  public List<ccue.engine.Hands.Slot> hiddenHeld(Side s) { return hiddenHeld('H', s); }
+  public List<ccue.engine.Hands.Slot> hiddenHeld(char pile, Side s) { return hh == null || hh.pile(pile) == null ? Collections.emptyList() : hh.pile(pile).held(s); }
+  /** Hidden hands: card k's slot as dealt (fingerprint, locked copy), its seat's side, and the last deal applied, in a
+   *  pile (H the Command cards, T the Tactician cards). */
+  public ccue.engine.Hands.Slot hiddenSlot(char pile, int k) { return hh == null || hh.pile(pile) == null ? null : hh.pile(pile).slots.get(k); }
+  public Side hiddenOwner(char pile, int k) { return hh == null || hh.pile(pile) == null ? null : hh.pile(pile).owner.get(k); }
+  public int hiddenLastDeal(char pile) { return hh == null || hh.pile(pile) == null ? 0 : hh.pile(pile).lastDeal; }
+  public ccue.engine.Hands.Slot hiddenSlot(int k) { return hiddenSlot('H', k); }
+  public Side hiddenOwner(int k) { return hiddenOwner('H', k); }
+  public int hiddenLastDeal() { return hiddenLastDeal('H'); }
   /** Hidden hands: the card number of a stand-in held now, or -1. */
   public int hiddenK(Card standIn) { return hh == null ? -1 : hh.kOf(standIn); }
-  /** Hidden hands: the cards shown so far (k to {card, salt}), for the end-of-game check and the reshuffle. */
+  /** Hidden hands: the Command cards shown so far (k to {card, salt}). */
   public Map<Integer, String[]> hiddenShown() { return hh == null ? Collections.emptyMap() : hh.shownCards(); }
-  /** Hidden hands: the module label and service game id the cards are locked to. */
+  /** Hidden hands: the module label and service game id the cards are locked to (pile T: the Tactician cards' game, or null). */
   public String hiddenGame() { return hh == null ? null : hh.gameId; }
+  public String hiddenGame(char pile) { return hh == null || hh.pile(pile) == null ? null : hh.pile(pile).gameId; }
   public String hiddenModule() { return hh == null ? null : hh.module; }
   /** Whether side s may hold card c as every computer sees it: in hand, or (hidden hands) among its hidden cards while
    *  not every copy has been seen. The rules ask on this, never on a hidden card itself. */
@@ -509,6 +515,24 @@ public final class Game {
     }
     Collections.replaceAll(scoutDraw, ph, c);
     if (decision != null) Collections.replaceAll(decision.cards, ph, c);
+  }
+  /** Hidden hands: a Tactician stand-in turned into the card it is (every computer, as the action reveals it). */
+  void swapTac(Tactician ph, Tactician t) { for (Side sd : Side.values()) Collections.replaceAll(tacHands.get(sd), ph, t); }
+  /** The Tactician cards a side may play from as every computer sees it (options are offered on these): its hand, and
+   *  with hidden hands, while it holds hidden cards, every kind of card not all of whose copies have been seen. Each
+   *  player's own view then shows only the options of the cards it holds (decision()). */
+  Collection<Tactician> tacOptionsHand(Side s, String seat) {
+    List<Tactician> h = privateTac() ? tacticianHand(s, seat) : tacHands.get(s);
+    if (hh == null || hh.tac == null) return h;
+    boolean hidden = false; for (Tactician t : h) if (t.isHidden()) { hidden = true; break; }
+    if (!hidden) return h;
+    Set<Tactician> l = new LinkedHashSet<>(); for (Tactician t : h) if (!t.isHidden()) l.add(t);
+    for (Tactician t : Tactician.cards()) {
+      int seen = Collections.frequency(tacDiscard, t);
+      for (Side sd : Side.values()) seen += Collections.frequency(tacHands.get(sd), t);
+      if (seen < t.count) l.add(t);
+    }
+    return l;
   }
   public boolean option(String o) { return options.contains(o); }
   /** The Command deck in play: "BASE" (the base game's), "GMT90" or "GMT75" (the green Generals, Marshals & Tacticians deck). */
@@ -543,7 +567,14 @@ public final class Game {
 
   public static Game replay(Scenario s, List<String> encoded) { return replay(s, encoded, new Random(0)); }
   /** Replays the history into a game that goes on with this Random (seeds it makes for new actions come from it). */
-  public static Game replay(Scenario s, List<String> encoded, Random rng) { return replay(s, encoded, rng, null); }
+  public static Game replay(Scenario s, List<String> encoded, Random rng) {
+    HiddenHands.Opener pub = HiddenHands.publishedIn(encoded);   // hidden hands, published: every card shown
+    if (pub == null) return replay(s, encoded, rng, null);
+    HiddenHands v = new HiddenHands("", "", null); v.opener = pub; v.omniscient = true;
+    return replay(s, encoded, rng, v);
+  }
+  /** Hidden hands: the game's cards have been published into it (the game is over). */
+  public boolean hiddenPublished() { return hh != null && hh.published; }
   /** As replay, with hidden hands seen as view sees them (this computer's own cards; every card once published). */
   static Game replay(Scenario s, List<String> encoded, Random rng, HiddenHands view) {
     Game g = new Game(s, rng); g.hhBefore = view;
@@ -551,8 +582,8 @@ public final class Game {
     return g;
   }
   /** Replays a history with hidden hands seen by this computer (opener: its own cards, or every card once published). */
-  public static Game replayHidden(Scenario s, List<String> encoded, java.util.function.IntFunction<String[]> opener, Side viewer, boolean omniscient) {
-    HiddenHands v = new HiddenHands("", ""); v.opener = opener; v.viewer = viewer; v.omniscient = omniscient;
+  public static Game replayHidden(Scenario s, List<String> encoded, HiddenHands.Opener opener, Side viewer, boolean omniscient) {
+    HiddenHands v = new HiddenHands("", "", null); v.opener = opener; v.viewer = viewer; v.omniscient = omniscient;
     return replay(s, encoded, new Random(0), v);
   }
   /** The hidden-hands view a replay into this game starts with (restore, replayHidden). */
@@ -601,10 +632,30 @@ public final class Game {
   // ------------------------------------------------------------------ public queries
 
   public Decision decision() {
-    if (hh == null || decision == null || hh.seen(decision.cards) == decision.cards) return decision;
+    if (hh == null || decision == null) return decision;
+    boolean filter = hh.tac != null && hh.viewer != null && decision.side == hh.viewer && !hh.omniscient;
+    if (!filter && hh.seen(decision.cards) == decision.cards) return decision;
     Decision d = new Decision(decision.kind, decision.side, decision.msg, decision.prompt);   // hidden hands: this computer's own cards as they are
-    d.hexes.addAll(decision.hexes); d.pieces.addAll(decision.pieces); d.options.addAll(decision.options); d.cards.addAll(hh.seen(decision.cards)); d.max = decision.max; d.canDecline = decision.canDecline;
+    d.hexes.addAll(decision.hexes); d.pieces.addAll(decision.pieces); d.cards.addAll(hh.seen(decision.cards)); d.max = decision.max; d.canDecline = decision.canDecline;
+    if (!filter) d.options.addAll(decision.options);
+    else {   // the Tactician options of the cards this player holds (the rules offer every card a hidden one could be)
+      List<Tactician> mine = hh.seenTac(tacHands.get(hh.viewer));
+      for (String o : decision.options) { Tactician t = HiddenHands.tacNamed(o); if (t == null || mine.contains(t)) d.options.add(o); }
+      if (decision.kind == Kind.IGNORE_FLAGS && !mine.contains(Tactician.HOLD_THE_LINE_LEADER)) {   // beyond the usual flags only with Hold the Line Leader
+        int normal = -1, iw = 0;
+        for (String o : decision.options) { if (o.startsWith("NORMAL:")) normal = Integer.parseInt(o.substring(7)); else if (o.startsWith("IW:")) iw = Integer.parseInt(o.substring(3)); }
+        if (normal >= 0) d.max = Math.min(d.max, normal + iw);
+      }
+    }
     return d;
+  }
+  /** Hidden hands: this player's answer when its own decision offered only Tactician cards it does not hold besides one
+   *  other choice (pass, or go on): that choice, so the player is not asked a question with one answer; else null. */
+  public Action hiddenOnlyChoice() {
+    if (hh == null || hh.tac == null || decision == null || hh.viewer == null || decision.side != hh.viewer || decision.kind != Kind.RESPOND) return null;
+    Decision v = decision();
+    if (v.options.size() != 1 || decision.options.size() <= 1 || !v.hexes.isEmpty()) return null;
+    return new Action(Action.Type.RESPOND, v.options.get(0));
   }
   /** The unit Short Supply was played on, while its baseline hex is chosen (else null). */
   public Integer shortSupplyPiece() { return shortSupplyPiece; }
@@ -735,7 +786,7 @@ public final class Game {
   /** The Courier Rack's slots (EPIC: five), 0 when the format has no rack: the panel shows empty slots too (Mark, 9 Nov 2026). */
   public int rackSlots() { return Epic.on(this) ? Epic.RACK : 0; }
   /** A side's Tactician cards (the UI shows them only to their owner). */
-  public List<Tactician> tacticianHand(Side s) { return Collections.unmodifiableList(tacHands.get(s)); }
+  public List<Tactician> tacticianHand(Side s) { return Collections.unmodifiableList(hh == null ? tacHands.get(s) : hh.seenTac(tacHands.get(s))); }   // (hidden hands: this computer's own cards as they are; the rules read tacHands)
   /** A seat's own Tactician cards (private hands: EPIC 6 and 8 players); the whole side's hand otherwise. */
   public List<Tactician> tacticianHand(Side s, String seat) {
     if (!privateTac() || seat == null) return tacticianHand(s);
@@ -750,6 +801,11 @@ public final class Game {
   boolean removeTac(Side s, Tactician t, String seat) {
     List<Tactician> h = tacHands.get(s); List<String> o = tacOwner.get(s);
     for (int i = 0; i < h.size(); i++) if (h.get(i) == t && (seat == null || seat.equals(o.get(i)))) { h.remove(i); o.remove(i); return true; }
+    if (hh != null && hh.tac != null && !t.isHidden()) {   // hidden hands: a card played must have been shown; this computer's own is shown now
+      Integer k = hh.tac.ownK(t, h);
+      if (k != null) throw new HiddenHands.NeedReveal('T', Collections.singletonList(k), Collections.singletonList(s), "played");
+      throw err("err.notLegalNow");
+    }
     return false;
   }
   boolean seatHoldsTac(Side s, Tactician t, String seat) {
@@ -1411,6 +1467,11 @@ public final class Game {
       for (int i = 2; i < a.args.size(); i++) { String o = a.arg(i); need(UPGRADABLE.contains(o), "err.notLegalNow"); if (options.add(o)) add.add(o); }
       log("log.rulesUpgraded", add.size()); return;
     }
+    if (a.type == Action.Type.SETTING && "ALL".equals(a.arg(0)) && HiddenHands.PUBLISH.equals(a.arg(1))) {   // hidden hands: the game over, every card published
+      need(hh != null && phase == Phase.OVER, "err.notLegalNow");
+      if (hh.published) return;   // (both computers may record it)
+      hh.publish(this, a.arg(2)); log("log.handsPublished"); return;
+    }
     if (a.type == Action.Type.SETTING && "ALL".equals(a.arg(0)) && "DICE".equals(a.arg(1))) {   // the game registered with the dice service mid-game
       need(diceGame() == null && a.arg(2) != null && a.arg(2).matches("[0-9a-f]{8,64}"), "err.notLegalNow");
       options.add("DICE:" + a.arg(2)); log("log.diceFromHere"); return;
@@ -1530,8 +1591,9 @@ public final class Game {
     if (gmtDeck()) log("log.deckGmt", deckName().equals("GMT75") ? 75 : 90);
     solo = Solo.of(this);
     if (option(HiddenHands.OPTION) && hh == null) {   // hidden hands: the service deals from here on
-      need(diceGame() != null && HiddenHands.supported(this), "err.notLegalNow");
-      hh = new HiddenHands(Fair.SERVICE_MODULE, diceGame()); hh.keep(hhBefore); hh.begin(this, current);
+      String tg = null; for (String o : options) if (o.startsWith(HiddenHands.TAC_OPTION + ":")) tg = o.substring(HiddenHands.TAC_OPTION.length() + 1);
+      need(diceGame() != null && HiddenHands.supported(this) && (tg != null) == HiddenHands.tactician(this), "err.notLegalNow");
+      hh = new HiddenHands(Fair.SERVICE_MODULE, diceGame(), tg); hh.keep(hhBefore); hh.begin(this, current);
     }
     // MR_FIRST (Mark, 17 Nov 2026, Czarnowo [t1.1.1]: "should not deal Russian cards until Mother Russia is completed.
     // Nor allow any cards to be played"): in a plain two-player game with a Mother Russia roll, the hands are dealt once it is done
@@ -1570,7 +1632,7 @@ public final class Game {
           continue;
         }
         if (dealDeferred) continue;   // with the Command cards, once Mother Russia is done (MR_FIRST, DEAL_LAST)
-        for (int i = 0; i < n; i++) drawTactician(s);
+        for (int i = 0; i < n; i++) drawTactician(s, "CIC", n - i);
         log("log.tacticianDeal", s, n);
       }
     }
@@ -1622,7 +1684,7 @@ public final class Game {
     if (gmtDeck()) for (Side s : Side.values()) {
       if (TwoBoards.four(this) || GrandBattle.on(this) || privateTac()) continue;   // divided among the seats at the start, with the counters
       int n = TwoBoards.small(this) ? TwoBoards.tactician(this, s, -1) : scenario.tactician.getOrDefault(s, 0);
-      for (int i = 0; i < n; i++) drawTactician(s);
+      for (int i = 0; i < n; i++) drawTactician(s, "CIC", n - i);
       log("log.tacticianDeal", s, n);
     }
   }
@@ -1857,7 +1919,7 @@ public final class Game {
       else {
         for (Side s : Side.values()) { int n = dealSize(s); for (int i = 0; i < n; i++) hands.get(s).add(drawCard(s, n - i)); log("log.handsDealt", s, hands.get(s).size()); }
         SpecialRules.openingCard(this);
-        if (gmtDeck()) for (Side s : Side.values()) { int n = scenario.tactician.getOrDefault(s, 0); for (int i = 0; i < n; i++) drawTactician(s); log("log.tacticianDeal", s, n); }
+        if (gmtDeck()) for (Side s : Side.values()) { int n = scenario.tactician.getOrDefault(s, 0); for (int i = 0; i < n; i++) drawTactician(s, "CIC", n - i); log("log.tacticianDeal", s, n); }
       }
     }
     if (dealLast && dealChecks(3)) return;   // DEAL_LAST: the discards after the deal
@@ -1885,9 +1947,17 @@ public final class Game {
 
   /** Draw one Tactician card into a side's hand (the discards are reshuffled when the deck runs out). */
   void drawTactician(Side s) { drawTactician(s, "CIC"); }
-  void drawTactician(Side s, String seat) {
-    if (tacDeck.isEmpty()) { tacDeck.addAll(tacDiscard); tacDiscard.clear(); }
+  /** The Tactician discards go back into the deck (hidden hands: back to the service's deck first). */
+  void reshuffleTac() { if (hh != null && hh.tac != null) hh.reshuffleTac(this); tacDeck.addAll(tacDiscard); tacDiscard.clear(); }
+  void drawTactician(Side s, String seat) { drawTactician(s, seat, 1); }
+  /** want: the draws this side makes together here (hidden hands: one deal for them all). */
+  void drawTactician(Side s, String seat, int want) {
+    if (tacDeck.isEmpty()) reshuffleTac();
     if (tacDeck.isEmpty()) return;
+    if (hh != null && hh.tac != null) {   // hidden hands: the service picks the card (the deck here only counts)
+      Tactician t = hh.drawTac(s, Math.min(want, tacDeck.size()));
+      tacDeck.remove(tacDeck.size() - 1); addTac(s, t, seat); return;
+    }
     int ti = -1; if ((steerTac != null || steerTacFor != null) && !recordedLeft()) { Tactician w = steerTacFor != null ? steerTacFor.apply(s) : steerTac.get(); if (w != null) ti = tacDeck.indexOf(w); }
     addTac(s, tacDeck.remove(ti >= 0 ? steered(tacDeck.size(), ti) : rand(tacDeck.size())), seat);
   }
@@ -2099,7 +2169,7 @@ public final class Game {
       tacEndDone = true; procs.clear(); phase = Phase.END;
       // REVIEW_1118 (Exp 5 pp. 8-9, Capable Tactician): after Élan the Tactician decks are reshuffled before the player
       // draws, so the end-of-turn cards (Capable Tactician) see empty discards; the Command decks reshuffle below as before
-      if (option(REVIEW_1118) && played != null && endCard() == Card.ELAN && gmtDeck()) { tacDeck.addAll(tacDiscard); tacDiscard.clear(); marks.put("ELANTAC:" + turn, 1); }
+      if (option(REVIEW_1118) && played != null && endCard() == Card.ELAN && gmtDeck()) { reshuffleTac(); marks.put("ELANTAC:" + turn, 1); }
       if (Tactics.open(this, Tactics.Window.END_TURN, active)) { pendingAfterWindow = 3; endHeld = true; return; }   // (its "Draw and end turn" is the END_CONFIRM press)
     }
     if (option(END_CONFIRM) && !endHeld && !catchUp && phase != Phase.OVER) { Proc p = new HoldEndProc(); procs.clear(); push(p); decision = p.run(this); return; }
@@ -2131,7 +2201,7 @@ public final class Game {
         if (Solo.cdg(this)) solo.reshuffleFaceDown(this);   // CDG: the face-down cards on the displays go back too
         reshuffleDiscards("log.elanReshuffle");
         if (Solo.cdg(this)) solo.fillAfterReshuffle(this);
-        if (gmtDeck() && !marks.containsKey("ELANTAC:" + turn)) { tacDeck.addAll(tacDiscard); tacDiscard.clear(); }   // (REVIEW_1118: done before the end-of-turn cards)
+        if (gmtDeck() && !marks.containsKey("ELANTAC:" + turn)) reshuffleTac();   // (REVIEW_1118: done before the end-of-turn cards)
       }
       SpecialRules.tacExchangeDraw(this);   // MB02: after any reshuffle, before the draws
       if (gmtDeck()) { tacticianDraws(); Inspired.afterDraws(this); }

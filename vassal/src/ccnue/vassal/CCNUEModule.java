@@ -3673,8 +3673,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (game.hiddenHands() || start.args.contains(HiddenHands.OPTION)) {   // hidden hands: the opening deal from the service
       try { game.applyRecorded(start); }
       catch (HiddenHands.Need n) {
-        String gid = null; for (String o : start.args) if (o.startsWith("DICE:")) gid = o.substring(5);
-        hidden.resolve(game, gid, start, n, () -> { try { startWith(start); } catch (IllegalArgumentException ex) { refusedLater(ex); } }, ex -> panelFlash(I18n.t("ui.hidden.serviceDown", FairPlayRefusals.why(ex))));
+        hidden.resolve(game, start, n, () -> { try { startWith(start); } catch (IllegalArgumentException ex) { refusedLater(ex); } }, ex -> panelFlash(I18n.t("ui.hidden.serviceDown", FairPlayRefusals.why(ex))));
         return;
       }
     } else
@@ -4328,7 +4327,18 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public Game game() { return game; }
   /** Hidden hands: this computer's seat, key and own cards (HiddenPlay). */
   final HiddenPlay hidden = new HiddenPlay(this);
-  @Override public void beforeRefresh() { if (game != null && game.hiddenHands()) hidden.attach(game, mySide()); }
+  @Override public void beforeRefresh() {
+    if (game == null || !game.hiddenHands()) return;
+    hidden.attach(game, mySide());
+    // hidden hands: a question asked only because a hidden card could be one that fits, when this player holds none
+    // that does, is answered at once with its one other choice (the pause itself tells the opponent nothing)
+    Action only = game.hiddenOnlyChoice();
+    if (only != null && onlyAt != game.historySize() && !serviceBusy) {
+      onlyAt = game.historySize();
+      SwingUtilities.invokeLater(() -> { if (game.hiddenOnlyChoice() != null && !serviceBusy) try { actLocal(only); } catch (IllegalArgumentException ex) { refusedLater(ex); } });
+    }
+  }
+  private int onlyAt = -1;
 
   /** The engine side this client plays, or null for solo/hot-seat (both) or observer. */
   /** {side, seats} this computer's player holds now, for the results timeline: "*" a whole side (a two-player game);
@@ -4764,8 +4774,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (game.hiddenHands()) {   // hidden hands: own cards named are shown; what the service must do first is asked, then the action is made again
       hidden.attach(game, mySide());
       HiddenHands.prepare(game, a);
-      try { game.apply(a); }
-      catch (HiddenHands.Need n) { hidden.resolve(game, game.hiddenGame(), a, n, () -> { try { actLocal(a); } catch (IllegalArgumentException ex) { refusedLater(ex); } }, ex -> panelFlash(I18n.t("ui.hidden.serviceDown", FairPlayRefusals.why(ex)))); return; }
+      try {
+        Game c = game.quickCopy();   // what the action needs, found on a quick copy where there is one (no replay of the real game)
+        if (c != null) { try { c.applyRecorded(Action.decode(a.encode())); } catch (HiddenHands.Need n) { throw n; } catch (RuntimeException e) { /* the real game decides */ } }
+        game.apply(a);
+      }
+      catch (HiddenHands.Need n) { hidden.resolve(game, a, n, () -> { try { actLocal(a); } catch (IllegalArgumentException ex) { refusedLater(ex); } }, ex -> panelFlash(I18n.t("ui.hidden.serviceDown", FairPlayRefusals.why(ex)))); return; }
     } else
     game.apply(a); // throws if illegal; on success a carries its recorded dice/draws
     clearRedo();   // a new action: what was undone can't be redone

@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "À gauche (gauchers)",
  "log.src.hand": "la main",
  "log.src.rack": "le présentoir des courriers",
+ "log.handsPublished": "La partie est terminée : toutes les cartes des deux mains sont révélées.",
  "ui.window.menu": "Fenêtre",
  "ui.window.none": "Aucune fenêtre ouverte",
  "ui.askNb.menu": "Demander à l'IA",

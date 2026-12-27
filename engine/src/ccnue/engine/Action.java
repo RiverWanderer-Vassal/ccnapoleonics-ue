@@ -30,10 +30,14 @@ public final class Action {
   /** This application drew random numbers (from the seed). */
   boolean drew;
   private ccue.engine.Draws draws;
-  /** Hidden hands (HiddenHands): the service's deals made for this action ("d!seat!slots!sig"), the hidden cards it
-   *  reveals ("k!card!salt") and the played cards it gave back to the service's deck for a reshuffle ("k,k,..."). Carried
-   *  after the seed as {@code |~HD..}, {@code |~HR..} and {@code |~HB..}; not part of core(), which the deals are bound to. */
-  final List<String> hdeals = new ArrayList<>(), hreveals = new ArrayList<>(); String hback;
+  /** Hidden hands (HiddenHands): for each pile (H the Command cards, T the Tactician cards) the service's deals made for
+   *  this action ("d!seat!slots!sig"), the hidden cards it reveals ("k!card!salt") and the played cards it gave back to
+   *  the service's deck for a reshuffle ("k,k,.."). Carried after the seed as {@code |~HD..}, {@code |~HR..},
+   *  {@code |~HB..} (and {@code |~TD..} ...); not part of core(), which the deals are bound to. */
+  final TreeMap<Character, List<String>> hdeals = new TreeMap<>(), hreveals = new TreeMap<>();
+  final TreeMap<Character, String> hback = new TreeMap<>();
+  /** The piles' tags, in the order their parts are written. */
+  static final char[] PILES = { 'H', 'T' };
 
   public Action(Type t, String... a) { type = t; args = new ArrayList<>(Arrays.asList(a)); rolls = new ArrayList<>(); }
   private Action(Type t, List<String> a, List<Integer> r) { type = t; args = a; rolls = r; }
@@ -43,24 +47,32 @@ public final class Action {
 
   public String encode() {
     String w = ccue.engine.Wire.encode(type.name(), args, rolls, seed, prov, proof);
-    if (hdeals.isEmpty() && hreveals.isEmpty() && hback == null) return w;
+    if (!hiddenParts()) return w;
     StringBuilder b = new StringBuilder(w);
-    for (String d : hdeals) b.append("|~HD").append(d);
-    for (String r : hreveals) b.append("|~HR").append(r);
-    if (hback != null) b.append("|~HB").append(hback);
+    for (char p : PILES) {
+      for (String d : hdeals.getOrDefault(p, Collections.emptyList())) b.append("|~").append(p).append('D').append(d);
+      for (String r : hreveals.getOrDefault(p, Collections.emptyList())) b.append("|~").append(p).append('R').append(r);
+      if (hback.containsKey(p)) b.append("|~").append(p).append('B').append(hback.get(p));
+    }
     return b.toString();
   }
   /** Hidden hands: this action carries deals, reveals or cards given back. */
-  public boolean hiddenParts() { return !hdeals.isEmpty() || !hreveals.isEmpty() || hback != null; }
-  public List<String> hiddenDeals() { return Collections.unmodifiableList(hdeals); }
-  public List<String> hiddenReveals() { return Collections.unmodifiableList(hreveals); }
-  public String hiddenBack() { return hback; }
+  public boolean hiddenParts() { return !hdeals.isEmpty() || !hreveals.isEmpty() || !hback.isEmpty(); }
+  public List<String> hiddenDeals() { return hiddenDeals('H'); }
+  public List<String> hiddenReveals() { return hiddenReveals('H'); }
+  public String hiddenBack() { return hiddenBack('H'); }
+  public List<String> hiddenDeals(char pile) { return Collections.unmodifiableList(hdeals.getOrDefault(pile, Collections.emptyList())); }
+  public List<String> hiddenReveals(char pile) { return Collections.unmodifiableList(hreveals.getOrDefault(pile, Collections.emptyList())); }
+  public String hiddenBack(char pile) { return hback.get(pile); }
   /** Adds a deal the service made for this action (HiddenHands.dealText). */
-  public Action withDeal(String d) { hdeals.add(d); return this; }
+  public Action withDeal(String d) { return withDeal('H', d); }
+  public Action withDeal(char pile, String d) { hdeals.computeIfAbsent(pile, x -> new ArrayList<>()).add(d); return this; }
   /** Adds a revealed hidden card (HiddenHands.revealText). */
-  public Action withReveal(String r) { if (!hreveals.contains(r)) hreveals.add(r); return this; }
+  public Action withReveal(String r) { return withReveal('H', r); }
+  public Action withReveal(char pile, String r) { List<String> l = hreveals.computeIfAbsent(pile, x -> new ArrayList<>()); if (!l.contains(r)) l.add(r); return this; }
   /** Records the cards given back to the service's deck (their k, comma-separated). */
-  public Action withBack(String ks) { hback = ks; return this; }
+  public Action withBack(String ks) { return withBack('H', ks); }
+  public Action withBack(char pile, String ks) { hback.put(pile, ks); return this; }
   /** The action itself, without its randomness (what a secure seed is bound to). */
   public String core() { return ccue.engine.Wire.core(type.name(), args); }
   public String seed() { return seed; }
@@ -79,19 +91,26 @@ public final class Action {
   /** The next random number below n from the seed (core's Draws: SHA-256 in counter mode, without bias). */
   int next(int n) { if (draws == null) draws = new ccue.engine.Draws(seed); return draws.next(n); }
   public static Action decode(String s) {
-    List<String> hd = new ArrayList<>(), hr = new ArrayList<>(); String hb = null;
-    int at = s.indexOf("|~H");
+    Action h = new Action(Type.CONCEDE);   // (holds the hidden parts while the rest is read)
+    int at = -1;
+    for (char p : PILES) { int i = s.indexOf("|~" + p); if (i >= 0 && i + 3 < s.length() && "DRB".indexOf(s.charAt(i + 3)) >= 0 && (at < 0 || i < at)) at = i; }
     if (at >= 0) {   // hidden hands' parts come last
       for (String p : s.substring(at + 1).split("\\|")) {
-        if (p.startsWith("~HD")) hd.add(p.substring(3)); else if (p.startsWith("~HR")) hr.add(p.substring(3)); else if (p.startsWith("~HB")) hb = p.substring(3);
-        else throw new IllegalArgumentException("bad action: " + s);
+        if (p.length() < 3 || p.charAt(0) != '~' || new String(PILES).indexOf(p.charAt(1)) < 0) throw new IllegalArgumentException("bad action: " + s);
+        char pile = p.charAt(1); String v = p.substring(3);
+        switch (p.charAt(2)) {
+          case 'D': h.withDeal(pile, v); break;
+          case 'R': h.withReveal(pile, v); break;
+          case 'B': h.withBack(pile, v); break;
+          default: throw new IllegalArgumentException("bad action: " + s);
+        }
       }
       s = s.substring(0, at);
     }
     ccue.engine.Wire.Parts w = ccue.engine.Wire.decode(s);
     Action x = new Action(Type.valueOf(w.type), w.args, w.rolls);
     if (w.seed != null) x.withSeed(w.prov, w.seed, w.proof);
-    x.hdeals.addAll(hd); x.hreveals.addAll(hr); x.hback = hb;
+    x.hdeals.putAll(h.hdeals); x.hreveals.putAll(h.hreveals); x.hback.putAll(h.hback);
     return x;
   }
   /** A copy without recorded randomness (for re-validation). */

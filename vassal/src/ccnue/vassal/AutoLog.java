@@ -213,7 +213,8 @@ final class AutoLog {
     GameModule gm = GameModule.getGameModule(); if (gm == null || current == null) return;
     BasicLogger bl = gm.getBasicLogger();
     ccnue.engine.Game g = game.get();
-    boolean over = g != null && g.phase() == ccnue.engine.Game.Phase.OVER;
+    // (hidden hands: the end-of-game exports wait for the published cards, recorded in the game once both seats agree)
+    boolean over = g != null && g.phase() == ccnue.engine.Game.Phase.OVER && (!g.hiddenHands() || g.hiddenPublished());
     final File f = current;
     Runnable after = () -> { if (over) { scrub(f); v5(g, f); v4(g, f); battleLog(g, f); } };
     try {

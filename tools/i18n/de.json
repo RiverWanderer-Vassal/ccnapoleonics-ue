@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "Links (für Linkshänder)",
  "log.src.hand": "der Hand",
  "log.src.rack": "der Kurierleiste",
+ "log.handsPublished": "Das Spiel ist vorbei: alle Karten beider Hände werden gezeigt.",
  "ui.window.menu": "Fenster",
  "ui.window.none": "Keine Fenster offen",
  "ui.askNb.menu": "KI fragen",

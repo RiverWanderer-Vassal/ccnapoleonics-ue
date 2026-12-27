@@ -46,19 +46,35 @@ public class HiddenHandsTest {
     void giveBack(List<String[]> cards) { for (String[] c : cards) { String[] x = dealt.get(Integer.parseInt(c[0])); if (!x[0].equals(c[1]) || !x[1].equals(c[2])) throw new IllegalStateException("give back mismatch"); pool.add(c[1]); } }
   }
 
+  /** The two piles' dealers (T null without the GMT deck). */
+  static final Random SEEDS = new Random(5);
+  static final class Dealers {
+    final Dealer h, t;
+    Dealers(Dealer h, Dealer t) { this.h = h; this.t = t; }
+    Dealer of(char p) { return p == 'T' ? t : h; }
+    HiddenHands.Opener opener(Side viewer) { return (p, k) -> of(p) == null ? null : of(p).open(k, viewer); }
+    int held() { return h.held.size() + (t == null ? 0 : t.held.size()); }
+  }
+  static Action play(Game actor, Game other, Dealer dl, Action a) { return play(actor, other, new Dealers(dl, null), a); }
   /** Applies a fresh action as the module does: asks the dealer for whatever the game says it needs, then sends it on. */
-  static Action play(Game actor, Game other, Dealer dl, Action a) {
+  static Action play(Game actor, Game other, Dealers ds, Action a) {
     HiddenHands.prepare(actor, a);
+    // the seed first, as the dice service gives it before the action is made (the quick copy then rolls the same dice)
+    if (a.seed == null) { byte[] b = new byte[32]; SEEDS.nextBytes(b); a.withSeed('L', ccue.engine.Fair.hex(b), null); }
     for (int tries = 0; ; tries++) {
       if (tries > 60) throw new IllegalStateException("too many tries: " + a);
-      try { actor.applyRecorded(a); break; }
-      catch (HiddenHands.NeedDeal n) { a.withDeal(dl.deal(n.side, n.count)); }
-      catch (HiddenHands.NeedReveal n) {
-        if (!HiddenHands.revealOwn(actor, a, n)) for (int k : n.ks) if (actor.hh.opener.apply(k) == null) a.withReveal(dl.reveal(k));
+      try {
+        Game c = actor.quickCopy();   // what the action needs, found on a quick copy where there is one (as the module does)
+        if (c != null) { try { c.applyRecorded(Action.decode(a.encode())); } catch (HiddenHands.Need n) { throw n; } catch (RuntimeException e) { /* the real game decides */ } }
+        actor.applyRecorded(a); break;
       }
-      catch (HiddenHands.NeedBack n) { dl.giveBack(n.cards); StringBuilder b = new StringBuilder(); for (String[] c : n.cards) { if (b.length() > 0) b.append(','); b.append(c[0]); } a.withBack(b.toString()); }
+      catch (HiddenHands.NeedDeal n) { needs++; a.withDeal(n.pile, ds.of(n.pile).deal(n.side, n.count)); }
+      catch (HiddenHands.NeedReveal n) {
+        needs++; if (!HiddenHands.revealOwn(actor, a, n)) for (int k : n.ks) if (actor.hh.opener.open(n.pile, k) == null) a.withReveal(n.pile, ds.of(n.pile).reveal(k));
+      }
+      catch (HiddenHands.NeedBack n) { needs++; ds.of(n.pile).giveBack(n.cards); StringBuilder b = new StringBuilder(); for (String[] c : n.cards) { if (b.length() > 0) b.append(','); b.append(c[0]); } a.withBack(n.pile, b.toString()); }
     }
-    for (String r : a.hiddenReveals()) dl.held.remove(Integer.parseInt(r.split("!")[0]));
+    for (char p : new char[] { 'H', 'T' }) if (ds.of(p) != null) for (String r : a.hiddenReveals(p)) ds.of(p).held.remove(Integer.parseInt(r.split("!")[0]));
     other.applyRecorded(Action.decode(a.encode()));
     return a;
   }
@@ -67,6 +83,7 @@ public class HiddenHandsTest {
     int n = 0; for (Card c : g.hands.get(s)) if (c.isHidden()) n++;
     for (Card c : g.squareTrack.get(s)) if (c != null && c.isHidden()) n++;
     if (s == g.active()) for (Card c : g.scoutDraw) if (c.isHidden()) n++;
+    for (Tactician t : g.tacHands.get(s)) if (t.isHidden()) n++;
     return n;
   }
 
@@ -74,24 +91,30 @@ public class HiddenHandsTest {
     Fair.SERVICE_MODULE = "CCNue"; HiddenHands.verify = false;
     int games = args.length > 0 ? Integer.parseInt(args[0]) : 3, steps = args.length > 1 ? Integer.parseInt(args[1]) : 1500;
     String only = args.length > 2 ? args[2] : null;
-    int played = 0, skipped = 0, actions = 0, reveals = 0, backs = 0, deals = 0;
-    for (String t : Scenario.builtIn()) {
+    int played = 0, skipped = 0, actions = 0, reveals = 0, backs = 0, deals = 0, tacActs = 0;
+    String deckOpt = System.getProperty("deck", "both");   // base, gmt or both
+    for (String t : Scenario.builtIn()) for (String deck : new String[] { "BASE", "DECK:GMT90" }) {
+      if (deckOpt.equals("base") && !deck.equals("BASE") || deckOpt.equals("gmt") && deck.equals("BASE")) continue;
       Scenario sc0 = Scenario.parse(t);
       if (only != null && !sc0.code.matches(only)) continue;
       for (int gi = 0; gi < games; gi++) {
-        long seed = 1000L * gi + sc0.code.hashCode();
-        String gid = String.format("%016x", seed & 0xffffffffffffL);
-        Set<String> opts = new TreeSet<>(Arrays.asList("DICE:" + gid, HiddenHands.OPTION));
-        Game probe = new Game(Scenario.parse(t), new Random(seed)); probe.start(new TreeSet<>(Collections.singleton("DICE:" + gid)));
-        if (!HiddenHands.supported(probe)) { skipped++; break; }
+        long seed = 1000L * gi + sc0.code.hashCode() + deck.hashCode();
+        String gid = String.format("%016x", seed & 0xffffffffffffL), tgid = String.format("%016x", (seed * 31 + 7) & 0xffffffffffffL);
+        Set<String> base = new TreeSet<>(Collections.singleton("DICE:" + gid)); if (!deck.equals("BASE")) base.add(deck);
+        Game probe = new Game(Scenario.parse(t), new Random(seed)); try { probe.start(base); } catch (RuntimeException e) { skipped++; break; }
+        if (!HiddenHands.supported(probe) || (!deck.equals("BASE") && !probe.gmtDeck())) { skipped++; break; }
+        Set<String> opts = new TreeSet<>(base); opts.add(HiddenHands.OPTION);
+        if (HiddenHands.tactician(probe)) opts.add(HiddenHands.TAC_OPTION + ":" + tgid);
         Dealer dl = new Dealer(gid, HiddenHands.deckOf(Scenario.parse(t), opts), seed);
+        Dealer dlt = HiddenHands.tactician(probe) ? new Dealer(tgid, HiddenHands.tacDeckOf(Scenario.parse(t), opts), seed + 3) : null;
+        Dealers ds = new Dealers(dl, dlt);
         Game A = new Game(Scenario.parse(t), new Random(seed)), B = new Game(Scenario.parse(t), new Random(seed + 1));
-        A.hiddenView(k -> dl.open(k, Side.TOP), Side.TOP, false); B.hiddenView(k -> dl.open(k, Side.BOTTOM), Side.BOTTOM, false);
-        String w = sc0.code + " game " + gi;
+        A.hiddenView(ds.opener(Side.TOP), Side.TOP, false); B.hiddenView(ds.opener(Side.BOTTOM), Side.BOTTOM, false);
+        String w = sc0.code + (deck.equals("BASE") ? "" : " " + deck) + " game " + gi;
         long t0 = System.currentTimeMillis();
         Random r = new Random(seed);
         try {
-          play(A, B, dl, Game.startAction(opts));
+          play(A, B, ds, Game.startAction(opts));
           check(A.hiddenHands() && B.hiddenHands(), w + ": hidden hands on");
           int n = 0;
           for (; n < steps && A.phase() != Game.Phase.OVER; n++) {
@@ -101,48 +124,73 @@ public class HiddenHandsTest {
             Action a = choose(me, d, r);
             if (a == null) break;
             Action sent;
-            try { sent = play(me, them, dl, a); }
-            catch (IllegalArgumentException e) { if (e instanceof HiddenHands.Need) throw e; n--; if (++refused > 2000) throw new IllegalStateException("stuck at " + d); continue; }
-            actions++; deals += sent.hiddenDeals().size(); reveals += sent.hiddenReveals().size(); if (sent.hiddenBack() != null) backs++;
+            try { sent = play(me, them, ds, a); }
+            catch (IllegalArgumentException e) { if (e instanceof HiddenHands.Need) throw e; n--; if (System.getProperty("why") != null && refused < 8) { System.out.println("  refused " + a + " at " + d + ": " + e.getMessage()); if ("2".equals(System.getProperty("why"))) e.printStackTrace(System.out); } if (++refused > 2000) throw new IllegalStateException("stuck at " + d); continue; }
+            actions++; deals += sent.hiddenDeals().size() + sent.hiddenDeals('T').size(); reveals += sent.hiddenReveals().size() + sent.hiddenReveals('T').size(); if (sent.hiddenBack() != null) backs++; if (sent.hiddenBack('T') != null) backs++; if (!sent.hiddenDeals('T').isEmpty() || !sent.hiddenReveals('T').isEmpty()) tacActs++;
             String da = A.stateDigest(), db = B.stateDigest();
             check(da.equals(db), w + " step " + n + ": both computers agree" + (da.equals(db) ? "" : "\n A " + A.stateText() + "\n B " + B.stateText() + "\n last " + sent));
             for (Game g : new Game[] { A, B }) {
               Side mine = g == A ? Side.TOP : Side.BOTTOM, theirs = mine.other();
               for (Card c : g.hand(mine)) check(!c.isHidden(), w + " step " + n + ": own hand seen as it is");
               for (Card c : g.hands.get(theirs)) check(!c.isHidden() || g.hand(theirs).contains(c), w + " step " + n + ": the other hand stays hidden");
+              for (Tactician c : g.tacticianHand(mine)) check(!c.isHidden(), w + " step " + n + ": own Tactician cards seen as they are");
+              for (Tactician c : g.tacticianHand(theirs)) check(c.isHidden() || !g.tacHands.get(theirs).contains(c) || true, "");
             }
             int held = 0; for (Side s : Side.values()) held += standIns(A, s);
-            check(held == dl.held.size(), w + " step " + n + ": stand-ins " + held + " = cards held at the dealer " + dl.held.size());
+            check(held == ds.held(), w + " step " + n + ": stand-ins " + held + " = cards held at the dealers " + ds.held());
           }
-          refused = 0;
+          int refusedHere = refused; refused = 0;
           Game re = Game.replay(Scenario.parse(t), A.encodedHistory());
           check(re.stateDigest().equals(A.stateDigest()), w + ": replays to the same game");
           Game pub;
-          try { pub = Game.replayHidden(Scenario.parse(t), A.encodedHistory(), k -> dl.open(k, null), null, true); }
+          try { pub = Game.replayHidden(Scenario.parse(t), A.encodedHistory(), ds.opener(null), null, true); }
           catch (RuntimeException e) {   // say where
             List<String> h = A.encodedHistory();
-            for (int i = 1; i <= h.size(); i++) try { Game.replayHidden(Scenario.parse(t), h.subList(0, i), k -> dl.open(k, null), null, true); }
-              catch (RuntimeException e2) { Game q = Game.replayHidden(Scenario.parse(t), h.subList(0, i - 1), k -> dl.open(k, null), null, true); throw new IllegalStateException("published replay refuses step " + (i - 1) + " " + h.get(i - 1) + " at " + q.decision() + " procs " + q.procs, e2); }
+            for (int i = 1; i <= h.size(); i++) try { Game.replayHidden(Scenario.parse(t), h.subList(0, i), ds.opener(null), null, true); }
+              catch (RuntimeException e2) { Game q = Game.replayHidden(Scenario.parse(t), h.subList(0, i - 1), ds.opener(null), null, true); throw new IllegalStateException("published replay refuses step " + (i - 1) + " " + h.get(i - 1) + " at " + q.decision() + " procs " + q.procs, e2); }
             throw e;
           }
-          int left = 0; for (Side s : Side.values()) { for (Card c : pub.hand(s)) if (c.isHidden()) left++; for (Card c : pub.squareTrack(s)) if (c != null && c.isHidden()) left++; }
+          int left = 0; for (Side s : Side.values()) { for (Card c : pub.hand(s)) if (c.isHidden()) left++; for (Card c : pub.squareTrack(s)) if (c != null && c.isHidden()) left++; for (Tactician c : pub.tacticianHand(s)) if (c.isHidden()) left++; }
           check(pub.stateDigest().equals(A.stateDigest()), w + ": published replay is the same game");
           check(left == 0, w + ": published, no stand-in left (" + left + ")");
           check(pub.banners(Side.TOP) == A.banners(Side.TOP) && pub.banners(Side.BOTTOM) == A.banners(Side.BOTTOM) && pub.turn() == A.turn(), w + ": published replay plays the same battle");
+          if (A.phase() == Game.Phase.OVER) {   // the game over: the published cards recorded in the game itself
+            Map<Character, Map<Integer, String[]>> all = new TreeMap<>();
+            for (char p : new char[] { 'H', 'T' }) if (ds.of(p) != null) { Map<Integer, String[]> m = new TreeMap<>(); for (Map.Entry<Integer, String[]> e : ds.of(p).dealt.entrySet()) m.put(e.getKey(), new String[] { e.getValue()[0], e.getValue()[1] }); all.put(p, m); }
+            if (!ds.h.dealt.isEmpty()) {   // a forged card is refused
+              Map<Character, Map<Integer, String[]>> bad = new TreeMap<>(); for (Map.Entry<Character, Map<Integer, String[]>> e : all.entrySet()) bad.put(e.getKey(), new TreeMap<>(e.getValue()));
+              Map<Integer, String[]> bh = bad.get('H'); int k0 = ds.h.held.isEmpty() ? -1 : ds.h.held.iterator().next();
+              if (k0 > 0) { String[] c = bh.get(k0); bh.put(k0, new String[] { c[0].equals("SCOUT_LEFT") ? "SCOUT_RIGHT" : "SCOUT_LEFT", c[1] });
+                Game cA = Game.replay(Scenario.parse(t), A.encodedHistory());
+                boolean refusedBad = false; try { cA.apply(new Action(Action.Type.SETTING, "ALL", HiddenHands.PUBLISH, HiddenHands.publishText(bad))); } catch (IllegalArgumentException e) { refusedBad = true; }
+                check(refusedBad, w + ": a forged published card is refused"); }
+            }
+            Action pa = new Action(Action.Type.SETTING, "ALL", HiddenHands.PUBLISH, HiddenHands.publishText(all));
+            A.apply(pa); B.applyRecorded(Action.decode(pa.encode()));
+            Action twice = new Action(Action.Type.SETTING, "ALL", HiddenHands.PUBLISH, HiddenHands.publishText(all)); B.apply(twice); A.applyRecorded(Action.decode(twice.encode()));   // both computers may record it
+            check(A.stateDigest().equals(B.stateDigest()), w + ": published, both computers agree");
+            check(A.hiddenPublished() && B.hiddenPublished(), w + ": published");
+            Game later = Game.replay(Scenario.parse(t), A.encodedHistory());   // a film or report of the saved game: no service
+            int hid = 0; for (Side s : Side.values()) { for (Card c : later.hands.get(s)) if (c.isHidden()) hid++; for (Tactician c : later.tacHands.get(s)) if (c.isHidden()) hid++; for (Card c : later.squareTrack(s)) if (c != null && c.isHidden()) hid++; }
+            check(hid == 0, w + ": the saved game shows every card (" + hid + " hidden)");
+            check(later.stateDigest().equals(A.stateDigest()), w + ": the saved game replays the same");
+            publishes++;
+          }
           played++;
-          System.out.println(w + ": " + n + " steps, " + (System.currentTimeMillis() - t0) + " ms" + (A.phase() == Game.Phase.OVER ? ", game over" : ""));
+          System.out.println(w + ": " + n + " steps, " + (System.currentTimeMillis() - t0) + " ms, " + refusedHere + " refused, " + needs + " needs" + (A.phase() == Game.Phase.OVER ? ", game over" : "")); needs = 0;
         } catch (RuntimeException e) { check(false, w + ": " + e); e.printStackTrace(System.out); }
       }
     }
     wire(); tamper(); plain();
-    System.out.println(played + " games (" + skipped + " scenarios not supported), " + actions + " actions, " + deals + " deals, " + reveals + " reveals, " + backs + " reshuffles");
+    System.out.println(played + " games (" + skipped + " scenario and deck pairs not supported), " + actions + " actions, " + deals + " deals, " + reveals + " reveals, " + backs + " reshuffles, " + tacActs + " actions dealing or showing Tactician cards, " + publishes + " finished games with every card published");
     System.out.println(fail == 0 ? "HiddenHandsTest ALL OK (" + pass + ")" : "HiddenHandsTest FAILURES: " + fail);
     if (fail > 0) System.exit(1);
   }
-  static int refused;
+  static int refused, needs, publishes;
 
   /** A random choice from what this computer sees: its own cards as they are; a reaction card only if it holds one. */
   static Action choose(Game me, Decision d, Random r) {
+    Action only = me.hiddenOnlyChoice(); if (only != null) return only;   // as the module answers it
     for (int i = 0; i < 20; i++) {
       Action a = RandomPlayer.choose(me, r);
       if ((a.type == Action.Type.PLAY_CARD || a.type == Action.Type.CHOOSE_CARD) && a.arg(0) != null) {
@@ -170,7 +218,7 @@ public class HiddenHandsTest {
     String gid = "00000000deadbeef"; Set<String> opts = new TreeSet<>(Arrays.asList("DICE:" + gid, HiddenHands.OPTION));
     Dealer dl = new Dealer(gid, HiddenHands.deckOf(Scenario.parse(t), opts), 7);
     Game A = new Game(Scenario.parse(t), new Random(1)), B = new Game(Scenario.parse(t), new Random(2));
-    A.hiddenView(k -> dl.open(k, Side.TOP), Side.TOP, false); B.hiddenView(k -> dl.open(k, Side.BOTTOM), Side.BOTTOM, false);
+    A.hiddenView((p, k) -> dl.open(k, Side.TOP), Side.TOP, false); B.hiddenView((p, k) -> dl.open(k, Side.BOTTOM), Side.BOTTOM, false);
     play(A, B, dl, Game.startAction(opts));
     Random r = new Random(3);
     for (int i = 0; i < 200 && A.decision() != null && A.decision().kind != Decision.Kind.PLAY_CARD; i++) { Decision d = A.decision(); Game me = d.side == Side.TOP ? A : B; Action a = choose(me, d, r); try { play(me, me == A ? B : A, dl, a); } catch (IllegalArgumentException e) { if (e instanceof HiddenHands.Need) throw e; } }

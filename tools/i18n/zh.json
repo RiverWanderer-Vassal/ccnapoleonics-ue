@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "左侧（左手习惯）",
  "log.src.hand": "手牌",
  "log.src.rack": "传令架",
+ "log.handsPublished": "游戏结束：双方手牌全部公开。",
  "ui.window.menu": "窗口",
  "ui.window.none": "没有打开的窗口",
  "ui.askNb.menu": "询问 AI",

@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "A sinistra (mancini)",
  "log.src.hand": "mano",
  "log.src.rack": "il Portacarte dei Corrieri",
+ "log.handsPublished": "La partita è finita: tutte le carte di entrambe le mani sono mostrate.",
  "ui.window.menu": "Finestra",
  "ui.window.none": "Nessuna finestra aperta",
  "ui.askNb.menu": "Chiedi all'IA",

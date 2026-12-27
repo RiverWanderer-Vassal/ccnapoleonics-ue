@@ -5,8 +5,13 @@ Next build - Hidden hands
   goes public when it is played, or when a rule shows it (a reshuffle, a random discard). Once the game is over, every
   card is published so replays, films and reports show both hands.
 - On by default; untick "Hidden hands" in the scenario browser for a casual game. Never used against the computer, in
-  solo, hot-seat or lesson games. Not yet with the GMT deck's Tactician cards or Epic and Grand Battle seats (next
-  steps). Games begun with an earlier build carry on as before.
+  solo, hot-seat or lesson games. Not yet with Epic and Grand Battle seats (next step). Games begun with an earlier
+  build carry on as before.
+- With the GMT deck, the Tactician cards are hidden the same way. A Tactician reaction is offered while the other
+  player could hold a card for it, so a pause or an offer tells you nothing about their hand. When you hold no card that
+  fits, the module answers for you at once.
+- At the game's end the published cards are written into the game itself, checked against what was dealt, so the saved
+  game, its log, films, reports and the _v4 and _v5 logs show both hands without asking the dice service again.
 - If the dice service can't be reached when a card must be dealt or shown, nothing is played and the module says so:
   try again in a moment.
 

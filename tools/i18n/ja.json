@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "左側（左利き向け）",
  "log.src.hand": "手札",
  "log.src.rack": "伝令ラック",
+ "log.handsPublished": "ゲーム終了：両者の手札がすべて公開されます。",
  "ui.window.menu": "ウインドウ",
  "ui.window.none": "開いているウインドウはありません",
  "ui.askNb.menu": "AIに質問",
