@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0}: 부사령관이 명령 카드 1장을 뽑습니다.",
  "ui.panel.mcgOn": "{0} → {1}",
  "log.noCardsLeft": "뽑을 명령 카드가 남아 있지 않습니다.",
+ "log.noCardPass": "{0}은(는) 낼 명령 카드가 없어 턴을 넘깁니다.",
  "why.initiative": "자기 지휘관의 주도권 굴림으로 잃은 {0}",
  "prompt.initSabreLoss": "{0}, {1}: 주도권 사브르 — 블록 1개를 잃을 자기 부대를 고르십시오",
  "log.initSabreLoss": "{0}: {1}이(가) 주도권 사브르로 블록 1개를 잃습니다 (남은 {2}).",

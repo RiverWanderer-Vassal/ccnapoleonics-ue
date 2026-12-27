@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0}: podkomendant dobiera kartę rozkazu.",
  "ui.panel.mcgOn": "{0} na: {1}",
  "log.noCardsLeft": "Nie zostały żadne karty rozkazu do dobrania.",
+ "log.noCardPass": "{0} nie ma karty rozkazu do zagrania i pasuje w tej turze.",
  "why.initiative": "{0} utracona przez rzut na inicjatywę własnego dowódcy",
  "prompt.initSabreLoss": "{0}, {1}: szabla inicjatywy — wybierz swoją jednostkę, która traci blok",
  "log.initSabreLoss": "{0}: {1} traci blok przez szablę inicjatywy (pozostało: {2}).",

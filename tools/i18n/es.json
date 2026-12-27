@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0}: el subcomandante roba una carta de mando.",
  "ui.panel.mcgOn": "{0} en el {1}",
  "log.noCardsLeft": "No quedan cartas de mando por robar.",
+ "log.noCardPass": "{0} no tiene carta de mando que jugar y pasa el turno.",
  "why.initiative": "{0} perdida por la tirada de iniciativa de su propio comandante",
  "prompt.initSabreLoss": "{0}, {1}: sable de iniciativa — elige una de tus unidades que pierde un bloque",
  "log.initSabreLoss": "{0}: {1} pierde un bloque por el sable de iniciativa (le quedan {2}).",

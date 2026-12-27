@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0}: underkommandøren trækker et kommandokort.",
  "ui.panel.mcgOn": "{0} på {1}",
  "log.noCardsLeft": "Der er ingen kommandokort tilbage at trække.",
+ "log.noCardPass": "{0} har intet kommandokort at spille og springer turen over.",
  "why.initiative": "{0} tabt ved egen kommandørs initiativslag",
  "prompt.initSabreLoss": "{0}, {1}: initiativsabel — vælg en af dine enheder, der mister en klods",
  "log.initSabreLoss": "{0}: {1} mister en klods ved initiativsablen ({2} tilbage).",

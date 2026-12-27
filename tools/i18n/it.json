@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0}: il sottocomandante pesca una carta Comando.",
  "ui.panel.mcgOn": "{0} sul {1}",
  "log.noCardsLeft": "Non restano carte Comando da pescare.",
+ "log.noCardPass": "{0} non ha carte Comando da giocare e passa il turno.",
  "why.initiative": "{0} persa per il tiro d'iniziativa del proprio comandante",
  "prompt.initSabreLoss": "{0}, {1}: sciabola d'iniziativa — scegli una tua unità che perde un blocco",
  "log.initSabreLoss": "{0}: {1} perde un blocco per la sciabola d'iniziativa (ne restano {2}).",

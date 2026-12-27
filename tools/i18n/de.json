@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0}: der Unterbefehlshaber zieht eine Befehlskarte.",
  "ui.panel.mcgOn": "{0} auf dem {1}",
  "log.noCardsLeft": "Es sind keine Befehlskarten mehr zu ziehen.",
+ "log.noCardPass": "{0} hat keine Befehlskarte zum Ausspielen und setzt den Zug aus.",
  "why.initiative": "{0} durch den Initiativwurf des eigenen Befehlshabers verloren",
  "prompt.initSabreLoss": "{0}, {1}: Initiativ-Säbel — wähle eine deiner Einheiten, die einen Block verliert",
  "log.initSabreLoss": "{0}: {1} verliert durch den Initiativ-Säbel einen Block ({2} übrig).",

@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0} : le sous-commandant pioche une carte de commandement.",
  "ui.panel.mcgOn": "{0} sur le {1}",
  "log.noCardsLeft": "Il ne reste aucune carte de commandement à piocher.",
+ "log.noCardPass": "{0} n'a aucune carte de commandement à jouer et passe son tour.",
  "why.initiative": "{0} perdue par le jet d'initiative de son propre commandant",
  "prompt.initSabreLoss": "{0}, {1} : sabre d'initiative — choisissez une de vos unités qui perd un bloc",
  "log.initSabreLoss": "{0} : {1} perd un bloc au sabre d'initiative (il en reste {2}).",

@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0}：副指挥官抽一张命令卡。",
  "ui.panel.mcgOn": "{0}打在{1}",
  "log.noCardsLeft": "已没有可抽的命令卡。",
+ "log.noCardPass": "{0}没有可打出的命令卡，本回合跳过。",
  "why.initiative": "因本方指挥官的主动骰而损失的{0}",
  "prompt.initSabreLoss": "{0}，{1}：主动骰军刀 — 选择本方一个部队损失一个方块",
  "log.initSabreLoss": "{0}：{1}因主动骰军刀损失一个方块（剩余{2}）。",

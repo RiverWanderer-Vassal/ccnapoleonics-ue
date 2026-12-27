@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0}: the sub-commander draws a Command card.",
  "ui.panel.mcgOn": "{0} on the {1}",
  "log.noCardsLeft": "No Command cards are left to draw.",
+ "log.noCardPass": "{0} has no Command card to play and passes the turn.",
  "why.initiative": "{0} lost to its own commander's initiative roll",
  "prompt.initSabreLoss": "{0}, {1}: initiative Saber — choose one of your units to lose a block",
  "log.initSabreLoss": "{0}: {1} loses a block to the initiative Saber ({2} left).",

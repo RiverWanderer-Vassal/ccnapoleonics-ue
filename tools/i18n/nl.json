@@ -629,6 +629,7 @@
  "log.mcgSubDraw": "{0}: de onderbevelhebber trekt een bevelkaart.",
  "ui.panel.mcgOn": "{0} op het {1}",
  "log.noCardsLeft": "Er zijn geen bevelkaarten meer om te trekken.",
+ "log.noCardPass": "{0} heeft geen bevelkaart om te spelen en slaat de beurt over.",
  "why.initiative": "{0} verloren door de initiatiefworp van de eigen commandant",
  "prompt.initSabreLoss": "{0}, {1}: initiatiefsabel — kies een van je eenheden die een blok verliest",
  "log.initSabreLoss": "{0}: {1} verliest een blok door de initiatiefsabel ({2} over).",

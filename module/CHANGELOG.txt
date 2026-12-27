@@ -1,3 +1,8 @@
+Next build - A side with no card to play
+- When a side has no Command card it may play (in a long first-edition Grand Battle the Corps Commanders can end up
+  holding every card, leaving the Commander in Chief none, with the deck and discards empty), its turn now passes and
+  the log says so. Before, the game waited on a question with no answer. New games.
+
 Next build - Grand Battles first edition: the card a Corps Commander replaces
 - Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
   Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
