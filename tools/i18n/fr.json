@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "Autre face pour: Manque de ravitaillement (Tacticien)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "Autre face pour: Appel des réserves",
  "opt.GB1_CORPS_HAND": "Limite de main des commandants de corps (Grand Battles, 1re édition)",
- "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson) : dans les Grand Battles 1re édition, un commandant de corps ne peut avoir plus de cartes de commandement que la main de départ de son commandant en chef (la taille de main du scénario, sans la carte supplémentaire de Napoléon ; 6 au plus), ses cartes sur le Square Track comprises. À la limite, il pioche quand même, puis défausse jusqu'à la limite avant la fin du tour ; une carte que son commandant en chef vient de lui donner ne peut pas être celle qu'il défausse. Un commandant de corps qui a ce nombre de cartes et ne reçoit pas de carte doit jouer une des siennes. S'applique avec 8 joueurs.",
+ "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson) : dans les Grand Battles 1re édition, un commandant de corps ne peut avoir plus de cartes de commandement que la main de départ de son commandant en chef (la taille de main du scénario, sans la carte supplémentaire de Napoléon ; 6 au plus), ses cartes sur le Square Track comprises. À la limite, il pioche quand même, puis défausse jusqu'à la limite avant la fin du tour. Un commandant de corps qui a ce nombre de cartes et ne reçoit pas de carte doit jouer une des siennes. S'applique avec 8 joueurs.",
  "ui.tour.mode": "Visite du scénario avant une partie",
  "ui.tour.mode.ALWAYS": "Toujours",
  "ui.tour.mode.FIRST": "La première fois que je joue le scénario",

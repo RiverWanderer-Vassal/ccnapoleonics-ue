@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "Andere zijde voor: Bevoorradingstekort (Tacticus)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "Andere zijde voor: Reserves oproepen",
  "opt.GB1_CORPS_HAND": "Handlimiet korpscommandanten (Grand Battles, 1e editie)",
- "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): in Grand Battles 1e editie mag een korpscommandant niet meer bevelkaarten hebben dan de beginhand van zijn opperbevelhebber (de handgrootte van het scenario, zonder Napoleons extra kaart; hoogstens 6), zijn kaarten op de Square Track meegeteld. Op de limiet trekt hij toch en legt dan vóór het einde van de beurt af tot de limiet; een kaart die zijn opperbevelhebber hem net heeft gegeven mag niet de afgelegde zijn. Een korpscommandant die zoveel kaarten heeft en geen kaart krijgt, moet er een van zichzelf spelen. Geldt met 8 spelers.",
+ "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): in Grand Battles 1e editie mag een korpscommandant niet meer bevelkaarten hebben dan de beginhand van zijn opperbevelhebber (de handgrootte van het scenario, zonder Napoleons extra kaart; hoogstens 6), zijn kaarten op de Square Track meegeteld. Op de limiet trekt hij toch en legt dan vóór het einde van de beurt af tot de limiet. Een korpscommandant die zoveel kaarten heeft en geen kaart krijgt, moet er een van zichzelf spelen. Geldt met 8 spelers.",
  "ui.tour.mode": "Rondleiding door het scenario voor een spel",
  "ui.tour.mode.ALWAYS": "Altijd",
  "ui.tour.mode.FIRST": "De eerste keer dat ik het scenario speel",

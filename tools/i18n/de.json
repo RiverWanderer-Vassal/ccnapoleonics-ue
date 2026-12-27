@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "Andere Seite für: Nachschubmangel (Taktiker)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "Andere Seite für: Reserven heranführen",
  "opt.GB1_CORPS_HAND": "Handlimit der Korpskommandeure (Grand Battles, 1. Edition)",
- "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): In Grand Battles der 1. Edition darf ein Korpskommandeur nicht mehr Befehlskarten halten als die Starthand seines Oberbefehlshabers (die Handgröße des Szenarios ohne Napoleons Extrakarte; höchstens 6), seine Karten auf dem Square Track eingerechnet. Am Limit zieht er trotzdem und wirft vor Zugende auf das Limit ab; eine Karte, die ihm sein Oberbefehlshaber gerade gegeben hat, darf nicht die abgeworfene sein. Ein Korpskommandeur, der so viele Karten hält und keine Karte erhält, muss eine eigene spielen. Gilt mit 8 Spielern.",
+ "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): In Grand Battles der 1. Edition darf ein Korpskommandeur nicht mehr Befehlskarten halten als die Starthand seines Oberbefehlshabers (die Handgröße des Szenarios ohne Napoleons Extrakarte; höchstens 6), seine Karten auf dem Square Track eingerechnet. Am Limit zieht er trotzdem und wirft vor Zugende auf das Limit ab. Ein Korpskommandeur, der so viele Karten hält und keine Karte erhält, muss eine eigene spielen. Gilt mit 8 Spielern.",
  "ui.tour.mode": "Szenario-Rundgang vor einer Partie",
  "ui.tour.mode.ALWAYS": "Immer",
  "ui.tour.mode.FIRST": "Wenn ich das Szenario zum ersten Mal spiele",

@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "Other face for: Short Supply (Tactician)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "Other face for: Call Forward Reserves",
  "opt.GB1_CORPS_HAND": "Corps Commander hand limit (Grand Battles, 1st edition)",
- "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): in 1st-edition Grand Battles a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand (the scenario's hand size, not counting Napoleon's extra card; at most 6), his cards on the Square Track included. At the limit he still draws, then discards down to it before the turn ends; a card his Commander in Chief has just given him may not be the one he discards. A Corps Commander who holds that many cards and is given no card must play one of his own. Takes effect with 8 players.",
+ "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): in 1st-edition Grand Battles a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand (the scenario's hand size, not counting Napoleon's extra card; at most 6), his cards on the Square Track included. At the limit he still draws, then discards down to it before the turn ends. A Corps Commander who holds that many cards and is given no card must play one of his own. Takes effect with 8 players.",
  "ui.tour.mode": "Scenario tour before a game",
  "ui.tour.mode.ALWAYS": "Always",
  "ui.tour.mode.FIRST": "The first time I play the scenario",

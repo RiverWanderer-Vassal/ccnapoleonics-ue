@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "Altra faccia per: Rifornimenti scarsi (Tattico)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "Altra faccia per: Chiamare le riserve",
  "opt.GB1_CORPS_HAND": "Limite di mano dei comandanti di corpo (Grand Battles, 1ª edizione)",
- "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): nelle Grand Battles di 1ª edizione un comandante di corpo non può tenere più carte Comando della mano iniziale del suo comandante in capo (la dimensione della mano dello scenario, senza la carta extra di Napoleone; al massimo 6), comprese le sue carte sullo Square Track. Al limite pesca comunque, poi scarta fino al limite prima della fine del turno; una carta che il suo comandante in capo gli ha appena dato non può essere quella scartata. Un comandante di corpo che ha quel numero di carte e non ne riceve una deve giocarne una delle sue. Vale con 8 giocatori.",
+ "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): nelle Grand Battles di 1ª edizione un comandante di corpo non può tenere più carte Comando della mano iniziale del suo comandante in capo (la dimensione della mano dello scenario, senza la carta extra di Napoleone; al massimo 6), comprese le sue carte sullo Square Track. Al limite pesca comunque, poi scarta fino al limite prima della fine del turno. Un comandante di corpo che ha quel numero di carte e non ne riceve una deve giocarne una delle sue. Vale con 8 giocatori.",
  "ui.tour.mode": "Visita dello scenario prima di una partita",
  "ui.tour.mode.ALWAYS": "Sempre",
  "ui.tour.mode.FIRST": "La prima volta che gioco lo scenario",

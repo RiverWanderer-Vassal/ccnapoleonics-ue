@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "別の面を使う：補給不足 (戦術家)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "別の面を使う：予備兵力の招集",
  "opt.GB1_CORPS_HAND": "軍団長の手札上限（Grand Battles第1版）",
- "opt.GB1_CORPS_HAND.tip": "Community（Mark Benson）：Grand Battles第1版では、軍団長が持てる命令カードは総司令官の初期手札（シナリオの手札枚数。ナポレオンの追加カードは含まず、最大6枚）までで、Square Track上の自分のカードも数えます。上限でも引くことはでき、ターン終了までに上限まで捨てます。総司令官から渡されたばかりのカードを捨てることはできません。その枚数を持ち、カードを渡されなかった軍団長は、自分のカードを1枚プレイしなければなりません。8人プレイで有効。",
+ "opt.GB1_CORPS_HAND.tip": "Community（Mark Benson）：Grand Battles第1版では、軍団長が持てる命令カードは総司令官の初期手札（シナリオの手札枚数。ナポレオンの追加カードは含まず、最大6枚）までで、Square Track上の自分のカードも数えます。上限でも引くことはでき、ターン終了までに上限まで捨てます。その枚数を持ち、カードを渡されなかった軍団長は、自分のカードを1枚プレイしなければなりません。8人プレイで有効。",
  "ui.tour.mode": "ゲーム前のシナリオ案内",
  "ui.tour.mode.ALWAYS": "常に",
  "ui.tour.mode.FIRST": "そのシナリオを初めて遊ぶとき",
