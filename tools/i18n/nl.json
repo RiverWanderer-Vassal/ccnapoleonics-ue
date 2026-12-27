@@ -1741,6 +1741,7 @@
  "card.TAKE_COMMAND_LEFT": "Neem het commando – linkerflank",
  "card.TAKE_COMMAND_CENTER": "Neem het commando – centrum",
  "card.TAKE_COMMAND_RIGHT": "Neem het commando – rechterflank",
+ "card.hidden": "Verborgen kaart",
  "log.deckGmt": "Bevelstapel: Generals, Marshals & Tacticians ({0} kaarten), met de tacticusstapel.",
  "log.takeCommand": "{0} (Neem het commando) geeft een bevel aan {1} en de met hem verbonden eenheden.",
  "log.tacticianDeal": "{0} neemt {1|one:# Tacticuskaart|other:# Tacticuskaarten}.",
@@ -4538,6 +4539,8 @@
  "ui.browser.dayN": "Dag {0}: {1}",
  "ui.browser.day12": "Dag 12, Driekoningenavond ({0})",
  "ui.browser.fixedBot": "In deze 12 Days-slag voert Bernabotte altijd de zijde die de slag bevoordeelt, en jij neemt de andere.",
+ "ui.browser.hiddenHands": "Verborgen handen",
+ "ui.browser.hiddenHandsTip": "De dobbelsteendienst deelt de Bevelkaarten uit, zodat geen enkele computer de hand van de andere speler heeft, en ook geen opgeslagen spel of logboek, tot het spel voorbij is. Aan voor spellen tegen een persoon met de dobbelsteendienst; vink het uit voor een ontspannen spel.",
  "ui.first.button": "Begin hier",
  "ui.first.buttonTip": "Nieuw bij Commands & Colors: Napoleonics of bij deze module? Drie korte stappen naar je eerste veldslag.",
  "ui.first.title": "Je eerste veldslag",
@@ -4882,5 +4885,8 @@
  "ui.boxes.noteAlpha": "Bewaard op onze server, dus het volgt je naar elke computer. Tijdens de 12 Days kun je het wijzigen tot het einde van eerste kerstdag (25 december, 23:59); daarna blijft het zo tot Driekoningen. De lessen zijn voor iedereen open.",
   "ui.boxes.textAlpha": "GMT Games vraagt dat in elke partij minstens één speler de dozen bezit die de slag gebruikt. Antwoord alsjeblieft nauwkeurig, zodat dit project binnen GMT's eisen blijft.\n• Met anderen: elke slag is open als jullie samen de dozen ervan hebben.\n• Alleen of tegen Bernabotte: een slag is open als je de dozen ervan hebt.",
  "ui.boxes.noteFixed": "Bewaard op onze server. Tijdens de 12 Days blijft je antwoord zoals het aan het einde van eerste kerstdag was; daarna kun je het weer wijzigen. De lessen zijn voor iedereen open.",
- "ui.boxes.asNew": "Testkopie: deze computer voor de GMT-dozen behandelen als die van een nieuwe speler"
+ "ui.boxes.asNew": "Testkopie: deze computer voor de GMT-dozen behandelen als die van een nieuwe speler",
+ "ui.hidden.claimRefused": "Een andere computer heeft je hand in dit spel al opgeëist, dus je kaarten kunnen hier niet worden getoond.",
+ "ui.hidden.serviceDown": "De dobbelsteendienst, die in dit spel de kaarten uitdeelt, is niet bereikbaar ({0}). Er is niets gespeeld: probeer het zo opnieuw.",
+ "ui.hidden.notUsed": "Verborgen handen worden in dit spel niet gebruikt: de dobbelsteendienst kon de kaarten niet overnemen. Beide handen staan op beide computers, zoals voorheen."
 }

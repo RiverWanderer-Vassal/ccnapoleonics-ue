@@ -59,10 +59,15 @@ final class Setup implements CCNUEModule.SetupHook {
       // the scenario only, never the player's name (privacy notice, cc-ue-core docs/privacy.md, #488)
       String label = CCNUEModule.serviceLabel(g, m.scenarioName);
       CCNUEModule.fairPlayStarted();
+      final boolean hide = HiddenPlay.wanted(g.scenario, o, sides && lvl == null);   // hidden hands (Mark, 22 Nov 2026): on with the service's dice, never against the computer
       new Thread(() -> {
-        String gid = null; Exception err = null;
+        String gid = null; Exception err = null; boolean hidden = false;
         try { gid = DiceService.newGame(label); } catch (Exception e) { err = e; }
-        final String id = gid; final Exception fail = err;
+        if (gid != null && hide) {   // the service deals the Command cards: registered with the deck and both seats
+          Set<String> ho = new TreeSet<>(o); ho.add("DICE:" + gid); ho.add(ccnue.engine.HiddenHands.OPTION);
+          try { HiddenPlay.register(gid, g.scenario, ho); hidden = true; } catch (Exception e) { LOG.info("CCNue: hidden hands not used (" + e + ")"); }
+        }
+        final String id = gid; final Exception fail = err; final boolean hid = hidden;
         SwingUtilities.invokeLater(() -> {
           m.serviceBusy = false;
           LOG.info("CCNue: dice service for the new game: " + (id != null ? "registered" : "not used (" + fail + ")"));
@@ -74,6 +79,7 @@ final class Setup implements CCNUEModule.SetupHook {
             return;
           }
           o.add("DICE:" + id); m.serviceHigh = 0;
+          o.remove(HiddenPlay.NO_OPTION); if (hid) o.add(ccnue.engine.HiddenHands.OPTION); else if (hide) m.panelFlash(I18n.t("ui.hidden.notUsed"));
           m.serviceRoll(Game.startAction(o), o);
         });
       }, "ccnue-dice").start();

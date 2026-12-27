@@ -1741,6 +1741,7 @@
  "card.TAKE_COMMAND_LEFT": "接掌指挥（左翼）",
  "card.TAKE_COMMAND_CENTER": "接掌指挥（中央）",
  "card.TAKE_COMMAND_RIGHT": "接掌指挥（右翼）",
+ "card.hidden": "隐藏的卡牌",
  "log.deckGmt": "命令卡牌堆：Generals, Marshals & Tacticians（{0}张），配战术家卡堆。",
  "log.takeCommand": "{0}（接掌指挥）向{1}及与其相连的部队下令。",
  "log.tacticianDeal": "{0}获得{1|other:#张}战术家卡。",
@@ -4538,6 +4539,8 @@
  "ui.browser.dayN": "第{0}天：{1}",
  "ui.browser.day12": "第12天，第十二夜（{0}）",
  "ui.browser.fixedBot": "在这场 12 Days 战役中，Bernabotte 始终指挥占优的一方，你指挥另一方。",
+ "ui.browser.hiddenHands": "隐藏手牌",
+ "ui.browser.hiddenHandsTip": "由骰子服务发放命令卡，因此在游戏结束前，任何一台电脑、存档或记录中都没有对方的手牌。与真人对战并使用骰子服务时开启；轻松对局可取消勾选。",
  "ui.first.button": "从这里开始",
  "ui.first.buttonTip": "初次接触 Commands & Colors: Napoleonics 或本模块？三个简短步骤带你进入第一场战斗。",
  "ui.first.title": "你的第一场战斗",
@@ -4882,5 +4885,8 @@
  "ui.boxes.noteAlpha": "保存在我们的服务器上，因此在任何电脑上都能延续。12 Days 期间可更改至圣诞节当天结束（12月25日23:59）；之后保持不变直至主显节。课程对所有人开放。",
   "ui.boxes.textAlpha": "GMT Games 要求每局游戏中至少有一名玩家拥有该战役所用的盒装。请如实回答，以使本项目符合 GMT 的要求。\n• 与他人对战：只要你们合起来拥有其盒装，任何战役都开放。\n• 独自或对战 Bernabotte：拥有其盒装的战役开放。",
  "ui.boxes.noteFixed": "保存在我们的服务器上。12 Days 期间，你的答案保持为圣诞节当天结束时的答案；之后可以再次更改。课程对所有人开放。",
- "ui.boxes.asNew": "测试版：在 GMT 盒装方面，将这台电脑视为新玩家的电脑"
+ "ui.boxes.asNew": "测试版：在 GMT 盒装方面，将这台电脑视为新玩家的电脑",
+ "ui.hidden.claimRefused": "另一台电脑已领取你在本局中的手牌，因此无法在此显示你的卡牌。",
+ "ui.hidden.serviceDown": "无法连接本局负责发牌的骰子服务（{0}）。未进行任何操作：请稍后再试。",
+ "ui.hidden.notUsed": "本局未使用隐藏手牌：骰子服务无法接管卡牌。两份手牌仍像以前一样保存在两台电脑上。"
 }

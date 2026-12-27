@@ -1741,6 +1741,7 @@
  "card.TAKE_COMMAND_LEFT": "Tag kommandoen – venstre fløj",
  "card.TAKE_COMMAND_CENTER": "Tag kommandoen – centrum",
  "card.TAKE_COMMAND_RIGHT": "Tag kommandoen – højre fløj",
+ "card.hidden": "Skjult kort",
  "log.deckGmt": "Kommandobunke: Generals, Marshals & Tacticians ({0} kort) med taktikerbunken.",
  "log.takeCommand": "{0} (Tag kommandoen) giver ordre til {1} og de enheder, der er forbundet med ham.",
  "log.tacticianDeal": "{0} tager {1|one:# taktikerkort|other:# taktikerkort}.",
@@ -4538,6 +4539,8 @@
  "ui.browser.dayN": "Dag {0}: {1}",
  "ui.browser.day12": "Dag 12, helligtrekongersaften ({0})",
  "ui.browser.fixedBot": "I dette 12 Days-slag fører Bernabotte altid den side, slaget favoriserer, og du tager den anden.",
+ "ui.browser.hiddenHands": "Skjulte hænder",
+ "ui.browser.hiddenHandsTip": "Terningetjenesten giver Kommandokortene, så ingen computer har den anden spillers hånd, og heller ikke noget gemt spil eller nogen log, før spillet er slut. Til i spil mod en person med terningetjenesten; fjern fluebenet til et uformelt spil.",
  "ui.first.button": "Start her",
  "ui.first.buttonTip": "Ny i Commands & Colors: Napoleonics eller i dette modul? Tre korte trin til dit første slag.",
  "ui.first.title": "Dit første slag",
@@ -4882,5 +4885,8 @@
  "ui.boxes.noteAlpha": "Gemmes på vores server, så det følger dig til enhver computer. I de 12 Days kan du ændre det til udgangen af juledag (25. december, 23:59); derefter står det fast til helligtrekonger. Lektionerne er åbne for alle.",
   "ui.boxes.textAlpha": "GMT Games beder om, at mindst én spiller i hvert spil ejer de æsker, slaget bruger. Svar venligst nøjagtigt, så dette projekt holder sig inden for GMT's krav.\n• Med andre: ethvert slag er åbent, hvis I tilsammen ejer dets æsker.\n• Alene eller mod Bernabotte: et slag er åbent, hvis du ejer dets æsker.",
  "ui.boxes.noteFixed": "Gemmes på vores server. I de 12 Days står dit svar, som det var ved udgangen af juledag; bagefter kan du ændre det igen. Lektionerne er åbne for alle.",
- "ui.boxes.asNew": "Testkopi: behandl denne computer som en ny spillers for GMT-æskerne"
+ "ui.boxes.asNew": "Testkopi: behandl denne computer som en ny spillers for GMT-æskerne",
+ "ui.hidden.claimRefused": "En anden computer har allerede gjort krav på din hånd i dette spil, så dine kort kan ikke vises her.",
+ "ui.hidden.serviceDown": "Terningetjenesten, som giver kortene i dette spil, kunne ikke nås ({0}). Intet blev spillet: prøv igen om lidt.",
+ "ui.hidden.notUsed": "Skjulte hænder bruges ikke i dette spil: terningetjenesten kunne ikke tage kortene. Begge hænder ligger på begge computere som før."
 }

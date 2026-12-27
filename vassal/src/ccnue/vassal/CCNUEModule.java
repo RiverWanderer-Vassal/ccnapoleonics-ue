@@ -3670,6 +3670,14 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   void beginGame(Game g, Set<String> options, boolean tryService) { if (setup != null) setup.beginGame(g, options, tryService); }
   /** Start with a prepared START action (its seed from the dice service). */
   void startWith(Action start) {
+    if (game.hiddenHands() || start.args.contains(HiddenHands.OPTION)) {   // hidden hands: the opening deal from the service
+      try { game.applyRecorded(start); }
+      catch (HiddenHands.Need n) {
+        String gid = null; for (String o : start.args) if (o.startsWith("DICE:")) gid = o.substring(5);
+        hidden.resolve(game, gid, start, n, () -> { try { startWith(start); } catch (IllegalArgumentException ex) { refusedLater(ex); } }, ex -> panelFlash(I18n.t("ui.hidden.serviceDown", FairPlayRefusals.why(ex))));
+        return;
+      }
+    } else
     game.applyRecorded(start);
     afterStart();
   }
@@ -4318,6 +4326,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   // ---------------------------------------------------------------- Controller
 
   @Override public Game game() { return game; }
+  /** Hidden hands: this computer's seat, key and own cards (HiddenPlay). */
+  final HiddenPlay hidden = new HiddenPlay(this);
+  @Override public void beforeRefresh() { if (game != null && game.hiddenHands()) hidden.attach(game, mySide()); }
 
   /** The engine side this client plays, or null for solo/hot-seat (both) or observer. */
   /** {side, seats} this computer's player holds now, for the results timeline: "*" a whole side (a two-player game);
@@ -4582,7 +4593,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   Boolean quickRandom(Action a) {
     Game c = game.quickCopy();
     if (c == null) return null;
-    try { c.applyRecorded(Action.decode(a.core())); return c.lastStepRevealed(); }
+    Action t = Action.decode(a.core());
+    if (c.hiddenHands()) {   // hidden hands: own cards named are shown; a draw or a reshuffle goes to the service
+      HiddenHands.prepare(c, t);
+      try { c.applyRecorded(t); return t.seed() != null; }
+      catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; }
+      catch (HiddenHands.NeedReveal n) { return t.seed() != null; }
+      catch (RuntimeException ex) { return null; }
+    }
+    try { c.applyRecorded(t); return c.lastStepRevealed(); }
     catch (RuntimeException ex) { return null; }
   }
   /** An action being checked on a worker (a full replay): others made meanwhile wait in {@link #queued}. */
@@ -4596,6 +4615,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     final Game at = game; final List<String> h = at.encodedHistory(); final String core = a.core(); final Scenario sc = at.scenario;
     checking = true; if (panel != null) panel.refresh();
     ccue.engine.Workers.run(() -> {
+      if (at.hiddenHands()) {   // hidden hands: replayed as this computer sees it, own cards named shown
+        Game r = Game.replayHidden(sc, h, hidden::opener, mySide(), false); Action t = Action.decode(core); HiddenHands.prepare(r, t);
+        try { r.applyRecorded(t); return t.seed() != null; } catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; } catch (HiddenHands.NeedReveal n) { return t.seed() != null; }
+      }
       Game r = Game.replay(sc, h); r.applyRecorded(Action.decode(core));   // legal? (throws if not)
       return r.lastStepRevealed();
     }, SwingUtilities::invokeLater, random -> {
@@ -4625,7 +4648,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** The rest of {@link #act}, once it is known whether the action rolls or draws. */
   void actChecked(Action a, boolean random) {
     // playing online against a connected opponent: an action that rolls or draws is agreed with the opponent's client
-    if (random && securePlay()) { requestRoll(Action.decode(a.core())); return; }
+    if (random && securePlay() && !game.hiddenHands()) { requestRoll(Action.decode(a.core())); return; }   // (hidden hands: the service, which deals the cards, makes the seed too)
     // the opponent not connected (email, offline): the dice service makes the seed
     if (random && game.diceGame() != null) { serviceRoll(Action.decode(a.core()), null); return; }
     // a game begun solo, now played from one side: register it with the dice service now and secure rolls from here on
@@ -4738,6 +4761,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       if (!preFor(game, mySide())) SwingUtilities.invokeLater(() -> GameModule.getGameModule().warn(I18n.t("ui.v4host.preDone")));
       return;
     }
+    if (game.hiddenHands()) {   // hidden hands: own cards named are shown; what the service must do first is asked, then the action is made again
+      hidden.attach(game, mySide());
+      HiddenHands.prepare(game, a);
+      try { game.apply(a); }
+      catch (HiddenHands.Need n) { hidden.resolve(game, game.hiddenGame(), a, n, () -> { try { actLocal(a); } catch (IllegalArgumentException ex) { refusedLater(ex); } }, ex -> panelFlash(I18n.t("ui.hidden.serviceDown", FairPlayRefusals.why(ex)))); return; }
+    } else
     game.apply(a); // throws if illegal; on success a carries its recorded dice/draws
     clearRedo();   // a new action: what was undone can't be redone
     String sd = d == null || d.side == null ? "" : d.side.name();

@@ -1741,6 +1741,7 @@
  "card.TAKE_COMMAND_LEFT": "Tomar el mando – flanco izquierdo",
  "card.TAKE_COMMAND_CENTER": "Tomar el mando – centro",
  "card.TAKE_COMMAND_RIGHT": "Tomar el mando – flanco derecho",
+ "card.hidden": "Carta oculta",
  "log.deckGmt": "Mazo de mando: Generals, Marshals & Tacticians ({0} cartas), con el mazo de Táctico.",
  "log.takeCommand": "{0} (Tomar el mando) da orden a {1} y a las unidades enlazadas con él.",
  "log.tacticianDeal": "{0} toma {1|one:# carta de Táctico|other:# cartas de Táctico}.",
@@ -4538,6 +4539,8 @@
  "ui.browser.dayN": "Día {0}: {1}",
  "ui.browser.day12": "Día 12, víspera de Reyes ({0})",
  "ui.browser.fixedBot": "En esta batalla de los 12 Days, Bernabotte siempre manda el bando favorecido y usted toma el otro.",
+ "ui.browser.hiddenHands": "Manos ocultas",
+ "ui.browser.hiddenHandsTip": "El servicio de dados reparte las cartas de Mando, así que ningún ordenador tiene la mano del otro jugador, ni ninguna partida guardada ni registro, hasta que termina la partida. Activado en partidas contra una persona con el servicio de dados; desmárcalo para una partida informal.",
  "ui.first.button": "Empieza aquí",
  "ui.first.buttonTip": "¿Nuevo en Commands & Colors: Napoleonics o en este módulo? Tres pasos cortos hasta tu primera batalla.",
  "ui.first.title": "Tu primera batalla",
@@ -4882,5 +4885,8 @@
  "ui.boxes.noteAlpha": "Se guarda en nuestro servidor, así que te acompaña a cualquier ordenador. Durante los 12 Days puedes cambiarlo hasta el final del día de Navidad (25 de diciembre, 23:59); después queda así hasta Reyes. Las lecciones están abiertas a todos.",
   "ui.boxes.textAlpha": "GMT Games pide que al menos un jugador de cada partida tenga las cajas que usa la batalla. Responde con exactitud, para que este proyecto cumpla los requisitos de GMT.\n• Con otros jugadores: cualquier batalla está abierta si, entre todos, tenéis sus cajas.\n• Solo o contra Bernabotte: una batalla está abierta si tienes sus cajas.",
  "ui.boxes.noteFixed": "Se guarda en nuestro servidor. Durante los 12 Days tu respuesta queda como estaba al final del día de Navidad; después podrás cambiarla. Las lecciones están abiertas a todos.",
- "ui.boxes.asNew": "Copia de prueba: tratar este ordenador como el de un jugador nuevo para las cajas de GMT"
+ "ui.boxes.asNew": "Copia de prueba: tratar este ordenador como el de un jugador nuevo para las cajas de GMT",
+ "ui.hidden.claimRefused": "Otro ordenador ya ha reclamado tu mano en esta partida, así que tus cartas no se pueden mostrar aquí.",
+ "ui.hidden.serviceDown": "No se pudo contactar con el servicio de dados, que reparte las cartas en esta partida ({0}). No se ha jugado nada: inténtalo de nuevo en un momento.",
+ "ui.hidden.notUsed": "Las manos ocultas no se usan en esta partida: el servicio de dados no pudo hacerse cargo de las cartas. Ambas manos están en ambos ordenadores, como antes."
 }

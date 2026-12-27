@@ -1741,6 +1741,7 @@
  "card.TAKE_COMMAND_LEFT": "지휘권 장악 (좌익)",
  "card.TAKE_COMMAND_CENTER": "지휘권 장악 (중앙)",
  "card.TAKE_COMMAND_RIGHT": "지휘권 장악 (우익)",
+ "card.hidden": "숨겨진 카드",
  "log.deckGmt": "명령 카드 덱: Generals, Marshals & Tacticians ({0}장), 전술가 덱 포함.",
  "log.takeCommand": "{0} (지휘권 장악): {1}과 그에게 이어진 부대에 명령.",
  "log.tacticianDeal": "{0}이(가) 전술가 카드 {1|other:#장}을 받습니다.",
@@ -4538,6 +4539,8 @@
  "ui.browser.dayN": "{0}일째: {1}",
  "ui.browser.day12": "12일째, 십이야 ({0})",
  "ui.browser.fixedBot": "이 12 Days 전투에서는 Bernabotte가 항상 유리한 쪽을 지휘하고 당신은 다른 쪽을 맡습니다.",
+ "ui.browser.hiddenHands": "손패 숨기기",
+ "ui.browser.hiddenHandsTip": "주사위 서비스가 명령 카드를 나눠 주므로, 게임이 끝날 때까지 어느 컴퓨터에도, 저장 파일이나 로그에도 상대의 손패가 남지 않습니다. 주사위 서비스를 쓰는 사람과의 게임에서 켜집니다. 가벼운 게임이라면 선택을 해제하세요.",
  "ui.first.button": "여기서 시작",
  "ui.first.buttonTip": "Commands & Colors: Napoleonics나 이 모듈이 처음인가요? 첫 전투까지 짧은 3단계.",
  "ui.first.title": "첫 전투",
@@ -4882,5 +4885,8 @@
  "ui.boxes.noteAlpha": "서버에 저장되므로 어느 컴퓨터에서나 이어집니다. 12 Days 동안에는 크리스마스 당일이 끝날 때(12월 25일 23:59)까지 바꿀 수 있고, 그 뒤에는 주현절까지 그대로 유지됩니다. 레슨은 누구에게나 열려 있습니다.",
   "ui.boxes.textAlpha": "GMT Games는 각 게임에서 최소 한 명의 플레이어가 전투에 쓰이는 박스를 소유하도록 요청합니다. 이 프로젝트가 GMT의 요건을 지킬 수 있도록 정확하게 답해 주십시오.\n• 다른 플레이어와: 모두의 박스를 합쳐 전투의 박스가 있으면 어떤 전투든 열립니다.\n• 혼자 또는 Bernabotte와: 그 전투의 박스를 가지고 있으면 열립니다.",
  "ui.boxes.noteFixed": "서버에 저장됩니다. 12 Days 동안에는 크리스마스 당일이 끝날 때까지 한 답이 유지되며, 그 뒤에는 다시 바꿀 수 있습니다. 레슨은 누구에게나 열려 있습니다.",
- "ui.boxes.asNew": "테스트판: GMT 박스에 대해 이 컴퓨터를 새 플레이어의 것으로 취급"
+ "ui.boxes.asNew": "테스트판: GMT 박스에 대해 이 컴퓨터를 새 플레이어의 것으로 취급",
+ "ui.hidden.claimRefused": "이 게임의 당신 손패는 다른 컴퓨터가 이미 받았으므로, 여기서는 카드를 보여 줄 수 없습니다.",
+ "ui.hidden.serviceDown": "이 게임에서 카드를 나눠 주는 주사위 서비스에 연결할 수 없습니다({0}). 아무것도 진행되지 않았습니다. 잠시 후 다시 시도하세요.",
+ "ui.hidden.notUsed": "이 게임에서는 손패 숨기기를 쓰지 않습니다. 주사위 서비스가 카드를 맡을 수 없었습니다. 예전처럼 두 손패가 두 컴퓨터 모두에 있습니다."
 }

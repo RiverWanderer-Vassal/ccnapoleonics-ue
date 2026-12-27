@@ -86,7 +86,7 @@ final class NationalRules {
       if ("GUERRILLA".equals(a.arg(0))) {
         g.guerrillaPool.merge(g.active, -1, Integer::sum); g.guerrilla.merge(g.active, 1, Integer::sum);
         if (Solo.cdg(g)) g.solo.refill(g, false);   // CDG: the slot refilled face down
-        else g.hands.get(g.active).add(g.drawCard());
+        else g.hands.get(g.active).add(g.drawCard(g.active));
         g.log("log.guerrillaGained", g.active, g.guerrilla(g.active));
         g.nextTurn();
       } else if ("DRAW".equals(a.arg(0))) g.scoutChoice();

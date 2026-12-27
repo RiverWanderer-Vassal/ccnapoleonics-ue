@@ -1741,6 +1741,7 @@
  "card.TAKE_COMMAND_LEFT": "Przejęcie dowodzenia – lewe skrzydło",
  "card.TAKE_COMMAND_CENTER": "Przejęcie dowodzenia – centrum",
  "card.TAKE_COMMAND_RIGHT": "Przejęcie dowodzenia – prawe skrzydło",
+ "card.hidden": "Ukryta karta",
  "log.deckGmt": "Talia rozkazów: Generals, Marshals & Tacticians ({0} kart) z talią Taktyka.",
  "log.takeCommand": "{0} (Przejęcie dowodzenia) wydaje rozkaz {1} i połączonym z nim jednostkom.",
  "log.tacticianDeal": "{0} bierze {1|one:# kartę Taktyka|few:# karty Taktyka|many:# kart Taktyka|other:# kart Taktyka}.",
@@ -4538,6 +4539,8 @@
  "ui.browser.dayN": "Dzień {0}: {1}",
  "ui.browser.day12": "Dzień 12, wigilia Trzech Króli ({0})",
  "ui.browser.fixedBot": "W tej bitwie 12 Days Bernabotte zawsze dowodzi stroną faworyzowaną, a ty bierzesz drugą.",
+ "ui.browser.hiddenHands": "Ukryte ręce",
+ "ui.browser.hiddenHandsTip": "Usługa kości rozdaje karty Rozkazów, więc żaden komputer nie ma ręki drugiego gracza, ani żaden zapis czy dziennik, dopóki gra się nie skończy. Włączone w grach z człowiekiem z usługą kości; odznacz dla gry towarzyskiej.",
  "ui.first.button": "Zacznij tutaj",
  "ui.first.buttonTip": "Nowy w Commands & Colors: Napoleonics lub w tym module? Trzy krótkie kroki do pierwszej bitwy.",
  "ui.first.title": "Twoja pierwsza bitwa",
@@ -4882,5 +4885,8 @@
  "ui.boxes.noteAlpha": "Zapisywane na naszym serwerze, więc idzie za tobą na każdy komputer. W czasie 12 Days możesz to zmienić do końca Bożego Narodzenia (25 grudnia, 23:59); potem pozostaje bez zmian do Trzech Króli. Lekcje są dostępne dla wszystkich.",
   "ui.boxes.textAlpha": "GMT Games prosi, by co najmniej jeden gracz w każdej partii posiadał pudełka używane przez bitwę. Odpowiedz dokładnie, aby ten projekt spełniał wymogi GMT.\n• Z innymi: każda bitwa jest dostępna, jeśli razem posiadacie jej pudełka.\n• Samodzielnie lub z Bernabotte: bitwa jest dostępna, jeśli posiadasz jej pudełka.",
  "ui.boxes.noteFixed": "Zapisywane na naszym serwerze. W czasie 12 Days twoja odpowiedź pozostaje taka, jak na koniec Bożego Narodzenia; później możesz ją znowu zmienić. Lekcje są dostępne dla wszystkich.",
- "ui.boxes.asNew": "Kopia testowa: traktuj ten komputer jak komputer nowego gracza w sprawie pudełek GMT"
+ "ui.boxes.asNew": "Kopia testowa: traktuj ten komputer jak komputer nowego gracza w sprawie pudełek GMT",
+ "ui.hidden.claimRefused": "Inny komputer już zajął twoją rękę w tej grze, więc twoich kart nie można tu pokazać.",
+ "ui.hidden.serviceDown": "Nie można połączyć się z usługą kości, która rozdaje karty w tej grze ({0}). Nic nie zostało zagrane: spróbuj ponownie za chwilę.",
+ "ui.hidden.notUsed": "Ukryte ręce nie są używane w tej grze: usługa kości nie mogła przejąć kart. Obie ręce są na obu komputerach, jak dotąd."
 }
