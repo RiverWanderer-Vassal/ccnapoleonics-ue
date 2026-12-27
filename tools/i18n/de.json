@@ -3676,6 +3676,7 @@
  "prompt.mergeInto": "Wähle die Einheit, der sich {0} anschließt.",
  "prompt.endTurnHold": "{0}: deine Kämpfe sind vorbei. Wenn der v4-Spieler seine Rückzüge und Verluste erledigt hat, beende deinen Zug, um deine Karte zu ziehen.",
  "prompt.endTurnConfirm": "{0}: dein Zug ist fertig. Beende ihn, um zu ziehen; bis dahin kann ◀ Zurück deinen letzten Schritt noch zurücknehmen.",
+ "prompt.endTurnConfirmNoBack": "{0}: dein Zug ist fertig. Beende ihn, um zu ziehen.",
  "prompt.noBattleDice": "{0} kann {1} nicht bekämpfen: sie hätte keine Würfel ({2}).",
  "log.onTheMove": "{0} befiehlt {1} in Bewegung.",
  "log.optOtmMarch": "Optionale Regel in Kraft: Befehle „in Bewegung“ werden als Marsch gespielt.",

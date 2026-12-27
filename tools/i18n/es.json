@@ -3676,6 +3676,7 @@
  "prompt.mergeInto": "Elige la unidad a la que se une {0}.",
  "prompt.endTurnHold": "{0}: tus combates han terminado. Cuando el jugador de v4 haya hecho sus retiradas y bajas, termina tu turno para robar tu carta.",
  "prompt.endTurnConfirm": "{0}: tu turno ha terminado. Termínalo para robar; hasta entonces ◀ Atrás aún puede deshacer tu último paso.",
+ "prompt.endTurnConfirmNoBack": "{0}: tu turno ha terminado. Termínalo para robar.",
  "prompt.noBattleDice": "{0} no puede combatir contra {1}: no tiraría ningún dado ({2}).",
  "log.onTheMove": "{0} ordena {1} en movimiento.",
  "log.optOtmMarch": "Regla opcional en vigor: las órdenes «en movimiento» se juegan como Marchas.",

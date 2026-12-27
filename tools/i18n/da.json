@@ -3676,6 +3676,7 @@
  "prompt.mergeInto": "Vælg den enhed, {0} slutter sig til.",
  "prompt.endTurnHold": "{0}: dine kampe er slut. Når v4-spilleren er færdig med sine tilbagetog og tab, så afslut din tur for at trække dit kort.",
  "prompt.endTurnConfirm": "{0}: din tur er færdig. Afslut den for at trække; indtil da kan ◀ Tilbage stadig tage dit sidste skridt tilbage.",
+ "prompt.endTurnConfirmNoBack": "{0}: din tur er færdig. Afslut den for at trække.",
  "prompt.noBattleDice": "{0} kan ikke kæmpe mod {1}: den ville ikke slå nogen terninger ({2}).",
  "log.onTheMove": "{0} beordrer {1} i bevægelse.",
  "log.optOtmMarch": "Valgfri regel i kraft: \"i bevægelse\"-ordrer spilles som march.",

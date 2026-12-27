@@ -3676,6 +3676,7 @@
  "prompt.mergeInto": "Choisissez l'unité que {0} rejoint.",
  "prompt.endTurnHold": "{0} : vos combats sont terminés. Quand le joueur v4 a fait ses retraites et ses pertes, terminez votre tour pour piocher votre carte.",
  "prompt.endTurnConfirm": "{0} : votre tour est fini. Terminez-le pour piocher ; d'ici là, ◀ Retour peut encore annuler votre dernière étape.",
+ "prompt.endTurnConfirmNoBack": "{0} : votre tour est fini. Terminez-le pour piocher.",
  "prompt.noBattleDice": "{0} ne peut pas combattre {1} : elle ne lancerait aucun dé ({2}).",
  "log.onTheMove": "{0} donne un ordre à {1} en mouvement.",
  "log.optOtmMarch": "Règle optionnelle en vigueur : les ordres « en mouvement » se jouent comme des marches.",
