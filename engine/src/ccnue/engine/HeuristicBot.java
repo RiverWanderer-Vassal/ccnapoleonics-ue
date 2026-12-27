@@ -45,6 +45,34 @@ public final class HeuristicBot {
    * Off by default until a combined test says which to keep.
    */
   public boolean threatMap = false, withdraw = false, artyRule = false, cavRank = false;
+  /**
+   * Mark's artillery rule (24 Dec 2026, after Marc's Alentejo game, light cavalry charging guns "do or die"): close combat
+   * against an artillery unit only when the battery may ignore no flag ({@link #artyFlags}: Mark, 25 Dec 2026, "support
+   * should be number of flags that may be ignored"), or when two or more full-strength attacks on it are ready this turn. BernaBot switches it on ({@link Ismcts#artyGate}): paired, rule on v off,
+   * 203-209 of 412 games (level), charges at supported guns 14 v 162; Alentejo 23-17 of 40.
+   */
+  public boolean artyGate = false;
+  /** Flags the unit u may ignore against an attack from {@code from}: {@link #flagsIgnored} (type, terrain, scenario hexes,
+   *  its Leader, two or more next to it) plus scenario specials (Guard artillery, Highlanders against cavalry) and Field
+   *  Works facing the attack (not against cavalry), as Combat's RetreatProc.maxIgnore counts them. */
+  static int artyFlags(Game g, Piece u, Hex from) {
+    if (u.type == null || u.hex == null) return 0;
+    if (u.type.is(Types.Trait.GARRISON) && g.option(Game.GAR_FLAGS)) return 0;
+    int m = flagsIgnored(g, u) + SpecialRules.extraIgnore(g, u, from);
+    Piece a = from == null ? null : g.unitAt(from);
+    if (from != null && (a == null || a.arm() != Arm.CAVALRY) && !g.scenario.fieldWorksNoFlag && Combat.fwFront(g, u.hex, from)) m++;
+    return m;
+  }
+  /** Whether Mark's artillery rule allows p's close combat against the unit at h ({@code ready}: the units that may still battle). */
+  static boolean artyAttackOk(Game g, Piece p, Hex h, List<Integer> ready) {
+    Piece t = g.unitAt(h);
+    if (t == null || t.arm() != Arm.ARTILLERY || p.hex == null || Board.distance(p.hex, h) != 1) return true;
+    if (artyFlags(g, t, p.hex) == 0) return true;
+    int full = 0;
+    for (int id : ready) { Piece o = g.piece(id); if (o.gone || o.battled || o.hex == null || o.type == null || o.blocks < o.full()) continue;
+      if (Combat.targets(g, o).contains(h) && ++full >= 2) return true; }
+    return false;
+  }
   /*
    * Three more (bot thread, 13 Nov 2026):
    *  waves      - attack waves (BGG, Angelus Seniores and Dom Rougier): step into musket range with two or more cards in
@@ -707,6 +735,7 @@ public final class HeuristicBot {
     Piece t = g.unitAt(h); boolean melee = Board.distance(p.hex, h) == 1;
     if (dice(g, p, p.hex, h, melee) <= 0) return Double.NaN;   // never a battle that rolls no dice (Eylau playtest, 11 Nov 2026: a square attacked uphill)
     if (wertingen && squareMelee(g, p, h)) return Double.NaN;
+    if (artyGate && !artyAttackOk(g, p, h, mine)) return Double.NaN;
     double e = t == null ? 0.3 : dice(g, p, p.hex, h, melee) * hitP(p, t, melee);
     double v = t == null ? 0.3 : value(t, e);
     if (melee && t != null) v -= 0.3 * dice(g, t, h, p.hex, true) * hitP(t, p, true);   // its battle back
