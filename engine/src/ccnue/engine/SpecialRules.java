@@ -233,7 +233,7 @@ final class SpecialRules {
     int k = (g.turn + 1) / 2;
     for (int[] d : g.scenario.turnDraws) {
       if (d[0] != g.active.ordinal() || d[1] != k) continue;
-      int c = 0; for (int i = 0; i < d[2] && g.cardsLeft(); i++) { g.hands.get(g.active).add(g.drawCard()); c++; }
+      int c = 0; for (int i = 0; i < d[2] && g.cardsLeft(); i++) { g.hands.get(g.active).add(g.drawCard(g.active)); c++; }
       if (c > 0) g.log("log.turnDrawCards", g.active, c, k);
       if (d[3] > 0 && g.gmtDeck()) { for (int i = 0; i < d[3]; i++) g.drawTactician(g.active); g.log("log.turnDrawTactician", g.active, d[3], k); }
     }
@@ -2000,7 +2000,7 @@ final class SpecialRules {
   static void cardArrivalDraws(Game g) {
     if (!on7(g)) return;
     Integer c = g.marks.remove("ENDCMD:" + g.active), t = g.marks.remove("ENDTAC:" + g.active);
-    int n = 0; if (c != null) for (int i = 0; i < c && g.cardsLeft(); i++) { g.hands.get(g.active).add(g.drawCard()); n++; }
+    int n = 0; if (c != null) for (int i = 0; i < c && g.cardsLeft(); i++) { g.hands.get(g.active).add(g.drawCard(g.active)); n++; }
     int m = 0; if (t != null && g.gmtDeck()) for (int i = 0; i < t; i++) { g.drawTactician(g.active); m++; }
     if (n > 0 || m > 0) g.log("log.arrivalDraws", g.active, n, m);
   }

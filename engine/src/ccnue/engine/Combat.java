@@ -252,6 +252,37 @@ public final class Combat {
     }
     return l;
   }
+  /**
+   * Why an ordered unit that may battle has no target although an enemy unit is next to it, or in range and sight: it
+   * would roll no dice (Marc's Crossing the Douro, vassal-module-issues #195: a one-block Portuguese Line in the
+   * fordable river, -1 die, with a French battery two hexes away). The message, or null when the unit has a target, may
+   * not battle anyway, or has no enemy unit it could otherwise battle.
+   */
+  public static Msg noDiceWhy(Game g, Piece p) {
+    if (p == null || p.hex == null || !canBattle(g, p) || !targets(g, p).isEmpty()) return null;
+    if (meleeAllowed(g, p)) for (Hex n : g.board.neighbours(p.hex)) {
+      Piece u = g.unitAt(n);
+      if (u == null || u.side == p.side) continue;
+      List<Object> why = new ArrayList<>();
+      int d = dice(g, p, p.hex, n, true, true, why);
+      if (d <= 0) return Msg.of("prompt.noBattleDice", Msg.p(p), Msg.p(u), whyOf(why, d));
+    }
+    if (g.adjacentToEnemyUnit(p.hex, p.side) || p.meleeOnly || !rangedAllowed(g, p) || rocketFire(g, p, false)) return null;
+    int range = SpecialRules.range(g, p);
+    Piece best = null; int bestD = 0;
+    for (Piece e : g.pieces) {   // the nearest enemy unit it could fire on but for its dice, as targets() looks
+      if (e.gone || e.side == p.side || e.hex == null || e.isLeader()) continue;
+      int d = Board.distance(p.hex, e.hex);
+      if (d < 2 || d > range || (best != null && d >= bestD)) continue;
+      { Scenario.WaterRule w = g.scenario.waterRules.get(e.hex); if (w != null && w.adjOnly) continue; }
+      if (!los(g, p.hex, e.hex, false)) continue;
+      best = e; bestD = d;
+    }
+    if (best == null) return null;
+    List<Object> why = new ArrayList<>();
+    int d = dice(g, p, p.hex, best.hex, false, true, why);
+    return d <= 0 ? Msg.of("prompt.noBattleDice", Msg.p(p), Msg.p(best), whyOf(why, d)) : null;
+  }
 
   /** TAC_ENABLES (Mark, 17 Nov 2026, Czarnowo [t4.3.104]: "the RU GR can battle in ranged combat if SIT or IRL is played
    *  but the module skips straight to the end turn phase"): the ranged dice p would have with a combat card its side holds
@@ -872,7 +903,7 @@ public final class Combat {
       if (du == null || !g.option(Game.SHAKEDOWN_1110) || !Tactics.on(g) || !Tactics.freeFor(g, du.side, a)) return l;
       for (String seat : g.tacPlaySeats()) {
         if (g.privateTac() && !g.tacSeatsFor(du.side, du).contains(seat)) continue;
-        List<Tactician> h = g.privateTac() ? g.tacticianHand(du.side, seat) : g.tacHands.get(du.side);
+        Collection<Tactician> h = g.tacOptionsHand(du.side, seat);
         if (h.contains(Tactician.BATTLEFIELD_SMOKE)) l.add("TAC:BATTLEFIELD_SMOKE" + (g.privateTac() ? "@" + seat : ""));
         if (!g.privateTac()) break;
       }
@@ -1663,11 +1694,11 @@ public final class Combat {
       boolean folly = g.noSquareTurn(ds);   // S115 Stewart's Folly (SCEN_1113): no square and no First Strike Command card this turn
       if (!folly && du.arm() == Arm.INFANTRY && a.arm() == Arm.CAVALRY && !SpecialRules.dismounted(g, a) && !du.inSquare() && canFormSquare(g, du, a)) l.add("SQUARE");
       boolean squareFirst = du.inSquare() && a.arm() == Arm.CAVALRY;
-      if (!folly && !squareFirst && (g.solo == null ? g.hands.get(ds).contains(Card.FIRST_STRIKE) : Solo.cdg(g) && g.solo.faceUpFs(ds) != null)) l.add("FIRST_STRIKE");   // (Power of Three: played at the start of the side's own turn; CDG: face up on the display)
+      if (!folly && !squareFirst && (g.solo == null ? g.mayHold(ds, Card.FIRST_STRIKE) : Solo.cdg(g) && g.solo.faceUpFs(ds) != null)) l.add("FIRST_STRIKE");   // (Power of Three: played at the start of the side's own turn; CDG: face up on the display)
       if (Tactics.on(g) && Tactics.free(g, du)) {   // Tactician reactions of the side attacked (private hands: by the attacked unit's commander)
         for (String seat : g.tacPlaySeats()) {
           if (g.privateTac() && !g.tacSeatsFor(ds, du).contains(seat)) continue;
-          List<Tactician> h = g.privateTac() ? g.tacticianHand(ds, seat) : g.tacHands.get(ds);
+          Collection<Tactician> h = g.tacOptionsHand(ds, seat);
           String sfx = g.privateTac() ? "@" + seat : "";
           if (!squareFirst && h.contains(Tactician.FIRST_STRIKE)) l.add("TAC:FIRST_STRIKE" + sfx);
           if (!squareFirst && du.arm() == Arm.INFANTRY && h.contains(Tactician.INFANTRY_COMBAT_FIRST)) l.add("TAC:INFANTRY_COMBAT_FIRST" + sfx);
@@ -1698,7 +1729,7 @@ public final class Combat {
       if (!Tactics.on(g) || !Tactics.newTiming(g) || !Tactics.free(g, du)) return l;
       for (String seat : g.tacPlaySeats()) {
         if (g.privateTac() && !g.tacSeatsFor(du.side, du).contains(seat)) continue;
-        List<Tactician> h = g.privateTac() ? g.tacticianHand(du.side, seat) : g.tacHands.get(du.side);
+        Collection<Tactician> h = g.tacOptionsHand(du.side, seat);
         if (h.contains(Tactician.BATTLE_BACK_BONUS)) l.add("TAC:BATTLE_BACK_BONUS" + (g.privateTac() ? "@" + seat : ""));
         if (!g.privateTac()) break;
       }

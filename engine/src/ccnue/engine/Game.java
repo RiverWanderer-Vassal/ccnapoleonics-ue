@@ -447,7 +447,7 @@ public final class Game {
   public void start(Set<String> options) { apply(startAction(options)); }
   /** The action that starts a game with these options (the host may give it a seed before applying it). */
   public static Action startAction(Set<String> options) {
-    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SCEN_1214); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); o.add(Epic.GU_ORDERS_ONLY); o.add(Epic.GU_FIRST); o.add(Epic.ONE_PASS); o.add(Epic.ONE_PASS_ALL); o.add(SQ_SPARE); o.add(Epic.CA_END); o.add(SQ_AUTO); o.add(FACES_WITHDRAWN); }   // rule handling that changed: new games use the new way, saved games replay as they were
+    Set<String> o = new TreeSet<>(options); o.add(Combat.PATHS); o.add(SEEDED); o.add(Combat.LEADER_PAUSE); o.add(Combat.AUTO_IGNORE); o.add(Tactics.CFR_RB); o.add(Combat.REACT_PAUSE); o.add(Epic.MARCH); o.add(GUSEC); o.add(GrandBattle.TACTIC_SEC); if (!legacyStart) { o.add(Tactics.TAC_TIMING); o.add(Tactics.TAC_TIMING2); o.add(Tactics.CFR_HEXES); o.add(Combat.FALLBACK_STAY); o.add(Combat.FW_HALT); o.add(Tactics.CT_LAST); o.add(Combat.SQUARE_KEEPS_CARD); o.add(ICONIC); o.add(OBJ_HELD_START); o.add(Epic.ELAN_FIRST); o.add(NationalRules.GU_ROLL); o.add(Combat.ROCKETS); o.add(Orders.ELAN_WILD); o.add(Combat.RU_MI_DOWN); o.add(Combat.CARDS_2611); o.add(CA_COPY); o.add(Combat.LEADER_ONE); o.add(Combat.FW_TERRAIN); o.add(Overrides.PLACE_MOVES); o.add(Tactics.LIS_MOVE); o.add(SHAKEDOWN_1110); o.add(RULES_1110B); o.add(SHAKEDOWN_1110C); o.add(TC_1110); o.add(ANSWERS_1110); o.add(ANSWERS_1110B); o.add(SCEN_1110); o.add(IW_PRUSSIAN); o.add(SCEN_1111); o.add(SCEN_1113); o.add(SCEN_1114); o.add(SCEN_1115); o.add(SCEN_1116); o.add(SCEN_1117); o.add(SCEN_1118); o.add(SCEN_1123); o.add(SCEN_1123B); o.add(SCEN_1123C); o.add(FIX_1111); o.add(FIX_1111B); o.add(IFL_ENGINE); o.add(IFL_HOLD); o.add(FIX_1111C); o.add(ANSWERS_1112); o.add(VB_REOCCUPY); o.add(TC_1115); o.add(SQ_1115); o.add(HTL_NEEDED); o.add(FALLBACK_ONCE); o.add(BLOCKED_IGNORE); o.add(CT_OTHER_COPY); o.add(STOP_HALT); o.add(LBO_ORDERING); o.add(FALLBACK_AFTER); o.add(ONE_BATTLE); o.add(SHORT_IGNORE); o.add(MANUAL_ALL); o.add(REACT_FIT); o.add(SQ_FH); o.add(TC_REVERT); o.add(TAC_ENABLES); o.add(MR_ANY_ORDER); o.add(MANUAL_TOOLS); o.add(MR_FIRST); o.add(DEAL_LAST); o.add(MAJ_MORE); o.add(CFR_ONE_LEADER); o.add(TC_CHOICE); o.add(OWN_STRENGTH); o.add(REVIEW_1118); o.add(FW_OUT); o.add(FW_FRONT); o.add(LATE_ORDERS); o.add(IW_SQUARE); o.add(Combat.TAC_BONUS); o.add(ROLL_FIRST); o.add(GAR_FLAGS); o.add(GAR_RETREAT); o.add(LBO_CONVERT); o.add(BB_NOCONFIRM); o.add(Solo.CDG_VIT_AUTO); o.add(Solo.CDG_RESHUFFLE); o.add(Solo.CDG_EXTRA); o.add(ARR_FIRSTHEX); o.add(IMP_KEEP); o.add(ARR_MOVED); o.add(Epic.ELAN_FIRST_CA); o.add(GrandBattle.LEADERSHIP_SEC); o.add(IIL_GROUND); o.add(IIL_LIGHT); o.add(SCEN_1201); o.add(SCEN_1214); o.add(SQ_HEXES); o.add(FS_NO_STAND); o.add(Combat.ROUTE_BEST); o.add(Combat.RETREAT_THROUGH); o.add(Epic.GU_ORDERS_ONLY); o.add(Epic.GU_FIRST); o.add(Epic.ONE_PASS); o.add(Epic.ONE_PASS_ALL); o.add(SQ_SPARE); o.add(Epic.CA_END); o.add(SQ_AUTO); o.add(FACES_WITHDRAWN); o.add(Epic.AF_DISCARD); o.add(GrandBattle.PLAYED_ONCE); }   // rule handling that changed: new games use the new way, saved games replay as they were
     List<String> a = new ArrayList<>(); a.add("START"); a.addAll(o);
     return new Action(Action.Type.CONCEDE, a.toArray(new String[0]));
   }
@@ -462,6 +462,86 @@ public final class Game {
   public int lastServiceN() { int n = 0; for (Action a : history) n = Math.max(n, a.serviceN()); return n; }
   /** Optional rules in force. */
   final Set<String> options = new TreeSet<>();
+  /** Hidden hands (option HiddenHands.OPTION with service dice), or null. */
+  HiddenHands hh;
+  /** Hidden hands are in use: cards nobody has shown are held as stand-ins (HiddenHands). */
+  public boolean hiddenHands() { return hh != null; }
+  /** Hidden hands: this computer's own cards (k to {card, salt}, or null) and its side, so its own hand shows the cards
+   *  they are; omniscient once the game's cards are published (replays and films then show every card). */
+  public void hiddenView(HiddenHands.Opener opener, Side viewer, boolean omniscient) {
+    HiddenHands v = new HiddenHands("", "", null); v.opener = opener; v.viewer = viewer; v.omniscient = omniscient; hhBefore = v;
+    if (hh != null) hh.keep(v);
+  }
+  /** Hidden hands: a side's hidden Command cards held now (their slots, as the service dealt them). */
+  public List<ccue.engine.Hands.Slot> hiddenHeld(Side s) { return hiddenHeld('H', s); }
+  public List<ccue.engine.Hands.Slot> hiddenHeld(char pile, Side s) { return hiddenHeld(pile, HiddenHands.seat(s)); }
+  /** Hidden hands: the hidden cards a service seat holds. */
+  public List<ccue.engine.Hands.Slot> hiddenHeld(char pile, String seat) { return hh == null || hh.pile(pile) == null ? Collections.emptyList() : hh.pile(pile).held(seat); }
+  /** Hidden hands: card k's slot as dealt (fingerprint, locked copy), its seat's side, and the last deal applied, in a
+   *  pile (H the Command cards, T the Tactician cards). */
+  public ccue.engine.Hands.Slot hiddenSlot(char pile, int k) { return hh == null || hh.pile(pile) == null ? null : hh.pile(pile).slots.get(k); }
+  /** Hidden hands: the service seat holding card k (its lock and fingerprint name it), or null. */
+  public String hiddenOwner(char pile, int k) { return hh == null || hh.pile(pile) == null ? null : hh.pile(pile).owner.get(k); }
+  /** Every service seat of this game (hidden hands), e.g. "TOP" and, where commanders hold their own cards, "TOP.L". */
+  public List<String> hiddenSeats() { return HiddenHands.seats(this); }
+  /** The service seat of a side's seat ("CIC" or a commander's). */
+  public String hiddenSeatOf(Side s, String sub) { return HiddenHands.seatOf(this, s, sub); }
+  public int hiddenLastDeal(char pile) { return hh == null || hh.pile(pile) == null ? 0 : hh.pile(pile).lastDeal; }
+  public ccue.engine.Hands.Slot hiddenSlot(int k) { return hiddenSlot('H', k); }
+  public String hiddenOwner(int k) { return hiddenOwner('H', k); }
+  public int hiddenLastDeal() { return hiddenLastDeal('H'); }
+  /** Hidden hands: the card number of a stand-in held now, or -1. */
+  public int hiddenK(Card standIn) { return hh == null ? -1 : hh.kOf(standIn); }
+  /** Hidden hands: the Command cards shown so far (k to {card, salt}). */
+  public Map<Integer, String[]> hiddenShown() { return hh == null ? Collections.emptyMap() : hh.shownCards(); }
+  /** Hidden hands: the module label and service game id the cards are locked to (pile T: the Tactician cards' game, or null). */
+  public String hiddenGame() { return hh == null ? null : hh.gameId; }
+  public String hiddenGame(char pile) { return hh == null || hh.pile(pile) == null ? null : hh.pile(pile).gameId; }
+  public String hiddenModule() { return hh == null ? null : hh.module; }
+  /** Whether side s may hold card c as every computer sees it: in hand, or (hidden hands) among its hidden cards while
+   *  not every copy has been seen. The rules ask on this, never on a hidden card itself. */
+  boolean mayHold(Side s, Card c) {
+    List<Card> h = hands.get(s);
+    if (h.contains(c)) return true;
+    if (hh == null) return false;
+    boolean hidden = false; for (Card x : h) if (x.isHidden()) { hidden = true; break; }
+    if (!hidden) return false;
+    int seen = Collections.frequency(discard, c) + Collections.frequency(scoutDraw, c) + (played == c && !playedDiscarded ? 1 : 0);
+    for (Side sd : Side.values()) { seen += Collections.frequency(hands.get(sd), c); for (Card x : squareTrack.get(sd)) if (x == c) seen++; }
+    return seen < c.countIn(deckName());
+  }
+  /** Hidden hands: the seat a side's cards are dealt to. */
+  public static String hiddenSeat(Side s) { return HiddenHands.seat(s); }
+  /** Hidden hands: the card a stand-in is, as this computer knows it (its own cards), else the card as given. */
+  public Card seen(Card c) { return hh == null ? c : hh.seen(c); }
+  /** Hidden hands: a stand-in is turned into the card it is wherever it lies (every computer, as the action reveals it). */
+  void swapCard(Card ph, Card c) {
+    for (Side sd : Side.values()) {
+      Collections.replaceAll(hands.get(sd), ph, c);
+      Card[] tr = squareTrack.get(sd); for (int i = 0; i < tr.length; i++) if (tr[i] == ph) tr[i] = c;
+      EnumMap<Flank, List<Card>> m = corpsHands.get(sd); if (m != null) for (List<Card> x : m.values()) Collections.replaceAll(x, ph, c);
+    }
+    Collections.replaceAll(scoutDraw, ph, c); Collections.replaceAll(rack, ph, c);
+    if (decision != null) Collections.replaceAll(decision.cards, ph, c);
+  }
+  /** Hidden hands: a Tactician stand-in turned into the card it is (every computer, as the action reveals it). */
+  void swapTac(Tactician ph, Tactician t) { for (Side sd : Side.values()) Collections.replaceAll(tacHands.get(sd), ph, t); }
+  /** The Tactician cards a side may play from as every computer sees it (options are offered on these): its hand, and
+   *  with hidden hands, while it holds hidden cards, every kind of card not all of whose copies have been seen. Each
+   *  player's own view then shows only the options of the cards it holds (decision()). */
+  Collection<Tactician> tacOptionsHand(Side s, String seat) {
+    List<Tactician> h = privateTac() ? tacticianHand(s, seat) : tacHands.get(s);
+    if (hh == null || hh.tac == null) return h;
+    boolean hidden = false; for (Tactician t : h) if (t.isHidden()) { hidden = true; break; }
+    if (!hidden) return h;
+    Set<Tactician> l = new LinkedHashSet<>(); for (Tactician t : h) if (!t.isHidden()) l.add(t);
+    for (Tactician t : Tactician.cards()) {
+      int seen = Collections.frequency(tacDiscard, t);
+      for (Side sd : Side.values()) seen += Collections.frequency(tacHands.get(sd), t);
+      if (seen < t.count) l.add(t);
+    }
+    return l;
+  }
   public boolean option(String o) { return options.contains(o); }
   /** The Command deck in play: "BASE" (the base game's), "GMT90" or "GMT75" (the green Generals, Marshals & Tacticians deck). */
   public String deckName() { return option("DECK:GMT75") ? "GMT75" : option("DECK:GMT90") ? "GMT90" : "BASE"; }
@@ -496,10 +576,26 @@ public final class Game {
   public static Game replay(Scenario s, List<String> encoded) { return replay(s, encoded, new Random(0)); }
   /** Replays the history into a game that goes on with this Random (seeds it makes for new actions come from it). */
   public static Game replay(Scenario s, List<String> encoded, Random rng) {
-    Game g = new Game(s, rng);
+    HiddenHands.Opener pub = HiddenHands.publishedIn(encoded);   // hidden hands, published: every card shown
+    if (pub == null) return replay(s, encoded, rng, null);
+    HiddenHands v = new HiddenHands("", "", null); v.opener = pub; v.omniscient = true;
+    return replay(s, encoded, rng, v);
+  }
+  /** Hidden hands: the game's cards have been published into it (the game is over). */
+  public boolean hiddenPublished() { return hh != null && hh.published; }
+  /** As replay, with hidden hands seen as view sees them (this computer's own cards; every card once published). */
+  static Game replay(Scenario s, List<String> encoded, Random rng, HiddenHands view) {
+    Game g = new Game(s, rng); g.hhBefore = view;
     for (String e : encoded) g.applyRecorded(Action.decode(e));
     return g;
   }
+  /** Replays a history with hidden hands seen by this computer (opener: its own cards, or every card once published). */
+  public static Game replayHidden(Scenario s, List<String> encoded, HiddenHands.Opener opener, Side viewer, boolean omniscient) {
+    HiddenHands v = new HiddenHands("", "", null); v.opener = opener; v.viewer = viewer; v.omniscient = omniscient;
+    return replay(s, encoded, new Random(0), v);
+  }
+  /** The hidden-hands view a replay into this game starts with (restore, replayHidden). */
+  transient HiddenHands hhBefore;
   /** The first action recorded, encoded (it carries the game's start seed), or "". */
   public String firstAction() { return history.isEmpty() ? "" : history.get(0).encode(); }
   /**
@@ -543,7 +639,43 @@ public final class Game {
 
   // ------------------------------------------------------------------ public queries
 
-  public Decision decision() { return decision; }
+  public Decision decision() {
+    if (hh == null || decision == null) return decision;
+    boolean filter = hh.tac != null && hh.viewer != null && decision.side == hh.viewer && !hh.omniscient;
+    if (!filter && hh.seen(decision.cards) == decision.cards) return decision;
+    Decision d = new Decision(decision.kind, decision.side, decision.msg, decision.prompt);   // hidden hands: this computer's own cards as they are
+    d.hexes.addAll(decision.hexes); d.pieces.addAll(decision.pieces); d.cards.addAll(hh.seen(decision.cards)); d.max = decision.max; d.canDecline = decision.canDecline;
+    if (Epic.on(this) && decision.kind == Kind.PLAY_CARD && hh.viewer != null && decision.side == hh.viewer && active == hh.viewer && phase == Phase.CARD && firstCard.get(active) == null && solo == null) {   // EPIC: the hand cards with a legal partner, on the real cards
+      d.cards.clear(); d.cards.addAll(hh.seen(Epic.privately(this, () -> epicRackFirst != null ? Epic.handPartners(this, epicRackFirst) : Epic.playableHand(this, hands.get(active)))));
+    }
+    if (!filter) d.options.addAll(decision.options);
+    else {   // the Tactician options of the cards this player holds (the rules offer every card a hidden one could be)
+      List<Tactician> mine = hh.seenTac(tacHands.get(hh.viewer));
+      for (String o : decision.options) {
+        Tactician t = HiddenHands.tacNamed(o); int at = o.indexOf('@');
+        if (t == null || (at >= 0 && privateTac() ? hh.seenTac(tacticianHand(hh.viewer, o.substring(at + 1))).contains(t) : mine.contains(t))) d.options.add(o);
+      }
+      if (decision.kind == Kind.IGNORE_FLAGS && !mine.contains(Tactician.HOLD_THE_LINE_LEADER)) {   // beyond the usual flags only with Hold the Line Leader
+        int normal = -1, iw = 0;
+        for (String o : decision.options) { if (o.startsWith("NORMAL:")) normal = Integer.parseInt(o.substring(7)); else if (o.startsWith("IW:")) iw = Integer.parseInt(o.substring(3)); }
+        if (normal >= 0) d.max = Math.min(d.max, normal + iw);
+      }
+    }
+    return d;
+  }
+  /** Hidden hands: this player's answer when its own decision offered only Tactician cards it does not hold besides one
+   *  other choice (pass, or go on): that choice, so the player is not asked a question with one answer; else null. */
+  public Action hiddenOnlyChoice() { return hiddenOnlyChoice(x -> true); }
+  /** The same where each commander holds his own Tactician cards: only when every seat the question offers cards of is
+   *  one this computer holds (holds: by service seat), so no teammate's card is passed over for him. */
+  public Action hiddenOnlyChoice(java.util.function.Predicate<String> holds) {
+    if (hh == null || hh.tac == null || decision == null || hh.viewer == null || decision.side != hh.viewer || decision.kind != Kind.RESPOND) return null;
+    for (String o : decision.options) { int at = o.indexOf('@'); if (at >= 0 && HiddenHands.tacNamed(o) != null && !holds.test(HiddenHands.seatOf(this, hh.viewer, o.substring(at + 1)))) return null; }
+    if (HiddenHands.perSeat(this) && !holds.test(HiddenHands.seatOf(this, hh.viewer, seatNow()))) { boolean any = false; for (String o : decision.options) if (o.indexOf('@') >= 0) any = true; if (!any) return null; }
+    Decision v = decision();
+    if (v.options.size() != 1 || decision.options.size() <= 1 || !v.hexes.isEmpty()) return null;
+    return new Action(Action.Type.RESPOND, v.options.get(0));
+  }
   /** The unit Short Supply was played on, while its baseline hex is chosen (else null). */
   public Integer shortSupplyPiece() { return shortSupplyPiece; }
   /** For a retreat's question (the flags to ignore, or the hex to retreat to): each end hex it may reach now and the route
@@ -557,18 +689,24 @@ public final class Game {
   /** A short digest of the game as it stands (#362 game fingerprints): the phase, turn and side, the decision asked,
    *  the deck, every hand, the banners and every piece. Two copies built from the same actions give the same digest. */
   public String stateDigest() {
+    String t = stateText();
+    try {
+      byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(t.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+      StringBuilder x = new StringBuilder(); for (int i = 0; i < 6; i++) x.append(String.format("%02x", h[i]));
+      return x.toString();
+    } catch (java.security.NoSuchAlgorithmException e) { return Integer.toHexString(t.hashCode()); }
+  }
+  /** What stateDigest digests. */
+  String stateText() {
     StringBuilder b = new StringBuilder();
     b.append(phase).append('|').append(turn).append('|').append(active()).append('|').append(decision).append('|').append(deckSize()).append('\n');
     for (Side s : Side.values()) {
       b.append(s).append(':').append(hands.get(s)).append('|').append(tacHands.get(s)).append('|').append(banners.get(s)).append('\n');
     }
     b.append(objHeld).append('\n');
+    if (hh != null) b.append(hh).append('\n');   // hidden hands: the stand-ins and the cards shown (public)
     for (Piece p : pieces) b.append(p.id).append('@').append(p.hex).append('#').append(p.blocks).append(p.gone ? "g" : "").append(p.exited ? "x" : "").append(p.sr).append(';');
-    try {
-      byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(b.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
-      StringBuilder x = new StringBuilder(); for (int i = 0; i < 6; i++) x.append(String.format("%02x", h[i]));
-      return x.toString();
-    } catch (java.security.NoSuchAlgorithmException e) { return Integer.toHexString(b.toString().hashCode()); }
+    return b.toString();
   }
   public Side active() { return active != null ? active : scenario.first != null ? scenario.first : Side.TOP; }   // before the start (tour): the side that moves first
   public int turn() { return turn; }
@@ -646,7 +784,7 @@ public final class Game {
     return o == null ? null : o == Flank.CENTER ? Flank.CENTER : o == Flank.LEFT ? Flank.RIGHT : Flank.LEFT;
   }
   public int command(Side s) { return hands.get(s).size(); }
-  public List<Card> hand(Side s) { return Collections.unmodifiableList(hands.get(s)); }
+  public List<Card> hand(Side s) { return Collections.unmodifiableList(hh == null ? hands.get(s) : hh.seen(hands.get(s))); }   // (hidden hands: this computer's own cards as they are)
   public int deckSize() {   // before the start: the chosen deck in full
     if (history.isEmpty()) { int n = 0; for (Card c : Card.values()) n += c.countIn(deckName()); return n; }
     return deck.size();
@@ -667,7 +805,7 @@ public final class Game {
   /** The Courier Rack's slots (EPIC: five), 0 when the format has no rack: the panel shows empty slots too (Mark, 9 Nov 2026). */
   public int rackSlots() { return Epic.on(this) ? Epic.RACK : 0; }
   /** A side's Tactician cards (the UI shows them only to their owner). */
-  public List<Tactician> tacticianHand(Side s) { return Collections.unmodifiableList(tacHands.get(s)); }
+  public List<Tactician> tacticianHand(Side s) { return Collections.unmodifiableList(hh == null ? tacHands.get(s) : hh.seenTac(tacHands.get(s))); }   // (hidden hands: this computer's own cards as they are; the rules read tacHands)
   /** A seat's own Tactician cards (private hands: EPIC 6 and 8 players); the whole side's hand otherwise. */
   public List<Tactician> tacticianHand(Side s, String seat) {
     if (!privateTac() || seat == null) return tacticianHand(s);
@@ -682,6 +820,11 @@ public final class Game {
   boolean removeTac(Side s, Tactician t, String seat) {
     List<Tactician> h = tacHands.get(s); List<String> o = tacOwner.get(s);
     for (int i = 0; i < h.size(); i++) if (h.get(i) == t && (seat == null || seat.equals(o.get(i)))) { h.remove(i); o.remove(i); return true; }
+    if (hh != null && hh.tac != null && !t.isHidden()) {   // hidden hands: a card played must have been shown; this computer's own is shown now
+      Integer k = hh.tac.ownK(t, h);
+      if (k != null) throw new HiddenHands.NeedReveal('T', Collections.singletonList(k), Collections.singletonList(hh.tac.holderOf(k)), "played");
+      throw err("err.notLegalNow");
+    }
     return false;
   }
   boolean seatHoldsTac(Side s, Tactician t, String seat) {
@@ -754,7 +897,8 @@ public final class Game {
   public List<Flank> epicSectionChoices(Card c) { return Epic.sectionChoices(this, c); }
   public List<Card> discardPile() { return Collections.unmodifiableList(discard); }
   public Card[] squareTrack(Side s) {
-    Card[] tr = squareTrack.get(s); if (!option(SQ_SPARE)) return tr.clone();
+    Card[] tr = squareTrack.get(s).clone(); if (hh != null) for (int i = 0; i < tr.length; i++) tr[i] = hh.seen(tr[i]);   // (hidden hands: own cards as they are)
+    if (!option(SQ_SPARE)) return tr;
     int n = squarePlaces(s);   // SQ_SPARE: the places the track has now, and any past them still holding a square
     for (int i = n; i < tr.length; i++) { if (tr[i] != null) n = i + 1; for (Piece p : pieces) if (p.side == s && !p.gone && p.squareSlot == i + 1) n = i + 1; }
     return Arrays.copyOf(tr, n);
@@ -1022,7 +1166,7 @@ public final class Game {
    * replay as they were played. Options that only act at the start of a game do nothing once it has begun.
    */
   public static final List<String> UPGRADABLE = Collections.unmodifiableList(Arrays.asList(Tactics.TAC_TIMING, Tactics.TAC_TIMING2, Tactics.CFR_HEXES,
-      Combat.FALLBACK_STAY, Combat.FW_HALT, Tactics.CT_LAST, Combat.SQUARE_KEEPS_CARD, "ICONIC", "OBJ_HELD_START", Epic.ELAN_FIRST, "GU_ROLL", Combat.ROCKETS, Orders.ELAN_WILD, Combat.RU_MI_DOWN, Combat.CARDS_2611, Game.CA_COPY, Combat.LEADER_ONE, Combat.FW_TERRAIN, Overrides.PLACE_MOVES, Tactics.LIS_MOVE, Game.SHAKEDOWN_1110, Game.RULES_1110B, Game.SHAKEDOWN_1110C, Game.TC_1110, Game.ANSWERS_1110, Game.ANSWERS_1110B, Game.SCEN_1110, Game.IW_PRUSSIAN, Game.SCEN_1113, Game.SCEN_1114, Game.SCEN_1115, Game.SCEN_1116, Game.SCEN_1117, Game.SCEN_1118, Game.SCEN_1123, Game.SCEN_1123B, Game.SCEN_1123C, Game.FIX_1111, Game.FIX_1111B, Game.IFL_ENGINE, Game.IFL_HOLD, Game.FIX_1111C, Game.ANSWERS_1112, Game.VB_REOCCUPY, Game.TC_1115, Game.SQ_1115, Game.HTL_NEEDED, Game.FALLBACK_ONCE, Game.BLOCKED_IGNORE, Game.CT_OTHER_COPY, Game.STOP_HALT, Game.LBO_ORDERING, Game.FALLBACK_AFTER, Game.ONE_BATTLE, Game.SHORT_IGNORE, Game.MANUAL_ALL, Game.REACT_FIT, Game.SQ_FH, Game.TC_REVERT, Game.TAC_ENABLES, Game.MR_ANY_ORDER, Game.MANUAL_TOOLS, Game.MAJ_MORE, Game.CFR_ONE_LEADER, Game.TC_CHOICE, Game.OWN_STRENGTH, Game.REVIEW_1118, Game.FW_OUT, Game.FW_FRONT, Game.ROLL_FIRST, Game.GAR_FLAGS, Game.GAR_RETREAT, Game.LBO_CONVERT, Game.BB_NOCONFIRM, Game.ARR_FIRSTHEX, Game.IMP_KEEP, Game.ARR_MOVED, Epic.ELAN_FIRST_CA, GrandBattle.LEADERSHIP_SEC, Game.IIL_GROUND, Game.IIL_LIGHT, Epic.GU_ORDERS_ONLY, Epic.GU_FIRST, Epic.ONE_PASS, Epic.ONE_PASS_ALL, Game.SQ_SPARE, Epic.CA_END, Game.SQ_AUTO));
+      Combat.FALLBACK_STAY, Combat.FW_HALT, Tactics.CT_LAST, Combat.SQUARE_KEEPS_CARD, "ICONIC", "OBJ_HELD_START", Epic.ELAN_FIRST, "GU_ROLL", Combat.ROCKETS, Orders.ELAN_WILD, Combat.RU_MI_DOWN, Combat.CARDS_2611, Game.CA_COPY, Combat.LEADER_ONE, Combat.FW_TERRAIN, Overrides.PLACE_MOVES, Tactics.LIS_MOVE, Game.SHAKEDOWN_1110, Game.RULES_1110B, Game.SHAKEDOWN_1110C, Game.TC_1110, Game.ANSWERS_1110, Game.ANSWERS_1110B, Game.SCEN_1110, Game.IW_PRUSSIAN, Game.SCEN_1113, Game.SCEN_1114, Game.SCEN_1115, Game.SCEN_1116, Game.SCEN_1117, Game.SCEN_1118, Game.SCEN_1123, Game.SCEN_1123B, Game.SCEN_1123C, Game.FIX_1111, Game.FIX_1111B, Game.IFL_ENGINE, Game.IFL_HOLD, Game.FIX_1111C, Game.ANSWERS_1112, Game.VB_REOCCUPY, Game.TC_1115, Game.SQ_1115, Game.HTL_NEEDED, Game.FALLBACK_ONCE, Game.BLOCKED_IGNORE, Game.CT_OTHER_COPY, Game.STOP_HALT, Game.LBO_ORDERING, Game.FALLBACK_AFTER, Game.ONE_BATTLE, Game.SHORT_IGNORE, Game.MANUAL_ALL, Game.REACT_FIT, Game.SQ_FH, Game.TC_REVERT, Game.TAC_ENABLES, Game.MR_ANY_ORDER, Game.MANUAL_TOOLS, Game.MAJ_MORE, Game.CFR_ONE_LEADER, Game.TC_CHOICE, Game.OWN_STRENGTH, Game.REVIEW_1118, Game.FW_OUT, Game.FW_FRONT, Game.ROLL_FIRST, Game.GAR_FLAGS, Game.GAR_RETREAT, Game.LBO_CONVERT, Game.BB_NOCONFIRM, Game.ARR_FIRSTHEX, Game.IMP_KEEP, Game.ARR_MOVED, Epic.ELAN_FIRST_CA, GrandBattle.LEADERSHIP_SEC, Game.IIL_GROUND, Game.IIL_LIGHT, Epic.GU_ORDERS_ONLY, Epic.GU_FIRST, Epic.ONE_PASS, Epic.ONE_PASS_ALL, Game.SQ_SPARE, Epic.CA_END, Game.SQ_AUTO, Epic.AF_DISCARD, GrandBattle.PLAYED_ONCE));
   /** The newer rule handling this game does not have yet (empty for games started on the current version). */
   public List<String> missingUpgrades() { List<String> l = new ArrayList<>(); if (turn > 0) for (String o : UPGRADABLE) if (!options.contains(o)) l.add(o); return l; }
   /** Tactician cards played in place (the UI's hand): see Tactics.inPlace / inPlaceWindow. */
@@ -1065,7 +1209,7 @@ public final class Game {
   public boolean reactionSkippedThisTurn(Side s) { return skippingFirstStrike(s) && fsSkippedTurn.getOrDefault(s, -1) == turn; }
   public int firstStrikeSkipMode(Side s) { return skippingFirstStrike(s) ? fsSkip.getOrDefault(s, 0) : 0; }
   /** Did step i roll dice, draw cards or show hidden information (a face-down card turned up)? */
-  public boolean stepRevealed(int i) { if (i < 0 || i >= history.size()) return false; Action a = history.get(i); return !a.rolls.isEmpty() || a.seed != null || stepShown.contains(i); }
+  public boolean stepRevealed(int i) { if (i < 0 || i >= history.size()) return false; Action a = history.get(i); return !a.rolls.isEmpty() || a.seed != null || a.hiddenParts() || stepShown.contains(i); }
   /** Undo and Redo (core's Undo, docs/standards.md, Mark 13 Nov 2026, #332): the shortest history the player on side me
    *  may undo back to: only his own steps, never past a roll, a draw or the opponent's decision. me null: solo and
    *  hot-seat, no limit (back to just after the start). */
@@ -1111,6 +1255,7 @@ public final class Game {
         if (!ok) throw new IllegalArgumentException("Dice service roll does not check out");
         serviceReroll = n > last + 1;
       }
+      if (hh != null) hh.begin(this, a);   // hidden hands: the service's deals checked, revealed cards turned up
       Side actor = actorOf(a);
       int[] pos = { (turn + 1) / 2, phase.ordinal() + 1, turn };   // the round and phase (stepIndex), and the turn (Back and Reset)
       shownNow = false;
@@ -1122,6 +1267,7 @@ public final class Game {
       if (solo != null) solo.reconcile(this);   // CDG: a card another rule took from a hand or gave it
       refreshObjectives();
       checkVictory();
+      if (hh != null) hh.end(this);   // hidden hands: every deal used, every card that left its owner's hand shown
       history.add(a); stepActor.add(actor); stepPos.add(pos); if (shownNow) stepShown.add(history.size() - 1);
     } catch (RuntimeException ex) {
       if (!noRestore) { List<String> enc = new ArrayList<>(); for (Action x : before) enc.add(x.encode()); restore(enc); }
@@ -1133,7 +1279,7 @@ public final class Game {
    *  history (the replay would deal other hands); the lesson rebuilds the game itself (LessonGame.apply). */
   boolean noRestore;
   private void restore(List<String> enc) {
-    Game g = replay(scenario, enc);
+    Game g = replay(scenario, enc, new Random(0), hh);
     pieces.clear(); for (Piece p : g.pieces) pieces.add(p);
     for (Side s : Side.values()) { hands.put(s, g.hands.get(s)); squareTrack.put(s, g.squareTrack.get(s)); banners.put(s, g.banners.get(s)); bannerLog.put(s, g.bannerLog.get(s)); bannerTrack.put(s, g.bannerTrack.get(s)); }
     deck.clear(); deck.addAll(g.deck); discard.clear(); discard.addAll(g.discard);
@@ -1157,6 +1303,7 @@ public final class Game {
     log.clear(); log.addAll(g.log); logMsgs.clear(); logMsgs.addAll(g.logMsgs); rolls.clear(); rolls.addAll(g.rolls);
     turnRollStart = g.turnRollStart; battleRollStart = g.battleRollStart;
     options.clear(); options.addAll(g.options);
+    { HiddenHands old = hh; hh = g.hh; if (hh != null) hh.keep(old); }
     active = g.active; turn = g.turn; phase = g.phase; winner = g.winner; played = g.played; effective = g.effective; playedDiscarded = g.playedDiscarded; tcAutoDetach = g.tcAutoDetach;
     command = g.command; forceMarchFlank = g.forceMarchFlank; decision = g.decision; overrides = g.overrides; agreedDice = g.agreedDice;
     elanInf = g.elanInf; elanCav = g.elanCav; elanArt = g.elanArt; elanLdr = g.elanLdr; rallyLeft = g.rallyLeft;
@@ -1339,6 +1486,11 @@ public final class Game {
       for (int i = 2; i < a.args.size(); i++) { String o = a.arg(i); need(UPGRADABLE.contains(o), "err.notLegalNow"); if (options.add(o)) add.add(o); }
       log("log.rulesUpgraded", add.size()); return;
     }
+    if (a.type == Action.Type.SETTING && "ALL".equals(a.arg(0)) && HiddenHands.PUBLISH.equals(a.arg(1))) {   // hidden hands: the game over, every card published
+      need(hh != null && phase == Phase.OVER, "err.notLegalNow");
+      if (hh.published) return;   // (both computers may record it)
+      hh.publish(this, a.arg(2)); log("log.handsPublished"); return;
+    }
     if (a.type == Action.Type.SETTING && "ALL".equals(a.arg(0)) && "DICE".equals(a.arg(1))) {   // the game registered with the dice service mid-game
       need(diceGame() == null && a.arg(2) != null && a.arg(2).matches("[0-9a-f]{8,64}"), "err.notLegalNow");
       options.add("DICE:" + a.arg(2)); log("log.diceFromHere"); return;
@@ -1457,6 +1609,11 @@ public final class Game {
     deck.clear(); for (Card c : Card.values()) for (int i = 0; i < c.countIn(deckName()); i++) if (!SpecialRules.dismountedOut(this, c)) deck.add(c);   // AC02: no Cavalry Charge (SCEN_1123B)
     if (gmtDeck()) log("log.deckGmt", deckName().equals("GMT75") ? 75 : 90);
     solo = Solo.of(this);
+    if (option(HiddenHands.OPTION) && hh == null) {   // hidden hands: the service deals from here on
+      String tg = null; for (String o : options) if (o.startsWith(HiddenHands.TAC_OPTION + ":")) tg = o.substring(HiddenHands.TAC_OPTION.length() + 1);
+      need(diceGame() != null && HiddenHands.supported(this) && (tg != null) == HiddenHands.tactician(this), "err.notLegalNow");
+      hh = new HiddenHands(Fair.SERVICE_MODULE, diceGame(), tg); hh.keep(hhBefore); hh.begin(this, current);
+    }
     // MR_FIRST (Mark, 17 Nov 2026, Czarnowo [t1.1.1]: "should not deal Russian cards until Mother Russia is completed.
     // Nor allow any cards to be played"): in a plain two-player game with a Mother Russia roll, the hands are dealt once it is done
     dealDeferred = option(MR_FIRST) && !scenario.motherRussia.isEmpty() && solo == null && !Epic.on(this) && !GrandBattle.on(this) && !TwoBoards.small(this) && !TwoBoards.four(this) && squareAtStart.isEmpty() && !privateNat() && !TwoBoards.gg(this);
@@ -1468,7 +1625,7 @@ public final class Game {
     if (dealLast) dealDeferred = true;
     if (!dealDeferred)
     { if (Solo.cdg(this)) solo.deal(this);   // the CDG Solo System: the Card Displays
-      else for (Side s : Side.values()) for (int i = 0; i < (solo != null ? solo.dealSize() : dealSize(s) + (TwoBoards.gg(this) ? 1 : 0)); i++) hands.get(s).add(drawCard()); }   // GG's way: one more card; Power of Three: three
+      else for (Side s : Side.values()) { int n = solo != null ? solo.dealSize() : dealSize(s) + (TwoBoards.gg(this) ? 1 : 0); for (int i = 0; i < n; i++) hands.get(s).add(drawCard(s, n - i)); } }   // GG's way: one more card; Power of Three: three
     if (!dealDeferred) SpecialRules.openingCard(this);   // PS05: La Grande Manoeuvre in the French opening hand (option, SCEN_1117)
     if (solo != null) solo.reconcile(this);   // (CDG: a card the opening rules changed)
     if (!dealLast) dealFormats();
@@ -1494,7 +1651,7 @@ public final class Game {
           continue;
         }
         if (dealDeferred) continue;   // with the Command cards, once Mother Russia is done (MR_FIRST, DEAL_LAST)
-        for (int i = 0; i < n; i++) drawTactician(s);
+        for (int i = 0; i < n; i++) drawTactician(s, "CIC", n - i);
         log("log.tacticianDeal", s, n);
       }
     }
@@ -1539,14 +1696,14 @@ public final class Game {
   }
   /** DEAL_LAST: the Command cards and the side's Tactician cards, after the counters and any Mother Russia roll. */
   void dealLate() {
-    for (Side s : Side.values()) { for (int i = 0; i < dealSize(s) + (TwoBoards.gg(this) ? 1 : 0); i++) hands.get(s).add(drawCard()); log("log.handsDealt", s, hands.get(s).size()); }
+    for (Side s : Side.values()) { int n = dealSize(s) + (TwoBoards.gg(this) ? 1 : 0); for (int i = 0; i < n; i++) hands.get(s).add(drawCard(s, n - i)); log("log.handsDealt", s, hands.get(s).size()); }
     SpecialRules.openingCard(this);
     dealFormats();
     squaresAtStart();
     if (gmtDeck()) for (Side s : Side.values()) {
       if (TwoBoards.four(this) || GrandBattle.on(this) || privateTac()) continue;   // divided among the seats at the start, with the counters
       int n = TwoBoards.small(this) ? TwoBoards.tactician(this, s, -1) : scenario.tactician.getOrDefault(s, 0);
-      for (int i = 0; i < n; i++) drawTactician(s);
+      for (int i = 0; i < n; i++) drawTactician(s, "CIC", n - i);
       log("log.tacticianDeal", s, n);
     }
   }
@@ -1779,9 +1936,9 @@ public final class Game {
       dealDeferred = false;
       if (dealLast) dealLate();
       else {
-        for (Side s : Side.values()) { for (int i = 0; i < dealSize(s); i++) hands.get(s).add(drawCard()); log("log.handsDealt", s, hands.get(s).size()); }
+        for (Side s : Side.values()) { int n = dealSize(s); for (int i = 0; i < n; i++) hands.get(s).add(drawCard(s, n - i)); log("log.handsDealt", s, hands.get(s).size()); }
         SpecialRules.openingCard(this);
-        if (gmtDeck()) for (Side s : Side.values()) { int n = scenario.tactician.getOrDefault(s, 0); for (int i = 0; i < n; i++) drawTactician(s); log("log.tacticianDeal", s, n); }
+        if (gmtDeck()) for (Side s : Side.values()) { int n = scenario.tactician.getOrDefault(s, 0); for (int i = 0; i < n; i++) drawTactician(s, "CIC", n - i); log("log.tacticianDeal", s, n); }
       }
     }
     if (dealLast && dealChecks(3)) return;   // DEAL_LAST: the discards after the deal
@@ -1809,9 +1966,17 @@ public final class Game {
 
   /** Draw one Tactician card into a side's hand (the discards are reshuffled when the deck runs out). */
   void drawTactician(Side s) { drawTactician(s, "CIC"); }
-  void drawTactician(Side s, String seat) {
-    if (tacDeck.isEmpty()) { tacDeck.addAll(tacDiscard); tacDiscard.clear(); }
+  /** The Tactician discards go back into the deck (hidden hands: back to the service's deck first). */
+  void reshuffleTac() { if (hh != null && hh.tac != null) hh.reshuffleTac(this); tacDeck.addAll(tacDiscard); tacDiscard.clear(); }
+  void drawTactician(Side s, String seat) { drawTactician(s, seat, 1); }
+  /** want: the draws this side makes together here (hidden hands: one deal for them all). */
+  void drawTactician(Side s, String seat, int want) {
+    if (tacDeck.isEmpty()) reshuffleTac();
     if (tacDeck.isEmpty()) return;
+    if (hh != null && hh.tac != null) {   // hidden hands: the service picks the card (the deck here only counts)
+      Tactician t = hh.drawTac(this, s, seat, Math.min(want, tacDeck.size()));
+      tacDeck.remove(tacDeck.size() - 1); addTac(s, t, seat); return;
+    }
     int ti = -1; if ((steerTac != null || steerTacFor != null) && !recordedLeft()) { Tactician w = steerTacFor != null ? steerTacFor.apply(s) : steerTac.get(); if (w != null) ti = tacDeck.indexOf(w); }
     addTac(s, tacDeck.remove(ti >= 0 ? steered(tacDeck.size(), ti) : rand(tacDeck.size())), seat);
   }
@@ -1819,8 +1984,35 @@ public final class Game {
   /** Any Command card left to draw (the deck, or the discards to reshuffle)? Grand Battles' many hands can hold them all. */
   boolean cardsLeft() { return !deck.isEmpty() || !discard.isEmpty(); }
   /** Draw a card into a hand if any is left (logged when none). */
-  void drawTo(List<Card> hand) { if (cardsLeft()) hand.add(drawCard()); else log("log.noCardsLeft"); }
+  void drawTo(List<Card> hand) { if (cardsLeft()) hand.add(drawCard(listSide(hand), listSeat(hand), 1)); else log("log.noCardsLeft"); }
+  /** The seat whose hand a list is ("CIC", or a Corps Commander's). */
+  private String listSeat(List<Card> l) {
+    for (Side s : Side.values()) { EnumMap<Flank, List<Card>> m = corpsHands.get(s); if (m != null) for (Map.Entry<Flank, List<Card>> e : m.entrySet()) if (e.getValue() == l) return GrandBattle.seat(e.getKey()); }
+    return "CIC";
+  }
+  /** The side whose hand (or Scout draw) a list is, or null. */
+  private Side listSide(List<Card> l) {
+    for (Side s : Side.values()) { if (hands.get(s) == l) return s; EnumMap<Flank, List<Card>> m = corpsHands.get(s); if (m != null) for (List<Card> x : m.values()) if (x == l) return s; }
+    return l == scoutDraw ? active() : null;
+  }
+  /** A card drawn into side s's hand; want: how many this draw is the first of (hidden hands: one deal for them all). */
+  Card drawCard(Side s, int want) { return drawCard(s, "CIC", want); }
+  /** A card drawn into the hand of side s's seat (a Grand Battle Corps Commander's own: "L", "C", "R"). */
+  Card drawCard(Side s, String seat, int want) {
+    if (hh == null) return drawCard();
+    if (deck.isEmpty()) reshuffleDiscards("log.deckExhausted");
+    if (deck.isEmpty()) throw new IllegalStateException("No cards left");
+    Card c = hh.draw(this, s, seat, Math.min(want, deck.size()));
+    deck.remove(deck.size() - 1);   // (the service picks the card: the deck here only counts)
+    return c;
+  }
+  Card drawCard(Side s) { return drawCard(s, 1); }
+  /** The discards go back into the Command deck (hidden hands: back to the service's deck first). */
+  void reshuffleDiscards(String logKey) { if (hh != null) hh.reshuffle(this); deck.addAll(discard); discard.clear(); log(logKey); }
+  /** A card drawn face up (the Courier Rack): hidden hands deal it to the side drawing and show it in the same action. */
+  Card drawPublic() { return hh == null ? drawCard() : drawCard(active != null ? active : Side.TOP, 1); }
   Card drawCard() {
+    if (hh != null) throw new IllegalStateException("hidden hands: a draw without its seat");
     if (deck.isEmpty() && Solo.cdg(this) && solo.faceDownTotal() > 0 && option(Solo.CDG_RESHUFFLE)) { solo.reshuffleFaceDown(this); solo.reshuffled = true; }   // CDG (Mark, 29 Nov 2026): the displays' face-down cards are shuffled in too; their slots are refilled after
     if (deck.isEmpty()) { deck.addAll(discard); discard.clear(); log("log.deckExhausted"); }
     if (deck.isEmpty()) throw new IllegalStateException("No cards left");
@@ -1872,7 +2064,7 @@ public final class Game {
   private void playCard(Card c) {
     List<Card> hand = hands.get(active);
     need(hand.contains(c), "err.cardNotInHand");
-    need(Solo.cdg(this) || (epicRackFirst != null ? Epic.handPartners(this, epicRackFirst).contains(c) : Epic.playableHand(this, hand).contains(c)), "err.noRackPartner");   // (CDG: the decision's cards are already paired among those the Fate Die allows)   // EPIC (REVIEW_1118): the pair would go to one section when another play splits them
+    need(Solo.cdg(this) || Epic.proved(this, () -> epicRackFirst != null ? Epic.handPartners(this, epicRackFirst).contains(c) : Epic.playableHand(this, hand).contains(c)), "err.noRackPartner");   // (CDG: the decision's cards are already paired among those the Fate Die allows)   // EPIC (REVIEW_1118): the pair would go to one section when another play splits them
     Card fc = firstCard.get(active);
     if (fc != null) { need(c == fc || !hand.contains(fc), "err.firstCard", fc); firstCard.remove(active); }   // S116: the first turn's card
     routes.clear();   // a new turn: the last turn's moves are no one's route now (BoardCanvas.hexPath)
@@ -2008,7 +2200,7 @@ public final class Game {
       tacEndDone = true; procs.clear(); phase = Phase.END;
       // REVIEW_1118 (Exp 5 pp. 8-9, Capable Tactician): after Élan the Tactician decks are reshuffled before the player
       // draws, so the end-of-turn cards (Capable Tactician) see empty discards; the Command decks reshuffle below as before
-      if (option(REVIEW_1118) && played != null && endCard() == Card.ELAN && gmtDeck()) { tacDeck.addAll(tacDiscard); tacDiscard.clear(); marks.put("ELANTAC:" + turn, 1); }
+      if (option(REVIEW_1118) && played != null && endCard() == Card.ELAN && gmtDeck()) { reshuffleTac(); marks.put("ELANTAC:" + turn, 1); }
       if (Tactics.open(this, Tactics.Window.END_TURN, active)) { pendingAfterWindow = 3; endHeld = true; return; }   // (its "Draw and end turn" is the END_CONFIRM press)
     }
     if (option(END_CONFIRM) && !endHeld && !catchUp && phase != Phase.OVER) { Proc p = new HoldEndProc(); procs.clear(); push(p); decision = p.run(this); return; }
@@ -2038,16 +2230,16 @@ public final class Game {
       if (epicCards != null) Epic.endTurnCards(this);
       if (endCard() == Card.ELAN) {   // (a Counter-attack copying Élan too: CA_COPY; a stopped Élan too: Mark, 18 Nov 2026)
         if (Solo.cdg(this)) solo.reshuffleFaceDown(this);   // CDG: the face-down cards on the displays go back too
-        deck.addAll(discard); discard.clear(); log("log.elanReshuffle");
+        reshuffleDiscards("log.elanReshuffle");
         if (Solo.cdg(this)) solo.fillAfterReshuffle(this);
-        if (gmtDeck() && !marks.containsKey("ELANTAC:" + turn)) { tacDeck.addAll(tacDiscard); tacDiscard.clear(); }   // (REVIEW_1118: done before the end-of-turn cards)
+        if (gmtDeck() && !marks.containsKey("ELANTAC:" + turn)) reshuffleTac();   // (REVIEW_1118: done before the end-of-turn cards)
       }
       SpecialRules.tacExchangeDraw(this);   // MB02: after any reshuffle, before the draws
       if (gmtDeck()) { tacticianDraws(); Inspired.afterDraws(this); }
       if (GrandBattle.on(this)) GrandBattle.endTurnDraws(this);
       TwoBoards.endTurnDraws(this);
     }
-    if (!Solo.cdg(this)) for (Side s : new ArrayList<>(firstStrikeDraws)) { hands.get(s).add(drawCard()); log("log.firstStrikeDraw", s); }   // (CDG: its slot is refilled with the turn's)
+    if (!Solo.cdg(this)) for (Side s : new ArrayList<>(firstStrikeDraws)) { hands.get(s).add(drawCard(s)); log("log.firstStrikeDraw", s); }   // (CDG: its slot is refilled with the turn's)
     firstStrikeDraws.clear();
     if (played != null && scenario.noDraw.getOrDefault(active, 0) == (turn + 1) / 2) { log("log.noDraw", active); nextTurn(); return; }   // AK01: Archduke John's irresolution
     if (Solo.po3(this)) { solo.draw(this, played != null && endCard().isScout()); nextTurn(); return; }   // Power of Three: two (or three) unseen cards
@@ -2148,7 +2340,7 @@ public final class Game {
   /** Resume: the catch-up ends, the other side's start-of-turn checks are made again on the battlefield as it is now. */
   void endCatchUp() {
     catchUp = false; catchUpLocked.clear(); procs.clear(); pendingAfterWindow = 0; overrideHold = false;
-    if (!Solo.cdg(this)) for (Side s : new ArrayList<>(firstStrikeDraws)) { hands.get(s).add(drawCard()); log("log.firstStrikeDraw", s); }   // (CDG: its slot is refilled with the turn's)
+    if (!Solo.cdg(this)) for (Side s : new ArrayList<>(firstStrikeDraws)) { hands.get(s).add(drawCard(s)); log("log.firstStrikeDraw", s); }   // (CDG: its slot is refilled with the turn's)
     firstStrikeDraws.clear();
     lastTurn = new TurnRecord(this);   // a further catch-up starts from here
     log("log.catchUpEnd", active);
@@ -2597,7 +2789,7 @@ public final class Game {
     int[] hg = scenario.handGrow.get(active);
     if (hg == null || played == null || !option(SCEN_1110) || Solo.po3(this)) return;   // (Power of Three: the hand is always three)
     List<Card> h = hands.get(active); int n = 0;
-    for (int i = 1; i < hg[0] && h.size() < hg[1] && cardsLeft(); i++) { h.add(drawCard()); n++; }
+    for (int i = 1; i < hg[0] && h.size() < hg[1] && cardsLeft(); i++) { h.add(drawCard(active)); n++; }
     if (n > 0) log("log.handGrow", active, n, h.size());
   }
   void scoutChoice() {

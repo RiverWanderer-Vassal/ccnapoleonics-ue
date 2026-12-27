@@ -255,7 +255,7 @@ public final class Text {
   }
   /** Unit type name without "unit" (reference aids). */
   public String unitType(UnitType t) { return raw("unitname." + t.nation.name() + "." + t.code); }
-  public String card(Card c) { return raw("card." + c.name()); }
+  public String card(Card c) { return raw(c.isHidden() ? "card.hidden" : "card." + c.name()); }
   public String cardText(Card c) { return rawOr("cardtext." + c.name(), ""); }
   /** The card's text as printed in the deck in play: the GMT deck's cards that draw a Tactician card say so (Scout, Élan,
    *  Leadership, Rally, Give Them the Cold Steel, La Grande Manoeuvre; Élan: each side draws). Where the green card's

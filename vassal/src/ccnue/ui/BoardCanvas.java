@@ -1852,7 +1852,9 @@ public final class BoardCanvas extends JComponent {
     }
   }
   /** The comment button shows once the game has an action to comment on. */
-  public boolean commentButton() { return GamePanel.comment != null && g() != null && g().historySize() > 0; }
+  public boolean commentButton() { return lesson() != null ? g() != null : GamePanel.comment != null && g() != null && g().historySize() > 0; }
+  /** The lesson this battlefield shows, or null in a game. */
+  LessonWindow lesson() { return panel != null && panel.c instanceof LessonWindow ? (LessonWindow) panel.c : null; }
   /** A speech bubble with lines of writing, drawn. */
   static void commentIcon(Graphics2D g, Rectangle r) {
     g.setStroke(new BasicStroke(1.6f)); g.setColor(new Color(0x2a1d0a));
@@ -1875,7 +1877,15 @@ public final class BoardCanvas extends JComponent {
     for (int i = 0; i < 3; i++) if (zoomButton(i).contains(pt)) closeUpCancel();
     if (panel != null && BattlefieldWindow.allowed() && zoomButton(3).contains(pt)) { Magnifier.hide(); panel.battleWin.toggle(); return true; }
     if (panel != null && zoomButton(LOS_BUTTON).contains(pt)) { Magnifier.hide(); setLosMode(!losMode); if (losMode) Coach.signal("map.los"); return true; }
-    if (commentButton() && zoomButton(COMMENT_BUTTON).contains(pt)) { Magnifier.hide(); SwingUtilities.invokeLater(GamePanel.comment); return true; }
+    if (commentButton() && zoomButton(COMMENT_BUTTON).contains(pt)) {
+      Magnifier.hide();
+      // in a lesson the bubble is the lesson's Feedback… (#199, 0.1.519, Marc: "the Bubble button does not work from this
+      // display"; it commented on the module's own game, which a lesson has not)
+      LessonWindow lw = lesson();
+      if (lw != null) { if (lw.feedback != null && lw.feedback.isEnabled()) SwingUtilities.invokeLater(lw.feedback::doClick); }
+      else SwingUtilities.invokeLater(GamePanel.comment);
+      return true;
+    }
     for (int i = 0; i < 3; i++) if (zoomButton(i).contains(pt)) {
       Coach.signal(i == 0 ? "map.zoomIn" : i == 1 ? "map.zoomOut" : "map.fit");   // the module tutorial
       if (i == 2) { userZoom = 1; panX = panY = 0; }
@@ -7040,7 +7050,16 @@ public final class BoardCanvas extends JComponent {
             Piece op = latePick(gm, d, u, l, h, e);
             if (op != null && !d.pieces.contains(op.id) && c.canActPiece(op)) {
               if (!op.ordered && gm.lateOrderable().contains(op.id)) { act(new Action(Action.Type.ORDER, String.valueOf(op.id))); pickUp(op.id); return; }
-              if (op.ordered && gm.lateMovable(op)) { act(new Action(Action.Type.MOVE, String.valueOf(op.id), "reopen")); pickUp(op.id); return; }
+              if (op.ordered && gm.lateMovable(op)) {
+                // a unit next to an enemy that would roll no dice (one block in a fordable river): say why it cannot battle
+                // first; a second click on it opens movement (Marc, Crossing the Douro, vassal-module-issues #195: each
+                // click opened movement again, unexplained, and it looked like a loop)
+                Msg why = Combat.noDiceWhy(gm, op);
+                if (why != null && noDiceWarned == op.id && e != null && e.getClickCount() >= 2) return;   // the warning click's double
+                if (why != null && noDiceWarned != op.id) { noDiceWarned = op.id; selected = null; panel.flash(I18n.r(gm, why) + " " + I18n.t("ui.board.noDiceMove")); repaint(); panel.refresh(); return; }
+                noDiceWarned = -1;
+                act(new Action(Action.Type.MOVE, String.valueOf(op.id), "reopen")); pickUp(op.id); return;
+              }
             }
           }
           // a unit left selected from the move phase is marked as the attacker: a click on a target it can reach attacks with
@@ -7102,6 +7121,7 @@ public final class BoardCanvas extends JComponent {
           // the attacker clicked again (Mark, 19 Nov 2026: the combat "can be canceled ... from the main attacker"): what was
           // being set up (its target, its artillery) is cancelled; clicked again with nothing set up, it is put down
           if (u != null && u.id == (selected == null ? -1 : selected) && pendingTarget == null && cacChosen.isEmpty()) { selected = null; pickedInCombat = null; repaint(); panel.refresh(); return; }
+          if (u != null && u.side == d.side && !d.pieces.contains(u.id)) { Msg why = Combat.noDiceWhy(gm, u); if (why != null) panel.flash(I18n.r(gm, why)); }   // #195: why it cannot battle
           selected = (u != null && d.pieces.contains(u.id)) ? u.id : null; pendingTarget = null; cacChosen.clear(); pickedInCombat = selected; pickedTurn = gm.turn();
           repaint(); panel.refresh(); return;
         }
@@ -7930,6 +7950,8 @@ public final class BoardCanvas extends JComponent {
     pickUp(op.id); return true;
   }
   /** The piece a click means for a spare order: the Leader when his own figure is clicked, else the unit. */
+  /** The unit whose "no battle dice" reason was just shown in the combat phase: a second click on it opens movement (#195). */
+  int noDiceWarned = -1;
   Piece latePick(Game gm, Decision d, Piece u, Piece l, Hex h, MouseEvent e) {
     if (l != null && l.side == d.side && (u == null || (e != null && onLeader(h, e) && u.side == l.side))) return l;
     return u != null && u.side == d.side ? u : null;
