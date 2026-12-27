@@ -730,10 +730,19 @@ final class Epic {
 
   // ------------------------------------------------------------------ end of turn
 
+  /**
+   * AF_DISCARD: the turn's cards other than the hand card go to the discards at the end of the turn. The hand card
+   * (already discarded as the card played) is skipped wherever it lies: Force March ordered first ({@link #autoFirst})
+   * puts it second, and before this the hand card was discarded twice and the Force March never (a card too many in
+   * the deck and one lost; found with hidden hands, 27 Dec 2026). New games and upgradable.
+   */
+  static final String AF_DISCARD = "EPIC_AF_DISCARD";
   static void endTurnCards(Game g) {
-    for (int i = 1; i < g.epicCards.length; i++) {
+    boolean skip = g.option(AF_DISCARD);
+    for (int i = skip ? 0 : 1; i < g.epicCards.length; i++) {
       Card c = g.epicCards[i];
       if (c == null) continue;
+      if (skip && c == g.played) { skip = false; continue; }   // (the hand card: discarded already)
       g.discard.add(c);
       if (endAs(g, i) == Card.ELAN) { g.deck.addAll(g.discard); g.discard.clear(); g.log("log.elanReshuffle"); if (g.gmtDeck()) { g.tacDeck.addAll(g.tacDiscard); g.tacDiscard.clear(); } }
     }
