@@ -1004,6 +1004,7 @@ public final class GamePanel extends JPanel {
   /** Stepping through the computer's turn (core BotStepBar), or null. */
   ccue.ui.BotStepBar botBar;
   public void refresh() {
+    c.beforeRefresh();
     BannerTrack.refreshAll();
     if (botBar != null) botBar.refresh();
     refreshRulesButton(); OffBoardWindow.refresh(this);
@@ -1117,6 +1118,7 @@ public final class GamePanel extends JPanel {
     for (String e : h) sb.append(e).append("\n");
     String u = undoneText.get();
     if (u != null && !u.isEmpty()) sb.append("\nActions undone:\n").append(u);
+    sb.append("\n").append(Magnifier.debugLine()).append("\n");
     return sb.toString();
   }
   /** The history size at which "Done ordering" was clicked with orders to spare: the bar asks to confirm (-1: not asked). */
@@ -2187,6 +2189,9 @@ public final class GamePanel extends JPanel {
         pm = lb.startsWith("unit.") ? new Msg("prompt.arrivalUnit", d.side, Msg.k(lb), leftAll) : new Msg("prompt.arrivalLeader", d.side, lb);
       }
     }
+    // the end-turn press names ◀ Back only when Back can take a step back now: not after dice, a draw or a reveal with
+    // nothing to decide (Mark, 26 Dec 2026: "Don't say it unless an actual undo is possible!")
+    if (pm != null && "prompt.endTurnConfirm".equals(pm.key) && !c.canUndo()) pm = new Msg("prompt.endTurnConfirmNoBack", pm.args);
     String dp = pm != null ? I18n.r(g, pm) : d.prompt;
     String text = dp;
     if (flashText != null) text = (flashWarn ? "⚠ " : "") + flashText;

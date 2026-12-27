@@ -180,12 +180,12 @@ public final class Overrides {
     Object who = Msg.k("seat." + seat);
     if (tac) {
       if ("DRAW".equals(op)) { if (g.tacDeck.isEmpty() && g.tacDiscard.isEmpty()) throw g.err("err.notLegalNow"); g.drawTactician(s, seat); return Msg.of("ov.drawnTacSeat", s, who); }
-      List<Tactician> h = g.tacticianHand(s, seat); if (h.isEmpty()) throw g.err("err.notLegalNow");
+      List<Tactician> h = g.privateTac() ? g.tacticianHand(s, seat) : g.tacHands.get(s); if (h.isEmpty()) throw g.err("err.notLegalNow");
       Tactician t = h.get(g.rand(h.size())); g.removeTac(s, t, g.privateTac() ? seat : null); g.tacDiscard.add(t);
       return Msg.of("ov.discardRandomSeat", t, s, who);
     }
     List<Card> h = "CIC".equals(seat) ? g.hands.get(s) : GrandBattle.hand(g, s, seat);
-    if ("DRAW".equals(op)) { if (!g.cardsLeft()) throw g.err("err.notLegalNow"); h.add(g.drawCard()); return Msg.of("ov.drawnSeat", s, who); }
+    if ("DRAW".equals(op)) { if (!g.cardsLeft()) throw g.err("err.notLegalNow"); h.add(g.hiddenHands() ? g.drawCard(s, seat, 1) : g.drawCard()); return Msg.of("ov.drawnSeat", s, who); }
     if (h.isEmpty()) throw g.err("err.notLegalNow");
     Card c = h.remove(g.rand(h.size())); g.discard.add(c);
     return Msg.of("ov.discardRandomSeat", c, s, who);
@@ -203,6 +203,10 @@ public final class Overrides {
       g.endCatchUp(); return;
     }
     Msg monitor = g.supervised(by) ? monitor(g, op, a) : null;
+    // hidden hands: the service deals and holds the cards, so no correction may name a card in a hand or the deck (a
+    // random draw or discard, or a discarded card taken back, still works: the service deals or shows the card)
+    if (g.hiddenHands() && ("CONVERT".equals(op) || "RETURNC".equals(op) || "DISCARDC".equals(op) || "DISCARDT".equals(op)
+        || ("CARD".equals(op) && a.args.size() > 5 && "DECK".equals(a.arg(4))))) throw g.err("err.notLegalNow");
     switch (op) {
       case "CATCHUP": {   // the side whose turn has just ended completes what it was still entitled to (Mark, 3 Nov 2026)
         if (!g.catchUpAvailable()) throw g.err("err.notLegalNow");
@@ -388,7 +392,7 @@ public final class Overrides {
         if (tac && all && !tacFixSeats(g, s).contains("CIC")) throw g.err("err.notLegalNow");   // a seat's cards: name the seat (a Grand Battle CIC holds none)
         if ("DRAW".equals(op)) {
           if (tac) { if (g.tacDeck.isEmpty() && g.tacDiscard.isEmpty()) throw g.err("err.notLegalNow"); g.drawTactician(s); what = Msg.of("ov.drawnTac", s); }
-          else { if (!g.cardsLeft()) throw g.err("err.notLegalNow"); g.hands.get(s).add(g.drawCard()); what = Msg.of("ov.drawn", s); }
+          else { if (!g.cardsLeft()) throw g.err("err.notLegalNow"); g.hands.get(s).add(g.drawCard(s)); what = Msg.of("ov.drawn", s); }
         } else if (tac) {
           List<Tactician> h = g.tacHands.get(s); if (h.isEmpty()) throw g.err("err.notLegalNow");
           int i = g.rand(h.size()); Tactician t = h.get(i);

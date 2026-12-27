@@ -36,6 +36,7 @@ public final class GameCopy {
       g.tacHands.put(sd, new ArrayList<>(s.tacHands.get(sd))); g.tacOwner.put(sd, new ArrayList<>(s.tacOwner.get(sd)));
     }
     g.tacSeat = s.tacSeat;
+    g.hh = s.hh == null ? null : s.hh.copy();   // hidden hands: the stand-ins and what has been shown
     g.deck.clear(); g.deck.addAll(s.deck); g.discard.clear(); g.discard.addAll(s.discard);
     g.tacDeck.clear(); g.tacDeck.addAll(s.tacDeck); g.tacDiscard.clear(); g.tacDiscard.addAll(s.tacDiscard); g.tacUsedOn.clear(); g.tacUsedOn.addAll(s.tacUsedOn);
     g.tacOn.clear(); for (Map.Entry<Integer, List<Tactician>> e : s.tacOn.entrySet()) g.tacOn.put(e.getKey(), new ArrayList<>(e.getValue()));

@@ -156,8 +156,49 @@ public final class LessonTest {
       }
     }
     check(refusedEarly.isEmpty() && early > 5, "#152: the next step's action before Next moves the lesson on (" + early + " lessons)" + (refusedEarly.isEmpty() ? "" : " — refused " + refusedEarly));
+    // #199 (0.1.519, Marc, gb-01 step 6): a practice step done, the next step's action taken before Next (a unit moved
+    // once the orders were given) moves the lesson on to that step and is taken; it was refused and the unit jumped back
+    int earlyFree = 0; List<String> refusedFree = new ArrayList<>();
+    for (String id : ids) {
+      Lesson l = Lesson.parse(new String(Files.readAllBytes(dir.resolve(id + ".txt")), "UTF-8"));
+      LessonGame lg = new LessonGame(l); if (lg.game == null) continue;
+      steps:
+      for (int si = 0; si + 1 < l.steps.size(); si++) {
+        Lesson.Step st = l.steps.get(si), nx = l.steps.get(si + 1);
+        int guard = 0, solved = 0;
+        while (!lg.canNext() && guard++ < 50) {
+          if (lg.line >= st.lines.size() && st.isFree()) { if (solved++ > 0) break steps; for (String sv : st.solve) if (lg.act(Action.decode(lg.resolve(sv))) == LessonGame.Result.REFUSED) break steps; continue; }
+          if (lg.line >= st.lines.size()) break steps;
+          Lesson.Line ln = st.lines.get(lg.line); Action pick = null;
+          for (Action c : lg.candidates()) { for (String p : ln.alternatives) if (Lesson.matches(c.core(), lg.resolve(p))) { pick = c; break; } if (pick != null) break; }
+          if (pick == null || lg.act(pick) == LessonGame.Result.REFUSED) break steps;
+        }
+        if (!lg.canNext()) break;
+        if (!st.isFree()) { lg.next(); continue; }
+        // the next step's first action, one this practice step does not take itself
+        List<String> want = new ArrayList<>();
+        if (!nx.lines.isEmpty()) { if (!nx.lines.get(0).auto) want.addAll(nx.lines.get(0).alternatives); }
+        else for (Lesson.Free f : nx.free) if (f.when.isEmpty()) want.addAll(f.alternatives);
+        Action pick = null;
+        for (Action c : lg.candidates()) {
+          if (lg.wouldAccept(c) && lg.step == si && takenHere(lg, st, c)) continue;
+          for (String p : want) if (Lesson.matches(c.core(), lg.resolve(p))) { pick = c; break; }
+          if (pick != null) break;
+        }
+        if (pick == null) { lg.next(); continue; }
+        LessonGame.Result r = lg.act(pick);
+        if (r == LessonGame.Result.REFUSED || lg.step != si + 1) refusedFree.add(id + " step " + (si + 2) + " (" + pick.core() + ")");
+        else earlyFree++;
+        break;
+      }
+    }
+    check(refusedFree.isEmpty() && earlyFree > 0, "#199: a practice step done, the next step's action before Next moves the lesson on (" + earlyFree + " lessons)" + (refusedFree.isEmpty() ? "" : " — refused " + refusedFree));
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     if (fails > 0) System.exit(1);
+  }
+  static boolean takenHere(LessonGame lg, Lesson.Step st, Action c) {
+    for (Lesson.Free f : st.free) for (String p : f.alternatives) if (Lesson.matches(c.core(), lg.resolve(p))) return true;
+    return false;
   }
   static String units(Scenario s) { List<String> u = new ArrayList<>(); for (String[] x : s.units) u.add(String.join(" ", x)); Collections.sort(u); return s.cols + "x" + s.rows + u; }
   /** null when the lesson plays through, else what went wrong. */
@@ -165,6 +206,13 @@ public final class LessonTest {
     LessonGame lg = new LessonGame(l);
     for (int si = 0; si < l.steps.size(); si++) {
       Lesson.Step st = l.steps.get(si);
+      // Back, then Next (#192): Next goes forward to this step again, the battlefield as it was
+      if (si > 0 && lg.game != null) {
+        int h = lg.game.historySize(); lg.back();
+        if (!lg.canNext()) return "step " + (si + 1) + ": no Next after Back";
+        lg.next();
+        if (lg.step != si || lg.game.historySize() != h) return "step " + (si + 1) + ": Next after Back did not come back (step " + (lg.step + 1) + ", " + lg.game.historySize() + " of " + h + " actions)";
+      }
       int guard = 0, solved = 0;   // (a step may make its do: lines first, then practise)
       while (!lg.canNext()) {
         if (++guard > 50) return "step " + (si + 1) + " never done (decision " + (lg.game == null ? "none" : lg.game.decision()) + ")";
@@ -196,6 +244,10 @@ public final class LessonTest {
         if (r == LessonGame.Result.REFUSED) return "step " + (si + 1) + ": refused " + pick.core();
       }
       for (String c : st.checks) if (!lg.holds(c)) return "step " + (si + 1) + ": check failed: " + c;
+      if (lg.game != null && si > 0 && st.lines.isEmpty() && st.isFree()) {   // a practice step done: Back, then Next, and it is done as it was left
+        int h = lg.game.historySize(); lg.back(); lg.next();
+        if (lg.step != si || lg.game.historySize() != h || !lg.canNext()) return "step " + (si + 1) + ": Back then Next did not bring the step back as it was left (step " + (lg.step + 1) + ", " + lg.game.historySize() + " of " + h + ", next " + lg.canNext() + ", decision " + lg.game.decision() + ")";
+      }
       if (lg.game == null) { lg.next(); continue; }
       // a step ending mid-action (a retreat or advance to click, say) must be followed by a step that asks for it, or
       // the player is stuck: his click is refused (Mark, 13 Nov 2026: Retire and Reform's retreat in lesson 13)

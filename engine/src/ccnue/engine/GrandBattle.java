@@ -119,6 +119,10 @@ final class GrandBattle {
     g.drawTo(hand(g, s, seat)); g.log(logKey, s, Msg.k("seat." + seat));
   }
   static boolean first(Game g) { return g.option(GB1); }
+  /** New games (27 Dec 2026): a Corps Commander's own card played instead of the CIC's card the turn counts as played
+   *  left that card to the end of the turn's discard; before, it was discarded at once and again at the end of the turn,
+   *  so the deck gained a copy of it (first edition). */
+  static final String PLAYED_ONCE = "GB1_PLAYED_ONCE";
   static String seat(Flank f) { return Epic.seatCode(f); }
   static Flank flank(String seat) { return "L".equals(seat) ? Flank.LEFT : "C".equals(seat) ? Flank.CENTER : "R".equals(seat) ? Flank.RIGHT : null; }
   static Map<String, Integer> notes(Game g, Side s, Flank f) {
@@ -142,7 +146,7 @@ final class GrandBattle {
       int n = notes(g, s, f).getOrDefault("cards", 0);
       if (!drawThenDiscard(g)) n = Math.min(n, corpsLimit(g, s));   // (the Community limit; with ANSWERS_1110B dealt, then discarded down)
       List<Card> h = hand(g, s, seat(f));
-      for (int i = 0; i < n; i++) h.add(g.drawCard());
+      for (int i = 0; i < n; i++) h.add(g.hiddenHands() ? g.drawCard(s, seat(f), n - i) : g.drawCard());
       g.log("log.gbCorpsDeal", s, Msg.k("seat." + seat(f)), n);
     }
   }
@@ -232,7 +236,9 @@ final class GrandBattle {
     else h.remove(c);
     int i = Arrays.asList(g.epicSeat).indexOf(x);
     if (i >= 0) {   // first edition: played instead of the CIC's card, which is discarded
-      g.discard.add(g.epicCards[i]); g.log("log.gbReplaces", g.active, Msg.k("seat." + x), g.epicCards[i], c);
+      boolean held = g.option(PLAYED_ONCE) && g.epicCards[i] == g.played;   // the turn's played card: discarded once, at the end of the turn
+      if (!held) g.discard.add(g.epicCards[i]);
+      g.log("log.gbReplaces", g.active, Msg.k("seat." + x), g.epicCards[i], c);
       g.epicCards[i] = c; g.epicOwn[i] = true; g.epicCmd[i] = first(g) ? before : before + 1; g.epicSec[i] = flank(x); g.epicHalf[i] = null;
     } else {
       int n = g.epicCards.length;
@@ -341,6 +347,8 @@ final class GrandBattle {
   // ------------------------------------------------------------------ Scout (first edition): the second card to a Corps Commander
 
   static boolean scoutGift(Game g) { return on(g) && first(g); }
+  /** The Scout card waiting to be given to a Corps Commander (still the CIC's), or null. */
+  static Card giftWaiting(Game g) { for (Game.Proc p : g.procs) if (p instanceof ScoutGiftProc && !((ScoutGiftProc) p).done) return ((ScoutGiftProc) p).card; return null; }
   /** The CIC kept one of the two Scout cards; he gives the other to one of his Corps Commanders, then the turn passes. */
   static final class ScoutGiftProc implements Game.Proc {
     final Card card; boolean done;
@@ -360,6 +368,7 @@ final class GrandBattle {
       if (done || a.type != Action.Type.RESPOND || a.arg(0) == null || !a.arg(0).startsWith("SEAT:") || flank(a.arg(0).substring(5)) == null) return false;
       if (corpsFull(g, g.active, a.arg(0).substring(5))) return false;   // (the Community hand limit)
       String x = a.arg(0).substring(5);
+      if (g.hh != null && card.isHidden()) g.hh.cmd.handOver(card, HiddenHands.seatOf(g, g.active, x));   // hidden hands: locked to the Corps Commander's seat by the CIC's computer
       hand(g, g.active, x).add(card); g.log("log.gbScoutGive", g.active, Msg.k("seat." + x));
       done = true; g.nextTurn();
       return true;

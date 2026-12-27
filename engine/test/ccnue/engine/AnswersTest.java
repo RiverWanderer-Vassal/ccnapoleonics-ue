@@ -410,7 +410,11 @@ public class AnswersTest {
               check(cd.kind == Kind.CHOOSE_CARD && new HashSet<>(cd.cards).equals(new HashSet<>(cards)), "7. EPIC: the card is asked for, among " + cards + " (" + cd.kind + " " + cd.cards + ")");
               Card pick = cards.get(cards.size() - 1 == 0 ? 0 : (int) (seed % cards.size()));
               c.apply(new Action(Action.Type.CHOOSE_CARD, pick.name()));
-              check(c.cardFor(q) == pick && c.decision().kind == Kind.MOVE && c.decision().pieces.contains(q.id), "7. under the card chosen (" + pick + "), and it may move");
+              // Fire and Hold and Give Them the Cold Steel order units that may not move (Mark, 27 Dec 2026): under them it
+              // is not offered a move; under any other card it is
+              boolean stays = pick == Card.FIRE_AND_HOLD || pick == Card.GIVE_THEM_COLD_STEEL;
+              boolean offered = c.decision() != null && c.decision().kind == Kind.MOVE && c.decision().pieces.contains(q.id);
+              check(c.cardFor(q) == pick && offered != stays, "7. under the card chosen (" + pick + "), and it " + (stays ? "may not move" : "may move"));
               Game rp = Game.replay(c.scenario, c.encodedHistory());
               check(rp.cardFor(rp.piece(q.id)) == pick, "7. replays under the same card");
               asked++;

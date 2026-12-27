@@ -100,7 +100,7 @@ public final class LessonWindow implements Controller {
     JPanel buttons = new JPanel(); buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS)); buttons.setOpaque(false);   // hidden buttons take no room
     // Feedback… (cc-ue-core Feedback; Mark, 23 Nov 2026: "in tutorials ... have the comment button for feedback - via github issues")
     JButton feedback = ccue.vassal.Feedback.button(ccue.vassal.Feedback.TUTORIAL, this::where);
-    feedbackKey(feedback);
+    feedbackKey(feedback); this.feedback = feedback;
     keepBox.setOpaque(false); keepBox.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13)); keepBox.setVisible(false);
     keepBox.setAlignmentX(Component.LEFT_ALIGNMENT); buttons.add(keepBox); buttons.add(Box.createVerticalStrut(6));
     hoverBox.setLayout(new BoxLayout(hoverBox, BoxLayout.Y_AXIS)); hoverBox.setOpaque(false); hoverBox.setVisible(false);
@@ -286,6 +286,8 @@ public final class LessonWindow implements Controller {
   }
   Font baseStep;
   final Map<JComponent, Font> baseFonts = new HashMap<>();
+  /** The lesson's Feedback… button: the battlefield's speech-bubble button presses it too (#199). */
+  JButton feedback;
   public void show() { ccue.ui.OneWindow.track("ccn.lesson", win); win.setVisible(true); }
 
   /** Ctrl/Cmd+J presses a Feedback… button in its window, as it comments on the last action in a game (Mark, 22 Dec 2026:

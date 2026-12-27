@@ -108,7 +108,7 @@ public class V4Play {
   void readUe() throws IOException {
     log = GameLog.read(ueLog, "CCN6S", "CCN6A");
     if (log == null) throw new IOException(ueLog + ": no CCN UE game in it");
-    sc = Scenario.parse(ccnue.results.CcnResults.scenarioText(log.scenarioRef));
+    sc = Scenario.parse(ReportGame.scenarioText(ueLog, log.scenarioRef));   // the game's own copy first: a 12 Days battle's is encrypted
     g = new Game(sc, new Random(0));
     g.applyRecorded(Action.decode(log.history.get(0)));
     v4sides();
@@ -418,7 +418,13 @@ public class V4Play {
     as(hostSide != null ? hostSide : sc.first != null ? sc.first : Side.BOTTOM);
     GamePiece sw = null;
     for (GamePiece p : pieces(map(MAIN))) for (KeyCommand k : keys(p)) if (item.equals(k.getName())) sw = p;
-    if (sw == null) throw new IOException("v4's set-up screen has no \"" + item + "\"");
+    if (sw == null) {
+      // a set-up with its deck already made up has no deck choice: v4's GG00 The Lost Battle (teaching scenario) deals from
+      // a Draw Deck that is there from the start (Mark's 12 Days game, 24 Dec 2026: the _v4 log stopped here)
+      Deck ready = deck(cmdDeck);
+      if (ready != null && ready.getPieceCount() > 0) { note("the set-up's own deck (" + ready.getPieceCount() + " cards): no deck to choose"); return; }
+      throw new IOException("v4's set-up screen has no \"" + item + "\"");
+    }
     key(sw, item);
     note("chose the deck: " + item);
   }
