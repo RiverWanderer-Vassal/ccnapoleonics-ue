@@ -146,8 +146,9 @@ public final class HiddenHands {
   public static final class NeedReveal extends Need { public final List<Integer> ks; public final List<String> owners; public final String reason;
     NeedReveal(char p, List<Integer> ks, List<String> owners, String reason) { super(p, "hidden hands: " + p + " cards " + ks + " must be shown"); this.ks = ks; this.owners = owners; this.reason = reason; } }
   /** These shown cards given back to the service's deck: {k, card, salt}. */
-  public static final class NeedBack extends Need { public final List<String[]> cards;
-    NeedBack(char p, List<String[]> c) { super(p, "hidden hands: " + c.size() + " " + p + " cards must go back to the deck"); cards = c; } }
+  /** The cards going back to the deck at the action's n-th reshuffle of the pile (from 0). */
+  public static final class NeedBack extends Need { public final List<String[]> cards; public final int n;
+    NeedBack(char p, List<String[]> c, int n) { super(p, "hidden hands: " + c.size() + " " + p + " cards must go back to the deck"); cards = c; this.n = n; } }
 
   /** A deal as an action records it: "d!seat!slots!sig". */
   public static String dealText(int d, String seat, List<Hands.Slot> slots, String sig) { return d + "!" + seat + "!" + Hands.wire(slots) + "!" + sig; }
@@ -167,7 +168,7 @@ public final class HiddenHands {
     final TreeSet<Integer> back = new TreeSet<>();
     int lastDeal;
     private transient Deque<Object[]> pending;   // {d, Side, List<Slot>, int[] next}
-    private transient String backNow;
+    private transient List<String> backs; private transient int backAt;
     /** Cards this action deals and shows at once (a face-up draw): k to {card, salt}. */
     private transient Map<Integer, String[]> early = new HashMap<>();
     @SuppressWarnings("unchecked") boolean dealtNow(int k) { for (Object[] d : pending) for (Hands.Slot x : (List<Hands.Slot>) d[2]) if (x.k == k) return true; return false; }
@@ -185,7 +186,7 @@ public final class HiddenHands {
     String context(int k, String seat) { return Hands.context(module, gameId, k, seat); }
 
     void begin(Game g, Action a) {
-      pending = new ArrayDeque<>(); backNow = a.hiddenBack(tag); early = new HashMap<>();
+      pending = new ArrayDeque<>(); backs = a.hiddenBacks(tag); backAt = 0; early = new HashMap<>();
       String hash = Fair.actionHash(a.core());
       int d0 = lastDeal;
       for (String t : a.hiddenDeals(tag)) {
@@ -267,15 +268,15 @@ public final class HiddenHands {
         if (!back.contains(e.getKey()) && !used.contains(e.getKey()) && e.getValue()[0].equals(c.name())) { used.add(e.getKey()); give.add(new String[] { String.valueOf(e.getKey()), e.getValue()[0], e.getValue()[1] }); break; }
       if (give.isEmpty()) return;
       StringBuilder ks = new StringBuilder(); for (String[] x : give) { if (ks.length() > 0) ks.append(','); ks.append(x[0]); }
-      if (!ks.toString().equals(backNow)) throw new NeedBack(tag, give);
+      if (backAt >= backs.size() || !ks.toString().equals(backs.get(backAt))) throw new NeedBack(tag, give, backAt);
       for (String[] x : give) back.add(Integer.parseInt(x[0]));
-      backNow = null;
+      backAt++;
     }
 
     void end(Game g) {
       if (!pending.isEmpty()) throw new IllegalArgumentException("hidden hands: a deal was not used");
       if (handNow != null && !handNow.isEmpty()) throw new IllegalArgumentException("hidden hands: a hand-over that was not made");
-      if (backNow != null) throw new IllegalArgumentException("hidden hands: cards given back without a reshuffle");
+      if (backs != null && backAt < backs.size()) throw new IllegalArgumentException("hidden hands: cards given back without a reshuffle");
       if (early != null && !early.isEmpty()) throw new IllegalArgumentException("hidden hands: a card shown that was not drawn");
       List<Integer> ks = new ArrayList<>(); List<String> who = new ArrayList<>();
       for (Map.Entry<E, Integer> e : live.entrySet()) {
@@ -439,6 +440,7 @@ public final class HiddenHands {
     }
     List<Card> places = new ArrayList<>(g.hands.get(me)); if (me == g.active()) places.addAll(g.scoutDraw);
     java.util.EnumMap<Board.Flank, List<Card>> corps = g.corpsHands.get(me); if (corps != null) for (List<Card> x : corps.values()) places.addAll(x);   // (Grand Battles: a Corps Commander's own)
+    if (a.type != Action.Type.RESPOND && g.decision != null && g.decision.side == me && g.decision.cards.stream().anyMatch(Card::isHidden)) places = new ArrayList<>(g.decision.cards);   // the cards the question offers (another seat may hold a copy too)
     if (places.contains(named)) return a;   // shown already
     String r = h.cmd.revealOf(named, places);
     if (r != null) a.withReveal('H', r);

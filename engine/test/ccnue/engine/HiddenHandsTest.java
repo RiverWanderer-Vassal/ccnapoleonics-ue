@@ -54,7 +54,9 @@ public class HiddenHandsTest {
     String[] open(int kk, Side viewer) { return open(kk, viewer == null ? null : (java.util.function.Predicate<String>) x -> HiddenHands.sideOf(x) == viewer); }
     String[] open(int kk, java.util.function.Predicate<String> seats) { String[] x = dealt.get(kk); return x != null && (seats == null || seats.test(x[2])) ? new String[] { x[0], x[1] } : null; }
     String reveal(int kk) { held.remove(kk); String[] x = dealt.get(kk); return HiddenHands.revealText(kk, x[0], x[1]); }
-    void giveBack(List<String[]> cards) { for (String[] c : cards) { String[] x = dealt.get(Integer.parseInt(c[0])); if (!x[0].equals(c[1]) || !x[1].equals(c[2])) throw new IllegalStateException("give back mismatch"); pool.add(c[1]); } }
+    /** As the service: a card already given back is not added again (an action retried after another need asks again). */
+    void giveBack(List<String[]> cards) { for (String[] c : cards) { int kk = Integer.parseInt(c[0]); String[] x = dealt.get(kk); if (!x[0].equals(c[1]) || !x[1].equals(c[2])) throw new IllegalStateException("give back mismatch"); if (returned.add(kk)) pool.add(c[1]); } }
+    final Set<Integer> returned = new HashSet<>();
   }
 
   /** The two piles' dealers (T null without the GMT deck). */
@@ -86,7 +88,7 @@ public class HiddenHandsTest {
         if (tries > 50) System.out.println("    need reveal " + n.pile + " " + n.ks + " " + n.reason + " held " + actor.hh);
         needs++; if (!HiddenHands.revealOwn(actor, a, n)) for (int k : n.ks) if (!revealed(a, n.pile, k)) a.withReveal(n.pile, ds.of(n.pile).reveal(k));
       }
-      catch (HiddenHands.NeedBack n) { needs++; if (System.getProperty("backdbg") != null) System.out.println("    need back " + n.pile + " " + n.cards.size() + " cards, try " + tries + " for " + a.type + " pool " + ds.of(n.pile).pool.size()); ds.of(n.pile).giveBack(n.cards); StringBuilder b = new StringBuilder(); for (String[] c : n.cards) { if (b.length() > 0) b.append(','); b.append(c[0]); } a.withBack(n.pile, b.toString()); }
+      catch (HiddenHands.NeedBack n) { needs++; if (System.getProperty("backdbg") != null) System.out.println("    need back " + n.pile + " " + n.cards.size() + " cards, try " + tries + " for " + a.type + " pool " + ds.of(n.pile).pool.size()); ds.of(n.pile).giveBack(n.cards); StringBuilder b = new StringBuilder(); for (String[] c : n.cards) { if (b.length() > 0) b.append(','); b.append(c[0]); } a.withBack(n.pile, n.n, b.toString()); }
     }
     for (char p : new char[] { 'H', 'T' }) if (ds.of(p) != null) for (String r : a.hiddenReveals(p)) ds.of(p).held.remove(Integer.parseInt(r.split("!")[0]));
     other.applyRecorded(Action.decode(a.encode()));
@@ -226,7 +228,7 @@ public class HiddenHandsTest {
         } catch (RuntimeException e) { check(false, w + ": " + e); e.printStackTrace(System.out); }
       }
     }
-    wire(); tamper(); plain();
+    extra.clear(); wire(); tamper(); plain();
     System.out.println(played + " games (" + skipped + " scenario and deck pairs not supported), " + actions + " actions, " + deals + " deals, " + reveals + " reveals, " + backs + " reshuffles, " + tacActs + " actions dealing or showing Tactician cards, " + publishes + " finished games with every card published, " + handOvers + " cards handed from one seat to another");
     System.out.println(fail == 0 ? "HiddenHandsTest ALL OK (" + pass + ")" : "HiddenHandsTest FAILURES: " + fail);
     if (fail > 0) System.exit(1);

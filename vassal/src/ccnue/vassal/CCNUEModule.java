@@ -4631,7 +4631,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       HiddenHands.prepare(c, t);
       try { c.applyRecorded(t); return t.seed() != null; }
       catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; }
-      catch (HiddenHands.NeedReveal n) { return t.seed() != null; }
+      catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
       catch (RuntimeException ex) { return null; }
     }
     try { c.applyRecorded(t); return c.lastStepRevealed(); }
@@ -4650,7 +4650,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ccue.engine.Workers.run(() -> {
       if (at.hiddenHands()) {   // hidden hands: replayed as this computer sees it, own cards named shown
         Game r = Game.replayHidden(sc, h, hidden::opener, mySide(), false); Action t = Action.decode(core); HiddenHands.prepare(r, t);
-        try { r.applyRecorded(t); return t.seed() != null; } catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; } catch (HiddenHands.NeedReveal n) { return t.seed() != null; }
+        try { r.applyRecorded(t); return t.seed() != null; } catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; } catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
       }
       Game r = Game.replay(sc, h); r.applyRecorded(Action.decode(core));   // legal? (throws if not)
       return r.lastStepRevealed();

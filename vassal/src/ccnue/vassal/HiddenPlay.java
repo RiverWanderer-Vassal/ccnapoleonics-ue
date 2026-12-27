@@ -242,7 +242,7 @@ final class HiddenPlay {
           List<Hands.Card> back = new ArrayList<>(); StringBuilder ks = new StringBuilder();
           for (String[] c : ((HiddenHands.NeedBack) n).cards) { back.add(new Hands.Card(Integer.parseInt(c[0]), c[1], c[2])); if (ks.length() > 0) ks.append(','); ks.append(c[0]); }
           HandService.giveBack(gameId, hash, back);
-          a.withBack(pile, ks.toString());
+          a.withBack(pile, ((HiddenHands.NeedBack) n).n, ks.toString());
         } else if (n instanceof HiddenHands.NeedHandOver) {   // a card this computer's seat hands to another seat of its side
           HiddenHands.NeedHandOver nh = (HiddenHands.NeedHandOver) n;
           if (!seats.contains(nh.from)) throw new IllegalStateException("card " + nh.k + " is not this computer's to hand on");
