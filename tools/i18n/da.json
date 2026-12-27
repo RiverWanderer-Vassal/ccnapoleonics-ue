@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "Til venstre (venstrehåndet)",
  "log.src.hand": "hånden",
  "log.src.rack": "kurerholderen",
+ "log.handsPublished": "Spillet er slut: alle kort på begge hænder vises.",
  "ui.window.menu": "Vindue",
  "ui.window.none": "Ingen åbne vinduer",
  "ui.askNb.menu": "Spørg AI",

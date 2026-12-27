@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "A la izquierda (zurdos)",
  "log.src.hand": "la mano",
  "log.src.rack": "el atril de correos",
+ "log.handsPublished": "La partida ha terminado: se muestran todas las cartas de ambas manos.",
  "ui.window.menu": "Ventana",
  "ui.window.none": "No hay ventanas abiertas",
  "ui.askNb.menu": "Preguntar a la IA",

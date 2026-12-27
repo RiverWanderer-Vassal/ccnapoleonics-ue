@@ -61,13 +61,13 @@ final class Setup implements CCNUEModule.SetupHook {
       CCNUEModule.fairPlayStarted();
       final boolean hide = HiddenPlay.wanted(g.scenario, o, sides && lvl == null);   // hidden hands (Mark, 22 Nov 2026): on with the service's dice, never against the computer
       new Thread(() -> {
-        String gid = null; Exception err = null; boolean hidden = false;
+        String gid = null, tac = null; Exception err = null; boolean hidden = false;
         try { gid = DiceService.newGame(label); } catch (Exception e) { err = e; }
-        if (gid != null && hide) {   // the service deals the Command cards: registered with the deck and both seats
+        if (gid != null && hide) {   // the service deals the cards: registered with the decks and both seats
           Set<String> ho = new TreeSet<>(o); ho.add("DICE:" + gid); ho.add(ccnue.engine.HiddenHands.OPTION);
-          try { HiddenPlay.register(gid, g.scenario, ho); hidden = true; } catch (Exception e) { LOG.info("CCNue: hidden hands not used (" + e + ")"); }
+          try { tac = HiddenPlay.register(gid, g.scenario, ho, label); hidden = true; } catch (Exception e) { LOG.info("CCNue: hidden hands not used (" + e + ")"); }
         }
-        final String id = gid; final Exception fail = err; final boolean hid = hidden;
+        final String id = gid, tacOpt = tac; final Exception fail = err; final boolean hid = hidden;
         SwingUtilities.invokeLater(() -> {
           m.serviceBusy = false;
           LOG.info("CCNue: dice service for the new game: " + (id != null ? "registered" : "not used (" + fail + ")"));
@@ -79,7 +79,7 @@ final class Setup implements CCNUEModule.SetupHook {
             return;
           }
           o.add("DICE:" + id); m.serviceHigh = 0;
-          o.remove(HiddenPlay.NO_OPTION); if (hid) o.add(ccnue.engine.HiddenHands.OPTION); else if (hide) m.panelFlash(I18n.t("ui.hidden.notUsed"));
+          o.remove(HiddenPlay.NO_OPTION); if (hid) { o.add(ccnue.engine.HiddenHands.OPTION); if (tacOpt != null) o.add(tacOpt); } else if (hide) m.panelFlash(I18n.t("ui.hidden.notUsed"));
           m.serviceRoll(Game.startAction(o), o);
         });
       }, "ccnue-dice").start();

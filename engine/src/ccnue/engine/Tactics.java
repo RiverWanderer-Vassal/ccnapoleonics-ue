@@ -73,7 +73,7 @@ final class Tactics {
     boolean priv = g.privateTac(), ldr = attachedLeader(g, a) != null; Arm arm = a.arm();
     for (String seat : g.tacPlaySeats()) {
       if (!mine(g, s, seat, a)) continue;
-      Set<Tactician> held = new LinkedHashSet<>(priv ? g.tacticianHand(s, seat) : g.tacHands.get(s));
+      Set<Tactician> held = new LinkedHashSet<>(g.tacOptionsHand(s, seat));
       String sfx = priv ? "@" + seat : "";
       for (Tactician t : held) {
         boolean ok;
@@ -127,7 +127,7 @@ final class Tactics {
       if (b == null || b.gone || b.hex == null || b.arm() != Arm.ARTILLERY || !b.ordered || !free(g, b)) continue;
       for (String seat : g.tacPlaySeats()) {
         if (!mine(g, s, seat, b)) continue;
-        Set<Tactician> held = new LinkedHashSet<>(priv ? g.tacticianHand(s, seat) : g.tacHands.get(s));
+        Set<Tactician> held = new LinkedHashSet<>(g.tacOptionsHand(s, seat));
         String sfx = priv ? "@" + seat : "";
         Tactician t = w == Window.DECLARE ? Tactician.ARTILLERY_COMBAT_BONUS : Tactician.ARTILLERY_REPOSITION;
         boolean ok = held.contains(t) && (w == Window.DECLARE || (b.moved <= b.type.move && !repositionBarred(g, b)));
@@ -162,7 +162,7 @@ final class Tactics {
     boolean anyBattled = false; for (Piece q : g.own(s)) if (q.battled) anyBattled = true;
     boolean priv = g.privateTac();
     for (String seat : g.tacPlaySeats()) {
-      Collection<Tactician> held = priv ? g.tacticianHand(s, seat) : g.tacHands.get(s);
+      Collection<Tactician> held = g.tacOptionsHand(s, seat);
       for (Tactician t : new LinkedHashSet<>(held)) {
         for (Piece p : g.own(s)) {
           if (p.tac != null || p.battled || !onOrderedUnit(g, t, p) || !mine(g, s, seat, p)) continue;
@@ -190,7 +190,7 @@ final class Tactics {
     else if (d.kind != Kind.ORDER) return;
     boolean priv = g.privateTac();
     for (String seat : g.tacPlaySeats()) {
-      Collection<Tactician> held = priv ? g.tacticianHand(s, seat) : g.tacHands.get(s);
+      Collection<Tactician> held = g.tacOptionsHand(s, seat);
       if (!held.contains(Tactician.LEADER_BONUS_ORDERS)) continue;
       for (Piece p : g.own(s)) if ((bonusOrderable(g, p) || lboConvertible(g, p)) && mine(g, s, seat, p)) {
         String o = opt(Tactician.LEADER_BONUS_ORDERS, p) + (priv ? "@" + seat : "");
@@ -212,7 +212,7 @@ final class Tactics {
     else if (d.kind != Kind.ORDER) return;
     boolean priv = g.privateTac();
     for (String seat : g.tacPlaySeats()) {
-      Collection<Tactician> held = priv ? g.tacticianHand(s, seat) : g.tacHands.get(s);
+      Collection<Tactician> held = g.tacOptionsHand(s, seat);
       String sfx = priv ? "@" + seat : "";
       if (held.contains(Tactician.LEADER_UNIT_REFORM)) for (Piece p : g.own(s)) if (reformable(g, p) && mine(g, s, seat, p)) add(g, l, opt(Tactician.LEADER_UNIT_REFORM, p) + sfx);
       if (held.contains(Tactician.SHORT_SUPPLY)) for (Piece p : g.pieces) if (!Orders.pieceMoved(g, p) && shortSuppliable(g, s, p) && mine(g, s, seat, p)) add(g, l, opt(Tactician.SHORT_SUPPLY, p) + sfx);
@@ -357,7 +357,7 @@ final class Tactics {
     if (!on(g)) return l;
     boolean priv = g.privateTac();
     for (String seat : g.tacPlaySeats()) {
-      Set<Tactician> held = new LinkedHashSet<>(priv ? g.tacticianHand(s, seat) : g.tacHands.get(s));
+      Set<Tactician> held = new LinkedHashSet<>(g.tacOptionsHand(s, seat));
       String sfx = priv ? "@" + seat : "";
       List<String> part = new ArrayList<>();
       for (Tactician t : held) {
@@ -749,7 +749,7 @@ final class Tactics {
     if (on != null) { mark(g, s, on); g.noteTacOn(on, t); g.log("log.tacPlayed", s, t, Msg.p(on)); }
     else g.log("log.tacPlayedAlone", s, t);
   }
-  static boolean holds(Game g, Side s, Tactician t) { return on(g) && g.tacHands.get(s).contains(t); }
+  static boolean holds(Game g, Side s, Tactician t) { return on(g) && g.tacOptionsHand(s, null).contains(t); }   // (hidden hands: may hold)
   /** Hold the Line Leader: the side's unit, adjacent to a friendly Leader or with one attached, may ignore all flags. */
   static boolean holdTheLine(Game g, Piece u) {
     if (!holds(g, u.side, Tactician.HOLD_THE_LINE_LEADER) || u.isLeader() || !free(g, u)) return false;

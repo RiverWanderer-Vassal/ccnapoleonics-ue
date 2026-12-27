@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "Links (linkshandig)",
  "log.src.hand": "de hand",
  "log.src.rack": "het koeriersrek",
+ "log.handsPublished": "Het spel is voorbij: alle kaarten van beide handen worden getoond.",
  "ui.window.menu": "Venster",
  "ui.window.none": "Geen vensters open",
  "ui.askNb.menu": "AI vragen",

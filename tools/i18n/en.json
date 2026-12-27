@@ -4610,6 +4610,7 @@
  "ui.answers.LEFT": "On the left (left-handed)",
  "log.src.hand": "hand",
  "log.src.rack": "the Courier Rack",
+ "log.handsPublished": "The game is over: every card of both hands is shown.",
  "ui.window.menu": "Window",
  "ui.window.none": "No windows open",
  "ui.askNb.menu": "Ask AI",

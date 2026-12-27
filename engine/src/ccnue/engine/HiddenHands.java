@@ -26,171 +26,327 @@ import java.util.function.IntFunction;
  *     reveals it, logged on its audit page). Every computer checks the card against its fingerprint before the rules run.</li>
  * <li>A reshuffle needs the played cards given back to the service's deck ({@link NeedBack}).</li>
  * </ul>
- * Off in bot, solo, hot-seat, lesson and offline games, and (for now) in formats with more hands than the two Command
- * hands ({@link #supported}). Older games never carry the option and replay as they were.
+ * <p>Two piles: the Command cards (tag H, the game's own service game) and, with the GMT deck, the Tactician cards
+ * (tag T, a second service game named by the start option {@link #TAC_OPTION}: the service deals from one deck per
+ * game). Tactician cards a side may hold are offered on public information ({@link Game#tacOptionsHand}): every kind
+ * a hidden card could be; each player's own view shows only the cards they hold ({@link Game#decision()}).
+ * Off in bot, solo, hot-seat, lesson and offline games, and (for now) in formats with more hands than the two sides'
+ * ({@link #supported}). Older games never carry the option and replay as they were.
  */
 public final class HiddenHands {
   /** The start option. */
   public static final String OPTION = "HIDDEN_HANDS";
+  /** The start option naming the Tactician pile's service game ("HIDDEN_TAC:gameId"), with the GMT deck. */
+  public static final String TAC_OPTION = "HIDDEN_TAC";
   /** Tests: deals made by a stand-in dealer carry no service signature. */
   static boolean verify = true;
 
-  final String module, gameId;
-  /** Each stand-in held now and the card number k it stands for. */
-  final EnumMap<Card, Integer> live = new EnumMap<>(Card.class);
-  /** Every card dealt: its slot (fingerprint and the locked copy), its seat, and once shown its card and salt. */
-  final TreeMap<Integer, Hands.Slot> slots = new TreeMap<>();
-  final TreeMap<Integer, Side> owner = new TreeMap<>();
-  final TreeMap<Integer, String[]> shown = new TreeMap<>();
-  /** Shown cards given back to the service's deck (a reshuffle). */
-  final TreeSet<Integer> back = new TreeSet<>();
-  /** The highest deal number applied. */
-  int lastDeal;
+  /** Opens card k of a pile for this computer (its own cards; every card once published): {card, salt}, or null. */
+  public interface Opener { String[] open(char pile, int k); }
 
-  /** This computer's own cards (and every card once the game is published): k to {card, salt}, or null. Not state. */
-  transient IntFunction<String[]> opener;
-  /** The side this computer plays (its hand is shown as the cards they are), or null. Not state. */
-  transient Side viewer;
-  /** The game is over and published: the opener opens every card, so every view shows the cards as they are (the game
-   *  itself still holds stand-ins, as it did in play, so it replays the same). Not state. */
-  transient boolean omniscient;
+  final String module;
+  final CmdPile cmd; final TacPile tac;   // (tac null without the GMT deck)
+  final String gameId;
 
-  // the action being applied
-  private transient Deque<Object[]> pending;   // {d, Side, List<Slot>, int[] next}
-  private transient String backNow;
+  /** Not state: this computer's opener, its side (null: a spectator), and whether every card is published. */
+  transient Opener opener; transient Side viewer; transient boolean omniscient;
 
-  HiddenHands(String module, String gameId) { this.module = module; this.gameId = gameId; }
+  HiddenHands(String module, String gameId, String tacGame) {
+    this.module = module; this.gameId = gameId;
+    cmd = new CmdPile(gameId); tac = tacGame == null ? null : new TacPile(tacGame);
+  }
 
   HiddenHands copy() {
-    HiddenHands h = new HiddenHands(module, gameId);
-    h.live.putAll(live); h.slots.putAll(slots); h.owner.putAll(owner); h.shown.putAll(shown); h.back.addAll(back); h.lastDeal = lastDeal;
+    HiddenHands h = new HiddenHands(module, gameId, tac == null ? null : tac.gameId);
+    cmd.copyTo(h.cmd); if (tac != null) tac.copyTo(h.tac); h.published = published;
     h.opener = opener; h.viewer = viewer; h.omniscient = omniscient;
     return h;
   }
   /** Takes the transient parts (this computer's key, side) from the game's previous state (a restore). */
   void keep(HiddenHands old) { if (old != null) { opener = old.opener; viewer = old.viewer; omniscient = old.omniscient; } }
+  Pile<?> pile(char p) { return p == 'T' ? tac : cmd; }
 
-  /** Whether hidden hands can be used in this game (start options set): two Command hands, the base deck, no
-   *  scenario rule that reads or places a card from the deck. */
+  /** Whether hidden hands can be used in this game (start options set): two sides' hands (no Epic, Grand Battle or
+   *  team seats), no scenario rule that reads, swaps or places a card of a hand or deck, no Leaders of Honor. */
   public static boolean supported(Game g) {
     return g.solo == null && !Epic.on(g) && !GrandBattle.on(g) && !TwoBoards.small(g) && !TwoBoards.four(g) && !TwoBoards.gg(g)
-        && !g.gmtDeck() && !g.privateNat() && g.scenario.openingCard == null && g.scenario.openingCards.isEmpty() && g.scenario.redraw.isEmpty()
-;
+        && !g.privateNat() && !g.privateTac() && !Inspired.on(g)
+        && g.scenario.openingCard == null && g.scenario.openingCards.isEmpty() && g.scenario.redraw.isEmpty()
+        && g.scenario.tacExchange.isEmpty() && g.scenario.tacMove == null;
   }
+  /** Whether such a game also hides the Tactician cards (the GMT deck). */
+  public static boolean tactician(Game g) { return g.gmtDeck(); }
 
   /** The Command deck a game started with these options deals from (card names, as the service registers it). */
   public static List<String> deckOf(Scenario sc, Set<String> startOptions) {
-    Game p = new Game(sc);
-    for (String o : Game.startAction(startOptions).args) if (!o.equals("START")) p.options.add(o);
+    Game p = probe(sc, startOptions);
     List<String> l = new ArrayList<>();
     for (Card c : Card.values()) for (int i = 0; i < c.countIn(p.deckName()); i++) if (!SpecialRules.dismountedOut(p, c)) l.add(c.name());
     return l;
   }
+  /** The Tactician deck (empty without the GMT deck). */
+  public static List<String> tacDeckOf(Scenario sc, Set<String> startOptions) {
+    Game p = probe(sc, startOptions);
+    List<String> l = new ArrayList<>();
+    if (p.gmtDeck()) for (Tactician t : Tactician.cards()) for (int i = 0; i < t.count; i++) if (!SpecialRules.dismountedOut(p, t)) l.add(t.name());
+    return l;
+  }
+  private static Game probe(Scenario sc, Set<String> startOptions) {
+    Game p = new Game(sc);
+    for (String o : Game.startAction(startOptions).args) if (!o.equals("START")) p.options.add(o);
+    if (Epic.on(p) && !p.option("DECK:GMT75")) p.options.add("DECK:GMT90");
+    return p;
+  }
   /** The seat name a side's cards are dealt to. */
   static String seat(Side s) { return s.name(); }
-  String context(int k, Side s) { return Hands.context(module, gameId, k, seat(s)); }
 
   // ---------------------------------------------------------------- what the module asks the service for
 
-  /** A refused fresh action: what it needs from the service before it can be applied. */
-  public abstract static class Need extends IllegalArgumentException { Need(String m) { super(m); } }
+  /** A refused fresh action: what it needs from the service before it can be applied (pile: H or T). */
+  public abstract static class Need extends IllegalArgumentException { public final char pile; Need(char p, String m) { super(m); pile = p; } }
   /** count cards dealt to side. */
   public static final class NeedDeal extends Need { public final Side side; public final int count;
-    NeedDeal(Side s, int n) { super("hidden hands: a deal of " + n + " to " + s + " is needed"); side = s; count = n; } }
+    NeedDeal(char p, Side s, int n) { super(p, "hidden hands: a deal of " + n + " " + p + " to " + s + " is needed"); side = s; count = n; } }
   /** These cards shown (k: owner's computer reveals its own; another's through the service, for a rule). */
   public static final class NeedReveal extends Need { public final List<Integer> ks; public final List<Side> owners; public final String reason;
-    NeedReveal(List<Integer> ks, List<Side> owners, String reason) { super("hidden hands: cards " + ks + " must be shown"); this.ks = ks; this.owners = owners; this.reason = reason; } }
+    NeedReveal(char p, List<Integer> ks, List<Side> owners, String reason) { super(p, "hidden hands: " + p + " cards " + ks + " must be shown"); this.ks = ks; this.owners = owners; this.reason = reason; } }
   /** These shown cards given back to the service's deck: {k, card, salt}. */
   public static final class NeedBack extends Need { public final List<String[]> cards;
-    NeedBack(List<String[]> c) { super("hidden hands: " + c.size() + " cards must go back to the deck"); cards = c; } }
+    NeedBack(char p, List<String[]> c) { super(p, "hidden hands: " + c.size() + " " + p + " cards must go back to the deck"); cards = c; } }
 
   /** A deal as an action records it: "d!seat!slots!sig". */
   public static String dealText(int d, String seat, List<Hands.Slot> slots, String sig) { return d + "!" + seat + "!" + Hands.wire(slots) + "!" + sig; }
   /** A shown card as an action records it: "k!card!salt". */
   public static String revealText(int k, String card, String salt) { return k + "!" + card + "!" + salt; }
 
+  // ---------------------------------------------------------------- one pile
+
+  /** The cards of one service game: the stand-ins held now, every slot dealt, what has been shown and given back. */
+  abstract class Pile<E extends Enum<E>> {
+    final char tag; final String gameId;
+    final Map<E, Integer> live;
+    final TreeMap<Integer, Hands.Slot> slots = new TreeMap<>();
+    final TreeMap<Integer, Side> owner = new TreeMap<>();
+    final TreeMap<Integer, String[]> shown = new TreeMap<>();
+    final TreeSet<Integer> back = new TreeSet<>();
+    int lastDeal;
+    private transient Deque<Object[]> pending;   // {d, Side, List<Slot>, int[] next}
+    private transient String backNow;
+
+    Pile(char tag, String gameId, Map<E, Integer> live) { this.tag = tag; this.gameId = gameId; this.live = live; }
+    abstract E[] all();
+    abstract boolean hidden(E e);
+    abstract E named(String n);
+    abstract void swap(Game g, E ph, E real);
+    abstract boolean privatelyHeld(Game g, Side s, E ph);
+    abstract List<E> discards(Game g);
+
+    void copyTo(Pile<E> h) { h.live.putAll(live); h.slots.putAll(slots); h.owner.putAll(owner); h.shown.putAll(shown); h.back.addAll(back); h.lastDeal = lastDeal; }
+    String context(int k, Side s) { return Hands.context(module, gameId, k, seat(s)); }
+
+    void begin(Game g, Action a) {
+      pending = new ArrayDeque<>(); backNow = a.hiddenBack(tag);
+      String hash = Fair.actionHash(a.core());
+      int d0 = lastDeal;
+      for (String t : a.hiddenDeals(tag)) {
+        String[] f = t.split("!", 4);
+        if (f.length != 4) throw new IllegalArgumentException("hidden hands: bad deal");
+        int d = Integer.parseInt(f[0]); Side s = Side.valueOf(f[1]); List<Hands.Slot> sl = Hands.unwire(f[2]);
+        if (d <= d0 || sl.isEmpty()) throw new IllegalArgumentException("hidden hands: deal " + d + " out of order");
+        for (Hands.Slot x : sl) if (slots.containsKey(x.k)) throw new IllegalArgumentException("hidden hands: card " + x.k + " dealt twice");
+        if (verify && !Hands.dealSigned(module, gameId, d, hash, seat(s), sl, f[3])) throw new IllegalArgumentException("hidden hands: deal " + d + " does not check out");
+        d0 = d; pending.add(new Object[] { d, s, sl, new int[1] });
+      }
+      for (String t : a.hiddenReveals(tag)) {
+        String[] f = t.split("!", 3);
+        if (f.length != 3) throw new IllegalArgumentException("hidden hands: bad reveal");
+        int k = Integer.parseInt(f[0]); E c;
+        try { c = named(f[1]); } catch (IllegalArgumentException e) { throw new IllegalArgumentException("hidden hands: card " + k + " is not a card of this pile"); }
+        E ph = standIn(k);
+        if (ph == null || hidden(c)) throw new IllegalArgumentException("hidden hands: card " + k + " is not held");
+        if (!slots.get(k).fp.equals(Hands.fingerprint(context(k, owner.get(k)), f[1], f[2]))) throw new IllegalArgumentException("hidden hands: card " + k + " does not match what was dealt");
+        live.remove(ph); shown.put(k, new String[] { f[1], f[2] });
+        swap(g, ph, c);
+      }
+    }
+    void publishFrom(Game g, Map<String, String[]> m) {
+      for (int k : new ArrayList<>(live.values())) {
+        String[] c = m.get(tag + ":" + k);
+        if (c == null) throw new IllegalArgumentException("hidden hands: card " + tag + k + " is not among the published cards");
+        E ph = standIn(k), real;
+        try { real = named(c[0]); } catch (IllegalArgumentException e) { throw new IllegalArgumentException("hidden hands: card " + k + " is not a card of this pile"); }
+        if (hidden(real) || !slots.get(k).fp.equals(Hands.fingerprint(context(k, owner.get(k)), c[0], c[1]))) throw new IllegalArgumentException("hidden hands: card " + k + " does not match what was dealt");
+        live.remove(ph); shown.put(k, c); swap(g, ph, real);
+      }
+    }
+    E standIn(int k) { for (Map.Entry<E, Integer> e : live.entrySet()) if (e.getValue() == k) return e.getKey(); return null; }
+
+    E draw(Side s, int want) {
+      if (s == null) throw new IllegalStateException("hidden hands: a draw without its seat");
+      Object[] d = pending.peek();
+      if (d == null || d[1] != s) throw new NeedDeal(tag, s, Math.max(1, want));
+      @SuppressWarnings("unchecked") List<Hands.Slot> sl = (List<Hands.Slot>) d[2]; int[] next = (int[]) d[3];
+      Hands.Slot x = sl.get(next[0]++);
+      if (next[0] >= sl.size()) { pending.remove(); lastDeal = (Integer) d[0]; }
+      slots.put(x.k, x); owner.put(x.k, s);
+      for (E c : all()) if (hidden(c) && !live.containsKey(c)) { live.put(c, x.k); return c; }
+      throw new IllegalStateException("hidden hands: more hidden cards than stand-ins");
+    }
+
+    void reshuffle(Game g) {
+      List<String[]> give = new ArrayList<>(); Set<Integer> used = new HashSet<>();
+      for (E c : discards(g)) for (Map.Entry<Integer, String[]> e : shown.entrySet())
+        if (!back.contains(e.getKey()) && !used.contains(e.getKey()) && e.getValue()[0].equals(c.name())) { used.add(e.getKey()); give.add(new String[] { String.valueOf(e.getKey()), e.getValue()[0], e.getValue()[1] }); break; }
+      if (give.isEmpty()) return;
+      StringBuilder ks = new StringBuilder(); for (String[] x : give) { if (ks.length() > 0) ks.append(','); ks.append(x[0]); }
+      if (!ks.toString().equals(backNow)) throw new NeedBack(tag, give);
+      for (String[] x : give) back.add(Integer.parseInt(x[0]));
+      backNow = null;
+    }
+
+    void end(Game g) {
+      if (!pending.isEmpty()) throw new IllegalArgumentException("hidden hands: a deal was not used");
+      if (backNow != null) throw new IllegalArgumentException("hidden hands: cards given back without a reshuffle");
+      List<Integer> ks = new ArrayList<>(); List<Side> who = new ArrayList<>();
+      for (Map.Entry<E, Integer> e : live.entrySet()) {
+        Side s = owner.get(e.getValue());
+        if (!privatelyHeld(g, s, e.getKey())) { ks.add(e.getValue()); who.add(s); }
+      }
+      if (!ks.isEmpty()) throw new NeedReveal(tag, ks, who, "a card leaves the hand");
+    }
+    void done() { pending = null; }
+
+    /** The card a stand-in is, as this computer knows it, else the stand-in. */
+    E seen(E c) {
+      if (c == null || !hidden(c) || opener == null) return c;
+      Integer k = live.get(c); if (k == null) return c;
+      String[] o = opener.open(tag, k);
+      return o != null && slots.get(k).fp.equals(Hands.fingerprint(context(k, owner.get(k)), o[0], o[1])) ? named(o[0]) : c;
+    }
+    List<E> seen(List<E> l) {
+      boolean any = false; for (E c : l) if (hidden(c)) { any = true; break; }
+      if (!any) return l;
+      List<E> out = new ArrayList<>(l.size()); for (E c : l) out.add(seen(c)); return out;
+    }
+    /** Own reveals of the cards needed; true when no other is needed. */
+    boolean revealOwn(Action a, NeedReveal n) {
+      boolean all = true;
+      for (int k : n.ks) {
+        String[] o = opener == null ? null : opener.open(tag, k);
+        if (o != null && slots.containsKey(k) && slots.get(k).fp.equals(Hands.fingerprint(context(k, owner.get(k)), o[0], o[1]))) a.withReveal(tag, revealText(k, o[0], o[1]));
+        else all = false;
+      }
+      return all;
+    }
+    /** The number of one of this computer's hidden cards that is the card named, among these places, or null. */
+    Integer ownK(E named, Collection<E> places) { for (E c : places) if (hidden(c) && seen(c) == named) return live.get(c); return null; }
+    /** The reveal of one of this computer's hidden cards that is the card named, among these places, or null. */
+    String revealOf(E named, Collection<E> places) {
+      for (E c : places) if (hidden(c) && seen(c) == named) { int k = live.get(c); String[] o = opener.open(tag, k); return revealText(k, o[0], o[1]); }
+      return null;
+    }
+    List<Hands.Slot> held(Side s) { List<Hands.Slot> l = new ArrayList<>(); for (int k : live.values()) if (owner.get(k) == s) l.add(slots.get(k)); l.sort(Comparator.comparingInt(x -> x.k)); return l; }
+    @Override public String toString() { return tag + ":" + live + "|" + shown.keySet() + "|" + back + "|" + lastDeal; }
+  }
+
+  final class CmdPile extends Pile<Card> {
+    CmdPile(String gid) { super('H', gid, new EnumMap<>(Card.class)); }
+    @Override Card[] all() { return Card.values(); }
+    @Override boolean hidden(Card c) { return c.isHidden(); }
+    @Override Card named(String n) { return Card.valueOf(n); }
+    @Override void swap(Game g, Card ph, Card real) { g.swapCard(ph, real); }
+    @Override boolean privatelyHeld(Game g, Side s, Card c) {
+      if (g.hands.get(s).contains(c) || (s == g.active() && g.scoutDraw.contains(c))) return true;
+      for (Card x : g.squareTrack.get(s)) if (x == c) return true;
+      return false;
+    }
+    @Override List<Card> discards(Game g) { return g.discard; }
+  }
+  final class TacPile extends Pile<Tactician> {
+    TacPile(String gid) { super('T', gid, new EnumMap<>(Tactician.class)); }
+    @Override Tactician[] all() { return Tactician.values(); }
+    @Override boolean hidden(Tactician t) { return t.isHidden(); }
+    @Override Tactician named(String n) { return Tactician.valueOf(n); }
+    @Override void swap(Game g, Tactician ph, Tactician real) { g.swapTac(ph, real); }
+    @Override boolean privatelyHeld(Game g, Side s, Tactician t) { return g.tacHands.get(s).contains(t); }
+    @Override List<Tactician> discards(Game g) { return g.tacDiscard; }
+  }
+
   // ---------------------------------------------------------------- applying an action
 
   /** Before the rules: check the action's deals, and turn every card it reveals into the card it is, wherever it lies. */
   void begin(Game g, Action a) {
-    pending = new ArrayDeque<>(); backNow = a.hback;
-    String hash = Fair.actionHash(a.core());
-    int d0 = lastDeal;
-    for (String t : a.hdeals) {
-      String[] f = t.split("!", 4);
-      if (f.length != 4) throw new IllegalArgumentException("hidden hands: bad deal");
-      int d = Integer.parseInt(f[0]); Side s = Side.valueOf(f[1]); List<Hands.Slot> sl = Hands.unwire(f[2]);
-      if (d <= d0 || sl.isEmpty()) throw new IllegalArgumentException("hidden hands: deal " + d + " out of order");
-      for (Hands.Slot x : sl) if (slots.containsKey(x.k)) throw new IllegalArgumentException("hidden hands: card " + x.k + " dealt twice");
-      if (verify && !Hands.dealSigned(module, gameId, d, hash, seat(s), sl, f[3])) throw new IllegalArgumentException("hidden hands: deal " + d + " does not check out");
-      d0 = d; pending.add(new Object[] { d, s, sl, new int[1] });
-    }
-    for (String t : a.hreveals) {
-      String[] f = t.split("!", 3);
-      if (f.length != 3) throw new IllegalArgumentException("hidden hands: bad reveal");
-      int k = Integer.parseInt(f[0]); Card c = Card.valueOf(f[1]);
-      Card ph = standIn(k);
-      if (ph == null || c.isHidden()) throw new IllegalArgumentException("hidden hands: card " + k + " is not held");
-      if (!slots.get(k).fp.equals(Hands.fingerprint(context(k, owner.get(k)), f[1], f[2]))) throw new IllegalArgumentException("hidden hands: card " + k + " does not match what was dealt");
-      live.remove(ph); shown.put(k, new String[] { f[1], f[2] });
-      g.swapCard(ph, c);
-    }
+    if (tac == null && (!a.hiddenDeals('T').isEmpty() || !a.hiddenReveals('T').isEmpty() || a.hiddenBack('T') != null)) throw new IllegalArgumentException("hidden hands: no Tactician pile");
+    cmd.begin(g, a); if (tac != null) tac.begin(g, a);
   }
-  /** The stand-in held for card k, or null. */
-  Card standIn(int k) { for (Map.Entry<Card, Integer> e : live.entrySet()) if (e.getValue() == k) return e.getKey(); return null; }
-
-  /** A card drawn for side s: the next card of this action's deal to s (its stand-in, or the card itself once published). */
-  Card draw(Game g, Side s, int want) {
-    if (s == null) throw new IllegalStateException("hidden hands: a draw without its seat");
-    Object[] d = pending.peek();
-    if (d == null || d[1] != s) throw new NeedDeal(s, Math.max(1, want));
-    @SuppressWarnings("unchecked") List<Hands.Slot> sl = (List<Hands.Slot>) d[2]; int[] next = (int[]) d[3];
-    Hands.Slot x = sl.get(next[0]++);
-    if (next[0] >= sl.size()) { pending.remove(); lastDeal = (Integer) d[0]; }
-    slots.put(x.k, x); owner.put(x.k, s);
-    for (Card c : Card.values()) if (c.isHidden() && !live.containsKey(c)) { live.put(c, x.k); return c; }
-    throw new IllegalStateException("hidden hands: more hidden cards than stand-ins");
-  }
-
-  /** The discards go back into the deck: the service must have them back first. */
-  void reshuffle(Game g) {
-    List<String[]> give = new ArrayList<>(); Set<Integer> used = new HashSet<>();
-    for (Card c : g.discard) for (Map.Entry<Integer, String[]> e : shown.entrySet())
-      if (!back.contains(e.getKey()) && !used.contains(e.getKey()) && e.getValue()[0].equals(c.name())) { used.add(e.getKey()); give.add(new String[] { String.valueOf(e.getKey()), e.getValue()[0], e.getValue()[1] }); break; }
-    if (give.isEmpty()) return;
-    StringBuilder ks = new StringBuilder(); for (String[] x : give) { if (ks.length() > 0) ks.append(','); ks.append(x[0]); }
-    if (!ks.toString().equals(backNow)) throw new NeedBack(give);
-    for (String[] x : give) back.add(Integer.parseInt(x[0]));
-    backNow = null;
-  }
-
+  Card draw(Game g, Side s, int want) { return cmd.draw(s, want); }
+  Tactician drawTac(Side s, int want) { return tac.draw(s, want); }
+  void reshuffle(Game g) { cmd.reshuffle(g); }
+  void reshuffleTac(Game g) { tac.reshuffle(g); }
   /** After the rules: every deal used, and every hidden card still in one of its owner's private places. */
-  void end(Game g) {
-    if (!pending.isEmpty()) throw new IllegalArgumentException("hidden hands: a deal was not used");
-    if (backNow != null) throw new IllegalArgumentException("hidden hands: cards given back without a reshuffle");
-    List<Integer> ks = new ArrayList<>(); List<Side> who = new ArrayList<>();
-    for (Map.Entry<Card, Integer> e : live.entrySet()) {
-      Side s = owner.get(e.getValue());
-      if (!privatelyHeld(g, s, e.getKey())) { ks.add(e.getValue()); who.add(s); }
+  void end(Game g) { cmd.end(g); if (tac != null) tac.end(g); cmd.done(); if (tac != null) tac.done(); }
+
+  // ---------------------------------------------------------------- the game over: every card published
+
+  /** The start of the action that records every card once the service has published them (the game is over):
+   *  "SETTING|ALL|HANDS|pile:k!card!salt;..". Saves and logs then carry every card, so replays, films, reports and
+   *  exports show them without the service. */
+  public static final String PUBLISH = "HANDS";
+  /** The publish action's argument: every card of both piles. cards: pile to (k to {card, salt}). */
+  public static String publishText(Map<Character, Map<Integer, String[]>> cards) {
+    StringBuilder b = new StringBuilder();
+    for (Map.Entry<Character, Map<Integer, String[]>> e : cards.entrySet()) for (Map.Entry<Integer, String[]> c : new TreeMap<>(e.getValue()).entrySet()) {
+      if (b.length() > 0) b.append(';');
+      b.append(e.getKey()).append(':').append(revealText(c.getKey(), c.getValue()[0], c.getValue()[1]));
     }
-    if (!ks.isEmpty()) throw new NeedReveal(ks, who, "a card leaves the hand");
-    pending = null;
+    return b.toString();
   }
-  /** The private places of a side's cards: its hand, its square track, and the active side's Scout draw. */
-  static boolean privatelyHeld(Game g, Side s, Card c) {
-    if (g.hands.get(s).contains(c) || (s == g.active() && g.scoutDraw.contains(c))) return true;
-    for (Card x : g.squareTrack.get(s)) if (x == c) return true;
-    return false;
+  static Map<String, String[]> parsePublish(String text) {
+    Map<String, String[]> m = new HashMap<>();
+    if (text == null || text.isEmpty()) return m;
+    for (String e : text.split(";")) {
+      String[] f = e.split("!", 3);
+      if (f.length != 3 || f[0].length() < 3 || f[0].charAt(1) != ':') throw new IllegalArgumentException("hidden hands: bad published card");
+      m.put(f[0].charAt(0) + ":" + Integer.parseInt(f[0].substring(2)), new String[] { f[1], f[2] });
+    }
+    return m;
   }
+  /** Every card in a recorded history's publish action, as an opener (null if it has none): replays then show them all. */
+  static Opener publishedIn(List<String> encoded) {
+    Map<String, String[]> all = null;
+    for (String e : encoded) if (e.startsWith("SETTING|ALL|" + PUBLISH + "|")) { String t = Action.decode(e).arg(2); all = parsePublish(t); }
+    if (all == null) return null;
+    final Map<String, String[]> m = all;
+    return (p, k) -> m.get(p + ":" + k);
+  }
+  /** Applies a publish action: each card still hidden is checked against what was dealt and shown; a card shown already
+   *  is passed over (both computers may record it). */
+  void publish(Game g, String text) {
+    Map<String, String[]> m = parsePublish(text);
+    for (Pile<?> p : new Pile<?>[] { cmd, tac }) if (p != null) p.publishFrom(g, m);
+    published = true;
+  }
+  /** The cards have been published into the game (state). */
+  boolean published;
 
   // ---------------------------------------------------------------- this computer's fresh actions
 
-  /** Readies a fresh action of this computer's player: the hidden cards it names (a card played, discarded, chosen or
-   *  used to react) are revealed from this computer's own cards; a Scout's kept card is named by its stand-in, so it
-   *  stays hidden (the other one leaves the draw and is shown, {@link #revealOwn}). */
+  /** Readies a fresh action of this computer's player: the hidden cards it names (a Command card played, discarded,
+   *  chosen or used to react; a Tactician card played: "TAC:NAME..." or Hold the Line Leader) are revealed from this
+   *  computer's own cards; a Scout's kept card is named by its stand-in, so it stays hidden (the other one leaves the
+   *  draw and is shown, {@link #revealOwn}). */
   public static Action prepare(Game g, Action a) {
     HiddenHands h = g.hh;
     if (h == null || h.opener == null || h.viewer == null) return a;
+    Side me = h.viewer;
+    if (h.tac != null) {   // a Tactician card named in the action
+      for (String x : a.args) {
+        Tactician t = tacNamed(x);
+        if (t == null || g.tacHands.get(me).contains(t)) continue;
+        String r = h.tac.revealOf(t, g.tacHands.get(me));
+        if (r != null) a.withReveal('T', r);
+      }
+    }
     Decision d = g.decision();
     Card named = null;
     try {
@@ -199,51 +355,41 @@ public final class HiddenHands {
     if (named == null || named.isHidden()) return a;
     if (a.type == Action.Type.RESPOND && (d == null || !d.options.contains(named.name()))) return a;
     if (a.type == Action.Type.CHOOSE_CARD && d != null && d.msg != null && "prompt.scout".equals(d.msg.key)) {   // the kept card stays hidden
-      for (Card c : g.scoutDraw) if (c.isHidden() && h.seen(c) == named) { a.args.set(0, c.name()); return a; }
+      for (Card c : g.scoutDraw) if (c.isHidden() && h.cmd.seen(c) == named) { a.args.set(0, c.name()); return a; }
       return a;
     }
-    Side me = h.viewer;
     if (g.hands.get(me).contains(named) || (me == g.active() && g.scoutDraw.contains(named))) return a;   // shown already
     List<Card> places = new ArrayList<>(g.hands.get(me)); if (me == g.active()) places.addAll(g.scoutDraw);
-    for (Card c : places) if (c.isHidden() && h.seen(c) == named) {
-      int k = h.live.get(c); String[] o = h.opener.apply(k);
-      a.withReveal(revealText(k, o[0], o[1])); return a;
-    }
+    String r = h.cmd.revealOf(named, places);
+    if (r != null) a.withReveal('H', r);
     return a;
+  }
+  /** The Tactician card an option or argument plays ("TAC:NAME", "TAC:NAME:id", "TAC:NAME@seat", "BB:TAC:NAME", "DEFAULT:NAME:id",
+   *  Hold the Line Leader), or null. */
+  static Tactician tacNamed(String o) {
+    if (o == null) return null;
+    int i = o.startsWith("TAC:") ? 0 : o.indexOf(":TAC:") + 1;   // also inside another choice ("BB:TAC:NAME", a battle back with the card)
+    String n = o.equals("HOLD_THE_LINE_LEADER") ? o : i >= 0 && o.startsWith("TAC:", i) ? o.substring(i + 4).split("[:@]")[0] : o.startsWith("DEFAULT:") ? o.substring(8).split("[:@]")[0] : null;
+    if (n == null) return null;
+    try { Tactician t = Tactician.valueOf(n); return t.isHidden() ? null : t; } catch (IllegalArgumentException e) { return null; }
   }
   /** Adds to the action the reveals of this computer's own cards among those needed; true when no other is needed
    *  (the rest are another player's cards: the service reveals them, for the rule that takes them). */
   public static boolean revealOwn(Game g, Action a, NeedReveal n) {
-    HiddenHands h = g.hh; boolean all = true;
-    for (int k : n.ks) {
-      String[] o = h == null || h.opener == null ? null : h.opener.apply(k);
-      if (o != null && h.slots.containsKey(k) && h.slots.get(k).fp.equals(Hands.fingerprint(h.context(k, h.owner.get(k)), o[0], o[1]))) a.withReveal(revealText(k, o[0], o[1]));
-      else all = false;
-    }
-    return all;
+    HiddenHands h = g.hh; if (h == null) return false;
+    Pile<?> p = h.pile(n.pile); return p != null && p.revealOwn(a, n);
   }
 
   // ---------------------------------------------------------------- views
 
-  /** The card a stand-in is, as this computer knows it (its own cards; every card once published), else the stand-in. */
-  Card seen(Card c) {
-    if (c == null || !c.isHidden() || opener == null) return c;
-    Integer k = live.get(c); if (k == null) return c;
-    String[] o = opener.apply(k);
-    return o != null && slots.get(k).fp.equals(Hands.fingerprint(context(k, owner.get(k)), o[0], o[1])) ? Card.valueOf(o[0]) : c;
-  }
-  List<Card> seen(List<Card> l) {
-    boolean any = false; for (Card c : l) if (c.isHidden()) { any = true; break; }
-    if (!any) return l;
-    List<Card> out = new ArrayList<>(l.size()); for (Card c : l) out.add(seen(c)); return out;
-  }
-  /** The card number of a stand-in held now, or -1. */
-  int kOf(Card ph) { Integer k = live.get(ph); return k == null ? -1 : k; }
-  /** A side's hidden cards held now (in its private places): their card numbers and slots. */
-  List<Hands.Slot> held(Side s) { List<Hands.Slot> l = new ArrayList<>(); for (int k : live.values()) if (owner.get(k) == s) l.add(slots.get(k)); l.sort(Comparator.comparingInt(x -> x.k)); return l; }
-  /** Shown cards and their salts: k to {card, salt}. */
-  Map<Integer, String[]> shownCards() { return Collections.unmodifiableMap(shown); }
+  Card seen(Card c) { return cmd.seen(c); }
+  List<Card> seen(List<Card> l) { return cmd.seen(l); }
+  Tactician seenTac(Tactician t) { return tac == null ? t : tac.seen(t); }
+  List<Tactician> seenTac(List<Tactician> l) { return tac == null ? l : tac.seen(l); }
+  int kOf(Card ph) { Integer k = cmd.live.get(ph); return k == null ? -1 : k; }
+  List<Hands.Slot> held(Side s) { return cmd.held(s); }
+  Map<Integer, String[]> shownCards() { return Collections.unmodifiableMap(cmd.shown); }
 
   /** A public digest of the hidden state (stand-ins and their numbers; the cards shown). */
-  @Override public String toString() { return live + "|" + shown.keySet() + "|" + back + "|" + lastDeal; }
+  @Override public String toString() { return cmd + (tac == null ? "" : "/" + tac) + (published ? "/published" : ""); }
 }
