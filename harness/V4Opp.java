@@ -169,6 +169,27 @@ public class V4Opp {
       if (d != null && d.kind == Decision.Kind.SELECT_PIECE && d.msg != null && "prompt.shortSupply".equals(d.msg.key))
         for (int id : d.pieces) if (g.piece(id).side != d.side) return new Action(Action.Type.SELECT_PIECE, String.valueOf(id));
     }
+    // -Dv4opp.tcSame (Epic): Take Command played whenever in hand, the turn's other card put in its section (the misread
+    // seen in a v4-hosted room: a v4 player's Take Command beside a second card in one section)
+    if (Boolean.getBoolean("v4opp.tcSame")) {
+      Decision d = g.decision();
+      if (d != null && d.kind == Decision.Kind.PLAY_CARD) for (Card c : g.hand(d.side)) if (c.isTakeCommand()) {
+        Game c2 = Game.replay(g.scenario, g.encodedHistory(), new Random(rnd.nextLong()));
+        try { c2.apply(new Action(Action.Type.PLAY_CARD, c.name())); List<String> h = c2.encodedHistory(); return Action.decode(h.get(h.size() - 1)); } catch (RuntimeException e) { }
+      }
+      Card[] ec = g.epicCards(); String sec = null, other = null;
+      boolean tcOpen = false;
+      if (ec != null) for (int i = 0; i < ec.length; i++) if (ec[i] != null) { if (g.epicPlace(i) == null) { if (ec[i].isTakeCommand()) tcOpen = true; continue; } if (ec[i].isTakeCommand()) sec = g.epicPlace(i); else other = g.epicPlace(i); }
+      if ((sec != null || other != null) && d != null) for (int t = 0; t < 60; t++) {
+        Action x = RandomPlayer.choose(g, new Random(rnd.nextLong()));
+        if (x == null) continue;
+        String ex = x.encode();
+        boolean ok = sec != null ? ex.contains("SEC:" + sec) : tcOpen && other != null ? ex.endsWith("|" + other) || ex.contains("SEC:" + other) : ex.contains("TAKE_COMMAND") && (ex.contains("SEC:" + other) || ex.contains("TAKE_COMMAND_" + other));
+        if (!ok) continue;
+        Game c2 = Game.replay(g.scenario, g.encodedHistory(), new Random(rnd.nextLong()));
+        try { c2.apply(x); List<String> h = c2.encodedHistory(); return Action.decode(h.get(h.size() - 1)); } catch (RuntimeException e) { }
+      }
+    }
     for (int t = 0; t < 20; t++) {
       Action x = RandomPlayer.choose(g, new Random(rnd.nextLong()));
       if (x == null) return null;

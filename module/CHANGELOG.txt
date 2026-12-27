@@ -12,7 +12,7 @@ Next build - Playing a v4 opponent: Back and First Strike
 - Reading fixes: a Rally or Élan roll is no longer taken as the next attack's dice; a second attack is read from its
   own Target counter; a deal discard taken back in v4 is not read as the discard; an Epic turn end taken back and
   made again no longer counts unused March Moves twice; a card on the Square Track no longer holds back the v4
-  player's End Turn.
+  player's End Turn. Epic: the reading no longer waits for good on the v4 attacker's own choice of a combat card.
 
 Next build - Grand Battles first edition: the card a Corps Commander replaces
 - Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the

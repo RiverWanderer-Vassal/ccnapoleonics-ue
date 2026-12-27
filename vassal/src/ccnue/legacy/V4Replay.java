@@ -1365,7 +1365,9 @@ public final class V4Replay {
       case IGNORE_FLAGS: { if (movedOn) return true;
         // a retreat it could not make: the v4 player took the block it costs (or the unit went) and it stayed
         if (u != null && !u.isLeader() && u.hex != null) { int ls = logStrength(u, log.steps); if (logHex(u, log.steps) == null || ls >= 0 && ls < u.blocks) return true; } for (V4Turns.Ev e : f.evs) if (e.kind == V4Turns.Kind.IGNORE && sideOf(e.side) == d.side) return true; return false; }   // moved, or v4's "ignore N flags"
-      case RESPOND: return f.defenderTac != null || f.attackRoll != null && f.attackRoll.side != d.side;
+      // (the attacker's own choice of a combat card before the dice: what the log has so far, else none; a card it plays
+      // later is read again from the turn's start. Epic, the bridge test, 27 Dec 2026: the reading waited on it for good)
+      case RESPOND: return f.defenderTac != null || f.attackRoll != null && f.attackRoll.side != d.side || d.side == t.side && d.options.contains("PASS");
       default: return true;
     }
   }

@@ -60,6 +60,7 @@ public class BridgeDrive {
     if (System.getProperty("v4opp.ssEnemy") != null) c.add("-Dv4opp.ssEnemy=1");
     if (Boolean.getBoolean("v4opp.waitReact")) c.add("-Dv4opp.waitReact=true");
     if (Boolean.getBoolean("v4opp.aggr")) c.add("-Dv4opp.aggr=true");
+    if (Boolean.getBoolean("v4opp.tcSame")) c.add("-Dv4opp.tcSame=true");
     if (System.getProperty("x.v4opp.host") != null) c.add("-Dv4opp.host=1");
     c.add("-cp"); c.add(CP); c.add(main); c.addAll(Arrays.asList(args));
     return c;
