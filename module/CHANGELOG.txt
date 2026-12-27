@@ -23,6 +23,8 @@ Next build - Epic: Force March from the Courier Rack
   New games discard each card once; games already under way take the fix at the start of a turn.
 
 Next build - Hidden hands
+- NOT IN USE YET: hidden hands are switched off for new games, and the scenario browser does not offer them, until the
+  dice service checks who asks for a card (an independent review found its hand calls need only the game id).
 - Hidden hands for Command cards (first step): in a two-player game played over the internet or by email with the
   secure dice, the dice service now deals the Command cards, each locked to its player. Neither computer holds the
   other player's hand, and nor does any save or log, so no one can see the other hand by replaying the game. A card
