@@ -185,7 +185,7 @@ public final class Overrides {
       return Msg.of("ov.discardRandomSeat", t, s, who);
     }
     List<Card> h = "CIC".equals(seat) ? g.hands.get(s) : GrandBattle.hand(g, s, seat);
-    if ("DRAW".equals(op)) { if (!g.cardsLeft()) throw g.err("err.notLegalNow"); h.add(g.hiddenHands() ? g.drawCard(s) : g.drawCard()); return Msg.of("ov.drawnSeat", s, who); }
+    if ("DRAW".equals(op)) { if (!g.cardsLeft()) throw g.err("err.notLegalNow"); h.add(g.hiddenHands() ? g.drawCard(s, seat, 1) : g.drawCard()); return Msg.of("ov.drawnSeat", s, who); }
     if (h.isEmpty()) throw g.err("err.notLegalNow");
     Card c = h.remove(g.rand(h.size())); g.discard.add(c);
     return Msg.of("ov.discardRandomSeat", c, s, who);

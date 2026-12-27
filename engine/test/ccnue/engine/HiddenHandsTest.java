@@ -31,19 +31,32 @@ public class HiddenHandsTest {
     final Map<Integer, String[]> dealt = new HashMap<>();   // k -> {card, salt, seat}
     final Set<Integer> held = new TreeSet<>();
     Dealer(String gid, List<String> deck, long seed) { this.gid = gid; pool = new ArrayList<>(deck); r = new Random(seed); }
-    String deal(Side s, int n) {
+    String deal(Side s, int n) { return deal(s.name(), n); }
+    String deal(String seat, int n) {
       List<Hands.Slot> sl = new ArrayList<>();
       for (int i = 0; i < n; i++) {
         String c = pool.remove(r.nextInt(pool.size())); k++;
         String salt = Base64.getEncoder().encodeToString(Fair.sha((gid + "|" + k).getBytes())).substring(0, 22);
-        dealt.put(k, new String[] { c, salt, s.name() }); held.add(k);
-        sl.add(new Hands.Slot(k, Hands.fingerprint(Hands.context(Fair.SERVICE_MODULE, gid, k, s.name()), c, salt), null));
+        dealt.put(k, new String[] { c, salt, seat }); held.add(k);
+        sl.add(new Hands.Slot(k, Hands.fingerprint(Hands.context(Fair.SERVICE_MODULE, gid, k, seat), c, salt), null));
       }
-      return HiddenHands.dealText(++d, s.name(), sl, "unsigned");
+      return HiddenHands.dealText(++d, seat, sl, "unsigned");
     }
-    String[] open(int kk, Side viewer) { String[] x = dealt.get(kk); return x != null && (viewer == null || x[2].equals(viewer.name())) ? new String[] { x[0], x[1] } : null; }
+    /** The service's /pass: held card kk moves to another seat, with its fingerprint for that seat. */
+    String pass(int kk, String to) {
+      String[] x = dealt.get(kk);
+      if (x == null || !held.contains(kk) || x[2].equals(to)) throw new IllegalStateException("pass refused: card " + kk);
+      x[2] = to; passes++;
+      return HiddenHands.passText(kk, to, Hands.fingerprint(Hands.context(Fair.SERVICE_MODULE, gid, kk, to), x[0], x[1]), "unsigned");
+    }
+    int passes;
+    /** Card kk as a computer holding these seats opens it (null: every seat, the published cards). */
+    String[] open(int kk, Side viewer) { return open(kk, viewer == null ? null : (java.util.function.Predicate<String>) x -> HiddenHands.sideOf(x) == viewer); }
+    String[] open(int kk, java.util.function.Predicate<String> seats) { String[] x = dealt.get(kk); return x != null && (seats == null || seats.test(x[2])) ? new String[] { x[0], x[1] } : null; }
     String reveal(int kk) { held.remove(kk); String[] x = dealt.get(kk); return HiddenHands.revealText(kk, x[0], x[1]); }
-    void giveBack(List<String[]> cards) { for (String[] c : cards) { String[] x = dealt.get(Integer.parseInt(c[0])); if (!x[0].equals(c[1]) || !x[1].equals(c[2])) throw new IllegalStateException("give back mismatch"); pool.add(c[1]); } }
+    /** As the service: a card already given back is not added again (an action retried after another need asks again). */
+    void giveBack(List<String[]> cards) { for (String[] c : cards) { int kk = Integer.parseInt(c[0]); String[] x = dealt.get(kk); if (!x[0].equals(c[1]) || !x[1].equals(c[2])) throw new IllegalStateException("give back mismatch"); if (returned.add(kk)) pool.add(c[1]); } }
+    final Set<Integer> returned = new HashSet<>();
   }
 
   /** The two piles' dealers (T null without the GMT deck). */
@@ -53,6 +66,7 @@ public class HiddenHandsTest {
     Dealers(Dealer h, Dealer t) { this.h = h; this.t = t; }
     Dealer of(char p) { return p == 'T' ? t : h; }
     HiddenHands.Opener opener(Side viewer) { return (p, k) -> of(p) == null ? null : of(p).open(k, viewer); }
+    HiddenHands.Opener seatOpener(String seat) { return (p, k) -> of(p) == null ? null : of(p).open(k, x -> x.equals(seat)); }
     int held() { return h.held.size() + (t == null ? 0 : t.held.size()); }
   }
   static Action play(Game actor, Game other, Dealer dl, Action a) { return play(actor, other, new Dealers(dl, null), a); }
@@ -68,23 +82,29 @@ public class HiddenHandsTest {
         if (c != null) { try { c.applyRecorded(Action.decode(a.encode())); } catch (HiddenHands.Need n) { throw n; } catch (RuntimeException e) { /* the real game decides */ } }
         actor.applyRecorded(a); break;
       }
-      catch (HiddenHands.NeedDeal n) { if (tries > 50) System.out.println("    need deal " + n.pile + " " + n.side + " " + n.count + " for " + a.type); needs++; a.withDeal(n.pile, ds.of(n.pile).deal(n.side, n.count)); }
+      catch (HiddenHands.NeedDeal n) { if (tries > 50) System.out.println("    need deal " + n.pile + " " + n.seat + " " + n.count + " for " + a.type); needs++; a.withDeal(n.pile, ds.of(n.pile).deal(n.seat, n.count)); }
+      catch (HiddenHands.NeedHandOver n) { needs++; a.withHandOver(n.pile, ds.of(n.pile).pass(n.k, n.to)); }
       catch (HiddenHands.NeedReveal n) {
         if (tries > 50) System.out.println("    need reveal " + n.pile + " " + n.ks + " " + n.reason + " held " + actor.hh);
         needs++; if (!HiddenHands.revealOwn(actor, a, n)) for (int k : n.ks) if (!revealed(a, n.pile, k)) a.withReveal(n.pile, ds.of(n.pile).reveal(k));
       }
-      catch (HiddenHands.NeedBack n) { needs++; ds.of(n.pile).giveBack(n.cards); StringBuilder b = new StringBuilder(); for (String[] c : n.cards) { if (b.length() > 0) b.append(','); b.append(c[0]); } a.withBack(n.pile, b.toString()); }
+      catch (HiddenHands.NeedBack n) { needs++; if (System.getProperty("backdbg") != null) System.out.println("    need back " + n.pile + " " + n.cards.size() + " cards, try " + tries + " for " + a.type + " pool " + ds.of(n.pile).pool.size()); ds.of(n.pile).giveBack(n.cards); StringBuilder b = new StringBuilder(); for (String[] c : n.cards) { if (b.length() > 0) b.append(','); b.append(c[0]); } a.withBack(n.pile, n.n, b.toString()); }
     }
     for (char p : new char[] { 'H', 'T' }) if (ds.of(p) != null) for (String r : a.hiddenReveals(p)) ds.of(p).held.remove(Integer.parseInt(r.split("!")[0]));
     other.applyRecorded(Action.decode(a.encode()));
+    for (Game o : extra) o.applyRecorded(Action.decode(a.encode()));
     return a;
   }
 
+  /** More computers that receive every action (a commander's, seeing his own seat only). */
+  static final List<Game> extra = new ArrayList<>();
   static boolean revealed(Action a, char p, int k) { for (String r : a.hiddenReveals(p)) if (r.startsWith(k + "!")) return true; return false; }
   static int standIns(Game g, Side s) {
     int n = 0; for (Card c : g.hands.get(s)) if (c.isHidden()) n++;
     for (Card c : g.squareTrack.get(s)) if (c != null && c.isHidden()) n++;
     if (s == g.active()) for (Card c : g.scoutDraw) if (c.isHidden()) n++;
+    if (g.corpsHands.get(s) != null) for (List<Card> l : g.corpsHands.get(s).values()) for (Card c : l) if (c.isHidden()) n++;
+    Card gift = s == g.active() ? GrandBattle.giftWaiting(g) : null; if (gift != null && gift.isHidden()) n++;
     for (Tactician t : g.tacHands.get(s)) if (t.isHidden()) n++;
     return n;
   }
@@ -103,7 +123,8 @@ public class HiddenHandsTest {
         long seed = 1000L * gi + sc0.code.hashCode() + deck.hashCode();
         String gid = String.format("%016x", seed & 0xffffffffffffL), tgid = String.format("%016x", (seed * 31 + 7) & 0xffffffffffffL);
         Set<String> base = new TreeSet<>(Collections.singleton("DICE:" + gid)); if (!deck.equals("BASE")) base.add(deck);
-        if (System.getProperty("players") != null) base.add("PLAYERS:" + System.getProperty("players"));   // EPIC with four players: the CIC's hand, the commanders' parts
+        if (System.getProperty("players") != null) base.add("PLAYERS:" + System.getProperty("players"));
+        if (System.getProperty("opts") != null) base.addAll(Arrays.asList(System.getProperty("opts").split(",")));   // e.g. GB1: Grand Battles first edition (the Scout's card to a Corps Commander)   // EPIC with four players: the CIC's hand, the commanders' parts
         Game probe = new Game(Scenario.parse(t), new Random(seed)); try { probe.start(base); } catch (RuntimeException e) { skipped++; break; }
         if (!HiddenHands.supported(probe) || (!deck.equals("BASE") && !probe.gmtDeck())) { skipped++; break; }
         Set<String> opts = new TreeSet<>(base); opts.add(HiddenHands.OPTION);
@@ -113,6 +134,11 @@ public class HiddenHandsTest {
         Dealers ds = new Dealers(dl, dlt);
         Game A = new Game(Scenario.parse(t), new Random(seed)), B = new Game(Scenario.parse(t), new Random(seed + 1));
         A.hiddenView(ds.opener(Side.TOP), Side.TOP, false); B.hiddenView(ds.opener(Side.BOTTOM), Side.BOTTOM, false);
+        extra.clear(); String mateSeat = null; Game mate = null;
+        if (HiddenHands.perSeat(probe)) {   // a commander's own computer: his seat's cards only, never his CIC's or another commander's
+          for (String x : HiddenHands.seats(probe)) if (mateSeat == null && x.startsWith("TOP_")) mateSeat = x;
+          if (mateSeat != null) { mate = new Game(Scenario.parse(t), new Random(seed + 2)); mate.hiddenView(ds.seatOpener(mateSeat), Side.TOP, false); extra.add(mate); }
+        }
         String w = sc0.code + (deck.equals("BASE") ? "" : " " + deck) + " game " + gi;
         long t0 = System.currentTimeMillis();
         Random r = new Random(seed);
@@ -129,7 +155,8 @@ public class HiddenHandsTest {
             Action sent;
             try { sent = play(me, them, ds, a); }
             catch (IllegalArgumentException e) { if (e instanceof HiddenHands.Need) throw e; n--; if (System.getProperty("why") != null && refused < 8) { System.out.println("  refused " + a + " at " + d + ": " + e.getMessage()); if ("2".equals(System.getProperty("why"))) e.printStackTrace(System.out); } if (++refused > 2000) throw new IllegalStateException("stuck at " + d); continue; }
-            actions++; deals += sent.hiddenDeals().size() + sent.hiddenDeals('T').size(); reveals += sent.hiddenReveals().size() + sent.hiddenReveals('T').size(); if (sent.hiddenBack() != null) backs++; if (sent.hiddenBack('T') != null) backs++; if (!sent.hiddenDeals('T').isEmpty() || !sent.hiddenReveals('T').isEmpty()) tacActs++;
+            actions++; if (!sent.hiddenHandOvers('H').isEmpty() || !sent.hiddenHandOvers('T').isEmpty()) handOvers++; deals += sent.hiddenDeals().size() + sent.hiddenDeals('T').size(); reveals += sent.hiddenReveals().size() + sent.hiddenReveals('T').size(); if (sent.hiddenBack() != null) backs++; if (sent.hiddenBack('T') != null) backs++; if (!sent.hiddenDeals('T').isEmpty() || !sent.hiddenReveals('T').isEmpty()) tacActs++;
+            if (Integer.getInteger("trace", 1 << 30) <= n) System.out.println("  TRACE " + n + " " + sent.encode().replaceAll("![A-Za-z0-9+/=]{20,}", "!…") + "\n    discard " + A.discard + " rack " + A.rack + " epic " + Arrays.toString(A.epicCards) + " corps " + A.corpsHands + " shown " + A.hh.cmd.shown.size());
             String da = A.stateDigest(), db = B.stateDigest();
             check(da.equals(db), w + " step " + n + ": both computers agree" + (da.equals(db) ? "" : "\n A " + A.stateText() + "\n B " + B.stateText() + "\n last " + sent));
             for (Game g : new Game[] { A, B }) {
@@ -138,6 +165,13 @@ public class HiddenHandsTest {
               for (Card c : g.hands.get(theirs)) check(!c.isHidden() || g.hand(theirs).contains(c), w + " step " + n + ": the other hand stays hidden");
               for (Tactician c : g.tacticianHand(mine)) check(!c.isHidden(), w + " step " + n + ": own Tactician cards seen as they are");
               for (Tactician c : g.tacticianHand(theirs)) check(c.isHidden() || !g.tacHands.get(theirs).contains(c) || true, "");
+              if (g.corpsHands.get(mine) != null) for (List<Card> l : g.corpsHands.get(mine).values()) for (Card c : g.hh.seen(l)) check(!c.isHidden(), w + " step " + n + ": own Corps Commanders' cards seen as they are");
+            }
+            if (mate != null) {   // the commander's computer: the same game; his own cards seen, his teammates' hidden
+              check(mate.stateDigest().equals(A.stateDigest()), w + " step " + n + ": the commander's computer agrees");
+              for (Card c : mate.hands.get(Side.TOP)) check(!c.isHidden() || mate.hh.seen(c).isHidden() || mateSeat.equals(A.hiddenOwner('H', A.hiddenK(c))), w + " step " + n + ": the CIC's cards stay hidden from a commander");
+              for (int i = 0; i < mate.tacHands.get(Side.TOP).size(); i++) { Tactician c = mate.tacHands.get(Side.TOP).get(i); if (c.isHidden()) { Integer k = mate.hh.tac.live.get(c); boolean his = k != null && mateSeat.equals(A.hiddenOwner('T', k)); check(his != mate.hh.seenTac(c).isHidden(), w + " step " + n + ": a commander sees his own Tactician cards only"); } }
+              if (mate.corpsHands.get(Side.TOP) != null) for (List<Card> l : mate.corpsHands.get(Side.TOP).values()) for (Card c : l) if (c.isHidden()) { boolean his = mateSeat.equals(A.hiddenOwner('H', A.hiddenK(c))); check(his != mate.hh.seen(c).isHidden(), w + " step " + n + ": a Corps Commander sees his own cards only"); }
             }
             check(A.deck.size() == dl.pool.size(), w + " step " + n + ": deck " + A.deck.size() + " = the dealer's deck " + dl.pool.size() + " after " + sent);
             if (dlt != null) check(A.tacDeck.size() == dlt.pool.size(), w + " step " + n + ": Tactician deck " + A.tacDeck.size() + " = the dealer's " + dlt.pool.size() + " after " + sent);
@@ -194,12 +228,12 @@ public class HiddenHandsTest {
         } catch (RuntimeException e) { check(false, w + ": " + e); e.printStackTrace(System.out); }
       }
     }
-    wire(); tamper(); plain();
-    System.out.println(played + " games (" + skipped + " scenario and deck pairs not supported), " + actions + " actions, " + deals + " deals, " + reveals + " reveals, " + backs + " reshuffles, " + tacActs + " actions dealing or showing Tactician cards, " + publishes + " finished games with every card published");
+    extra.clear(); wire(); tamper(); plain();
+    System.out.println(played + " games (" + skipped + " scenario and deck pairs not supported), " + actions + " actions, " + deals + " deals, " + reveals + " reveals, " + backs + " reshuffles, " + tacActs + " actions dealing or showing Tactician cards, " + publishes + " finished games with every card published, " + handOvers + " cards handed from one seat to another");
     System.out.println(fail == 0 ? "HiddenHandsTest ALL OK (" + pass + ")" : "HiddenHandsTest FAILURES: " + fail);
     if (fail > 0) System.exit(1);
   }
-  static int refused, needs, publishes;
+  static int refused, needs, publishes, handOvers;
 
   /** A random choice from what this computer sees: its own cards as they are; a reaction card only if it holds one. */
   static Action choose(Game me, Decision d, Random r) {

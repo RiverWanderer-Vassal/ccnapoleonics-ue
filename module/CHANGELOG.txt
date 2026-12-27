@@ -18,8 +18,11 @@ Next build - Hidden hands
   solo, hot-seat or lesson games. Games begun with an earlier build carry on as before.
 - Epic battles too, with two or four players: the Courier Rack is dealt face up as before, and the Commander in Chief's
   hand stays hidden from the opponent and from his own commanders. Under the pair rule, the hand is shown only when the
-  cards in it change what may be played, as the rule shows it. Not yet with six or eight players or Grand Battles
-  (each commander's own cards).
+  cards in it change what may be played, as the rule shows it.
+- Epic battles with six or eight players and Grand Battles too: each commander's Tactician cards, and each Corps
+  Commander's own Command cards, are dealt to him alone, so neither the opponent nor his teammates see them. A card the
+  Commander in Chief gives a Corps Commander (the Scout's second card) passes to him through the dice service without
+  anyone else seeing it. A Commander in Chief holds the seats nobody sits in, as before.
 - With the GMT deck, the Tactician cards are hidden the same way. A Tactician reaction is offered while the other
   player could hold a card for it, so a pause or an offer tells you nothing about their hand. When you hold no card that
   fits, the module answers for you at once.

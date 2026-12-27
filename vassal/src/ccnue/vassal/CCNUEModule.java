@@ -4329,13 +4329,14 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   final HiddenPlay hidden = new HiddenPlay(this);
   @Override public void beforeRefresh() {
     if (game == null || !game.hiddenHands()) return;
-    hidden.attach(game, handSide());
+    hidden.attach(game, handSeats());
     // hidden hands: a question asked only because a hidden card could be one that fits, when this player holds none
     // that does, is answered at once with its one other choice (the pause itself tells the opponent nothing)
-    Action only = game.hiddenOnlyChoice();
+    Set<String> mine = handSeats();
+    Action only = game.hiddenOnlyChoice(mine::contains);
     if (only != null && onlyAt != game.historySize() && !serviceBusy) {
       onlyAt = game.historySize();
-      SwingUtilities.invokeLater(() -> { if (game.hiddenOnlyChoice() != null && !serviceBusy) try { actLocal(only); } catch (IllegalArgumentException ex) { refusedLater(ex); } });
+      SwingUtilities.invokeLater(() -> { if (game.hiddenOnlyChoice(mine::contains) != null && !serviceBusy) try { actLocal(only); } catch (IllegalArgumentException ex) { refusedLater(ex); } });
     }
   }
   private int onlyAt = -1;
@@ -4363,6 +4364,20 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Side m = mySide();
     if (m == null || game == null || game.players() < 4) return m;
     return "CIC".equals(rosterSeat()) ? m : null;
+  }
+  /** Hidden hands: the service seats whose cards this computer holds. In two- and four-player games the side's one
+   *  seat, only on the Commander in Chief's computer ({@link #handSide()}); where each commander holds cards of his own
+   *  (EPIC with six or eight players, Grand Battles) the seats this player sits in, and as Commander in Chief also those
+   *  nobody else holds (he plays them). */
+  Set<String> handSeats() {
+    Set<String> l = new LinkedHashSet<>(); Side m = mySide();
+    if (m == null || game == null) return l;
+    if (!HiddenHands.perSeat(game)) { Side h = handSide(); if (h != null) l.add(game.hiddenSeatOf(h, "CIC")); return l; }
+    Set<String> mine = new LinkedHashSet<>(); mine.add(rosterSeat()); mine.addAll(mySeats()); mine.add(mySeat());
+    if ("CIC".equals(rosterSeat())) { for (String x : game.seats(m)) if (!seatPresent(m, x)) mine.add(x); for (String x : game.tacPlaySeats()) if (!seatPresent(m, x)) mine.add(x); }
+    Set<String> known = new HashSet<>(game.hiddenSeats());
+    for (String x : mine) { String k = game.hiddenSeatOf(m, x); if (known.contains(k)) l.add(k); }
+    return l;
   }
   /** The seat the local player holds on his side: "SUB" for a sub-commander, "CIC" otherwise. */
   String mySeat() {
@@ -4616,7 +4631,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       HiddenHands.prepare(c, t);
       try { c.applyRecorded(t); return t.seed() != null; }
       catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; }
-      catch (HiddenHands.NeedReveal n) { return t.seed() != null; }
+      catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
       catch (RuntimeException ex) { return null; }
     }
     try { c.applyRecorded(t); return c.lastStepRevealed(); }
@@ -4635,7 +4650,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ccue.engine.Workers.run(() -> {
       if (at.hiddenHands()) {   // hidden hands: replayed as this computer sees it, own cards named shown
         Game r = Game.replayHidden(sc, h, hidden::opener, mySide(), false); Action t = Action.decode(core); HiddenHands.prepare(r, t);
-        try { r.applyRecorded(t); return t.seed() != null; } catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; } catch (HiddenHands.NeedReveal n) { return t.seed() != null; }
+        try { r.applyRecorded(t); return t.seed() != null; } catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; } catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
       }
       Game r = Game.replay(sc, h); r.applyRecorded(Action.decode(core));   // legal? (throws if not)
       return r.lastStepRevealed();
@@ -4780,7 +4795,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       return;
     }
     if (game.hiddenHands()) {   // hidden hands: own cards named are shown; what the service must do first is asked, then the action is made again
-      hidden.attach(game, handSide());
+      hidden.attach(game, handSeats());
       HiddenHands.prepare(game, a);
       try {
         Game c = game.quickCopy();   // what the action needs, found on a quick copy where there is one (no replay of the real game)

@@ -146,7 +146,7 @@ final class GrandBattle {
       int n = notes(g, s, f).getOrDefault("cards", 0);
       if (!drawThenDiscard(g)) n = Math.min(n, corpsLimit(g, s));   // (the Community limit; with ANSWERS_1110B dealt, then discarded down)
       List<Card> h = hand(g, s, seat(f));
-      for (int i = 0; i < n; i++) h.add(g.hiddenHands() ? g.drawCard(s, n - i) : g.drawCard());
+      for (int i = 0; i < n; i++) h.add(g.hiddenHands() ? g.drawCard(s, seat(f), n - i) : g.drawCard());
       g.log("log.gbCorpsDeal", s, Msg.k("seat." + seat(f)), n);
     }
   }
@@ -347,6 +347,8 @@ final class GrandBattle {
   // ------------------------------------------------------------------ Scout (first edition): the second card to a Corps Commander
 
   static boolean scoutGift(Game g) { return on(g) && first(g); }
+  /** The Scout card waiting to be given to a Corps Commander (still the CIC's), or null. */
+  static Card giftWaiting(Game g) { for (Game.Proc p : g.procs) if (p instanceof ScoutGiftProc && !((ScoutGiftProc) p).done) return ((ScoutGiftProc) p).card; return null; }
   /** The CIC kept one of the two Scout cards; he gives the other to one of his Corps Commanders, then the turn passes. */
   static final class ScoutGiftProc implements Game.Proc {
     final Card card; boolean done;
@@ -366,6 +368,7 @@ final class GrandBattle {
       if (done || a.type != Action.Type.RESPOND || a.arg(0) == null || !a.arg(0).startsWith("SEAT:") || flank(a.arg(0).substring(5)) == null) return false;
       if (corpsFull(g, g.active, a.arg(0).substring(5))) return false;   // (the Community hand limit)
       String x = a.arg(0).substring(5);
+      if (g.hh != null && card.isHidden()) g.hh.cmd.handOver(card, HiddenHands.seatOf(g, g.active, x));   // hidden hands: locked to the Corps Commander's seat by the CIC's computer
       hand(g, g.active, x).add(card); g.log("log.gbScoutGive", g.active, Msg.k("seat." + x));
       done = true; g.nextTurn();
       return true;
