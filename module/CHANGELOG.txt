@@ -1,3 +1,8 @@
+Next build - Grand Battles first edition: the card a Corps Commander replaces
+- Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
+  Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
+  the turn), so every such turn added a copy of it to the deck. New games discard it once, at the end of the turn.
+
 Next build - Epic: Force March from the Courier Rack
 - Epic battles: when the Courier Rack card was Force March (ordered first), the end of the turn put the hand card in
   the discards twice and never discarded the Force March, so the deck gained a copy of one card and lost the other.

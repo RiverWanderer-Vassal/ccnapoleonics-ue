@@ -119,6 +119,10 @@ final class GrandBattle {
     g.drawTo(hand(g, s, seat)); g.log(logKey, s, Msg.k("seat." + seat));
   }
   static boolean first(Game g) { return g.option(GB1); }
+  /** New games (27 Dec 2026): a Corps Commander's own card played instead of the CIC's card the turn counts as played
+   *  left that card to the end of the turn's discard; before, it was discarded at once and again at the end of the turn,
+   *  so the deck gained a copy of it (first edition). */
+  static final String PLAYED_ONCE = "GB1_PLAYED_ONCE";
   static String seat(Flank f) { return Epic.seatCode(f); }
   static Flank flank(String seat) { return "L".equals(seat) ? Flank.LEFT : "C".equals(seat) ? Flank.CENTER : "R".equals(seat) ? Flank.RIGHT : null; }
   static Map<String, Integer> notes(Game g, Side s, Flank f) {
@@ -232,7 +236,9 @@ final class GrandBattle {
     else h.remove(c);
     int i = Arrays.asList(g.epicSeat).indexOf(x);
     if (i >= 0) {   // first edition: played instead of the CIC's card, which is discarded
-      g.discard.add(g.epicCards[i]); g.log("log.gbReplaces", g.active, Msg.k("seat." + x), g.epicCards[i], c);
+      boolean held = g.option(PLAYED_ONCE) && g.epicCards[i] == g.played;   // the turn's played card: discarded once, at the end of the turn
+      if (!held) g.discard.add(g.epicCards[i]);
+      g.log("log.gbReplaces", g.active, Msg.k("seat." + x), g.epicCards[i], c);
       g.epicCards[i] = c; g.epicOwn[i] = true; g.epicCmd[i] = first(g) ? before : before + 1; g.epicSec[i] = flank(x); g.epicHalf[i] = null;
     } else {
       int n = g.epicCards.length;
