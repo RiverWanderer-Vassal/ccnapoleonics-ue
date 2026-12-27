@@ -142,7 +142,7 @@ final class GrandBattle {
       int n = notes(g, s, f).getOrDefault("cards", 0);
       if (!drawThenDiscard(g)) n = Math.min(n, corpsLimit(g, s));   // (the Community limit; with ANSWERS_1110B dealt, then discarded down)
       List<Card> h = hand(g, s, seat(f));
-      for (int i = 0; i < n; i++) h.add(g.drawCard());
+      for (int i = 0; i < n; i++) h.add(g.hiddenHands() ? g.drawCard(s, n - i) : g.drawCard());
       g.log("log.gbCorpsDeal", s, Msg.k("seat." + seat(f)), n);
     }
   }

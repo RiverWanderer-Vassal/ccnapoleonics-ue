@@ -69,7 +69,7 @@ public final class HiddenHands {
   /** Whether hidden hands can be used in this game (start options set): two sides' hands (no Epic, Grand Battle or
    *  team seats), no scenario rule that reads, swaps or places a card of a hand or deck, no Leaders of Honor. */
   public static boolean supported(Game g) {
-    return g.solo == null && !Epic.on(g) && !GrandBattle.on(g) && !TwoBoards.small(g) && !TwoBoards.four(g) && !TwoBoards.gg(g)
+    return g.solo == null && (g.players() <= 4 || !Epic.on(g)) && !TwoBoards.small(g) && !TwoBoards.four(g) && !TwoBoards.gg(g)
         && !g.privateNat() && !g.privateTac() && !Inspired.on(g)
         && g.scenario.openingCard == null && g.scenario.openingCards.isEmpty() && g.scenario.redraw.isEmpty()
         && g.scenario.tacExchange.isEmpty() && g.scenario.tacMove == null;
@@ -132,6 +132,9 @@ public final class HiddenHands {
     int lastDeal;
     private transient Deque<Object[]> pending;   // {d, Side, List<Slot>, int[] next}
     private transient String backNow;
+    /** Cards this action deals and shows at once (a face-up draw): k to {card, salt}. */
+    private transient Map<Integer, String[]> early = new HashMap<>();
+    @SuppressWarnings("unchecked") boolean dealtNow(int k) { for (Object[] d : pending) for (Hands.Slot x : (List<Hands.Slot>) d[2]) if (x.k == k) return true; return false; }
 
     Pile(char tag, String gameId, Map<E, Integer> live) { this.tag = tag; this.gameId = gameId; this.live = live; }
     abstract E[] all();
@@ -145,7 +148,7 @@ public final class HiddenHands {
     String context(int k, Side s) { return Hands.context(module, gameId, k, seat(s)); }
 
     void begin(Game g, Action a) {
-      pending = new ArrayDeque<>(); backNow = a.hiddenBack(tag);
+      pending = new ArrayDeque<>(); backNow = a.hiddenBack(tag); early = new HashMap<>();
       String hash = Fair.actionHash(a.core());
       int d0 = lastDeal;
       for (String t : a.hiddenDeals(tag)) {
@@ -163,6 +166,7 @@ public final class HiddenHands {
         int k = Integer.parseInt(f[0]); E c;
         try { c = named(f[1]); } catch (IllegalArgumentException e) { throw new IllegalArgumentException("hidden hands: card " + k + " is not a card of this pile"); }
         E ph = standIn(k);
+        if (ph == null && !hidden(c) && !slots.containsKey(k) && dealtNow(k)) { early.put(k, new String[] { f[1], f[2] }); continue; }   // dealt face up by this action (the Courier Rack)
         if (ph == null || hidden(c)) throw new IllegalArgumentException("hidden hands: card " + k + " is not held");
         if (!slots.get(k).fp.equals(Hands.fingerprint(context(k, owner.get(k)), f[1], f[2]))) throw new IllegalArgumentException("hidden hands: card " + k + " does not match what was dealt");
         live.remove(ph); shown.put(k, new String[] { f[1], f[2] });
@@ -189,6 +193,11 @@ public final class HiddenHands {
       Hands.Slot x = sl.get(next[0]++);
       if (next[0] >= sl.size()) { pending.remove(); lastDeal = (Integer) d[0]; }
       slots.put(x.k, x); owner.put(x.k, s);
+      String[] up = early.remove(x.k);
+      if (up != null) {   // dealt face up: the card itself, checked against the deal
+        if (!x.fp.equals(Hands.fingerprint(context(x.k, s), up[0], up[1]))) throw new IllegalArgumentException("hidden hands: card " + x.k + " does not match what was dealt");
+        shown.put(x.k, up); return named(up[0]);
+      }
       for (E c : all()) if (hidden(c) && !live.containsKey(c)) { live.put(c, x.k); return c; }
       throw new IllegalStateException("hidden hands: more hidden cards than stand-ins");
     }
@@ -207,6 +216,7 @@ public final class HiddenHands {
     void end(Game g) {
       if (!pending.isEmpty()) throw new IllegalArgumentException("hidden hands: a deal was not used");
       if (backNow != null) throw new IllegalArgumentException("hidden hands: cards given back without a reshuffle");
+      if (early != null && !early.isEmpty()) throw new IllegalArgumentException("hidden hands: a card shown that was not drawn");
       List<Integer> ks = new ArrayList<>(); List<Side> who = new ArrayList<>();
       for (Map.Entry<E, Integer> e : live.entrySet()) {
         Side s = owner.get(e.getValue());
@@ -258,6 +268,8 @@ public final class HiddenHands {
     @Override boolean privatelyHeld(Game g, Side s, Card c) {
       if (g.hands.get(s).contains(c) || (s == g.active() && g.scoutDraw.contains(c))) return true;
       for (Card x : g.squareTrack.get(s)) if (x == c) return true;
+      java.util.EnumMap<Board.Flank, List<Card>> m = g.corpsHands.get(s);   // Grand Battles: the Corps Commanders' hands
+      if (m != null) for (List<Card> x : m.values()) if (x.contains(c)) return true;
       return false;
     }
     @Override List<Card> discards(Game g) { return g.discard; }

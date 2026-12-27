@@ -4329,7 +4329,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   final HiddenPlay hidden = new HiddenPlay(this);
   @Override public void beforeRefresh() {
     if (game == null || !game.hiddenHands()) return;
-    hidden.attach(game, mySide());
+    hidden.attach(game, handSide());
     // hidden hands: a question asked only because a hidden card could be one that fits, when this player holds none
     // that does, is answered at once with its one other choice (the pause itself tells the opponent nothing)
     Action only = game.hiddenOnlyChoice();
@@ -4355,6 +4355,14 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (s == null) return null;
     for (Side sd : Side.values()) { if (rosterName(sd).equalsIgnoreCase(s)) return sd; for (String[] x : SEAT_SUFFIX) if ((rosterName(sd) + x[1]).equalsIgnoreCase(s)) return sd; }
     return null;
+  }
+  /** Hidden hands: the side whose hand this computer holds: its side when it sits as Commander in Chief (or in a
+   *  two-player game), else null (Mark, 22 Nov 2026: teammates do not see the Commander in Chief's hand, so a
+   *  commander's computer neither claims the seat nor answers for it). */
+  Side handSide() {
+    Side m = mySide();
+    if (m == null || game == null || game.players() < 4) return m;
+    return "CIC".equals(rosterSeat()) ? m : null;
   }
   /** The seat the local player holds on his side: "SUB" for a sub-commander, "CIC" otherwise. */
   String mySeat() {
@@ -4772,7 +4780,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       return;
     }
     if (game.hiddenHands()) {   // hidden hands: own cards named are shown; what the service must do first is asked, then the action is made again
-      hidden.attach(game, mySide());
+      hidden.attach(game, handSide());
       HiddenHands.prepare(game, a);
       try {
         Game c = game.quickCopy();   // what the action needs, found on a quick copy where there is one (no replay of the real game)

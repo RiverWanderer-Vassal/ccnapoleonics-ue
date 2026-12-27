@@ -200,7 +200,7 @@ final class HiddenPlay {
       if (pile == 'T' && o.startsWith(HiddenHands.TAC_OPTION + ":")) game = o.substring(HiddenHands.TAC_OPTION.length() + 1);
     }
     if (game == null) { fail.accept(new IllegalStateException("no game id")); return false; }
-    if (pile == 'H' && !game.equals(gid)) { gid = game; side = m.mySide(); }
+    if (pile == 'H' && !game.equals(gid)) { gid = game; side = m.handSide(); }
     if (pile == 'T' && !game.equals(tgid)) tgid = game;
     final String gameId = game;
     final int next = g.hiddenLastDeal(pile) + 1; final String hash = Fair.actionHash(a.core());

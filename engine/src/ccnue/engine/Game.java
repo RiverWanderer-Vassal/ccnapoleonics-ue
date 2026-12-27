@@ -512,8 +512,9 @@ public final class Game {
     for (Side sd : Side.values()) {
       Collections.replaceAll(hands.get(sd), ph, c);
       Card[] tr = squareTrack.get(sd); for (int i = 0; i < tr.length; i++) if (tr[i] == ph) tr[i] = c;
+      EnumMap<Flank, List<Card>> m = corpsHands.get(sd); if (m != null) for (List<Card> x : m.values()) Collections.replaceAll(x, ph, c);
     }
-    Collections.replaceAll(scoutDraw, ph, c);
+    Collections.replaceAll(scoutDraw, ph, c); Collections.replaceAll(rack, ph, c);
     if (decision != null) Collections.replaceAll(decision.cards, ph, c);
   }
   /** Hidden hands: a Tactician stand-in turned into the card it is (every computer, as the action reveals it). */
@@ -637,6 +638,9 @@ public final class Game {
     if (!filter && hh.seen(decision.cards) == decision.cards) return decision;
     Decision d = new Decision(decision.kind, decision.side, decision.msg, decision.prompt);   // hidden hands: this computer's own cards as they are
     d.hexes.addAll(decision.hexes); d.pieces.addAll(decision.pieces); d.cards.addAll(hh.seen(decision.cards)); d.max = decision.max; d.canDecline = decision.canDecline;
+    if (Epic.on(this) && decision.kind == Kind.PLAY_CARD && hh.viewer != null && decision.side == hh.viewer && active == hh.viewer && phase == Phase.CARD && firstCard.get(active) == null && solo == null) {   // EPIC: the hand cards with a legal partner, on the real cards
+      d.cards.clear(); d.cards.addAll(hh.seen(Epic.privately(this, () -> epicRackFirst != null ? Epic.handPartners(this, epicRackFirst) : Epic.playableHand(this, hands.get(active)))));
+    }
     if (!filter) d.options.addAll(decision.options);
     else {   // the Tactician options of the cards this player holds (the rules offer every card a hidden one could be)
       List<Tactician> mine = hh.seenTac(tacHands.get(hh.viewer));
@@ -1967,7 +1971,10 @@ public final class Game {
   /** Draw a card into a hand if any is left (logged when none). */
   void drawTo(List<Card> hand) { if (cardsLeft()) hand.add(drawCard(listSide(hand), 1)); else log("log.noCardsLeft"); }
   /** The side whose hand (or Scout draw) a list is, or null. */
-  private Side listSide(List<Card> l) { for (Side s : Side.values()) if (hands.get(s) == l) return s; return l == scoutDraw ? active() : null; }
+  private Side listSide(List<Card> l) {
+    for (Side s : Side.values()) { if (hands.get(s) == l) return s; EnumMap<Flank, List<Card>> m = corpsHands.get(s); if (m != null) for (List<Card> x : m.values()) if (x == l) return s; }
+    return l == scoutDraw ? active() : null;
+  }
   /** A card drawn into side s's hand; want: how many this draw is the first of (hidden hands: one deal for them all). */
   Card drawCard(Side s, int want) {
     if (hh == null) return drawCard();
@@ -1980,6 +1987,8 @@ public final class Game {
   Card drawCard(Side s) { return drawCard(s, 1); }
   /** The discards go back into the Command deck (hidden hands: back to the service's deck first). */
   void reshuffleDiscards(String logKey) { if (hh != null) hh.reshuffle(this); deck.addAll(discard); discard.clear(); log(logKey); }
+  /** A card drawn face up (the Courier Rack): hidden hands deal it to the side drawing and show it in the same action. */
+  Card drawPublic() { return hh == null ? drawCard() : drawCard(active != null ? active : Side.TOP, 1); }
   Card drawCard() {
     if (hh != null) throw new IllegalStateException("hidden hands: a draw without its seat");
     if (deck.isEmpty() && Solo.cdg(this) && solo.faceDownTotal() > 0 && option(Solo.CDG_RESHUFFLE)) { solo.reshuffleFaceDown(this); solo.reshuffled = true; }   // CDG (Mark, 29 Nov 2026): the displays' face-down cards are shuffled in too; their slots are refilled after
@@ -2033,7 +2042,7 @@ public final class Game {
   private void playCard(Card c) {
     List<Card> hand = hands.get(active);
     need(hand.contains(c), "err.cardNotInHand");
-    need(Solo.cdg(this) || (epicRackFirst != null ? Epic.handPartners(this, epicRackFirst).contains(c) : Epic.playableHand(this, hand).contains(c)), "err.noRackPartner");   // (CDG: the decision's cards are already paired among those the Fate Die allows)   // EPIC (REVIEW_1118): the pair would go to one section when another play splits them
+    need(Solo.cdg(this) || Epic.proved(this, () -> epicRackFirst != null ? Epic.handPartners(this, epicRackFirst).contains(c) : Epic.playableHand(this, hand).contains(c)), "err.noRackPartner");   // (CDG: the decision's cards are already paired among those the Fate Die allows)   // EPIC (REVIEW_1118): the pair would go to one section when another play splits them
     Card fc = firstCard.get(active);
     if (fc != null) { need(c == fc || !hand.contains(fc), "err.firstCard", fc); firstCard.remove(active); }   // S116: the first turn's card
     routes.clear();   // a new turn: the last turn's moves are no one's route now (BoardCanvas.hexPath)
