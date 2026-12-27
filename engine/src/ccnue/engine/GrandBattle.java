@@ -53,7 +53,27 @@ final class GrandBattle {
   static final String CORPS_HAND = "GB1_CORPS_HAND";
   static int corpsLimit(Game g, Side s) {
     Integer c = g.scenario.cards.get(s);
-    return g.option(CORPS_HAND) && first(g) && on(g) && c != null && !Solo.cdg(g) ? c : Integer.MAX_VALUE;   // (CDG: the Corps display's slots)
+    return g.option(CORPS_HAND) && first(g) && on(g) && c != null && !Solo.cdg(g) ? Math.min(c, 6) : Integer.MAX_VALUE;   // (CDG: the Corps display's slots; at most 6, Mark 27 Dec 2026)
+  }
+  /** Mark's Grand Battles (1st Edition) Quick Reference, "Corps Commander hand size (variant)": "If the new card is donated
+   *  by the CiC, a different card must be discarded." With this option the Scout card the CIC gave this turn is never
+   *  the one a Corps Commander discards to get back to the limit (unless it is all he holds). */
+  static final String GIFT_KEPT = "GB1_GIFT_KEPT";
+  /** Mark, 27 Dec 2026: the first-edition rule "a Corps Commander with 8 cards must play a card if he does not receive
+   *  one", with the Community hand limit (the CIC's starting hand, at most 6) in place of 8. So cards keep flowing back
+   *  to the discard pile and the deck, and a CIC is never left with no card to play. */
+  static final String FULL_PLAYS = "GB1_FULL_PLAYS";
+  /** This Corps Commander, given no card this turn, holds a full hand and must play one of his own. */
+  static boolean mustPlay(Game g, Side s, String seat) {
+    int lim = corpsLimit(g, s);
+    return g.option(FULL_PLAYS) && lim != Integer.MAX_VALUE && !Arrays.asList(g.epicSeat).contains(seat) && hand(g, s, seat).size() >= lim;
+  }
+  /** The card the CIC gave this Corps Commander this turn, which he may not discard to the limit, or null. */
+  static Card giftKept(Game g, Side s, String seat) {
+    Integer o = g.option(GIFT_KEPT) ? g.marks.get("GIFT:" + s + ":" + seat) : null;
+    if (o == null) return null;
+    Card c = Card.values()[o]; List<Card> h = hand(g, s, seat);
+    return h.contains(c) && h.size() > 1 ? c : null;
   }
   /** A Corps Commander's hand at the Community limit (never the CIC's own hand). With ANSWERS_1110B he still draws
    *  (and discards down after): never full. */
@@ -94,7 +114,7 @@ final class GrandBattle {
         int over = corpsOver(g, s, seat(f)); if (over <= 0) continue;
         side = s; seat = seat(f);
         Decision d = g.dec(Kind.CHOOSE_CARD, s, "prompt.gbCorpsDiscard", s, Msg.k("seat." + seat), corpsLimit(g, s), over);
-        d.cards.addAll(hand(g, s, seat));
+        d.cards.addAll(hand(g, s, seat)); d.cards.remove(giftKept(g, s, seat));   // (the CIC's gift is kept: GB1_GIFT_KEPT)
         return d;
       }
       done = true; side = null; seat = null;
@@ -104,7 +124,7 @@ final class GrandBattle {
     @Override public boolean accept(Game g, Action a) {
       if (done || seat == null || a.type != Action.Type.CHOOSE_CARD) return false;
       Card c; try { c = Card.valueOf(a.arg(0)); } catch (RuntimeException e) { return false; }
-      if (corpsOver(g, side, seat) <= 0 || !hand(g, side, seat).remove(c)) return false;
+      if (corpsOver(g, side, seat) <= 0 || c == giftKept(g, side, seat) && Collections.frequency(hand(g, side, seat), c) == 1 || !hand(g, side, seat).remove(c)) return false;   // (another copy of the gift's card may go)
       g.discard.add(c); g.log("log.gbCorpsDiscard", side, Msg.k("seat." + seat), corpsLimit(g, side), c);   // the card named (Mark, 11 Nov 2026)
       return true;
     }
@@ -213,10 +233,10 @@ final class GrandBattle {
         g.decision = d;
         return;
       }
-      boolean got = Arrays.asList(g.epicSeat).contains(x);
-      Decision d = g.dec(Kind.CHOOSE_CARD, g.active, got ? "prompt.gbOwnInstead" : first(g) ? "prompt.gbOwnMay" : "prompt.gbOwn", g.active, Msg.k("seat." + x));
+      boolean got = Arrays.asList(g.epicSeat).contains(x), must = mustPlay(g, g.active, x);   // GB1_FULL_PLAYS: a full hand must play
+      Decision d = g.dec(Kind.CHOOSE_CARD, g.active, got ? "prompt.gbOwnInstead" : first(g) && !must ? "prompt.gbOwnMay" : "prompt.gbOwn", g.active, Msg.k("seat." + x));
       d.cards.addAll(hand(g, g.active, x));
-      if (got || first(g)) d.canDecline = true;
+      if (got || first(g) && !must) d.canDecline = true;
       g.epicStage = 5; g.gbSeat = x;
       g.decision = d;
       return;
@@ -370,6 +390,7 @@ final class GrandBattle {
       String x = a.arg(0).substring(5);
       if (g.hh != null && card.isHidden()) g.hh.cmd.handOver(card, HiddenHands.seatOf(g, g.active, x));   // hidden hands: locked to the Corps Commander's seat by the CIC's computer
       hand(g, g.active, x).add(card); g.log("log.gbScoutGive", g.active, Msg.k("seat." + x));
+      if (g.option(GIFT_KEPT)) g.marks.put("GIFT:" + g.active + ":" + x, card.ordinal());   // not the card he discards to the limit
       done = true; g.nextTurn();
       return true;
     }

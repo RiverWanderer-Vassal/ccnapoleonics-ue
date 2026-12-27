@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "Druga strona dla: Braki w zaopatrzeniu (Taktyk)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "Druga strona dla: Wezwanie odwodów",
  "opt.GB1_CORPS_HAND": "Limit ręki dowódców korpusów (Grand Battles, 1. edycja)",
- "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): w Grand Battles 1. edycji dowódca korpusu nigdy nie ma w ręce więcej kart rozkazu niż początkowa ręka jego naczelnego wodza (rozmiar ręki ze scenariusza, bez dodatkowej karty Napoleona). Karta, która przekroczyłaby limit, nie jest dobierana, a druga karta rozkazu, którą naczelny wódz dobiera dzięki karcie Zwiadu, trafia do dowódcy, który ma miejsce. Obowiązuje przy 8 graczach.",
+ "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): w Grand Battles 1. edycji dowódca korpusu nie może mieć więcej kart rozkazu niż początkowa ręka jego naczelnego wodza (rozmiar ręki ze scenariusza, bez dodatkowej karty Napoleona; najwyżej 6), wliczając jego karty na Square Track. Na limicie nadal dobiera, a przed końcem tury odrzuca karty do limitu; karta, którą naczelny wódz właśnie mu dał, nie może być tą odrzuconą. Dowódca korpusu, który ma tyle kart i nie otrzymał karty, musi zagrać jedną ze swoich. Obowiązuje przy 8 graczach.",
  "ui.tour.mode": "Przegląd scenariusza przed grą",
  "ui.tour.mode.ALWAYS": "Zawsze",
  "ui.tour.mode.FIRST": "Gdy gram w scenariusz pierwszy raz",

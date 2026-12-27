@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "改用另一面：补给短缺 (战术家)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "改用另一面：召唤预备队",
  "opt.GB1_CORPS_HAND": "军团长手牌上限（Grand Battles第1版）",
- "opt.GB1_CORPS_HAND.tip": "Community（Mark Benson）：在Grand Battles第1版中，军团长手中的命令卡永远不超过其总司令的起始手牌数（剧本的手牌数，不计拿破仑的额外一张）。会使其超限的牌不抽，总司令凭侦察卡抽到的第二张命令卡交给仍有空位的指挥官。8人游戏时生效。",
+ "opt.GB1_CORPS_HAND.tip": "Community（Mark Benson）：在Grand Battles第1版中，军团长持有的命令卡不得超过其总司令的起始手牌数（剧本的手牌数，不计拿破仑的额外卡牌；最多6张），包括其在Square Track上的卡牌。达到上限时仍可抽牌，然后在回合结束前弃至上限；总司令刚交给他的卡牌不能作为弃掉的那张。持有该数量卡牌且未获得卡牌的军团长必须打出一张自己的卡牌。8人游戏时生效。",
  "ui.tour.mode": "开局前的剧本导览",
  "ui.tour.mode.ALWAYS": "总是",
  "ui.tour.mode.FIRST": "第一次玩该剧本时",

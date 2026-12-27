@@ -24,7 +24,7 @@ public class EpicOnePassTest {
       String text = gbf ? gb.get(k % gb.size()) : codes.get(k % codes.size());
       long seed = 100 + k;
       Game g = new Game(Scenario.parse(text), new Random(seed));
-      Set<String> opts = new HashSet<>(Arrays.asList("DECK:GMT90", "PLAYERS:" + (gbf ? "8" : fm))); if (fm.equals("GB1")) opts.add("GB1");
+      Set<String> opts = new HashSet<>(Arrays.asList("DECK:GMT90", "PLAYERS:" + (gbf ? "8" : fm))); if (fm.equals("GB1")) { opts.add("GB1"); opts.add(GrandBattle.CORPS_HAND); }   // first edition with the Community hand limit (Mark, 27 Dec 2026): random play otherwise hoards the whole deck in Corps hands and leaves a CIC with no card
       g.start(opts);
       boolean old = k % 12 == 11;
       if (old) { g.options.remove(Epic.ONE_PASS); g.options.remove(Epic.ONE_PASS_ALL); }

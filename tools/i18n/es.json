@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "Otra cara para: Falta de suministros (Táctico)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "Otra cara para: Llamar a la reserva",
  "opt.GB1_CORPS_HAND": "Límite de mano de los comandantes de cuerpo (Grand Battles, 1.ª edición)",
- "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): en las Grand Battles de 1.ª edición, un comandante de cuerpo nunca tiene en la mano más cartas de mando que la mano inicial de su comandante en jefe (el tamaño de mano del escenario, sin contar la carta adicional de Napoleón). No se roba la carta que lo superaría, y la segunda carta de mando que el comandante en jefe roba con una carta de Exploración va a un comandante con espacio. Se aplica con 8 jugadores.",
+ "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): en las Grand Battles de 1.ª edición, un comandante de cuerpo no puede tener más cartas de mando que la mano inicial de su comandante en jefe (el tamaño de mano del escenario, sin la carta extra de Napoleón; como máximo 6), contando sus cartas en el Square Track. En el límite sigue robando y luego descarta hasta el límite antes de que termine el turno; una carta que su comandante en jefe acaba de darle no puede ser la que descarte. Un comandante de cuerpo que tiene ese número de cartas y no recibe ninguna debe jugar una de las suyas. Se aplica con 8 jugadores.",
  "ui.tour.mode": "Recorrido del escenario antes de una partida",
  "ui.tour.mode.ALWAYS": "Siempre",
  "ui.tour.mode.FIRST": "La primera vez que juego el escenario",
