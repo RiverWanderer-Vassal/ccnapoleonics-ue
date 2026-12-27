@@ -1,3 +1,12 @@
+Next build - Grand Battles first edition: Corps Commander hand limit (Community rule)
+- The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
+  Reference: a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand, at most 6.
+  At the limit he still draws, then discards down before the turn ends, and the card his Commander in Chief has just
+  given him may not be the one he discards.
+- New with it: a Corps Commander who holds that many cards and is given no card must play one of his own. Cards keep
+  coming back to the deck, so a Commander in Chief is not left with no card to play.
+- Games begun with an earlier build carry on as before.
+
 Next build - Grand Battles first edition: the card a Corps Commander replaces
 - Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
   Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
