@@ -1,3 +1,8 @@
+Next build - Epic: Force March from the Courier Rack
+- Epic battles: when the Courier Rack card was Force March (ordered first), the end of the turn put the hand card in
+  the discards twice and never discarded the Force March, so the deck gained a copy of one card and lost the other.
+  New games discard each card once; games already under way take the fix at the start of a turn.
+
 Next build - Hidden hands
 - Hidden hands for Command cards (first step): in a two-player game played over the internet or by email with the
   secure dice, the dice service now deals the Command cards, each locked to its player. Neither computer holds the
