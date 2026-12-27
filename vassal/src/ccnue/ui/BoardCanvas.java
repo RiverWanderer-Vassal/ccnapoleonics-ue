@@ -1852,7 +1852,9 @@ public final class BoardCanvas extends JComponent {
     }
   }
   /** The comment button shows once the game has an action to comment on. */
-  public boolean commentButton() { return GamePanel.comment != null && g() != null && g().historySize() > 0; }
+  public boolean commentButton() { return lesson() != null ? g() != null : GamePanel.comment != null && g() != null && g().historySize() > 0; }
+  /** The lesson this battlefield shows, or null in a game. */
+  LessonWindow lesson() { return panel != null && panel.c instanceof LessonWindow ? (LessonWindow) panel.c : null; }
   /** A speech bubble with lines of writing, drawn. */
   static void commentIcon(Graphics2D g, Rectangle r) {
     g.setStroke(new BasicStroke(1.6f)); g.setColor(new Color(0x2a1d0a));
@@ -1875,7 +1877,15 @@ public final class BoardCanvas extends JComponent {
     for (int i = 0; i < 3; i++) if (zoomButton(i).contains(pt)) closeUpCancel();
     if (panel != null && BattlefieldWindow.allowed() && zoomButton(3).contains(pt)) { Magnifier.hide(); panel.battleWin.toggle(); return true; }
     if (panel != null && zoomButton(LOS_BUTTON).contains(pt)) { Magnifier.hide(); setLosMode(!losMode); if (losMode) Coach.signal("map.los"); return true; }
-    if (commentButton() && zoomButton(COMMENT_BUTTON).contains(pt)) { Magnifier.hide(); SwingUtilities.invokeLater(GamePanel.comment); return true; }
+    if (commentButton() && zoomButton(COMMENT_BUTTON).contains(pt)) {
+      Magnifier.hide();
+      // in a lesson the bubble is the lesson's Feedback… (#199, 0.1.519, Marc: "the Bubble button does not work from this
+      // display"; it commented on the module's own game, which a lesson has not)
+      LessonWindow lw = lesson();
+      if (lw != null) { if (lw.feedback != null && lw.feedback.isEnabled()) SwingUtilities.invokeLater(lw.feedback::doClick); }
+      else SwingUtilities.invokeLater(GamePanel.comment);
+      return true;
+    }
     for (int i = 0; i < 3; i++) if (zoomButton(i).contains(pt)) {
       Coach.signal(i == 0 ? "map.zoomIn" : i == 1 ? "map.zoomOut" : "map.fit");   // the module tutorial
       if (i == 2) { userZoom = 1; panX = panY = 0; }

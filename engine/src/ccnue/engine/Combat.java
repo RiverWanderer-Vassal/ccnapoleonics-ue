@@ -903,7 +903,7 @@ public final class Combat {
       if (du == null || !g.option(Game.SHAKEDOWN_1110) || !Tactics.on(g) || !Tactics.freeFor(g, du.side, a)) return l;
       for (String seat : g.tacPlaySeats()) {
         if (g.privateTac() && !g.tacSeatsFor(du.side, du).contains(seat)) continue;
-        List<Tactician> h = g.privateTac() ? g.tacticianHand(du.side, seat) : g.tacHands.get(du.side);
+        Collection<Tactician> h = g.tacOptionsHand(du.side, seat);
         if (h.contains(Tactician.BATTLEFIELD_SMOKE)) l.add("TAC:BATTLEFIELD_SMOKE" + (g.privateTac() ? "@" + seat : ""));
         if (!g.privateTac()) break;
       }
@@ -1694,11 +1694,11 @@ public final class Combat {
       boolean folly = g.noSquareTurn(ds);   // S115 Stewart's Folly (SCEN_1113): no square and no First Strike Command card this turn
       if (!folly && du.arm() == Arm.INFANTRY && a.arm() == Arm.CAVALRY && !SpecialRules.dismounted(g, a) && !du.inSquare() && canFormSquare(g, du, a)) l.add("SQUARE");
       boolean squareFirst = du.inSquare() && a.arm() == Arm.CAVALRY;
-      if (!folly && !squareFirst && (g.solo == null ? g.hands.get(ds).contains(Card.FIRST_STRIKE) : Solo.cdg(g) && g.solo.faceUpFs(ds) != null)) l.add("FIRST_STRIKE");   // (Power of Three: played at the start of the side's own turn; CDG: face up on the display)
+      if (!folly && !squareFirst && (g.solo == null ? g.mayHold(ds, Card.FIRST_STRIKE) : Solo.cdg(g) && g.solo.faceUpFs(ds) != null)) l.add("FIRST_STRIKE");   // (Power of Three: played at the start of the side's own turn; CDG: face up on the display)
       if (Tactics.on(g) && Tactics.free(g, du)) {   // Tactician reactions of the side attacked (private hands: by the attacked unit's commander)
         for (String seat : g.tacPlaySeats()) {
           if (g.privateTac() && !g.tacSeatsFor(ds, du).contains(seat)) continue;
-          List<Tactician> h = g.privateTac() ? g.tacticianHand(ds, seat) : g.tacHands.get(ds);
+          Collection<Tactician> h = g.tacOptionsHand(ds, seat);
           String sfx = g.privateTac() ? "@" + seat : "";
           if (!squareFirst && h.contains(Tactician.FIRST_STRIKE)) l.add("TAC:FIRST_STRIKE" + sfx);
           if (!squareFirst && du.arm() == Arm.INFANTRY && h.contains(Tactician.INFANTRY_COMBAT_FIRST)) l.add("TAC:INFANTRY_COMBAT_FIRST" + sfx);
@@ -1729,7 +1729,7 @@ public final class Combat {
       if (!Tactics.on(g) || !Tactics.newTiming(g) || !Tactics.free(g, du)) return l;
       for (String seat : g.tacPlaySeats()) {
         if (g.privateTac() && !g.tacSeatsFor(du.side, du).contains(seat)) continue;
-        List<Tactician> h = g.privateTac() ? g.tacticianHand(du.side, seat) : g.tacHands.get(du.side);
+        Collection<Tactician> h = g.tacOptionsHand(du.side, seat);
         if (h.contains(Tactician.BATTLE_BACK_BONUS)) l.add("TAC:BATTLE_BACK_BONUS" + (g.privateTac() ? "@" + seat : ""));
         if (!g.privateTac()) break;
       }

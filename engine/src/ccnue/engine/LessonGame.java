@@ -366,8 +366,14 @@ public final class LessonGame {
     Lesson.Step st = current();
     // a step to read, or a scripted step already done (#152, 0.1.485: "Battles, dice and retreats" said the British unit
     // may battle back, and the module's Continue for it was refused until Next was pressed)
-    if (st == null || !(st.isRead() || stepDone && !st.isFree()) || step + 1 >= lesson.steps.size()) return false;
+    // also a practice step whose condition holds (#199, 0.1.519, Marc, gb-01 step 6: the orders given, his first move was
+    // refused with "press Next" and the unit jumped back), for an action the practice does not take itself
+    if (st == null || !(st.isRead() || stepDone) || step + 1 >= lesson.steps.size()) return false;
     Lesson.Step nx = lesson.steps.get(step + 1);
+    if (a != null && st.isFree() && !st.isRead()) {
+      String core = a.core();
+      for (Lesson.Free f : st.free) for (String p : f.alternatives) if (Lesson.matches(core, resolve(p)) && (f.when.isEmpty() || holds(f.when))) return false;
+    }
     if (a != null) {
       String core = a.core();
       if (!nx.lines.isEmpty()) { for (String p : nx.lines.get(0).alternatives) if (Lesson.matches(core, resolve(p))) return true; }

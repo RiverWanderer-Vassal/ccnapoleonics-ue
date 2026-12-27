@@ -168,7 +168,7 @@ public final class FairPlaySignIn {
       }, "ccue-signin-watch").start();
     });
     link.addActionListener(e -> new Thread(() -> {
-      try { String u = RoomLink.Notes.linkUrl(url, AccountIdentity.serviceSecret(ai.local())); SwingUtilities.invokeLater(() -> { VASSAL.tools.BrowserSupport.openURL(u); status.setText(t(s, "ui.signin.opened")); ticks[0] = 0; watch.start(); }); }
+      try { String u = RoomLink.Notes.linkUrl(url, AccountIdentity.serviceSecret(ai.local()), ccue.engine.Fair.SERVICE_MODULE); SwingUtilities.invokeLater(() -> { VASSAL.tools.BrowserSupport.openURL(u); status.setText(t(s, "ui.signin.opened")); ticks[0] = 0; watch.start(); }); }
       catch (Exception ex) { SwingUtilities.invokeLater(() -> status.setText(t(s, "ui.signin.failed", reason(ex)))); }
     }, "ccue-signin").start());
     unlink.addActionListener(e -> new Thread(() -> {

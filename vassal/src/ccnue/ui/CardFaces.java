@@ -43,6 +43,7 @@ public final class CardFaces {
    *  the scans; other languages: drawn on their blanks with the green card's own wording), which print the Tactician
    *  draw; a face drawn for the GMT deck (no green scan) says it too. */
   public static synchronized BufferedImage image(Card c) {
+    if (c.isHidden()) return back();   // hidden hands: a card this computer may not see
     if (gmt) {
       if (!I18n.language().equals("en")) {
         Face f = gmtLayout().get("gmt_" + c.name());
