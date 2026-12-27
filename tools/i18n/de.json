@@ -1741,6 +1741,7 @@
  "card.TAKE_COMMAND_LEFT": "Kommando übernehmen – linke Flanke",
  "card.TAKE_COMMAND_CENTER": "Kommando übernehmen – Zentrum",
  "card.TAKE_COMMAND_RIGHT": "Kommando übernehmen – rechte Flanke",
+ "card.hidden": "Verdeckte Karte",
  "log.deckGmt": "Befehlsstapel: Generals, Marshals & Tacticians ({0} Karten), mit dem Taktikerstapel.",
  "log.takeCommand": "{0} (Kommando übernehmen) befiehlt {1} und den mit ihm verbundenen Einheiten.",
  "log.tacticianDeal": "{0} erhält {1|one:# Taktikerkarte|other:# Taktikerkarten}.",
@@ -4538,6 +4539,8 @@
  "ui.browser.dayN": "Tag {0}: {1}",
  "ui.browser.day12": "Tag 12, Dreikönigsabend ({0})",
  "ui.browser.fixedBot": "In dieser Schlacht der 12 Days führt Bernabotte immer die Seite, die die Schlacht begünstigt, und Sie übernehmen die andere.",
+ "ui.browser.hiddenHands": "Verdeckte Hände",
+ "ui.browser.hiddenHandsTip": "Der Würfeldienst teilt die Befehlskarten aus, sodass kein Computer die Hand des anderen Spielers hält, und auch kein Spielstand und kein Protokoll, bis die Partie vorbei ist. An für Partien gegen eine Person mit dem Würfeldienst; für eine lockere Partie abwählen.",
  "ui.first.button": "Hier beginnen",
  "ui.first.buttonTip": "Neu bei Commands & Colors: Napoleonics oder bei diesem Modul? Drei kurze Schritte zu deiner ersten Schlacht.",
  "ui.first.title": "Deine erste Schlacht",
@@ -4882,5 +4885,8 @@
  "ui.boxes.noteAlpha": "Auf unserem Server gespeichert, damit es dich an jeden Computer begleitet. Während der 12 Days kannst du es bis zum Ende des ersten Weihnachtstags ändern (25. Dezember, 23:59); danach bleibt es bis Dreikönig so. Die Lektionen sind für alle offen.",
   "ui.boxes.textAlpha": "GMT Games bittet darum, dass in jeder Partie mindestens ein Spieler die Schachteln besitzt, die die Schlacht verwendet. Bitte antworte genau, damit dieses Projekt GMTs Vorgaben einhält.\n• Mit anderen Spielern: Jede Schlacht ist offen, wenn ihr zusammen ihre Schachteln besitzt.\n• Allein oder gegen Bernabotte: Eine Schlacht ist offen, wenn du ihre Schachteln besitzt.",
  "ui.boxes.noteFixed": "Auf unserem Server gespeichert. Während der 12 Days bleibt deine Antwort so, wie sie am Ende des ersten Weihnachtstags war; danach kannst du sie wieder ändern. Die Lektionen sind für alle offen.",
- "ui.boxes.asNew": "Testkopie: diesen Computer bei den GMT-Schachteln wie den eines neuen Spielers behandeln"
+ "ui.boxes.asNew": "Testkopie: diesen Computer bei den GMT-Schachteln wie den eines neuen Spielers behandeln",
+ "ui.hidden.claimRefused": "Ein anderer Computer hat Ihre Hand in dieser Partie bereits beansprucht, daher können Ihre Karten hier nicht gezeigt werden.",
+ "ui.hidden.serviceDown": "Der Würfeldienst, der in dieser Partie die Karten austeilt, ist nicht erreichbar ({0}). Es wurde nichts gespielt: Versuchen Sie es gleich noch einmal.",
+ "ui.hidden.notUsed": "Verdeckte Hände werden in dieser Partie nicht verwendet: Der Würfeldienst konnte die Karten nicht übernehmen. Beide Hände liegen wie bisher auf beiden Computern."
 }

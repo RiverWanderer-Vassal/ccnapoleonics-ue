@@ -1,3 +1,15 @@
+Next build - Hidden hands
+- Hidden hands for Command cards (first step): in a two-player game played over the internet or by email with the
+  secure dice, the dice service now deals the Command cards, each locked to its player. Neither computer holds the
+  other player's hand, and nor does any save or log, so no one can see the other hand by replaying the game. A card
+  goes public when it is played, or when a rule shows it (a reshuffle, a random discard). Once the game is over, every
+  card is published so replays, films and reports show both hands.
+- On by default; untick "Hidden hands" in the scenario browser for a casual game. Never used against the computer, in
+  solo, hot-seat or lesson games. Not yet with the GMT deck's Tactician cards or Epic and Grand Battle seats (next
+  steps). Games begun with an earlier build carry on as before.
+- If the dice service can't be reached when a card must be dealt or shown, nothing is played and the module says so:
+  try again in a moment.
+
 Next build - The _v4 log for 12 Days battles
 - 12 Days battles get their classic v4 log at the game's end again: the hidden v4 replay now reads the battle from the
   game's own copy, as 12 Days battles are in the module only locked. Before, it stopped with "no built-in scenario"

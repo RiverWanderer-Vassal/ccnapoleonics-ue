@@ -1004,6 +1004,7 @@ public final class GamePanel extends JPanel {
   /** Stepping through the computer's turn (core BotStepBar), or null. */
   ccue.ui.BotStepBar botBar;
   public void refresh() {
+    c.beforeRefresh();
     BannerTrack.refreshAll();
     if (botBar != null) botBar.refresh();
     refreshRulesButton(); OffBoardWindow.refresh(this);

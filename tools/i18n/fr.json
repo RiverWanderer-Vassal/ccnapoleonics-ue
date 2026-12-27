@@ -1741,6 +1741,7 @@
  "card.TAKE_COMMAND_LEFT": "Prise de commandement – flanc gauche",
  "card.TAKE_COMMAND_CENTER": "Prise de commandement – centre",
  "card.TAKE_COMMAND_RIGHT": "Prise de commandement – flanc droit",
+ "card.hidden": "Carte cachée",
  "log.deckGmt": "Paquet de commandement : Generals, Marshals & Tacticians ({0} cartes), avec le paquet Tacticien.",
  "log.takeCommand": "{0} (Prise de commandement) donne un ordre à {1} et aux unités liées à lui.",
  "log.tacticianDeal": "{0} prend {1|one:# carte Tacticien|other:# cartes Tacticien}.",
@@ -4538,6 +4539,8 @@
  "ui.browser.dayN": "Jour {0} : {1}",
  "ui.browser.day12": "Jour 12, veille de l’Épiphanie ({0})",
  "ui.browser.fixedBot": "Dans cette bataille des 12 Days, Bernabotte commande toujours le camp favorisé et vous prenez l'autre.",
+ "ui.browser.hiddenHands": "Mains cachées",
+ "ui.browser.hiddenHandsTip": "Le service de dés distribue les cartes de Commandement : aucun ordinateur ne détient la main de l'autre joueur, ni aucune sauvegarde ni aucun journal, jusqu'à la fin de la partie. Activé pour les parties contre une personne avec le service de dés ; décochez-le pour une partie amicale.",
  "ui.first.button": "Commencer ici",
  "ui.first.buttonTip": "Nouveau à Commands & Colors: Napoleonics ou à ce module ? Trois courtes étapes jusqu'à votre première bataille.",
  "ui.first.title": "Votre première bataille",
@@ -4882,5 +4885,8 @@
  "ui.boxes.noteAlpha": "Enregistré sur notre serveur, il vous suit donc sur n'importe quel ordinateur. Pendant les 12 Days, vous pouvez le modifier jusqu'à la fin du jour de Noël (25 décembre, 23h59) ; ensuite il reste tel quel jusqu'à l'Épiphanie. Les leçons sont ouvertes à tous.",
   "ui.boxes.textAlpha": "GMT Games demande qu'au moins un joueur de chaque partie possède les boîtes utilisées par la bataille. Merci de répondre avec exactitude, afin que ce projet respecte les exigences de GMT.\n• Avec d'autres joueurs : toute bataille est ouverte si, à vous tous, vous possédez ses boîtes.\n• Seul ou contre Bernabotte : une bataille est ouverte si vous possédez ses boîtes.",
  "ui.boxes.noteFixed": "Enregistré sur notre serveur. Pendant les 12 Days, votre réponse reste celle donnée avant la fin du jour de Noël ; vous pourrez la modifier ensuite. Les leçons sont ouvertes à tous.",
- "ui.boxes.asNew": "Copie de test : traiter cet ordinateur comme celui d'un nouveau joueur pour les boîtes GMT"
+ "ui.boxes.asNew": "Copie de test : traiter cet ordinateur comme celui d'un nouveau joueur pour les boîtes GMT",
+ "ui.hidden.claimRefused": "Un autre ordinateur a déjà réclamé votre main dans cette partie : vos cartes ne peuvent pas être affichées ici.",
+ "ui.hidden.serviceDown": "Le service de dés, qui distribue les cartes dans cette partie, est injoignable ({0}). Rien n'a été joué : réessayez dans un instant.",
+ "ui.hidden.notUsed": "Les mains cachées ne sont pas utilisées dans cette partie : le service de dés n'a pas pu prendre les cartes. Les deux mains sont sur les deux ordinateurs, comme avant."
 }

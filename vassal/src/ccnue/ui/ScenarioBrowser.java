@@ -465,6 +465,9 @@ public final class ScenarioBrowser extends JPanel {
   final JCheckBox touchMove = new JCheckBox(I18n.t("ui.browser.touchMove"), false);
   /** Confirmed rolls (docs/confirmed-rolls.md): on by default for a game online against a person, until the player sets it. */
   final JCheckBox confirmRolls = new JCheckBox(I18n.t("ui.browser.confirmRolls"), false);
+  /** Hidden hands (Mark, 22 Nov 2026; cc-ue-core docs/fair-play.md rule 13): the Fair Play service deals the Command cards,
+   *  so neither computer holds the other's hand. On by default; untick for a casual game. Never against the computer. */
+  final JCheckBox hiddenHands = new JCheckBox(I18n.t("ui.browser.hiddenHands"), true);
   boolean confirmRollsSet;
   /** Start the game in Manual (#282 stage 3): the engine still sets up the scenario; this player's sides then play in
    *  Manual. Not with a competitive game (a tournament never has Manual as a base setting). */
@@ -683,6 +686,7 @@ public final class ScenarioBrowser extends JPanel {
     }
     if (competitive.isSelected() && touchMove.isSelected()) o.add("TOUCH_MOVE");
     if (confirmRolls.isSelected()) o.add("CONFIRM_ROLLS");
+    if (!hiddenHands.isSelected()) o.add("NO_HIDDEN_HANDS");
     if (confirmRolls.isSelected() && defaultConfirmLight && GamePanel.v4Keys()) o.add("CONFIRM_LIGHT");   // the v4 profile: the defender asked only with a choice (audit fix 5)
     if (soloAllowed() && soloMode.getSelectedIndex() == 1 && po3Allowed()) o.add("SOLO:PO3");   // Power of Three
     if (soloAllowed() && soloMode.getSelectedIndex() == 2) o.add("SOLO:CDG");   // GMT's CDG Solo System
@@ -961,7 +965,8 @@ public final class ScenarioBrowser extends JPanel {
     manualStart.setOpaque(false); manualStart.setToolTipText(Tip.wrap(I18n.t("ui.browser.manualStartTip")));
     confirmRolls.setOpaque(false); confirmRolls.setToolTipText(Tip.wrap(I18n.t("ui.browser.confirmRollsTip")));
     confirmRolls.addActionListener(e -> confirmRollsSet = true);
-    for (JPanel r0 : new JPanel[] { row(competitive), row(new JLabel("  "), sub(), touchMove), row(confirmRolls), row(manualStart) }) { r0.setAlignmentX(0f); comp.add(r0); }
+    hiddenHands.setOpaque(false); hiddenHands.setToolTipText(Tip.wrap(I18n.t("ui.browser.hiddenHandsTip")));
+    for (JPanel r0 : new JPanel[] { row(competitive), row(new JLabel("  "), sub(), touchMove), row(confirmRolls), row(hiddenHands), row(manualStart) }) { r0.setAlignmentX(0f); comp.add(r0); }
     playersChoice.setToolTipText(Tip.wrap(I18n.t("ui.browser.playersTip")));
     playersChoice.addActionListener(e -> { playersChanged(); Coach.signal("browser.players"); });
     playersChoice.setName("coach.browser.playerCount"); cicSection.setName("coach.browser.cicSection"); seatChoice.setName("coach.browser.seat");   // the team play course's anchors

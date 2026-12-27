@@ -1694,7 +1694,7 @@ public final class Combat {
       boolean folly = g.noSquareTurn(ds);   // S115 Stewart's Folly (SCEN_1113): no square and no First Strike Command card this turn
       if (!folly && du.arm() == Arm.INFANTRY && a.arm() == Arm.CAVALRY && !SpecialRules.dismounted(g, a) && !du.inSquare() && canFormSquare(g, du, a)) l.add("SQUARE");
       boolean squareFirst = du.inSquare() && a.arm() == Arm.CAVALRY;
-      if (!folly && !squareFirst && (g.solo == null ? g.hands.get(ds).contains(Card.FIRST_STRIKE) : Solo.cdg(g) && g.solo.faceUpFs(ds) != null)) l.add("FIRST_STRIKE");   // (Power of Three: played at the start of the side's own turn; CDG: face up on the display)
+      if (!folly && !squareFirst && (g.solo == null ? g.mayHold(ds, Card.FIRST_STRIKE) : Solo.cdg(g) && g.solo.faceUpFs(ds) != null)) l.add("FIRST_STRIKE");   // (Power of Three: played at the start of the side's own turn; CDG: face up on the display)
       if (Tactics.on(g) && Tactics.free(g, du)) {   // Tactician reactions of the side attacked (private hands: by the attacked unit's commander)
         for (String seat : g.tacPlaySeats()) {
           if (g.privateTac() && !g.tacSeatsFor(ds, du).contains(seat)) continue;
