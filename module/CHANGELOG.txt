@@ -1,3 +1,10 @@
+Next build - BernaBot: when to charge guns
+- BernaBot now judges a melee on artillery before it makes it: it charges guns that are unsupported or weakened, or
+  when two or more full-strength attacks are ready, and otherwise holds back. Before each such charge it plays the
+  assault out on a copy of the battle, counting the flags the guns may ignore (neighbours, the Guard, terrain, a
+  Leader, Field Works) and the chance of a card in reply. Against the old BernaBot over 5,303 games it charged
+  supported guns 422 times against 1,009, attacked as often (0.96 attacks a turn) and won 2,692 to 2,603.
+
 Next build - Grand Battles first edition: the card a Corps Commander replaces
 - Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
   Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
