@@ -2301,7 +2301,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    * The first day the boxes answer may change again, or null when it may change now (a first answer always may). In the
    * 12 Days it is fixed from the end of Christmas Day until Twelfth Night is over (Mark, 24 Dec 2026); otherwise free
    * (Mark, 25 Dec 2026: "Dont bother and dont impose a restriction"). The service's word first (its clock, the player's
-   * first time zone; fairplay 0.6.60 boxesNext), else this computer's dates ({@link #boxesNext}).
+   * first time zone; fairplay 0.6.64 boxesNext), else this computer's dates ({@link #boxesNext}).
    */
   java.time.LocalDate boxesNextChange() {
     if (quickSetup == null || quickSetup.owned() == null || !alpha() || ALPHA_START == null) return null;
