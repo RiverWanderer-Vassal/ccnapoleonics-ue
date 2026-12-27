@@ -1968,7 +1968,7 @@
  "opt.SWAP_FACE.TACTICIAN_SHORT_SUPPLY": "Anden side for: Forsyningsmangel (Taktiker)",
  "opt.SWAP_FACE.CALL_FORWARD_RESERVES": "Anden side for: Kald reserverne frem",
  "opt.GB1_CORPS_HAND": "Korpschefens håndgrænse (Grand Battles, 1. udgave)",
- "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): i Grand Battles, 1. udgave, må en korpschef ikke have flere kommandokort end hans øverstkommanderendes starthånd (scenariets håndstørrelse uden Napoleons ekstra kort; højst 6), hans kort på Square Track medregnet. Ved grænsen trækker han stadig og smider derefter kort, til han er nede på grænsen, før turen slutter; et kort, som hans øverstkommanderende lige har givet ham, må ikke være det, han smider. En korpschef, der har så mange kort og ikke får et kort, skal spille et af sine egne. Gælder med 8 spillere.",
+ "opt.GB1_CORPS_HAND.tip": "Community (Mark Benson): i Grand Battles, 1. udgave, må en korpschef ikke have flere kommandokort end hans øverstkommanderendes starthånd (scenariets håndstørrelse uden Napoleons ekstra kort; højst 6), hans kort på Square Track medregnet. Ved grænsen trækker han stadig og smider derefter kort, til han er nede på grænsen, før turen slutter. En korpschef, der har så mange kort og ikke får et kort, skal spille et af sine egne. Gælder med 8 spillere.",
  "ui.tour.mode": "Rundvisning i scenariet før et spil",
  "ui.tour.mode.ALWAYS": "Altid",
  "ui.tour.mode.FIRST": "Første gang jeg spiller scenariet",
