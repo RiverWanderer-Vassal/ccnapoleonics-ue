@@ -68,9 +68,10 @@ public class HiddenHandsTest {
         if (c != null) { try { c.applyRecorded(Action.decode(a.encode())); } catch (HiddenHands.Need n) { throw n; } catch (RuntimeException e) { /* the real game decides */ } }
         actor.applyRecorded(a); break;
       }
-      catch (HiddenHands.NeedDeal n) { needs++; a.withDeal(n.pile, ds.of(n.pile).deal(n.side, n.count)); }
+      catch (HiddenHands.NeedDeal n) { if (tries > 50) System.out.println("    need deal " + n.pile + " " + n.side + " " + n.count + " for " + a.type); needs++; a.withDeal(n.pile, ds.of(n.pile).deal(n.side, n.count)); }
       catch (HiddenHands.NeedReveal n) {
-        needs++; if (!HiddenHands.revealOwn(actor, a, n)) for (int k : n.ks) if (actor.hh.opener.open(n.pile, k) == null) a.withReveal(n.pile, ds.of(n.pile).reveal(k));
+        if (tries > 50) System.out.println("    need reveal " + n.pile + " " + n.ks + " " + n.reason + " held " + actor.hh);
+        needs++; if (!HiddenHands.revealOwn(actor, a, n)) for (int k : n.ks) if (!revealed(a, n.pile, k)) a.withReveal(n.pile, ds.of(n.pile).reveal(k));
       }
       catch (HiddenHands.NeedBack n) { needs++; ds.of(n.pile).giveBack(n.cards); StringBuilder b = new StringBuilder(); for (String[] c : n.cards) { if (b.length() > 0) b.append(','); b.append(c[0]); } a.withBack(n.pile, b.toString()); }
     }
@@ -79,6 +80,7 @@ public class HiddenHandsTest {
     return a;
   }
 
+  static boolean revealed(Action a, char p, int k) { for (String r : a.hiddenReveals(p)) if (r.startsWith(k + "!")) return true; return false; }
   static int standIns(Game g, Side s) {
     int n = 0; for (Card c : g.hands.get(s)) if (c.isHidden()) n++;
     for (Card c : g.squareTrack.get(s)) if (c != null && c.isHidden()) n++;
@@ -101,6 +103,7 @@ public class HiddenHandsTest {
         long seed = 1000L * gi + sc0.code.hashCode() + deck.hashCode();
         String gid = String.format("%016x", seed & 0xffffffffffffL), tgid = String.format("%016x", (seed * 31 + 7) & 0xffffffffffffL);
         Set<String> base = new TreeSet<>(Collections.singleton("DICE:" + gid)); if (!deck.equals("BASE")) base.add(deck);
+        if (System.getProperty("players") != null) base.add("PLAYERS:" + System.getProperty("players"));   // EPIC with four players: the CIC's hand, the commanders' parts
         Game probe = new Game(Scenario.parse(t), new Random(seed)); try { probe.start(base); } catch (RuntimeException e) { skipped++; break; }
         if (!HiddenHands.supported(probe) || (!deck.equals("BASE") && !probe.gmtDeck())) { skipped++; break; }
         Set<String> opts = new TreeSet<>(base); opts.add(HiddenHands.OPTION);
@@ -135,6 +138,16 @@ public class HiddenHandsTest {
               for (Card c : g.hands.get(theirs)) check(!c.isHidden() || g.hand(theirs).contains(c), w + " step " + n + ": the other hand stays hidden");
               for (Tactician c : g.tacticianHand(mine)) check(!c.isHidden(), w + " step " + n + ": own Tactician cards seen as they are");
               for (Tactician c : g.tacticianHand(theirs)) check(c.isHidden() || !g.tacHands.get(theirs).contains(c) || true, "");
+            }
+            check(A.deck.size() == dl.pool.size(), w + " step " + n + ": deck " + A.deck.size() + " = the dealer's deck " + dl.pool.size() + " after " + sent);
+            if (dlt != null) check(A.tacDeck.size() == dlt.pool.size(), w + " step " + n + ": Tactician deck " + A.tacDeck.size() + " = the dealer's " + dlt.pool.size() + " after " + sent);
+            if (System.getProperty("hhdbg") != null) {   // no card in two places
+              Map<Card, Integer> cnt = new EnumMap<>(Card.class); List<Card> all = new ArrayList<>(A.discard); all.addAll(A.rack);
+              for (Side s : Side.values()) { all.addAll(A.hands.get(s)); for (Card c : A.squareTrack.get(s)) if (c != null) all.add(c); }
+              for (Card c : all) cnt.merge(c, 1, Integer::sum);
+              Map<String, Integer> sh = new HashMap<>(); for (Map.Entry<Integer, String[]> e : A.hh.cmd.shown.entrySet()) if (!A.hh.cmd.back.contains(e.getKey())) sh.merge(e.getValue()[0], 1, Integer::sum);
+              for (Map.Entry<Card, Integer> e : cnt.entrySet()) if (!e.getKey().isHidden() && e.getValue() > sh.getOrDefault(e.getKey().name(), 0)) System.out.println("    NOT DEALT " + e + " shown " + sh.get(e.getKey().name()) + " after " + sent.encode() + " at step " + n + "\n     discard " + A.discard + " rack " + A.rack + " hands " + A.hands + " hh " + A.hh);
+              for (Map.Entry<Card, Integer> e : cnt.entrySet()) if (e.getKey().isHidden() ? e.getValue() > 1 : e.getValue() > e.getKey().countIn(A.deckName())) System.out.println("    TOO MANY " + e + " after " + sent.encode() + " at step " + n + "\n     discard " + A.discard + " rack " + A.rack + " epic " + Arrays.toString(A.epicCards) + " hands " + A.hands + " hh " + A.hh);
             }
             int held = 0; for (Side s : Side.values()) held += standIns(A, s);
             check(held == ds.held(), w + " step " + n + ": stand-ins " + held + " = cards held at the dealers " + ds.held());

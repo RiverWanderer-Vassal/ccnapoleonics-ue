@@ -43,13 +43,13 @@ final class Epic {
 
   static void deal(Game g) {
     if (TwoBoards.four(g)) return;   // McGilchrist, four players: no Courier Rack (each plays from his own hand)
-    for (int i = 0; i < RACK; i++) g.rack.add(g.drawCard());
+    for (int i = 0; i < RACK; i++) g.rack.add(g.drawPublic());
     g.log("log.rackDealt", RACK);
   }
   static void refill(Game g) {
     if (TwoBoards.four(g)) return;
     if (g.rack.size() > RACK_MIN) return;
-    while (g.rack.size() < RACK && g.cardsLeft()) g.rack.add(g.drawCard());
+    while (g.rack.size() < RACK && g.cardsLeft()) g.rack.add(g.drawPublic());
     g.log("log.rackRefill", RACK);
   }
 
@@ -66,7 +66,7 @@ final class Epic {
     g.epicCards = new Card[] { c, null }; g.epicSec = new Flank[2];
     if (onePass(g)) preset(g, 0, g.epicHandSec);
     if (TwoBoards.four(g)) { g.epicCards = new Card[] { c }; g.epicSec = new Flank[1]; TwoBoards.subCard(g); return; }   // the sub-commander's own card
-    List<Card> l = rackChoices(g);
+    List<Card> l = proved(g, () -> rackChoices(g));   // (hidden hands: the hand shown first where the rule needs it)
     if (l.isEmpty() && TwoBoards.on(g)) { g.epicCards = new Card[] { c }; g.epicSec = new Flank[1]; TwoBoards.boardsDecision(g); return; }
     if (l.isEmpty()) { g.epicCards = new Card[] { c }; if (g.players() >= 6) { assignSections(g); return; } nextSection(g); return; }
     if (pairRule(g) && sectionOf(c) != null) {   // two cards have to go to the same section: the hand is shown first
@@ -84,6 +84,37 @@ final class Epic {
    * the other sections. If two cards have to be played to the same section, the CIC's hand is shown to the opponent
    * before the second card is played.
    */
+  // ------------------------------------------------------------------ hidden hands: the pair rule on cards unseen
+
+  /**
+   * Hidden hands: a pair-rule answer worked out on the active hand as every computer sees it (an unseen card could go
+   * with anything, which is the strictest answer). On the active player's own computer, where that hand is known, an
+   * answer the real cards would change asks for the hand to be shown first (the rule shows it then: "the CIC's hand is
+   * shown to the opponent"); with it shown, every computer works the answer out on the real cards.
+   */
+  @SuppressWarnings("unchecked")
+  static <T> T proved(Game g, java.util.function.Supplier<T> eval) {
+    T pub = eval.get();
+    HiddenHands hh = g.hh;
+    if (hh == null || hh.opener == null || hh.viewer == null || hh.viewer != g.active || hh.omniscient) return pub;
+    List<Card> h = g.hands.get(g.active);
+    T priv = privately(g, eval);
+    Object seenPub = pub instanceof List ? hh.cmd.seen((List<Card>) pub) : pub;
+    if (Objects.equals(seenPub, priv)) return pub;
+    List<Integer> ks = new ArrayList<>(); List<ccue.engine.Side> who = new ArrayList<>();
+    for (Card c : h) if (c.isHidden()) { ks.add(hh.cmd.live.get(c)); who.add(g.active); }
+    throw new HiddenHands.NeedReveal('H', ks, who, "the hand is shown (Epic pair rule)");
+  }
+  /** The same worked out on the active hand as this computer knows it (its own cards as they are). */
+  static <T> T privately(Game g, java.util.function.Supplier<T> eval) {
+    HiddenHands hh = g.hh;
+    if (hh == null || hh.opener == null) return eval.get();
+    List<Card> h = g.hands.get(g.active), seen = hh.cmd.seen(h);
+    if (seen == h) return eval.get();
+    List<Card> keep = new ArrayList<>(h); h.clear(); h.addAll(seen);
+    try { return eval.get(); } finally { h.clear(); h.addAll(keep); }
+  }
+
   static boolean pairRule(Game g) { return g.option(Game.REVIEW_1118) && !TwoBoards.on(g); }
   static boolean sameSection(Card h, Card r) { Flank a = sectionOf(h), b = sectionOf(r); return a != null && a == b; }
   /** Some hand card and rack card would go to two different sections. */
@@ -377,11 +408,11 @@ final class Epic {
   /** PLAY_CARD|card|RACK[|SEC:section]: the Courier Rack card first; the hand card is asked next. */
   static void rackFirst(Game g, Action a) {
     Card c = Card.valueOf(a.arg(0));
-    if (!rackFirstChoices(g).contains(c)) throw g.err("err.notOnRack");
+    if (!proved(g, () -> rackFirstChoices(g).contains(c))) throw g.err("err.notOnRack");
     g.rack.remove(c); g.epicRackFirst = c;
     g.epicRackSec = needsSection(g, c) ? secArg(a, 2) : null;
     Decision d = g.dec(Kind.PLAY_CARD, g.active, "prompt.handAfterRack", g.active, c);
-    d.cards.addAll(handPartners(g, c));
+    d.cards.addAll(proved(g, () -> handPartners(g, c)));
     g.decision = d;
   }
   /** One line for each card, in the order they were played: where it came from and where it goes. */
@@ -744,7 +775,7 @@ final class Epic {
       if (c == null) continue;
       if (skip && c == g.played) { skip = false; continue; }   // (the hand card: discarded already)
       g.discard.add(c);
-      if (endAs(g, i) == Card.ELAN) { g.deck.addAll(g.discard); g.discard.clear(); g.log("log.elanReshuffle"); if (g.gmtDeck()) { g.tacDeck.addAll(g.tacDiscard); g.tacDiscard.clear(); } }
+      if (endAs(g, i) == Card.ELAN) { g.reshuffleDiscards("log.elanReshuffle"); if (g.gmtDeck()) g.reshuffleTac(); }   // (hidden hands: the cards go back to the service's deck too)
     }
   }
   static boolean anyScout(Game g) {
