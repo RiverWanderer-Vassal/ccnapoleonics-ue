@@ -2815,6 +2815,13 @@ public final class Game {
   // ------------------------------------------------------------------ ordering helpers (used by Orders)
 
   boolean onField(Piece p) { return !p.gone && p.hex != null; }
+  /** Force March: the infantry it orders in section f for side s (the standard reckoning: Epic's own play adds its two
+   *  boards and Corps halves). Also the count shown on the card's section buttons (Mark, 28 Dec 2026). */
+  public List<Piece> forceMarchUnits(Side s, Flank f) {
+    List<Piece> l = new ArrayList<>();
+    for (Piece p : own(s)) if (p.arm() == Types.Arm.INFANTRY && !FlankMarch.marchPiece(p) && board.flanks(p.hex, s).contains(f)) l.add(p);
+    return l;
+  }
   List<Piece> own(Side s) { List<Piece> l = new ArrayList<>(); for (Piece p : pieces) if (p.side == s && onField(p)) l.add(p); return l; }
   /** Next to an enemy unit or Leader. */
   boolean adjacentToEnemy(Hex h, Side s) { for (Hex n : board.neighbours(h)) { Piece u = unitAt(n), l = leaderAt(n); if ((u != null && u.side != s) || (l != null && l.side != s)) return true; } return false; }
