@@ -1,3 +1,8 @@
+Next build - First Strike: one click on the card plays it
+- While the First Strike button shows, one click on the First Strike card in your hand plays it, as the button does and
+  as a Tactician card plays (Mark, 28 Dec 2026: "perhaps FS should be a single click"). In 0.1.521 it took a double
+  click; a double click still plays it once, and its second click does nothing more.
+
 Next build - Offer a battle to v4 players
 * Offer and Join (Mark, 28 Dec 2026: "Build Offer and Join ... for v4 generally")
 - The battle browser's Where row has Offer beside Here, Real-time and Turn-based, when you have the classic v4 module
