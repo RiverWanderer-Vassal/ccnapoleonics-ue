@@ -1,3 +1,13 @@
+Next build - Find an opponent, and Join an open game
+* Clearer names (Mark, 28 Dec 2026: "how do you propose to clarify what is meant by the 'offer' button?")
+- Where › Offer is now Find an opponent: a line under the row says what it does, and the main button reads
+  Find an opponent…. Its window lists UE players (new: a real-time room of this module), v4 players and Epic v4 players,
+  each with a tick box; the first to arrive plays you and the other places stop looking. Stop looking ends it.
+- Join a game is now Join an open game: its list says these are games waiting for an opponent, Join is Take a seat,
+  the tabs are UE players, v4 players and Epic v4 players, and a Turn-based games… button opens your turn-based games.
+  The v4 tabs say you can play there, not only watch.
+- Texts and lessons that still said "choose Online on the Where row" or "Join a game" now use the current names.
+
 Next build - One Leader check per combat roll
 - A Leader who has passed his casualty check for a combat roll no longer makes a second one when his unit then loses its
   last block because it can't complete its retreat (Mark, 28 Dec 2026: "Drop the second roll"). He retreats 1 to 3 hexes,

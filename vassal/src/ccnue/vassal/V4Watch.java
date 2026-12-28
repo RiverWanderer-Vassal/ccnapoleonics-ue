@@ -58,6 +58,13 @@ final class V4Watch {
     static volatile java.util.function.Consumer<String> tap;
     /** The Offer screen's ear on this run (OfferChannel; V4Channel sets it), else null. */
     volatile OfferChannel.Listener offer;
+    /** Find an opponent with other places: the room's battle is kept off this board until this place is chosen. */
+    volatile boolean holdPreview; volatile Path heldPreview;
+    void release() {
+      holdPreview = false;
+      Path p = heldPreview; heldPreview = null;
+      if (p != null) { CCNUEModule.bridgeWaiting = true; bridgeState(p, true); }
+    }
     /** The live bridge: the game read from the v4 room, onto UE's board. */
     /** The game shown (preview: the battle set out, the v4 player not in or not drawn yet; else the game under way, the
      *  room window then out of sight: Mark, 21 Dec 2026, "show the game immediately … once v4 joins, remove that little window"). */
@@ -206,6 +213,7 @@ final class V4Watch {
             else if (l.startsWith("V4ROOM unlocked")) { open = true; show(I18n.t("ui.v4host.open", room)); }
             else if (l.startsWith("V4ROOM players ") && hostCode != null) { String who = l.substring(15).trim(); arrived = !who.isEmpty(); show(who.isEmpty() ? I18n.t("ui.v4host.open", room) : I18n.t("ui.v4host.arrived", room, who) + (bridging && !drew ? " " + I18n.t("ui.v4host.drawNow") : ""));
               boolean on = arrived && !drew; SwingUtilities.invokeLater(() -> draw.setEnabled(on)); }
+            else if (l.startsWith("V4ROOM preview ") && bridged() && holdPreview) heldPreview = Paths.get(l.substring(15).trim());   // (Find an opponent: the board stays as it is until this place is chosen)
             else if (l.startsWith("V4ROOM preview ") && bridged()) { CCNUEModule.bridgeWaiting = true; bridgeState(Paths.get(l.substring(15).trim()), true); }
             else if (l.startsWith("V4ROOM state ") && bridged()) { CCNUEModule.bridgeWaiting = false; bridgeState(Paths.get(l.substring(13).trim()), false); }
             else if (l.startsWith("V4ROOM hits ") && bridged()) CCNUEModule.bridgeHits = !l.substring(12).trim().equals("0");

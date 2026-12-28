@@ -17,7 +17,10 @@ final class OfferWindow {
 
   /** Every channel this player has. */
   static List<OfferChannel> channels() {
-    List<OfferChannel> l = new ArrayList<>(V4Channel.available());
+    List<OfferChannel> l = new ArrayList<>();
+    if (CCNUEModule.alpha() && !CCNUEModule.alphaDeveloper()) return l;   // (the 12 days alpha: a developer's only, as the v4 rooms)
+    if (VASSAL.build.GameModule.getGameModule() != null && OnlineTable.server() != null && !OnlineTable.direct()) l.add(new UeChannel());
+    l.addAll(V4Channel.available());
     for (java.util.function.Supplier<OfferChannel> s : extra) { OfferChannel c = s.get(); if (c != null) l.add(c); }
     return l;
   }
@@ -120,6 +123,7 @@ final class OfferWindow {
     if (taken != null || !live.contains(ch)) return;
     taken = ch;
     for (OfferChannel o : new ArrayList<>(live)) if (o != ch) pull(o);
+    ch.chosen();
     for (JCheckBox t : ticks.values()) t.setEnabled(false);
     states.get(ch).setText(who == null || who.isEmpty() ? I18n.t("ui.offer.taken") : I18n.t("ui.offer.takenBy", who));
     status.setText(I18n.t("ui.offer.takenNote", ch.name()));

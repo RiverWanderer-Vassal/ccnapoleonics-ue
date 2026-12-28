@@ -59,9 +59,11 @@ final class V4Channel implements OfferChannel {
     String deck = "BASE";
     try { deck = new ccnue.engine.Game(sc, new Random(0)).deckName(); } catch (RuntimeException ignored) { }
     run = V4Watch.Run.host(owner(), set.module(), roomName(sc), b.v4[side == 1 ? 1 : 0], sc.code, deck);
-    run.offer = mine(l);
+    run.offer = mine(l); run.holdPreview = true;
     run.start();
   }
+
+  @Override public void chosen() { V4Watch.Run r = run; if (r != null) r.release(); }
 
   @Override public void join(Invitation inv, int side, Listener l) {
     // (the v4 player's side names: the room's battle is only known once in it, so the player's choice is "French" or "Allies")

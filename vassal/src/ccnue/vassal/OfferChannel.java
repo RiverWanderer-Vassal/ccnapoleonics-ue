@@ -41,4 +41,7 @@ public interface OfferChannel {
   void join(Invitation inv, int side, Listener l);
   /** Takes the offer down (or leaves the channel's room, where it cannot be closed). */
   void withdraw();
+  /** This channel's opponent arrived first and keeps the battle (called after every other channel is withdrawn): a
+   *  channel that held anything back until then (v4 rooms: the battle on this board) goes on now. */
+  default void chosen() { }
 }

@@ -63,8 +63,8 @@ ac83cb5d: spielt der Oberbefehlshaber, sodass ein Team aus zweien eine Schlacht 
 # say: For a team, choose <b>Real-time</b> on the <b>Where</b> row before you start: the battle opens on the server in a
 1ee29692: Wähle für ein Team vor dem Start <b>Echtzeit</b> in der Zeile <b>Wo</b>: Die Schlacht öffnet sich auf dem Server in einem
 
-# say: room named for it. The other players choose <b>More… › Join a game…</b>, then take a free seat: Vassal lists the
-fa467ae8: nach ihr benannten Raum. Die anderen Spieler wählen <b>Mehr … › Einem Spiel beitreten…</b> und nehmen einen freien Platz ein: Vassal listet die
+# say: room named for it. The other players choose <b>More… › Join an open game…</b>, then take a free seat: Vassal lists the
+c119de55: nach ihr benannten Raum. Die anderen Spieler wählen <b>Mehr … › Einem offenen Spiel beitreten…</b> und nehmen einen freien Platz ein: Vassal listet die
 
 # say: seats by name, such as <i>French Left Corps Commander</i>.
 ad033c1b: Plätze nach Namen auf, etwa <i>French Left Corps Commander</i>.

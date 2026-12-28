@@ -15,8 +15,8 @@ f7505ee2: Brug af modulet
 # say: <b>Browse scenarios</b> opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
 28796680: <b>Gennemse scenarier</b> åbner scenariebrowseren: alle slag i modulet med en forhåndsvisning af slagmarken, særreglerne og valgmulighederne for at spille det. Næste lektion gennemgår den.
 
-# say: <b>Join a game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
-db5fe841: <b>Deltag i et spil</b> fører dig til Vassals server for at spille mod nogen online: find et spillerum, tag en plads, og slaget stilles op for jer begge.
+# say: <b>Join an open game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
+ea5266c5: <b>Deltag i et åbent spil</b> fører dig til Vassals server for at spille mod nogen online: find et spillerum, tag en plads, og slaget stilles op for jer begge.
 
 # say: <b>Open a file</b> opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
 f4b03fe1: <b>Åbn en fil</b> åbner et gemt spil eller en log: et spil, du har gemt tidligere, et træk sendt til dig pr. e-mail eller et afsluttet spil, der kan genafspilles trin for trin.

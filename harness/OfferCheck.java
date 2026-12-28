@@ -13,7 +13,7 @@ public class OfferCheck {
   static void check(boolean ok, String what) { checks++; if (!ok) { fails++; System.out.println("FAIL: " + what); } }
 
   static final class Fake implements OfferChannel {
-    final String id; final boolean can; Listener l; int offers, withdraws;
+    final String id; final boolean can; Listener l; int offers, withdraws, chosen;
     Fake(String id, boolean can) { this.id = id; this.can = can; }
     public String id() { return id; }
     public String name() { return "Fake " + id; }
@@ -21,6 +21,7 @@ public class OfferCheck {
     public void offer(Scenario sc, int side, Listener l) { this.l = l; offers++; l.opened(new Invitation(this, id + "-room")); }
     public void join(Invitation inv, int side, Listener l) { this.l = l; }
     public void withdraw() { withdraws++; }
+    public void chosen() { chosen++; }
   }
 
   static void edt(Runnable r) throws Exception { SwingUtilities.invokeAndWait(r); }
@@ -38,6 +39,7 @@ public class OfferCheck {
     x.l.seated("Lars"); edt(() -> { }); edt(() -> { });
     check(w[0].taken == x, "the first to arrive takes the battle");
     check(y.withdraws == 1 && x.withdraws == 0, "the other place is withdrawn, the taken one kept");
+    check(x.chosen == 1 && y.chosen == 0, "the place that won is told it was chosen (after the others are withdrawn)");
     y.l.seated("Too late"); edt(() -> { });
     check(w[0].taken == x, "a later arrival elsewhere changes nothing");
     x.l.begun(); edt(() -> { }); edt(() -> { });

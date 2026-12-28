@@ -15,8 +15,8 @@ f7505ee2: 使用模块
 # say: <b>Browse scenarios</b> opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
 28796680: <b>浏览剧本</b>打开剧本选择：模块中的每一场战役，附带战场预览、特殊规则和游戏选项。下一课会逐一讲解。
 
-# say: <b>Join a game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
-db5fe841: <b>加入游戏</b>带你进入 Vassal 的服务器与他人在线对战：找到游戏房间，入座，战役会为你们双方摆好。
+# say: <b>Join an open game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
+ea5266c5: <b>加入开放的游戏</b>带你进入 Vassal 的服务器与他人在线对战：找到游戏房间，入座，战役会为你们双方摆好。
 
 # say: <b>Open a file</b> opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
 f4b03fe1: <b>打开文件</b>打开存档或日志：你之前保存的对局、别人通过电子邮件发来的一步棋，或一局已结束、可逐步回放的对局。

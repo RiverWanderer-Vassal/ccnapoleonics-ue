@@ -15,8 +15,8 @@ f7505ee2: De module gebruiken
 # say: <b>Browse scenarios</b> opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
 28796680: <b>Scenario's bekijken</b> opent de scenariokiezer: elke slag in de module, met een voorbeeld van het slagveld, de speciale regels en de opties om hem te spelen. De volgende les loopt hem door.
 
-# say: <b>Join a game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
-db5fe841: <b>Deelnemen aan een spel</b> brengt je naar de server van Vassal om online tegen iemand te spelen: zoek een spelkamer, neem plaats, en de slag wordt voor jullie beiden opgezet.
+# say: <b>Join an open game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
+ea5266c5: <b>Deelnemen aan een open spel</b> brengt je naar de server van Vassal om online tegen iemand te spelen: zoek een spelkamer, neem plaats, en de slag wordt voor jullie beiden opgezet.
 
 # say: <b>Open a file</b> opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
 f4b03fe1: <b>Een bestand openen</b> opent een bewaard spel of een log: een spel dat je eerder bewaarde, een zet die je per e-mail kreeg, of een uitgespeeld spel om stap voor stap terug te kijken.
