@@ -3864,6 +3864,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     startCard = new JPanel(new GridBagLayout());
     startCard.setBackground(new Color(0x2f3b2a));
     ScenarioBrowser[] ref = new ScenarioBrowser[1];
+    ScenarioBrowser.offerable = OfferWindow.channels().isEmpty() ? null : sc -> OfferWindow.any(sc, 0);   // Where › Offer: only with a place to offer
     ScenarioBrowser b = new ScenarioBrowser(new ArrayList<>(scenarios().values()), currentChoice(), takenChoices(), VERSION,
         (text, side) -> {
           // GMT: solo and computer battles need the player's own boxes; then the training path: the lessons this battle
@@ -3877,6 +3878,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           // Where (#352): Online opens the game on the server in a room of its own; By email says where its log goes
           String where = ref[0].where();
           if (ScenarioBrowser.ONLINE.equals(where) && game != null) SwingUtilities.invokeLater(() -> OnlineTable.host(holder, game.scenario.name, this::playOnline));
+          // Offer (Mark, 28 Dec 2026): up on every ticked place that can play it; the first opponent to arrive takes it
+          else if (ScenarioBrowser.OFFER.equals(where) && game != null) { Scenario osc = game.scenario; int seat = mySide() == Side.TOP ? 1 : 0; SwingUtilities.invokeLater(() -> OfferWindow.open(holder, osc, seat)); }
           // By email: held on the server (no files to swap) once the game starts; the log file still as before
           else if (ScenarioBrowser.EMAIL.equals(where)) { server.wanted = aiSide() == null; if (!server.wanted) SwingUtilities.invokeLater(this::byEmailNote); } });
     ref[0] = b; startBrowser = b;

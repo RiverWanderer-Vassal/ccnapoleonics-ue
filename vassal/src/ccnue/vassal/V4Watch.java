@@ -56,6 +56,8 @@ final class V4Watch {
     final boolean bridging = !"false".equals(System.getProperty("ccnue.v4bridge"));
     /** For tests (harness/UeSide): every line the hidden v4 player writes. */
     static volatile java.util.function.Consumer<String> tap;
+    /** The Offer screen's ear on this run (OfferChannel; V4Channel sets it), else null. */
+    volatile OfferChannel.Listener offer;
     /** The live bridge: the game read from the v4 room, onto UE's board. */
     /** The game shown (preview: the battle set out, the v4 player not in or not drawn yet; else the game under way, the
      *  room window then out of sight: Mark, 21 Dec 2026, "show the game immediately … once v4 joins, remove that little window"). */
@@ -72,7 +74,7 @@ final class V4Watch {
           boolean first = !shown; shown = true;
           CCNUEModule.bridgeState(c, t, h, side, preview);
           if (preview) { GameModule.getGameModule().warn(I18n.t("ui.v4host.waitingDraw", room)); win.setVisible(true); win.toFront(); }   // the room window keeps its Draw button until the battle begins
-          else { show(I18n.t("ui.v4host.playing", room)); win.setVisible(false); if (!begun) { begun = true; GameModule.getGameModule().warn(I18n.t("ui.v4host.playing", room)); } }
+          else { show(I18n.t("ui.v4host.playing", room)); win.setVisible(false); if (!begun) { begun = true; GameModule.getGameModule().warn(I18n.t("ui.v4host.playing", room)); OfferChannel.Listener ol = offer; if (ol != null) ol.begun(); } }
         });
       } catch (IOException e) { show(I18n.t("ui.v4host.failed", String.valueOf(e.getMessage()))); }
     }
@@ -189,6 +191,12 @@ final class V4Watch {
         try (BufferedReader in = new BufferedReader(new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
           for (String l; (l = in.readLine()) != null; ) {
             java.util.function.Consumer<String> tp = tap; if (tp != null) tp.accept(l);
+            OfferChannel.Listener ol = offer;
+            if (ol != null) {   // (Offer screen: up once the room is open, seated once the v4 player is in it)
+              if (l.startsWith("V4ROOM unlocked")) ol.opened(new OfferChannel.Invitation(null, room));
+              else if (l.startsWith("V4ROOM players ") && hostCode != null && !l.substring(15).trim().isEmpty()) ol.seated(l.substring(15).trim());
+              else if (l.startsWith("V4ROOM seated ") && play) ol.seated("");
+            }
             if (l.startsWith("V4ROOM joined ")) show(I18n.t("ui.v4room.joined", room));
             else if (l.startsWith("V4ROOM FAILED ")) { fail = l.substring(14); if (fail.contains("SEAT_TAKEN")) fail = I18n.t("ui.v4host.seatTaken", side); else if (fail.contains("NOT_A_BATTLE")) fail = I18n.t("ui.v4host.notBattle"); }
             else if (l.startsWith("V4ROOM loading")) show(I18n.t("ui.v4room.loading", room));
@@ -269,6 +277,7 @@ final class V4Watch {
 
     void finish(String fail) {
       done = true;
+      OfferChannel.Listener ol = offer; if (ol != null) ol.failed(fail);
       if (bridged()) { CCNUEModule.bridgeOut = null; CCNUEModule.bridgeHits = false; }
       String saved = null;
       try {

@@ -59,6 +59,7 @@ public class BridgeDrive {
     for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server", "v4room.rejoin", "v4room.code", "v4room.secretFile", "v4room.play", "v4play.debug", "v4room.debug" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
     if (System.getProperty("v4opp.ssEnemy") != null) c.add("-Dv4opp.ssEnemy=1");
     if (System.getProperty("x.v4opp.host") != null) c.add("-Dv4opp.host=1");
+    if (Boolean.getBoolean("x.ueside.offer")) c.add("-Dueside.offer=true");   // (UeSide hosts through the Offer screen)
     c.add("-cp"); c.add(CP); c.add(main); c.addAll(Arrays.asList(args));
     return c;
   }
