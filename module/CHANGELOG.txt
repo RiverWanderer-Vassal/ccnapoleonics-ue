@@ -1,69 +1,43 @@
-Next build - v4 logs: no override comments
-- The v4 log of a game (Tools > Make a v4 log of a game, and the automatic _v4 log) is now clean: an override both
-  players agreed no longer writes an "Override agreed: <reason>" chat line into it; its changes show only as the
-  pieces' own moves (Mark, 28 Dec 2026). v4 logs made before still read as they did.
-
-Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
-- The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
-  changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
-  unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
-
-Next build - Grand Battles first edition: Corps Commander hand limit (Community rule)
-- The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
-  Reference: a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand, at most 6.
-  At the limit he still draws, then discards down before the turn ends; he may discard any card, a Scout card his
-  Commander in Chief passed him included.
-- New with it: a Corps Commander who holds that many cards and is given no card must play one of his own. Cards keep
-  coming back to the deck, so a Commander in Chief is not left with no card to play.
-- Games begun with an earlier build carry on as before.
-
-Next build - Grand Battles first edition: the card a Corps Commander replaces
-- Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
-  Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
-  the turn), so every such turn added a copy of it to the deck. New games discard it once, at the end of the turn.
-
-Next build - Epic: Force March from the Courier Rack
-- Epic battles: when the Courier Rack card was Force March (ordered first), the end of the turn put the hand card in
-  the discards twice and never discarded the Force March, so the deck gained a copy of one card and lost the other.
-  New games discard each card once; games already under way take the fix at the start of a turn.
-
-Next build - Hidden hands
-- NOT IN USE YET: hidden hands are switched off for new games, and the scenario browser does not offer them, until the
-  dice service checks who asks for a card (an independent review found its hand calls need only the game id).
-- Hidden hands for Command cards (first step): in a two-player game played over the internet or by email with the
-  secure dice, the dice service now deals the Command cards, each locked to its player. Neither computer holds the
-  other player's hand, and nor does any save or log, so no one can see the other hand by replaying the game. A card
-  goes public when it is played, or when a rule shows it (a reshuffle, a random discard). Once the game is over, every
-  card is published so replays, films and reports show both hands.
-- On by default; untick "Hidden hands" in the scenario browser for a casual game. Never used against the computer, in
-  solo, hot-seat or lesson games. Games begun with an earlier build carry on as before.
-- Epic battles too, with two or four players: the Courier Rack is dealt face up as before, and the Commander in Chief's
-  hand stays hidden from the opponent and from his own commanders. Under the pair rule, the hand is shown only when the
-  cards in it change what may be played, as the rule shows it.
-- Epic battles with six or eight players and Grand Battles too: each commander's Tactician cards, and each Corps
-  Commander's own Command cards, are dealt to him alone, so neither the opponent nor his teammates see them. A card the
-  Commander in Chief gives a Corps Commander (the Scout's second card) passes to him through the dice service without
-  anyone else seeing it. A Commander in Chief holds the seats nobody sits in, as before.
-- With the GMT deck, the Tactician cards are hidden the same way. A Tactician reaction is offered while the other
-  player could hold a card for it, so a pause or an offer tells you nothing about their hand. When you hold no card that
-  fits, the module answers for you at once.
-- At the game's end the published cards are written into the game itself, checked against what was dealt, so the saved
-  game, its log, films, reports and the _v4 and _v5 logs show both hands without asking the dice service again.
-- If the dice service can't be reached when a card must be dealt or shown, nothing is played and the module says so:
-  try again in a moment.
-
-Next build - The _v4 log for 12 Days battles
-- 12 Days battles get their classic v4 log at the game's end again: the hidden v4 replay now reads the battle from the
-  game's own copy, as 12 Days battles are in the module only locked. Before, it stopped with "no built-in scenario"
-  (Mark's The Lost Battle). Tools › Make a v4 log of a game… reads them the same way.
-- The Lost Battle: v4's set-up for it comes with its deck already made up, and the replay now uses that deck rather than
-  stopping for a deck choice that isn't there.
-- Lessons: once a practice step is done (the orders given, say), the next step's first action (moving a unit) moves the
-  lesson on and is taken. It was refused with a beep and the unit went back until Next was pressed (vassal-module-issues
-  #199, Marc, The Commander in Chief step 6). Sixteen lessons had such a step; the lesson test now checks every one.
-- Lessons: the battlefield's speech-bubble button opens the lesson's Feedback… (it did nothing in a lesson, #199).
-- "Your turn is done" names ◀ Back only when Back can take a step back. After dice, a card draw or anything else
-  revealed with nothing left to decide, it now reads just "Your turn is done. End it to draw." (Mark, 26 Dec 2026).
+0.1.521 (28 Dec 2026) - GMT boxes free to change after Twelfth Night; Grand Battles and Epic fixes; v4 logs for 12 Days battles
+- v4 logs: no override comments:
+  - The v4 log of a game (Tools > Make a v4 log of a game, and the automatic _v4 log) is now clean: an override both
+    players agreed no longer writes an "Override agreed: <reason>" chat line into it; its changes show only as the
+    pieces' own moves (Mark, 28 Dec 2026). v4 logs made before still read as they did.
+- GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026):
+  - The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
+    changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
+    unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
+- Grand Battles first edition: Corps Commander hand limit (Community rule):
+  - The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
+    Reference: a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand, at most 6.
+    At the limit he still draws, then discards down before the turn ends; he may discard any card, a Scout card his
+    Commander in Chief passed him included.
+  - New with it: a Corps Commander who holds that many cards and is given no card must play one of his own. Cards keep
+    coming back to the deck, so a Commander in Chief is not left with no card to play.
+  - Games begun with an earlier build carry on as before.
+- Grand Battles first edition: the card a Corps Commander replaces:
+  - Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
+    Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
+    the turn), so every such turn added a copy of it to the deck. New games discard it once, at the end of the turn.
+- Epic: Force March from the Courier Rack:
+  - Epic battles: when the Courier Rack card was Force March (ordered first), the end of the turn put the hand card in
+    the discards twice and never discarded the Force March, so the deck gained a copy of one card and lost the other.
+    New games discard each card once; games already under way take the fix at the start of a turn.
+- Hidden hands:
+  - Hidden hands are not in use yet: the scenario browser does not offer them, and games deal cards as before, until
+    the dice service checks who asks for a card (an independent review found its hand calls need only the game id).
+- The _v4 log for 12 Days battles:
+  - 12 Days battles get their classic v4 log at the game's end again: the hidden v4 replay now reads the battle from the
+    game's own copy, as 12 Days battles are in the module only locked. Before, it stopped with "no built-in scenario"
+    (Mark's The Lost Battle). Tools › Make a v4 log of a game… reads them the same way.
+  - The Lost Battle: v4's set-up for it comes with its deck already made up, and the replay now uses that deck rather than
+    stopping for a deck choice that isn't there.
+  - Lessons: once a practice step is done (the orders given, say), the next step's first action (moving a unit) moves the
+    lesson on and is taken. It was refused with a beep and the unit went back until Next was pressed (vassal-module-issues
+    #199, Marc, The Commander in Chief step 6). Sixteen lessons had such a step; the lesson test now checks every one.
+  - Lessons: the battlefield's speech-bubble button opens the lesson's Feedback… (it did nothing in a lesson, #199).
+  - "Your turn is done" names ◀ Back only when Back can take a step back. After dice, a card draw or anything else
+    revealed with nothing left to decide, it now reads just "Your turn is done. End it to draw." (Mark, 26 Dec 2026).
 
 0.1.520 (25 Dec 2026) - Hover cards drawn by the window itself
 - Hover cards that fit in their window are now drawn by the window itself, as part of it, rather than in a separate
