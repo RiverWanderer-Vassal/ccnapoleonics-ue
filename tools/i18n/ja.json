@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "相手を待っています…",
  "ui.offer.none": "この戦いを募集できる場所がありません。v4 ルームには、この戦いの配置があるクラシック v4 モジュール（Epic の戦いは Epic v4）が必要です",
  "ui.offer.withdraw": "募集を取り下げ",
- "ui.offer.close": "閉じる"
+ "ui.offer.close": "閉じる",
+ "ui.diceTray.title": "ダイストレイ",
+ "ui.diceTray.none": "まだダイスは振られていません。次のダイスロールがここに表示され、その次まで残ります。"
 }

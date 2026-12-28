@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "Waiting for an opponent…",
  "ui.offer.none": "Nowhere to offer this battle: v4 rooms need the classic v4 module (Epic v4 for Epic battles) and a set-up of this battle in it",
  "ui.offer.withdraw": "Withdraw offer",
- "ui.offer.close": "Close"
+ "ui.offer.close": "Close",
+ "ui.diceTray.title": "Dice tray",
+ "ui.diceTray.none": "No dice rolled yet. The next roll shows here, and stays until the one after."
 }

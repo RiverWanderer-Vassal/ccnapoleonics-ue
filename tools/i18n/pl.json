@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "Czekanie na przeciwnika…",
  "ui.offer.none": "Nie ma gdzie zaproponować tej bitwy: pokoje v4 wymagają klasycznego modułu v4 (Epic v4 dla bitew Epic) z rozstawieniem tej bitwy",
  "ui.offer.withdraw": "Wycofaj ofertę",
- "ui.offer.close": "Zamknij"
+ "ui.offer.close": "Zamknij",
+ "ui.diceTray.title": "Tacka na kości",
+ "ui.diceTray.none": "Jeszcze nie rzucono kośćmi. Następny rzut pojawi się tutaj i zostanie do kolejnego."
 }

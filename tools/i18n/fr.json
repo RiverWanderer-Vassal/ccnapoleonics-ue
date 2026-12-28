@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "En attente d'un adversaire…",
  "ui.offer.none": "Nulle part où proposer cette bataille : les salles v4 demandent le module v4 classique (Epic v4 pour les batailles Epic) avec une mise en place de cette bataille",
  "ui.offer.withdraw": "Retirer l'offre",
- "ui.offer.close": "Fermer"
+ "ui.offer.close": "Fermer",
+ "ui.diceTray.title": "Piste de dés",
+ "ui.diceTray.none": "Aucun dé lancé pour l'instant. Le prochain jet s'affiche ici et y reste jusqu'au suivant."
 }

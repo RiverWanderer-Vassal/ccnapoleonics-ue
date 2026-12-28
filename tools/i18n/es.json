@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "Esperando a un rival…",
  "ui.offer.none": "No hay dónde ofrecer esta batalla: las salas v4 necesitan el módulo v4 clásico (Epic v4 para batallas Epic) con un despliegue de esta batalla",
  "ui.offer.withdraw": "Retirar oferta",
- "ui.offer.close": "Cerrar"
+ "ui.offer.close": "Cerrar",
+ "ui.diceTray.title": "Bandeja de dados",
+ "ui.diceTray.none": "Aún no se ha tirado ningún dado. La próxima tirada aparece aquí y se queda hasta la siguiente."
 }
