@@ -2773,6 +2773,13 @@ public final class BoardCanvas extends JComponent {
     }
     if (!m.equals(objLit)) { objLit.clear(); objLit.putAll(m); repaint(); }
   }
+  /** The infantry a section button of a lifted Force March card would march, pointed at (Mark, 28 Dec 2026: the section
+   *  chosen on the card itself, with its count): their hexes in gold; empty when none. */
+  final Set<Hex> marchLit = new LinkedHashSet<>();
+  void lightMarch(Collection<Hex> hexes) {
+    Set<Hex> m = hexes == null ? Collections.<Hex>emptySet() : new LinkedHashSet<>(hexes);
+    if (!m.equals(marchLit)) { marchLit.clear(); marchLit.addAll(m); repaint(); }
+  }
   /** An objective hex's short name (the Banner track and the board edge): the place (Czarnowo), else its field works,
    *  else its terrain (Bridge). Mark, 17 Nov 2026: enough to tell the objectives apart, short enough for the slot. */
   String objectiveName(Hex h) {
@@ -3012,6 +3019,10 @@ public final class BoardCanvas extends JComponent {
     for (Map.Entry<Hex, Color> e : objLit.entrySet()) {   // an objective pointed at on a side's bar
       Path2D hp = hexPath(centre(e.getKey()), R - 3); Color k = e.getValue();
       g.setColor(new Color(k.getRed(), k.getGreen(), k.getBlue(), 80)); fillOrRing(g, e.getKey(), hp); g.setColor(k); g.setStroke(new BasicStroke(5f)); g.draw(hp);
+    }
+    for (Hex h : marchLit) {   // the infantry a Force March section button would march
+      Path2D hp = hexPath(centre(h), R - 3); Color k = new Color(212, 175, 55);
+      g.setColor(new Color(k.getRed(), k.getGreen(), k.getBlue(), 90)); fillOrRing(g, h, hp); g.setColor(k); g.setStroke(new BasicStroke(5f)); g.draw(hp);
     }
     List<Hex> tour = panel == null ? Collections.emptyList() : panel.tourHexes();
     if (!tour.isEmpty()) {
