@@ -56,7 +56,7 @@ public class BridgeDrive {
   }
   static List<String> java(Path home, String main, String... args) {
     List<String> c = new ArrayList<>(Arrays.asList("xvfb-run", "-a", "java", "-Xss64m", "-Xmx1500m", "-Duser.home=" + home));
-    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server", "v4room.rejoin", "v4room.code", "v4room.secretFile", "v4room.play", "v4play.debug", "v4room.debug" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
+    for (String k : new String[] { "v4room.host", "v4room.side", "v4room.server", "v4room.bridge", "v4room.deck", "ccnue.v4room.server", "v4room.rejoin", "v4room.code", "v4room.secretFile", "v4room.play", "v4play.debug", "v4room.debug", "v4room.debugWait" }) if (System.getProperty("x." + k) != null) c.add("-D" + k + "=" + System.getProperty("x." + k));
     if (System.getProperty("v4opp.ssEnemy") != null) c.add("-Dv4opp.ssEnemy=1");
     if (Boolean.getBoolean("v4opp.waitReact")) c.add("-Dv4opp.waitReact=true");
     if (Boolean.getBoolean("v4opp.aggr")) c.add("-Dv4opp.aggr=true");
@@ -166,6 +166,7 @@ public class BridgeDrive {
           if (rec == null) { System.out.println("UE: no move at " + d.kind); break; }
           // -Dbridge.ueFs: First Strike whenever the hand has it against the v4 player's attack
           if (Boolean.getBoolean("bridge.ueFs") && d.kind == Decision.Kind.RESPOND && u.active() != ue && d.options.contains("FIRST_STRIKE")) rec = new Action(Action.Type.RESPOND, "FIRST_STRIKE");
+          if (Boolean.getBoolean("bridge.ueFs") && d.kind == Decision.Kind.RESPOND && u.active() != ue) for (String o : d.options) if (o.startsWith("TAC:FIRST_STRIKE")) rec = new Action(Action.Type.RESPOND, o);   // (Epic, GMT deck: the Tactician card)
           if (ueMod == null && d.kind == Decision.Kind.RESPOND && u.active() != ue && d.msg != null && "prompt.respondAttack".equals(d.msg.key)) {
             // the answer to the v4 player's attack: sent only, as the module does; the step comes back from the room with the
             // v4 player's dice (rolled before the answer or after it)

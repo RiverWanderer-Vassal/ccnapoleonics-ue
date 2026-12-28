@@ -456,6 +456,11 @@ final class Epic {
    *  FIX_1111 (Mark's playtest, 11 Nov 2026): the opponent played two cards last turn; the Counter-attack copies the one
    *  played in the section facing the Counter-attack's own section (an Élan from the Courier Rack too), else the
    *  opponent's hand card as before (or his other card when that one cannot be copied). */
+  /** CA_FACING (new games; the Epic v4 bridge test, 27 Dec 2026): a Counter-attack copies the card the opponent played in
+   *  the section facing it before a multi-section card that only orders units there (French Forward in C-i-C Left and
+   *  Scout Right Flank, an Allied Counter-attack in its Left section: Scout, as Epic v4 and Mark's "facing section,
+   *  absolutely" ruling, FIX_1111B). Before: the first card that orders units in the section (Forward). */
+  static final String CA_FACING = "EPIC_CA_FACING";
   static Card counterCopy(Game g, int i) {
     Card opp = g.lastPlayed.get(g.active.other());
     Card base = copyable(opp) ? opp.mirrored() : null;
@@ -463,6 +468,7 @@ final class Epic {
     Card[] oc = g.lastEpicCards.get(g.active.other()); Flank[] os = g.lastEpicSecs.get(g.active.other());
     if (oc == null || os == null) return base;
     Flank mine = i >= 0 && g.epicSec != null && i < g.epicSec.length ? g.epicSec[i] : null;
+    if (mine != null && g.option(CA_FACING)) for (int j = 0; j < oc.length; j++) if (copyable(oc[j]) && os[j] != null && facing(os[j]) == mine) return oc[j].mirrored();   // the card played in the facing section first
     if (mine != null) for (int j = 0; j < oc.length; j++) {
       if (!copyable(oc[j])) continue;
       Card m = oc[j].mirrored();

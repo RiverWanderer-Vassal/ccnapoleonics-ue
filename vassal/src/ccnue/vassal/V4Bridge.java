@@ -229,6 +229,7 @@ final class V4Bridge {
   void tick() throws Exception {
     logMoved = System.currentTimeMillis();
     if (!started) { start(); return; }
+    List<String> k0 = known; int s0 = knownStep; List<String> q0 = new ArrayList<>(queue);
     V4Replay.Result r = read(known, knownStep);
     if (r == null || r.game == null) return;
     List<String> h = new ArrayList<>(r.game.encodedHistory());
@@ -269,7 +270,15 @@ final class V4Bridge {
       p.onEdt(() -> { p.say(ue, text); return null; });
       V4Room.say("note bridge: asked for " + k + " missing dice");
     }
-    for (String n : r.notes) if ((n.contains("Rules note") || n.contains("bridge:") || n.contains("refused")) && saidNotes.add(n)) V4Room.say("note " + n);
+    boolean said = false;
+    for (String n : r.notes) if ((n.contains("Rules note") || n.contains("bridge:") || n.contains("refused")) && saidNotes.add(n)) { V4Room.say("note " + n); said = true; }
+    // (the tests, v4room.debugWait: also the reading behind each new wait, to read a stuck turn again offline)
+    if (!said && r.waiting != null && Boolean.getBoolean("v4room.debugWait") && !(r.waiting + "@" + s0 + "/" + h.size()).equals(waitDumped)) { waitDumped = r.waiting + "@" + s0 + "/" + h.size(); said = true; }
+    if (said && Boolean.getBoolean("v4room.debug")) {   // (the tests: the reading behind a new note, to read again offline)
+      List<String> k1 = known, q1 = queue; int s1 = knownStep; known = k0; knownStep = s0; queue = q0;
+      try { dump(r); } catch (Exception ignored) { }
+      finally { known = k1; knownStep = s1; queue = q1; }
+    }
   }
 
   /** Two histories alike: a UE step the reading applied carries its recorded dice and draws beside its seed
@@ -288,6 +297,7 @@ final class V4Bridge {
   static String bare(String enc) { return enc.contains("|~SL:") ? enc.replaceAll("\\|~[0-9,]*(?=\\|~SL:)", "") : enc; }
 
   /** What a reading went wrong on, for the tests: the known game, its step, the queue, the reader's notes. */
+  String waitDumped;
   void dump(V4Replay.Result r) {
     try {
       StringBuilder b = new StringBuilder("knownStep " + knownStep + "\n");
@@ -295,7 +305,8 @@ final class V4Bridge {
       for (String x : queue) b.append("Q ").append(x).append('\n');
       for (String x : r.notes) b.append("N ").append(x).append('\n');
       Path f = work.resolve("dump-" + (++reads) + ".txt"); Files.write(f, b.toString().getBytes(StandardCharsets.UTF_8));
-      Files.copy(out, work.resolve("dump-" + reads + ".vlog"), StandardCopyOption.REPLACE_EXISTING);
+      Path read = work.resolve("read.vlog");   // (the copy that was read, when there is one: the room's log has gone on since)
+      Files.copy(Files.exists(read) ? read : out, work.resolve("dump-" + reads + ".vlog"), StandardCopyOption.REPLACE_EXISTING);
       V4Room.say("note bridge: dump " + f);
     } catch (Exception ignored) { }
   }

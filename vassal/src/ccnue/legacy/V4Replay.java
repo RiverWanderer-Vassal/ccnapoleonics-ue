@@ -239,6 +239,7 @@ public final class V4Replay {
         if (e.kind == V4Turns.Kind.PLAY && tacOf(e) == Tactician.SHORT_SUPPLY) ssPlay = e.step;
         if (e.kind == V4Turns.Kind.ATTACK) ssPlay = -1;
         if (e.kind == V4Turns.Kind.TARGET && ssPlay >= 0 && e.step - ssPlay <= 6) { ssPlay = -1; continue; }
+        if (e.kind == V4Turns.Kind.TARGET && ssSoon(t, e)) continue;   // (its Target counter put down just before the card)
         if (e.kind == V4Turns.Kind.TARGET && e.what != null) {   // a card's own unit marked (Leader Unit Reform's): not a fight's target
           boolean own = false, foe = false;
           for (String a : ownArmies) if (e.what.startsWith(a + " ")) own = true;
@@ -740,7 +741,7 @@ public final class V4Replay {
         if (g.phase() == Game.Phase.OVER || res.waiting != null) break;
         res.turnStart = g.encodedHistory(); res.turnStartStep = prevTo; res.turnStartQueue = res.queueUsed; prevTo = t.to;
         cur = t;
-        open = t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue());
+        open = t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue() || scoutPending(t.v4side));
         if (!open) res.turns++;
         playTurn(t);
       }
@@ -824,7 +825,7 @@ public final class V4Replay {
       prevTo = t.to;
       if (g.phase() == Game.Phase.OVER) { note("the game is over in UE (banners " + g.banners(Side.TOP) + "-" + g.banners(Side.BOTTOM) + ") with " + (turns.size() - turns.indexOf(t)) + " turns of the log left"); res.unread += turns.size() - turns.indexOf(t); break; }
       cur = t;
-      open = live && t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue());
+      open = live && t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue() || scoutPending(t.v4side));
       if (!open) res.turns++;
       playTurn(t);
     }
@@ -874,6 +875,13 @@ public final class V4Replay {
   /** The card on the table when the room was joined, and its side (v4's), else null. */
   Card joinCard; String joinV4;
   boolean drawsDue() { return drawsDue(null); }
+  /** Epic v4: the side's Scout Draw window still holds cards it has not picked from (its turn's end goes on after the
+   *  pick; the bridge test, 27 Dec 2026: read before it, the first card was kept). */
+  boolean scoutPending(String v4side) {
+    int n = 0; String w = v4side + " Scout Draw Window";
+    for (V4Turns.CardMove c : log.cards) { if (w.equals(c.toMap)) n++; if (w.equals(c.fromMap)) n--; }
+    return n > 0;
+  }
   /** The same, a card on a Square Track (out of the hand, not a draw due) counted as held, as the game shows it. */
   boolean drawsDue(Game held) {
     int end = Integer.MAX_VALUE - 1;
@@ -1352,6 +1360,9 @@ public final class V4Replay {
   }
   /** The bridge, an open turn: the log already shows the v4 player's answer to this decision (else the reading waits). */
   boolean evidence(Turn t, Decision d) {
+    // the v4 player's Scout pick at the turn's end: the card it keeps from its Scout window, which comes after the End Turn
+    // (Epic, the bridge test, 27 Dec 2026: a Counter-attack copying a Scout; read before the pick, the first card was kept)
+    if (d.kind == Decision.Kind.CHOOSE_CARD && d.msg != null && "prompt.scout".equals(d.msg.key)) return scoutKept(t, d) != null;
     if (ended(t)) return true;
     Fight f = fight;
     boolean later = f != null && t.fights.indexOf(f) < t.fights.size() - 1;
@@ -1376,6 +1387,7 @@ public final class V4Replay {
     Game.Phase ph = g.phase();
     if (d.kind == Decision.Kind.RESPOND && d.options.contains("END_TURN")) return !ended(t);   // the player's End Turn, once the log has it
     if (ssUnnamed(t, d)) { res.waiting = "v4 Short Supply"; return true; }
+    if (garrisonDue(t, d)) { res.waiting = "v4 Garrison"; return true; }
     if (ueSide != null && d.kind == Decision.Kind.SELECT_PIECE && d.msg != null && "prompt.shortSupply".equals(d.msg.key) && ssMarked(t, d) != null) return false;   // named: its owner answers next
     if (d.kind == Decision.Kind.SELECT_HEX && d.side != t.side) {   // the other player's answer in the turn (Short Supply's way back): once the log has the unit moved
       Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
@@ -1383,6 +1395,9 @@ public final class V4Replay {
       for (Piece p : g.pieces()) { Hex w = p.hex == null || p.side != d.side ? null : logHex(p, log.steps); if (w != null && !w.equals(p.hex) && d.hexes.contains(w)) return false; }
       return true;
     }
+    // a Tactician card the v4 player has played already (Short Supply before the orders): read at once (the Epic bridge
+    // test, 27 Dec 2026: the reading waited for a fight while the v4 player waited for the card to be taken)
+    if (d.kind == Decision.Kind.RESPOND && d.side == t.side) for (Object[] x : t.tacs) { String n = ((Tactician) x[1]).name(); for (String o : d.options) if (o.equals("TAC:" + n) || o.startsWith("TAC:" + n + ":")) return false; }
     if ((ph == Game.Phase.ORDER || ph == Game.Phase.MOVE) && t.fights.isEmpty()) return true;   // still moving: no fight marked yet
     if (d.kind == Decision.Kind.COMBAT && fightIx >= doneFights(t) && !early(t)) return true;   // the next fight is not over in the log yet
     if (d.kind == Decision.Kind.COMBAT && fightIx < t.fights.size() && shortWait(t, t.fights.get(fightIx))) { res.waiting = "v4 dice"; return true; }
@@ -1668,13 +1683,17 @@ public final class V4Replay {
           }
           return null;
         }
-        for (V4Turns.CardMove c : log.cards) if (c.step >= t.from && c.step <= t.to && c.toHand() && ("Main Map".equals(c.fromMap) || (c.fromMap != null && c.fromMap.contains("Scout")))) {   // (Epic v4: from the side's Scout Draw window)
-          Card k = card(c.name); if (k != null && d.cards.contains(k)) return new Action(Action.Type.CHOOSE_CARD, k.name());
-        }
-        return null;
+        Card k = scoutKept(t, d); return k == null ? null : new Action(Action.Type.CHOOSE_CARD, k.name());
       }
       default: return null;
     }
+  }
+  /** Scout: the card the log kept (the one that came to the hand from the board, or Epic v4's Scout Draw window), or null. */
+  Card scoutKept(Turn t, Decision d) {
+    for (V4Turns.CardMove c : log.cards) if (c.step >= t.from && c.step <= t.to && c.toHand() && ("Main Map".equals(c.fromMap) || (c.fromMap != null && c.fromMap.contains("Scout")))) {
+      Card k = card(c.name); if (k != null && d.cards.contains(k)) return k;
+    }
+    return null;
   }
   final Set<Fight> battleBackDone = new HashSet<>();
   int fightDice;
@@ -1715,12 +1734,22 @@ public final class V4Replay {
       for (int[] mk : log.tacMarks) if (mk[0] > e.step && mk[0] <= e.step + 6) { Hex h = u.hexAt(mk[0]); if (h != null && h.c == mk[1] && h.r == mk[2]) return true; }
     return false;
   }
+  /** A Target counter put down just before the side plays Short Supply (no attack between): the card's, not a fight's
+   *  (the Epic bridge test, 27 Dec 2026: the reading took it for an attack and waited on it for good). */
+  boolean ssSoon(Turn t, V4Turns.Ev target) {
+    for (V4Turns.Ev e : t.evs) {
+      if (e.step <= target.step || e.step > target.step + 3) continue;
+      if (e.kind == V4Turns.Kind.ATTACK || e.kind == V4Turns.Kind.ROLL) return false;
+      if (e.kind == V4Turns.Kind.PLAY && tacOf(e) == Tactician.SHORT_SUPPLY && sideOf(e.side) == sideOf(target.side)) return true;
+    }
+    return false;
+  }
   List<Hex> cardMarks(Turn t, String pre) {
     List<Hex> out = new ArrayList<>();
     String[] f = pre.split(":"); if (f.length < 2) return out;
     Tactician tc; try { tc = Tactician.valueOf(f[1]); } catch (IllegalArgumentException e) { return out; }
     for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY && tc == tacOf(e) && sideOf(e.side) == t.side)
-      for (V4Turns.Ev x : t.evs) if (x.kind == V4Turns.Kind.TARGET && x.step > e.step && x.step <= e.step + 3 && sideOf(x.side) == t.side && x.what != null) {
+      for (V4Turns.Ev x : t.evs) if (x.kind == V4Turns.Kind.TARGET && (x.step > e.step || tc == Tactician.SHORT_SUPPLY && x.step >= e.step - 3) && x.step <= e.step + 3 && sideOf(x.side) == t.side && x.what != null) {   // (Short Supply: its Target counter may come just before the card)
         Hex h = named(x, t); if (h == null) h = x.hex; if (h != null) out.add(h);
       }
     // (Epic v4: the card's Tactician Card Marker dropped on the unit)
@@ -2407,6 +2436,21 @@ public final class V4Replay {
     }
     return first;
   }
+  /** The bridge, the v4 player's open turn: a unit left a building and the log has no Garrison there yet, nor anything
+   *  later (another unit moved on, a fight, the End Turn): the v4 player may still put the Garrison marker down, so the
+   *  answer waits (Epic, the bridge test, 27 Dec 2026: "no Garrison" was read before the marker came). */
+  boolean garrisonDue(Turn t, Decision d) {
+    if (!live || !open || ueSide == null || t.side == ueSide || d.side == ueSide || d.msg == null || !"prompt.garrison".equals(d.msg.key) || d.hexes.isEmpty()) return false;
+    Hex h = d.hexes.get(0);
+    for (V4Turns.Unit lu : log.units.values()) if ("GAR".equals(lu.code) && !ue.containsKey(lu.id) && h.equals(lu.hexAt(after(t))) && firstStep(lu) >= t.from) return false;
+    if (ended(t) || !t.fights.isEmpty()) return false;
+    Set<Integer> mover = new HashSet<>(d.pieces);
+    for (Piece p : g.pieces()) {
+      if (p.gone || p.hex == null || p.side != t.side || mover.contains(p.id)) continue;
+      Hex w = logHex(p, log.steps); if (w != null && !w.equals(p.hex)) return false;   // the log has gone on: no Garrison
+    }
+    return true;
+  }
   Action respond(Turn t, Decision d) {
     if (d.options.contains("END_TURN")) return new Action(Action.Type.RESPOND, "END_TURN");   // (HOLD_END: the log's End Turn)
     if (d.msg != null && "prompt.garrison".equals(d.msg.key) && !d.hexes.isEmpty()) {   // GMT deck: a Garrison the log puts down in the building the unit left
@@ -2697,6 +2741,9 @@ public final class V4Replay {
       if (!haveT.isEmpty() && fs == null && skippedTacDraw(sd)) handReason.put(sd, cur.card == Card.ELAN
         ? "after Élan each player draws a Tactician card at the end of the turn"
         : "a player who plays " + cur.card + " draws a Tactician card at the end of their turn");
+      // (the bridge: a Tactician card the UE player's own game drew stays, its v4 draw may come after the v4 player's next
+      // card: the Epic bridge test, 27 Dec 2026, a Card Draw option's card drawn in v4 just after, discarded in UE)
+      if (live && ueSide != null && sd == ueSide) haveT.clear();
       for (Tactician t : haveT) if (tryApply(override("DISCARDT", sd.name(), t.name()))) handNote(sd, "discarded " + t);
       handReason.remove(sd);
       if (fs != null) handReason.put(sd, fs);

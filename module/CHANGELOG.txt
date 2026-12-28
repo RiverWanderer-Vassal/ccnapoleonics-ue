@@ -13,6 +13,13 @@ Next build - Playing a v4 opponent: Back and First Strike
   own Target counter; a deal discard taken back in v4 is not read as the discard; an Epic turn end taken back and
   made again no longer counts unused March Moves twice; a card on the Square Track no longer holds back the v4
   player's End Turn. Epic: the reading no longer waits for good on the v4 attacker's own choice of a combat card.
+- Epic v4 games: the reading waits for the v4 player's Garrison and for their pick of the Scout's two cards; a
+  Tactician card played before the orders (Short Supply) is read at once, its Target counter not taken for an attack;
+  your own Garrison markers stay matched in v4 after a reading; a Tactician card you drew is no longer taken away
+  when v4 shows its draw a moment late.
+- Epic, new games: a Counter-attack copies the card the opponent played in the section facing it before a
+  multi-section card that only orders units there (Forward beside Scout Right Flank: the Scout), as Epic v4 does and
+  as Mark's "facing section" ruling has it.
 
 Next build - Grand Battles first edition: the card a Corps Commander replaces
 - Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the

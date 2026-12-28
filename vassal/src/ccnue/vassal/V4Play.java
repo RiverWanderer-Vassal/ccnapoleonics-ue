@@ -794,7 +794,13 @@ public class V4Play {
    *  board shows it already (the v4 player made those steps), so nothing is done in v4. */
   void adopt(Game read, Map<Integer, String> ids) {
     g = read;
-    if (ids != null && !ids.isEmpty()) { v4.clear(); v4.putAll(ids); }
+    if (ids != null && !ids.isEmpty()) {
+      // (a counter this player put on the v4 board that the reading has no id for, a Garrison marker, keeps its own: the
+      // Epic bridge test, 27 Dec 2026: the UE player's Garrisons lost theirs at the next reading)
+      Map<Integer, String> was = new HashMap<>(v4);
+      v4.clear(); v4.putAll(ids);
+      for (Map.Entry<Integer, String> e : was.entrySet()) if (!v4.containsKey(e.getKey()) && !v4.containsValue(e.getValue()) && byId(e.getValue()) != null) v4.put(e.getKey(), e.getValue());
+    }
     // the live bridge: this player's own pieces stay as v4 shows them (each player takes their own hits, Mark 21 Dec
     // 2026): ownLosses() then does what the other player's steps did to them
     Map<Integer, Hex> keepHex = new HashMap<>(); Map<Integer, Integer> keepBlocks = new HashMap<>(); Set<Integer> keepGone = new HashSet<>();
@@ -1304,7 +1310,7 @@ public class V4Play {
     // arrivals
     for (Piece p : g.pieces()) {
       if (p.gone || p.hex == null || v4.containsKey(p.id) || theirs(p)) continue;   // the other player brings on their own
-      if (p.type != null && p.type.is(Types.Trait.GARRISON)) { if (garrisonMissed.add(p.id)) problem("no v4 Garrison marker for the " + p.label() + " at " + p.hex); continue; }
+      if (p.type != null && p.type.is(Types.Trait.GARRISON)) { if (garrisonMissed.add(p.id)) { StringBuilder had = new StringBuilder(); for (Piece q : g.pieces()) if (q.type != null && q.type.is(Types.Trait.GARRISON)) had.append(" #" + q.id + "@" + q.hex + (q.gone ? " gone" : "") + (v4.containsKey(q.id) ? " mapped@" + shownHex.get(q.id) : "")); problem("no v4 Garrison marker for the " + p.label() + " at " + p.hex + " (#" + p.id + "; Garrisons:" + had + ")"); } continue; }
       GamePiece v = arrival(p);
       if (v == null) { problem("no v4 counter for the arriving " + p.label()); continue; }
       v4.put(p.id, v.getId()); shownBlocks.put(p.id, p.blocks);
