@@ -255,6 +255,9 @@ public final class GamePanel extends JPanel {
    *  cards and log: the part the battlefield window takes (#385). */
   JPanel centre, north, sidesRow; JSplitPane right;
   final BattleWindow battleWin = new BattleWindow();
+  /** The dice tray in its own window (issue 93), from the battlefield's dice button. */
+  final DiceTrayWindow diceTray = new DiceTrayWindow(this);
+  public void toggleDiceTray() { diceTray.toggle(); board.repaint(); }
   /** The hands in rows along the battlefield (the Hand layout option ROWS). */
   boolean handRows() { return "ROWS".equals(ViewOptions.handLayout()); }
   /** The card band: chosen, or Auto on maps 20 hexes wide or more (on the standard map the column beside it leaves the
@@ -297,7 +300,11 @@ public final class GamePanel extends JPanel {
     else { handWin.sync(c.game() != null); handWin2.close(); }
     rackWin.sync(handBand() && c.game() != null && c.game().rackSlots() > 0);   // the hand's window in every layout (Mark, 10 Nov 2026)
     // the column stays for the Courier Rack when the hand is in its window
-    boolean colAway = rows || (handAway() && (c.game() == null || c.game().rackSlots() == 0));
+    // v4's hand windows: the hand never in the column, as in v4 (Mark, Vimeiro c5d88b [t5.5.124]: "v4 mode uses the
+    // conventional vassal toolbar button. Maybe it should not use the side panel at all?"); the commanders' buttons open
+    // the hands. The column stays only for an Epic Courier Rack where Classic Vassal's Courier Rack button is not there.
+    boolean colAway = rows || (handAway() && (c.game() == null || c.game().rackSlots() == 0))
+        || (v4HandsOn() && (c.game() == null || c.game().rackSlots() == 0 || classicLook));
     if (leftSplit != null && hand.isVisible() == colAway) {
       if (colAway) { leftDivider = Math.max(HandBar.W, leftSplit.getDividerLocation()); hand.setVisible(false); leftSplit.setDividerSize(0); }
       else { hand.setVisible(true); leftSplit.setDividerSize(9); placingHand = true; leftSplit.setDividerLocation(leftDivider); placingHand = false; }
@@ -481,6 +488,7 @@ public final class GamePanel extends JPanel {
     add(left, BorderLayout.CENTER);
     if (fixedSpot) promptToTop(true);
     ViewOptions.addListener(() -> SwingUtilities.invokeLater(this::refresh));
+    new javax.swing.Timer(200, e -> waitTick()).start();
     new javax.swing.Timer(400, e -> { if (flashText != null && Clock.now() > flashUntil) { flashText = null; flashAction = null; refreshPrompt(); } }).start();
     ccue.ui.Clicks.on(promptText, () -> { Runnable r = flashAction; if (flashText != null && r != null) r.run(); });
   }
@@ -914,6 +922,15 @@ public final class GamePanel extends JPanel {
    *  game, 30 Nov 2026: "supposed to be Napoleon vs Wellington. Why generic leader icons then?"): his name without
    *  accents or spaces, his own army's art first, then any army's (Blücher is ldr_PRU_Blucher), with the few names
    *  the art spells otherwise. Null when there is none. */
+  /** The side's commander in chief as the side bar shows him: the scenario's portrait (the historical one with that
+   *  option), else his Leader picture by name; null when there is neither (Classic Vassal's hand buttons then keep v4's
+   *  own; Mark, Vimeiro c5d88b [t5.5.124]: "the hand window buttons could now use the CiC portraits"). */
+  public static BufferedImage commanderPortrait(Game g, Side s) {
+    if (g == null || g.scenario == null || s == null) return null;
+    String pn = ViewOptions.on(ViewOptions.Opt.HISTORICAL_PORTRAITS) && g.scenario.historical.containsKey(s) ? g.scenario.historical.get(s) : g.scenario.portrait.get(s);
+    BufferedImage por = pn != null ? Art.get(pn) : null;
+    return por != null ? por : commanderPortrait(g.scenario.commander.get(s), g.scenario.sideNation.get(s));
+  }
   static BufferedImage commanderPortrait(String name, Nation n) {
     if (name == null || name.trim().isEmpty()) return null;
     String k = java.text.Normalizer.normalize(name.trim(), java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "").replace(' ', '_');
@@ -1015,9 +1032,7 @@ public final class GamePanel extends JPanel {
       if (st != zoomStep) { zoomStep = st; Object k = Magnifier.key(); if (k instanceof String && java.util.regex.Pattern.matches("(tac|hand|prompttac|choose).*", (String) k)) Magnifier.hide(); }
     }
     if (drawEndTurn >= 0) SwingUtilities.invokeLater(this::passEndWindow);
-    autoAnswerInPlace();
-    autoRetreat();
-    autoEndOrders();
+    if (c.stepWaiting() == null) { autoAnswerInPlace(); autoRetreat(); autoEndOrders(); }
     // a card set on a unit and never played goes back to the hand at the turn's end (Mark, 15 Nov 2026: one stayed on its
     // unit across the turn's end until an undo: the turn was only checked when a card was set)
     if (c.game() != null) { armedTurnCheck(c.game()); armedUndoCheck(c.game()); resetArmedOnCombatChange(c.game()); syncArmedCards(c.game()); }
@@ -1029,6 +1044,7 @@ public final class GamePanel extends JPanel {
     if (c.game() != null) { boolean jump = board.jumpNow(); board.animateNewRolls(); Sounds.update(c.game(), board.firstHitsAt(), jump); noteLogHold(c.game()); board.animateMoves(); watchBanners(c.game()); }
     Game g = c.game();
     battleWin.sync(g != null);
+    diceTray.update();
     if (g == null) return;
     battleWin.follow(g);
     autoTakeCommand(g);
@@ -1732,7 +1748,7 @@ public final class GamePanel extends JPanel {
   }
   void passEndWindow() {
     Game g = c.game();
-    if (g == null || drawEndTurn < 0) return;
+    if (g == null || drawEndTurn < 0 || c.stepWaiting() != null) return;   // (looked at again when the step is answered)
     if (g.turn() != drawEndTurn) { drawEndTurn = -1; endChain = false; return; }
     if (endWindow(g)) { drawEndTurn = -1; endChain = false; act(new Action(Action.Type.RESPOND, "PASS")); return; }
     if (!endChain) return;
@@ -1986,7 +2002,11 @@ public final class GamePanel extends JPanel {
     String why = I18n.t(g.firstStrikeSkipMode(ds) > 0 ? "ui.panel.attackSkipped" : "ui.panel.attackNoReaction");
     return I18n.t("ui.panel.attackComing", I18n.piece(g, a), I18n.piece(g, du), n, why);
   }
-  void refreshPrompt() { refreshPrompt0(); promptRoles(); bubbleUpdate(); }
+  /** Whether the prompt was last built while a step was on its way: however the wait ended (answered, refused, given up), the
+   *  buttons come back. */
+  private boolean waitShown;
+  void waitTick() { if (c.game() != null && (c.stepWaiting() != null) != waitShown) refresh(); }
+  void refreshPrompt() { waitShown = c.stepWaiting() != null; refreshPrompt0(); promptRoles(); bubbleUpdate(); }
   /**
    * After the prompt is built (core standard "Prompt buttons", Mark 1 Dec 2026): the step's tag, no side name before the
    * player's own prompt once the tag says the step is his, the phase's finish button red with the cue while units can still
@@ -1997,7 +2017,7 @@ public final class GamePanel extends JPanel {
     if (classicLook || g == null) { promptTag.set(null, null, null); attention.waiting(null); return; }
     ccue.ui.PromptKit.Step step = null; String words = null; Color tint = null;
     if (d != null && d.side != null && d.kind != Kind.GAME_OVER && tourStep < 0 && g.historySize() > 0 && !c.replayingLog()) {
-      boolean mine = c.canAct(d.side);
+      boolean mine = c.canAct(d.side) && c.stepWaiting() == null;
       if (!mine) { step = ccue.ui.PromptKit.Step.WAITING; words = I18n.t("ui.tag.waiting"); }
       else {
         step = d.canDecline || (BUBBLE_KINDS.contains(d.kind) && d.kind != Kind.LEADER_CHECK) || d.kind == Kind.RETREAT || d.kind == Kind.LEADER_RETREAT ? ccue.ui.PromptKit.Step.CHOICE : ccue.ui.PromptKit.Step.MOVE;
@@ -2013,12 +2033,12 @@ public final class GamePanel extends JPanel {
         }
       }
     }
-    if (d != null && (d.kind == Kind.IGNORE_FLAGS || d.kind == Kind.RETREAT) && c.canAct(d.side)) {   // who brought the flags
+    if (d != null && (d.kind == Kind.IGNORE_FLAGS || d.kind == Kind.RETREAT) && c.canAct(d.side) && c.stepWaiting() == null) {   // who brought the flags
       String t = promptText.getText(), by = BoardCanvas.flagsBy(g, d);
       if (t != null && by != null && !t.contains(by)) promptText.setText(t.startsWith("<html>") ? t.replaceFirst("(</div>)?</html>$", " " + by + "$1</html>") : t + " " + by);
       board.flashAttacker(g, d);
     }
-    if (d != null && d.kind == Kind.IGNORE_FLAGS && c.canAct(d.side) && !classicLook && !board.flagEnds().isEmpty()) {   // point-and-click retreats
+    if (d != null && d.kind == Kind.IGNORE_FLAGS && c.canAct(d.side) && c.stepWaiting() == null && !classicLook && !board.flagEnds().isEmpty()) {   // point-and-click retreats
       String t = promptText.getText(), add = I18n.t("ui.retreat.clickHex");
       if (t != null && !t.contains(add)) promptText.setText(t.startsWith("<html>") ? t.replaceFirst("(</div>)?</html>$", " " + add + "$1</html>") : t + " " + add);
     }
@@ -2177,6 +2197,8 @@ public final class GamePanel extends JPanel {
     }
     if (d == null) { promptText.setText(" "); wrapPrompt(); prompt.revalidate(); prompt.repaint(); return; }
     boolean mine = d.side != null && c.canAct(d.side);
+    String wait = mine && !c.replayingLog() ? c.stepWaiting() : null;
+    if (wait != null) { promptText.setText(wait); wrapPrompt(); prompt.revalidate(); prompt.repaint(); return; }   // the step made: its buttons go at once
     Msg pm = d.msg;
     // cavalry that must follow up (impetuous): the prompt's "or Stay" left out (Rolica playtest, Mark, 13 Nov 2026: the
     // follow-up's clicks were unclear)
@@ -2787,6 +2809,7 @@ public final class GamePanel extends JPanel {
   /** A button's words (a long label wraps inside its button). */
   static String label(JButton b) { return ccue.ui.PromptKit.text(b); }
   void act(Action a) {
+    if (a.type != Action.Type.SETTING && c.stepWaiting() != null) return;   // the last step is still being answered
     try { c.act(a); } catch (IllegalArgumentException ex) { flash(I18n.err(c.game(), ex)); }
     refresh();
   }
@@ -3567,7 +3590,10 @@ public final class GamePanel extends JPanel {
       java.util.function.Supplier<Side> hs = () -> bar != null ? bar.handSide() : c.viewSide() != null ? c.viewSide() : Side.BOTTOM;
       java.util.function.Supplier<Boolean> french = () -> { Game g = c.game(); if (g == null) return false; Side s = hs.get(); for (Piece p : g.pieces()) if (p.side == s && !p.isLeader()) return p.nation == Nation.FRENCH; return false; };
       java.util.function.BiFunction<String, String, JButton> mk = (img, label) -> {
-        JButton b = new ccue.ui.ReadableButton("<html><p style='text-align:center;color:#777777'><b>" + label.replace("&", "&amp;").replace("|", "<br>") + "</b></p></html>");
+        JButton b = new ccue.ui.ReadableButton("<html><p style='text-align:center;color:#777777'><b>" + label.replace("&", "&amp;").replace("|", "<br>") + "</b></p></html>") {
+          // as wide as its icon and words: a toolbar stretched the buttons across a wide window (Mark, Vimeiro c5d88b
+          // [t5.5.124] "square action button is still too large", 28 Dec 2026: "It's the width of the button")
+          @Override public Dimension getMaximumSize() { return getPreferredSize(); } };
         BufferedImage im = Art.get(img); if (im != null) b.setIcon(new ImageIcon(im));
         b.setFocusable(false); b.setMargin(new Insets(1, 3, 1, 3)); b.setFont(b.getFont().deriveFont(10.5f));
         tb.add(b); return b;
@@ -3647,7 +3673,8 @@ public final class GamePanel extends JPanel {
       JToolBar tb = new JToolBar(); tb.setFloatable(false); tb.setRollover(true);
       java.util.function.Supplier<Side> hs = () -> bar != null ? bar.handSide() : Side.BOTTOM;
       java.util.function.BiFunction<String, String, JButton> mk = (img, label) -> {
-        JButton b = new ccue.ui.ReadableButton(label == null ? null : "<html><p style='text-align:center'>" + label.replace("&", "&amp;").replace("|", "<br>") + "</p></html>");
+        JButton b = new ccue.ui.ReadableButton(label == null ? null : "<html><p style='text-align:center'>" + label.replace("&", "&amp;").replace("|", "<br>") + "</p></html>") {
+          @Override public Dimension getMaximumSize() { return getPreferredSize(); } };   // never stretched (Mark, 28 Dec 2026: "the width of the button")
         BufferedImage im = Art.get(img); if (im != null) b.setIcon(new ImageIcon(im));
         else { java.net.URL u = GamePanel.class.getResource("/images/" + img); if (u != null) b.setIcon(new ImageIcon(u)); }   // VASSAL's own (v4's zoom buttons)
         b.setFocusable(false); b.setMargin(new Insets(1, 3, 1, 3)); b.setFont(b.getFont().deriveFont(Font.BOLD, 10.5f)); b.setForeground(new Color(0x77, 0x77, 0x77));
@@ -3708,7 +3735,7 @@ public final class GamePanel extends JPanel {
         Game g = c.game(); Decision d = g == null ? null : g.decision(); Side s = hs.get();
         boolean mine = g != null && c.canAct(s), turn = mine && g.active() == s;
         sq.setEnabled(d != null && d.kind == Kind.RESPOND && d.options.contains("SQUARE") && c.canAct(d.side));
-        ImageIcon sm = squareButtonIcon(g, s, 32);
+        ImageIcon sm = squareButtonIcon(g, s, 32);   // 32 px is right (Mark, 28 Dec 2026)
         BufferedImage si = Art.get(g != null && frenchSide(g, s) ? "v4tb_h_square_fr.png" : "v4tb_h_square_al.png"); if (sm != null) sq.setIcon(sm); else if (si != null) sq.setIcon(new ImageIcon(si));
         remind.setText(held[0] ? "<html><p style='text-align:center'>" + I18n.t("ui.v4hand.release").replace("|", "<br>") + "</p></html>" : null);
         end.setEnabled(turn && !held[0]); sp.setEnabled(mine);

@@ -26,6 +26,11 @@ final class V5Toolbar {
   private V5Toolbar() {}
   static final List<JButton> made = new ArrayList<>();
   static JButton handA, handB, special;
+  /** Classic Vassal's game clocks beside the commanders, as v4's Chess Clock Control (Mark, Vimeiro c5d88b [t5.5.124]:
+   *  "Timer is not showing either in the tool bar, as it would (depending on settings) in v4"): each side's thinking
+   *  time, shown only in a game that keeps clocks (online from its start, as v4's were off offline); a click holds both
+   *  clocks or starts them again, as F8 and the side bar's time do. */
+  static JButton clockA, clockB;
   static final List<JButton> ribbon = new ArrayList<>();
   static JButton roll;
   /** The Classic Vassal toolbar (Mark, 28 Nov 2026): the v4 style without the master option "Ultimate Edition features"
@@ -47,6 +52,7 @@ final class V5Toolbar {
     if (c == roll) return ccnue.ui.GamePanel.moderated;
     if (c == special) return ccnue.ui.GamePanel.v4Hands;
     if (c == courier) return courierWanted;
+    if (c == clockA || c == clockB) return clockShown((JButton) c);
     return true;
   }
   static boolean courierWanted;
@@ -78,6 +84,10 @@ final class V5Toolbar {
       tb.addSeparator();
     }
     tb.add(handA); tb.add(handB);
+    if (classic) {
+      clockA = clockButton(m, Side.TOP); clockB = clockButton(m, Side.BOTTOM);
+      tb.add(clockA); tb.add(clockB);
+    }
     // v4.2.11's Special Window (F2; Mark, 23 Nov 2026): shown with v4's hand windows
     special = new ccue.ui.ReadableButton(); style(special, null); special.setIcon(icon("v4h_special.png")); special.setToolTipText(I18n.t("ui.special.tip"));
     special.addActionListener(e -> { if (m.panel != null) m.panel.toggleSpecialWindow(); });
@@ -119,6 +129,7 @@ final class V5Toolbar {
       String t = n > 0 ? I18n.t("ui.v5tb.roll", n) : I18n.t("ui.v5tb.rollNone");
       if (!t.equals(roll.getText())) roll.setText(t);
       if (roll.isEnabled() != (n > 0)) roll.setEnabled(n > 0);
+      if (clockA != null && clocksChanged(m)) PreGameBar.apply();
     });
     lit.start();
     tb.addSeparator();
@@ -196,6 +207,7 @@ final class V5Toolbar {
       JMenuItem sp = new JMenuItem(I18n.t("ui.v4tb.specialItem")); sp.addActionListener(ev -> { if (m.panel != null) m.panel.toggleSpecialWindow(); }); pm.add(sp);
       JMenuItem piles = new JMenuItem(I18n.t("ui.v4tb.cardPilesTitle")); piles.setToolTipText(I18n.t("ui.v4tb.cardPilesTip"));
       piles.addActionListener(ev -> { if (m.panel != null) ccnue.ui.CardWindows.toggle(m.panel, ccnue.ui.CardWindows.Kind.PILES); }); pm.add(piles);
+      JMenuItem tray = new JMenuItem(I18n.t("ui.diceTray.title")); tray.addActionListener(ev -> { if (m.panel != null) m.panel.toggleDiceTray(); }); pm.add(tray);   // v4's Dice Tray window (issue 93)
             JMenuItem img = new JMenuItem(I18n.t("ui.v4tb.saveImage")); img.addActionListener(ev -> { if (m.panel != null) saveBattlefield(m.panel.board()); }); pm.add(img);
       pm.show(more, 0, more.getHeight());
     });
@@ -229,12 +241,69 @@ final class V5Toolbar {
       Side s = (Side) b.getClientProperty("side");
       boolean french = g != null && isFrench(g, s);
       String name = g == null ? I18n.t(s == Side.TOP ? "ui.v5tb.handTop" : "ui.v5tb.handBottom") : I18n.side(g, s);
-      if (classic) { BufferedImage im = Art.get(french || g == null && s == Side.BOTTOM ? "v4tb_french.png" : "v4tb_allies.png"); if (im != null) b.setIcon(new ImageIcon(im)); else b.setText(name); }
+      if (classic) {
+        // the battle's own commander in chief (Mark, Vimeiro c5d88b [t5.5.124]: "the hand window buttons could now use the
+        // CiC potraits"), at v4's button size; v4's Napoleon and Wellington where the battle has no picture of him
+        Icon cic = g == null ? null : portraitIcon(GamePanel.commanderPortrait(g, s));
+        BufferedImage im = Art.get(french || g == null && s == Side.BOTTOM ? "v4tb_french.png" : "v4tb_allies.png");
+        if (cic != null) b.setIcon(cic); else if (im != null) b.setIcon(new ImageIcon(im)); else b.setText(name);
+      }
       else { b.setIcon(icon(french ? "v5_tb_french.png" : "v5_tb_allies.png")); b.setText(name); }
       b.setToolTipText(I18n.t("ui.v5tb.handTip", name));
       b.setEnabled(g != null && m.panel != null && m.panel.mayShowHand(s));
     }
     PreGameBar.apply();   // the Special Window and Courier Rack as the game says; nothing of the game's off the battlefield
+  }
+  /** A commander's portrait as a hand button's icon, the size of v4's (29 x 32): his head and shoulders (the top of the
+   *  picture, cut to the button's shape), framed thinly. The same picture gives the same icon. */
+  static final java.util.Map<BufferedImage, Icon> PORTRAIT_ICONS = new java.util.WeakHashMap<>();
+  static Icon portraitIcon(BufferedImage p) {
+    if (p == null || p.getWidth() < 4 || p.getHeight() < 4) return null;
+    return PORTRAIT_ICONS.computeIfAbsent(p, q -> {
+      int w = 29, h = 32;
+      double want = w / (double) h; int cw = q.getWidth(), ch = q.getHeight();
+      int sw = cw, sh = (int) Math.round(cw / want);
+      if (sh > ch) { sh = ch; sw = (int) Math.round(ch * want); }
+      int sx = (cw - sw) / 2, sy = 0;   // the top: the face, not the coat
+      BufferedImage o = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+      Graphics2D g2 = o.createGraphics();
+      g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+      g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+      g2.drawImage(q, 0, 0, w, h, sx, sy, sx + sw, sy + sh, null);
+      g2.setColor(new Color(0x3a2a14)); g2.drawRect(0, 0, w - 1, h - 1);
+      g2.dispose();
+      return new ImageIcon(o);
+    });
+  }
+  static JButton clockButton(CCNUEModule m, Side s) {
+    JButton b = new ccue.ui.ReadableButton(" "); style(b, null);
+    b.putClientProperty("side", s);
+    b.setFont(b.getFont().deriveFont(Font.BOLD, 13f));
+    b.addActionListener(e -> { if (m.game != null && m.clockText(s) != null) { m.toggleClocks(); clocksChanged(m); } });
+    return b;
+  }
+  /** Is this clock button showing a time (the game keeps clocks)? */
+  static boolean clockShown(JButton b) { return b.getClientProperty("time") != null; }
+  /** Each clock's time, colour and hover brought up to date; true when one appeared or went (the toolbar is laid out again). */
+  static boolean clocksChanged(CCNUEModule m) {
+    boolean changed = false;
+    for (JButton b : new JButton[] { clockA, clockB }) {
+      if (b == null) continue;
+      Side s = (Side) b.getClientProperty("side");
+      String t = m.game == null ? null : m.clockText(s);
+      if ((t != null) != clockShown(b)) changed = true;
+      b.putClientProperty("time", t);
+      if (t == null) continue;
+      boolean paused = m.clocksPaused();
+      String shown = paused ? I18n.t("ui.clock.paused", t) : t;   // the side bar's words
+      if (!shown.equals(b.getText())) b.setText(shown);
+      boolean french = isFrench(m.game, s);
+      b.setForeground(french ? new Color(0, 75, 147) : new Color(210, 0, 1));   // v4's French blue and Allied red
+      String by = m.clocksPausedBy();
+      String tip = paused ? I18n.t("ui.clock.tipPaused", t, by == null ? "" : by) : I18n.t("ui.clock.tip", t);
+      if (!tip.equals(b.getToolTipText())) b.setToolTipText(tip);
+    }
+    return changed;
   }
   static boolean isFrench(Game g, Side s) {
     for (Piece p : g.pieces()) if (p.side == s && !p.isLeader()) return p.nation == Types.Nation.FRENCH;

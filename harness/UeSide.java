@@ -39,6 +39,41 @@ public final class UeSide {
     if (m == null) { say("UESIDE FAILED no UE module"); Runtime.getRuntime().halt(2); }
     V4Watch.Run.tap = UeSide::say;
     V4Watch.Run[] run = new V4Watch.Run[1];
+    if (Boolean.getBoolean("ueside.offer")) {   // through the Offer screen (Where › Offer): the v4 room as an OfferChannel
+      if (code.startsWith("EPIC")) AutoLog.epic4Chosen = new File(v4); else AutoLog.v4Chosen = new File(v4);
+      Scenario sc = null;
+      for (String t : Scenario.builtIn()) { try { Scenario x = Scenario.parse(t); if (x.code.equals(code)) sc = x; } catch (RuntimeException ignored) { } }
+      Scenario fsc = sc; int seat = -1;
+      LegacyRooms.Battle bt = V4Channel.battles(code.startsWith("EPIC") ? LegacyRooms.Set.EPIC : LegacyRooms.Set.V4).get(code);
+      if (bt != null) seat = bt.v4[0].equals(side) ? 0 : 1;
+      say("UESIDE offer canPlay " + (bt != null) + " seat " + seat);
+      V4Channel.fixedRoom = room;
+      OfferWindow.extra.clear();
+      OfferWindow.extra.add(() -> new OfferChannel() {   // a second place that never fills: it must be withdrawn on the v4 arrival
+        public String id() { return "stub"; } public String name() { return "Stub"; }
+        public boolean canPlay(Scenario s2, int sd) { return true; }
+        public void offer(Scenario s2, int sd, Listener l) { say("UESIDE offer stub offered"); l.opened(new Invitation(this, "stub")); }
+        public void join(Invitation i, int sd, Listener l) { }
+        public void withdraw() { say("UESIDE offer stub withdrawn"); }
+      });
+      OfferWindow[] ow = new OfferWindow[1]; int fs = seat;
+      SwingUtilities.invokeAndWait(() -> ow[0] = OfferWindow.open(gm.getPlayerWindow(), fsc, fs));
+      new Thread(() -> {   // the screen's state, said as it changes
+        String last = null;
+        for (int t = 0; t < 3000; t++) {
+          try { Thread.sleep(200); } catch (InterruptedException e) { return; }
+          OfferWindow o = ow[0]; if (o == null) break;
+          String now = "taken=" + (o.taken == null ? null : o.taken.id()) + " live=" + o.live.size() + " shown=" + o.win.isDisplayable() + " status=" + o.status.getText();
+          if (!now.equals(last)) { say("UESIDE offer " + now); last = now; }
+          if (!o.win.isDisplayable()) break;
+        }
+      }).start();
+      for (int t = 0; t < 300 && run[0] == null; t++) {
+        Thread.sleep(200);
+        if (ow[0] != null) for (OfferChannel c : ow[0].live) if (c instanceof V4Channel && ((V4Channel) c).run != null) run[0] = ((V4Channel) c).run;
+      }
+      if (run[0] == null) { say("UESIDE FAILED the v4 channel never hosted"); Runtime.getRuntime().halt(2); }
+    } else
     SwingUtilities.invokeAndWait(() -> { run[0] = V4Watch.Run.host(gm.getPlayerWindow(), new File(v4), room, side, code, null); run[0].start(); });
     say("UESIDE hosting");
     BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
