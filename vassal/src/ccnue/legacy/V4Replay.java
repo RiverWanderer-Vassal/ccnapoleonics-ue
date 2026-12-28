@@ -599,7 +599,7 @@ public final class V4Replay {
       if (e.text == null || e.step <= first.ev.step || e.step > up.ev.step + 2) continue;
       java.util.regex.Matcher m = PCHAT.matcher(e.text.trim()); if (!m.matches()) continue;
       String said = m.group(3).trim();
-      if (said.startsWith("Override agreed:")) return true;   // UE's own override, agreed by both before it was sent
+      if (said.startsWith("Override agreed:")) return true;   // UE's own override, agreed by both before it was sent (logs made before 28 Dec 2026; newer ones carry no such line)
       if (sideOf(m.group(2)) != first.side && !said.isEmpty() && !said.equals("-")) return true;
     }
     return false;
@@ -616,7 +616,7 @@ public final class V4Replay {
     }
     return false;
   }
-  /** An override the players agreed (UE's own, in a UE-made log) in this turn: its changes are their own fix. */
+  /** An override the players agreed (UE's own, in a UE-made log from before 28 Dec 2026, when it was written as a chat line) in this turn: its changes are their own fix. */
   boolean overrideAgreed() {
     if (cur == null) return false;
     for (V4Turns.Ev e : log.talk) if (e.step >= cur.from && e.step <= cur.to && e.text != null && e.text.contains("> - Override agreed:")) return true;
