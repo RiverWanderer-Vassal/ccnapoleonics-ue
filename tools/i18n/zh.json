@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0}夺取了{1}的长枪：此后如枪骑兵般重掷旗。",
  "log.flotilla": "舰队向海岸上的{0}射击：{1}。",
  "log.motherRussiaZone": "{0}：{1}的战前俄罗斯母亲掷骰：{2}。",
+ "log.motherRussiaCic": "{0}：总司令为俄罗斯母亲掷骰增加{1|other:#颗}骰子。",
+ "log.motherRussiaReroll": "{0}：俄罗斯母亲掷骰为{1}；马刀结果重掷：{2}。",
  "log.exitNoBanner": "{0}在未满编时撤离：不得胜利旗。",
  "log.withdrawalOpen": "{0}：撤退开始，撤离格已开放。",
  "log.evacOpen": "{0}：撤退已启动，到达撤离区的部队立即撤出。",

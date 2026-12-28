@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0} nimmt die Lanzen von {1}: Sie würfelt Flaggen nun wie Lanciers neu.",
  "log.flotilla": "Die Flottille feuert auf {0} an der Küste: {1}.",
  "log.motherRussiaZone": "{0}: Mütterchen-Russland-Wurf vor der Schlacht für {1}: {2}.",
+ "log.motherRussiaCic": "{0}: Der Oberbefehlshaber fügt dem Mütterchen-Russland-Wurf {1|one:# Würfel|other:# Würfel} hinzu.",
+ "log.motherRussiaReroll": "{0}: Der Mütterchen-Russland-Wurf war {1}; die Säbel-Ergebnisse werden neu geworfen: {2}.",
  "log.exitNoBanner": "{0} zieht sich mit weniger als voller Stärke zurück: kein Siegesbanner.",
  "log.withdrawalOpen": "{0}: Der Rückzug beginnt; die Ausgangsfelder sind offen.",
  "log.evacOpen": "{0}: Der Rückzug ist aktiviert; Einheiten, die die Ausgangszone erreichen, werden evakuiert.",

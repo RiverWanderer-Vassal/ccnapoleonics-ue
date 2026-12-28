@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0} neemt de lansen van {1}: zij gooit vlaggen nu opnieuw zoals lansiers.",
  "log.flotilla": "De flottielje vuurt op {0} aan de kust: {1}.",
  "log.motherRussiaZone": "{0}: Moedertje Rusland-worp voor de slag voor {1}: {2}.",
+ "log.motherRussiaCic": "{0}: de opperbevelhebber voegt {1|one:# dobbelsteen|other:# dobbelstenen} toe aan de Moeder Rusland-worp.",
+ "log.motherRussiaReroll": "{0}: de Moeder Rusland-worp was {1}; de sabelresultaten worden opnieuw geworpen: {2}.",
  "log.exitNoBanner": "{0} trekt zich terug met minder dan volle sterkte: geen overwinningsbanier.",
  "log.withdrawalOpen": "{0}: de terugtocht begint; de uitgangshexen zijn open.",
  "log.evacOpen": "{0}: de terugtocht is geactiveerd; eenheden die de uitgangszone bereiken, worden geëvacueerd.",

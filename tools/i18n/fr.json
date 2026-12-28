@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0} prend les lances de {1} : elle relance désormais les drapeaux comme des lanciers.",
  "log.flotilla": "La flottille tire sur {0} sur le rivage : {1}.",
  "log.motherRussiaZone": "{0} : jet de Mère Russie avant la bataille pour {1} : {2}.",
+ "log.motherRussiaCic": "{0} : le commandant en chef ajoute {1|one:# dé|other:# dés} au jet Mère Russie.",
+ "log.motherRussiaReroll": "{0} : le jet Mère Russie était {1} ; les résultats sabre sont relancés : {2}.",
  "log.exitNoBanner": "{0} se retire en dessous de sa pleine force : pas de bannière de victoire.",
  "log.withdrawalOpen": "{0} : le repli commence ; les hex de sortie sont ouverts.",
  "log.evacOpen": "{0} : la retraite est activée ; les unités qui atteignent la zone de sortie sont évacuées.",

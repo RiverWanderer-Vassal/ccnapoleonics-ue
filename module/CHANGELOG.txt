@@ -6,6 +6,10 @@ Next build - Community battles corrected to their battle notes (new games only)
   Assault (BH15) has three Allied units on the right nation and two more forests.
 - Lützen (BH04, 12 Days Day 5): French Line Infantry get their melee bonus only when stacked with or next to a French
   Leader, the rule Brad Hurst added in 2015 (in the battle file from 28 Dec 2026, so 0.1.522 plays it too).
+- Mother Russia as the battle notes give it: Dresden Day 2 (BH12) rolls 4 dice (it had no roll). In Bautzen Day 2
+  (BH07) the sabre results of the roll are rolled again once. In the three Borodino Grand Battles (MD09, MD10, MD11)
+  the Commander in Chief adds 2 dice to any section: with eight players (or four) he gives each one to a commander,
+  with two players they join his roll.
 - Games already begun keep the set-up they started with.
 
 Next build - Bernabotte: when to charge guns (in the module since 0.1.521)

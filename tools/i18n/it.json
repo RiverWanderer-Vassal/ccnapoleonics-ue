@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0} prende le lance di {1}: ora ritira le bandiere come i lancieri.",
  "log.flotilla": "La flottiglia spara a {0} sulla costa: {1}.",
  "log.motherRussiaZone": "{0}: tiro di Madre Russia prima della battaglia per {1}: {2}.",
+ "log.motherRussiaCic": "{0}: il Comandante in Capo aggiunge {1|one:# dado|other:# dadi} al tiro della Madre Russia.",
+ "log.motherRussiaReroll": "{0}: il tiro della Madre Russia era {1}; i risultati sciabola vengono ritirati: {2}.",
  "log.exitNoBanner": "{0} si ritira non a piena forza: nessuno Stendardo della Vittoria.",
  "log.withdrawalOpen": "{0}: inizia la ritirata; gli esagoni di uscita sono aperti.",
  "log.evacOpen": "{0}: la ritirata è attivata; le unità che raggiungono la zona di uscita sono evacuate.",

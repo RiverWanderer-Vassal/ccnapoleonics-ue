@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0} toma las lanzas de {1}: ahora repite las banderas como los lanceros.",
  "log.flotilla": "La flotilla dispara contra {0} en la costa: {1}.",
  "log.motherRussiaZone": "{0}: tirada previa de Madre Rusia para {1}: {2}.",
+ "log.motherRussiaCic": "{0}: el Comandante en Jefe añade {1|one:# dado|other:# dados} a la tirada de la Madre Rusia.",
+ "log.motherRussiaReroll": "{0}: la tirada de la Madre Rusia fue {1}; los resultados de sable se repiten: {2}.",
  "log.exitNoBanner": "{0} se retira sin estar a plena fuerza: no da estandarte de victoria.",
  "log.withdrawalOpen": "{0}: comienza la retirada; los hexágonos de salida están abiertos.",
  "log.evacOpen": "{0}: se activa la retirada; las unidades que alcanzan la zona de salida son evacuadas.",
