@@ -1,4 +1,14 @@
 0.1.521 (28 Dec 2026) - GMT boxes free to change after Twelfth Night; hand window size; fixes since 0.1.520
+- Force March: choose the section on the card, with each section's infantry count:
+  - Clicking Force March in your hand now lifts it with three section buttons along its foot, the same buttons Epic cards
+    use to choose their section (Mark, 28 Dec 2026: "I want force march to offer the section from the card itself").
+    Each button shows how many infantry Force March would order in that section (issues #160 and #161, Marc, 23 Dec 2026).
+    Pointing at a button lights those infantry on the battlefield; a click plays the card there. A section with no
+    infantry is greyed and can't be chosen. Dragging the card onto a section works too. A Counter-Attack that copies
+    Force March gets the same buttons, and in Epic, Force March's section buttons show the counts too (not on Grand
+    Battle boards, where the Corps halves decide).
+  - When the section is asked in the prompt bar instead (after Back), its buttons say the count: "Left Flank (2)",
+    "Center (4)", "Right Flank (1)".
 - First Strike: a double click on the card plays it:
   - While the First Strike button shows, a double click on the First Strike card in your hand plays it, as the button
     does (Mark, 28 Dec 2026). A single click still does nothing, so the card can't be played by accident.
