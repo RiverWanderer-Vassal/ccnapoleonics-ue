@@ -251,8 +251,12 @@ public class Fix1111Test {
       check(d.kind == Decision.Kind.ORDER_SECTION, "EPIC01: Fire and Hold's section is asked (" + d + ")");
       g.apply(new Action(Action.Type.ORDER_SECTION, "CENTER"));
       d = g.decision();
-      check(d.kind == Decision.Kind.ORDER_SECTION && d.options.contains("LEFT"), "EPIC01: the Counter-attack's section is asked, Left offered (" + d + ")");
-      g.apply(new Action(Action.Type.ORDER_SECTION, "LEFT"));
+      if (d.kind == Decision.Kind.ORDER_SECTION) {
+        check(d.options.contains("LEFT"), "EPIC01: the Counter-attack's section is asked, Left offered (" + d + ")");
+        g.apply(new Action(Action.Type.ORDER_SECTION, "LEFT")); d = g.decision();
+      }
+      if (d.kind == Decision.Kind.RESPOND && d.options.contains("PASS")) g.apply(new Action(Action.Type.RESPOND, "PASS"));   // a Tactician card in hand: offered before the orders
+      check(g.epicSec[1] == Flank.LEFT, "EPIC01: the Counter-attack is in the Left (" + java.util.Arrays.toString(g.epicSec) + ")");
       // Fire and Hold is ordered first: finish its orders to reach the Counter-attack
       for (int i = 0; i < 40 && g.epicIdx == 0; i++) {
         d = g.decision();
@@ -274,6 +278,18 @@ public class Fix1111Test {
       g.lastEpicSecs.put(Side.TOP, new Flank[] { Flank.CENTER, Flank.LEFT });
       g.epicSec[1] = Flank.RIGHT;
       check(Epic.counterCopy(g, 1) == (old ? Card.BAYONET_CHARGE : Card.ATTACK_RIGHT), "EPIC01: their Attack Left is copied by a Counter-attack on our Right, as Attack Right");
+      if (!old) {   // CA_CHOICE (Mark, 28 Dec 2026): their Scout Right Flank faces our Left and their Forward orders there too: the player chooses
+        g.lastPlayed.put(Side.TOP, Card.FORWARD); g.lastEpicCards.put(Side.TOP, new Card[] { Card.FORWARD, Card.SCOUT_RIGHT });
+        g.lastEpicSecs.put(Side.TOP, new Flank[] { Flank.CENTER, Flank.RIGHT });
+        g.epicSec[1] = Flank.LEFT;
+        java.util.List<Card> ch = Epic.counterChoices(g, 1);
+        check(ch.size() == 2 && ch.get(0) == Card.SCOUT_LEFT && ch.contains(Card.FORWARD), "EPIC01: Scout Left Flank (facing) and Forward are both offered, the facing card first (" + ch + ")");
+        Card[] keep = g.epicCopy; g.epicCopy = new Card[] { null, Card.FORWARD };
+        check(Epic.counterCopy(g, 1) == Card.FORWARD, "EPIC01: the card its player chose is copied");
+        g.epicCopy = keep;
+        g.epicSec[1] = Flank.CENTER;
+        check(Epic.counterChoices(g, 1).size() == 1, "EPIC01: in the Center only Forward can be copied: no choice is asked");
+      }
     }
     // the end of an EPIC turn records both cards and their sections
     Game g = game("EPIC01", false, 7);

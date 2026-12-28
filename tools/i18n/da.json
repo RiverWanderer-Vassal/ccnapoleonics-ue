@@ -3679,6 +3679,7 @@
  "prompt.endTurnConfirm": "{0}: din tur er færdig. Afslut den for at trække; indtil da kan ◀ Tilbage stadig tage dit sidste skridt tilbage.",
  "prompt.endTurnConfirmNoBack": "{0}: din tur er færdig. Afslut den for at trække.",
  "prompt.noBattleDice": "{0} kan ikke kæmpe mod {1}: den ville ikke slå nogen terninger ({2}).",
+ "prompt.caCopy": "{0}: vælg det kort, dit Modangreb kopierer",
  "log.onTheMove": "{0} beordrer {1} i bevægelse.",
  "log.optOtmMarch": "Valgfri regel i kraft: \"i bevægelse\"-ordrer spilles som march.",
  "opt.OTM_MARCH.tip": "Breakthrough-kortets \"i bevægelse\"-ordrer (Angrebskort 1 enhed, Sonderings- og Opklaringskort 2, hvor som helst på slagmarken) følger EPIC-reglerne for march: en enhed ved siden af fjenden kan ikke beordres, og den må ikke flytte ved siden af fjenden. Fra: som scenariet siger, flytter de normalt men må ikke kæmpe.",

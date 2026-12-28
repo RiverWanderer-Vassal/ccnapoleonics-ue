@@ -300,6 +300,7 @@ final class Epic {
       g.decision = d;
       return;
     }
+    if (askCopy(g)) return;   // CA_CHOICE: which card a Counter-attack copies, when it has a choice
     g.epicStage = 0;
     if (onePass(g)) { logPlays(g); autoFirst(g); }
     startCard(g, 0);
@@ -444,6 +445,7 @@ final class Epic {
     if (g.epicOwn != null && g.epicOwn.length > 1) { boolean x = g.epicOwn[0]; g.epicOwn[0] = g.epicOwn[1]; g.epicOwn[1] = x; }
     if (g.epicCmd != null && g.epicCmd.length > 1) { int x = g.epicCmd[0]; g.epicCmd[0] = g.epicCmd[1]; g.epicCmd[1] = x; }
     if (g.epicHalf != null && g.epicHalf.length > 1) { Integer x = g.epicHalf[0]; g.epicHalf[0] = g.epicHalf[1]; g.epicHalf[1] = x; }
+    if (g.epicCopy != null && g.epicCopy.length > 1) { Card x = g.epicCopy[0]; g.epicCopy[0] = g.epicCopy[1]; g.epicCopy[1] = x; }
     g.epicRackWasFirst = !g.epicRackWasFirst;   // (the card lines are already written)
     g.log("log.autoFirst", g.epicCards[0]);
   }
@@ -461,7 +463,51 @@ final class Epic {
    *  Scout Right Flank, an Allied Counter-attack in its Left section: Scout, as Epic v4 and Mark's "facing section,
    *  absolutely" ruling, FIX_1111B). Before: the first card that orders units in the section (Forward). */
   static final String CA_FACING = "EPIC_CA_FACING";
+  /** CA_CHOICE (new games; Mark, 28 Dec 2026, "player chooses"): when more than one of the cards the opponent played
+   *  last turn can be copied in the Counter-attack's section (the card in the facing section, a multi-section card that
+   *  orders units there), its player chooses which, once its section is known. */
+  static final String CA_CHOICE = "EPIC_CA_CHOICE";
+  /** The cards the Counter-attack at index i may copy in its section (mirrored), facing-section card first. */
+  static List<Card> counterChoices(Game g, int i) {
+    List<Card> l = new ArrayList<>();
+    if (!g.option(Game.FIX_1111)) return l;
+    Card[] oc = g.lastEpicCards.get(g.active.other()); Flank[] os = g.lastEpicSecs.get(g.active.other());
+    Flank mine = i >= 0 && g.epicSec != null && i < g.epicSec.length ? g.epicSec[i] : null;
+    if (oc == null || os == null || mine == null) return l;
+    for (int j = 0; j < oc.length; j++) if (copyable(oc[j]) && os[j] != null && facing(os[j]) == mine && !l.contains(oc[j].mirrored())) l.add(oc[j].mirrored());
+    for (int j = 0; j < oc.length; j++) {
+      if (!copyable(oc[j])) continue;
+      Card m = oc[j].mirrored();
+      if ((m.section ? m.orders(mine) != 0 : facing(os[j]) == mine) && !l.contains(m)) l.add(m);
+    }
+    return l;
+  }
+  /** CA_CHOICE: the next Counter-attack whose copy its player chooses (the decision posted), false when none is open. */
+  static boolean askCopy(Game g) {
+    if (!g.option(CA_CHOICE) || g.epicCards == null) return false;
+    for (int i = 0; i < g.epicCards.length; i++) {
+      if (g.epicCards[i] != Card.COUNTER_ATTACK || g.epicCopy != null && i < g.epicCopy.length && g.epicCopy[i] != null) continue;
+      List<Card> ch = counterChoices(g, i);
+      if (ch.size() < 2) continue;
+      g.epicStage = 9; g.epicSecIdx = i;
+      Decision d = g.dec(Kind.CHOOSE_CARD, g.active, "prompt.caCopy", g.active);
+      d.cards.addAll(ch);
+      g.decision = d;
+      return true;
+    }
+    return false;
+  }
+  static void copyPick(Game g, Action a) {
+    if (a.type != Action.Type.CHOOSE_CARD) throw g.err("err.chooseCard");
+    Card c; try { c = Card.valueOf(a.arg(0)); } catch (RuntimeException e) { throw g.err("err.chooseCard"); }
+    if (!g.decision.cards.contains(c)) throw g.err("err.chooseCard");
+    if (g.epicCopy == null || g.epicCopy.length != g.epicCards.length) g.epicCopy = new Card[g.epicCards.length];
+    g.epicCopy[g.epicSecIdx] = c;
+    g.epicStage = 0;
+    nextSection(g);
+  }
   static Card counterCopy(Game g, int i) {
+    if (g.epicCopy != null && i >= 0 && i < g.epicCopy.length && g.epicCopy[i] != null) return g.epicCopy[i];   // CA_CHOICE: as its player chose
     Card opp = g.lastPlayed.get(g.active.other());
     Card base = copyable(opp) ? opp.mirrored() : null;
     if (!g.option(Game.FIX_1111)) return base;

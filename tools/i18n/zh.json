@@ -3679,6 +3679,7 @@
  "prompt.endTurnConfirm": "{0}：你的回合行动已完成。结束回合即抽牌；在此之前，◀ 返回 仍可撤回你的上一步。",
  "prompt.endTurnConfirmNoBack": "{0}：你的回合行动已完成。结束回合即抽牌。",
  "prompt.noBattleDice": "{0}不能与{1}战斗：它没有可掷的骰子（{2}）。",
+ "prompt.caCopy": "{0}：选择你的「逆袭」所复制的卡牌",
  "log.onTheMove": "{0} 命令 {1} 行进中。",
  "log.optOtmMarch": "可选规则生效：“行进中”命令按行军进行。",
  "opt.OTM_MARCH.tip": "Breakthrough 地图的“行进中”命令（进攻卡 1 个部队，试探与侦察卡 2 个，战场任意位置）按 EPIC 行军规则进行：与敌相邻的部队不能被命令，也不能移动到与敌相邻。关闭：按剧本，正常移动但不能战斗。",

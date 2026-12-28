@@ -1397,6 +1397,7 @@ public final class V4Replay {
   boolean horizon(Turn t, Decision d) {
     Game.Phase ph = g.phase();
     if (d.kind == Decision.Kind.RESPOND && d.options.contains("END_TURN")) return !ended(t);   // the player's End Turn, once the log has it
+    if (d.kind == Decision.Kind.CHOOSE_CARD && d.msg != null && "prompt.caCopy".equals(d.msg.key)) return false;   // the card a Counter-attack copies: named as it is played
     if (ssUnnamed(t, d)) { res.waiting = "v4 Short Supply"; return true; }
     if (garrisonDue(t, d)) { res.waiting = "v4 Garrison"; return true; }
     if (ueSide != null && d.kind == Decision.Kind.SELECT_PIECE && d.msg != null && "prompt.shortSupply".equals(d.msg.key) && ssMarked(t, d) != null) return false;   // named: its owner answers next
@@ -1688,6 +1689,15 @@ public final class V4Replay {
         return null;
       }
       case CHOOSE_CARD: {   // Scout: the card the log kept (the one that came to the hand from the board)
+        if (d.msg != null && "prompt.caCopy".equals(d.msg.key)) {   // Epic: the card a Counter-attack copies, as v4 names it ("Counter-attack (Scout Right Flank)")
+          for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY && e.what != null) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?i)counter-?attack \\((.*)\\)\\s*").matcher(e.what);
+            if (!m.matches()) continue;
+            Card k = card(m.group(1)); if (k == null) continue;
+            for (Card x : new Card[] { k.mirrored(), k }) if (d.cards.contains(x)) return new Action(Action.Type.CHOOSE_CARD, x.name());
+          }
+          return new Action(Action.Type.CHOOSE_CARD, d.cards.get(0).name());   // (the facing card first, as Epic v4)
+        }
         if (d.msg != null && "prompt.scoutDiscard".equals(d.msg.key)) {   // Napoleon's Scout (Iconic): the card the log discards from the hand after the draw
           for (V4Turns.CardMove c : log.cards) if (c.step >= t.from && c.step <= t.to + 3 && c.cardType.equals("Command") && v4side(d.side).equals(V4Turns.handSide(c.fromMap)) && c.toDeck != null && c.toDeck.contains("Discard")) {
             Card k = card(c.name); if (k != null && d.cards.contains(k)) return new Action(Action.Type.CHOOSE_CARD, k.name());

@@ -3679,6 +3679,7 @@
  "prompt.endTurnConfirm": "{0}: twoja tura jest skończona. Zakończ ją, aby dobrać; do tego czasu ◀ Wstecz może jeszcze cofnąć twój ostatni krok.",
  "prompt.endTurnConfirmNoBack": "{0}: twoja tura jest skończona. Zakończ ją, aby dobrać.",
  "prompt.noBattleDice": "{0} nie może walczyć z {1}: nie rzuciłaby żadną kością ({2}).",
+ "prompt.caCopy": "{0}: wybierz kartę, którą kopiuje twój Kontratak",
  "log.onTheMove": "{0} wydaje rozkaz ruchu: {1}.",
  "log.optOtmMarch": "Obowiązuje zasada opcjonalna: rozkazy „w ruchu” rozgrywa się jako marsz.",
  "opt.OTM_MARCH.tip": "Rozkazy „w ruchu” z mapy Breakthrough (karty Ataku 1 jednostka, Rozpoznania i Zwiadu 2, w dowolnym miejscu pola bitwy) podlegają zasadom marszu z EPIC: jednostce obok wroga nie można wydać rozkazu i nie może ona wejść obok wroga. Wyłączone: zgodnie ze scenariuszem ruszają się normalnie, ale nie mogą walczyć.",

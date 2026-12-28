@@ -17,9 +17,10 @@ Next build - Playing a v4 opponent: Back and First Strike
   Tactician card played before the orders (Short Supply) is read at once, its Target counter not taken for an attack;
   your own Garrison markers stay matched in v4 after a reading; a Tactician card you drew is no longer taken away
   when v4 shows its draw a moment late.
-- Epic, new games: a Counter-attack copies the card the opponent played in the section facing it before a
-  multi-section card that only orders units there (Forward beside Scout Right Flank: the Scout), as Epic v4 does and
-  as Mark's "facing section" ruling has it.
+- Epic, new games: when more than one of the cards the opponent played could be copied by your Counter-attack in its
+  section (the card in the facing section, or a multi-section card that orders units there, such as Forward beside
+  Scout Right Flank), you choose which, once its section is set; the facing card is offered first (Mark, 28 Dec 2026).
+  Against a v4 opponent, the copy v4 names when it plays its Counter-attack is the one taken.
 
 Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
 - The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be

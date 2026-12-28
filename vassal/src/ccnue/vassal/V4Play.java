@@ -1260,7 +1260,7 @@ public class V4Play {
    *  nation's Garrison marker from v4's Markers palette there. */
   void garrison(Piece u, Hex at) throws Exception {
     Piece gar = null;
-    for (Piece q : g.pieces()) if (!q.gone && at.equals(q.hex) && q.type != null && q.type.is(Types.Trait.GARRISON) && !v4.containsKey(q.id)) gar = q;
+    for (Piece q : g.pieces()) if (!q.gone && at.equals(q.hex) && q.type != null && q.type.is(Types.Trait.GARRISON) && (!v4.containsKey(q.id) || byId(v4.get(q.id)) == null)) gar = q;   // (a v4 marker taken back by a Back leaves its id behind)
     if (u == null || gar == null || v4.get(u.id) == null) {
       StringBuilder at2 = new StringBuilder(); for (Piece q : g.pieces()) if (at.equals(q.hex)) at2.append(" #" + q.id + (q.gone ? " gone" : "") + (q.type == null ? "" : " " + q.type.code) + (v4.containsKey(q.id) ? " mapped@" + shownHex.get(q.id) : ""));
       problem("a Garrison v4 cannot place (no unit or Garrison): unit " + (u == null ? "none" : "#" + u.id + (v4.get(u.id) == null ? " unmapped" : "")) + ", at " + at + ":" + at2);
@@ -1355,7 +1355,7 @@ public class V4Play {
   Card turnCard;   // the Command card played this turn
   /** The two cards of a Scout's choice, while it is open (taken before the step that answers it). */
   List<Card> scoutPair;
-  List<Card> scoutPair() { Decision d = g.decision(); return d != null && d.kind == Decision.Kind.CHOOSE_CARD && d.cards.size() == 2 ? new ArrayList<>(d.cards) : null; }
+  List<Card> scoutPair() { Decision d = g.decision(); return d != null && d.kind == Decision.Kind.CHOOSE_CARD && d.cards.size() == 2 && !(d.msg != null && "prompt.caCopy".equals(d.msg.key)) ? new ArrayList<>(d.cards) : null; }
   static List<Card> minus(List<Card> a, List<Card> b) { List<Card> l = new ArrayList<>(a); for (Card c : b) l.remove(c); return l; }
 
   /** The turn's end: v4's End Turn buttons, drawing the cards the UE game drew (Scout: two to the table, one kept; Élan:

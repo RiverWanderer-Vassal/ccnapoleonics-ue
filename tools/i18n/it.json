@@ -3679,6 +3679,7 @@
  "prompt.endTurnConfirm": "{0}: il tuo turno è finito. Terminalo per pescare; fino ad allora ◀ Indietro può ancora annullare il tuo ultimo passo.",
  "prompt.endTurnConfirmNoBack": "{0}: il tuo turno è finito. Terminalo per pescare.",
  "prompt.noBattleDice": "{0} non può combattere contro {1}: non tirerebbe alcun dado ({2}).",
+ "prompt.caCopy": "{0}: scegli la carta che il tuo Contrattacco copia",
  "log.onTheMove": "{0} attiva {1} in movimento.",
  "log.optOtmMarch": "Regola opzionale in vigore: gli ordini «in movimento» si giocano come Marce.",
  "opt.OTM_MARCH.tip": "Gli ordini «in movimento» della mappa Breakthrough (carte Attacco 1 unità, Sondaggio e Ricognizione 2, ovunque sul campo) seguono le regole EPIC della Marcia: un'unità adiacente al nemico non può essere attivata e non può muovere adiacente al nemico. Disattivata: come dice lo scenario, muovono normalmente ma non possono combattere.",

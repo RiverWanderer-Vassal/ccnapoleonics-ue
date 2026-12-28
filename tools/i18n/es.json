@@ -3679,6 +3679,7 @@
  "prompt.endTurnConfirm": "{0}: tu turno ha terminado. Termínalo para robar; hasta entonces ◀ Atrás aún puede deshacer tu último paso.",
  "prompt.endTurnConfirmNoBack": "{0}: tu turno ha terminado. Termínalo para robar.",
  "prompt.noBattleDice": "{0} no puede combatir contra {1}: no tiraría ningún dado ({2}).",
+ "prompt.caCopy": "{0}: elige la carta que copia tu Contraataque",
  "log.onTheMove": "{0} ordena {1} en movimiento.",
  "log.optOtmMarch": "Regla opcional en vigor: las órdenes «en movimiento» se juegan como Marchas.",
  "opt.OTM_MARCH.tip": "Las órdenes «en movimiento» del mapa Breakthrough (cartas de Ataque 1 unidad, de Sondeo y Exploración 2, en cualquier parte del campo) siguen las reglas de Marcha de EPIC: una unidad adyacente al enemigo no puede recibir orden, ni puede mover adyacente a él. Desactivada: como dice el escenario, mueven con normalidad pero no pueden combatir.",
