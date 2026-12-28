@@ -344,6 +344,8 @@ public final class GamePanel extends JPanel {
   /** The flash is a refusal or warning (⚠), not a confirmation ({@link #note}). */
   boolean flashWarn = true;
   int fsRolledAt = -1; boolean fsPlay;
+  /** The last click on the hand played First Strike: its double click's second click does nothing. */
+  boolean fsClicked;
 
   static final Color PARCH = new Color(0xf3ecd6), DARK = new Color(0x2f3b2a), GOLD = new Color(0xd9a520);
   /** The Courier Rack's colours: the dark C&C Napoleonics blue and the gold-yellow of its script. */
@@ -4823,6 +4825,8 @@ public final class GamePanel extends JPanel {
           Magnifier.hide();
           if (detachRect != null && detachRect.contains(e.getPoint()) && (role == 4 || handDetach())) { (role == 4 ? rackWin : handWin).open(); placeHands(); return; }
           Game g = c.game(); if (g == null) return; Decision d = g.decision();
+          if (e.getClickCount() == 1) fsClicked = false;
+          else if (fsClicked) return;   // the second click of a double click that played First Strike: nothing more
           int sb = secAt(e.getPoint());
           if (sb >= 0 && selectedCard != null && d != null && (d.kind == Kind.PLAY_CARD || d.kind == Kind.CHOOSE_CARD) && c.canAct(d.side)) {   // a section button: played there
             Card cd = selectedCard; Board.Flank f = (Board.Flank) secButtons.get(sb)[1];
@@ -4871,10 +4875,10 @@ public final class GamePanel extends JPanel {
             dragTac = tacs.get(i); if (inPlaceClick(g, d, tacs.get(i))) return; playTactician(d, tacs.get(i)); return;
           }
           Card cd = cards.get(i);
-          // First Strike: while its button shows, a double click on the card in the hand plays it, as the button does
-          // (Mark, 28 Dec 2026: "when FS button shows, a double click on the FS card should play it")
-          if (cd == Card.FIRST_STRIKE && !onRack.get(i) && e.getClickCount() >= 2 && SwingUtilities.isLeftMouseButton(e) && firstStrikeButtonShows(g, d, handSide())) {
-            act(new Action(Action.Type.RESPOND, "FIRST_STRIKE")); return;
+          // First Strike: while its button shows, one click on the card in the hand plays it, as the button does, like a
+          // Tactician card (Mark, 28 Dec 2026: "perhaps FS should be a single click"; before, a double click, PR 281)
+          if (cd == Card.FIRST_STRIKE && !onRack.get(i) && e.getClickCount() == 1 && SwingUtilities.isLeftMouseButton(e) && firstStrikeButtonShows(g, d, handSide())) {
+            fsClicked = true; act(new Action(Action.Type.RESPOND, "FIRST_STRIKE")); return;
           }
           if (!onRack.get(i) && d.kind == Kind.PLAY_CARD && d.side == handSide()) {
             int k = handPos.get(i);

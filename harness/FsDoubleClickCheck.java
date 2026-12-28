@@ -10,8 +10,8 @@ import java.awt.event.MouseEvent;
 import java.util.*;
 import javax.swing.*;
 
-/** First Strike: while its button shows, a double click on the First Strike card in the hand plays it (Mark, 28 Dec 2026:
- *  "when FS button shows, a double click on the FS card should play it"; PR 281). A single click does not.
+/** First Strike: while its button shows, one click on the First Strike card in the hand plays it (Mark, 28 Dec 2026:
+ *  "perhaps FS should be a single click"; a double click from PR 281 before). A double click's second click does nothing more.
  *  xvfb-run -a java -Dccnue.art=art -cp "build/mod:$V/*" ccnue.ui.FsDoubleClickCheck */
 public final class FsDoubleClickCheck {
   static int fails, checks;
@@ -50,9 +50,10 @@ public final class FsDoubleClickCheck {
         Rectangle r = bar.rects.get(idx); Point p = new Point((int) r.getCenterX(), (int) r.getCenterY());
         s.panel.slotGuardUntil = 0;
         for (java.awt.event.MouseListener ml : bar.getMouseListeners()) ml.mousePressed(new MouseEvent(bar, MouseEvent.MOUSE_PRESSED, System.currentTimeMillis(), MouseEvent.BUTTON1_DOWN_MASK, p.x, p.y, 1, false, MouseEvent.BUTTON1));
-        check(fg.decision() != null && fg.decision().options.contains("FIRST_STRIKE") && fg.encodedHistory().size() == before, "a single click does not play it");
+        int after = fg.encodedHistory().size();
+        check(after > before && !fg.hand(fs).contains(Card.FIRST_STRIKE), "a single click plays First Strike");
         for (java.awt.event.MouseListener ml : bar.getMouseListeners()) ml.mousePressed(new MouseEvent(bar, MouseEvent.MOUSE_PRESSED, System.currentTimeMillis(), MouseEvent.BUTTON1_DOWN_MASK, p.x, p.y, 2, false, MouseEvent.BUTTON1));
-        check(fg.encodedHistory().size() > before && !fg.hand(fs).contains(Card.FIRST_STRIKE), "a double click plays First Strike");
+        check(fg.encodedHistory().size() == after, "the second click of a double click does nothing more");
       } catch (Exception e) { e.printStackTrace(); fails++; }
     });
     finish();
