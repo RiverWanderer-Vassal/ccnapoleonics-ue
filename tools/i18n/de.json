@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "Warte auf einen Gegner…",
  "ui.offer.none": "Kein Ort, um diese Schlacht anzubieten: v4-Räume brauchen das klassische v4-Modul (Epic v4 für Epic-Schlachten) mit einer Aufstellung dieser Schlacht",
  "ui.offer.withdraw": "Angebot zurückziehen",
- "ui.offer.close": "Schließen"
+ "ui.offer.close": "Schließen",
+ "ui.diceTray.title": "Würfelschale",
+ "ui.diceTray.none": "Noch nicht gewürfelt. Der nächste Wurf erscheint hier und bleibt bis zum folgenden."
 }

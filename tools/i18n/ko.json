@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "상대를 기다리는 중…",
  "ui.offer.none": "이 전투를 제안할 곳이 없습니다. v4 방에는 이 전투의 배치가 있는 클래식 v4 모듈(Epic 전투는 Epic v4)이 필요합니다",
  "ui.offer.withdraw": "제안 철회",
- "ui.offer.close": "닫기"
+ "ui.offer.close": "닫기",
+ "ui.diceTray.title": "주사위 트레이",
+ "ui.diceTray.none": "아직 굴린 주사위가 없습니다. 다음 굴림이 여기에 표시되고 그다음 굴림까지 남습니다."
 }

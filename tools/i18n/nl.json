@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "Wachten op een tegenstander…",
  "ui.offer.none": "Nergens om deze slag aan te bieden: v4-kamers hebben de klassieke v4-module nodig (Epic v4 voor Epic-slagen) met een opstelling van deze slag",
  "ui.offer.withdraw": "Aanbod intrekken",
- "ui.offer.close": "Sluiten"
+ "ui.offer.close": "Sluiten",
+ "ui.diceTray.title": "Dobbelbak",
+ "ui.diceTray.none": "Nog niet gegooid. De volgende worp verschijnt hier en blijft tot de worp daarna."
 }

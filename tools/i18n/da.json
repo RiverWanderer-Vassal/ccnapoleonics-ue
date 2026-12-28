@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "Venter på en modstander…",
  "ui.offer.none": "Intet sted at tilbyde dette slag: v4-rum kræver det klassiske v4-modul (Epic v4 til Epic-slag) med en opstilling af dette slag",
  "ui.offer.withdraw": "Træk tilbuddet tilbage",
- "ui.offer.close": "Luk"
+ "ui.offer.close": "Luk",
+ "ui.diceTray.title": "Terningbakke",
+ "ui.diceTray.none": "Ingen terninger slået endnu. Næste slag vises her og bliver, til det næste kommer."
 }

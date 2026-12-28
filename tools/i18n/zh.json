@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "正在等待对手…",
  "ui.offer.none": "无处发布这场战役：v4 房间需要经典 v4 模组（Epic 战役需要 Epic v4），且其中有这场战役的布置",
  "ui.offer.withdraw": "撤回邀请",
- "ui.offer.close": "关闭"
+ "ui.offer.close": "关闭",
+ "ui.diceTray.title": "骰盘",
+ "ui.diceTray.none": "尚未掷骰。下一次掷骰会显示在这里，并保留到再下一次。"
 }

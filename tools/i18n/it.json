@@ -4915,5 +4915,7 @@
  "ui.offer.waiting": "In attesa di un avversario…",
  "ui.offer.none": "Nessun luogo dove offrire questa battaglia: le stanze v4 richiedono il modulo v4 classico (Epic v4 per le battaglie Epic) con uno schieramento di questa battaglia",
  "ui.offer.withdraw": "Ritira offerta",
- "ui.offer.close": "Chiudi"
+ "ui.offer.close": "Chiudi",
+ "ui.diceTray.title": "Vassoio dei dadi",
+ "ui.diceTray.none": "Nessun dado ancora tirato. Il prossimo tiro compare qui e resta fino a quello dopo."
 }
