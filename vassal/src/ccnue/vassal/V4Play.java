@@ -93,6 +93,7 @@ public class V4Play {
   void run() throws Exception {
     readUe();
     startVassal();
+    noClocks();
     loadSetup();
     seats();
     nameTags();
@@ -334,6 +335,42 @@ public class V4Play {
     if (os.contains("win")) { String ad = System.getenv("APPDATA"); return new File(ad != null ? ad : home, "VASSAL/prefs"); }
     return new File(home, ".VASSAL/prefs");
   }
+
+  /**
+   * No game clocks in an exported log (Mark, 28 Dec 2026: "There is no point in displaying time in v4/v5 vlog"): v4's
+   * Game Clocks would time the hidden replay itself, a few seconds a turn, and show them to whoever opens the log. Its
+   * own setting "Game Clocks ON [Startup Default]" (prefClocksOn, read when the set-up starts) is turned off in this
+   * Player's own settings, as a player who doesn't want clocks does, so v4 never shows or starts them.
+   */
+  void noClocks() throws Exception {
+    onEdt(() -> { gm.getPrefs().setValue("prefClocksOn", Boolean.FALSE); return null; });
+  }
+
+  /** Iron Will counters spent (flags ignored beyond the free ones, Blücher's No Quarter): v4's Iron Will Store plays
+   *  one with its "Play Counter" (Ctrl+P, while the fight's Attacker and Target are down), which takes one from the store,
+   *  lays the counter on the fight's hex and reports it in the chat, and the counter is then discarded (Ctrl+D), as v4's
+   *  players click it away. The same in Epic v4. */
+  void ironWill(Side s, int n) throws Exception {
+    if (bridgeSide != null && s != bridgeSide) return;   // the v4 player spends their own
+    as(s);
+    for (int k = 0; k < n; k++) {
+      GamePiece store = (GamePiece) onEdt(() -> {
+        for (GamePiece st : pieces(map(MAIN))) if ("Iron Will Store".equals(name(st)) && v4side.get(s).equals(String.valueOf(st.getProperty("Side")))) {
+          int left; try { left = Integer.parseInt(String.valueOf(st.getProperty("stockCnt")).trim()); } catch (NumberFormatException e) { left = 1; }
+          if (left > 0) return st;
+        }
+        return null;
+      });
+      if (store == null) { problem(v4side.get(s) + " spent an Iron Will counter but v4 has none left in its store"); return; }
+      Set<String> before = new HashSet<>(); onEdt(() -> { for (GamePiece p : pieces(map(MAIN))) before.add(p.getId()); return null; });
+      stroke(store, 80, 130); waitQuiet(300);
+      GamePiece played = (GamePiece) onEdt(() -> { GamePiece f = null; for (GamePiece p : pieces(map(MAIN))) if (!before.contains(p.getId()) && name(p).startsWith("Iron Will")) f = p; return f; });
+      debug("iron will: store " + store.getProperty("stockCnt") + " -> " + (played == null ? "nothing" : "counter at " + played.getPosition()));
+      if (played == null) { problem("v4's Iron Will Store would not play a counter (" + describeKeys(store) + ")"); return; }
+      stroke(played, 68, 195); waitQuiet(300);
+    }
+  }
+  void stroke(GamePiece p, int code, int mods) throws Exception { onEdt(() -> { send(p.keyEvent(KeyStroke.getKeyStroke(code, mods))); return null; }); }
 
   /** The scenario's own set-up, from v4's New Game menu. */
   void loadSetup() throws Exception {
@@ -915,6 +952,8 @@ public class V4Play {
         else if (m.key.equals("log.leaderOff")) leaderOff(piece(m.args[0]));
         else if (m.key.equals("log.garrisonRelieved")) relieved((Hex) m.args[1]);
         else if (m.key.equals("log.timelineRoll") && m.args.length > 2 && m.args[2] instanceof Number) timeline((Side) m.args[0], ((Number) m.args[2]).intValue());
+        else if (m.key.equals("log.ironWill") && m.args.length > 1 && m.args[0] instanceof Side && m.args[1] instanceof Number) ironWill((Side) m.args[0], ((Number) m.args[1]).intValue());
+        else if (m.key.equals("log.noQuarter") && m.args.length > 0 && m.args[0] instanceof Side) ironWill((Side) m.args[0], 1);
         else otherMsg(m);
       }
       for (; rollSeen < g.rolls.size(); rollSeen++) roll(g.rolls.get(rollSeen));   // a roll without a log line
