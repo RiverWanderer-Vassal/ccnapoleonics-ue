@@ -5,6 +5,9 @@ Next build - Offer a battle to v4 players
   battle goes up on every place ticked there (now: a room for v4 players on the Vassal server), the first opponent to
   arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
   remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
+Next build - The buttons go while a secure roll is on its way
+- When your step waits for the dice service or your opponent's computer to make the roll, the prompt says so and its
+  buttons go at once, so nothing can be pressed twice (Mark, 28 Dec 2026). They come back if the roll can't be made.
 
 Next build - Force March: choose the section on the card, with each section's infantry count
 - Clicking Force March in your hand now lifts it with three section buttons along its foot, the same buttons Epic cards
