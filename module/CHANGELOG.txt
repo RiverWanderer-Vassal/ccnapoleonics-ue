@@ -1,3 +1,8 @@
+Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
+- The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
+  changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
+  unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
+
 Next build - The hand window keeps the size you give it
 - A detached hand window you had resized came back at its smallest size the next time it opened (#ccnue, Marc): the
   fit that trims a new window to its cards had shrunk it and saved that size over yours. Now a window you have resized
@@ -8,11 +13,6 @@ Next build - v4 logs: no override comments
 - The v4 log of a game (Tools > Make a v4 log of a game, and the automatic _v4 log) is now clean: an override both
   players agreed no longer writes an "Override agreed: <reason>" chat line into it; its changes show only as the
   pieces' own moves (Mark, 28 Dec 2026). v4 logs made before still read as they did.
-
-Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
-- The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
-  changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
-  unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
 
 Next build - Grand Battles first edition: Corps Commander hand limit (Community rule)
 - The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
