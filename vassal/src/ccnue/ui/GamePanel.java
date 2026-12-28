@@ -2334,7 +2334,26 @@ public final class GamePanel extends JPanel {
           Board.Flank f = dropSection.remove((Card) d.msg.args[1]);
           if (f != null && d.options.contains(f.name())) { SwingUtilities.invokeLater(() -> { Decision n = c.game().decision(); if (n == d) act(new Action(Action.Type.ORDER_SECTION, f.name())); }); }
         }
-        for (String o : d.options) button(o.startsWith("HALF:") ? capital(I18n.t("gb.half." + o.substring(5))) : I18n.t("ui.panel.section." + o), () -> act(new Action(Action.Type.ORDER_SECTION, o)), false);
+        boolean fmAsk = d.msg != null && "prompt.forceMarch".equals(d.msg.key);
+        if (mine && fmAsk && marchPick != null) {   // the section chosen on the card as it was played (outside Epic)
+          Board.Flank f = (Board.Flank) marchPick[0]; boolean now = marchPick[1].equals(g.turnNumber()); marchPick = null;
+          if (now && d.options.contains(f.name())) { SwingUtilities.invokeLater(() -> { Decision n = c.game().decision(); if (n == d) act(new Action(Action.Type.ORDER_SECTION, f.name())); }); }
+        }
+        for (String o : d.options) {
+          String lb = o.startsWith("HALF:") ? capital(I18n.t("gb.half." + o.substring(5))) : I18n.t("ui.panel.section." + o);
+          List<Piece> fm = null;
+          if (fmAsk && d.side != null) try { fm = g.forceMarchUnits(d.side, Board.Flank.valueOf(o)); } catch (IllegalArgumentException ex) { fm = null; }
+          if (fm != null) lb = I18n.t("ui.panel.sectionCount", lb, fm.size());   // Marc, 23 Dec 2026: "Left (2) Center (4) Right (1)"
+          JButton b = button(lb, () -> act(new Action(Action.Type.ORDER_SECTION, o)), false);
+          if (fm != null) {
+            if (fm.isEmpty() && mine) b.setEnabled(false);
+            List<Hex> hx = new ArrayList<>(); for (Piece p : fm) hx.add(p.hex);
+            b.addMouseListener(new MouseAdapter() {
+              @Override public void mouseEntered(MouseEvent e) { board.lightMarch(hx); }
+              @Override public void mouseExited(MouseEvent e) { board.lightMarch(null); }
+            });
+          }
+        }
         break;
       case MOVE: {
         if (board.selected != null) promptText.setText(I18n.t("ui.panel.moveHint", text, I18n.piece(g, g.piece(board.selected))));
@@ -4727,11 +4746,13 @@ public final class GamePanel extends JPanel {
       MouseAdapter zoom = new MouseAdapter() {
         @Override public void mouseMoved(MouseEvent e) {
           int sb = secAt(e.getPoint());
-          if (sb != secHover) { secHover = sb; repaint(); }
+          if (sb != secHover) { secHover = sb; repaint(); lightMarch(sb); }
           if (sb >= 0) {   // a section button: its section's name, no zoom over it
             Magnifier.hide();
-            Card sc = selectedCard;
-            setToolTipText(sc == null ? null : I18n.t("ui.hand.playIn", I18n.text().card(sc), I18n.t("ui.panel.section." + ((Board.Flank) secButtons.get(sb)[1]).name())));
+            Card sc = selectedCard; Board.Flank sf = (Board.Flank) secButtons.get(sb)[1]; int cnt = (Integer) secButtons.get(sb)[2];
+            String sec = I18n.t("ui.panel.section." + sf.name());
+            setToolTipText(sc == null ? null : cnt < 0 ? I18n.t("ui.hand.playIn", I18n.text().card(sc), sec)
+              : cnt == 0 ? I18n.t("ui.hand.marchNone", I18n.text().card(sc), sec) : I18n.t("ui.hand.marchIn", I18n.text().card(sc), sec, cnt));
             return;
           } else if (role != 3 && role != 4) setToolTipText(null);
           int hi = hit(e.getPoint());   // a Tactician card's "?": how to play it in the module, whatever the zoom setting
@@ -4761,7 +4782,7 @@ public final class GamePanel extends JPanel {
           Rectangle r = rects.get(i); Point p = new Point(r.x, r.y); SwingUtilities.convertPointToScreen(p, HandBar.this);
           Magnifier.show(HandBar.this, key, Magnifier.card(im, zw), zoomAt(p, r));
         }
-        @Override public void mouseExited(MouseEvent e) { Magnifier.hide(); }
+        @Override public void mouseExited(MouseEvent e) { Magnifier.hide(); if (secHover >= 0) { secHover = -1; repaint(); } lightMarch(-1); }
       };
       addMouseMotionListener(zoom); addMouseListener(zoom);
       // a card dragged out of the hand follows the pointer (Mark, 20 Nov 2026, Lesson 2: "doesn't allow card to be dragged
@@ -4784,14 +4805,16 @@ public final class GamePanel extends JPanel {
           int sb = secAt(e.getPoint());
           if (sb >= 0 && selectedCard != null && d != null && (d.kind == Kind.PLAY_CARD || d.kind == Kind.CHOOSE_CARD) && c.canAct(d.side)) {   // a section button: played there
             Card cd = selectedCard; Board.Flank f = (Board.Flank) secButtons.get(sb)[1];
+            if ((Integer) secButtons.get(sb)[2] == 0) { Toolkit.getDefaultToolkit().beep(); return; }   // Force March: no infantry there (as v5)
             boolean fromRack = selectedPos < 0;
-            selectedCard = null; selectedPos = -1; secHover = -1; secButtons.clear();
+            selectedCard = null; selectedPos = -1; secHover = -1; secButtons.clear(); lightMarch(-1);
             if (g.epicOnePass()) {   // EPIC_ONEPASS (Mark, Epic Medellín, 17 Dec 2026): the section goes with the card, one step
               if (d.kind == Kind.PLAY_CARD) act(fromRack ? new Action(Action.Type.PLAY_CARD, cd.name(), "RACK", "SEC:" + f.name()) : new Action(Action.Type.PLAY_CARD, cd.name(), "SEC:" + f.name()));
               else act(new Action(Action.Type.CHOOSE_CARD, cd.name(), "SEC:" + f.name()));
               return;
             }
-            dropSection.put(cd, f);   // answered when the section is asked (at once for a single card, after the second card otherwise)
+            if (!g.board.isEpic()) marchPick = new Object[] { f, g.turnNumber() };   // Force March: answered when its section is asked
+            else dropSection.put(cd, f);   // answered when the section is asked (at once for a single card, after the second card otherwise)
             act(new Action(d.kind == Kind.PLAY_CARD ? Action.Type.PLAY_CARD : Action.Type.CHOOSE_CARD, cd.name()));
             return;
           }
@@ -4880,6 +4903,12 @@ public final class GamePanel extends JPanel {
           if (cd.section) {   // a Section card: dropped on (one of) its own sections
             boolean fits = false; for (Board.Flank f : fl) if (cd.orders(f) != 0) fits = true;
             if (!fits) { flash(I18n.t("ui.panel.dropWrongSection", I18n.text().card(cd))); return; }
+          } else if (fl.size() == 1 && !g.board.isEpic()) {   // Force March dropped on a section: marches there (none there: refused)
+            Board.Flank f = fl.iterator().next();
+            if (marches(g, cd)) {
+              if (g.forceMarchUnits(d.side, f).isEmpty()) { flash(I18n.t("ui.hand.marchNone", I18n.text().card(cd), I18n.t("ui.panel.section." + f.name()))); return; }
+              marchPick = new Object[] { f, g.turnNumber() };
+            }
           } else if (fl.size() == 1) dropSection.put(cd, fl.iterator().next());   // a Tactic card: its section (EPIC)
           selectedCard = null; selectedPos = -1;
           if (!rack && d.kind == Kind.PLAY_CARD && d.side == handSide() && d.cards.contains(cd)) act(new Action(Action.Type.PLAY_CARD, cd.name()));
@@ -4968,6 +4997,8 @@ public final class GamePanel extends JPanel {
         List<Board.Flank> l = g.epicSectionChoices(cd);
         return l.size() >= 2 ? l : Collections.<Board.Flank>emptyList();
       }
+      if (cd != null && d != null && c.canAct(d.side) && d.kind == Kind.PLAY_CARD && d.cards.contains(cd) && !g.board.isEpic())   // Force March: its section on the card too
+        return marches(g, cd) ? Arrays.asList(Board.Flank.values()) : Collections.<Board.Flank>emptyList();
       if (cd == null || d == null || !c.canAct(d.side) || !d.cards.contains(cd) || !g.board.isEpic() || cd.section || cd.isTakeCommand()) return Collections.emptyList();
       boolean first = d.kind == Kind.PLAY_CARD, second = d.kind == Kind.CHOOSE_CARD && d.msg != null && "prompt.rackCard".equals(d.msg.key);
       if (!first && !second) return Collections.emptyList();
@@ -4992,6 +5023,35 @@ public final class GamePanel extends JPanel {
       return secCache;
     }
     List<String> secKey; List<Board.Flank> secCache = Collections.emptyList();
+    /** Outside Epic: does playing this card ask for a Force March section (Force March itself, a Counter-Attack that copies
+     *  it)? Its section is then chosen on the card as it is played, as in Epic (core standard "Playing a card from the
+     *  hand"; Mark, 28 Dec 2026: "I want force march to offer the section from the card itself"). Force March itself
+     *  always is, when the side has infantry, so no answer the opponent might give first (a Guerrilla roll) shows. */
+    boolean marches(Game g, Card cd) {
+      Decision d = g.decision(); if (d == null) return false;
+      if (cd == Card.FORCE_MARCH) { for (Board.Flank f : Board.Flank.values()) if (!g.forceMarchUnits(d.side, f).isEmpty()) return true; return false; }
+      if (cd != Card.COUNTER_ATTACK) return false;
+      List<String> key = Arrays.asList(String.valueOf(g.historySize()), cd.name());
+      if (key.equals(marchKey)) return marchCache;
+      boolean m = false;
+      try {
+        Decision nd = g.tryOn(Collections.singletonList(new Action(Action.Type.PLAY_CARD, cd.name()))).decision();
+        m = nd != null && nd.kind == Kind.ORDER_SECTION && nd.side == d.side && nd.msg != null && "prompt.forceMarch".equals(nd.msg.key);
+      } catch (RuntimeException ex) { m = false; }
+      marchKey = key; marchCache = m;
+      return m;
+    }
+    List<String> marchKey; boolean marchCache;
+    /** The infantry the lifted card would march in each section (Left, Center, Right), or null when its buttons carry no
+     *  count: a card that is not Force March, or an Epic battle on a Grand Battle board (its Corps halves and two boards
+     *  decide later). Marc, 23 Dec 2026: "Left (2) Center (4) Right (1)". */
+    int[] marchCounts(Game g, Card cd) {
+      Decision d = g.decision(); if (cd == null || d == null || d.side == null) return null;
+      boolean fm = g.board.isEpic() ? cd == Card.FORCE_MARCH && !g.board.isGrand() : marches(g, cd);
+      if (!fm) return null;
+      int[] n = new int[3]; for (Board.Flank f : Board.Flank.values()) n[f.ordinal()] = g.forceMarchUnits(d.side, f).size();
+      return n;
+    }
     /** The buttons straddle the lifted card's foot, half on it and half below, one for each section, drawn as the Epic
      *  cards' section icon (core SectionIcon); the hover gives the section's name. */
     void paintSectionButtons(Graphics2D gr, Game g) {
@@ -5001,15 +5061,49 @@ public final class GamePanel extends JPanel {
       Rectangle r = null;
       for (int i = 0; i < rects.size(); i++) if (cards.get(i) == selectedCard && (onRack.get(i) ? selectedPos < 0 : selectedPos < 0 || handPos.get(i) == selectedPos)) r = rects.get(i);
       if (r == null) return;
-      int n = ch.size(), gap = 3, bh = Math.max(22, Math.min(30, r.width / 3)), bw = Math.max(20, Math.min(44, (getWidth() - 8 - gap * (n - 1)) / n));
+      int[] counts = marchCounts(g, selectedCard);
+      int n = ch.size(), gap = counts == null ? 3 : 6, bh = Math.max(22, Math.min(30, r.width / 3)), bw = Math.max(20, Math.min(44, (getWidth() - 8 - gap * (n - 1)) / n));
+      int nh = counts == null ? 0 : Math.max(13, bh * 3 / 5);   // a count: a line under the icon, in the button
       int rowW = n * bw + gap * (n - 1), x = Math.max(4, Math.min(r.x + (r.width - rowW) / 2, getWidth() - rowW - 4));
-      int y = Math.min(r.y + r.height - bh / 2, getHeight() - bh - 2);
+      int y = Math.min(r.y + r.height - bh / 2, getHeight() - bh - nh - 2);
       for (int k = 0; k < n; k++) {
-        Rectangle b = new Rectangle(x + k * (bw + gap), y, bw, bh);
+        Rectangle b = new Rectangle(x + k * (bw + gap), y, bw, bh + nh);
         Board.Flank f = ch.get(k);
-        ccue.ui.SectionIcon.button(gr, b, f == Board.Flank.LEFT ? "L" : f == Board.Flank.CENTER ? "C" : "R", false, false, k == secHover);
-        secButtons.add(new Object[] { b, f });
+        int cnt = counts == null ? -1 : counts[f.ordinal()];
+        String lit = f == Board.Flank.LEFT ? "L" : f == Board.Flank.CENTER ? "C" : "R";
+        if (cnt < 0) ccue.ui.SectionIcon.button(gr, b, lit, false, false, k == secHover);
+        else countButton(gr, b, bh, lit, cnt, k == secHover && cnt != 0);
+        secButtons.add(new Object[] { b, f, cnt });
       }
+    }
+    /** A section button with a count under its icon (Force March: the infantry it marches there; Marc, 23 Dec 2026:
+     *  "Left (2) Center (4) Right (1)"): core SectionIcon's face and icon in the top {@code ih}, the figure under it; a
+     *  section with none is greyed and pale. Core candidate: SectionIcon.button with a count (docs/seeding.md). */
+    void countButton(Graphics2D g0, Rectangle b, int ih, String lit, int n, boolean hover) {
+      Graphics2D g = (Graphics2D) g0.create();
+      g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+      g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+      boolean none = n == 0;
+      java.awt.geom.RoundRectangle2D rr = new java.awt.geom.RoundRectangle2D.Double(b.x, b.y, b.width, b.height, 8, 8);
+      g.setColor(new Color(0, 0, 0, 110)); g.fill(new java.awt.geom.RoundRectangle2D.Double(b.x + 1, b.y + 2, b.width, b.height, 8, 8));
+      g.setColor(hover ? new Color(0xfff6dc) : none ? new Color(0xe4d9bd) : ccue.ui.SectionIcon.FACE); g.fill(rr);
+      g.setColor(hover ? new Color(0xd4af37) : ccue.ui.SectionIcon.EDGE); g.setStroke(new BasicStroke(hover ? 2.2f : 1.4f)); g.draw(rr);
+      ccue.ui.SectionIcon.paint(g, new Rectangle(b.x + 2, b.y + 2, b.width - 4, ih - 4), lit, false, none ? new Color(0x9a8a6a) : ccue.ui.SectionIcon.ON, ccue.ui.SectionIcon.PALE);
+      String t = Integer.toString(n);
+      int fh = b.height - ih;
+      g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, Math.max(11, Math.round(fh * 0.95f))));
+      FontMetrics fm = g.getFontMetrics();
+      g.setColor(none ? new Color(0x9a8a6a) : ccue.ui.SectionIcon.ON);
+      g.drawString(t, b.x + (b.width - fm.stringWidth(t)) / 2f, b.y + ih - 2 + (fh + fm.getAscent() - fm.getDescent()) / 2f);
+      g.dispose();
+    }
+    /** The battlefield lights the infantry the section button k would march (none: -1, or a button without a count). */
+    void lightMarch(int k) {
+      Game g = c.game(); Decision d = g == null ? null : g.decision();
+      List<Hex> hx = new ArrayList<>();
+      if (k >= 0 && k < secButtons.size() && (Integer) secButtons.get(k)[2] > 0 && d != null && d.side != null)
+        for (Piece p : g.forceMarchUnits(d.side, (Board.Flank) secButtons.get(k)[1])) hx.add(p.hex);
+      board.lightMarch(hx);
     }
     /** The section button at a point (its index), or -1. */
     int secAt(Point p) { for (int k = 0; k < secButtons.size(); k++) if (((Rectangle) secButtons.get(k)[0]).contains(p)) return k; return -1; }
@@ -5594,6 +5688,8 @@ public final class GamePanel extends JPanel {
    *  first, whose eligible units are highlighted on the battlefield. Local to this player's screen until played. */
   /** Command cards dropped on a section of the battlefield, until their section is asked (EPIC). */
   final Map<Card, Board.Flank> dropSection = new HashMap<>();
+  /** Force March outside Epic: the section chosen on the card as it was played, and the turn, until its section is asked. */
+  Object[] marchPick;
   /** The history size at which the timeline roll was sent by itself (once per decision). */
   int timelineRolledAt = -1;
   /** Looks again, a moment later, whether the dice on the board have been seen and the timeline roll may be made. */
