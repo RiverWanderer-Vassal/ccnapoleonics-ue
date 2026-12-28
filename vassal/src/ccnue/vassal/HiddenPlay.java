@@ -219,7 +219,7 @@ final class HiddenPlay {
     if (pile == 'T' && !game.equals(tgid)) tgid = game;
     final String gameId = game;
     final int next = g.hiddenLastDeal(pile) + 1; final String hash = Fair.actionHash(a.core());
-    m.serviceBusy = true; m.panelFlash(ccnue.ui.I18n.t("ui.module.serviceWaiting"));
+    m.serviceBusy = true; m.waitKey = n instanceof HiddenHands.NeedDeal ? "Cards" : n instanceof HiddenHands.NeedBack ? "Shuffle" : "Moment"; m.panelFlash(m.waitWords());
     new Thread(() -> {
       Exception err = null;
       try {

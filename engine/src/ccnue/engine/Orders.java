@@ -289,7 +289,7 @@ final class Orders {
         if (a.type != Action.Type.ORDER_SECTION) throw g.err("err.chooseSection");
         Flank f = Flank.valueOf(a.arg(0)); g.forceMarchFlank = f;
         int n = 0;
-        for (Piece p : g.own(g.active)) if (p.arm() == Arm.INFANTRY && !FlankMarch.marchPiece(p) && g.board.flanks(p.hex, g.active).contains(f)) { p.ordered = true; n++; }
+        for (Piece p : g.forceMarchUnits(g.active, f)) { p.ordered = true; n++; }
         g.log("log.forceMarch", n, f);
         if (n == 0) { g.noOrdersPossible(); return; }
         g.beginMovement(); return;

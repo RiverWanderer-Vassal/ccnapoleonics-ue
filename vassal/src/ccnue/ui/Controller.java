@@ -150,6 +150,9 @@ public interface Controller {
   default void restart(boolean swap) { }
   /** Playing the computer: a line under "Waiting for..." while it is choosing ("The computer is thinking..."), or null. */
   default String opponentNote() { return null; }
+  /** This player's last step is still being answered elsewhere: the words shown meanwhile, or null. Until then the prompt has
+   *  no buttons and no click makes a step (Mark, 28 Dec 2026: End turn stayed up and could be pressed twice). */
+  default String stepWaiting() { return null; }
   /** Playing the computer: its automatic roll at the start of its turn (the reinforcement timeline) waits while the last
    *  turn's dice are read; the player lets it go (Mark, MD15 v BernaBot, 3 Dec 2026). */
   default void releaseComputerRoll() { }

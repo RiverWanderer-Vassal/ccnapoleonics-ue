@@ -1062,6 +1062,7 @@ public final class BoardCanvas extends JComponent {
   boolean holdPrompt(Decision d) {
     Game gm = g();
     if (d == null || gm == null || !HOLD_KINDS.contains(d.kind)) return false;
+    if (c != null && c.stepWaiting() != null) return true;   // answered already: the answer is on its way
     if (gm.historySize() != holdStep) { holdStep = gm.historySize(); holdSince = Clock.now(); }
     return busy() && Clock.now() - holdSince < HOLD_MAX_MS;
   }
@@ -2794,6 +2795,13 @@ public final class BoardCanvas extends JComponent {
     }
     if (!m.equals(objLit)) { objLit.clear(); objLit.putAll(m); repaint(); }
   }
+  /** The infantry a section button of a lifted Force March card would march, pointed at (Mark, 28 Dec 2026: the section
+   *  chosen on the card itself, with its count): their hexes in gold; empty when none. */
+  final Set<Hex> marchLit = new LinkedHashSet<>();
+  void lightMarch(Collection<Hex> hexes) {
+    Set<Hex> m = hexes == null ? Collections.<Hex>emptySet() : new LinkedHashSet<>(hexes);
+    if (!m.equals(marchLit)) { marchLit.clear(); marchLit.addAll(m); repaint(); }
+  }
   /** An objective hex's short name (the Banner track and the board edge): the place (Czarnowo), else its field works,
    *  else its terrain (Bridge). Mark, 17 Nov 2026: enough to tell the objectives apart, short enough for the slot. */
   String objectiveName(Hex h) {
@@ -3033,6 +3041,10 @@ public final class BoardCanvas extends JComponent {
     for (Map.Entry<Hex, Color> e : objLit.entrySet()) {   // an objective pointed at on a side's bar
       Path2D hp = hexPath(centre(e.getKey()), R - 3); Color k = e.getValue();
       g.setColor(new Color(k.getRed(), k.getGreen(), k.getBlue(), 80)); fillOrRing(g, e.getKey(), hp); g.setColor(k); g.setStroke(new BasicStroke(5f)); g.draw(hp);
+    }
+    for (Hex h : marchLit) {   // the infantry a Force March section button would march
+      Path2D hp = hexPath(centre(h), R - 3); Color k = new Color(212, 175, 55);
+      g.setColor(new Color(k.getRed(), k.getGreen(), k.getBlue(), 90)); fillOrRing(g, h, hp); g.setColor(k); g.setStroke(new BasicStroke(5f)); g.draw(hp);
     }
     List<Hex> tour = panel == null ? Collections.emptyList() : panel.tourHexes();
     if (!tour.isEmpty()) {
@@ -6998,7 +7010,8 @@ public final class BoardCanvas extends JComponent {
               if (!gm.mayLeaveSquare(sq)) { if (panel != null) panel.flash(I18n.t("err.cavalryAdjacentSquare")); return; }
               act(new Action(Action.Type.MOVE, String.valueOf(sq.id), "unsquare"));
               Decision nd = g().decision();
-              if (nd != null && nd.kind == Kind.MOVE && nd.pieces.contains(sq.id) && e != null) click(h, e);   // and picked up
+              // and picked up; only once it is out: a step refused, or still being answered elsewhere, ends the click (it called itself without end: Mark, 28 Dec 2026)
+              if (nd != null && nd.kind == Kind.MOVE && nd.pieces.contains(sq.id) && !g().piece(sq.id).inSquare() && e != null) click(h, e);
               return;
             } }
           if (enemyClick(gm, d, h, e)) return;   // an enemy one of the ordered units can battle: on to combat (clickThrough)
@@ -7875,6 +7888,7 @@ public final class BoardCanvas extends JComponent {
     g.drawLine(x, y + s / 8, x + s, y + s * 7 / 8); g.drawLine(x + s, y + s / 8, x, y + s * 7 / 8);
   }
   void act(Action a) {
+    if (a.type != Action.Type.SETTING && c.stepWaiting() != null) return;   // the last step is still being answered
     // the attacker passing the last choice before the roll: that is the click that rolls, so the die goes now
     Decision d0 = g() == null ? null : g().decision(); Object[] ip = g() == null ? null : g().battleInProgress();
     Piece by = ip == null ? null : g().piece((Integer) ip[0]);

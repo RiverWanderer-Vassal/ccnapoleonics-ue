@@ -11,6 +11,47 @@ Next build - Dice tray window; v4 look: commanders' hand buttons, clocks on the 
   Cards...) are only as wide as their picture and words; before, a wide window stretched them ("It's the width of the
   button - and the other wide buttons").
 
+Next build - Plain words while the dice roll
+- The messages about dice in online and email games no longer speak of "secure rolls", "clients" or a "dice service"
+  (Mark, 28 Dec 2026). While a step is on its way the prompt says what is happening: "Rolling the dice…", "Drawing
+  cards…", "Shuffling the deck…", or "One moment…" for anything else. In all 11 languages.
+
+Next build - The buttons go while your step is on its way
+- In online and email games, the prompt's buttons go at once when you make a step that rolls dice or draws cards, so
+  nothing can be pressed twice (Mark, 28 Dec 2026). They come back if the step can't be made.
+
+Next build - Offer a battle to v4 players
+* Offer and Join (Mark, 28 Dec 2026: "Build Offer and Join ... for v4 generally")
+- The battle browser's Where row has Offer beside Here, Real-time and Turn-based, when you have the classic v4 module
+  (or Epic v4, for two-player Epic battles) and the battle has a set-up in it. Start Game opens the Offer screen: the
+  battle goes up on every place ticked there (now: a room for v4 players on the Vassal server), the first opponent to
+  arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
+  remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
+
+Next build - The buttons go while a secure roll is on its way
+- When your step waits for the dice service or your opponent's computer to make the roll, the prompt says so and its
+  buttons go at once, so nothing can be pressed twice (Mark, 28 Dec 2026). They come back if the roll can't be made.
+
+Next build - Force March: choose the section on the card, with each section's infantry count
+- Clicking Force March in your hand now lifts it with three section buttons along its foot, the same buttons Epic cards
+  use to choose their section (Mark, 28 Dec 2026: "I want force march to offer the section from the card itself").
+  Each button shows how many infantry Force March would order in that section (issues #160 and #161, Marc, 23 Dec 2026).
+  Pointing at a button lights those infantry on the battlefield; a click plays the card there. A section with no
+  infantry is greyed and can't be chosen. Dragging the card onto a section works too. A Counter-Attack that copies
+  Force March gets the same buttons, and in Epic, Force March's section buttons show the counts too (not on Grand
+  Battle boards, where the Corps halves decide).
+- When the section is asked in the prompt bar instead (after Back), its buttons say the count: "Left Flank (2)",
+  "Center (4)", "Right Flank (1)".
+
+Next build - First Strike: a double click on the card plays it
+- While the First Strike button shows, a double click on the First Strike card in your hand plays it, as the button
+  does (Mark, 28 Dec 2026). A single click still does nothing, so the card can't be played by accident.
+
+Next build - A click on a unit in square never repeats without end
+- Clicking an ordered unit in square, in the movement phase, takes it out of square and picks it up. Where leaving was
+  refused, or its answer came later, the click repeated itself until Java gave up (StackOverflowError; Mark, 28 Dec
+  2026). The unit is now picked up only once it is out of square.
+
 Next build - v4 and v5 logs: no game clocks; Iron Will in v4 logs
 - The v4, Epic v4 and v5 logs of a game show no game clocks (Mark, 28 Dec 2026: "There is no point in displaying time
   in v4/v5 vlog"). Before, v4's Game Clocks ran while the log was being made and showed a few seconds a turn. The
@@ -27,6 +68,12 @@ Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2
 - The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
   changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
   unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
+
+Next build - The hand window keeps the size you give it
+- A detached hand window you had resized came back at its smallest size the next time it opened (#ccnue, Marc): the
+  fit that trims a new window to its cards had shrunk it and saved that size over yours. Now a window you have resized
+  opens at your size and is not trimmed; one you have never resized still fits its cards as it pops up (Mark, 1 Dec).
+  If yours already came back small, resize it once and it stays.
 
 Next build - Grand Battles first edition: Corps Commander hand limit (Community rule)
 - The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
