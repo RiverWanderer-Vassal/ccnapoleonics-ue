@@ -3558,7 +3558,10 @@ public final class GamePanel extends JPanel {
       java.util.function.Supplier<Side> hs = () -> bar != null ? bar.handSide() : c.viewSide() != null ? c.viewSide() : Side.BOTTOM;
       java.util.function.Supplier<Boolean> french = () -> { Game g = c.game(); if (g == null) return false; Side s = hs.get(); for (Piece p : g.pieces()) if (p.side == s && !p.isLeader()) return p.nation == Nation.FRENCH; return false; };
       java.util.function.BiFunction<String, String, JButton> mk = (img, label) -> {
-        JButton b = new ccue.ui.ReadableButton("<html><p style='text-align:center;color:#777777'><b>" + label.replace("&", "&amp;").replace("|", "<br>") + "</b></p></html>");
+        JButton b = new ccue.ui.ReadableButton("<html><p style='text-align:center;color:#777777'><b>" + label.replace("&", "&amp;").replace("|", "<br>") + "</b></p></html>") {
+          // as wide as its icon and words: a toolbar stretched the buttons across a wide window (Mark, Vimeiro c5d88b
+          // [t5.5.124] "square action button is still too large", 28 Dec 2026: "It's the width of the button")
+          @Override public Dimension getMaximumSize() { return getPreferredSize(); } };
         BufferedImage im = Art.get(img); if (im != null) b.setIcon(new ImageIcon(im));
         b.setFocusable(false); b.setMargin(new Insets(1, 3, 1, 3)); b.setFont(b.getFont().deriveFont(10.5f));
         tb.add(b); return b;
@@ -3638,7 +3641,8 @@ public final class GamePanel extends JPanel {
       JToolBar tb = new JToolBar(); tb.setFloatable(false); tb.setRollover(true);
       java.util.function.Supplier<Side> hs = () -> bar != null ? bar.handSide() : Side.BOTTOM;
       java.util.function.BiFunction<String, String, JButton> mk = (img, label) -> {
-        JButton b = new ccue.ui.ReadableButton(label == null ? null : "<html><p style='text-align:center'>" + label.replace("&", "&amp;").replace("|", "<br>") + "</p></html>");
+        JButton b = new ccue.ui.ReadableButton(label == null ? null : "<html><p style='text-align:center'>" + label.replace("&", "&amp;").replace("|", "<br>") + "</p></html>") {
+          @Override public Dimension getMaximumSize() { return getPreferredSize(); } };   // never stretched (Mark, 28 Dec 2026: "the width of the button")
         BufferedImage im = Art.get(img); if (im != null) b.setIcon(new ImageIcon(im));
         else { java.net.URL u = GamePanel.class.getResource("/images/" + img); if (u != null) b.setIcon(new ImageIcon(u)); }   // VASSAL's own (v4's zoom buttons)
         b.setFocusable(false); b.setMargin(new Insets(1, 3, 1, 3)); b.setFont(b.getFont().deriveFont(Font.BOLD, 10.5f)); b.setForeground(new Color(0x77, 0x77, 0x77));
@@ -3699,9 +3703,7 @@ public final class GamePanel extends JPanel {
         Game g = c.game(); Decision d = g == null ? null : g.decision(); Side s = hs.get();
         boolean mine = g != null && c.canAct(s), turn = mine && g.active() == s;
         sq.setEnabled(d != null && d.kind == Kind.RESPOND && d.options.contains("SQUARE") && c.canAct(d.side));
-        // the marker a little under the other icons' 32 px: a solid square reads larger than v4's drawn icons (Mark,
-        // Vimeiro c5d88b [t5.5.124]: "square action button is still too large")
-        ImageIcon sm = squareButtonIcon(g, s, 26);
+        ImageIcon sm = squareButtonIcon(g, s, 32);   // 32 px is right (Mark, 28 Dec 2026)
         BufferedImage si = Art.get(g != null && frenchSide(g, s) ? "v4tb_h_square_fr.png" : "v4tb_h_square_al.png"); if (sm != null) sq.setIcon(sm); else if (si != null) sq.setIcon(new ImageIcon(si));
         remind.setText(held[0] ? "<html><p style='text-align:center'>" + I18n.t("ui.v4hand.release").replace("|", "<br>") + "</p></html>" : null);
         end.setEnabled(turn && !held[0]); sp.setEnabled(mine);

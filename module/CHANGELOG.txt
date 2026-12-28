@@ -7,7 +7,9 @@ Next build - Dice tray window; v4 look: commanders' hand buttons, clocks on the 
 - Classic Vassal look, online games: both players' clocks show on the toolbar beside the hand buttons, in the armies'
   colours, as in v4. Click a clock to pause or restart the clocks.
 - With the v4 hand windows the hand no longer also shows in the column beside the battlefield ("Maybe it should not
-  use the side panel at all?"). The Square Action marker in the v4 hand window's bar is smaller.
+  use the side panel at all?"). The hand windows' buttons (Square Action, Draw & End Turn, Special Actions, Flip
+  Cards...) are only as wide as their picture and words; before, a wide window stretched them ("It's the width of the
+  button - and the other wide buttons").
 
 Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
 - The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
