@@ -73,4 +73,5 @@ public final class I18n {
     return b.toString();
   }
   public static String card(Card c) { return T.card(c); }
+  public static String tactician(ccnue.engine.Tactician t) { return T.tactician(t); }
 }

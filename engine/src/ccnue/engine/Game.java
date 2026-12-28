@@ -486,6 +486,10 @@ public final class Game {
   public List<String> hiddenSeats() { return HiddenHands.seats(this); }
   /** The service seat of a side's seat ("CIC" or a commander's). */
   public String hiddenSeatOf(Side s, String sub) { return HiddenHands.seatOf(this, s, sub); }
+  /** Hidden hands: where the game is, as the service signs its deals (Hands.nextPlace). */
+  public String hiddenPlace() { return hh == null ? ccue.engine.Hands.OPENING : hh.place; }
+  /** Whether the game has shown card k of a pile (played, discarded, taken by a rule), or published every card. */
+  public boolean hiddenWasShown(char pile, int k) { return hh != null && hh.pile(pile) != null && (hh.published || hh.pile(pile).shown.containsKey(k)); }
   public int hiddenLastDeal(char pile) { return hh == null || hh.pile(pile) == null ? 0 : hh.pile(pile).lastDeal; }
   public ccue.engine.Hands.Slot hiddenSlot(int k) { return hiddenSlot('H', k); }
   public String hiddenOwner(int k) { return hiddenOwner('H', k); }
@@ -1267,7 +1271,7 @@ public final class Game {
       if (solo != null) solo.reconcile(this);   // CDG: a card another rule took from a hand or gave it
       refreshObjectives();
       checkVictory();
-      if (hh != null) hh.end(this);   // hidden hands: every deal used, every card that left its owner's hand shown
+      if (hh != null) { hh.end(this); if (hh.unusedNow > 0) log("log.handsUnused", hh.unusedNow); hh.moved(a); }   // hidden hands: every deal used, every card that left its owner's hand shown
       history.add(a); stepActor.add(actor); stepPos.add(pos); if (shownNow) stepShown.add(history.size() - 1);
     } catch (RuntimeException ex) {
       if (!noRestore) { List<String> enc = new ArrayList<>(); for (Action x : before) enc.add(x.encode()); restore(enc); }
