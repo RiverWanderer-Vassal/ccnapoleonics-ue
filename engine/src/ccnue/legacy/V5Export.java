@@ -104,7 +104,16 @@ public final class V5Export {
   public static String seated(String setupText, String buildFile, Target t, List<Seats.Seat> taken) {
     List<String> sides = Seats.sides(buildFile);
     if (sides.isEmpty()) throw new IllegalArgumentException("the " + t.label + " module has no player roster");
-    return Seats.apply(setupText, legacySeats(taken == null ? Collections.emptyList() : taken, t), sides);
+    return noClocks(Seats.apply(setupText, legacySeats(taken == null ? Collections.emptyList() : taken, t), sides));
+  }
+
+  /** No game clocks in an exported log (Mark, 28 Dec 2026: "There is no point in displaying time in v4/v5 vlog"): the
+   *  set-up's Game Clocks are turned off (gClocksOn false) and the Chess Clock window hidden, so the log shows no times,
+   *  and nor does a game played on from it unless its players turn the clocks on. */
+  public static String noClocks(String setupText) {
+    return setupText.replace("GlobalProperty\t;gClocksOn;true;", "GlobalProperty\t;gClocksOn;false;")
+        .replace("GlobalProperty\t;gClocksOff;false;", "GlobalProperty\t;gClocksOff;true;")
+        .replaceAll("(^|\u001b)CLOCKCONTROL\ttrue\t", "$1CLOCKCONTROL\tfalse\t");
   }
 
   /** The UE game's seats under the legacy module's side names; seats it has no side for (observers, the Prussian

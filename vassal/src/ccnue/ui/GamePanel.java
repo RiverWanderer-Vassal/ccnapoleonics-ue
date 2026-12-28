@@ -3488,10 +3488,15 @@ public final class GamePanel extends JPanel {
       int w = p.getInt(key + (v4 ? ".v4w" : ".w"), v4 ? 900 : role == 5 ? 720 : 560), h = p.getInt(key + (v4 ? ".v4h" : ".h"), v4 ? 420 : 170);
       Point at = band.isShowing() ? band.getLocationOnScreen() : new Point(80, 80);
       win.setBounds(p.getInt(key + ".x", at.x + (role == 5 ? 20 : 420) + (this == handWin2 ? 60 : 0)), p.getInt(key + ".y", at.y + BAND_H + 40 + (this == handWin2 ? 60 : 0)), w, h);
+      setSize = new Dimension(w, h);
       win.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
       win.addComponentListener(new java.awt.event.ComponentAdapter() {
         void save() { if (win == null) return; Rectangle b = win.getBounds(); java.util.prefs.Preferences q = prefs(); q.putInt(key + ".x", b.x); q.putInt(key + ".y", b.y);
-          boolean v4 = bar != null && bar.fixed != null; q.putInt(key + (v4 ? ".v4w" : ".w"), b.width); q.putInt(key + (v4 ? ".v4h" : ".h"), b.height); }
+          // the size only when the player set it, never the one the fit chose (#ccnue, Marc, 28 Dec 2026: his detached
+          // hand window came back at its smallest, as the fit's size had been saved over his own)
+          if (b.getSize().equals(setSize)) return;
+          boolean v4 = bar != null && bar.fixed != null; q.putInt(key + (v4 ? ".v4w" : ".w"), b.width); q.putInt(key + (v4 ? ".v4h" : ".h"), b.height);
+          if (!v4) q.putBoolean(key + ".sized", true); }
         // a move the player made (Corunna, 16 Nov 2026: Nick's detached hand docked itself when the opponent moved; the
         // window reports "moved" when its title or contents change, at the same place, and it sat near the band's edge)
         Point last;
@@ -3505,10 +3510,12 @@ public final class GamePanel extends JPanel {
       prefs().putBoolean(key + ".detached", true);
       openedAt = Clock.now();
       win.setVisible(true);
-      if (role == 5 && !v4) fitSoon();
+      if (role == 5 && !v4 && !p.getBoolean(key + ".sized", false)) fitSoon();   // a size the player chose stays as he left it
       placeHands(); band.revalidate(); band.repaint();
     }
     long openedAt;
+    /** The size this module last gave the window (opening, fitting): not saved as the player's. */
+    Dimension setSize;
     /**
      * The hand window as it pops up fits its cards (Mark, 1 Dec 2026: "why all the waster space when the default hand
      * window pops up ?"): the cards are drawn at their size, and the window then shrinks to them and their margins, never
@@ -3525,7 +3532,7 @@ public final class GamePanel extends JPanel {
         int minW = 320; Container cp = win.getContentPane();
         for (Component k : cp.getComponents()) if (k != bar && k instanceof JToolBar) minW = Math.max(minW, k.getPreferredSize().width + dw);
         int w = Math.max(minW, Math.min(win.getWidth(), need.width + dw)), h = Math.max(140, Math.min(win.getHeight(), need.height + dh));
-        if (w != win.getWidth() || h != win.getHeight()) win.setSize(w, h); else t.stop();
+        if (w != win.getWidth() || h != win.getHeight()) { setSize = new Dimension(w, h); win.setSize(w, h); } else t.stop();
       });
       t.start();
     }
