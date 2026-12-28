@@ -21,6 +21,20 @@ Next build - Playing a v4 opponent: Back and First Strike
   multi-section card that only orders units there (Forward beside Scout Right Flank: the Scout), as Epic v4 does and
   as Mark's "facing section" ruling has it.
 
+Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
+- The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
+  changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
+  unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
+
+Next build - Grand Battles first edition: Corps Commander hand limit (Community rule)
+- The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
+  Reference: a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand, at most 6.
+  At the limit he still draws, then discards down before the turn ends; he may discard any card, a Scout card his
+  Commander in Chief passed him included.
+- New with it: a Corps Commander who holds that many cards and is given no card must play one of his own. Cards keep
+  coming back to the deck, so a Commander in Chief is not left with no card to play.
+- Games begun with an earlier build carry on as before.
+
 Next build - Grand Battles first edition: the card a Corps Commander replaces
 - Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
   Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
@@ -32,6 +46,8 @@ Next build - Epic: Force March from the Courier Rack
   New games discard each card once; games already under way take the fix at the start of a turn.
 
 Next build - Hidden hands
+- NOT IN USE YET: hidden hands are switched off for new games, and the scenario browser does not offer them, until the
+  dice service checks who asks for a card (an independent review found its hand calls need only the game id).
 - Hidden hands for Command cards (first step): in a two-player game played over the internet or by email with the
   secure dice, the dice service now deals the Command cards, each locked to its player. Neither computer holds the
   other player's hand, and nor does any save or log, so no one can see the other hand by replaying the game. A card
