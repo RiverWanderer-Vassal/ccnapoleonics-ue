@@ -122,7 +122,7 @@ final class OfferWindow {
   void arrived(OfferChannel ch, String who) {
     if (taken != null || !live.contains(ch)) return;
     taken = ch;
-    for (OfferChannel o : new ArrayList<>(live)) if (o != ch) pull(o);
+    for (OfferChannel o : new ArrayList<>(live)) if (o != ch && live.remove(o)) { o.lost(); states.get(o).setText(I18n.t("ui.offer.withdrawn")); }
     ch.chosen();
     for (JCheckBox t : ticks.values()) t.setEnabled(false);
     states.get(ch).setText(who == null || who.isEmpty() ? I18n.t("ui.offer.taken") : I18n.t("ui.offer.takenBy", who));

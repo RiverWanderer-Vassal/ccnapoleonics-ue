@@ -996,7 +996,9 @@ public final class ScenarioBrowser extends JPanel {
     { ButtonGroup wg = new ButtonGroup(); JPanel seg = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); seg.setOpaque(false);
       for (Segment w : new Segment[] { whereHere, whereOnline, whereEmail }) { wg.add(w); seg.add(w); w.addActionListener(e -> { updateStart(); confirmRollsDefault(); }); }
       // Offer (Mark, 28 Dec 2026): a pill of its own, shown when this player has any place to offer a battle (v4 rooms)
-      wg.add(whereOffer); seg.add(Box.createHorizontalStrut(8)); seg.add(whereOffer); whereOffer.addActionListener(e -> { updateStart(); confirmRollsDefault(); });
+      // (on a line of its own under the other three: beside them it was cut off on a 13" screen once a side was chosen)
+      JPanel offerSeg = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); offerSeg.setOpaque(false);
+      wg.add(whereOffer); offerSeg.add(whereOffer); whereOffer.addActionListener(e -> { updateStart(); confirmRollsDefault(); });
       whereOffer.setVisible(offerable != null);
       whereHere.setSelected(true);
       opponent.addActionListener(e -> { whereView(); updateStart(); confirmRollsDefault(); });
@@ -1004,7 +1006,8 @@ public final class ScenarioBrowser extends JPanel {
       JLabel wl = new JLabel(I18n.t("ui.where")); wl.setToolTipText(Tip.wrap(I18n.t("ui.where.tip")));
       JPanel segCol = new JPanel(new BorderLayout(0, 3)); segCol.setOpaque(false); segCol.add(seg, BorderLayout.NORTH);
       offerNote.setFont(offerNote.getFont().deriveFont(Font.PLAIN, Math.max(11f, offerNote.getFont().getSize2D() - 1f))); offerNote.setVisible(false);
-      segCol.add(offerNote, BorderLayout.SOUTH);
+      JPanel under = new JPanel(new BorderLayout(0, 3)); under.setOpaque(false); under.add(offerSeg, BorderLayout.NORTH); under.add(offerNote, BorderLayout.SOUTH);
+      segCol.add(under, BorderLayout.SOUTH);
       whereRow = row(wl, segCol); }
     opponent.setSelectedIndex(Math.max(0, Math.min(opponent.getItemCount() - 1, defaultOpponent)));   // the Players preference
     soloMode.setToolTipText(Tip.wrap(I18n.t("ui.browser.soloTip"))); soloModeLabel.setToolTipText(soloMode.getToolTipText());

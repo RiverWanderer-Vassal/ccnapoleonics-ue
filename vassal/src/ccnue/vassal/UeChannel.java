@@ -15,7 +15,7 @@ import javax.swing.Timer;
 final class UeChannel implements OfferChannel {
   private Timer watch;
   private String room;
-  private boolean seated;
+  private boolean seated, withdrawn, wasConnected, lost, hosted;
 
   @Override public String id() { return "ue"; }
   @Override public String name() { return I18n.t("ui.offer.chanUE"); }
@@ -23,23 +23,28 @@ final class UeChannel implements OfferChannel {
 
   @Override public void offer(Scenario sc, int side, Listener l) {
     java.awt.Component owner = V4Channel.owner();
+    ChatServerConnection s0 = OnlineTable.server(); wasConnected = s0 != null && s0.isConnected();
     OnlineTable.host(owner, sc.name, () -> { }, () -> {
-      ChatServerConnection s = OnlineTable.server();
-      Room r = s == null ? null : s.getRoom();
-      if (r == null || OnlineTable.lobby(r)) { l.failed(I18n.t("ui.online.notConnected")); return; }
-      room = r.getName();
-      l.opened(new Invitation(this, room));
-      watch = new Timer(1500, e -> {   // the first player who comes into the room
+      hosted = true;
+      if (withdrawn) { leave(); return; }   // (stopped while it was still connecting: the room it just made is left at once)
+      // the room is entered as the server answers (setRoom does not wait): looked for at each tick, up to 15 s
+      final long since = System.currentTimeMillis();
+      watch = new Timer(500, e -> {
         ChatServerConnection c = OnlineTable.server();
         Room now = c == null || !c.isConnected() ? null : c.getRoom();
+        if (room == null) {
+          if (now != null && !OnlineTable.lobby(now)) { room = now.getName(); l.opened(new Invitation(this, room)); ((Timer) e.getSource()).setDelay(1500); }
+          else if (System.currentTimeMillis() - since > 15000) { stopWatch(); l.failed(I18n.t("ui.online.notConnected")); }
+          return;
+        }
         if (now == null || !room.equals(now.getName())) { stopWatch(); if (!seated) l.failed(I18n.t("ui.offer.leftRoom")); return; }
-        String me = OnlineTable.me(), who = null;
+        String me = OnlineTable.me(), who = null;   // the first player who comes into the room
         Player self = c.getUserInfo();
         for (Player p : now.getPlayerList()) if (p != null && (self == null ? !me.equals(p.getName()) : !p.equals(self))) { who = p.getName(); break; }
         if (who != null && !seated) { seated = true; l.seated(who); l.begun(); stopWatch(); }
       });
       watch.start();
-    });
+    }, false);
   }
 
   @Override public void join(Invitation inv, int side, Listener l) {
@@ -47,11 +52,19 @@ final class UeChannel implements OfferChannel {
   }
 
   @Override public void withdraw() {
-    stopWatch();
+    withdrawn = true; stopWatch();
+    if (hosted) leave();
+  }
+  @Override public void lost() { lost = true; withdraw(); }
+  /** Out of the room, and off the server if this offer connected to it (a battle won elsewhere is played on this board:
+   *  nothing of it may go to Vassal's Main Room), else back to the Main Room. The room's waiting window goes too. */
+  private void leave() {
+    OnlineTable.closeWaiting();
     ChatServerConnection s = OnlineTable.server();
-    if (s == null || !s.isConnected() || room == null) return;
+    if (s == null || !s.isConnected()) return;
+    if (!wasConnected || lost) { s.setConnected(false); return; }   // (the battle won elsewhere is played on this board)
     Room now = s.getRoom();
-    if (now == null || !room.equals(now.getName())) return;
+    if (now != null && OnlineTable.lobby(now)) return;
     for (Room r : s.getAvailableRooms()) if (r != null && OnlineTable.lobby(r)) { s.setRoom(r); return; }
   }
 

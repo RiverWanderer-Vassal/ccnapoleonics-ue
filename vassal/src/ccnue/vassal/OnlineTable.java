@@ -119,7 +119,9 @@ final class OnlineTable {
   /** New game › Online: the game, set out here, opened on the server in a room of its own; who is there is shown. */
   static void host(Component owner, String battle, Runnable direct) { host(owner, battle, direct, null); }
   /** As above; then (a saved game to open in the room: Open a file › Online) once the room is this player's. */
-  static void host(Component owner, String battle, Runnable direct, Runnable then) {
+  static void host(Component owner, String battle, Runnable direct, Runnable then) { host(owner, battle, direct, then, true); }
+  /** As above; without the room's waiting window when shown is false (Find an opponent shows who came in its own). */
+  static void host(Component owner, String battle, Runnable direct, Runnable then, boolean shown) {
     if (direct()) { directHost(owner); if (then != null) connected(owner, then); return; }
     connected(owner, () -> {
       ChatServerConnection s = server(); if (s == null) return;
@@ -128,7 +130,7 @@ final class OnlineTable {
       java.util.Set<String> taken = openRooms(); if (mineNow != null) taken.remove(mineNow);   // already in its room: keep it
       String name = roomName(battle, me(), taken);
       if (!name.equals(mineNow)) s.setRoom(new SimpleRoom(name));
-      waiting(owner, name);
+      if (shown) waiting(owner, name);
       if (then != null) SwingUtilities.invokeLater(then);
     });
   }
@@ -138,6 +140,14 @@ final class OnlineTable {
   static String hostedRoom() {
     try { ChatServerConnection s = server(); Room r = s == null || !s.isConnected() ? null : s.getRoom();
       return r == null || r.getName() == null || lobby(r) || !mine(r) ? null : r.getName(); } catch (RuntimeException e) { return null; }
+  }
+  /** A line wrapped to the Join window's width (wrap, never cut off: the tabbed window is the narrower room). */
+  static String wrapped(String t) {
+    return "<html><div style='width:420px'>" + t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") + "</div></html>";
+  }
+  /** Closes the host's waiting window, if it is open (Find an opponent: another place won). */
+  static void closeWaiting() {
+    for (java.awt.Window w : java.awt.Window.getWindows()) if (w instanceof JDialog && w.isDisplayable() && I18n.t("ui.online.waitingTitle").equals(((JDialog) w).getTitle())) w.dispose();
   }
   /** The host's room, with the players in it as they come; closing it leaves the room open. */
   static void waiting(Component owner, String name) {
@@ -180,7 +190,7 @@ final class OnlineTable {
         c.setBackground(sel ? l.getSelectionBackground() : l.getBackground()); c.setForeground(sel ? l.getSelectionForeground() : l.getForeground());
         return c;
       });
-      JLabel none = new JLabel(I18n.t("ui.join.none"));
+      JLabel none = new JLabel(wrapped(I18n.t("ui.join.none")));
       Runnable fill = () -> {
         rooms.clear(); ChatServerConnection s = server(); if (s == null) return;
         List<Room> mine = new ArrayList<>(), others = new ArrayList<>();
@@ -211,7 +221,7 @@ final class OnlineTable {
       refresh.addActionListener(e -> fill.run()); cancel.addActionListener(e -> d.dispose());
       list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) go.accept(false); } });
       JPanel p = new JPanel(new BorderLayout(8, 8)); p.setBorder(BorderFactory.createEmptyBorder(14, 18, 12, 18));
-      JPanel top = new JPanel(new BorderLayout()); top.add(new JLabel(I18n.t("ui.join.intro")), BorderLayout.NORTH); top.add(none, BorderLayout.SOUTH);
+      JPanel top = new JPanel(new BorderLayout()); top.add(new JLabel(wrapped(I18n.t("ui.join.intro"))), BorderLayout.NORTH); top.add(none, BorderLayout.SOUTH);
       p.add(top, BorderLayout.NORTH); p.add(new JScrollPane(list), BorderLayout.CENTER);
       JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT)); south.add(refresh); south.add(watch); south.add(join); south.add(cancel);
       // turn-based games have their own window (a code from the opponent): reached from here too (Mark, 28 Dec 2026)
