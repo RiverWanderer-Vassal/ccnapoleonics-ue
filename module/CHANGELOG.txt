@@ -1,64 +1,125 @@
-Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
-- The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
-  changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
-  unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
+Next build - Find an opponent, and Join an open game
+* Clearer names (Mark, 28 Dec 2026: "how do you propose to clarify what is meant by the 'offer' button?")
+- Where › Offer is now Find an opponent: a line under the row says what it does, and the main button reads
+  Find an opponent…. Its window lists UE players (new: a real-time room of this module), v4 players and Epic v4 players,
+  each with a tick box; the first to arrive plays you and the other places stop looking. Stop looking ends it.
+- Join a game is now Join an open game: its list says these are games waiting for an opponent, Join is Take a seat,
+  the tabs are UE players, v4 players and Epic v4 players, and a Turn-based games… button opens your turn-based games.
+  The v4 tabs say you can play there, not only watch.
+- Texts and lessons that still said "choose Online on the Where row" or "Join a game" now use the current names.
+- Find an opponent sits on a line of its own under Here, Real-time and Turn-based, so it is never cut off on a 13" screen;
+  the Join window's lines wrap. While you look for a UE player, the room's own waiting window stays closed (the Find an
+  opponent window shows who came); when a player from another place takes the battle, you leave Vassal's server, so
+  nothing of the game reaches its Main Room. Stopping while it is still connecting no longer opens a room afterwards.
+- Playing a v4 opponent (Mark, 28 Dec 2026, on a Roliça game showing 11 "discarded from … hand — v4" lines before the
+  draw): until both players have drawn their cards in the v4 room, the battle shows with no cards dealt, the full deck
+  and no discards, and no correction lines in the log. The cards are read from the v4 room once it deals.
 
-Next build - Grand Battles first edition: Corps Commander hand limit (Community rule)
-- The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
-  Reference: a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand, at most 6.
-  At the limit he still draws, then discards down before the turn ends; he may discard any card, a Scout card his
-  Commander in Chief passed him included.
-- New with it: a Corps Commander who holds that many cards and is given no card must play one of his own. Cards keep
-  coming back to the deck, so a Commander in Chief is not left with no card to play.
-- Games begun with an earlier build carry on as before.
+Next build - Offer a battle to v4 players
+* Offer and Join (Mark, 28 Dec 2026: "Build Offer and Join ... for v4 generally")
+- The battle browser's Where row has Offer beside Here, Real-time and Turn-based, when you have the classic v4 module
+  (or Epic v4, for two-player Epic battles) and the battle has a set-up in it. Start Game opens the Offer screen: the
+  battle goes up on every place ticked there (now: a room for v4 players on the Vassal server), the first opponent to
+  arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
+  remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
 
-Next build - Grand Battles first edition: the card a Corps Commander replaces
-- Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
-  Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
-  the turn), so every such turn added a copy of it to the deck. New games discard it once, at the end of the turn.
+0.1.522 (28 Dec 2026) - First Strike: one click on the card plays it
+- While the First Strike button shows, one click on the First Strike card in your hand plays it, as the button does and
+  as a Tactician card plays (Mark, 28 Dec 2026: "perhaps FS should be a single click"). In 0.1.521 it took a double
+  click; a double click still plays it once, and its second click does nothing more.
 
-Next build - Epic: Force March from the Courier Rack
-- Epic battles: when the Courier Rack card was Force March (ordered first), the end of the turn put the hand card in
-  the discards twice and never discarded the Force March, so the deck gained a copy of one card and lost the other.
-  New games discard each card once; games already under way take the fix at the start of a turn.
-
-Next build - Hidden hands
-- NOT IN USE YET: hidden hands are switched off for new games, and the scenario browser does not offer them, until the
-  dice service checks who asks for a card (an independent review found its hand calls need only the game id).
-- Hidden hands for Command cards (first step): in a two-player game played over the internet or by email with the
-  secure dice, the dice service now deals the Command cards, each locked to its player. Neither computer holds the
-  other player's hand, and nor does any save or log, so no one can see the other hand by replaying the game. A card
-  goes public when it is played, or when a rule shows it (a reshuffle, a random discard). Once the game is over, every
-  card is published so replays, films and reports show both hands.
-- On by default; untick "Hidden hands" in the scenario browser for a casual game. Never used against the computer, in
-  solo, hot-seat or lesson games. Games begun with an earlier build carry on as before.
-- Epic battles too, with two or four players: the Courier Rack is dealt face up as before, and the Commander in Chief's
-  hand stays hidden from the opponent and from his own commanders. Under the pair rule, the hand is shown only when the
-  cards in it change what may be played, as the rule shows it.
-- Epic battles with six or eight players and Grand Battles too: each commander's Tactician cards, and each Corps
-  Commander's own Command cards, are dealt to him alone, so neither the opponent nor his teammates see them. A card the
-  Commander in Chief gives a Corps Commander (the Scout's second card) passes to him through the dice service without
-  anyone else seeing it. A Commander in Chief holds the seats nobody sits in, as before.
-- With the GMT deck, the Tactician cards are hidden the same way. A Tactician reaction is offered while the other
-  player could hold a card for it, so a pause or an offer tells you nothing about their hand. When you hold no card that
-  fits, the module answers for you at once.
-- At the game's end the published cards are written into the game itself, checked against what was dealt, so the saved
-  game, its log, films, reports and the _v4 and _v5 logs show both hands without asking the dice service again.
-- If the dice service can't be reached when a card must be dealt or shown, nothing is played and the module says so:
-  try again in a moment.
-
-Next build - The _v4 log for 12 Days battles
-- 12 Days battles get their classic v4 log at the game's end again: the hidden v4 replay now reads the battle from the
-  game's own copy, as 12 Days battles are in the module only locked. Before, it stopped with "no built-in scenario"
-  (Mark's The Lost Battle). Tools › Make a v4 log of a game… reads them the same way.
-- The Lost Battle: v4's set-up for it comes with its deck already made up, and the replay now uses that deck rather than
-  stopping for a deck choice that isn't there.
-- Lessons: once a practice step is done (the orders given, say), the next step's first action (moving a unit) moves the
-  lesson on and is taken. It was refused with a beep and the unit went back until Next was pressed (vassal-module-issues
-  #199, Marc, The Commander in Chief step 6). Sixteen lessons had such a step; the lesson test now checks every one.
-- Lessons: the battlefield's speech-bubble button opens the lesson's Feedback… (it did nothing in a lesson, #199).
-- "Your turn is done" names ◀ Back only when Back can take a step back. After dice, a card draw or anything else
-  revealed with nothing left to decide, it now reads just "Your turn is done. End it to draw." (Mark, 26 Dec 2026).
+0.1.521 (28 Dec 2026) - GMT boxes free to change after Twelfth Night; Force March on the card; fixes since 0.1.520
+- One Leader check per combat roll:
+  - A Leader who has passed his casualty check for a combat roll no longer makes a second one when his unit then loses its
+    last block because it can't complete its retreat (Mark, 28 Dec 2026: "Drop the second roll"). He retreats 1 to 3 hexes,
+    or leaves from his own baseline, as before. A Leader not yet checked for that roll still checks with 1 die. New games
+    only; games already started and saved logs play as they did.
+- Dice tray window; v4 look: commanders' hand buttons, clocks on the toolbar:
+  - Dice tray: a new button under the battlefield's eye button (and "Dice tray" in Classic Vassal's More tools menu)
+    opens a small window that shows the latest roll, settled, and keeps it until the next one, after the dice on the
+    battlefield have faded (Mark, Rolica 53d6de [t12.4.207], issue #93). Move it anywhere; it opens there next time.
+  - Classic Vassal look (Mark, Vimeiro c5d88b [t5.5.124], issue #104): the hand buttons on the toolbar show each side's
+    commander portrait (the historical portrait with that option on), not the fixed Napoleon and Wellington pictures.
+  - Classic Vassal look, online games: both players' clocks show on the toolbar beside the hand buttons, in the armies'
+    colours, as in v4. Click a clock to pause or restart the clocks.
+  - With the v4 hand windows the hand no longer also shows in the column beside the battlefield ("Maybe it should not
+    use the side panel at all?"). The hand windows' buttons (Square Action, Draw & End Turn, Special Actions, Flip
+    Cards...) are only as wide as their picture and words; before, a wide window stretched them ("It's the width of the
+    button - and the other wide buttons").
+- Plain words while the dice roll:
+  - The messages about dice in online and email games no longer speak of "secure rolls", "clients" or a "dice service"
+    (Mark, 28 Dec 2026). While a step is on its way the prompt says what is happening: "Rolling the dice…", "Drawing
+    cards…", "Shuffling the deck…", or "One moment…" for anything else. In all 11 languages.
+- The buttons go while your step is on its way:
+  - In online and email games, the prompt's buttons go at once when you make a step that rolls dice or draws cards, so
+    nothing can be pressed twice (Mark, 28 Dec 2026). They come back if the step can't be made.
+- Force March: choose the section on the card, with each section's infantry count:
+  - Clicking Force March in your hand now lifts it with three section buttons along its foot, the same buttons Epic cards
+    use to choose their section (Mark, 28 Dec 2026: "I want force march to offer the section from the card itself").
+    Each button shows how many infantry Force March would order in that section (issues #160 and #161, Marc, 23 Dec 2026).
+    Pointing at a button lights those infantry on the battlefield; a click plays the card there. A section with no
+    infantry is greyed and can't be chosen. Dragging the card onto a section works too. A Counter-Attack that copies
+    Force March gets the same buttons, and in Epic, Force March's section buttons show the counts too (not on Grand
+    Battle boards, where the Corps halves decide).
+  - When the section is asked in the prompt bar instead (after Back), its buttons say the count: "Left Flank (2)",
+    "Center (4)", "Right Flank (1)".
+- First Strike: a double click on the card plays it:
+  - While the First Strike button shows, a double click on the First Strike card in your hand plays it, as the button
+    does (Mark, 28 Dec 2026). A single click still does nothing, so the card can't be played by accident.
+- A click on a unit in square never repeats without end:
+  - Clicking an ordered unit in square, in the movement phase, takes it out of square and picks it up. Where leaving was
+    refused, or its answer came later, the click repeated itself until Java gave up (StackOverflowError; Mark, 28 Dec
+    2026). The unit is now picked up only once it is out of square.
+- v4 and v5 logs: no game clocks; Iron Will in v4 logs:
+  - The v4, Epic v4 and v5 logs of a game show no game clocks (Mark, 28 Dec 2026: "There is no point in displaying time
+    in v4/v5 vlog"). Before, v4's Game Clocks ran while the log was being made and showed a few seconds a turn. The
+    export now turns them off as a player who doesn't want clocks does; live games keep their clocks.
+  - The v4 log now plays each Iron Will counter spent (and Blücher's No Quarter) from the side's Iron Will Store, with
+    v4's own "plays Iron Will counter" line, as Epic v4 logs already did. Before, a v4 log showed only the flag ignored.
+- v4 logs: no override comments:
+  - The v4 log of a game (Tools > Make a v4 log of a game, and the automatic _v4 log) is now clean: an override both
+    players agreed no longer writes an "Override agreed: <reason>" chat line into it; its changes show only as the
+    pieces' own moves (Mark, 28 Dec 2026). v4 logs made before still read as they did.
+- GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026):
+  - The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
+    changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
+    unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
+- The hand window keeps the size you give it:
+  - A detached hand window you had resized came back at its smallest size the next time it opened (#ccnue, Marc): the
+    fit that trims a new window to its cards had shrunk it and saved that size over yours. Now a window you have resized
+    opens at your size and is not trimmed; one you have never resized still fits its cards as it pops up (Mark, 1 Dec).
+    If yours already came back small, resize it once and it stays.
+- Grand Battles first edition: Corps Commander hand limit (Community rule):
+  - The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
+    Reference: a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand, at most 6.
+    At the limit he still draws, then discards down before the turn ends; he may discard any card, a Scout card his
+    Commander in Chief passed him included.
+  - New with it: a Corps Commander who holds that many cards and is given no card must play one of his own. Cards keep
+    coming back to the deck, so a Commander in Chief is not left with no card to play.
+  - Games begun with an earlier build carry on as before.
+- Grand Battles first edition: the card a Corps Commander replaces:
+  - Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
+    Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
+    the turn), so every such turn added a copy of it to the deck. New games discard it once, at the end of the turn.
+- Epic: Force March from the Courier Rack:
+  - Epic battles: when the Courier Rack card was Force March (ordered first), the end of the turn put the hand card in
+    the discards twice and never discarded the Force March, so the deck gained a copy of one card and lost the other.
+    New games discard each card once; games already under way take the fix at the start of a turn.
+- Hidden hands:
+  - Hidden hands are not in use yet: the scenario browser does not offer them, and games deal cards as before, until
+    they are safe from prying (an independent review found a way to see the other side’s cards).
+- The _v4 log for 12 Days battles:
+  - 12 Days battles get their classic v4 log at the game's end again: the hidden v4 replay now reads the battle from the
+    game's own copy, as 12 Days battles are in the module only locked. Before, it stopped with "no built-in scenario"
+    (Mark's The Lost Battle). Tools › Make a v4 log of a game… reads them the same way.
+  - The Lost Battle: v4's set-up for it comes with its deck already made up, and the replay now uses that deck rather than
+    stopping for a deck choice that isn't there.
+  - Lessons: once a practice step is done (the orders given, say), the next step's first action (moving a unit) moves the
+    lesson on and is taken. It was refused with a beep and the unit went back until Next was pressed (vassal-module-issues
+    #199, Marc, The Commander in Chief step 6). Sixteen lessons had such a step; the lesson test now checks every one.
+  - Lessons: the battlefield's speech-bubble button opens the lesson's Feedback… (it did nothing in a lesson, #199).
+  - "Your turn is done" names ◀ Back only when Back can take a step back. After dice, a card draw or anything else
+    revealed with nothing left to decide, it now reads just "Your turn is done. End it to draw." (Mark, 26 Dec 2026).
 
 0.1.520 (25 Dec 2026) - Hover cards drawn by the window itself
 - Hover cards that fit in their window are now drawn by the window itself, as part of it, rather than in a separate

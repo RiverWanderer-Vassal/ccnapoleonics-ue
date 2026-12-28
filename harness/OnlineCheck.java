@@ -26,6 +26,32 @@ import javax.swing.*;
  */
 public final class OnlineCheck {
   public static PrintStream log; public static String who = "x";
+  /** Find an opponent (Mark, 28 Dec 2026): the battle offered to UE players beside a stand-in place that never fills;
+   *  the joiner's arrival must withdraw the stand-in and leave the host in its room. */
+  static OfferWindow offerShown;
+  static void offer(CCNUEModule m) throws Exception {
+    OfferWindow.extra.clear();
+    OfferWindow.extra.add(() -> new OfferChannel() {
+      public String id() { return "stub"; } public String name() { return "Stand-in"; }
+      public boolean canPlay(ccnue.engine.Scenario s, int sd) { return true; }
+      public void offer(ccnue.engine.Scenario s, int sd, Listener l) { log.println("OFFER stand-in offered"); l.opened(new Invitation(this, "stub")); }
+      public void join(Invitation i, int sd, Listener l) { }
+      public void withdraw() { log.println("CHECK OFFER stand-in withdrawn"); }
+    });
+    int seat = m.mySide() == ccue.engine.Side.TOP ? 1 : 0;
+    SwingUtilities.invokeAndWait(() -> offerShown = OfferWindow.open(m.holder, m.game.scenario, seat));
+    log.println("CHECK OFFER places: " + (offerShown == null ? null : offerShown.ticks.keySet().stream().map(OfferChannel::id).collect(java.util.stream.Collectors.toList())));
+    new Thread(() -> {
+      String last = null;
+      for (int t = 0; t < 1500; t++) {
+        try { Thread.sleep(200); } catch (InterruptedException e) { return; }
+        OfferWindow o = offerShown; if (o == null) return;
+        String now = "taken=" + (o.taken == null ? null : o.taken.id()) + " live=" + o.live.size() + " shown=" + o.win.isDisplayable() + " status=" + o.status.getText();
+        if (!now.equals(last)) { log.println("OFFER " + now); last = now; }
+        if (!o.win.isDisplayable()) return;
+      }
+    }).start();
+  }
   public static void main(String[] a) throws Exception {
     String role = a[0], vmod = a[1], out = a[2]; int port = Integer.parseInt(a[3]);
     boolean direct = role.startsWith("d"); hostPort = port;
@@ -76,6 +102,8 @@ public final class OnlineCheck {
         log.println("CHECK the save opened in the room: " + (m.game != null) + (m.game == null ? "" : " (" + m.game.scenario.code + ", history " + m.game.historySize() + ")"));
       } else {
         setOut(gm, m); battle = m.game.scenario.name;
+        if (Boolean.getBoolean("offer")) offer(m);   // Find an opponent: UE players and a stand-in place, through the screen
+        else
         SwingUtilities.invokeAndWait(() -> OnlineTable.host(m.holder, m.game.scenario.name, () -> log.println("DIRECT (unexpected)")));
       }
       String want = OnlineTable.roomName(battle, OnlineTable.me(), java.util.Collections.emptySet());
@@ -165,13 +193,21 @@ public final class OnlineCheck {
       for (Component c : all) if (c instanceof ccnue.ui.ScenarioBrowser) try { java.lang.reflect.Field f = ccnue.ui.ScenarioBrowser.class.getDeclaredField("whereOnline"); f.setAccessible(true); ((AbstractButton) f.get(c)).doClick(); } catch (Exception e) { e.printStackTrace(log); } });
     Thread.sleep(1500);
     shot(out + "/still_2_where_online.png");
+    if (Boolean.getBoolean("offer")) {   // Find an opponent chosen: the pill on its own line, the note under it, the button's words
+      SwingUtilities.invokeAndWait(() -> { List<Component> all = new ArrayList<>(); walk(m.holder, all);
+        for (Component c : all) if (c instanceof ccnue.ui.ScenarioBrowser) try { java.lang.reflect.Field f = ccnue.ui.ScenarioBrowser.class.getDeclaredField("whereOffer"); f.setAccessible(true);
+          AbstractButton b = (AbstractButton) f.get(c); log.println("STILL offer pill visible " + b.isShowing() + " enabled " + b.isEnabled() + " width " + b.getWidth() + "/" + b.getPreferredSize().width); b.doClick(); } catch (Exception e) { e.printStackTrace(log); } });
+      Thread.sleep(1500);
+      shot(out + "/still_3_where_offer.png");
+    }
   }
   /** Rolica set out here, the host on the French side. */
   public static void setOut(GameModule gm, CCNUEModule m) throws Exception {
     SwingUtilities.invokeAndWait(() -> gm.getGameState().setup(true)); idle();
     SwingUtilities.invokeAndWait(() -> { try { java.lang.reflect.Method s = CCNUEModule.class.getDeclaredMethod("startNew", String.class); s.setAccessible(true);
       java.lang.reflect.Method sm = CCNUEModule.class.getDeclaredMethod("scenarios"); sm.setAccessible(true); String key = null;
-      for (Object k : ((Map<?, ?>) sm.invoke(null)).keySet()) if (String.valueOf(k).startsWith("Rolica (French First")) key = String.valueOf(k);
+      for (Object k : ((Map<?, ?>) sm.invoke(null)).keySet()) { String n = java.text.Normalizer.normalize(String.valueOf(k), java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", ""); if (n.startsWith("Rolica (French First")) key = String.valueOf(k); }
+      if (key == null) log.println("SETUP no Rolica among " + ((Map<?, ?>) sm.invoke(null)).keySet());
       s.invoke(m, key); m.claimSide("French"); } catch (Exception e) { e.printStackTrace(log); } });
     idle();
   }
@@ -195,7 +231,7 @@ public final class OnlineCheck {
           for (Component c : all) if (c instanceof JComboBox) { JComboBox<?> cb = (JComboBox<?>) c; for (int i = 0; i < cb.getItemCount(); i++) if (String.valueOf(cb.getItemAt(i)).matches("(?i).*allie.*")) cb.setSelectedIndex(i); }
           if ("no".equals(System.getProperty("answer")) && String.valueOf(d.getTitle()).matches("(?i)same password")) { for (Component c : all) if (c instanceof JButton && String.valueOf(((JButton) c).getText()).matches("(?i)no")) { ((JButton) c).doClick(); return; } }
           if (String.valueOf(d.getTitle()).matches("(?i)copies differ|ui.sync.reportTitle")) { for (Component c : all) if (c instanceof JButton && String.valueOf(((JButton) c).getText()).matches("(?i)no")) { ((JButton) c).doClick(); return; } }
-          for (Component c : all) if (c instanceof JButton && String.valueOf(((JButton) c).getText()).matches("(?i)finish|ok|yes|no|accept|join|ui.join.join")) { ((JButton) c).doClick(); return; }
+          for (Component c : all) if (c instanceof JButton && String.valueOf(((JButton) c).getText()).matches("(?i)finish|ok|yes|no|accept|join|take a seat|ui.join.join")) { ((JButton) c).doClick(); return; }
           d.dispose();
         });
         Thread.sleep(700);

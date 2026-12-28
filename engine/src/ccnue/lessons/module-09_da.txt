@@ -12,8 +12,8 @@ f7505ee2: Brug af modulet
 # say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
 e563a237: En linje, der begynder med <b>#</b>, er en kommentar til spillet: den gemmes med spillets log, så du, din modstander og modulets udviklere kan finde den senere.
 
-# say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
-abe9addc: <b>Deltag i et spil</b> forbinder til Vassals server. I Main Room går du ind i eller opretter et spillerum; tag en plads i det, og modulet stiller slaget op for begge spillere.
+# say: <b>Join an open game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+c02d8894: <b>Deltag i et åbent spil</b> forbinder til Vassals server. I Main Room går du ind i eller opretter et spillerum; tag en plads i det, og modulet stiller slaget op for begge spillere.
 
 # say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
 92246ace: Med <b>Bekræftede slag</b> (det sædvanlige valg online) bliver hvert angreb vist for din modstander, før terningerne slås, som ved bordet.

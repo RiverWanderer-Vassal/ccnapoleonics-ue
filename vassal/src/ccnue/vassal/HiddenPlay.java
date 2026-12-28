@@ -40,6 +40,8 @@ final class HiddenPlay {
     List<Identity> identities();
     void busy(boolean on);
     void flash(String s);
+    /** The words while the service answers: "Cards", "Shuffle" or "Moment" (ui.module.wait*). */
+    void waiting(String kind);
     /** Something the player must see (a window of its own). */
     void warn(String s);
     void refresh();
@@ -59,6 +61,7 @@ final class HiddenPlay {
       }
       @Override public void busy(boolean on) { m.serviceBusy = on; }
       @Override public void flash(String s) { m.panelFlash(s); }
+      @Override public void waiting(String kind) { m.waitKey = kind; m.panelFlash(m.waitWords()); }
       @Override public void warn(String s) {
         m.panelFlash(s);
         javax.swing.JOptionPane p = new javax.swing.JOptionPane("<html><body style='width:320px'>" + s.replace("&", "&amp;").replace("<", "&lt;") + "</body></html>", javax.swing.JOptionPane.WARNING_MESSAGE);
@@ -285,7 +288,7 @@ final class HiddenPlay {
     if (game == null) { fail.accept(new IllegalStateException("no game id")); return false; }
     if (!game.equals(gameOf(pile))) { fail.accept(new IllegalStateException("another game is on this computer")); return false; }   // (a new game's was taken over before its start: starting)
     final String gameId = game; final String hash = Fair.actionHash(a.core());
-    m.busy(true); m.flash(ccnue.ui.I18n.t("ui.module.serviceWaiting"));
+    m.busy(true); m.waiting(n instanceof HiddenHands.NeedDeal ? "Cards" : n instanceof HiddenHands.NeedBack ? "Shuffle" : "Moment");
     new Thread(() -> {
       Exception err = null;
       try {

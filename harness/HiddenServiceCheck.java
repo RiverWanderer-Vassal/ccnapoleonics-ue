@@ -31,6 +31,7 @@ public final class HiddenServiceCheck {
     @Override public List<Identity> identities() { return Collections.singletonList(id); }
     @Override public void busy(boolean on) { busy = on; }
     @Override public void flash(String s) { }
+    @Override public void waiting(String kind) { }
     @Override public void warn(String s) { warned.add(s); }
     @Override public void refresh() { if (game.hiddenHands()) hidden.attach(game, cards, asks); }
     /** As CCNUEModule.startWith. */

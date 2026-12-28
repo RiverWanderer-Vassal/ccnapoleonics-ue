@@ -55,7 +55,7 @@ final class Setup implements CCNUEModule.SetupHook {
     if (!sides && !m.observer() && !options.contains("SOLO")) { options = new TreeSet<>(options); options.add("SOLO"); }
     if (tryService && (sides || options.contains("SECURE_DICE") || CCNUEModule.alpha())) {   // register the game, then the opening deal comes from the service too
       Set<String> o = new TreeSet<>(options); o.remove("SECURE_DICE");
-      m.serviceBusy = true; m.panelFlash(I18n.t("ui.module.serviceWaiting"));
+      m.serviceBusy = true; m.waitKey = "Moment"; m.panelFlash(m.waitWords());
       // the scenario only, never the player's name (privacy notice, cc-ue-core docs/privacy.md, #488)
       String label = CCNUEModule.serviceLabel(g, m.scenarioName);
       CCNUEModule.fairPlayStarted();

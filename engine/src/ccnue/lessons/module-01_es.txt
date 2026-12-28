@@ -15,8 +15,8 @@ f7505ee2: Cómo usar el módulo
 # say: <b>Browse scenarios</b> opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
 28796680: <b>Explorar escenarios</b> abre el explorador de escenarios: todas las batallas del módulo, con una vista previa de su campo de batalla, sus reglas especiales y las opciones para jugarla. La próxima lección lo recorre.
 
-# say: <b>Join a game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
-db5fe841: <b>Unirse a una partida</b> te lleva al servidor de Vassal para jugar con alguien en línea: busca una sala, ocupa un puesto y la batalla se prepara para los dos.
+# say: <b>Join an open game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
+ea5266c5: <b>Unirse a una partida abierta</b> te lleva al servidor de Vassal para jugar con alguien en línea: busca una sala, ocupa un puesto y la batalla se prepara para los dos.
 
 # say: <b>Open a file</b> opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
 f4b03fe1: <b>Abrir un archivo</b> abre una partida guardada o un registro: una partida que guardaste antes, un movimiento que te enviaron por correo o una partida terminada para revivirla paso a paso.

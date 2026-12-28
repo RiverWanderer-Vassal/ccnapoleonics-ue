@@ -35,6 +35,25 @@ public final class HandWindowFitCheck {
       if (a.length > 0) try { java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(w.getContentPane().getWidth(), w.getContentPane().getHeight(), java.awt.image.BufferedImage.TYPE_INT_RGB);
         java.awt.Graphics2D gr = im.createGraphics(); w.getContentPane().printAll(gr); gr.dispose(); javax.imageio.ImageIO.write(im, "png", new java.io.File(a[0])); } catch (Exception e) { e.printStackTrace(); }
     });
+    // the size the player chose stays: closed and opened again, the window keeps it (#ccnue, Marc, 28 Dec 2026: his
+    // detached hand window came back at its smallest size, as the fit had shrunk it and saved that over his own)
+    int[] chosen = { 1000, 400 };
+    SwingUtilities.invokeAndWait(() -> s[0].panel.handWin.win.setSize(chosen[0], chosen[1]));
+    Thread.sleep(400);
+    SwingUtilities.invokeAndWait(() -> s[0].panel.handWin.close());
+    Thread.sleep(300);
+    for (int round = 1; round <= 2; round++) {
+      SwingUtilities.invokeAndWait(() -> s[0].panel.handWin.open());
+      Thread.sleep(1200);
+      int rd = round;
+      SwingUtilities.invokeAndWait(() -> {
+        JDialog w = s[0].panel.handWin.win;
+        System.out.println("reopened (" + rd + "): " + w.getWidth() + "x" + w.getHeight() + ", chosen " + chosen[0] + "x" + chosen[1]);
+        if (w.getWidth() != chosen[0] || w.getHeight() != chosen[1]) { fails[0]++; System.out.println("FAIL the player's size was not kept"); }
+        s[0].panel.handWin.close();
+      });
+      Thread.sleep(300);
+    }
     System.out.println(fails[0] == 0 ? "ALL OK" : fails[0] + " FAILED");
     System.exit(fails[0] == 0 ? 0 : 1);
   }

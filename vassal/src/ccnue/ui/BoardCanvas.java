@@ -1062,6 +1062,7 @@ public final class BoardCanvas extends JComponent {
   boolean holdPrompt(Decision d) {
     Game gm = g();
     if (d == null || gm == null || !HOLD_KINDS.contains(d.kind)) return false;
+    if (c != null && c.stepWaiting() != null) return true;   // answered already: the answer is on its way
     if (gm.historySize() != holdStep) { holdStep = gm.historySize(); holdSince = Clock.now(); }
     return busy() && Clock.now() - holdSince < HOLD_MAX_MS;
   }
@@ -1825,6 +1826,9 @@ public final class BoardCanvas extends JComponent {
     Rectangle r = part.apply(best); Point p = best.getLocationOnScreen(); r.translate(p.x, p.y); return r;
   }
   static final int LOS_BUTTON = 4, COMMENT_BUTTON = 5;
+  /** The dice tray window's button (issue 93): under the comment button, or in its place while there is none. */
+  int diceButton() { return commentButton() ? COMMENT_BUTTON + 1 : COMMENT_BUTTON; }
+  boolean diceTrayButton() { return panel != null && lesson() == null && g() != null; }
   /** The screen x a hover card keeps left of: the map's buttons stay clear (Mark, 14 Nov 2026). */
   int buttonsLeft() { Point p = new Point(zoomButton(0).x - 6, 0); SwingUtilities.convertPointToScreen(p, this); return p.x; }
   void paintZoomButtons(Graphics2D g) {
@@ -1850,6 +1854,23 @@ public final class BoardCanvas extends JComponent {
       g.setColor(new Color(0x8c7a52)); g.setStroke(new BasicStroke(1.5f)); g.drawRoundRect(r.x, r.y, r.width, r.height, 8, 8);
       commentIcon(g, r);
     }
+    if (diceTrayButton()) {   // the dice tray in a window of its own, lit while it is open (Mark, Rolica 53d6de [t12.4.207])
+      Rectangle r = zoomButton(diceButton()); boolean on = panel.diceTray.isOpen();
+      g.setColor(on ? new Color(255, 214, 120, 235) : new Color(255, 250, 235, 215)); g.fillRoundRect(r.x, r.y, r.width, r.height, 8, 8);
+      g.setColor(on ? new Color(0xb0402a) : new Color(0x8c7a52)); g.setStroke(new BasicStroke(on ? 2.2f : 1.5f)); g.drawRoundRect(r.x, r.y, r.width, r.height, 8, 8);
+      diceIcon(g, r);
+    }
+  }
+  /** Two dice, drawn: the dice tray window's button. */
+  static void diceIcon(Graphics2D g, Rectangle r) {
+    g.setStroke(new BasicStroke(1.4f));
+    int[][] d = { { r.x + 5, r.y + 11, 12 }, { r.x + 14, r.y + 6, 11 } };
+    for (int[] q : d) {
+      g.setColor(new Color(255, 250, 235)); g.fillRoundRect(q[0], q[1], q[2], q[2], 4, 4);
+      g.setColor(new Color(0x2a1d0a)); g.drawRoundRect(q[0], q[1], q[2], q[2], 4, 4);
+    }
+    g.fillOval(r.x + 7, r.y + 13, 3, 3); g.fillOval(r.x + 12, r.y + 18, 3, 3);   // the front die's two
+    g.fillOval(r.x + 18, r.y + 10, 3, 3);   // the back die's one
   }
   /** The comment button shows once the game has an action to comment on. */
   public boolean commentButton() { return lesson() != null ? g() != null : GamePanel.comment != null && g() != null && g().historySize() > 0; }
@@ -1877,6 +1898,7 @@ public final class BoardCanvas extends JComponent {
     for (int i = 0; i < 3; i++) if (zoomButton(i).contains(pt)) closeUpCancel();
     if (panel != null && BattlefieldWindow.allowed() && zoomButton(3).contains(pt)) { Magnifier.hide(); panel.battleWin.toggle(); return true; }
     if (panel != null && zoomButton(LOS_BUTTON).contains(pt)) { Magnifier.hide(); setLosMode(!losMode); if (losMode) Coach.signal("map.los"); return true; }
+    if (diceTrayButton() && zoomButton(diceButton()).contains(pt)) { Magnifier.hide(); panel.diceTray.toggle(); repaint(); return true; }
     if (commentButton() && zoomButton(COMMENT_BUTTON).contains(pt)) {
       Magnifier.hide();
       // in a lesson the bubble is the lesson's Feedback… (#199, 0.1.519, Marc: "the Bubble button does not work from this
@@ -2773,6 +2795,13 @@ public final class BoardCanvas extends JComponent {
     }
     if (!m.equals(objLit)) { objLit.clear(); objLit.putAll(m); repaint(); }
   }
+  /** The infantry a section button of a lifted Force March card would march, pointed at (Mark, 28 Dec 2026: the section
+   *  chosen on the card itself, with its count): their hexes in gold; empty when none. */
+  final Set<Hex> marchLit = new LinkedHashSet<>();
+  void lightMarch(Collection<Hex> hexes) {
+    Set<Hex> m = hexes == null ? Collections.<Hex>emptySet() : new LinkedHashSet<>(hexes);
+    if (!m.equals(marchLit)) { marchLit.clear(); marchLit.addAll(m); repaint(); }
+  }
   /** An objective hex's short name (the Banner track and the board edge): the place (Czarnowo), else its field works,
    *  else its terrain (Bridge). Mark, 17 Nov 2026: enough to tell the objectives apart, short enough for the slot. */
   String objectiveName(Hex h) {
@@ -3012,6 +3041,10 @@ public final class BoardCanvas extends JComponent {
     for (Map.Entry<Hex, Color> e : objLit.entrySet()) {   // an objective pointed at on a side's bar
       Path2D hp = hexPath(centre(e.getKey()), R - 3); Color k = e.getValue();
       g.setColor(new Color(k.getRed(), k.getGreen(), k.getBlue(), 80)); fillOrRing(g, e.getKey(), hp); g.setColor(k); g.setStroke(new BasicStroke(5f)); g.draw(hp);
+    }
+    for (Hex h : marchLit) {   // the infantry a Force March section button would march
+      Path2D hp = hexPath(centre(h), R - 3); Color k = new Color(212, 175, 55);
+      g.setColor(new Color(k.getRed(), k.getGreen(), k.getBlue(), 90)); fillOrRing(g, h, hp); g.setColor(k); g.setStroke(new BasicStroke(5f)); g.draw(hp);
     }
     List<Hex> tour = panel == null ? Collections.emptyList() : panel.tourHexes();
     if (!tour.isEmpty()) {
@@ -6977,7 +7010,8 @@ public final class BoardCanvas extends JComponent {
               if (!gm.mayLeaveSquare(sq)) { if (panel != null) panel.flash(I18n.t("err.cavalryAdjacentSquare")); return; }
               act(new Action(Action.Type.MOVE, String.valueOf(sq.id), "unsquare"));
               Decision nd = g().decision();
-              if (nd != null && nd.kind == Kind.MOVE && nd.pieces.contains(sq.id) && e != null) click(h, e);   // and picked up
+              // and picked up; only once it is out: a step refused, or still being answered elsewhere, ends the click (it called itself without end: Mark, 28 Dec 2026)
+              if (nd != null && nd.kind == Kind.MOVE && nd.pieces.contains(sq.id) && !g().piece(sq.id).inSquare() && e != null) click(h, e);
               return;
             } }
           if (enemyClick(gm, d, h, e)) return;   // an enemy one of the ordered units can battle: on to combat (clickThrough)
@@ -7854,6 +7888,7 @@ public final class BoardCanvas extends JComponent {
     g.drawLine(x, y + s / 8, x + s, y + s * 7 / 8); g.drawLine(x + s, y + s / 8, x, y + s * 7 / 8);
   }
   void act(Action a) {
+    if (a.type != Action.Type.SETTING && c.stepWaiting() != null) return;   // the last step is still being answered
     // the attacker passing the last choice before the roll: that is the click that rolls, so the die goes now
     Decision d0 = g() == null ? null : g().decision(); Object[] ip = g() == null ? null : g().battleInProgress();
     Piece by = ip == null ? null : g().piece((Integer) ip[0]);

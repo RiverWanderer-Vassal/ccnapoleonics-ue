@@ -16,7 +16,7 @@ say: <b>Browse scenarios</b> opens the scenario browser: every battle in the mod
 
 step:
 point: key:ui.intro.join
-say: <b>Join a game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
+say: <b>Join an open game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
 
 step:
 point: key:ui.intro.open
