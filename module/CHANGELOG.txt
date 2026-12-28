@@ -1,3 +1,12 @@
+Next build - Plain words while the dice roll
+- The messages about dice in online and email games no longer speak of "secure rolls", "clients" or a "dice service"
+  (Mark, 28 Dec 2026). While a step is on its way the prompt says what is happening: "Rolling the dice…", "Drawing
+  cards…", "Shuffling the deck…", or "One moment…" for anything else. In all 11 languages.
+
+Next build - The buttons go while your step is on its way
+- In online and email games, the prompt's buttons go at once when you make a step that rolls dice or draws cards, so
+  nothing can be pressed twice (Mark, 28 Dec 2026). They come back if the step can't be made.
+
 Next build - Offer a battle to v4 players
 * Offer and Join (Mark, 28 Dec 2026: "Build Offer and Join ... for v4 generally")
 - The battle browser's Where row has Offer beside Here, Real-time and Turn-based, when you have the classic v4 module
