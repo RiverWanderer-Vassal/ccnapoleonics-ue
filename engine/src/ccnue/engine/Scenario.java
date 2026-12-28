@@ -277,6 +277,13 @@ public final class Scenario {
   public final EnumMap<Side, String> iconic = new EnumMap<>(Side.class);
   /** motherrussiabonus: SIDE N: dice added to each Mother Russia roll (GX01: Kutuzov, iconic, +1). */
   public final EnumMap<Side, Integer> motherRussiaBonus = new EnumMap<>(Side.class);
+  /** motherrussiacic: SIDE N: Mother Russia dice the Commander in Chief adds, assigned to any section (MD09, MD10, MD11's
+   *  battle notes, "+2 assigned by the CiC to any section"): with the dice divided between commanders he hands each one to a
+   *  commander with Russian units; with one roll for the side they are added to it. */
+  public final EnumMap<Side, Integer> motherRussiaCic = new EnumMap<>(Side.class);
+  /** motherrussiareroll: SIDE FACE...: die results rolled again, once, in each Mother Russia roll (BH07, "roll 4 dice and
+   *  reroll sword results": SABRE). */
+  public final EnumMap<Side, Set<String>> motherRussiaReroll = new EnumMap<>(Side.class);
   /** redeploy: SIDE N: before the battle, that side's Iconic Commander may relocate his units up to N hexes in total
    *  (EPIC21 Quatre Bras: Wellington, as in the Waterloo Grand Battle; Mark, 4 Nov 2026). */
   public final EnumMap<Side, Integer> redeploy = new EnumMap<>(Side.class);
@@ -1042,6 +1049,8 @@ public final class Scenario {
         case "scoutkeep": s.scoutKeep.add(Side.valueOf(w[0])); break;
         case "iconic": s.iconic.put(Side.valueOf(w[0]), w[1].toUpperCase(java.util.Locale.ROOT)); break;
         case "motherrussiabonus": s.motherRussiaBonus.put(Side.valueOf(w[0]), Integer.parseInt(w[1])); break;
+        case "motherrussiacic": s.motherRussiaCic.put(Side.valueOf(w[0]), Integer.parseInt(w[1])); break;
+        case "motherrussiareroll": { Set<String> r = new TreeSet<>(); for (int i = 1; i < w.length; i++) r.add(w[i]); s.motherRussiaReroll.put(Side.valueOf(w[0]), r); break; }
         case "redeploy": s.redeploy.put(Side.valueOf(w[0]), Integer.parseInt(w[1])); break;
         case "scoutbanner": s.scoutBanner.add(Side.valueOf(w[0])); if (Arrays.asList(w).contains("final")) s.scoutBannerFinal.add(Side.valueOf(w[0])); break;
         case "scoutvb": s.scoutVb.add(Side.valueOf(w[0])); break;   // SCEN_1214

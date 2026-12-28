@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0} zabiera lance {1}: odtąd przerzuca flagi jak lansjerzy.",
  "log.flotilla": "Flotylla strzela do {0} na brzegu: {1}.",
  "log.motherRussiaZone": "{0}: przedbitewny rzut Matki Rosji dla {1}: {2}.",
+ "log.motherRussiaCic": "{0}: Naczelny Wódz dodaje {1|one:# kość|few:# kości|many:# kości|other:# kości} do rzutu Matki Rosji.",
+ "log.motherRussiaReroll": "{0}: rzut Matki Rosji dał {1}; wyniki szabli są przerzucane: {2}.",
  "log.exitNoBanner": "{0} wycofuje się w niepełnym składzie: brak Sztandaru Zwycięstwa.",
  "log.withdrawalOpen": "{0}: rozpoczyna się odwrót; heksy wyjścia są otwarte.",
  "log.evacOpen": "{0}: odwrót aktywowany; jednostki docierające do strefy wyjścia są ewakuowane.",

@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0} tager lanserne fra {1}: den slår nu flag om som lansenerer.",
  "log.flotilla": "Flotillen skyder mod {0} på kysten: {1}.",
  "log.motherRussiaZone": "{0}: Moder Rusland-slag før slaget for {1}: {2}.",
+ "log.motherRussiaCic": "{0}: den øverstbefalende lægger {1|one:# terning|other:# terninger} til Moder Rusland-slaget.",
+ "log.motherRussiaReroll": "{0}: Moder Rusland-slaget var {1}; sabelresultaterne slås igen: {2}.",
  "log.exitNoBanner": "{0} trækker sig tilbage med mindre end fuld styrke: intet sejrsbanner.",
  "log.withdrawalOpen": "{0}: tilbagetrækningen begynder; udgangsfelterne er åbne.",
  "log.evacOpen": "{0}: tilbagetoget er aktiveret; enheder, der når udgangszonen, evakueres.",

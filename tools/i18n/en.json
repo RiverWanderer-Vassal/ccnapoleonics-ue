@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0} takes the lances of {1}: it now re-rolls flags as Lancers do.",
  "log.flotilla": "The flotilla fires at {0} on the shore: {1}.",
  "log.motherRussiaZone": "{0}: pre-battle Mother Russia roll for {1}: {2}.",
+ "log.motherRussiaCic": "{0}: the Commander in Chief adds {1|one:# die|other:# dice} to the Mother Russia roll.",
+ "log.motherRussiaReroll": "{0}: the Mother Russia roll was {1}; the sabre results are rolled again: {2}.",
  "log.exitNoBanner": "{0} withdraws below full strength: no Victory Banner.",
  "log.withdrawalOpen": "{0}: the withdrawal begins; the exit hexes are open.",
  "log.evacOpen": "{0}: the retreat is activated; units reaching the exit zone are evacuated.",

@@ -3718,6 +3718,8 @@
  "log.takesLances": "{0}は{1}の槍を奪う：以後、槍騎兵として旗の目を振り直す。",
  "log.flotilla": "小艦隊が海岸の{0}に射撃：{1}。",
  "log.motherRussiaZone": "{0}：{1}の戦闘前の母なるロシア判定：{2}。",
+ "log.motherRussiaCic": "{0}：総司令官が母なるロシアのロールにダイス{1|other:#個}を加える。",
+ "log.motherRussiaReroll": "{0}：母なるロシアのロールは{1}。サーベルの目を振り直す：{2}。",
  "log.exitNoBanner": "{0}は戦力が減った状態で撤退：勝利バナーなし。",
  "log.withdrawalOpen": "{0}：撤退開始。退出ヘクスが開放された。",
  "log.evacOpen": "{0}：退却が発動。退出ゾーンに達したユニットは撤収する。",

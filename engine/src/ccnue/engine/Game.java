@@ -1683,6 +1683,8 @@ public final class Game {
       dealNational(s, "MR", scenario.motherRussia.containsKey(s) ? scenario.cards.get(s) : -1, Nation.RUSSIAN, 1);
       dealNational(s, "IW", scenario.ironWill.getOrDefault(s, 0) > 0 ? scenario.ironWill.get(s) : -1, Nation.PRUSSIAN, 1);
       dealNational(s, "GU", scenario.guerrilla.containsKey(s) ? scenario.guerrilla.get(s)[0] : -1, Nation.SPANISH, 4);
+      int cic = scenario.motherRussia.containsKey(s) ? scenario.motherRussiaCic.getOrDefault(s, 0) : 0;   // MD09-MD11: the CIC's own dice, each to a commander he picks
+      if (cic > 0 && !TacExtraProc.seatsFor(this, "MR:" + s).isEmpty()) for (int i = 0; i < cic; i++) extras.add("MR:" + s);
     }
     if (guSec()) for (Side s : Side.values()) {   // the CIC places his Guerrilla counters in sections with 4+ Spanish units
       int n = guerrilla(s); if (n <= 0) continue;
@@ -1849,8 +1851,13 @@ public final class Game {
   }
   static final class TacExtraProc implements Proc {
     boolean done;
-    List<String> seatsFor(Game g, String e) {
+    static List<String> seatsFor(Game g, String e) {
       String[] f = e.split(":"); Side s = Side.valueOf(f[1]);
+      if (f[0].equals("MR") && TwoBoards.four(g)) {   // McGilchrist, four players: a commander whose board holds Russian units
+        List<String> l = new ArrayList<>();
+        for (String x : g.tacSeats()) for (Piece p : g.pieces) if (!p.gone && p.side == s && !p.isLeader() && p.nation == Nation.RUSSIAN && p.hex != null && TwoBoards.onBoard(g.board, p.hex, s, TwoBoards.boardOf(x))) { l.add(x); break; }
+        return l;
+      }
       switch (f[0]) { case "MR": return g.seatsWith(s, Nation.RUSSIAN, 1); case "IW": return g.seatsWith(s, Nation.PRUSSIAN, 1); case "GU": return g.seatsWith(s, Nation.SPANISH, 4); case "GS": return g.sectionsWith(s, Nation.SPANISH, 4); default: return g.tacSeats(); }
     }
     @Override public Decision run(Game g) {
@@ -1875,6 +1882,17 @@ public final class Game {
       return true;
     }
   }
+  /** A Mother Russia roll of n dice, with the results the scenario rerolls (motherrussiareroll:, BH07's swords) rolled again once. */
+  List<Face> motherRussiaDice(Side s, int n) {
+    List<Face> f = rollDice(n); Set<String> again = scenario.motherRussiaReroll.get(s);
+    if (again == null) return f;
+    List<Integer> at = new ArrayList<>(); for (int i = 0; i < f.size(); i++) if (again.contains(f.get(i).name())) at.add(i);
+    if (at.isEmpty()) return f;
+    List<Face> first = new ArrayList<>(f), re = rollDice(at.size());
+    for (int i = 0; i < at.size(); i++) f.set(at.get(i), re.get(i));
+    log("log.motherRussiaReroll", s, Msg.dice(first), Msg.dice(re));
+    return f;
+  }
   /** After the deal: any pre-battle roll, then the first turn. */
   void preBattle() {
     if (!dealLast && dealChecks(1)) return;   // DEAL_LAST: after the deal, in beginBattle
@@ -1884,7 +1902,7 @@ public final class Game {
       for (Side s : Side.values()) if (scenario.motherRussia.containsKey(s)) for (String x : tacSeats()) {
         int n = natCount("MR", s, x); if (n <= 0) continue;
         int bonus = motherRussiaBonus(s); if (bonus > 0) log("log.motherRussiaBonus", s, bonus);
-        List<Face> f = rollDice(n + bonus);
+        List<Face> f = motherRussiaDice(s, n + bonus);
         rolls.add(new Combat.Roll(s, Msg.of("roll.motherRussia"), f, -1));
         log("log.motherRussiaSeat", s, Msg.k("seat." + x), Msg.dice(f));
         l.add(new NationalRules.MotherRussiaProc(s, f, x));
@@ -1899,7 +1917,7 @@ public final class Game {
       List<NationalRules.MotherRussiaProc> l = new ArrayList<>();
       for (boolean in : new boolean[] { true, false }) {
         int bonus = motherRussiaBonus(s); if (bonus > 0) log("log.motherRussiaBonus", s, bonus);
-        List<Face> f = rollDice(scenario.cards.get(s) + bonus);
+        List<Face> f = motherRussiaDice(s, scenario.cards.get(s) + bonus);
         rolls.add(new Combat.Roll(s, Msg.of("roll.motherRussia"), f, -1));
         log("log.motherRussiaZone", s, Msg.k(in ? "mr.zoneIn." + scenario.mrZone : "mr.zoneOut." + scenario.mrZone), Msg.dice(f));
         NationalRules.MotherRussiaProc p = new NationalRules.MotherRussiaProc(s, f); p.zone = in; l.add(p);
@@ -1909,7 +1927,8 @@ public final class Game {
     }
     for (Side s : Side.values()) if (scenario.motherRussia.containsKey(s)) {
       int bonus = motherRussiaBonus(s); if (bonus > 0) log("log.motherRussiaBonus", s, bonus);
-      List<Face> f = rollDice((TwoBoards.small(this) ? Math.max(1, TwoBoards.share(this, s, "russia", -1)) : scenario.cards.get(s)) + bonus);   // a Grand Battle board for two: the Corps Commanders' dice
+      int cic = scenario.motherRussiaCic.getOrDefault(s, 0); if (cic > 0) log("log.motherRussiaCic", s, cic);   // MD09-MD11: the CIC's own dice, in the side's one roll
+      List<Face> f = motherRussiaDice(s, (TwoBoards.small(this) ? Math.max(1, TwoBoards.share(this, s, "russia", -1)) : scenario.cards.get(s)) + bonus + cic);   // a Grand Battle board for two: the Corps Commanders' dice
       Combat.Roll r = new Combat.Roll(s, Msg.of("roll.motherRussia"), f, -1); rolls.add(r);
       log("log.motherRussia", s, Msg.dice(f));
       push(new NationalRules.MotherRussiaProc(s, f));
@@ -2709,7 +2728,8 @@ public final class Game {
   public static final String SCEN_1214 = "SCEN_1214";
   /** Battle-notes corrections of 28 Dec 2026 (Mark: "go with the battle notes"; GB08 confirmed with Richard Borg): the
    *  scenarios' since/until SCEN_1228 lines. Iron Will as the battle notes give it (BH07, BH12 2; PS02, PS03 6; MD14 only the
-   *  2 arriving with Blücher; GB08's Allied left Corps Commander 2 Mother Russia, not Iron Will), and the BH14 and BH15
+   *  2 arriving with Blücher; GB08's Allied left Corps Commander 2 Mother Russia, not Iron Will), Mother Russia as they give it (BH12 4 dice; BH07
+   *  rerolls sabres, motherrussiareroll:; MD09-MD11 the CIC's 2 more, motherrussiacic:), and the BH14 and BH15
    *  set-ups as their map pictures show them. New games; games begun before it keep what they had. (BH04's French Line
    *  melee rule is not behind it: it went into the 12 Days battle file on 28 Dec, for 0.1.522.) */
   public static final String SCEN_1228 = "SCEN_1228";
