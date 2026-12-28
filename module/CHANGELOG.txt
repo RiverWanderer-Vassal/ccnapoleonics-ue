@@ -1,4 +1,7 @@
 0.1.521 (28 Dec 2026) - GMT boxes free to change after Twelfth Night; hand window size; fixes since 0.1.520
+- The buttons go while a secure roll is on its way:
+  - When your step waits for the dice service or your opponent's computer to make the roll, the prompt says so and its
+    buttons go at once, so nothing can be pressed twice (Mark, 28 Dec 2026). They come back if the roll can't be made.
 - Force March: choose the section on the card, with each section's infantry count:
   - Clicking Force March in your hand now lifts it with three section buttons along its foot, the same buttons Epic cards
     use to choose their section (Mark, 28 Dec 2026: "I want force march to offer the section from the card itself").
