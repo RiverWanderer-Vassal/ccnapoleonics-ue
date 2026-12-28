@@ -1,3 +1,13 @@
+Next build - Community battles corrected to their battle notes (new games only)
+- Iron Will as the battle notes give it: Bautzen Day 2 (BH07) and Dresden Day 2 (BH12) now have 2, Kolín Morning and
+  Afternoon (PS02, PS03) 6. Waterloo La Grande Battle (MD14) has only the 2 that arrive with Blücher. In Möckern (GB08)
+  the Allied left Corps Commander has 2 Mother Russia dice, not 2 Iron Will.
+- Lützen French Left (BH14) has its fifth Conscript and its two hills where the map shows them; Lützen Final Center
+  Assault (BH15) has three Allied units on the right nation and two more forests.
+- Lützen (BH04, 12 Days Day 5): French Line Infantry get their melee bonus only when stacked with or next to a French
+  Leader, the rule Brad Hurst added in 2015 (in the battle file from 28 Dec 2026, so 0.1.522 plays it too).
+- Games already begun keep the set-up they started with.
+
 Next build - Bernabotte: when to charge guns (in the module since 0.1.521)
 - Bernabotte now judges a melee on artillery before it makes it: it charges guns that are unsupported or weakened, or
   when two or more full-strength attacks are ready, and otherwise holds back. Before each such charge it plays the
