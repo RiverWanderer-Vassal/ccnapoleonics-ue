@@ -4611,6 +4611,7 @@
  "log.src.hand": "mano",
  "log.src.rack": "il Portacarte dei Corrieri",
  "log.handsPublished": "La partita è finita: tutte le carte di entrambe le mani sono mostrate.",
+ "log.handsUnused": "{0} pescate chieste al servizio dei dadi e non usate: annullate o chieste in anticipo.",
  "ui.window.menu": "Finestra",
  "ui.window.none": "Nessuna finestra aperta",
  "ui.askNb.menu": "Chiedi all'IA",
@@ -4891,5 +4892,7 @@
  "ui.boxes.nextChange": "Potrai modificare di nuovo le tue scatole dal {0}.",
  "ui.hidden.claimRefused": "Un altro computer ha già reclamato la tua mano in questa partita, quindi le tue carte non possono essere mostrate qui.",
  "ui.hidden.serviceDown": "Il servizio dadi, che distribuisce le carte in questa partita, non è raggiungibile ({0}). Non è stato giocato nulla: riprova tra un momento.",
- "ui.hidden.notUsed": "Le mani nascoste non sono in uso in questa partita: il servizio dadi non ha potuto prendere le carte. Entrambe le mani sono su entrambi i computer, come prima."
+ "ui.hidden.notUsed": "Le mani nascoste non sono in uso in questa partita: il servizio dadi non ha potuto prendere le carte. Entrambe le mani sono su entrambi i computer, come prima.",
+ "ui.hidden.shownEarly": "Il computer del tuo avversario si è fatto mostrare dal servizio dei dadi una delle tue carte ({0}) senza che nulla nella partita lo richiedesse. Chiedigli spiegazioni.",
+ "ui.hidden.seatTaken": "Un altro computer ha ora la tua mano in questa partita: le nuove carte vengono inviate lì e non qui. Se non sei stato tu, ferma la partita e chiedi al tuo avversario."
 }

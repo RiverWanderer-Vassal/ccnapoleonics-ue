@@ -4358,10 +4358,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   @Override public Game game() { return game; }
   /** Hidden hands: this computer's seat, key and own cards (HiddenPlay). */
-  final HiddenPlay hidden = new HiddenPlay(this);
+  final HiddenPlay hidden = new HiddenPlay(HiddenPlay.of(this));
   @Override public void beforeRefresh() {
     if (game == null || !game.hiddenHands()) return;
-    hidden.attach(game, handSeats());
+    hidden.attach(game, handSeats(), askSeats(game));
     // hidden hands: a question asked only because a hidden card could be one that fits, when this player holds none
     // that does, is answered at once with its one other choice (the pause itself tells the opponent nothing)
     Set<String> mine = handSeats();
@@ -4392,19 +4392,28 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Hidden hands: the side whose hand this computer holds: its side when it sits as Commander in Chief (or in a
    *  two-player game), else null (Mark, 22 Nov 2026: teammates do not see the Commander in Chief's hand, so a
    *  commander's computer neither claims the seat nor answers for it). */
-  Side handSide() {
+  Side handSide(Game game) {
     Side m = mySide();
     if (m == null || game == null || game.players() < 4) return m;
     return "CIC".equals(rosterSeat()) ? m : null;
   }
   /** Hidden hands: the service seats whose cards this computer holds. In two- and four-player games the side's one
-   *  seat, only on the Commander in Chief's computer ({@link #handSide()}); where each commander holds cards of his own
+   *  seat, only on the Commander in Chief's computer ({@link #handSide(Game)}); where each commander holds cards of his own
    *  (EPIC with six or eight players, Grand Battles) the seats this player sits in, and as Commander in Chief also those
    *  nobody else holds (he plays them). */
-  Set<String> handSeats() {
+  Set<String> handSeats() { return handSeats(game); }
+  /** The seats this computer asks the service as: those whose cards it holds and, with four players, a commander's own
+   *  seat, which has no cards (HiddenHands.askSeats). */
+  Set<String> askSeats(Game game) {
+    Set<String> l = new LinkedHashSet<>(handSeats(game)); Side m = mySide();
+    if (m != null && game != null && l.isEmpty()) { String x = m.name() + "_" + rosterSeat(); if (HiddenHands.askSeats(game).contains(x)) l.add(x); }
+    return l;
+  }
+  /** The same for a game about to start (a probe with its options: Setup). */
+  Set<String> handSeats(Game game) {
     Set<String> l = new LinkedHashSet<>(); Side m = mySide();
     if (m == null || game == null) return l;
-    if (!HiddenHands.perSeat(game)) { Side h = handSide(); if (h != null) l.add(game.hiddenSeatOf(h, "CIC")); return l; }
+    if (!HiddenHands.perSeat(game)) { Side h = handSide(game); if (h != null) l.add(game.hiddenSeatOf(h, "CIC")); return l; }
     Set<String> mine = new LinkedHashSet<>(); mine.add(rosterSeat()); mine.addAll(mySeats()); mine.add(mySeat());
     if ("CIC".equals(rosterSeat())) { for (String x : game.seats(m)) if (!seatPresent(m, x)) mine.add(x); for (String x : game.tacPlaySeats()) if (!seatPresent(m, x)) mine.add(x); }
     Set<String> known = new HashSet<>(game.hiddenSeats());
@@ -4827,7 +4836,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       return;
     }
     if (game.hiddenHands()) {   // hidden hands: own cards named are shown; what the service must do first is asked, then the action is made again
-      hidden.attach(game, handSeats());
+      hidden.attach(game, handSeats(), askSeats(game));
       HiddenHands.prepare(game, a);
       try {
         Game c = game.quickCopy();   // what the action needs, found on a quick copy where there is one (no replay of the real game)

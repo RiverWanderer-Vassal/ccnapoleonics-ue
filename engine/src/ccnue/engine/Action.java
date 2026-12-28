@@ -36,6 +36,8 @@ public final class Action {
    *  {@code |~HB..} (and {@code |~TD..} ...); not part of core(), which the deals are bound to. */
   final TreeMap<Character, List<String>> hdeals = new TreeMap<>(), hreveals = new TreeMap<>(), hgives = new TreeMap<>();
   final TreeMap<Character, List<String>> hback = new TreeMap<>();   // (one list per reshuffle the action makes, in order)
+  /** Not sent: the place in the game the parts above were asked for (HiddenHands.askAgain). */
+  transient String askedAt;
   /** The piles' tags, in the order their parts are written. */
   static final char[] PILES = { 'H', 'T' };
 

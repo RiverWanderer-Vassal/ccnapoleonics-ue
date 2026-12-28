@@ -4611,6 +4611,7 @@
  "log.src.hand": "hånden",
  "log.src.rack": "kurerholderen",
  "log.handsPublished": "Spillet er slut: alle kort på begge hænder vises.",
+ "log.handsUnused": "{0} kortudtræk er bedt om hos terningtjenesten og ikke brugt: taget tilbage eller bedt om for tidligt.",
  "ui.window.menu": "Vindue",
  "ui.window.none": "Ingen åbne vinduer",
  "ui.askNb.menu": "Spørg AI",
@@ -4891,5 +4892,7 @@
  "ui.boxes.nextChange": "Du kan ændre dine æsker igen fra {0}.",
  "ui.hidden.claimRefused": "En anden computer har allerede gjort krav på din hånd i dette spil, så dine kort kan ikke vises her.",
  "ui.hidden.serviceDown": "Terningetjenesten, som giver kortene i dette spil, kunne ikke nås ({0}). Intet blev spillet: prøv igen om lidt.",
- "ui.hidden.notUsed": "Skjulte hænder bruges ikke i dette spil: terningetjenesten kunne ikke tage kortene. Begge hænder ligger på begge computere som før."
+ "ui.hidden.notUsed": "Skjulte hænder bruges ikke i dette spil: terningetjenesten kunne ikke tage kortene. Begge hænder ligger på begge computere som før.",
+ "ui.hidden.shownEarly": "Din modstanders computer fik terningtjenesten til at vise et af dine kort ({0}), uden at noget i spillet krævede det. Spørg din modstander om det.",
+ "ui.hidden.seatTaken": "En anden computer har nu din hånd i dette spil: nye kort sendes dertil og ikke hertil. Hvis det ikke var dig, så stop spillet og spørg din modstander."
 }

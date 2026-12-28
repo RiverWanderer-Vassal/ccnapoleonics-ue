@@ -4611,6 +4611,7 @@
  "log.src.hand": "手牌",
  "log.src.rack": "传令架",
  "log.handsPublished": "游戏结束：双方手牌全部公开。",
+ "log.handsUnused": "有 {0} 次抽牌已向骰子服务请求但未使用：被撤回，或请求过早。",
  "ui.window.menu": "窗口",
  "ui.window.none": "没有打开的窗口",
  "ui.askNb.menu": "询问 AI",
@@ -4891,5 +4892,7 @@
  "ui.boxes.nextChange": "你拥有的盒装从{0}起可以再次更改。",
  "ui.hidden.claimRefused": "另一台电脑已领取你在本局中的手牌，因此无法在此显示你的卡牌。",
  "ui.hidden.serviceDown": "无法连接本局负责发牌的骰子服务（{0}）。未进行任何操作：请稍后再试。",
- "ui.hidden.notUsed": "本局未使用隐藏手牌：骰子服务无法接管卡牌。两份手牌仍像以前一样保存在两台电脑上。"
+ "ui.hidden.notUsed": "本局未使用隐藏手牌：骰子服务无法接管卡牌。两份手牌仍像以前一样保存在两台电脑上。",
+ "ui.hidden.shownEarly": "对手的电脑让骰子服务公开了你的一张牌（{0}），而游戏中没有任何规则需要这样做。请向对手询问。",
+ "ui.hidden.seatTaken": "另一台电脑现在持有你在本局中的手牌：新牌会发到那里，而不是这里。如果不是你本人操作，请暂停游戏并询问对手。"
 }
