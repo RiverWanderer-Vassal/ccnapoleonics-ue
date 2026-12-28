@@ -12,8 +12,8 @@ f7505ee2: モジュールの使い方
 # say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
 e563a237: <b>#</b>で始まる行はゲームへのコメントです：ゲームのログと一緒に保存されるので、あなたも相手もモジュールの開発者も後で見つけられます。
 
-# say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
-abe9addc: <b>ゲームに参加</b>はVassalのサーバーに接続します。メインルームでゲームルームに参加するか作成し、席に着くと、モジュールが両プレイヤーのために戦闘を準備します。
+# say: <b>Join an open game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+c02d8894: <b>開いているゲームに参加</b>はVassalのサーバーに接続します。メインルームでゲームルームに参加するか作成し、席に着くと、モジュールが両プレイヤーのために戦闘を準備します。
 
 # say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
 92246ace: <b>確認してから振る</b>（オンラインでの通常の選択）では、ダイスを振る前に各攻撃が相手に示されます。テーブルと同じです。

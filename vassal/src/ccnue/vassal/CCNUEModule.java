@@ -573,7 +573,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.520";
+  public static final String VERSION = "0.1.522";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -712,12 +712,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** Ask the opponent's client for its answer to an action that rolls or draws. */
   void requestRoll(Action a) {
-    if (peerCommit == null) { awaitingCommit.add(a); sendCommit(); startRollTimer(); return; }
+    if (peerCommit == null) { waitsFor(a); awaitingCommit.add(a); sendCommit(); startRollTimer(); return; }
     String id = REQ + "-r" + (++requestSeq), value = Fair.nonce();
-    rollPending.put(id, a); rollValue.put(id, value); rollPin.put(id, peerCommit);
+    waitsFor(a); rollPending.put(id, a); rollValue.put(id, value); rollPin.put(id, peerCommit);
     GameModule.getGameModule().getServer().sendToOthers(new RequestCmd(id, "ROLL", mySide().name(), a.core() + "\u0001" + value + "\u0001" + peerCommit));
     // on the prompt line only (Corunna, Mark, 16 Nov 2026 [t6.2.217]: 30 such lines in the chat); a slow roll still says so in the chat
-    if (panel != null) panel.note(I18n.t("ui.module.secureWaiting")); else panelFlash(I18n.t("ui.module.secureWaiting"));
+    if (panel != null) panel.note(waitWords()); else panelFlash(waitWords());
     startRollTimer();
   }
   void startRollTimer() {
@@ -2296,19 +2296,48 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** In the 12 Days, the boxes may be changed until the end of Christmas Day on this computer's clock; an answer not yet
    *  given may still be given (Mark, 24 Dec 2026: "only amendable up to the end of xmas day, local time"). */
-  boolean boxesFixed() {
-    java.time.LocalDate start = ALPHA_START;
-    if (!alpha() || start == null || quickSetup == null || quickSetup.owned() == null) return false;
-    return !java.time.LocalDate.now().isBefore(start.plusDays(2));   // 24 Dec start: fixed from 26 Dec 00:00
+  boolean boxesFixed() { return boxesNextChange() != null; }
+  /**
+   * The first day the boxes answer may change again, or null when it may change now (a first answer always may). In the
+   * 12 Days it is fixed from the end of Christmas Day until Twelfth Night is over (Mark, 24 Dec 2026); otherwise free
+   * (Mark, 25 Dec 2026: "Dont bother and dont impose a restriction"). The service's word first (its clock, the player's
+   * first time zone; fairplay 0.6.64 boxesNext), else this computer's dates ({@link #boxesNext}).
+   */
+  java.time.LocalDate boxesNextChange() {
+    if (quickSetup == null || quickSetup.owned() == null || !alpha() || ALPHA_START == null) return null;
+    ccue.vassal.AlphaDays ad = alphaDays(); ccue.vassal.AlphaDays.Status st = ad == null ? null : ad.last();
+    if (st != null && st.json != null) {
+      java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"boxesNext\"\\s*:\\s*(null|\"(\\d{4}-\\d\\d-\\d\\d)\")").matcher(st.json);
+      if (m.find()) {
+        java.time.LocalDate next = m.group(2) == null ? null : java.time.LocalDate.parse(m.group(2));
+        return next == null || !java.time.LocalDate.now().isBefore(next) ? null : next;   // past it here, the service's next status agrees
+      }
+    }
+    return boxesNext(ALPHA_START, java.time.LocalDate.now());
+  }
+  /** The 12 Days rule on this computer's dates: fixed from start + 2 (the day after Christmas Day) until start + 13
+   *  (6 January, Twelfth Night over); null (a change may be made) before and after. */
+  static java.time.LocalDate boxesNext(java.time.LocalDate start, java.time.LocalDate today) {
+    if (start == null || today.isBefore(start.plusDays(2))) return null;
+    java.time.LocalDate reopen = start.plusDays(13);
+    return today.isBefore(reopen) ? reopen : null;
+  }
+  /** A day for the boxes notes, in the module's language ("6 January 2027"). */
+  static String boxesDay(java.time.LocalDate d) {
+    String l = I18n.language();
+    return d.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG).withLocale(l == null || l.isEmpty() || l.startsWith("en") ? java.util.Locale.UK : java.util.Locale.forLanguageTag(l)));
   }
   /** The game's words for core's Quick setup: in the 12 Days the boxes note says until when the answer may change. */
   static String setupText(String key, Object... args) {
     // the 12 Days' own question (Mark, 24 Dec 2026: "ask people to answer accurately ... emphasising that playing with
     // others is still possible and that owners of the base game will still get a playable scenario each day")
     if ("setup.boxes.text".equals(key) && alpha() && ALPHA_START != null) return I18n.t("ui.boxes.textAlpha");
-    if ("setup.boxes.note".equals(key) && alpha() && ALPHA_START != null) {
+    if ("setup.boxes.note".equals(key)) {
       CCNUEModule m = getInstance();
-      return I18n.t(m != null && m.boxesFixed() ? "ui.boxes.noteFixed" : "ui.boxes.noteAlpha");
+      java.time.LocalDate next = m == null ? null : m.boxesNextChange();
+      boolean xmas = alpha() && ALPHA_START != null && java.time.LocalDate.now().isBefore(ALPHA_START.plusDays(13));   // until Twelfth Night is over
+      if (xmas) return next != null ? I18n.t("ui.boxes.noteFixed", boxesDay(next)) : I18n.t("ui.boxes.noteAlpha");
+      if (alpha() && ALPHA_START != null) return I18n.t("ui.boxes.noteAny");   // after Twelfth Night: any time, still on the service
     }
     return I18n.t(key, args);
   }
@@ -2355,7 +2384,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // only the GMT deck missing: say the base deck opens it (the deck chosen, not the battle, needs Expansion #5)
     if (gmt && !sc.boxesNeeded(false).contains(5) && sc.boxesMissing(owned == null ? java.util.Collections.singleton(0) : owned, false).isEmpty())
       html.append("<p>").append(I18n.t("ui.boxes.baseDeck")).append("</p>");
-    html.append("<p>").append(I18n.t("ui.boxes.lockPerson")).append("</p></body></html>");
+    html.append("<p>").append(I18n.t("ui.boxes.lockPerson")).append("</p>");
+    java.time.LocalDate nextChange = boxesNextChange();   // once a month: when "Change my boxes…" comes back
+    if (nextChange != null) html.append("<p>").append(I18n.t("ui.boxes.nextChange", boxesDay(nextChange))).append("</p>");
+    html.append("</body></html>");
     JDialog d = new JDialog(w, I18n.t("ui.boxes.lockTitle"), java.awt.Dialog.ModalityType.APPLICATION_MODAL);
     JPanel p = new JPanel(new BorderLayout(10, 10)); p.setBorder(BorderFactory.createEmptyBorder(14, 16, 12, 16));
     p.add(new JLabel(html.toString()), BorderLayout.CENTER);
@@ -3832,6 +3864,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     startCard = new JPanel(new GridBagLayout());
     startCard.setBackground(new Color(0x2f3b2a));
     ScenarioBrowser[] ref = new ScenarioBrowser[1];
+    ScenarioBrowser.offerable = OfferWindow.channels().isEmpty() ? null : sc -> OfferWindow.any(sc, 0);   // Where › Offer: only with a place to offer
     ScenarioBrowser b = new ScenarioBrowser(new ArrayList<>(scenarios().values()), currentChoice(), takenChoices(), VERSION,
         (text, side) -> {
           // GMT: solo and computer battles need the player's own boxes; then the training path: the lessons this battle
@@ -3845,6 +3878,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           // Where (#352): Online opens the game on the server in a room of its own; By email says where its log goes
           String where = ref[0].where();
           if (ScenarioBrowser.ONLINE.equals(where) && game != null) SwingUtilities.invokeLater(() -> OnlineTable.host(holder, game.scenario.name, this::playOnline));
+          // Offer (Mark, 28 Dec 2026): up on every ticked place that can play it; the first opponent to arrive takes it
+          else if (ScenarioBrowser.OFFER.equals(where) && game != null) { Scenario osc = game.scenario; int seat = mySide() == Side.TOP ? 1 : 0; SwingUtilities.invokeLater(() -> OfferWindow.open(holder, osc, seat)); }
           // By email: held on the server (no files to swap) once the game starts; the log file still as before
           else if (ScenarioBrowser.EMAIL.equals(where)) { server.wanted = aiSide() == null; if (!server.wanted) SwingUtilities.invokeLater(this::byEmailNote); } });
     ref[0] = b; startBrowser = b;
@@ -4610,7 +4645,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if ((a.type == Action.Type.MOVES_DONE || a.type == Action.Type.COMBAT_DONE) && soloRole() && d.side == mySide() && matesIdleAt != game.historySize()) {   // the solo role: the phase ends once his fellow commanders are done too
       pendingDone = a; panelFlash(I18n.t("ui.module.matesFinishing")); if (panel != null) panel.refresh(); return;
     }
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     if (aiSide() != null) { actLocal(a); return; }   // against the computer: every roll here
     if (bridgeOut != null) { actLocal(a); return; }   // against a v4 player (the live bridge): rolled here, as v4 rolls
     // legal, and does it roll or draw? Answered on a quick copy (Game.quickCopy, a fraction of a millisecond). Where the
@@ -4626,17 +4661,36 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   Boolean quickRandom(Action a) {
     Game c = game.quickCopy();
     if (c == null) return null;
-    Action t = Action.decode(a.core());
-    if (c.hiddenHands()) {   // hidden hands: own cards named are shown; a draw or a reshuffle goes to the service
-      HiddenHands.prepare(c, t);
-      try { c.applyRecorded(t); return t.seed() != null; }
-      catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; }
-      catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
-      catch (RuntimeException ex) { return null; }
-    }
-    try { c.applyRecorded(t); return c.lastStepRevealed(); }
+    try { return kept(a, game.historySize(), tryStep(c, game.deckSize(), a)); }
     catch (RuntimeException ex) { return null; }
   }
+  /** The step made on a copy of the game: what the player sees happening in it, "Dice", "Shuffle", "Cards" (drawn) or
+   *  "Moment" (rolls and draws nothing, or something else is asked for); with "!" when the step rolls or draws. Words about
+   *  the game, never about how the dice are made (Mark, 28 Dec 2026: "secure roll" is jargon to a player). deck: the cards
+   *  left before it. Throws when the step is not legal. */
+  static String tryStep(Game c, int deck, Action a) {
+    Action t = Action.decode(a.core()); int rolls = c.rolls.size(), log = c.logMsgs().size();
+    if (c.hiddenHands()) {   // hidden hands: own cards named are shown; a draw or a reshuffle goes to the service
+      HiddenHands.prepare(c, t);
+      try { c.applyRecorded(t); }
+      catch (HiddenHands.NeedDeal n) { return "Cards!"; }
+      catch (HiddenHands.NeedBack n) { return "Shuffle!"; }
+      catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null ? "Moment!" : "Moment"; }
+      return seenIn(c, rolls, log, deck) + (t.seed() != null ? "!" : "");
+    }
+    c.applyRecorded(t); return seenIn(c, rolls, log, deck) + (c.lastStepRevealed() ? "!" : "");
+  }
+  static String seenIn(Game c, int rolls, int log, int deck) {
+    if (c.rolls.size() > rolls) return "Dice";
+    List<ccue.engine.Msg> l = c.logMsgs();
+    for (int i = Math.min(log, l.size()); i < l.size(); i++) if (l.get(i).key.equals("log.deckExhausted") || l.get(i).key.equals("log.elanReshuffle")) return "Shuffle";
+    return c.deckSize() < deck ? "Cards" : "Moment";
+  }
+  /** The last step tried, and what is seen in it; the words while such a step is on its way. */
+  String triedStep = "", triedKind = "Moment", waitKey = "Moment";
+  boolean kept(Action a, int at, String k) { triedStep = at + " " + a.core(); triedKind = k.replace("!", ""); return k.endsWith("!"); }
+  void waitsFor(Action a) { waitKey = triedStep.equals(game.historySize() + " " + a.core()) ? triedKind : "Moment"; }
+  String waitWords() { return I18n.t("ui.module.wait" + waitKey); }
   /** An action being checked on a worker (a full replay): others made meanwhile wait in {@link #queued}. */
   boolean checking;
   final ArrayDeque<Action> queued = new ArrayDeque<>();
@@ -4648,17 +4702,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     final Game at = game; final List<String> h = at.encodedHistory(); final String core = a.core(); final Scenario sc = at.scenario;
     checking = true; if (panel != null) panel.refresh();
     ccue.engine.Workers.run(() -> {
-      if (at.hiddenHands()) {   // hidden hands: replayed as this computer sees it, own cards named shown
-        Game r = Game.replayHidden(sc, h, hidden::opener, mySide(), false); Action t = Action.decode(core); HiddenHands.prepare(r, t);
-        try { r.applyRecorded(t); return t.seed() != null; } catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; } catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
-      }
-      Game r = Game.replay(sc, h); r.applyRecorded(Action.decode(core));   // legal? (throws if not)
-      return r.lastStepRevealed();
-    }, SwingUtilities::invokeLater, random -> {
+      Game r = at.hiddenHands() ? Game.replayHidden(sc, h, hidden::opener, mySide(), false) : Game.replay(sc, h);   // hidden hands: as this computer sees it
+      return tryStep(r, r.deckSize(), Action.decode(core));   // legal? (throws if not)
+    }, SwingUtilities::invokeLater, kind -> {
       checking = false;
       // another seat acted, or the game was undone or reloaded, meanwhile: checked again on the new position
       if (game != at || game.historySize() != h.size()) { queued.addFirst(a); drainQueued(); return; }
-      try { actChecked(a, random); } catch (IllegalArgumentException ex) { refusedLater(ex); }
+      try { actChecked(a, kept(a, h.size(), kind)); } catch (IllegalArgumentException ex) { refusedLater(ex); }
       drainQueued();
     }, ex -> { checking = false; refusedLater(ex); if (panel != null) panel.refresh(); drainQueued(); });
   }
@@ -4713,7 +4763,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Registration was tried for this game (by its opening action), once per session. */
   boolean registerTried() { List<String> h = game.encodedHistory(); return !h.isEmpty() && h.get(0).equals(registerTriedFor); }
   void registerThenRoll(Action x) {
-    List<String> h0 = game.encodedHistory(); registerTriedFor = h0.isEmpty() ? "" : h0.get(0); serviceBusy = true; panelFlash(I18n.t("ui.module.serviceWaiting"));
+    List<String> h0 = game.encodedHistory(); registerTriedFor = h0.isEmpty() ? "" : h0.get(0); serviceBusy = true; waitsFor(x); panelFlash(waitWords());
     final boolean wasAssuming = assuming;
     String label = serviceLabel(game, scenarioName);
     new Thread(() -> {
@@ -4741,7 +4791,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     String gid = start != null ? null : game.diceGame();
     if (start != null) for (String o : start) if (o.startsWith("DICE:")) gid = o.substring(5);
     final String g = gid; final int seq = start != null ? 1 : Math.max(game.nextServiceSeq(), serviceHigh + 1); final String hash = Fair.actionHash(x.core());
-    serviceBusy = true; panelFlash(I18n.t("ui.module.serviceWaiting"));
+    serviceBusy = true; if (start != null) waitKey = "Cards"; else waitsFor(x); panelFlash(waitWords());   // (start: the opening deal)
     new Thread(() -> {
       DiceService.Roll r = null; Exception err = null;
       for (int attempt = 0; attempt < 2 && r == null; attempt++) {   // a network failure is tried once more
@@ -4875,10 +4925,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public void assume(Action a) {
     Decision d = game.decision(); Side m = mySide();
     if (d == null || m == null || d.side == m || aiSide() != null) return;   // never against the computer
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     try {
       Game copy = game.trial(Action.decode(a.core()));   // legal? (a quick copy, Game.trial)
-      boolean random = copy.lastStepRevealed();
+      boolean random = copy.lastStepRevealed(), quick = copy.historySize() <= 1;   // (a quick copy keeps no record)
+      kept(a, game.historySize(), seenIn(copy, quick ? 0 : game.rolls.size(), quick ? 0 : game.logMsgs().size(), game.deckSize()));
       assuming = true;
       if (bridgeOut != null) { assuming = false; return; }   // the live bridge: the v4 player answers on v4's board
       if (random && game.diceGame() == null && !registerTried()) { registerThenRoll(Action.decode(a.core())); return; }
@@ -4983,7 +5034,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     showAll();   // Back takes back the last step received too, never one still waiting its turn (review of 14 Dec 2026)
     String why = undoRefusal();
     if (why != null) { if (!why.isEmpty()) panelFlash(why); return; }
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     List<String> h = game.encodedHistory();
     String first = h.get(0);
     redo.undone(h.get(h.size() - 1), h.size());
@@ -5034,7 +5085,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public void requestRedo() {
     showAll();
     if (!canRedo()) return;
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     int n = game.historySize();
     String step = redo.redo(n);
     if (step == null) return;
@@ -5392,6 +5443,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   int aiRollReleasedAt = -1;
   @Override public void releaseComputerRoll() { if (game != null) { aiRollReleasedAt = game.historySize(); aiNext = 0; aiWaitedAt = aiAfterOwn = game.historySize(); } }
   @Override public boolean computerRollReleased() { return game != null && aiRollReleasedAt == game.historySize(); }
+  /** This player's roll or draw is with the dice service or the other player's computer. (An action being checked here is
+   *  not: clicks made meanwhile wait their turn, see act.) */
+  @Override public String stepWaiting() {
+    return !rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy ? waitWords() : null;
+  }
   @Override public String opponentNote() { return aiThinking && aiSide() != null ? I18n.t("ui.module.aiThinking", aiName()) : null; }
 
   void panelFlash(String s) { GameModule.getGameModule().warn(I18n.t("ui.module.flash", s)); }

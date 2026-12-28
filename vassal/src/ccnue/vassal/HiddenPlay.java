@@ -53,6 +53,7 @@ final class HiddenPlay {
   /** Whether a new game with these options would use hidden hands: two sides, the service, not against the computer,
    *  not switched off for a casual game, and a format the engine supports. */
   static boolean wanted(Scenario sc, Set<String> options, boolean sides) {
+    if (!ccnue.ui.ScenarioBrowser.HIDDEN_HANDS_OFFERED) return false;
     if (!sides || options.contains(NO_OPTION)) return false;
     for (String o : options) if (o.startsWith("AI:") || o.equals("SOLO")) return false;
     try {
@@ -218,7 +219,7 @@ final class HiddenPlay {
     if (pile == 'T' && !game.equals(tgid)) tgid = game;
     final String gameId = game;
     final int next = g.hiddenLastDeal(pile) + 1; final String hash = Fair.actionHash(a.core());
-    m.serviceBusy = true; m.panelFlash(ccnue.ui.I18n.t("ui.module.serviceWaiting"));
+    m.serviceBusy = true; m.waitKey = n instanceof HiddenHands.NeedDeal ? "Cards" : n instanceof HiddenHands.NeedBack ? "Shuffle" : "Moment"; m.panelFlash(m.waitWords());
     new Thread(() -> {
       Exception err = null;
       try {

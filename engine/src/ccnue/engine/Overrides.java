@@ -208,6 +208,17 @@ public final class Overrides {
     if (g.hiddenHands() && ("CONVERT".equals(op) || "RETURNC".equals(op) || "DISCARDC".equals(op) || "DISCARDT".equals(op)
         || ("CARD".equals(op) && a.args.size() > 5 && "DECK".equals(a.arg(4))))) throw g.err("err.notLegalNow");
     switch (op) {
+      case "UNDEAL": {   // v4 bridge (Mark, 28 Dec 2026, the 11 discards before the draw): the battle shown before the v4
+        // room has drawn its hands, with no cards dealt. Every card dealt goes back to its deck, quietly: no log line, no
+        // override counted, as if no deal had been made (the room's own deal is read when it comes)
+        if (g.hiddenHands()) throw g.err("err.notLegalNow");
+        for (Side s : Side.values()) {
+          g.deck.addAll(g.hands.get(s)); g.hands.get(s).clear();
+          g.tacDeck.addAll(g.tacHands.get(s)); g.tacHands.get(s).clear(); g.tacOwner.get(s).clear();
+        }
+        g.deck.addAll(g.rack); g.rack.clear();
+        return;
+      }
       case "CATCHUP": {   // the side whose turn has just ended completes what it was still entitled to (Mark, 3 Nov 2026)
         if (!g.catchUpAvailable()) throw g.err("err.notLegalNow");
         Side s = g.lastTurn.side; Card c = g.lastTurn.played;

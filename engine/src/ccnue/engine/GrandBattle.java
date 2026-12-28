@@ -53,7 +53,16 @@ final class GrandBattle {
   static final String CORPS_HAND = "GB1_CORPS_HAND";
   static int corpsLimit(Game g, Side s) {
     Integer c = g.scenario.cards.get(s);
-    return g.option(CORPS_HAND) && first(g) && on(g) && c != null && !Solo.cdg(g) ? c : Integer.MAX_VALUE;   // (CDG: the Corps display's slots)
+    return g.option(CORPS_HAND) && first(g) && on(g) && c != null && !Solo.cdg(g) ? Math.min(c, 6) : Integer.MAX_VALUE;   // (CDG: the Corps display's slots; at most 6, Mark 27 Dec 2026)
+  }
+  /** Mark, 27 Dec 2026: the first-edition rule "a Corps Commander with 8 cards must play a card if he does not receive
+   *  one", with the Community hand limit (the CIC's starting hand, at most 6) in place of 8. So cards keep flowing back
+   *  to the discard pile and the deck, and a CIC is never left with no card to play. */
+  static final String FULL_PLAYS = "GB1_FULL_PLAYS";
+  /** This Corps Commander, given no card this turn, holds a full hand and must play one of his own. */
+  static boolean mustPlay(Game g, Side s, String seat) {
+    int lim = corpsLimit(g, s);
+    return g.option(FULL_PLAYS) && lim != Integer.MAX_VALUE && !Arrays.asList(g.epicSeat).contains(seat) && hand(g, s, seat).size() >= lim;
   }
   /** A Corps Commander's hand at the Community limit (never the CIC's own hand). With ANSWERS_1110B he still draws
    *  (and discards down after): never full. */
@@ -213,10 +222,10 @@ final class GrandBattle {
         g.decision = d;
         return;
       }
-      boolean got = Arrays.asList(g.epicSeat).contains(x);
-      Decision d = g.dec(Kind.CHOOSE_CARD, g.active, got ? "prompt.gbOwnInstead" : first(g) ? "prompt.gbOwnMay" : "prompt.gbOwn", g.active, Msg.k("seat." + x));
+      boolean got = Arrays.asList(g.epicSeat).contains(x), must = mustPlay(g, g.active, x);   // GB1_FULL_PLAYS: a full hand must play
+      Decision d = g.dec(Kind.CHOOSE_CARD, g.active, got ? "prompt.gbOwnInstead" : first(g) && !must ? "prompt.gbOwnMay" : "prompt.gbOwn", g.active, Msg.k("seat." + x));
       d.cards.addAll(hand(g, g.active, x));
-      if (got || first(g)) d.canDecline = true;
+      if (got || first(g) && !must) d.canDecline = true;
       g.epicStage = 5; g.gbSeat = x;
       g.decision = d;
       return;

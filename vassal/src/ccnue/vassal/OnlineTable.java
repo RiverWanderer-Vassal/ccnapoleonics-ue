@@ -119,7 +119,9 @@ final class OnlineTable {
   /** New game › Online: the game, set out here, opened on the server in a room of its own; who is there is shown. */
   static void host(Component owner, String battle, Runnable direct) { host(owner, battle, direct, null); }
   /** As above; then (a saved game to open in the room: Open a file › Online) once the room is this player's. */
-  static void host(Component owner, String battle, Runnable direct, Runnable then) {
+  static void host(Component owner, String battle, Runnable direct, Runnable then) { host(owner, battle, direct, then, true); }
+  /** As above; without the room's waiting window when shown is false (Find an opponent shows who came in its own). */
+  static void host(Component owner, String battle, Runnable direct, Runnable then, boolean shown) {
     if (direct()) { directHost(owner); if (then != null) connected(owner, then); return; }
     connected(owner, () -> {
       ChatServerConnection s = server(); if (s == null) return;
@@ -128,7 +130,7 @@ final class OnlineTable {
       java.util.Set<String> taken = openRooms(); if (mineNow != null) taken.remove(mineNow);   // already in its room: keep it
       String name = roomName(battle, me(), taken);
       if (!name.equals(mineNow)) s.setRoom(new SimpleRoom(name));
-      waiting(owner, name);
+      if (shown) waiting(owner, name);
       if (then != null) SwingUtilities.invokeLater(then);
     });
   }
@@ -138,6 +140,14 @@ final class OnlineTable {
   static String hostedRoom() {
     try { ChatServerConnection s = server(); Room r = s == null || !s.isConnected() ? null : s.getRoom();
       return r == null || r.getName() == null || lobby(r) || !mine(r) ? null : r.getName(); } catch (RuntimeException e) { return null; }
+  }
+  /** A line wrapped to the Join window's width (wrap, never cut off: the tabbed window is the narrower room). */
+  static String wrapped(String t) {
+    return "<html><div style='width:420px'>" + t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") + "</div></html>";
+  }
+  /** Closes the host's waiting window, if it is open (Find an opponent: another place won). */
+  static void closeWaiting() {
+    for (java.awt.Window w : java.awt.Window.getWindows()) if (w instanceof JDialog && w.isDisplayable() && I18n.t("ui.online.waitingTitle").equals(((JDialog) w).getTitle())) w.dispose();
   }
   /** The host's room, with the players in it as they come; closing it leaves the room open. */
   static void waiting(Component owner, String name) {
@@ -161,6 +171,8 @@ final class OnlineTable {
     d.setContentPane(p); d.setSize(460, 300); d.setLocationRelativeTo(owner); ccue.ui.OneWindow.track("ccn.online.waiting", d); d.setVisible(true);
   }
 
+  /** More tabs for Join an open game, by title: each made with the window's close (the dev copy's Yuki site). */
+  static final java.util.Map<String, java.util.function.Function<Runnable, JComponent>> joinTabs = new java.util.LinkedHashMap<>();
   /** Join: this module's open games on the server, the player's own first; Join enters one (a seat follows), Watch
    *  enters it as an observer. */
   static void join(Component owner, Consumer<Boolean> joined, Runnable direct) {
@@ -178,7 +190,7 @@ final class OnlineTable {
         c.setBackground(sel ? l.getSelectionBackground() : l.getBackground()); c.setForeground(sel ? l.getSelectionForeground() : l.getForeground());
         return c;
       });
-      JLabel none = new JLabel(I18n.t("ui.join.none"));
+      JLabel none = new JLabel(wrapped(I18n.t("ui.join.none")));
       Runnable fill = () -> {
         rooms.clear(); ChatServerConnection s = server(); if (s == null) return;
         List<Room> mine = new ArrayList<>(), others = new ArrayList<>();
@@ -209,10 +221,15 @@ final class OnlineTable {
       refresh.addActionListener(e -> fill.run()); cancel.addActionListener(e -> d.dispose());
       list.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (e.getClickCount() == 2) go.accept(false); } });
       JPanel p = new JPanel(new BorderLayout(8, 8)); p.setBorder(BorderFactory.createEmptyBorder(14, 18, 12, 18));
-      JPanel top = new JPanel(new BorderLayout()); top.add(new JLabel(I18n.t("ui.join.intro")), BorderLayout.NORTH); top.add(none, BorderLayout.SOUTH);
+      JPanel top = new JPanel(new BorderLayout()); top.add(new JLabel(wrapped(I18n.t("ui.join.intro"))), BorderLayout.NORTH); top.add(none, BorderLayout.SOUTH);
       p.add(top, BorderLayout.NORTH); p.add(new JScrollPane(list), BorderLayout.CENTER);
       JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT)); south.add(refresh); south.add(watch); south.add(join); south.add(cancel);
-      p.add(south, BorderLayout.SOUTH);
+      // turn-based games have their own window (a code from the opponent): reached from here too (Mark, 28 Dec 2026)
+      JButton turns = new ccue.ui.ReadableButton(I18n.t("ui.server.menu")); turns.setToolTipText(Tip.wrap(I18n.t("ui.server.menuTip")));
+      turns.addActionListener(e -> { CCNUEModule m = CCNUEModule.getInstance(); if (m == null || m.server == null) return; entered[0] = true; d.dispose(); m.server.choose(owner); });
+      JPanel southRow = new JPanel(new BorderLayout()); JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT)); left.add(turns);
+      southRow.add(left, BorderLayout.WEST); southRow.add(south, BorderLayout.EAST);
+      p.add(southRow, BorderLayout.SOUTH);
       fill.run();
       Timer t = new Timer(3000, e -> { Room keep = list.getSelectedValue(); fill.run(); if (keep != null) for (int i = 0; i < rooms.size(); i++) if (rooms.get(i).getName().equals(keep.getName())) list.setSelectedIndex(i); });
       t.start();
@@ -220,16 +237,18 @@ final class OnlineTable {
       d.getRootPane().setDefaultButton(join);
       // the classic modules' rooms, a tab per set after this module's own (Mark, 8 Dec 2026; not in a Guest)
       java.util.List<LegacyRooms.Set> sets = CCNUEModule.guest() ? java.util.Collections.emptyList() : LegacyRooms.offered();
-      if (sets.isEmpty()) d.setContentPane(p);
+      boolean more = !sets.isEmpty() || !joinTabs.isEmpty();
+      if (!more) d.setContentPane(p);
       else {
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab(I18n.t("ui.join.tabUE"), p);
         for (LegacyRooms.Set st : sets) tabs.addTab(I18n.t(st.tabKey), LegacyRooms.tab(owner, st, d::dispose));
+        for (java.util.Map.Entry<String, java.util.function.Function<Runnable, JComponent>> x : joinTabs.entrySet()) tabs.addTab(x.getKey(), x.getValue().apply(d::dispose));
         tabs.setSelectedIndex(0);
         tabs.addChangeListener(e -> d.getRootPane().setDefaultButton(tabs.getSelectedIndex() == 0 ? join : null));
         d.setContentPane(tabs);
       }
-      d.setSize(sets.isEmpty() ? 560 : 640, sets.isEmpty() ? 380 : 440); d.setLocationRelativeTo(owner); d.setVisible(true);
+      d.setSize(more ? 680 : 600, more ? 440 : 380); d.setLocationRelativeTo(owner); d.setVisible(true);
     });
   }
   /** Rejoining with the game still open (a dropped connection): VASSAL only synchronises a newcomer with no game, so the
