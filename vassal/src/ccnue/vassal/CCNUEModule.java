@@ -5424,6 +5424,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   int aiRollReleasedAt = -1;
   @Override public void releaseComputerRoll() { if (game != null) { aiRollReleasedAt = game.historySize(); aiNext = 0; aiWaitedAt = aiAfterOwn = game.historySize(); } }
   @Override public boolean computerRollReleased() { return game != null && aiRollReleasedAt == game.historySize(); }
+  /** This player's roll or draw is with the dice service or the other player's computer. (An action being checked here is
+   *  not: clicks made meanwhile wait their turn, see act.) */
+  @Override public String stepWaiting() {
+    return !rollPending.isEmpty() || !awaitingCommit.isEmpty() ? I18n.t("ui.module.secureWaiting") : serviceBusy ? I18n.t("ui.module.serviceWaiting") : null;
+  }
   @Override public String opponentNote() { return aiThinking && aiSide() != null ? I18n.t("ui.module.aiThinking", aiName()) : null; }
 
   void panelFlash(String s) { GameModule.getGameModule().warn(I18n.t("ui.module.flash", s)); }
