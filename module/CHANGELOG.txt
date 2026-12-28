@@ -7,6 +7,11 @@ Next build - Offer a battle to v4 players
   remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
 
 0.1.521 (28 Dec 2026) - GMT boxes free to change after Twelfth Night; Force March on the card; fixes since 0.1.520
+- One Leader check per combat roll:
+  - A Leader who has passed his casualty check for a combat roll no longer makes a second one when his unit then loses its
+    last block because it can't complete its retreat (Mark, 28 Dec 2026: "Drop the second roll"). He retreats 1 to 3 hexes,
+    or leaves from his own baseline, as before. A Leader not yet checked for that roll still checks with 1 die. New games
+    only; games already started and saved logs play as they did.
 - Dice tray window; v4 look: commanders' hand buttons, clocks on the toolbar:
   - Dice tray: a new button under the battlefield's eye button (and "Dice tray" in Classic Vassal's More tools menu)
     opens a small window that shows the latest roll, settled, and keeps it until the next one, after the dice on the

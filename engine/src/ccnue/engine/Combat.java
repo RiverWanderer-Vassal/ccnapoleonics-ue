@@ -1066,6 +1066,20 @@ public final class Combat {
    */
   static final String RETREAT_THROUGH = "RETREAT_THROUGH";
 
+  /**
+   * New games (Mark, 28 Dec 2026: "Drop the second roll"): a Leader who has passed his casualty check for a combat roll makes
+   * no second one when his unit then loses its last block because it cannot complete its retreat; he retreats 1 to 3 hexes
+   * (4th edition rules: "Only one leader casualty check is required from a single combat dice roll"). One not yet checked
+   * for that roll (flags alone) still checks with 1 die. Saved games replay as they were.
+   */
+  static final String ONE_LEADER_CHECK = "ONE_LEADER_CHECK";
+  /** The unit left its Leader alone in hex: he checks, or, passed already for this roll, only retreats. */
+  static void leaderLeft(Game g, Piece unit, Hex hex, Side roller, boolean passed) {
+    Piece l = g.leaderAt(hex);
+    if (passed && l != null && l.side == unit.side && g.option(ONE_LEADER_CHECK)) g.push(new LeaderRetreatProc(l.id, roller));
+    else leaderCheckSoon(g, unit, hex, roller, true);
+  }
+
   static final class RetreatProc implements Proc {
     final int unitId; final int flags; final boolean bounce, checkedLeader, retire; final Side by;
     /** Where the attack came from (field works only help against attacks through a fortified hexside). */
@@ -1083,8 +1097,10 @@ public final class Combat {
     boolean melee;
     /** No flag may be ignored, for any reason (a Rocket Battery's fire). */
     boolean noIgnore;
+    /** The unit lost blocks to this combat roll, so its Leader has made his check for it (ONE_LEADER_CHECK). */
+    boolean rollChecked;
     RetreatProc(int u, int flags, boolean bounce, boolean checkedLeader, Side by, boolean retire) {
-      unitId = u; this.flags = flags; this.bounce = bounce; this.checkedLeader = checkedLeader; this.by = by; this.retire = retire;
+      unitId = u; this.flags = flags; this.bounce = bounce; this.checkedLeader = checkedLeader; this.by = by; this.retire = retire; rollChecked = checkedLeader && !retire;
     }
     /** Flags that may be ignored for free (unit, Leader, support, terrain). Iron Will counters come on top. */
     /** Could Hold the Line Leader still be played for this unit, as far as anyone can see: a friendly Leader with it or
@@ -1237,7 +1253,7 @@ public final class Combat {
           failLoss(g, u, loss); return null;
         }
         List<Hex> opts = retreatOptions(g, u);
-        if (opts.isEmpty() && SpecialRules.withdraw(g, u, left, melee, by, checkedLeader)) { left = 0; return null; }   // TC01 (SCEN_1118)
+        if (opts.isEmpty() && SpecialRules.withdraw(g, u, left, melee, by, checkedLeader, rollChecked)) { left = 0; return null; }   // TC01 (SCEN_1118)
         if (opts.isEmpty()) {
           int loss = Math.min(left, u.blocks);
           logShort(g, u, loss); left = 0;
@@ -1274,7 +1290,7 @@ public final class Combat {
         if (!only.isEmpty()) g.log("log.retreatOnlyWay", Msg.p(u), only.get(only.size() - 1), only.size());
         follow(g, u, only);
       }
-      if (left > 0 && SpecialRules.withdraw(g, u, left, melee, by, checkedLeader)) { left = 0; return null; }   // TC01: off their own baseline (SCEN_1118)
+      if (left > 0 && SpecialRules.withdraw(g, u, left, melee, by, checkedLeader, rollChecked)) { left = 0; return null; }   // TC01: off their own baseline (SCEN_1118)
       if (left > 0) {
         int loss = Math.min(left, u.blocks);
         logShort(g, u, loss); left = 0;
@@ -1412,14 +1428,16 @@ public final class Combat {
     boolean noQuarter(Game g, Piece u) {
       return nqDue && !nqAsked && !u.gone && !u.inSquare() && g.iconic(u.side.other(), "BLUCHER") && g.ironWill(u.side.other()) > 0;
     }
-    void failLoss(Game g, Piece u, int loss) {
+    void failLoss(Game g, Piece u, int loss) { failLoss(g, u, loss, false); }
+    /** noQuarter: a block taken by Blücher's No Quarter, not by a retreat that could not be completed. */
+    void failLoss(Game g, Piece u, int loss, boolean noQuarter) {
       Hex hex = u.hex;
       boolean hadLeader = g.leaderAt(hex) != null && g.leaderAt(hex).side == u.side;
       applyHits(g, u, loss, by);
       if (u.blocks == 0) {
         g.eliminate(u, by, "eliminated");
         if (g.phase == Game.Phase.OVER) return;
-        if (hadLeader) leaderCheckSoon(g, u, hex, by, true);
+        if (hadLeader) leaderLeft(g, u, hex, by, rollChecked && !noQuarter);
       } else if (hadLeader && loss > 0 && !checkedLeader) leaderCheckSoon(g, u, hex, by, false);
     }
     @Override public boolean accept(Game g, Action a) {
@@ -1511,7 +1529,7 @@ public final class Combat {
       g.spendIronWillSide(by);
       g.log("log.noQuarter", by, Msg.p(u), g.ironWill(by));
       RetreatProc r = null; for (Proc p : g.procs) if (p instanceof RetreatProc && ((RetreatProc) p).unitId == unitId) { r = (RetreatProc) p; break; }
-      if (r != null) r.failLoss(g, u, 1);
+      if (r != null) r.failLoss(g, u, 1, true);
       return true;
     }
     @Override public Proc rebind(Game g) { NoQuarterProc c = new NoQuarterProc(unitId, by); c.done = done; return c; }
@@ -2029,7 +2047,7 @@ public final class Combat {
               g.attackFrom = a.hex; Roll r = new Roll(a.side, Msg.of("roll.attacks", Msg.p(a), Msg.p(du)), f, du.id); r.hitFaces = hitFaces(SpecialRules.hitArm(g, du), false, false); addRoll(g, r);
               r.result = Msg.of("res.hitsFlags", hits, 0);
               g.log("log.fallBackRollFirst", Msg.p(a), n, Msg.dice(f), hits);
-              if (hits < du.blocks) g.push(new RetreatProc(du.id, 0, false, true, a.side, true));   // the fall back, after the hits and the Leader check
+              if (hits < du.blocks) { RetreatProc fb = new RetreatProc(du.id, 0, false, true, a.side, true); fb.rollChecked = hits > 0; g.push(fb); }   // the fall back, after the hits and the Leader check
               resolveOnUnit(g, du, hits, 0, a.side, false);
             }
             return null;
