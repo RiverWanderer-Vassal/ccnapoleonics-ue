@@ -15,6 +15,12 @@ Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2
   changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
   unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
 
+Next build - The hand window keeps the size you give it
+- A detached hand window you had resized came back at its smallest size the next time it opened (#ccnue, Marc): the
+  fit that trims a new window to its cards had shrunk it and saved that size over yours. Now a window you have resized
+  opens at your size and is not trimmed; one you have never resized still fits its cards as it pops up (Mark, 1 Dec).
+  If yours already came back small, resize it once and it stays.
+
 Next build - Grand Battles first edition: Corps Commander hand limit (Community rule)
 - The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
   Reference: a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand, at most 6.
