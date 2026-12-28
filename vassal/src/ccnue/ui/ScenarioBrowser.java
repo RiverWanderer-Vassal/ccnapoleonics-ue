@@ -994,6 +994,9 @@ public final class ScenarioBrowser extends JPanel {
     opponentRow = row(opponentLabel, opponent);
     { ButtonGroup wg = new ButtonGroup(); JPanel seg = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); seg.setOpaque(false);
       for (Segment w : new Segment[] { whereHere, whereOnline, whereEmail }) { wg.add(w); seg.add(w); w.addActionListener(e -> { updateStart(); confirmRollsDefault(); }); }
+      // Offer (Mark, 28 Dec 2026): a pill of its own, shown when this player has any place to offer a battle (v4 rooms)
+      wg.add(whereOffer); seg.add(Box.createHorizontalStrut(8)); seg.add(whereOffer); whereOffer.addActionListener(e -> { updateStart(); confirmRollsDefault(); });
+      whereOffer.setVisible(offerable != null);
       whereHere.setSelected(true);
       opponent.addActionListener(e -> { whereView(); updateStart(); confirmRollsDefault(); });
       whereHere.setToolTipText(Tip.wrap(I18n.t("ui.where.HERETip"))); whereOnline.setToolTipText(Tip.wrap(I18n.t("ui.where.ONLINETip"))); whereEmail.setToolTipText(Tip.wrap(I18n.t("ui.where.EMAILTip")));
@@ -1571,7 +1574,7 @@ public final class ScenarioBrowser extends JPanel {
   JPanel opponentRow;
   /** Where (#352, Mark 14 Nov 2026): Here (solo, hot-seat or against the computer), Online (the game opened on the server
    *  in a room of its own) or By email. A choice of three, not an offline tickbox. */
-  public static final String HERE = "HERE", ONLINE = "ONLINE", EMAIL = "EMAIL";
+  public static final String HERE = "HERE", ONLINE = "ONLINE", EMAIL = "EMAIL", OFFER = "OFFER";
   final Segment whereHere = new Segment(I18n.t("ui.where.HERE"), true, false, BROWN), whereOnline = new Segment(I18n.t("ui.where.ONLINE"), false, false, BROWN), whereEmail = new Segment(I18n.t("ui.where.EMAIL"), false, true, BROWN);
   JPanel whereRow;
   /** The Where chosen: HERE, ONLINE or EMAIL. */
@@ -1589,15 +1592,29 @@ public final class ScenarioBrowser extends JPanel {
     JRadioButton solo = sideButtons.get(SOLO);
     // CCN 5.2 (Mark, 20 Nov 2026: "We need step-by-step - the players need to 'roll' the dice"): every game on this computer
     // against a person, solo or hot-seat, by the Solitaire preference (on by default)
-    boolean here = !whereOnline.isSelected() && !whereEmail.isSelected();
+    boolean here = !whereOnline.isSelected() && !whereEmail.isSelected() && !whereOffer.isSelected();
+    boolean away = whereOnline.isSelected() || whereOffer.isSelected();   // (an offer is played real-time too)
     // the board game's pace (Quick setup play style, core v0.45.0): every roll is the player's to make, so Confirmed rolls
     // in every game, against the computer too (it confirms at once)
     if (GamePanel.extras ? GamePanel.tablePace() : !GamePanel.moderated) {   // the v4 ribbon (with or without its dice hints) or the board game's pace
     confirmRolls.setSelected(true); return; }
-    if (fiveTwo) { confirmRolls.setSelected(!computer && (here ? defaultConfirmSolo : whereOnline.isSelected() && defaultConfirmOnline)); return; }
-    confirmRolls.setSelected(!computer && (solo != null && solo.isSelected() ? defaultConfirmSolo : whereOnline.isSelected() && defaultConfirmOnline));
+    if (fiveTwo) { confirmRolls.setSelected(!computer && (here ? defaultConfirmSolo : away && defaultConfirmOnline)); return; }
+    confirmRolls.setSelected(!computer && (solo != null && solo.isSelected() ? defaultConfirmSolo : away && defaultConfirmOnline));
   }
-  public String where() { return whereOnline.isSelected() ? ONLINE : whereEmail.isSelected() ? EMAIL : HERE; }
+  public String where() { return whereOnline.isSelected() ? ONLINE : whereEmail.isSelected() ? EMAIL : whereOffer.isSelected() && whereOffer.isEnabled() ? OFFER : HERE; }
+  /** Where › Offer (Mark, 28 Dec 2026, "Build Offer and Join … for v4 generally"): can any place this player has (v4
+   *  rooms, set by the module) take this battle? Null: no such place at all, the choice is not shown. */
+  public static volatile java.util.function.Predicate<Scenario> offerable;
+  final Segment whereOffer = new Segment(I18n.t("ui.where.OFFER"), true, true, BROWN);
+  void offerView() {
+    java.util.function.Predicate<Scenario> o = offerable;
+    whereOffer.setVisible(o != null);
+    if (o == null) return;
+    boolean on = selected != null && !playsSolo() && o.test(selected);
+    whereOffer.setEnabled(on);
+    whereOffer.setToolTipText(Tip.wrap(I18n.t(on ? "ui.where.OFFERTip" : playsSolo() ? "ui.where.soloTip" : "ui.where.offerNoneTip")));
+    if (!on && whereOffer.isSelected()) { whereOnline.setSelected(true); updateStart(); }
+  }
   /** Every format: standard, EPIC and Grand Battles with 2 players (McGilchrist's two boards or GG's three sections; Mark,
    *  11 Nov 2026: GbPlan), and with 4, 6 or 8 the solo role (Mark, 18 Dec 2026): the player takes the seat chosen beside
    *  Players and the computer plays every other seat, a bot for each of his fellow commanders. */
@@ -1643,6 +1660,7 @@ public final class ScenarioBrowser extends JPanel {
     String off = solo ? Tip.wrap(I18n.t("ui.where.soloTip")) : null;
     whereOnline.setToolTipText(off != null ? off : Tip.wrap(I18n.t("ui.where.ONLINETip")));
     whereEmail.setToolTipText(off != null ? off : Tip.wrap(I18n.t("ui.where.EMAILTip")));
+    offerView();
     if (whereSolo == null || whereSolo != solo) {   // a change between solo and a person: the default for it
       (solo || HERE.equals(defaultWhere) ? whereHere : EMAIL.equals(defaultWhere) ? whereEmail : whereOnline).setSelected(true);
       whereSolo = solo; updateStart();
@@ -2450,7 +2468,7 @@ public final class ScenarioBrowser extends JPanel {
 
   static int parse(String x) { try { return Integer.parseInt(x.trim()); } catch (Exception e) { return 0; } }
   void select(Scenario s) {
-    selected = s; updateStart(); if (ob != null && !ob.isVisible()) ob.setVisible(true);
+    selected = s; offerView(); updateStart(); if (ob != null && !ob.isVisible()) ob.setVisible(true);
     if (tourStep >= 0) tour(-1);
     // Mark, 12 Nov 2026: "when opening a scenario in the browser, always reset the view to GMT, blocks showing": each
     // scenario opens on GMT's setup sheet with its pieces on it, drawn as blocks, whatever the last one was left on
