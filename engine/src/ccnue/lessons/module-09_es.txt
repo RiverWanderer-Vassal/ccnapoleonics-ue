@@ -12,8 +12,8 @@ f7505ee2: Cómo usar el módulo
 # say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
 e563a237: Una línea que empieza por <b>#</b> es un comentario sobre la partida: se guarda con el registro de la partida, para que tú, tu rival y los desarrolladores del módulo podáis encontrarlo después.
 
-# say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
-abe9addc: <b>Unirse a una partida</b> conecta con el servidor de Vassal. En la sala principal, únete a una sala de partida o crea una; ocupa un puesto en ella y el módulo prepara la batalla para ambos jugadores.
+# say: <b>Join an open game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+c02d8894: <b>Unirse a una partida abierta</b> conecta con el servidor de Vassal. En la sala principal, únete a una sala de partida o crea una; ocupa un puesto en ella y el módulo prepara la batalla para ambos jugadores.
 
 # say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
 92246ace: Con <b>Tiradas confirmadas</b> (la opción habitual en línea) cada ataque se muestra a tu rival antes de tirar los dados, como en la mesa.

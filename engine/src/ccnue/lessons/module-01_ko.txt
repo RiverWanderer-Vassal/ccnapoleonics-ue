@@ -15,8 +15,8 @@ f7505ee2: 모듈 사용법
 # say: <b>Browse scenarios</b> opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
 28796680: <b>시나리오 둘러보기</b>는 시나리오 브라우저를 엽니다. 모듈의 모든 전투가 전장 미리보기, 특수 규칙, 플레이 옵션과 함께 있습니다. 다음 레슨에서 차근차근 살펴봅니다.
 
-# say: <b>Join a game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
-db5fe841: <b>게임 참가</b>는 Vassal 서버로 가서 온라인으로 다른 사람과 플레이합니다. 게임 방을 찾아 자리에 앉으면 두 사람 모두를 위해 전투가 준비됩니다.
+# say: <b>Join an open game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
+ea5266c5: <b>열린 게임 참가</b>는 Vassal 서버로 가서 온라인으로 다른 사람과 플레이합니다. 게임 방을 찾아 자리에 앉으면 두 사람 모두를 위해 전투가 준비됩니다.
 
 # say: <b>Open a file</b> opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
 f4b03fe1: <b>파일 열기</b>는 저장된 게임이나 로그를 엽니다. 전에 저장한 게임, 이메일로 받은 수, 한 단계씩 다시 볼 끝난 게임입니다.

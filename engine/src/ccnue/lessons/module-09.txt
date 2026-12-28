@@ -12,7 +12,7 @@ say: A line that begins with <b>#</b> is a comment on the game: it is kept with 
 step:
 open: front
 point: key:ui.intro.join
-say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+say: <b>Join an open game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
 say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
 
 step:

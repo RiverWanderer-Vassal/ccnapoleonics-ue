@@ -442,6 +442,7 @@ public final class ScenarioBrowser extends JPanel {
   }
   /** Start Game: a scenario picked, and not in the Main Room (greyed with the reason). */
   void updateStart() {
+    startLabel();
     boolean lobby = inMainRoom.getAsBoolean() && !whereOnline.isSelected();   // Where: Online makes the game's room itself
     boolean early = selected != null && notYet(selected.code);   // a 12 days battle before its day: look, don't start
     start.setEnabled(selected != null && !lobby && !early);
@@ -995,13 +996,19 @@ public final class ScenarioBrowser extends JPanel {
     { ButtonGroup wg = new ButtonGroup(); JPanel seg = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); seg.setOpaque(false);
       for (Segment w : new Segment[] { whereHere, whereOnline, whereEmail }) { wg.add(w); seg.add(w); w.addActionListener(e -> { updateStart(); confirmRollsDefault(); }); }
       // Offer (Mark, 28 Dec 2026): a pill of its own, shown when this player has any place to offer a battle (v4 rooms)
-      wg.add(whereOffer); seg.add(Box.createHorizontalStrut(8)); seg.add(whereOffer); whereOffer.addActionListener(e -> { updateStart(); confirmRollsDefault(); });
+      // (on a line of its own under the other three: beside them it was cut off on a 13" screen once a side was chosen)
+      JPanel offerSeg = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); offerSeg.setOpaque(false);
+      wg.add(whereOffer); offerSeg.add(whereOffer); whereOffer.addActionListener(e -> { updateStart(); confirmRollsDefault(); });
       whereOffer.setVisible(offerable != null);
       whereHere.setSelected(true);
       opponent.addActionListener(e -> { whereView(); updateStart(); confirmRollsDefault(); });
       whereHere.setToolTipText(Tip.wrap(I18n.t("ui.where.HERETip"))); whereOnline.setToolTipText(Tip.wrap(I18n.t("ui.where.ONLINETip"))); whereEmail.setToolTipText(Tip.wrap(I18n.t("ui.where.EMAILTip")));
       JLabel wl = new JLabel(I18n.t("ui.where")); wl.setToolTipText(Tip.wrap(I18n.t("ui.where.tip")));
-      whereRow = row(wl, seg); }
+      JPanel segCol = new JPanel(new BorderLayout(0, 3)); segCol.setOpaque(false); segCol.add(seg, BorderLayout.NORTH);
+      offerNote.setFont(offerNote.getFont().deriveFont(Font.PLAIN, Math.max(11f, offerNote.getFont().getSize2D() - 1f))); offerNote.setVisible(false);
+      JPanel under = new JPanel(new BorderLayout(0, 3)); under.setOpaque(false); under.add(offerSeg, BorderLayout.NORTH); under.add(offerNote, BorderLayout.SOUTH);
+      segCol.add(under, BorderLayout.SOUTH);
+      whereRow = row(wl, segCol); }
     opponent.setSelectedIndex(Math.max(0, Math.min(opponent.getItemCount() - 1, defaultOpponent)));   // the Players preference
     soloMode.setToolTipText(Tip.wrap(I18n.t("ui.browser.soloTip"))); soloModeLabel.setToolTipText(soloMode.getToolTipText());
     soloMode.setSelectedIndex(Math.max(0, Math.min(soloMode.getItemCount() - 1, defaultSoloMode)));   // the Players preference
@@ -1606,6 +1613,15 @@ public final class ScenarioBrowser extends JPanel {
    *  rooms, set by the module) take this battle? Null: no such place at all, the choice is not shown. */
   public static volatile java.util.function.Predicate<Scenario> offerable;
   final Segment whereOffer = new Segment(I18n.t("ui.where.OFFER"), true, true, BROWN);
+  /** Under the Where row while Find an opponent is chosen: what it does (Mark, 28 Dec 2026). */
+  final JLabel offerNote = new JLabel("<html><body style='width:300px'>" + I18n.t("ui.where.OFFERNote") + "</body></html>");
+  /** The main button says what it does: Find an opponent… while that is chosen, else Start Game. */
+  void startLabel() {
+    boolean o = whereOffer.isSelected() && whereOffer.isEnabled() && whereOffer.isVisible();
+    String want = I18n.t(o ? "ui.browser.startOffer" : "ui.browser.start");
+    if (!want.equals(start.getText())) start.setText(want);
+    if (offerNote.isVisible() != o) { offerNote.setVisible(o); revalidate(); }
+  }
   void offerView() {
     java.util.function.Predicate<Scenario> o = offerable;
     whereOffer.setVisible(o != null);

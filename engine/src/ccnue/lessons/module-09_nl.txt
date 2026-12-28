@@ -12,8 +12,8 @@ f7505ee2: De module gebruiken
 # say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
 e563a237: Een regel die begint met <b>#</b> is commentaar op het spel: hij wordt bij het log van het spel bewaard, zodat jij, je tegenstander en de ontwikkelaars van de module hem later kunnen vinden.
 
-# say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
-abe9addc: <b>Deelnemen aan een spel</b> maakt verbinding met de server van Vassal. Ga in de Main Room naar een spelkamer of maak er een; neem er plaats, en de module zet de slag voor beide spelers op.
+# say: <b>Join an open game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+c02d8894: <b>Deelnemen aan een open spel</b> maakt verbinding met de server van Vassal. Ga in de Main Room naar een spelkamer of maak er een; neem er plaats, en de module zet de slag voor beide spelers op.
 
 # say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
 92246ace: Met <b>Bevestigde worpen</b> (de gewone keuze online) wordt elke aanval aan je tegenstander getoond voordat de dobbelstenen rollen, zoals aan tafel.

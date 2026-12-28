@@ -15,8 +15,8 @@ f7505ee2: Korzystanie z modułu
 # say: <b>Browse scenarios</b> opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
 28796680: <b>Przeglądaj scenariusze</b> otwiera przeglądarkę scenariuszy: każdą bitwę modułu z podglądem jej pola bitwy, jej zasadami specjalnymi i opcjami gry. Następna lekcja ją omawia.
 
-# say: <b>Join a game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
-db5fe841: <b>Dołącz do gry</b> prowadzi na serwer Vassala, by zagrać z kimś online: znajdź pokój gry, zajmij miejsce, a bitwa zostanie rozstawiona dla was obojga.
+# say: <b>Join an open game</b> takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
+ea5266c5: <b>Dołącz do otwartej gry</b> prowadzi na serwer Vassala, by zagrać z kimś online: znajdź pokój gry, zajmij miejsce, a bitwa zostanie rozstawiona dla was obojga.
 
 # say: <b>Open a file</b> opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
 f4b03fe1: <b>Otwórz plik</b> otwiera zapisaną grę lub dziennik: grę zapisaną wcześniej, ruch przysłany e-mailem albo zakończoną grę do odtworzenia krok po kroku.

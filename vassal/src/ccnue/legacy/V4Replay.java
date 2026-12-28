@@ -816,6 +816,11 @@ public final class V4Replay {
     if (System.getProperty("v4.dealdbg") != null) System.out.println("    dealt: TOP " + g.hand(Side.TOP) + " BOTTOM " + g.hand(Side.BOTTOM) + (log.epic ? " rack " + g.rack() : "") + " options " + conv.options);
     syncUnits(before, "opening");
     boolean dealt = false; for (Side sd : Side.values()) dealt |= !g.hand(sd).isEmpty();
+    // a live room whose players have not drawn yet (Mark, 28 Dec 2026: 11 "discarded from … hand — v4" lines before the
+    // draw): the battle is shown with no cards dealt, quietly, not with UE's own deal discarded; the room's deal is read
+    // when it comes, in a reading of its own
+    boolean v4Dealt = false; for (Side sd : Side.values()) for (String w : log.handAt(v4side(sd), before)) if (w.startsWith("C:") || w.startsWith("T:")) v4Dealt = true;
+    if (dealt && live && !v4Dealt && joinSide == null && turns.isEmpty() && tryApply(override("UNDEAL"))) dealt = false;
     if (dealt) { wantCards.clear(); wantTacs.clear(); sideTacs.clear(); syncHands(before); }
     res.turnStart = g.encodedHistory(); res.turnStartStep = turns.isEmpty() ? log.steps : turns.get(0).from - 1;
     int prevTo = res.turnStartStep;

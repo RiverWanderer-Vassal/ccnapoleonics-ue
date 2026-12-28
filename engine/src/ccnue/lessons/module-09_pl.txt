@@ -12,8 +12,8 @@ f7505ee2: Korzystanie z modułu
 # say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
 e563a237: Wiersz zaczynający się od <b>#</b> to komentarz do gry: zostaje zachowany z dziennikiem gry, więc ty, twój przeciwnik i twórcy modułu możecie go później znaleźć.
 
-# say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
-abe9addc: <b>Dołącz do gry</b> łączy z serwerem Vassala. W Main Room dołącz do pokoju gry albo go utwórz; zajmij w nim miejsce, a moduł rozstawi bitwę dla obu graczy.
+# say: <b>Join an open game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+c02d8894: <b>Dołącz do otwartej gry</b> łączy z serwerem Vassala. W Main Room dołącz do pokoju gry albo go utwórz; zajmij w nim miejsce, a moduł rozstawi bitwę dla obu graczy.
 
 # say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
 92246ace: Z opcją <b>Potwierdzane rzuty</b> (zwykły wybór online) każdy atak jest pokazywany przeciwnikowi przed rzutem kośćmi, jak przy stole.

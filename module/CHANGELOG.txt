@@ -1,3 +1,20 @@
+Next build - Find an opponent, and Join an open game
+* Clearer names (Mark, 28 Dec 2026: "how do you propose to clarify what is meant by the 'offer' button?")
+- Where › Offer is now Find an opponent: a line under the row says what it does, and the main button reads
+  Find an opponent…. Its window lists UE players (new: a real-time room of this module), v4 players and Epic v4 players,
+  each with a tick box; the first to arrive plays you and the other places stop looking. Stop looking ends it.
+- Join a game is now Join an open game: its list says these are games waiting for an opponent, Join is Take a seat,
+  the tabs are UE players, v4 players and Epic v4 players, and a Turn-based games… button opens your turn-based games.
+  The v4 tabs say you can play there, not only watch.
+- Texts and lessons that still said "choose Online on the Where row" or "Join a game" now use the current names.
+- Find an opponent sits on a line of its own under Here, Real-time and Turn-based, so it is never cut off on a 13" screen;
+  the Join window's lines wrap. While you look for a UE player, the room's own waiting window stays closed (the Find an
+  opponent window shows who came); when a player from another place takes the battle, you leave Vassal's server, so
+  nothing of the game reaches its Main Room. Stopping while it is still connecting no longer opens a room afterwards.
+- Playing a v4 opponent (Mark, 28 Dec 2026, on a Roliça game showing 11 "discarded from … hand — v4" lines before the
+  draw): until both players have drawn their cards in the v4 room, the battle shows with no cards dealt, the full deck
+  and no discards, and no correction lines in the log. The cards are read from the v4 room once it deals.
+
 Next build - Offer a battle to v4 players
 * Offer and Join (Mark, 28 Dec 2026: "Build Offer and Join ... for v4 generally")
 - The battle browser's Where row has Offer beside Here, Real-time and Turn-based, when you have the classic v4 module
