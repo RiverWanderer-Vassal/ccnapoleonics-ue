@@ -4891,5 +4891,7 @@
  "ui.boxes.nextChange": "You can change your boxes again from {0}.",
  "ui.hidden.claimRefused": "Another computer has already claimed your hand in this game, so your cards cannot be shown here.",
  "ui.hidden.serviceDown": "The dice service, which deals the cards in this game, could not be reached ({0}). Nothing was played: try again in a moment.",
- "ui.hidden.notUsed": "Hidden hands are not in use for this game: the dice service could not take the cards. Both hands are held on both computers, as before."
+ "ui.hidden.notUsed": "Hidden hands are not in use for this game: the dice service could not take the cards. Both hands are held on both computers, as before.",
+ "ui.diceTray.title": "Dice tray",
+ "ui.diceTray.none": "No dice rolled yet. The next roll shows here, and stays until the one after."
 }

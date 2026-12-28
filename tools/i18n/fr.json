@@ -4891,5 +4891,7 @@
  "ui.boxes.nextChange": "Vous pourrez modifier vos boîtes à nouveau à partir du {0}.",
  "ui.hidden.claimRefused": "Un autre ordinateur a déjà réclamé votre main dans cette partie : vos cartes ne peuvent pas être affichées ici.",
  "ui.hidden.serviceDown": "Le service de dés, qui distribue les cartes dans cette partie, est injoignable ({0}). Rien n'a été joué : réessayez dans un instant.",
- "ui.hidden.notUsed": "Les mains cachées ne sont pas utilisées dans cette partie : le service de dés n'a pas pu prendre les cartes. Les deux mains sont sur les deux ordinateurs, comme avant."
+ "ui.hidden.notUsed": "Les mains cachées ne sont pas utilisées dans cette partie : le service de dés n'a pas pu prendre les cartes. Les deux mains sont sur les deux ordinateurs, comme avant.",
+ "ui.diceTray.title": "Piste de dés",
+ "ui.diceTray.none": "Aucun dé lancé pour l'instant. Le prochain jet s'affiche ici et y reste jusqu'au suivant."
 }

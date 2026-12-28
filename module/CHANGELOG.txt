@@ -1,3 +1,14 @@
+Next build - Dice tray window; v4 look: commanders' hand buttons, clocks on the toolbar
+- Dice tray: a new button under the battlefield's eye button (and "Dice tray" in Classic Vassal's More tools menu)
+  opens a small window that shows the latest roll, settled, and keeps it until the next one, after the dice on the
+  battlefield have faded (Mark, Rolica 53d6de [t12.4.207], issue #93). Move it anywhere; it opens there next time.
+- Classic Vassal look (Mark, Vimeiro c5d88b [t5.5.124], issue #104): the hand buttons on the toolbar show each side's
+  commander portrait (the historical portrait with that option on), not the fixed Napoleon and Wellington pictures.
+- Classic Vassal look, online games: both players' clocks show on the toolbar beside the hand buttons, in the armies'
+  colours, as in v4. Click a clock to pause or restart the clocks.
+- With the v4 hand windows the hand no longer also shows in the column beside the battlefield ("Maybe it should not
+  use the side panel at all?"). The Square Action marker in the v4 hand window's bar is smaller.
+
 Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
 - The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
   changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never

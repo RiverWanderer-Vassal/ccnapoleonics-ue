@@ -4891,5 +4891,7 @@
  "ui.boxes.nextChange": "Du kan ændre dine æsker igen fra {0}.",
  "ui.hidden.claimRefused": "En anden computer har allerede gjort krav på din hånd i dette spil, så dine kort kan ikke vises her.",
  "ui.hidden.serviceDown": "Terningetjenesten, som giver kortene i dette spil, kunne ikke nås ({0}). Intet blev spillet: prøv igen om lidt.",
- "ui.hidden.notUsed": "Skjulte hænder bruges ikke i dette spil: terningetjenesten kunne ikke tage kortene. Begge hænder ligger på begge computere som før."
+ "ui.hidden.notUsed": "Skjulte hænder bruges ikke i dette spil: terningetjenesten kunne ikke tage kortene. Begge hænder ligger på begge computere som før.",
+ "ui.diceTray.title": "Terningbakke",
+ "ui.diceTray.none": "Ingen terninger slået endnu. Næste slag vises her og bliver, til det næste kommer."
 }

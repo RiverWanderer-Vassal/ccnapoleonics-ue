@@ -4891,5 +4891,7 @@
  "ui.boxes.nextChange": "Vanaf {0} kun je je dozen weer wijzigen.",
  "ui.hidden.claimRefused": "Een andere computer heeft je hand in dit spel al opgeëist, dus je kaarten kunnen hier niet worden getoond.",
  "ui.hidden.serviceDown": "De dobbelsteendienst, die in dit spel de kaarten uitdeelt, is niet bereikbaar ({0}). Er is niets gespeeld: probeer het zo opnieuw.",
- "ui.hidden.notUsed": "Verborgen handen worden in dit spel niet gebruikt: de dobbelsteendienst kon de kaarten niet overnemen. Beide handen staan op beide computers, zoals voorheen."
+ "ui.hidden.notUsed": "Verborgen handen worden in dit spel niet gebruikt: de dobbelsteendienst kon de kaarten niet overnemen. Beide handen staan op beide computers, zoals voorheen.",
+ "ui.diceTray.title": "Dobbelbak",
+ "ui.diceTray.none": "Nog niet gegooid. De volgende worp verschijnt hier en blijft tot de worp daarna."
 }

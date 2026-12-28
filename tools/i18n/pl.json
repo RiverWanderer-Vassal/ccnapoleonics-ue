@@ -4891,5 +4891,7 @@
  "ui.boxes.nextChange": "Swoje pudełka możesz znowu zmienić od {0}.",
  "ui.hidden.claimRefused": "Inny komputer już zajął twoją rękę w tej grze, więc twoich kart nie można tu pokazać.",
  "ui.hidden.serviceDown": "Nie można połączyć się z usługą kości, która rozdaje karty w tej grze ({0}). Nic nie zostało zagrane: spróbuj ponownie za chwilę.",
- "ui.hidden.notUsed": "Ukryte ręce nie są używane w tej grze: usługa kości nie mogła przejąć kart. Obie ręce są na obu komputerach, jak dotąd."
+ "ui.hidden.notUsed": "Ukryte ręce nie są używane w tej grze: usługa kości nie mogła przejąć kart. Obie ręce są na obu komputerach, jak dotąd.",
+ "ui.diceTray.title": "Tacka na kości",
+ "ui.diceTray.none": "Jeszcze nie rzucono kośćmi. Następny rzut pojawi się tutaj i zostanie do kolejnego."
 }

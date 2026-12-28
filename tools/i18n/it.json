@@ -4891,5 +4891,7 @@
  "ui.boxes.nextChange": "Potrai modificare di nuovo le tue scatole dal {0}.",
  "ui.hidden.claimRefused": "Un altro computer ha già reclamato la tua mano in questa partita, quindi le tue carte non possono essere mostrate qui.",
  "ui.hidden.serviceDown": "Il servizio dadi, che distribuisce le carte in questa partita, non è raggiungibile ({0}). Non è stato giocato nulla: riprova tra un momento.",
- "ui.hidden.notUsed": "Le mani nascoste non sono in uso in questa partita: il servizio dadi non ha potuto prendere le carte. Entrambe le mani sono su entrambi i computer, come prima."
+ "ui.hidden.notUsed": "Le mani nascoste non sono in uso in questa partita: il servizio dadi non ha potuto prendere le carte. Entrambe le mani sono su entrambi i computer, come prima.",
+ "ui.diceTray.title": "Vassoio dei dadi",
+ "ui.diceTray.none": "Nessun dado ancora tirato. Il prossimo tiro compare qui e resta fino a quello dopo."
 }

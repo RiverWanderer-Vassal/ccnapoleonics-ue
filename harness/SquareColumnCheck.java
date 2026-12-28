@@ -68,9 +68,9 @@ public final class SquareColumnCheck {
       if (tb != null) { for (Component k : tb.getComponents()) if (k instanceof JButton) { got[0] = ((JButton) k).getIcon(); break; }
         tbShot[0] = new BufferedImage(tb.getWidth(), tb.getHeight(), BufferedImage.TYPE_INT_RGB); Graphics2D g2 = tbShot[0].createGraphics(); tb.printAll(g2); g2.dispose(); }
     });
-    ImageIcon want = GamePanel.squareButtonIcon(gm, side, 32);
+    ImageIcon want = GamePanel.squareButtonIcon(gm, side, 26);   // 26 in the v4 hand bar (Mark, Vimeiro c5d88b: "still too large")
     check(got[0] instanceof ImageIcon && want != null && same((ImageIcon) got[0], want), "the Square Action button shows " + gm.scenario.sideNation.get(side) + "'s square marker " + (next + 1));
-    ImageIcon other = GamePanel.squareButtonIcon(gm, side.other(), 32);
+    ImageIcon other = GamePanel.squareButtonIcon(gm, side.other(), 26);
     check(other != null && !same(other, want), "the other side's button shows its own army's marker (" + gm.scenario.sideNation.get(side.other()) + ")");
     if (tbShot[0] != null) javax.imageio.ImageIO.write(tbShot[0], "png", new java.io.File(out, "hand-square-button.png"));
     // a drop away from the unit under attack does nothing

@@ -4891,5 +4891,7 @@
  "ui.boxes.nextChange": "Ab {0} kannst du deine Schachteln wieder ändern.",
  "ui.hidden.claimRefused": "Ein anderer Computer hat Ihre Hand in dieser Partie bereits beansprucht, daher können Ihre Karten hier nicht gezeigt werden.",
  "ui.hidden.serviceDown": "Der Würfeldienst, der in dieser Partie die Karten austeilt, ist nicht erreichbar ({0}). Es wurde nichts gespielt: Versuchen Sie es gleich noch einmal.",
- "ui.hidden.notUsed": "Verdeckte Hände werden in dieser Partie nicht verwendet: Der Würfeldienst konnte die Karten nicht übernehmen. Beide Hände liegen wie bisher auf beiden Computern."
+ "ui.hidden.notUsed": "Verdeckte Hände werden in dieser Partie nicht verwendet: Der Würfeldienst konnte die Karten nicht übernehmen. Beide Hände liegen wie bisher auf beiden Computern.",
+ "ui.diceTray.title": "Würfelschale",
+ "ui.diceTray.none": "Noch nicht gewürfelt. Der nächste Wurf erscheint hier und bleibt bis zum folgenden."
 }

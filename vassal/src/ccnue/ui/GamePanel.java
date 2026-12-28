@@ -255,6 +255,9 @@ public final class GamePanel extends JPanel {
    *  cards and log: the part the battlefield window takes (#385). */
   JPanel centre, north, sidesRow; JSplitPane right;
   final BattleWindow battleWin = new BattleWindow();
+  /** The dice tray in its own window (issue 93), from the battlefield's dice button. */
+  final DiceTrayWindow diceTray = new DiceTrayWindow(this);
+  public void toggleDiceTray() { diceTray.toggle(); board.repaint(); }
   /** The hands in rows along the battlefield (the Hand layout option ROWS). */
   boolean handRows() { return "ROWS".equals(ViewOptions.handLayout()); }
   /** The card band: chosen, or Auto on maps 20 hexes wide or more (on the standard map the column beside it leaves the
@@ -297,7 +300,11 @@ public final class GamePanel extends JPanel {
     else { handWin.sync(c.game() != null); handWin2.close(); }
     rackWin.sync(handBand() && c.game() != null && c.game().rackSlots() > 0);   // the hand's window in every layout (Mark, 10 Nov 2026)
     // the column stays for the Courier Rack when the hand is in its window
-    boolean colAway = rows || (handAway() && (c.game() == null || c.game().rackSlots() == 0));
+    // v4's hand windows: the hand never in the column, as in v4 (Mark, Vimeiro c5d88b [t5.5.124]: "v4 mode uses the
+    // conventional vassal toolbar button. Maybe it should not use the side panel at all?"); the commanders' buttons open
+    // the hands. The column stays only for an Epic Courier Rack where Classic Vassal's Courier Rack button is not there.
+    boolean colAway = rows || (handAway() && (c.game() == null || c.game().rackSlots() == 0))
+        || (v4HandsOn() && (c.game() == null || c.game().rackSlots() == 0 || classicLook));
     if (leftSplit != null && hand.isVisible() == colAway) {
       if (colAway) { leftDivider = Math.max(HandBar.W, leftSplit.getDividerLocation()); hand.setVisible(false); leftSplit.setDividerSize(0); }
       else { hand.setVisible(true); leftSplit.setDividerSize(9); placingHand = true; leftSplit.setDividerLocation(leftDivider); placingHand = false; }
@@ -914,6 +921,15 @@ public final class GamePanel extends JPanel {
    *  game, 30 Nov 2026: "supposed to be Napoleon vs Wellington. Why generic leader icons then?"): his name without
    *  accents or spaces, his own army's art first, then any army's (Blücher is ldr_PRU_Blucher), with the few names
    *  the art spells otherwise. Null when there is none. */
+  /** The side's commander in chief as the side bar shows him: the scenario's portrait (the historical one with that
+   *  option), else his Leader picture by name; null when there is neither (Classic Vassal's hand buttons then keep v4's
+   *  own; Mark, Vimeiro c5d88b [t5.5.124]: "the hand window buttons could now use the CiC portraits"). */
+  public static BufferedImage commanderPortrait(Game g, Side s) {
+    if (g == null || g.scenario == null || s == null) return null;
+    String pn = ViewOptions.on(ViewOptions.Opt.HISTORICAL_PORTRAITS) && g.scenario.historical.containsKey(s) ? g.scenario.historical.get(s) : g.scenario.portrait.get(s);
+    BufferedImage por = pn != null ? Art.get(pn) : null;
+    return por != null ? por : commanderPortrait(g.scenario.commander.get(s), g.scenario.sideNation.get(s));
+  }
   static BufferedImage commanderPortrait(String name, Nation n) {
     if (name == null || name.trim().isEmpty()) return null;
     String k = java.text.Normalizer.normalize(name.trim(), java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "").replace(' ', '_');
@@ -1029,6 +1045,7 @@ public final class GamePanel extends JPanel {
     if (c.game() != null) { boolean jump = board.jumpNow(); board.animateNewRolls(); Sounds.update(c.game(), board.firstHitsAt(), jump); noteLogHold(c.game()); board.animateMoves(); watchBanners(c.game()); }
     Game g = c.game();
     battleWin.sync(g != null);
+    diceTray.update();
     if (g == null) return;
     battleWin.follow(g);
     autoTakeCommand(g);
@@ -3682,7 +3699,9 @@ public final class GamePanel extends JPanel {
         Game g = c.game(); Decision d = g == null ? null : g.decision(); Side s = hs.get();
         boolean mine = g != null && c.canAct(s), turn = mine && g.active() == s;
         sq.setEnabled(d != null && d.kind == Kind.RESPOND && d.options.contains("SQUARE") && c.canAct(d.side));
-        ImageIcon sm = squareButtonIcon(g, s, 32);
+        // the marker a little under the other icons' 32 px: a solid square reads larger than v4's drawn icons (Mark,
+        // Vimeiro c5d88b [t5.5.124]: "square action button is still too large")
+        ImageIcon sm = squareButtonIcon(g, s, 26);
         BufferedImage si = Art.get(g != null && frenchSide(g, s) ? "v4tb_h_square_fr.png" : "v4tb_h_square_al.png"); if (sm != null) sq.setIcon(sm); else if (si != null) sq.setIcon(new ImageIcon(si));
         remind.setText(held[0] ? "<html><p style='text-align:center'>" + I18n.t("ui.v4hand.release").replace("|", "<br>") + "</p></html>" : null);
         end.setEnabled(turn && !held[0]); sp.setEnabled(mine);
