@@ -712,12 +712,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** Ask the opponent's client for its answer to an action that rolls or draws. */
   void requestRoll(Action a) {
-    if (peerCommit == null) { awaitingCommit.add(a); sendCommit(); startRollTimer(); return; }
+    if (peerCommit == null) { waitsFor(a); awaitingCommit.add(a); sendCommit(); startRollTimer(); return; }
     String id = REQ + "-r" + (++requestSeq), value = Fair.nonce();
-    rollPending.put(id, a); rollValue.put(id, value); rollPin.put(id, peerCommit);
+    waitsFor(a); rollPending.put(id, a); rollValue.put(id, value); rollPin.put(id, peerCommit);
     GameModule.getGameModule().getServer().sendToOthers(new RequestCmd(id, "ROLL", mySide().name(), a.core() + "\u0001" + value + "\u0001" + peerCommit));
     // on the prompt line only (Corunna, Mark, 16 Nov 2026 [t6.2.217]: 30 such lines in the chat); a slow roll still says so in the chat
-    if (panel != null) panel.note(I18n.t("ui.module.secureWaiting")); else panelFlash(I18n.t("ui.module.secureWaiting"));
+    if (panel != null) panel.note(waitWords()); else panelFlash(waitWords());
     startRollTimer();
   }
   void startRollTimer() {
@@ -4642,7 +4642,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if ((a.type == Action.Type.MOVES_DONE || a.type == Action.Type.COMBAT_DONE) && soloRole() && d.side == mySide() && matesIdleAt != game.historySize()) {   // the solo role: the phase ends once his fellow commanders are done too
       pendingDone = a; panelFlash(I18n.t("ui.module.matesFinishing")); if (panel != null) panel.refresh(); return;
     }
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     if (aiSide() != null) { actLocal(a); return; }   // against the computer: every roll here
     if (bridgeOut != null) { actLocal(a); return; }   // against a v4 player (the live bridge): rolled here, as v4 rolls
     // legal, and does it roll or draw? Answered on a quick copy (Game.quickCopy, a fraction of a millisecond). Where the
@@ -4658,17 +4658,36 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   Boolean quickRandom(Action a) {
     Game c = game.quickCopy();
     if (c == null) return null;
-    Action t = Action.decode(a.core());
-    if (c.hiddenHands()) {   // hidden hands: own cards named are shown; a draw or a reshuffle goes to the service
-      HiddenHands.prepare(c, t);
-      try { c.applyRecorded(t); return t.seed() != null; }
-      catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; }
-      catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
-      catch (RuntimeException ex) { return null; }
-    }
-    try { c.applyRecorded(t); return c.lastStepRevealed(); }
+    try { return kept(a, game.historySize(), tryStep(c, game.deckSize(), a)); }
     catch (RuntimeException ex) { return null; }
   }
+  /** The step made on a copy of the game: what the player sees happening in it, "Dice", "Shuffle", "Cards" (drawn) or
+   *  "Moment" (rolls and draws nothing, or something else is asked for); with "!" when the step rolls or draws. Words about
+   *  the game, never about how the dice are made (Mark, 28 Dec 2026: "secure roll" is jargon to a player). deck: the cards
+   *  left before it. Throws when the step is not legal. */
+  static String tryStep(Game c, int deck, Action a) {
+    Action t = Action.decode(a.core()); int rolls = c.rolls.size(), log = c.logMsgs().size();
+    if (c.hiddenHands()) {   // hidden hands: own cards named are shown; a draw or a reshuffle goes to the service
+      HiddenHands.prepare(c, t);
+      try { c.applyRecorded(t); }
+      catch (HiddenHands.NeedDeal n) { return "Cards!"; }
+      catch (HiddenHands.NeedBack n) { return "Shuffle!"; }
+      catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null ? "Moment!" : "Moment"; }
+      return seenIn(c, rolls, log, deck) + (t.seed() != null ? "!" : "");
+    }
+    c.applyRecorded(t); return seenIn(c, rolls, log, deck) + (c.lastStepRevealed() ? "!" : "");
+  }
+  static String seenIn(Game c, int rolls, int log, int deck) {
+    if (c.rolls.size() > rolls) return "Dice";
+    List<ccue.engine.Msg> l = c.logMsgs();
+    for (int i = Math.min(log, l.size()); i < l.size(); i++) if (l.get(i).key.equals("log.deckExhausted") || l.get(i).key.equals("log.elanReshuffle")) return "Shuffle";
+    return c.deckSize() < deck ? "Cards" : "Moment";
+  }
+  /** The last step tried, and what is seen in it; the words while such a step is on its way. */
+  String triedStep = "", triedKind = "Moment", waitKey = "Moment";
+  boolean kept(Action a, int at, String k) { triedStep = at + " " + a.core(); triedKind = k.replace("!", ""); return k.endsWith("!"); }
+  void waitsFor(Action a) { waitKey = triedStep.equals(game.historySize() + " " + a.core()) ? triedKind : "Moment"; }
+  String waitWords() { return I18n.t("ui.module.wait" + waitKey); }
   /** An action being checked on a worker (a full replay): others made meanwhile wait in {@link #queued}. */
   boolean checking;
   final ArrayDeque<Action> queued = new ArrayDeque<>();
@@ -4680,17 +4699,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     final Game at = game; final List<String> h = at.encodedHistory(); final String core = a.core(); final Scenario sc = at.scenario;
     checking = true; if (panel != null) panel.refresh();
     ccue.engine.Workers.run(() -> {
-      if (at.hiddenHands()) {   // hidden hands: replayed as this computer sees it, own cards named shown
-        Game r = Game.replayHidden(sc, h, hidden::opener, mySide(), false); Action t = Action.decode(core); HiddenHands.prepare(r, t);
-        try { r.applyRecorded(t); return t.seed() != null; } catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; } catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
-      }
-      Game r = Game.replay(sc, h); r.applyRecorded(Action.decode(core));   // legal? (throws if not)
-      return r.lastStepRevealed();
-    }, SwingUtilities::invokeLater, random -> {
+      Game r = at.hiddenHands() ? Game.replayHidden(sc, h, hidden::opener, mySide(), false) : Game.replay(sc, h);   // hidden hands: as this computer sees it
+      return tryStep(r, r.deckSize(), Action.decode(core));   // legal? (throws if not)
+    }, SwingUtilities::invokeLater, kind -> {
       checking = false;
       // another seat acted, or the game was undone or reloaded, meanwhile: checked again on the new position
       if (game != at || game.historySize() != h.size()) { queued.addFirst(a); drainQueued(); return; }
-      try { actChecked(a, random); } catch (IllegalArgumentException ex) { refusedLater(ex); }
+      try { actChecked(a, kept(a, h.size(), kind)); } catch (IllegalArgumentException ex) { refusedLater(ex); }
       drainQueued();
     }, ex -> { checking = false; refusedLater(ex); if (panel != null) panel.refresh(); drainQueued(); });
   }
@@ -4745,7 +4760,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Registration was tried for this game (by its opening action), once per session. */
   boolean registerTried() { List<String> h = game.encodedHistory(); return !h.isEmpty() && h.get(0).equals(registerTriedFor); }
   void registerThenRoll(Action x) {
-    List<String> h0 = game.encodedHistory(); registerTriedFor = h0.isEmpty() ? "" : h0.get(0); serviceBusy = true; panelFlash(I18n.t("ui.module.serviceWaiting"));
+    List<String> h0 = game.encodedHistory(); registerTriedFor = h0.isEmpty() ? "" : h0.get(0); serviceBusy = true; waitsFor(x); panelFlash(waitWords());
     final boolean wasAssuming = assuming;
     String label = serviceLabel(game, scenarioName);
     new Thread(() -> {
@@ -4773,7 +4788,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     String gid = start != null ? null : game.diceGame();
     if (start != null) for (String o : start) if (o.startsWith("DICE:")) gid = o.substring(5);
     final String g = gid; final int seq = start != null ? 1 : Math.max(game.nextServiceSeq(), serviceHigh + 1); final String hash = Fair.actionHash(x.core());
-    serviceBusy = true; panelFlash(I18n.t("ui.module.serviceWaiting"));
+    serviceBusy = true; if (start != null) waitKey = "Cards"; else waitsFor(x); panelFlash(waitWords());   // (start: the opening deal)
     new Thread(() -> {
       DiceService.Roll r = null; Exception err = null;
       for (int attempt = 0; attempt < 2 && r == null; attempt++) {   // a network failure is tried once more
@@ -4907,10 +4922,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public void assume(Action a) {
     Decision d = game.decision(); Side m = mySide();
     if (d == null || m == null || d.side == m || aiSide() != null) return;   // never against the computer
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     try {
       Game copy = game.trial(Action.decode(a.core()));   // legal? (a quick copy, Game.trial)
-      boolean random = copy.lastStepRevealed();
+      boolean random = copy.lastStepRevealed(), quick = copy.historySize() <= 1;   // (a quick copy keeps no record)
+      kept(a, game.historySize(), seenIn(copy, quick ? 0 : game.rolls.size(), quick ? 0 : game.logMsgs().size(), game.deckSize()));
       assuming = true;
       if (bridgeOut != null) { assuming = false; return; }   // the live bridge: the v4 player answers on v4's board
       if (random && game.diceGame() == null && !registerTried()) { registerThenRoll(Action.decode(a.core())); return; }
@@ -5015,7 +5031,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     showAll();   // Back takes back the last step received too, never one still waiting its turn (review of 14 Dec 2026)
     String why = undoRefusal();
     if (why != null) { if (!why.isEmpty()) panelFlash(why); return; }
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     List<String> h = game.encodedHistory();
     String first = h.get(0);
     redo.undone(h.get(h.size() - 1), h.size());
@@ -5066,7 +5082,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public void requestRedo() {
     showAll();
     if (!canRedo()) return;
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     int n = game.historySize();
     String step = redo.redo(n);
     if (step == null) return;
@@ -5427,7 +5443,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** This player's roll or draw is with the dice service or the other player's computer. (An action being checked here is
    *  not: clicks made meanwhile wait their turn, see act.) */
   @Override public String stepWaiting() {
-    return !rollPending.isEmpty() || !awaitingCommit.isEmpty() ? I18n.t("ui.module.secureWaiting") : serviceBusy ? I18n.t("ui.module.serviceWaiting") : null;
+    return !rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy ? waitWords() : null;
   }
   @Override public String opponentNote() { return aiThinking && aiSide() != null ? I18n.t("ui.module.aiThinking", aiName()) : null; }
 

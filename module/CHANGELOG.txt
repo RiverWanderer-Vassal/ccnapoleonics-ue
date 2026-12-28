@@ -1,6 +1,11 @@
-Next build - The buttons go while a secure roll is on its way
-- When your step waits for the dice service or your opponent's computer to make the roll, the prompt says so and its
-  buttons go at once, so nothing can be pressed twice (Mark, 28 Dec 2026). They come back if the roll can't be made.
+Next build - Plain words while the dice roll
+- The messages about dice in online and email games no longer speak of "secure rolls", "clients" or a "dice service"
+  (Mark, 28 Dec 2026). While a step is on its way the prompt says what is happening: "Rolling the dice…", "Drawing
+  cards…", "Shuffling the deck…", or "One moment…" for anything else. In all 11 languages.
+
+Next build - The buttons go while your step is on its way
+- In online and email games, the prompt's buttons go at once when you make a step that rolls dice or draws cards, so
+  nothing can be pressed twice (Mark, 28 Dec 2026). They come back if the step can't be made.
 
 Next build - Force March: choose the section on the card, with each section's infantry count
 - Clicking Force March in your hand now lifts it with three section buttons along its foot, the same buttons Epic cards
