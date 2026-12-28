@@ -741,7 +741,7 @@ public final class V4Replay {
         if (g.phase() == Game.Phase.OVER || res.waiting != null) break;
         res.turnStart = g.encodedHistory(); res.turnStartStep = prevTo; res.turnStartQueue = res.queueUsed; prevTo = t.to;
         cur = t;
-        open = t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue() || scoutPending(t.v4side));
+        open = t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue() || scoutPending(t.v4side) || napDiscardPending(t));
         if (!open) res.turns++;
         playTurn(t);
       }
@@ -825,7 +825,7 @@ public final class V4Replay {
       prevTo = t.to;
       if (g.phase() == Game.Phase.OVER) { note("the game is over in UE (banners " + g.banners(Side.TOP) + "-" + g.banners(Side.BOTTOM) + ") with " + (turns.size() - turns.indexOf(t)) + " turns of the log left"); res.unread += turns.size() - turns.indexOf(t); break; }
       cur = t;
-      open = live && t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue() || scoutPending(t.v4side));
+      open = live && t == turns.get(turns.size() - 1) && (!ended(t) || drawsDue() || scoutPending(t.v4side) || napDiscardPending(t));
       if (!open) res.turns++;
       playTurn(t);
     }
@@ -877,6 +877,16 @@ public final class V4Replay {
   boolean drawsDue() { return drawsDue(null); }
   /** Epic v4: the side's Scout Draw window still holds cards it has not picked from (its turn's end goes on after the
    *  pick; the bridge test, 27 Dec 2026: read before it, the first card was kept). */
+  /** Epic v4: Napoleon's Scout at the turn's end ("must now discard any Command card"): the side's discard from the hand
+   *  has not come yet (the bridge test, 28 Dec 2026: read before it, the hand kept a card too many). */
+  boolean napDiscardPending(Turn t) {
+    if (!log.epic) return false;
+    int at = -1;
+    for (int i = Math.max(0, t.endAct - 1); i <= log.steps; i++) for (String c : log.save.chats(i)) if (c.contains("must now discard any Command card") && c.contains(t.v4side)) at = i;
+    if (at < 0) return false;
+    for (V4Turns.CardMove c : log.cards) if (c.step >= at && "Command".equals(c.cardType) && t.v4side.equals(V4Turns.handSide(c.fromMap)) && c.toDeck != null && c.toDeck.contains("Discard")) return false;
+    return true;
+  }
   boolean scoutPending(String v4side) {
     int n = 0; String w = v4side + " Scout Draw Window";
     for (V4Turns.CardMove c : log.cards) { if (w.equals(c.toMap)) n++; if (w.equals(c.fromMap)) n--; }
@@ -1363,6 +1373,7 @@ public final class V4Replay {
     // the v4 player's Scout pick at the turn's end: the card it keeps from its Scout window, which comes after the End Turn
     // (Epic, the bridge test, 27 Dec 2026: a Counter-attack copying a Scout; read before the pick, the first card was kept)
     if (d.kind == Decision.Kind.CHOOSE_CARD && d.msg != null && "prompt.scout".equals(d.msg.key)) return scoutKept(t, d) != null;
+    if (d.kind == Decision.Kind.CHOOSE_CARD && d.msg != null && "prompt.scoutDiscard".equals(d.msg.key)) return !napDiscardPending(t);   // Napoleon's Scout: the discard first
     if (ended(t)) return true;
     Fight f = fight;
     boolean later = f != null && t.fights.indexOf(f) < t.fights.size() - 1;
@@ -1398,7 +1409,7 @@ public final class V4Replay {
     // a Tactician card the v4 player has played already (Short Supply before the orders): read at once (the Epic bridge
     // test, 27 Dec 2026: the reading waited for a fight while the v4 player waited for the card to be taken)
     if (d.kind == Decision.Kind.RESPOND && d.side == t.side) for (Object[] x : t.tacs) { String n = ((Tactician) x[1]).name(); for (String o : d.options) if (o.equals("TAC:" + n) || o.startsWith("TAC:" + n + ":")) return false; }
-    if ((ph == Game.Phase.ORDER || ph == Game.Phase.MOVE) && t.fights.isEmpty()) return true;   // still moving: no fight marked yet
+    if ((ph == Game.Phase.ORDER || ph == Game.Phase.MOVE) && t.fights.isEmpty() && !ended(t)) return true;   // still moving: no fight marked yet (an ended turn open for its draws reads on)
     if (d.kind == Decision.Kind.COMBAT && fightIx >= doneFights(t) && !early(t)) return true;   // the next fight is not over in the log yet
     if (d.kind == Decision.Kind.COMBAT && fightIx < t.fights.size() && shortWait(t, t.fights.get(fightIx))) { res.waiting = "v4 dice"; return true; }
     if (d.kind == Decision.Kind.BONUS_ATTACK && fightIx >= doneFights(t)) return true;
