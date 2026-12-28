@@ -1,8 +1,3 @@
-Next build - First Strike: one click on the card plays it
-- While the First Strike button shows, one click on the First Strike card in your hand plays it, as the button does and
-  as a Tactician card plays (Mark, 28 Dec 2026: "perhaps FS should be a single click"). In 0.1.521 it took a double
-  click; a double click still plays it once, and its second click does nothing more.
-
 Next build - Offer a battle to v4 players
 * Offer and Join (Mark, 28 Dec 2026: "Build Offer and Join ... for v4 generally")
 - The battle browser's Where row has Offer beside Here, Real-time and Turn-based, when you have the classic v4 module
@@ -10,6 +5,11 @@ Next build - Offer a battle to v4 players
   battle goes up on every place ticked there (now: a room for v4 players on the Vassal server), the first opponent to
   arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
   remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
+
+0.1.522 (28 Dec 2026) - First Strike: one click on the card plays it
+- While the First Strike button shows, one click on the First Strike card in your hand plays it, as the button does and
+  as a Tactician card plays (Mark, 28 Dec 2026: "perhaps FS should be a single click"). In 0.1.521 it took a double
+  click; a double click still plays it once, and its second click does nothing more.
 
 0.1.521 (28 Dec 2026) - GMT boxes free to change after Twelfth Night; Force March on the card; fixes since 0.1.520
 - One Leader check per combat roll:
