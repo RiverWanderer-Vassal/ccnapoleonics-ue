@@ -6977,7 +6977,8 @@ public final class BoardCanvas extends JComponent {
               if (!gm.mayLeaveSquare(sq)) { if (panel != null) panel.flash(I18n.t("err.cavalryAdjacentSquare")); return; }
               act(new Action(Action.Type.MOVE, String.valueOf(sq.id), "unsquare"));
               Decision nd = g().decision();
-              if (nd != null && nd.kind == Kind.MOVE && nd.pieces.contains(sq.id) && e != null) click(h, e);   // and picked up
+              // and picked up; only once it is out: a step refused, or still being answered elsewhere, ends the click (it called itself without end: Mark, 28 Dec 2026)
+              if (nd != null && nd.kind == Kind.MOVE && nd.pieces.contains(sq.id) && !g().piece(sq.id).inSquare() && e != null) click(h, e);
               return;
             } }
           if (enemyClick(gm, d, h, e)) return;   // an enemy one of the ordered units can battle: on to combat (clickThrough)

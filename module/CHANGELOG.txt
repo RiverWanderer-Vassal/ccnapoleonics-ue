@@ -1,3 +1,8 @@
+Next build - A click on a unit in square never repeats without end
+- Clicking an ordered unit in square, in the movement phase, takes it out of square and picks it up. Where leaving was
+  refused, or its answer came later, the click repeated itself until Java gave up (StackOverflowError; Mark, 28 Dec
+  2026). The unit is now picked up only once it is out of square.
+
 Next build - v4 and v5 logs: no game clocks; Iron Will in v4 logs
 - The v4, Epic v4 and v5 logs of a game show no game clocks (Mark, 28 Dec 2026: "There is no point in displaying time
   in v4/v5 vlog"). Before, v4's Game Clocks ran while the log was being made and showed a few seconds a turn. The
