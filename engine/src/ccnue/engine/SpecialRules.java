@@ -1558,15 +1558,18 @@ final class SpecialRules {
 
   /** A unit of the scenario's side that a melee result drives back on its own baseline with hexes still to go: it may
    *  leave the battlefield instead (no banner, no return). True when the choice is pushed. */
-  static boolean withdraw(Game g, Piece u, int left, boolean melee, Side by, boolean checked) {
-    if (g.scenario.withdrawAny && on7(g) && g.scenario.withdraw == u.side && left > 0 && !u.gone && u.hex != null && !u.inSquare() && edge(g, u.hex)) { g.push(new WithdrawProc(u.id, left, by, checked)); return true; }   // GG05: off any edge (SCEN_1123B)
+  static boolean withdraw(Game g, Piece u, int left, boolean melee, Side by, boolean checked) { return withdraw(g, u, left, melee, by, checked, checked); }
+  /** rollChecked: his Leader has made his check for this combat roll (Combat.ONE_LEADER_CHECK). */
+  static boolean withdraw(Game g, Piece u, int left, boolean melee, Side by, boolean checked, boolean rollChecked) {
+    if (g.scenario.withdrawAny && on7(g) && g.scenario.withdraw == u.side && left > 0 && !u.gone && u.hex != null && !u.inSquare() && edge(g, u.hex)) { g.push(new WithdrawProc(u.id, left, by, checked, rollChecked)); return true; }   // GG05: off any edge (SCEN_1123B)
     if (g.scenario.withdraw != u.side || !melee || left <= 0 || u.gone || u.hex == null || u.inSquare() || !on6(g) || u.hex.r != g.board.baselineRow(u.side)) return false;
-    g.push(new WithdrawProc(u.id, left, by, checked));
+    g.push(new WithdrawProc(u.id, left, by, checked, rollChecked));
     return true;
   }
   static final class WithdrawProc implements Game.Proc {
-    final int uid, loss; final Side by; final boolean checked; boolean done;
-    WithdrawProc(int uid, int loss, Side by, boolean checked) { this.uid = uid; this.loss = loss; this.by = by; this.checked = checked; }
+    final int uid, loss; final Side by; final boolean checked, rollChecked; boolean done;
+    WithdrawProc(int uid, int loss, Side by, boolean checked) { this(uid, loss, by, checked, checked); }
+    WithdrawProc(int uid, int loss, Side by, boolean checked, boolean rollChecked) { this.uid = uid; this.loss = loss; this.by = by; this.checked = checked; this.rollChecked = rollChecked; }
     @Override public Decision run(Game g) {
       Piece u = g.piece(uid);
       if (done || u.gone) return null;
@@ -1593,11 +1596,11 @@ final class SpecialRules {
       Combat.applyHits(g, u, n, by);
       if (u.blocks == 0) {
         g.eliminate(u, by, "eliminated");
-        if (g.phase != Game.Phase.OVER && had) Combat.leaderCheckSoon(g, u, hex, by, true);
+        if (g.phase != Game.Phase.OVER && had) Combat.leaderLeft(g, u, hex, by, rollChecked);
       } else if (had && n > 0 && !checked) Combat.leaderCheckSoon(g, u, hex, by, false);
       return true;
     }
-    @Override public Game.Proc rebind(Game g) { WithdrawProc c = new WithdrawProc(uid, loss, by, checked); c.done = done; return c; }
+    @Override public Game.Proc rebind(Game g) { WithdrawProc c = new WithdrawProc(uid, loss, by, checked, rollChecked); c.done = done; return c; }
   }
 
   // ------------------------------------------------------------------ TC01, MB04: reinforcements that enter when ordered

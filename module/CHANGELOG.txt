@@ -1,3 +1,9 @@
+Next build - One Leader check per combat roll
+- A Leader who has passed his casualty check for a combat roll no longer makes a second one when his unit then loses its
+  last block because it can't complete its retreat (Mark, 28 Dec 2026: "Drop the second roll"). He retreats 1 to 3 hexes,
+  or leaves from his own baseline, as before. A Leader not yet checked for that roll still checks with 1 die. New games
+  only; games already started and saved logs play as they did.
+
 Next build - A click on a unit in square never repeats without end
 - Clicking an ordered unit in square, in the movement phase, takes it out of square and picks it up. Where leaving was
   refused, or its answer came later, the click repeated itself until Java gave up (StackOverflowError; Mark, 28 Dec
