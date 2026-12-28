@@ -22,6 +22,11 @@ Next build - Playing a v4 opponent: Back and First Strike
   Scout Right Flank), you choose which, once its section is set; the facing card is offered first (Mark, 28 Dec 2026).
   Against a v4 opponent, the copy v4 names when it plays its Counter-attack is the one taken.
 
+Next build - v4 logs: no override comments
+- The v4 log of a game (Tools > Make a v4 log of a game, and the automatic _v4 log) is now clean: an override both
+  players agreed no longer writes an "Override agreed: <reason>" chat line into it; its changes show only as the
+  pieces' own moves (Mark, 28 Dec 2026). v4 logs made before still read as they did.
+
 Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
 - The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
   changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never

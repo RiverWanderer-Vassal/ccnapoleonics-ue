@@ -876,12 +876,9 @@ public class V4Play {
       Side actor = g.stepActor(g.historySize() - 1); if (actor == null) actor = activeBefore;
       boolean turnEnded = g.turnNumber() != turnBefore || g.active() != activeBefore;
 
-      // 0. an override (agreed by both players before UE sends it): its reason as the player's chat line, so a reader of
-      // the v4 log sees the agreement (Mark, 6 Dec 2026: dice added count only if both agree in chat)
-      if (act.type == Action.Type.OVERRIDE) {
-        String r = act.args.isEmpty() ? null : act.arg(act.args.size() - 1);
-        if (r != null && !r.trim().isEmpty() && !r.trim().equals(lastOverride)) { lastOverride = r.trim(); say(actor, "Override agreed: " + lastOverride); }
-      }
+      // 0. an override (agreed by both players before UE sends it) writes no chat line: a v4 log is clean, with no
+      // correction or override comments in it (Mark, 28 Dec 2026). Its changes reach the log as the pieces' own moves.
+      // (Logs made before 28 Dec 2026 carry "Override agreed: <reason>" lines; the turn reader still reads them.)
       // 1. a Command card played: from the hand to the table, and the opponent discards it (as v4 players do)
       if (act.type == Action.Type.PLAY_CARD && !"RACK".equals(act.arg(1))) playCard(actor, handsBefore.get(actor), g.hand(actor));
       epicCards(actor, act, handsBefore, rackBefore);
@@ -1675,7 +1672,6 @@ public class V4Play {
     Command c = new VASSAL.build.module.Chatter.DisplayText(gm.getChatter(), "&lt;" + playerName.get(s) + " (" + v4side.get(s) + ")&gt; - " + text);
     c.execute(); send(c);
   }
-  String lastOverride;
 
   /** A button in a map window's toolbar (shown or hidden, as v4's hand windows keep their End Turn buttons). */
   void press(VASSAL.build.module.Map m, String text) throws Exception {
