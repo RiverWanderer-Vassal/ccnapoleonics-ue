@@ -4821,6 +4821,11 @@ public final class GamePanel extends JPanel {
             dragTac = tacs.get(i); if (inPlaceClick(g, d, tacs.get(i))) return; playTactician(d, tacs.get(i)); return;
           }
           Card cd = cards.get(i);
+          // First Strike: while its button shows, a double click on the card in the hand plays it, as the button does
+          // (Mark, 28 Dec 2026: "when FS button shows, a double click on the FS card should play it")
+          if (cd == Card.FIRST_STRIKE && !onRack.get(i) && e.getClickCount() >= 2 && SwingUtilities.isLeftMouseButton(e) && firstStrikeButtonShows(g, d, handSide())) {
+            act(new Action(Action.Type.RESPOND, "FIRST_STRIKE")); return;
+          }
           if (!onRack.get(i) && d.kind == Kind.PLAY_CARD && d.side == handSide()) {
             int k = handPos.get(i);
             if (isSelected(cd, k) && !sectionChoices(g, cd).isEmpty()) { selectedCard = null; selectedPos = -1; refresh(); return; }   // the card again, not a section: back in the hand
@@ -5552,6 +5557,15 @@ public final class GamePanel extends JPanel {
   /** An option without the seat it belongs to ("TAC:CARD:12@L" -> "TAC:CARD:12"). */
   public static String bare(String o) { int i = o.indexOf('@'); return i < 0 ? o : o.substring(0, i); }
   /** The decision's options this player may take: with private Tactician hands, only his own seats' cards. */
+  /** Is the First Strike button in the prompt now, for hand s (its holder, face up)? Not while a solo game's random
+   *  First Strike has chosen not to play it (the button is hidden then). */
+  boolean firstStrikeButtonShows(Game g, Decision d, Side s) {
+    if (g == null || d == null || s == null || d.side != s || !c.canAct(s) || replayView) return false;
+    if (!myOpts(d).contains("FIRST_STRIKE") || !g.hand(s).contains(Card.FIRST_STRIKE) || !faceUp(s, Card.FIRST_STRIKE)) return false;
+    boolean solo = c.canAct(Side.TOP) && c.canAct(Side.BOTTOM);
+    boolean soloRandom = solo && !Solo.cdg(g) && d.side != g.active() && ViewOptions.on(ViewOptions.Opt.SOLO_RANDOM_FIRST_STRIKE);
+    return !soloRandom;   // the random roll plays it or hides the button: no button to stand for
+  }
   public List<String> myOpts(Decision d) {
     List<String> l = new ArrayList<>();
     for (String o : d.options) { int i = o.indexOf('@'); if (i < 0 || d.side == null || c.holdsSeat(d.side, o.substring(i + 1))) l.add(o); }

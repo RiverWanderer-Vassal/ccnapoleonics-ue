@@ -1,4 +1,7 @@
 0.1.521 (28 Dec 2026) - GMT boxes free to change after Twelfth Night; hand window size; fixes since 0.1.520
+- First Strike: a double click on the card plays it:
+  - While the First Strike button shows, a double click on the First Strike card in your hand plays it, as the button
+    does (Mark, 28 Dec 2026). A single click still does nothing, so the card can't be played by accident.
 - A click on a unit in square never repeats without end:
   - Clicking an ordered unit in square, in the movement phase, takes it out of square and picks it up. Where leaving was
     refused, or its answer came later, the click repeated itself until Java gave up (StackOverflowError; Mark, 28 Dec
