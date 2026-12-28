@@ -481,6 +481,7 @@ public final class GamePanel extends JPanel {
     add(left, BorderLayout.CENTER);
     if (fixedSpot) promptToTop(true);
     ViewOptions.addListener(() -> SwingUtilities.invokeLater(this::refresh));
+    new javax.swing.Timer(200, e -> waitTick()).start();
     new javax.swing.Timer(400, e -> { if (flashText != null && Clock.now() > flashUntil) { flashText = null; flashAction = null; refreshPrompt(); } }).start();
     ccue.ui.Clicks.on(promptText, () -> { Runnable r = flashAction; if (flashText != null && r != null) r.run(); });
   }
@@ -1015,9 +1016,7 @@ public final class GamePanel extends JPanel {
       if (st != zoomStep) { zoomStep = st; Object k = Magnifier.key(); if (k instanceof String && java.util.regex.Pattern.matches("(tac|hand|prompttac|choose).*", (String) k)) Magnifier.hide(); }
     }
     if (drawEndTurn >= 0) SwingUtilities.invokeLater(this::passEndWindow);
-    autoAnswerInPlace();
-    autoRetreat();
-    autoEndOrders();
+    if (c.stepWaiting() == null) { autoAnswerInPlace(); autoRetreat(); autoEndOrders(); }
     // a card set on a unit and never played goes back to the hand at the turn's end (Mark, 15 Nov 2026: one stayed on its
     // unit across the turn's end until an undo: the turn was only checked when a card was set)
     if (c.game() != null) { armedTurnCheck(c.game()); armedUndoCheck(c.game()); resetArmedOnCombatChange(c.game()); syncArmedCards(c.game()); }
@@ -1732,7 +1731,7 @@ public final class GamePanel extends JPanel {
   }
   void passEndWindow() {
     Game g = c.game();
-    if (g == null || drawEndTurn < 0) return;
+    if (g == null || drawEndTurn < 0 || c.stepWaiting() != null) return;   // (looked at again when the step is answered)
     if (g.turn() != drawEndTurn) { drawEndTurn = -1; endChain = false; return; }
     if (endWindow(g)) { drawEndTurn = -1; endChain = false; act(new Action(Action.Type.RESPOND, "PASS")); return; }
     if (!endChain) return;
@@ -1986,7 +1985,11 @@ public final class GamePanel extends JPanel {
     String why = I18n.t(g.firstStrikeSkipMode(ds) > 0 ? "ui.panel.attackSkipped" : "ui.panel.attackNoReaction");
     return I18n.t("ui.panel.attackComing", I18n.piece(g, a), I18n.piece(g, du), n, why);
   }
-  void refreshPrompt() { refreshPrompt0(); promptRoles(); bubbleUpdate(); }
+  /** Whether the prompt was last built while a step was on its way: however the wait ended (answered, refused, given up), the
+   *  buttons come back. */
+  private boolean waitShown;
+  void waitTick() { if (c.game() != null && (c.stepWaiting() != null) != waitShown) refresh(); }
+  void refreshPrompt() { waitShown = c.stepWaiting() != null; refreshPrompt0(); promptRoles(); bubbleUpdate(); }
   /**
    * After the prompt is built (core standard "Prompt buttons", Mark 1 Dec 2026): the step's tag, no side name before the
    * player's own prompt once the tag says the step is his, the phase's finish button red with the cue while units can still
@@ -1997,7 +2000,7 @@ public final class GamePanel extends JPanel {
     if (classicLook || g == null) { promptTag.set(null, null, null); attention.waiting(null); return; }
     ccue.ui.PromptKit.Step step = null; String words = null; Color tint = null;
     if (d != null && d.side != null && d.kind != Kind.GAME_OVER && tourStep < 0 && g.historySize() > 0 && !c.replayingLog()) {
-      boolean mine = c.canAct(d.side);
+      boolean mine = c.canAct(d.side) && c.stepWaiting() == null;
       if (!mine) { step = ccue.ui.PromptKit.Step.WAITING; words = I18n.t("ui.tag.waiting"); }
       else {
         step = d.canDecline || (BUBBLE_KINDS.contains(d.kind) && d.kind != Kind.LEADER_CHECK) || d.kind == Kind.RETREAT || d.kind == Kind.LEADER_RETREAT ? ccue.ui.PromptKit.Step.CHOICE : ccue.ui.PromptKit.Step.MOVE;
@@ -2013,12 +2016,12 @@ public final class GamePanel extends JPanel {
         }
       }
     }
-    if (d != null && (d.kind == Kind.IGNORE_FLAGS || d.kind == Kind.RETREAT) && c.canAct(d.side)) {   // who brought the flags
+    if (d != null && (d.kind == Kind.IGNORE_FLAGS || d.kind == Kind.RETREAT) && c.canAct(d.side) && c.stepWaiting() == null) {   // who brought the flags
       String t = promptText.getText(), by = BoardCanvas.flagsBy(g, d);
       if (t != null && by != null && !t.contains(by)) promptText.setText(t.startsWith("<html>") ? t.replaceFirst("(</div>)?</html>$", " " + by + "$1</html>") : t + " " + by);
       board.flashAttacker(g, d);
     }
-    if (d != null && d.kind == Kind.IGNORE_FLAGS && c.canAct(d.side) && !classicLook && !board.flagEnds().isEmpty()) {   // point-and-click retreats
+    if (d != null && d.kind == Kind.IGNORE_FLAGS && c.canAct(d.side) && c.stepWaiting() == null && !classicLook && !board.flagEnds().isEmpty()) {   // point-and-click retreats
       String t = promptText.getText(), add = I18n.t("ui.retreat.clickHex");
       if (t != null && !t.contains(add)) promptText.setText(t.startsWith("<html>") ? t.replaceFirst("(</div>)?</html>$", " " + add + "$1</html>") : t + " " + add);
     }
@@ -2177,6 +2180,8 @@ public final class GamePanel extends JPanel {
     }
     if (d == null) { promptText.setText(" "); wrapPrompt(); prompt.revalidate(); prompt.repaint(); return; }
     boolean mine = d.side != null && c.canAct(d.side);
+    String wait = mine && !c.replayingLog() ? c.stepWaiting() : null;
+    if (wait != null) { promptText.setText(wait); wrapPrompt(); prompt.revalidate(); prompt.repaint(); return; }   // the step made: its buttons go at once
     Msg pm = d.msg;
     // cavalry that must follow up (impetuous): the prompt's "or Stay" left out (Rolica playtest, Mark, 13 Nov 2026: the
     // follow-up's clicks were unclear)
@@ -2768,6 +2773,7 @@ public final class GamePanel extends JPanel {
   /** A button's words (a long label wraps inside its button). */
   static String label(JButton b) { return ccue.ui.PromptKit.text(b); }
   void act(Action a) {
+    if (a.type != Action.Type.SETTING && c.stepWaiting() != null) return;   // the last step is still being answered
     try { c.act(a); } catch (IllegalArgumentException ex) { flash(I18n.err(c.game(), ex)); }
     refresh();
   }

@@ -1062,6 +1062,7 @@ public final class BoardCanvas extends JComponent {
   boolean holdPrompt(Decision d) {
     Game gm = g();
     if (d == null || gm == null || !HOLD_KINDS.contains(d.kind)) return false;
+    if (c != null && c.stepWaiting() != null) return true;   // answered already: the answer is on its way
     if (gm.historySize() != holdStep) { holdStep = gm.historySize(); holdSince = Clock.now(); }
     return busy() && Clock.now() - holdSince < HOLD_MAX_MS;
   }
@@ -7855,6 +7856,7 @@ public final class BoardCanvas extends JComponent {
     g.drawLine(x, y + s / 8, x + s, y + s * 7 / 8); g.drawLine(x + s, y + s / 8, x, y + s * 7 / 8);
   }
   void act(Action a) {
+    if (a.type != Action.Type.SETTING && c.stepWaiting() != null) return;   // the last step is still being answered
     // the attacker passing the last choice before the roll: that is the click that rolls, so the die goes now
     Decision d0 = g() == null ? null : g().decision(); Object[] ip = g() == null ? null : g().battleInProgress();
     Piece by = ip == null ? null : g().piece((Integer) ip[0]);
