@@ -11,6 +11,18 @@ Next build - Dice tray window; v4 look: commanders' hand buttons, clocks on the 
   Cards...) are only as wide as their picture and words; before, a wide window stretched them ("It's the width of the
   button - and the other wide buttons").
 
+Next build - v4 and v5 logs: no game clocks; Iron Will in v4 logs
+- The v4, Epic v4 and v5 logs of a game show no game clocks (Mark, 28 Dec 2026: "There is no point in displaying time
+  in v4/v5 vlog"). Before, v4's Game Clocks ran while the log was being made and showed a few seconds a turn. The
+  export now turns them off as a player who doesn't want clocks does; live games keep their clocks.
+- The v4 log now plays each Iron Will counter spent (and Blücher's No Quarter) from the side's Iron Will Store, with
+  v4's own "plays Iron Will counter" line, as Epic v4 logs already did. Before, a v4 log showed only the flag ignored.
+
+Next build - v4 logs: no override comments
+- The v4 log of a game (Tools > Make a v4 log of a game, and the automatic _v4 log) is now clean: an override both
+  players agreed no longer writes an "Override agreed: <reason>" chat line into it; its changes show only as the
+  pieces' own moves (Mark, 28 Dec 2026). v4 logs made before still read as they did.
+
 Next build - GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026)
 - The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
   changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
