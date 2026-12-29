@@ -7,8 +7,10 @@ import ccue.engine.Side;
 import ccnue.engine.*;
 import ccnue.engine.Action;
 import ccnue.results.*;
-import ccnue.results.MatchScore.Figures;
-import ccnue.results.MatchScore.Tie;
+import ccue.results.MatchScore;
+import ccue.ui.EndDialog;
+import ccue.results.MatchScore.Figures;
+import ccue.results.MatchScore.Tie;
 import ccnue.ui.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -88,7 +90,7 @@ public class GameFlowCheck {
     check(res.banners[0] == res.banners[1] ? res.decidedBy != null || res.winner < 0 : res.winner == (res.banners[0] > res.banners[1] ? 0 : 1) && res.decidedBy == null, "Match winner " + res.winner + (res.decidedBy == null ? " on banners" : " by " + res.decidedBy));
 
     // ---- the game-over table follows the Match window's order (Mark, 11 Nov 2026): banners, then luck, objective, Leaders, blocks
-    { List<String> labels = new ArrayList<>(); for (ccnue.ui.EndDialog.Row r : GameFlow.scoreRows(f1, 10, true)) labels.add(r.label);
+    { List<String> labels = new ArrayList<>(); for (ccue.ui.EndDialog.Row r : GameFlow.scoreRows(f1, 10, true)) labels.add(r.label);
       check(labels.equals(Arrays.asList(ccnue.ui.I18n.t("ui.flow.row.banners", 10), ccnue.ui.I18n.t("ui.flow.row.luck"), ccnue.ui.I18n.t("ui.flow.row.objective"), ccnue.ui.I18n.t("ui.flow.row.leaders"), ccnue.ui.I18n.t("ui.flow.row.blocks"))), "game-over rows in the Match order: " + labels); }
 
     // ---- the tie-breaks, one by one (made-up figures: level on banners)

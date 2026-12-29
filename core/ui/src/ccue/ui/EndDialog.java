@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
-package ccnue.ui;
+package ccue.ui;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -13,7 +12,8 @@ import javax.swing.border.MatteBorder;
  * next (play again, change sides and play it as a Match, save and exit). The content comes from a {@link Model}, which
  * is asked again whenever a tick in it changes (the Match tie-breaks), so the result follows the choice at once.
  *
- * Possibly core: it holds no game types; the game supplies the text, the rows and the buttons.
+ * Core (from CCN, 29 Dec 2026): it holds no game types; the game supplies the text, the rows and the buttons
+ * ({@link GameOver} builds the usual game-over and Match-over content from a game's figures).
  */
 public final class EndDialog {
   private EndDialog() {}
@@ -110,7 +110,7 @@ public final class EndDialog {
 
     JPanel b = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0)); b.setOpaque(false);
     for (Button x : m.buttons()) {
-      JButton jb = new ccue.ui.ReadableButton(x.text);
+      JButton jb = new ReadableButton(x.text);
       if (x.tip != null) jb.setToolTipText(Tip.wrap(x.tip));
       if (x.primary) { jb.setFont(jb.getFont().deriveFont(Font.BOLD)); if (d != null) d.getRootPane().setDefaultButton(jb); }
       jb.addActionListener(e -> { if (x.closes && d != null) d.dispose(); x.run.run(); });

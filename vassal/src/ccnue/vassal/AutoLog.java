@@ -22,6 +22,7 @@ import java.util.List;
 final class AutoLog {
   private AutoLog() {}
   static File current;
+  static { ccue.vassal.GameFiles.log = () -> current; }   // battle.txt, .why and .undo beside this log (core GameFiles)
   /** The game as the log began, encoded: VASSAL's write() appends the moves to its starting state each time it runs, so
    *  a fresh copy is put back before every save (otherwise the moves would be written again and again). */
   private static String startState;
@@ -177,7 +178,7 @@ final class AutoLog {
       set(bl, "metadata", new VASSAL.build.module.metadata.SaveMetaData());
       try { if (prompt != null) gm.getPrefs().setValue("promptLogComment", prompt); } catch (RuntimeException ignored) { }
       current = f;
-      undoRecord.clear();   // a new log, a new game: the undos noted are this game's (Czarnowo, 17 Nov 2026: a new game's report listed the last game's)
+      ccue.vassal.GameFiles.newGame();   // a new log, a new game: the undos noted are this game's (Czarnowo, 17 Nov 2026: a new game's report listed the last game's)
       ChatLog.saveTo(LogNames.beside(f, " chat.txt").toPath());   // the chat, indexed, saved beside the log as it goes
       startTimeline(f, startedHere);
       tellMoved(gm);
@@ -221,11 +222,9 @@ final class AutoLog {
       if (bl == null || !current.equals(get(bl, "outputFile"))) { current = null; rec = null; return; }   // the game was closed or another log begun
       fillOpen(bl);
       if (startState != null) { VASSAL.command.Command b = gm.decode(startState); b.append(CCNUEModule.timesAll()); set(bl, "beginningState", b); }   // with the game's times as they are now
-      LogParts.keepWhole(bl);   // every part of a logged compound reaches the file (seat changes; until core's LogSaver does it)
-      try {
-        if (background && !over) { ccue.vassal.LogSaver.write(bl, after, e -> saveFailed(gm, e)); return; }
-        ccue.vassal.LogSaver.writeNow(bl, () -> write(bl));
-      } finally { LogParts.keepWhole(bl); }
+      // core's LogSaver keeps every part of a logged compound (core v0.120.0)
+      if (background && !over) { ccue.vassal.LogSaver.write(bl, after, e -> saveFailed(gm, e)); return; }
+      ccue.vassal.LogSaver.writeNow(bl, () -> write(bl));
     } catch (Exception e) { saveFailed(gm, e); return; }   // tried again after the next action
     after.run();
   }
@@ -292,8 +291,7 @@ final class AutoLog {
       File tmp = File.createTempFile("ccnue-log", ".vlog");
       try {
         set(bl, "outputFile", tmp);
-        LogParts.keepWhole(bl);   // the failed write has already wrapped (and stripped) the log's compounds
-        try { bl.write(); } finally { set(bl, "outputFile", current); }
+        try { ccue.vassal.LogSaver.writeNow(bl); } finally { set(bl, "outputFile", current); }   // puts back the compounds' parts the failed write stripped
         java.nio.file.Files.copy(tmp.toPath(), current.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         LOG.info("CCNue: the game log was saved by copy (" + locked + ")");
       } finally { tmp.delete(); }
@@ -313,8 +311,9 @@ final class AutoLog {
    */
   static void battleLog(ccnue.engine.Game g, File log) {
     if (g == null || log == null) return;
-    try { java.nio.file.Files.write(LogNames.beside(log, " battle.txt").toPath(), ccnue.results.BattleReport.logText(g).getBytes(java.nio.charset.StandardCharsets.UTF_8)); } catch (Exception ignored) { }
+    ccue.vassal.GameFiles.battleLog(log, ccnue.results.BattleReport.logText(g));
   }
+
 
   /**
    * This game's log is finished (Mark, 11 Nov 2026: the chat and battle log saved at game end or close): its files
@@ -340,21 +339,11 @@ final class AutoLog {
   }
 
   // ---- undone steps (Mark, 7 Nov 2026): kept for debugging, out of the VASSAL log
-  /** Every undo this session: "time, from step, by, the undone actions" (also in the bug report). */
-  static final List<String> undoRecord = new java.util.ArrayList<>();
-  /** The steps from step "at" on were undone: noted (Game NNN.undo beside the log, and for the bug report) and taken
-   *  out of the VASSAL log, so the log and its replays show the game as finally played. */
+  /** The steps from step "at" on were undone: noted (Game NNN.undo beside the log, for the bug report, and the computer's
+   *  reasons for them marked undone, #449: core GameFiles) and taken out of the VASSAL log, so the log and its replays
+   *  show the game as finally played. */
   static void undone(int at, List<String> actions, String by) {
-    String when = java.time.LocalDateTime.now().withNano(0).toString();
-    StringBuilder sb = new StringBuilder(when).append("\tundo from step ").append(at).append(" (").append(actions.size()).append(" step").append(actions.size() == 1 ? "" : "s").append(")").append(by == null || by.isEmpty() ? "" : " by " + by).append('\n');
-    for (String a : actions) sb.append('\t').append(a).append('\n');
-    undoRecord.add(sb.toString());
-    BotWhy.undone(at);   // the computer's reasons for those steps stay, marked undone (#449)
-    File f = current;
-    if (f != null) {
-      String n = f.getName(); File u = new File(f.getParentFile(), (n.endsWith(".vlog") ? n.substring(0, n.length() - 5) : n) + ".undo");
-      try { java.nio.file.Files.write(u.toPath(), sb.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8), java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND); } catch (Exception ignored) { }
-    }
+    ccue.vassal.GameFiles.undone(at, actions, by);
     dropFromLog(actions.size());
   }
   /** Take the last n actions out of the VASSAL log being written (other entries, e.g. chat, stay). */

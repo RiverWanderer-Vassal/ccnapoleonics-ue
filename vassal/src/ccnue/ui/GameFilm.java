@@ -1218,7 +1218,7 @@ public final class GameFilm {
   /** The result and the battle in figures (core "The battle in figures"). */
   static List<String[]> resultLines(Game g) {
     Scenario sc = g.scenario; List<String[]> l = new ArrayList<>();
-    ccnue.results.MatchScore.Figures f = ccnue.results.GameFigures.of(g);
+    ccue.results.MatchScore.Figures f = ccnue.results.GameFigures.of(g);
     l.add(new String[] { "T", sc.name.isEmpty() ? sc.code : sc.name });
     if (!sc.date.isEmpty()) l.add(new String[] { "D", sc.date });
     String top = I18n.side(g, Side.TOP), bot = I18n.side(g, Side.BOTTOM);

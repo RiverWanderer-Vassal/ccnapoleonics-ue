@@ -8,7 +8,7 @@ import ccnue.engine.*;
 import ccnue.engine.Types.*;
 import ccnue.results.CcnResults;
 import ccnue.results.GameFigures;
-import ccnue.results.MatchScore;
+import ccue.results.MatchScore;
 import java.awt.*;
 import java.util.*;
 import java.util.List;

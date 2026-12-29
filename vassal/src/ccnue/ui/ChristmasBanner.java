@@ -84,12 +84,12 @@ public final class ChristmasBanner extends JComponent {
     if (ask == null) { p.add(languages(), BorderLayout.SOUTH); return p; }
     JPanel bar = new JPanel(new BorderLayout()); bar.setBackground(new Color(0x245c3e));
     bar.add(languages(), BorderLayout.CENTER);
-    JButton askB = new ccue.ui.ReadableButton(I18n.t("ui.lfg.button")); askB.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.lfg.tip")));
+    JButton askB = new ccue.ui.ReadableButton(I18n.t("ui.lfg.button")); askB.setToolTipText(ccue.ui.Tip.wrap(I18n.t("ui.lfg.tip")));
     askB.addActionListener(e -> ask.accept(askB));
     JPanel east = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 3)); east.setOpaque(false); east.add(askB);
     JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0)); right.setOpaque(false);
     if (lessons != null) {
-      JButton lb = new ccue.ui.ReadableButton(I18n.t("ui.alpha.lessons")); lb.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.alpha.lessonsTip")));
+      JButton lb = new ccue.ui.ReadableButton(I18n.t("ui.alpha.lessons")); lb.setToolTipText(ccue.ui.Tip.wrap(I18n.t("ui.alpha.lessonsTip")));
       // the 12 Days window closes first, as Join does, so the lessons are not under it
       lb.addActionListener(e -> { Window w = SwingUtilities.getWindowAncestor(lb); if (w != null) w.dispose(); SwingUtilities.invokeLater(lessons); });
       JPanel lp = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 3)); lp.setOpaque(false); lp.add(lb); right.add(lp);

@@ -189,7 +189,7 @@ final class TestReports {
     Side mine = m.playerSide();
     sum.append("\nReported from: ").append(mine != null && (OnlineTable.others().size() > 0 || m.aiSide() != null) ? "the " + g.scenario.sideName.get(mine) + " player's computer" : "the computer that played both sides");
     sum.append("\nLength: ").append((g.turn() + 1) / 2).append(" turns, ").append(g.historySize()).append(" actions");
-    sum.append("\nUndos: ").append(AutoLog.undoRecord.size());
+    sum.append("\nUndos: ").append(ccue.vassal.GameFiles.undos().size());
     sum.append("\nComments: ").append(comments.size());
     r.fields = ccue.vassal.ReportRelay.fields();
     r.fields.put("what-happened", sum.toString());

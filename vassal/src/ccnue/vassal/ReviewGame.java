@@ -89,7 +89,7 @@ final class ReviewGame {
     JButton send = new ccue.ui.ReadableButton(I18n.t("ui.review.send")); send.addActionListener(e -> send(m));
     JButton close = new ccue.ui.ReadableButton(I18n.t("ui.about.close")); close.addActionListener(e -> close(m));
     // what Send does with the review, and the Privacy link (cc-ue-core docs/privacy.md, #488)
-    send.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.privacy.reportNote")));
+    send.setToolTipText(ccue.ui.Tip.wrap(I18n.t("ui.privacy.reportNote")));
     for (JComponent c : new JComponent[] { first, back, where, fwd, last, comment, send, ccue.ui.PrivacyNotice.link(I18n::t, null), close }) p.add(c);
     bar.setContentPane(p); bar.pack();
     if (owner != null) bar.setLocation(owner.getX() + (owner.getWidth() - bar.getWidth()) / 2, owner.getY() + owner.getHeight() - bar.getHeight() - 60);

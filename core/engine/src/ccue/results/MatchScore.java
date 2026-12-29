@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
-package ccnue.results;
+package ccue.results;
 
 import java.util.*;
 
@@ -17,8 +16,8 @@ import java.util.*;
  * </ol>
  * Each tie-break can be switched off; with all of them used or off and still level, the Match is drawn.
  *
- * Possibly core: no CCN types. A game supplies each game's {@link Figures}, side 0 and side 1 in its own order; in the
- * second game the players have changed sides, so player A is side 0 of game 1 and side 1 of game 2.
+ * Core (from CCN, 29 Dec 2026): no game types. A game supplies each game's {@link Figures}, side 0 and side 1 in its own
+ * order; in the second game the players have changed sides, so player A is side 0 of game 1 and side 1 of game 2.
  */
 public final class MatchScore {
   private MatchScore() {}

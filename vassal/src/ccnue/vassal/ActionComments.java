@@ -67,7 +67,7 @@ final class ActionComments {
     // (unless there's no connection to github, when the option is unchecked and greyed out) and the Issue number be
     // recorded in chat"): ticked, unless the report service can't be reached (checked as the window opens)
     JCheckBox now = new JCheckBox(I18n.t("ui.comment.reportNow"), reachable != Boolean.FALSE);
-    now.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.comment.reportNowTip")));
+    now.setToolTipText(ccue.ui.Tip.wrap(I18n.t("ui.comment.reportNowTip")));
     if (reachable == Boolean.FALSE) offline(now);
     checkRelay(now);
     JPanel south = new JPanel(new BorderLayout(0, 4)); south.add(now, BorderLayout.NORTH); south.add(note, BorderLayout.CENTER);
@@ -108,11 +108,11 @@ final class ActionComments {
       catch (ccue.vassal.ReportRelay.Failed f) { ok = f.status != 0; }   // an answer of any kind: it is there
       reachable = ok; checkedAt = System.currentTimeMillis();
       final boolean up = ok;
-      SwingUtilities.invokeLater(() -> { if (!up) offline(box); else if (!box.isEnabled()) { box.setEnabled(true); box.setSelected(true); box.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.comment.reportNowTip"))); } });
+      SwingUtilities.invokeLater(() -> { if (!up) offline(box); else if (!box.isEnabled()) { box.setEnabled(true); box.setSelected(true); box.setToolTipText(ccue.ui.Tip.wrap(I18n.t("ui.comment.reportNowTip"))); } });
     }, "comment report check");
     t.setDaemon(true); t.start();
   }
-  static void offline(JCheckBox box) { box.setSelected(false); box.setEnabled(false); box.setToolTipText(ccnue.ui.Tip.wrap(I18n.t("ui.comment.offline"))); }
+  static void offline(JCheckBox box) { box.setSelected(false); box.setEnabled(false); box.setToolTipText(ccue.ui.Tip.wrap(I18n.t("ui.comment.offline"))); }
 
   /** The words of a comment's issue: the relay's feedback, from "In a game", with where it was made. */
   static java.util.Map<String, String> fields(String scenario, String gameKey, String kind, String action, String text, String idx, String environment) {
