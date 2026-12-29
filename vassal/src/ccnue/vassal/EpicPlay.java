@@ -1032,9 +1032,15 @@ public class EpicPlay extends V4Play {
       cmd = new ArrayList<>(names(drawn));
     } else
     if (scoutPlace != null && !saidThisStep("log.guerrillaGained") && gained.size() == 1) {
-      List<Card> other = minus(g.discardPile(), discardBefore);
-      if (handCard != null) other.remove(handCard);
-      if (rackCard != null) other.remove(rackCard);
+      List<Card> other;
+      // (from the Scout's choice itself when it is known: the other card may be the played card's twin, the played card
+      // discarded at an earlier step: Capable Tactician before the choice, the Epic card test, 29 Dec 2026)
+      if (scoutPair != null && scoutPair.contains(gained.get(0))) { other = new ArrayList<>(scoutPair); other.remove(gained.get(0)); }
+      else {
+        other = minus(g.discardPile(), discardBefore);
+        if (handCard != null) other.remove(handCard);
+        if (rackCard != null) other.remove(rackCard);
+      }
       if (other.size() == 1) { scoutKept = gained.get(0); cmd.add(other.get(0).title); }
       else problem("the Scout's other card is not in the UE discard pile (" + other + ")");
     }

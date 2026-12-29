@@ -1657,13 +1657,16 @@ public class V4Play {
       checkSteered("the Scout draw of " + v4side.get(s));
     } else if (tc.equals("lan") || tc.equals("elan")) {
       if (gained.size() == 1) steerDraw(names(gained)); else problem("Élan's turn end drew " + gained);
-      // (the Tactician deck: v4's Élan deals the other side's card first, then the presser's own: the card test, 29 Dec 2026)
-      for (Tactician t : tacMissing(s.other())) steerDraw(tacDeck, Collections.singletonList(t.title));
-      for (Tactician t : tacGained) steerDraw(tacDeck, Collections.singletonList(t.title));
+      // (the Tactician deck: v4's Élan deals the Allies card first, then the French one, whoever presses: the card test,
+      // 29 Dec 2026)
+      // (as one stream: Élan's reshuffle of the Tactician discards comes between the button and its draws)
+      List<String> elanTac = new ArrayList<>();
+      for (Side x : new Side[] { allies(), allies().other() }) for (Tactician t : x == s ? tacGained : tacMissing(x)) elanTac.add(t.title);
+      if (!elanTac.isEmpty()) steerStream(tacDeck, elanTac);
       press(handMap(s), "Confirm Élan End Turn");
       // (Élan reshuffles the discards into the deck as it draws: the deck grows, so the draw can't be counted; the hand says)
       if (handIs(s)) { rng.side.clear(); rng.sideSize.clear(); }
-      checkSteered("the Élan turn end of " + v4side.get(s));
+      checkStreams("the Élan turn end of " + v4side.get(s)); checkSteered("the Élan turn end of " + v4side.get(s));
     } else if (gained.size() == 1 && tacGained.size() == 1) {   // a card that draws a Tactician card: v4's own End Turn for it
       steerDraw(names(gained)); steerDraw(tacDeck, tacNames(tacGained));
       press(handMap(s), "End Turn: Draw Command & Tactician Cards");
@@ -1793,6 +1796,8 @@ public class V4Play {
     if (bad == 0) note("checked " + when + ": the board matches");
   }
 
+  /** The side v4 calls Allies. */
+  Side allies() { return "Allies".equals(v4side.get(Side.TOP)) ? Side.TOP : Side.BOTTOM; }
   /** Does v4's Command hand of this side hold the UE game's cards? */
   boolean handIs(Side s) {
     List<String> ue = new ArrayList<>(); for (String n : names(g.hand(s))) ue.add(norm(n));
