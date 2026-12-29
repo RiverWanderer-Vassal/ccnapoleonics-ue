@@ -1400,6 +1400,12 @@ public final class BoardCanvas extends JComponent {
           Piece back = eb < 0 || eb >= edgePiece.size() || edgePiece.get(eb) == 0 ? null : gm0.piece(edgePiece.get(eb));
           if (back != null && back.gone && (c.canAct(back.side) || manualAll(gm0))) { manualDrag = back.id; manualDragAt = null; manualRecall = true; manualAsk = false; pressAt = e.getPoint(); dragged = false; return; }
         }
+        // a click on a banner along the edge opens that side's Victory Banner track (core standard "Victory Banners along the
+        // board's edge", from Samurai Battles 0.0.54; 29 Dec 2026)
+        if (SwingUtilities.isLeftMouseButton(e) && panel != null && g() != null) {
+          int eb = edgeBannerAt(e.getPoint());
+          if (eb >= 0 && eb < edgeSide.size()) { pressAt = null; BannerTrack.toggle(BoardCanvas.this, panel, edgeSide.get(eb)); return; }
+        }
         // a press on the Leader's own figure takes the Leader alone (Mark, 17 Nov 2026: "Leader detach ... click on leader
         // (only)"); elsewhere on the unit, the unit with its Leader, unless both are ordered: then which is asked on the drop
         if (SwingUtilities.isLeftMouseButton(e) && manualAttacker == null && overrideMovePiece == null) {
@@ -1846,17 +1852,8 @@ public final class BoardCanvas extends JComponent {
       diceIcon(g, r);
     }
   }
-  /** Two dice, drawn: the dice tray window's button. */
-  static void diceIcon(Graphics2D g, Rectangle r) {
-    g.setStroke(new BasicStroke(1.4f));
-    int[][] d = { { r.x + 5, r.y + 11, 12 }, { r.x + 14, r.y + 6, 11 } };
-    for (int[] q : d) {
-      g.setColor(new Color(255, 250, 235)); g.fillRoundRect(q[0], q[1], q[2], q[2], 4, 4);
-      g.setColor(new Color(0x2a1d0a)); g.drawRoundRect(q[0], q[1], q[2], q[2], 4, 4);
-    }
-    g.fillOval(r.x + 7, r.y + 13, 3, 3); g.fillOval(r.x + 12, r.y + 18, 3, 3);   // the front die's two
-    g.fillOval(r.x + 18, r.y + 10, 3, 3);   // the back die's one
-  }
+  /** Two dice, drawn: the dice tray window's button (core BoardButtons.diceIcon, v0.138.0). */
+  static void diceIcon(Graphics2D g, Rectangle r) { ccue.ui.BoardButtons.diceIcon(g, r); }
   /** The comment button shows once the game has an action to comment on. */
   public boolean commentButton() { return lesson() != null ? g() != null : GamePanel.comment != null && g() != null && g().historySize() > 0; }
   /** The lesson this battlefield shows, or null in a game. */
@@ -2197,7 +2194,7 @@ public final class BoardCanvas extends JComponent {
   final List<Rectangle2D> edgeRects = new ArrayList<>(); final List<String> edgeTips = new ArrayList<>();
   /** The eliminated piece behind each edge banner (0: none), parallel to edgeRects; and each side's track margin (board
    *  coordinates), where a piece dropped in Rules OFF is eliminated onto that side's track. */
-  final List<Integer> edgePiece = new ArrayList<>(); final Map<Side, Rectangle2D> edgeBand = new EnumMap<>(Side.class);
+  final List<Integer> edgePiece = new ArrayList<>(); final List<Side> edgeSide = new ArrayList<>(); final Map<Side, Rectangle2D> edgeBand = new EnumMap<>(Side.class);
   /** Tilted: a graphics standing up at foot (board units), placed and sized as the board is there (for the near side of
    *  a banner's block lying on the board's edge). Flat: a copy of g. */
   Graphics2D stand(Graphics2D g, Point2D foot) {
@@ -2252,7 +2249,7 @@ public final class BoardCanvas extends JComponent {
   /** While the tilted battlefield draws the edge banners (paintTilted), its graphics in tilt units; else null. */
   Graphics2D standRaw;
   void paintEdgeBanners(Graphics2D g) {
-    edgeRects.clear(); edgeTips.clear(); edgePiece.clear(); edgeBand.clear();
+    edgeRects.clear(); edgeTips.clear(); edgePiece.clear(); edgeSide.clear(); edgeBand.clear();
     Game gm = g(); Geo o = geo();
     // the apexes of the top and bottom rows of hexes, left to right
     double minY = Double.MAX_VALUE, maxY = -Double.MAX_VALUE;
@@ -2305,7 +2302,7 @@ public final class BoardCanvas extends JComponent {
           if (!classic) paintObjectiveBanner(g, objectiveTile(th), vb, r, true);
           else if (vb != null) { double sc = Math.min(sz / vb.getWidth(), sz / vb.getHeight()) * 0.62, w = vb.getWidth() * sc, h = vb.getHeight() * sc;
             drawArt(g, vb, x + (sz - w) / 2, y + (sz - h) / 2, w, h); }
-          edgeRects.add(r); edgeTips.add(I18n.t("ui.track.temporary", objectiveName(th))); edgePiece.add(0);
+          edgeRects.add(r); edgeTips.add(I18n.t("ui.track.temporary", objectiveName(th))); edgePiece.add(0); edgeSide.add(sd);
           continue;
         }
         Game.BannerMark bm = track.get(i);
@@ -2359,7 +2356,7 @@ public final class BoardCanvas extends JComponent {
         gi.dispose();
         String what = bm.unit != null ? I18n.t("LDR".equals(bm.unit) ? "ui.track.leader" : "ui.track.unit", BannerTrack.unitName(bm), bm.strength)
             : bm.hex != null ? I18n.t("ui.track.objective", hoverPlace(bm.hex) != null ? hoverPlace(bm.hex) : bm.hex.toString()) : bm.why != null ? I18n.r(gm, bm.why) : I18n.t("ui.track.banner");
-        edgeRects.add(r); edgeTips.add(what + (bm.turn > 0 ? " \u2014 " + I18n.t("ui.track.turn", (bm.turn + 1) / 2) : "")); edgePiece.add(bm.pieceId);
+        edgeRects.add(r); edgeTips.add(what + (bm.turn > 0 ? " \u2014 " + I18n.t("ui.track.turn", (bm.turn + 1) / 2) : "")); edgePiece.add(bm.pieceId); edgeSide.add(sd);
       }
     }
   }
@@ -2378,8 +2375,7 @@ public final class BoardCanvas extends JComponent {
   /** The edge banner under the mouse (board coordinates), or -1. */
   int edgeBannerAt(Point pt) {
     Point2D bq = toBoard(pt.x, pt.y); double x = bq.getX(), y = bq.getY();
-    for (int i = edgeRects.size() - 1; i >= 0; i--) if (edgeRects.get(i).contains(x, y)) return i;   // the top of a stack first
-    return -1;
+    return ccue.ui.EdgeBanners.at(edgeRects, x, y);   // the top of a stack first (core v0.138.0)
   }
 
   void trackTurn() {
