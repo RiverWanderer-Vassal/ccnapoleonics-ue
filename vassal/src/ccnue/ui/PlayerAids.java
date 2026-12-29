@@ -10,7 +10,7 @@ import javax.swing.*;
 
 /**
  * The 2026 base-game player aids (French and British/Portuguese bifolds, 4 pages each), as delivered to GMT
- * for the reprint. One window, a tab per page, fit-to-width with zoom.
+ * for the reprint. One window, a tab per page, each shown whole (core AidViewer).
  */
 public final class PlayerAids {
   private PlayerAids() {}
@@ -19,13 +19,11 @@ public final class PlayerAids {
   static void close() { if (frame != null) { frame.dispose(); frame = null; } }
 
   static void add(JTabbedPane t, String title, Component c) { if (c != null) t.addTab(title, c); }
-  /** One printed page, fit to width, zoomable. */
+  /** One printed page, shown whole in core's viewer (Mark, 29 Dec 2026: "the whole player aid in tip-top resolution,
+   *  easily zoomed in"; core v0.156.0 AidViewer, from this module's own page view). */
   static Component page(String img) {
     String name = file(img); java.awt.Dimension d = name == null ? null : Art.size(name); if (d == null) return null;
-    Page pg = new Page(name, d); JScrollPane sp = new JScrollPane(pg);
-    sp.getVerticalScrollBar().setUnitIncrement(24); sp.getHorizontalScrollBar().setUnitIncrement(24);
-    sp.getViewport().addComponentListener(new ComponentAdapter() { @Override public void componentResized(ComponentEvent e) { pg.revalidate(); pg.repaint(); } });
-    return sp;
+    return new ccue.ui.AidViewer(d, () -> Art.load(name), I18n::t);
   }
   /** A page's file: the exact 300 dpi PNG when the module has it, else the older JPEG (Mark, 4 Nov 2026: 300 dpi, exact). */
   static String file(String jpg) {
@@ -128,76 +126,11 @@ public final class PlayerAids {
     add(tabs, I18n.t("ui.aids.special"), pages(I18n.t("ui.aids.special1"), "aid_SPECIAL-1.jpg", I18n.t("ui.aids.special2"), "aid_SPECIAL-2.jpg"));
     if (tabs.getTabCount() == 0) tabs.addTab(I18n.t("ui.aids.tab"), new JLabel(I18n.t("ui.aids.missing"), SwingConstants.CENTER));
     frame.add(tabs);
-    JLabel hint = new JLabel("  " + I18n.t("ui.aids.hint"));
-    hint.setFont(hint.getFont().deriveFont(11f));
-    frame.add(hint, BorderLayout.SOUTH);
+    // (how to zoom: on each sheet's own bar, core AidViewer)
     Dimension sc = Toolkit.getDefaultToolkit().getScreenSize();
     frame.setSize(Math.min(1000, sc.width - 80), Math.min(1250, sc.height - 80));
     frame.setLocationRelativeTo(near);
     frame.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
     frame.setVisible(true);
-  }
-
-  /**
-   * One page. At 300 dpi a page is about 25 MB once decoded, so it is read only when first shown, and both the page and
-   * its picture at the current zoom are held softly: Java frees them under memory pressure and they are read again.
-   */
-  static final class Page extends JComponent {
-    final String name; final int w, h; double zoom = 0; // 0 = fit width
-    private java.lang.ref.SoftReference<BufferedImage> full = new java.lang.ref.SoftReference<>(null), scaled = new java.lang.ref.SoftReference<>(null);
-    Page(String name, java.awt.Dimension d) {
-      this.name = name; this.w = d.width; this.h = d.height;
-      addMouseWheelListener(e -> {
-        if (!(e.isControlDown() || e.isMetaDown())) { Container sp = SwingUtilities.getAncestorOfClass(JScrollPane.class, this); if (sp != null) sp.dispatchEvent(SwingUtilities.convertMouseEvent(this, e, sp)); return; }
-        setZoom(cur() * Math.pow(1.12, -e.getPreciseWheelRotation()));
-      });
-      addMouseListener(new MouseAdapter() { @Override public void mouseClicked(MouseEvent e) { if (e.getClickCount() == 2) setZoom(0); } });
-      setFocusable(true);
-      addKeyListener(new KeyAdapter() {
-        @Override public void keyTyped(KeyEvent e) {
-          if (e.getKeyChar() == '+' || e.getKeyChar() == '=') setZoom(cur() * 1.2);
-          if (e.getKeyChar() == '-') setZoom(cur() / 1.2);
-        }
-      });
-    }
-    double fit() { Container v = getParent(); int vw = v == null ? 900 : v.getWidth(); return Math.max(0.1, (vw - 4) / (double) w); }
-    double cur() { return zoom > 0 ? zoom : fit(); }
-    void setZoom(double z) { zoom = z <= 0 ? 0 : Math.max(0.2, Math.min(3, z)); revalidate(); repaint(); }
-    @Override public Dimension getPreferredSize() { double z = cur(); return new Dimension((int) (w * z), (int) (h * z)); }
-    /** The page at this size, drawn once from the full page with high-quality scaling and kept while there is memory. */
-    BufferedImage at(int sw, int sh) {
-      BufferedImage s = scaled.get();
-      if (s != null && s.getWidth() == sw && s.getHeight() == sh) return s;
-      BufferedImage im = full.get();
-      if (im == null) { im = Art.load(name); if (im == null) return null; full = new java.lang.ref.SoftReference<>(im); }
-      if (sw == im.getWidth() && sh == im.getHeight()) return im;
-      s = new BufferedImage(sw, sh, BufferedImage.TYPE_INT_RGB);
-      Graphics2D g = s.createGraphics();
-      g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-      g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-      g.drawImage(im.getScaledInstance(sw, sh, Image.SCALE_SMOOTH), 0, 0, null);   // area-averaged: small print stays sharp when reduced
-      g.dispose();
-      scaled = new java.lang.ref.SoftReference<>(s);
-      return s;
-    }
-    @Override protected void paintComponent(Graphics g0) {
-      double z = cur();
-      int sw = Math.max(1, (int) (w * z)), sh = Math.max(1, (int) (h * z));
-      // on a scaled (HiDPI) screen the page is made at the screen's own pixel size (never larger than the page itself),
-      // so its small print is as sharp as at 100% (Mark, 23 Dec 2026: "Anything else blurry on scaled screens??")
-      double ds = g0 instanceof Graphics2D ? ((Graphics2D) g0).getTransform().getScaleX() : 1;
-      if (ds > 1.05 && sw < w) {
-        int dw = Math.min(w, (int) Math.round(sw * ds)), dh = Math.min(h, (int) Math.round(sh * ds));
-        BufferedImage s = at(dw, dh);
-        if (s != null) {
-          Graphics2D g2 = (Graphics2D) g0.create();
-          g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-          g2.drawImage(s, 0, 0, sw, sh, null); g2.dispose();
-        }
-        return;
-      }
-      BufferedImage s = at(sw, sh);
-      if (s != null) g0.drawImage(s, 0, 0, null);
-    }
   }
 }

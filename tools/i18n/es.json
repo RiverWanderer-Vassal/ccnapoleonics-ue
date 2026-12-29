@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "saliste de la sala",
  "ui.offer.joinHere": "Las partidas de jugadores UE están en Unirse a una partida abierta",
  "ui.diceTray.title": "Bandeja de dados",
- "ui.diceTray.none": "Aún no se ha tirado ningún dado. La próxima tirada aparece aquí y se queda hasta la siguiente."
+ "ui.diceTray.none": "Aún no se ha tirado ningún dado. La próxima tirada aparece aquí y se queda hasta la siguiente.",
+ "ui.aidview.out": "Alejar",
+ "ui.aidview.in": "Acercar",
+ "ui.aidview.whole": "Hoja completa",
+ "ui.aidview.width": "Ancho completo",
+ "ui.aidview.hint": "Rueda para ampliar bajo el puntero, arrastrar para mover, doble clic para ver la hoja completa."
 }

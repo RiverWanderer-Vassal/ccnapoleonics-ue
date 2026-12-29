@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "du hast den Raum verlassen",
  "ui.offer.joinHere": "Spiele von UE-Spielern findest du unter Einem offenen Spiel beitreten",
  "ui.diceTray.title": "Würfelschale",
- "ui.diceTray.none": "Noch nicht gewürfelt. Der nächste Wurf erscheint hier und bleibt bis zum folgenden."
+ "ui.diceTray.none": "Noch nicht gewürfelt. Der nächste Wurf erscheint hier und bleibt bis zum folgenden.",
+ "ui.aidview.out": "Verkleinern",
+ "ui.aidview.in": "Vergrößern",
+ "ui.aidview.whole": "Ganzes Blatt",
+ "ui.aidview.width": "Volle Breite",
+ "ui.aidview.hint": "Mausrad zoomt am Zeiger, Ziehen verschiebt, Doppelklick zeigt das ganze Blatt."
 }

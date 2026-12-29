@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "방을 나갔습니다",
  "ui.offer.joinHere": "UE 플레이어의 게임은 '열린 게임 참가'에 있습니다",
  "ui.diceTray.title": "주사위 트레이",
- "ui.diceTray.none": "아직 굴린 주사위가 없습니다. 다음 굴림이 여기에 표시되고 그다음 굴림까지 남습니다."
+ "ui.diceTray.none": "아직 굴린 주사위가 없습니다. 다음 굴림이 여기에 표시되고 그다음 굴림까지 남습니다.",
+ "ui.aidview.out": "축소",
+ "ui.aidview.in": "확대",
+ "ui.aidview.whole": "시트 전체",
+ "ui.aidview.width": "너비에 맞춤",
+ "ui.aidview.hint": "휠로 포인터 위치에서 확대/축소, 드래그로 이동, 더블클릭으로 시트 전체 보기."
 }

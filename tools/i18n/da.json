@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "du forlod rummet",
  "ui.offer.joinHere": "UE-spilleres spil findes under Deltag i et åbent spil",
  "ui.diceTray.title": "Terningbakke",
- "ui.diceTray.none": "Ingen terninger slået endnu. Næste slag vises her og bliver, til det næste kommer."
+ "ui.diceTray.none": "Ingen terninger slået endnu. Næste slag vises her og bliver, til det næste kommer.",
+ "ui.aidview.out": "Zoom ud",
+ "ui.aidview.in": "Zoom ind",
+ "ui.aidview.whole": "Hele arket",
+ "ui.aidview.width": "Fuld bredde",
+ "ui.aidview.hint": "Hjulet zoomer ved markøren, træk for at flytte, dobbeltklik for hele arket."
 }

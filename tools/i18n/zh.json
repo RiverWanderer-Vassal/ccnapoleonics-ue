@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "你已离开房间",
  "ui.offer.joinHere": "UE 玩家的游戏在“加入开放的游戏”中",
  "ui.diceTray.title": "骰盘",
- "ui.diceTray.none": "尚未掷骰。下一次掷骰会显示在这里，并保留到再下一次。"
+ "ui.diceTray.none": "尚未掷骰。下一次掷骰会显示在这里，并保留到再下一次。",
+ "ui.aidview.out": "缩小",
+ "ui.aidview.in": "放大",
+ "ui.aidview.whole": "整张",
+ "ui.aidview.width": "全宽",
+ "ui.aidview.hint": "滚轮在指针处缩放，拖动移动，双击显示整张。"
 }
