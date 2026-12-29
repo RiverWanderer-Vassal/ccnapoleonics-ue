@@ -40,7 +40,7 @@ public final class LessonWindow implements Controller {
   /** Keeps the hover choice (FULL, SUMMARY or NONE) for every game: set by the module. */
   public static Consumer<String> hoverKeeper;
   /** The hover choice now: 0 Full, 1 Summary, 2 None. */
-  static int hoverNow() { return !ViewOptions.on(ViewOptions.Opt.TOOLTIPS) && !ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL) ? 2 : ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL) ? 1 : 0; }
+  static int hoverNow() { return ccue.ui.HoverLevel.of(ViewOptions.on(ViewOptions.Opt.TOOLTIPS), ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL)).ordinal(); }   // core HoverLevel: 0 Full, 1 Summary, 2 None
   /** What the module shows when a step asks for it ("open: start", "browser", "setup"...): set by the module. */
   public static Consumer<String> opener;
   /** Stops listening to the module's signals (the window closed). */
