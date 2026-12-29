@@ -1629,7 +1629,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       hideVassalTools(tm);
       // Window: every open window by name, to bring one back from behind the board (Mark, Epic Medellín, 17 Dec 2026)
       { String help = null; try { help = VASSAL.i18n.Resources.getString("General.help"); } catch (RuntimeException e) { }
-        WindowMenu.install(mb, I18n.t("ui.window.menu"), I18n.t("ui.window.none"), help); }
+        ccue.vassal.WindowMenu.install(mb, I18n.t("ui.window.menu"), I18n.t("ui.window.none"), help); }
       // the Mac's own menu bar shows a tooltip's HTML as text: plain tips there, now and each time a menu opens
       Tip.plainMenuTips(mb);
       if (Tip.nativeMenuBar()) for (int i = 0; i < mb.getMenuCount(); i++) { JMenu m = mb.getMenu(i); if (m != null) m.addMenuListener(new javax.swing.event.MenuListener() {

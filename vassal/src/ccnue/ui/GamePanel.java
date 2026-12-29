@@ -2078,7 +2078,7 @@ public final class GamePanel extends JPanel {
     if (allButtons) {
       List<JButton> bs = new ArrayList<>(); for (Component x : cs) bs.add((JButton) x);
       List<JButton> o = fixedSpot ? slotOrdered(bs) : ccue.ui.PromptKit.ordered(bs);
-      if (fixedSpot && answersLeft) java.util.Collections.reverse(o);   // left-handed: the way on first
+      if (fixedSpot) o = ccue.ui.ChoiceBubble.answerOrder(o, answersLeft);   // left-handed: the way on first (core)
       if (!o.equals(bs)) { promptButtons.removeAll(); for (JButton b : o) promptButtons.add(b); }
     }
     fixSlot();
@@ -2095,34 +2095,19 @@ public final class GamePanel extends JPanel {
   /** Decisions about one unit whose buttons go beside it on the battlefield (Mark, 9 Nov 2026: "the button & reaction
    *  card prompts are disjointed from the main action"); the bar keeps the line of text. */
   static final java.util.EnumSet<Kind> BUBBLE_KINDS = java.util.EnumSet.of(Kind.RESPOND, Kind.BATTLE_BACK, Kind.IGNORE_FLAGS, Kind.BONUS_ATTACK, Kind.ADVANCE, Kind.LEADER_CHECK);
-  final JPanel bubble = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 4)) {
-    @Override protected void paintComponent(Graphics g0) {
-      Graphics2D g2 = (Graphics2D) g0.create(); g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-      g2.setColor(new Color(0, 0, 0, 70)); g2.fillRoundRect(3, 4, getWidth() - 4, getHeight() - 4, 14, 14);   // a soft shadow
-      g2.setColor(new Color(0xf6f0dc)); g2.fillRoundRect(0, 0, getWidth() - 4, getHeight() - 4, 14, 14);
-      g2.setColor(new Color(0x8c7a52)); g2.setStroke(new BasicStroke(1.6f)); g2.drawRoundRect(0, 0, getWidth() - 5, getHeight() - 5, 14, 14);
-      g2.dispose();
-    }
-  };
-  { bubble.setOpaque(false); bubble.setBorder(BorderFactory.createEmptyBorder(2, 4, 6, 8)); }
+  final JPanel bubble = ccue.ui.ChoiceBubble.panel();   // core ChoiceBubble (v0.140.0), from here
   Board.Hex bubbleHex;
   /** Moves this decision's buttons from the bar into the bubble beside its unit, or puts the bubble away. */
   void bubbleUpdate() {
-    if (bubble.getParent() != null) { Container p = bubble.getParent(); p.remove(bubble); p.repaint(); }
-    bubble.removeAll(); bubbleHex = null;
+    ccue.ui.ChoiceBubble.hide(bubble); bubbleHex = null;
     Game g = c.game(); Decision d = g == null ? null : g.decision();
     if (!ViewOptions.on(ViewOptions.Opt.CHOICE_BUBBLE) || d == null || d.side == null || !c.canAct(d.side) || !BUBBLE_KINDS.contains(d.kind) || tourStep >= 0 || c.canAnswerDifferently() || flashText != null) return;
     Board.Hex h = null;
     for (Integer id : d.pieces) { Piece p = g.piece(id); if (p != null && !p.gone && p.hex != null) { h = p.hex; break; } }
     if (h == null) { Object[] bp = g.battleInProgress(); if (bp != null) h = (Board.Hex) bp[1]; }
-    Component[] cs = promptButtons.getComponents();
-    if (h == null || cs.length == 0) return;
-    for (Component x : cs) { promptButtons.remove(x); bubble.add(x); }
+    if (h == null || !ccue.ui.ChoiceBubble.show(promptButtons, bubble, board)) return;
     bubbleHex = h;
-    board.setLayout(null); board.add(bubble);
-    bubble.setSize(bubble.getPreferredSize());
     positionBubble();
-    promptButtons.revalidate(); promptButtons.repaint(); bubble.revalidate(); board.repaint();
   }
   /** Beside the unit, clear of it (to its right, or its left near the edge), inside the battlefield's window; after each
    *  paint, so it follows a zoom or a pan. */
@@ -2136,17 +2121,7 @@ public final class GamePanel extends JPanel {
     Object[] bp = c.game() == null ? null : c.game().battleInProgress();
     if (bp != null) { Piece at = c.game().piece((Integer) bp[0]); for (Board.Hex hx : new Board.Hex[] { at == null ? null : at.hex, (Board.Hex) bp[1] }) if (hx != null) {
       java.awt.geom.Point2D q = board.centre(hx); keep.add(board.toScreen(q.getX(), q.getY())); } }
-    int[][] tries = { { (int) Math.round(sx + rr * 0.95), (int) Math.round(sy - ps.height / 2.0) }, { (int) Math.round(sx - rr * 0.95 - ps.width), (int) Math.round(sy - ps.height / 2.0) },
-        { (int) Math.round(sx - ps.width / 2.0), (int) Math.round(sy + rr * 1.0) }, { (int) Math.round(sx - ps.width / 2.0), (int) Math.round(sy - rr * 1.0 - ps.height) } };
-    int x = tries[0][0], y = tries[0][1];
-    for (int[] t : tries) {
-      Rectangle cand = new Rectangle(t[0], t[1], ps.width, ps.height);
-      boolean inside = cand.x >= 4 && cand.y >= 4 && cand.getMaxX() <= board.getWidth() - 4 && cand.getMaxY() <= board.getHeight() - 4;
-      boolean clear = true; for (java.awt.geom.Point2D k : keep) if (cand.intersects(k.getX() - rr * 0.8, k.getY() - rr * 0.8, rr * 1.6, rr * 1.6)) clear = false;
-      if (inside && clear) { x = t[0]; y = t[1]; break; }
-    }
-    x = Math.max(4, Math.min(x, board.getWidth() - ps.width - 4)); y = Math.max(4, Math.min(y, board.getHeight() - ps.height - 4));
-    Rectangle r = new Rectangle(x, y, ps.width, ps.height);
+    Rectangle r = ccue.ui.ChoiceBubble.place(ps, sx, sy, rr, keep, board.getWidth(), board.getHeight());
     if (!r.equals(bubble.getBounds())) { bubble.setBounds(r); bubble.validate(); }
   }
   void refreshPrompt0() {
