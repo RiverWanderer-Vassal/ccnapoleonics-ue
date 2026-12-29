@@ -42,7 +42,7 @@ public final class DetachMapCheck {
       SwingUtilities.invokeAndWait(() -> {
         System.out.println("CHECK " + st + ": open " + BattlefieldWindow.isOpen() + " holds " + BattlefieldWindow.holds(b.bigPane)
           + " view " + b.view + " swap " + b.swapView + " terrain " + b.terrainOnly + " list " + b.listOn
-          + " same picture " + (b.bigPreview.im == b.preview.im) + " sheet " + b.bigPreview.sheet + " buttons " + b.winButtons.N);
+          + " same picture " + (b.bigPreview.im == b.preview.im) + " sheet " + b.bigPreview.sheet + " buttons " + b.winButtons.kinds().length);
         try {
           if (BattlefieldWindow.isOpen()) { JFrame w = BattlefieldWindow.frame(); shot(w.getContentPane(), out + "/win_" + st.replace(">", "") + ".png"); }
           shot(f.getContentPane(), out + "/main_" + st.replace(">", "") + ".png");
@@ -52,8 +52,10 @@ public final class DetachMapCheck {
     System.exit(0);
   }
   static void press(int fn) {
-    ScenarioBrowser.MapButtons m = b.winButtons; int i = 0; while (m.FN[i] != fn) i++;
-    java.awt.event.MouseEvent e = new java.awt.event.MouseEvent(m, java.awt.event.MouseEvent.MOUSE_PRESSED, System.currentTimeMillis(), java.awt.event.InputEvent.BUTTON1_DOWN_MASK, 10, i * ScenarioBrowser.MapButtons.STEP + 10, 1, false, java.awt.event.MouseEvent.BUTTON1);
+    ccue.ui.MapButtons.Kind k = new ccue.ui.MapButtons.Kind[] { ccue.ui.MapButtons.Kind.VIEW, ccue.ui.MapButtons.Kind.TERRAIN_ONLY, ccue.ui.MapButtons.Kind.LIST, ccue.ui.MapButtons.Kind.SWAP,
+        ccue.ui.MapButtons.Kind.SAVE_LIST, ccue.ui.MapButtons.Kind.WINDOW, ccue.ui.MapButtons.Kind.TILT }[fn];   // the old button numbers
+    ccue.ui.MapButtons m = b.winButtons; int i = 0; while (m.kinds()[i] != k) i++;
+    java.awt.event.MouseEvent e = new java.awt.event.MouseEvent(m, java.awt.event.MouseEvent.MOUSE_PRESSED, System.currentTimeMillis(), java.awt.event.InputEvent.BUTTON1_DOWN_MASK, 10, i * ccue.ui.MapButtons.STEP + 10, 1, false, java.awt.event.MouseEvent.BUTTON1);
     for (java.awt.event.MouseListener l : m.getMouseListeners()) l.mousePressed(e);
   }
   static void shot(Container c, String file) throws Exception {

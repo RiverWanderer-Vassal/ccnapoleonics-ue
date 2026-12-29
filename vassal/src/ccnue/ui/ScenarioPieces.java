@@ -25,85 +25,23 @@ import javax.swing.*;
  * drawn at one scale, so each keeps its true proportion (artillery wider, Leaders taller); a Garrison as its counter.
  * The list can be saved as a text file ({@link #text}).
  */
-final class ScenarioPieces extends JComponent implements Scrollable {
-  static final Color INK = new Color(0x2b2418), SOFT = new Color(0x6b5a37), RULE = new Color(0xc9b88f), PAPER = new Color(0xfffdf6);
-  /** One piece in a row: a picture (or text), how many, and its hover text. */
-  static final class Entry {
-    final BufferedImage pic; String text; final int count; final String tip;
-    /** A block: drawn at the blocks' one scale (its true size against the others), not fitted to the row. */
-    boolean block;
-    Entry(BufferedImage pic, String text, int count, String tip) { this.pic = pic; this.text = text; this.count = count; this.tip = tip; }
-    Entry asBlock() { block = pic != null; return this; }
-    /** A terrain tile: drawn half as large again as the list's pictures (Mark, 12 Nov 2026). */
-    boolean tile;
-    Entry asTile() { tile = pic != null; return this; }
-    /** The hex whose card (unit, Leader or terrain alone) pops up over it, and which card ("U", "L", "T"); null: its text. */
-    Hex hex; String card;
-    Entry card(Hex h, String kind) { hex = h; card = kind; return this; }
-    /** Its name in the text list, and (Leaders) their names. */
-    String name; List<String> names;
-    Entry named(String n) { name = n; if (pic == null && text == null) text = n; return this; }   // a picture missing: its name
-  }
-  /** A side's heading (big) or a row: its title at the left and its pieces. */
-  static final class Group {
-    final String title; final Color colour; final boolean big; final List<Entry> entries = new ArrayList<>();
-    /** The terrain heading of a battle with field works: carries the "List field works apart" tick. */
-    boolean fwChoice;
-    Group(String title, Color colour, boolean big) { this.title = title; this.colour = colour; this.big = big; }
-  }
-  final List<Group> groups = new ArrayList<>();
-
+final class ScenarioPieces extends ccue.ui.PiecesList {   // the list itself: core PiecesList (from this class, core v0.157.0)
   /** Draws the piece cards for the hover (the battlefield's own cards, from the scenario's opening position). */
   BoardCanvas probe;
-  ScenarioPieces() {
-    setOpaque(true); setBackground(PAPER); ToolTipManager.sharedInstance().registerComponent(this);
-    // a piece's player aid card pops up over it, as on the battlefield (Mark, 12 Nov 2026: "mouse-overs should give the
-    // popup player aid for the piece as defined in the scenario"); the markers keep their hover text
-    addMouseMotionListener(new java.awt.event.MouseMotionAdapter() { @Override public void mouseMoved(java.awt.event.MouseEvent ev) { setCursor(Cursor.getPredefinedCursor(onChip(ev.getPoint()) ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR)); hoverCard(ev); } });
-    addMouseListener(new java.awt.event.MouseAdapter() {
-      @Override public void mouseExited(java.awt.event.MouseEvent ev) { hovered = null; Magnifier.hide(); }
-      @Override public void mousePressed(java.awt.event.MouseEvent ev) {   // the "List field works apart" tick
-        if (!SwingUtilities.isLeftMouseButton(ev) || !onChip(ev.getPoint())) return;
-        fwApart = !fwApart; show(shown); changed();
-      }
-    });
-  }
-  Entry hovered;
-  static final String CHIP = "fw-apart";
-  /** The point (on screen) is on the "List field works apart" tick. */
-  boolean onChip(Point screenLocal) {
-    List<Object[]> at = new ArrayList<>(); Graphics2D g = measure(); try { layout(g, logicalW(getWidth()), at); } finally { g.dispose(); }
-    Point p = new Point((int) (screenLocal.x / zoom), (int) (screenLocal.y / zoom));
-    for (Object[] o : at) if (CHIP.equals(o[0]) && ((Rectangle) o[1]).contains(p)) return true;
-    return false;
-  }
-  /** The tick's width at the list's font: its box and its words. */
-  int chipW(FontMetrics fm) { return 14 + 5 + fm.stringWidth(chipText) + 4; }
-  /** The tick's words and hover text: field works, bridges or both (Mark, 18 Dec 2026: bridges listed apart too). */
-  String chipText = "", chipTip = "";
-  Entry entryAt(Point screenLocal) {
-    List<Object[]> at = new ArrayList<>(); Graphics2D g = measure(); try { layout(g, logicalW(getWidth()), at); } finally { g.dispose(); }
-    Point p = new Point((int) (screenLocal.x / zoom), (int) (screenLocal.y / zoom));
-    for (Object[] o : at) if (o[0] instanceof Entry && ((Rectangle) o[1]).contains(p)) return (Entry) o[0];
-    return null;
-  }
-  void hoverCard(java.awt.event.MouseEvent ev) {
-    Entry e = entryAt(ev.getPoint());
-    if (e == hovered) return;
-    hovered = e; Magnifier.hide();
-    if (e == null || e.hex == null || probe == null) return;
-    JComponent c = cardFor(e);
-    if (c == null) return;
-    Point sp = new Point(ev.getPoint()); SwingUtilities.convertPointToScreen(sp, this);
-    Magnifier.show(this, e, c, new Point(sp.x + 18, sp.y + 12));
-  }
+  // a piece's player aid card pops up over it, as on the battlefield (Mark, 12 Nov 2026: "mouse-overs should give the
+  // popup player aid for the piece as defined in the scenario"); the markers keep their hover text
+  @Override protected boolean hasCards() { return probe != null; }
+  @Override protected void showCard(Entry e, JComponent c, Point screen) { Magnifier.show(this, e, c, screen); }
+  @Override protected void hideCard() { Magnifier.hide(); }
+  @Override protected boolean chipOn() { return fwApart; }
+  @Override protected void chipPressed() { fwApart = !fwApart; show(shown); }   // the "List field works apart" tick
   /** An entry's hover card. */
-  JComponent cardFor(Entry e) {
+  @Override protected JComponent cardFor(Entry e) {
     // over a terrain tile: only the piece, its official name and how many; no place name or one hex's effects (a
     // river's can differ from hex to hex) (Mark, 18 Dec 2026)
     if ("T".equals(e.card)) return Magnifier.piece(null, null, "<html><b>" + e.name.replace("&", "&amp;").replace("<", "&lt;") + "</b> &nbsp;×" + e.count + "</html>", null, e.pic, null);
     JComponent c = e.names != null ? Magnifier.piece(null, e.pic, "<html>" + e.tip + "</html>")
-        : probe.typeCard(e.hex, e.card);
+        : probe.typeCard((Hex) e.at, e.card);
     return c;
   }
 
@@ -293,24 +231,10 @@ final class ScenarioPieces extends JComponent implements Scrollable {
    */
   static String text(Game g) {
     ScenarioPieces p = new ScenarioPieces(); p.show(g);
-    String nl = System.lineSeparator();
-    StringBuilder b = new StringBuilder();
     Scenario sc = g.scenario;
-    b.append(I18n.t("ui.pieces.textTitle")).append(nl);
-    b.append(sc.code).append("  ").append(sc.name).append(sc.date.isEmpty() ? "" : " (" + sc.date + ")").append(nl);
-    if (!sc.collection.isEmpty()) b.append(sc.collection).append(nl);
-    for (Group gr : p.groups) {
-      if (gr.big) { b.append(nl).append(gr.title).append(nl); continue; }
-      if (!gr.title.isEmpty()) b.append("  ").append(gr.title).append(nl);
-      String in = gr.title.isEmpty() ? "  " : "    ";
-      for (Entry e : gr.entries) {
-        if (e.names != null) {   // the Leaders, by name
-          b.append(in).append(I18n.t("ui.pieces.leadersOf", gr.title, e.count)).append(':').append(nl);
-          for (String n : e.names) b.append(in).append("  ").append(n).append(nl);
-        } else b.append(in).append(String.format("%3d", e.count)).append(" × ").append(e.name != null ? e.name : e.text).append(nl);
-      }
-    }
-    return b.toString();
+    List<String> head = new ArrayList<>(Arrays.asList(I18n.t("ui.pieces.textTitle"), sc.code + "  " + sc.name + (sc.date.isEmpty() ? "" : " (" + sc.date + ")")));
+    if (!sc.collection.isEmpty()) head.add(sc.collection);
+    return p.text(head, (title, n) -> I18n.t("ui.pieces.leadersOf", title, n));
   }
   /** Save the scenario's list as a UTF-8 text file the player chooses. */
   static void save(Component parent, Game g) {
@@ -326,144 +250,4 @@ final class ScenarioPieces extends JComponent implements Scrollable {
     String[] o = { "tile_River", "tile_RiverBend", "tile_RiverEnd", "tile_RiverY", "tile_RiverYRight", "tile_RiverFork", "tile_RiverFord", "tile_RiverBendFord", "tile_RiverBridge", "tile_RiverBendBridge" };
     int i = Arrays.asList(o).indexOf(t); return i < 0 ? 99 + t.hashCode() % 50 : i;
   }
-
-  // ---------------------------------------------------------------- layout and painting
-  /** Margins, row height, picture height (stickers the same height, as GMT prints them: artillery wider), heading
-   *  height, the gap between pieces and the width of a row's title. */
-  static final int PAD = 12, ROW = 46, PIC = 30, HEAD = 28, GAP = 10, TITLE = 84;
-  /** The blocks' one scale: a cavalry or artillery block (122 pixels high in the art) 32 high, so a Leader's block (152)
-   *  is 40 and an infantry block (102) 27, as they stand on the table. */
-  static final double BLOCK = 32 / 122.0;
-  /** A piece's picture width: a block at the blocks' scale; else at the list's picture height (a hex tile as wide as it
-   *  is high; a counter by its own shape). */
-  static int picW(Entry e) {
-    if (e.pic == null) return 0;
-    if (e.block) return (int) Math.round(e.pic.getWidth() * BLOCK);
-    int ph = e.tile ? TILE : PIC;
-    double k = ph / (double) e.pic.getHeight();
-    return (int) Math.round(Math.min(e.pic.getWidth() * k, ph * 1.6));
-  }
-  /** A piece's picture height (see picW). */
-  static int picH(Entry e) { return e.pic == null ? 0 : e.block ? (int) Math.round(e.pic.getHeight() * BLOCK) : Math.min(e.tile ? TILE : PIC, (int) Math.round(e.pic.getHeight() * picW(e) / (double) e.pic.getWidth())); }
-  /** Terrain tiles half as large again as the other pictures (Mark, 12 Nov 2026), and their row as tall as it needs. */
-  static final int TILE = 45;
-  static int rowH(Group gr) { int h = ROW; for (Entry e : gr.entries) h = Math.max(h, picH(e) + 10); return h; }
-  /** Lays the list out for a width: each heading's and piece's box, and the height used. */
-  int layout(Graphics2D g, int w, List<Object[]> out) {
-    Font base = font(); FontMetrics fm = g.getFontMetrics(base.deriveFont(Font.BOLD));
-    int y = PAD;
-    for (Group gr : groups) {   // a title too long for its place wraps and the group grows (core "Wrap, never truncate")
-      if (gr.big) {
-        FontMetrics bm = g.getFontMetrics(base.deriveFont(Font.BOLD, base.getSize2D() + 3));
-        int cw = gr.fwChoice ? chipW(g.getFontMetrics(base)) + 12 : 0;   // the tick at the heading's right
-        int hh = HEAD + (TextFit.count(bm, gr.title, w - 2 * PAD - cw) - 1) * bm.getHeight();
-        if (out != null) out.add(new Object[] { gr, new Rectangle(PAD, y, w - 2 * PAD - cw, hh) });
-        if (out != null && cw > 0) {   // about ten letters right of the heading (Mark, 18 Dec 2026), at the right if it can't
-          int cx = PAD + bm.stringWidth(gr.title) + 10 * g.getFontMetrics(base).charWidth('n');
-          if (cx + cw - 12 > w - PAD) cx = w - PAD - cw + 12;
-          out.add(new Object[] { CHIP, new Rectangle(cx, y + 2, cw - 12, HEAD - 6) });
-        }
-        y += hh + 6; continue;
-      }
-      int x0 = PAD + (gr.title.isEmpty() ? 0 : TITLE), x = x0, rh = rowH(gr), top = y;
-      Object[] title = null;
-      if (out != null && !gr.title.isEmpty()) out.add(title = new Object[] { gr, new Rectangle(PAD, y, TITLE - 6, rh) });
-      for (Entry e : gr.entries) {
-        int ew = (e.pic != null ? picW(e) : fm.stringWidth(e.text) + 6) + 4 + fm.stringWidth("×" + e.count);
-        if (x > x0 && x + ew > w - PAD) { x = x0; y += rh; }
-        if (out != null) out.add(new Object[] { e, new Rectangle(x, y, ew, rh) });
-        x += ew + GAP;
-      }
-      int th = gr.title.isEmpty() ? 0 : TextFit.count(fm, gr.title, TITLE - 6) * fm.getHeight() + 4;
-      y = Math.max(y + rh, top + th);
-      if (title != null) ((Rectangle) title[1]).height = y - top;
-      y += 2;
-    }
-    return y + PAD;
-  }
-  Font font() { return getFont() != null ? getFont() : new Font(Font.SANS_SERIF, Font.PLAIN, 12); }
-  Graphics2D measure() { return new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB).createGraphics(); }
-  /** The list's zoom (Mark, 11 Nov 2026: "Need zoom / centre button for inventory"): 1 as laid out; the fit button picks
-   *  the largest zoom at which the whole list fits the pane's height. */
-  /** Kept for the VASSAL session once set: every scenario's list opens at it (Mark, 12 Nov 2026: "inventory zoom levels
-   *  should persist once set"). */
-  static double zoom = 1;
-  static final double MIN = 0.5, MAX = 3;
-  /** Told when the zoom or the scroll position changes, so the zoom buttons can grey out what would do nothing. */
-  Runnable onChange;
-  int logicalW(int w) { return (int) Math.max(300, w / zoom); }
-  boolean canZoomIn() { return zoom < MAX - 1e-6; }
-  boolean canZoomOut() { return zoom > MIN + 1e-6; }
-  void zoomBy(double k) { zoom = Math.max(MIN, Math.min(MAX, zoom * k)); changed(); }
-  /** The largest zoom at which the whole list fits the pane (the pane's height and width). */
-  double fitValue() {
-    int vw = getParent() instanceof JViewport ? getParent().getWidth() : getWidth(), vh = getParent() instanceof JViewport ? getParent().getHeight() : getHeight();
-    if (vw <= 0 || vh <= 0) return zoom;
-    Graphics2D g = measure();
-    try { double best = MIN; for (double z = MIN; z <= MAX + 0.001; z += 0.05) if (layout(g, (int) Math.max(300, vw / z), null) * z <= vh) best = z; return Math.round(best * 100) / 100.0; } finally { g.dispose(); }
-  }
-  /** Scrolled away from the top. */
-  boolean scrolled() { return getParent() instanceof JViewport && ((JViewport) getParent()).getViewPosition().y > 0; }
-  /** Re-centre: fit the list to the pane and bring it back into view; nothing to do when it already is (greyed). */
-  boolean canFit() { return Math.abs(fitValue() - zoom) > 0.005 || scrolled(); }
-  void fitZoom() {
-    zoom = fitValue();
-    if (getParent() instanceof JViewport) ((JViewport) getParent()).setViewPosition(new Point(0, 0));
-    changed();
-  }
-  void changed() { revalidate(); repaint(); if (onChange != null) SwingUtilities.invokeLater(onChange); }
-  @Override public Dimension getPreferredSize() {
-    int w = getParent() instanceof JViewport ? getParent().getWidth() : Math.max(getWidth(), 600);
-    Graphics2D g = measure(); try { return new Dimension(w, (int) Math.ceil(layout(g, logicalW(w), null) * zoom)); } finally { g.dispose(); }
-  }
-  /** Hover text for the markers; a piece has its card instead (hoverCard). */
-  @Override public String getToolTipText(java.awt.event.MouseEvent ev) {
-    List<Object[]> at = new ArrayList<>(); Graphics2D g = measure(); try { layout(g, logicalW(getWidth()), at); } finally { g.dispose(); }
-    Point p = new Point((int) (ev.getX() / zoom), (int) (ev.getY() / zoom));
-    for (Object[] o : at) if (CHIP.equals(o[0]) && ((Rectangle) o[1]).contains(p)) return Tip.wrap(chipTip);
-    for (Object[] o : at) if (o[0] instanceof Entry && ((Rectangle) o[1]).contains(p)) { if (((Entry) o[0]).hex != null && probe != null) return null; String t = ((Entry) o[0]).tip; return Tip.wrap(t != null && t.indexOf('<') >= 0 && !t.regionMatches(true, 0, "<html>", 0, 6) ? "<html>" + t + "</html>" : t); }   // its bold and line breaks shown, not as text
-    return null;
-  }
-  @Override protected void paintComponent(Graphics g0) {
-    Graphics2D g = (Graphics2D) g0.create();
-    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-    g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-    g.setColor(getBackground()); g.fillRect(0, 0, getWidth(), getHeight());
-    g.scale(zoom, zoom);
-    List<Object[]> at = new ArrayList<>(); layout(g, logicalW(getWidth()), at);
-    Font base = font();
-    for (Object[] o : at) {
-      Rectangle r = (Rectangle) o[1];
-      if (o[0] instanceof Group) {
-        Group gr = (Group) o[0];
-        g.setFont(base.deriveFont(Font.BOLD, gr.big ? base.getSize2D() + 3 : base.getSize2D())); g.setColor(gr.big ? gr.colour : SOFT);
-        FontMetrics fm = g.getFontMetrics(); String t = gr.title; int n = TextFit.count(fm, t, r.width);
-        TextFit.draw(g, t, r.x, gr.big ? r.y + fm.getAscent() + 4 : n == 1 ? r.y + (Math.min(r.height, rowH(gr)) + fm.getAscent() - fm.getDescent()) / 2 : r.y + fm.getAscent() + 2, r.width, -1);
-        if (gr.big) { g.setColor(RULE); g.drawLine(r.x, r.y + r.height, logicalW(getWidth()) - PAD, r.y + r.height); }
-        continue;
-      }
-      if (CHIP.equals(o[0])) {   // a tick box and its words, as a check box
-        g.setFont(base); FontMetrics fm = g.getFontMetrics(); int by = r.y + (r.height - 13) / 2;
-        g.setColor(PAPER); g.fillRoundRect(r.x, by, 13, 13, 3, 3); g.setColor(SOFT); g.drawRoundRect(r.x, by, 13, 13, 3, 3);
-        if (fwApart) { g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); g.setColor(INK); g.drawPolyline(new int[] { r.x + 3, r.x + 6, r.x + 11 }, new int[] { by + 7, by + 10, by + 3 }, 3); g.setStroke(new BasicStroke(1f)); }
-        g.setColor(INK); g.drawString(chipText, r.x + 19, r.y + (r.height + fm.getAscent() - fm.getDescent()) / 2);
-        continue;
-      }
-      Entry e = (Entry) o[0];
-      int px = r.x, pw;
-      g.setFont(base.deriveFont(Font.BOLD)); FontMetrics fm = g.getFontMetrics();
-      if (e.pic != null) {   // each picture on the row's middle line
-        pw = picW(e); int h = picH(e);
-        g.drawImage(e.pic, px, r.y + (r.height - h) / 2, pw, h, null);
-      } else { g.setColor(INK); g.drawString(e.text, px, r.y + (r.height + fm.getAscent() - fm.getDescent()) / 2); pw = fm.stringWidth(e.text) + 6; }
-      g.setColor(INK); g.drawString("×" + e.count, px + pw + 4, r.y + (r.height + fm.getAscent() - fm.getDescent()) / 2);
-    }
-    g.dispose();
-  }
-  @Override public Dimension getPreferredScrollableViewportSize() { return getPreferredSize(); }
-  @Override public int getScrollableUnitIncrement(Rectangle v, int o, int d) { return 20; }
-  @Override public int getScrollableBlockIncrement(Rectangle v, int o, int d) { return Math.max(20, v.height - 40); }
-  @Override public boolean getScrollableTracksViewportWidth() { return true; }
-  @Override public boolean getScrollableTracksViewportHeight() { return false; }
 }
