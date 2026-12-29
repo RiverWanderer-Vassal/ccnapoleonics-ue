@@ -2990,9 +2990,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
 
   @Override public Command getRestoreCommand() {
-    showAll();   // a save holds every step received, shown or not
     if (game == null) return new NullCommand();
-    return stateCommand(game.encodedHistory());
+    // a save holds every step received, shown or not, without applying any: Vassal calls this from setModified after
+    // every log write (core LogSaver), so a flush here applied all waiting steps at once (core v0.126.0, found by CCM)
+    List<String> h = game.encodedHistory();
+    for (ActionCmd c : showQueue.pending()) h.add(c.action);
+    return stateCommand(h);
   }
   /** The game's state as sent and saved: its versions and scenario text first (#360), then the state itself. */
   Command stateCommand(List<String> history) {
