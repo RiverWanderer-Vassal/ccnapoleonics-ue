@@ -259,7 +259,7 @@ public final class CardWindows extends JComponent {
       if (mk != null) { int mx = r.x + (r.width - MK) / 2, my = r.y - MK - 4;
         g.setColor(new Color(0, 0, 0, 110)); g.fillRoundRect(mx + 2, my + 2, MK, MK, 5, 5); g.drawImage(mk, mx, my, MK, MK, null); }
       BufferedImage im = (BufferedImage) o[0];
-      if (im != null) CardPlays.drawCard(g, im, new java.awt.geom.Rectangle2D.Double(r.x, r.y, r.width, r.height), new Color(0x555555), 1f, 1f);
+      if (im != null) ccue.ui.CardLanding.drawCard(BoardCanvas.anchored(g, r.getCenterX(), r.getCenterY()), im, new java.awt.geom.Rectangle2D.Double(r.x, r.y, r.width, r.height), new Color(0x555555), 1f, 1f, true);
       else { g.setColor(new Color(0xe6e3da)); g.fillRoundRect(r.x, r.y, r.width, r.height, 10, 10); g.setColor(new Color(0x8a8578)); g.drawRoundRect(r.x, r.y, r.width, r.height, 10, 10); }
       // the place's words under it on a plate, wrapped (never cut)
       g.setFont(base.deriveFont(base.getSize2D() - 1)); FontMetrics fm = g.getFontMetrics();
