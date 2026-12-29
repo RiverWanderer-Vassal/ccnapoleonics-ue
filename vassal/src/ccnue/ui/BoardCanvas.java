@@ -241,11 +241,10 @@ public final class BoardCanvas extends JComponent {
     return new Point((int) Math.round(sp.getX()), (int) Math.round(sp.getY()));
   }
   /** Flares (Alt / Option + click): hex, who, when shown. */
-  final List<Object[]> flares = new ArrayList<>();
-  static final int FLARE_MS = 2600;
+  final ccue.ui.Flares<Hex> flares = new ccue.ui.Flares<>();   // core Flares (v0.147.0)
+  static final int FLARE_MS = ccue.ui.Flares.MS;
   final javax.swing.Timer flareTimer = new javax.swing.Timer(30, e -> {
-    long now = Clock.now(); flares.removeIf(f -> now - (Long) f[2] > FLARE_MS);
-    if (flares.isEmpty()) ((javax.swing.Timer) e.getSource()).stop();
+    if (!flares.prune(Clock.now())) ((javax.swing.Timer) e.getSource()).stop();
     repaint();
   });
   /** Show a flare on a hex: rings pulse out from it for a few seconds, with the name of the player who sent it. */
@@ -317,29 +316,8 @@ public final class BoardCanvas extends JComponent {
     }
     LosThread.paint(g, a, b, bl != null, shapes, crosses, hexPath(a, R - 4), b == null ? null : hexPath(b, R - 4), Boolean.TRUE.equals(protect), label, R, alpha);
   }
-  public void flareAt(Hex h, String who) { if (h == null) return; flares.add(new Object[] { h, who, Clock.now() }); flareTimer.start(); repaint(); }
-  void paintFlares(Graphics2D g) {
-    long now = Clock.now();
-    for (Object[] f : flares) {
-      double t = (now - (Long) f[2]) / (double) FLARE_MS; Point2D c = centre((Hex) f[0]);
-      Stroke was = g.getStroke();
-      for (int k = 0; k < 3; k++) {   // three rings, one after another, growing and fading
-        double ph = (t * 3 - k * 0.35) % 1.0; if (ph < 0) continue;
-        double rr = R * (0.35 + 0.9 * ph); int a = (int) (230 * (1 - ph) * Math.min(1, (1 - t) * 4));
-        g.setStroke(new BasicStroke((float) (R * 0.09))); g.setColor(new Color(235, 30, 30, Math.max(0, a)));
-        g.draw(new Ellipse2D.Double(c.getX() - rr, c.getY() - rr, rr * 2, rr * 2));
-      }
-      g.setStroke(was);
-      String who = (String) f[1];
-      if (who != null && !who.isEmpty()) {
-        Font f0 = g.getFont(); g.setFont(f0.deriveFont(Font.BOLD, (float) (R * 0.34)));
-        FontMetrics fm = g.getFontMetrics(); int w = fm.stringWidth(who);
-        float x = (float) (c.getX() - w / 2.0), y = (float) (c.getY() - R * 1.05);
-        g.setColor(new Color(0, 0, 0, 150)); g.fill(new java.awt.geom.RoundRectangle2D.Double(x - 6, y - fm.getAscent(), w + 12, fm.getHeight(), 8, 8));
-        g.setColor(Color.WHITE); g.drawString(who, x, y - fm.getDescent() + 2); g.setFont(f0);
-      }
-    }
-  }
+  public void flareAt(Hex h, String who) { if (h == null) return; flares.add(h, who, Clock.now()); flareTimer.start(); repaint(); }
+  void paintFlares(Graphics2D g) { flares.paint(g, this::centre, R, Clock.now()); }
   /** pieceId -> path of hex centres and its start time */
   final Map<Integer, Object[]> moving = new HashMap<>();
   /**
@@ -1031,7 +1009,7 @@ public final class BoardCanvas extends JComponent {
     anims.removeIf(CombatAnim::done);
     clouds.removeIf(cl -> cl.gone(now));
     placing.values().removeIf(m -> now - (Long) m[2] > PLACE_MS + 500);
-    flares.removeIf(f -> now - (Long) f[2] > FLARE_MS);
+    flares.prune(now);
     if (filmCardPlays) { plays.tick(); plays.timer.stop(); }   // the cards on the battlefield, on the film clock
     if (camera.active()) { camera.timer().stop(); camera.tick(); }
     for (javax.swing.Timer t : new javax.swing.Timer[] { animTimer, moveTimer, lossTimer, cloudTimer, placeTimer, flareTimer, trayTimer }) t.stop();
