@@ -24,7 +24,7 @@ public final class BoardCanvas extends JComponent {
   /** Outline of a unit ordered to March Move (EPIC Corps Command Stars). */
   static final Color MARCH = new Color(120, 200, 255);
   /** An ordered unit's hex border: a mid-blue, as the Finder's selection (Mark, 10 Nov 2026). */
-  static final Color ORDER_BLUE = new Color(28, 108, 220);
+  static final Color ORDER_BLUE = ccue.ui.UnitStates.ORDER_BLUE;
   static final double R = 75, SQ3 = Math.sqrt(3);
   static final int MARGIN = 26, BANNER = 34;
   static final Color FIELD = new Color(0xd5dcae), FIELD_LINE = new Color(255, 255, 240, 150), FRAME = new Color(0x2f3b2a);
@@ -3184,39 +3184,22 @@ public final class BoardCanvas extends JComponent {
   /** The states' colours, each defined once (Mark, 11 Nov 2026). Chosen to read on every tile (grass, snow, hills, towns,
    *  rivers) with a thin dark keyline inside the colour, and apart for colour-blind players: the blues against the
    *  ambers, the ambers and the yellow apart in lightness as well as hue, the target red also dotted. */
-  static final Color ATTACK_YELLOW = new Color(255, 221, 0);          // #FFDD00 attacking; Combined Arms partners; a Grand Battery
-  static final Color TARGET_RED = new Color(226, 30, 30);             // #E21E1E the target, dotted
-  static final Color MOVED_BLUE = new Color(128, 204, 255);           // #80CCFF ordered and moved
-  static final Color DONE_GREY = new Color(134, 136, 142);            // #86888E finished for the turn
+  static final Color ATTACK_YELLOW = ccue.ui.UnitStates.ATTACK_YELLOW;   // #FFDD00 attacking; Combined Arms partners; a Grand Battery
+  static final Color TARGET_RED = ccue.ui.UnitStates.TARGET_RED;         // #E21E1E the target, dotted
+  static final Color MOVED_BLUE = ccue.ui.UnitStates.MOVED_BLUE;         // #80CCFF ordered and moved
+  static final Color DONE_GREY = ccue.ui.UnitStates.DONE_GREY;           // #86888E finished for the turn
   // ORDER_BLUE (#1C6CDC, ordered, not yet moved) is defined above
-  static Color stateColour(UnitState s) {
-    switch (s) {
-      case ATTACKING: case PARTNER: return ATTACK_YELLOW;
-      case TARGET: return TARGET_RED;
-      // after the movement phase a unit that may still battle keeps its blue; only the unit attacking turns yellow
-      // (Mark, 20 Nov 2026: "pieces still able to battle should retain blue highlighting - only go to dark yellow when
-      // actually attacking"; core standard "Unit states as outlines")
-      case CAN_BATTLE: return ORDER_BLUE;
-      case CAN_BATTLE_MOVED: return MOVED_BLUE;
-      case MOVED: return MOVED_BLUE;
-      case ORDERED: return ORDER_BLUE;
-      default: return DONE_GREY;
-    }
-  }
-  /** How far the colour fades into the hex (a fraction of R), and its opacity at the edge. */
-  static final double GLOW_DEPTH = 0.18, GLOW_ALPHA = 0.34, GLOW_ALPHA_DONE = 0.22;
+  /** Core's state of the same name (core ccue.ui.UnitStates, v0.129.0: colours, widths, dashes and the outline). */
+  static ccue.ui.UnitStates.State core(UnitState s) { return ccue.ui.UnitStates.State.valueOf(s.name()); }
+  // after the movement phase a unit that may still battle keeps its blue; only the unit attacking turns yellow
+  // (Mark, 20 Nov 2026: "pieces still able to battle should retain blue highlighting - only go to dark yellow when
+  // actually attacking"; core standard "Unit states as outlines")
+  static Color stateColour(UnitState s) { return ccue.ui.UnitStates.colour(core(s)); }
+  static final double GLOW_DEPTH = ccue.ui.UnitStates.GLOW_DEPTH, GLOW_ALPHA = ccue.ui.UnitStates.GLOW_ALPHA, GLOW_ALPHA_DONE = ccue.ui.UnitStates.GLOW_ALPHA_DONE;
   /** The outline's width (board units, inside the hex) for a state; selected: a little heavier. */
-  static float stateWidth(UnitState s, boolean sel) {
-    float w = s == UnitState.DONE ? 3f : s == UnitState.ATTACKING || s == UnitState.TARGET ? 5f : 4.5f;
-    return sel ? w + 1.5f : w;
-  }
+  static float stateWidth(UnitState s, boolean sel) { return ccue.ui.UnitStates.width(core(s), sel); }
   /** The outline's dashes: dotted for a target, dashed for a partner or a march, solid otherwise (null). */
-  static float[] stateDash(UnitState s, boolean march) {
-    if (s == UnitState.TARGET) return new float[] { 0.1f, 11f };
-    if (s == UnitState.PARTNER) return new float[] { 12f, 8f };
-    if (march && (s == UnitState.ORDERED || s == UnitState.MOVED)) return new float[] { 14f, 8f };
-    return null;
-  }
+  static float[] stateDash(UnitState s, boolean march) { return ccue.ui.UnitStates.dash(core(s), march); }
 
   /**
    * A piece's own state from the board alone (no selection): DONE (doneShown, with Q32 and Q33), CAN_BATTLE or
@@ -3358,28 +3341,8 @@ public final class BoardCanvas extends JComponent {
     if (!battery.isEmpty()) paintGroupState(g, battery);
   }
 
-  /** One state's outline and inner glow on a shape (a hex, or a Grand Battery's group). */
-  static void paintState(Graphics2D g0, Shape area, UnitState s, boolean sel, boolean march) {
-    Color k = stateColour(s);
-    Graphics2D g = (Graphics2D) g0.create();
-    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-    g.clip(area);
-    // the glow: the colour fading inward from the edge, laid down in thin bands so it builds to its opacity at the edge
-    double depth = R * GLOW_DEPTH * (sel ? 1.25 : 1.0), edge = s == UnitState.DONE ? GLOW_ALPHA_DONE : sel ? GLOW_ALPHA + 0.08 : GLOW_ALPHA;
-    int n = 8; int a = (int) Math.round(255 * (1 - Math.pow(1 - edge, 1.0 / n)));
-    g.setColor(new Color(k.getRed(), k.getGreen(), k.getBlue(), Math.max(1, a)));
-    for (int i = n; i >= 1; i--) { g.setStroke(new BasicStroke((float) (2 * depth * i / n))); g.draw(area); }
-    // the outline: the stroke is centred on the edge and clipped to the inside, so it is drawn twice as wide
-    float w = stateWidth(s, sel); float[] dash = stateDash(s, march);
-    int cap = dash != null && dash[0] < 1 ? BasicStroke.CAP_ROUND : BasicStroke.CAP_BUTT;
-    g.setColor(new Color(20, 20, 16, s == UnitState.DONE ? 80 : 120));   // a thin dark keyline inside it: readable on snow and sand
-    g.setStroke(dash == null ? new BasicStroke(2 * (w + 1.6f)) : new BasicStroke(2 * (w + 1.6f), cap, BasicStroke.JOIN_ROUND, 1, dash(dash, w + 1.6f), 0));
-    g.draw(area);
-    g.setColor(k);
-    g.setStroke(dash == null ? new BasicStroke(2 * w) : new BasicStroke(2 * w, cap, BasicStroke.JOIN_ROUND, 1, dash(dash, w), 0));
-    g.draw(area);
-    g.dispose();
-  }
+  /** One state's outline and inner glow on a shape (a hex, or a Grand Battery's group): core UnitStates.paint. */
+  static void paintState(Graphics2D g0, Shape area, UnitState s, boolean sel, boolean march) { ccue.ui.UnitStates.paint(g0, area, core(s), sel, march, R); }
   /** Dots: the pattern spaced so the gaps stay open at the outline's width. */
   static float[] dash(float[] d, float w) { return d[0] < 1 ? new float[] { d[0], d[1] + w * 2 } : d; }
 
