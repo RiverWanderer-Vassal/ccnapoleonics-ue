@@ -40,7 +40,7 @@ public final class OnlineCheck {
     });
     int seat = m.mySide() == ccue.engine.Side.TOP ? 1 : 0;
     SwingUtilities.invokeAndWait(() -> offerShown = OfferWindow.open(m.holder, m.game.scenario, seat));
-    log.println("CHECK OFFER places: " + (offerShown == null ? null : offerShown.ticks.keySet().stream().map(OfferChannel::id).collect(java.util.stream.Collectors.toList())));
+    log.println("CHECK OFFER places: " + (offerShown == null ? null : offerShown.ticks.keySet().stream().map(ccue.vassal.OfferChannel::id).collect(java.util.stream.Collectors.toList())));
     new Thread(() -> {
       String last = null;
       for (int t = 0; t < 1500; t++) {
