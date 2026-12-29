@@ -96,7 +96,7 @@ public final class BattleReport {
   static void row(StringBuilder b, String label, int a, int c) { b.append("| ").append(label).append(" | ").append(a).append(" | ").append(c).append(" |\n"); }
   static String luck(MatchScore.Figures f, int s) {
     if (f.expected[s] <= 0) return "–";
-    return round(f.hits[s]) + " / " + round(f.expected[s]) + " (" + Math.round(100 * f.hits[s] / f.expected[s]) + "%)";
+    return ccue.results.MatchScore.round(f.hits[s]) + " / " + ccue.results.MatchScore.round(f.expected[s]) + " (" + Math.round(100 * f.hits[s] / f.expected[s]) + "%)";
   }
   static int turns(Game g) { return (g.turn() + 1) / 2; }
   static void flush(StringBuilder b, String turn, List<String> items) {
@@ -106,5 +106,4 @@ public final class BattleReport {
     b.append('\n');
     for (String s : items) b.append("  - ").append(s).append('\n');
   }
-  static String round(double v) { return String.valueOf(Math.round(v * 100) / 100.0); }
 }
