@@ -158,22 +158,7 @@ public final class BoardCanvas extends JComponent {
   /** A roll's title as a film shows it: dice rolled by hand at a unit (a correction, rules off) as the attack they stand
    *  for, without "(Manual)" (Mark, 2 Dec 2026). */
   Msg filmTitle(Msg t) { return film && t != null && "roll.manualAttack".equals(t.key) ? Msg.of("roll.attacks", t.args) : t; }
-  void paintRulesOff(Graphics2D sg) {
-    Color red = new Color(0xc0, 0x2a, 0x22);
-    sg.setColor(red); sg.setStroke(new BasicStroke(5f)); sg.drawRect(2, 2, getWidth() - 5, getHeight() - 5);
-    String why = rulesOffReason();
-    String text = I18n.t("ui.rulesOff.strip") + (why == null || why.isEmpty() ? "" : "  \u2014  " + why);
-    Font f = new Font("SansSerif", Font.BOLD, 13); sg.setFont(f); FontMetrics fm = sg.getFontMetrics();
-    int maxW = Math.max(120, getWidth() - 140);
-    int tw = TextFit.widest(fm, text, maxW), nl = TextFit.count(fm, text, maxW);   // a long reason wraps and the strip grows (core "Wrap, never truncate")
-    int w = tw + 44, h = fm.getHeight() * nl + 10, x = (getWidth() - w) / 2, y = 6;
-    sg.setColor(red); sg.fillRoundRect(x, y, w, h, 10, 10); rulesStrip = new Rectangle(x, y, w, h);
-    // an open padlock: the rules unlocked
-    int lx = x + 12, ly = y + h / 2 - 2;
-    sg.setColor(Color.WHITE); sg.fillRoundRect(lx, ly, 13, 10, 3, 3);
-    sg.setStroke(new BasicStroke(2f)); sg.drawArc(lx + 6, ly - 9, 10, 14, 0, 180);
-    TextFit.draw(sg, text, x + 32, y + 5 + fm.getAscent(), tw, -1);
-  }
+  void paintRulesOff(Graphics2D sg) { rulesStrip = ccue.ui.RulesOff.paint(sg, getWidth(), getHeight(), I18n.t("ui.rulesOff.strip"), rulesOffReason()); }   // core RulesOff
   /** The reason given when the rules were last turned off (the MANUAL override's last argument), or null. */
   String rulesOffReason() {
     Game gm = g(); if (gm == null) return null;
