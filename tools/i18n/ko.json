@@ -3942,6 +3942,8 @@
  "ui.chat.place.LEFT": "왼쪽",
  "ui.chat.place.WINDOW": "별도 창",
  "ui.chat.place.LINE": "입력 줄만",
+ "ui.chat.menu": "채팅",
+ "ui.chat.menuTip": "채팅을 어디에 있든 바로 입력할 수 있게 보여줍니다 (F4)",
  "about.line": "Richard Borg의 Commands & Colors: Napoleonics용 Vassal 모듈입니다.",
  "start.title": "시작 화면",
  "start.back": "‹ 시작 화면",

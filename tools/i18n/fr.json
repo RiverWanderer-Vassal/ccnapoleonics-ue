@@ -3942,6 +3942,8 @@
  "ui.chat.place.LEFT": "À gauche",
  "ui.chat.place.WINDOW": "Dans sa propre fenêtre",
  "ui.chat.place.LINE": "Ligne de saisie seule",
+ "ui.chat.menu": "Discussion",
+ "ui.chat.menuTip": "Afficher la discussion, prête pour écrire, où qu'elle soit (F4)",
  "about.line": "Un module Vassal pour Commands & Colors: Napoleonics de Richard Borg.",
  "start.title": "Écran d'accueil",
  "start.back": "‹ Écran d'accueil",

@@ -3942,6 +3942,8 @@
  "ui.chat.place.LEFT": "左側",
  "ui.chat.place.WINDOW": "専用ウィンドウ",
  "ui.chat.place.LINE": "入力欄のみ",
+ "ui.chat.menu": "チャット",
+ "ui.chat.menuTip": "チャットを表示し、どこにあってもすぐ入力できるようにします (F4)",
  "about.line": "Richard Borgの Commands & Colors: Napoleonics の Vassal モジュールです。",
  "start.title": "スタート画面",
  "start.back": "‹ スタート画面",

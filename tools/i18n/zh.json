@@ -3942,6 +3942,8 @@
  "ui.chat.place.LEFT": "左侧",
  "ui.chat.place.WINDOW": "独立窗口",
  "ui.chat.place.LINE": "仅输入行",
+ "ui.chat.menu": "聊天",
+ "ui.chat.menuTip": "显示聊天，无论在哪里都可立即输入 (F4)",
  "about.line": "Richard Borg 的 Commands & Colors: Napoleonics 的 Vassal 模块。",
  "start.title": "开始画面",
  "start.back": "‹ 开始画面",
