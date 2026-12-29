@@ -1197,7 +1197,7 @@ public final class Combat {
           // games from 0.1.39 (Mark, 3 Nov 2026): when the unit may ignore every flag for free and retreating would cost
           // (not in a game steered by a classic log: its player chose, so the question is asked and the log answers)
           // it a block, it ignores them without asking
-          if (m > 0 && (!htl || Tactics.timing2(g)) && g.option(AUTO_IGNORE) && !g.steering() && g.option(PATHS) && !u.inSquare() && !u.type.is(Trait.GARRISON)
+          if (m > 0 && (!htl || Tactics.timing2(g)) && g.option(AUTO_IGNORE) && !g.option(Game.FEWEST_IGNORE) && !g.steering() && g.option(PATHS) && !u.inSquare() && !u.type.is(Trait.GARRISON)
               && maxIgnore(g, u) >= flags) {
             int[] cost = new int[1]; bestRoutes(g, u, retreatHexes(u, flags), cost);
             if (cost[0] > 0) { ignored = flags; left = 0; g.log("log.autoIgnore", Msg.p(u), flags); return null; }
@@ -1220,6 +1220,7 @@ public final class Combat {
           if (!blockedAuto && !g.steering() && g.option(Game.SHORT_IGNORE) && g.option(PATHS) && !u.inSquare() && !u.type.is(Trait.GARRISON)) {
             int free0 = Math.min(maxIgnore(g, u), flags);
             int[] cost = new int[1]; if (free0 > 0) bestRoutes(g, u, retreatHexes(u, flags), cost);
+            if (free0 > 0 && cost[0] > 0 && g.option(Game.FEWEST_IGNORE)) free0 = fewestIgnore(g, u, flags, free0);   // only as many as save blocks
             if (free0 > 0 && cost[0] > 0) {
               if (!htl && !htlPause && !(saves && by != null && by != u.side && (htlPublic(g, u) || htlCoup(g, u) != null))) {
                 ignored = free0; g.log("log.ignoresFlags", Msg.p(u), free0); left = retreatHexes(u, flags - free0); blockedAuto = true;
@@ -1322,6 +1323,14 @@ public final class Combat {
       passing = g.option(RETREAT_THROUGH);
       try { for (Hex h : route) { if (left == 0) break; step(g, u, h); } }
       finally { if (passing) { passing = false; g.refreshObjectives(); } }
+    }
+    /** FEWEST_IGNORE: the fewest of the free flags (0 .. free) that lose no more blocks than ignoring them all, so the unit
+     *  still retreats as far as is free (core FlagIgnore.fewest; Mark, 29 Dec 2026). 0 when ignoring saves nothing. */
+    int fewestIgnore(Game g, Piece u, int flags, int free) {
+      int[] lost = new int[free + 1];
+      for (int k = 0; k <= free; k++) { int[] c = new int[1]; bestRoutes(g, u, retreatHexes(u, flags - k), c); lost[k] = c[0]; }
+      int k = ccue.engine.FlagIgnore.fewest(lost, false, false);
+      return k == ccue.engine.FlagIgnore.ASK ? 0 : k;
     }
     /**
      * The end hexes the unit may retreat to for the fewest hits, each with a route there. cost[0] is set to those hits
