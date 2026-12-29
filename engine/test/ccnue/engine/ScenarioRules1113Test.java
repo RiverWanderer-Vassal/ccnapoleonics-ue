@@ -192,12 +192,14 @@ public class ScenarioRules1113Test {
       for (Piece p : g.pieces) if (p.side == Side.TOP && !p.isLeader()) { if (p.type.is(Trait.COSSACK)) cos = p; else ru = p; }
       Hex across = Board.hex(4, 8), across2 = Board.hex(2, 9);
       check(g.unitAt(across) == null && g.unitAt(across2) == null, "E601: the test hexes across the Goldbach are empty");
-      ru.hex = across;
+      // counted before the unit is put there: until the battle begins banners() already shows what a side holds where it
+      // stands (Game.heldView), so counting afterwards found the banner there before it was scored
       int b = g.banners(Side.TOP);
+      ru.hex = across;
       g.scoreObjectives(Side.TOP);
       check(g.banners(Side.TOP) == b + (old ? 0 : 1), "E601" + (old ? " (old game): no banner" : ": a banner") + " for an Allied unit across the Goldbach");
       if (cos != null && !old) {
-        cos.hex = across2; int c = g.banners(Side.TOP); g.scoreObjectives(Side.TOP);
+        int c = g.banners(Side.TOP); cos.hex = across2; g.scoreObjectives(Side.TOP);
         check(g.banners(Side.TOP) == c, "E601: none for a Cossack unit");
       }
     }
