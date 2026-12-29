@@ -1,3 +1,9 @@
+Next build - Game logs keep every seat change
+- A side taken or swapped during a game that was already being logged is now saved whole in the game's log. Until now
+  only its first part reached the file from the next save on (the player leaving the seat, not the player taking it, nor
+  the module's record of who sat where), because Vassal's log strips a step's parts each time the log is written and the
+  module writes it after every action. Moves, Back and Reset were not affected: the steps taken back leave the log.
+
 Next build - Movement trails hex by hex
 - The trail shown when you point at a unit that has moved (a dotted line from the hex it started the turn on) and the
   movement arrows now follow the way the unit actually went, hex by hex, the same legal route its move was walked along,

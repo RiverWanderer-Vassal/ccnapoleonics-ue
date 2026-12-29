@@ -221,8 +221,11 @@ final class AutoLog {
       if (bl == null || !current.equals(get(bl, "outputFile"))) { current = null; rec = null; return; }   // the game was closed or another log begun
       fillOpen(bl);
       if (startState != null) { VASSAL.command.Command b = gm.decode(startState); b.append(CCNUEModule.timesAll()); set(bl, "beginningState", b); }   // with the game's times as they are now
-      if (background && !over) { ccue.vassal.LogSaver.write(bl, after, e -> saveFailed(gm, e)); return; }
-      ccue.vassal.LogSaver.writeNow(bl, () -> write(bl));
+      LogParts.keepWhole(bl);   // every part of a logged compound reaches the file (seat changes; until core's LogSaver does it)
+      try {
+        if (background && !over) { ccue.vassal.LogSaver.write(bl, after, e -> saveFailed(gm, e)); return; }
+        ccue.vassal.LogSaver.writeNow(bl, () -> write(bl));
+      } finally { LogParts.keepWhole(bl); }
     } catch (Exception e) { saveFailed(gm, e); return; }   // tried again after the next action
     after.run();
   }
@@ -289,6 +292,7 @@ final class AutoLog {
       File tmp = File.createTempFile("ccnue-log", ".vlog");
       try {
         set(bl, "outputFile", tmp);
+        LogParts.keepWhole(bl);   // the failed write has already wrapped (and stripped) the log's compounds
         try { bl.write(); } finally { set(bl, "outputFile", current); }
         java.nio.file.Files.copy(tmp.toPath(), current.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         LOG.info("CCNue: the game log was saved by copy (" + locked + ")");
