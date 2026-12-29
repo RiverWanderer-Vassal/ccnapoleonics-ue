@@ -68,6 +68,12 @@ public final class FewestFlagsTest {
     g.apply(new Action(Action.Type.IGNORE_FLAGS, "0")); g.pump();
     if (g.decision() != null && g.decision().kind == Kind.RETREAT) g.apply(new Action(Action.Type.RETREAT, lone.toString()));
     check(u.hex.equals(lone) && u.blocks == blocks, "it stops on the Leader with every block (" + u.hex + ", " + u.blocks + "/" + blocks + ")");
+    // Mark, 29 Dec 2026: "it provides an alternative to ignoring flags ... it is a player choice if neither option results
+    // in block loss": the same question, ignoring the flag instead, falls back in full with every block
+    g = loneLeader(lone); u = g.unitAt(AT); blocks = u.blocks;
+    g.apply(new Action(Action.Type.IGNORE_FLAGS, "1")); g.pump();
+    if (g.decision() != null && g.decision().kind == Kind.RETREAT) g.apply(new Action(Action.Type.RETREAT, g.decision().hexes.get(0).toString()));
+    check(!u.hex.equals(lone) && u.hex.r < AT.r && u.blocks == blocks, "or it ignores the flag instead, the player's choice: back with every block (" + u.hex + ")");
     System.out.println(fails == 0 ? "FewestFlagsTest ALL OK" : "FewestFlagsTest FAILURES: " + fails);
     if (fails > 0) System.exit(1);
   }
