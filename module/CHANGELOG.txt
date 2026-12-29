@@ -1,3 +1,19 @@
+Next build - Crossing the Douro's Oporto; only the rules in play are listed before a battle
+- Crossing the Douro (Community): the Town of Oporto is both its town hexes, and it is scored as the base game scores
+  Vimeiro, the standard when the scenario was written in 2012: two Victory Banners while the British hold both hexes at
+  the start of their turn, lost at once if either is not occupied. Until now only one of the two hexes counted, for
+  both banners. The scenario's note says so in plain words (Mark, 29 Dec 2026). New games; a game already begun keeps
+  the rule it started with.
+- The Community battles no longer offer "GMT's formal Victory Banner definitions": a Community battle plays its
+  designer's own words, and a formal definition only where those words name one (14 battles: Albuera AC04, Raab AK01,
+  Landshut BH03, Bautzen BH07, Sacile DM01, Alentejo FG01, Leipzig GG05, Puebla HR01, Borodino MD09 and MD10, Eggmühl
+  MD12, Valutino Gora MM16, Crossing the Douro WO02, Wagram YK02). The official battles written before Expansion 5 keep
+  the option. A game begun with it keeps it.
+- Choosing a battle: its special rules, its Special rules tour, the battle notes and the map now show the battle as
+  the boxes ticked would play it. Until now a battle's optional rules (the formal Victory Banner definitions, the Sand
+  Quarry as originally defined, Waterloo's Towns) were listed with its own rules, and toured, as if in force while
+  their boxes were not ticked. Ticking or unticking such a box now updates the list, the tour and the map at once.
+
 Next build - Movement trails hex by hex
 - The trail shown when you point at a unit that has moved (a dotted line from the hex it started the turn on) and the
   movement arrows now follow the way the unit actually went, hex by hex, the same legal route its move was walked along,

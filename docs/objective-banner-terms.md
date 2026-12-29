@@ -56,6 +56,28 @@ Immediate only with the formal option (the scenario's words describe the objecti
 term, or read as turn start): AC04 (three river sections), DM01 (bridges), HR01 (Puebla), R208 (Russian towns),
 WO02 (Oporto), YK02 (Wagram, Breitenlee, Süssenbrunn).
 
+### 29 Dec 2026 (`SCEN_1229`): Community battles without the option; Crossing the Douro
+
+Mark, after playing Crossing the Douro (WO02): "Do it. Clarify the scenario note wording. Do not provide options".
+- **No option in Community battles.** In new games the 14 Community battles above and in the lists before (AC04, AK01,
+  BH03, BH07, DM01, FG01, GG05, HR01, MD09, MD10, MD12, MM16, WO02, YK02) no longer offer `VB_FORMAL`
+  (`until SCEN_1229: scenoption: VB_FORMAL`): a Community battle plays its designer's words, and a formal definition
+  only where those words name one. Their `since VB_FORMAL` lines stay for games begun with the option. The official
+  battles written before Expansion 5 keep it.
+- **WO02, the Town of Oporto.** Published 15 January 2012, when the only standard was the base game's: an objective is
+  counted at the start of the owner's turn and kept only while occupied. Its one sentence ("The Town of Oporto is worth
+  two Victory Banners") gives the two banners to the town as a whole, and the town is two adjacent town hexes, so it
+  is scored as the base game scores Vimeiro's two town hexes: two banners while the British hold both at the start of
+  their turn, lost at once if either is not occupied (`objective: TOP temporary group need=2 worth=2`). Before, only
+  one of the two hexes was the objective, worth both banners. The note is reworded to say so.
+- **The browser shows the rules in play.** The scenario browser read each battle with every `since` line, so an
+  option's own rule, objective or terrain showed (details, Special rules tour, battle notes, map) while its box was
+  not ticked. It now reads the battle as a game begun with the boxes as they stand would (`Scenario.copyFor`,
+  `ScenarioBrowser.inPlayOptions`); `harness/OptionRulesShownCheck`.
+- Writing nested conditional lines: put the option a new game may lack last
+  (`since VB_FORMAL: until SCEN_1229: ...`, not the other way round), so the default reading still meets both names
+  and `forOptions` knows them.
+
 ## Sand Quarry
 
 AK01, B015, EA02, GG02, GG03, GX02, MB03, MD14, MD15: scenario option "Sand Quarry as originally defined".

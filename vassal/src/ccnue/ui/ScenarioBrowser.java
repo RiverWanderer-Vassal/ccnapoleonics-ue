@@ -2137,20 +2137,34 @@ public final class ScenarioBrowser extends JPanel {
   void toggleTilt() { if (ViewOptions.heavyOff(ViewOptions.Opt.TILT)) { previewTilt = false; return; } previewTilt = !previewTilt; Magnifier.hide(); if (selected != null) preview.replaceImage(previewImage(selected)); buttonsRepaint(); }
   /** The opening position, with the army variants ticked (they change units on the map, e.g. Russian Suvorov). */
   /** A scenario's battlefield with none of its pieces (Terrain only); the full game if it cannot be set out bare. */
-  static Game bare(String source, Set<String> variants, Game full) {
-    try { Scenario sc = Scenario.parse(source); sc.units.clear(); sc.leaders.clear(); sc.honors.clear(); Game g = new Game(sc); g.applyVariants(variants); return g; }
+  static Game bare(Scenario sc, Set<String> variants, Game full) {
+    try { sc.units.clear(); sc.leaders.clear(); sc.honors.clear(); Game g = new Game(sc); g.applyVariants(variants); return g; }
     catch (RuntimeException e) { return full; }
+  }
+  /** The options a game begun now would have, with the boxes as they stand: every rules stamp of a new game and the
+   *  options ticked. The browser shows the battle read with these (Scenario.copyFor), so an option's own rule, objective
+   *  or terrain is shown only while its box is ticked (Mark, 29 Dec 2026, after Crossing the Douro: the formal Victory
+   *  Banner option's rule stood in the special rules and the tour with the box unticked). */
+  Set<String> inPlayOptions() { return new TreeSet<>(Game.startAction(chosenOptions()).args); }
+  Scenario inPlay(Scenario s) { return s.condOptions.isEmpty() ? s : s.copyFor(inPlayOptions()); }
+  /** A box that changes what the battle reads was ticked or unticked: the map, the tours and the rules follow it. */
+  void optionChanged() {
+    if (selected == null) return;
+    if (tourStep >= 0) tour(-1);
+    preview.replaceImage(previewImage(selected)); pieces.show(previewGame); describe(selected);
   }
   /** The setup sheet's width in pixels: its codes and names stay sharp when zoomed in. */
   static final int SHEET_W = 2400;
   BufferedImage previewImage(Scenario s) {
     Set<String> v = new TreeSet<>(); for (String o : chosenOptions()) if (Types.ARMY_VARIANTS.contains(o)) v.add(o);
-    Game full = new Game(Scenario.parse(s.source)); full.applyVariants(v);
+    Set<String> inPlay = inPlayOptions();   // the battle as the boxes ticked would play it, not with every option's lines
+    Game full = new Game(s.copyFor(inPlay)); full.applyVariants(v);
     previewGame = full;
     boolean flip = flipFor(s); shownFlipped = flip;
     // Terrain only: the same battlefield with no units or Leaders on it (the tours and battle notes keep the full game)
-    Game g = terrainOnly ? bare(s.source, v, full) : full;
-    String key = s.source + "|" + v + "|" + terrainOnly;
+    Game g = terrainOnly ? bare(s.copyFor(inPlay), v, full) : full;
+    Set<String> has = new TreeSet<>(s.condOptions); has.retainAll(inPlay);
+    String key = s.source + "|" + v + "|" + terrainOnly + "|" + has;
     if (view == 1) {   // GMT's setup sheet, the way the sheet is printed (its own frame round the same hexes: the hover cards and tours find them on it)
       preview.probe = SetupSheet.probe(g, SHEET_W, flip); preview.probeFigures = previewFigures;
       return previews.computeIfAbsent(key + "|sheet|" + flip, k -> SetupSheet.render(g, SHEET_W, flip));
@@ -2530,6 +2544,7 @@ public final class ScenarioBrowser extends JPanel {
         scenBoxes.add(b); byKey.put(k, b);
         if ("FM_PRUSSIAN_PLAYER".equals(k)) b.addActionListener(e -> playersChanged());   // the Prussian seat comes and goes
         b.addActionListener(e -> { if (b.isSelected()) Coach.signal("browser.opt." + k); });   // the lessons (e.g. browser.opt.IT6)
+        if (s.condOptions.contains(k)) b.addActionListener(e -> optionChanged());   // its own lines come and go
         if (parent == null) scenRow.add(b);
         else {
           JCheckBox pb = byKey.get(parent); scenSubs.add(sub()); scenSubs.add(b);
@@ -2553,6 +2568,7 @@ public final class ScenarioBrowser extends JPanel {
       JCheckBox b = new JCheckBox(I18n.t(Overrides.optKey(k))); b.setActionCommand(k); b.setOpaque(false);
       String tip = Overrides.optKey(k) + ".tip"; if (I18n.has(tip)) b.setToolTipText(Tip.wrap(I18n.t(tip)));
       b.addActionListener(e -> { communityLabel(); if (b.isSelected()) Coach.signal("browser.opt." + k); });
+      if (s.condOptions.contains(k)) b.addActionListener(e -> optionChanged());
       communityBoxes.add(b); communityList.add(b);
     }
     // the army variants that apply to this battle, at the foot of the list
@@ -2572,6 +2588,11 @@ public final class ScenarioBrowser extends JPanel {
         + " · " + I18n.t(s.official ? "ui.browser.official" : "ui.browser.fanMade") + "</span></html>");
     heading.setToolTipText(name(s) + " · " + s.collection);
     heading.setBorder(new EmptyBorder(0, 2, 6, 0));
+    describe(s);
+  }
+  /** The selected battle's details: its sides, its special rules as the boxes ticked play them, its history. */
+  void describe(Scenario full) {
+    Scenario s = inPlay(full);
     showSides(s);
     StringBuilder sb = new StringBuilder();
     sb.append(I18n.t("ui.browser.victory", s.banners)).append("<br>");
