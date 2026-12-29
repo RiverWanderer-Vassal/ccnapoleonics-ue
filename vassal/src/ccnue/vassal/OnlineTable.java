@@ -8,7 +8,7 @@ import VASSAL.chat.Room;
 import VASSAL.chat.SimpleRoom;
 import VASSAL.build.module.ServerConnection;
 import ccnue.ui.I18n;
-import ccnue.ui.Tip;
+import ccue.ui.Tip;
 import java.awt.*;
 import java.beans.PropertyChangeListener;
 import java.util.ArrayList;

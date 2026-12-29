@@ -14,7 +14,7 @@ import VASSAL.chat.Room;
 import VASSAL.chat.ServerStatus;
 
 import ccnue.ui.I18n;
-import ccnue.ui.Tip;
+import ccue.ui.Tip;
 
 /**
  * Join's tabs for the classic modules' rooms (Mark, 8 Dec 2026: "a tab per room set … the idea being that v5 rooms MIGHT

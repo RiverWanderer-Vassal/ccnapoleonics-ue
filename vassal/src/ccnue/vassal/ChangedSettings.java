@@ -2,7 +2,7 @@
 package ccnue.vassal;
 
 import ccnue.ui.I18n;
-import ccnue.ui.Tip;
+import ccue.ui.Tip;
 import ccnue.ui.ViewOptions;
 import java.awt.*;
 import java.util.ArrayList;

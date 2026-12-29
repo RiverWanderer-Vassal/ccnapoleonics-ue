@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.vassal;
+import ccue.ui.Tip;
 import ccue.vassal.ChatLog;
 import ccue.vassal.DiceService;   // core's dice client (core v0.6.5, #146)
 import ccue.engine.Side;
@@ -1371,8 +1372,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ccnue.ui.GamePanel.comment = () -> ActionComments.show(this);   // F8, the battlefield's comment button, More… (Mark, 15 Nov 2026)
     ccnue.ui.GraphicsCards.start();   // the graphics card(s) for reports, read in the background (Mark, 25 Dec 2026)
     ccnue.ui.GamePanel.debugHeader = () -> "[" + BugReports.MODULE + " " + VERSION + "]\n" + BugReports.environment() + "\nScenario: " + BugReports.scenario() + "\nGame log: " + BugReports.logPath();
-    ccnue.ui.GamePanel.undoneText = () -> String.join("", AutoLog.undoRecord);
-    ccnue.ui.GamePanel.botWhyText = g -> { try { return BotWhy.last(AiRecord.gameKey(g.encodedHistory()), g.historySize(), 25); } catch (RuntimeException e) { return java.util.Collections.emptyList(); } };
+    ccnue.ui.GamePanel.undoneText = () -> String.join("", ccue.vassal.GameFiles.undos());
+    ccnue.ui.GamePanel.botWhyText = g -> { try { return ccue.vassal.GameFiles.lastWhy(AiRecord.gameKey(g.encodedHistory()), g.historySize(), 25); } catch (RuntimeException e) { return java.util.Collections.emptyList(); } };
     ccnue.ui.GamePanel.afterRefresh = () -> { syncVassalUndo(); if (v5Look()) V5Toolbar.update(this); tickClocks(); };
     // results timeline (cc-ue-core docs/results-format.md): the history size and this computer's side and seats
     AutoLog.historySize = () -> game == null ? 0 : game.historySize();
@@ -2734,8 +2735,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       boolean off = ViewOptions.heavyOff(o);
       Component ctl = c.getControls();
       for (JComponent x : all(ctl, JComponent.class)) {
-        if (off) { x.setEnabled(false); x.setToolTipText(ccnue.ui.Tip.wrap(ViewOptions.lightTip())); }
-        else if (x.getToolTipText() != null && x.getToolTipText().equals(ccnue.ui.Tip.wrap(ViewOptions.lightTip()))) x.setToolTipText(null);
+        if (off) { x.setEnabled(false); x.setToolTipText(ccue.ui.Tip.wrap(ViewOptions.lightTip())); }
+        else if (x.getToolTipText() != null && x.getToolTipText().equals(ccue.ui.Tip.wrap(ViewOptions.lightTip()))) x.setToolTipText(null);
       }
       if (!off) {   // back as the parents say
         if (c instanceof VASSAL.configure.BooleanConfigurer && !(c instanceof SubOption)) ((VASSAL.configure.BooleanConfigurer) c).setEnabled(true);
@@ -2750,7 +2751,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         @SuppressWarnings("unchecked") JComboBox<Object> box = (JComboBox<Object>) cb;
         if (!(box.getRenderer() instanceof LightRenderer)) box.setRenderer(new LightRenderer(box.getRenderer()));
         ((LightRenderer) box.getRenderer()).grey = off ? fig : null;
-        box.setToolTipText(off ? ccnue.ui.Tip.wrap(I18n.t("ui.light.figures") + " " + ViewOptions.lightTip()) : null);
+        box.setToolTipText(off ? ccue.ui.Tip.wrap(I18n.t("ui.light.figures") + " " + ViewOptions.lightTip()) : null);
         box.repaint();
       }
     }
@@ -3322,7 +3323,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   void versionDialog(String who, String theirs) {
     int c = compareVersions(theirs, VERSION);
     String msg = I18n.t(c < 0 ? "ui.module.versionOlderThem" : "ui.module.versionOlderMe", who, theirs, VERSION);
-    javax.swing.JOptionPane pane = new javax.swing.JOptionPane(ccnue.ui.Tip.wrap(msg), javax.swing.JOptionPane.WARNING_MESSAGE);
+    javax.swing.JOptionPane pane = new javax.swing.JOptionPane(ccue.ui.Tip.wrap(msg), javax.swing.JOptionPane.WARNING_MESSAGE);
     javax.swing.JDialog dlg = pane.createDialog(GameModule.getGameModule().getPlayerWindow(), I18n.t("ui.module.versionTitle"));
     dlg.setModal(false); dlg.setVisible(true);
   }
@@ -5418,7 +5419,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           actLocal(act);
           aiAfterOwn = game.historySize();
           // the reason, kept beside the log whatever AI_WHY says (#449)
-          try { BotWhy.add(AiRecord.gameKey(game.encodedHistory()), at, String.valueOf(by), act.encode(), w); } catch (RuntimeException ignored) { }
+          try { ccue.vassal.GameFiles.why(AiRecord.gameKey(game.encodedHistory()), at, String.valueOf(by), act.encode(), w); } catch (RuntimeException ignored) { }
           if (game.lastStepRevealed() || act.type == Action.Type.PLAY_CARD) aiNext += aiPaceMs;   // dice or a card: twice the pause
           aiNext += extraRollsMs();
           if (ViewOptions.on(ViewOptions.Opt.AI_WHY) && w != null && !w.isEmpty()) GameModule.getGameModule().warn(I18n.t("ui.module.aiWhy", aiName(), w));
@@ -5444,7 +5445,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   };
   @Override public ccue.ui.BotStepBar.Host botSteps() { return PUBLIC || !ScenarioBrowser.computerOpponent ? null : botStepHost; }
   @Override public void gameOverDialog() { if (game != null && game.phase() == Game.Phase.OVER) { alphaGameDone(); flow.showOver(); } }
-  @Override public boolean matchOver() { Object[] mt = game == null ? null : ccnue.results.MatchScore.parse(game.options()); return mt != null && mt[2] != null && game.phase() == Game.Phase.OVER; }
+  @Override public boolean matchOver() { Object[] mt = game == null ? null : ccue.results.MatchScore.parse(game.options()); return mt != null && mt[2] != null && game.phase() == Game.Phase.OVER; }
   @Override public void matchDialog() { flow.showMatch(); }
   @Override public boolean canRestart() { return !guest() && game != null && game.historySize() > 0 && !replayingLog() && !observer() && pendingOptions == null; }
   @Override public void restart(boolean swap) { showAll(); flow.restartAsked(swap); }
