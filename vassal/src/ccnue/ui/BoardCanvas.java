@@ -2273,20 +2273,12 @@ public final class BoardCanvas extends JComponent {
       boolean bottom = (sd == Side.BOTTOM) != flipped;
       List<Double> ax = bottom ? botX : topX; if (ax.size() < 2) continue;
       double apex = bottom ? maxY + R / 2 : minY - R / 2, edge = bottom ? botEdge : topEdge;   // the notches' line
-      double gap = Math.abs(edge - apex); if (gap < 16) continue;
       int count = Math.max(gm.bannersNeeded(sd), track.size() + temp.size());   // TC01: per side (SCEN_1118)
       // the notch after each hex, from the one between the first and second hexes to the one just beyond the last (Mark,
-      // 9 Nov 2026: that first notch is the first place); the space before the first hex only when a wrap will be needed
-      boolean front = count > ax.size();
-      double half = (ax.get(1) - ax.get(0)) / 2;
-      List<Double> slots = new ArrayList<>(); if (front) slots.add(ax.get(0) - half);
-      for (double x : ax) slots.add(x + half);
-      int layers = (count + slots.size() - 1) / slots.size();
-      double pitch = ax.get(1) - ax.get(0);
-      // as large as fits: the margin's height (with the layers' drop) and the room between the apexes
-      double sz = Math.min(Math.min(gap * 0.86 / (1 + 0.2 * (layers - 1)), pitch * 0.8), R * 0.95);
-      double dx = sz * 0.36, dy = sz * 0.2;
-      double yc = (edge + apex) / 2 - (layers - 1) * dy / 2;   // the whole stack centred in the margin
+      // 9 Nov 2026: that first notch is the first place); the space before the first hex only when a wrap will be needed;
+      // as large as fits; the whole stack centred in the margin (core EdgeBanners)
+      ccue.ui.EdgeBanners.Layout lay = ccue.ui.EdgeBanners.layout(ax, apex, edge, count, R); if (lay == null) continue;
+      double gap = lay.gap, sz = lay.size;
       BufferedImage vb = vbImage(gm, sd);
       // CCN 5.2: a grey banner in each place a banner won will take, exactly where it will go (Mark, 20 Nov 2026: "only do
       // that if pieces are going to be displayed on the board edge")
@@ -2298,20 +2290,18 @@ public final class BoardCanvas extends JComponent {
         double ps = sz * 0.62, pw = vb.getWidth() >= vb.getHeight() ? ps : ps * vb.getWidth() / vb.getHeight(), ph = pw * vb.getHeight() / vb.getWidth();
         Composite c0 = g.getComposite(); g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.85f));
         for (int i = track.size() + temp.size(); i < gm.bannersNeeded(sd); i++) {
-          int layer = i / slots.size();
-          double cx = slots.get(i % slots.size()) - layer * dx, cy = yc + layer * dy;
+          double[] ce = lay.centre(i); double cx = ce[0], cy = ce[1];
           drawArt(g, gv, cx - pw / 2, cy - ph / 2, pw, ph);
         }
         g.setComposite(c0);
       }
-      Font f = new Font("SansSerif", Font.BOLD, Math.max(10, (int) (sz / 3.6)));
+      Font f = lay.badgeFont();
       for (int i = 0; i < track.size() + temp.size(); i++) {
         if (i >= track.size()) {   // a temporary banner: as on the Banner track, the objective's tile with a bright banner and the hourglass
           // (Mark, 17 Nov 2026, Czarnowo: "a good way to represent temp banners on the edge of the board"; [t2.5.118]: "a bit
           // small and dull. Larger and marked with a bright mini-VB (even when temporary)")
-          Hex th = temp.get(i - track.size()); int layer = i / slots.size();
-          double x = slots.get(i % slots.size()) - sz / 2 - layer * dx, y = yc - sz / 2 + layer * dy;
-          Rectangle2D r = new Rectangle2D.Double(x, y, sz, sz);
+          Hex th = temp.get(i - track.size());
+          Rectangle2D r = lay.cell(i); double x = r.getX(), y = r.getY();
           if (!classic) paintObjectiveBanner(g, objectiveTile(th), vb, r, true);
           else if (vb != null) { double sc = Math.min(sz / vb.getWidth(), sz / vb.getHeight()) * 0.62, w = vb.getWidth() * sc, h = vb.getHeight() * sc;
             drawArt(g, vb, x + (sz - w) / 2, y + (sz - h) / 2, w, h); }
@@ -2319,9 +2309,7 @@ public final class BoardCanvas extends JComponent {
           continue;
         }
         Game.BannerMark bm = track.get(i);
-        int layer = i / slots.size();
-        double x = slots.get(i % slots.size()) - sz / 2 - layer * dx, y = yc - sz / 2 + layer * dy;
-        Rectangle2D r = new Rectangle2D.Double(x, y, sz, sz);
+        Rectangle2D r = lay.cell(i); double x = r.getX(), y = r.getY();
         Graphics2D gi = (Graphics2D) g.create();
         // no shadow box behind it (Mark, 9 Nov 2026): the block art has its own sides, as on the battlefield
         BufferedImage im = bm.unit == null ? null : Art.get("mini_" + prefix(bm.nation) + "_" + BannerTrack.art(bm.unit, bm.nation) + ".png");
@@ -2377,17 +2365,7 @@ public final class BoardCanvas extends JComponent {
   }
   /** An objective's banner at the board's edge: its terrain tile on a faint slot, a bright banner at the lower right, and
    *  (temporary) the hourglass, as the Banner track draws it. */
-  static void paintObjectiveBanner(Graphics2D g, BufferedImage tile, BufferedImage vb, Rectangle2D r, boolean temporary) {
-    Rectangle cell = new Rectangle((int) r.getX(), (int) r.getY(), (int) r.getWidth(), (int) r.getHeight());
-    Graphics2D gg = (Graphics2D) g.create();
-    gg.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-    gg.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-    BannerTrack.slotBack(gg, cell);
-    if (tile != null) BannerTrack.drawFit(gg, tile, BannerTrack.shrink(cell, 0.9));
-    if (vb != null) BannerTrack.drawFit(gg, vb, new Rectangle(cell.x + cell.width / 2, cell.y + cell.height / 2, cell.width / 2, cell.height / 2));
-    if (temporary) BannerTrack.hourglass(gg, cell);
-    gg.dispose();
-  }
+  static void paintObjectiveBanner(Graphics2D g, BufferedImage tile, BufferedImage vb, Rectangle2D r, boolean temporary) { ccue.ui.EdgeBanners.objective(g, tile, vb, r, temporary); }
   /** A banner block's scale as the unit's or Leader's block on the battlefield (0: an objective or plain banner, or a type unknown). */
   static double trueBlockScale(Game.BannerMark bm, BufferedImage im) {
     if (bm.unit == null || im == null || faceWidth(im) <= 0) return 0;
