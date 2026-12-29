@@ -788,17 +788,10 @@ public final class GameFilm {
   final Map<String, BufferedImage> trackSlots = new HashMap<>();
   /** A card back and its count, from x (frame) in the band y..y+bh of the top bar; returns where it ends. The hand's is
    *  remembered for its cards to come out of (hand: its side; null: not the hand). */
-  int countIcon(Graphics2D gr, BufferedImage back, String n, int x, int y, int bh, int iw, int ih, Color ink, FontMetrics hf, Side hand, boolean measure) {
+  int countIcon(Graphics2D gr, BufferedImage back, String n, int x, int y, int bh, int iw, int ih, Color ink, FontMetrics hf, Side hand, boolean measure) {   // core CountIcons.film
     int gap = (int) Math.round(6 * u);
-    Rectangle icon = new Rectangle(x, y + (bh - ih) / 2, iw, ih);
-    if (!measure) {
-      if (hand != null) handIcons.put(hand, icon);
-      if (back != null) { Graphics2D ig = (Graphics2D) gr.create(); ig.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-        ig.setColor(new Color(0, 0, 0, 110)); ig.fillRoundRect(icon.x + 3, icon.y + 3, iw, ih, 6, 6); ig.drawImage(stepDown(back, iw, ih), icon.x, icon.y, null); ig.dispose(); }
-      else { gr.setColor(PARCH); gr.fillRoundRect(icon.x, icon.y, iw, ih, 6, 6); }
-      gr.setFont(hf.getFont()); gr.setColor(ink); gr.drawString(n, x + iw + gap, y + (bh + hf.getAscent() - hf.getDescent()) / 2);
-    }
-    return x + iw + gap + hf.stringWidth(n);
+    if (!measure && hand != null) handIcons.put(hand, ccue.ui.CountIcons.filmIcon(x, y, bh, iw, ih));
+    return ccue.ui.CountIcons.film(gr, back == null || measure ? null : stepDown(back, iw, ih), n, x, y, bh, iw, ih, gap, ink, PARCH, hf, measure);
   }
   /** Epic and Grand Battle films: where the box cover stands in the bottom right corner (set by the opening frame), or null. */
   Rectangle boxRect;
