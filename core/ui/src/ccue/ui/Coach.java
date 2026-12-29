@@ -14,7 +14,7 @@ import javax.swing.*;
 /**
  * The module tutorial's coach (Mark, 30 Nov 2026: "a module tutorial too, to walk a newbie through how to use the module
  * and to give them practice exercises"): what the player does in the module's own windows, as signals, and the part of a
- * window a lesson points at, lit in medium blue (core TourHighlight). Game-neutral (from CCN UE's ccue.ui.Coach, core
+ * window a lesson points at, lit in medium blue (core TourHighlight). Game-neutral (from CCN UE's ccnue.ui.Coach, core
  * v0.154.0): the game supplies only its words (the "key:" resolver passed to {@link #locate}, {@link #usable} and
  * {@link #light}), its lessons and lesson window, and a few signals and regions of its own (the battlefield's painted
  * buttons, a zoom, a hover card).
