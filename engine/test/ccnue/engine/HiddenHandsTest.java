@@ -163,7 +163,7 @@ public class HiddenHandsTest {
           check(A.hiddenHands() && B.hiddenHands(), w + ": hidden hands on");
           int n = 0;
           for (; n < steps && A.phase() != Game.Phase.OVER; n++) {
-            Decision d = A.decision();
+            Decision d = A.decision(); if (d != null && d.msg != null && "prompt.slowStart".equals(d.msg.key)) check(d.cards.stream().noneMatch(Card::isHidden) && B.decision().cards.equals(d.cards), w + ": the opening hand is shown (BH04)");
             if (d == null || d.side == null) break;
             Game me = d.side == Side.TOP ? A : B, them = me == A ? B : A;
             Action a = choose(me, d, r);

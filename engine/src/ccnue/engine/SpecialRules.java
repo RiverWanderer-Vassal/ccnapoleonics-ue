@@ -1019,6 +1019,7 @@ final class SpecialRules {
       List<Card> hand = g.hands.get(side.other());
       List<Card> left = new ArrayList<>(hand);
       if (Solo.cdg(g)) for (Card c : picked) left.remove(c);   // CDG: the picks stay on their slots until the end
+      if (!done && g.hh != null) g.hh.showHand(left, "the opening hand is shown (slow start)");   // hidden hands: "the French player is shown" it
       if (!done && !left.isEmpty()) {
         Decision d = g.dec(Kind.CHOOSE_CARD, side, "prompt.slowStart", side, side.other(), picked.size());
         d.cards.addAll(left); d.canDecline = true;
