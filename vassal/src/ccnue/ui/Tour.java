@@ -726,6 +726,11 @@ public final class Tour {
     if (en.matches("(?s).*\\brivers?\\b.*") && water.contains(Terrain.FORDABLE_RIVER) && en.matches("(?s).*\\b(except(ion)?|not fordable|impassable)\\b.*")) water.add(Terrain.RIVER);
     // a river, canal or channel (EA02: "the channel (Zee Kanaal)")
     if (en.matches("(?s).*\\b(rivers?|canals?|channels?)\\b.*") && !water.contains(Terrain.FORDABLE_RIVER)) { water.add(Terrain.RIVER); if (!have.contains(Terrain.RIVER)) water.add(Terrain.FORDABLE_RIVER); }
+    // a watercourse called by its name only, impassable but for its crossings (GB09 Orthez: "The Gave de Pau is
+    // impassable except at the fords and bridge"): the rule is about the river too, so the river is lit and then its
+    // fords and its bridge, not the fords alone
+    if (!water.contains(Terrain.RIVER) && !water.contains(Terrain.FORDABLE_RIVER) && have.contains(Terrain.RIVER)
+        && en.matches("(?s).*\\b(fords?|bridges?)\\b.*") && en.matches("(?s).*\\b(impassable|unfordable|not fordable)\\b.*")) water.add(Terrain.RIVER);
     water.retainAll(have);
     if (!water.isEmpty()) return "WATER:" + join(water);
     List<Terrain> land = new ArrayList<>();

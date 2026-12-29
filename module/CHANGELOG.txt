@@ -1,3 +1,8 @@
+Next build - Special rules tour: a river impassable but for its crossings
+- A rule that calls a river by its name only and says it is impassable except at its fords or bridges now lights the
+  river, then those crossings. Orthez (Grand Battle) lit the fords of the Gave de Pau but not its bridge; Epic Medellín
+  and the two Epic Dresden battles lit nothing for theirs (the Guadiana and Hortiga, the Elbe).
+
 Next build - Crossing the Douro's Oporto; only the rules in play are listed before a battle
 - Crossing the Douro (Community): the Town of Oporto is both its town hexes, and it is scored as the base game scores
   Vimeiro, the standard when the scenario was written in 2012: two Victory Banners while the British hold both hexes at
