@@ -1057,15 +1057,15 @@ public final class BoardCanvas extends JComponent {
     // the same game rebuilt (the table's copy, a resync, the other player's undo of a step with no dice), with no dice
     // added or taken away: the tray goes on as it was, so dice already seen or dismissed are not shown again (Mark, P406
     // Halle v toganalper, 4 Dec 2026 [t5.5.140]: "keep re-displaying dice when they were dismissed")
-    if (gm != rollsGame && rollsGame != null && rollsSeen == n
-        && java.util.Objects.equals(gm.firstAction(), rollsGame.firstAction())) rollsGame = gm;
+    if (gm != rollsGame && rollsGame != null && ccue.ui.DiceSeen.sameTable(rollsGame.firstAction(), gm.firstAction(), rollsSeen, n)) rollsGame = gm;   // core DiceSeen
     // the dice tray (Mark, 4 Nov 2026): emptied for each new roll; the dice of the latest action's rolls tumble in
     // the game replaced (an undo, the table's copy, a load) or many rolls at once: the last roll shows still, and goes as
     // any other once its battle is over (Mark, 15 Nov 2026: "dice still hang around ... even reappeared": it stayed until
     // the next roll, so an undo brought the turn's last dice back for good)
     boolean jump = lastPosHistory >= 0 && gm.historySize() != lastPosHistory && !stepOfPlay(lastPosHistory, gm.historySize());
-    if (gm != rollsGame || rollsSeen < 0 || n < rollsSeen || n - rollsSeen > 6 || jump && n != rollsSeen) { trayFrom = Math.max(0, n - 1); trayStart = 0; diceStep = gm.historySize(); diceTurnStart = turnRollStart(gm); diceOrdering = false; diceFadeStart = 0; }
-    else if (n > rollsSeen) { trayFrom = Math.max(rollsSeen, turnRollStart(gm)); trayStart = ViewOptions.on(Opt.ANIMATION) ? Clock.now() : 0; if (trayStart > 0) trayTimer.start(); cwClosedAt = -1; diceStep = gm.historySize(); diceTurnStart = turnRollStart(gm); diceOrdering = ordering(gm); diceFadeStart = 0; diceTimeline = timelineRoll(gm); if (diceTimeline) diceOrdering = false;
+    int seenNext = ccue.ui.DiceSeen.decide(gm == rollsGame, rollsSeen, n, jump);
+    if (seenNext == ccue.ui.DiceSeen.RESET) { trayFrom = Math.max(0, n - 1); trayStart = 0; diceStep = gm.historySize(); diceTurnStart = turnRollStart(gm); diceOrdering = false; diceFadeStart = 0; }
+    else if (seenNext == ccue.ui.DiceSeen.NEW) { trayFrom = Math.max(rollsSeen, turnRollStart(gm)); trayStart = ViewOptions.on(Opt.ANIMATION) ? Clock.now() : 0; if (trayStart > 0) trayTimer.start(); cwClosedAt = -1; diceStep = gm.historySize(); diceTurnStart = turnRollStart(gm); diceOrdering = ordering(gm); diceFadeStart = 0; diceTimeline = timelineRoll(gm); if (diceTimeline) diceOrdering = false;
       // the step's dice were thrown before it ended the turn (the turn's last attack, the turn then over): they are the
       // ended turn's and are shown as such, until the next player event (Mark, MD15 v BernaBot, 3 Dec 2026: "it is the
       // last combat roll of that previous turn that is not getting seen"; until 0.1.304 the tray began at the new turn's
