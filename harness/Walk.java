@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.vassal;
 
+import ccue.ui.Coach;
+
 import VASSAL.build.GameModule;
 import java.awt.*;
 import java.awt.event.InputEvent;
@@ -92,7 +94,7 @@ public final class Walk {
           if (fi == l.steps.size() && l.tryIt != null) for (String t : l.tryIt.goal.split("\\s+")) if (t.startsWith("click:")) specs.add("goal " + t.substring(6));
           for (String sp : specs) {
             String a = sp.substring(sp.indexOf(' ') + 1);
-            Rectangle r = ccnue.ui.Coach.locate(a, words);
+            Rectangle r = ccue.ui.Coach.locate(a, words);
             report.add((r == null ? "MISSING " : "ok ") + sp + (a.startsWith("key:") ? " (\"" + words.apply(a.substring(4)) + "\")" : ""));
           }
         });
