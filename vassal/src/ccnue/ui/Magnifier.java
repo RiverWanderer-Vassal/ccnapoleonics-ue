@@ -47,7 +47,7 @@ public final class Magnifier {
     int open = shownContent instanceof Guarded && !((Guarded) shownContent).done ? 1 : 0;
     return "Hover cards: " + shown + " shown, " + boxesPainted + " of them painted, " + closedUnpainted + " closed before their first paint"
         + (open > 0 ? ", 1 open and not painted yet" : "") + " (" + painted + " paints)" + (lastKind.isEmpty() ? "" : ", last " + lastKind)
-        + (lastScale.isEmpty() ? "" : ", screen scale " + lastScale) + ", Java2D " + System.getProperty("sun.java2d.d3d", "-") + "/" + System.getProperty("sun.java2d.opengl", "-") + " " + GraphicsCards.pipeline()
+        + (lastScale.isEmpty() ? "" : ", screen scale " + lastScale) + ", Java2D " + System.getProperty("sun.java2d.d3d", "-") + "/" + System.getProperty("sun.java2d.opengl", "-") + " " + ccue.ui.GraphicsCards.pipeline()
         + (paintErrors.isEmpty() ? "" : "\n  errors painting them: " + String.join("\n  ", paintErrors));
   }
   /** The hover card as shown: paints it, noting that it was painted and any error (the first few, each once). */

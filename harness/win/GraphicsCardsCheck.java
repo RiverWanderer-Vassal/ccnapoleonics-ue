@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.ui;
+import ccue.ui.GraphicsCards;
 
 /**
  * The report's graphics line (GraphicsCards): the first call must return at once ("not read yet"), the cards must follow in
