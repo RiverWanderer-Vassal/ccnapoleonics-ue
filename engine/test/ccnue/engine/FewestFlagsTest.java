@@ -32,6 +32,15 @@ public final class FewestFlagsTest {
     Combat.resolveOnUnit(g, u, 0, 2, Side.BOTTOM, false); g.pump();
     return g;
   }
+  /** Supported (1 free ignore), no Leader with it; a lone friendly Leader on the way back at lone. */
+  static Game loneLeader(Hex lone) {
+    String sc = scenario(true).replace("leader: TOP AUSTRIAN Alpha " + AT + "\n", "leader: TOP AUSTRIAN Alpha " + lone + "\n");
+    Game g = new Game(Scenario.parse(sc), new Random(1)); g.start();
+    Piece u = g.unitAt(AT);
+    for (Hex n : g.board.neighbours(AT)) if (n.r > AT.r && g.unitAt(n) == null) { g.attackFrom = n; break; }
+    Combat.resolveOnUnit(g, u, 0, 2, Side.BOTTOM, false); g.pump();
+    return g;
+  }
   public static void main(String[] a) {
     check(Game.startAction(new TreeSet<>()).args.contains(Game.FEWEST_IGNORE), "new games have the rule");
     Game g = run(true, true); Decision d = g.decision();
@@ -47,6 +56,18 @@ public final class FewestFlagsTest {
     g = run(true, false); d = g.decision();
     check(d == null || d.kind != Kind.IGNORE_FLAGS, "game begun before: every flag it may, by itself, as it was (" + (d == null ? null : d.kind) + ")");
     check(g.unitAt(AT) != null, "game begun before: it holds its hex");
+    // Mark, 29 Dec 2026: "a retreating unit that stops on a lone leader will ignore all further retreats and stop on that
+    // leader, it is one final way of preventing loss of blocks": a lone Leader one hex back (short of the 4 hexes), so no
+    // flag is ignored by itself; ignoring is the player's choice, and his hex is an end hex
+    Hex lone = Board.parse("6,2");
+    g = loneLeader(lone); d = g.decision(); u = g.unitAt(AT);
+    check(d != null && d.kind == Kind.IGNORE_FLAGS && !d.options.contains("MIN:1") && d.hexes.contains(lone),
+        "a lone Leader on the way back: nothing ignored by itself, asked, his hex an end hex (" + d + ")");
+    check(!String.join(" ", g.log()).contains("ignores"), "no flag ignored by itself");
+    blocks = u.blocks;
+    g.apply(new Action(Action.Type.IGNORE_FLAGS, "0")); g.pump();
+    if (g.decision() != null && g.decision().kind == Kind.RETREAT) g.apply(new Action(Action.Type.RETREAT, lone.toString()));
+    check(u.hex.equals(lone) && u.blocks == blocks, "it stops on the Leader with every block (" + u.hex + ", " + u.blocks + "/" + blocks + ")");
     System.out.println(fails == 0 ? "FewestFlagsTest ALL OK" : "FewestFlagsTest FAILURES: " + fails);
     if (fails > 0) System.exit(1);
   }
