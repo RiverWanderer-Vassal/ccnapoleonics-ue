@@ -181,6 +181,7 @@ public class V4Play {
     if (handHeld(s)) { note("the hand of " + v4side.get(s) + " is already drawn in the room's game: no cards drawn"); return; }   // (a game under way: never a second hand)
     as(s); showHand(s);
     int n = g.hand(s).size(), t = g.tacticianHand(s).size();
+    if (n == 0 && g.dealDeferredNow()) { n = g.dealSize(s); if (g.gmtDeck()) t = sc.tactician.getOrDefault(s, 0); }   // (Mother Russia first: UE deals after the roll, v4 players draw on sitting down)
     if (n > 0) press(handMap(s), "Draw Command Card x" + n);
     if (t > 0) press(handMap(s), "Draw Tactician Card x" + t);
     waitQuiet(1000);
@@ -1045,6 +1046,93 @@ public class V4Play {
       }
     }
   }
+  /** A live room, before the deal: this side's pre-battle steps (Mother Russia) made in v4 as the UE game made them. */
+  void preBattle(Side s) throws Exception {
+    if (v4.isEmpty()) onEdt(() -> { matchPieces(); return null; });
+    for (Combat.Roll r : g.rolls) if (r.side == s && r.title != null && r.title.key.equals("roll.motherRussia")) mrRoll(r);
+    for (Msg m : g.logMsgs()) if (isMrResult(m) && mrSide(m) == s) mrPlace(m);
+    mrClear(s);
+  }
+  static boolean isMrResult(Msg m) { return m.key.equals("log.motherRussiaBlock") || m.key.equals("log.motherRussiaMarker") || m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks"); }
+  Side mrSide(Msg m) { Piece p = m.key.equals("log.motherRussiaWorks") ? null : piece(m.args[0]); return p != null ? p.side : m.args[0] instanceof Side ? (Side) m.args[0] : null; }
+  final Set<Combat.Roll> mrRolled = Collections.newSetFromMap(new IdentityHashMap<>());
+  final Set<Msg> mrPlaced = Collections.newSetFromMap(new IdentityHashMap<>());
+  /** The Mother Russia roll (v4.2.11): the side's own roll of the dice its Paper Strength Store counts. */
+  void mrRoll(Combat.Roll r) throws Exception {
+    if (!mrRolled.add(r)) return;
+    if (bridgeSide != null && r.side != bridgeSide) return;   // the v4 player rolls their own
+    as(r.side);
+    for (Types.Face f : r.faces) rng.queue.add(face(f));
+    dice(r.faces.size());
+    waitQuiet(500);
+    checkSteered("the Mother Russia roll " + r.faces);
+  }
+  GamePiece mrStore(Side s) {
+    for (GamePiece p : pieces(map(MAIN))) if ("Paper Strength Store".equals(name(p)) && v4side.get(s).equals(String.valueOf(p.getProperty("Side")))) return p;
+    return null;
+  }
+  /** A Mother Russia result (v4.2.11): a Paper Strength counter from the side's store, dropped on the unit for a block
+   *  (v4 upgrades the unit), on the empty hex for a Cossack (then "Convert to Cossack"), on the hex for field works. */
+  void mrPlace(Msg m) throws Exception {
+    if (!mrPlaced.add(m)) return;
+    Side side = mrSide(m);
+    if (side == null || (bridgeSide != null && side != bridgeSide)) return;
+    boolean cossack = m.key.equals("log.motherRussiaCossack"), works = m.key.equals("log.motherRussiaWorks");
+    Piece p = works ? null : piece(m.args[0]);
+    GamePiece store = mrStore(side), unit = null; Point at;
+    if (store == null) { problem("Mother Russia: v4 shows no Paper Strength Store for " + v4side.get(side)); return; }
+    if (cossack || works) { Hex h = (Hex) m.args[1]; int[] q = px(h.c, h.r); at = new Point(q[0], q[1]); }
+    else {
+      unit = v4.get(p.id) == null ? null : byId(v4.get(p.id));
+      if (unit == null) { problem("Mother Russia: no v4 counter for " + p.label()); return; }
+      at = unit.getPosition();
+    }
+    as(side);
+    Set<String> before = new HashSet<>(); for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null) before.add(q.getId());
+    sendKey(store, "placeMarker"); sendKey(store, "down");
+    GamePiece counter = null;
+    for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && name(q).startsWith("Paper Strength counter")) counter = q;
+    if (counter == null) { problem("Mother Russia: v4's Paper Strength Store would not give a counter (" + describeKeys(store) + ", stock " + store.getProperty("stockCnt") + ")"); return; }
+    String cid = counter.getId();
+    move(Collections.singletonList(counter), map(MAIN), at);
+    waitQuiet(500);
+    GamePiece still = byId(cid);
+    if (cossack || works) {
+      String want = cossack ? "Convert to Cossack" : null;
+      if (still != null && works) for (KeyCommand k : keys(still)) if (k.getName() != null && k.getName().toLowerCase().contains("fieldworks") && want == null) want = k.getName();
+      if (still == null || want == null || keyNamed(still, want) == null) { problem("Mother Russia: v4's counter offers no " + (cossack ? "Cossack" : "field works") + (still == null ? "" : " (" + describeKeys(still) + ")")); return; }
+      key(still, want); waitQuiet(500);
+      if (cossack) {
+        for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && name(q).contains("Cossack") && Math.abs(q.getPosition().x - at.x) < 20 && Math.abs(q.getPosition().y - at.y) < 20) {
+          v4.put(p.id, q.getId()); shownBlocks.put(p.id, p.blocks); shownHex.put(p.id, p.hex);
+        }
+        if (!v4.containsKey(p.id)) problem("Mother Russia: no Cossack unit came of v4's counter at " + p.hex);
+      }
+      return;
+    }
+    shownBlocks.put(p.id, p.blocks);
+    GamePiece now = byId(v4.get(p.id));
+    if (now == null || now.getMap() == null) {   // v4 replaces the unit with its stronger counter
+      now = null;
+      for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && !q.getId().equals(cid) && isArmy(q) && Math.abs(q.getPosition().x - at.x) < 5 && Math.abs(q.getPosition().y - at.y) < 5) now = q;
+      if (now == null) { problem("Mother Russia: " + p.label() + "'s v4 counter went and none came in its place"); return; }
+      v4.put(p.id, now.getId());
+    }
+    still = byId(cid);
+    if (still != null && still.getMap() != null) problem("Mother Russia: v4's Paper Strength counter stayed on " + p.label() + " (" + describeKeys(still) + "), unit now " + now.getProperty("Strength"));
+    debug("Mother Russia: " + p.label() + " now " + now.getProperty("Strength") + " in v4, " + p.blocks + " in UE");
+  }
+  /** The store's counters left after the results (the dice that brought nothing): taken down. */
+  void mrClear(Side s) throws Exception {
+    if (bridgeSide != null && s != bridgeSide) return;
+    GamePiece st = mrStore(s); if (st == null) return;
+    as(s);
+    for (int k = 0; k < 20; k++) {
+      int left; try { left = Integer.parseInt(String.valueOf(st.getProperty("stockCnt")).trim()); } catch (NumberFormatException e) { return; }
+      if (left <= 0) return;
+      sendKey(st, "down");
+    }
+  }
   String deferId; Side deferSide;
   /** Is a Guerrilla counter's play, or its defence roll, still to come for the card just played? */
   boolean guerrillaOpen() {
@@ -1086,6 +1174,8 @@ public class V4Play {
   }
   /** A log line no step above acts on (EpicPlay: the Guerrilla counter played). */
   void otherMsg(Msg m) throws Exception {
+    if (isMrResult(m)) { mrPlace(m); return; }
+    if (m.key.equals("log.motherRussiaDone") && m.args.length > 0 && m.args[0] instanceof Side) { mrClear((Side) m.args[0]); return; }
     if (m.key.equals("log.guerrillaPlayed") && m.args.length > 1 && m.args[0] instanceof Side) guerrillaPlay((Side) m.args[0], m.args[1]);
   }
   /** A Guerrilla counter played against the active side's card (v4.2.11). */
@@ -1251,6 +1341,7 @@ public class V4Play {
       checkSteered("the Leader Check " + r.faces);
       return;
     }
+    if (r.title != null && r.title.key.equals("roll.motherRussia")) { mrRoll(r); return; }
     if (r.title != null && r.title.key.equals("roll.guerrilla")) {
       if (bridgeSide != null && r.side != bridgeSide) { gaCounter = null; return; }   // the v4 player rolls their own
       guerrillaRoll(r); return;
@@ -1565,6 +1656,9 @@ public class V4Play {
       checkSteered("the Scout draw of " + v4side.get(s));
     } else if (tc.equals("lan") || tc.equals("elan")) {
       if (gained.size() == 1) steerDraw(names(gained)); else problem("Élan's turn end drew " + gained);
+      // (the Tactician deck: v4's Élan deals the presser's own card, then the other side's: the card test, 29 Dec 2026)
+      for (Tactician t : tacGained) steerDraw(tacDeck, Collections.singletonList(t.title));
+      for (Tactician t : tacMissing(s.other())) steerDraw(tacDeck, Collections.singletonList(t.title));
       press(handMap(s), "Confirm Élan End Turn");
       checkSteered("the Élan turn end of " + v4side.get(s));
     } else if (gained.size() == 1 && tacGained.size() == 1) {   // a card that draws a Tactician card: v4's own End Turn for it

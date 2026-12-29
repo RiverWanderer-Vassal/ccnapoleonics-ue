@@ -1749,7 +1749,7 @@ public final class Game {
     return who.equals("BLUCHER") && option(Community.BLUCHER_WL) && scenario.hasNation(s, "PRUSSIAN");   // GX02: Blücher beside Wellington (Community)
   }
   /** Cards dealt at the start: the scenario's deal=, else its hand (Napoleon, Iconic: one more, then one discarded). */
-  int dealSize(Side s) { return scenario.deal.getOrDefault(s, scenario.cards.get(s) + (iconic(s, "NAPOLEON") ? 1 : 0)); }
+  public int dealSize(Side s) { return scenario.deal.getOrDefault(s, scenario.cards.get(s) + (iconic(s, "NAPOLEON") ? 1 : 0)); }
   /** After a Scout the side keeps both cards drawn and discards one from its hand (GX01's scoutkeep:, or Napoleon, Iconic). */
   boolean scoutKeeps(Side s) { return (scenario.scoutKeep.contains(s) || iconic(s, "NAPOLEON")) && !Community.unwell(this, s); }   // Napoleon unwell (GX01 Community option)
   /** Dice added to each Mother Russia roll (GX01's motherrussiabonus:, or Kutuzov, Iconic: one). */
@@ -1958,6 +1958,8 @@ public final class Game {
   boolean redeployAsked, hungarianAsked;
   /** MR_FIRST: the hands are still to be dealt, after the Mother Russia roll. */
   boolean dealDeferred;
+  /** The hands are still to be dealt (Mother Russia first, or DEAL_LAST). */
+  public boolean dealDeferredNow() { return dealDeferred; }
   void beginBattle() {
     if (dealDeferred) {
       dealDeferred = false;

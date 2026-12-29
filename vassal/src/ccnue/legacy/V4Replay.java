@@ -788,7 +788,8 @@ public final class V4Replay {
     }
     // (Epic v4: Mother Russia's dice, rolled before the deal, and the paper blocks and Cossacks the log put down)
     final int mrAt = before;
-    if (log.epic) for (V4Turns.Ev e : log.events) if (e.kind == V4Turns.Kind.ROLL && e.step <= mrAt && !e.faces.isEmpty() && (turns.isEmpty() || e.step < turns.get(0).from)) { dice.addAll(e.faces); segs.addLast(new int[] { e.faces.size(), 0 }); }
+    // (v4.2.11 too, 29 Dec 2026: the side rolls its Paper Strength Store's dice with the dice buttons before its first card)
+    if (log.epic || !sc.motherRussia.isEmpty()) for (V4Turns.Ev e : log.events) if (e.kind == V4Turns.Kind.ROLL && e.step <= mrAt && !e.faces.isEmpty() && (turns.isEmpty() || e.step < turns.get(0).from)) { dice.addAll(e.faces); segs.addLast(new int[] { e.faces.size(), 0 }); }
     if (live) {
       // a live game (the bridge, the watcher): flags a unit could ignore are always the player's own question, as in v4.
       // A game read from a log asks them (the log answers); the UE player's game, replaying the same history without the
@@ -1444,6 +1445,16 @@ public final class V4Replay {
    *  put down (a cavalry unit where UE has none), as the log stands at step at. */
   Action motherRussia(Decision d, int at) {
     if (d.msg == null || !d.msg.key.startsWith("prompt.motherRussia")) return null;
+    // (v4.2.11: the Paper Strength counter dropped on a unit puts a stronger counter in its place, under a new id)
+    for (Piece p : g.pieces()) {
+      if (p.side != d.side || p.isLeader() || p.hex == null || p.gone || p.type == null) continue;
+      String id = v4.get(p.id); V4Turns.Unit old = id == null ? null : log.units.get(id);
+      if (old == null || old.hexAt(at) != null) continue;
+      for (V4Turns.Unit lu : log.units.values()) {
+        if (ue.containsKey(lu.id) || lu.leader || !lu.code.equals(old.code) || !lu.army.equals(old.army) || !p.hex.equals(lu.hexAt(at))) continue;
+        ue.remove(id); ue.put(lu.id, p.id); v4.put(p.id, lu.id); res.v4ids.put(p.id, lu.id); break;
+      }
+    }
     Map<String, Boolean> need = new HashMap<>();
     List<Piece> grown = new ArrayList<>();
     for (Piece p : g.pieces()) {
@@ -2567,7 +2578,20 @@ public final class V4Replay {
     return null;
   }
 
+  /** The flags a unit ignores; with Iron Will counters, the counters its side plays in the fight are read as they are
+   *  (each one a flag beyond the free ones: Mark's ask, 29 Dec 2026, that the bridge reads the v4 player's Iron Will). */
   Action ignore(Turn t, Decision d) {
+    Action a = ignore0(t, d);
+    int free = -1; for (String o : d.options) if (o.startsWith("FREE:")) free = Integer.parseInt(o.substring(5));
+    if (a == null || free < 0 || fight == null || a.type != Action.Type.IGNORE_FLAGS || a.args.size() > 1) return a;
+    int played = 0, end = fight.to > fight.from ? fight.to : Integer.MAX_VALUE;
+    for (Fight x : t.fights) if (x.from > fight.from) { end = Math.min(end, x.from - 1); break; }
+    for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY_COUNTER && e.what.startsWith("Iron Will") && sideOf(e.side) == d.side && e.step >= fight.from && e.step <= end) played++;
+    if (played == 0) return a;
+    int n = Math.min(d.max, free + played);
+    return n == Integer.parseInt(a.arg(0)) ? a : new Action(Action.Type.IGNORE_FLAGS, String.valueOf(n));
+  }
+  Action ignore0(Turn t, Decision d) {
     Piece u = d.pieces.isEmpty() ? null : g.piece(d.pieces.get(0));
     // Hold the Line Leader, played by the unit's side in this fight
     if (d.options.contains("HOLD_THE_LINE_LEADER") && fight != null && "TAC:HOLD_THE_LINE_LEADER".equals(fight.defenderTac)) {

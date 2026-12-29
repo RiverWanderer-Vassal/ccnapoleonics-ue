@@ -161,7 +161,7 @@ public class EpicPlay extends V4Play {
   /** A live room, before the deal: this side's pre-battle steps (Mother Russia: the roll, then its blocks, Cossacks and
    *  field works) made in Epic v4 as the UE game made them, so v4's own set-up ends and the deal can come. The room's
    *  reading takes them back from v4's log (the roll's dice are this side's own, as a player's are). */
-  void preBattle(Side s) throws Exception {
+  @Override void preBattle(Side s) throws Exception {
     confirmSetup(s);   // (Epic v4 lays the side's Mother Russia store down with its set-up: one confirmed before the other player came in may not have held)
     waitQuiet(800);
     for (Combat.Roll r : g.rolls) if (r.side == s && r.title != null && r.title.key.equals("roll.motherRussia")) motherRussia(r);

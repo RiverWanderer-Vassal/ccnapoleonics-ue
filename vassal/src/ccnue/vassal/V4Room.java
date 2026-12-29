@@ -111,11 +111,11 @@ public final class V4Room {
     int seen = 0, kept = live.kept.size(); String others = ""; boolean drawn = false;
     while (!Files.exists(stop)) {
       String line = input.poll(1, java.util.concurrent.TimeUnit.SECONDS);
-      if (line != null && bridge != null && line.startsWith("PRE ") && !bridge.started && p instanceof EpicPlay) {
+      if (line != null && bridge != null && line.startsWith("PRE ") && !bridge.started) {
         // the UE player's pre-battle steps (Mother Russia), made before the deal in their own game: made in v4 too
         List<String> h = new ArrayList<>();
         for (String x : Files.readAllLines(Paths.get(line.substring(4).trim()), StandardCharsets.UTF_8)) if (x.startsWith("H ")) h.add(x.substring(2));
-        try { p.g = ccnue.engine.Game.replay(p.sc, h); ((EpicPlay) p).preBattle(p.hostSide); say("pre done"); }
+        try { p.g = ccnue.engine.Game.replay(p.sc, h); p.preBattle(p.hostSide); say("pre done"); }
         catch (Exception e) { say("pre refused " + e); }
         continue;
       }
