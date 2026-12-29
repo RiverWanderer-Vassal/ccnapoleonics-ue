@@ -559,6 +559,9 @@ public final class V4Replay {
     }
     Piece a = at(f.attack.hex, t.side);
     if (a == null || a.isLeader()) return false;
+    // (the attacker hit before it rolled, a First Strike: its dice are counted after those hits, which the reading has not
+    // taken yet; the Epic card test, 29 Dec 2026)
+    for (V4Turns.Ev e : log.events) if (e.kind == V4Turns.Kind.HITS && sideOf(e.side) == t.side && e.step > f.attack.step && e.step < f.attackRoll.ev.step) return false;
     try {
       java.util.List<Object> why = new java.util.ArrayList<>(); int n = ccnue.engine.Combat.diceWhy(g, a, f.target.hex, why);
       int got = f.attackRoll.ev.faces.size();
@@ -1425,6 +1428,8 @@ public final class V4Replay {
     if (d.kind == Decision.Kind.COMBAT && fightIx >= doneFights(t) && !early(t)) return true;   // the next fight is not over in the log yet
     if (d.kind == Decision.Kind.COMBAT && fightIx < t.fights.size() && shortWait(t, t.fights.get(fightIx))) { res.waiting = "v4 dice"; return true; }
     if (d.kind == Decision.Kind.BONUS_ATTACK && fightIx >= doneFights(t)) return true;
+    // (a Tactician card's default action at the turn's end, the turn ended in the log: read on; the card test, 29 Dec 2026)
+    if (ph == Game.Phase.END && ended(t) && d.kind == Decision.Kind.RESPOND && d.options.stream().anyMatch(o -> o.startsWith("DEFAULT:"))) return false;
     if (ph == Game.Phase.END) return true;                                                      // the turn's end has not come
     if (d.kind == Decision.Kind.LEADER_CHECK && nextCheck(t, d.side) == null && (fight == null || t.fights.indexOf(fight) >= t.fights.size() - 1))
       return true;                                                                              // a casualty check the log has not rolled yet
@@ -2083,17 +2088,35 @@ public final class V4Replay {
     if (b == null || b.equals("CIC")) return true;
     return g.board.flanks(p.hex, p.side).contains(Board.Flank.valueOf(b)) || Game.tacticFor(c, p);
   }
+  /** Take Command: a Leader the log moves only with the unit he stands with, to the same hex, and no other unit the log
+   *  moves waits for an order: the unit was ordered, not the Leader (the card test, 29 Dec 2026: the reading ordered the
+   *  Leader, whose chain then could not take his cavalry). */
+  boolean ridesAlone(Turn t, Piece l) {
+    Piece u = l.hex == null ? null : g.unitAt(l.hex);
+    if (u == null || u.side != l.side || u.ordered || wanted(t, u) == 0 || cur == null) return false;
+    Hex le = logHex(l, cur.moveEnd), ue = logHex(u, cur.moveEnd);
+    if (le == null || !le.equals(ue)) return false;
+    for (Piece q : g.pieces()) if (q != u && q.side == l.side && q.hex != null && !q.isLeader() && !q.ordered && wanted(t, q) > 0) return false;
+    return true;
+  }
   Action order0(Turn t, Decision d, Set<String> refused) {
     // Take Command: the Leader the log moves is ordered first (his order brings the units near him)
     if (takeCommandNow(t)) {
-      boolean leaderOrdered = false; for (Piece p : g.pieces()) if (p.side == t.side && p.isLeader() && p.ordered) leaderOrdered = true;
+      boolean leaderOrdered = false, rode = false; for (Piece p : g.pieces()) if (p.side == t.side && p.isLeader() && p.ordered) leaderOrdered = true;
       for (int id : d.pieces) {
         Piece p = g.piece(id); if (!p.isLeader() || p.ordered || wanted(t, p) == 0 || marchMarked(t, p)) continue;
+        if (ridesAlone(t, p)) { rode = true; continue; }   // he only went with the unit under him: that unit's own order took him
         Action x = new Action(Action.Type.ORDER, String.valueOf(id));
         if (!refused.contains(x.encode())) { tentative.add(x.encode()); return x; }
       }
       // no Leader the log moves on his own (he rode with a unit): the one nearest the units the log moves is ordered first
-      boolean direct = false; if (log.epic) for (int id : d.pieces) { Piece p = g.piece(id); if (!p.isLeader() && !p.ordered && wanted(t, p) > 0 && !marchMarked(t, p)) direct = true; }   // (Epic: a unit the card may order itself)
+      boolean direct = rode;
+      {   // (one unit moved and no Leader: the unit's own order, the card's single order: the card test, 29 Dec 2026)
+        int n = 0; boolean offered = false;
+        for (Piece p : g.pieces()) if (p.side == t.side && p.hex != null && !p.isLeader() && !p.ordered && wanted(t, p) > 0 && !marchMarked(t, p)) { n++; if (d.pieces.contains(p.id)) offered = true; }
+        if (n == 1 && offered && !leaderOrdered) direct = true;
+      }
+      if (log.epic) for (int id : d.pieces) { Piece p = g.piece(id); if (!p.isLeader() && !p.ordered && wanted(t, p) > 0 && !marchMarked(t, p)) direct = true; }   // (Epic: a unit the card may order itself)
       if (!leaderOrdered && !direct) {
         List<Piece> want = new ArrayList<>(); for (Piece p : g.pieces()) if (p.side == t.side && p.hex != null && !p.isLeader() && wanted(t, p) > 0) want.add(p);
         Piece best = null; int bd = Integer.MAX_VALUE;
