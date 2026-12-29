@@ -62,6 +62,7 @@ public class BridgeDrive {
     if (Boolean.getBoolean("v4opp.aggr")) c.add("-Dv4opp.aggr=true");
     if (Boolean.getBoolean("v4opp.tcSame")) c.add("-Dv4opp.tcSame=true");
     if (System.getProperty("x.v4opp.host") != null) c.add("-Dv4opp.host=1");
+    if (Boolean.getBoolean("x.ueside.offer")) c.add("-Dueside.offer=true");   // (UeSide hosts through the Offer screen)
     c.add("-cp"); c.add(CP); c.add(main); c.addAll(Arrays.asList(args));
     return c;
   }
@@ -108,6 +109,8 @@ public class BridgeDrive {
       String pv = host.await(60_000, "V4ROOM preview");
       if (pv != null) {
         Game u0 = V4Opp.load(Paths.get(pv.substring("V4ROOM preview ".length())));
+        { int ov = 0; for (String h : u0.encodedHistory()) if (h.startsWith("OVERRIDE")) ov++;   // (the battle shown before the deal: no cards dealt, none discarded)
+          System.out.println("PREVIEW hands " + u0.hand(Side.TOP).size() + "/" + u0.hand(Side.BOTTOM).size() + " deck " + u0.deckSize() + " discards " + u0.discardPile().size() + " overrides " + ov); }
         Side ue0 = null; for (Side s : Side.values()) { boolean fr = false; for (Piece q : u0.pieces()) if (q.side == s && q.nation == Types.Nation.FRENCH) fr = true; if (fr == ueV4.equals("French")) ue0 = s; }
         int made = 0;
         for (int k = 0; k < 50; k++) {
@@ -128,6 +131,8 @@ public class BridgeDrive {
       String st = host.await(120_000, "V4ROOM state");
       if (st == null) throw new IllegalStateException("the bridge never started");
       Game u = V4Opp.load(Paths.get(st.substring("V4ROOM state ".length())));
+      { int ov = 0; for (String h : u.encodedHistory()) if (h.startsWith("OVERRIDE")) ov++;
+        System.out.println("BEGUN hands " + u.hand(Side.TOP).size() + "/" + u.hand(Side.BOTTOM).size() + " deck " + u.deckSize() + " discards " + u.discardPile().size() + " overrides " + ov); }
       Side ue = null; for (Side s : Side.values()) { boolean fr = false; for (Piece q : u.pieces()) if (q.side == s && q.nation == Types.Nation.FRENCH) fr = true; if (fr == ueV4.equals("French")) ue = s; }
       System.out.println("bridge started: " + u.historySize() + " steps, UE is " + ue + " (" + ueV4 + ")");
       opp.send(st.replace("V4ROOM state", "STATE"));

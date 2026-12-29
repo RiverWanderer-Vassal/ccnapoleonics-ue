@@ -63,8 +63,8 @@ ac83cb5d: spilles af den øverstkommanderende, så et hold på to kan spille et 
 # say: For a team, choose <b>Real-time</b> on the <b>Where</b> row before you start: the battle opens on the server in a
 1ee29692: Til et hold skal du vælge <b>Realtid</b> i rækken <b>Hvor</b>, før du starter: slaget åbner på serveren i et
 
-# say: room named for it. The other players choose <b>More… › Join a game…</b>, then take a free seat: Vassal lists the
-fa467ae8: rum opkaldt efter det. De andre spillere vælger <b>Mere… › Deltag i et spil…</b> og tager en ledig plads: Vassal viser
+# say: room named for it. The other players choose <b>More… › Join an open game…</b>, then take a free seat: Vassal lists the
+c119de55: rum opkaldt efter det. De andre spillere vælger <b>Mere… › Deltag i et åbent spil…</b> og tager en ledig plads: Vassal viser
 
 # say: seats by name, such as <i>French Left Corps Commander</i>.
 ad033c1b: pladserne ved navn, såsom <i>French Left Corps Commander</i>.

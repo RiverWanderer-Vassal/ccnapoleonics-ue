@@ -55,17 +55,20 @@ final class Setup implements CCNUEModule.SetupHook {
     if (!sides && !m.observer() && !options.contains("SOLO")) { options = new TreeSet<>(options); options.add("SOLO"); }
     if (tryService && (sides || options.contains("SECURE_DICE") || CCNUEModule.alpha())) {   // register the game, then the opening deal comes from the service too
       Set<String> o = new TreeSet<>(options); o.remove("SECURE_DICE");
-      m.serviceBusy = true; m.panelFlash(I18n.t("ui.module.serviceWaiting"));
+      m.serviceBusy = true; m.waitKey = "Moment"; m.panelFlash(m.waitWords());
       // the scenario only, never the player's name (privacy notice, cc-ue-core docs/privacy.md, #488)
       String label = CCNUEModule.serviceLabel(g, m.scenarioName);
       CCNUEModule.fairPlayStarted();
       final boolean hide = HiddenPlay.wanted(g.scenario, o, sides && lvl == null);   // hidden hands (Mark, 22 Nov 2026): on with the service's dice, never against the computer
+      final Set<String> cardSeats = new java.util.LinkedHashSet<>(), askSeats = new java.util.LinkedHashSet<>();   // this computer's seats in the new game: claimed before it is dealt
+      if (hide) { Game probe = ccnue.engine.HiddenHands.probeOf(g.scenario, o); cardSeats.addAll(m.handSeats(probe)); askSeats.addAll(m.askSeats(probe)); }
+      final java.util.Map<String, ccue.engine.Hands.SeatKey> handKeys = new java.util.HashMap<>();
       new Thread(() -> {
         String gid = null, tac = null; Exception err = null; boolean hidden = false;
         try { gid = DiceService.newGame(label); } catch (Exception e) { err = e; }
         if (gid != null && hide) {   // the service deals the cards: registered with the decks and both seats
           Set<String> ho = new TreeSet<>(o); ho.add("DICE:" + gid); ho.add(ccnue.engine.HiddenHands.OPTION);
-          try { tac = HiddenPlay.register(gid, g.scenario, ho, label); hidden = true; } catch (Exception e) { LOG.info("CCNue: hidden hands not used (" + e + ")"); }
+          try { tac = HiddenPlay.register(gid, g.scenario, ho, label); handKeys.putAll(m.hidden.claimNew(gid, tac == null ? null : tac.substring(ccnue.engine.HiddenHands.TAC_OPTION.length() + 1), askSeats)); hidden = true; } catch (Exception e) { LOG.info("CCNue: hidden hands not used (" + e + ")"); }
         }
         final String id = gid, tacOpt = tac; final Exception fail = err; final boolean hid = hidden;
         SwingUtilities.invokeLater(() -> {
@@ -79,7 +82,7 @@ final class Setup implements CCNUEModule.SetupHook {
             return;
           }
           o.add("DICE:" + id); m.serviceHigh = 0;
-          o.remove(HiddenPlay.NO_OPTION); if (hid) { o.add(ccnue.engine.HiddenHands.OPTION); if (tacOpt != null) o.add(tacOpt); } else if (hide) m.panelFlash(I18n.t("ui.hidden.notUsed"));
+          o.remove(HiddenPlay.NO_OPTION); if (hid) { o.add(ccnue.engine.HiddenHands.OPTION); if (tacOpt != null) o.add(tacOpt); m.hidden.starting(id, tacOpt == null ? null : tacOpt.substring(ccnue.engine.HiddenHands.TAC_OPTION.length() + 1), cardSeats, askSeats, handKeys); } else if (hide) m.panelFlash(I18n.t("ui.hidden.notUsed"));
           m.serviceRoll(Game.startAction(o), o);
         });
       }, "ccnue-dice").start();

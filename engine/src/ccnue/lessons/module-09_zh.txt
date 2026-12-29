@@ -12,8 +12,8 @@ f7505ee2: 使用模块
 # say: A line that begins with <b>#</b> is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
 e563a237: 以<b>#</b>开头的一行是对本局的评论：它会随对局日志保存，你、你的对手和模块开发者以后都能找到它。
 
-# say: <b>Join a game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
-abe9addc: <b>加入游戏</b>连接到 Vassal 的服务器。在主房间中加入或创建一个游戏房间；在其中入座，模块会为双方摆好战役。
+# say: <b>Join an open game</b> connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+c02d8894: <b>加入开放的游戏</b>连接到 Vassal 的服务器。在主房间中加入或创建一个游戏房间；在其中入座，模块会为双方摆好战役。
 
 # say: With <b>Confirmed rolls</b> (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
 92246ace: 使用<b>确认后掷骰</b>（在线时的常用选择）时，每次攻击在掷骰前都会先展示给对手，就像在桌面上一样。

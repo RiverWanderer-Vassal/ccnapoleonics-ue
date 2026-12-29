@@ -573,7 +573,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.520";
+  public static final String VERSION = "0.1.522";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -712,12 +712,12 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** Ask the opponent's client for its answer to an action that rolls or draws. */
   void requestRoll(Action a) {
-    if (peerCommit == null) { awaitingCommit.add(a); sendCommit(); startRollTimer(); return; }
+    if (peerCommit == null) { waitsFor(a); awaitingCommit.add(a); sendCommit(); startRollTimer(); return; }
     String id = REQ + "-r" + (++requestSeq), value = Fair.nonce();
-    rollPending.put(id, a); rollValue.put(id, value); rollPin.put(id, peerCommit);
+    waitsFor(a); rollPending.put(id, a); rollValue.put(id, value); rollPin.put(id, peerCommit);
     GameModule.getGameModule().getServer().sendToOthers(new RequestCmd(id, "ROLL", mySide().name(), a.core() + "\u0001" + value + "\u0001" + peerCommit));
     // on the prompt line only (Corunna, Mark, 16 Nov 2026 [t6.2.217]: 30 such lines in the chat); a slow roll still says so in the chat
-    if (panel != null) panel.note(I18n.t("ui.module.secureWaiting")); else panelFlash(I18n.t("ui.module.secureWaiting"));
+    if (panel != null) panel.note(waitWords()); else panelFlash(waitWords());
     startRollTimer();
   }
   void startRollTimer() {
@@ -3864,6 +3864,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     startCard = new JPanel(new GridBagLayout());
     startCard.setBackground(new Color(0x2f3b2a));
     ScenarioBrowser[] ref = new ScenarioBrowser[1];
+    ScenarioBrowser.offerable = OfferWindow.channels().isEmpty() ? null : sc -> OfferWindow.any(sc, 0);   // Where › Offer: only with a place to offer
     ScenarioBrowser b = new ScenarioBrowser(new ArrayList<>(scenarios().values()), currentChoice(), takenChoices(), VERSION,
         (text, side) -> {
           // GMT: solo and computer battles need the player's own boxes; then the training path: the lessons this battle
@@ -3877,6 +3878,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           // Where (#352): Online opens the game on the server in a room of its own; By email says where its log goes
           String where = ref[0].where();
           if (ScenarioBrowser.ONLINE.equals(where) && game != null) SwingUtilities.invokeLater(() -> OnlineTable.host(holder, game.scenario.name, this::playOnline));
+          // Offer (Mark, 28 Dec 2026): up on every ticked place that can play it; the first opponent to arrive takes it
+          else if (ScenarioBrowser.OFFER.equals(where) && game != null) { Scenario osc = game.scenario; int seat = mySide() == Side.TOP ? 1 : 0; SwingUtilities.invokeLater(() -> OfferWindow.open(holder, osc, seat)); }
           // By email: held on the server (no files to swap) once the game starts; the log file still as before
           else if (ScenarioBrowser.EMAIL.equals(where)) { server.wanted = aiSide() == null; if (!server.wanted) SwingUtilities.invokeLater(this::byEmailNote); } });
     ref[0] = b; startBrowser = b;
@@ -4358,10 +4361,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   @Override public Game game() { return game; }
   /** Hidden hands: this computer's seat, key and own cards (HiddenPlay). */
-  final HiddenPlay hidden = new HiddenPlay(this);
+  final HiddenPlay hidden = new HiddenPlay(HiddenPlay.of(this));
   @Override public void beforeRefresh() {
     if (game == null || !game.hiddenHands()) return;
-    hidden.attach(game, handSeats());
+    hidden.attach(game, handSeats(), askSeats(game));
     // hidden hands: a question asked only because a hidden card could be one that fits, when this player holds none
     // that does, is answered at once with its one other choice (the pause itself tells the opponent nothing)
     Set<String> mine = handSeats();
@@ -4392,19 +4395,28 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Hidden hands: the side whose hand this computer holds: its side when it sits as Commander in Chief (or in a
    *  two-player game), else null (Mark, 22 Nov 2026: teammates do not see the Commander in Chief's hand, so a
    *  commander's computer neither claims the seat nor answers for it). */
-  Side handSide() {
+  Side handSide(Game game) {
     Side m = mySide();
     if (m == null || game == null || game.players() < 4) return m;
     return "CIC".equals(rosterSeat()) ? m : null;
   }
   /** Hidden hands: the service seats whose cards this computer holds. In two- and four-player games the side's one
-   *  seat, only on the Commander in Chief's computer ({@link #handSide()}); where each commander holds cards of his own
+   *  seat, only on the Commander in Chief's computer ({@link #handSide(Game)}); where each commander holds cards of his own
    *  (EPIC with six or eight players, Grand Battles) the seats this player sits in, and as Commander in Chief also those
    *  nobody else holds (he plays them). */
-  Set<String> handSeats() {
+  Set<String> handSeats() { return handSeats(game); }
+  /** The seats this computer asks the service as: those whose cards it holds and, with four players, a commander's own
+   *  seat, which has no cards (HiddenHands.askSeats). */
+  Set<String> askSeats(Game game) {
+    Set<String> l = new LinkedHashSet<>(handSeats(game)); Side m = mySide();
+    if (m != null && game != null && l.isEmpty()) { String x = m.name() + "_" + rosterSeat(); if (HiddenHands.askSeats(game).contains(x)) l.add(x); }
+    return l;
+  }
+  /** The same for a game about to start (a probe with its options: Setup). */
+  Set<String> handSeats(Game game) {
     Set<String> l = new LinkedHashSet<>(); Side m = mySide();
     if (m == null || game == null) return l;
-    if (!HiddenHands.perSeat(game)) { Side h = handSide(); if (h != null) l.add(game.hiddenSeatOf(h, "CIC")); return l; }
+    if (!HiddenHands.perSeat(game)) { Side h = handSide(game); if (h != null) l.add(game.hiddenSeatOf(h, "CIC")); return l; }
     Set<String> mine = new LinkedHashSet<>(); mine.add(rosterSeat()); mine.addAll(mySeats()); mine.add(mySeat());
     if ("CIC".equals(rosterSeat())) { for (String x : game.seats(m)) if (!seatPresent(m, x)) mine.add(x); for (String x : game.tacPlaySeats()) if (!seatPresent(m, x)) mine.add(x); }
     Set<String> known = new HashSet<>(game.hiddenSeats());
@@ -4642,7 +4654,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if ((a.type == Action.Type.MOVES_DONE || a.type == Action.Type.COMBAT_DONE) && soloRole() && d.side == mySide() && matesIdleAt != game.historySize()) {   // the solo role: the phase ends once his fellow commanders are done too
       pendingDone = a; panelFlash(I18n.t("ui.module.matesFinishing")); if (panel != null) panel.refresh(); return;
     }
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     if (aiSide() != null) { actLocal(a); return; }   // against the computer: every roll here
     if (bridgeOut != null) { actLocal(a); return; }   // against a v4 player (the live bridge): rolled here, as v4 rolls
     // legal, and does it roll or draw? Answered on a quick copy (Game.quickCopy, a fraction of a millisecond). Where the
@@ -4658,17 +4670,36 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   Boolean quickRandom(Action a) {
     Game c = game.quickCopy();
     if (c == null) return null;
-    Action t = Action.decode(a.core());
-    if (c.hiddenHands()) {   // hidden hands: own cards named are shown; a draw or a reshuffle goes to the service
-      HiddenHands.prepare(c, t);
-      try { c.applyRecorded(t); return t.seed() != null; }
-      catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; }
-      catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
-      catch (RuntimeException ex) { return null; }
-    }
-    try { c.applyRecorded(t); return c.lastStepRevealed(); }
+    try { return kept(a, game.historySize(), tryStep(c, game.deckSize(), a)); }
     catch (RuntimeException ex) { return null; }
   }
+  /** The step made on a copy of the game: what the player sees happening in it, "Dice", "Shuffle", "Cards" (drawn) or
+   *  "Moment" (rolls and draws nothing, or something else is asked for); with "!" when the step rolls or draws. Words about
+   *  the game, never about how the dice are made (Mark, 28 Dec 2026: "secure roll" is jargon to a player). deck: the cards
+   *  left before it. Throws when the step is not legal. */
+  static String tryStep(Game c, int deck, Action a) {
+    Action t = Action.decode(a.core()); int rolls = c.rolls.size(), log = c.logMsgs().size();
+    if (c.hiddenHands()) {   // hidden hands: own cards named are shown; a draw or a reshuffle goes to the service
+      HiddenHands.prepare(c, t);
+      try { c.applyRecorded(t); }
+      catch (HiddenHands.NeedDeal n) { return "Cards!"; }
+      catch (HiddenHands.NeedBack n) { return "Shuffle!"; }
+      catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null ? "Moment!" : "Moment"; }
+      return seenIn(c, rolls, log, deck) + (t.seed() != null ? "!" : "");
+    }
+    c.applyRecorded(t); return seenIn(c, rolls, log, deck) + (c.lastStepRevealed() ? "!" : "");
+  }
+  static String seenIn(Game c, int rolls, int log, int deck) {
+    if (c.rolls.size() > rolls) return "Dice";
+    List<ccue.engine.Msg> l = c.logMsgs();
+    for (int i = Math.min(log, l.size()); i < l.size(); i++) if (l.get(i).key.equals("log.deckExhausted") || l.get(i).key.equals("log.elanReshuffle")) return "Shuffle";
+    return c.deckSize() < deck ? "Cards" : "Moment";
+  }
+  /** The last step tried, and what is seen in it; the words while such a step is on its way. */
+  String triedStep = "", triedKind = "Moment", waitKey = "Moment";
+  boolean kept(Action a, int at, String k) { triedStep = at + " " + a.core(); triedKind = k.replace("!", ""); return k.endsWith("!"); }
+  void waitsFor(Action a) { waitKey = triedStep.equals(game.historySize() + " " + a.core()) ? triedKind : "Moment"; }
+  String waitWords() { return I18n.t("ui.module.wait" + waitKey); }
   /** An action being checked on a worker (a full replay): others made meanwhile wait in {@link #queued}. */
   boolean checking;
   final ArrayDeque<Action> queued = new ArrayDeque<>();
@@ -4680,17 +4711,13 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     final Game at = game; final List<String> h = at.encodedHistory(); final String core = a.core(); final Scenario sc = at.scenario;
     checking = true; if (panel != null) panel.refresh();
     ccue.engine.Workers.run(() -> {
-      if (at.hiddenHands()) {   // hidden hands: replayed as this computer sees it, own cards named shown
-        Game r = Game.replayHidden(sc, h, hidden::opener, mySide(), false); Action t = Action.decode(core); HiddenHands.prepare(r, t);
-        try { r.applyRecorded(t); return t.seed() != null; } catch (HiddenHands.NeedDeal | HiddenHands.NeedBack n) { return true; } catch (HiddenHands.NeedReveal | HiddenHands.NeedHandOver n) { return t.seed() != null; }
-      }
-      Game r = Game.replay(sc, h); r.applyRecorded(Action.decode(core));   // legal? (throws if not)
-      return r.lastStepRevealed();
-    }, SwingUtilities::invokeLater, random -> {
+      Game r = at.hiddenHands() ? Game.replayHidden(sc, h, hidden::opener, mySide(), false) : Game.replay(sc, h);   // hidden hands: as this computer sees it
+      return tryStep(r, r.deckSize(), Action.decode(core));   // legal? (throws if not)
+    }, SwingUtilities::invokeLater, kind -> {
       checking = false;
       // another seat acted, or the game was undone or reloaded, meanwhile: checked again on the new position
       if (game != at || game.historySize() != h.size()) { queued.addFirst(a); drainQueued(); return; }
-      try { actChecked(a, random); } catch (IllegalArgumentException ex) { refusedLater(ex); }
+      try { actChecked(a, kept(a, h.size(), kind)); } catch (IllegalArgumentException ex) { refusedLater(ex); }
       drainQueued();
     }, ex -> { checking = false; refusedLater(ex); if (panel != null) panel.refresh(); drainQueued(); });
   }
@@ -4745,7 +4772,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Registration was tried for this game (by its opening action), once per session. */
   boolean registerTried() { List<String> h = game.encodedHistory(); return !h.isEmpty() && h.get(0).equals(registerTriedFor); }
   void registerThenRoll(Action x) {
-    List<String> h0 = game.encodedHistory(); registerTriedFor = h0.isEmpty() ? "" : h0.get(0); serviceBusy = true; panelFlash(I18n.t("ui.module.serviceWaiting"));
+    List<String> h0 = game.encodedHistory(); registerTriedFor = h0.isEmpty() ? "" : h0.get(0); serviceBusy = true; waitsFor(x); panelFlash(waitWords());
     final boolean wasAssuming = assuming;
     String label = serviceLabel(game, scenarioName);
     new Thread(() -> {
@@ -4773,7 +4800,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     String gid = start != null ? null : game.diceGame();
     if (start != null) for (String o : start) if (o.startsWith("DICE:")) gid = o.substring(5);
     final String g = gid; final int seq = start != null ? 1 : Math.max(game.nextServiceSeq(), serviceHigh + 1); final String hash = Fair.actionHash(x.core());
-    serviceBusy = true; panelFlash(I18n.t("ui.module.serviceWaiting"));
+    serviceBusy = true; if (start != null) waitKey = "Cards"; else waitsFor(x); panelFlash(waitWords());   // (start: the opening deal)
     new Thread(() -> {
       DiceService.Roll r = null; Exception err = null;
       for (int attempt = 0; attempt < 2 && r == null; attempt++) {   // a network failure is tried once more
@@ -4832,7 +4859,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       return;
     }
     if (game.hiddenHands()) {   // hidden hands: own cards named are shown; what the service must do first is asked, then the action is made again
-      hidden.attach(game, handSeats());
+      hidden.attach(game, handSeats(), askSeats(game));
       HiddenHands.prepare(game, a);
       try {
         Game c = game.quickCopy();   // what the action needs, found on a quick copy where there is one (no replay of the real game)
@@ -4912,10 +4939,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public void assume(Action a) {
     Decision d = game.decision(); Side m = mySide();
     if (d == null || m == null || d.side == m || aiSide() != null) return;   // never against the computer
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     try {
       Game copy = game.trial(Action.decode(a.core()));   // legal? (a quick copy, Game.trial)
-      boolean random = copy.lastStepRevealed();
+      boolean random = copy.lastStepRevealed(), quick = copy.historySize() <= 1;   // (a quick copy keeps no record)
+      kept(a, game.historySize(), seenIn(copy, quick ? 0 : game.rolls.size(), quick ? 0 : game.logMsgs().size(), game.deckSize()));
       assuming = true;
       if (bridgeOut != null) { assuming = false; return; }   // the live bridge: the v4 player answers on v4's board
       if (random && game.diceGame() == null && !registerTried()) { registerThenRoll(Action.decode(a.core())); return; }
@@ -5021,7 +5049,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     showAll();   // Back takes back the last step received too, never one still waiting its turn (review of 14 Dec 2026)
     String why = undoRefusal();
     if (why != null) { if (!why.isEmpty()) panelFlash(why); return; }
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     List<String> h = game.encodedHistory();
     if (bridgeOut != null) {   // a v4 game: taken back here and in v4, by the hidden v4 player (no Redo: make the step again)
       List<String> back = new ArrayList<>(h.subList(0, h.size() - 1));
@@ -5081,7 +5109,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public void requestRedo() {
     showAll();
     if (!canRedo()) return;
-    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(I18n.t("ui.module.secureWaiting")); return; }
+    if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     int n = game.historySize();
     String step = redo.redo(n);
     if (step == null) return;
@@ -5439,6 +5467,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   int aiRollReleasedAt = -1;
   @Override public void releaseComputerRoll() { if (game != null) { aiRollReleasedAt = game.historySize(); aiNext = 0; aiWaitedAt = aiAfterOwn = game.historySize(); } }
   @Override public boolean computerRollReleased() { return game != null && aiRollReleasedAt == game.historySize(); }
+  /** This player's roll or draw is with the dice service or the other player's computer. (An action being checked here is
+   *  not: clicks made meanwhile wait their turn, see act.) */
+  @Override public String stepWaiting() {
+    return !rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy ? waitWords() : null;
+  }
   @Override public String opponentNote() { return aiThinking && aiSide() != null ? I18n.t("ui.module.aiThinking", aiName()) : null; }
 
   void panelFlash(String s) { GameModule.getGameModule().warn(I18n.t("ui.module.flash", s)); }

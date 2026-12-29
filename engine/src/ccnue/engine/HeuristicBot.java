@@ -1093,6 +1093,15 @@ public final class HeuristicBot {
       Piece t = shortSupplyBest(g, s, null); boolean yes = t != null && shortSupplyValue(g, s, t) >= 1.0;
       reason = yes ? "Short Supply first" : "draws both cards"; return new Action(Action.Type.RESPOND, yes ? "SUPPLY_YES" : "SUPPLY_NO");
     }
+    if (k.equals("prompt.extra.MR")) {   // a Mother Russia die to the commander with most Russian units short of blocks
+      String b = null; int bv = -1;
+      for (String x : o) {
+        if (!x.startsWith("SEAT:")) continue; NationalRules.MotherRussiaProc m = new NationalRules.MotherRussiaProc(s, new ArrayList<>(), x.substring(5));
+        int n = 0; for (Piece p : g.pieces) if (!p.gone && p.side == s && !p.isLeader() && p.nation == Nation.RUSSIAN && p.hex != null && m.mine(g, p.hex)) n += 1 + 2 * (p.full() - p.blocks);
+        if (n > bv) { bv = n; b = x; }
+      }
+      if (b != null) { reason = "gives a Mother Russia die"; return new Action(Action.Type.RESPOND, b); }
+    }
     if (k.equals("prompt.extra.GS")) {   // a Guerrilla counter where the enemy has most units
       String b = null; int bv = -1;
       for (String x : o) {

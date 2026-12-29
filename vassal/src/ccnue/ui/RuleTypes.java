@@ -27,7 +27,7 @@ final class RuleTypes {
     cat("command", "deck", "firstcard", "openingcard", "openingcards", "redraw", "handloss", "handgrow", "nodraw", "exitcard", "scoutkeep",
         "scoutsupply", "tacexchange", "tacmove", "slowstart", "firstroll", "corps", "movecap", "noshortsupply", "turndraw", "commandby", "balloon", "fog", "handcap", "onthemove", "reserveorder");
     cat("leaders", "iconic", "redeploy", "honor", "itrule", "formation", "meleebonusnear", "meleebonusleader", "leaderoff", "noleaderoff");
-    cat("national", "motherrussia", "motherrussiabonus", "guerrilla", "ironwill", "battalionmass", "afraid", "paperchoice", "conscriptchoice",
+    cat("national", "motherrussia", "motherrussiabonus", "motherrussiacic", "motherrussiareroll", "guerrilla", "ironwill", "battalionmass", "afraid", "paperchoice", "conscriptchoice",
         "hungarianunits", "unitrule", "impetuous", "desert", "mrtwice", "dismounted", "latewar");
     cat("combat", "ignoreflag", "noretreat", "nosquare", "squaremax", "squaremove", "infnofire", "artrange", "artminus", "firereduce",
         "nochargethree", "fieldworksnoflag", "apammo", "sappers", "coordinated", "linecounter", "shorefire", "takelances", "offbattery", "militiasabre", "stand",
