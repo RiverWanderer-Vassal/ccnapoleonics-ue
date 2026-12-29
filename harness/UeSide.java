@@ -70,7 +70,7 @@ public final class UeSide {
       }).start();
       for (int t = 0; t < 300 && run[0] == null; t++) {
         Thread.sleep(200);
-        if (ow[0] != null) for (OfferChannel c : ow[0].live) if (c instanceof V4Channel && ((V4Channel) c).run != null) run[0] = ((V4Channel) c).run;
+        if (ow[0] != null) for (ccue.vassal.OfferChannel<Scenario> c : ow[0].live) if (c instanceof V4Channel && ((V4Channel) c).run != null) run[0] = ((V4Channel) c).run;
       }
       if (run[0] == null) { say("UESIDE FAILED the v4 channel never hosted"); Runtime.getRuntime().halt(2); }
     } else
