@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.ui;
 
+import ccue.ui.Coach;
+
 import ccnue.engine.*;
 import ccnue.lessons.Lesson;
 import java.awt.*;
@@ -16,7 +18,7 @@ import javax.swing.*;
  * step points at are found and lit, and what the player does in the module comes back as the signal the step waits for.
  * Pictures of the screen at 1440 × 875 go to the output folder.
  *   bash tools/dev_build.sh; javac -cp "build/mod:$V/*" -d build/mod harness/CoachShot.java
- *   xvfb-run -a -s "-screen 0 1440x875x24" java -Dccnue.art=art -cp "build/mod:$V/*" ccnue.ui.CoachShot <outdir>
+ *   xvfb-run -a -s "-screen 0 1440x875x24" java -Dccnue.art=art -cp "build/mod:$V/*" ccue.ui.CoachShot <outdir>
  * Prints ok/FAIL lines and ALL OK.
  */
 public final class CoachShot {

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.vassal;
 
+import ccue.ui.Coach;
+
 import ccnue.engine.Game;
 import ccnue.ui.I18n;
 import java.awt.Toolkit;
@@ -122,7 +124,7 @@ final class BugReports implements BugHandler {
    * request, writes what happened and ticks the module's own files (this game's log, a saved game, the debug details,
    * a screenshot); Send report sends them through the report service. No GitHub form, no other files.
    */
-  static void reportIssue(String debug) { ccnue.ui.Coach.signal("report.issue"); open(debug, null, null); }   // the signal: the module tutorial
+  static void reportIssue(String debug) { ccue.ui.Coach.signal("report.issue"); open(debug, null, null); }   // the signal: the module tutorial
   /** The debug details for the dialog now open (null with no game). */
   private static String debugNow;
   static void open(String debug, Throwable thrown, String context) {
@@ -168,7 +170,7 @@ final class BugReports implements BugHandler {
    */
   static final String[] SUBMIT_FORMS = { "scenario", "variation", "feature" };
   static void submit(String kind) {
-    ccnue.ui.Coach.signal("report.submit");   // the module tutorial
+    ccue.ui.Coach.signal("report.submit");   // the module tutorial
     String title = kind.equals("scenario") ? "[Scenario] " : kind.equals("variation") ? "[Variation] " : "[Feature] ";
     debugNow = gameDebug();
     try { ccue.vassal.IssueReporter.openRequest(HOST, title); } finally { debugNow = null; }

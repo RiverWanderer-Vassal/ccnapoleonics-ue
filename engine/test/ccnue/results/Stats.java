@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.results;
 
+import ccue.results.LogTimes;
+
 import ccue.results.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -56,7 +58,7 @@ public final class Stats {
         One g = games.computeIfAbsent(id, k -> new One());
         if (g.log == null || log.history.size() > g.log.history.size()) g.log = log;
         g.histories.add(log.history);   // the longest copy (one may stop before the end)
-        String key = LogTimes.key(log.history.get(0)), t = LogTimes.collect(text, key);
+        String key = LogTimes.key(log.history.get(0)), t = LogTimes.collect(text, "CCN6T", key);
         if (!t.isEmpty()) g.times = g.times.isEmpty() ? t : g.times + "," + t;
         Path tf = f.resolveSibling(f.getFileName().toString().replaceFirst("(?i)\\.(vlog|vsav)$", "") + ".times");
         if (t.isEmpty() && Files.exists(tf)) g.legacyTimes = (g.legacyTimes == null ? "" : g.legacyTimes) + new String(Files.readAllBytes(tf), StandardCharsets.UTF_8);

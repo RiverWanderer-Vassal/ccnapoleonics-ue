@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.ui;
+
+import ccue.ui.Coach;
+import ccue.ui.TourPhases;
 import ccue.ui.Tip;
 import ccue.engine.Side;
 import ccue.engine.Msg;
@@ -1413,7 +1416,7 @@ public final class GamePanel extends JPanel {
   // ---------------------------------------------------------------- two-phase tour steps (Mark, 10 Nov 2026)
   /** A rule about a watercourse and its exceptions is one step of two phases (the same script as the scenario
    *  chooser's preview: {@link TourPhases}). */
-  final TourPhases tourPhases = new TourPhases(() -> { promptText.repaint(); if (GamePanel.this.board != null) GamePanel.this.board.repaint(); });
+  final TourPhases tourPhases = new TourPhases(() -> { promptText.repaint(); if (GamePanel.this.board != null) GamePanel.this.board.repaint(); }, () -> ViewOptions.on(ViewOptions.Opt.ANIMATION), Clock::now);
   { promptText.phases = tourPhases; }
   void tourPhase2() { tourPhases.toPhase2(); }
   void tourStopPhases() { tourPhases.stop(); promptText.splitY = -1; }

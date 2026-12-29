@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
-package ccnue.ui;
+package ccue.ui;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -15,9 +14,10 @@ import javax.swing.*;
 /**
  * The module tutorial's coach (Mark, 30 Nov 2026: "a module tutorial too, to walk a newbie through how to use the module
  * and to give them practice exercises"): what the player does in the module's own windows, as signals, and the part of a
- * window a lesson points at, lit in medium blue (core TourHighlight). Game-neutral: a candidate for cc-ue-core
- * (docs/seeding.md), with the game supplying only its words (the "key:" resolver) and a few signals and regions of its
- * own (the battlefield's painted buttons, a zoom, a hover card).
+ * window a lesson points at, lit in medium blue (core TourHighlight). Game-neutral (from CCN UE's ccue.ui.Coach, core
+ * v0.154.0): the game supplies only its words (the "key:" resolver passed to {@link #locate}, {@link #usable} and
+ * {@link #light}), its lessons and lesson window, and a few signals and regions of its own (the battlefield's painted
+ * buttons, a zoom, a hover card).
  *
  * <p>Signals come from three places:
  * <ul>
@@ -38,7 +38,7 @@ public final class Coach {
   private static final List<Consumer<String>> LISTENERS = new CopyOnWriteArrayList<>();
   private static boolean installed;
   /** The last signals (tests, and the lesson window's feedback). */
-  static final Deque<String> RECENT = new ArrayDeque<>();
+  public static final Deque<String> RECENT = new ArrayDeque<>();
 
   /** A signal from the game (on any thread: passed on on the event thread). */
   public static void signal(String s) {
@@ -285,7 +285,7 @@ public final class Coach {
   public static Window coachWindow;
   /** The coach moves to the other side of the screen when it stands over what a step points at (Mark, 13 Dec 2026: the
    *  scenario browser's Play as and Opponent were under it on a laptop screen). */
-  static void stepAside(List<Rectangle> rs) {
+  public static void stepAside(List<Rectangle> rs) {
     Window c = coachWindow; if (c == null || !c.isShowing()) { home = null; return; }
     Rectangle cb = c.getBounds(); boolean over = false;
     for (Rectangle r : rs) if (cb.intersects(r)) over = true;

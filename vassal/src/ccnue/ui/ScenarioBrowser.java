@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.ui;
+
+import ccue.ui.Coach;
+import ccue.ui.TourPhases;
 import ccue.ui.Tip;
 
 import ccue.engine.Side;
@@ -721,7 +724,7 @@ public final class ScenarioBrowser extends JPanel {
   int tourStep = -1;
   /** The tour's text; a two-phase step follows the game's script ({@link TourPhases}, Mark, 10 Nov 2026). */
   final TourPhases.RevealLabel tourText = new TourPhases.RevealLabel();
-  final TourPhases tourPhases = new TourPhases(() -> { tourText.repaint(); if (ScenarioBrowser.this.preview != null) ScenarioBrowser.this.preview.repaint(); });
+  final TourPhases tourPhases = new TourPhases(() -> { tourText.repaint(); if (ScenarioBrowser.this.preview != null) ScenarioBrowser.this.preview.repaint(); }, () -> ViewOptions.on(ViewOptions.Opt.ANIMATION), Clock::now);
   { tourText.phases = tourPhases; }
   String tourP2div = "";
   final JButton tourBack = new Flat(I18n.t("ui.panel.tourBack")), tourNext = new Flat(I18n.t("ui.panel.tourNext")), tourClose = new Flat(I18n.t("ui.browser.tours.cancel"));

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.vassal;
 
+import ccue.ui.Coach;
+
 import ccnue.engine.Game;
 import ccnue.results.BattleReport;
 import ccnue.results.CcnResults;
@@ -37,7 +39,7 @@ final class ReportGame {
   static File reports() { return new File(AutoLog.base(), "Reports"); }
 
   static void show(CCNUEModule m, ReportDialog.Source pre) {
-    ccnue.ui.Coach.signal("report.open");   // the module tutorial
+    ccue.ui.Coach.signal("report.open");   // the module tutorial
     ReportDialog.Spec s = new ReportDialog.Spec();
     s.t = (k, x) -> I18n.t(k, x);
     s.openGame = m.game == null ? null : m.game.scenario.name;
