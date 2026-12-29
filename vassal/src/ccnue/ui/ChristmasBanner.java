@@ -35,8 +35,7 @@ public final class ChristmasBanner extends JComponent {
   static final String GMT_BASE = "https://www.gmtgames.com/p-1251-commands-colors-napoleonics.aspx",
       GMT_HOME = "https://www.gmtgames.com/", VASSAL_HOME = "https://vassalengine.org/",
       MODULE_PAGE = "https://vassalengine.org/library/projects/Commands__Colors_Napoleonics";
-  static final String[][] LANGS = {{"en", "English"}, {"da", "Dansk"}, {"de", "Deutsch"}, {"es", "Español"}, {"fr", "Français"},
-      {"it", "Italiano"}, {"ja", "日本語"}, {"ko", "한국어"}, {"nl", "Nederlands"}, {"pl", "Polski"}, {"zh", "中文"}};
+  static final String[][] LANGS = ccue.ui.LanguageRow.LANGS;
   private static final Color GOLD = new Color(216, 178, 90), GOLD_TEXT = new Color(243, 215, 122), CREAM = new Color(243, 236, 214),
       SOFT = new Color(210, 200, 170), CREDIT = new Color(190, 182, 150);
 
@@ -216,24 +215,8 @@ public final class ChristmasBanner extends JComponent {
   }
 
   /** "Play in your language:" and each language, which says how to switch Vassal to it, in that language. */
-  static JComponent languages() {
-    // wraps to a second line in a narrow window, never cut off (Mark, 20 Dec 2026: "always wrap text or extend the window")
-    JPanel row = new JPanel(new ccue.ui.BrowserLook.WrapLayout(FlowLayout.CENTER, 9, 4)); row.setBackground(new Color(0x245c3e));
-    row.setBorder(new EmptyBorder(1, 8, 2, 8));
-    JLabel head = new JLabel(I18n.t("ui.alpha.langs")); head.setForeground(new Color(0xf6efdc)); row.add(head);
-    for (String[] l : LANGS) {
-      JLabel a = new JLabel(l[1]); a.setForeground(new Color(0xf3d77a));
-      a.setFont(a.getFont().deriveFont(java.util.Map.of(java.awt.font.TextAttribute.UNDERLINE, java.awt.font.TextAttribute.UNDERLINE_ON)));
-      a.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-      a.addMouseListener(new MouseAdapter() { @Override public void mouseClicked(MouseEvent e) { howTo(row, l[0], l[1]); } });
-      row.add(a);
-    }
-    return row;
-  }
-  static void howTo(Component near, String lang, String name) {
-    String how = ccnue.engine.Text.of(lang).t("ui.alpha.langHow", ccue.setup.Settings.where());   // Settings (Cmd+,) on newer Macs
-    JTextArea ta = new JTextArea(how, 0, 34); ta.setLineWrap(true); ta.setWrapStyleWord(true); ta.setEditable(false); ta.setOpaque(false);
-    ta.setFont(UIManager.getFont("Label.font")); ta.setBorder(null); ta.setSize(380, 10);
-    JOptionPane.showMessageDialog(near, ta, name, JOptionPane.INFORMATION_MESSAGE);
+  static JComponent languages() {   // core LanguageRow (v0.148.0)
+    return ccue.ui.LanguageRow.row(I18n.t("ui.alpha.langs"), LANGS, l -> ccnue.engine.Text.of(l).t("ui.alpha.langHow", ccue.setup.Settings.where()),
+        new Color(0x245c3e), new Color(0xf6efdc), new Color(0xf3d77a));
   }
 }
