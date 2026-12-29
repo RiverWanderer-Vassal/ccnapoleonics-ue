@@ -158,6 +158,13 @@ public class V4Opp {
   static final Deque<Types.Face> held = new ArrayDeque<>(); static List<Types.Face> heldWas;
   static boolean realReaction(Decision d) { for (String o : d.options) if (!o.startsWith("NONE")) return true; return false; }
   /** A random legal step, with the dice and draws it makes recorded. */
+  static final Map<String, Integer> COVER = new HashMap<>();
+  /** The card an action plays (a Command card, or a Tactician card played as an answer), or null. */
+  static String coverCard(Action x) {
+    if (x.type == Action.Type.PLAY_CARD) return x.arg(0);
+    if (x.type == Action.Type.RESPOND && x.arg(0) != null && x.arg(0).startsWith("TAC:")) return x.arg(0).substring(4);
+    return null;
+  }
   static Action choose(Game g, Random rnd) {
     // -Dv4opp.ssEnemy: Short Supply played whenever in hand, always on an enemy unit (the test of the owner moving it back)
     if (System.getProperty("v4opp.ssEnemy") != null) {
@@ -188,6 +195,29 @@ public class V4Opp {
         if (!ok) continue;
         Game c2 = Game.replay(g.scenario, g.encodedHistory(), new Random(rnd.nextLong()));
         try { c2.apply(x); List<String> h = c2.encodedHistory(); return Action.decode(h.get(h.size() - 1)); } catch (RuntimeException e) { }
+      }
+    }
+    // -Dv4opp.prefer=<regex>: an action whose encoding matches is taken when one is found (RESPOND|GUERRILLA, a card);
+    // -Dv4opp.cover=true: of the cards that could be played, the one played least so far (every Command and Tactician
+    // card tried); each card played prints "COVER <side> <card>"
+    String prefer = System.getProperty("v4opp.prefer"); boolean cover = Boolean.getBoolean("v4opp.cover");
+    if ((prefer != null || cover) && g.decision() != null) {
+      List<Action> cand = new ArrayList<>(); Set<String> seen = new HashSet<>();
+      for (int t = 0; t < 80; t++) { Action x = RandomPlayer.choose(g, new Random(rnd.nextLong())); if (x != null && seen.add(x.encode())) cand.add(x); }
+      Decision d = g.decision();
+      if (d.options != null) for (String o : d.options) { Action x = new Action(Action.Type.RESPOND, o); if (seen.add(x.encode())) cand.add(x); }
+      Action best = null; int bestN = Integer.MAX_VALUE;
+      for (Action x : cand) {
+        String ex = x.encode();
+        if (prefer != null && ex.matches("(?s).*(" + prefer + ").*")) { best = x; break; }
+        String card = coverCard(x);
+        if (cover && card != null) { int n = COVER.getOrDefault(card, 0); if (n < bestN) { bestN = n; best = x; } }
+      }
+      if (best != null) {
+        Game c = Game.replay(g.scenario, g.encodedHistory(), new Random(rnd.nextLong()));
+        try { c.apply(best); List<String> h = c.encodedHistory(); Action done = Action.decode(h.get(h.size() - 1));
+          String card = coverCard(best); if (card != null) { COVER.merge(card, 1, Integer::sum); System.out.println("COVER " + d.side + " " + card); }
+          return done; } catch (RuntimeException e) { }
       }
     }
     for (int t = 0; t < 20; t++) {

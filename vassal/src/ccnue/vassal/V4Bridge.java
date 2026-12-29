@@ -232,6 +232,7 @@ final class V4Bridge {
     List<String> k0 = known; int s0 = knownStep; List<String> q0 = new ArrayList<>(queue);
     V4Replay.Result r = read(known, knownStep);
     if (r == null || r.game == null) return;
+    if (Boolean.getBoolean("v4room.debugAll")) dump(r);   // (the tests: every reading, to read again offline)
     List<String> h = new ArrayList<>(r.game.encodedHistory());
     if (r.queueUsed < queue.size()) {   // UE's steps the log has not caught up with
       List<String> left = new ArrayList<>(); for (String x : queue.subList(r.queueUsed, queue.size())) left.add(x.startsWith("*") ? x.substring(1) : x);

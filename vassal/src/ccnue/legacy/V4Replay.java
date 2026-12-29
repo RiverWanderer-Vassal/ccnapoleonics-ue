@@ -1402,6 +1402,11 @@ public final class V4Replay {
   boolean horizon(Turn t, Decision d) {
     Game.Phase ph = g.phase();
     if (d.kind == Decision.Kind.RESPOND && d.options.contains("END_TURN")) return !ended(t);   // the player's End Turn, once the log has it
+    // a Guerrilla counter the other player may play against the card: read at once once the log has it played (the v4
+    // player's counter against UE's card, 29 Dec 2026: the reading held at the orders and never took it)
+    if (d.kind == Decision.Kind.RESPOND && d.side != t.side && d.options.contains("GUERRILLA") && d.options.contains("PASS")) {
+      for (V4Turns.Ev e : t.evs) if (e.kind == V4Turns.Kind.PLAY_COUNTER && e.what.startsWith("Guerrilla") && sideOf(e.side) == d.side) return false;
+    }
     if (d.kind == Decision.Kind.CHOOSE_CARD && d.msg != null && "prompt.caCopy".equals(d.msg.key)) return false;   // the card a Counter-attack copies: named as it is played
     if (ssUnnamed(t, d)) { res.waiting = "v4 Short Supply"; return true; }
     if (garrisonDue(t, d)) { res.waiting = "v4 Garrison"; return true; }

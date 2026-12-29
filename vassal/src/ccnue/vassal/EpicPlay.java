@@ -142,10 +142,6 @@ public class EpicPlay extends V4Play {
     for (GamePiece v : pieces(map(MAIN))) if (String.valueOf(v.getProperty("BasicName")).startsWith("side ") && v4side.get(s).equals(v.getProperty("Side"))) return v;
     return null;
   }
-  void sendKey(GamePiece v, String named) throws Exception {
-    onEdt(() -> { send(v.keyEvent(VASSAL.tools.NamedKeyStroke.of(named).getKeyStroke())); return null; });
-    waitQuiet(500);
-  }
 
   /** Each side confirms its set-up on its tag (v4's "click to set up": its Guerrilla or Iron Will counters, its
    *  Tactician draw), as the players do before the deal. */
@@ -810,7 +806,7 @@ public class EpicPlay extends V4Play {
     if (m.key.equals("log.motherRussiaBlock") || m.key.equals("log.motherRussiaMarker") || m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks")) { mrResult(m); return; }
     if (m.key.equals("log.guerrillaPlayed") && m.args.length > 1 && m.args[0] instanceof Side) guerrillaCounter((Side) m.args[0], m.args[1]);
   }
-  GamePiece gaCounter; boolean gaStopped;
+  boolean gaStopped;   // (gaCounter: V4Play's)
   /** The counter comes from the store of the screen section where the targeted card lies (Epic v4's store plays only
    *  into its own section's card zone, "Cmd" + its section). */
   void guerrillaCounter(Side sp, Object target) throws Exception {
