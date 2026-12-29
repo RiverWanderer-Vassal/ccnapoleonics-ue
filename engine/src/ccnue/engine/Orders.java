@@ -307,6 +307,7 @@ final class Orders {
         if (g.epicStage == 1) { Epic.rackPick(g, a); return; }
         if (g.epicStage == 5) { GrandBattle.ownCard(g, a); return; }
         if (g.epicStage == 8) { TwoBoards.subPick(g, a); return; }
+        if (g.epicStage == 9) { Epic.copyPick(g, a); return; }
         if (a.type != Action.Type.CHOOSE_CARD) throw g.err("err.chooseCard");
         Card keep = Card.valueOf(a.arg(0));
         if (!g.scoutDraw.contains(keep)) throw g.err("err.notDrawn");

@@ -181,6 +181,8 @@ public class V4Play {
     if (handHeld(s)) { note("the hand of " + v4side.get(s) + " is already drawn in the room's game: no cards drawn"); return; }   // (a game under way: never a second hand)
     as(s); showHand(s);
     int n = g.hand(s).size(), t = g.tacticianHand(s).size();
+    if (n == 0 && g.dealDeferredNow()) { n = g.dealSize(s); if (g.gmtDeck()) t = sc.tactician.getOrDefault(s, 0); }   // (Mother Russia first: UE deals after the roll, v4 players draw on sitting down)
+    if (t == 0 && !g.gmtDeck()) { Deck td = deck(tacDeck); if (td != null && td.getPieceCount() > 0) t = sc.tactician.getOrDefault(s, 0); }   // (joining: the room's game was set up with the Tactician deck)
     if (n > 0) press(handMap(s), "Draw Command Card x" + n);
     if (t > 0) press(handMap(s), "Draw Tactician Card x" + t);
     waitQuiet(1000);
@@ -831,7 +833,13 @@ public class V4Play {
    *  board shows it already (the v4 player made those steps), so nothing is done in v4. */
   void adopt(Game read, Map<Integer, String> ids) {
     g = read;
-    if (ids != null && !ids.isEmpty()) { v4.clear(); v4.putAll(ids); }
+    if (ids != null && !ids.isEmpty()) {
+      // (a counter this player put on the v4 board that the reading has no id for, a Garrison marker, keeps its own: the
+      // Epic bridge test, 27 Dec 2026: the UE player's Garrisons lost theirs at the next reading)
+      Map<Integer, String> was = new HashMap<>(v4);
+      v4.clear(); v4.putAll(ids);
+      for (Map.Entry<Integer, String> e : was.entrySet()) if (!v4.containsKey(e.getKey()) && !v4.containsValue(e.getValue()) && byId(e.getValue()) != null) v4.put(e.getKey(), e.getValue());
+    }
     // the live bridge: this player's own pieces stay as v4 shows them (each player takes their own hits, Mark 21 Dec
     // 2026): ownLosses() then does what the other player's steps did to them
     Map<Integer, Hex> keepHex = new HashMap<>(); Map<Integer, Integer> keepBlocks = new HashMap<>(); Set<Integer> keepGone = new HashSet<>();
@@ -877,8 +885,12 @@ public class V4Play {
     // the card into the hand masked by them, and its owner could not play it)
     boolean turnEnded = g.turnNumber() != turnBefore || g.active() != activeBefore;
     if (turnEnded && bridgeSide != null && activeBefore == bridgeSide) endTurn(activeBefore, handsBefore, discardBefore, a, tacBefore);
-    else if (turnEnded) { turnCard = null; shownOrdered.clear(); otherTurnOver(); }
+    else if (turnEnded) {
+      turnCard = null; shownOrdered.clear(); otherTurnOver();
+    }
   }
+  /** The hand's button that draws one Command card (a First Strike's replacement). */
+  String drawOneText() { return "Draw Command Card x1"; }
   /** The live bridge: the other player's turn is over (their cards' per-turn state, kept by a module's player, cleared). */
   void otherTurnOver() { }
 
@@ -898,6 +910,7 @@ public class V4Play {
       tacDiscardBefore = new ArrayList<>(g.tacticianDiscard()); tacDefault.clear(); stepLogStart = g.logMsgs().size();
       Map<Side, Integer> bannersBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) bannersBefore.put(s, g.banners(s));
       scoutPair = scoutPair(); String promptBefore = g.decision() == null || g.decision().msg == null ? null : g.decision().msg.key;
+      if (g.historySize() > 0) syncStores();
       g.applyRecorded(act);
       exitBanners.clear(); for (Side s : Side.values()) exitBanners.put(s, g.banners(s) - bannersBefore.get(s));
       Side actor = g.stepActor(g.historySize() - 1); if (actor == null) actor = activeBefore;
@@ -906,6 +919,7 @@ public class V4Play {
       // 0. an override (agreed by both players before UE sends it) writes no chat line: a v4 log is clean, with no
       // correction or override comments in it (Mark, 28 Dec 2026). Its changes reach the log as the pieces' own moves.
       // (Logs made before 28 Dec 2026 carry "Override agreed: <reason>" lines; the turn reader still reads them.)
+      if (!(act.type == Action.Type.RESPOND && String.valueOf(act.arg(0)).startsWith("GUERRILLA"))) flushDiscard();   // (a Guerrilla counter passed on: the card goes)
       // 1. a Command card played: from the hand to the table, and the opponent discards it (as v4 players do)
       if (act.type == Action.Type.PLAY_CARD && !"RACK".equals(act.arg(1))) playCard(actor, handsBefore.get(actor), g.hand(actor));
       epicCards(actor, act, handsBefore, rackBefore);
@@ -943,7 +957,7 @@ public class V4Play {
       for (; msgSeen < msgs.size(); msgSeen++) {
         Msg m = msgs.get(msgSeen);
         boolean dice = false; for (Object o : m.args) if (o instanceof Msg.Dice) dice = true;
-        if (dice && rollSeen < g.rolls.size()) { Combat.Roll r = g.rolls.get(rollSeen++); roll(r); }
+        if (dice && rollSeen < g.rolls.size()) { Combat.Roll r = g.rolls.get(rollSeen++); if (skipRoll == null || !skipRoll.test(r)) roll(r); }
         if (m.key.equals("log.losesLeft") || m.key.equals("log.loses")) hits(piece(m.args[0]), ((Number) m.args[1]).intValue());
         else if (m.key.equals("log.retreatsTo") || m.key.equals("log.retreatOnlyWay")) retreat(piece(m.args[0]), (Hex) m.args[1]);
         else if (m.key.equals("log.ignoresFlags")) ignoreFlags(piece(m.args[0]), ((Number) m.args[1]).intValue());
@@ -956,7 +970,7 @@ public class V4Play {
         else if (m.key.equals("log.noQuarter") && m.args.length > 0 && m.args[0] instanceof Side) ironWill((Side) m.args[0], 1);
         else otherMsg(m);
       }
-      for (; rollSeen < g.rolls.size(); rollSeen++) roll(g.rolls.get(rollSeen));   // a roll without a log line
+      for (; rollSeen < g.rolls.size(); rollSeen++) if (skipRoll == null || !skipRoll.test(g.rolls.get(rollSeen))) roll(g.rolls.get(rollSeen));   // a roll without a log line
       // a square's card back in the hand without v4's UnSquare (the unit in square eliminated): taken back from the Square Track
       boolean unsquared = (act.type == Action.Type.MOVE || act.type == Action.Type.ORDER) && "unsquare".equals(act.arg(1));
       for (Side s : Side.values()) {
@@ -979,6 +993,7 @@ public class V4Play {
         for (Card c : minus(handsBefore.get(who), g.hand(who))) handsBefore.get(who).remove(c);   // only what left the hand: a turn-end draw (after First Strike) still counts
       }
       // (in the bridge the v4 player ends their own turn, with v4's End Turn: never this player for them)
+      flushDiscard();
       if (turnEnded && (bridgeSide == null || activeBefore == bridgeSide)) endTurn(activeBefore, handsBefore, discardBefore, act, tacBefore);
       else if (turnEnded) { turnCard = null; shownOrdered.clear(); }
       else handChanges(handsBefore, act);
@@ -999,9 +1014,146 @@ public class V4Play {
     GamePiece card = cardIn(handMap(s), gone.get(0), "Play");
     if (card == null) { problem("no " + gone.get(0).title + " in v4's " + v4side.get(s) + " Hand"); return; }
     key(card, "Play");
+    if (guerrillaOpen()) { deferId = card.getId(); deferSide = s; return; }   // the Spanish player's Guerrilla counter plays onto the card on the table: discarded once that is settled
     as(s.other());
     GamePiece played = gm.getGameState().getPieceForId(card.getId());
     if (keyNamed(played, "Discard") != null) key(played, "Discard"); else if (bridgeSide == null) problem("the played " + gone.get(0).title + " has no Discard");
+    as(s);
+  }
+
+  void sendKey(GamePiece v, String named) throws Exception {
+    onEdt(() -> { send(v.keyEvent(VASSAL.tools.NamedKeyStroke.of(named).getKeyStroke())); return null; });
+    waitQuiet(500);
+  }
+  /** v4's Guerilla Action and Iron Will stores counted as the UE game counts the side's counters: v4 lays no starting
+   *  Guerrilla counters (its players add them, as its chat says), and a store's count moves only by its own commands
+   *  once the game is under way ("up" and "down", its Draw and Remove Counter). Each player keeps their own store. */
+  void syncStores() throws Exception {
+    Decision d0 = g.decision();
+    if (gaCounter != null || (d0 != null && d0.options != null && d0.options.contains("GUERRILLA_ROLL"))) return;
+    for (Side s : Side.values()) {
+      if (bridgeSide != null && s != bridgeSide) continue;
+      for (GamePiece st : pieces(map(MAIN))) {
+        String n = name(st); int want;
+        if (!v4side.get(s).equals(String.valueOf(st.getProperty("Side")))) continue;
+        if (n.startsWith("Gue") && n.endsWith("Store")) want = g.guerrilla(s);
+        else if (n.equals("Iron Will Store")) want = g.ironWill(s);
+        else continue;
+        int have; try { have = Integer.parseInt(String.valueOf(st.getProperty("stockCnt")).trim()); } catch (NumberFormatException e) { continue; }
+        if (have == want) continue;
+        as(s);
+        for (int k = 0; k < 20 && have != want; k++) { sendKey(st, have < want ? "up" : "down"); have += have < want ? 1 : -1; }
+        debug(n + " of " + v4side.get(s) + " set to " + st.getProperty("stockCnt") + " (UE " + want + ")");
+      }
+    }
+  }
+  /** A live room, before the deal: this side's pre-battle steps (Mother Russia) made in v4 as the UE game made them. */
+  void preBattle(Side s) throws Exception {
+    if (v4.isEmpty()) onEdt(() -> { matchPieces(); return null; });
+    for (Combat.Roll r : g.rolls) if (r.side == s && r.title != null && r.title.key.equals("roll.motherRussia")) mrRoll(r);
+    for (Msg m : g.logMsgs()) if (isMrResult(m) && mrSide(m) == s) mrPlace(m);
+    mrClear(s);
+  }
+  static boolean isMrResult(Msg m) { return m.key.equals("log.motherRussiaBlock") || m.key.equals("log.motherRussiaMarker") || m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks"); }
+  Side mrSide(Msg m) { Piece p = m.key.equals("log.motherRussiaWorks") ? null : piece(m.args[0]); return p != null ? p.side : m.args[0] instanceof Side ? (Side) m.args[0] : null; }
+  final Set<Combat.Roll> mrRolled = Collections.newSetFromMap(new IdentityHashMap<>());
+  final Set<Msg> mrPlaced = Collections.newSetFromMap(new IdentityHashMap<>());
+  /** The Mother Russia roll (v4.2.11): the side's own roll of the dice its Paper Strength Store counts. */
+  void mrRoll(Combat.Roll r) throws Exception {
+    if (!mrRolled.add(r)) return;
+    if (bridgeSide != null && r.side != bridgeSide) return;   // the v4 player rolls their own
+    as(r.side);
+    for (Types.Face f : r.faces) rng.queue.add(face(f));
+    dice(r.faces.size());
+    waitQuiet(500);
+    checkSteered("the Mother Russia roll " + r.faces);
+  }
+  GamePiece mrStore(Side s) {
+    for (GamePiece p : pieces(map(MAIN))) if ("Paper Strength Store".equals(name(p)) && v4side.get(s).equals(String.valueOf(p.getProperty("Side")))) return p;
+    return null;
+  }
+  /** A Mother Russia result (v4.2.11): a Paper Strength counter from the side's store, dropped on the unit for a block
+   *  (v4 upgrades the unit), on the empty hex for a Cossack (then "Convert to Cossack"), on the hex for field works. */
+  void mrPlace(Msg m) throws Exception {
+    if (!mrPlaced.add(m)) return;
+    Side side = mrSide(m);
+    if (side == null || (bridgeSide != null && side != bridgeSide)) return;
+    boolean cossack = m.key.equals("log.motherRussiaCossack"), works = m.key.equals("log.motherRussiaWorks");
+    Piece p = works ? null : piece(m.args[0]);
+    GamePiece store = mrStore(side), unit = null; Point at;
+    if (store == null) { problem("Mother Russia: v4 shows no Paper Strength Store for " + v4side.get(side)); return; }
+    if (cossack || works) { Hex h = (Hex) m.args[1]; int[] q = px(h.c, h.r); at = new Point(q[0], q[1]); }
+    else {
+      unit = v4.get(p.id) == null ? null : byId(v4.get(p.id));
+      if (unit == null) { problem("Mother Russia: no v4 counter for " + p.label()); return; }
+      at = unit.getPosition();
+    }
+    as(side);
+    Set<String> before = new HashSet<>(); for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null) before.add(q.getId());
+    sendKey(store, "placeMarker"); sendKey(store, "down");
+    GamePiece counter = null;
+    for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && name(q).startsWith("Paper Strength counter")) counter = q;
+    if (counter == null) { problem("Mother Russia: v4's Paper Strength Store would not give a counter (" + describeKeys(store) + ", stock " + store.getProperty("stockCnt") + ")"); return; }
+    String cid = counter.getId();
+    move(Collections.singletonList(counter), map(MAIN), at);
+    waitQuiet(500);
+    GamePiece still = byId(cid);
+    if (cossack || works) {
+      String want = cossack ? "Convert to Cossack" : null;
+      if (still != null && works) for (KeyCommand k : keys(still)) if (k.getName() != null && k.getName().toLowerCase().contains("fieldworks") && want == null) want = k.getName();
+      if (still == null || want == null || keyNamed(still, want) == null) { problem("Mother Russia: v4's counter offers no " + (cossack ? "Cossack" : "field works") + (still == null ? "" : " (" + describeKeys(still) + ")")); return; }
+      key(still, want); waitQuiet(500);
+      if (cossack) {
+        for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && name(q).contains("Cossack") && Math.abs(q.getPosition().x - at.x) < 20 && Math.abs(q.getPosition().y - at.y) < 20) {
+          v4.put(p.id, q.getId()); shownBlocks.put(p.id, p.blocks); shownHex.put(p.id, p.hex);
+        }
+        if (!v4.containsKey(p.id)) problem("Mother Russia: no Cossack unit came of v4's counter at " + p.hex);
+      }
+      return;
+    }
+    shownBlocks.put(p.id, p.blocks);
+    GamePiece now = byId(v4.get(p.id));
+    if (now == null || now.getMap() == null) {   // v4 replaces the unit with its stronger counter
+      now = null;
+      for (GamePiece q : pieces(map(MAIN))) if (q.getId() != null && !before.contains(q.getId()) && !q.getId().equals(cid) && isArmy(q) && Math.abs(q.getPosition().x - at.x) < 5 && Math.abs(q.getPosition().y - at.y) < 5) now = q;
+      if (now == null) { problem("Mother Russia: " + p.label() + "'s v4 counter went and none came in its place"); return; }
+      v4.put(p.id, now.getId());
+    }
+    still = byId(cid);
+    if (still != null && still.getMap() != null) problem("Mother Russia: v4's Paper Strength counter stayed on " + p.label() + " (" + describeKeys(still) + "), unit now " + now.getProperty("Strength"));
+    debug("Mother Russia: " + p.label() + " now " + now.getProperty("Strength") + " in v4, " + p.blocks + " in UE");
+  }
+  /** The store's counters left after the results (the dice that brought nothing): taken down. */
+  void mrClear(Side s) throws Exception {
+    if (bridgeSide != null && s != bridgeSide) return;
+    GamePiece st = mrStore(s); if (st == null) return;
+    as(s);
+    for (int k = 0; k < 20; k++) {
+      int left; try { left = Integer.parseInt(String.valueOf(st.getProperty("stockCnt")).trim()); } catch (NumberFormatException e) { return; }
+      if (left <= 0) return;
+      sendKey(st, "down");
+    }
+  }
+  String deferId; Side deferSide;
+  /** Is a Guerrilla counter's play, or its defence roll, still to come for the card just played? */
+  boolean guerrillaOpen() {
+    Decision d = g.decision();
+    return d != null && d.kind == Decision.Kind.RESPOND && d.options != null && (d.options.contains("GUERRILLA_ROLL") || (d.options.contains("GUERRILLA") && d.options.contains("PASS")));
+  }
+  /** The card held on the table for a Guerrilla counter, discarded by the opponent once the counter is settled. */
+  void flushDiscard() throws Exception {
+    if (deferId == null || guerrillaOpen()) return;
+    GamePiece c = byId(deferId); Side s = deferSide; deferId = null;
+    if (c == null || c.getMap() == null || keyNamed(c, "Discard") == null) return;
+    as(s.other()); key(c, "Discard"); as(s);
+    GamePiece left = gaLeft == null ? null : byId(gaLeft); gaLeft = null;
+    for (Side who : Side.values()) if (left != null && left.getMap() != null && keyNamed(left, "Discard") != null) { as(who); key(left, "Discard"); waitQuiet(300); left = byId(left.getId()); }
+    if (left != null && left.getMap() != null) {   // (its Discard refused once the card has gone: taken off, as its player would)
+      final GamePiece gone = left;
+      onEdt(() -> { Command rp = new VASSAL.command.RemovePiece(gone); rp.execute(); gm.sendAndLog(rp); return null; });
+      waitQuiet(300);
+      if (byId(gone.getId()) != null && byId(gone.getId()).getMap() != null) problem("v4's Guerrilla Action counter stayed on the table after its card was discarded");
+    }
     as(s);
   }
 
@@ -1022,7 +1174,97 @@ public class V4Play {
     }
   }
   /** A log line no step above acts on (EpicPlay: the Guerrilla counter played). */
-  void otherMsg(Msg m) throws Exception {}
+  void otherMsg(Msg m) throws Exception {
+    if (isMrResult(m)) { mrPlace(m); return; }
+    if (m.key.equals("log.motherRussiaDone") && m.args.length > 0 && m.args[0] instanceof Side) { mrClear((Side) m.args[0]); return; }
+    if (m.key.equals("log.guerrillaPlayed") && m.args.length > 1 && m.args[0] instanceof Side) guerrillaPlay((Side) m.args[0], m.args[1]);
+  }
+  /** A Guerrilla counter played against the active side's card (v4.2.11). */
+  void guerrillaPlay(Side sp, Object target) throws Exception {
+    if (bridgeSide != null && sp != bridgeSide) return;   // the v4 player plays their own
+    if (gaCounter != null && byId(gaCounter.getId()) != null && gaCounter.getMap() != null) return;
+    as(sp);
+    GamePiece store = null;
+    for (GamePiece st : pieces(map(MAIN))) if (name(st).startsWith("Gue") && name(st).endsWith("Store") && v4side.get(sp).equals(String.valueOf(st.getProperty("Side")))) store = st;
+    if (store == null) { problem(v4side.get(sp) + " played a Guerrilla counter but v4 shows no Guerilla Action Store for them"); return; }
+    Set<String> before = new HashSet<>(); for (GamePiece p : pieces(map(MAIN))) before.add(p.getId());
+    if (keyNamed(store, "Play Counter") != null) key(store, "Play Counter"); else stroke(store, 80, 130);
+    waitQuiet(400);
+    for (GamePiece p : pieces(map(MAIN))) if (!before.contains(p.getId()) && name(p).startsWith("Guerrilla Action") && !(p.getParent() instanceof VASSAL.counters.Deck)) gaCounter = p;
+    debug("guerrilla store " + store.getProperty("stockCnt") + " -> " + (gaCounter == null ? "nothing" : "counter at " + gaCounter.getPosition()));
+    if (gaCounter == null) { waitQuiet(1500); for (GamePiece p : pieces(map(MAIN))) if (!before.contains(p.getId()) && name(p).startsWith("Guerrilla Action") && !(p.getParent() instanceof VASSAL.counters.Deck)) gaCounter = p; }
+    if (gaCounter == null) {
+      StringBuilder sb = new StringBuilder();
+      for (VASSAL.build.module.Map mm : VASSAL.build.module.Map.getMapList()) for (GamePiece p : pieces(mm)) if (!before.contains(p.getId()) && mm == map(MAIN)) sb.append("NEW ").append(name(p)).append(' ');
+      for (VASSAL.build.module.Map mm : VASSAL.build.module.Map.getMapList()) for (GamePiece p : pieces(mm)) if (name(p).toLowerCase().contains("guer"))
+        sb.append(mm.getMapName()).append(':').append(name(p)).append(before.contains(p.getId()) ? "" : "(new)").append(" parent=").append(p.getParent() == null ? null : p.getParent().getClass().getSimpleName()).append(" at ").append(p.getPosition().x).append(',').append(p.getPosition().y).append(" zone=").append(p.getProperty("CurrentZone")).append("; ");
+      for (GamePiece p : pieces(map(MAIN))) if ("Command".equals(String.valueOf(p.getProperty("Cardtype"))) && "true".equals(String.valueOf(p.getProperty("inBattle"))))
+        sb.append(" CARD ").append(name(p)).append(" from=").append(p.getProperty("FromSide")).append(" obscured=").append(p.getProperty("ObscuredToOthers")).append(" zone=").append(p.getProperty("CurrentZone"));
+      sb.append(" active=").append(gm.getProperty("gActiveSide")).append(" cNot=").append(store.getProperty("cNot" + gm.getProperty("gActiveSide"))).append(" storezone=").append(store.getProperty("CurrentZone")).append(store.getProperty("CurrentMap"));
+      problem(v4side.get(sp) + " played a Guerrilla counter against " + target + " but v4's store would not play one (stock now " + store.getProperty("stockCnt") + ", " + describeKeys(store) + ") " + sb + " chat " + lastChat(3));
+    }
+  }
+  GamePiece gaCounter;
+  /** The Guerrilla counter's defence roll, made by the side whose card it targets with the counter's "Roll to Defend";
+   *  a counter left after it (the card cancelled) is discarded, as v4's players click it away. */
+  void guerrillaRoll(Combat.Roll r) throws Exception {
+    if (gaCounter == null || byId(gaCounter.getId()) == null) {
+      Object target = null;   // (play and roll in one log line)
+      for (Msg m : g.logMsgs()) if (m.key.startsWith("log.guerrilla") && !m.key.equals("log.guerrillaGained") && m.args.length > 1) target = m.args[1];
+      guerrillaPlay(r.side.other(), target);
+    }
+    if (gaCounter == null) for (GamePiece p : pieces(map(MAIN)))   // the v4 player's counter, on the table (the others wait in v4's Guerrilla Action deck)
+      if (name(p).startsWith("Guerrilla Action") && !(p.getParent() instanceof VASSAL.counters.Deck) && keyNamed(p, "Roll to Defend") != null) gaCounter = p;
+    if (gaCounter == null) { as(r.side); for (Types.Face f : r.faces) rng.queue.add(face(f)); dice(r.faces.size()); checkSteered("the Guerrilla defence roll " + r.faces); return; }
+    as(r.side);
+    for (Types.Face f : r.faces) rng.queue.add(face(f));
+    if (keyNamed(gaCounter, "Roll to Defend") != null) key(gaCounter, "Roll to Defend"); else stroke(gaCounter, 82, 520);
+    waitQuiet(500);
+    checkSteered("the Guerrilla defence roll " + r.faces);
+    GamePiece still = byId(gaCounter.getId());
+    for (Side who : new Side[] { r.side, r.side.other() }) {
+      if (still == null || still.getMap() == null) break;
+      as(who); if (keyNamed(still, "Discard") != null) { key(still, "Discard"); waitQuiet(300); }
+      still = byId(gaCounter.getId());
+    }
+    as(r.side);
+    if (still != null && still.getMap() != null) gaLeft = still.getId();   // (the card cancelled: the counter goes with it, below)
+    gaCounter = null;
+  }
+  String gaLeft;
+  /** Did this side's Scout just take a Guerrilla counter in place of its two-card draw (the Spanish rule)? */
+  boolean guerrillaTaken(Side s) {
+    List<Msg> ms = g.logMsgs();
+    for (int i = ms.size() - 1; i >= 0 && i >= ms.size() - 8; i--) if (ms.get(i).key.equals("log.guerrillaGained") && ms.get(i).args.length > 0 && ms.get(i).args[0] == s) return true;
+    return false;
+  }
+  /** A Scout's Guerrilla counter (v4.2.11): the Scout's own "Spanish Army: Draw Guerilla Action Counter", which draws
+   *  one Command card (steered to UE's) and adds a counter to the side's Guerilla Action Store. */
+  void scoutGuerrilla(Side s, Card drawn, List<Tactician> tacGained) throws Exception {
+    steerDraw(Collections.singletonList(drawn.title));
+    if (!tacGained.isEmpty()) steerDraw(tacDeck, tacNames(tacGained));
+    press(handMap(s), "Spanish Army: Draw Guerilla Action Counter");   // (draws the one card, adds a counter to the store)
+    waitQuiet(1000);
+    checkSteered("the Scout's Guerrilla draw of " + v4side.get(s));
+  }
+  static AbstractButton findMatch(Container c, String re) {
+    for (Component x : c.getComponents()) {
+      if (x instanceof AbstractButton && x.isShowing()) {
+        String t = String.valueOf(((AbstractButton) x).getText()) + " " + ((AbstractButton) x).getToolTipText();
+        if (t.replaceAll("<[^>]*>", "").matches(re)) return (AbstractButton) x;
+      }
+      if (x instanceof Container) { AbstractButton b = findMatch((Container) x, re); if (b != null) return b; }
+    }
+    return null;
+  }
+  /** The buttons a map's window shows, text / tooltip, for a problem line. */
+  static String buttons(VASSAL.build.module.Map m) {
+    StringBuilder sb = new StringBuilder();
+    java.util.function.Consumer<Container>[] walk = new java.util.function.Consumer[1];
+    walk[0] = c -> { for (Component x : c.getComponents()) { if (x instanceof AbstractButton) sb.append('[').append(String.valueOf(((AbstractButton) x).getText()).replaceAll("<[^>]*>", "")).append(" / ").append(String.valueOf(((AbstractButton) x).getToolTipText()).replaceAll("<[^>]*>", "")).append("] "); if (x instanceof Container) walk[0].accept((Container) x); } };
+    if (m != null && m.getToolBar() != null) walk[0].accept(m.getToolBar());
+    return sb.toString();
+  }
   /** A unit ordered by an Epic March Move: v4.2.11 has no March Move (EpicPlay marks it). */
   void marchMark(Piece p, GamePiece v) throws Exception {}
 
@@ -1100,6 +1342,11 @@ public class V4Play {
       checkSteered("the Leader Check " + r.faces);
       return;
     }
+    if (r.title != null && r.title.key.equals("roll.motherRussia")) { mrRoll(r); return; }
+    if (r.title != null && r.title.key.equals("roll.guerrilla")) {
+      if (bridgeSide != null && r.side != bridgeSide) { gaCounter = null; return; }   // the v4 player rolls their own
+      guerrillaRoll(r); return;
+    }
     if (n < 1 || n > 16) { problem("a roll of " + n + " dice (v4 rolls 16 at most)"); return; }
     for (Types.Face f : r.faces) rng.queue.add(face(f));
     dice(n);
@@ -1157,6 +1404,59 @@ public class V4Play {
       }
       return n;
     });
+  }
+  /** The live bridge, Back: what this player keeps of the board as shown in v4, before one of the UE player's steps. */
+  Object[] snapshot() {
+    return new Object[] { new HashMap<>(shownHex), new HashMap<>(shownBlocks), new HashSet<>(shownGone), new HashSet<>(shownOrdered), new HashMap<>(theirHex), turnCard, lastAttacker };
+  }
+  /** The live bridge, Back: the UE player's step taken back in v4 (its own commands undone there): the game without it,
+   *  and the board as v4 showed it before the step. */
+  @SuppressWarnings("unchecked")
+  void restore(Object[] s, Game back) {
+    g = back;
+    shownHex.clear(); shownHex.putAll((Map<Integer, Hex>) s[0]);
+    shownBlocks.clear(); shownBlocks.putAll((Map<Integer, Integer>) s[1]);
+    shownGone.clear(); shownGone.addAll((Set<Integer>) s[2]);
+    shownOrdered.clear(); shownOrdered.addAll((Set<Integer>) s[3]);
+    theirHex.clear(); theirHex.putAll((Map<Integer, Hex>) s[4]);
+    turnCard = (Card) s[5]; lastAttacker = (Integer) s[6];
+    seen();
+  }
+  /** The live bridge: the UE player's answer to the v4 player's attack (First Strike, a square, a Tactician card), done
+   *  in v4 as far as it is this player's own: its card played and its own dice rolled (a First Strike's, a square's),
+   *  as a player answers at the table. The attack's dice are the v4 player's, rolled in v4 (before the answer or after
+   *  it): the step comes back from the room's log with them, so this player's game is left as it was. Returns the
+   *  answer as made here, with its own dice (refused: an exception). */
+  Action answerOnly(Action act) throws Exception { return answerOnly(act, null); }
+  /** The dice the last answerOnly rolled in v4 (its own side's), in order. */
+  final List<Types.Face> answerFaces = new ArrayList<>();
+  /** Tests (harness/V4Opp): a roll of the mirrored step not rolled in v4 (it was rolled there already). */
+  java.util.function.Predicate<Combat.Roll> skipRoll;
+  /** roller: whose dice are rolled in v4 (null: the side that answers). */
+  Action answerOnly(Action act, Side roller) throws Exception {
+    Game real = g; int ms = msgSeen, rs = rollSeen, st = step;
+    Game c = Game.replay(g.scenario, g.encodedHistory(), new java.security.SecureRandom());
+    Side who = c.decision() == null ? bridgeSide : c.decision().side;
+    Map<Side, List<Card>> handsBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) handsBefore.put(s, new ArrayList<>(c.hand(s)));
+    Map<Side, List<Tactician>> tacBefore = new EnumMap<>(Side.class); for (Side s : Side.values()) tacBefore.put(s, new ArrayList<>(c.tacticianHand(s)));
+    int r0 = c.rolls.size();
+    c.apply(act);
+    g = c; step = c.historySize() - 1;
+    try {
+      String r = String.valueOf(act.arg(0));
+      if (r.equals("FIRST_STRIKE") || r.equals("SQUARE")) handChanges(Collections.singletonMap(who, handsBefore.get(who)), act);
+      if (r.startsWith("TAC:")) playTacsNow(tacBefore);
+      // its own dice: the step's rolls of this side, up to the first of the other side's (the attack's own)
+      Side by = roller == null ? who : roller; answerFaces.clear();
+      for (int i = r0; i < c.rolls.size(); i++) { Combat.Roll x = c.rolls.get(i); if (x.side != by) break; roll(x); answerFaces.addAll(x.faces); }
+      waitQuiet(300);
+      // First Strike's replacement, drawn now from v4's deck as the card goes (as a v4 player does, and before the v4
+      // player's End Turn deals theirs: the order the Rules give, a replacement before the opponent's draw; the reading
+      // gives the UE game the card the log shows: the bridge test, 25 Dec 2026)
+      if (r.equals("FIRST_STRIKE")) { as(who); showHand(who); press(handMap(who), drawOneText()); waitQuiet(500); }
+    } finally { g = real; msgSeen = ms; rollSeen = rs; step = st; }
+    List<String> h = c.encodedHistory();
+    return Action.decode(h.get(h.size() - 1));
   }
   /** v4's Leader Check (its Combat Tools menu item). */
   void leaderCheck(Combat.Roll r) throws Exception { pressText("Leader Check"); }
@@ -1233,7 +1533,7 @@ public class V4Play {
    *  nation's Garrison marker from v4's Markers palette there. */
   void garrison(Piece u, Hex at) throws Exception {
     Piece gar = null;
-    for (Piece q : g.pieces()) if (!q.gone && at.equals(q.hex) && q.type != null && q.type.is(Types.Trait.GARRISON) && !v4.containsKey(q.id)) gar = q;
+    for (Piece q : g.pieces()) if (!q.gone && at.equals(q.hex) && q.type != null && q.type.is(Types.Trait.GARRISON) && (!v4.containsKey(q.id) || byId(v4.get(q.id)) == null)) gar = q;   // (a v4 marker taken back by a Back leaves its id behind)
     if (u == null || gar == null || v4.get(u.id) == null) {
       StringBuilder at2 = new StringBuilder(); for (Piece q : g.pieces()) if (at.equals(q.hex)) at2.append(" #" + q.id + (q.gone ? " gone" : "") + (q.type == null ? "" : " " + q.type.code) + (v4.containsKey(q.id) ? " mapped@" + shownHex.get(q.id) : ""));
       problem("a Garrison v4 cannot place (no unit or Garrison): unit " + (u == null ? "none" : "#" + u.id + (v4.get(u.id) == null ? " unmapped" : "")) + ", at " + at + ":" + at2);
@@ -1283,7 +1583,7 @@ public class V4Play {
     // arrivals
     for (Piece p : g.pieces()) {
       if (p.gone || p.hex == null || v4.containsKey(p.id) || theirs(p)) continue;   // the other player brings on their own
-      if (p.type != null && p.type.is(Types.Trait.GARRISON)) { if (garrisonMissed.add(p.id)) problem("no v4 Garrison marker for the " + p.label() + " at " + p.hex); continue; }
+      if (p.type != null && p.type.is(Types.Trait.GARRISON)) { if (garrisonMissed.add(p.id)) { StringBuilder had = new StringBuilder(); for (Piece q : g.pieces()) if (q.type != null && q.type.is(Types.Trait.GARRISON)) had.append(" #" + q.id + "@" + q.hex + (q.gone ? " gone" : "") + (v4.containsKey(q.id) ? " mapped@" + shownHex.get(q.id) : "")); problem("no v4 Garrison marker for the " + p.label() + " at " + p.hex + " (#" + p.id + "; Garrisons:" + had + ")"); } continue; }
       GamePiece v = arrival(p);
       if (v == null) { problem("no v4 counter for the arriving " + p.label()); continue; }
       v4.put(p.id, v.getId()); shownBlocks.put(p.id, p.blocks);
@@ -1328,7 +1628,7 @@ public class V4Play {
   Card turnCard;   // the Command card played this turn
   /** The two cards of a Scout's choice, while it is open (taken before the step that answers it). */
   List<Card> scoutPair;
-  List<Card> scoutPair() { Decision d = g.decision(); return d != null && d.kind == Decision.Kind.CHOOSE_CARD && d.cards.size() == 2 ? new ArrayList<>(d.cards) : null; }
+  List<Card> scoutPair() { Decision d = g.decision(); return d != null && d.kind == Decision.Kind.CHOOSE_CARD && d.cards.size() == 2 && !(d.msg != null && "prompt.caCopy".equals(d.msg.key)) ? new ArrayList<>(d.cards) : null; }
   static List<Card> minus(List<Card> a, List<Card> b) { List<Card> l = new ArrayList<>(a); for (Card c : b) l.remove(c); return l; }
 
   /** The turn's end: v4's End Turn buttons, drawing the cards the UE game drew (Scout: two to the table, one kept; Élan:
@@ -1339,7 +1639,9 @@ public class V4Play {
     as(s);
     showHand(s);
     String tc = turnCard == null ? "" : norm(turnCard.title);
-    if (tc.startsWith("scout") && gained.size() == 1) {
+    if (tc.startsWith("scout") && gained.size() == 1 && guerrillaTaken(s)) {
+      scoutGuerrilla(s, gained.get(0), tacGained);
+    } else if (tc.startsWith("scout") && gained.size() == 1) {
       // the two cards come from the Scout's choice itself: the discard pile can't tell them apart from the played card when
       // both are the same card (two Scout Center cards), or when the played card was discarded at an earlier step (End
       // turn (draw), boardgame pace)
@@ -1355,7 +1657,12 @@ public class V4Play {
       checkSteered("the Scout draw of " + v4side.get(s));
     } else if (tc.equals("lan") || tc.equals("elan")) {
       if (gained.size() == 1) steerDraw(names(gained)); else problem("Élan's turn end drew " + gained);
+      // (the Tactician deck: v4's Élan deals the other side's card first, then the presser's own: the card test, 29 Dec 2026)
+      for (Tactician t : tacMissing(s.other())) steerDraw(tacDeck, Collections.singletonList(t.title));
+      for (Tactician t : tacGained) steerDraw(tacDeck, Collections.singletonList(t.title));
       press(handMap(s), "Confirm Élan End Turn");
+      // (Élan reshuffles the discards into the deck as it draws: the deck grows, so the draw can't be counted; the hand says)
+      if (handIs(s)) { rng.side.clear(); rng.sideSize.clear(); }
       checkSteered("the Élan turn end of " + v4side.get(s));
     } else if (gained.size() == 1 && tacGained.size() == 1) {   // a card that draws a Tactician card: v4's own End Turn for it
       steerDraw(names(gained)); steerDraw(tacDeck, tacNames(tacGained));
@@ -1486,6 +1793,13 @@ public class V4Play {
     if (bad == 0) note("checked " + when + ": the board matches");
   }
 
+  /** Does v4's Command hand of this side hold the UE game's cards? */
+  boolean handIs(Side s) {
+    List<String> ue = new ArrayList<>(); for (String n : names(g.hand(s))) ue.add(norm(n));
+    List<String> vv = new ArrayList<>(); for (GamePiece p : pieces(handMap(s))) if (name(p).length() > 0 && p.getProperty("Command") == null && !isTactician(p)) vv.add(norm(name(p)));
+    Collections.sort(ue); Collections.sort(vv);
+    return ue.equals(vv);
+  }
   void checkHands() {
     for (Side s : Side.values()) {
       List<String> ue = new ArrayList<>(); for (String n : names(g.hand(s))) ue.add(norm(n));
@@ -1699,6 +2013,13 @@ public class V4Play {
       b.append(')');
     }
     return b.toString();
+  }
+  /** The chat's last n lines, for a problem line. */
+  String lastChat(int n) throws Exception {
+    String t = (String) onEdt(() -> { javax.swing.text.JTextComponent c = chatPane(); return c == null ? "" : c.getText(); });
+    String[] ls = t.replaceAll("(?s)<head>.*?</head>", "").replaceAll("<[^>]*>", "").replace("&#160;", " ").replace("&lt;", "<").replace("&gt;", ">").split("\n");
+    List<String> lines = new ArrayList<>(); for (String l : ls) if (!l.trim().isEmpty()) lines.add(l.trim());
+    return String.join(" | ", lines.subList(Math.max(0, lines.size() - n), lines.size()));
   }
   void chatDebug() throws Exception {
     if (!DEBUG) return;

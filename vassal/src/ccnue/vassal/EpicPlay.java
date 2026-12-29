@@ -142,10 +142,6 @@ public class EpicPlay extends V4Play {
     for (GamePiece v : pieces(map(MAIN))) if (String.valueOf(v.getProperty("BasicName")).startsWith("side ") && v4side.get(s).equals(v.getProperty("Side"))) return v;
     return null;
   }
-  void sendKey(GamePiece v, String named) throws Exception {
-    onEdt(() -> { send(v.keyEvent(VASSAL.tools.NamedKeyStroke.of(named).getKeyStroke())); return null; });
-    waitQuiet(500);
-  }
 
   /** Each side confirms its set-up on its tag (v4's "click to set up": its Guerrilla or Iron Will counters, its
    *  Tactician draw), as the players do before the deal. */
@@ -165,7 +161,7 @@ public class EpicPlay extends V4Play {
   /** A live room, before the deal: this side's pre-battle steps (Mother Russia: the roll, then its blocks, Cossacks and
    *  field works) made in Epic v4 as the UE game made them, so v4's own set-up ends and the deal can come. The room's
    *  reading takes them back from v4's log (the roll's dice are this side's own, as a player's are). */
-  void preBattle(Side s) throws Exception {
+  @Override void preBattle(Side s) throws Exception {
     confirmSetup(s);   // (Epic v4 lays the side's Mother Russia store down with its set-up: one confirmed before the other player came in may not have held)
     waitQuiet(800);
     for (Combat.Roll r : g.rolls) if (r.side == s && r.title != null && r.title.key.equals("roll.motherRussia")) motherRussia(r);
@@ -395,6 +391,23 @@ public class EpicPlay extends V4Play {
     for (int i = msgsSeen; i < msgs.size(); i++) if (msgs.get(i).key.equals("log.handsDealt")) dealt = true;   // (dealt in v4 already)
     msgsSeen = msgs.size();
   }
+  /** The live bridge, Back: the turn's cards and their end-of-turn notes as they were before the step (a step taken
+   *  back and made again would count a card's unused stars twice: the bridge test, 25 Dec 2026). */
+  @Override Object[] snapshot() {
+    Object[] b = super.snapshot();
+    Object[] e = { handCard, rackCard, played, turnBegun, scoutPlace, napScout, zoneDrawLost, handEnd, rackEnd, ueEnds == null ? null : ueEnds.clone(),
+      new ArrayList<>(starsUnusedBy), new ArrayList<>(turnStartHand), dealt };
+    return new Object[] { b, e };
+  }
+  @SuppressWarnings("unchecked")
+  @Override void restore(Object[] s, Game back) {
+    Object[] e = (Object[]) s[1];
+    handCard = (Card) e[0]; rackCard = (Card) e[1]; played = (Boolean) e[2]; turnBegun = (Boolean) e[3]; scoutPlace = (String) e[4]; napScout = (Boolean) e[5];
+    zoneDrawLost = (Integer) e[6]; handEnd = (Card) e[7]; rackEnd = (Card) e[8]; ueEnds = (Card[]) e[9];
+    starsUnusedBy.clear(); starsUnusedBy.addAll((List<Card>) e[10]); turnStartHand = new ArrayList<>((List<Card>) e[11]); dealt = (Boolean) e[12];
+    super.restore((Object[]) s[0], back);   // (its seen() counts the log lines of the game without the step)
+  }
+  @Override String drawOneText() { return "Draw Command card"; }   // (Epic v4: the hand's "Draw a Command Card")
   @Override void otherTurnOver() {
     turnCard = null; handCard = null; rackCard = null; played = false; scoutPlace = null; napScout = false; zoneDrawLost = 0; handEnd = null; rackEnd = null; ueEnds = null; starsUnusedBy.clear();
   }
@@ -793,7 +806,7 @@ public class EpicPlay extends V4Play {
     if (m.key.equals("log.motherRussiaBlock") || m.key.equals("log.motherRussiaMarker") || m.key.equals("log.motherRussiaCossack") || m.key.equals("log.motherRussiaWorks")) { mrResult(m); return; }
     if (m.key.equals("log.guerrillaPlayed") && m.args.length > 1 && m.args[0] instanceof Side) guerrillaCounter((Side) m.args[0], m.args[1]);
   }
-  GamePiece gaCounter; boolean gaStopped;
+  boolean gaStopped;   // (gaCounter: V4Play's)
   /** The counter comes from the store of the screen section where the targeted card lies (Epic v4's store plays only
    *  into its own section's card zone, "Cmd" + its section). */
   void guerrillaCounter(Side sp, Object target) throws Exception {
