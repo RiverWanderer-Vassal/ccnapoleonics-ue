@@ -1104,7 +1104,7 @@ public final class ScenarioBrowser extends JPanel {
       for (Map.Entry<String, JRadioButton> en : sideButtons.entrySet()) if (en.getValue().isSelected()) side = en.getKey();
       if (RANDOM.equals(side)) {   // drawn now, from the sides still free
         List<String> free = new ArrayList<>(); for (String sd : new String[] { FRENCH, ALLIES }) if (!taken.contains(sd)) free.add(sd);
-        side = free.isEmpty() ? OBSERVER : free.get(new java.security.SecureRandom().nextInt(free.size()));
+        side = ccue.engine.PlayFlow.randomSide(free, OBSERVER, new java.security.SecureRandom());   // core PlayFlow
       }
       String seat = seatCodes.get(Math.max(0, seatChoice.getSelectedIndex()));   // multiplayer: the seat on that side
       if ((FRENCH.equals(side) || ALLIES.equals(side)) && seatChoice.isVisible() && !"CIC".equals(seat)) side = side + seatSuffix(seat);

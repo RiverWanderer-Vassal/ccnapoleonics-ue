@@ -7396,7 +7396,7 @@ public final class BoardCanvas extends JComponent {
       still.add(id);
     }
     boolean again = h.equals(stillEnemy) && Clock.now() - stillAt < STILL_MS;
-    if (!still.isEmpty() && !again) {
+    if (ccue.engine.PlayFlow.enemyClick(still.size(), again) == ccue.engine.PlayFlow.OUTLINE) {   // core PlayFlow
       stillToMove = still; stillAt = Clock.now(); stillEnemy = h; stillTimer.restart();
       List<String> names = new ArrayList<>(); for (int id : still) names.add(I18n.piece(gm, gm.piece(id)));
       if (panel != null) panel.flash(I18n.t("ui.board.stillToMove", String.join(", ", names), I18n.t(still.size() == 1 ? "ui.board.stillHas" : "ui.board.stillHave"), I18n.piece(gm, en)));
