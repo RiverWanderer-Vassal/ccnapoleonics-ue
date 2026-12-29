@@ -2,6 +2,9 @@ Next build - Corrected 12 Days battles reach everyone
 - A 12 Days battle already downloaded is checked again once each time the module starts, and replaced when it has been
   corrected since (until now a downloaded battle was never fetched again, so players who had Lützen before 28 Dec kept
   it without its 2 Iron Will and the French Line melee rule). Games already begun keep the battle they started with.
+- Lessons: "The Spanish: Guerrilla counters" can be finished again. Its try asks you to let one French card pass and stop
+  the next, which comes after your own turn, but the try ended with your turn (vassal-module-issues #205). It now lasts
+  two of your turns, and a try with turns still to come no longer ends when your units have nothing to battle.
 
 Next build - Community battles corrected to their battle notes (new games only)
 - Iron Will as the battle notes give it: Bautzen Day 2 (BH07) and Dresden Day 2 (BH12) now have 2, Kolín Morning and

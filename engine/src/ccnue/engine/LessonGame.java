@@ -560,7 +560,8 @@ public final class LessonGame {
     if (game.phase() == Game.Phase.OVER || d == null || d.side != player || game.active() != player && otherTurnOver) return true;
     // in combat with nothing left to fire at (Mark, 20 Nov 2026, Lesson 5: a flag took the target out of range, and the try
     // could neither be met nor end): over, so Try again is offered
-    if (d.kind == Decision.Kind.COMBAT) { for (int id : d.pieces) if (!Combat.targets(game, game.piece(id)).isEmpty()) return false; return true; }
+    // (on the try's last turn: with turns still to come the player finishes combat and plays on, #205)
+    if (d.kind == Decision.Kind.COMBAT && turnsLeft <= 1) { for (int id : d.pieces) if (!Combat.targets(game, game.piece(id)).isEmpty()) return false; return true; }
     return false;
   }
   public boolean goalMet() { return lesson.tryIt != null && holds(lesson.tryIt.goal); }

@@ -71,8 +71,16 @@ do: RESPOND|GUERRILLA or RESPOND|PASS
 
 try:
 from: pre
+# two of your turns: the next French card comes after your own (vassal-module-issues #205, 0.1.522)
+turns: 2
 say: Start again, and this time let the French card pass. Then stop the next French card with a Guerrilla counter.
 goal: did RESPOND|PASS and did RESPOND|GUERRILLA
 hint: The module asks after each French card is played: press Guerrilla Action or Let it pass.
 hint: A sabre on the French die foils the Guerrilla Action, and the counter is spent.
+solve: RESPOND|PASS
+solve: PLAY_CARD|PROBE_CENTER
+solve: ORDERS_DONE
+solve: MOVES_DONE
+solve: COMBAT_DONE
+solve: RESPOND|GUERRILLA
 success: The Spanish fight on two fronts: their battle line and the guerrillas behind the French.
