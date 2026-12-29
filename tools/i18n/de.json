@@ -3942,6 +3942,8 @@
  "ui.chat.place.LEFT": "Links",
  "ui.chat.place.WINDOW": "In einem eigenen Fenster",
  "ui.chat.place.LINE": "Nur die Eingabezeile",
+ "ui.chat.menu": "Chat",
+ "ui.chat.menuTip": "Den Chat zeigen, bereit zum Tippen, wo immer er sitzt (F4)",
  "about.line": "Ein Vassal-Modul für Richard Borgs Commands & Colors: Napoleonics.",
  "start.title": "Startbildschirm",
  "start.back": "‹ Startbildschirm",

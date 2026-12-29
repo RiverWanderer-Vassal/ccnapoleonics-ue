@@ -3942,6 +3942,8 @@
  "ui.chat.place.LEFT": "Til venstre",
  "ui.chat.place.WINDOW": "I sit eget vindue",
  "ui.chat.place.LINE": "Kun skrivelinjen",
+ "ui.chat.menu": "Chat",
+ "ui.chat.menuTip": "Vis chatten, klar til at skrive, uanset hvor den sidder (F4)",
  "about.line": "Et Vassal-modul til Richard Borgs Commands & Colors: Napoleonics.",
  "start.title": "Startskærm",
  "start.back": "‹ Startskærm",

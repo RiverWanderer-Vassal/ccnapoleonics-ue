@@ -3942,6 +3942,8 @@
  "ui.chat.place.LEFT": "A sinistra",
  "ui.chat.place.WINDOW": "In una finestra propria",
  "ui.chat.place.LINE": "Solo la riga di scrittura",
+ "ui.chat.menu": "Chat",
+ "ui.chat.menuTip": "Mostra la chat, pronta per scrivere, ovunque si trovi (F4)",
  "about.line": "Un modulo Vassal per Commands & Colors: Napoleonics di Richard Borg.",
  "start.title": "Schermata iniziale",
  "start.back": "‹ Schermata iniziale",

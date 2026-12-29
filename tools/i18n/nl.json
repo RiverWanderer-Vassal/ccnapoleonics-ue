@@ -3942,6 +3942,8 @@
  "ui.chat.place.LEFT": "Links",
  "ui.chat.place.WINDOW": "In een eigen venster",
  "ui.chat.place.LINE": "Alleen de typregel",
+ "ui.chat.menu": "Chat",
+ "ui.chat.menuTip": "De chat tonen, klaar om te typen, waar hij ook staat (F4)",
  "about.line": "Een Vassal-module voor Commands & Colors: Napoleonics van Richard Borg.",
  "start.title": "Startscherm",
  "start.back": "‹ Startscherm",

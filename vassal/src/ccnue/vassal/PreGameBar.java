@@ -48,6 +48,7 @@ final class PreGameBar {
   static final java.util.Map<javax.swing.JSplitPane, Integer> dividers = new java.util.HashMap<>();
   static void set(boolean offBoard) {
     on = offBoard;
+    ccue.ui.ChatPlace.offBoard = offBoard;   // no chat here: the Window menu's Chat greyed, F4 does nothing (core v0.158.0)
     if (SwingUtilities.isEventDispatchThread()) apply(); else SwingUtilities.invokeLater(PreGameBar::apply);
   }
   /** Shows each part as the card and its own rule say; call again whenever a game part's own rule changes. */
