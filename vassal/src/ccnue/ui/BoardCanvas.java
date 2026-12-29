@@ -4491,37 +4491,17 @@ public final class BoardCanvas extends JComponent {
     double picW = w - 2 * side, picH = h - band - side;
     double x = p.getX() - w / 2, y = p.getY() - h / 2 + R * 0.04;
     base(g, u, new Point2D.Double(p.getX(), p.getY() + R * 0.02), R * 1.55, R * 1.2, d);
-    g.setColor(new Color(0, 0, 0, 90)); g.fill(new Rectangle2D.Double(x + 3, y + 3, w, h));   // lying on the table: a little shadow
-    g.setColor(nationColour(blockNation(u))); g.fill(new Rectangle2D.Double(x, y, w, h));
-    {   // the picture fills its window, cropped evenly (the stickers and the window differ a little in shape)
-      double k = Math.max(picW / im.getWidth(), picH / im.getHeight()), iw = im.getWidth() * k, ih = im.getHeight() * k;
-      Shape clip0 = g.getClip(); g.clip(new Rectangle2D.Double(x + side, y + band, picW, picH));
-      drawArt(g, im, x + side + (picW - iw) / 2, y + band + (picH - ih) / 2, iw, ih); g.setClip(clip0);
-    }
+    // the frame, the band and the picture filling its window, cropped evenly (core PieceLook.labelCounter)
+    ccue.ui.PieceLook.labelCounter(g, im, nationColour(blockNation(u)), x, y, w, h, side, band, BoardCanvas::drawArt);
     unitTop = Double.isNaN(unitTop) || y < unitTop ? y : unitTop;
     noteBox(u.id, x, y, w, h);
     paintConscript(g, u, p, null, 1, null, 1, 1);
     paintUnitMarkers(g, u, p);
     Object aa = g.getRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING);
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-    String t = v4Mnemonic(u);
-    if (t != null) {   // the tag in the top band: black capitals on white, as v4's unit_*.png
-      g.setFont(new Font("Serif", Font.BOLD, (int) Math.round(band * 1.05))); FontMetrics fm = g.getFontMetrics();
-      double tw = fm.stringWidth(t) + band * 0.3, th = band * 1.02;
-      double tx = p.getX() - tw / 2, ty = y + (band - th) / 2;
-      g.setColor(Color.WHITE); g.fill(new Rectangle2D.Double(tx, ty, tw, th));
-      g.setColor(Color.BLACK); g.drawString(t, (float) (p.getX() - fm.stringWidth(t) / 2.0), (float) (ty + th / 2 + fm.getAscent() * 0.36));
-    }
-    if (panel != null) {   // the strength: a white disc with a black ring and number, over the lower right corner (v4 str*.png)
-      // a quarter of the counter's width across, its centre just inside the corner (v4 at Rolica, Mark, 20 Nov 2026)
-      double r = w4 * 0.125, cx = x + w - w4 * 0.03, cy = y + h - w4 * 0.04;
-      g.setColor(new Color(0, 0, 0, 80)); g.fill(new Ellipse2D.Double(cx - r + 1, cy - r + 1, 2 * r, 2 * r));
-      g.setColor(Color.WHITE); g.fill(new Ellipse2D.Double(cx - r, cy - r, 2 * r, 2 * r));
-      g.setColor(Color.BLACK); g.setStroke(new BasicStroke((float) Math.max(1, r * 0.1))); g.draw(new Ellipse2D.Double(cx - r, cy - r, 2 * r, 2 * r));
-      g.setFont(new Font("Serif", Font.BOLD, (int) Math.round(r * 1.75)));
-      FontMetrics fm = g.getFontMetrics(); String sn = String.valueOf(shownBlocks(u));
-      g.drawString(sn, (float) (cx - fm.stringWidth(sn) / 2.0), (float) (cy + fm.getAscent() * 0.36));
-    }
+    ccue.ui.PieceLook.labelTag(g, v4Mnemonic(u), p.getX(), y, band);   // the tag in the top band: black capitals on white, as v4's unit_*.png
+    if (panel != null)   // the strength: a white disc, a quarter of the counter's width across, its centre just inside the lower right corner (v4 at Rolica, Mark, 20 Nov 2026)
+      ccue.ui.PieceLook.labelStrength(g, shownBlocks(u), x + w - w4 * 0.03, y + h - w4 * 0.04, w4 * 0.125);
     if (aa != null) g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, aa);
     return true;
   }
@@ -4587,71 +4567,18 @@ public final class BoardCanvas extends JComponent {
   double[] v4LeaderBox(Point2D p) { double w4 = v4W(); double lw = w4 * 0.71, lh = w4 * 0.84; return new double[] { p.getX() - lw / 2, p.getY() - lh / 2, lw, lh }; }
   boolean v5Pieces() { return ViewOptions.on(Opt.V5) && !figures() && Art.get("label_brit_LDR.png") != null; }
   double[] v5Face(double[] v) { double k = v5k(); return new double[] { v[0] * k, v[1] * k, v[2] * k }; }
-  /** v5's block: the front face at (x, y), w wide and h high, with its top and right side dep deep (shaded). */
-  static void paintV5Block(Graphics2D g, Color c, double x, double y, double w, double h, double dep) {
-    // its shadow on the table: the whole block's outline, the right-hand side face too (Mark, 20 Nov 2026: "the under
-    // block shadowing doesn't do justice to the right hand edge")
-    double so = Math.max(2, w * 0.04);
-    java.awt.geom.Path2D sh = new java.awt.geom.Path2D.Double();
-    sh.moveTo(x + so, y + so); sh.lineTo(x + dep + so, y - dep + so); sh.lineTo(x + w + dep + so, y - dep + so);
-    sh.lineTo(x + w + dep + so, y + h - dep + so); sh.lineTo(x + w + so, y + h + so); sh.lineTo(x + so, y + h + so); sh.closePath();
-    g.setColor(new Color(0, 0, 0, 90)); g.fill(sh);
-    java.awt.geom.Path2D top = new java.awt.geom.Path2D.Double();
-    top.moveTo(x, y); top.lineTo(x + dep, y - dep); top.lineTo(x + w + dep, y - dep); top.lineTo(x + w, y); top.closePath();
-    java.awt.geom.Path2D side = new java.awt.geom.Path2D.Double();
-    side.moveTo(x + w, y); side.lineTo(x + w + dep, y - dep); side.lineTo(x + w + dep, y + h - dep); side.lineTo(x + w, y + h); side.closePath();
-    g.setColor(shade(c, 1.18)); g.fill(top);
-    g.setColor(shade(c, 0.72)); g.fill(side);
-    g.setColor(c); g.fill(new Rectangle2D.Double(x, y, w, h));
-    g.setColor(shade(c, 0.5)); g.setStroke(new BasicStroke(0.8f)); g.draw(top); g.draw(side); g.draw(new Rectangle2D.Double(x, y, w, h));
-  }
-  /** c lighter (f > 1) or darker (f < 1); white stays visible as a light grey when darkened. */
-  static Color shade(Color c, double f) {
-    if (f > 1) return new Color((int) Math.min(255, c.getRed() + (255 - c.getRed()) * (f - 1)), (int) Math.min(255, c.getGreen() + (255 - c.getGreen()) * (f - 1)), (int) Math.min(255, c.getBlue() + (255 - c.getBlue()) * (f - 1)));
-    return new Color((int) (c.getRed() * f), (int) (c.getGreen() * f), (int) (c.getBlue() * f));
-  }
+  /** v5's block: the front face at (x, y), w wide and h high, with its top and right side dep deep (core PieceLook). */
+  static void paintV5Block(Graphics2D g, Color c, double x, double y, double w, double h, double dep) { ccue.ui.PieceLook.classicBlock(g, c, x, y, w, h, dep); }
+  /** c lighter (f > 1) or darker (f < 1) (core PieceLook). */
+  static Color shade(Color c, double f) { return ccue.ui.PieceLook.shade(c, f); }
   /** The bottom of the last v5 unit face drawn (where its Leader's name goes). */
   double v5Bottom = Double.NaN;
-  /** v5's strength (Reference Manual 4.9, "Show unit blocks as: icons", its default): one small black block for each,
-   *  in a column down the block's right edge, from the top. */
-  static void paintStrengthIcons(Graphics2D g, int n, double rightX, double topY, double faceH, double stdH, double dep) {
-    // centred on the block's right-hand side face, across it and along it (Mark, 20 Nov 2026: "centre on the right hand edge
-    // (vertically and horizontally). 4 blocks is a standard size that you can use for 3 and 2 blocks. 5 and 6 block
-    // indicators will be re-scaled to fit"): white-edged black blocks from the top down, the cavalry block's 4-block
-    // strip the standard (stdH), 1 to 4 at that size, 5 and more closer and smaller within the same length
-    if (n <= 0) return;
-    double slot4 = stdH * 0.21, len = slot4 * (3 + 0.74);
-    double slot = n <= 4 ? slot4 : len / (n - 1 + 0.74), bh = slot * 0.74;
-    double total = slot * (n - 1) + bh, y0 = topY + faceH / 2 - total / 2;
-    double a = dep * 0.14, b = dep * 0.86;   // on the side face, slanted with it, its middle at the face's middle
-    for (int i = 0; i < n; i++) {
-      double yy = y0 + i * slot;
-      java.awt.geom.Path2D q = new java.awt.geom.Path2D.Double();
-      q.moveTo(rightX + a, yy - a); q.lineTo(rightX + b, yy - b); q.lineTo(rightX + b, yy - b + bh); q.lineTo(rightX + a, yy - a + bh); q.closePath();
-      g.setColor(new Color(15, 15, 15)); g.fill(q);
-      g.setColor(Color.WHITE); g.setStroke(new BasicStroke((float) Math.max(0.8, dep * 0.1))); g.draw(q);
-    }
-  }
-  /** v5's Leader name: white italics on a blue label, centred under the block (Rolica, v5.1). */
-  static void paintV5Name(Graphics2D g, String nm, double cx, double top, double size) {
-    g.setFont(new Font("SansSerif", Font.ITALIC, (int) Math.round(size)));
-    FontMetrics fm = g.getFontMetrics(); double w = fm.stringWidth(nm) + size * 0.6, h = fm.getAscent() + fm.getDescent() * 0.6;
-    g.setColor(new Color(58, 120, 205, 225)); g.fill(new java.awt.geom.RoundRectangle2D.Double(cx - w / 2, top, w, h, 5, 5));
-    g.setColor(Color.WHITE); g.drawString(nm, (float) (cx - fm.stringWidth(nm) / 2.0), (float) (top + fm.getAscent() * 0.98));
-  }
-  /** The strength as v4 and v5 show it: a white disc with a black ring and number, centred near (cx, cy). */
-  static void paintStrengthDisc(Graphics2D g, int n, double cornerX, double cornerY, double r) {
-    double cx = cornerX - r * 0.45, cy = cornerY - r * 0.35;
-    Object aa = g.getRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING);
-    g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-    g.setColor(new Color(0, 0, 0, 80)); g.fill(new Ellipse2D.Double(cx - r + 1.5, cy - r + 1.5, 2 * r, 2 * r));
-    g.setColor(Color.WHITE); g.fill(new Ellipse2D.Double(cx - r, cy - r, 2 * r, 2 * r));
-    g.setColor(Color.BLACK); g.setStroke(new BasicStroke((float) Math.max(1.2, r * 0.12))); g.draw(new Ellipse2D.Double(cx - r, cy - r, 2 * r, 2 * r));
-    g.setFont(new Font("Serif", Font.BOLD, (int) Math.round(r * 1.55)));
-    FontMetrics fm = g.getFontMetrics(); String sn = String.valueOf(n);
-    g.drawString(sn, (float) (cx - fm.stringWidth(sn) / 2.0), (float) (cy + fm.getAscent() * 0.36));
-    if (aa != null) g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, aa);
-  }
+  /** v5's strength icons (core PieceLook.strengthIcons). */
+  static void paintStrengthIcons(Graphics2D g, int n, double rightX, double topY, double faceH, double stdH, double dep) { ccue.ui.PieceLook.strengthIcons(g, n, rightX, topY, faceH, stdH, dep); }
+  /** v5's Leader name (core PieceLook.classicName). */
+  static void paintV5Name(Graphics2D g, String nm, double cx, double top, double size) { ccue.ui.PieceLook.classicName(g, nm, cx, top, size); }
+  /** The strength as v4 and v5 show it (core PieceLook.strengthDisc). */
+  static void paintStrengthDisc(Graphics2D g, int n, double cornerX, double cornerY, double r) { ccue.ui.PieceLook.strengthDisc(g, n, cornerX, cornerY, r); }
   /** The nation's colour on its v4 counters (the frame of fre_LN.png and the rest). */
   static Color nationColour(Nation n) {
     switch (n) {
