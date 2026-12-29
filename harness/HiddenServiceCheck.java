@@ -46,7 +46,7 @@ public final class HiddenServiceCheck {
       try {
         hidden.attach(game, cards, asks); HiddenHands.prepare(game, a);
         Game c = game.quickCopy();
-        if (c != null) { try { c.applyRecorded(Action.decode(a.encode())); } catch (HiddenHands.Need n) { throw n; } catch (RuntimeException e) { } }
+        if (c != null) { Action t = Action.decode(a.encode()); try { c.applyRecorded(t); } catch (HiddenHands.Need n) { if (a.seed() == null && t.seed() != null) a.withSeed('L', t.seed(), null); throw n; /* the dice this need was found with stay */ } catch (RuntimeException e) { } }
         game.apply(a);
       } catch (HiddenHands.Need n) { if (Boolean.getBoolean("trace")) System.out.println("  need " + a.type + " " + n.getMessage() + " parts " + a.hiddenDeals().size() + "/" + a.hiddenReveals().size() + "/" + a.hiddenHandOvers((char) 72).size() + " T " + a.hiddenDeals((char) 84).size()); hidden.resolve(game, a, n, () -> act(a), e -> { trouble = a.type + ": " + e; waiting = false; }); return; }
       catch (RuntimeException e) { waiting = false; refused = String.valueOf(e.getMessage()); return; }

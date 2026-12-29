@@ -4858,7 +4858,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       HiddenHands.prepare(game, a);
       try {
         Game c = game.quickCopy();   // what the action needs, found on a quick copy where there is one (no replay of the real game)
-        if (c != null) { try { c.applyRecorded(Action.decode(a.encode())); } catch (HiddenHands.Need n) { throw n; } catch (RuntimeException e) { /* the real game decides */ } }
+        if (c != null) { Action t = Action.decode(a.encode()); try { c.applyRecorded(t); } catch (HiddenHands.Need n) { if (a.seed() == null && t.seed() != null) a.withSeed('L', t.seed(), null); throw n; /* the dice this need was found with stay */ } catch (RuntimeException e) { /* the real game decides */ } }
         game.apply(a);
       }
       catch (HiddenHands.Need n) { hidden.resolve(game, a, n, () -> { try { actLocal(a); } catch (IllegalArgumentException ex) { refusedLater(ex); } }, ex -> panelFlash(I18n.t("ui.hidden.serviceDown", FairPlayRefusals.why(ex)))); return; }

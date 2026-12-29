@@ -209,7 +209,7 @@ public final class HiddenHands {
 
     /** Cards of the other side this action shows, by seat, and how many of each that seat held as it began: a rule must
      *  take them (end). Otherwise a player's changed module could ask the service for the opponent's cards. */
-    private transient Map<String, List<E>> others = new TreeMap<>(); private transient Map<String, Integer> heldBefore = new HashMap<>();
+    transient Map<String, List<E>> others = new TreeMap<>(); private transient Map<String, Integer> heldBefore = new HashMap<>();
     abstract int heldCount(Game g, String seat, E c);
     void begin(Game g, Action a, Side actor) {
       others = new TreeMap<>(); heldBefore = new HashMap<>();
@@ -407,6 +407,13 @@ public final class HiddenHands {
   Tactician drawTac(Game g, Side s, String sub, int want) { return tac.draw(seatOf(g, s, sub), want); }
   void reshuffle(Game g) { cmd.reshuffle(g); }
   void reshuffleTac(Game g) { tac.reshuffle(g); }
+  /** A rule shows the other side these Command cards of a hand: those still hidden are asked for, face up. */
+  void showHand(List<Card> hand, String why) {
+    List<Integer> ks = new ArrayList<>(); List<String> who = new ArrayList<>();
+    for (Card c : hand) if (c.isHidden()) { int k = cmd.live.get(c); ks.add(k); who.add(cmd.holderOf(k)); }
+    if (!ks.isEmpty()) throw new NeedReveal('H', ks, who, why);
+    if (cmd.others != null) for (List<Card> l : cmd.others.values()) l.removeAll(hand);   // (this rule is what shows them: end)
+  }
   /** After the rules: every deal used, and every hidden card still in one of its owner's private places. */
   void end(Game g) { cmd.end(g); if (tac != null) tac.end(g); cmd.done(); if (tac != null) tac.done(); }
 
