@@ -1221,8 +1221,11 @@ public final class Combat {
             int free0 = Math.min(maxIgnore(g, u), flags);
             int[] cost = new int[1]; if (free0 > 0) bestRoutes(g, u, retreatHexes(u, flags), cost);
             if (free0 > 0 && cost[0] > 0 && g.option(Game.FEWEST_IGNORE)) free0 = fewestIgnore(g, u, flags, free0);   // only as many as save blocks
+            // FEWEST_IGNORE: any more it could ignore (free flags beyond those, Iron Will) is voluntary, so it is asked, with
+            // these as the least (Mark, 29 Dec 2026: "beyond that, any ignoring is voluntary"); nothing more: no question
+            boolean more = g.option(Game.FEWEST_IGNORE) && m > free0;
             if (free0 > 0 && cost[0] > 0) {
-              if (!htl && !htlPause && !(saves && by != null && by != u.side && (htlPublic(g, u) || htlCoup(g, u) != null))) {
+              if (!more && !htl && !htlPause && !(saves && by != null && by != u.side && (htlPublic(g, u) || htlCoup(g, u) != null))) {
                 ignored = free0; g.log("log.ignoresFlags", Msg.p(u), free0); left = retreatHexes(u, flags - free0); blockedAuto = true;
               } else mustIgnore = free0;
             }
