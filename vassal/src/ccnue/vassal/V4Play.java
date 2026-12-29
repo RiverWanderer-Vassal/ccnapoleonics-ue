@@ -929,7 +929,9 @@ public class V4Play {
       // Mark's MD15 v BernaBot 47b83f, step 170, left the French Assault Right Flank on v4's Square Track)
       if ((act.type == Action.Type.MOVE || act.type == Action.Type.ORDER) && "unsquare".equals(act.arg(1)) && v4.containsKey(act.intArg(0))) {
         Piece u = null; for (Piece p : g.pieces()) if (p.id == act.intArg(0)) u = p;
-        as(u.side); key(byId(v4.get(u.id)), "UnSquare");
+        as(u.side); GamePiece vp = byId(v4.get(u.id));
+        if (vp != null && keyNamed(vp, "UnSquare") == null) sendKey(vp, "UnsquarePhase1");   // (Epic v4: no menu command, the named key of its UnSquare sequence; the Epic card test, 29 Dec 2026)
+        else key(vp, "UnSquare");
       }
       // 3. an attack: the Attacker and Target counters
       if (act.type == Action.Type.ATTACK || act.type == Action.Type.BONUS_ATTACK) markers(actor, act);
@@ -1657,11 +1659,11 @@ public class V4Play {
       checkSteered("the Scout draw of " + v4side.get(s));
     } else if (tc.equals("lan") || tc.equals("elan")) {
       if (gained.size() == 1) steerDraw(names(gained)); else problem("Élan's turn end drew " + gained);
-      // (the Tactician deck: v4's Élan deals the Allies card first, then the French one, whoever presses: the card test,
-      // 29 Dec 2026)
+      // (the Tactician deck: v4's Élan macro deals the presser's own card first, then the other side's: "Elan...as French"
+      // drawMyFrench, dealToAllies; the card test, 29 Dec 2026)
       // (as one stream: Élan's reshuffle of the Tactician discards comes between the button and its draws)
       List<String> elanTac = new ArrayList<>();
-      for (Side x : new Side[] { allies(), allies().other() }) for (Tactician t : x == s ? tacGained : tacMissing(x)) elanTac.add(t.title);
+      for (Side x : new Side[] { s, s.other() }) for (Tactician t : x == s ? tacGained : tacMissing(x)) elanTac.add(t.title);
       if (!elanTac.isEmpty()) steerStream(tacDeck, elanTac);
       press(handMap(s), "Confirm Élan End Turn");
       // (Élan reshuffles the discards into the deck as it draws: the deck grows, so the draw can't be counted; the hand says)
