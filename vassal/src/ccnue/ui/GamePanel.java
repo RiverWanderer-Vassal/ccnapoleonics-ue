@@ -3035,10 +3035,9 @@ public final class GamePanel extends JPanel {
   void battlefieldKey() { if (!BattlefieldWindow.allowed()) return; Window w = SwingUtilities.getWindowAncestor(this); if (BattlefieldWindow.isOpen()) BattlefieldWindow.swap(w); else battleWin.toggle(); }
   /** F9 in the v4 profile (v4's in-game player aid scope): the hover aid full, then name and strength only, then off. */
   void hoverAidKey() {
-    boolean full = ViewOptions.on(ViewOptions.Opt.TOOLTIPS) && !ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL), min = ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL);
-    if (full) { ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, true); ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, false); note(I18n.t("ui.v4keys.hoverMin")); }
-    else if (min) { ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, false); ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, false); note(I18n.t("ui.v4keys.hoverOff")); }
-    else { ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, false); ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, true); note(I18n.t("ui.v4keys.hoverFull")); }
+    ccue.ui.HoverLevel h = ccue.ui.HoverLevel.of(ViewOptions.on(ViewOptions.Opt.TOOLTIPS), ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL)).next();   // core HoverLevel: Full, Summary, None
+    ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, h.summary()); ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, h.full());
+    note(I18n.t(h == ccue.ui.HoverLevel.SUMMARY ? "ui.v4keys.hoverMin" : h == ccue.ui.HoverLevel.NONE ? "ui.v4keys.hoverOff" : "ui.v4keys.hoverFull"));
     board.repaint();
   }
   /** F10 in the v4 profile (v4's lost blocks): the blocks and Leaders each side has lost so far, on the prompt strip. */
@@ -4536,11 +4535,9 @@ public final class GamePanel extends JPanel {
         room -= chipW + (chip == null ? 0 : 8);
         java.util.function.ToIntFunction<Object[]> w = it -> isz + 3 + gr.getFontMetrics(cntF).stringWidth(String.valueOf(it[2])) + 7;
         int total = 0; for (Object[] it : items) total += w.applyAsInt(it);
-        if (total > room) {   // not all fit: the scoring ones first, then the others while there is room, in scenario order
-          List<Object[]> keep = new ArrayList<>(); int used = 0;
-          for (boolean pass : new boolean[] { true, false }) for (Object[] it : items) if ((Boolean) it[3] == pass && used + w.applyAsInt(it) <= room) { keep.add(it); used += w.applyAsInt(it); }
-          List<Object[]> ordered = new ArrayList<>(); for (Object[] it : items) if (keep.contains(it)) ordered.add(it);
-          items = ordered; total = used;
+        if (total > room) {   // not all fit: the scoring ones first, then the others while there is room, in scenario order (core ObjectiveIcons.fit)
+          items = ccue.ui.ObjectiveIcons.fit(items, w, it -> (Boolean) it[3], room);
+          total = 0; for (Object[] it : items) total += w.applyAsInt(it);
         }
         int ox = mirror ? ox0 - total - (chip == null ? 0 : chipW + 8) : ox0;
         // the victory block on a dark panel, as in the videos (#101216 at 88%), so the side-coloured hexes stand out
@@ -4568,12 +4565,11 @@ public final class GamePanel extends JPanel {
           boolean temp = false; for (Scenario.Objective o : os) if (!o.permanent) temp = true;
           Scenario.Objective o0 = os.get(0);
           boolean onlyWin = true; for (Scenario.Objective o : os) if (!o.win) { onlyWin = false; o0 = o; }
-          String tag = onlyWin ? "WIN" : Game.perHexObjective(o0) ? String.valueOf(hx.size()) : o0.kind.equals("group") && o0.need == hx.size() && hx.size() > 1 ? "ALL " + hx.size() : null;
+          String tag = ccue.ui.ObjectiveIcons.tag(onlyWin, Game.perHexObjective(o0), o0.kind.equals("group") && o0.need == hx.size(), hx.size());
           ObjIcon.paint(gr, ox, oy, isz, board.objectiveTile(hx.get(0)), scoring ? board.sideColor(s) : new Color(120, 120, 120), temp, tag, live ? 1f : 0.45f);
           objAt.add(new Rectangle(ox - 2, 0, w.applyAsInt(it), getHeight())); objHexes.add(hx);
           { String place = board.hoverPlace(hx.get(0));   // one short line: where it is and what it gives now
-            tip(new Rectangle(ox - 2, 0, w.applyAsInt(it), getHeight()), (place != null ? "<b>" + esc(place) + "</b>: " : "")
-              + I18n.t(win ? "ui.panel.objTipWin" : temp ? "ui.panel.objTipTemp" : "ui.panel.objTipPerm") + (win ? "" : " — " + I18n.t("ui.panel.objNow", n))); }
+            tip(new Rectangle(ox - 2, 0, w.applyAsInt(it), getHeight()), ccue.ui.ObjectiveIcons.tip(place != null ? esc(place) : null, win, temp, n, k -> I18n.t(k), k -> I18n.t("ui.panel.objNow", k))); }
           gr.setFont(cntF);
           gr.setColor(scoring ? ObjIcon.tint(board.sideColor(s)) : new Color(0xc8c8c8));
           gr.drawString(String.valueOf(n), ox + isz + 3, oy + isz / 2 + gr.getFontMetrics().getAscent() / 2 - 2);
