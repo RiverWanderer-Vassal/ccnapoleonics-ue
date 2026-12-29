@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "je hebt de kamer verlaten",
  "ui.offer.joinHere": "Spellen van UE-spelers staan onder Deelnemen aan een open spel",
  "ui.diceTray.title": "Dobbelbak",
- "ui.diceTray.none": "Nog niet gegooid. De volgende worp verschijnt hier en blijft tot de worp daarna."
+ "ui.diceTray.none": "Nog niet gegooid. De volgende worp verschijnt hier en blijft tot de worp daarna.",
+ "ui.aidview.out": "Uitzoomen",
+ "ui.aidview.in": "Inzoomen",
+ "ui.aidview.whole": "Heel blad",
+ "ui.aidview.width": "Volle breedte",
+ "ui.aidview.hint": "Scrollwiel zoomt bij de aanwijzer, slepen verschuift, dubbelklik toont het hele blad."
 }

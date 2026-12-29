@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "you left the room",
  "ui.offer.joinHere": "UE players' games are in Join an open game",
  "ui.diceTray.title": "Dice tray",
- "ui.diceTray.none": "No dice rolled yet. The next roll shows here, and stays until the one after."
+ "ui.diceTray.none": "No dice rolled yet. The next roll shows here, and stays until the one after.",
+ "ui.aidview.out": "Zoom out",
+ "ui.aidview.in": "Zoom in",
+ "ui.aidview.whole": "Whole sheet",
+ "ui.aidview.width": "Full width",
+ "ui.aidview.hint": "Wheel to zoom at the pointer, drag to move, double-click for the whole sheet."
 }

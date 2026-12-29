@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "ルームを出ました",
  "ui.offer.joinHere": "UE プレイヤーのゲームは「開いているゲームに参加」にあります",
  "ui.diceTray.title": "ダイストレイ",
- "ui.diceTray.none": "まだダイスは振られていません。次のダイスロールがここに表示され、その次まで残ります。"
+ "ui.diceTray.none": "まだダイスは振られていません。次のダイスロールがここに表示され、その次まで残ります。",
+ "ui.aidview.out": "縮小",
+ "ui.aidview.in": "拡大",
+ "ui.aidview.whole": "シート全体",
+ "ui.aidview.width": "幅に合わせる",
+ "ui.aidview.hint": "ホイールでポインター位置を拡大縮小、ドラッグで移動、ダブルクリックでシート全体を表示。"
 }

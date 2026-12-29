@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "vous avez quitté la salle",
  "ui.offer.joinHere": "Les parties des joueurs UE sont dans Rejoindre une partie ouverte",
  "ui.diceTray.title": "Piste de dés",
- "ui.diceTray.none": "Aucun dé lancé pour l'instant. Le prochain jet s'affiche ici et y reste jusqu'au suivant."
+ "ui.diceTray.none": "Aucun dé lancé pour l'instant. Le prochain jet s'affiche ici et y reste jusqu'au suivant.",
+ "ui.aidview.out": "Zoom arrière",
+ "ui.aidview.in": "Zoom avant",
+ "ui.aidview.whole": "Feuille entière",
+ "ui.aidview.width": "Pleine largeur",
+ "ui.aidview.hint": "Molette pour zoomer sous le pointeur, glisser pour déplacer, double-clic pour la feuille entière."
 }

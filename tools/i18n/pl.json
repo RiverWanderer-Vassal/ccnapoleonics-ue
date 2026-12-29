@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "opuszczono pokój",
  "ui.offer.joinHere": "Gry graczy UE są w Dołącz do otwartej gry",
  "ui.diceTray.title": "Tacka na kości",
- "ui.diceTray.none": "Jeszcze nie rzucono kośćmi. Następny rzut pojawi się tutaj i zostanie do kolejnego."
+ "ui.diceTray.none": "Jeszcze nie rzucono kośćmi. Następny rzut pojawi się tutaj i zostanie do kolejnego.",
+ "ui.aidview.out": "Pomniejsz",
+ "ui.aidview.in": "Powiększ",
+ "ui.aidview.whole": "Cały arkusz",
+ "ui.aidview.width": "Pełna szerokość",
+ "ui.aidview.hint": "Kółko powiększa pod wskaźnikiem, przeciągnij, aby przesunąć, dwuklik pokazuje cały arkusz."
 }

@@ -4930,5 +4930,10 @@
  "ui.offer.leftRoom": "hai lasciato la stanza",
  "ui.offer.joinHere": "Le partite dei giocatori UE sono in Unisciti a una partita aperta",
  "ui.diceTray.title": "Vassoio dei dadi",
- "ui.diceTray.none": "Nessun dado ancora tirato. Il prossimo tiro compare qui e resta fino a quello dopo."
+ "ui.diceTray.none": "Nessun dado ancora tirato. Il prossimo tiro compare qui e resta fino a quello dopo.",
+ "ui.aidview.out": "Riduci",
+ "ui.aidview.in": "Ingrandisci",
+ "ui.aidview.whole": "Foglio intero",
+ "ui.aidview.width": "Larghezza piena",
+ "ui.aidview.hint": "Rotellina per ingrandire sul puntatore, trascina per spostare, doppio clic per il foglio intero."
 }
