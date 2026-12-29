@@ -1,3 +1,10 @@
+Next build - Movement trails hex by hex
+- The trail shown when you point at a unit that has moved (a dotted line from the hex it started the turn on) and the
+  movement arrows now follow the way the unit actually went, hex by hex, the same legal route its move was walked along,
+  then on along any retreat. Until now both were one straight line from start to end, so a cavalry unit that rode
+  three hexes round its own artillery looked as if it had gone two straight through it (vassal-module-issues #206). The arrow
+  to a move not yet sent (with move animation off) follows the route too.
+
 Next build - Corrected 12 Days battles reach everyone
 - A 12 Days battle already downloaded is checked again once each time the module starts, and replaced when it has been
   corrected since (until now a downloaded battle was never fetched again, so players who had Lützen before 28 Dec kept
