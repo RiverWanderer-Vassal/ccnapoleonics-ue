@@ -3854,93 +3854,46 @@ public final class GamePanel extends JPanel {
     if (g.battalionMassFree(s) >= 0) l.add(new Count("BM", g.battalionMassFree(s), I18n.t("ui.panel.cnt.bm", g.battalionMassFree(s))));
     return l;
   }
-  static Font countFont(boolean compact) { return new Font("SansSerif", Font.BOLD, compact ? 10 : 12); }
-  static int iconW(Count k, boolean compact) { boolean card = k.kind.equals("CMD") || k.kind.equals("TAC"); return card ? (compact ? 9 : 11) : counterArt(k) != null ? (compact ? 13 : 15) : (compact ? 11 : 13); }
+  static Font countFont(boolean compact) { return ccue.ui.CountIcons.countFont(compact); }
+  static int iconW(Count k, boolean compact) { return ccue.ui.CountIcons.iconW(core(k), compact); }
   /** The game's own counter (Mark, 19 Nov 2026: "use the games counter image for an icon"), from tools/make_counter_icons.py;
    *  null when the art is missing (the drawn shield, dagger and blocks then). */
   static BufferedImage counterArt(Count k) {
     switch (k.kind) { case "IW": case "GU": case "BM": return Art.get("counter_" + k.kind + ".png"); default: return null; }
   }
-  /** The counter at twice the icon's size, area-averaged once (a 92 px counter drawn straight at 15 px shimmers). */
-  static final Map<String, BufferedImage> COUNTER_ICONS = new java.util.concurrent.ConcurrentHashMap<>();
-  static BufferedImage counterIcon(Count k, int size) {
-    BufferedImage src = counterArt(k); if (src == null) return null;
-    return COUNTER_ICONS.computeIfAbsent(k.kind + size, key -> {
-      java.awt.Image sc = src.getScaledInstance(size * 2, size * 2, java.awt.Image.SCALE_AREA_AVERAGING);
-      BufferedImage out = new BufferedImage(size * 2, size * 2, BufferedImage.TYPE_INT_ARGB);
-      Graphics2D g2 = out.createGraphics(); g2.drawImage(sc, 0, 0, null); g2.dispose(); return out;
-    });
-  }
+  /** The counter at twice the icon's size, area-averaged once (core CountIcons). */
+  static BufferedImage counterIcon(Count k, int size) { return ccue.ui.CountIcons.icon(k.kind, counterArt(k), size); }
   /** The seat tag's type (the counts' type, lighter and smaller). */
-  static Font tagFont(boolean compact) { return new Font("SansSerif", Font.BOLD, compact ? 9 : 11); }
-  /** The width of k's seat tag where it starts a seat's group (after prev), else 0. */
-  static int tagW(FontMetrics tfm, Count k, Count prev) {
-    if (k.seat == null || (prev != null && k.seat.equals(prev.seat))) return 0;
-    return tfm.stringWidth(seatTag(k.seat)) + 3;
+  static Font tagFont(boolean compact) { return ccue.ui.CountIcons.tagFont(compact); }
+  /** A count as core draws it (core CountIcons, standard "Side bar counts as icons"): card backs for the hands, the
+   *  counters' own art, else the drawn shield, dagger and blocks. */
+  static ccue.ui.CountIcons.Count core(Count k) {
+    boolean card = k.kind.equals("CMD") || k.kind.equals("TAC");
+    BufferedImage art = card ? (k.kind.equals("CMD") ? CardFaces.back() : CardFaces.tacticianBack()) : counterArt(k);
+    ccue.ui.CountIcons.Drawn drawn = k.kind.equals("IW") ? GamePanel::paintShield : (q, x, top, iw, ih, compact) -> paintCountShape(q, k.kind, x, top, iw, ih, compact);
+    return new ccue.ui.CountIcons.Count(k.kind, k.n, k.words, card, art, drawn, k.seat, k.seat == null ? null : seatTag(k.seat));
   }
-  static int countsWidth(Graphics2D gr, List<Count> l, boolean compact) {
-    int w = 0; FontMetrics fm = gr.getFontMetrics(countFont(compact)), tfm = gr.getFontMetrics(tagFont(compact)); Count prev = null;
-    for (Count k : l) {
-      int tw = tagW(tfm, k, prev);
-      w += (w > 0 ? (compact ? 6 : 8) + (tw > 0 && prev != null ? (compact ? 4 : 6) : 0) : 0) + tw + iconW(k, compact) + 3 + fm.stringWidth(String.valueOf(k.n));
-      prev = k;
-    }
-    return w;
+  static List<ccue.ui.CountIcons.Count> core(List<Count> l) { List<ccue.ui.CountIcons.Count> out = new ArrayList<>(); for (Count k : l) out.add(core(k)); return out; }
+  /** Iron Will without its art: a shield. */
+  static void paintShield(Graphics2D q, int x, int top, int iw, int ih, boolean compact) {
+    java.awt.geom.Path2D p = new java.awt.geom.Path2D.Float(); p.moveTo(x, top + 1); p.lineTo(x + iw, top + 1); p.lineTo(x + iw, top + ih * 0.45); p.quadTo(x + iw, top + ih * 0.85, x + iw / 2.0, top + ih); p.quadTo(x, top + ih * 0.85, x, top + ih * 0.45); p.closePath();
+    q.setColor(new Color(150, 160, 175)); q.fill(p); q.setColor(new Color(240, 240, 245)); q.draw(p);
   }
+  static int countsWidth(Graphics2D gr, List<Count> l, boolean compact) { return ccue.ui.CountIcons.width(gr, core(l), compact); }
   /** The icons from x along the text's baseline; each one's hover in words through tip. Returns the width used. */
   static int paintCounts(Graphics2D gr, List<Count> l, int x, int baseY, boolean compact, java.util.function.BiConsumer<Rectangle, String> tip) {
-    Font f = countFont(compact); FontMetrics fm = gr.getFontMetrics(f);
-    int ih = compact ? 13 : 15, x0 = x; FontMetrics tfm = gr.getFontMetrics(tagFont(compact)); Count prev = null;
-    for (Count k : l) {
-      int tw = tagW(tfm, k, prev);
-      if (x > x0) x += (compact ? 6 : 8) + (tw > 0 && prev != null ? (compact ? 4 : 6) : 0);   // a little more between seats
-      prev = k;
-      if (tw > 0) {   // the seat's tag, then its hands
-        gr.setFont(tagFont(compact)); gr.setColor(new Color(255, 230, 160)); gr.drawString(seatTag(k.seat), x, baseY);
-        if (tip != null) tip.accept(new Rectangle(x - 2, baseY - ih, tw, ih + 4), "<b>" + esc(I18n.t("seat." + k.seat)) + "</b>");
-        x += tw;
+    return ccue.ui.CountIcons.paint(gr, core(l), x, baseY, compact, tip == null ? null : (r, k) -> {
+      if (k.kind == null) { tip.accept(r, "<b>" + esc(I18n.t("seat." + k.seat)) + "</b>"); return; }   // a seat's tag
+      // the item alone (Mark, 19 Nov 2026): its picture, large (the counter, or the card's back), and its count
+      BufferedImage art = k.art;
+      if (k.card) {   // a small card back (the deck in play: the GMT back in a GMT-deck game), the words to its right
+        String pic = art == null ? "" : AidIcons.counter("count_" + k.kind + (k.kind.equals("CMD") && CardFaces.gmtBack() ? "_gmt" : ""), art, 42);
+        tip.accept(r, "<table cellpadding=0 cellspacing=0><tr><td valign=middle>" + pic + "</td><td valign=middle>&nbsp;&nbsp;<b>" + esc(k.words) + "</b></td></tr></table>");
+      } else {
+        String pic = art == null ? "" : AidIcons.counter("count_" + k.kind, art, 160) + "<br>";
+        tip.accept(r, pic + "<b>" + esc(k.words) + "</b>");
       }
-      int iw = iconW(k, compact), top = baseY - ih + 2;
-      Graphics2D q = (Graphics2D) gr.create(); q.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-      q.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-      switch (k.kind) {
-        case "CMD": case "TAC": {
-          BufferedImage back = k.kind.equals("CMD") ? CardFaces.back() : CardFaces.tacticianBack();
-          if (back != null) q.drawImage(back, x, top, iw, ih, null); else { q.setColor(new Color(40, 60, 120)); q.fillRect(x, top, iw, ih); }
-          // no light rim (Mark, 20 Nov 2026: "I don't under why these icons have a border... please conform"): a hairline in the card's own dark edge
-          q.setColor(new Color(0, 0, 0, 90)); q.drawRect(x, top, iw - 1, ih - 1);
-          break;
-        }
-        case "IW": case "GU": case "BM":
-          if (counterArt(k) != null) { q.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY); q.drawImage(counterIcon(k, ih), x, top, iw, ih, null); break; }
-          if (!k.kind.equals("IW")) { paintCountShape(q, k.kind, x, top, iw, ih, compact); break; }
-          // fall through: the shield
-        case "IW_SHAPE": {   // a shield
-          java.awt.geom.Path2D p = new java.awt.geom.Path2D.Float(); p.moveTo(x, top + 1); p.lineTo(x + iw, top + 1); p.lineTo(x + iw, top + ih * 0.45); p.quadTo(x + iw, top + ih * 0.85, x + iw / 2.0, top + ih); p.quadTo(x, top + ih * 0.85, x, top + ih * 0.45); p.closePath();
-          q.setColor(new Color(150, 160, 175)); q.fill(p); q.setColor(new Color(240, 240, 245)); q.draw(p);
-          break;
-        }
-        default: paintCountShape(q, k.kind, x, top, iw, ih, compact);
-      }
-      q.dispose();
-      String n = String.valueOf(k.n);
-      gr.setFont(f); gr.setColor(Color.WHITE); gr.drawString(n, x + iw + 3, baseY);
-      int w = iw + 3 + fm.stringWidth(n);
-      if (tip != null) {   // the item alone (Mark, 19 Nov 2026): its picture, large (the counter, or the card's back), and its count
-        BufferedImage art = counterArt(k);
-        if (art == null && (k.kind.equals("CMD") || k.kind.equals("TAC"))) art = k.kind.equals("CMD") ? CardFaces.back() : CardFaces.tacticianBack();
-        boolean card = k.kind.equals("CMD") || k.kind.equals("TAC");
-        if (card) {   // a small card back (the deck in play: the GMT back in a GMT-deck game), the words to its right
-          String pic = art == null ? "" : AidIcons.counter("count_" + k.kind + (k.kind.equals("CMD") && CardFaces.gmtBack() ? "_gmt" : ""), art, 42);
-          tip.accept(new Rectangle(x - 2, top - 2, w + 4, ih + 4), "<table cellpadding=0 cellspacing=0><tr><td valign=middle>" + pic + "</td><td valign=middle>&nbsp;&nbsp;<b>" + esc(k.words) + "</b></td></tr></table>");
-        } else {
-          String pic = art == null ? "" : AidIcons.counter("count_" + k.kind, art, 160) + "<br>";
-          tip.accept(new Rectangle(x - 2, top - 2, w + 4, ih + 4), pic + "<b>" + esc(k.words) + "</b>");
-        }
-      }
-      x += w;
-    }
-    return x - x0;
+    });
   }
   /** The drawn icons, where the counter art is missing: Guerrilla a dagger, Battalion Mass three blocks in a column. */
   static void paintCountShape(Graphics2D q, String kind, int x, int top, int iw, int ih, boolean compact) {
