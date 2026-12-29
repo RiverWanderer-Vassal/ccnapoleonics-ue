@@ -59,6 +59,7 @@ final class Versions {
     OPTION.put("SCEN_1201", "0.1.290");      // every Leader of Honor a scenario's rules name (honor lines)
     OPTION.put("SCEN_1214", "0.1.385");      // Victory Banner objectives on each scenario's own terms (VB_FORMAL option)
     OPTION.put("SCEN_1228", "0.1.523");      // battle-notes corrections: Iron Will and Mother Russia counts, BH14 and BH15 set-ups
+    OPTION.put("SCEN_1229", "0.1.523");      // Crossing the Douro's Oporto on both its hexes; no formal-definitions option in Community battles
     OPTION.put("GU_ORDERS_ONLY", "0.1.395");    // a stopped card: no orders or Corps Command Stars, end-of-turn draws as normal (Borg)
     OPTION.put("GU_FIRST", "0.1.397");          // Epic: the Guerrilla Action asked once, before any card is ordered
     OPTION.put("EPIC_ONEPASS", "0.1.397");      // Epic: section chosen on the card as played, Courier Rack card first or second

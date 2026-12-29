@@ -855,6 +855,14 @@ public final class Scenario {
     if (!opts.contains("SCEN_1110") && !oldLines.isEmpty()) return legacy();
     return absent.isEmpty() ? this : parse(source, absent);
   }
+  /** A fresh copy as a new game with these options reads it: the since-lines of the options it has and the until-lines of
+   *  those it lacks. For the scenario browser, which shows a battle as the boxes ticked would play it (Mark, 29 Dec 2026,
+   *  Crossing the Douro: an option's rule was listed with the battle's own while its box was not ticked). Never this
+   *  object: the caller may clear its pieces. */
+  public Scenario copyFor(Set<String> opts) {
+    Set<String> absent = new TreeSet<>(condOptions); absent.removeAll(opts);
+    return parse(source, absent);
+  }
   private static void read(Scenario s, String raw) {
     {
       String line = raw.trim();
