@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
-package ccnue.ui;
+package ccue.ui;
 
 import java.awt.GraphicsEnvironment;
 import java.io.BufferedReader;
@@ -15,7 +14,7 @@ import java.util.concurrent.TimeUnit;
  * Java 27, vassal-module-issues #179, #193). Read once, on a background thread when the module starts, by the system's
  * own tool (Windows: PowerShell's Win32_VideoController, started without a window; Mac: system_profiler; Linux: lspci),
  * given 10 seconds at most; a report never waits for it and says "not read" when it could not be read.
- * No game types here: a core candidate (cc-ue-core docs/seeding.md).
+ * Core since v0.141.0 (from CCN UE; standard "Graphics card details in reports").
  */
 public final class GraphicsCards {
   private GraphicsCards() {}
