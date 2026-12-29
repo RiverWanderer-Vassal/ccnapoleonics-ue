@@ -4130,7 +4130,8 @@ public final class BoardCanvas extends JComponent {
     Composite old = g.getComposite();
     double spreadX = figures && blockIm == null ? 1.42 : 1.0, spreadY = figures && blockIm == null ? 1.12 : 1.0;
     double frontX = Double.NaN, frontY = 0, frontW = 0, frontH = 0;   // the front-right block (for the strength number)
-    BufferedImage sh = figures && im != null ? shadowOf(key, im) : null;
+    boolean groupShadow = figures && im != null;   // one shadow for the group (core GroupShadow)
+    ccue.ui.GroupShadow.Edges edges = groupShadow ? new ccue.ui.GroupShadow.Edges() : null;
     int fk = 0, bi = 0;
     double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, groundTwoUp(u, n), faceWidth(im) / ART_PX_PER_MM, unitWithLeader, fileMore(u), fileSpread(u)) : null;
     double sc0 = sc;
@@ -4141,6 +4142,19 @@ public final class BoardCanvas extends JComponent {
     // plane in a clear spot of the hex, clear of the square counter (Mark, 22 Dec 2026: "keep the markers out of the way
     // and respect the 'lie flat' 3d perspective"); else tucked under the front-left block's foot
     if (f.length == 0 || !(ground != null || spaced && (u.paperStrength() || u.hungarian)) || !paintCounterOnPlane(g, u, p, f, ground, im, sc0, spreadX, spreadY, boxH)) paintConscript(g, u, p, spaced ? f : null, sc0, im, spreadX, spreadY);
+    if (groupShadow) {   // one shadow for the whole group, on the ground before any figure: never per figure, never over
+      // another figure (Mark, 29 Dec 2026: "shadowing should be done for the group as a whole, not individual figures and
+      // definately not obscuring other figures"; core GroupShadow)
+      List<Shape> feet = new ArrayList<>(); int gi = 0;
+      for (double[] o : f) {
+        double fx = p.getX() + o[0] * R * spreadX, fy = p.getY() + o[1] * R * spreadY, fs = sc0;
+        if (ground != null) { double[] st = standOn(p, ground[gi++], im, sc0); fx = st[0]; fy = st[1]; fs = st[2]; }
+        double iw = im.getWidth() * fs, ih = im.getHeight() * fs;
+        if (!Double.isNaN(boxH)) fy += (boxH - ih) / 2;
+        feet.add(ccue.ui.GroupShadow.foot(fx, fy + ih * 0.48, iw * 0.913));
+      }
+      ccue.ui.GroupShadow.paint(g, feet);
+    }
     for (double[] o : f) {
       double bx = p.getX() + o[0] * R * spreadX, by = p.getY() + o[1] * R * spreadY;
       if (ground != null) {   // tilted: each block stands on its own place on the ground of its hex (Mark, 18 Dec 2026)
@@ -4149,13 +4163,11 @@ public final class BoardCanvas extends JComponent {
       if (im != null) {
         double iw = im.getWidth() * sc, ih = im.getHeight() * sc;
         if (!Double.isNaN(boxH)) by += (boxH - ih) / 2;   // a figure's feet where its block's base would be
-        if (sh != null) {
-          g.setColor(new Color(30, 30, 10, 75));   // a little shadow on the ground under the figures' feet
-          g.fill(new Ellipse2D.Double(bx - iw * 0.42, by + ih * 0.40, iw * 0.84, ih * 0.16));
-          if (moving.containsKey(u.id)) drawFigure(g, u, sh, (int) (bx - iw / 2) + 1, (int) (by - ih / 2) + 1, (int) iw, (int) ih, fk);   // its edge strides with it
-          else g.drawImage(sh, (int) (bx - iw / 2) + 1, (int) (by - ih / 2) + 1, (int) iw, (int) ih, null);   // soft dark edge for contrast
+        if (figures) {   // a very faint edge on the figures already drawn behind (core GroupShadow.Edges, Mark "ok+")
+          if (edges != null) edges.before(g, im, bx - iw / 2, by - ih / 2, iw, ih);
+          drawFigure(g, u, im, bx - iw / 2, by - ih / 2, iw, ih, fk++);   // striding while it moves
+          if (edges != null) edges.after(im, bx - iw / 2, by - ih / 2, iw, ih);
         }
-        if (figures) drawFigure(g, u, im, bx - iw / 2, by - ih / 2, iw, ih, fk++);   // striding while it moves
         else { if (tilting()) blockShadow(g, im, bx - iw / 2, by - ih / 2, sc); drawArt(g, im, bx - iw / 2, by - ih / 2, iw, ih); }   // to the sub-pixel: true size at any zoom
         noteArt(u.id, bx - iw / 2, by - ih / 2, iw, ih, sc, figures);
         double top = by - ih / 2 + ART_CLEAR * sc;   // (the art has a clear row above the block)
@@ -4698,17 +4710,6 @@ public final class BoardCanvas extends JComponent {
     FontMetrics fm = g.getFontMetrics(); String t = "+1";
     g.drawString(t, (d - fm.stringWidth(t)) / 2f, d / 2f + fm.getAscent() * 0.36f);
     g.dispose(); TRAINED.put("hungarian", c); return c;
-  }
-  private static final Map<String, BufferedImage> SHADOWS = new HashMap<>();
-  /** The figure's silhouette, dark and semi-transparent, drawn just behind it so it stands out from any terrain. */
-  static BufferedImage shadowOf(String key, BufferedImage im) {
-    return SHADOWS.computeIfAbsent(key, k -> {
-      BufferedImage s = new BufferedImage(im.getWidth(), im.getHeight(), BufferedImage.TYPE_INT_ARGB);
-      for (int y = 0; y < im.getHeight(); y++) for (int x = 0; x < im.getWidth(); x++) {
-        int a = (im.getRGB(x, y) >>> 24) * 110 / 255; s.setRGB(x, y, (a << 24) | 0x202010);
-      }
-      return s;
-    });
   }
   /**
    * Block positions (in hex radii) as the blocks stand on the GMT board: upright, side by side with a small gap, in two
