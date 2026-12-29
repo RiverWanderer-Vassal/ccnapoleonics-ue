@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-package ccnue.vassal;
+package ccue.vassal;
 import java.awt.Dialog;
 import java.awt.Frame;
 import java.awt.Window;
@@ -14,7 +13,7 @@ import javax.swing.event.MenuListener;
 
 /** A "Window" menu on the main window's menu bar that lists every window the module (or Vassal) has open, so one
  *  hidden behind the board can be brought to the front (Mark, Epic Medellín game, 17 Dec 2026). Rebuilt each time it
- *  opens. Possibly core: no game types here (core docs/seeding.md candidate); the caller passes the words. */
+ *  opens. Core since v0.140.0 (from CCN UE); the caller passes the words (keys ui.window.menu, ui.window.none in CCN). */
 public final class WindowMenu {
   private WindowMenu() { }
 
