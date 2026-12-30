@@ -58,6 +58,41 @@ final class TwoBoards {
   /** The boards a hex is on, for side s. */
   static List<Integer> boards(Board bd, Hex h, Side s) { List<Integer> l = new ArrayList<>(); for (int b = 0; b < 2; b++) if (onBoard(bd, h, s, b)) l.add(b); return l; }
 
+  /** Two boards: card c on board b would find none of the pieces it names there while the side has some elsewhere (TYPE_SECTIONS). */
+  static boolean typeBarred(Game g, Card c, int b) {
+    if (!Epic.typeRule(g, c)) return false;
+    for (Piece p : g.own(g.active)) if (Epic.ofType(p, c) && onBoard(g.board, p.hex, g.active, b)) return false;
+    return true;
+  }
+  /** A Counter-attack that copies Force March: it needs a section of its board too (before, none was asked and it ordered nobody; TYPE_SECTIONS). */
+  static boolean counterMarch(Game g, int i) { return g.option(Game.TYPE_SECTIONS) && g.epicCards[i] == Card.COUNTER_ATTACK && Epic.counterCopy(g, i) == Card.FORCE_MARCH; }
+  /** Four players: the cards of a hand that may be played on board b (all of them when none may). */
+  static List<Card> boardHand(Game g, List<Card> hand, int b) {
+    List<Card> l = new ArrayList<>(); for (Card c : hand) if (!typeBarred(g, c, b)) l.add(c);
+    return l.isEmpty() || l.size() == hand.size() ? hand : l;
+  }
+  /** Two players: the ways to lay the turn's cards on the two boards, no card on one without the pieces it names if it can be helped. */
+  static List<String> boardOptions(Game g) {
+    List<String> l = new ArrayList<>();
+    for (int first = 0; first < 2; first++) {
+      boolean ok = true; for (int i = 0; i < g.epicCards.length; i++) if (typeBarred(g, g.epicCards[i] == Card.COUNTER_ATTACK ? Epic.counterCopy(g, i) : g.epicCards[i], i == 0 ? first : 1 - first)) ok = false;
+      if (ok) l.add(String.valueOf(first));
+    }
+    return l.isEmpty() ? Arrays.asList("0", "1") : l;
+  }
+  /** Two boards: the sections of its board Force March may be given: with TYPE_SECTIONS only those with infantry, if any has. */
+  static List<Flank> marchSections(Game g, int i) {
+    List<Flank> all = Arrays.asList(Flank.values());
+    if (!g.option(Game.TYPE_SECTIONS) || g.epicBoard == null || i >= g.epicBoard.length) return all;
+    EnumSet<Flank> with = EnumSet.noneOf(Flank.class);
+    for (Piece p : g.own(g.active)) if (p.arm() == Types.Arm.INFANTRY && !FlankMarch.marchPiece(p)) with.addAll(flanks(g.board, p.hex, g.active, g.epicBoard[i]));
+    if (g.epicCards[i] == Card.COUNTER_ATTACK && g.epicSec[i] == null) {   // the sections where it still copies Force March
+      EnumSet<Flank> keep = EnumSet.noneOf(Flank.class);
+      try { for (Flank f : with) { g.epicSec[i] = f; if (Epic.counterCopy(g, i) == Card.FORCE_MARCH) keep.add(f); } } finally { g.epicSec[i] = null; }
+      if (!keep.isEmpty()) with = keep;
+    }
+    return with.isEmpty() ? all : new ArrayList<>(with);
+  }
   /** The board the current card is played on, or -1. */
   static int current(Game g) { return g.epicBoard == null || g.epicIdx < 0 || g.epicIdx >= g.epicBoard.length ? -1 : g.epicBoard[g.epicIdx]; }
 
@@ -85,11 +120,11 @@ final class TwoBoards {
     g.epicBoard = new int[g.epicCards.length];
     if (g.epicCards.length < 2) {   // one card only: the player picks its board
       Decision d = g.dec(Kind.ASSIGN, g.active, "prompt.mcgBoardOne", g.active, g.epicCards[0]);
-      d.options.add("0"); d.options.add("1"); d.cards.add(g.epicCards[0]);
+      d.options.addAll(boardOptions(g)); d.cards.add(g.epicCards[0]);
       g.epicStage = 7; g.decision = d; return;
     }
     Decision d = g.dec(Kind.ASSIGN, g.active, "prompt.mcgBoards", g.active, g.epicCards[0], g.epicCards[1]);
-    d.options.add("0"); d.options.add("1"); d.cards.add(g.epicCards[0]); d.cards.add(g.epicCards[1]);
+    d.options.addAll(boardOptions(g)); d.cards.add(g.epicCards[0]); d.cards.add(g.epicCards[1]);
     g.epicStage = 7; g.decision = d;
   }
   static void boardsPick(Game g, Action a) {
@@ -116,7 +151,7 @@ final class TwoBoards {
     List<Card> h = GrandBattle.hand(g, g.active, "SUB");
     if (h.isEmpty()) { g.log("log.mcgSubNone", g.active); g.epicBoard = new int[] { 0 }; Epic.nextSection(g); return; }
     Decision d = g.dec(Kind.CHOOSE_CARD, g.active, "prompt.mcgSubCard", g.active);
-    d.cards.addAll(h);
+    d.cards.addAll(boardHand(g, h, 1));
     g.epicStage = 8; g.gbSeat = "SUB";
     g.decision = d;
   }
@@ -125,6 +160,7 @@ final class TwoBoards {
     Card c = Card.valueOf(a.arg(0));
     List<Card> h = GrandBattle.hand(g, g.active, "SUB");
     if (!h.contains(c)) throw g.err("err.cardNotInHand");
+    if (typeBarred(g, c, 1)) for (Card o : h) if (!o.isHidden() && !typeBarred(g, o, 1)) throw g.err("err.typeSection", c);
     g.subCommand = h.size(); h.remove(c);
     g.epicCards = new Card[] { g.epicCards[0], c }; g.epicSec = new Flank[2];
     g.epicSeat = new String[] { "CIC", "SUB" }; g.epicBoard = new int[] { 0, 1 };

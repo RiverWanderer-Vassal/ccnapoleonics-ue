@@ -2245,6 +2245,7 @@
  "prompt.playFirstCard": "{0} : jouez {1}, la carte choisie pour le premier tour.",
  "err.firstCard": "La carte du premier tour est {0}.",
  "err.noRackPartner": "Cette carte mettrait les deux cartes dans une même section alors qu'un autre choix de cartes en utiliserait deux.",
+ "err.typeSection": "{0} doit être jouée dans une section où se trouve une unité ou un chef qu'elle peut activer",
  "err.lateUnorder": "L'ordre de {0} ne peut pas être repris : l'unité, ou une pièce de sa chaîne, a bougé.",
  "err.cdgNotAllowed": "Le dé du Destin n'autorise pas cette carte",
  "log.exitCardLoss": "{0} perd une carte de commandement au hasard : {1} ({2} en main).",

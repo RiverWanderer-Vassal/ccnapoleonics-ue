@@ -102,6 +102,7 @@ public final class RandomPlayer {
         a = new Action(Action.Type.BONUS_ATTACK, args.toArray(new String[0])); break;
       }
       case CHOOSE_CARD: {
+        if (d.cards.isEmpty() && d.canDecline) { a = new Action(Action.Type.DECLINE); break; }   // a commander with nothing he may play
         Card c = d.cards.get(r.nextInt(d.cards.size()));
         a = g.epicOnePass() && d.msg != null && ("prompt.rackCard".equals(d.msg.key) || d.msg.key.startsWith("prompt.gbOwn")) ? withSection(g, r, new Action(Action.Type.CHOOSE_CARD, c.name()), c) : new Action(Action.Type.CHOOSE_CARD, c.name());
         break;
