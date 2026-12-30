@@ -57,3 +57,5 @@ settings.noModuleTab	Settings in four tabs (no tab named after the module)	no-te
 prompt.aboveBars	The two side bars share the width half each (prompt strip above them)	screen	the prompt strip above the side bars	v0.172.0
 fixedButtons.core	Fixed buttons (core FixedButtons in the prompt strip)	code	FixedButtons\b	v0.173.0
 fixedButtons.walk	Fixed buttons (step every tour and question run: no button moves)	screen	FixedButtons.moved over each tour and question run	v0.173.0
+fixedButtons.drift	Fixed buttons (a question run keeps its places when its labels change; soaks and harness games end with FixedButtons.drift() empty)	screen	FixedButtons.drift() empty after played games	v0.174.0
+fixedButtons.bubble	Fixed buttons beside the unit (ChoiceBubble.Held: same side, never smaller, places kept while the run lasts)	screen	ChoiceBubble.Held for the bubble's answers	v0.174.0
