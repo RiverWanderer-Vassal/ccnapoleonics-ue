@@ -32,7 +32,7 @@ public final class TournamentBar extends JPanel {
   static {
     String[][] s = {
       { "ui.tourn.bye", "{0} has no game in this round." },
-      { "ui.tourn.ccnetAsk", "Your user name on commandsandcolors.net, as it shows on your forum posts. It is kept with your Discord sign-in, so it comes with you to any computer you sign in on." },
+      { "ui.tourn.ccnetAsk", "Your user name on commandsandcolors.net, as it shows on your forum posts. On another computer the module finds it again by itself from your sign-up post, since that holds your code." },
       { "ui.tourn.ccnetTitle", "Your commandsandcolors.net name" },
       { "ui.tourn.changeCcnet", "Change…" },
       { "ui.tourn.checkAgain", "Check again" },
@@ -45,7 +45,6 @@ public final class TournamentBar extends JPanel {
       { "ui.tourn.enterCcnet", "Enter your commandsandcolors.net name…" },
       { "ui.tourn.game", "Game:" },
       { "ui.tourn.gameN", "Game {0}" },
-      { "ui.tourn.goto", "{0}: show its rounds" },
       { "ui.tourn.lineCopied", "Line copied ✓ paste it on Discord" },
       { "ui.tourn.locked", "{0} {1}: tournament settings" },
       { "ui.tourn.lockedAll", "{0} {1}: all settings set by the tournament" },
@@ -156,22 +155,11 @@ public final class TournamentBar extends JPanel {
   /** The tournament's heading in the list: its name and state ("(sign-ups open)", "(placeholder)", "(tournament)"). */
   public String heading(Schedule s) { return s.name + "  " + t("ui.tourn." + s.tag(players.today.get()) + "Tag"); }
 
-  /**
-   * A line at the top of the list under the other groupings, for each tournament the player is in or can sign up
-   * for ({@link Players#mine}): choosing it opens the tournament under By tournament, so it is never more than a click
-   * away. Put one in a tree node of its own; {@code toString} is its words.
-   */
-  public final class Link {
-    public final Schedule schedule;
-    Link(Schedule s) { schedule = s; }
-    @Override public String toString() { return "\uD83C\uDFC6 " + t("ui.tourn.goto", schedule.name); }
-  }
-  /** The lines for the top of the list (empty when the player has no tournament to come back to). */
-  public List<Link> links() {
-    List<Link> l = new ArrayList<>();
-    for (Schedule s : players.schedules()) if (players.mine(s)) l.add(new Link(s));
-    return l;
-  }
+  /** The cup that marks tournaments: beside Tournament in the browser's Group by choice (Mark, 30 Dec 2026). */
+  public static final String CUP = "\uD83C\uDFC6";
+  /** The Group by choice's words with the cup in front ("🏆 Tournament"). Tournaments are listed only under that
+   *  grouping, never mixed into the others (Mark, 30 Dec 2026: "not to mix the categories"). */
+  public static String groupChoice(String words) { return CUP + " " + words; }
   /** The round to open a tournament at: the player's first round with a game not yet reported, else null (the first round then). */
   public Schedule.Round currentRound(Schedule s) {
     String me = players.me(s);
@@ -208,7 +196,9 @@ public final class TournamentBar extends JPanel {
   /** Asks for the player's commandsandcolors.net name, kept with their Discord sign-in. */
   void askCcnet() {
     String cur = players.ccnetName();
-    Object v = JOptionPane.showInputDialog(this, "<html><body style='width:380px'>" + t("ui.tourn.ccnetAsk") + "</body></html>", t("ui.tourn.ccnetTitle"), JOptionPane.QUESTION_MESSAGE, null, null, cur == null ? "" : cur);
+    List<String> found = t == null ? null : players.candidates.get(t.id);   // more than one post holds the code: offer those names
+    Object[] choices = found == null || found.isEmpty() ? null : found.toArray();
+    Object v = JOptionPane.showInputDialog(this, "<html><body style='width:380px'>" + t("ui.tourn.ccnetAsk") + "</body></html>", t("ui.tourn.ccnetTitle"), JOptionPane.QUESTION_MESSAGE, null, choices, choices != null ? choices[0] : cur == null ? "" : cur);
     if (v == null) return;
     players.setCcnetName(v.toString());
     host.changed();
@@ -297,7 +287,9 @@ public final class TournamentBar extends JPanel {
       boolean pending = w == Players.Who.PENDING;
       boolean looks = !pending && (w == Players.Who.NEED_PROOF || w == Players.Who.REGISTER || w == Players.Who.NOT_LISTED || players.unconfirmed(s));
       check.setVisible(looks && code != null);
-      if (looks && code != null && !players.checked(s)) check(s);   // once when the tournament is opened, never on a timer
+      // by itself, once per sign-in: when the tournament is opened, after a sign-in and after a name is entered (also
+      // with no name yet, to find it from the post holding the player's code); Check again is for a post made since
+      if (players.worthChecking(s) && !players.checked(s)) { check.setVisible(true); check(s); }
       signup.setVisible(!pending && w != Players.Who.PLAYER && w != Players.Who.REGISTER && players.signupOpen(s));
       int keep = Math.max(0, game.getSelectedIndex());
       List<Schedule.Slot> sl = me == null ? Collections.emptyList() : s.slots(r, me);
