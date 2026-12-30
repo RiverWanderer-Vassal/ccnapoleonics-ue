@@ -10,7 +10,7 @@ import javax.swing.*;
 
 /**
  * No empty band under the scenario browser's buttons (Mark, 23 Dec 2026: "why all the unused space at the bottom of the
- * centre part??"). The buttons under the map wrap onto as many rows as their width needs, but the browser asked for that
+ * centre part??"; again 30 Dec 2026 on Ancients, now core BrowserColumn). The buttons under the map wrap onto as many rows as their width needs, but the browser asked for that
  * height before it gave them their new width, so a window that opened narrow and then grew kept the narrow rows' height
  * as empty space, taken from the battle's details above. This opens the browser narrow, grows it to the laptop, desktop
  * and back, and fails when the buttons' strip is taller than its rows at its width; it saves a picture of each size.
@@ -28,15 +28,15 @@ public final class BrowserGapCheck {
       Scenario s = null; for (Scenario x : b.all) if (a[2].equals(x.code)) s = x; b.select(s);
     });
     Thread.sleep(1500);
-    int[][] sizes = { { 1000, 875 }, { 1440, 875 }, { 1920, 1200 }, { 1100, 1000 }, { 1440, 875 } };
+    int[][] sizes = { { 1283, 760 }, { 1000, 875 }, { 1440, 875 }, { 1920, 1200 }, { 1100, 1000 }, { 1440, 875 } };
     for (int[] sz : sizes) {
       SwingUtilities.invokeAndWait(() -> { f.setSize(sz[0], sz[1]); f.validate(); });
       Thread.sleep(1200);
       SwingUtilities.invokeAndWait(() -> {
-        Container row = b.ob.getParent();
-        int need = Math.max(b.ob.getLayout().preferredLayoutSize(b.ob).height, row.getComponentCount() > 1 ? row.getComponent(1).getPreferredSize().height : 0);
-        int spare = row.getHeight() - need;
-        System.out.println("CHECK " + sz[0] + "x" + sz[1] + ": button strip " + row.getHeight() + " px, its rows need " + need + " px, details " + b.details.getParent().getHeight() + " px" + (spare > 2 ? "  FAIL" : "  OK"));
+        int need = ccue.ui.BrowserColumn.wrapHeight(b.ob, b.ob.getWidth()), have = b.ob.getHeight();
+        for (Component k : b.ob.getParent().getComponents()) if (k != b.ob && k.isVisible() && k.getY() == b.ob.getY()) need = Math.max(need, k.getPreferredSize().height);   // the page buttons beside them
+        int spare = have - need;
+        System.out.println("CHECK " + sz[0] + "x" + sz[1] + ": button strip " + have + " px, its rows need " + need + " px, details " + b.details.getParent().getHeight() + " px" + (spare > 2 ? "  FAIL" : "  OK"));
         if (spare > 2) bad++;
         BufferedImage im = new BufferedImage(b.getWidth(), b.getHeight(), BufferedImage.TYPE_INT_RGB);
         Graphics2D g = im.createGraphics(); b.paint(g); g.dispose();
