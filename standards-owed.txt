@@ -1,0 +1,3 @@
+# What Napoleonics has not caught up with in core's register of standards (cc-ue-core docs/standards-register.md).
+# One item id per line. The list only shrinks: tools/standards_check.py fails the build when an owed item passes.
+handOrder.core   # own sort (GamePanel.handOrder): cards for more than one section by strength, core by name; asked of Mark 30 Dec 2026
