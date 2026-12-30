@@ -73,3 +73,4 @@ doubleClick.core	Clicks: a double-click ends the phase (core DoubleClick)	code	D
 blocks.mountedFile	Blocks stand on the ground of their hex (mounted files at the core spacing)	code	mountedFile\(	v0.181.0	ccnue,ccaue,ccmue,ccsbue
 leader.standardTucked	Leaders as a standard or a block (a standard tucked in beside its unit)	code	standardAt\(	v0.181.0	ccaue,ccmue
 cards.help	Special cards carry a "?" help mark (core CardHelp)	code	CardHelp\.	v0.182.0	ccnue,ccsbue
+unitMenu.core	A unit's actions in its right-click menu (core UnitMenu)	code	UnitMenu\.	v0.183.0

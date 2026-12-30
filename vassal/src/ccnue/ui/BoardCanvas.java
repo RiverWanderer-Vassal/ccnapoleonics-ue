@@ -6989,13 +6989,13 @@ public final class BoardCanvas extends JComponent {
       default: return false;
     }
     // try it on a copy (core DoubleClick, v0.180.0: Napoleonics' rule moved to core): the piece must be able to act in the
-    // next phase, ending the orders always goes on (Mark, 15 Nov 2026: Fire and Hold with no target ends the turn, and a
+    // next phase (from core v0.183.0: the side, not only this piece), ending the orders always goes on (Mark, 15 Nov 2026: Fire and Hold with no target ends the turn, and a
     // card is drawn); dice or a card: nothing ("only if it can be undone") or asked ("Next phase"). A quick copy first
     // (Game.quickCopy); a refusal there is confirmed on a full replay of the game.
-    final int pid = p.id; final Game base = gm; final boolean eo = endOrders;
+    final Side side = p.side; final Game base = gm; final boolean eo = endOrders;
     java.util.function.Predicate<SkipTrial> acts = t -> {
       Decision nd = t.g.decision();
-      return nd != null && nd.pieces.contains(pid) && (nd.kind == Kind.ORDER || nd.kind == Kind.MOVE || nd.kind == Kind.COMBAT);
+      return nd != null && nd.side == side && !nd.pieces.isEmpty() && (nd.kind == Kind.ORDER || nd.kind == Kind.MOVE || nd.kind == Kind.COMBAT);   // the side can act (Mark, 30 Dec 2026: "End movement anyway"), not only this piece
     };
     ccue.ui.DoubleClick.Verdict v = ccue.ui.DoubleClick.judge(mode, skip, eo, () -> { Game q = g().quickCopy(); return q == null ? null : new SkipTrial(q); }, acts);
     if (v == ccue.ui.DoubleClick.Verdict.PASS) v = ccue.ui.DoubleClick.judge(mode, skip, eo, () -> new SkipTrial(Game.replay(base.scenario, g().encodedHistory())), acts);
