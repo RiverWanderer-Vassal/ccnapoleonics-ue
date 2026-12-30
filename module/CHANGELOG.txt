@@ -8,8 +8,11 @@ Next build - Offer a battle to v4 players
   label is 86% of it, with no border; Labels keep one thin nation-colour edge, the same on every label.
 - A unit with its Leader: the Leader stands behind the unit at its upper right, most of him showing, both well inside
   the hex; his name is above him, never on a piece. Clicking the middle of the hex still picks the unit.
-- Strength as a number: the bold black numeral with a white edge (from Medieval) at the lower right of the picture, on
-  Labels and on Counters ("Show unit blocks as: number"). Blocks and Figures are unchanged.
+- Strength as a number: the small black disc with its white number, as on the Blocks view, at the lower right of the
+  picture on Labels and on Counters ("Show unit blocks as: number").
+* One strength number everywhere (Mark, 30 Dec 2026)
+- The eliminated units along the board's edge and on the Victory Banner track show their strength on the same small
+  black disc as the units on the battlefield, in place of the larger cream badge.
 * "How do you want to play?" in the battle browser (Mark, 30 Dec 2026: "Tiles plus box picture")
 - The right-hand column now opens with four tiles, as in Ancients: Against the computer, Other players, Solo and Watch.
   Players under them shows only what that answer needs: your army (French, Allies or Random side) against Bernabotte or

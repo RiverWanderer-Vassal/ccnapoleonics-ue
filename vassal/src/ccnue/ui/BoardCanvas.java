@@ -4172,16 +4172,9 @@ public final class BoardCanvas extends JComponent {
     if ((ViewOptions.on(Opt.STRENGTH) || ViewOptions.on(Opt.LABELS)) && panel != null && labelsShown()) {
     String s = String.valueOf(n);
     if (spaced && !Double.isNaN(frontX)) {   // blocks: at the bottom right of the front block, on its side, clear of the label
-      double px = frontX + frontW / 2 - 6, py = frontY + frontH / 2 - 9;
-      g.setFont(new Font("SansSerif", Font.BOLD, 12));
-      g.setColor(new Color(0, 0, 0, 170)); g.fill(new Ellipse2D.Double(px - 9, py - 9, 18, 18));
-      g.setColor(Color.WHITE); drawCentred(g, s, px, py + 4, 0);
-    } else {
-    g.setFont(new Font("SansSerif", Font.BOLD, 14));
-    double px = p.getX() - R * 0.62, py = p.getY() + R * 0.55;
-    g.setColor(new Color(0, 0, 0, 150)); g.fill(new Ellipse2D.Double(px - 11, py - 11, 22, 22));
-    g.setColor(Color.WHITE); drawCentred(g, s, px, py + 5, 0);
-    }
+      // the small black disc, the core standard everywhere (Mark, 30 Dec 2026: "let's make the existing small number icon standard")
+      ccue.ui.PieceSizes.strengthBadge(g, n, frontX + frontW / 2, frontY + frontH / 2, UNITS_PER_MM);
+    } else ccue.ui.PieceSizes.strengthDisc(g, s, p.getX() - R * 0.62, p.getY() + R * 0.55, ccue.ui.PieceSizes.STRENGTH_MM * UNITS_PER_MM);
     }
   }
   /** The counter a unit in square shows (on the board, and under its label on the hover card): the lead army's square
@@ -4427,8 +4420,8 @@ public final class BoardCanvas extends JComponent {
     Object aa = g.getRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING);
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     ccue.ui.PieceLook.labelTag(g, v4Mnemonic(u), p.getX(), y, band);   // the tag in the top band: black capitals on white, as v4's unit_*.png
-    if (panel != null)   // the strength: Medieval's numeral, as far from the picture's corner as in every game (core PieceSizes)
-      ccue.ui.PieceSizes.numeralOn(g, shownBlocks(u), x + side, y + band, w - 2 * side, h - band - side, h, false);
+    if (panel != null)   // the strength: the small black disc, as far from the picture's corner as in every game (core PieceSizes)
+      ccue.ui.PieceSizes.strengthOn(g, shownBlocks(u), x + side, y + band, w - 2 * side, h - band - side, UNITS_PER_MM);
     if (aa != null) g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, aa);
     return true;
   }
@@ -4461,7 +4454,7 @@ public final class BoardCanvas extends JComponent {
       // the number half v4's size, on the block's right side at the bottom, clear of the sticker's text (Mark, 20 Nov 2026)
       // one size on every block, the cavalry block's (Mark, 20 Nov 2026: "same for the strength labels ... standardise on the Cavalry ones")
       double[] cav = v5Face(V5_CAV);
-      if (ViewOptions.v5Number()) ccue.ui.PieceSizes.numeralOn(g, shownBlocks(u), x + (fw - pw) / 2, y + (fh - ph) / 2, pw, ph, fh, true);   // Medieval's numeral, from the sticker's corner (core PieceSizes)
+      if (ViewOptions.v5Number()) ccue.ui.PieceSizes.strengthOn(g, shownBlocks(u), x + (fw - pw) / 2, y + (fh - ph) / 2, pw, ph, UNITS_PER_MM);   // the small black disc, from the sticker's corner (core PieceSizes)
       else paintStrengthIcons(g, shownBlocks(u), x + fw, y, fh, cav[1], dep);
     }
     String code = ViewOptions.v5Code() ? v4Mnemonic(u) : null;
