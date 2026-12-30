@@ -3938,6 +3938,7 @@
  "ui.chat.detachTip": "チャットを好きな場所（別の画面も可）に置けるウィンドウに表示します。閉じると元に戻ります。",
  "ui.chat.dock": "メインウィンドウに戻す",
  "ui.chat.unfoldTip": "チャットを表示",
+ "ui.chat.minimiseTip": "チャットを最小化します。「ウインドウ」›「チャット」または F4 で元に戻ります。",
  "ui.chat.place.BELOW": "戦場の下",
  "ui.chat.place.RIGHT": "右側",
  "ui.chat.place.LEFT": "左側",

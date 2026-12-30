@@ -3938,6 +3938,7 @@
  "ui.chat.detachTip": "La discussion dans une fenêtre à placer où vous voulez, même sur un autre écran. Fermez-la pour remettre la discussion en place.",
  "ui.chat.dock": "Retour dans la fenêtre principale",
  "ui.chat.unfoldTip": "Afficher la discussion",
+ "ui.chat.minimiseTip": "Réduire le chat. Fenêtre › Discussion, ou F4, le fait revenir.",
  "ui.chat.place.BELOW": "Sous le champ de bataille",
  "ui.chat.place.RIGHT": "À droite",
  "ui.chat.place.LEFT": "À gauche",

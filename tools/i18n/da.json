@@ -3938,6 +3938,7 @@
  "ui.chat.detachTip": "Chatten i et vindue, du kan placere hvor som helst, også på en anden skærm. Luk det for at sætte chatten tilbage.",
  "ui.chat.dock": "Tilbage i hovedvinduet",
  "ui.chat.unfoldTip": "Vis chatten",
+ "ui.chat.minimiseTip": "Minimer chatten. Vindue › Chat, eller F4, henter den tilbage.",
  "ui.chat.place.BELOW": "Under slagmarken",
  "ui.chat.place.RIGHT": "Til højre",
  "ui.chat.place.LEFT": "Til venstre",

@@ -7,6 +7,11 @@ Next build - Offer a battle to v4 players
   unticked while they are under review (Mark, 30 Dec 2026). Your earlier ticks are not carried over: tick them again if
   you both want them.
 - A Match you had already started is decided by the old tie-breaks, as it was going to be.
+* The chat only during a game, and a button to minimise it (Mark, 30 Dec 2026)
+- The chat shows on the battlefield only, never on the Start Screen or in the battle browser, wherever you keep it.
+- New – button on the chat's heading: the chat goes and the battlefield takes its room. Window › Chat (or F4) brings it
+  back where it was, and shows how many new lines came in meanwhile. Remembered for your next game; going online brings
+  the chat back by itself.
 
 * Complaints in the privacy notice (Mark, 30 Dec 2026)
 - Help › Privacy, full details: Your data now says you can complain through Help › Report an issue (choose "Request"),
