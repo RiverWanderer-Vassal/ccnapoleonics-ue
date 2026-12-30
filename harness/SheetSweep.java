@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.ui;
 
+import ccue.ui.SheetMap;
 import ccnue.engine.*;
 import ccnue.engine.Board.Hex;
 import java.awt.image.BufferedImage;

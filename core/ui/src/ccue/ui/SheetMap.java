@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
-package ccnue.ui;
+package ccue.ui;
 
 import java.awt.*;
 import java.awt.font.TextLayout;
@@ -15,8 +14,9 @@ import java.util.function.Consumer;
  * a ribbon at its edge, each unit as its block sticker with its type code in capitals beside it, each Leader as a star in
  * his army's colour with his name in italic, place names in a serif.
  *
- * <p><b>Possibly core</b> (a cc-ue-core seeding candidate: the CCA, CCM and CCSB setup sheets share the layout). Nothing
- * here knows a game's types: the game fills a {@link Sheet} (where the hexes are, its terrain as a painter, the pieces
+ * <p>Core since v0.160.0 (from CCN UE; Mark, 30 Dec 2026: GMT-style maps for every game's scenarios, as Napoleonics
+ * draws them): every game draws its scenarios' sheets with it, Community
+ * ones included, printed sheet or not. Nothing here knows a game's types: the game fills a {@link Sheet} (where the hexes are, its terrain as a painter, the pieces
  * with their art, codes and colours) and {@link #paint} draws it. Geometry is pointy-top hexes of radius r in the
  * caller's units.
  */
