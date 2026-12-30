@@ -1931,7 +1931,6 @@ public final class BoardCanvas extends JComponent {
     paintStillToMove(g); paintOrderSwap(g);
     if (ViewOptions.on(Opt.ARROWS) && !ViewOptions.on(Opt.MOVE_ANIM)) paintArrows(g);
     paintLabels(g, true);   // the place names under the units (Mark, 11 Nov 2026: "the building label should be below the unit layer")
-    paintEdgeNames(g);
     paintPieces(g);
     if (film) paintFilmArrows(g);
     paintTourOutlines(g, null);
@@ -2130,7 +2129,6 @@ public final class BoardCanvas extends JComponent {
       paintStillToMove(pg); paintOrderSwap(pg);
       if (ViewOptions.on(Opt.ARROWS) && !ViewOptions.on(Opt.MOVE_ANIM)) paintArrows(pg);
       paintLabels(pg, true);
-      paintEdgeNames(pg);
       paintFlankMarch(pg);
       paintFlankForce(pg);
       paintRaftBridge(pg);
@@ -2193,40 +2191,6 @@ public final class BoardCanvas extends JComponent {
     return (Graphics2D) g.create();
   }
   static Point2D foot(Rectangle2D r) { return new Point2D.Double(r.getCenterX(), r.getMaxY()); }
-  /**
-   * Army names on the board's edges (core standard, v0.127.0; from Medieval's bands, Mark's first CCM game, 29 Dec 2026:
-   * "the board edge labels are nice"). The strip beyond each side's outer row of hexes is tinted in its army's colour,
-   * with the army's name on a plate at its left end, clear of the Victory Banners along the edge; the board's size is
-   * unchanged (coordinator's choice, 29 Dec 2026).
-   */
-  void paintEdgeNames(Graphics2D g) {
-    Game gm = g(); if (gm == null) return;
-    double minY = Double.MAX_VALUE, maxY = -Double.MAX_VALUE, minX = Double.MAX_VALUE;
-    for (Hex h : gm.board.allHexes()) { Point2D c = centre(h); minY = Math.min(minY, c.getY()); maxY = Math.max(maxY, c.getY()); }
-    for (Hex h : gm.board.allHexes()) { Point2D c = centre(h); if (Math.abs(c.getY() - minY) < 1 || Math.abs(c.getY() - maxY) < 1) minX = Math.min(minX, c.getX()); }
-    for (Side sd : Side.values()) {
-      boolean bottom = (sd == Side.BOTTOM) != flipped;
-      double tip = bottom ? maxY + R : minY - R, edge = bottom ? boardH() : 0, gap = Math.abs(edge - tip);
-      if (gap < 8) continue;
-      Color c = sideColor(sd);
-      Rectangle2D strip = new Rectangle2D.Double(0, Math.min(tip, edge), boardW(), gap);
-      Graphics2D gg = (Graphics2D) g.create();
-      gg.setColor(new Color(c.getRed(), c.getGreen(), c.getBlue(), 120)); gg.fill(strip);
-      gg.dispose();
-      // the plate in the space before the first hex (the banners' first place is after it): as large as the strip
-      // allows, smaller if the name is long
-      String name = I18n.side(gm, sd);
-      double pad = R * 0.12, room = minX - 2 * pad, h = Math.min(gap * 0.74, R * 0.5);
-      while (h > 10 && plateWidth(name, h) > room) h -= 0.5;
-      ccue.ui.EdgeBands.plate(g, pad, strip.getCenterY(), h, name, c, false);
-    }
-  }
-  static double plateWidth(String name, double h) {
-    java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(1, 1, java.awt.image.BufferedImage.TYPE_INT_ARGB);
-    Graphics2D g = im.createGraphics();
-    try { g.setFont(new Font("Serif", Font.BOLD, Math.max(9, (int) Math.round(h * 0.66)))); return g.getFontMetrics().stringWidth(name.toUpperCase(Locale.ROOT)) + h * 0.9; }
-    finally { g.dispose(); }
-  }
   /** While the tilted battlefield draws the edge banners (paintTilted), its graphics in tilt units; else null. */
   Graphics2D standRaw;
   void paintEdgeBanners(Graphics2D g) {
