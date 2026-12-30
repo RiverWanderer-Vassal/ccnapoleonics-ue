@@ -1,4 +1,9 @@
 Next build - Offer a battle to v4 players
+* The game-over window keeps a sensible width (Mark, 30 Dec 2026: "how on earth did we end up with such a wide
+  (default??) window")
+- The lines under its heading wrap, so the window opens about 770 pixels wide instead of the longest sentence's width.
+  Core v0.199.7.
+
 * The chosen "How do you want to play?" tile reads clearly on a Mac (Mark, 30 Dec 2026)
 - The chosen tile is now drawn whole, with dark text on its own face, instead of the Mac's pale selected-button look.
 * Leaders of Honor in the Figures view (Mark, 30 Dec 2026)
