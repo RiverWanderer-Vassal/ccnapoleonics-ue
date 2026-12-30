@@ -61,3 +61,5 @@ fixedButtons.drift	Fixed buttons (a question run keeps its places when its label
 fixedButtons.bubble	Fixed buttons beside the unit (ChoiceBubble.Held: same side, never smaller, places kept while the run lasts)	screen	ChoiceBubble.Held for the bubble's answers	v0.174.0
 gameTimes.record	Every action's time in the game's files: each action timed here	code	GameTimes\.seen\(	v0.175.0
 gameTimes.inFiles	Every action's time in the game's files: the record written into saves and logs	code	GameTimes\.all\(\)	v0.175.0
+logResult.core	Log the result on commandsandcolors.net: the game-over Host says the game has pages and gives the scenario's page	code	scenarioPage\(\)	v0.177.0	ccnue,ccaue,ccmue,ccsbue
+logResult.luck	Log the result on commandsandcolors.net: each side's dice for "Luck better than this share of games"	code	dieChances\(	v0.177.0	ccnue,ccaue,ccmue,ccsbue
