@@ -47,7 +47,7 @@ public final class BlockShot {
         Random r = new Random(seed * 31L);
         for (int step = 0; step < 4000 && g.phase() != Game.Phase.OVER; step++) {
           Decision d = g.decision();
-          if (step >= 30 && d != null && d.kind == Decision.Kind.COMBAT && g.battleInProgress() == null) {
+          if (step >= Integer.getInteger("midFrom", 30) && goneUnits(g) >= Integer.getInteger("midBanners", 0) && d != null && d.kind == Decision.Kind.COMBAT && g.battleInProgress() == null) {
             Piece inf4 = null, cav = null, art = null, ldr = null;
             for (Piece p : g.pieces()) {
               if (p.gone || p.hex == null) continue;
@@ -74,6 +74,7 @@ public final class BlockShot {
     System.exit(0);
   }
 
+  static int goneUnits(Game g) { int n = 0; for (Piece p : g.pieces()) if (p.gone && !p.isLeader()) n++; return n; }
   static Standalone view(Game g) {
     Standalone s = new Standalone(g); s.panel = new GamePanel(s); s.panel.tourStep = -1;
     s.panel.refresh(); s.panel.board.cwClosedAt = g.rolls.size();

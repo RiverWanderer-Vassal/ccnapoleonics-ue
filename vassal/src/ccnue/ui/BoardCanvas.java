@@ -2258,6 +2258,7 @@ public final class BoardCanvas extends JComponent {
         g.setComposite(c0);
       }
       Font f = lay.badgeFont();
+      if (Boolean.getBoolean("ccnue.edgeDebug")) { FontMetrics fmD = g.getFontMetrics(f); System.out.println("EDGE badge font " + f.getSize() + " d=" + Math.max(fmD.getHeight(), fmD.stringWidth("4") + 8) + " sz=" + sz); }
       for (int i = 0; i < track.size() + temp.size(); i++) {
         if (i >= track.size()) {   // a temporary banner: as on the Banner track, the objective's tile with a bright banner and the hourglass
           // (Mark, 17 Nov 2026, Czarnowo: "a good way to represent temp banners on the edge of the board"; [t2.5.118]: "a bit
@@ -2310,14 +2311,14 @@ public final class BoardCanvas extends JComponent {
             ge.drawImage(face, (int) Math.round(fx0), (int) Math.round(foot - thick - top), (int) Math.round(fw), (int) Math.max(1, Math.round(top)), null);
             ge.setColor(new Color(0, 0, 0, 90)); ge.setStroke(new BasicStroke(0.8f)); ge.draw(new Rectangle2D.Double(fx0, foot - thick - top, fw, thick + top));
             if (bm.unit != null && !"LDR".equals(bm.unit) && ViewOptions.on(Opt.EDGE_BANNER_STRENGTH) && labelsShown())
-              BannerTrack.badge(ge, String.valueOf(bm.strength), new Rectangle2D.Double(fx0, foot - thick - top, fw, thick + top).getBounds(), f);
+              edgeStrength(ge, String.valueOf(bm.strength), new Rectangle2D.Double(fx0, foot - thick - top, fw, thick + top).getBounds(), f);
             ge.dispose();
             drawn = null;
           }
           else gi.drawImage(im, (int) ix, (int) iy, (int) w, (int) h, null);
           if (tru > 0 && drawn != null) drawn = new Rectangle2D.Double(ix, iy, w, h);
         }
-        if (drawn != null && bm.unit != null && !"LDR".equals(bm.unit) && ViewOptions.on(Opt.EDGE_BANNER_STRENGTH) && labelsShown()) BannerTrack.badge(gi, String.valueOf(bm.strength), drawn.getBounds(), f);
+        if (drawn != null && bm.unit != null && !"LDR".equals(bm.unit) && ViewOptions.on(Opt.EDGE_BANNER_STRENGTH) && labelsShown()) edgeStrength(gi, String.valueOf(bm.strength), drawn.getBounds(), f);
         gi.dispose();
         String what = bm.unit != null ? I18n.t("LDR".equals(bm.unit) ? "ui.track.leader" : "ui.track.unit", BannerTrack.unitName(bm), bm.strength)
             : bm.hex != null ? I18n.t("ui.track.objective", hoverPlace(bm.hex) != null ? hoverPlace(bm.hex) : bm.hex.toString()) : bm.why != null ? I18n.r(gm, bm.why) : I18n.t("ui.track.banner");
@@ -4173,9 +4174,12 @@ public final class BoardCanvas extends JComponent {
     String s = String.valueOf(n);
     if (spaced && !Double.isNaN(frontX)) {   // blocks: at the bottom right of the front block, on its side, clear of the label
       double px = frontX + frontW / 2 - 6, py = frontY + frontH / 2 - 9;
+      if (SS != null && !SS.equals("black")) creamBadge(g, s, px, py, SS.equals("mid") ? 21 : 24);
+      else {
       g.setFont(new Font("SansSerif", Font.BOLD, 12));
       g.setColor(new Color(0, 0, 0, 170)); g.fill(new Ellipse2D.Double(px - 9, py - 9, 18, 18));
       g.setColor(Color.WHITE); drawCentred(g, s, px, py + 4, 0);
+      }
     } else {
     g.setFont(new Font("SansSerif", Font.BOLD, 14));
     double px = p.getX() - R * 0.62, py = p.getY() + R * 0.55;
@@ -4428,7 +4432,8 @@ public final class BoardCanvas extends JComponent {
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     ccue.ui.PieceLook.labelTag(g, v4Mnemonic(u), p.getX(), y, band);   // the tag in the top band: black capitals on white, as v4's unit_*.png
     if (panel != null)   // the strength: Medieval's numeral, as far from the picture's corner as in every game (core PieceSizes)
-      ccue.ui.PieceSizes.numeralOn(g, shownBlocks(u), x + side, y + band, w - 2 * side, h - band - side, h, false);
+      if (SS != null && !SS.equals("black")) { double dd = SS.equals("mid") ? 21 : 24; creamBadge(g, String.valueOf(shownBlocks(u)), x + w - dd / 2 + 2, y + h - dd / 2 + 2, dd); }
+      else ccue.ui.PieceSizes.numeralOn(g, shownBlocks(u), x + side, y + band, w - 2 * side, h - band - side, h, false);
     if (aa != null) g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, aa);
     return true;
   }
@@ -4512,6 +4517,28 @@ public final class BoardCanvas extends JComponent {
   static void paintStrengthIcons(Graphics2D g, int n, double rightX, double topY, double faceH, double stdH, double dep) { ccue.ui.PieceLook.strengthIcons(g, n, rightX, topY, faceH, stdH, dep); }
   /** v5's Leader name (core PieceLook.classicName). */
   static void paintV5Name(Graphics2D g, String nm, double cx, double top, double size) { ccue.ui.PieceLook.classicName(g, nm, cx, top, size); }
+  /** PICTURES ONLY (never merged): -Dccnue.strengthStyle=black|white|mid, the same style on the board and the edge. */
+  static final String SS = System.getProperty("ccnue.strengthStyle");
+  static void creamBadge(Graphics2D g, String t, double cx, double cy, double d) {
+    Font f = new Font("SansSerif", Font.BOLD, (int) Math.round(d * 19 / 24.0)); g.setFont(f); FontMetrics fm = g.getFontMetrics();
+    double x = cx - d / 2, y = cy - d / 2;
+    g.setColor(new Color(0, 0, 0, 120)); g.fill(new Ellipse2D.Double(x + 1, y + 2, d, d));
+    g.setColor(new Color(250, 246, 232)); g.fill(new Ellipse2D.Double(x, y, d, d));
+    g.setColor(new Color(40, 34, 28)); g.setStroke(new BasicStroke(1.2f)); g.draw(new Ellipse2D.Double(x, y, d, d));
+    g.drawString(t, (float) (cx - fm.stringWidth(t) / 2.0), (float) (cy + (fm.getAscent() - fm.getDescent()) / 2.0));
+  }
+  static void blackDisc(Graphics2D g, String t, double cx, double cy, double d) {
+    g.setFont(new Font("SansSerif", Font.BOLD, (int) Math.round(d * 12 / 18.0)));
+    g.setColor(new Color(0, 0, 0, 170)); g.fill(new Ellipse2D.Double(cx - d / 2, cy - d / 2, d, d));
+    FontMetrics fm = g.getFontMetrics(); g.setColor(Color.WHITE);
+    g.drawString(t, (float) (cx - fm.stringWidth(t) / 2.0), (float) (cy + (fm.getAscent() - fm.getDescent()) / 2.0));
+  }
+  void edgeStrength(Graphics2D g, String t, Rectangle r, Font f) {
+    if (SS == null || SS.equals("white")) { BannerTrack.badge(g, t, r, f); return; }
+    if (SS.equals("mid")) { double d = 21; creamBadge(g, t, r.x + r.width - d / 2 + 2, r.y + r.height - d / 2 + 2, d); return; }
+    if (v4Labels()) { ccue.ui.PieceSizes.numeral(g, Integer.parseInt(t), r.getCenterX(), r.getCenterY(), r.width, r.height); return; }
+    double d = 18; blackDisc(g, t, r.x + r.width - d / 2 - 1, r.y + r.height - d / 2 - 2, d);
+  }
   /** The strength as v4 and v5 show it (core PieceLook.strengthDisc). */
   static void paintStrengthDisc(Graphics2D g, int n, double cornerX, double cornerY, double r) { ccue.ui.PieceLook.strengthDisc(g, n, cornerX, cornerY, r); }
   /** The nation's colour on its v4 counters (the frame of fre_LN.png and the rest). */
