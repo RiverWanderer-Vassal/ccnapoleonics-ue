@@ -41,6 +41,7 @@ final class BannerTrack {
       Game g() { return panel.c.game(); }
       @Override public String title() { Game g = g(); return I18n.t("ui.track.title", g == null ? "" : I18n.side(g, s)); }
       @Override public Color sideColor() { return panel.board.sideColor(s); }
+      @Override public boolean numeral() { return panel.board.strengthNumeral(); }
       @Override public int needed() { Game g = g(); return g == null ? 0 : g.bannersNeeded(s); }
       @Override public int count() { Game g = g(); return g == null ? 0 : g.banners(s); }
       @Override public BufferedImage banner() { Game g = g(); return g == null ? null : BoardCanvas.vbImage(g, s); }
@@ -96,6 +97,6 @@ final class BannerTrack {
   static Rectangle shrink(Rectangle r, double f) { return ccue.ui.BannerTrack.shrink(r, f); }
   static void drawFit(Graphics2D gr, BufferedImage im, Rectangle r) { ccue.ui.BannerTrack.drawFit(gr, im, r); }
   static void slotBack(Graphics2D gr, Rectangle r) { ccue.ui.BannerTrack.slotBack(gr, r, null); }
-  static void badge(Graphics2D gr, String t, Rectangle r, Font f) { ccue.ui.BannerTrack.badge(gr, t, r, f); }
+  static void badge(Graphics2D gr, String t, Rectangle r, Font f, boolean numeral) { ccue.ui.BannerTrack.badge(gr, t, r, f, numeral); }
   static void hourglass(Graphics2D gr, Rectangle r) { ccue.ui.BannerTrack.hourglass(gr, r); }
 }
