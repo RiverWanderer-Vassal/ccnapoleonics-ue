@@ -3941,6 +3941,7 @@
  "ui.chat.detachTip": "The chat in a window you can put anywhere, on another screen too. Close it to put the chat back.",
  "ui.chat.dock": "Back into the main window",
  "ui.chat.unfoldTip": "Show the chat",
+ "ui.chat.minimiseTip": "Minimise the chat. Window › Chat, or F4, brings it back.",
  "ui.chat.place.BELOW": "Below the battlefield",
  "ui.chat.place.RIGHT": "On the right",
  "ui.chat.place.LEFT": "On the left",

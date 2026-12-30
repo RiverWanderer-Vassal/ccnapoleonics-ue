@@ -3941,6 +3941,7 @@
  "ui.chat.detachTip": "Der Chat in einem Fenster, das du überall platzieren kannst, auch auf einem anderen Bildschirm. Schließe es, um den Chat zurückzusetzen.",
  "ui.chat.dock": "Zurück ins Hauptfenster",
  "ui.chat.unfoldTip": "Chat anzeigen",
+ "ui.chat.minimiseTip": "Den Chat minimieren. Fenster › Chat oder F4 holt ihn zurück.",
  "ui.chat.place.BELOW": "Unter dem Schlachtfeld",
  "ui.chat.place.RIGHT": "Rechts",
  "ui.chat.place.LEFT": "Links",

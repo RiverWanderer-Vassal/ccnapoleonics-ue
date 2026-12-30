@@ -3941,6 +3941,7 @@
  "ui.chat.detachTip": "De chat in een venster dat je overal kunt neerzetten, ook op een ander scherm. Sluit het om de chat terug te zetten.",
  "ui.chat.dock": "Terug in het hoofdvenster",
  "ui.chat.unfoldTip": "Toon de chat",
+ "ui.chat.minimiseTip": "De chat minimaliseren. Venster › Chat, of F4, brengt hem terug.",
  "ui.chat.place.BELOW": "Onder het slagveld",
  "ui.chat.place.RIGHT": "Rechts",
  "ui.chat.place.LEFT": "Links",

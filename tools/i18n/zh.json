@@ -3941,6 +3941,7 @@
  "ui.chat.detachTip": "把聊天放进一个可放在任意位置（包括另一块屏幕）的窗口。关闭窗口即放回原处。",
  "ui.chat.dock": "放回主窗口",
  "ui.chat.unfoldTip": "显示聊天",
+ "ui.chat.minimiseTip": "最小化聊天。通过“窗口”›“聊天”或 F4 恢复。",
  "ui.chat.place.BELOW": "战场下方",
  "ui.chat.place.RIGHT": "右侧",
  "ui.chat.place.LEFT": "左侧",

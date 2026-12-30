@@ -3941,6 +3941,7 @@
  "ui.chat.detachTip": "El chat en una ventana que puedes poner donde quieras, también en otra pantalla. Ciérrala para devolver el chat a su sitio.",
  "ui.chat.dock": "Volver a la ventana principal",
  "ui.chat.unfoldTip": "Mostrar el chat",
+ "ui.chat.minimiseTip": "Minimizar el chat. Ventana › Chat, o F4, lo recupera.",
  "ui.chat.place.BELOW": "Debajo del campo de batalla",
  "ui.chat.place.RIGHT": "A la derecha",
  "ui.chat.place.LEFT": "A la izquierda",
