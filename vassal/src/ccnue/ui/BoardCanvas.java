@@ -1580,7 +1580,13 @@ public final class BoardCanvas extends JComponent {
   static final Geo GRAND = new Geo("board_grand.jpg", 2325, 880, 25.25, 43.75, 60, 75.8, false);   // its printed red lines are taken out of the art (build_xgb_art.py)
   // No side-name bands any more (Mark, 9 Nov 2026: the player's own side is always at the bottom; the room goes to the
   // board). A slim strip at each edge only where the board art has no margin for the Victory Banners (EPIC, GB boards).
-  double band() { Geo o = geo(); return ViewOptions.on(Opt.EDGE_BANNERS) && (o.y1 - o.ystep / 1.5) * o.s < R * 0.6 ? R * 0.8 : 0; }
+  /** Beyond the board picture at the top and bottom: the army's name band (NAME_BAND), and inside it, on a map with no
+   *  room for the Victory Banners along its edge, their strip (bannerBand). */
+  double band() { return bannerBand() + NAME_BAND; }
+  double bannerBand() { Geo o = geo(); return ViewOptions.on(Opt.EDGE_BANNERS) && (o.y1 - o.ystep / 1.5) * o.s < R * 0.6 ? R * 0.8 : 0; }
+  /** The army names' bands outside the board picture, Medieval's depth (Mark, 30 Dec 2026: "Band outside the board"; the
+   *  tint and plate over GMT's border art, core v0.127.0, are gone). */
+  static final double NAME_BAND = 28;
   // The extended Grand Battle maps (28 x 11; Borodino, Waterloo), cut the same way from the v4 module's maps; each draws
   // its own section lines, so the scenario names its picture (boardart:).
   static final Map<String, Geo> XGB = new HashMap<>();
@@ -1931,6 +1937,7 @@ public final class BoardCanvas extends JComponent {
     paintStillToMove(g); paintOrderSwap(g);
     if (ViewOptions.on(Opt.ARROWS) && !ViewOptions.on(Opt.MOVE_ANIM)) paintArrows(g);
     paintLabels(g, true);   // the place names under the units (Mark, 11 Nov 2026: "the building label should be below the unit layer")
+    paintEdgeNames(g);
     paintPieces(g);
     if (film) paintFilmArrows(g);
     paintTourOutlines(g, null);
@@ -2037,7 +2044,7 @@ public final class BoardCanvas extends JComponent {
     if (x0 > x1) return null;
     double half = R * Math.sqrt(3) / 2 + 2;
     x0 = Math.max(0, x0 - half); x1 = Math.min(boardW(), x1 + half);
-    if (band() > 0) { y0 = 0; y1 = boardH(); }   // the edge tracks have their own strips at the edges
+    if (bannerBand() > 0) { y0 = 0; y1 = boardH(); }   // the edge tracks have their own strips at the edges
     else { y0 = Math.max(0, y0 - R * 1.6); y1 = Math.min(boardH(), y1 + R * 1.6); }   // ... or sit on the picture's margin
     if (!tilting()) return new Rectangle2D.Double(x0, y0, x1 - x0, y1 - y0);
     tiltSetup();
@@ -2129,6 +2136,7 @@ public final class BoardCanvas extends JComponent {
       paintStillToMove(pg); paintOrderSwap(pg);
       if (ViewOptions.on(Opt.ARROWS) && !ViewOptions.on(Opt.MOVE_ANIM)) paintArrows(pg);
       paintLabels(pg, true);
+      paintEdgeNames(pg);
       paintFlankMarch(pg);
       paintFlankForce(pg);
       paintRaftBridge(pg);
@@ -2191,6 +2199,18 @@ public final class BoardCanvas extends JComponent {
     return (Graphics2D) g.create();
   }
   static Point2D foot(Rectangle2D r) { return new Point2D.Double(r.getCenterX(), r.getMaxY()); }
+  /**
+   * Army names on the board's edges (core standard "Army names on the board's edges", EdgeBands.band, as Medieval,
+   * Ancients, Samurai Battles and Neptune): a band in each army's colour beyond the board picture on its baseline's edge,
+   * the name in capitals in the middle; GMT's border art is left as it is (Mark, 30 Dec 2026).
+   */
+  void paintEdgeNames(Graphics2D g) {
+    Game gm = g(); if (gm == null) return;
+    for (Side sd : Side.values()) {
+      boolean bottom = (sd == Side.BOTTOM) != flipped;
+      ccue.ui.EdgeBands.band(g, new Rectangle2D.Double(0, bottom ? boardH() - NAME_BAND : 0, boardW(), NAME_BAND), I18n.side(gm, sd), sideColor(sd));
+    }
+  }
   /** While the tilted battlefield draws the edge banners (paintTilted), its graphics in tilt units; else null. */
   Graphics2D standRaw;
   void paintEdgeBanners(Graphics2D g) {

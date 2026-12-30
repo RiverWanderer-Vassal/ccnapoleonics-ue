@@ -1,4 +1,7 @@
 Next build - Offer a battle to v4 players
+* Army names beyond the board's edges (Mark, 30 Dec 2026)
+- The army colour and name plate no longer print over GMT's border art: each army's name now sits on a band in its
+  colour just outside the board picture, on its baseline's edge, as in the other UE modules.
 * Labels and Counters at the sizes shared by every UE module (Mark, 30 Dec 2026)
 - Labels and Counters draw each piece at one size per type, the same in every UE module: infantry 21 mm, cavalry 24 mm,
   artillery 27 x 21 mm, a Leader on a tall 18 x 22 mm counter or block (on the printed 54 mm hex; a Counters block is a
