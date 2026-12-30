@@ -23,6 +23,7 @@ public final class ClickThroughCheck {
   static void check(boolean ok, String what) { checks++; if (!ok) { fails++; System.out.println("  FAIL " + what); } }
   public static void main(String[] a) throws Exception {
     Standalone.setArt(System.getProperty("ccnue.art", "art"));
+    for (ViewOptions.Opt o : ViewOptions.Opt.values()) { String v = System.getProperty("ccnue." + o.name()); if (v != null) ViewOptions.setQuiet(o, Boolean.parseBoolean(v)); }   // e.g. -Dccnue.LABELS=true, -Dccnue.V5=true
     Map<String, String> texts = new HashMap<>(); for (String t : Scenario.builtIn()) texts.put(Scenario.parse(t).code, t);
     List<String> codes = a.length > 0 ? Arrays.asList(a) : Arrays.asList("B001", "B002", "B003", "B004", "B005", "B006");
     int swaps = 0, starts = 0, dice = 0, still = 0, battles = 0;
