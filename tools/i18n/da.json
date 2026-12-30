@@ -4329,6 +4329,7 @@
  "ui.hand.playIn": "{1}: spil {0} her",
  "ui.hand.marchIn": "{1}: spil {0} her ({2} infanterienheder marcherer)",
  "ui.hand.marchNone": "{1}: intet infanteri at marchere med {0}",
+ "ui.hand.title": "{0} hånd",
  "ui.tag.yourMove": "Dit træk",
  "ui.tag.yourChoice": "Dit valg",
  "ui.tag.waiting": "Venter",

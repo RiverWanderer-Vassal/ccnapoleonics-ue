@@ -4329,6 +4329,7 @@
  "ui.hand.playIn": "{1}: zagraj {0} tutaj",
  "ui.hand.marchIn": "{1}: zagraj {0} tutaj (maszeruje piechota: {2})",
  "ui.hand.marchNone": "{1}: brak piechoty do marszu ({0})",
+ "ui.hand.title": "Ręka: {0}",
  "ui.tag.yourMove": "Twój ruch",
  "ui.tag.yourChoice": "Twój wybór",
  "ui.tag.waiting": "Czekanie",

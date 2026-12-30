@@ -4329,6 +4329,7 @@
  "ui.hand.playIn": "{1}：在此打出{0}",
  "ui.hand.marchIn": "{1}：在此打出{0}（{2}个步兵单位行军）",
  "ui.hand.marchNone": "{1}：没有可用{0}行军的步兵",
+ "ui.hand.title": "{0}手牌",
  "ui.tag.yourMove": "你的行动",
  "ui.tag.yourChoice": "你的选择",
  "ui.tag.waiting": "等待中",

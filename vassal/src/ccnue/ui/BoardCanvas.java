@@ -6305,7 +6305,7 @@ public final class BoardCanvas extends JComponent {
   // ---------------------------------------------------------------- input
 
   /** The longest gap between two clicks that still makes a double-click on the battlefield. */
-  static final int DOUBLE_CLICK_MS = 400;
+  static final int DOUBLE_CLICK_MS = ccue.ui.DoubleClick.MS;   // core: 0.4 s
   /**
    * The movement signs (core MoveSigns; Mark, 20 Nov 2026: "pick up on the stop / no battle iconography. Implementation
    * in 5.2 is the model"): on each hex the picked unit may reach, v5's Stop sign where the terrain stops it, No Battle
@@ -6988,37 +6988,31 @@ public final class BoardCanvas extends JComponent {
       case MOVE: commitPending(); if (g().decision() == null || g().decision().kind != Kind.MOVE) return true; skip.add(new Action(Action.Type.MOVES_DONE)); break;
       default: return false;
     }
-    // try it on a copy: the piece must be able to act in the next phase (and, if asked, nothing hidden may be revealed)
-    // (a quick copy first, Game.quickCopy; a refusal there is confirmed on a full replay of the game)
-    Game copy = null;
-    boolean irrevocable = false;   // "Next phase": the skip rolls dice or draws a card, so it asks first
-    for (int attempt = 0; attempt < 2 && copy == null; attempt++) {
-      Game t = attempt == 0 ? g().quickCopy() : Game.replay(gm.scenario, g().encodedHistory());
-      if (t == null) continue;
-      try {
-        boolean revealed = false;
-        irrevocable = false;
-        for (Action a : skip) {
-          t.apply(a.fresh());
-          // would reveal dice or cards: no action; but ending the orders is what the double-click asks, as the Done button
-          // would (Mark, 15 Nov 2026: Fire and Hold with no target ends the turn, and a card is drawn)
-          if (!endOrders && t.lastStepRevealed()) { if ("UNDOABLE".equals(mode)) { revealed = true; break; } irrevocable = true; }
-        }
-        if (revealed) return true;
-        copy = t;
-      } catch (RuntimeException ex) { if (attempt == 1) return false; }
-    }
-    if (copy == null) return false;
-    Decision nd = copy.decision();
-    // Fire and Hold, Give Them Cold Steel: straight to combat, where only the units with a target are offered (Mark, 9 Nov
-    // 2026: a double-click on the last ordered unit did not end ordering); ending ordering stands if combat follows
-    boolean goesOn = nd != null && (nd.kind == Kind.MOVE || nd.kind == Kind.COMBAT) || endOrders;   // or the turn ends (nothing can battle)
-    if (!(endOrders && goesOn) && (nd == null || !nd.pieces.contains(p.id) || !(nd.kind == Kind.ORDER || nd.kind == Kind.MOVE || nd.kind == Kind.COMBAT))) return true;   // not eligible: no action
-    if (irrevocable && !confirmIrrevocable()) return true;
+    // try it on a copy (core DoubleClick, v0.180.0: Napoleonics' rule moved to core): the piece must be able to act in the
+    // next phase, ending the orders always goes on (Mark, 15 Nov 2026: Fire and Hold with no target ends the turn, and a
+    // card is drawn); dice or a card: nothing ("only if it can be undone") or asked ("Next phase"). A quick copy first
+    // (Game.quickCopy); a refusal there is confirmed on a full replay of the game.
+    final int pid = p.id; final Game base = gm; final boolean eo = endOrders;
+    java.util.function.Predicate<SkipTrial> acts = t -> {
+      Decision nd = t.g.decision();
+      return nd != null && nd.pieces.contains(pid) && (nd.kind == Kind.ORDER || nd.kind == Kind.MOVE || nd.kind == Kind.COMBAT);
+    };
+    ccue.ui.DoubleClick.Verdict v = ccue.ui.DoubleClick.judge(mode, skip, eo, () -> { Game q = g().quickCopy(); return q == null ? null : new SkipTrial(q); }, acts);
+    if (v == ccue.ui.DoubleClick.Verdict.PASS) v = ccue.ui.DoubleClick.judge(mode, skip, eo, () -> new SkipTrial(Game.replay(base.scenario, g().encodedHistory())), acts);
+    if (v == ccue.ui.DoubleClick.Verdict.PASS) return false;
+    if (v == ccue.ui.DoubleClick.Verdict.NOTHING) return true;   // not eligible, or not undoable: no action
+    if (v == ccue.ui.DoubleClick.Verdict.ASK && !confirmIrrevocable()) return true;
     for (Action a : skip) act(a);
     Decision now = g().decision();
     if (now != null && c.canAct(now.side)) click(h, new MouseEvent(this, MouseEvent.MOUSE_CLICKED, e.getWhen(), e.getModifiersEx(), e.getX(), e.getY(), 1, false, e.getButton()));   // its single click in the new phase
     return true;
+  }
+
+  /** A copy of the game that a double-click's skip is tried on (core DoubleClick.Trial). */
+  static final class SkipTrial implements ccue.ui.DoubleClick.Trial<Action> {
+    final Game g; SkipTrial(Game g) { this.g = g; }
+    public void apply(Action a) { g.apply(a.fresh()); }
+    public boolean lastRevealed() { return g.lastStepRevealed(); }
   }
 
   /** Full auto's double-click, before a phase end that dice or a card draw makes final: OK goes on, Cancel leaves the

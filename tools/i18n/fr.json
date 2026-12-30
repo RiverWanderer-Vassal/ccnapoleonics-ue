@@ -4329,6 +4329,7 @@
  "ui.hand.playIn": "{1} : jouer {0} ici",
  "ui.hand.marchIn": "{1} : jouer {0} ici ({2} unités d'infanterie marchent)",
  "ui.hand.marchNone": "{1} : aucune infanterie pour marcher avec {0}",
+ "ui.hand.title": "Main : {0}",
  "ui.tag.yourMove": "À vous",
  "ui.tag.yourChoice": "Votre choix",
  "ui.tag.waiting": "En attente",

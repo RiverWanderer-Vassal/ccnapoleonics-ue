@@ -4329,6 +4329,7 @@
  "ui.hand.playIn": "{1}: gioca {0} qui",
  "ui.hand.marchIn": "{1}: gioca {0} qui (marciano {2} unità di fanteria)",
  "ui.hand.marchNone": "{1}: nessuna fanteria che possa marciare con {0}",
+ "ui.hand.title": "Mano: {0}",
  "ui.tag.yourMove": "Tocca a te",
  "ui.tag.yourChoice": "Tua scelta",
  "ui.tag.waiting": "In attesa",

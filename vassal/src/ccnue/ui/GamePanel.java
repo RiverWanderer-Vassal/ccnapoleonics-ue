@@ -3485,11 +3485,19 @@ public final class GamePanel extends JPanel {
     CardWindow(int role, String key) { this.role = role; this.key = key; }
     java.util.prefs.Preferences prefs() { return java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows"); }
     boolean isOpen() { return win != null && win.isDisplayable(); }
-    void repaint() { if (bar != null) { bar.repaint(); if (win != null) win.setTitle(title()); } }
+    void repaint() { if (bar != null) { bar.repaint(); if (win != null) { win.setTitle(title()); band(); } } }
+    /** The hand's window: a band of the shown army's colour inside its edge (core HandWindow; Mark, 30 Dec 2026, "on
+     *  hands, a border inside the window to show the main side colour ?"); not in the v4 and 5.2 looks' own windows. */
+    void band() {
+      Game g = c.game();
+      if (role != 5 || g == null || win == null || bar == null || bar.fixed != null || !extras || !(win.getContentPane() instanceof JComponent)) return;
+      ccue.ui.HandWindow.show(win, (JComponent) win.getContentPane(), I18n::t, I18n.side(g, bar.handSide()), BoardCanvas.forText(board.sideColor(bar.handSide())));
+    }
     String title() {
       Game g = c.game();
       if (role == 6 || g == null) return I18n.t("ui.panel.rack");
-      String t = I18n.t("ui.band.handTitle", I18n.side(g, bar != null ? bar.handSide() : g.active()));
+      // "French hand" (core HandWindow; Mark, 30 Dec 2026: "French hand (not French: cards). ok.")
+      String t = ccue.ui.HandWindow.title(I18n::t, I18n.side(g, bar != null ? bar.handSide() : g.active()));
       return bar != null && bar.only != null ? t + " — " + I18n.t("TAC".equals(bar.only) ? "ui.v4col.onlyTac" : "ui.v4col.onlyCmd") : t;
     }
     void open() {
@@ -3540,6 +3548,7 @@ public final class GamePanel extends JPanel {
       });
       prefs().putBoolean(key + ".detached", true);
       openedAt = Clock.now();
+      band();
       win.setVisible(true);
       if (role == 5 && !v4 && !p.getBoolean(key + ".sized", false)) fitSoon();   // a size the player chose stays as he left it
       placeHands(); band.revalidate(); band.repaint();
@@ -6142,55 +6151,35 @@ public final class GamePanel extends JPanel {
     if (c.replayingLog() || tourStep >= 0) return;
     if (d.kind != Kind.PLAY_CARD && d.kind != Kind.ORDER && d.kind != Kind.ORDER_SECTION && d.kind != Kind.MOVE && d.kind != Kind.COMBAT) return;
     if (highlightTac != null || pickTac != null || (selectedCard != null && d.cards.contains(selectedCard))) return;   // a card activated: its Cancel
-    int n = g.historySize(), floor = backFloor(g), rt = resetTarget(g, floor);
-    String why = c.undoWhyNot();
-    // Reset: to this phase's start (or the previous phase's, when this one has just begun), or the last checkpoint
-    boolean resetOn = rt < n;
-    boolean prev = phaseStart(g) >= n;   // nothing done in this phase yet: the previous phase is reset
-    JButton rb = button(I18n.t("ui.panel.resetPhase"), () -> undoTo(resetTarget(c.game(), backFloor(c.game()))), false);
-    String rtip = Tip.wrap(resetOn ? I18n.t(prev ? "ui.panel.resetPrevTip" : rt > phaseStart(g) ? "ui.panel.resetPhasePartTip" : "ui.panel.resetPhaseTip") : n <= 1 || g.stepTurn(n - 1) < 0 ? I18n.t("ui.panel.resetPhaseNone") : why != null && !why.isEmpty() ? why : I18n.t("ui.panel.backLimit"));
-    ccue.ui.FrontDoor.available(rb, resetOn, rtip); rb.setToolTipText(rtip);
-    // Back: the last step
-    int bt = n - 1;
-    // a move shown on the battlefield but not yet made is the last step: Back takes that back first, as the Undo arrow
-    // does (0.1.437; until then Back passed over it and took back the move before it)
-    boolean tent = board.hasTentative();
-    boolean backOn = tent || (bt >= floor && bt >= 1 && g.stepTurn(bt) >= 0);
-    JButton bb = button(I18n.t("ui.panel.backPhase"), () -> { if (board.undoTentative()) return; undoTo(c.game().historySize() - 1); }, false);
-    String btip = Tip.wrap(tent ? I18n.t("ui.undo.tentative", I18n.piece(g, g.piece(board.pendingId))) : backOn ? I18n.t("ui.panel.backPhaseTip") : why != null && !why.isEmpty() ? why : I18n.t("ui.panel.backLimit"));
-    ccue.ui.FrontDoor.available(bb, backOn, btip); bb.setToolTipText(btip);
+    // core BackReset (v0.180.0, Napoleonics' own buttons and rules moved to core): Reset then Back, greyed with the reason
+    ccue.ui.BackReset.add(backResetHost, I18n::t, (label, run) -> button(label, run, false), () -> { refresh(); board.repaint(); });
   }
-  /** Where Reset goes: this phase's start, or the previous phase's when nothing has been done in this one yet; never
-   *  below the floor (the last checkpoint). */
+  /** The game as core BackReset needs it: each step's turn and phase; set-up steps (no turn) are never taken back. */
+  final ccue.ui.BackReset.Host backResetHost = new ccue.ui.BackReset.Host() {
+    public int size() { Game g = c.game(); return g == null ? 0 : g.historySize(); }
+    public Object stepKey(int i) { Game g = c.game(); return g.stepTurn(i) + ":" + g.stepPhase(i); }
+    public Object nowKey() { Game g = c.game(); return g.turn() + ":" + g.phase(); }
+    public boolean revealed(int i) { return c.game().stepRevealed(i); }
+    public boolean fixed(int i) { return c.game().stepTurn(i) < 0; }
+    public int undoFloor() { return c.undoFloor(); }
+    public boolean canUndo() { return c.canUndo(); }
+    public void undo() { clearChoices(); c.requestUndo(); }
+    public String undoWhyNot() { return c.undoWhyNot(); }
+    public String tentative() { return board.hasTentative() ? I18n.t("ui.undo.tentative", I18n.piece(c.game(), c.game().piece(board.pendingId))) : null; }
+    public void undoTentative() { board.undoTentative(); }
+    public boolean nothingYet() { Game g = c.game(); int n = g.historySize(); return n <= 1 || g.stepTurn(n - 1) < 0; }
+  };
+  /** Where Reset goes (core BackReset): this phase's start, or the previous phase's when nothing has been done in this
+   *  one yet; never below the floor (the last checkpoint). */
   static int resetTarget(Game g, int floor) {
-    int n = g.historySize(), start = phaseStart(g);
-    if (start >= n && n > 1) {   // just entered this phase: the phase before it, as a run of steps of one turn and phase
-      int i = n - 1, t = g.stepTurn(i); Object ph = g.stepPhase(i);
-      if (t >= 0) { while (i > 0 && g.stepTurn(i - 1) == t && java.util.Objects.equals(g.stepPhase(i - 1), ph)) i--; start = i; }
-    }
-    return Math.max(start, floor);
+    return ccue.ui.BackReset.target(g.historySize(), i -> g.stepTurn(i) + ":" + g.stepPhase(i), g.turn() + ":" + g.phase(), floor);
   }
   /** Where the current phase began: the first step taken in it, this turn (the history's size when none). */
-  static int phaseStart(Game g) {
-    int i = g.historySize();
-    while (i > 0 && g.stepTurn(i - 1) == g.turn() && g.stepPhase(i - 1) == g.phase()) i--;
-    return i;
-  }
+  static int phaseStart(Game g) { return ccue.ui.BackReset.phaseStart(g.historySize(), i -> g.stepTurn(i) + ":" + g.stepPhase(i), g.turn() + ":" + g.phase()); }
   /** The shortest history Back and Reset may go to: the host's undo limit, and never past a roll or a draw. */
-  int backFloor(Game g) {
-    int f = c.undoFloor();
-    for (int i = g.historySize() - 1; i >= 0; i--) if (g.stepRevealed(i)) { f = Math.max(f, i + 1); break; }
-    return Math.max(1, f);
-  }
-  /** Undo, step by step, until the history has this size (stops when a step is refused or must wait). */
-  void undoTo(int size) {
-    highlightTac = null; pickTac = null; selectedCard = null; selectedPos = -1; defaultMode = false; defaultChosen = false; ownChosen = false;
-    for (int guard = 0; guard < 400 && c.game() != null && c.game().historySize() > size && c.canUndo(); guard++) {
-      int before = c.game().historySize(); c.requestUndo();
-      if (c.game().historySize() >= before) break;
-    }
-    refresh(); board.repaint();
-  }
+  int backFloor(Game g) { return ccue.ui.BackReset.floor(g.historySize(), g::stepRevealed, i -> g.stepTurn(i) < 0, c.undoFloor()); }
+  void clearChoices() { highlightTac = null; pickTac = null; selectedCard = null; selectedPos = -1; defaultMode = false; defaultChosen = false; ownChosen = false; }
+
   /** Is card t playable in decision d (this player's options)? */
   boolean live(Decision d, Tactician t) { return d != null && d.side != null && c.canAct(d.side) && playableNow(d).contains(t.name()); }
   /** Does card t go on a unit or Leader in d (its options name one)? */
