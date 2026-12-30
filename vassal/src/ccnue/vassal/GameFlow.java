@@ -112,9 +112,16 @@ final class GameFlow {
 
   // ---------------------------------------------------------------- game over
 
+  /** A Match's game in its first turn: its tie-breaks told, if they differ from the standard and this player was not asked. */
+  void matchBegins() {
+    Game g = m.game;
+    if (g != null && g.phase() != Game.Phase.OVER && g.historySize() > 0 && !m.replayingLog()) over.matchBegins();
+  }
+
   /** After each action: the game has just ended here (not while a log is stepped through): show the score. */
   void afterAction() {
     Game g = m.game;
+    matchBegins();
     if (g == null || g.phase() != Game.Phase.OVER || m.replayingLog()) return;
     m.alphaGameDone();   // the 12 Days: the finished game counts whether or not Score… is pressed (Marc, 22 Dec 2026)
     // once a game, once the battlefield has shown the deciding battle (its dice landed, its blocks fallen, the banner
@@ -373,9 +380,10 @@ final class GameFlow {
    */
   void restart(boolean swap, boolean asMatch) {
     Game g = m.game; if (g == null || m.scenarioName == null) return;
+    String tag = asMatch ? over.matchTag() : "";   // the starter's tie-breaks, for both players (Mark, 30 Dec 2026)
     if (CCNUEModule.guest()) { m.panelFlash(I18n.t("ui.guest.cannotStart")); return; }   // the Guest Module starts no game
     if (m.opponentPresent()) {   // both clients change seats; the opponent agrees first
-      String id = CCNUEModule.REQ + "-x" + (++m.requestSeq);
+      String id = CCNUEModule.REQ + "-x" + (++m.requestSeq) + tag;
       String kind = asMatch ? "MATCH" : swap ? "SWAP" : "SAME";
       pending.put(id, () -> doRestart(swap, asMatch));
       GameModule.getGameModule().getServer().sendToOthers(new CCNUEModule.RequestCmd(id, "RESTART", m.mySide().name(), kind));
@@ -397,6 +405,7 @@ final class GameFlow {
     Game g = m.game; if (g == null) return;
     String who = I18n.side(g, Side.valueOf(r.from));
     String q = I18n.t("MATCH".equals(r.payload) ? "ui.flow.askMatch" : "SWAP".equals(r.payload) ? "ui.flow.askSwap" : "ui.flow.askRestart", who);
+    if ("MATCH".equals(r.payload)) q = over.askMatch(q, r.id);   // tie-breaks that differ from the standard, told before the start (Mark, 30 Dec 2026)
     int ok = JOptionPane.showConfirmDialog(m.holder, q, I18n.t("ui.flow.restartTitle"), JOptionPane.YES_NO_OPTION);
     boolean yes = ok == JOptionPane.YES_OPTION;
     // the sides change in one step when the asking player starts the new game (swapSidesAtTable): taking the other
@@ -424,7 +433,7 @@ final class GameFlow {
     for (String x : g.options()) if (!x.startsWith("DICE:") && !x.startsWith("AI:") && !x.startsWith(MatchScore.OPTION)) o.add(x);
     if (ai != null) o.add("AI:" + ai);   // the computer takes the side the player leaves
     if (asMatch)   // after game 1: the return game, carrying game 1's figures; after a Match: game 1 of a new one
-      o.add(ccue.ui.GameOver.nextMatchOption(g.options(), Integer.toHexString(g.firstAction().hashCode() & 0x7fffffff), GameFigures.of(g)));
+      o.add(over.nextMatchOption(Integer.toHexString(g.firstAction().hashCode() & 0x7fffffff), GameFigures.of(g)));
     if (swap) {
       if (m.opponentPresent()) m.swapSidesAtTable();   // online: both players change sides in one step
       else swapMySeat();
