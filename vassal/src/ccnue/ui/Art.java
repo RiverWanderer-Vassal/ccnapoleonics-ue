@@ -47,6 +47,7 @@ public final class Art {
     if (b != null) return b == MISSING ? null : b;
     try (InputStream in = loader.apply(name)) {
       b = in == null ? null : ImageIO.read(in);
+      if (b != null && TypeStrip.applies(name)) b = TypeStrip.centre(b);   // the type name centred in its strip (Mark, 30 Dec 2026)
     } catch (Exception e) { b = null; }
     cache.put(name, b == null ? MISSING : b);
     return b;
