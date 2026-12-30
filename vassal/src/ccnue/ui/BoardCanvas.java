@@ -4228,24 +4228,7 @@ public final class BoardCanvas extends JComponent {
   }
   /** A unit in square, tilted: its blocks (and Leader) stand as far back in the hex as they fit, leaving the ground in
    *  front for the square counter (a copy: the layouts are cached). */
-  static double[][] backForSquare(double[][] ground, double w, int n) {
-    double side = ART_DEPTH_X / ART_PX_PER_MM, rr = R - GROUND_MARGIN_MM * UNITS_PER_MM / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6), best = 0;
-    for (double dy = -0.5; dy >= -20; dy -= 0.5) {
-      boolean in = true;
-      for (int i = 0; i < ground.length && in; i++) {
-        double[] o = ground[i]; double ww = i >= n ? 22 : w;
-        for (double x : new double[] { o[0] - ww / 2, o[0] + ww / 2 }) for (double y : new double[] { o[1] + dy - BLOCK_DEPTH_MM, o[1] + dy }) {
-          double bx = (x + (y < o[1] + dy || x > o[0] ? side : 0)) * UNITS_PER_MM, by = y * UNITS_PER_MM;
-          if (Math.abs(bx) > half || Math.abs(bx) / SQ3 + Math.abs(by) > rr) in = false;
-        }
-      }
-      if (!in) break;
-      best = dy;
-    }
-    double[][] out = new double[ground.length][];
-    for (int i = 0; i < ground.length; i++) out[i] = new double[] { ground[i][0], ground[i][1] + best };
-    return out;
-  }
+  static double[][] backForSquare(double[][] ground, double w, int n) { return GROUND_BLOCKS.standBack(ground, w, n); }
   /** The square counter was drawn under this unit, on the ground (paintSquareUnder), so paintUnitMarkers leaves it out. */
   boolean squareDrawn;
   /** Where paintSquareUnder put the square counter (its centre, board units from the hex centre), or null. */
@@ -4764,13 +4747,19 @@ public final class BoardCanvas extends JComponent {
       SHADOW_LENGTH = Double.parseDouble(System.getProperty("ccnue.shadowLength", "0.45")), SHADOW_BLUR_MM = Double.parseDouble(System.getProperty("ccnue.shadowBlur", "0.5"));
   static final int SHADOW_ALPHA = Integer.getInteger("ccnue.shadowAlpha", 165);
   static boolean BLOCK_SHADOWS_ON = !Boolean.getBoolean("ccnue.noBlockShadows");
-  private static final Map<BufferedImage, Object[]> BLOCK_SHADOWS = Collections.synchronizedMap(new java.util.WeakHashMap<>());
-  /** The block picture's shadow (made once per picture, at the art's scale) drawn under it: im's top left at (x, y), scale sc. */
+  /** The blocks standing on the tilted ground (core StandingBlocks), to CCN's sizes and pictures. */
+  static final ccue.ui.StandingBlocks GROUND_BLOCKS = new ccue.ui.StandingBlocks(groundSpec());
+  static ccue.ui.StandingBlocks.Spec groundSpec() {
+    ccue.ui.StandingBlocks.Spec s = new ccue.ui.StandingBlocks.Spec();
+    s.hexR = R; s.unitsPerMm = 2 * R * Math.cos(Math.PI / 6) / 54;   // UNITS_PER_MM (declared further down, not yet set here) s.pxPerMm = ART_PX_PER_MM; s.depthMm = BLOCK_DEPTH_MM; s.depthX = ART_DEPTH_X; s.depthY = ART_DEPTH_Y;
+    s.clear = ART_CLEAR; s.padW = ART_PAD_W; s.padH = ART_PAD_H; s.leaderMm = 22;
+    s.fileGap = GROUND_FILE_GAP; s.rowGap = GROUND_ROW_GAP; s.shift = GROUND_SHIFT; s.marginMm = GROUND_MARGIN_MM; s.rearShow = GROUND_REAR_SHOW;
+    s.shadowAngle = SHADOW_ANGLE; s.shadowLength = SHADOW_LENGTH; s.shadowBlurMm = SHADOW_BLUR_MM; s.shadowAlpha = SHADOW_ALPHA;
+    return s;
+  }
+  /** The block picture's shadow drawn under it: im's top left at (x, y), scale sc (core StandingBlocks). */
   static void blockShadow(Graphics2D g, BufferedImage im, double x, double y, double sc) {
-    if (im == null || faceWidth(im) <= 0 || !BLOCK_SHADOWS_ON) return;
-    Object[] s = BLOCK_SHADOWS.computeIfAbsent(im, BoardCanvas::makeBlockShadow);
-    BufferedImage sh = (BufferedImage) s[0]; double ox = (Double) s[1], oy = (Double) s[2];
-    drawArt(g, sh, x + ox * sc, y + oy * sc, sh.getWidth() * sc, sh.getHeight() * sc);
+    GROUND_BLOCKS.spec.shadows = BLOCK_SHADOWS_ON; GROUND_BLOCKS.shadow(g, im, x, y, sc);
   }
   /** While paintPieces draws a hex tilted: the board point its upright graphics stands at; else null. */
   Point2D uprightAt;
@@ -4787,15 +4776,7 @@ public final class BoardCanvas extends JComponent {
    * x right, y towards the player), in the hex's upright graphics: {picture centre x, y, scale}. Further back stands
    * smaller, as the board is there.
    */
-  double[] standOn(Point2D hex, double[] footMm, BufferedImage im, double sc) {
-    Point2D f = new Point2D.Double(hex.getX() + footMm[0] * UNITS_PER_MM, hex.getY() + footMm[1] * UNITS_PER_MM);
-    Point2D tf = tilt.toTilt(f.getX(), f.getY());
-    Point2D l = tilt.toBoardUpright(tf.getX(), tf.getY(), uprightAt);
-    double s = sc * tilt.scaleAt(f.getX(), f.getY()) / tilt.scaleAt(uprightAt.getX(), uprightAt.getY());
-    double fw = faceWidth(im);
-    double left = l.getX() - (ART_CLEAR + fw / 2) * s, top = l.getY() - (im.getHeight() - ART_CLEAR) * s;
-    return new double[] { left + im.getWidth() * s / 2, top + im.getHeight() * s / 2, s };
-  }
+  double[] standOn(Point2D hex, double[] footMm, BufferedImage im, double sc) { return GROUND_BLOCKS.standOn(tilt, uprightAt, hex, footMm, im, sc); }
   /** Ground between the two infantry files, and between a block and the one behind it (mm). */
   static final double GROUND_FILE_GAP = 5.0, GROUND_ROW_GAP = 3.0, GROUND_SHIFT = 0.28, GROUND_MARGIN_MM = 1.5, GROUND_REAR_SHOW = 2.5,
       /** A cavalry file: this much more of each rear block's face and label beside the one in front (Mark, 18 Dec 2026: "about 2mm"). */
@@ -4815,152 +4796,7 @@ public final class BoardCanvas extends JComponent {
    *  18 Dec 2026: "quadruple the gap at least"), as far as the hex allows. */
   static double fileSpread(Piece u) { return u.type.arm == Arm.CAVALRY ? 4 : 1; }
   static double[][] groundForm(int n0, boolean twoUp, double w, boolean leader, double more) { return groundForm(n0, twoUp, w, leader, more, 1); }
-  static double[][] groundForm(int n0, boolean twoUp, double w, boolean leader, double more, double spread) {
-    final int n = Math.max(1, Math.min(n0, 6));
-    String key = n + (twoUp ? "t" : "f") + Math.round(w * 10) + (leader ? "L" : "") + "m" + Math.round(more * 10) + "s" + Math.round(spread * 10);
-    if (!twoUp && spread > 1) { double[][] c = GROUND.get(key); if (c == null) GROUND.put(key, c = spreadFile(n, w, leader, more, spread)); return c; }
-    return GROUND.computeIfAbsent(key, k0 -> {
-      double rr = R - GROUND_MARGIN_MM * UNITS_PER_MM / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6);
-      double[][] best = null;
-      // infantry two up: each block behind shows a strip of its face, label and all, right of the side of the block in
-      // front (Mark, 18 Dec 2026: "show a couple of mm of the rear labels"), and the next file stands clear of that strip
-      double side = ART_DEPTH_X / ART_PX_PER_MM;
-      for (double k = 1; k >= -0.95; k -= 0.05) {
-        double kk = Math.max(k, 0), show = k >= 0 ? GROUND_REAR_SHOW : GROUND_REAR_SHOW * (1 + k);   // close up the rows first, then the strip
-        double back = BLOCK_DEPTH_MM + GROUND_ROW_GAP * kk;
-        double right = twoUp ? side + show : side + (GROUND_SHIFT * w - side + more) * (k >= 0 ? 1 : Math.max(1 + k, 0.2));
-        double fileGap = twoUp ? Math.max(GROUND_FILE_GAP * Math.max(kk, 0.6), right + 1) : 0;
-        List<double[]> l = new ArrayList<>(); List<Double> wd = new ArrayList<>();
-        int deep = twoUp ? (n + 1) / 2 : n;
-        for (int r = deep - 1; r >= 0; r--)
-          for (int c = 0; c < (twoUp ? 2 : 1); c++) {
-            if ((twoUp ? r * 2 + c : r) >= n) continue;
-            l.add(new double[] { c * (w + fileGap) + r * right, -r * back }); wd.add(w);
-          }
-        // an attached Leader: infantry two up, behind the files at the left; a single file (cavalry, artillery), one row
-        // back and to the left of the front block, most of his block showing beside the file (Mark, 18 Dec 2026: "the
-        // leader attached to cav should be shifted to show from behind the cav ... left shifted")
-        // single file: he stands at the back, beside the last block, and the blocks in front of him reach left across
-        // his front (Mark, 18 Dec 2026: "the front two cav blocks ... can left shift across the leader block front. The
-        // leader block can stand further back")
-        int lr = Math.max(n - 1, 1);
-        if (leader) { l.add(twoUp ? new double[] { -w * 0.15 + deep * right, -deep * back } : new double[] { (lr == n - 1 ? lr * right : 0) - w / 2 - 11 - 1.5, -lr * back }); wd.add(22.0); }
-        double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-        for (int i = 0; i < l.size(); i++) { double[] o = l.get(i); double ww = wd.get(i); x0 = Math.min(x0, o[0] - ww / 2); x1 = Math.max(x1, o[0] + ww / 2 + side); y0 = Math.min(y0, o[1] - BLOCK_DEPTH_MM); y1 = Math.max(y1, o[1]); }
-        double cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-        for (double[] o : l) { o[0] -= cx; o[1] -= cy; }
-        boolean in = true;
-        for (int i = 0; i < l.size() && in; i++) {
-          double[] o = l.get(i); double ww = wd.get(i);
-          // the corners as the picture shows them: the side face and top stand out to the right of the face by the
-          // block's depth, so the whole drawn block, not just its face, stays in the hex (Mark, 18 Dec 2026: "keep block
-          // within own hexes")
-          for (double x : new double[] { o[0] - ww / 2, o[0] + ww / 2 }) for (double y : new double[] { o[1] - BLOCK_DEPTH_MM, o[1] }) {
-            double bx = (x + (y < o[1] || x > o[0] ? side : 0)) * UNITS_PER_MM, by = y * UNITS_PER_MM;
-            if (Math.abs(bx) > half || Math.abs(bx) / SQ3 + Math.abs(by) > rr) in = false;
-          }
-        }
-        best = l.toArray(new double[0][]);
-        if (in) break;
-      }
-      return best;
-    });
-  }
-  /**
-   * A cavalry file in echelon (Mark, 18 Dec 2026, on Trant's light cavalry: "quadruple the gap at least ... the front two
-   * cav blocks - and a further one in 4 blocks units - can left shift across the leader block front. The leader block can
-   * stand further back"; "the group should be arranged to avoid impinging on other hexes"). Each block behind stands as
-   * far right of the one in front as the hex allows, up to spread times the usual strip of face and label; then the
-   * ground between the rows as near GROUND_ROW_GAP as fits; an attached Leader stands behind every block he shares
-   * ground with, as far left and then as near the front as fits, so the front blocks pass across his front.
-   */
-  static double[][] spreadFile(int n, double w, boolean leader, double more, double spread) {
-    double side = ART_DEPTH_X / ART_PX_PER_MM, rMax = side + spread * (GROUND_SHIFT * w + more - side);
-    // 2 to 4 blocks: one spacing, the one a file of 4 with its Leader takes, whatever the count (Mark, 18 Dec 2026: "keep
-    // a uniform spacing between cav blocks for blocks 2-4")
-    double gMax = GROUND_ROW_GAP;
-    if (n >= 2 && n < 4) { double[][] four = spreadFile(4, w, true, more, spread); rMax = Math.max(0, four[2][0] - four[3][0]); gMax = Math.max(0, four[3][1] - four[2][1] - BLOCK_DEPTH_MM + 1e-9); }
-    for (double r = rMax; r >= 0; r -= 0.5)
-      for (double g = gMax; g >= 0; g -= 0.5) {
-        double back = BLOCK_DEPTH_MM + g;
-        List<double[]> l = new ArrayList<>(); List<Double> wd = new ArrayList<>();
-        for (int i = n - 1; i >= 0; i--) { l.add(new double[] { i * r, -i * back }); wd.add(w); }
-        if (!leader) { if (centredInHex(l, wd, side)) return l.toArray(new double[0][]); continue; }
-        for (double lx = -40; lx <= 40; lx += 1)
-          for (double ly = -BLOCK_DEPTH_MM - 1; ly >= -70; ly -= 1) {   // at least a row back
-            boolean clear = true;   // behind every block he shares ground with
-            for (double[] o : l) if (Math.abs(o[0] - lx) < (w + 22) / 2 + 1 && ly > o[1] - BLOCK_DEPTH_MM - 1) { clear = false; break; }
-            if (!clear) continue;
-            List<double[]> l2 = new ArrayList<>(); for (double[] o : l) l2.add(o.clone()); l2.add(new double[] { lx, ly });
-            List<Double> wd2 = new ArrayList<>(wd); wd2.add(22.0);
-            if (centredInHex(l2, wd2, side)) return l2.toArray(new double[0][]);
-          }
-      }
-    return groundForm(n, false, w, leader, more, 1);
-  }
-  /** Centres the footprints (picture corners, side face included) on the hex and says whether all lie inside it. */
-  static boolean centredInHex(List<double[]> l, List<Double> wd, double side) {
-    double rr = R - GROUND_MARGIN_MM * UNITS_PER_MM / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6);
-    double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (int i = 0; i < l.size(); i++) { double[] o = l.get(i); double ww = wd.get(i); x0 = Math.min(x0, o[0] - ww / 2); x1 = Math.max(x1, o[0] + ww / 2 + side); y0 = Math.min(y0, o[1] - BLOCK_DEPTH_MM); y1 = Math.max(y1, o[1]); }
-    double cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    for (double[] o : l) { o[0] -= cx; o[1] -= cy; }
-    for (int i = 0; i < l.size(); i++) {
-      double[] o = l.get(i); double ww = wd.get(i);
-      for (double x : new double[] { o[0] - ww / 2, o[0] + ww / 2 }) for (double y : new double[] { o[1] - BLOCK_DEPTH_MM, o[1] }) {
-        double bx = (x + (y < o[1] || x > o[0] ? side : 0)) * UNITS_PER_MM, by = y * UNITS_PER_MM;
-        if (Math.abs(bx) > half || Math.abs(bx) / SQ3 + Math.abs(by) > rr) return false;
-      }
-    }
-    return true;
-  }
-  private static final Map<String, double[][]> GROUND = new java.util.concurrent.ConcurrentHashMap<>();
-  /** {shadow picture, its left and top against the block picture's (art px)}. */
-  static Object[] makeBlockShadow(BufferedImage im) {
-    double fw = faceWidth(im), fh = im.getHeight() - ART_PAD_H, left = ART_CLEAR, foot = im.getHeight() - ART_CLEAR;
-    double backX = ART_DEPTH_X, backY = ART_DEPTH_Y;   // the block's 8 mm depth in the picture
-    double ang = Math.toRadians(SHADOW_ANGLE), len = SHADOW_LENGTH * fh;   // up and to the right, as the picture shows the table
-    double offX = len * Math.cos(ang), offY = -len * Math.sin(ang);
-    double[][] foot4 = { {left, foot}, {left + fw, foot}, {left + fw + backX, foot - backY}, {left + backX, foot - backY} };
-    java.awt.geom.Area a = new java.awt.geom.Area();
-    for (int i = 0; i < 4; i++) {   // the footprint swept along the light: each edge's quad, and both ends
-      double[] p = foot4[i], q = foot4[(i + 1) % 4];
-      Path2D quad = new Path2D.Double(); quad.moveTo(p[0], p[1]); quad.lineTo(q[0], q[1]); quad.lineTo(q[0] + offX, q[1] + offY); quad.lineTo(p[0] + offX, p[1] + offY); quad.closePath();
-      a.add(new java.awt.geom.Area(quad));
-    }
-    int blur = (int) Math.round(SHADOW_BLUR_MM * ART_PX_PER_MM), pad = blur * 2 + 2;
-    Rectangle2D bb = a.getBounds2D();
-    int w = (int) Math.ceil(bb.getWidth()) + 2 * pad, h = (int) Math.ceil(bb.getHeight()) + 2 * pad;
-    BufferedImage m = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-    Graphics2D g = m.createGraphics(); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-    g.translate(pad - bb.getX(), pad - bb.getY()); g.setColor(new Color(18, 22, 8, SHADOW_ALPHA)); g.fill(a); g.dispose();
-    // soft edges: three box blurs (near enough a Gaussian), the darkest under the block's foot
-    for (int k = 0; k < 3; k++) m = boxBlur(m, blur / 2);
-    return new Object[] { m, bb.getX() - pad, bb.getY() - pad };
-  }
-  /** A box blur of radius r on an ARGB picture (premultiplied: the colour stays even where it fades). */
-  static BufferedImage boxBlur(BufferedImage src, int r) {
-    if (r < 1) return src;
-    int w = src.getWidth(), h = src.getHeight(); int[] in = src.getRGB(0, 0, w, h, null, 0, w), out = new int[in.length];
-    for (int pass = 0; pass < 2; pass++) {
-      boolean horiz = pass == 0;
-      int lines = horiz ? h : w, len = horiz ? w : h;
-      for (int l = 0; l < lines; l++) {
-        long sa = 0, sr = 0, sg = 0, sb = 0; int n = 0;
-        for (int i = -r; i <= len - 1 + r; i++) {
-          if (i + r < len && i + r >= 0) { int c = in[horiz ? l * w + i + r : (i + r) * w + l]; int al = c >>> 24; sa += al; sr += ((c >> 16) & 255) * al; sg += ((c >> 8) & 255) * al; sb += (c & 255) * al; }
-          n = Math.min(i + r, len - 1) - Math.max(i - r, 0) + 1;
-          if (i - r - 1 >= 0 && i - r - 1 < len) { int c = in[horiz ? l * w + i - r - 1 : (i - r - 1) * w + l]; int al = c >>> 24; sa -= al; sr -= ((c >> 16) & 255) * al; sg -= ((c >> 8) & 255) * al; sb -= (c & 255) * al; }
-          if (i >= 0 && i < len) {
-            int al = (int) (sa / (2 * r + 1)); int idx = horiz ? l * w + i : i * w + l;
-            out[idx] = sa == 0 ? 0 : (al << 24) | ((int) (sr / sa) << 16) | ((int) (sg / sa) << 8) | (int) (sb / sa);
-          }
-        }
-      }
-      if (pass == 0) { int[] t = in; in = out; out = t; }
-    }
-    BufferedImage d = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB); d.setRGB(0, 0, w, h, out, 0, w); return d;
-  }
+  static double[][] groundForm(int n0, boolean twoUp, double w, boolean leader, double more, double spread) { return GROUND_BLOCKS.ground(n0, twoUp, w, leader, more, spread); }
   /** The block picture as drawn (kept as a seam: the pictures are now drawn to the block's true depth, nothing to narrow). */
   static BufferedImage slim(BufferedImage im) { return im; }
   /** Draws a picture at a position and size given to the sub-pixel (drawImage's int box truncates a block by up to one
