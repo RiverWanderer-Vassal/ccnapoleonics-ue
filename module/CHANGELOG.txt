@@ -1,4 +1,14 @@
 Next build - Offer a battle to v4 players
+* "How do you want to play?" in the battle browser (Mark, 30 Dec 2026: "Tiles plus box picture")
+- The right-hand column now opens with four tiles, as in Ancients: Against the computer, Other players, Solo and Watch.
+  Players under them shows only what that answer needs: your army (French, Allies or Random side) against Bernabotte or
+  other players; Where, Competitive game and Touch move with other players; the solo play choice when solo; nothing
+  when watching. The number of players and the seat stay for EPIC and Grand Battles. Cards and Rules are unchanged.
+- An official battle shows its GMT box cover beside the battle's details; click it for GMT's page for that box.
+- The 12 Days battles that Bernabotte must play keep Against the computer chosen (Other players and Solo greyed, with
+  the reason on hover). The "Choosing a scenario" lesson points at the new tiles. In all 11 languages.
+- Core v0.188.0 (PlayModes).
+
 * Complaints in the privacy notice (Mark, 30 Dec 2026)
 - Help › Privacy, full details: Your data now says you can complain through Help › Report an issue (choose "Request"),
   that a complaint is acknowledged within 30 days and looked into, and that you can also complain to the UK Information

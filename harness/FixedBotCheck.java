@@ -34,6 +34,9 @@ public final class FixedBotCheck {
       check("GG00: Bernabotte, fixed", b.opponent.getSelectedIndex() == 1 && !b.opponent.isEnabled());
       check("GG00: here", ScenarioBrowser.HERE.equals(b.where()) && !b.whereOnline.isEnabled() && !b.whereEmail.isEnabled());
       check("GG00: Bernabotte takes the French", b.chosenOptions().contains("AI:BERNABOT"));
+      check("GG00: Against the computer chosen, the other three tiles greyed", b.modes.mode() == ccue.ui.PlayModes.Mode.COMPUTER
+          && b.modes.offered(ccue.ui.PlayModes.Mode.COMPUTER) && !b.modes.offered(ccue.ui.PlayModes.Mode.TWO)
+          && !b.modes.offered(ccue.ui.PlayModes.Mode.SOLO) && !b.modes.offered(ccue.ui.PlayModes.Mode.WATCH));
       b.opponentView();
       check("GG00: still fixed after the opponent view redraws", !b.opponent.isEnabled());
     });
@@ -44,9 +47,16 @@ public final class FixedBotCheck {
       try { javax.imageio.ImageIO.write(im, "png", new File(a[0], "fixed-bot-GG00.png")); } catch (Exception e) { throw new RuntimeException(e); }
       b.select(find("LC01"));
       check("LC01: every side offered again", b.sideButtons.get(ScenarioBrowser.FRENCH).isEnabled() && b.sideButtons.get(ScenarioBrowser.SOLO).isEnabled() && b.sideButtons.get(ScenarioBrowser.RANDOM).isEnabled());
+      check("LC01: every tile offered again", b.modes.offered(ccue.ui.PlayModes.Mode.TWO) && b.modes.offered(ccue.ui.PlayModes.Mode.SOLO) && b.modes.offered(ccue.ui.PlayModes.Mode.WATCH));
       check("LC01: opponent free again", b.opponent.isEnabled());
       b.sideButtons.get(ScenarioBrowser.FRENCH).doClick();
       check("LC01: the player may take the French", b.sideButtons.get(ScenarioBrowser.FRENCH).isSelected());
+      b.modes.choose(ccue.ui.PlayModes.Mode.TWO);
+      check("LC01: Other players shows Where and keeps an army chosen", b.whereHere.isShowing() && (b.sideButtons.get(ScenarioBrowser.FRENCH).isSelected() || b.sideButtons.get(ScenarioBrowser.ALLIES).isSelected()));
+      b.modes.choose(ccue.ui.PlayModes.Mode.SOLO);
+      check("LC01: Solo picks both sides", b.sideButtons.get(ScenarioBrowser.SOLO).isSelected() && b.opponent.getSelectedIndex() == 0);
+      b.modes.choose(ccue.ui.PlayModes.Mode.WATCH);
+      check("LC01: Watch is the observer", b.sideButtons.get(ScenarioBrowser.OBSERVER).isSelected());
     });
     System.out.println(bad == 0 ? "ALL OK" : bad + " FAILED");
     System.exit(bad == 0 ? 0 : 1);
