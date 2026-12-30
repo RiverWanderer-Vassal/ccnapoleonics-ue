@@ -3,7 +3,7 @@
 # title: A whole turn
 1448c3c7: Ein ganzer Zug
 
-# rules: Rule book (6th printing), pages 6–16
+# rules: Rule book, pages 6–16
 3a773b9c: Regelheft (6. Druck), Seiten 6–16
 
 # say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.

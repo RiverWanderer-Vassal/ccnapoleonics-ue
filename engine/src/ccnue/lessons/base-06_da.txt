@@ -3,7 +3,7 @@
 # title: Melee
 e00694b1: Nærkamp
 
-# rules: Rule book (6th printing), pages 11–12
+# rules: Rule book, pages 11–12
 2c346349: Regelbog (6. oplag), side 11–12
 
 # say: Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In <b>melee</b> an ordered unit attacks an enemy unit in an adjacent hex.

@@ -1,7 +1,7 @@
 lesson: base-03
 course: base
 title: Ordering units
-rules: Rule book (6th printing), page 6
+rules: Rule book, page 6
 seed: 3
 player: BOTTOM
 hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT

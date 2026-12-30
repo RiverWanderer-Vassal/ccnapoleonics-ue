@@ -1,7 +1,7 @@
 lesson: base-11
 course: base
 title: Terrain and line of sight
-rules: Rule book (6th printing), pages 8–10 and 21–24
+rules: Rule book, pages 8–10 and 21–24
 seed: 11
 player: BOTTOM
 hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT

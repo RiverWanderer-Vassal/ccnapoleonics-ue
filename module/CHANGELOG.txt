@@ -1,82 +1,3 @@
-Next build - Special rules tour: a river impassable but for its crossings
-- A rule that calls a river by its name only and says it is impassable except at its fords or bridges now lights the
-  river, then those crossings. Orthez (Grand Battle) lit the fords of the Gave de Pau but not its bridge; Epic Medellín
-  and the two Epic Dresden battles lit nothing for theirs (the Guadiana and Hortiga, the Elbe).
-
-Next build - Crossing the Douro's Oporto; only the rules in play are listed before a battle
-- Crossing the Douro (Community): the Town of Oporto is both its town hexes, and it is scored as the base game scores
-  Vimeiro, the standard when the scenario was written in 2012: two Victory Banners while the British hold both hexes at
-  the start of their turn, lost at once if either is not occupied. Until now only one of the two hexes counted, for
-  both banners. The scenario's note says so in plain words (Mark, 29 Dec 2026). New games; a game already begun keeps
-  the rule it started with.
-- The Community battles no longer offer "GMT's formal Victory Banner definitions": a Community battle plays its
-  designer's own words, and a formal definition only where those words name one (14 battles: Albuera AC04, Raab AK01,
-  Landshut BH03, Bautzen BH07, Sacile DM01, Alentejo FG01, Leipzig GG05, Puebla HR01, Borodino MD09 and MD10, Eggmühl
-  MD12, Valutino Gora MM16, Crossing the Douro WO02, Wagram YK02). The official battles written before Expansion 5 keep
-  the option. A game begun with it keeps it.
-- Choosing a battle: its special rules, its Special rules tour, the battle notes and the map now show the battle as
-  the boxes ticked would play it. Until now a battle's optional rules (the formal Victory Banner definitions, the Sand
-  Quarry as originally defined, Waterloo's Towns) were listed with its own rules, and toured, as if in force while
-  their boxes were not ticked. Ticking or unticking such a box now updates the list, the tour and the map at once.
-Next build - Game logs keep every seat change
-- A side taken or swapped during a game that was already being logged is now saved whole in the game's log. Until now
-  only its first part reached the file from the next save on (the player leaving the seat, not the player taking it, nor
-  the module's record of who sat where), because Vassal's log strips a step's parts each time the log is written and the
-  module writes it after every action. Moves, Back and Reset were not affected: the steps taken back leave the log.
-
-Next build - Movement trails hex by hex
-- The trail shown when you point at a unit that has moved (a dotted line from the hex it started the turn on) and the
-  movement arrows now follow the way the unit actually went, hex by hex, the same legal route its move was walked along,
-  then on along any retreat. Until now both were one straight line from start to end, so a cavalry unit that rode
-  three hexes round its own artillery looked as if it had gone two straight through it (vassal-module-issues #206). The arrow
-  to a move not yet sent (with move animation off) follows the route too.
-
-Next build - Corrected 12 Days battles reach everyone
-- A 12 Days battle already downloaded is checked again once each time the module starts, and replaced when it has been
-  corrected since (until now a downloaded battle was never fetched again, so players who had Lützen before 28 Dec kept
-  it without its 2 Iron Will and the French Line melee rule). Games already begun keep the battle they started with.
-- Lessons: "The Spanish: Guerrilla counters" can be finished again. Its try asks you to let one French card pass and stop
-  the next, which comes after your own turn, but the try ended with your turn (vassal-module-issues #205). It now lasts
-  two of your turns, and a try with turns still to come no longer ends when your units have nothing to battle.
-
-Next build - Community battles corrected to their battle notes (new games only)
-- Iron Will as the battle notes give it: Bautzen Day 2 (BH07) and Dresden Day 2 (BH12) now have 2, Kolín Morning and
-  Afternoon (PS02, PS03) 6. Waterloo La Grande Battle (MD14) has only the 2 that arrive with Blücher. In Möckern (GB08)
-  the Allied left Corps Commander has 2 Mother Russia dice, not 2 Iron Will.
-- Lützen French Left (BH14) has its fifth Conscript and its two hills where the map shows them; Lützen Final Center
-  Assault (BH15) has three Allied units on the right nation and two more forests.
-- Lützen (BH04, 12 Days Day 5): French Line Infantry get their melee bonus only when stacked with or next to a French
-  Leader, the rule Brad Hurst added in 2015 (in the battle file from 28 Dec 2026, so 0.1.522 plays it too).
-- Mother Russia as the battle notes give it: Dresden Day 2 (BH12) rolls 4 dice (it had no roll). In Bautzen Day 2
-  (BH07) the sabre results of the roll are rolled again once. In the three Borodino Grand Battles (MD09, MD10, MD11)
-  the Commander in Chief adds 2 dice to any section: with eight players (or four) he gives each one to a commander,
-  with two players they join his roll.
-- Games already begun keep the set-up they started with.
-
-Next build - Bernabotte: when to charge guns (in the module since 0.1.521)
-- Bernabotte now judges a melee on artillery before it makes it: it charges guns that are unsupported or weakened, or
-  when two or more full-strength attacks are ready, and otherwise holds back. Before each such charge it plays the
-  assault out on a copy of the battle, counting the flags the guns may ignore (neighbours, the Guard, terrain, a
-  Leader, Field Works) and the chance of a card in reply. Against the old Bernabotte over 5,303 games it charged
-  supported guns 422 times against 1,009, attacked as often (0.96 attacks a turn) and won 2,692 to 2,603.
-
-Next build - Find an opponent, and Join an open game
-* Clearer names (Mark, 28 Dec 2026: "how do you propose to clarify what is meant by the 'offer' button?")
-- Where › Offer is now Find an opponent: a line under the row says what it does, and the main button reads
-  Find an opponent…. Its window lists UE players (new: a real-time room of this module), v4 players and Epic v4 players,
-  each with a tick box; the first to arrive plays you and the other places stop looking. Stop looking ends it.
-- Join a game is now Join an open game: its list says these are games waiting for an opponent, Join is Take a seat,
-  the tabs are UE players, v4 players and Epic v4 players, and a Turn-based games… button opens your turn-based games.
-  The v4 tabs say you can play there, not only watch.
-- Texts and lessons that still said "choose Online on the Where row" or "Join a game" now use the current names.
-- Find an opponent sits on a line of its own under Here, Real-time and Turn-based, so it is never cut off on a 13" screen;
-  the Join window's lines wrap. While you look for a UE player, the room's own waiting window stays closed (the Find an
-  opponent window shows who came); when a player from another place takes the battle, you leave Vassal's server, so
-  nothing of the game reaches its Main Room. Stopping while it is still connecting no longer opens a room afterwards.
-- Playing a v4 opponent (Mark, 28 Dec 2026, on a Roliça game showing 11 "discarded from … hand — v4" lines before the
-  draw): until both players have drawn their cards in the v4 room, the battle shows with no cards dealt, the full deck
-  and no discards, and no correction lines in the log. The cards are read from the v4 room once it deals.
-
 Next build - Offer a battle to v4 players
 * Offer and Join (Mark, 28 Dec 2026: "Build Offer and Join ... for v4 generally")
 - The battle browser's Where row has Offer beside Here, Real-time and Turn-based, when you have the classic v4 module
@@ -84,6 +5,94 @@ Next build - Offer a battle to v4 players
   battle goes up on every place ticked there (now: a room for v4 players on the Vassal server), the first opponent to
   arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
   remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
+
+0.1.523 (30 Dec 2026) - Spanish Guerrilla lesson; Oporto banners; corrected battles fetched again; hex-by-hex trails; retreat flags
+- Special rules tour: a river impassable but for its crossings:
+  - A rule that calls a river by its name only and says it is impassable except at its fords or bridges now lights the
+    river, then those crossings. Orthez (Grand Battle) lit the fords of the Gave de Pau but not its bridge; Epic Medellín
+    and the two Epic Dresden battles lit nothing for theirs (the Guadiana and Hortiga, the Elbe).
+- Crossing the Douro's Oporto; only the rules in play are listed before a battle:
+  - Crossing the Douro (Community): the Town of Oporto is both its town hexes, and it is scored as the base game scores
+    Vimeiro, the standard when the scenario was written in 2012: two Victory Banners while the British hold both hexes at
+    the start of their turn, lost at once if either is not occupied. Until now only one of the two hexes counted, for
+    both banners. The scenario's note says so in plain words (Mark, 29 Dec 2026). New games; a game already begun keeps
+    the rule it started with.
+  - The Community battles no longer offer "GMT's formal Victory Banner definitions": a Community battle plays its
+    designer's own words, and a formal definition only where those words name one (14 battles: Albuera AC04, Raab AK01,
+    Landshut BH03, Bautzen BH07, Sacile DM01, Alentejo FG01, Leipzig GG05, Puebla HR01, Borodino MD09 and MD10, Eggmühl
+    MD12, Valutino Gora MM16, Crossing the Douro WO02, Wagram YK02). The official battles written before Expansion 5 keep
+    the option. A game begun with it keeps it.
+  - Choosing a battle: its special rules, its Special rules tour, the battle notes and the map now show the battle as
+    the boxes ticked would play it. Until now a battle's optional rules (the formal Victory Banner definitions, the Sand
+    Quarry as originally defined, Waterloo's Towns) were listed with its own rules, and toured, as if in force while
+    their boxes were not ticked. Ticking or unticking such a box now updates the list, the tour and the map at once.
+- Game logs keep every seat change:
+  - A side taken or swapped during a game that was already being logged is now saved whole in the game's log. Until now
+    only its first part reached the file from the next save on (the player leaving the seat, not the player taking it, nor
+    the module's record of who sat where), because Vassal's log strips a step's parts each time the log is written and the
+    module writes it after every action. Moves, Back and Reset were not affected: the steps taken back leave the log.
+- Movement trails hex by hex:
+  - The trail shown when you point at a unit that has moved (a dotted line from the hex it started the turn on) and the
+    movement arrows now follow the way the unit actually went, hex by hex, the same legal route its move was walked along,
+    then on along any retreat. Until now both were one straight line from start to end, so a cavalry unit that rode
+    three hexes round its own artillery looked as if it had gone two straight through it (vassal-module-issues #206). The arrow
+    to a move not yet sent (with move animation off) follows the route too.
+- Corrected 12 Days battles reach everyone:
+  - A 12 Days battle already downloaded is checked again once each time the module starts, and replaced when it has been
+    corrected since (until now a downloaded battle was never fetched again, so players who had Lützen before 28 Dec kept
+    it without its 2 Iron Will and the French Line melee rule). Games already begun keep the battle they started with.
+  - Lessons: "The Spanish: Guerrilla counters" can be finished again. Its try asks you to let one French card pass and stop
+    the next, which comes after your own turn, but the try ended with your turn (vassal-module-issues #205). It now lasts
+    two of your turns, and a try with turns still to come no longer ends when your units have nothing to battle.
+- Community battles corrected to their battle notes (new games only):
+  - Iron Will as the battle notes give it: Bautzen Day 2 (BH07) and Dresden Day 2 (BH12) now have 2, Kolín Morning and
+    Afternoon (PS02, PS03) 6. Waterloo La Grande Battle (MD14) has only the 2 that arrive with Blücher. In Möckern (GB08)
+    the Allied left Corps Commander has 2 Mother Russia dice, not 2 Iron Will.
+  - Lützen French Left (BH14) has its fifth Conscript and its two hills where the map shows them; Lützen Final Center
+    Assault (BH15) has three Allied units on the right nation and two more forests.
+  - Lützen (BH04, 12 Days Day 5): French Line Infantry get their melee bonus only when stacked with or next to a French
+    Leader, the rule Brad Hurst added in 2015 (in the battle file from 28 Dec 2026, so 0.1.522 plays it too).
+  - Mother Russia as the battle notes give it: Dresden Day 2 (BH12) rolls 4 dice (it had no roll). In Bautzen Day 2
+    (BH07) the sabre results of the roll are rolled again once. In the three Borodino Grand Battles (MD09, MD10, MD11)
+    the Commander in Chief adds 2 dice to any section: with eight players (or four) he gives each one to a commander,
+    with two players they join his roll.
+  - Games already begun keep the set-up they started with.
+- Bernabotte: when to charge guns (in the module since 0.1.521):
+  - Bernabotte now judges a melee on artillery before it makes it: it charges guns that are unsupported or weakened, or
+    when two or more full-strength attacks are ready, and otherwise holds back. Before each such charge it plays the
+    assault out on a copy of the battle, counting the flags the guns may ignore (neighbours, the Guard, terrain, a
+    Leader, Field Works) and the chance of a card in reply. Against the old Bernabotte over 5,303 games it charged
+    supported guns 422 times against 1,009, attacked as often (0.96 attacks a turn) and won 2,692 to 2,603.
+- Find an opponent, and Join an open game:
+  * Clearer names (Mark, 28 Dec 2026: "how do you propose to clarify what is meant by the 'offer' button?")
+  - Where › Offer is now Find an opponent: a line under the row says what it does, and the main button reads
+    Find an opponent…. Its window lists UE players (new: a real-time room of this module), v4 players and Epic v4 players,
+    each with a tick box; the first to arrive plays you and the other places stop looking. Stop looking ends it.
+  - Join a game is now Join an open game: its list says these are games waiting for an opponent, Join is Take a seat,
+    the tabs are UE players, v4 players and Epic v4 players, and a Turn-based games… button opens your turn-based games.
+    The v4 tabs say you can play there, not only watch.
+  - Texts and lessons that still said "choose Online on the Where row" or "Join a game" now use the current names.
+  - Find an opponent sits on a line of its own under Here, Real-time and Turn-based, so it is never cut off on a 13" screen;
+    the Join window's lines wrap. While you look for a UE player, the room's own waiting window stays closed (the Find an
+    opponent window shows who came); when a player from another place takes the battle, you leave Vassal's server, so
+    nothing of the game reaches its Main Room. Stopping while it is still connecting no longer opens a room afterwards.
+  - Playing a v4 opponent (Mark, 28 Dec 2026, on a Roliça game showing 11 "discarded from … hand — v4" lines before the
+    draw): until both players have drawn their cards in the v4 room, the battle shows with no cards dealt, the full deck
+    and no discards, and no correction lines in the log. The cards are read from the v4 room once it deals.
+- Retreat flags (new games):
+  - Where retreating in full would cost blocks, a unit now ignores the fewest flags it may that lose no more blocks than
+    ignoring them all, then retreats as far as is free, instead of ignoring every flag it may and holding (Mark's rule).
+    When the player could ignore more flags by choice, the game asks. Hold the Line Leaders and classic-log games
+    still ask as before; saved games play as they did.
+- "Online dice":
+  - Texts that said "Secure dice", "Fair Play" or "secure server" now say "Online dice", in all 11 languages.
+- Shared parts from the core (v0.121.0 to v0.160.0):
+  - Many parts are now shared with the other Ultimate Edition modules: the game over window, the Victory Banner track,
+    the dice on the battlefield and the dice tray window, edge banners, side-bar counts and objective icons, unit
+    outlines, Labels and v5 counters, player aids, the battle browser's map switches, setup sheets, Offer and Join,
+    the lesson coach and Window menu (Chat first; F4 shows the chat). They look and work as before, with small fixes.
+- Lessons name no printing of the rule book:
+  - A lesson's heading gives the rule book's pages without naming a printing.
 
 0.1.522 (28 Dec 2026) - First Strike: one click on the card plays it
 - While the First Strike button shows, one click on the First Strike card in your hand plays it, as the button does and
@@ -3868,7 +3877,7 @@ Scenarios and lessons:
 - GB02 Vimeiro, the Grand Battle, is in the module (Expansion #6), from the Epic module's set-up.
 - Borodino is GX01, in Expansion #7 — The Grand Battles (it was listed as GB02 under Expansion #6).
 - Lesson 4 (Moving): the Foot Artillery has a clear line of sight, so the Try it yourself can be done. A lesson's "within reach to battle" goal now uses the game's own targets, line of sight included.
-- Lessons 1 and 4: Line Infantry moves 1 hex and may battle; Lesson 13: a square ignores a flag only with an attached Leader; the lessons' page references are to the 6th printing.
+- Lessons 1 and 4: Line Infantry moves 1 hex and may battle; Lesson 13: a square ignores a flag only with an attached Leader; the lessons' page references are to the rule book.
 Rules review of 18 Nov 2026, with Mark's rulings (new games; saved games replay as they were):
 - Lancers re-roll flags on First Strike and against a lone Leader.
 - Rocket Battery: no battle after moving; its melee stays at 2 dice.
@@ -4918,7 +4927,7 @@ Rules review of 18 Nov 2026, with Mark's rulings (new games; saved games replay 
 - Grand Battery: off by default (normally played with the Generals, Marshals & Tacticians deck). When chosen, a target starts with every battery that can join; the buttons give the dice: "Grand Battery (n batteries): x dice" or "Fire alone: y dice"; click a battery to leave it out.
 - Moves: clicking a destination marches the unit there at once (no arrow, no unit placed first); the sound plays once.
 - Commander portraits in the scenarios (27 of 33 sides; Castaños, Lefebvre, Malher, Auffenberg, d'Aspre and Hohenlohe to come).
-- Help: the GMT link now opens the 6th printing page.
+- Help: the GMT link now opens GMT's rule book page.
 - Fix: an error when the game window was closed (side bars repainting without a game).
 6.0.0a20 (2 Nov 2026)
 - 15 scenarios: Core Game (Rolica 1 & 2, Vimeiro), Spanish (Bailén, Zornoza, Gamonal), Russian (Czarnowo, Golymin, Pultusk), Austrian (Wertingen, Günzburg, Haslach-Jungingen), Prussian (Schleiz, Saalfeld, Jena), converted from the v5 setups with their own river tiles, labels, leaders, objectives and special rules.

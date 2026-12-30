@@ -3,7 +3,7 @@
 # title: Flags and retreats
 4de1c138: 旗与撤退
 
-# rules: Rule book (6th printing), pages 13–14
+# rules: Rule book, pages 13–14
 fda80e22: 规则书（第 6 次印刷），第 13–14 页
 
 # say: It is the British turn: their Line Infantry has attacked your Line Infantry in melee. Look at the dice: each <b>flag</b> forces the unit to retreat 1 hex towards its own side of the battlefield.

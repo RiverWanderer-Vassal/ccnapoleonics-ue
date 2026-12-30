@@ -3,7 +3,7 @@
 # title: Tactic cards: combat
 01282eac: Taktikkort: kamp
 
-# rules: Rule book (6th printing), pages 25–27
+# rules: Rule book, pages 25–27
 83fac0c8: Regelbog (6. oplag), side 25–27
 
 # say: <b>Tactic cards</b> do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.

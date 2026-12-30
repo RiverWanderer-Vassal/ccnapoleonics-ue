@@ -3,7 +3,7 @@
 # title: Take Ground and Breakthrough
 427dd079: 夺取阵地与骑兵突破
 
-# rules: Rule book (6th printing), pages 15–16
+# rules: Rule book, pages 15–16
 a74d5a7e: 规则书（第 6 次印刷），第 15–16 页
 
 # say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.

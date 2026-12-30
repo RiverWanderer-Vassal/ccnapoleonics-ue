@@ -1,7 +1,7 @@
 lesson: base-05
 course: base
 title: Ranged combat
-rules: Rule book (6th printing), pages 8–10
+rules: Rule book, pages 8–10
 seed: 5
 player: BOTTOM
 hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT

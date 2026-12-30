@@ -1,7 +1,7 @@
 lesson: base-04
 course: base
 title: Movement
-rules: Rule book (6th printing), page 7
+rules: Rule book, page 7
 seed: 4
 player: BOTTOM
 hand: BOTTOM SCOUT_LEFT PROBE_CENTER ATTACK_CENTER PROBE_RIGHT ASSAULT_LEFT

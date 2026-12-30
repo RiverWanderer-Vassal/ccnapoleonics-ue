@@ -1,7 +1,7 @@
 lesson: base-14
 course: base
 title: Victory and the end of the turn
-rules: Rule book (6th printing), page 16
+rules: Rule book, page 16
 seed: 14
 player: BOTTOM
 hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT

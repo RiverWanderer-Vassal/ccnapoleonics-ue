@@ -1,7 +1,7 @@
 lesson: base-16
 course: base
 title: Tactic cards: command
-rules: Rule book (6th printing), pages 25–27
+rules: Rule book, pages 25–27
 seed: 16
 player: BOTTOM
 hand: BOTTOM COUNTER_ATTACK LEADERSHIP FORCE_MARCH ELAN RALLY

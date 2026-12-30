@@ -3,7 +3,7 @@
 # title: Take Ground and Breakthrough
 427dd079: Geländegewinn und Durchbruch
 
-# rules: Rule book (6th printing), pages 15–16
+# rules: Rule book, pages 15–16
 a74d5a7e: Regelheft (6. Druck), Seiten 15–16
 
 # say: Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.

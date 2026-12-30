@@ -1,7 +1,7 @@
 lesson: base-07
 course: base
 title: Flags and retreats
-rules: Rule book (6th printing), pages 13–14
+rules: Rule book, pages 13–14
 seed: 7
 player: BOTTOM
 hand: BOTTOM ATTACK_RIGHT PROBE_LEFT SCOUT_CENTER PROBE_RIGHT ASSAULT_LEFT

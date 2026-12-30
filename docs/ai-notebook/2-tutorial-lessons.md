@@ -76,7 +76,7 @@ Rules: Using the module: Army expansions
 - back and keeps the counters.
 
 ## Lesson base-01 (base course): The battlefield
-Rules: Rule book (6th printing), pages 2–6
+Rules: Rule book, pages 2–6
 - Welcome. You command the French, at the bottom of the battlefield; the British are at the top.
 - This first lesson is a tour of the battlefield: press Next to continue.
 - The dotted section lines divide the battlefield into three sections: Left Flank, Center and Right Flank, from your side of the battlefield.
@@ -94,7 +94,7 @@ Rules: Rule book (6th printing), pages 2–6
 - Hover over the units, the Leaders and the terrain hexes to see their details. Press Finish when you are ready.
 
 ## Lesson base-02 (base course): Playing a Command card
-Rules: Rule book (6th printing), page 6
+Rules: Rule book, page 6
 - Your hand of Command cards is at the bottom left of the screen. Each turn begins with playing one Command card.
 - Hover over a card to read it.
 - Most Command cards are Section cards: each orders units or Leaders in one section. Scout orders 1, Probe 2, Attack 3,
@@ -104,7 +104,7 @@ Rules: Rule book (6th printing), page 6
 - Which card in your hand orders the most units in this position? Count your units in each section, then play that card.
 
 ## Lesson base-03 (base course): Ordering units
-Rules: Rule book (6th printing), page 6
+Rules: Rule book, page 6
 - You played Attack Center: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 - Click the leftmost Line Infantry unit in the Center section to order it.
 - To cancel an order, click the ordered unit again.
@@ -115,7 +115,7 @@ Rules: Rule book (6th printing), page 6
 - Order 3 units with Attack Center again, one of them the Light Cavalry unit in the hex crossed by the section line.
 
 ## Lesson base-04 (base course): Movement
-Rules: Rule book (6th printing), page 7
+Rules: Rule book, page 7
 - Your 3 ordered units may now move, one at a time. Each may move up to its movement allowance, or stay where it is.
 - Line Infantry may move 1 hex and battle. Click your ordered Line Infantry unit, then click a green hex 1 hex in front of it.
 - Light Cavalry may move up to 3 hexes and battle. Click it: the hexes it may move to are shown in green. Click one towards the British Heavy Cavalry.
@@ -124,7 +124,7 @@ Rules: Rule book (6th printing), page 7
 - Move so that all 3 ordered units can battle a British unit this turn: within range for ranged combat, or adjacent to it for melee.
 
 ## Lesson base-05 (base course): Ranged combat
-Rules: Rule book (6th printing), pages 8–10
+Rules: Rule book, pages 8–10
 - In ranged combat an ordered unit fires at an enemy unit within its range: infantry up to 2 hexes, Foot Artillery up to 5.
 - The target must also be in line of sight: a unit or blocking terrain in a hex between the two units blocks it (page 9).
 - Click your Line Infantry unit: each target it may fire at is outlined in red, with the number of battle dice shown on it. Click the British Line Infantry unit to fire. Infantry rolls 1 die for each block, but only half (rounded up) after moving, as here.
@@ -133,7 +133,7 @@ Rules: Rule book (6th printing), pages 8–10
 - Score at least 2 hits on the British Line Infantry unit with the ranged combat of your 2 infantry units. A flag makes it retreat, maybe out of range: then press Try again.
 
 ## Lesson base-06 (base course): Melee
-Rules: Rule book (6th printing), pages 11–12
+Rules: Rule book, pages 11–12
 - Your Line Infantry, Light Cavalry and Foot Artillery are ordered. The infantry and the cavalry are each adjacent to a British unit. In melee an ordered unit attacks an enemy unit in an adjacent hex.
 - Infantry and cavalry roll 1 battle die for each block in melee, plus any bonus shown on the unit's card. Moving does not reduce melee dice.
 - First, your Foot Artillery fires, as in the last lesson: click it, then the British Line Infantry in front of your Light Cavalry. Then roll: click the die on the target.
@@ -147,7 +147,7 @@ Rules: Rule book (6th printing), pages 11–12
 - Attack again with both units, and remove at least 1 block from each British unit.
 
 ## Lesson base-07 (base course): Flags and retreats
-Rules: Rule book (6th printing), pages 13–14
+Rules: Rule book, pages 13–14
 - It is the British turn: their Line Infantry has attacked your Line Infantry in melee. Look at the dice: each flag forces the unit to retreat 1 hex towards its own side of the battlefield.
 - The attack scored a hit with a Leader in the hex, so the British also rolled a Leader casualty check for Delaborde (the 2 dice below it): he survives.
 - Your unit may ignore 1 flag because a Leader is attached to it, and 1 more because it is supported: 2 friendly units are adjacent to it. Press Ignore 1 flag.
@@ -157,7 +157,7 @@ Rules: Rule book (6th printing), pages 13–14
 - In your turn, attack the British Light Infantry on the edge with your Light Cavalry: every flag you roll costs it a block. Remove at least 1 block from it.
 
 ## Lesson base-08 (base course): Take Ground and Breakthrough
-Rules: Rule book (6th printing), pages 15–16
+Rules: Rule book, pages 15–16
 - Both British units in front of you have only 1 block left. When a melee attack eliminates the defender or forces it to retreat, the attacker may advance into the hex it left.
 - Attack the British Line Infantry with your Line Infantry.
 - Take Ground: infantry that wins a melee may move into the empty hex. Click the hex to advance, or press Stay.
@@ -169,7 +169,7 @@ Rules: Rule book (6th printing), pages 15–16
 - Win a melee with your Heavy Cavalry and use its Breakthrough to attack again.
 
 ## Lesson base-09 (base course): Leaders in combat
-Rules: Rule book (6th printing), pages 12–14
+Rules: Rule book, pages 12–14
 - Wellesley is attached to the British Line Infantry. The unit may ignore 1 flag while he is with it. A Leader is also a target himself: when his unit is hit, he may fall.
 - Attack the British Line Infantry in melee with your Line Infantry.
 - The attacker rolls the check. Press Leader Casualty Check: the Leader falls only if every die shows a sabre.
@@ -178,7 +178,7 @@ Rules: Rule book (6th printing), pages 12–14
 - Attack Wellesley's unit with both of your ordered units. Remove at least 1 block from it.
 
 ## Lesson base-10 (base course): Leaders on their own
-Rules: Rule book (6th printing), pages 7–8
+Rules: Rule book, pages 7–8
 - Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then detaches and moves without the unit.
 - Play Probe Center.
 - Click Delaborde himself, not his unit, to order him on his own. This uses 1 of the card's 2 orders.
@@ -188,21 +188,21 @@ Rules: Rule book (6th printing), pages 7–8
 - Order Delaborde on his own again and attach him to the Light Cavalry.
 
 ## Lesson base-11 (base course): Terrain and line of sight
-Rules: Rule book (6th printing), pages 8–10 and 21–24
+Rules: Rule book, pages 8–10 and 21–24
 - Terrain affects combat as well as movement. A Forest, a Town or a Hill blocks line of sight: a unit may not fire at a target if one of these lies in a hex between them.
 - Your Line Infantry on the left has a British unit 2 hexes away, but the Forest between them blocks the line of sight, so it is not a target.
 - The British Line Infantry on the right stands in a Town. Battle dice are reduced against a unit in a Town: fire at it with your Line Infantry on the right, and see the number of dice on the target.
 - Remove at least 1 block from the British Line Infantry in the Town.
 
 ## Lesson base-12 (base course): Combined Arms
-Rules: Rule book (6th printing), pages 19–20
+Rules: Rule book, pages 19–20
 - Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: Combined Arms.
 - Click your Line Infantry, then the British Line Infantry. Tick your Foot Artillery to join the attack, then press Battle!
 - The British unit has left its hex, so your infantry may take ground: click the hex to advance, or press Stay. The artillery stays where it is.
 - Attack with Combined Arms again and remove at least 2 blocks from the British Line Infantry.
 
 ## Lesson base-13 (base course): Squares, Retire and Reform
-Rules: Rule book (6th printing), pages 16–19
+Rules: Rule book, pages 16–19
 - It is the British turn: their Heavy Cavalry attacks your Line Infantry in melee. Infantry attacked by cavalry may form square.
 - In square it battles first, before the cavalry rolls; but it rolls fewer dice, ignores a flag only with an attached Leader, and 1 random card of your hand goes under the square marker until the square is broken.
 - Press Form square.
@@ -211,7 +211,7 @@ Rules: Rule book (6th printing), pages 16–19
 - Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
 
 ## Lesson base-14 (base course): Victory and the end of the turn
-Rules: Rule book (6th printing), page 16
+Rules: Rule book, page 16
 - You gain 1 Victory Banner for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.
 - Attack the British Line Infantry with your Line Infantry.
 - Decline to take ground this time: press Stay.
@@ -219,14 +219,14 @@ Rules: Rule book (6th printing), page 16
 - Win the battle this turn: eliminate both British units.
 
 ## Lesson base-15 (base course): Tactic cards: combat
-Rules: Rule book (6th printing), pages 25–27
+Rules: Rule book, pages 25–27
 - Tactic cards do not name a section: each orders units of one kind, or for one purpose, anywhere on the battlefield, and gives them a bonus. Hover over each card in your hand to read it.
 - Fire and Hold orders up to 4 infantry or artillery units that are not adjacent to the enemy: they may not move, and fire with 1 more die. Play Fire and Hold.
 - Fire with both units at the British infantry in front of them.
 - Play Cavalry Charge and attack a British unit with your Light Cavalry. Remove at least 1 block.
 
 ## Lesson base-16 (base course): Tactic cards: command
-Rules: Rule book (6th printing), pages 25–27
+Rules: Rule book, pages 25–27
 - The British played Probe Center and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.
 - Counter-attack plays as the card your opponent played last turn, here Probe Center. Play it.
 - Order your two Line Infantry units in the Center, then press Done ordering.
@@ -234,7 +234,7 @@ Rules: Rule book (6th printing), pages 25–27
 - Play Leadership: it orders Delaborde, and the Light Infantry he is attached to.
 
 ## Lesson base-17 (base course): A whole turn
-Rules: Rule book (6th printing), pages 6–16
+Rules: Rule book, pages 6–16
 - A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.
 - In this last lesson you play a whole turn on your own.
 - The British Line Infantry in the Center has only 1 block left. Eliminate it this turn to gain the 1 Victory Banner this battle needs.

@@ -3,7 +3,7 @@
 # title: Leaders on their own
 97969601: Samodzielni dowódcy
 
-# rules: Rule book (6th printing), pages 7–8
+# rules: Rule book, pages 7–8
 47b72d24: Podręcznik zasad (6. druk), s. 7–8
 
 # say: Delaborde is attached to the Line Infantry. A Leader may also be ordered on his own: he then <b>detaches</b> and moves without the unit.

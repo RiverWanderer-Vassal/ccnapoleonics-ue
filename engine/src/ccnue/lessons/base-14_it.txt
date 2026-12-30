@@ -3,7 +3,7 @@
 # title: Victory and the end of the turn
 bfbe4e40: La vittoria e la fine del turno
 
-# rules: Rule book (6th printing), page 16
+# rules: Rule book, page 16
 28ccda08: Regolamento (6ª stampa), pagina 16
 
 # say: You gain 1 <b>Victory Banner</b> for each enemy unit or Leader you eliminate. Here you need 2 Victory Banners to win, and two British units have only 1 block left.

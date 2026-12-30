@@ -1,7 +1,7 @@
 lesson: base-13
 course: base
 title: Squares, Retire and Reform
-rules: Rule book (6th printing), pages 16–19
+rules: Rule book, pages 16–19
 seed: 13
 player: BOTTOM
 hand: BOTTOM ATTACK_RIGHT PROBE_LEFT SCOUT_CENTER PROBE_RIGHT ASSAULT_LEFT

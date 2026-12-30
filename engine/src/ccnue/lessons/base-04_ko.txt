@@ -3,7 +3,7 @@
 # title: Movement
 dc812752: 이동
 
-# rules: Rule book (6th printing), page 7
+# rules: Rule book, page 7
 03499d88: 규칙서(6쇄), 7쪽
 
 # say: Your 3 ordered units may now move, one at a time. Each may move up to its movement allowance, or stay where it is.
