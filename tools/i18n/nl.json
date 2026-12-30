@@ -2249,6 +2249,7 @@
  "prompt.playFirstCard": "{0}: speel {1}, de kaart gekozen voor de eerste beurt.",
  "err.firstCard": "De kaart van de eerste beurt is {0}.",
  "err.noRackPartner": "Met die kaart komen beide kaarten in één sectie, terwijl een andere kaartkeuze twee secties zou gebruiken.",
+ "err.typeSection": "{0} moet gespeeld worden in een sectie met een eenheid of leider die de kaart kan activeren",
  "err.lateUnorder": "Het bevel van {0} kan niet worden ingetrokken: de eenheid, of een stuk in haar keten, heeft bewogen.",
  "err.cdgNotAllowed": "De lotsdobbelsteen staat die kaart niet toe",
  "log.exitCardLoss": "{0} verliest willekeurig een bevelkaart: {1} ({2} in de hand).",

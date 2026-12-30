@@ -2249,6 +2249,7 @@
  "prompt.playFirstCard": "{0}: juega {1}, la carta elegida para el primer turno.",
  "err.firstCard": "La carta del primer turno es {0}.",
  "err.noRackPartner": "Esa carta pondría las dos cartas en una sección cuando otra jugada usaría dos secciones.",
+ "err.typeSection": "{0} debe jugarse en una sección con una unidad o un líder al que pueda dar órdenes",
  "err.lateUnorder": "La orden de {0} no puede retirarse: la unidad, o una pieza de su cadena, ya ha movido.",
  "err.cdgNotAllowed": "El dado del Destino no permite esa carta",
  "log.exitCardLoss": "{0} pierde una carta de mando al azar: {1} ({2} en la mano).",

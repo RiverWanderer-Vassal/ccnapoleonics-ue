@@ -381,6 +381,7 @@ public final class HeuristicBot {
     switch (d.kind) {
       case PLAY_CARD: { Card c = cardKeep ? playCard(g, s, d.cards) : bestCard(g, s, d.cards); reason = "plays " + c.title + " (" + String.format(Locale.ROOT, "%.1f", cardScore(g, s, c)) + " expected hits from the units it can order)"; return new Action(Action.Type.PLAY_CARD, c.name()); }
       case CHOOSE_CARD: {
+        if (d.cards.isEmpty() && d.canDecline) { reason = "has no card to play"; return new Action(Action.Type.DECLINE); }
         if (d.msg != null && "prompt.gbCorpsDiscard".equals(d.msg.key)) {   // a Corps Commander discarding down (Q41): his weakest card
           Card w = null; double wv = Double.MAX_VALUE; for (Card c : d.cards) { double v = cardScore(g, s, c); if (v < wv) { wv = v; w = c; } }
           reason = "discards " + w.title; return new Action(Action.Type.CHOOSE_CARD, w.name());

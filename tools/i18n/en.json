@@ -2249,6 +2249,7 @@
  "prompt.playFirstCard": "{0}: play {1}, the card chosen for the first turn.",
  "err.firstCard": "The first turn's card is {0}.",
  "err.noRackPartner": "That card would put both cards in one section when another play would use two sections.",
+ "err.typeSection": "{0} must be played in a section with a unit or Leader it can order",
  "err.lateUnorder": "{0}'s order cannot be taken back: it, or a piece in its chain, has moved.",
  "err.cdgNotAllowed": "The Fate Die does not allow that card",
  "log.exitCardLoss": "{0} loses a Command card at random: {1} ({2} left in hand).",

@@ -2249,6 +2249,7 @@
  "prompt.playFirstCard": "{0}：打出 {1}，即为第一回合选定的卡。",
  "err.firstCard": "第一回合的卡是 {0}。",
  "err.noRackPartner": "打出这张卡会让两张卡都落在同一区域，而另一种打法可以用到两个区域。",
+ "err.typeSection": "{0}必须打在有其可下令的单位或指挥官的区域",
  "err.lateUnorder": "{0}的命令无法收回：该部队或其链中的棋子已移动。",
  "err.cdgNotAllowed": "命运骰不允许打出这张卡",
  "log.exitCardLoss": "{0} 随机失去一张命令卡：{1}（手中剩 {2} 张）。",

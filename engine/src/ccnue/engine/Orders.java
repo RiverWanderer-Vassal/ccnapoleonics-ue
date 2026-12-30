@@ -43,7 +43,8 @@ final class Orders {
         boolean anyInf = false; for (Piece p : own(g)) if (p.arm() == Arm.INFANTRY) anyInf = true;
         if (!anyInf) { orderOrAuto(g, Msg.of("note.noInfantry")); return; }
         Decision d = g.dec(Kind.ORDER_SECTION, s, "prompt.forceMarch", s);
-        for (Flank f : Flank.values()) d.options.add(f.name());
+        for (Flank f : Flank.values()) if (!g.option(Game.TYPE_SECTIONS) || !g.forceMarchUnits(s, f).isEmpty()) d.options.add(f.name());
+        if (d.options.isEmpty()) { g.noOrdersPossible(); return; }
         g.decision = d; return;
       }
       case ELAN: {
@@ -93,8 +94,10 @@ final class Orders {
     Card c = g.effective; if (c.section) return false;
     if (c == Card.LEADERSHIP && g.option(Combat.CARDS_2611)) { for (Piece p : own(g)) if (p.isLeader()) return false; return true; }   // no Leaders: 1 unit of your choice
     for (Piece p : own(g)) if (!p.isLeader() && tacticType(c, p)) return false;
-    switch (c) { case BAYONET_CHARGE: case BOMBARD: case CAVALRY_CHARGE: case FIRE_AND_HOLD: case LEADERSHIP: case FORCE_MARCH: return true; default: return false; }
+    return namesType(c);
   }
+  /** Cards whose text names a kind of piece and ends "If you do not have any ..., issue an order to 1 unit of your choice". */
+  static boolean namesType(Card c) { switch (c) { case BAYONET_CHARGE: case BOMBARD: case CAVALRY_CHARGE: case FIRE_AND_HOLD: case LEADERSHIP: case FORCE_MARCH: return true; default: return false; } }
   static boolean tacticType(Card c, Piece p) {
     switch (c) {
       case BAYONET_CHARGE: case FORCE_MARCH: return p.arm() == Arm.INFANTRY;
@@ -287,6 +290,7 @@ final class Orders {
         if (g.epicStage == 2) { Epic.sectionPick(g, a); return; }
         if (g.epicStage == 6) { GrandBattle.halfPick(g, a); return; }
         if (a.type != Action.Type.ORDER_SECTION) throw g.err("err.chooseSection");
+        if (g.option(Game.TYPE_SECTIONS) && !g.decision.options.contains(a.arg(0))) throw g.err("err.chooseSection");
         Flank f = Flank.valueOf(a.arg(0)); g.forceMarchFlank = f;
         int n = 0;
         for (Piece p : g.forceMarchUnits(g.active, f)) { p.ordered = true; n++; }

@@ -2249,6 +2249,7 @@
  "prompt.playFirstCard": "{0}: zagraj {1}, kartę wybraną na pierwszą turę.",
  "err.firstCard": "Karta pierwszej tury to {0}.",
  "err.noRackPartner": "Ta karta umieściłaby obie karty w jednej sekcji, choć inne zagranie użyłoby dwóch sekcji.",
+ "err.typeSection": "{0}: tę kartę trzeba zagrać w sekcji z jednostką lub dowódcą, którym może wydać rozkaz",
  "err.lateUnorder": "Rozkazu dla {0} nie można cofnąć: jednostka lub element jej łańcucha już się ruszył.",
  "err.cdgNotAllowed": "Kość Losu nie pozwala na tę kartę",
  "log.exitCardLoss": "{0} traci losową kartę rozkazu: {1} ({2} na ręce).",

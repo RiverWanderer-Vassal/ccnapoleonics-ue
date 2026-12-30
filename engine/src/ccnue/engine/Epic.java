@@ -71,7 +71,7 @@ final class Epic {
     if (l.isEmpty()) { g.epicCards = new Card[] { c }; if (g.players() >= 6) { assignSections(g); return; } nextSection(g); return; }
     if (pairRule(g) && sectionOf(c) != null) {   // two cards have to go to the same section: the hand is shown first
       List<Card> hand = new ArrayList<>(g.hands.get(g.active)); hand.add(c);
-      if (!splitPossible(hand, g.rack)) g.log("log.handShown", g.active, Msg.join(g.hands.get(g.active)));
+      if (!splitPossible(g, hand, g.rack)) g.log("log.handShown", g.active, Msg.join(g.hands.get(g.active)));
     }
     g.epicStage = 1;
     Decision d = g.dec(Kind.CHOOSE_CARD, g.active, "prompt.rackCard", g.active, c);
@@ -117,21 +117,57 @@ final class Epic {
 
   static boolean pairRule(Game g) { return g.option(Game.REVIEW_1118) && !TwoBoards.on(g); }
   static boolean sameSection(Card h, Card r) { Flank a = sectionOf(h), b = sectionOf(r); return a != null && a == b; }
-  /** Some hand card and rack card would go to two different sections. */
-  static boolean splitPossible(Collection<Card> hand, Collection<Card> rack) {
-    for (Card h : hand) for (Card r : rack) if (!sameSection(h, r)) return true;
+  /** The card names a kind of piece (Force March, Bayonet Charge: infantry; Bombard: artillery; Cavalry Charge: cavalry and
+   *  horse artillery; Fire and Hold: infantry and artillery; Leadership: Leaders) and the side on turn has some, so it must
+   *  go to a section with some (TYPE_SECTIONS: Richard Borg, Epic Battles FAQ, 12 Sep 2016: a Tactic card "must [be] played
+   *  in a section that contain[s] the appropriate units"; Mark, 30 Dec 2026, of Force March, "and any other 'if you have
+   *  none (of the specified unit(s)) then order 1 unit'"). */
+  static boolean typeRule(Game g, Card c) {
+    if (!g.option(Game.TYPE_SECTIONS) || c == null || !Orders.namesType(c)) return false;
+    for (Piece p : g.own(g.active)) if (ofType(p, c)) return true;
+    return false;
+  }
+  /** Is p a piece the card names (a Flank March's own pieces are ordered by no Command card)? */
+  static boolean ofType(Piece p, Card c) { return !FlankMarch.marchPiece(p) && (c == Card.LEADERSHIP ? p.isLeader() : !p.isLeader() && Orders.tacticType(c, p)); }
+  /** The sections with pieces of the side on turn that the card names. */
+  static EnumSet<Flank> withType(Game g, Card c) {
+    EnumSet<Flank> r = EnumSet.noneOf(Flank.class);
+    for (Piece p : g.own(g.active)) if (ofType(p, c)) r.addAll(g.board.flanks(p.hex, g.active));
+    return r;
+  }
+  /** The one section a card goes to: its own, a Take Command's, or the one given with it; null when open (or several). */
+  static Flank fixedSection(Card c, Flank given) { Flank f = sectionOf(c); return f != null ? f : c == null || c.section ? null : c.takeCommandFlank() != null ? c.takeCommandFlank() : given; }
+  /** Played together (with the sections given, if any), these two cards would leave one that names a kind of piece no section with any. */
+  static boolean typeClash(Game g, Card a, Flank fa, Card b, Flank fb) {
+    if (TwoBoards.on(g) || a == null || b == null || (!typeRule(g, a) && !typeRule(g, b))) return false;
+    for (Flank x : Flank.values()) if (mayGo(g, a, fa, x)) for (Flank y : Flank.values()) if ((x != y || multi(a) || multi(b)) && mayGo(g, b, fb, y)) return false;
+    return true;
+  }
+  private static boolean mayGo(Game g, Card c, Flank given, Flank f) {
+    if (multi(c)) return true;
+    Flank own = fixedSection(c, given);
+    if (own != null && own != f) return false;
+    if (typeRule(g, c)) return withType(g, c).contains(f);
+    return own != null || !GrandBattle.on(g) || GrandBattle.holders(g, c).contains(GrandBattle.seat(f));
+  }
+  /** Two cards that do not go together while another pair does: one section for both, or a card left without the pieces it names. */
+  static boolean clash(Game g, Card h, Flank fh, Card r, Flank fr) { return sameSection(h, r) || typeClash(g, h, fh, r, fr); }
+  /** Some hand card and rack card would go to two different sections (each with the pieces it names). */
+  static boolean splitPossible(Game g, Collection<Card> hand, Collection<Card> rack) {
+    for (Card h : hand) for (Card r : rack) if (!clash(g, h, null, r, null)) return true;
     return false;
   }
   /** The hand cards the CIC may play: each has a legal partner on the rack (all of them when the rack is empty). */
   static List<Card> playableHand(Game g, List<Card> hand) {
-    if (!on(g) || !pairRule(g) || TwoBoards.four(g) || g.rack.isEmpty()) return hand;
-    if (splitPossible(hand, g.rack)) { List<Card> l = new ArrayList<>(); for (Card h : hand) for (Card r : g.rack) if (!sameSection(h, r)) { l.add(h); break; } return l; }
+    if (on(g) && TwoBoards.four(g)) return TwoBoards.boardHand(g, hand, 0);   // the CIC's card goes on the left board
+    if (!on(g) || !pairRule(g) || g.rack.isEmpty()) return hand;
+    if (splitPossible(g, hand, g.rack)) { List<Card> l = new ArrayList<>(); for (Card h : hand) for (Card r : g.rack) if (!clash(g, h, null, r, null)) { l.add(h); break; } return l; }
     return hand;
   }
   static List<Card> rackChoices(Game g) {
     if (onePass(g) && g.epicSec != null && g.epicSec[0] != null) {   // EPIC_ONEPASS: not a Section card for the section the first card took
       List<Card> l = rackChoices0(g), k = new ArrayList<>();
-      for (Card r : l) if (sectionOf(r) != g.epicSec[0]) k.add(r);
+      for (Card r : l) if (sectionOf(r) != g.epicSec[0] && !typeClash(g, g.epicCards[0], g.epicSec[0], r, null)) k.add(r);
       return k.isEmpty() ? l : k;
     }
     return rackChoices0(g);
@@ -140,9 +176,9 @@ final class Epic {
     if (TwoBoards.on(g)) return new ArrayList<>(new LinkedHashSet<>(g.rack));   // two boards: any rack card (a card per board)
     if (pairRule(g)) {
       List<Card> hand = new ArrayList<>(Solo.cdg(g) ? g.solo.playableCards(g, g.active) : g.hands.get(g.active)); hand.add(g.epicCards[0]);   // CDG: the cards the Fate Die allowed
-      boolean split = splitPossible(hand, g.rack);
+      boolean split = splitPossible(g, hand, g.rack);
       LinkedHashSet<Card> l = new LinkedHashSet<>();
-      for (Card c : g.rack) if (!split || !sameSection(g.epicCards[0], c)) l.add(c);
+      for (Card c : g.rack) if (!split || !clash(g, g.epicCards[0], null, c, null)) l.add(c);
       return new ArrayList<>(l);
     }
     Flank f1 = sectionOf(g.epicCards[0]); boolean same = allOneSection(g);
@@ -153,7 +189,7 @@ final class Epic {
   static void rackPick(Game g, Action a) {
     if (a.type != Action.Type.CHOOSE_CARD) throw g.err("err.chooseCard");
     Card c = Card.valueOf(a.arg(0));
-    if (!g.decision.cards.contains(c)) throw g.err("err.notOnRack");
+    if (!g.decision.cards.contains(c)) throw typeRule(g, c) && g.rack.contains(c) ? g.err("err.typeSection", c) : g.err("err.notOnRack");
     g.rack.remove(c); g.epicCards[1] = c;
     if (onePass(g)) preset(g, 1, secArg(a, 1)); else g.log("log.rackTakes", g.active, c);
     if (TwoBoards.on(g)) { TwoBoards.boardsDecision(g); return; }   // which card on which board
@@ -195,7 +231,7 @@ final class Epic {
     if (multi(c)) { l.add("CIC"); return l; }
     Flank f = sectionOf(c) != null ? sectionOf(c) : c.takeCommandFlank();
     if (f != null) { l.add(sectionSeat(g, f)); return l; }
-    for (Flank x : Flank.values()) l.add(sectionSeat(g, x));
+    for (Flank x : Flank.values()) if (!typeRule(g, c) || withType(g, c).contains(x)) l.add(sectionSeat(g, x));
     return l;
   }
   /**
@@ -272,6 +308,10 @@ final class Epic {
       Flank s = sectionOf(other);
       if (s != null) used.add(s);
       else if (!other.section && g.epicSec[1 - i] != null) used.add(g.epicSec[1 - i]);
+      else if (!TwoBoards.on(g)) {
+        if (typeRule(g, g.epicCards[i]) && !other.section && other.takeCommandFlank() != null) used.add(other.takeCommandFlank());
+        else if (typeRule(g, other) && withType(g, other).size() == 1) used.addAll(withType(g, other));   // the one section with pieces the other card names is kept for it
+      }
     }
     List<Flank> l = new ArrayList<>();
     for (Flank f : Flank.values()) if (!used.contains(f)) l.add(f);
@@ -279,6 +319,7 @@ final class Epic {
       List<Flank> t = new ArrayList<>(); for (Flank f : l) if (GrandBattle.hasType(g, f, g.epicCards[i])) t.add(f);
       if (!t.isEmpty()) return t;
     }
+    if (!TwoBoards.on(g) && typeRule(g, g.epicCards[i])) { List<Flank> t = new ArrayList<>(l); t.retainAll(withType(g, g.epicCards[i])); if (!t.isEmpty()) return t; }
     return l;
   }
   static void nextSection(Game g) {
@@ -288,11 +329,12 @@ final class Epic {
     for (int i = 0; i < g.epicCards.length; i++) {
       if (g.epicCards[i].section || g.epicSec[i] != null) continue;
       if (g.epicCards[i].takeCommandFlank() != null) { g.epicSec[i] = g.epicCards[i].takeCommandFlank(); continue; }
-      if (TwoBoards.on(g) && g.epicCards[i] != Card.FORCE_MARCH) continue;   // two boards: a Tactic card orders across its board
-      List<Flank> opts = TwoBoards.on(g) ? Arrays.asList(Flank.values()) : allowed(g, i);
+      if (TwoBoards.on(g) && g.epicCards[i] != Card.FORCE_MARCH && !TwoBoards.counterMarch(g, i)) continue;   // two boards: a Tactic card orders across its board
+      List<Flank> opts = TwoBoards.on(g) ? TwoBoards.marchSections(g, i) : allowed(g, i);
       if (g.epicCards[i] == Card.COUNTER_ATTACK && g.option(Game.FIX_1111B) && !TwoBoards.on(g)) {   // only where it faces a card it can copy
         List<Flank> f = counterSections(g, i); if (!f.isEmpty()) opts = f;
       }
+      opts = counterTyped(g, i, opts);
       if (onePass(g) && opts.size() == 1) { g.epicSec[i] = opts.get(0); continue; }   // EPIC_ONEPASS: one section open, nothing to ask
       g.epicStage = 2; g.epicSecIdx = i;
       Decision d = g.dec(Kind.ORDER_SECTION, g.active, "prompt.epicSection", g.active, g.epicCards[i]);
@@ -346,17 +388,28 @@ final class Epic {
     try { return Flank.valueOf(x); } catch (IllegalArgumentException e) { return null; }
   }
   static void preset(Game g, int i, Flank f) { if (f != null && needsSection(g, g.epicCards[i])) g.epicSec[i] = f; }
+  /** A Counter-attack that would copy a card naming a kind of piece: only a section with some, when one is open to it (TYPE_SECTIONS). */
+  static List<Flank> counterTyped(Game g, int i, List<Flank> opts) {
+    if (g.epicCards[i] != Card.COUNTER_ATTACK || TwoBoards.on(g) || !g.option(Game.TYPE_SECTIONS)) return opts;
+    List<Flank> l = new ArrayList<>(); Flank was = g.epicSec[i];
+    try { for (Flank f : opts) { g.epicSec[i] = f; Card cp = counterCopy(g, i); if (!typeRule(g, cp) || withType(g, cp).contains(f)) l.add(f); } } finally { g.epicSec[i] = was; }
+    return l.isEmpty() ? opts : l;
+  }
   /** The sections card i may go to now that both cards are known (as nextSection offers them). */
   static List<Flank> sectionOptions(Game g, int i) {
     List<Flank> opts = allowed(g, i);
     if (g.epicCards[i] == Card.COUNTER_ATTACK && g.option(Game.FIX_1111B)) { List<Flank> f = counterSections(g, i); if (!f.isEmpty()) opts = f; }
-    return opts;
+    return counterTyped(g, i, opts);
   }
   /** The sections card c may be given as it is played: the other card of the turn (if chosen) and its section count.
    *  Empty when c needs no section or the game does not play that way. */
   static List<Flank> sectionChoices(Game g, Card c) {
     if (onePass(g) && GrandBattle.on(g) && g.epicStage == 5 && g.gbSeat != null)   // a Corps Commander's own card: its half, LEFT / RIGHT
-      return c != null && GrandBattle.ownNeedsHalf(c) ? Arrays.asList(Flank.LEFT, Flank.RIGHT) : Collections.<Flank>emptyList();
+      {
+      if (c == null || !GrandBattle.ownNeedsHalf(c)) return Collections.<Flank>emptyList();
+      List<Flank> l = new ArrayList<>(); for (int h : GrandBattle.halvesFor(g, c, GrandBattle.flank(g.gbSeat))) l.add(h == 0 ? Flank.LEFT : Flank.RIGHT);
+      return l;
+    }
     if (!onePass(g) || !needsSection(g, c)) return Collections.emptyList();
     Card other = null; Flank otherSec = null;
     if (g.epicCards != null && g.epicCards.length > 0 && g.epicCards[0] != null && g.phase() == Game.Phase.ORDER && g.epicStage == 1) { other = g.epicCards[0]; otherSec = g.epicSec[0]; }
@@ -386,14 +439,14 @@ final class Epic {
     if (g.epicRackFirst == null) rack.remove(r);   // (r is still on the rack when the choices are worked out)
     List<Card> both = new ArrayList<>(rack); both.add(r);
     List<Card> l = new ArrayList<>();
-    if (pairRule(g)) { boolean split = splitPossible(hand, both); for (Card h : hand) if (!split || !sameSection(h, r)) l.add(h); }
+    if (pairRule(g)) { boolean split = splitPossible(g, hand, both); for (Card h : hand) if (!split || !clash(g, h, null, r, null)) l.add(h); }
     else {
       List<Card> all = new ArrayList<>(hand); all.addAll(both); boolean same = true; Flank f = null;
       for (Card x : all) { Flank y = sectionOf(x); if (y == null) { same = false; break; } if (f == null) f = y; else if (f != y) same = false; }
       for (Card h : hand) { Flank f1 = sectionOf(h); if (f1 == null || sectionOf(r) != f1 || same) l.add(h); }
     }
     Flank given = g.epicRackFirst == r ? g.epicRackSec : null;
-    if (given != null) { List<Card> k = new ArrayList<>(); for (Card h : l) if (sectionOf(h) != given) k.add(h); if (!k.isEmpty()) l = k; }
+    if (given != null) { List<Card> k = new ArrayList<>(); for (Card h : l) if (sectionOf(h) != given && !typeClash(g, h, null, r, given)) k.add(h); if (!k.isEmpty()) l = k; }
     return l;
   }
   /** The Courier Rack cards that may be taken before the hand card: each has a hand card to go with it. */
@@ -408,7 +461,7 @@ final class Epic {
   /** PLAY_CARD|card|RACK[|SEC:section]: the Courier Rack card first; the hand card is asked next. */
   static void rackFirst(Game g, Action a) {
     Card c = Card.valueOf(a.arg(0));
-    if (!proved(g, () -> rackFirstChoices(g).contains(c))) throw g.err("err.notOnRack");
+    if (!proved(g, () -> rackFirstChoices(g).contains(c))) throw typeRule(g, c) && g.rack.contains(c) ? g.err("err.typeSection", c) : g.err("err.notOnRack");
     g.rack.remove(c); g.epicRackFirst = c;
     g.epicRackSec = needsSection(g, c) ? secArg(a, 2) : null;
     Decision d = g.dec(Kind.PLAY_CARD, g.active, "prompt.handAfterRack", g.active, c);
@@ -545,7 +598,7 @@ final class Epic {
         g.epicSec[i] = m != null && allowed(g, i).contains(m) ? m : allowed(g, i).get(0);
       }
     }
-    if (g.effective == Card.FORCE_MARCH) {   // its section is the one chosen for it
+    if (g.effective == Card.FORCE_MARCH && !(g.option(Game.TYPE_SECTIONS) && g.noMarchers(g.active))) {   // (no infantry at all: 1 unit, as outside Epic) its section is the one chosen for it
       Flank f = g.epicSec[i]; g.forceMarchFlank = f;
       int n = 0;
       for (Piece p : g.own(g.active)) if (p.arm() == Types.Arm.INFANTRY && !FlankMarch.marchPiece(p) && g.oflanks(p.hex).contains(f) && (!GrandBattle.on(g) || GrandBattle.inHalf(g, p))) { p.ordered = true; n++; }

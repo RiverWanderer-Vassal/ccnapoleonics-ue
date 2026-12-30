@@ -2337,14 +2337,16 @@ public final class GamePanel extends JPanel {
           Board.Flank f = (Board.Flank) marchPick[0]; boolean now = marchPick[1].equals(g.turnNumber()); marchPick = null;
           if (now && d.options.contains(f.name())) { SwingUtilities.invokeLater(() -> { Decision n = c.game().decision(); if (n == d) act(new Action(Action.Type.ORDER_SECTION, f.name())); }); }
         }
-        for (String o : d.options) {
+        List<String> secs = new ArrayList<>(d.options);
+        if (fmAsk) { secs.clear(); for (Board.Flank f : Board.Flank.values()) secs.add(f.name()); }   // a section without infantry is not offered (TYPE_SECTIONS): shown greyed with its 0
+        for (String o : secs) {
           String lb = o.startsWith("HALF:") ? capital(I18n.t("gb.half." + o.substring(5))) : I18n.t("ui.panel.section." + o);
           List<Piece> fm = null;
           if (fmAsk && d.side != null) try { fm = g.forceMarchUnits(d.side, Board.Flank.valueOf(o)); } catch (IllegalArgumentException ex) { fm = null; }
           if (fm != null) lb = I18n.t("ui.panel.sectionCount", lb, fm.size());   // Marc, 23 Dec 2026: "Left (2) Center (4) Right (1)"
           JButton b = button(lb, () -> act(new Action(Action.Type.ORDER_SECTION, o)), false);
           if (fm != null) {
-            if (fm.isEmpty() && mine) b.setEnabled(false);
+            if (fm.isEmpty() && mine || !d.options.contains(o)) b.setEnabled(false);
             List<Hex> hx = new ArrayList<>(); for (Piece p : fm) hx.add(p.hex);
             b.addMouseListener(new MouseAdapter() {
               @Override public void mouseEntered(MouseEvent e) { board.lightMarch(hx); }
@@ -4831,6 +4833,9 @@ public final class GamePanel extends JPanel {
             act(new Action(Action.Type.CHOOSE_CARD, cd.name()));
           }
           else if (!onRack.get(i) && handChoice(g, d, handSide()) && d.cards.contains(cd)) act(new Action(Action.Type.CHOOSE_CARD, cd.name()));   // a discard from the hand (Napoleon, Iconic; Scout keep; GX01 deal)
+          else if (g.needsItsType(cd) && (onRack.get(i) || g.board.isEpic()) && (d.kind == Kind.PLAY_CARD
+              || d.kind == Kind.CHOOSE_CARD && d.msg != null && java.util.Set.of("prompt.rackCard", "prompt.gbOwn", "prompt.gbOwnMay", "prompt.gbOwnInstead", "prompt.mcgSubCard").contains(d.msg.key)))
+            flash(I18n.t("err.typeSection", I18n.text().card(cd)));   // no section with the pieces it names open to it: said, not silent
           dragCard = cd; dragFromRack = onRack.get(i);
         }
         /** A Command card dragged onto the battlefield (Mark, 11 Nov 2026: "play command cards direct to section;
