@@ -4914,19 +4914,7 @@ public final class GamePanel extends JPanel {
      *  overlapping across). Hovering it explains the card; clicking it does nothing. */
     Rectangle helpRect(int i) { Rectangle q = helps.get(i); return q != null ? q : new Rectangle(); }
     /** Draws the "?" of the card about to be added at rects' end; visW x visH: the part of the card not under the next. */
-    void drawHelp(Graphics2D gr, Rectangle card, int visW, int visH) {
-      int sz = Math.max(14, Math.min(20, card.width / 5));
-      Rectangle q = new Rectangle(Math.max(card.x + 1, card.x + Math.min(card.width, visW) - sz - 4), Math.max(card.y + 1, card.y + Math.min(card.height, visH) - sz - 4), sz, sz);
-      helps.put(rects.size(), q);
-      Graphics2D h = (Graphics2D) gr.create();
-      h.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-      h.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-      h.setColor(new Color(30, 40, 70, 200)); h.fillOval(q.x, q.y, q.width, q.height);
-      h.setColor(new Color(255, 255, 255, 220)); h.setStroke(new BasicStroke(1.2f)); h.drawOval(q.x, q.y, q.width - 1, q.height - 1);
-      h.setFont(new Font("SansSerif", Font.BOLD, q.height - 5)); FontMetrics fm = h.getFontMetrics();
-      h.drawString("?", q.x + (q.width - fm.stringWidth("?")) / 2, q.y + (q.height + fm.getAscent() - fm.getDescent()) / 2);
-      h.dispose();
-    }
+    void drawHelp(Graphics2D gr, Rectangle card, int visW, int visH) { helps.put(rects.size(), ccue.ui.CardHelp.paint(gr, card, visW, visH)); }
     /** The hand shown: a commander clicked this turn, else the side deciding now (if it plays here), else the player's own side, else the side to play. */
     /** v4's hand window: the side whose hand it always holds (null elsewhere), its card size and Flip Cards. */
     Side fixed; double v4Zoom = 1.0; boolean v4Masked;
