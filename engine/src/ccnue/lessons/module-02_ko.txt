@@ -63,8 +63,8 @@ efb41061: 미리 보기 아래의 둘러보기 버튼은 전투를 한 가지씩
 # done: The same tours are offered when a game starts.
 6866a214: 게임을 시작할 때도 같은 둘러보기를 제공합니다.
 
-# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
-3dcc8148: <b>플레이어</b>에서 진영을 고르거나, 혼자 하려면 양쪽 모두를 고르십시오. <b>상대</b>에서는 반대 진영을 누가 플레이할지 정합니다.
+# say: First choose <b>how you want to play</b>: against the computer, with other players, solo or as an observer. <b>Players</b> under it then shows only what that needs, such as your army.
+91aa528b: 먼저 <b>어떻게 할지</b> 고르세요: 컴퓨터 상대, 다른 플레이어와, 솔로, 관전. 그 아래 <b>플레이어</b>에는 아군처럼 거기에 필요한 것만 표시됩니다.
 
 # say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
 4c5123cb: 아래에는 전투의 <b>선택 규칙</b>과 플레이 방식이 있습니다. <b>수동으로 플레이</b>는 첫 수부터 규칙 확인을 끕니다. 테이블에서처럼 말을 직접 옮기고 주사위도 직접 굴립니다.

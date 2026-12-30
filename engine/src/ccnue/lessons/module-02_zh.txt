@@ -63,8 +63,8 @@ efb41061: 预览下方的导览按钮逐项介绍战役。按<b>目标</b>。
 # done: The same tours are offered when a game starts.
 6866a214: 开始游戏时也会提供同样的导览。
 
-# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
-3dcc8148: 在<b>玩家</b>下选择你的阵营，或选双方进行单人游戏。<b>对手</b>决定由谁操控另一方。
+# say: First choose <b>how you want to play</b>: against the computer, with other players, solo or as an observer. <b>Players</b> under it then shows only what that needs, such as your army.
+91aa528b: 先选择<b>你想怎么玩</b>：对战电脑、与他人对战、单人或观战。下方的<b>玩家</b>随后只显示所需内容，例如你的军队。
 
 # say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
 4c5123cb: 下方是该战役的<b>可选规则</b>和游戏方式。<b>以手动模式游戏</b>从第一步起关闭规则检查：像在桌面上一样，由你自己移动棋子、掷骰。

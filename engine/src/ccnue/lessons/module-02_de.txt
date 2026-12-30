@@ -63,8 +63,8 @@ efb41061: Die Tour-Schaltflächen unter der Vorschau zeigen die Schlacht Punkt f
 # done: The same tours are offered when a game starts.
 6866a214: Dieselben Touren werden beim Spielstart angeboten.
 
-# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
-3dcc8148: Wähle unter <b>Spieler</b> deine Seite, oder beide für ein Solospiel. <b>Gegner</b> legt fest, wer die andere Seite spielt.
+# say: First choose <b>how you want to play</b>: against the computer, with other players, solo or as an observer. <b>Players</b> under it then shows only what that needs, such as your army.
+91aa528b: Wähle zuerst, <b>wie du spielen möchtest</b>: gegen den Computer, mit anderen Spielern, solo oder als Zuschauer. <b>Spieler</b> darunter zeigt dann nur, was dafür nötig ist, etwa deine Armee.
 
 # say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
 4c5123cb: Darunter stehen die <b>Optionalen Regeln</b> der Schlacht und die Spielweisen. <b>Im Manuell-Modus spielen</b> schaltet die Regelprüfung ab dem ersten Zug ab: Du ziehst die Figuren und würfelst selbst, wie am Tisch.
