@@ -1364,7 +1364,7 @@ public final class Scenario {
   }
   /** Scenario files ship in the module (VASSAL's archive) or on the class path; the loader is set by the host. */
   public static java.util.function.Function<String, java.io.InputStream> loader = n -> Scenario.class.getResourceAsStream("/" + n);
-  static String resource(String name) {
+  public static String resource(String name) {
     try (java.io.InputStream in = loader.apply(name)) { return in == null ? null : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8); }
     catch (Exception e) { return null; }
   }

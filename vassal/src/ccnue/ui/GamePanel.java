@@ -2261,6 +2261,15 @@ public final class GamePanel extends JPanel {
     if (d.kind == Kind.GAME_OVER && !c.replayingLog()) {   // the score and what next (Mark, 11 Nov 2026)
       button(I18n.t("ui.flow.btn.score"), c::gameOverDialog, true);
       if (c.matchOver()) button(I18n.t("ui.flow.btn.matchResult"), c::matchDialog, false);
+      String post = Tournaments.forumPost(g);   // a tournament game: its result as the tournament's forum asks for it
+      if (post != null) {
+        JButton[] cp = new JButton[1];
+        cp[0] = button(I18n.t("ui.tourn.copyPost"), () -> {
+          java.awt.Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new java.awt.datatransfer.StringSelection(post), null);
+          cp[0].setText(I18n.t("ui.tourn.copiedShort")); cp[0].setToolTipText(Tip.wrap(I18n.t("ui.tourn.copied")));
+        }, ccue.ui.PromptKit.Role.OPTIONAL);
+        cp[0].setToolTipText(Tip.wrap(I18n.t("ui.tourn.copyPostTip")));
+      }
     }
     if (!mine && d.kind != Kind.GAME_OVER && !c.replayingLog())
       for (Object[] as : c.assumable()) button((String) as[0], () -> c.assume((Action) as[1]), false).setToolTipText(Tip.wrap(I18n.t("ui.panel.assumeTip")));

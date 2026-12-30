@@ -848,6 +848,11 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ChatLog.position = () -> game == null ? null : game.positionIndex();
     ChatLog.install(chat);
     AutoLog.names = () -> game == null ? null : new String[] { game.scenario.code, logPlayer(Side.TOP), logPlayer(Side.BOTTOM), gameKey(game) };
+    if (!GUEST && !alpha()) {   // tournament schedules (core ccue.tournament; Mark, 30 Dec 2026: "Keep them out of the alpha"): full builds only
+      ccnue.ui.Tournaments.init(VERSION, new File(VASSAL.Info.getConfDir(), "ccnue/tournaments").toPath());
+      Thread tf = new Thread(ccnue.ui.Tournaments::refresh, "CCN tournaments"); tf.setDaemon(true); tf.start();
+      ccue.vassal.TournamentSignIn.wire(ccnue.ui.Tournaments.P, holder, I18n::t);   // who the player is: their Discord sign-in and C&C.net name
+    }
     // Preferences (Mark, 5 Nov 2026): three tabs. Game Setup, what each new game starts with, in the order the scenario
     // chooser asks; Game Display; Game System, set once (the logs folder, portraits, restore the defaults). Sub-options
     // hang under their parent, indented with a branch mark and greyed out while the parent does not call for them.

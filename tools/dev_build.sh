@@ -15,6 +15,7 @@ bash $ROOT/tools/i18n/build_all.sh
 mkdir -p $ROOT/build/mod/ccnue/i18n $ROOT/build/mod/ccnue/scenarios
 cp $ROOT/engine/src/ccnue/i18n/*.properties $ROOT/build/mod/ccnue/i18n/
 cp $ROOT/engine/src/ccnue/scenarios/*.txt $ROOT/engine/src/ccnue/scenarios/*.tsv $ROOT/build/mod/ccnue/scenarios/
+cp $ROOT/engine/src/ccnue/scenarios/*.tournament.json $ROOT/build/mod/ccnue/scenarios/ 2>/dev/null || true   # tournament schedules
 mkdir -p $ROOT/build/mod/ccnue/plans && cp $ROOT/engine/src/ccnue/plans/*.plan $ROOT/build/mod/ccnue/plans/   # battle plans for the Stronger (bot thread, 15 Nov 2026)
 mkdir -p $ROOT/build/mod/ccnue/lessons && cp $ROOT/engine/src/ccnue/lessons/*.txt $ROOT/build/mod/ccnue/lessons/   # the tutorial's lessons
 mkdir -p $ROOT/build/mod/ccnue/ai && cp $ROOT/engine/src/ccnue/ai/*.txt $ROOT/build/mod/ccnue/ai/   # paste mode for outside AIs: the primer (#391)
