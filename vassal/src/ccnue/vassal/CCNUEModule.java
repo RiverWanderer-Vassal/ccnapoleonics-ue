@@ -4240,6 +4240,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     panel.refresh();
     show("game");
     maximiseOnce();
+    flow.matchBegins();   // a Match game opened here: tie-breaks that differ from the standard, before the first move
   }
   boolean windowSized;
 
