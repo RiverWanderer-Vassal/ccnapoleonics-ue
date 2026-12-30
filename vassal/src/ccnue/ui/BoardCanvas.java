@@ -2310,14 +2310,14 @@ public final class BoardCanvas extends JComponent {
             ge.drawImage(face, (int) Math.round(fx0), (int) Math.round(foot - thick - top), (int) Math.round(fw), (int) Math.max(1, Math.round(top)), null);
             ge.setColor(new Color(0, 0, 0, 90)); ge.setStroke(new BasicStroke(0.8f)); ge.draw(new Rectangle2D.Double(fx0, foot - thick - top, fw, thick + top));
             if (bm.unit != null && !"LDR".equals(bm.unit) && ViewOptions.on(Opt.EDGE_BANNER_STRENGTH) && labelsShown())
-              BannerTrack.badge(ge, String.valueOf(bm.strength), new Rectangle2D.Double(fx0, foot - thick - top, fw, thick + top).getBounds(), f);
+              BannerTrack.badge(ge, String.valueOf(bm.strength), new Rectangle2D.Double(fx0, foot - thick - top, fw, thick + top).getBounds(), f, strengthNumeral());
             ge.dispose();
             drawn = null;
           }
           else gi.drawImage(im, (int) ix, (int) iy, (int) w, (int) h, null);
           if (tru > 0 && drawn != null) drawn = new Rectangle2D.Double(ix, iy, w, h);
         }
-        if (drawn != null && bm.unit != null && !"LDR".equals(bm.unit) && ViewOptions.on(Opt.EDGE_BANNER_STRENGTH) && labelsShown()) BannerTrack.badge(gi, String.valueOf(bm.strength), drawn.getBounds(), f);
+        if (drawn != null && bm.unit != null && !"LDR".equals(bm.unit) && ViewOptions.on(Opt.EDGE_BANNER_STRENGTH) && labelsShown()) BannerTrack.badge(gi, String.valueOf(bm.strength), drawn.getBounds(), f, strengthNumeral());
         gi.dispose();
         String what = bm.unit != null ? I18n.t("LDR".equals(bm.unit) ? "ui.track.leader" : "ui.track.unit", BannerTrack.unitName(bm), bm.strength)
             : bm.hex != null ? I18n.t("ui.track.objective", hoverPlace(bm.hex) != null ? hoverPlace(bm.hex) : bm.hex.toString()) : bm.why != null ? I18n.r(gm, bm.why) : I18n.t("ui.track.banner");
@@ -4172,7 +4172,7 @@ public final class BoardCanvas extends JComponent {
     if ((ViewOptions.on(Opt.STRENGTH) || ViewOptions.on(Opt.LABELS)) && panel != null && labelsShown()) {
     String s = String.valueOf(n);
     if (spaced && !Double.isNaN(frontX)) {   // blocks: at the bottom right of the front block, on its side, clear of the label
-      // the small black disc, the core standard everywhere (Mark, 30 Dec 2026: "let's make the existing small number icon standard")
+      // the small black disc, the core standard for multi-block (Mark, 30 Dec 2026, 17:38: "that's fine for the multi block format")
       ccue.ui.PieceSizes.strengthBadge(g, n, frontX + frontW / 2, frontY + frontH / 2, UNITS_PER_MM);
     } else ccue.ui.PieceSizes.strengthDisc(g, s, p.getX() - R * 0.62, p.getY() + R * 0.55, ccue.ui.PieceSizes.STRENGTH_MM * UNITS_PER_MM);
     }
@@ -4420,8 +4420,8 @@ public final class BoardCanvas extends JComponent {
     Object aa = g.getRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING);
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     ccue.ui.PieceLook.labelTag(g, v4Mnemonic(u), p.getX(), y, band);   // the tag in the top band: black capitals on white, as v4's unit_*.png
-    if (panel != null)   // the strength: the small black disc, as far from the picture's corner as in every game (core PieceSizes)
-      ccue.ui.PieceSizes.strengthOn(g, shownBlocks(u), x + side, y + band, w - 2 * side, h - band - side, UNITS_PER_MM);
+    if (panel != null)   // the strength: Medieval's numeral, as far from the picture's corner as in every game (core PieceSizes)
+      ccue.ui.PieceSizes.numeralOn(g, shownBlocks(u), x + side, y + band, w - 2 * side, h - band - side, h, false);
     if (aa != null) g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, aa);
     return true;
   }
@@ -4454,7 +4454,7 @@ public final class BoardCanvas extends JComponent {
       // the number half v4's size, on the block's right side at the bottom, clear of the sticker's text (Mark, 20 Nov 2026)
       // one size on every block, the cavalry block's (Mark, 20 Nov 2026: "same for the strength labels ... standardise on the Cavalry ones")
       double[] cav = v5Face(V5_CAV);
-      if (ViewOptions.v5Number()) ccue.ui.PieceSizes.strengthOn(g, shownBlocks(u), x + (fw - pw) / 2, y + (fh - ph) / 2, pw, ph, UNITS_PER_MM);   // the small black disc, from the sticker's corner (core PieceSizes)
+      if (ViewOptions.v5Number()) ccue.ui.PieceSizes.numeralOn(g, shownBlocks(u), x + (fw - pw) / 2, y + (fh - ph) / 2, pw, ph, fh, true);   // Medieval's numeral, from the sticker's corner (core PieceSizes)
       else paintStrengthIcons(g, shownBlocks(u), x + fw, y, fh, cav[1], dep);
     }
     String code = ViewOptions.v5Code() ? v4Mnemonic(u) : null;
@@ -4481,6 +4481,10 @@ public final class BoardCanvas extends JComponent {
    *  starts (the scenario chooser's preview, and the battlefield until Start game). */
   boolean leaderNamesShown() { return ViewOptions.on(Opt.LEADER_NAMES) || v5Pieces() && (panel == null || g() == null || g().historySize() == 0); }
   /** Labels, the v4 module's counters (not figures, not v5 blocks). */
+  /** Strengths in Medieval's numeral (Labels, Counters) or the small black disc (Blocks, Figures): core standard
+   *  "Strength numbers" (Mark, 30 Dec 2026, 17:38: "that's fine for the multi block format. keep to the other labelling
+   *  for single label and block displays"); the edge and the Banner track follow the board. */
+  boolean strengthNumeral() { return v4Labels() || v5Pieces(); }
   boolean v4Labels() { return ViewOptions.on(Opt.LABELS) && !figures() && !v5Pieces(); }
   /** The v4 counter's width: 0.65 of the hex's width (R * sqrt 3), as the v4 module at Rolica. */
   double v4W() { return R * Math.sqrt(3) * 0.65; }
