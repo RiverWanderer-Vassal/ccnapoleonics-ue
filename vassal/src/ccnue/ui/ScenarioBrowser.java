@@ -927,8 +927,8 @@ public final class ScenarioBrowser extends JPanel {
     // the battle map first (Mark, 12 Dec 2026: "The battle map is the priority, for space, leaving enough for the army
     // set up and buttons"): the divider gives the map the height its width can use, the armies and details the rest
     mapSplit = split; mapArea = ps; mapLower = lower;
-    split.addComponentListener(new java.awt.event.ComponentAdapter() { @Override public void componentResized(java.awt.event.ComponentEvent e) { fitMapSplit(); } });
-    split.setResizeWeight(1.0); split.setOneTouchExpandable(true); split.setBorder(null); split.setOpaque(false); split.setDividerSize(8);
+    ccue.ui.BrowserMapFit.install(split, ps, () -> preview.im, () -> sideCards.getPreferredSize().height,
+        () -> details.getFontMetrics(details.getFont()).getHeight(), () -> factLines);   // core since v0.178.0 (Mark, 30 Dec 2026: "Make CCN's approach core")
     right.add(split, BorderLayout.CENTER);
     heading.setVerticalAlignment(SwingConstants.TOP);
     JPanel headRow = new JPanel(new BorderLayout(0, 4)); headRow.setOpaque(false);
@@ -1486,21 +1486,8 @@ public final class ScenarioBrowser extends JPanel {
   int factLines = 3;
   /** The map's share of the middle column: as tall as the picture at the column's width needs, but never so tall that
    *  the two army cards and three lines of the battle's details lose their room (Mark, 12 Dec 2026). */
-  void fitMapSplit() {
-    JSplitPane sp = mapSplit; if (sp == null || sp.getHeight() <= 0 || mapArea.getWidth() <= 0) return;
-    int avail = sp.getHeight() - sp.getDividerSize();
-    int lineH = details.getFontMetrics(details.getFont()).getHeight();
-    // the facts under the armies (Victory, historical winner, commandsandcolors.net's figures) shown whole when the map can
-    // spare the room (Allan, 22 Dec 2026: the fourth line was cut behind a scroll bar); at least three lines otherwise
-    int lowerMin = sideCards.getPreferredSize().height + 8 + 3 * lineH + 6, lowerAll = lowerMin + Math.max(0, factLines - 3) * lineH;
-    int want = avail;   // no picture yet: as much as can be spared
-    BufferedImage im = preview.im;
-    if (im != null && im.getWidth() > 0) want = (int) Math.ceil((mapArea.getWidth() - ccue.ui.MapButtons.W - 12) * (double) im.getHeight() / im.getWidth()) + 6;
-    int at = Math.max(160, Math.min(want, avail - lowerMin));
-    // the map gives up those lines only while it keeps nine tenths of its height (Mark: a 13" laptop's map must not get too small)
-    int atAll = Math.min(want, avail - lowerAll); if (atAll < at && atAll >= at * 9 / 10) at = Math.max(160, atAll);
-    if (Math.abs(sp.getDividerLocation() - at) > 2) sp.setDividerLocation(at);
-  }
+  void fitMapSplit() { if (mapSplit != null) ccue.ui.BrowserMapFit.fit(mapSplit); }
+
   /** A panel that takes any width but only the height it needs (in a vertical box). */
   static class Tight extends JPanel { Tight(LayoutManager l) { super(l); } @Override public Dimension getMaximumSize() { return new Dimension(Integer.MAX_VALUE, getPreferredSize().height); } }
   /** The width of the "your game" column on the right. */
