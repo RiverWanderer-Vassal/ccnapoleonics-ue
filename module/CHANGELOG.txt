@@ -1,4 +1,9 @@
 Next build - Offer a battle to v4 players
+* A square's flags against cavalry can never be ignored (Mark, 30 Dec 2026)
+- Every flag an infantry unit in square rolls against cavalry is now a bounce flag, also when the square attacks or
+  battles back; until now only when it battled first. A Leader with the cavalry cannot ignore it (4th edition rules).
+  New games only; games already begun play on as they were.
+
 * The game-over window keeps a sensible width (Mark, 30 Dec 2026: "how on earth did we end up with such a wide
   (default??) window")
 - The lines under its heading wrap, so the window opens about 770 pixels wide instead of the longest sentence's width.

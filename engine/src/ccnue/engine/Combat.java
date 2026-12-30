@@ -1073,6 +1073,15 @@ public final class Combat {
    * for that roll (flags alone) still checks with 1 die. Saved games replay as they were.
    */
   static final String ONE_LEADER_CHECK = "ONE_LEADER_CHECK";
+  /**
+   * New games: every flag an infantry unit in square rolls against cavalry is a bounce flag, which may not be ignored for any
+   * reason, also when the square attacks or battles back; before, only when it battled first (4th edition rules: "Anytime an
+   * infantry unit in square rolls a flag against an adjacent cavalry unit"; "All flags rolled in a square plus artillery
+   * Combined Arms Combat are considered bounce flags"). Saved games replay as they were.
+   */
+  static final String BOUNCE_ALWAYS = "BOUNCE_ALWAYS";
+  /** The flags unit by rolls in melee against unit on are bounce flags (BOUNCE_ALWAYS). */
+  static boolean bounces(Game g, Piece by, Piece on) { return g.option(BOUNCE_ALWAYS) && by.arm() == Arm.INFANTRY && by.inSquare() && on.arm() == Arm.CAVALRY; }
   /** The unit left its Leader alone in hex: he checks, or, passed already for this roll, only retreats. */
   static void leaderLeft(Game g, Piece unit, Hex hex, Side roller, boolean passed) {
     Piece l = g.leaderAt(hex);
@@ -2331,7 +2340,7 @@ public final class Combat {
       r.result = Msg.of("res.hitsFlags", hits, flags);
       if (art > 0) why.add(Msg.of("why.combinedArms", art));
       g.log(n >= 2 && hits == n && flags == 0 ? "log.meleeRollAll" : "log.meleeRoll", Msg.p(a), n, whyOf(why, n), Msg.dice(f), hits, flags);
-      resolveOnUnit(g, du, hits, flags, a.side, false);
+      resolveOnUnit(g, du, hits, flags, a.side, bounces(g, a, du));
     }
 
     /** Charge if Charged: both cavalry units roll and battle at the same time; hits, then retreats, at once. */
@@ -2382,7 +2391,7 @@ public final class Combat {
       r.result = Msg.of("res.hitsFlags", hits, flags);
       g.log("log.battlesBack", Msg.p(du), n, Msg.dice(f), hits, flags);
       if (du.tac == Tactician.BATTLE_BACK_BONUS || du.tac == Tactician.CAVALRY_LEADER) du.tacSpent = true;   // used (read only with CARDS_2611)
-      resolveOnUnit(g, a, hits, flags, du.side, false);
+      resolveOnUnit(g, a, hits, flags, du.side, bounces(g, du, a));
     }
 
     @Override public boolean accept(Game g, Action act) {
