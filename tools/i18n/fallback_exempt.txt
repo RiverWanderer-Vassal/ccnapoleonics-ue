@@ -28,3 +28,4 @@ zoom.png
 zoomIn.png
 zoomOut.png
 commandsandcolors.net
+ui.tourn.*         # core TournamentBar (v0.162.0): tournaments come to Napoleonics after beta 1, not shown yet
