@@ -3848,6 +3848,8 @@ public final class BoardCanvas extends JComponent {
       // figures (Mark, 17 Nov 2026): "leader should always be a layer directly beneath a unit"
       boolean leaderUnder = u != null && l != null && figures();
       if (leaderUnder) paintLeader(g, l, leaderSpot(p, u), true, d);
+      boolean leaderBack = u != null && l != null && !figures() && !leaderDisc(l) && (v4Labels() || v5Pieces());   // PROTOTYPE: Labels and Counters, the Leader behind his unit
+      if (leaderBack) paintLeader(g, l, leaderSpot(p, u), true, d);
       if (u != null) {
         Point2D pu = p;
         for (CombatAnim a : anims) if (a.shooterId == u.id) { Point2D o = a.lunge(); pu = new Point2D.Double(p.getX() + o.getX(), p.getY() + o.getY()); }
@@ -3857,7 +3859,7 @@ public final class BoardCanvas extends JComponent {
       }
       if (pf >= 0 && !leaderToo) { g.setComposite(comp0); p = stay; }
       if (leaderBehind) { paintBehindName(g, l, leaderStoodAt != null ? leaderStoodAt : leaderSpot(p, u)); leaderScale = 0; leaderStoodAt = null; leaderBeside = false; }
-      if (l != null && !leaderBehind && !leaderUnder) paintLeader(g, l, u == null || leaderDisc(l) ? p : leaderSpot(p, u), u != null, d);
+      if (l != null && !leaderBehind && !leaderUnder && !leaderBack) paintLeader(g, l, u == null || leaderDisc(l) ? p : leaderSpot(p, u), u != null, d);
       g.setComposite(comp0);
       if (g != g0) { g.dispose(); g = g0; }
     }
@@ -3971,8 +3973,8 @@ public final class BoardCanvas extends JComponent {
   Point2D leaderSpot(Point2D p, Piece u) {   // blocks: tucked in behind the unit (see leaderOffset); figures: above it
     if (figures() || u == null) return new Point2D.Double(p.getX(), p.getY() - R * (figures() ? 0.60 : 0.80));
     if (v4Labels() || v5Pieces()) {   // Labels and Counters: his tall counter or block in front of the unit, at its upper left (core PieceSizes)
-      Point2D o = ccue.ui.PieceSizes.leaderAt(sharedKind(u).wMm, v5Pieces(), UNITS_PER_MM);
-      return new Point2D.Double(p.getX() + o.getX(), p.getY() + o.getY());
+      double[] o = behindPlaces(u)[1];
+      return new Point2D.Double(p.getX() + o[0] * UNITS_PER_MM, p.getY() + o[1] * UNITS_PER_MM);
     }
     Point2D o = leaderOffset(u);
     return new Point2D.Double(p.getX() + o.getX(), p.getY() + o.getY());
@@ -3982,7 +3984,12 @@ public final class BoardCanvas extends JComponent {
     Piece u = g().unitAt(h);
     Point2D c = leaderSpot(centre(h), u);
     Point2D bq = toBoardUpright(e.getX(), e.getY(), centre(h)); double x = bq.getX(), y = bq.getY();
-    if (u != null && v4Labels()) { double[] b = v4LeaderBox(c); return x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3]; }
+    if (u != null && (v4Labels() || v5Pieces())) {   // PROTOTYPE: the part of him that shows round his unit
+      double[] b = v4LeaderBox(c); double[] um = protoMm(u), uo = behindPlaces(u)[0]; Point2D pc = centre(h);
+      double ux0 = pc.getX() + (uo[0] - um[0] / 2) * UNITS_PER_MM, uy0 = pc.getY() + (uo[1] - um[1] / 2) * UNITS_PER_MM;
+      boolean inL = x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3];
+      return inL && (x < ux0 || y < uy0);
+    }
     if (u != null && v5Pieces()) {   // Counters: his block's front face, in front of the unit's (its right side face is the unit's, so the hex's middle stays the unit's)
       double[] fl = v5Face(V5_LDR);
       double lx = c.getX() - (fl[0] + fl[2]) / 2, ltop = c.getY() - (fl[1] - fl[2]) / 2 - fl[2];
@@ -4419,7 +4426,8 @@ public final class BoardCanvas extends JComponent {
     // sizes: the shared label sizes, the same in every game (core PieceSizes; Mark, 30 Dec 2026: "go with medium but
     // the CCN will need an army colour border"): the frame's edge is that border, 1.2 mm
     ccue.ui.PieceSizes.Kind kind = sharedKind(u);
-    double w4 = ccue.ui.PieceSizes.Kind.FOOT.wMm * UNITS_PER_MM, w = kind.wMm * UNITS_PER_MM, side = ccue.ui.PieceSizes.BORDER_MM * UNITS_PER_MM, band = w4 * 10 / 57.0, h = kind.hMm * UNITS_PER_MM;
+    double[] pm = protoMm(u);   // PROTOTYPE: GMT's block sizes, a label the size of its block, its edge as thin as v4's
+    double w4 = 16 * UNITS_PER_MM, w = pm[0] * UNITS_PER_MM, side = w4 * 2 / 57.0, band = w4 * 10 / 57.0, h = pm[1] * UNITS_PER_MM;
     double picW = w - 2 * side, picH = h - band - side;
     p = sharedUnitAt(u, p, false);
     double x = p.getX() - w / 2, y = p.getY() - h / 2;
@@ -4498,14 +4506,14 @@ public final class BoardCanvas extends JComponent {
   /** The v4 counter's width: 0.65 of the hex's width (R * sqrt 3), as the v4 module at Rolica. */
   double v4W() { return R * Math.sqrt(3) * 0.65; }
   /** The v4 Leader counter: 0.71 of a counter's width, 0.84 of it high, in front of his unit at its lower left. */
-  double[] v4LeaderBox(Point2D p) { double lw = ccue.ui.PieceSizes.Kind.LEADER.wMm * UNITS_PER_MM, lh = ccue.ui.PieceSizes.Kind.LEADER.hMm * UNITS_PER_MM; return new double[] { p.getX() - lw / 2, p.getY() - lh / 2, lw, lh }; }   // the shared tall Leader label, 18 x 22 mm (core PieceSizes)
+  double[] v4LeaderBox(Point2D p) { double lw = protoMm(null)[0] * UNITS_PER_MM, lh = protoMm(null)[1] * UNITS_PER_MM; return new double[] { p.getX() - lw / 2, p.getY() - lh / 2, lw, lh }; }   // the shared tall Leader label, 18 x 22 mm (core PieceSizes)
   boolean v5Pieces() { return ViewOptions.on(Opt.V5) && !figures() && Art.get("label_brit_LDR.png") != null; }
   /** A Counters block's face (w, h) and depth at the shared size of its piece type (core PieceSizes: the label's size,
    *  the block a seventh larger round it; Mark, 30 Dec 2026, "go with medium"). */
   double[] v5Face(double[] v) {
-    ccue.ui.PieceSizes.Kind k = v == V5_ART ? ccue.ui.PieceSizes.Kind.WIDE : v == V5_CAV ? ccue.ui.PieceSizes.Kind.MOUNTED : v == V5_LDR ? ccue.ui.PieceSizes.Kind.LEADER : ccue.ui.PieceSizes.Kind.FOOT;
-    double f = ccue.ui.PieceSizes.BLOCK_FACE * UNITS_PER_MM;
-    return new double[] { k.wMm * f, k.hMm * f, ccue.ui.PieceSizes.Kind.FOOT.wMm * f * 11 / 79.0 };
+    double[] m = v == V5_ART ? new double[] { 26, 21 } : v == V5_CAV ? new double[] { 21, 21 } : v == V5_LDR ? new double[] { 21, 26 } : new double[] { 16, 16 };   // PROTOTYPE: the blocks at GMT's sizes
+    double f = UNITS_PER_MM;
+    return new double[] { m[0] * f, m[1] * f, 16 * f * 11 / 79.0 };
   }
   /** v5's block: the front face at (x, y), w wide and h high, with its top and right side dep deep (core PieceLook). */
   static void paintV5Block(Graphics2D g, Color c, double x, double y, double w, double h, double dep) { ccue.ui.PieceLook.classicBlock(g, c, x, y, w, h, dep); }
@@ -4783,8 +4791,22 @@ public final class BoardCanvas extends JComponent {
   /** The unit's centre in the Labels and Counters views: to the right and low when its Leader is with it. */
   Point2D sharedUnitAt(Piece u, Point2D p, boolean block) {
     if (!unitLed) return p;
-    Point2D o = ccue.ui.PieceSizes.unitAt(sharedKind(u).wMm, true, block, UNITS_PER_MM);
-    return new Point2D.Double(p.getX() + o.getX(), p.getY() + o.getY());
+    double[] o = behindPlaces(u)[0];
+    return new Point2D.Double(p.getX() + o[0] * UNITS_PER_MM, p.getY() + o[1] * UNITS_PER_MM);
+  }
+  /** PROTOTYPE (Mark, 30 Dec 2026, 15:56: "put the leader behind the unit. and scale to match GMT relative dimensions"):
+   *  GMT's block sizes in mm, one per piece type in every game; Labels the size of the block, Counters the block itself. */
+  static double[] protoMm(Piece u) {
+    return u == null ? new double[] { 21, 26 } : u.type.arm == Arm.ARTILLERY ? new double[] { 26, 21 } : u.type.arm == Arm.CAVALRY ? new double[] { 21, 21 } : new double[] { 16, 16 };
+  }
+  /** The unit's and its Leader's centres (mm from the hex centre): the Leader behind at the upper left, his top 60% and a
+   *  third of his width clear of the unit; the pair centred in the hex, a little low. */
+  static double[][] behindPlaces(Piece u) {
+    double[] um = protoMm(u), lm = protoMm(null);
+    double lx = -um[0] / 2 + 0.15 * lm[0], ly = -um[1] / 2 - 0.10 * lm[1];
+    double minX = Math.min(lx - lm[0] / 2, -um[0] / 2), maxX = um[0] / 2, minY = ly - lm[1] / 2, maxY = um[1] / 2;
+    double sx = -(minX + maxX) / 2, sy = 1 - (minY + maxY) / 2;
+    return new double[][] { { sx, sy }, { lx + sx, ly + sy } };
   }
   /** Tilted: the attached Leader stands beside his unit's single file (his name goes over his own block). */
   boolean leaderBeside;
@@ -5106,7 +5128,7 @@ public final class BoardCanvas extends JComponent {
           drawArt(g, lp, fx + e + (pw - iw2) / 2, fy + e + (ph - ih2) / 2, iw2, ih2); g.setClip(clip0); }
       } else if (lp != null) {   // Labels (v4, fre_LDR.png): his picture in a thin frame of the nation's colour, in the block's place
         double[] b = v4LeaderBox(attached ? p : new Point2D.Double(p.getX(), p.getY() - R * 0.06));
-        double fx = b[0], fy = b[1], fw = b[2], fh = b[3], e = ccue.ui.PieceSizes.BORDER_MM * UNITS_PER_MM, pw = fw - 2 * e;
+        double fx = b[0], fy = b[1], fw = b[2], fh = b[3], e = 16 * UNITS_PER_MM * 2 / 57.0, pw = fw - 2 * e;   // PROTOTYPE: v4's thin edge
         g.setColor(new Color(0, 0, 0, 90)); g.fill(new Rectangle2D.Double(fx + 2, fy + 2, fw, fh));
         g.setColor(nationColour(l.nation)); g.fill(new Rectangle2D.Double(fx, fy, fw, fh)); noteBox(l.id, fx, fy, fw, fh);
         { double ph = fh - 2 * e, k = Math.max(pw / lp.getWidth(), ph / lp.getHeight()), iw2 = lp.getWidth() * k, ih2 = lp.getHeight() * k;
@@ -5115,7 +5137,7 @@ public final class BoardCanvas extends JComponent {
         if (leaderNamesShown() && !genericLeader(l)) {   // v4: the name under his counter, grey italics on a pale strip
           String nm = I18n.piece(g(), l);
           g.setFont(new Font("SansSerif", Font.BOLD | Font.ITALIC, (int) Math.max(9, Math.round(R * 0.21)))); FontMetrics fm = g.getFontMetrics();
-          double tw = fm.stringWidth(nm) + 6, th = fm.getAscent() + 2, ty = fy + fh + 1;
+          double tw = fm.stringWidth(nm) + 6, th = fm.getAscent() + 2, ty = attached ? fy - th - 1 : fy + fh + 1;   // PROTOTYPE: above him when he stands behind his unit
           g.setColor(new Color(255, 255, 255, 110)); g.fill(new Rectangle2D.Double(fx + fw / 2 - tw / 2, ty, tw, th));
           Object aa = g.getRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING);
           g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
