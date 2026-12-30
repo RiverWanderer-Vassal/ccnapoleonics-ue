@@ -96,10 +96,12 @@ public final class FixedButtons extends JPanel {
 
   /**
    * One step of a run of questions of one kind: {@code run} names the kind (never its labels), {@code rightHanded} the
-   * answers in right-handed order (the way on last). Each answer's place is its role and its place among the answers of
-   * that role counted from the strip's end (Go 1, Decline 1, Optional 2, ...), unless {@code ids} names it; so "Ignore 2
-   * flags" becoming "Ignore 1 flag" keeps its place, and an answer that is no longer offered stays greyed. Labels
-   * named with {@link #reserve} before this call (after {@link #begin}) widen their places from the first step.
+   * answers in right-handed order (the way on last). Each answer's place is named by {@code ids}; null means
+   * {@link #countless} (Ancients 0.1.359, 9,000 questions with no button moving: the label without its counts or
+   * bracketed note, or the id the game set with {@link #ID}). {@link #byRole} keys by role instead, for labels whose
+   * words change with the count ("1 flag", "2 flags"). An answer no longer offered stays greyed. Labels named with
+   * {@link #reserve} before this call (after {@link #begin}) widen their places from the first step; every place also
+   * has room for a two-figure count.
    */
   public FixedButtons answers(String run, boolean answersLeft, List<JButton> rightHanded, java.util.function.Function<JButton, String> ids) {
     if (!run.equals(dialogue) || answersLeft != left) begin(run, answersLeft);
@@ -107,12 +109,12 @@ public final class FixedButtons extends JPanel {
     List<String> idList = new ArrayList<>(); Map<String, Integer> seen = new java.util.HashMap<>();
     for (int i = rightHanded.size() - 1; i >= 0; i--) {   // counted from the strip's end
       JButton b = rightHanded.get(i);
-      String id = ids == null ? null : ids.apply(b);
+      String id = ids == BY_ROLE ? null : (ids == null ? countless(b) : ids.apply(b));
       if (id == null) {
         PromptKit.Role r = PromptKit.role(b);
-        String k = r == null ? "ANSWER" : r.name(); int n = seen.merge(k, 1, Integer::sum);
-        id = k + " " + n;
-      }
+        String k = r == null ? "ANSWER" : r.name();
+        id = k + " " + seen.merge(k, 1, Integer::sum);
+      } else { String k = id; for (int n = 2; idList.contains(k); n++) k = id + "~" + n; id = k; }
       idList.add(0, id);
     }
     Map<String, Place> had = new LinkedHashMap<>(places);
@@ -129,7 +131,19 @@ public final class FixedButtons extends JPanel {
     for (int i = 0; i < rightHanded.size(); i++) { reserve(idList.get(i), PromptKit.text(rightHanded.get(i))); put(idList.get(i), rightHanded.get(i)); }
     return this;
   }
-  /** {@link #answers(String, boolean, List, java.util.function.Function)} with places keyed by role. */
+  /** The client property a game sets on an answer button to name its place outright. */
+  public static final String ID = "ccue.fixedId";
+  /** An answer's place by its label without counts (digits become #) or a bracketed note, or the id set with {@link #ID}
+   *  (Ancients' placeId, 0.1.359). */
+  public static String countless(JButton b) {
+    Object id = b.getClientProperty(ID);
+    return id != null ? id.toString() : PromptKit.text(b).replaceAll("\\s*[(\uff08].*[)\uff09]", "").replaceAll("\\d+", "#").trim();
+  }
+  /** Pass as {@code ids} to key each answer by its role and its place among that role's answers from the strip's end
+   *  ("GO 1", "OPTIONAL 2"), for labels whose words change with a count. */
+  public static final java.util.function.Function<JButton, String> BY_ROLE = b -> null;
+  public static java.util.function.Function<JButton, String> byRole() { return BY_ROLE; }
+  /** {@link #answers(String, boolean, List, java.util.function.Function)} with places keyed by {@link #countless}. */
   public FixedButtons answers(String run, boolean answersLeft, List<JButton> rightHanded) { return answers(run, answersLeft, rightHanded, null); }
   private static String labelOf(List<String> ids, List<JButton> bs, String id) { return PromptKit.text(bs.get(ids.indexOf(id))); }
 
@@ -200,7 +214,10 @@ public final class FixedButtons extends JPanel {
   static int widest(Place p, JButton b) {
     int w = b.getPreferredSize().width;
     String keep = b.getText();
-    for (String l : p.labels) { b.setText(l); w = Math.max(w, b.getPreferredSize().width); }
+    for (String l : p.labels) {
+      b.setText(l); w = Math.max(w, b.getPreferredSize().width);
+      if (l.matches(".*\\d.*")) { b.setText(l.replaceAll("\\d+", "88")); w = Math.max(w, b.getPreferredSize().width); }   // room for two figures
+    }
     b.setText(keep);
     return w;
   }
