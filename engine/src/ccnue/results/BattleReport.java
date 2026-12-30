@@ -57,10 +57,10 @@ public final class BattleReport {
     b.append("| | ").append(side[0]).append(" | ").append(side[1]).append(" |\n|---|---|---|\n");
     row(b, "Victory Banners", f.banners[0], f.banners[1]);
     // the tie-breaks in the Match window's order (Mark, 11 Nov 2026)
+    row(b, "Blocks lost", f.blocksLost[0], f.blocksLost[1]);
     b.append("| Dice: hits / expected | ").append(luck(f, 0)).append(" | ").append(luck(f, 1)).append(" |\n");
     row(b, "Objective banners", f.objective[0], f.objective[1]);
     row(b, g != null && !GameFigures.hasGuard(g) ? "Leaders lost" : "Leaders and Guard lost", f.leaders[0], f.leaders[1]);
-    row(b, "Blocks lost", f.blocksLost[0], f.blocksLost[1]);
     b.append('\n');
 
     // turn by turn

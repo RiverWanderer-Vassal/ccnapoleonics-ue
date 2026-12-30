@@ -8,3 +8,4 @@ tools.gameReport.core  # Tools › Make a Game Report… (core v0.172.0): CCN ha
 fixedButtons.core  # core FixedButtons (v0.173.0): tours not yet in fixed places; waits for Mark (Classic look; tour fix for 12 Days players)
 blocks.mountedFile  # core StandingBlocks.mountedFile (v0.181.0): Napoleonics' cavalry places, the switch is the leader-spacing thread's, no change in look
 unitMenu.core  # core UnitMenu (v0.183.0): Napoleonics' unit actions (Tactician on a unit, order taken back) in its right-click menu: next
+browser.playModes  # core PlayModes (v0.188.0): the four tiles, thread "Compare battle set-up in Ancients and Napoleonics"

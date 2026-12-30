@@ -89,9 +89,9 @@ public class GameFlowCheck {
     check(res.banners[0] == f1.banners[0] + f2.banners[1] && res.banners[1] == f1.banners[1] + f2.banners[0], "Match banners: player A " + res.banners[0] + ", player B " + res.banners[1]);
     check(res.banners[0] == res.banners[1] ? res.decidedBy != null || res.winner < 0 : res.winner == (res.banners[0] > res.banners[1] ? 0 : 1) && res.decidedBy == null, "Match winner " + res.winner + (res.decidedBy == null ? " on banners" : " by " + res.decidedBy));
 
-    // ---- the game-over table follows the Match window's order (Mark, 11 Nov 2026): banners, then luck, objective, Leaders, blocks
+    // ---- the game-over table follows the Match window's order (Mark, 11 Nov 2026): banners, then blocks, luck, objective, Leaders
     { List<String> labels = new ArrayList<>(); for (ccue.ui.EndDialog.Row r : GameFlow.scoreRows(f1, 10, true)) labels.add(r.label);
-      check(labels.equals(Arrays.asList(ccnue.ui.I18n.t("ui.flow.row.banners", 10), ccnue.ui.I18n.t("ui.flow.row.luck"), ccnue.ui.I18n.t("ui.flow.row.objective"), ccnue.ui.I18n.t("ui.flow.row.leaders"), ccnue.ui.I18n.t("ui.flow.row.blocks"))), "game-over rows in the Match order: " + labels); }
+      check(labels.equals(Arrays.asList(ccnue.ui.I18n.t("ui.flow.row.banners", 10), ccnue.ui.I18n.t("ui.flow.row.blocks"), ccnue.ui.I18n.t("ui.flow.row.luck"), ccnue.ui.I18n.t("ui.flow.row.objective"), ccnue.ui.I18n.t("ui.flow.row.leaders"))), "game-over rows in the Match order: " + labels); }
 
     // ---- the tie-breaks, one by one (made-up figures: level on banners)
     Figures x = fig(5, 5, 1, 1, 2, 2, 20, 20, 30, 30, 30, 30), y = fig(5, 5, 1, 1, 2, 2, 20, 20, 30, 30, 30, 30);
@@ -99,30 +99,37 @@ public class GameFlowCheck {
     Figures lx = fig(5, 5, 1, 1, 2, 2, 20, 20, 25, 33, 30, 30);   // player A 25+33=58/60, B 33+... see below
     Figures ly = fig(5, 5, 1, 1, 2, 2, 20, 20, 36, 26, 30, 30);   // A (side 1 in game 2) 26 -> A 51/60 = 85%, B 69/60 = 115%
     MatchScore.Result lr = MatchScore.decide(lx, ly, EnumSet.allOf(Tie.class));
-    check(lr.decidedBy == Tie.LUCK && lr.winner == 0, "tie 1: the worse luck wins (" + Math.round(100 * lr.luck(0)) + "% against " + Math.round(100 * lr.luck(1)) + "%)");
+    check(lr.decidedBy == Tie.LUCK && lr.winner == 0, "tie 2: the worse luck wins (" + Math.round(100 * lr.luck(0)) + "% against " + Math.round(100 * lr.luck(1)) + "%)");
     Figures sx = fig(5, 5, 1, 1, 2, 2, 20, 20, 29, 31, 30, 30), sy = fig(5, 5, 1, 1, 2, 2, 20, 20, 31, 29, 30, 30);   // 97% vs 103%: within 10 points
-    check(MatchScore.decide(sx, sy, EnumSet.of(Tie.LUCK)).winner == -1, "tie 1: a gap of 10 points or less does not decide");
+    check(MatchScore.decide(sx, sy, EnumSet.of(Tie.LUCK)).winner == -1, "tie 2: a gap of 10 points or less does not decide");
     Figures ox = fig(5, 5, 2, 1, 2, 2, 20, 20, 30, 30, 30, 30);
     MatchScore.Result orr = MatchScore.decide(ox, y, EnumSet.allOf(Tie.class));
-    check(orr.decidedBy == Tie.OBJECTIVES && orr.winner == 0, "tie 2: more objective banners win");
-    check(MatchScore.decide(lx, ly, EnumSet.of(Tie.OBJECTIVES, Tie.LEADERS, Tie.BLOCKS)).decidedBy != Tie.LUCK, "tie 1 switched off: not used");
+    check(orr.decidedBy == Tie.OBJECTIVES && orr.winner == 0, "tie 3: more objective banners win");
+    check(MatchScore.decide(lx, ly, EnumSet.of(Tie.OBJECTIVES, Tie.LEADERS, Tie.BLOCKS)).decidedBy != Tie.LUCK, "tie 2 switched off: not used");
     Figures hx = fig(5, 5, 1, 1, 3, 2, 20, 20, 30, 30, 30, 30);   // player A lost 3 (Old Guard twice), B 2
     MatchScore.Result hr = MatchScore.decide(hx, y, EnumSet.allOf(Tie.class));
-    check(hr.decidedBy == Tie.LEADERS && hr.winner == 1, "tie 3: fewer Leaders and Guard lost wins");
+    check(hr.decidedBy == Tie.LEADERS && hr.winner == 1, "tie 4: fewer Leaders and Guard lost wins");
     // the Guard counted with the Leaders, or not: its own choice (Mark, 19 Dec 2026)
     Figures gx = fig(5, 5, 1, 1, 3, 2, 20, 20, 30, 30, 30, 30); gx.guard[0] = 2;   // over both games A lost 3 Leaders and the Old Guard (2), B 4 Leaders
     MatchScore.Result gw = MatchScore.decide(gx, y, EnumSet.allOf(Tie.class), true), gn = MatchScore.decide(gx, y, EnumSet.allOf(Tie.class), false);
-    check(gw.decidedBy == Tie.LEADERS && gw.winner == 1, "tie 3 with the Guard: A lost 5, B 4: B wins");
-    check(gn.decidedBy == Tie.LEADERS && gn.winner == 0 && gn.lost(0) == 3 && gn.lost(1) == 4, "tie 3 without the Guard: A lost 3 Leaders, B 4: A wins");
+    check(gw.decidedBy == Tie.LEADERS && gw.winner == 1, "tie 4 with the Guard: A lost 5, B 4: B wins");
+    check(gn.decidedBy == Tie.LEADERS && gn.winner == 0 && gn.lost(0) == 3 && gn.lost(1) == 4, "tie 4 without the Guard: A lost 3 Leaders, B 4: A wins");
     { Figures e = Figures.decode(gx.encode()); check(e.guard[0] == 2 && e.leaders[0] == 3, "the Guard's figure is kept in a Match's record"); }
     { String old14 = gx.encode().replaceFirst(",\\d+,\\d+$", ""); Figures e = Figures.decode(old14);
       check(e.guard[0] == 0 && e.leaders[0] == 3 && MatchScore.decide(e, y, EnumSet.allOf(Tie.class), false).winner == 1, "a game 1 recorded before the Guard's choice: Leaders and Guard as before"); }
     Figures bx = fig(5, 5, 1, 1, 2, 2, 18, 20, 30, 30, 30, 30);
     MatchScore.Result br = MatchScore.decide(bx, y, EnumSet.allOf(Tie.class));
-    check(br.decidedBy == Tie.BLOCKS && br.winner == 0, "tie 4: fewer blocks lost wins");
+    check(br.decidedBy == Tie.BLOCKS && br.winner == 0, "tie 1: fewer blocks lost wins");
     check(MatchScore.decide(bx, y, EnumSet.noneOf(Tie.class)).winner == -1, "no tie-breaks: a level Match is drawn");
     Figures w = fig(6, 5, 0, 3, 9, 0, 40, 10, 10, 50, 30, 30);
     check(MatchScore.decide(w, y, EnumSet.allOf(Tie.class)).winner == 0 && MatchScore.decide(w, y, EnumSet.allOf(Tie.class)).decidedBy == null, "banners decide before any tie-break");
+    // the accepted defaults (Mark, 30 Dec 2026): total banners, then blocks lost; every tie-break named as one
+    for (ccnue.ui.ViewOptions.Opt o : ccnue.ui.ViewOptions.MATCH_TIES) {
+      check(o.def == (o == ccnue.ui.ViewOptions.Opt.MATCH_BY_BLOCKS), "default of " + o + ": " + o.def);
+      if (o != ccnue.ui.ViewOptions.Opt.MATCH_BY_GUARD) check(o.text().equals(o.label) && o.text().startsWith("Match tie-break "), "label: " + o.text());
+    }
+    for (Tie t : Tie.values()) check(GameFlow.opt(t).def == t.standard() && GameFlow.before(GameFlow.opt(t)), "never set: " + t + " on in a Match begun before");
+    check(GameFlow.before(ccnue.ui.ViewOptions.Opt.MATCH_BY_GUARD), "never set: the Guard counted in a Match begun before");
     check(Figures.decode(f2.encode()).encode().equals(f2.encode()), "figures encode and decode");
 
     // ---- Old Guard twice; Leaders count; exited units not lost
