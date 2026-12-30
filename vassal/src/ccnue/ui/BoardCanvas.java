@@ -1580,7 +1580,13 @@ public final class BoardCanvas extends JComponent {
   static final Geo GRAND = new Geo("board_grand.jpg", 2325, 880, 25.25, 43.75, 60, 75.8, false);   // its printed red lines are taken out of the art (build_xgb_art.py)
   // No side-name bands any more (Mark, 9 Nov 2026: the player's own side is always at the bottom; the room goes to the
   // board). A slim strip at each edge only where the board art has no margin for the Victory Banners (EPIC, GB boards).
-  double band() { Geo o = geo(); return ViewOptions.on(Opt.EDGE_BANNERS) && (o.y1 - o.ystep / 1.5) * o.s < R * 0.6 ? R * 0.8 : 0; }
+  /** Beyond the board picture at the top and bottom: the army's name band (NAME_BAND), and inside it, on a map with no
+   *  room for the Victory Banners along its edge, their strip (bannerBand). */
+  double band() { return bannerBand() + NAME_BAND; }
+  double bannerBand() { Geo o = geo(); return ViewOptions.on(Opt.EDGE_BANNERS) && (o.y1 - o.ystep / 1.5) * o.s < R * 0.6 ? R * 0.8 : 0; }
+  /** The army names' bands outside the board picture, Medieval's depth (Mark, 30 Dec 2026: "Band outside the board"; the
+   *  tint and plate over GMT's border art, core v0.127.0, are gone). */
+  static final double NAME_BAND = 28;
   // The extended Grand Battle maps (28 x 11; Borodino, Waterloo), cut the same way from the v4 module's maps; each draws
   // its own section lines, so the scenario names its picture (boardart:).
   static final Map<String, Geo> XGB = new HashMap<>();
@@ -2038,7 +2044,7 @@ public final class BoardCanvas extends JComponent {
     if (x0 > x1) return null;
     double half = R * Math.sqrt(3) / 2 + 2;
     x0 = Math.max(0, x0 - half); x1 = Math.min(boardW(), x1 + half);
-    if (band() > 0) { y0 = 0; y1 = boardH(); }   // the edge tracks have their own strips at the edges
+    if (bannerBand() > 0) { y0 = 0; y1 = boardH(); }   // the edge tracks have their own strips at the edges
     else { y0 = Math.max(0, y0 - R * 1.6); y1 = Math.min(boardH(), y1 + R * 1.6); }   // ... or sit on the picture's margin
     if (!tilting()) return new Rectangle2D.Double(x0, y0, x1 - x0, y1 - y0);
     tiltSetup();
@@ -2194,38 +2200,16 @@ public final class BoardCanvas extends JComponent {
   }
   static Point2D foot(Rectangle2D r) { return new Point2D.Double(r.getCenterX(), r.getMaxY()); }
   /**
-   * Army names on the board's edges (core standard, v0.127.0; from Medieval's bands, Mark's first CCM game, 29 Dec 2026:
-   * "the board edge labels are nice"). The strip beyond each side's outer row of hexes is tinted in its army's colour,
-   * with the army's name on a plate at its left end, clear of the Victory Banners along the edge; the board's size is
-   * unchanged (coordinator's choice, 29 Dec 2026).
+   * Army names on the board's edges (core standard "Army names on the board's edges", EdgeBands.band, as Medieval,
+   * Ancients, Samurai Battles and Neptune): a band in each army's colour beyond the board picture on its baseline's edge,
+   * the name in capitals in the middle; GMT's border art is left as it is (Mark, 30 Dec 2026).
    */
   void paintEdgeNames(Graphics2D g) {
     Game gm = g(); if (gm == null) return;
-    double minY = Double.MAX_VALUE, maxY = -Double.MAX_VALUE, minX = Double.MAX_VALUE;
-    for (Hex h : gm.board.allHexes()) { Point2D c = centre(h); minY = Math.min(minY, c.getY()); maxY = Math.max(maxY, c.getY()); }
-    for (Hex h : gm.board.allHexes()) { Point2D c = centre(h); if (Math.abs(c.getY() - minY) < 1 || Math.abs(c.getY() - maxY) < 1) minX = Math.min(minX, c.getX()); }
     for (Side sd : Side.values()) {
       boolean bottom = (sd == Side.BOTTOM) != flipped;
-      double tip = bottom ? maxY + R : minY - R, edge = bottom ? boardH() : 0, gap = Math.abs(edge - tip);
-      if (gap < 8) continue;
-      Color c = sideColor(sd);
-      Rectangle2D strip = new Rectangle2D.Double(0, Math.min(tip, edge), boardW(), gap);
-      Graphics2D gg = (Graphics2D) g.create();
-      gg.setColor(new Color(c.getRed(), c.getGreen(), c.getBlue(), 120)); gg.fill(strip);
-      gg.dispose();
-      // the plate in the space before the first hex (the banners' first place is after it): as large as the strip
-      // allows, smaller if the name is long
-      String name = I18n.side(gm, sd);
-      double pad = R * 0.12, room = minX - 2 * pad, h = Math.min(gap * 0.74, R * 0.5);
-      while (h > 10 && plateWidth(name, h) > room) h -= 0.5;
-      ccue.ui.EdgeBands.plate(g, pad, strip.getCenterY(), h, name, c, false);
+      ccue.ui.EdgeBands.band(g, new Rectangle2D.Double(0, bottom ? boardH() - NAME_BAND : 0, boardW(), NAME_BAND), I18n.side(gm, sd), sideColor(sd));
     }
-  }
-  static double plateWidth(String name, double h) {
-    java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(1, 1, java.awt.image.BufferedImage.TYPE_INT_ARGB);
-    Graphics2D g = im.createGraphics();
-    try { g.setFont(new Font("Serif", Font.BOLD, Math.max(9, (int) Math.round(h * 0.66)))); return g.getFontMetrics().stringWidth(name.toUpperCase(Locale.ROOT)) + h * 0.9; }
-    finally { g.dispose(); }
   }
   /** While the tilted battlefield draws the edge banners (paintTilted), its graphics in tilt units; else null. */
   Graphics2D standRaw;
