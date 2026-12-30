@@ -4329,6 +4329,7 @@
  "ui.hand.playIn": "{1}: 여기서 {0} 사용",
  "ui.hand.marchIn": "{1}: 여기서 {0} 사용 (보병 {2}개 부대 행군)",
  "ui.hand.marchNone": "{1}: {0}(으)로 행군할 보병이 없습니다",
+ "ui.hand.title": "{0} 손패",
  "ui.tag.yourMove": "당신의 턴",
  "ui.tag.yourChoice": "당신의 선택",
  "ui.tag.waiting": "대기 중",

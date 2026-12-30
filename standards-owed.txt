@@ -6,3 +6,5 @@ starters.rule    # Start here's starters by core's rule (core v0.167.0): same
 startHere.start  # Start here starts the battle (core v0.167.0): same
 tools.gameReport.core  # Tools › Make a Game Report… (core v0.172.0): CCN has no Tools report item; 12 Days unchanged until Mark says
 fixedButtons.core  # core FixedButtons (v0.173.0): tours not yet in fixed places; waits for Mark (Classic look; tour fix for 12 Days players)
+cards.sizes  # core CardSizes (v0.179.0, Napoleonics' own sizes moved to core): the switch is the card-sizes thread's, no change in play
+pieces.trueSize  # core TrueSize (v0.179.0): same

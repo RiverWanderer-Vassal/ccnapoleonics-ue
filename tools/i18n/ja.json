@@ -4329,6 +4329,7 @@
  "ui.hand.playIn": "{1}：ここで{0}をプレイ",
  "ui.hand.marchIn": "{1}：ここで{0}をプレイ（歩兵{2}ユニットが行軍）",
  "ui.hand.marchNone": "{1}：{0}で行軍できる歩兵がいません",
+ "ui.hand.title": "{0}の手札",
  "ui.tag.yourMove": "あなたのターン",
  "ui.tag.yourChoice": "あなたの選択",
  "ui.tag.waiting": "待機中",
