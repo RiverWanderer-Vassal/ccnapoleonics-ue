@@ -12,6 +12,10 @@ Next build - Offer a battle to v4 players
   Labels and on Counters ("Show unit blocks as: number").
 - A marker in the same hex stands at its upper left, the same distance from the unit and from the Leader, block sides
   included.
+* Unit type names centred in their strip (Mark, 30 Dec 2026)
+- The unit type's name in the coloured strip at the foot of each sticker (LINE, HEAVY, HORSE ...) now sits in the middle
+  of the strip, across and down, by one rule for every type and nation, on Counters, Blocks, hover cards and set-up
+  sheets. Where the picture reaches down to the name the sticker is left as GMT printed it.
 * Strength numbers on the edge follow the view (Mark, 30 Dec 2026)
 - The eliminated units along the board's edge and on the Victory Banner track show their strength as the battlefield
   does: the small black disc in Blocks and Figures, the numeral in Labels and Counters, in place of the larger cream
