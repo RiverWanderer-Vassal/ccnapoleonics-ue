@@ -254,7 +254,7 @@ public final class GamePanel extends JPanel {
   }
   /** The hand column's starting width for a window this tall: 9% of it (about 190 px on a 4K screen), at least one
    *  sideways card (84 px on a laptop), at most the largest card width plus its margins (#155). */
-  static int startHandWidth(int windowH) { return Math.max(HandBar.W, Math.min(HandBar.ZOOM_W + 22, Math.round(windowH * 0.09f))); }
+  static int startHandWidth(int windowH) { return ccue.ui.CardSizes.startHandWidth(windowH); }   // core CardSizes (v0.179.0), the same numbers
   /** The battlefield with the text that frames it (side bars, prompt, hand rows), and the split it sits in beside the
    *  cards and log: the part the battlefield window takes (#385). */
   JPanel centre, north, sidesRow; JSplitPane right;
@@ -4680,7 +4680,9 @@ public final class GamePanel extends JPanel {
     // the column (role 0): the card fills its width, keeping its shape (Mark: "increased width means height too"), up to
     // the zoom's size, and no taller than lets a full hand (seven cards, each title showing over the one below) and the
     // Tactician strip fit the column's height (#155)
-    int cw() { return role >= 5 ? winCW : role != 0 ? Math.max(CW0, (getHeight() - 14) * CW0 / CH0) : Math.max(CW0, Math.min(Math.min(ZOOM_W, getWidth() - 22), columnMaxCH() * CW0 / CH0)); }
+    int cw() { return role >= 5 ? winCW : role != 0 ? Math.max(CW0, (getHeight() - 14) * CW0 / CH0) : columnCW(); }
+    /** The column's card width: core CardSizes.columnCardW (v0.179.0, the same numbers as columnMaxCH). */
+    int columnCW() { Game g = c.game(); boolean tac = g != null && g.gmtDeck(); return ccue.ui.CardSizes.columnCardW(getWidth(), getHeight(), CW0, CH0, tac ? 3.4 : 2.3, tac ? 110 : 60); }
     /** The tallest card the column takes for its height (#155): seven Command cards overlapped to their titles (a fifth
      *  of a card each), and with the GMT deck the Tactician strip under them. */
     int columnMaxCH() {
@@ -6356,7 +6358,7 @@ public final class GamePanel extends JPanel {
    */
   final class CardTable extends JComponent {
     static final int H = 206;
-    final Rectangle play = new Rectangle(12, 24, 112, 157), play2 = new Rectangle(66, 98, 62, 87);
+    final Rectangle play = new Rectangle(12, 24, ccue.ui.CardSizes.IN_PLAY_W, ccue.ui.CardSizes.inPlayH(HandBar.CW0, HandBar.CH0)), play2 = new Rectangle(66, 98, 62, 87);
     /** EPIC: the turn's two cards side by side (hand card, then Courier Rack card), not one over the other. */
     final Rectangle epicA = new Rectangle(8, 34, 62, 87), epicB = new Rectangle(74, 34, 62, 87);
     boolean twoCards(Game g) { Card[] ep = g.epicCards(); return ep != null && ep.length > 1 && ep[1] != null; }

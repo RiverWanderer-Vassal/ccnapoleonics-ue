@@ -4812,7 +4812,7 @@ public final class BoardCanvas extends JComponent {
    *  blocks present the blocks in 2 columns, likely meaning a lesser offset between the rows"). */
   static boolean groundTwoUp(Piece u, int n) { return twoUp(u) || u.type.arm == Arm.CAVALRY && n >= 5; }
   /** Board units to the millimetre: a hex is 54 mm across the flats (2026 rule book), drawn 2R·cos 30° units across. */
-  static final double UNITS_PER_MM = 2 * R * Math.cos(Math.PI / 6) / 54;
+  static final double UNITS_PER_MM = ccue.ui.TrueSize.unitsPerMm(R, ccue.ui.TrueSize.GMT_HEX_MM);   // core TrueSize (v0.179.0): 54 mm hex
   /** True to size on the hex (#189, Mark, 10 Nov 2026, the 2026 rule book): blocks 18 × 18 mm (infantry), 22 × 22 mm
    *  (cavalry) and 28 mm wide (artillery, 28 × 22), whatever the unit's number of blocks: a unit of 5 or 6 stands deeper,
    *  never smaller (Mark, 29 Nov 2026: "blocks should be scaled to the board and their physical size in the real world.
