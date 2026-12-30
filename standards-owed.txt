@@ -4,3 +4,5 @@ handOrder.core   # own sort (GamePanel.handOrder): cards for more than one secti
 firstRun.core    # first run on core FirstRun (core v0.167.0): what 12 Days players see, changes only when Mark says
 starters.rule    # Start here's starters by core's rule (core v0.167.0): same
 startHere.start  # Start here starts the battle (core v0.167.0): same
+help.scenarioPage  # scenario page in Help › Community (core v0.172.0): kept below Rules until the game-finish Log result button is approved
+tools.gameReport.core  # Tools › Make a Game Report… (core v0.172.0): CCN has no Tools report item; 12 Days unchanged until Mark says
