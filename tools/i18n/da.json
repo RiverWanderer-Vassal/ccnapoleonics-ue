@@ -2245,6 +2245,7 @@
  "prompt.playFirstCard": "{0}: spil {1}, kortet valgt til første tur.",
  "err.firstCard": "Kortet til første tur er {0}.",
  "err.noRackPartner": "Det kort ville lægge begge kort i én sektion, når et andet valg af kort ville bruge to sektioner.",
+ "err.typeSection": "{0} skal spilles i en sektion med en enhed eller leder, som kortet kan give ordre",
  "err.lateUnorder": "{0}s ordre kan ikke trækkes tilbage: den, eller en brik i dens kæde, har flyttet.",
  "err.cdgNotAllowed": "Skæbneterningen tillader ikke det kort",
  "log.exitCardLoss": "{0} mister et tilfældigt kommandokort: {1} ({2} på hånden).",

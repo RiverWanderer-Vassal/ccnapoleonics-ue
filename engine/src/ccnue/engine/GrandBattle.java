@@ -168,7 +168,7 @@ final class GrandBattle {
     List<String> l = new ArrayList<>();
     Flank f = Epic.sectionOf(c) != null ? Epic.sectionOf(c) : c.takeCommandFlank();
     if (f != null) { l.add(seat(f)); return l; }
-    for (Flank x : Flank.values()) if (!typedTactics(g) || c.section || hasType(g, x, c)) l.add(seat(x));
+    for (Flank x : Flank.values()) if (Epic.typeRule(g, c) ? Epic.withType(g, c).contains(x) : !typedTactics(g) || c.section || hasType(g, x, c)) l.add(seat(x));
     if (l.isEmpty()) for (Flank x : Flank.values()) l.add(seat(x));
     return l;
   }
@@ -183,6 +183,7 @@ final class GrandBattle {
       for (Piece p : g.own(g.active)) if (p.isLeader() && g.onField(p)) { any = true; if (g.board.flanks(p.hex, g.active).contains(f)) return true; }
       return !any;
     }
+    if (g.option(Game.TYPE_SECTIONS) && !Orders.namesType(c)) return true;   // La Grande Manoeuvre prints "-Or- 1 unit of your choice": a unit in square will do
     boolean typed = false; for (Piece p : g.own(g.active)) if (!p.isLeader() && !Orders.tacticType(c, p)) typed = true;
     if (!typed) return true;   // the card names no troop type
     for (Piece p : g.own(g.active)) if (!p.isLeader() && Orders.tacticType(c, p) && g.board.flanks(p.hex, g.active).contains(f)) return true;
@@ -226,6 +227,7 @@ final class GrandBattle {
       Decision d = g.dec(Kind.CHOOSE_CARD, g.active, got ? "prompt.gbOwnInstead" : first(g) && !must ? "prompt.gbOwnMay" : "prompt.gbOwn", g.active, Msg.k("seat." + x));
       d.cards.addAll(hand(g, g.active, x));
       if (got || first(g) && !must) d.canDecline = true;
+      List<Card> may = ownMay(g, x, d.cards, d.canDecline); d.cards.clear(); d.cards.addAll(may);
       g.epicStage = 5; g.gbSeat = x;
       g.decision = d;
       return;
@@ -233,6 +235,14 @@ final class GrandBattle {
     g.gbSeat = null;
     halves(g);
   }
+  /** Of a Corps Commander's own cards, those he may play: not one naming pieces his section has none of (TYPE_SECTIONS);
+   *  nothing else, and he must play one: any. */
+  static List<Card> ownMay(Game g, String seat, List<Card> cards, boolean canDecline) {
+    List<Card> l = new ArrayList<>(cards); l.removeIf(c -> typeBarred(g, seat, c));
+    return l.isEmpty() && !canDecline ? new ArrayList<>(cards) : l;
+  }
+  /** A commander's section has none of the pieces card c names while his side has some elsewhere: not his to play (TYPE_SECTIONS). */
+  static boolean typeBarred(Game g, String seat, Card c) { return flank(seat) != null && Epic.typeRule(g, c) && !Epic.withType(g, c).contains(flank(seat)); }
   static void ownCard(Game g, Action a) {
     String x = g.gbSeat;
     if (a.type == Action.Type.DECLINE && g.decision.canDecline) { g.gbQueue.remove(0); g.log("log.gbOwnNone", g.active, Msg.k("seat." + x)); next(g); return; }
@@ -240,6 +250,10 @@ final class GrandBattle {
     Card c = Card.valueOf(a.arg(0));
     List<Card> h = hand(g, g.active, x);
     if (!h.contains(c)) throw g.err("err.cardNotInHand");
+    if (!Solo.cdg(g) && typeBarred(g, x, c)) {   // (a hidden card in his hand is not known here: his own computer has checked)
+      boolean other = g.decision.canDecline; for (Card o : h) if (!o.isHidden() && !typeBarred(g, x, o)) other = true;
+      if (other) throw g.err("err.typeSection", c);
+    }
     int before = h.size();
     if (Solo.cdg(g)) { if (!g.decision.cards.contains(c)) throw g.err("err.cdgNotAllowed"); g.solo.corps.played(g, c); int lv = g.solo.corps.level(g, g.active); before = first(g) ? lv : lv - 1; }   // CDG: off its slot; "Equal to Command" is the Corps display's Max Hand Size
     else h.remove(c);
@@ -261,7 +275,8 @@ final class GrandBattle {
     }
     if (Epic.onePass(g) && ownNeedsHalf(c)) {   // EPIC_ONEPASS_ALL: the half given with the card (SEC:LEFT his left, SEC:RIGHT his right)
       Flank hf = Epic.secArg(a, 1); int k = i >= 0 ? i : g.epicCards.length - 1;
-      if (hf == Flank.LEFT) g.epicHalf[k] = 0; else if (hf == Flank.RIGHT) g.epicHalf[k] = 1;
+      int hn = hf == Flank.LEFT ? 0 : hf == Flank.RIGHT ? 1 : -1;
+      if (hn >= 0 && halvesFor(g, c, flank(x)).contains(hn)) g.epicHalf[k] = hn;
     }
     g.gbPlayed.add(x);
     g.gbQueue.remove(0);
@@ -270,6 +285,14 @@ final class GrandBattle {
   /** A Corps Commander's own card whose half he chooses: a Centre Section card or Force March (see {@link #halves}). */
   static boolean ownNeedsHalf(Card c) { return Epic.sectionOf(c) == Flank.CENTER || c == Card.FORCE_MARCH; }
 
+  /** The halves of section f card c may be given: both, but for Force March only one with infantry in it, if either has (TYPE_SECTIONS). */
+  static List<Integer> halvesFor(Game g, Card c, Flank f) {
+    List<Integer> both = Arrays.asList(0, 1);
+    if (c != Card.FORCE_MARCH || f == null || !g.option(Game.TYPE_SECTIONS)) return both;
+    TreeSet<Integer> with = new TreeSet<>();
+    for (Piece p : g.own(g.active)) if (p.arm() == Types.Arm.INFANTRY && !FlankMarch.marchPiece(p)) with.addAll(g.board.halves(p.hex, g.active, f));
+    return with.isEmpty() ? both : new ArrayList<>(with);
+  }
   /** Halves: a commander's own Left / Right Section card orders in that half; his own Centre card and any Force March
    *  in a half he chooses ("HALF:0" his left, "HALF:1" his right). */
   static void halves(Game g) {
@@ -281,6 +304,8 @@ final class GrandBattle {
       if (own && s == Flank.LEFT) { g.epicHalf[i] = 0; continue; }
       if (own && s == Flank.RIGHT) { g.epicHalf[i] = 1; continue; }
       if ((own && s == Flank.CENTER) || c == Card.FORCE_MARCH) {
+        List<Integer> hs = halvesFor(g, c, flank(g.epicSeat[i]));
+        if (hs.size() == 1) { g.epicHalf[i] = hs.get(0); g.log("log.gbHalf", g.active, Msg.k("seat." + g.epicSeat[i]), c, Msg.k("gb.half." + g.epicHalf[i])); continue; }   // one half has infantry: nothing to ask
         Decision d = g.dec(Kind.ORDER_SECTION, g.active, "prompt.gbHalf", g.active, Msg.k("seat." + g.epicSeat[i]), c);
         d.options.add("HALF:0"); d.options.add("HALF:1");
         g.epicStage = 6; g.epicSecIdx = i; g.gbSeat = g.epicSeat[i];

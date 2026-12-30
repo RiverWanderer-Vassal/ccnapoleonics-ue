@@ -1,4 +1,12 @@
 Next build - Offer a battle to v4 players
+* A card that names a kind of unit needs a section with some (Mark, 30 Dec 2026)
+- Force March, Bayonet Charge, Bombard, Cavalry Charge, Fire and Hold and Leadership can never be played to a section
+  with none of the units (or Leaders) they name while you have some elsewhere on the battlefield, by the bots included.
+  In Epic and Grand Battles such a card cannot be paired with one that takes its only section, nor played by a
+  commander, or on one of two boards, without them; the game says why.
+- With none of them on the battlefield at all the card orders 1 unit of your choice, Force March now in Epic and Grand
+  Battles too. New games only; games already begun play on as they were.
+
 * A square's flags against cavalry can never be ignored (Mark, 30 Dec 2026)
 - Every flag an infantry unit in square rolls against cavalry is now a bounce flag, also when the square attacks or
   battles back; until now only when it battled first. A Leader with the cavalry cannot ignore it (4th edition rules).

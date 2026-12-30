@@ -2245,6 +2245,7 @@
  "prompt.playFirstCard": "{0}: Spiele {1}, die für den ersten Zug gewählte Karte.",
  "err.firstCard": "Die Karte des ersten Zuges ist {0}.",
  "err.noRackPartner": "Mit dieser Karte kämen beide Karten in einen Abschnitt, obwohl eine andere Kartenwahl zwei Abschnitte nutzen würde.",
+ "err.typeSection": "{0} muss in einem Abschnitt gespielt werden, in dem die Karte eine Einheit oder einen Anführer aktivieren kann",
  "err.lateUnorder": "Der Befehl für {0} kann nicht zurückgenommen werden: die Einheit oder ein Teil ihrer Kette hat sich bewegt.",
  "err.cdgNotAllowed": "Der Schicksalswürfel erlaubt diese Karte nicht",
  "log.exitCardLoss": "{0} verliert zufällig eine Befehlskarte: {1} ({2} auf der Hand).",

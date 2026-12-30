@@ -2245,6 +2245,7 @@
  "prompt.playFirstCard": "{0}: gioca {1}, la carta scelta per il primo turno.",
  "err.firstCard": "La carta del primo turno è {0}.",
  "err.noRackPartner": "Quella carta metterebbe entrambe le carte in un solo settore, mentre un'altra giocata ne userebbe due.",
+ "err.typeSection": "{0} va giocata in un settore con un'unità o un leader a cui possa dare ordini",
  "err.lateUnorder": "L'attivazione di {0} non può essere annullata: l'unità, o un pezzo della sua catena, si è mossa.",
  "err.cdgNotAllowed": "Il dado del Destino non consente quella carta",
  "log.exitCardLoss": "{0} perde a caso una carta Comando: {1} ({2} in mano).",
