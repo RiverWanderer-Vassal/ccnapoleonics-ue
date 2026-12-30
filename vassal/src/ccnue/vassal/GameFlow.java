@@ -5,6 +5,7 @@ import ccue.vassal.LogNames;
 import ccue.engine.Msg;
 import ccue.engine.Side;
 import ccnue.engine.Game;
+import ccnue.engine.Piece;
 import ccnue.results.BattleReport;
 import ccnue.results.GameFigures;
 import ccue.results.MatchScore;
@@ -39,7 +40,7 @@ final class GameFlow {
    * What core's game-over window asks of this game: the game in play (or the one given, for checks and pictures), its
    * side and player names, its figures and rows, and what Play again, Swap sides and Save and exit do.
    */
-  final class Host implements ccue.ui.GameOver.Host {
+  final class Host implements ccue.ui.GameOver.Host, ccue.ui.GameOver.WorstScore {
     final Game fixed; final String[] players;
     Host(Game g, String[] players) { fixed = g; this.players = players; }
     Game g() { return fixed != null ? fixed : m.game; }
@@ -62,6 +63,9 @@ final class GameFlow {
       r.add(new EndDialog.Row(I18n.t("ui.flow.row.dice"), "" + dice[0], "" + dice[1]));
       // orders used out of those given (Mark, 2 Dec 2026, Rolica v Bernabot [t23.1.340]: "Add Orders used out of
       // (potential) ... to the game over summary"), counted as the film's end card counts them (FilmFigures.orders)
+      // Mark, 30 Dec 2026 (Log result prototype): "Bonus combat dice used", above Orders used
+      int[] bonus = bonusDice(g);
+      if (full()) r.add(new EndDialog.Row(I18n.t("ui.flow.row.bonus"), "" + bonus[0], "" + bonus[1], null, false, I18n.t("ui.flow.row.bonusTip")));
       int[][] ou = ccnue.ui.FilmFigures.orders(g);
       r.add(new EndDialog.Row(I18n.t("ui.flow.row.ordersUsed"), I18n.t("ui.flow.row.ordersUsedVal", ou[1][0], ou[0][0]), I18n.t("ui.flow.row.ordersUsedVal", ou[1][1], ou[0][1]), null, false, I18n.t("ui.flow.row.ordersUsedTip")));
       return r;
@@ -75,7 +79,32 @@ final class GameFlow {
     @Override public void setTie(Tie t, boolean on) { ViewOptions.Opt o = opt(t); ViewOptions.setQuiet(o, on); savePref(o, on); }
     @Override public boolean withGuard() { return ViewOptions.on(ViewOptions.Opt.MATCH_TB_GUARD); }   // the Guard counted or not (its own choice, Mark 19 Dec 2026)
     @Override public boolean busy() { return m.panel != null && m.panel.board().busy(); }
+    // ---- Log result on commandsandcolors.net and the lead-in (core v0.177.0; Mark, 30 Dec 2026)
+    @Override public boolean sitePages() { return full(); }
+    @Override public String scenarioPage() { return ccnue.ui.BattleNotes.scenarioUrl(g().scenario); }
+    @Override public java.time.LocalDate endDate() { return fixed != null ? null : ccue.results.GameEnd.live(0).date(); }
+    @Override public String botName() { return fixed == null && m.aiSide() != null ? m.aiName() : null; }
+    @Override public Collection<String> knownNames() {
+      List<String> l = new ArrayList<>();
+      for (Side s : Side.values()) { String n = players != null ? players[s == Side.TOP ? 0 : 1] : (s == m.aiSide() ? null : m.logPlayer(s)); if (n != null) l.add(n); }
+      return l;
+    }
+    @Override public boolean bothSides() { return botName() == null && players == null && m.logPlayer(Side.TOP) != null && m.logPlayer(Side.TOP).equals(m.logPlayer(Side.BOTTOM)); }
+    @Override public double[] dieChances(int side) { return full() ? GameFlow.dieChances(g(), side) : null; }
+    @Override public int[] siteFigures() {
+      String[] c = g().scenario.catalogue();
+      try { return c == null || c[3].isEmpty() ? null : new int[] { Integer.parseInt(c[3]), Integer.parseInt(c[4]), Integer.parseInt(c[5]) }; } catch (RuntimeException e) { return null; }
+    }
+    @Override public String armyName(int i) { String raw = g().scenario.sideName.get(side(i)); return raw == null ? sideName(i) : I18n.t("army." + raw + ".people").startsWith("army.") ? sideName(i) : I18n.t("army." + raw + ".people"); }
+    @Override public int[] worstScore(int side) { return full() ? GameFlow.worstScore(g(), side(side)) : null; }
+    @Override public int worstDeficit(int side) { return full() ? GameFlow.worstDeficit(g(), side(side)) : -1; }
+    @Override public ccue.ui.GameOver.Finish finish() { return full() ? GameFlow.finish(g()) : null; }
+    @Override public String gameKey() { return g().firstAction(); }
   }
+
+  /** The Log result button, Top/Bottom Army, luck share, lead-in and bonus dice row: the full build only, never the 12 Days
+   *  alpha (coordinator for Mark, 30 Dec 2026). */
+  static boolean full() { try { return !CCNUEModule.alpha(); } catch (RuntimeException e) { return true; } }
 
   // ---------------------------------------------------------------- game over
 
@@ -113,6 +142,168 @@ final class GameFlow {
     for (ccnue.engine.Combat.Roll r : g.rolls) if (r.side != null) n[r.side == Side.TOP ? 0 : 1] += r.faces.size();
     return n;
   }
+  /** Each die a side threw for hits, as its chance of a hit (as the game decided for that roll; Leader checks left out):
+   *  "Luck better than this share of games" (core v0.177.0). */
+  static double[] dieChances(Game g, int side) {
+    ccnue.results.CcnResults hooks = new ccnue.results.CcnResults();
+    List<String> die = hooks.die();
+    List<Double> l = new ArrayList<>();
+    for (int i = 0; i < g.rolls.size(); i++) {
+      ccue.results.RollInfo x;
+      try { x = hooks.roll(g, i); } catch (RuntimeException e) { continue; }
+      if ("leader-check".equals(x.purpose) || x.hits < 0) continue;
+      if (("TOP".equals(x.side) ? 0 : 1) != side) continue;
+      double p = ccue.results.RollInfo.chance(die, x.hitFaces);
+      if (Double.isNaN(p)) continue;
+      for (int k = 0; k < x.faces.size(); k++) l.add(p);
+    }
+    double[] d = new double[l.size()];
+    for (int i = 0; i < d.length; i++) d[i] = l.get(i);
+    return d;
+  }
+
+  /** Battle dice added by Command and Tactician cards (each card's "+N" in the dice's reasons), per side (TOP, BOTTOM). */
+  static int[] bonusDice(Game g) {
+    int[] n = new int[2];
+    for (Msg m : g.logMsgs()) {
+      switch (m.key) {
+        case "log.firesAt": case "log.firesAtAll": case "log.firesAtLeader": case "log.meleeRoll": case "log.meleeRollAll": case "log.strikesFirst": break;
+        default: continue;
+      }
+      Piece by = null;
+      for (Object o : m.args) { int id = refId(o); if (id < 0) continue; try { by = g.piece(id); } catch (IllegalArgumentException e) { } break; }
+      if (by == null) continue;
+      n[by.side == Side.TOP ? 0 : 1] += cardDice(m.args);
+    }
+    return n;
+  }
+  static int cardDice(Object[] args) {
+    int t = 0;
+    for (Object o : args) {
+      if (o instanceof Msg) {
+        Msg x = (Msg) o;
+        if ("why.unitPlus".equals(x.key) && x.args.length > 1 && x.args[1] instanceof Msg.K && x.args[0] instanceof Integer) {
+          String k = ((Msg.K) x.args[1]).key;
+          if (k.startsWith("card.") || k.startsWith("tac.")) t += (Integer) x.args[0];
+        } else t += cardDice(x.args);
+      } else if (o instanceof Msg.Join) t += cardDice(((Msg.Join) o).parts.toArray());
+    }
+    return t;
+  }
+
+  /** {s's banners, the other's} at s's worst moment, or null. */
+  static int[] worstScore(Game g, Side s) {
+    int[] b = new int[2]; int worst = -1; int[] at = null;
+    for (Msg m : g.logMsgs()) {
+      int k;
+      if ("log.gainsBanner".equals(m.key)) k = 1;
+      else if ("log.holdsObjective".equals(m.key) || "log.flankClearGained".equals(m.key)) k = 2;
+      else continue;
+      if (m.args.length <= k || !(m.args[0] instanceof Side) || !(m.args[k] instanceof Integer)) continue;
+      b[m.args[0] == Side.TOP ? 0 : 1] = (Integer) m.args[k];
+      int mine = b[s == Side.TOP ? 0 : 1], theirs = b[s == Side.TOP ? 1 : 0];
+      if (theirs - mine > worst) { worst = theirs - mine; at = new int[] { mine, theirs }; }
+    }
+    return at;
+  }
+  /** The most banners side s was behind at any point (from the banner lines of the log), or -1 with none logged. */
+  static int worstDeficit(Game g, Side s) {
+    int[] b = new int[2]; int worst = -1;
+    for (Msg m : g.logMsgs()) {
+      int at;
+      if ("log.gainsBanner".equals(m.key)) at = 1;
+      else if ("log.holdsObjective".equals(m.key) || "log.flankClearGained".equals(m.key)) at = 2;
+      else continue;
+      if (m.args.length <= at || !(m.args[0] instanceof Side) || !(m.args[at] instanceof Integer)) continue;
+      b[m.args[0] == Side.TOP ? 0 : 1] = (Integer) m.args[at];
+      int mine = b[s == Side.TOP ? 0 : 1], theirs = b[s == Side.TOP ? 1 : 0];
+      worst = Math.max(worst, theirs - mine);
+    }
+    return worst;
+  }
+
+  static final Set<String> NO_RETREAT = new HashSet<>(Arrays.asList("log.cannotRetreat", "log.cannotRetreatHexes", "log.cannotRetreatWhy", "log.squareNoRetreatLoses", "log.leaderNoRetreat"));
+
+  /**
+   * How the winning banner came, read from the log's last turn (core v0.177.0; Mark, 30 Dec 2026): three or more banners
+   * in the winner's last turn, a unit picked off down to its last block, a unit that could not retreat, objective banners,
+   * a Leader lost; and the deciding attack with its chance of scoring the hits it needed. Null: not a banner win.
+   */
+  static ccue.ui.GameOver.Finish finish(Game g) {
+    Side w = g.winner(); if (w == null) return null;
+    List<Msg> l = g.logMsgs();
+    int end = -1;
+    for (int i = l.size() - 1; i >= 0; i--) if (BattleReport.END.contains(l.get(i).key)) { end = i; break; }
+    if (end < 0 || !"log.winsWith".equals(l.get(end).key) && !"log.elimWin".equals(l.get(end).key)) return null;
+    int turnAt = 0;
+    for (int i = end; i >= 0; i--) if ("log.turn".equals(l.get(i).key)) { turnAt = i; break; }
+    int inTurn = 0; Msg last = null; int lastAt = -1;
+    for (int i = turnAt; i <= end; i++) {
+      Msg m = l.get(i);
+      if (m.args.length == 0 || m.args[0] != w) continue;
+      if ("log.gainsBanner".equals(m.key) || "log.holdsObjective".equals(m.key) || "log.flankClearGained".equals(m.key)) {
+        if ("log.gainsBanner".equals(m.key)) inTurn++;
+        else if (m.args.length > 2 && m.args[2] instanceof Integer) inTurn++;
+        last = m; lastAt = i;
+      }
+    }
+    if (last == null) return null;
+    ccue.ui.GameOver.Finish f;
+    if (!"log.gainsBanner".equals(last.key)) {
+      f = new ccue.ui.GameOver.Finish(ccue.ui.GameOver.Finish.Kind.OBJECTIVE);
+      if (last.args.length > 1 && last.args[1] instanceof ccnue.engine.Board.Hex) f.place = I18n.place(g, (ccnue.engine.Board.Hex) last.args[1]);
+      return f.place == null ? null : f;
+    }
+    Msg why = last.args.length > 3 && last.args[3] instanceof Msg ? (Msg) last.args[3] : null;
+    if (why != null && "why.objective".equals(why.key) && why.args.length > 0 && why.args[0] instanceof ccnue.engine.Board.Hex) {
+      f = new ccue.ui.GameOver.Finish(ccue.ui.GameOver.Finish.Kind.OBJECTIVE);
+      f.place = I18n.place(g, (ccnue.engine.Board.Hex) why.args[0]);
+      return f;
+    }
+    Piece lost = null;
+    if (why != null) for (Object o : why.args) { int id = refId(o); if (id < 0) continue; try { lost = g.piece(id); } catch (IllegalArgumentException e) { } break; }
+    boolean noRetreat = false;
+    if (lost != null) for (int i = turnAt; i <= lastAt; i++) {
+      Msg m = l.get(i);
+      if (NO_RETREAT.contains(m.key) && m.args.length > 0 && refId(m.args[0]) == lost.id) noRetreat = true;
+    }
+    ccue.ui.GameOver.Finish.Kind k = inTurn >= 3 ? ccue.ui.GameOver.Finish.Kind.STORM
+        : lost == null ? ccue.ui.GameOver.Finish.Kind.OTHER
+        : lost.isLeader() ? ccue.ui.GameOver.Finish.Kind.LEADER
+        : noRetreat ? ccue.ui.GameOver.Finish.Kind.NO_RETREAT
+        : lost.lostFrom == 1 ? ccue.ui.GameOver.Finish.Kind.PICKED_OFF : ccue.ui.GameOver.Finish.Kind.OTHER;
+    f = new ccue.ui.GameOver.Finish(k);
+    f.banners = inTurn;
+    if (lost != null) f.unit = lost.isLeader() ? I18n.piece(g, lost) : unitPhrase(g, lost);
+    // the deciding attack: the winner's last roll at that unit
+    if (lost != null) {
+      for (int i = g.rolls.size() - 1; i >= 0; i--) {
+        ccnue.engine.Combat.Roll r = g.rolls.get(i);
+        if (r.side != w || r.targetId != lost.id || r.title == null || r.title.args.length == 0 || refId(r.title.args[0]) < 0) continue;
+        Piece a; try { a = g.piece(refId(r.title.args[0])); } catch (IllegalArgumentException e) { break; }
+        if (a.isLeader()) break;
+        f.attackers = I18n.t(r.title.key.startsWith("roll.fires") ? "ui.flow.lead.byFire" : "ui.flow.lead.byMelee", unitPhrase(g, a));
+        if (!noRetreat && r.hitFaces != null && !r.faces.isEmpty()) {
+          int need = lost.isLeader() ? 1 : Math.max(1, lost.lostFrom);
+          List<String> die = new ccnue.results.CcnResults().die();
+          Set<String> hf = new HashSet<>(); for (Object x : r.hitFaces) hf.add(String.valueOf(x));
+          double p = ccue.results.RollInfo.chance(die, hf);
+          if (!Double.isNaN(p) && !lost.isLeader()) { double[] d = new double[r.faces.size()]; Arrays.fill(d, p); f.chance = ccue.results.LuckShare.atLeast(d, need); }
+        }
+        break;
+      }
+    }
+    return f;
+  }
+  /** A piece named in a message (Msg.P, or a logged At), or -1. */
+  static int refId(Object o) { return o instanceof Msg.P ? ((Msg.P) o).id : o instanceof Msg.Ref ? ((Msg.Ref) o).id() : -1; }
+  /** "a British Line Infantry unit": the game's formal unit name with its article (Mark, 30 Dec 2026). */
+  static String unitPhrase(Game g, Piece p) {
+    String n = p.isLeader() || p.type == null ? I18n.piece(g, p) : I18n.t("unitname." + p.nation.name() + "." + p.type.code);   // the formal type, without "unit"
+    boolean vowel = !n.isEmpty() && "AEIOUaeiou".indexOf(n.charAt(0)) >= 0;
+    return I18n.t(vowel ? "ui.flow.lead.unitAn" : "ui.flow.lead.unit", n);
+  }
+
   /** The log's closing line (who won and how), in the player's language, or null. */
   static String endLine(Game g) {
     List<Msg> l = g.logMsgs();
