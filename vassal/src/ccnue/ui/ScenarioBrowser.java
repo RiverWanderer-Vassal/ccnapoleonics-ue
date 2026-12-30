@@ -894,7 +894,7 @@ public final class ScenarioBrowser extends JPanel {
     left.add(ts);
     add(left, BorderLayout.WEST);
 
-    JPanel right = new JPanel(new BorderLayout(6, 6)); right.setOpaque(false);
+    JPanel right = new JPanel(new ccue.ui.BrowserColumn()); right.setOpaque(false);   // core since v0.186.0 (Mark, 30 Dec 2026: "CCN does this, can't you make that core and use the same ?")
     // the battle's details and its map share the space on a divider the player can drag
     // the battlefield, or (Game pieces) the list of what to set out, in the same place
     // the list keeps clear of the map's buttons, which stay where they are on its right
@@ -929,11 +929,11 @@ public final class ScenarioBrowser extends JPanel {
     mapSplit = split; mapArea = ps; mapLower = lower;
     ccue.ui.BrowserMapFit.install(split, ps, () -> preview.im, () -> sideCards.getPreferredSize().height,
         () -> details.getFontMetrics(details.getFont()).getHeight(), () -> factLines);   // core since v0.178.0 (Mark, 30 Dec 2026: "Make CCN's approach core")
-    right.add(split, BorderLayout.CENTER);
+    right.add(split, ccue.ui.BrowserColumn.SPLIT);
     heading.setVerticalAlignment(SwingConstants.TOP);
     JPanel headRow = new JPanel(new BorderLayout(0, 4)); headRow.setOpaque(false);
     headRow.add(heading, BorderLayout.CENTER); headRow.add(tournBar, BorderLayout.SOUTH);   // a tournament round: who plays, which game
-    right.add(headRow, BorderLayout.NORTH);
+    right.add(headRow, ccue.ui.BrowserColumn.HEAD);
     // the page of the battle on show, a 12 Days battle not open yet too (Mark, 24 Dec 2026: "clicking on ccn .net does
     // nothing": the button stayed lit on a locked battle, with nothing to open); opened off the Swing thread
     online.addActionListener(e -> { String u = onlineUrl; if (u != null) openPage(u); });
@@ -958,16 +958,15 @@ public final class ScenarioBrowser extends JPanel {
     tourBar.add(tourText); tourBar.setVisible(false);
     tourBar.addComponentListener(new java.awt.event.ComponentAdapter() { @Override public void componentResized(java.awt.event.ComponentEvent e) { if (tourStep >= 0) { wrapTour(); tourBar.revalidate(); } } });
     // the scenario's page online at the right edge of the column (Mark, 11 Nov 2026: "right justified in the central column")
-    JPanel obRow = new JPanel(new BorderLayout(6, 0)); obRow.setOpaque(false); obRow.add(ob, BorderLayout.CENTER);
+    // the tour buttons and, at the row's right end, Feedback and the scenario's page: core BrowserColumn lays them out at the column's width
     JPanel onlineAt = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 4)); onlineAt.setOpaque(false); onlineAt.setBorder(new EmptyBorder(0, 0, 0, 19));
     // Feedback… on the scenario, its map or the browser (cc-ue-core Feedback; Mark, 23 Nov 2026: "also on the maps catalogue")
     JButton feedback = new Flat(ccue.vassal.Feedback.t("ui.feedback.button")); feedback.setBorder(new EmptyBorder(6, 9, 6, 9));
     feedback.setToolTipText(Tip.wrap(ccue.vassal.Feedback.t("ui.feedback.buttonTip")));
     feedback.addActionListener(e -> ccue.vassal.Feedback.open(SwingUtilities.getWindowAncestor(feedback), ccue.vassal.Feedback.CATALOGUE, feedbackWhere()));
     LessonWindow.feedbackKey(feedback);
-    onlineAt.add(feedback); onlineAt.add(Box.createHorizontalStrut(10)); onlineAt.add(online); obRow.add(onlineAt, BorderLayout.EAST);   // brought in about 30% of its width from the edge (Mark, 11 Nov 2026)
-    JPanel south = new JPanel(new BorderLayout(0, 6)); south.setOpaque(false); south.add(tourBar, BorderLayout.NORTH); south.add(obRow, BorderLayout.SOUTH);
-    right.add(south, BorderLayout.SOUTH);
+    onlineAt.add(feedback); onlineAt.add(Box.createHorizontalStrut(10)); onlineAt.add(online);   // brought in about 30% of its width from the edge (Mark, 11 Nov 2026)
+    right.add(tourBar, ccue.ui.BrowserColumn.BAR); right.add(ob, ccue.ui.BrowserColumn.TOURS); right.add(onlineAt, ccue.ui.BrowserColumn.ENDS);
     add(right, BorderLayout.CENTER);
 
     JPanel bottom = new JPanel(new BorderLayout(0, 8)); bottom.setOpaque(false);
