@@ -1,4 +1,6 @@
 Next build - Offer a battle to v4 players
+* The chosen "How do you want to play?" tile reads clearly on a Mac (Mark, 30 Dec 2026)
+- The chosen tile is now drawn whole, with dark text on its own face, instead of the Mac's pale selected-button look.
 * Leaders of Honor in the Figures view (Mark, 30 Dec 2026)
 - A Leader of Honor keeps the standard Leader figure and carries a small gilt oval portrait, head and shoulders, at his
   upper left, flat and tilted, whenever Leaders of Honor matter in the game; with his unit it sits lower, beside his
