@@ -1625,12 +1625,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         JMenuItem notes = new JMenuItem(I18n.t("ui.discord.menu")); notes.setToolTipText(Tip.wrap(I18n.t("ui.discord.menuTip"))); notes.addActionListener(e -> server.discordNotes(GameModule.getGameModule().getPlayerWindow())); mine.add(notes); }
       if (!guest()) { JMenuItem conv = new JMenuItem(I18n.t("ui.legacy.menu")); conv.addActionListener(e -> LegacyImport.choose(CCNUEModule.this, GameModule.getGameModule().getPlayerWindow())); mine.add(conv);
         JMenuItem v4log = new JMenuItem(I18n.t("ui.v4log.menu")); v4log.setToolTipText(Tip.wrap(I18n.t("ui.v4log.tip"))); v4log.addActionListener(e -> V4Launch.choose(CCNUEModule.this, GameModule.getGameModule().getPlayerWindow())); mine.add(v4log); }   // (watching a v4 room: Join's "Legacy (v4)" tab, Mark 8 Dec 2026)
-      int at = -1;
-      for (int i = tools.getMenuComponentCount() - 1; i >= 0; i--) if (tools.getMenuComponent(i) instanceof JSeparator) { at = i + 1; break; }
-      if (at < 0) { tools.addSeparator(); for (JMenuItem it : mine) tools.add(it); }
-      else for (JMenuItem it : mine) tools.insert(it, at++);
-      final JMenu tm = tools;
-      hideVassalTools(tm);
+      ccue.vassal.ModuleMenus.Tools tl = new ccue.vassal.ModuleMenus.Tools();   // core: after Vassal's line, its unused entries hidden
+      for (JMenuItem it : mine) tl.add(it);
+      tl.install(tools);
       // Window: every open window by name, to bring one back from behind the board (Mark, Epic Medellín, 17 Dec 2026)
       { String help = null; try { help = VASSAL.i18n.Resources.getString("General.help"); } catch (RuntimeException e) { }
         ccue.vassal.WindowMenu.install(mb, I18n.t("ui.window.menu"), I18n.t("ui.window.none"), help); }
@@ -1640,57 +1637,31 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         public void menuSelected(javax.swing.event.MenuEvent e) { Tip.plainMenuTips(mb); }
         public void menuDeselected(javax.swing.event.MenuEvent e) { }
         public void menuCanceled(javax.swing.event.MenuEvent e) { } }); }
-      tm.addMenuListener(new javax.swing.event.MenuListener() {
-        @Override public void menuSelected(javax.swing.event.MenuEvent e) { hideVassalTools(tm); }
-        @Override public void menuDeselected(javax.swing.event.MenuEvent e) { }
-        @Override public void menuCanceled(javax.swing.event.MenuEvent e) { }
-      });
     } catch (RuntimeException e) { /* no Tools menu: Vassal laid out its menus differently */ }
   }
-  /** Vassal's Tools entries the module does not use: hidden (not removed: Vassal may look for them). As CCA. */
-  static void hideVassalTools(JMenu tools) {
-    java.util.Set<String> hide = new java.util.HashSet<>();
-    for (String k : new String[] { "GameState.load_continuation", "GameState.load_game_old", "GameRefresher.refresh_counters", "Debug.show_debug_window", "Debug.component_type", "General.refresh" })
-      try { hide.add(VASSAL.i18n.Resources.getString(k).trim()); } catch (RuntimeException e) { }
-    for (int i = 0; i < tools.getItemCount(); i++) {
-      JMenuItem m = tools.getItem(i); if (m == null || m.getText() == null) continue;
-      String t = m.getText().trim();
-      if (hide.contains(t) || t.startsWith("Refresh") || t.toLowerCase(java.util.Locale.ROOT).contains("debug window")) m.setVisible(false);
-    }
-    boolean seen = false; java.awt.Component last = null;
-    for (int i = 0; i < tools.getMenuComponentCount(); i++) {
-      java.awt.Component c = tools.getMenuComponent(i);
-      if (c instanceof JSeparator) { c.setVisible(seen && !(last instanceof JSeparator)); if (c.isVisible()) last = c; }
-      else if (c.isVisible()) { seen = true; last = c; }
-    }
-  }
+  /** Help, in core's standard order (core ModuleMenus; standards "Help menu"): Rules ›, this scenario's page on
+   *  commandsandcolors.net (Mark, 1 Dec 2026: "just Scenario Page (top menu, below rules)"; not in the Guest), Ask AI ›,
+   *  Player Aids, the Guest's own (the welcome, the tutorial) or Community ›, Submit › and Game results, then Report an
+   *  issue, Privacy, Update this module and About (which holds the credits, Find a copy and the licence). */
   void addHelpMenu() {
-    VASSAL.tools.menu.MenuManager mm = VASSAL.tools.menu.MenuManager.getInstance();
+    ccue.vassal.ModuleMenus.Help h = new ccue.vassal.ModuleMenus.Help();
     rulesMenu.setText(I18n.t("ui.rules.menu"));   // the field is made before the strings are loaded (it showed "ui.rules.menu")
-    refreshRulesMenu(); mm.addToSection("Documentation.Module", rulesMenu);
-    // Help (Mark, 10 Nov 2026): the Rules submenu (above), this scenario's page on commandsandcolors.net (Mark, 1 Dec
-    // 2026: "just Scenario Page (top menu, below rules)"; not in the Guest), the player aids, the Community links in a
-    // menu of their own, reporting an issue, and
-    // About (which holds the credits, buying the game and the licence)
-    if (!guest()) mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.module.menuScenarioPage")) {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) { VASSAL.tools.BrowserSupport.openURL(scenarioUrl()); }
-    }));
+    refreshRulesMenu(); h.menu(ccue.vassal.ModuleMenus.Place.RULES, rulesMenu);
+    if (!guest()) h.item(ccue.vassal.ModuleMenus.Place.SCENARIO_PAGE, I18n.t("ui.module.menuScenarioPage"), () -> VASSAL.tools.BrowserSupport.openURL(scenarioUrl()));
     // Help › Ask AI (Mark, 18 Dec 2026): the AI notebook for the rules of the game being played (its format's own where
     // there is one) and for using the module, with a line saying what is being played copied to paste (AiNotebooks)
-    mm.addToSection("Documentation.Module", AI_NOTEBOOKS.menu(k -> I18n.t("ui." + k), this::aiFormat, this::aiContext));
-    mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.module.menuPlayerAids")) {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) { PlayerAids.show(GameModule.getGameModule().getPlayerWindow()); }
-    }));
+    h.menu(ccue.vassal.ModuleMenus.Place.ASK_AI, AI_NOTEBOOKS.menu(k -> I18n.t("ui." + k), this::aiFormat, this::aiContext));
+    h.item(ccue.vassal.ModuleMenus.Place.PLAYER_AIDS, I18n.t("ui.module.menuPlayerAids"), () -> PlayerAids.show(GameModule.getGameModule().getPlayerWindow()));
     // the Guest (Mark, 22 Nov 2026, as CCA's: "the basic Help and About"): Rules, Player Aids, Tutorial, Report an issue,
     // Privacy and About
-    if (guest()) mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(ccue.ui.GuestIntro.t((k, a) -> I18n.has(k) ? I18n.t(k, a) : null, "intro.menu")) {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) { showGuestWelcome(null); }   // the Guest welcome again (core GuestIntro)
-    }));
-    if (guest()) mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.intro.tutorial")) {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) { showTutorial(); }
-    }));
-    else addHelpExtras(mm);
-    addHelpRest(mm);
+    if (guest()) {
+      h.item(ccue.vassal.ModuleMenus.Place.GUEST, ccue.ui.GuestIntro.t((k, a) -> I18n.has(k) ? I18n.t(k, a) : null, "intro.menu"), () -> showGuestWelcome(null));   // the Guest welcome again (core GuestIntro)
+      h.item(ccue.vassal.ModuleMenus.Place.GUEST, I18n.t("ui.intro.tutorial"), this::showTutorial);
+    } else addHelpExtras(h);
+    addHelpRest(h);
+    h.install();
+    // the module's own Dock icon (core DockIcon, standards "The module's own Dock icon"; Mark, 8 Dec 2026): images/ue_tile.png
+    ccue.vassal.DockIcon.install();
   }
   /** Mark's notebooks (Gemini Notebook, public), until ai/notebooks.json has been read; the module notebook is added there. */
   static final AiNotebooks AI_NOTEBOOKS = new AiNotebooks("ccn", Map.of(
@@ -1715,53 +1686,37 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     return I18n.t("ui.askNb.context", fmt, sc, side == null ? "" : side, g.turnNumber(), I18n.t("ui.panel.phase." + g.phase()));
   }
   /** Help's entries beyond the Guest's: Community, Submit and Game results. */
-  void addHelpExtras(VASSAL.tools.menu.MenuManager mm) {
+  void addHelpExtras(ccue.vassal.ModuleMenus.Help h) {
     // the Highlighting Key is a Player Aids tab, and this scenario's page is its own entry below Rules (Mark, 1 Dec 2026:
     // "the highlighting key can go on the player aid"; "I still want the community sub-menu - just the scenario item standalone")
-    VASSAL.tools.menu.MenuProxy community = new VASSAL.tools.menu.MenuProxy(I18n.t("ui.module.menuCommunity"));
-    for (String[] l : new String[][] { { "commandsandcolors.net", "https://www.commandsandcolors.net/napoleonics" },
+    h.links(ccue.vassal.ModuleMenus.Place.COMMUNITY, I18n.t("ui.module.menuCommunity"), new String[][] {
+        { "commandsandcolors.net", "https://www.commandsandcolors.net/napoleonics" },
         { "Rules FAQ", "https://www.commandsandcolors.net/napoleonics/the-game/main/faqs.html" },
         { "BGG Game Page", "https://boardgamegeek.com/boardgame/62222/commands-colors-napoleonics/forums/66" },
         // VASSAL's own forum for module questions (Mark, 13 Nov 2026: "Link to vassal module support forum under community too")
-        { "Vassal Module Support forum", "https://forum.vassalengine.org/c/module-support/11" } })
-      community.add(new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(l[0]) {
-        @Override public void actionPerformed(java.awt.event.ActionEvent e) { VASSAL.tools.BrowserSupport.openURL(l[1]); }
-      }));
-    mm.addToSection("Documentation.Module", community);
+        { "Vassal Module Support forum", "https://forum.vassalengine.org/c/module-support/11" } });
     // Submit: a scenario, a variation or a feature request, sent from the module as a request (pilot 13 Nov 2026; relay only 13 Dec 2026)
-    VASSAL.tools.menu.MenuProxy submit = new VASSAL.tools.menu.MenuProxy(I18n.t("ui.submit.menu"));
-    for (String kind : BugReports.SUBMIT_FORMS) submit.add(new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.submit." + kind)) {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) { BugReports.submit(kind); }
-    }));
-    mm.addToSection("Documentation.Module", submit);
+    List<String> labels = new ArrayList<>(); List<Runnable> runs = new ArrayList<>();
+    for (String kind : BugReports.SUBMIT_FORMS) { labels.add(I18n.t("ui.submit." + kind)); runs.add(() -> BugReports.submit(kind)); }
+    h.submenu(ccue.vassal.ModuleMenus.Place.SUBMIT, I18n.t("ui.submit.menu"), labels, runs);
     // the results service is parked (Mark, 16 Nov 2026): Help › Game results… and its uploads only with -Dccnue.results=on
     if (GameResults.enabled()) {
-      mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.results.menu")) {
-        @Override public void actionPerformed(java.awt.event.ActionEvent e) { GameResults.showDialog(GameModule.getGameModule().getPlayerWindow()); }
-      }));
+      h.item(ccue.vassal.ModuleMenus.Place.RESULTS, I18n.t("ui.results.menu"), () -> GameResults.showDialog(GameModule.getGameModule().getPlayerWindow()));
       GameResults.sendQueued(false);   // games that could not be sent last time (offline): sent now, quietly
     }
   }
-  /** Help's last entries, in both builds: Report an issue, Privacy and About. */
-  void addHelpRest(VASSAL.tools.menu.MenuManager mm) {
-    mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.panel.reportIssue")) {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) { BugReports.reportIssue(game == null ? null : ccnue.ui.GamePanel.debugText(game)); }
-    }));
+  /** Help's last entries, in both builds: Report an issue, Privacy, Update this module and About. */
+  void addHelpRest(ccue.vassal.ModuleMenus.Help h) {
+    h.item(ccue.vassal.ModuleMenus.Place.REPORT, I18n.t("ui.panel.reportIssue"), () -> BugReports.reportIssue(game == null ? null : ccnue.ui.GamePanel.debugText(game)));
     // Help › Privacy… (cc-ue-core docs/privacy.md, #488): always reachable, in a game or not
-    mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(I18n.t("ui.privacy.menu")) {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) { ccue.ui.PrivacyNotice.show(GameModule.getGameModule().getPlayerWindow(), I18n::t); }
-    }));
+    h.item(ccue.vassal.ModuleMenus.Place.PRIVACY, I18n.t("ui.privacy.menu"), () -> ccue.ui.PrivacyNotice.show(GameModule.getGameModule().getPlayerWindow(), I18n::t));
     // Help › Update this module… (core ModuleUpdate; Mark, 26 Nov 2026: "instead of going to the vassal page"), in the
     // released builds only (the Guest, for now)
-    if (updatesPublished()) mm.addToSection("Documentation.Module", new VASSAL.tools.menu.MenuItemProxy(new AbstractAction(st("update.menu")) {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) { showUpdate(); }
-    }));
+    if (updatesPublished()) h.item(ccue.vassal.ModuleMenus.Place.UPDATE, st("update.menu"), this::showUpdate);
     // About where the system puts it (core standards; Mark, 20 Nov 2026): Vassal's own About entry on every system (on a
     // Mac the application menu's, which VASSAL names after the module; elsewhere the last item of Help, in place of
     // About VASSAL, core v0.87.0)
-    ccue.vassal.ModuleAbout.install(aboutTitle(), this::showAbout);
-    // the module's own Dock icon (core DockIcon, standards "The module's own Dock icon"; Mark, 8 Dec 2026): images/ue_tile.png
-    ccue.vassal.DockIcon.install();
+    h.about(aboutTitle(), this::showAbout);
   }
   /** Help › About's name: the Guest Module's own ("About the CCN UE Guest Module"), else the module's. */
   static String aboutTitle() { return guest() ? I18n.t("ui.guest.aboutTitle") : I18n.t("ui.about.menu", MODULE_NAME); }
