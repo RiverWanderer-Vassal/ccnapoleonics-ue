@@ -293,7 +293,7 @@ def head_line(path):
 
 tl = []
 for dp, ds, fs in os.walk(os.path.join(ROOT, 'tools')):
-    ds[:] = sorted(d for d in ds if not d.startswith('.') and d != '__pycache__')
+    ds[:] = sorted(d for d in ds if not d.startswith('.') and d not in ('__pycache__', 'test-reports'))
     if dp.count(os.sep) - ROOT.count(os.sep) > 3: continue
     for f in sorted(fs):
         if re.search(r'\.(py|sh|java|js|mjs)$', f): tl.append((os.path.relpath(os.path.join(dp, f), ROOT), head_line(os.path.join(dp, f))))

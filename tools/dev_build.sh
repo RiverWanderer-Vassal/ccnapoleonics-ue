@@ -11,6 +11,7 @@ rm -rf $ROOT/build/hush && mkdir -p $ROOT/build/hush $ROOT/build/mod/ccnue/vassa
 for c in $ROOT/build/hush/VASSAL/tools/*.class; do cp "$c" $ROOT/build/mod/ccnue/vassal/hush/$(basename "$c" .class).bin; done
 compgen -G "$ROOT/engine/src/ccnue/scenarios/*.txt" >/dev/null && compgen -G "$ROOT/docs/rules/*-src.txt" >/dev/null && [ -f "$ROOT/art_extra/ccnnet_logo.png" ] || bash $ROOT/tools/get-scenarios.sh
 bash $ROOT/tools/i18n/build_all.sh
+(cd $ROOT && python3 tools/standards_check.py) || { echo "A core standard is missing (cc-ue-core docs/standards-register.md)"; exit 1; }
 mkdir -p $ROOT/build/mod/ccnue/i18n $ROOT/build/mod/ccnue/scenarios
 cp $ROOT/engine/src/ccnue/i18n/*.properties $ROOT/build/mod/ccnue/i18n/
 cp $ROOT/engine/src/ccnue/scenarios/*.txt $ROOT/engine/src/ccnue/scenarios/*.tsv $ROOT/build/mod/ccnue/scenarios/
