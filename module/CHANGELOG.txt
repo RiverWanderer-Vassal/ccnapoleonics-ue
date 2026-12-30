@@ -5,7 +5,8 @@ Next build - Offer a battle to v4 players
 * Labels and Counters at GMT's block sizes, the Leader behind his unit (Mark, 30 Dec 2026)
 - Labels and Counters draw each piece at GMT's block size, the same in every UE module: infantry 16 mm, cavalry 21 mm,
   artillery 26 x 21 mm, a Leader on a tall 21 x 26 mm counter or block (on the printed 54 mm hex). A Counters block's
-  label is 86% of it, with no border; Labels keep one thin nation-colour edge, the same on every label.
+  label fills its face with an even 1 mm margin of the block's colour all round and no outline; Labels keep one thin
+  nation-colour edge, the same on every label.
 - A unit with its Leader: the Leader stands behind the unit at its upper right, most of him showing, both well inside
   the hex; his name is above him, never on a piece. Clicking the middle of the hex still picks the unit.
 - Strength as a number: the bold black numeral with a white edge (from Medieval) at the lower right of the picture, on
