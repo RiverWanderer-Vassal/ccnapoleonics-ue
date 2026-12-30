@@ -5097,12 +5097,12 @@ public final class BoardCanvas extends JComponent {
   /** Figures view: a Leader of Honor keeps the standard Leader figure and carries a gilt oval portrait, head and shoulders,
    *  at his upper left (Mark, 30 Dec 2026, 19:53, on the options: "this would be a better place for the portrait, which
    *  needs to contain at least the head and shoulders of the leader's full portrait"). 12 mm wide at true scale, its
-   *  centre 10.5 mm left of the figure's middle and 8 mm below its top. {@code cx}: the figure's middle; {@code top}: its top. */
-  void honorOval(Graphics2D g0, Piece l, double cx0, double top) {
+   *  centre 10.5 mm left of the figure's middle and 8 mm below its top; with a unit, 8 mm left and 20 mm down. {@code cx}: the figure's middle; {@code top}: its top. */
+  void honorOval(Graphics2D g0, Piece l, double cx0, double top, boolean attached) {
     Game gm = g();
     if (gm == null || l == null || l.name == null || !gm.honorShown(l)) return;
     BufferedImage im = honorLabel(l.name, l.nation); if (im == null) return;
-    double mm = UNITS_PER_MM, rx = 6 * mm, ry = rx / 0.76, cx = cx0 - 10.5 * mm, cy = top + 8 * mm;
+    double mm = UNITS_PER_MM, rx = 6 * mm, ry = rx / 0.76, cx = cx0 - (attached ? 8 : 10.5) * mm, cy = top + (attached ? 20 : 8) * mm;   // with a unit: lower, beside his horse (Mark, 30 Dec 2026, on the Waterloo picture: "lower portrait here (attached leaders)")
     Graphics2D g = (Graphics2D) g0.create();
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
@@ -5182,7 +5182,7 @@ public final class BoardCanvas extends JComponent {
           }
         }
         if (figures) drawFigure(g, l, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, 1);
-        if (figures) honorOval(g, l, p.getX(), p.getY() - ih / 2 - 4);
+        if (figures) honorOval(g, l, p.getX(), p.getY() - ih / 2 - 4, attached);
         else { if (tilting()) blockShadow(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc); drawArt(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih); }
         noteArt(l.id, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, sc, figures);
         if (!figures) honorFace(g, l, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc);
