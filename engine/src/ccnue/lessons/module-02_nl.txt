@@ -63,8 +63,8 @@ efb41061: De rondleidingsknoppen onder het voorbeeld tonen de slag één onderde
 # done: The same tours are offered when a game starts.
 6866a214: Dezelfde rondleidingen worden aangeboden wanneer een spel begint.
 
-# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
-3dcc8148: Kies onder <b>Spelers</b> je kant, of beide om solo te spelen. <b>Tegenstander</b> bepaalt wie de andere kant speelt.
+# say: First choose <b>how you want to play</b>: against the computer, with other players, solo or as an observer. <b>Players</b> under it then shows only what that needs, such as your army.
+91aa528b: Kies eerst <b>hoe je wilt spelen</b>: tegen de computer, met andere spelers, solo of als toeschouwer. <b>Spelers</b> eronder toont dan alleen wat daarvoor nodig is, zoals je leger.
 
 # say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
 4c5123cb: Daaronder staan de <b>optionele regels</b> van de slag en manieren van spelen. <b>Handmatig spelen</b> zet de regelcontrole uit vanaf de eerste zet: je verplaatst de stukken en gooit de dobbelstenen zelf, zoals aan tafel.

@@ -63,8 +63,8 @@ efb41061: Los botones de recorrido bajo la vista previa muestran la batalla de c
 # done: The same tours are offered when a game starts.
 6866a214: Los mismos recorridos se ofrecen al empezar una partida.
 
-# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
-3dcc8148: En <b>Jugadores</b>, elige tu bando, o ambos para jugar solo. <b>Oponente</b> elige quién juega el otro bando.
+# say: First choose <b>how you want to play</b>: against the computer, with other players, solo or as an observer. <b>Players</b> under it then shows only what that needs, such as your army.
+91aa528b: Elige primero <b>cómo quieres jugar</b>: contra el ordenador, con otros jugadores, en solitario o como observador. <b>Jugadores</b>, debajo, muestra entonces solo lo necesario, como tu ejército.
 
 # say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
 4c5123cb: Debajo están las <b>reglas opcionales</b> de la batalla y las formas de jugar. <b>Jugar en manual</b> desactiva el control de reglas desde el primer movimiento: tú mueves las piezas y tiras los dados, como en la mesa.

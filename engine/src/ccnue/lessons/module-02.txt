@@ -52,8 +52,8 @@ done: The same tours are offered when a game starts.
 
 step:
 open: browser.reset
-point: name:coach.browser.players
-say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
+point: name:coach.browser.mode
+say: First choose <b>how you want to play</b>: against the computer, with other players, solo or as an observer. <b>Players</b> under it then shows only what that needs, such as your army.
 
 step:
 point: key:ui.browser.manualStart

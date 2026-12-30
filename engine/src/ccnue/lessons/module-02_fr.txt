@@ -63,8 +63,8 @@ efb41061: Les boutons de visite sous l'aperçu montrent la bataille un point à 
 # done: The same tours are offered when a game starts.
 6866a214: Les mêmes visites sont proposées au début d'une partie.
 
-# say: Under <b>Players</b>, choose your side, or both to play solo. <b>Opponent</b> picks who plays the other side.
-3dcc8148: Sous <b>Joueurs</b>, choisissez votre camp, ou les deux pour jouer seul. <b>Adversaire</b> choisit qui joue l'autre camp.
+# say: First choose <b>how you want to play</b>: against the computer, with other players, solo or as an observer. <b>Players</b> under it then shows only what that needs, such as your army.
+91aa528b: Choisissez d'abord <b>comment vous voulez jouer</b> : contre l'ordinateur, avec d'autres joueurs, en solo ou en observateur. <b>Joueurs</b>, en dessous, ne montre alors que ce qu'il faut, comme votre armée.
 
 # say: Below are the battle's <b>optional rules</b> and ways to play. <b>Play in Manual</b> turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
 4c5123cb: Plus bas figurent les <b>règles optionnelles</b> de la bataille et les façons de jouer. <b>Jouer en manuel</b> désactive le contrôle des règles dès le premier coup : vous déplacez les pièces et lancez les dés vous-même, comme à la table.
