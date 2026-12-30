@@ -4438,15 +4438,14 @@ public final class BoardCanvas extends JComponent {
     // v5.1 keeps CCN's relative block sizes (Mark, 18 Nov 2026): infantry the smallest square, cavalry a larger square,
     // artillery the larger block on its side (fre_LN 90 x 90, fre_LC 100 x 100, fre_FA 120 x 100, with the depth included)
     double[] f = v5Face(u.type.arm == Arm.ARTILLERY ? V5_ART : u.type.arm == Arm.CAVALRY ? V5_CAV : V5_INF);
-    double fw = f[0], fh = f[1], dep = f[2], frame = fw * (1 - ccue.ui.PieceSizes.STICKER) / 2;   // the sticker 86% of the block, no border
+    double fw = f[0], fh = f[1], dep = f[2], frame = ccue.ui.PieceSizes.BLOCK_MARGIN_MM * UNITS_PER_MM;   // the sticker fills the face less 1 mm all round, no outline (Mark, 30 Dec 2026, 18:30)
     p = sharedUnitAt(u, p, true);
     double x = p.getX() - (fw + dep) / 2, y = p.getY() - (fh - dep) / 2;
     base(g, u, new Point2D.Double(p.getX(), p.getY() + R * 0.02), R * 1.55, R * 1.2, d);
     paintV5Block(g, nationColour(blockNation(u)), x, y, fw, fh, dep);
     noteBox(u.id, x, y - dep, fw + dep, fh + dep);   // the whole block, for the tour's outline
-    double pw = fw - 2 * frame, ph = pw * im.getHeight() / im.getWidth();
-    if (ph > fh - 2 * frame) { ph = fh - 2 * frame; pw = ph * im.getWidth() / im.getHeight(); }
-    drawArt(g, im, x + (fw - pw) / 2, y + (fh - ph) / 2, pw, ph);
+    double pw = fw - 2 * frame, ph = fh - 2 * frame;   // never stretched: core PieceSizes.onBlock fits it to the face's shape
+    drawArt(g, onBlockArt(artName(u), im, pw, ph), x + frame, y + frame, pw, ph);
     unitTop = Double.isNaN(unitTop) || y - dep < unitTop ? y - dep : unitTop;
     paintConscript(g, u, p, null, 1, null, 1, 1);
     paintUnitMarkers(g, u, p);
@@ -4471,6 +4470,12 @@ public final class BoardCanvas extends JComponent {
     }
     v5Bottom = y + fh;
     return true;
+  }
+  /** A sticker made ready for a block's face of w x h board units (core PieceSizes.onBlock: no frame, never stretched), cached. */
+  static final Map<String, BufferedImage> ON_BLOCK = new HashMap<>();
+  static BufferedImage onBlockArt(String key, BufferedImage im, double w, double h) {
+    String k = key + "@" + Math.round(w * 10) + "x" + Math.round(h * 10);
+    return ON_BLOCK.computeIfAbsent(k, z -> ccue.ui.PieceSizes.onBlock(im, w / UNITS_PER_MM + 2 * ccue.ui.PieceSizes.BLOCK_MARGIN_MM, h / UNITS_PER_MM + 2 * ccue.ui.PieceSizes.BLOCK_MARGIN_MM));
   }
   /** v5.1's block faces in its own pixels (width, height, depth of the top and side), from its counter images. */
   static final double[] V5_INF = { 79, 79, 11 }, V5_CAV = { 89, 89, 11 }, V5_ART = { 109, 89, 11 }, V5_LDR = { 89, 109, 11 };
@@ -5102,7 +5107,7 @@ public final class BoardCanvas extends JComponent {
       if (lp != null) { Color ec = new Color(lp.getRGB(0, lp.getHeight() / 2)); int fw0 = Math.max(ec.getRed(), Math.max(ec.getGreen(), ec.getBlue())) - Math.min(ec.getRed(), Math.min(ec.getGreen(), ec.getBlue())) > 80 ? Math.min(4, ccue.ui.PieceSizes.frameWidth(lp)) : 0;   // a strong-coloured line only, not the portrait's pale ground   // a line drawn into the portrait (Wellington's red) is taken off: every label gets the same edge (Mark, 30 Dec 2026)
         if (fw0 > 0 && lp.getWidth() > 2 * fw0 + 4 && lp.getHeight() > 2 * fw0 + 4) lp = lp.getSubimage(fw0, fw0, lp.getWidth() - 2 * fw0, lp.getHeight() - 2 * fw0); }
       if (lp != null && ViewOptions.on(Opt.V5)) {   // v5 (fre_block_ldr.png): the tall Leader block, his picture on its face
-        double[] f = v5Face(V5_LDR); double fw = f[0], fh = f[1], dep = f[2], e = fw * (1 - ccue.ui.PieceSizes.STICKER) / 2;
+        double[] f = v5Face(V5_LDR); double fw = f[0], fh = f[1], dep = f[2], e = ccue.ui.PieceSizes.BLOCK_MARGIN_MM * UNITS_PER_MM;   // 1 mm all round (Mark, 30 Dec 2026, 18:30)
         double fx = p.getX() - (fw + dep) / 2, fy = p.getY() - (fh - dep) / 2;   // full size behind his unit too (v5.1)
         if (!attached) v5Bottom = fy + fh;
         paintV5Block(g, nationColour(l.nation), fx, fy, fw, fh, dep);
