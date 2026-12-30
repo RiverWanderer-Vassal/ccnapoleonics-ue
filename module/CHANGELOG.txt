@@ -1,4 +1,12 @@
 Next build - Offer a battle to v4 players
+* Labels and Counters at the sizes shared by every UE module (Mark, 30 Dec 2026)
+- Labels and Counters draw each piece at one size per type, the same in every UE module: infantry 21 mm, cavalry 24 mm,
+  artillery 27 x 21 mm, a Leader on a tall 18 x 22 mm counter or block (on the printed 54 mm hex; a Counters block is a
+  little larger round its label). The labels keep their nation-colour border, now 1.2 mm.
+- A unit with its Leader: the unit stands to the right and low, the Leader in front of it at the upper left, both inside
+  the hex; his portrait fills his tall block. Counters no longer hide the Leader behind his unit.
+- Strength as a number: the bold black numeral with a white edge (from Medieval) at the lower right, on Labels and on
+  Counters ("Show unit blocks as: number"). Blocks and Figures are unchanged.
 * "How do you want to play?" in the battle browser (Mark, 30 Dec 2026: "Tiles plus box picture")
 - The right-hand column now opens with four tiles, as in Ancients: Against the computer, Other players, Solo and Watch.
   Players under them shows only what that answer needs: your army (French, Allies or Random side) against Bernabotte or
