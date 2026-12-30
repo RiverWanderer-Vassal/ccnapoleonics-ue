@@ -6,6 +6,17 @@ Next build - Offer a battle to v4 players
   arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
   remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
 
+* Tournaments in the battle browser (Mark, 30 Dec 2026: "you can add tournies into CCN there are two in progress. Keep them out of the alpha")
+- Group by has a new choice, 🏆 Tournament: the OT2026 Open Tournament and MT22 New Epic scenarios, each with its
+  rounds' battles in order. A battle can come up in more than one tournament; the other groupings are unchanged.
+- The bar over the round says who you play as. Sign in with Discord, give your commandsandcolors.net name and post the
+  code it shows in the tournament's sign-up thread; once the post is found you see your game, opponent and side, the
+  settings the tournament requires are set and locked, and the game is logged as that tournament game. On another
+  computer the name is found again from your post. Otherwise the round's battle can be played for practice.
+- It opens at the round you are playing now, or your latest round once all are played.
+- At the end of a tournament game, "Copy the result for the forum" puts a ready-made result post on the clipboard.
+- Full builds only: the 12 Days alpha has no tournaments.
+
 0.1.523 (30 Dec 2026) - Spanish Guerrilla lesson; Oporto banners; corrected battles fetched again; hex-by-hex trails; retreat flags
 - Special rules tour: a river impassable but for its crossings:
   - A rule that calls a river by its name only and says it is impassable except at its fords or bridges now lights the

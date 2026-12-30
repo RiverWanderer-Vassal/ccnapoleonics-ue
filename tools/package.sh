@@ -56,6 +56,7 @@ mkdir -p $ROOT/build/mod/ccnue/i18n && cp $ROOT/engine/src/ccnue/i18n/*.properti
 # no rules pages: GMT's rule books are linked, never carried (GMT's Fan Creation Policy; Mark, 12 Dec 2026)
 rm -rf $ROOT/build/mod/ccnue/rules
 mkdir -p $ROOT/build/mod/ccnue/scenarios && cp $ROOT/engine/src/ccnue/scenarios/*.txt $ROOT/engine/src/ccnue/scenarios/*.tsv $ROOT/build/mod/ccnue/scenarios/
+cp $ROOT/engine/src/ccnue/scenarios/*.tournament.json $ROOT/build/mod/ccnue/scenarios/ 2>/dev/null || true   # tournament schedules (core ccue.tournament), full builds
 mkdir -p $ROOT/build/mod/ccnue/plans && cp $ROOT/engine/src/ccnue/plans/*.plan $ROOT/build/mod/ccnue/plans/   # battle plans for the Stronger (bot thread, 15 Nov 2026)
 mkdir -p $ROOT/build/mod/ccnue/lessons && cp $ROOT/engine/src/ccnue/lessons/*.txt $ROOT/build/mod/ccnue/lessons/   # the tutorial's lessons
 mkdir -p $ROOT/build/mod/ccnue/ai && cp $ROOT/engine/src/ccnue/ai/*.txt $ROOT/build/mod/ccnue/ai/   # paste mode for outside AIs: the primer (#391)
@@ -71,6 +72,8 @@ if [ -n "$GUEST" ]; then
   for c in HeuristicBot LookaheadBot TurnPlanner Ismcts LearnedScore RandomPlayer SeatBots BattlePlan EvalFeatures; do rm -f $ROOT/build/vmod/ccnue/engine/$c.class $ROOT/build/vmod/ccnue/engine/$c\$*.class; done
   for c in Lookahead Fit Features Match Cases Record Candidate Guard Search TrainingData AiReply RulesSoak; do rm -f $ROOT/build/vmod/ccue/ai/$c.class $ROOT/build/vmod/ccue/ai/$c\$*.class; done
 fi
+# tournaments stay out of the alpha (Mark, 30 Dec 2026: "Keep them out of the alpha"); the module never starts them there either
+[ -z "$ALPHA" ] || rm -f $ROOT/build/vmod/ccnue/scenarios/tournaments.txt $ROOT/build/vmod/ccnue/scenarios/*.tournament.json
 if [ -n "$DAYS" ]; then rm -rf $ROOT/build/alpha-days; python3 $ROOT/tools/alpha/days.py $ROOT/build/vmod "$ALPHA_KEYS_FILE" "$ROOT/build/mod:$V/*" $ROOT/tools/alpha/days.txt $ROOT/build/alpha-days || exit 1
 elif [ -n "$ALPHA" ]; then python3 $ROOT/tools/alpha/lock.py $ROOT/build/vmod "$ALPHA_KEYS_FILE" "$ROOT/build/mod:$V/*" $ALPHA_WAVES; fi
 # the public build: what it leaves out (the computer players, their plans, the figures and the computer players' avatars, the source)
@@ -167,7 +170,7 @@ if [ -n "$PUB" ]; then   # the public build: no computer player, no figures, no 
   exit 0
 fi
 if [ -n "$ALPHA" ]; then   # the alpha: only its scenarios, every one locked; no source
-  BAD=$(unzip -Z1 $ROOT/build/$OUT | grep -E '^src/|^ccnue/scenarios/.*\.txt$' | grep -vE '^ccnue/scenarios/index\.txt$' || true)
+  BAD=$(unzip -Z1 $ROOT/build/$OUT | grep -E '^src/|^ccnue/scenarios/.*\.txt$|\.tournament\.json$' | grep -vE '^ccnue/scenarios/index\.txt$' || true)
   [ -z "$BAD" ] || { echo "AN UNLOCKED SCENARIO OR SOURCE IN THE ALPHA, build refused:"; echo "$BAD" | head; rm -f $ROOT/build/$OUT; exit 1; }
   if [ -n "$DAYS" ]; then echo "Alpha days build: no scenario in the module, no source: OK; $(ls $ROOT/build/alpha-days/*.enc | wc -l) locked files for R2 in build/alpha-days (upload.sh, ALPHA-days.json)"
   else echo "Alpha build: $(unzip -Z1 $ROOT/build/$OUT | grep -c '^ccnue/scenarios/.*\.enc$') locked scenario files, nothing unlocked, no source: OK"; fi
