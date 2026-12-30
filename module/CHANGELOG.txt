@@ -1,11 +1,14 @@
 Next build - Offer a battle to v4 players
+* Leaders of Honor in the Figures view (Mark, 30 Dec 2026)
+- A Leader of Honor keeps the standard Leader figure and carries a small gilt oval portrait, head and shoulders, at his
+  upper left, flat and tilted, whenever Leaders of Honor matter in the game.
 * One size of strength number; Leader names off by default, on readable plates (Mark, 30 Dec 2026)
 - The strength number is one size on every piece, in Labels, Counters and the Blocks view: the bold numeral, 6.3 mm on
   the printed hex, just inside the picture's lower right corner. In Blocks it stands on the front-right block in place
   of the small black disc; Figures keep the disc.
 - Leader names are off by default in a game (Display: Leader names turns them on). When on, each name sits on a small
-  cream plate just above the Leader's own piece, readable over any terrain, piece or dice, and never smaller than easy
-  reading size when the board is zoomed out. The classic v4 and v5 looks keep their own name labels.
+  cream plate just above the Leader's own piece, at the printed scale and inside his own hex, never over another piece.
+  The classic v4 and v5 looks keep their own name labels.
 * Army names beyond the board's edges (Mark, 30 Dec 2026)
 - The army colour and name plate no longer print over GMT's border art: each army's name now sits on a band in its
   colour just outside the board picture, on its baseline's edge, as in the other UE modules.
