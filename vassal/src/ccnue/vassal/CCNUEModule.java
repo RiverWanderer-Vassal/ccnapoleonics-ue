@@ -1649,7 +1649,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    *  Player Aids, the Guest's own (the welcome, the tutorial) or Community ›, Submit › and Game results, then Report an
    *  issue, Privacy, Update this module and About (which holds the credits, Find a copy and the licence). */
   void addHelpMenu() {
-    ccue.vassal.ModuleMenus.Help h = new ccue.vassal.ModuleMenus.Help();
+    ccue.vassal.ModuleMenus.Help h = new ccue.vassal.ModuleMenus.Help().scenarioPageInCommunity(false);   // below Rules until the game-finish Log result button is approved (12 Days unchanged; owed)
     rulesMenu.setText(I18n.t("ui.rules.menu"));   // the field is made before the strings are loaded (it showed "ui.rules.menu")
     refreshRulesMenu(); h.menu(ccue.vassal.ModuleMenus.Place.RULES, rulesMenu);
     if (!guest()) h.item(ccue.vassal.ModuleMenus.Place.SCENARIO_PAGE, I18n.t("ui.module.menuScenarioPage"), () -> VASSAL.tools.BrowserSupport.openURL(scenarioUrl()));
