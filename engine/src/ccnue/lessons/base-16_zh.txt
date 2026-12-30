@@ -3,7 +3,7 @@
 # title: Tactic cards: command
 d716f469: 战术卡：指挥
 
-# rules: Rule book (6th printing), pages 25–27
+# rules: Rule book, pages 25–27
 83fac0c8: 规则书（第 6 次印刷），第 25–27 页
 
 # say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.

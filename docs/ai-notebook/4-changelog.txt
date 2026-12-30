@@ -3442,7 +3442,7 @@ Scenarios and lessons:
 - GB02 Vimeiro, the Grand Battle, is in the module (Expansion #6), from the Epic module's set-up.
 - Borodino is GX01, in Expansion #7 — The Grand Battles (it was listed as GB02 under Expansion #6).
 - Lesson 4 (Moving): the Foot Artillery has a clear line of sight, so the Try it yourself can be done. A lesson's "within reach to battle" goal now uses the game's own targets, line of sight included.
-- Lessons 1 and 4: Line Infantry moves 1 hex and may battle; Lesson 13: a square ignores a flag only with an attached Leader; the lessons' page references are to the 6th printing.
+- Lessons 1 and 4: Line Infantry moves 1 hex and may battle; Lesson 13: a square ignores a flag only with an attached Leader; the lessons' page references are to the rule book.
 Rules review of 18 Nov 2026, with Mark's rulings (new games; saved games replay as they were):
 - Lancers re-roll flags on First Strike and against a lone Leader.
 - Rocket Battery: no battle after moving; its melee stays at 2 dice.
@@ -4492,7 +4492,7 @@ Rules review of 18 Nov 2026, with Mark's rulings (new games; saved games replay 
 - Grand Battery: off by default (normally played with the Generals, Marshals & Tacticians deck). When chosen, a target starts with every battery that can join; the buttons give the dice: "Grand Battery (n batteries): x dice" or "Fire alone: y dice"; click a battery to leave it out.
 - Moves: clicking a destination marches the unit there at once (no arrow, no unit placed first); the sound plays once.
 - Commander portraits in the scenarios (27 of 33 sides; Castaños, Lefebvre, Malher, Auffenberg, d'Aspre and Hohenlohe to come).
-- Help: the GMT link now opens the 6th printing page.
+- Help: the GMT link now opens GMT's rule book page.
 - Fix: an error when the game window was closed (side bars repainting without a game).
 6.0.0a20 (2 Nov 2026)
 - 15 scenarios: Core Game (Rolica 1 & 2, Vimeiro), Spanish (Bailén, Zornoza, Gamonal), Russian (Czarnowo, Golymin, Pultusk), Austrian (Wertingen, Günzburg, Haslach-Jungingen), Prussian (Schleiz, Saalfeld, Jena), converted from the v5 setups with their own river tiles, labels, leaders, objectives and special rules.

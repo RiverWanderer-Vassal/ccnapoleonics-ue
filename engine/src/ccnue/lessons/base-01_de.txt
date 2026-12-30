@@ -3,7 +3,7 @@
 # title: The battlefield
 a77d52dd: Das Schlachtfeld
 
-# rules: Rule book (6th printing), pages 2–6
+# rules: Rule book, pages 2–6
 3526e04a: Regelheft (6. Druck), Seiten 2–6
 
 # say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.

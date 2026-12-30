@@ -3,7 +3,7 @@
 # title: Leaders in combat
 51e8112f: Líderes en combate
 
-# rules: Rule book (6th printing), pages 12–14
+# rules: Rule book, pages 12–14
 34f52201: Reglamento (6.ª impresión), páginas 12–14
 
 # say: Wellesley is attached to the British Line Infantry. The unit may ignore 1 flag while he is with it. A Leader is also a target himself: when his unit is hit, he may fall.

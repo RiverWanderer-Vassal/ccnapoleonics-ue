@@ -1,8 +1,8 @@
-# Course 1, the base game. Our own words; page numbers from the 2026 rule book (6th printing).
+# Course 1, the base game. Our own words; page numbers from the 2026 rule book.
 lesson: base-01
 course: base
 title: The battlefield
-rules: Rule book (6th printing), pages 2–6
+rules: Rule book, pages 2–6
 seed: 1
 player: BOTTOM
 hand: BOTTOM PROBE_CENTER ATTACK_CENTER SCOUT_LEFT PROBE_RIGHT ASSAULT_LEFT

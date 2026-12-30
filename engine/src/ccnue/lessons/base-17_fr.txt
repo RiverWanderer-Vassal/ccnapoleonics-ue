@@ -3,7 +3,7 @@
 # title: A whole turn
 1448c3c7: Un tour complet
 
-# rules: Rule book (6th printing), pages 6–16
+# rules: Rule book, pages 6–16
 3a773b9c: Livret de règles (6e édition), pages 6–16
 
 # say: A turn has five parts: play a Command card, order units, move, battle, and draw a new card. You have seen each of them.

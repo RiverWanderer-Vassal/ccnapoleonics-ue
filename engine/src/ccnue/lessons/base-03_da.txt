@@ -3,7 +3,7 @@
 # title: Ordering units
 8e39c17d: Giv enheder ordre
 
-# rules: Rule book (6th printing), page 6
+# rules: Rule book, page 6
 b59297e3: Regelbog (6. oplag), side 6
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.

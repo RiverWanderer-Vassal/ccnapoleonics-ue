@@ -1,7 +1,7 @@
 lesson: base-17
 course: base
 title: A whole turn
-rules: Rule book (6th printing), pages 6–16
+rules: Rule book, pages 6–16
 seed: 17
 player: BOTTOM
 hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER CAVALRY_CHARGE

@@ -1,7 +1,7 @@
 lesson: base-09
 course: base
 title: Leaders in combat
-rules: Rule book (6th printing), pages 12–14
+rules: Rule book, pages 12–14
 seed: 9
 player: BOTTOM
 hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT

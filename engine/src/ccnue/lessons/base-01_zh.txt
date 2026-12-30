@@ -3,7 +3,7 @@
 # title: The battlefield
 a77d52dd: 战场
 
-# rules: Rule book (6th printing), pages 2–6
+# rules: Rule book, pages 2–6
 3526e04a: 规则书（第 6 次印刷），第 2–6 页
 
 # say: Welcome. You command the <b>French</b>, at the bottom of the battlefield; the British are at the top.

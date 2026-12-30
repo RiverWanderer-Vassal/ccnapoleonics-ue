@@ -3,7 +3,7 @@
 # title: Terrain and line of sight
 92d140bd: Terreno y línea de visión
 
-# rules: Rule book (6th printing), pages 8–10 and 21–24
+# rules: Rule book, pages 8–10 and 21–24
 5afd179c: Reglamento (6.ª impresión), páginas 8–10 y 21–24
 
 # say: Terrain affects combat as well as movement. A Forest, a Town or a Hill blocks <b>line of sight</b>: a unit may not fire at a target if one of these lies in a hex between them.

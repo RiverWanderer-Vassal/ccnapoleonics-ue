@@ -1,7 +1,7 @@
 lesson: base-08
 course: base
 title: Take Ground and Breakthrough
-rules: Rule book (6th printing), pages 15–16
+rules: Rule book, pages 15–16
 seed: 8
 player: BOTTOM
 hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT

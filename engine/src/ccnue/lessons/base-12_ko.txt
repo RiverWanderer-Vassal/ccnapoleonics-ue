@@ -3,7 +3,7 @@
 # title: Combined Arms
 1aae0703: 제병 협동
 
-# rules: Rule book (6th printing), pages 19–20
+# rules: Rule book, pages 19–20
 e72c854f: 규칙서(6쇄), 19–20쪽
 
 # say: Your Line Infantry and Foot Artillery are both ordered. When infantry or cavalry attacks in melee, an ordered artillery unit that could fire at the same target may join the attack: <b>Combined Arms</b>.

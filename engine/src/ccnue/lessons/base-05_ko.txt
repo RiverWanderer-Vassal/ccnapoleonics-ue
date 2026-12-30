@@ -3,7 +3,7 @@
 # title: Ranged combat
 7c95a4ec: 원거리 사격
 
-# rules: Rule book (6th printing), pages 8–10
+# rules: Rule book, pages 8–10
 9ed83381: 규칙서(6쇄), 8–10쪽
 
 # say: In <b>ranged combat</b> an ordered unit fires at an enemy unit within its <b>range</b>: infantry up to 2 hexes, Foot Artillery up to 5.

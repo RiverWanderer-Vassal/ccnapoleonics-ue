@@ -1,7 +1,7 @@
 lesson: base-06
 course: base
 title: Melee
-rules: Rule book (6th printing), pages 11–12
+rules: Rule book, pages 11–12
 seed: 314
 options: CONFIRM_ROLLS FIX_1111
 player: BOTTOM

@@ -3,7 +3,7 @@
 # title: Tactic cards: command
 d716f469: Cartes Tactique : le commandement
 
-# rules: Rule book (6th printing), pages 25–27
+# rules: Rule book, pages 25–27
 83fac0c8: Livret de règles (6e édition), pages 25–27
 
 # say: The British played <b>Probe Center</b> and did nothing with it. Some Tactic cards are about command: who may be ordered, and how. Hover over each card in your hand.

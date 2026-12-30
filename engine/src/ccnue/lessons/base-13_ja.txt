@@ -3,7 +3,7 @@
 # title: Squares, Retire and Reform
 cdcce00d: 方陣と後退再編
 
-# rules: Rule book (6th printing), pages 16–19
+# rules: Rule book, pages 16–19
 8bc09e7c: ルールブック（第6刷）、16～19ページ
 
 # say: It is the British turn: their Heavy Cavalry attacks your Line Infantry in melee. Infantry attacked by cavalry may <b>form square</b>.

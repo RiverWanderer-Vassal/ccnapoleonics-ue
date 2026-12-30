@@ -1,7 +1,7 @@
 lesson: base-12
 course: base
 title: Combined Arms
-rules: Rule book (6th printing), pages 19–20
+rules: Rule book, pages 19–20
 seed: 12
 player: BOTTOM
 hand: BOTTOM ATTACK_CENTER PROBE_LEFT SCOUT_RIGHT PROBE_CENTER ASSAULT_RIGHT
