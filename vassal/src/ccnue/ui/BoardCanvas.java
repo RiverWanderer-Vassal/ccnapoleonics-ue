@@ -5094,6 +5094,34 @@ public final class BoardCanvas extends JComponent {
     }
     g.dispose();
   }
+  /** Figures view: a Leader of Honor keeps the standard Leader figure and carries a gilt oval portrait, head and shoulders,
+   *  at his upper left (Mark, 30 Dec 2026, 19:53, on the options: "this would be a better place for the portrait, which
+   *  needs to contain at least the head and shoulders of the leader's full portrait"). 12 mm wide at true scale, its
+   *  centre 10.5 mm left of the figure's middle and 8 mm below its top. {@code cx}: the figure's middle; {@code top}: its top. */
+  void honorOval(Graphics2D g0, Piece l, double cx0, double top) {
+    Game gm = g();
+    if (gm == null || l == null || l.name == null || !gm.honorShown(l)) return;
+    BufferedImage im = honorLabel(l.name, l.nation); if (im == null) return;
+    double mm = UNITS_PER_MM, rx = 6 * mm, ry = rx / 0.76, cx = cx0 - 10.5 * mm, cy = top + 8 * mm;
+    Graphics2D g = (Graphics2D) g0.create();
+    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+    double fr = ry * 0.10;
+    Ellipse2D outer = new Ellipse2D.Double(cx - rx, cy - ry, 2 * rx, 2 * ry);
+    g.setColor(new Color(0, 0, 0, 110)); g.fill(new Ellipse2D.Double(cx - rx + ry * 0.06, cy - ry + ry * 0.08, 2 * rx, 2 * ry));
+    g.setPaint(new LinearGradientPaint(new Point2D.Double(cx - rx, cy - ry), new Point2D.Double(cx + rx, cy + ry),
+        new float[] { 0f, 0.35f, 0.55f, 1f }, new Color[] { new Color(0xf6e08a), new Color(0xb8862a), new Color(0xe9c45a), new Color(0x7a5414) }));
+    g.fill(outer);
+    double px = rx - fr, py = ry - fr;
+    Ellipse2D face = new Ellipse2D.Double(cx - px, cy - py, 2 * px, 2 * py);
+    g.setColor(new Color(0x2a2418)); g.fill(face);
+    double k = Math.max(2 * px / im.getWidth(), 2 * py / im.getHeight()), iw = im.getWidth() * k, ih = im.getHeight() * k;   // the whole portrait, trimmed to the oval: head and shoulders at least
+    Shape c0 = g.getClip(); g.clip(face);
+    g.drawImage(im, (int) Math.round(cx - iw / 2), (int) Math.round(cy - py), (int) Math.round(iw), (int) Math.round(ih), null);
+    g.setClip(c0);
+    g.setStroke(new BasicStroke((float) Math.max(1, ry * 0.03))); g.setColor(new Color(0x5a3c0c)); g.draw(outer); g.draw(face);
+    g.dispose();
+  }
   void paintLeader(Graphics2D g, Piece l, Point2D p, boolean attached, Decision d) {
     if (leaderDisc(l)) { paintLeaderDisc(g, l, p, attached); return; }
     boolean figures = figures();
@@ -5154,6 +5182,7 @@ public final class BoardCanvas extends JComponent {
           }
         }
         if (figures) drawFigure(g, l, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, 1);
+        if (figures) honorOval(g, l, p.getX(), p.getY() - ih / 2 - 4);
         else { if (tilting()) blockShadow(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc); drawArt(g, art, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih); }
         noteArt(l.id, p.getX() - iw / 2, p.getY() - ih / 2 - 4, iw, ih, sc, figures);
         if (!figures) honorFace(g, l, p.getX() - iw / 2, p.getY() - ih / 2 - 4, sc);

@@ -41,7 +41,7 @@ public final class BlockShot {
       if (f.length > 1 && f[1].equals("measure")) { measure(out, text, f[0]); continue; }
       boolean mid = f.length > 1 && f[1].equals("mid");
       int seed = Integer.getInteger("seed", 3);
-      Game g = new Game(Scenario.parse(text), new Random(seed)); g.start();
+      Game g = new Game(Scenario.parse(text), new Random(seed)); String opts = System.getProperty("opts", ""); if (opts.isEmpty()) g.start(); else g.start(new HashSet<>(Arrays.asList(opts.split(","))));   // -Dopts=IT6 (Inspired Tacticians: Leaders of Honor shown)
       Hex focus = null;
       if (mid) {
         Random r = new Random(seed * 31L);
