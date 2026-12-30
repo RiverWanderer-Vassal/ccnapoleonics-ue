@@ -7,7 +7,20 @@ Next build - Offer a battle to v4 players
 - An official battle shows its GMT box cover beside the battle's details; click it for GMT's page for that box.
 - The 12 Days battles that Bernabotte must play keep Against the computer chosen (Other players and Solo greyed, with
   the reason on hover). The "Choosing a scenario" lesson points at the new tiles. In all 11 languages.
-- Core v0.188.0 (PlayModes).
+- From core (PlayModes, core v0.188.0).
+* Match tie-breaks (Mark, 30 Dec 2026)
+- Match tie-breaks: every option now says that it is one ("Match tie-break 1. Blocks lost: fewer wins"), in the module's
+  settings and in the Match window, in all 11 languages.
+- A Match (two games, changing sides) is won on total Victory Banners over both games; if level, by fewer blocks lost.
+  These two are the accepted way and the default. Dice luck, objective banners, Leaders lost and the Guard are still offered, but start
+  unticked while they are under review (Mark, 30 Dec 2026). Your earlier ticks are not carried over: tick them again if
+  you both want them.
+- A Match you had already started is decided by the old tie-breaks, as it was going to be.
+* The chat only during a game, and a button to minimise it (Mark, 30 Dec 2026)
+- The chat shows on the battlefield only, never on the Start Screen or in the battle browser, wherever you keep it.
+- New – button on the chat's heading: the chat goes and the battlefield takes its room. Window › Chat (or F4) brings it
+  back where it was, and shows how many new lines came in meanwhile. Remembered for your next game; going online brings
+  the chat back by itself.
 
 * Complaints in the privacy notice (Mark, 30 Dec 2026)
 - Help › Privacy, full details: Your data now says you can complain through Help › Report an issue (choose "Request"),

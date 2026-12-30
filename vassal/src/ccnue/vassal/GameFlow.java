@@ -76,8 +76,12 @@ final class GameFlow {
     @Override public void restart(boolean swap, boolean asMatch) { GameFlow.this.restart(swap, asMatch); }
     @Override public void saveAndExit() { exitDialog(); }
     @Override public boolean tie(Tie t) { return ViewOptions.on(opt(t)); }
-    @Override public void setTie(Tie t, boolean on) { ViewOptions.Opt o = opt(t); ViewOptions.setQuiet(o, on); savePref(o, on); }
-    @Override public boolean withGuard() { return ViewOptions.on(ViewOptions.Opt.MATCH_TB_GUARD); }   // the Guard counted or not (its own choice, Mark 19 Dec 2026)
+    @Override public void setTie(Tie t, boolean on) { ViewOptions.Opt o = opt(t); ViewOptions.setQuiet(o, on); savePref(o, on); TIE_SET.add(o); }
+    @Override public boolean withGuard() { return ViewOptions.on(ViewOptions.Opt.MATCH_BY_GUARD); }   // the Guard counted or not (its own choice, Mark 19 Dec 2026)
+    // a Match begun before 30 Dec 2026's defaults (12 Days players have some under way) is decided as it was going to be:
+    // the old defaults (all on) and the player's old choices
+    @Override public boolean tieBefore(Tie t) { return before(opt(t)); }
+    @Override public boolean withGuardBefore() { return before(ViewOptions.Opt.MATCH_BY_GUARD); }
     @Override public boolean busy() { return m.panel != null && m.panel.board().busy(); }
     // ---- Log result on commandsandcolors.net and the lead-in (core v0.177.0; Mark, 30 Dec 2026)
     @Override public boolean sitePages() { return full(); }
@@ -333,7 +337,7 @@ final class GameFlow {
   // ---------------------------------------------------------------- Match over
 
   static ViewOptions.Opt opt(Tie t) {
-    switch (t) { case LUCK: return ViewOptions.Opt.MATCH_TB_LUCK; case OBJECTIVES: return ViewOptions.Opt.MATCH_TB_OBJECTIVES; case LEADERS: return ViewOptions.Opt.MATCH_TB_LEADERS; default: return ViewOptions.Opt.MATCH_TB_BLOCKS; }
+    switch (t) { case LUCK: return ViewOptions.Opt.MATCH_BY_LUCK; case OBJECTIVES: return ViewOptions.Opt.MATCH_BY_OBJECTIVES; case LEADERS: return ViewOptions.Opt.MATCH_BY_LEADERS; default: return ViewOptions.Opt.MATCH_BY_BLOCKS; }
   }
 
   void showMatch() {
@@ -344,6 +348,16 @@ final class GameFlow {
   /** The Match-over window: game 1 and game 2 (this one, the players having changed sides). */
   EndDialog.Model matchModel(Game g, MatchScore.Figures g1, MatchScore.Figures g2, String nameA, String nameB) {
     return ccue.ui.GameOver.matchModel(new ccue.ui.GameOver(new Host(g, null)), g1, g2, nameA, nameB);
+  }
+  /** Tie-breaks ticked or unticked in a Match window this session. */
+  private static final Set<ViewOptions.Opt> TIE_SET = EnumSet.noneOf(ViewOptions.Opt.class);
+  /** A tie-break in a Match begun before the defaults of 30 Dec 2026: ticked in its window this session, else the choice saved
+   *  then (under the old name MATCH_TB_..., which Vassal keeps), or on where none was. */
+  static boolean before(ViewOptions.Opt o) { return TIE_SET.contains(o) ? ViewOptions.on(o) : !"false".equals(stored(o)); }
+  /** The choice saved by a build before 30 Dec 2026, or null. Vassal saves every setting at its first save, so new defaults
+   *  reach a player only under a new name: MATCH_BY_ since then, MATCH_TB_ before. */
+  static String stored(ViewOptions.Opt o) {
+    try { return GameModule.getGameModule().getPrefs().getStoredValue("ccnue." + o.name().replace("MATCH_BY_", "MATCH_TB_")); } catch (RuntimeException e) { return null; }
   }
   /** A tie-break ticked in the Match window is kept as the preference. */
   static void savePref(ViewOptions.Opt o, boolean on) {

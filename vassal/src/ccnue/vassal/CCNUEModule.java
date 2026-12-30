@@ -1160,7 +1160,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (!v5Look()) gm.getPrefs().addOption(PREFS_TAB, new ChangedSettings.Heading(I18n.t("ui.match.tieMenu")));
     { VASSAL.configure.BooleanConfigurer leadersCfg = null;
       for (ViewOptions.Opt o : ViewOptions.MATCH_TIES) {
-        if (o == ViewOptions.Opt.MATCH_TB_GUARD && leadersCfg != null) {
+        if (o == ViewOptions.Opt.MATCH_BY_GUARD && leadersCfg != null) {
           SubOption so = new SubOption("ccnue." + o.name(), I18n.t("ui.opt." + o.name())); so.setValue(o.def);
           opt(gm, PREFS_TAB, so, o.def);
           Runnable ap = () -> ViewOptions.setQuiet(o, Boolean.TRUE.equals(so.booleanValue()));
@@ -1169,8 +1169,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
           subOf(so, pc, () -> Boolean.TRUE.equals(pc.booleanValue()));
           continue;
         }
-        VASSAL.configure.BooleanConfigurer c = boolOpt(gm, PREFS_TAB, o, null);
-        if (o == ViewOptions.Opt.MATCH_TB_LEADERS) leadersCfg = c;
+        VASSAL.configure.BooleanConfigurer c = boolOpt(gm, PREFS_TAB, o, o.text());
+        if (o == ViewOptions.Opt.MATCH_BY_LEADERS) leadersCfg = c;
       }
     }
     { // the computer opponent's pace (Mark, 6 Nov 2026, 0.1.75: "Bot moves too quickly"): the pause after each of its steps,
