@@ -85,7 +85,7 @@ final class CardPlays extends CardLanding<Side, CardPlays.Play> {
   @Override protected Rectangle cornerSlot(Play p) { Game g = bc.g(); return g == null || bc.panel == null ? null : bc.panel.table.slotOf(g, p.card); }
   /** A card played, on the battlefield: a third larger since 15 Nov 2026 (Mark: "increase the size of cards as they are played
    *  to the board"; the hands and the In Play area keep their size). */
-  @Override protected double cardH() { return Math.min(BoardCanvas.R * 3.6, bc.boardH() * 0.48); }
+  @Override protected double cardH() { return ccue.ui.CardSizes.landedH(BoardCanvas.R, bc.boardH()); }
   @Override protected void landed(Play p, Rectangle2D r) { if (p.card != null) lastX.put(p.card, r.getCenterX()); }
   @Override protected void paintFlights(Graphics2D g, Component on) { if (bc.g() == null || bc.panel == null || bc.film) return; super.paintFlights(g, on); }
   /** The last card taken from the Courier Rack still on the table, or null. */
