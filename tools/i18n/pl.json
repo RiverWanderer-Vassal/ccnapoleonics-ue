@@ -3938,6 +3938,7 @@
  "ui.chat.detachTip": "Czat w oknie, które można umieścić gdziekolwiek, także na innym ekranie. Zamknij je, aby przywrócić czat na miejsce.",
  "ui.chat.dock": "Z powrotem do głównego okna",
  "ui.chat.unfoldTip": "Pokaż czat",
+ "ui.chat.minimiseTip": "Zminimalizuj czat. Okno › Czat lub F4 przywraca go.",
  "ui.chat.place.BELOW": "Pod polem bitwy",
  "ui.chat.place.RIGHT": "Po prawej",
  "ui.chat.place.LEFT": "Po lewej",
