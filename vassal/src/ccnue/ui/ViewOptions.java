@@ -61,7 +61,7 @@ public final class ViewOptions {
     AI_WHY("Computer opponent: say in the chat why it made each choice (in English)", false),
     /** The pointer's flashes in a game's log (Pointer.java; Mark, 17 Nov 2026: shown by default when stepping through a log). */
     LOG_POINTERS("Show the other player's pointer flashes when stepping through a log", false),   // until chosen: shown for games by email, hidden for live games (Mark, 22 Nov 2026; CCNUEModule.showLogPointer; core standard "The pointer")
-    LEADER_NAMES("Leader names", true),
+    LEADER_NAMES("Leader names", false),   // off by default in game, on a cream plate when on (core LeaderName; Mark, 30 Dec 2026, 19:24)
     AUTO_LOG("Log every game automatically", true),
     PLACE_LABELS("Objective outlines and banner markers", true),   // the place names: PLACE_NAMES below (Q28)
     RED_LINES("Section lines in red (sub-section lines lighter)", false),
@@ -157,7 +157,7 @@ public final class ViewOptions {
   public static Group groupOfKey(String key) {
     String k = key == null ? "" : key.startsWith("ccnue.") ? key.substring(6) : key;
     switch (k) {
-      case "PIECES": case "EDGE_BANNERS_V4V5": case "STYLE": case "PLACE_NAMES": case "GRAPHICS": return Group.LOOK;
+      case "PIECES": case "LEADER_NAMES_2": case "EDGE_BANNERS_V4V5": case "STYLE": case "PLACE_NAMES": case "GRAPHICS": return Group.LOOK;
       case "CHOICE_BUBBLE_2": case "DOUBLE_CLICK": case "NO_BATTLE_SIGN_LABEL": return Group.MOVE;
       case "DICE_ANIMATION_2": case "BATTLE_CLOSEUP_2": case "DICE_MODE_52": return Group.COMBAT;
       case "HAND_WINDOWS_LABEL": case "HAND_LAYOUT": case "CA_OVERPRINT": case "CA_OVERPRINT_2": return Group.CARDS;

@@ -24,7 +24,7 @@ final class QuickSetupCcn implements QuickSetupGame {
   static Prefs prefs() { return GameModule.getGameModule().getPrefs(); }
   static boolean on(String key, boolean def) { Object v = prefs().getValue(key); return v == null ? def : Boolean.TRUE.equals(v) || "true".equals(String.valueOf(v)); }
   static boolean on(Opt o) { return on(key(o), o.def); }
-  static String key(Opt o) { return o == Opt.CHOICE_BUBBLE ? "ccnue.CHOICE_BUBBLE_2" : o == Opt.BATTLE_CLOSEUP ? "ccnue.BATTLE_CLOSEUP_2" : "ccnue." + o.name(); }
+  static String key(Opt o) { return o == Opt.CHOICE_BUBBLE ? "ccnue.CHOICE_BUBBLE_2" : o == Opt.BATTLE_CLOSEUP ? "ccnue.BATTLE_CLOSEUP_2" : o == Opt.LEADER_NAMES ? "ccnue.LEADER_NAMES_2" : "ccnue." + o.name(); }
   static void set(Opt o, boolean v) { prefs().setValue(key(o), v); }
   /** An enum preference's choice, as its index (its labels are translated), or -1. */
   static int index(String key) {

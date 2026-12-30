@@ -4119,7 +4119,7 @@ public final class BoardCanvas extends JComponent {
     }
     Composite old = g.getComposite();
     double spreadX = figures && blockIm == null ? 1.42 : 1.0, spreadY = figures && blockIm == null ? 1.12 : 1.0;
-    double frontX = Double.NaN, frontY = 0, frontW = 0, frontH = 0;   // the front-right block (for the strength number)
+    double frontX = Double.NaN, frontY = 0, frontW = 0, frontH = 0, frontSc = 1;   // the front-right block (for the strength number)
     boolean groupShadow = figures && im != null;   // one shadow for the group (core GroupShadow)
     ccue.ui.GroupShadow.Edges edges = groupShadow ? new ccue.ui.GroupShadow.Edges() : null;
     int fk = 0, bi = 0;
@@ -4162,7 +4162,7 @@ public final class BoardCanvas extends JComponent {
         noteArt(u.id, bx - iw / 2, by - ih / 2, iw, ih, sc, figures);
         double top = by - ih / 2 + ART_CLEAR * sc;   // (the art has a clear row above the block)
         if (Double.isNaN(unitTop) || top < unitTop) unitTop = top;
-        if (Double.isNaN(frontX) || by > frontY + 1 || (Math.abs(by - frontY) <= 1 && bx > frontX)) { frontX = bx; frontY = by; frontW = iw; frontH = ih; }
+        if (Double.isNaN(frontX) || by > frontY + 1 || (Math.abs(by - frontY) <= 1 && bx > frontX)) { frontX = bx; frontY = by; frontW = iw; frontH = ih; frontSc = sc; }
       } else { g.setColor(sideColor(u.side)); g.fill(new Rectangle2D.Double(bx - 14, by - 14, 28, 28)); noteBox(u.id, bx - 14, by - 14, 28, 28); }
     }
     g.setComposite(old);
@@ -4172,8 +4172,13 @@ public final class BoardCanvas extends JComponent {
     if ((ViewOptions.on(Opt.STRENGTH) || ViewOptions.on(Opt.LABELS)) && panel != null && labelsShown()) {
     String s = String.valueOf(n);
     if (spaced && !Double.isNaN(frontX)) {   // blocks: at the bottom right of the front block, on its side, clear of the label
-      // the small black disc, the core standard for multi-block (Mark, 30 Dec 2026, 17:38: "that's fine for the multi block format")
-      ccue.ui.PieceSizes.strengthBadge(g, n, frontX + frontW / 2, frontY + frontH / 2, UNITS_PER_MM);
+      // One block's numeral at its one size on the front-right block's picture (core PieceSizes.numeralMm, v0.199.0; Mark,
+      // 30 Dec 2026, 19:25: "the multi-block may as well use the same form of strength number label as single block.
+      // placed on the front-right block"); the block art (tools/blocks.py): face at (CLEAR, CLEAR + DEPTH_Y), the art
+      // PAD_W wider and PAD_H taller than it, the picture 1 mm inside it
+      double k = frontSc, mm = ART_PX_PER_MM * k, fx = frontX - frontW / 2 + ART_CLEAR * k, fy = frontY - frontH / 2 + (ART_CLEAR + ART_DEPTH_Y) * k;
+      double fw = frontW - ART_PAD_W * k, fh = frontH - ART_PAD_H * k;
+      ccue.ui.PieceSizes.numeralMm(g, n, fx + mm, fy + mm, fw - 2 * mm, fh - 2 * mm, mm);
     } else ccue.ui.PieceSizes.strengthDisc(g, s, p.getX() - R * 0.62, p.getY() + R * 0.55, ccue.ui.PieceSizes.STRENGTH_MM * UNITS_PER_MM);
     }
   }
@@ -4421,7 +4426,7 @@ public final class BoardCanvas extends JComponent {
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     ccue.ui.PieceLook.labelTag(g, v4Mnemonic(u), p.getX(), y, band);   // the tag in the top band: black capitals on white, as v4's unit_*.png
     if (panel != null)   // the strength: Medieval's numeral, as far from the picture's corner as in every game (core PieceSizes)
-      ccue.ui.PieceSizes.numeralOn(g, shownBlocks(u), x + side, y + band, w - 2 * side, h - band - side, h, false);
+      ccue.ui.PieceSizes.numeralMm(g, shownBlocks(u), x + side, y + band, w - 2 * side, h - band - side, UNITS_PER_MM);   // one size on every piece (core v0.199.0; Mark, 30 Dec 2026, 19:06)
     if (aa != null) g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, aa);
     return true;
   }
@@ -4453,7 +4458,7 @@ public final class BoardCanvas extends JComponent {
       // the number half v4's size, on the block's right side at the bottom, clear of the sticker's text (Mark, 20 Nov 2026)
       // one size on every block, the cavalry block's (Mark, 20 Nov 2026: "same for the strength labels ... standardise on the Cavalry ones")
       double[] cav = v5Face(V5_CAV);
-      if (ViewOptions.v5Number()) ccue.ui.PieceSizes.numeralOn(g, shownBlocks(u), x + (fw - pw) / 2, y + (fh - ph) / 2, pw, ph, fh, true);   // Medieval's numeral, from the sticker's corner (core PieceSizes)
+      if (ViewOptions.v5Number()) ccue.ui.PieceSizes.numeralMm(g, shownBlocks(u), x + (fw - pw) / 2, y + (fh - ph) / 2, pw, ph, UNITS_PER_MM);   // Medieval's numeral at its one size, from the sticker's corner (core PieceSizes, v0.199.0)
       else paintStrengthIcons(g, shownBlocks(u), x + fw, y, fh, cav[1], dep);
     }
     String code = ViewOptions.v5Code() ? v4Mnemonic(u) : null;
@@ -4489,7 +4494,7 @@ public final class BoardCanvas extends JComponent {
   /** Strengths in Medieval's numeral (Labels, Counters) or the small black disc (Blocks, Figures): core standard
    *  "Strength numbers" (Mark, 30 Dec 2026, 17:38: "that's fine for the multi block format. keep to the other labelling
    *  for single label and block displays"); the edge and the Banner track follow the board. */
-  boolean strengthNumeral() { return v4Labels() || v5Pieces(); }
+  boolean strengthNumeral() { return !ViewOptions.on(Opt.FIGURES); }   // Labels, Counters and multi-block: the numeral; Figures: the disc (core v0.199.0)
   boolean v4Labels() { return ViewOptions.on(Opt.LABELS) && !figures() && !v5Pieces(); }
   /** The v4 counter's width: 0.65 of the hex's width (R * sqrt 3), as the v4 module at Rolica. */
   double v4W() { return R * Math.sqrt(3) * 0.65; }
@@ -5172,22 +5177,18 @@ public final class BoardCanvas extends JComponent {
         paintV5Name(g, I18n.piece(g(), l), p.getX() - f[2] / 2, p.getY() + (f[1] + f[2]) / 2 + 2, Math.max(9, R * 0.22));
         return;
       }
-      g.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 14)); g.setColor(new Color(0x2a1d0a));
-      AffineTransform at = g.getTransform();
-      g.translate(edge + 1, top); g.rotate(Math.PI / 2);
-      String nm = I18n.piece(g(), l);
-      drawCentred(g, nm, g.getFontMetrics().stringWidth(nm) / 2.0, 0, 3);
-      g.setTransform(at);
+      namePlate(g, l, p.getX() - iw / 2 + (ART_CLEAR + (im.getWidth() - ART_PAD_W) / 2.0) * sc, top);   // centred over his block's face (Mark, 30 Dec 2026: names above the pieces)
       return;
     }
-    g.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, attached ? 13 : 15)); g.setColor(new Color(0x2a1d0a));
-    // the name sits in the open space in front of the rider, above the horse's head (the figures face right)
-    String nm = I18n.piece(g(), l);
-    if (im != null && figures) {
-      double iw = im.getWidth() * sc, ih = im.getHeight() * sc, left = p.getX() - iw / 2, top = p.getY() - ih / 2 - 4;
-      double x = left + iw * 0.60, y = top + ih * 0.24;
-      drawCentred(g, nm, x + g.getFontMetrics().stringWidth(nm) / 2.0, y, 3);   // left-aligned at x
-    } else drawCentred(g, nm, p.getX(), attached ? p.getY() - (im != null ? im.getHeight() * sc / 2 : 30) - 1 : p.getY() + 46, 3);
+    if (im != null && figures) {   // over the figure's head
+      double ih = im.getHeight() * sc;
+      namePlate(g, l, p.getX(), p.getY() - ih / 2 - 4);
+    } else namePlate(g, l, p.getX(), attached ? p.getY() - (im != null ? im.getHeight() * sc / 2 : 30) : p.getY() - 30);
+  }
+  /** A Leader's name on its cream plate, centred at cx just above top (core LeaderName, v0.199.0; Mark, 30 Dec 2026,
+   *  19:24: readable over any background, off by default in game). */
+  void namePlate(Graphics2D g, Piece l, double cx, double top) {
+    ccue.ui.LeaderName.plate(g, I18n.piece(g(), l), cx, top, UNITS_PER_MM, null);
   }
 
   /**
@@ -5206,13 +5207,12 @@ public final class BoardCanvas extends JComponent {
     double sc = leaderScale, iw = im.getWidth() * sc, ih = im.getHeight() * sc;
     double x = p.getX() - iw / 2 + (im.getWidth() - ART_RIGHT) * sc + 2;
     double y = Double.isNaN(unitTop) ? p.getY() - ih / 2 - 5 : unitTop - 8;   // 5 higher (Mark, 4 Nov 2026)
-    g.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 13)); g.setColor(new Color(0x2a1d0a));
-    String nm = I18n.piece(g(), l);
+    double ownTop = p.getY() - ih / 2 + ART_CLEAR * sc, faceCx = p.getX() - iw / 2 + (ART_CLEAR + (im.getWidth() - ART_PAD_W) / 2.0) * sc;
     if (leaderBeside) {   // tilted, beside a single file: over his own block, centred
       leaderBeside = false;
-      drawCentred(g, nm, p.getX(), p.getY() - 4 - ih / 2 + ART_PAD_H * sc - 6, 3); return;
+      namePlate(g, l, faceCx, ownTop); return;
     }
-    drawCentred(g, nm, x + g.getFontMetrics().stringWidth(nm) / 2.0, y, 3);
+    namePlate(g, l, faceCx, Double.isNaN(unitTop) ? ownTop : Math.min(ownTop, unitTop));   // over his block, clear of the unit's blocks
   }
 
   /** GMT's battle die from the Army Reference Cards (Mark, 9 Nov 2026), with a count beside it on the cards' orange cell

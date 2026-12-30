@@ -934,6 +934,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       // (Mark: switched on by hand only), on the same key, so a player's saved choice is kept.
       VASSAL.configure.BooleanConfigurer c = o == ViewOptions.Opt.CHOICE_BUBBLE ? boolOpt(gm, UI_TAB, o, null, "ccnue.CHOICE_BUBBLE_2")
           : o == ViewOptions.Opt.BATTLE_CLOSEUP ? boolOpt(gm, UI_TAB, o, null, "ccnue.BATTLE_CLOSEUP_2")
+          // Leader names: off by default from 30 Dec 2026 (Mark: "Leader name labels in game are off by default, with an
+          // option to have them on"); a new key, so the new default reaches everyone once
+          : o == ViewOptions.Opt.LEADER_NAMES ? boolOpt(gm, UI_TAB, o, null, "ccnue.LEADER_NAMES_2")
           // Victory Banners along the board edge: on by default in the v4 and v5 styles (Mark, 23 Nov 2026: "banners along the
           // board edge for v4/v5 by default"); a new key there, so it reaches every v4 and v5 player once
           : o == ViewOptions.Opt.EDGE_BANNERS && v5Look() ? boolOpt(gm, UI_TAB, o, null, "ccnue.EDGE_BANNERS_V4V5") : boolOpt(gm, UI_TAB, o, null);
@@ -2551,7 +2554,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     show.accept("ccnue.PIECES", "ui.v5prefs.layout");   // GMT, Legacy v4 or Legacy v5: the battlefield and the chooser's VASSAL view
     show.accept("ccnue.HOVER_PIECES", "ui.v5prefs.hover");
     // Show leader name on block: always before the game starts; during it, only when ticked (v5's default: off)
-    own.apply(new Object[] { "ccnue.LEADER_NAMES", "ui.v5prefs.leaderNames", Boolean.FALSE, (java.util.function.Consumer<Boolean>) v -> ViewOptions.setQuiet(ViewOptions.Opt.LEADER_NAMES, v) });
+    own.apply(new Object[] { "ccnue.LEADER_NAMES_2", "ui.v5prefs.leaderNames", Boolean.FALSE, (java.util.function.Consumer<Boolean>) v -> ViewOptions.setQuiet(ViewOptions.Opt.LEADER_NAMES, v) });
     String sys = SYSTEM_TAB;
     for (VASSAL.configure.Configurer c : system52) {
       if (c == showIntroPref || "ccnue.FIGURE_WASH".equals(c.getKey()) || ("ccnue." + ViewOptions.Opt.HISTORICAL_PORTRAITS.name()).equals(c.getKey())) continue;
