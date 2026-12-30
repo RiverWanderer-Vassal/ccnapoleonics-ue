@@ -5188,7 +5188,7 @@ public final class BoardCanvas extends JComponent {
   /** A Leader's name on its cream plate, centred at cx just above top (core LeaderName, v0.199.0; Mark, 30 Dec 2026,
    *  19:24: readable over any background, off by default in game). */
   void namePlate(Graphics2D g, Piece l, double cx, double top) {
-    ccue.ui.LeaderName.plate(g, I18n.piece(g(), l), cx, top, UNITS_PER_MM, null);
+    ccue.ui.LeaderName.plate(g, I18n.piece(g(), l), cx, top, UNITS_PER_MM, null, l.hex == null ? null : hexPath(centre(l.hex), R - 2));   // inside his own hex, never over another hex's pieces (Mark, 30 Dec 2026, 19:56)
   }
 
   /**
