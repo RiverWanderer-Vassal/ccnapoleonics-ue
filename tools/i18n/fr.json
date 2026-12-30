@@ -3042,6 +3042,8 @@
  "ui.privacy.sumHead": "La confidentialité en bref",
  "ui.privacy.sum.sold": "Rien vous concernant n'est jamais vendu. Ce que les modules conservent sert uniquement à faire fonctionner leurs fonctions et à les améliorer.",
  "ui.privacy.sum.dice": "Dés en ligne : les jets de chaque partie sont conservés 12 mois. Les joueurs peuvent les vérifier depuis le registre des dés de leur partie. Aucun nom n'est affiché.",
+ "ui.privacy.sum.tourn": "Tournois : une fois par jour, le module télécharge les calendriers des tournois depuis GitHub. Rien vous concernant n'est envoyé.",
+ "ui.privacy.tournHead": "Calendriers des tournois",
  "ui.privacy.sum.discord": "Parties au tour par tour : vous vous connectez avec Discord. Votre nom et votre numéro Discord sont conservés tant que vous jouez, et oubliés après un an sans utilisation. Une partie est supprimée 60 jours après son dernier coup.",
  "ui.privacy.sum.report": "Les signalements et les avis sont publiés sur un ticket public. L'e-mail que vous donnez reste privé.",
  "ui.privacy.sum.files": "Les fichiers de partie envoyés pour l'assistance sont conservés en privé et vus uniquement par ceux qui corrigent les modules.",
