@@ -3042,6 +3042,8 @@
  "ui.privacy.sumHead": "Datenschutz in Kürze",
  "ui.privacy.sum.sold": "Nichts über dich wird je verkauft. Was die Module speichern, dient nur dazu, ihre Funktionen zu betreiben und zu verbessern.",
  "ui.privacy.sum.dice": "Online-Würfel: Die Würfe jeder Partie werden 12 Monate aufbewahrt. Die Spieler können sie im Würfelprotokoll ihrer Partie prüfen. Namen werden nicht angezeigt.",
+ "ui.privacy.sum.tourn": "Turniere: Einmal am Tag lädt das Modul die Turnierpläne von GitHub herunter. Dabei wird nichts über dich gesendet.",
+ "ui.privacy.tournHead": "Turnierpläne",
  "ui.privacy.sum.discord": "Rundenbasierte Partien: Du meldest dich mit Discord an. Dein Discord-Name und deine Nummer werden gespeichert, solange du spielst, und nach einem Jahr ohne Nutzung vergessen. Eine Partie wird 60 Tage nach ihrem letzten Zug gelöscht.",
  "ui.privacy.sum.report": "Meldungen und Feedback erscheinen in einem öffentlichen Issue. Eine angegebene E-Mail bleibt privat.",
  "ui.privacy.sum.files": "Partiedateien, die du zur Hilfe schickst, werden privat aufbewahrt und nur von denen gesehen, die die Module reparieren.",

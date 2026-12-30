@@ -3042,6 +3042,8 @@
  "ui.privacy.sumHead": "Privatliv kort fortalt",
  "ui.privacy.sum.sold": "Intet om dig bliver nogensinde solgt. Det, modulerne gemmer, bruges kun til at drive deres funktioner og forbedre dem.",
  "ui.privacy.sum.dice": "Online-terninger: hvert spils slag gemmes i 12 måneder. Spillerne kan tjekke dem i spillets terningeregister. Ingen navne vises.",
+ "ui.privacy.sum.tourn": "Turneringer: én gang om dagen henter modulet turneringsprogrammerne fra GitHub. Der sendes intet om dig.",
+ "ui.privacy.tournHead": "Turneringsprogrammer",
  "ui.privacy.sum.discord": "Turbaserede spil: du logger ind med Discord. Dit Discord-navn og -nummer gemmes, mens du spiller, og glemmes efter et år uden brug. Et spil slettes 60 dage efter sidste træk.",
  "ui.privacy.sum.report": "Rapporter og feedback kommer på en offentlig sag. En e-mail, du giver, forbliver privat.",
  "ui.privacy.sum.files": "Spilfiler, du sender for at få hjælp, gemmes privat og ses kun af dem, der retter modulerne.",

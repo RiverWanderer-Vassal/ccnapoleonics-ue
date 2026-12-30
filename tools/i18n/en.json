@@ -3042,6 +3042,8 @@
  "ui.privacy.sumHead": "Privacy in short",
  "ui.privacy.sum.sold": "Nothing about you is ever sold. What the modules keep is used only to run their features and to improve them.",
  "ui.privacy.sum.dice": "Online dice: each game's rolls are kept for 12 months. Players can check them from the Dice record in their game. No names are shown.",
+ "ui.privacy.sum.tourn": "Tournaments: once a day the module downloads the tournament schedules from GitHub. Nothing about you is sent with it.",
+ "ui.privacy.tournHead": "Tournament schedules",
  "ui.privacy.sum.discord": "Turn-based games: you sign in with Discord. Your Discord name and number are kept while you play, and forgotten after a year without use. A game is deleted 60 days after its last move.",
  "ui.privacy.sum.report": "Reports and feedback go on a public issue. An email you give stays private.",
  "ui.privacy.sum.files": "Game files you send for support are kept privately, seen only by those fixing the modules.",

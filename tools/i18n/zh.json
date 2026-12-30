@@ -3042,6 +3042,8 @@
  "ui.privacy.sumHead": "隐私要点",
  "ui.privacy.sum.sold": "你的任何信息都绝不出售。模块保存的内容只用于运行其功能并加以改进。",
  "ui.privacy.sum.dice": "在线骰子：每局的掷骰保留12个月。玩家可在对局的骰子记录中查看。不显示任何名字。",
+ "ui.privacy.sum.tourn": "锦标赛：模块每天从 GitHub 下载一次锦标赛日程。不会发送任何关于你的信息。",
+ "ui.privacy.tournHead": "锦标赛日程",
  "ui.privacy.sum.discord": "回合制对局：你用 Discord 登录。你的 Discord 名称和编号在你游戏期间保存，一年未使用即被删除。对局在最后一步后 60 天删除。",
  "ui.privacy.sum.report": "报告和反馈会发布为公开议题。你提供的电子邮件保持私密。",
  "ui.privacy.sum.files": "为求助而发送的对局文件私下保存，只有修复模块的人能看到。",

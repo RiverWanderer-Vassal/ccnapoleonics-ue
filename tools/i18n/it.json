@@ -3042,6 +3042,8 @@
  "ui.privacy.sumHead": "La privacy in breve",
  "ui.privacy.sum.sold": "Nulla che ti riguarda viene mai venduto. Ciò che i moduli conservano serve solo a far funzionare le loro funzioni e a migliorarle.",
  "ui.privacy.sum.dice": "Dadi online: i tiri di ogni partita sono conservati per 12 mesi. I giocatori possono controllarli dal registro dei dadi della partita. Non è mostrato alcun nome.",
+ "ui.privacy.sum.tourn": "Tornei: una volta al giorno il modulo scarica i calendari dei tornei da GitHub. Non viene inviato nulla su di te.",
+ "ui.privacy.tournHead": "Calendari dei tornei",
  "ui.privacy.sum.discord": "Partite a turni: accedi con Discord. Il tuo nome e numero Discord sono conservati finché giochi e dimenticati dopo un anno senza uso. Una partita è cancellata 60 giorni dopo l'ultima mossa.",
  "ui.privacy.sum.report": "Segnalazioni e commenti finiscono in una segnalazione pubblica. L'email che indichi resta privata.",
  "ui.privacy.sum.files": "I file di partita inviati per assistenza sono conservati in privato e visti solo da chi corregge i moduli.",

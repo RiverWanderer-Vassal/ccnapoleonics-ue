@@ -3042,6 +3042,8 @@
  "ui.privacy.sumHead": "La privacidad en breve",
  "ui.privacy.sum.sold": "Nada sobre ti se vende nunca. Lo que guardan los módulos solo se usa para que funcionen y para mejorarlos.",
  "ui.privacy.sum.dice": "Dados en línea: las tiradas de cada partida se guardan 12 meses. Los jugadores pueden comprobarlas desde el registro de dados de su partida. No se muestra ningún nombre.",
+ "ui.privacy.sum.tourn": "Torneos: una vez al día el módulo descarga los calendarios de los torneos desde GitHub. No se envía nada sobre ti.",
+ "ui.privacy.tournHead": "Calendarios de torneos",
  "ui.privacy.sum.discord": "Partidas por turnos: inicias sesión con Discord. Tu nombre y número de Discord se guardan mientras juegas y se olvidan tras un año sin uso. Una partida se borra 60 días después de su último movimiento.",
  "ui.privacy.sum.report": "Los informes y comentarios van a una incidencia pública. El correo que des sigue siendo privado.",
  "ui.privacy.sum.files": "Los archivos de partida que envíes para soporte se guardan en privado y solo los ven quienes arreglan los módulos.",

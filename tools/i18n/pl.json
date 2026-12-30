@@ -3042,6 +3042,8 @@
  "ui.privacy.sumHead": "Prywatność w skrócie",
  "ui.privacy.sum.sold": "Nic o tobie nigdy nie jest sprzedawane. To, co przechowują moduły, służy wyłącznie do działania ich funkcji i ich ulepszania.",
  "ui.privacy.sum.dice": "Kości online: rzuty każdej partii są przechowywane przez 12 miesięcy. Gracze mogą je sprawdzić w rejestrze kości swojej partii. Nie są pokazywane żadne imiona.",
+ "ui.privacy.sum.tourn": "Turnieje: raz dziennie moduł pobiera harmonogramy turniejów z GitHuba. Nic o tobie nie jest wysyłane.",
+ "ui.privacy.tournHead": "Harmonogramy turniejów",
  "ui.privacy.sum.discord": "Partie turowe: logujesz się przez Discord. Twoja nazwa i numer Discord są przechowywane, dopóki grasz, i zapominane po roku bez używania. Partia jest usuwana 60 dni po ostatnim ruchu.",
  "ui.privacy.sum.report": "Zgłoszenia i opinie trafiają do publicznego zgłoszenia. Podany e-mail pozostaje prywatny.",
  "ui.privacy.sum.files": "Pliki partii wysłane po pomoc są przechowywane prywatnie i widzą je tylko ci, którzy naprawiają moduły.",
