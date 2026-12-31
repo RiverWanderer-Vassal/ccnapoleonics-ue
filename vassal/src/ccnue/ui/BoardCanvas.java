@@ -4431,7 +4431,8 @@ public final class BoardCanvas extends JComponent {
     paintUnitMarkers(g, u, p);
     Object aa = g.getRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING);
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-    ccue.ui.PieceLook.labelTag(g, v4Mnemonic(u), p.getX(), y, band);   // the tag in the top band: black capitals on white, as v4's unit_*.png
+    if (labelSizes()) ccue.ui.PieceSizes.codeMm(g, v4Mnemonic(u), p.getX(), y + band / 2, UNITS_PER_MM);   // the code in the numeral's form, one size on every label (core v0.215.0)
+    else ccue.ui.PieceLook.labelTag(g, v4Mnemonic(u), p.getX(), y, band);   // the tag in the top band: black capitals on white, as v4's unit_*.png
     if (panel != null)   // the strength: Medieval's numeral, as far from the picture's corner as in every game (core PieceSizes)
       ccue.ui.PieceSizes.numeralMm(g, shownBlocks(u), x + side, y + band, w - 2 * side, h - band - side, UNITS_PER_MM);   // one size on every piece (core v0.199.0; Mark, 30 Dec 2026, 19:06)
     if (aa != null) g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, aa);
@@ -4797,14 +4798,20 @@ public final class BoardCanvas extends JComponent {
   }
   /** GMT's block size of a piece in mm (core PieceSizes; Mark, 30 Dec 2026, 15:56: "scale to match GMT relative
    *  dimensions"): Labels the size of the block, Counters the block itself; null = a Leader (tall). */
-  static double[] protoMm(Piece u) {
+  double[] protoMm(Piece u) {
     ccue.ui.PieceSizes.Kind k = u == null ? ccue.ui.PieceSizes.Kind.LEADER : sharedKind(u);
+    if (labelSizes()) return new double[] { k.labelW(), k.labelH() };   // the Labels view's own sizes (core v0.215.0)
     return new double[] { k.wMm, k.hMm };
   }
+  /** The Labels view at its own sizes, the Leader closer in and the code in the numeral's form (core v0.215.0; Mark, 31
+   *  Dec 2026, 22:29: "fix that label formatting approach. make it core and roll out to all modules"). Not in a 12 Days
+   *  build, which keeps its look. */
+  boolean labelSizes() { return v4Labels() && !Game.alphaRules; }
   /** The unit's and its Leader's centres (mm from the hex centre), core PieceSizes.places: the Leader behind the unit at
    *  its upper right (Mark, 30 Dec 2026, 16:54: "right for the single block / label"), all inside the hex. */
   double[][] behindPlaces(Piece u) {
-    ccue.ui.PieceSizes.Places pl = ccue.ui.PieceSizes.places(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER, v5Pieces());
+    ccue.ui.PieceSizes.Places pl = labelSizes() ? ccue.ui.PieceSizes.labelPlaces(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER)
+        : ccue.ui.PieceSizes.places(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER, v5Pieces());
     return new double[][] { { pl.unit.getX(), pl.unit.getY() }, { pl.leader.getX(), pl.leader.getY() } };
   }
   /** Tilted: the attached Leader stands beside his unit's single file (his name goes over his own block). */
