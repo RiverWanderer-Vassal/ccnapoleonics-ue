@@ -599,6 +599,7 @@ public final class Combat {
     // the cards' own timing (games from 0.1.69): Artillery Reposition may be played after this combat to move 2 hexes
     if (g.option(Game.REVIEW_1118)) for (Integer id : cac) { Piece b = g.piece(id); if (b.tac == Tactician.ARTILLERY_REPOSITION && b.moved <= b.type.move) g.push(new Tactics.MoveAfterProc(b.id, "REPOSITION")); }   // a joining battery's own card
     if ((att.tac == null && !Tactics.forAttack(g, att.side, Tactics.Window.AFTER_BATTLE, att, melee, target).isEmpty()) || !Tactics.forPartners(g, att.side, Tactics.Window.AFTER_BATTLE, cac).isEmpty()) g.push(new Tactics.WindowProc(Tactics.Window.AFTER_BATTLE, att.side, att.id, melee, target, cac));
+    g.combatNo++;   // a new combat: the Banner track's strength is taken at its start
     if (melee) g.push(new MeleeProc(att.id, target, cac, false));
     else g.push(new RangedProc(att.id, target, cac));
     if (g.option(Game.CONFIRM_ROLLS)) g.push(new ReadyProc(att.id, target, cac));   // Confirmed rolls: the attacker's Ready, after his cards
@@ -689,7 +690,7 @@ public final class Combat {
   /** Removes blocks; returns blocks lost. Eliminates the unit (banner) at zero. */
   static int applyHits(Game g, Piece u, int hits, Side by) {
     int lost = Math.min(hits, u.blocks);
-    if (lost > 0) u.lostFrom = u.blocks;
+    if (lost > 0 && (g.combatNo == 0 || u.lostCombat != g.combatNo)) { u.lostFrom = u.blocks; u.lostCombat = g.combatNo; }   // the first loss of this combat
     u.blocks -= lost;
     SpecialRules.firstBlock(g, u, lost, by);   // KB02: a banner for a unit's first block (SCEN_1117)
     if (lost > 0) { if (u.blocks > 0) g.log("log.losesLeft", Msg.p(u), lost, u.blocks); else g.log("log.loses", Msg.p(u), lost); }
@@ -2512,7 +2513,7 @@ public final class Combat {
           for (int i = 1; i < act.args.size(); i++) { int id = Integer.parseInt(act.args.get(i)); if (!legal.contains(id)) { stage = 531; return false; } bcac.add(id); }
           for (Integer id : bcac) g.piece(id).battled = true;
           g.marks.remove("COORDU:" + a.id);   // PF08: the Coordinated Attack die was for its first combat only
-          g.push(new MeleeProc(a.id, h, bcac, true));
+          g.combatNo++; g.push(new MeleeProc(a.id, h, bcac, true));
           if (g.option(Game.CONFIRM_ROLLS)) g.push(new ReadyProc(a.id, h, bcac));   // Confirmed rolls: the bonus attack too
           // TAC_BONUS (Mark, 19 Nov 2026, Schleiz [t5.4.165]: "Cavalry Leader should be playable right now"): the combat cards
           // when the bonus attack is declared, as for any attack

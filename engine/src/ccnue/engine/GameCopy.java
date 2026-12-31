@@ -56,7 +56,7 @@ public final class GameCopy {
     // procs: none (checked above); history, log, logMsgs, logMark, rolls, chainHeads: left empty (a record, not state the rules read)
     g.board.copyFieldWorks(s.board);
     if (s.marks.containsKey("RAFT_DOWN")) g.board.copyMap(s.board);   // WO02: the raft bridge destroyed (SCEN_1117)
-    g.active = s.active; g.turn = s.turn; g.phase = s.phase; g.winner = s.winner;
+    g.combatNo = s.combatNo; g.active = s.active; g.turn = s.turn; g.phase = s.phase; g.winner = s.winner;
     g.lastTurn = s.lastTurn; g.turnStartRec = s.turnStartRec; g.catchUp = s.catchUp; g.overAtStart = s.overAtStart; g.overStartGain = s.overStartGain; g.catchUpLocked.clear(); g.catchUpLocked.addAll(s.catchUpLocked);
     g.played = s.played; g.playedDiscarded = s.playedDiscarded; g.tcAutoDetach = s.tcAutoDetach; g.effective = s.effective; g.command = s.command; g.forceMarchFlank = s.forceMarchFlank;
     g.decision = copy(s.decision); g.overrides = s.overrides; g.manual.clear(); g.manual.addAll(s.manual); g.supervised.clear(); g.supervised.addAll(s.supervised); g.manualCards = s.manualCards; g.overrideHold = s.overrideHold;
