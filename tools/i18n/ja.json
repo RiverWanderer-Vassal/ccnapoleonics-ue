@@ -5150,5 +5150,8 @@
  "ui.manifest.SET_ASIDE": "脇に置いた",
  "ui.manifest.DISCARDED": "捨て札",
  "ui.manifest.HIDDEN": "非公開",
- "ui.manifest.OTHER": "その他"
+ "ui.manifest.OTHER": "その他",
+ "ui.terrainRule.playsAs": "{0}として扱う",
+ "ui.terrainRule.playsAsChanged": "{0}として扱う（この戦闘で変更）",
+ "ui.terrainRule.thisBattle": "この戦闘のみ"
 }

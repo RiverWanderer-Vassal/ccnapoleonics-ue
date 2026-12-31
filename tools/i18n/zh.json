@@ -5150,5 +5150,8 @@
  "ui.manifest.SET_ASIDE": "已搁置",
  "ui.manifest.DISCARDED": "已弃",
  "ui.manifest.HIDDEN": "未公开",
- "ui.manifest.OTHER": "其他位置"
+ "ui.manifest.OTHER": "其他位置",
+ "ui.terrainRule.playsAs": "视为{0}",
+ "ui.terrainRule.playsAsChanged": "视为{0}，本场战斗中有改动",
+ "ui.terrainRule.thisBattle": "本场战斗中"
 }

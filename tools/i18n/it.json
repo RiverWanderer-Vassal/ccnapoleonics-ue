@@ -5150,5 +5150,8 @@
  "ui.manifest.SET_ASIDE": "Messa da parte",
  "ui.manifest.DISCARDED": "Scartata",
  "ui.manifest.HIDDEN": "Nascosta",
- "ui.manifest.OTHER": "Altrove"
+ "ui.manifest.OTHER": "Altrove",
+ "ui.terrainRule.playsAs": "Si gioca come {0}",
+ "ui.terrainRule.playsAsChanged": "Si gioca come {0}, modificato in questa battaglia",
+ "ui.terrainRule.thisBattle": "In questa battaglia"
 }

@@ -6117,7 +6117,8 @@ public final class BoardCanvas extends JComponent {
     String place = full ? I18n.describe(gm, at) : feat == null ? null
         : lbl != null && (lbl.startsWith("British Objective") || lbl.startsWith("French Objective")) ? I18n.place(gm, at) : I18n.text().scenarioText(gm, "label." + at, feat);
     // the name stays off the top when it is printed under the terrain tile (Mark, 4 Nov 2026)
-    boolean head = place != null && !place.isEmpty() && (full || hoverTile(at) == null || hoverPlace(at) == null);
+    boolean head = place != null && !place.isEmpty() && (full || hoverTile(at) == null || hoverPlace(at) == null)
+        && (full || Game.alphaRules || gm.scenario.ruleNamed(at, lbl) == null);   // a name the special rule gives heads the terrain band instead (core TerrainByRule)
     if (head) sb.append("<b>").append(Character.toUpperCase(place.charAt(0))).append(place.substring(1)).append("</b>");
     if (full && gm.board.flanks(at, Side.BOTTOM).size() > 1) sb.append("<br>").append(I18n.t("ui.board.hover.boundary"));
     Piece u = gm.unitAt(at), l = gm.leaderAt(at);

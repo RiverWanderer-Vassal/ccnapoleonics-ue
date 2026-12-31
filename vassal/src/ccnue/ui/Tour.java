@@ -889,7 +889,7 @@ public final class Tour {
     Set<Terrain> lit = EnumSet.noneOf(Terrain.class); for (String x : spec.substring(6).split(",")) lit.add(Terrain.valueOf(x));
     Object[][] kinds = {
       { Terrain.RIVER, "ui.tour.water.river" },
-      { Terrain.FORDABLE_RIVER, sc.streamsFree ? "ui.tour.water.fordableFree" : sc.streamsNoReduction ? "ui.tour.water.fordableNoRed" : "ui.tour.water.fordable" },
+      { Terrain.FORDABLE_RIVER, sc.streamsFree || sc.streamsNoStop ? "ui.tour.water.fordableFree" : sc.streamsNoReduction ? "ui.tour.water.fordableNoRed" : "ui.tour.water.fordable" },
       { Terrain.BRIDGE, "ui.tour.water.bridge" },
       { Terrain.FORD, sc.fords.equals("free") ? "ui.tour.water.fordFree" : "ui.tour.water.ford" },
       { Terrain.LAKE, "ui.tour.water.lake" } };

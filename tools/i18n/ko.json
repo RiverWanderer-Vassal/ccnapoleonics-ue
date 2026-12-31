@@ -5150,5 +5150,8 @@
  "ui.manifest.SET_ASIDE": "따로 둔 카드",
  "ui.manifest.DISCARDED": "버림",
  "ui.manifest.HIDDEN": "비공개",
- "ui.manifest.OTHER": "기타"
+ "ui.manifest.OTHER": "기타",
+ "ui.terrainRule.playsAs": "{0}(으)로 취급",
+ "ui.terrainRule.playsAsChanged": "{0}(으)로 취급, 이 전투에서 변경",
+ "ui.terrainRule.thisBattle": "이 전투에서"
 }
