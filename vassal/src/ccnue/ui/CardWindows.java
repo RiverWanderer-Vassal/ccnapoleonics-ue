@@ -106,10 +106,18 @@ public final class CardWindows extends JComponent {
     // Command cards
     Map<String, Integer> tot = new LinkedHashMap<>(); Map<String, Map<String, Object[]>> pl = new LinkedHashMap<>();
     for (Card c : Card.values()) { int n = c.countIn(g.deckName()); if (n > 0) tot.merge(I18n.card(c), n, Integer::sum); }
+    // only what this viewer sees face up on the screen (Mark, 31 Dec 2026: "it is absolutely essential that manifest
+    // feature does not reveal any information to a player or observer that is not known to them"): the hand window's and
+    // square track's own rules (handShown, faceUp, po3Known, maySeeSquareCard, tacFaceUp, myTacticians), so team play,
+    // Grand Battle corps, the CDG and Power of Three solo systems, hidden hands in solo and pass and play list here exactly
+    // the faces the screen shows, and an observer sees no hand at all
     for (Side s : sides) if (gp.mayShowHand(s)) {
       String hand = I18n.t("ui.v4tb.mfPlaceHand", I18n.side(g, s)), sq = I18n.t("ui.v4tb.mfPlaceSquare", I18n.side(g, s));
-      for (Card c : g.hand(s)) add(pl, I18n.card(c), HAND, hand, 1);
-      for (Card c : g.squareTrack(s)) if (c != null) add(pl, I18n.card(c), ASIDE, sq, 1);
+      List<Card> h = gp.handShown(g, s);
+      for (int k = 0; k < h.size(); k++) { Card c = h.get(k); if (c != null && (gp.faceUp(s, c) || gp.po3Known(s, k))) add(pl, I18n.card(c), HAND, hand, 1); }
+      Card[] tr = g.squareTrack(s);
+      boolean oneScreenBoth = gp.c.canAct(Side.TOP) && gp.c.canAct(Side.BOTTOM);   // solo: a hidden hand's Square Track is hidden too
+      for (int i = 0; i < tr.length; i++) if (tr[i] != null && gp.maySeeSquareCard(g, s, i) && (!oneScreenBoth || gp.faceUp(s, null))) add(pl, I18n.card(tr[i]), ASIDE, sq, 1);
     }
     for (Card c : g.inPlay()) add(pl, I18n.card(c), PLAY, null, 1);
     for (Card c : g.rack()) add(pl, I18n.card(c), ASIDE, I18n.t("ui.v4tb.mfPlaceRack"), 1);
@@ -119,7 +127,7 @@ public final class CardWindows extends JComponent {
     if (g.gmtDeck()) {
       Map<String, Integer> tt = new LinkedHashMap<>(); Map<String, Map<String, Object[]>> tp = new LinkedHashMap<>();
       for (Tactician t : Tactician.values()) if (t.count > 0) tt.merge(I18n.t("tac." + t.name()), t.count, Integer::sum);
-      for (Side s : sides) if (gp.mayShowHand(s)) { String hand = I18n.t("ui.v4tb.mfPlaceHand", I18n.side(g, s)); for (Tactician t : g.tacticianHand(s)) add(tp, I18n.t("tac." + t.name()), HAND, hand, 1); }
+      for (Side s : sides) if (gp.mayShowHand(s) && gp.tacFaceUp(s)) { String hand = I18n.t("ui.v4tb.mfPlaceHand", I18n.side(g, s)); for (Tactician t : gp.myTacticians(g, s)) if (t != null) add(tp, I18n.t("tac." + t.name()), HAND, hand, 1); }
       for (Tactician t : g.tacticianDiscard()) add(tp, I18n.t("tac." + t.name()), DISC, null, 1);
       out.add(new ccue.ui.CardManifest.Deck(I18n.t("ui.v4tb.mfDeckTactician"), rows(tt, tp)));
     }
