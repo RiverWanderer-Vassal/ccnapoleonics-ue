@@ -57,6 +57,10 @@ public final class ViewOptions {
      *  play passes to the other side, and only the side whose player pressed has its cards drawn. Off: solo as before. */
     PASS_AND_PLAY("Pass and play: hide each side's cards until its player takes the computer (two people, both sides, one computer)", false),
     SOLO_AUTO_DISCARD("Solo and against the computer: auto discard (each Command card played is held a moment, then goes to the In Play area by itself, in the order played; no click)", true),
+    /** Reactions asked only when there is a real choice (core v0.202.2, Mark 31 Dec 2026: "just follow the memoir 44
+     *  pattern"): on, a reaction pause is answered "Stand and fight" at once on this screen when this player holds no card
+     *  that could answer it. Also a tick on the reaction prompt. Not in the 12 Days alpha (locked there). */
+    REACT_ONLY_HELD("Only ask when I hold a reaction card", false),
     SOLO_RANDOM_FIRST_STRIKE("Solo: the side not on turn plays First Strike at random (card-driven solo)", false),
     AI_WHY("Computer opponent: say in the chat why it made each choice (in English)", false),
     /** The pointer's flashes in a game's log (Pointer.java; Mark, 17 Nov 2026: shown by default when stepping through a log). */
@@ -169,7 +173,7 @@ public final class ViewOptions {
   }
   /** AUTO_LOG is no longer a choice: every game is logged (Mark, 5 Nov 2026); kept for -Dccnue.AUTO_LOG in tests. */
   /** Options about the game rather than the display (Preferences › Game set-up; in the game, More... › Game options). */
-  public static final Set<Opt> GAME = EnumSet.of(Opt.QUICK_START, Opt.SOLO_SHOW_HANDS, Opt.PASS_AND_PLAY, Opt.SOLO_AUTO_DISCARD, Opt.SOLO_RANDOM_FIRST_STRIKE, Opt.AI_WHY, Opt.LOG_POINTERS, Opt.TEST_REPORTS,
+  public static final Set<Opt> GAME = EnumSet.of(Opt.QUICK_START, Opt.SOLO_SHOW_HANDS, Opt.PASS_AND_PLAY, Opt.SOLO_AUTO_DISCARD, Opt.REACT_ONLY_HELD, Opt.SOLO_RANDOM_FIRST_STRIKE, Opt.AI_WHY, Opt.LOG_POINTERS, Opt.TEST_REPORTS,
       Opt.MATCH_BY_BLOCKS, Opt.MATCH_BY_LUCK, Opt.MATCH_BY_OBJECTIVES, Opt.MATCH_BY_LEADERS, Opt.MATCH_BY_GUARD);
   /** Manual's own options (#282): Preferences › Manual, and More… › Manual in the game; never in the game record. */
   public static final Set<Opt> MANUAL = EnumSet.of(Opt.CLICK_O_MATIC, Opt.MANUAL_HINTS, Opt.MANUAL_HOVER, Opt.MANUAL_CORRECTION);
