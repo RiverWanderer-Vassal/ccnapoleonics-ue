@@ -1,4 +1,12 @@
 Next build - Offer a battle to v4 players
+* Tour buttons stay where they are (Mark, 31 Dec 2026: "fix ccn buttons to (core) standard now used by the rest")
+- On every tour page Back, Next and End tour (or Start game) keep their places: Back is greyed on the first page and
+  Next on the last, instead of the others sliding along. The Classic Vassal look too, its buttons now at the end of the
+  strip.
+
+* Tools › Make a Game Report… (Mark, 31 Dec 2026: "in main ccn but not 12 days")
+- The full module's Tools menu has Make a Game Report…, as the other UE modules do. Not in the 12 Days build.
+
 * Hands sort as in every UE game (Mark, 31 Dec 2026)
 - With "Sort the hand" on, cards that order more than one section, and cards for no one section, now follow the single
   sections in alphabetical order, as the other UE modules do, no longer by the number of units they order.

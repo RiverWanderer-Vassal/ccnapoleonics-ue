@@ -1,2 +1,0 @@
-# Standards Napoleonics does without, each with Mark's own words (cc-ue-core docs/standards-register.md).
-tools.gameReport.core | Napoleonics has no Tools › Make a Game Report… item | Mark, 31 Dec 2026: "4 no"

@@ -1635,6 +1635,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         JMenuItem v4log = new JMenuItem(I18n.t("ui.v4log.menu")); v4log.setToolTipText(Tip.wrap(I18n.t("ui.v4log.tip"))); v4log.addActionListener(e -> V4Launch.choose(CCNUEModule.this, GameModule.getGameModule().getPlayerWindow())); mine.add(v4log); }   // (watching a v4 room: Join's "Legacy (v4)" tab, Mark 8 Dec 2026)
       ccue.vassal.ModuleMenus.Tools tl = new ccue.vassal.ModuleMenus.Tools();   // core: after Vassal's line, its unused entries hidden
       for (JMenuItem it : mine) tl.add(it);
+      // Make a Game Report… in core's words, in the full build only (Mark, 31 Dec 2026: "Implement the game report item
+      // in main ccn but not 12 days")
+      if (!alpha() && !guest()) tl.gameReport(k -> st(k), () -> showReportDialog(null));
       tl.install(tools);
       // Window: every open window by name, to bring one back from behind the board (Mark, Epic Medellín, 17 Dec 2026)
       { String help = null; try { help = VASSAL.i18n.Resources.getString("General.help"); } catch (RuntimeException e) { }
