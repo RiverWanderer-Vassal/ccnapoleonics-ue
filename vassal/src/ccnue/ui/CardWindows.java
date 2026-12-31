@@ -36,9 +36,15 @@ public final class CardWindows extends JComponent {
     Component body;
     javax.swing.Timer t;
     if (k == Kind.MANIFEST) {
-      ccue.ui.CardManifest.View mf = new ccue.ui.CardManifest.View(manifestHost(gp));
-      body = new JScrollPane(mf.tree);
-      t = new javax.swing.Timer(1000, e -> mf.refresh());
+      if (Game.alphaRules) {   // the 12 Days build keeps its manifest as it shipped
+        Manifest mf = new Manifest(gp);
+        body = new JScrollPane(mf.tree);
+        t = new javax.swing.Timer(1000, e -> mf.refresh());
+      } else {
+        ccue.ui.CardManifest.View mf = new ccue.ui.CardManifest.View(manifestHost(gp));
+        body = new JScrollPane(mf.tree);
+        t = new javax.swing.Timer(1000, e -> mf.refresh());
+      }
     } else {
       CardWindows pane = new CardWindows(gp, k);
       JScrollPane sp = new JScrollPane(pane); sp.setBorder(null); sp.getViewport().setBackground(V4_GREY);
@@ -118,6 +124,100 @@ public final class CardWindows extends JComponent {
       out.add(new ccue.ui.CardManifest.Deck(I18n.t("ui.v4tb.mfDeckTactician"), rows(tt, tp)));
     }
     return out;
+  }
+
+  // ---------------------------------------------------------------- the 12 Days build's Card Manifest (unchanged)
+  /** v4's Card Manifest (Mark, 28 Nov 2026): every card of the game by deck and by name, with how many copies; a card's
+   *  twisty opens where its copies are as this player sees them: in a hand he may see, played, on a Square Track he may
+   *  see, on the Courier Rack, discarded, or hidden (the deck, the opponent's hand or Square Track). */
+  static final class Manifest {
+    final GamePanel gp; final javax.swing.tree.DefaultMutableTreeNode root = new javax.swing.tree.DefaultMutableTreeNode();
+    final javax.swing.tree.DefaultTreeModel model = new javax.swing.tree.DefaultTreeModel(root);
+    final JTree tree = new JTree(model); String shown = "";
+    Manifest(GamePanel gp) {
+      this.gp = gp; tree.setRootVisible(false); tree.setShowsRootHandles(true);
+      javax.swing.tree.DefaultTreeCellRenderer r = new javax.swing.tree.DefaultTreeCellRenderer();
+      r.setLeafIcon(null); r.setOpenIcon(null); r.setClosedIcon(null); tree.setCellRenderer(r);
+      tree.setFont(tree.getFont().deriveFont(13f)); tree.setRowHeight(0);
+      refresh();
+    }
+    /** Each deck: {title, [card name, total, [status lines]]…}; rebuilt only when something changed, open twisties kept. */
+    void refresh() {
+      List<Object[]> decks = build(gp);
+      String sig = Arrays.deepToString(decks.toArray());
+      if (sig.equals(shown)) return;
+      Set<String> openRows = new HashSet<>();
+      for (int i = 0; i < tree.getRowCount(); i++) if (tree.isExpanded(i)) openRows.add(key(tree.getPathForRow(i)));
+      boolean first = shown.isEmpty(); shown = sig;
+      root.removeAllChildren();
+      for (Object[] d : decks) {
+        javax.swing.tree.DefaultMutableTreeNode dn = new javax.swing.tree.DefaultMutableTreeNode(d[0]);
+        @SuppressWarnings("unchecked") List<Object[]> cs = (List<Object[]>) d[1];
+        for (Object[] c : cs) {
+          javax.swing.tree.DefaultMutableTreeNode cn = new javax.swing.tree.DefaultMutableTreeNode(c[0] + " ×" + c[1]);
+          @SuppressWarnings("unchecked") List<String> st = (List<String>) c[2];
+          for (String line : st) cn.add(new javax.swing.tree.DefaultMutableTreeNode(line));
+          dn.add(cn);
+        }
+        root.add(dn);
+      }
+      model.reload();
+      for (int i = 0; i < tree.getRowCount(); i++) {
+        javax.swing.tree.TreePath tp = tree.getPathForRow(i);
+        if ((first && tp.getPathCount() == 2) || openRows.contains(key(tp))) tree.expandRow(i);
+      }
+    }
+    static String key(javax.swing.tree.TreePath tp) {
+      StringBuilder b = new StringBuilder();
+      for (Object o : tp.getPath()) { String t = String.valueOf(o); int x = t.lastIndexOf(" ×"); b.append('/').append(x > 0 ? t.substring(0, x) : t.replaceAll(" \\(\\d+\\)$", "")); }
+      return b.toString();
+    }
+  }
+  static void count(Map<String, int[]> m, String name, int slot, int n) { m.computeIfAbsent(name, x -> new int[7])[slot] += n; }
+  /** The manifest as data. Slots: 0 hand, 1 played, 2 square, 3 rack, 4 discarded, 5 visible total, 6 total. */
+  static List<Object[]> build(GamePanel gp) {
+    List<Object[]> out = new ArrayList<>();
+    Game g = gp.c.game();
+    if (g == null) return out;
+    Side[] sides = { Side.TOP, Side.BOTTOM };
+    // Command cards
+    Map<String, int[]> m = new LinkedHashMap<>(); Map<String, Map<Side, Integer>> inHand = new HashMap<>(), onSquare = new HashMap<>();
+    int total = 0;
+    for (Card c : Card.values()) { int n = c.countIn(g.deckName()); if (n > 0) { count(m, I18n.card(c), 6, n); total += n; } }
+    for (Side s : sides) if (gp.mayShowHand(s)) {
+      for (Card c : g.hand(s)) { count(m, I18n.card(c), 0, 1); inHand.computeIfAbsent(I18n.card(c), x -> new EnumMap<>(Side.class)).merge(s, 1, Integer::sum); }
+      for (Card c : g.squareTrack(s)) if (c != null) { count(m, I18n.card(c), 2, 1); onSquare.computeIfAbsent(I18n.card(c), x -> new EnumMap<>(Side.class)).merge(s, 1, Integer::sum); }
+    }
+    for (Card c : g.inPlay()) count(m, I18n.card(c), 1, 1);
+    for (Card c : g.rack()) count(m, I18n.card(c), 3, 1);
+    for (Card c : g.discardPile()) count(m, I18n.card(c), 4, 1);
+    out.add(new Object[] { I18n.t("ui.v4tb.mfCommand", total), lines(g, m, inHand, onSquare) });
+    // Tactician cards (GMT decks)
+    if (g.gmtDeck()) {
+      Map<String, int[]> tm = new LinkedHashMap<>(); Map<String, Map<Side, Integer>> tHand = new HashMap<>();
+      int tt = 0;
+      for (Tactician t : Tactician.values()) if (t.count > 0) { count(tm, I18n.t("tac." + t.name()), 6, t.count); tt += t.count; }
+      for (Side s : sides) if (gp.mayShowHand(s)) for (Tactician t : g.tacticianHand(s)) { String n = I18n.t("tac." + t.name()); count(tm, n, 0, 1); tHand.computeIfAbsent(n, x -> new EnumMap<>(Side.class)).merge(s, 1, Integer::sum); }
+      for (Tactician t : g.tacticianDiscard()) count(tm, I18n.t("tac." + t.name()), 4, 1);
+      out.add(new Object[] { I18n.t("ui.v4tb.mfTactician", tt), lines(g, tm, tHand, new HashMap<>()) });
+    }
+    return out;
+  }
+  static List<Object[]> lines(Game g, Map<String, int[]> m, Map<String, Map<Side, Integer>> inHand, Map<String, Map<Side, Integer>> onSquare) {
+    List<Object[]> l = new ArrayList<>();
+    List<String> names = new ArrayList<>(m.keySet()); Collections.sort(names, java.text.Collator.getInstance());
+    for (String n : names) {
+      int[] v = m.get(n); List<String> st = new ArrayList<>();
+      for (Map.Entry<Side, Integer> e : inHand.getOrDefault(n, Collections.emptyMap()).entrySet()) st.add(I18n.t("ui.v4tb.mfHand", I18n.side(g, e.getKey()), e.getValue()));
+      if (v[1] > 0) st.add(I18n.t("ui.v4tb.mfPlayed", v[1]));
+      for (Map.Entry<Side, Integer> e : onSquare.getOrDefault(n, Collections.emptyMap()).entrySet()) st.add(I18n.t("ui.v4tb.mfSquare", I18n.side(g, e.getKey()), e.getValue()));
+      if (v[3] > 0) st.add(I18n.t("ui.v4tb.mfRack", v[3]));
+      if (v[4] > 0) st.add(I18n.t("ui.v4tb.mfDiscard", v[4]));
+      int seen = v[0] + v[1] + v[2] + v[3] + v[4], hidden = Math.max(0, v[6] - seen);
+      if (hidden > 0) st.add(I18n.t("ui.v4tb.mfHidden", hidden));
+      l.add(new Object[] { n, Math.max(v[6], seen), st });
+    }
+    return l;
   }
 
   // ---------------------------------------------------------------- Card Piles & Square Boards, Courier Rack
