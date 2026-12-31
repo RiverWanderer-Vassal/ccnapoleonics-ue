@@ -5150,5 +5150,8 @@
  "ui.manifest.SET_ASIDE": "Lagt til side",
  "ui.manifest.DISCARDED": "Kasseret",
  "ui.manifest.HIDDEN": "Skjult",
- "ui.manifest.OTHER": "Andetsteds"
+ "ui.manifest.OTHER": "Andetsteds",
+ "ui.terrainRule.playsAs": "Spilles som {0}",
+ "ui.terrainRule.playsAsChanged": "Spilles som {0}, ændret i dette slag",
+ "ui.terrainRule.thisBattle": "I dette slag"
 }

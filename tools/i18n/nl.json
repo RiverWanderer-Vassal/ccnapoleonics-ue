@@ -5150,5 +5150,8 @@
  "ui.manifest.SET_ASIDE": "Apart gelegd",
  "ui.manifest.DISCARDED": "Afgelegd",
  "ui.manifest.HIDDEN": "Verborgen",
- "ui.manifest.OTHER": "Elders"
+ "ui.manifest.OTHER": "Elders",
+ "ui.terrainRule.playsAs": "Telt als {0}",
+ "ui.terrainRule.playsAsChanged": "Telt als {0}, gewijzigd in deze slag",
+ "ui.terrainRule.thisBattle": "In deze slag"
 }

@@ -189,6 +189,7 @@ public final class MiniAid {
     r = r.clone();
     if (tr == Terrain.FORD && gm.scenario.fords.equals("free")) r[1] = "free";
     if (tr == Terrain.FORDABLE_RIVER && gm.scenario.streamsFree) { r[1] = "free"; r[2] = r[3] = r[4] = "0"; }
+    if (tr == Terrain.FORDABLE_RIVER && gm.scenario.streamsNoStop) r[1] = "free";   // SCEN_1231: movement only
     String waterNote = "";
     Scenario.WaterRule wr = gm.scenario.waterRules.get(h);
     if (wr != null) {   // a watercourse with its own rules (GX01): the fordable river's line, for the arms it applies to
@@ -211,8 +212,16 @@ public final class MiniAid {
     boolean fwAcross = fw && !fwKeeps;
     String inText = I18n.language().equals("en") ? tname.toLowerCase(Locale.ROOT) : tname;   // "the hill's own effects"
     String title = fw ? I18n.t("ui.pieces.fwOn", tname, I18n.t("ui.pieces.fwSided", gm.board.fieldWorks(h).size())) : tname;
+    // terrain a special rule changes (core TerrainByRule, Mark, 31 Dec 2026): named by the rule, its name with "Plays as
+    // <tile>"; an effect the rule changes, "In this battle" (the full build; the 12 Days build as it was)
+    String ruleNote = null;
+    if (!Game.alphaRules && !fw) {
+      String lbl = gm.board.label(h), named = gm.scenario.ruleNamed(h, lbl);
+      ccue.ui.TerrainByRule.Shown sh = ccue.ui.TerrainByRule.of(tname, named == null ? null : I18n.text().scenarioText(gm, "label." + h, named), gm.scenario.ruleChanged(h, tr), (k, a) -> I18n.t(k, a));
+      title = sh.title; ruleNote = sh.note;
+    }
     StringBuilder sb = new StringBuilder("<table cellspacing=1 cellpadding=2 border=0><tr><td bgcolor='#f5cf96' nowrap><b>")
-      .append(title).append("</b></td><td><font>")
+      .append(title).append("</b>").append(ruleNote == null ? "" : "<br><font size=2><i>" + ruleNote + "</i></font>").append("</td><td><font>")
       .append(r[1].equals("none") || r[1].equals("free") ? I18n.t("ui.board.aid.colMove") + ": " : "")
       .append(I18n.t("aid.terrain.mv." + r[1]).replaceAll("[¹²³⁴⁵⁶⁷⁸]", "").trim()).append(waterNote)
       .append(fwAcross ? "; " + I18n.t("ui.aid.fwMoveAcross") : fwKeeps ? "; " + I18n.t("ui.aid.fwMoveOut") : "").append("</font></td></tr></table>");

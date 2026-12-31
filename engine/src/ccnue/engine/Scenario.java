@@ -245,6 +245,25 @@ public final class Scenario {
   /** breach: HEX DIRS (NC03 Saragossa, "the six breaches"): a unit on the hex has no terrain or Field Works benefit
    *  against a battle through these hexsides; the hex is open ground on that side. */
   public final Map<Hex, List<String>> breaches = new LinkedHashMap<>();
+  /** The special rule's own name for the terrain on h, when a rule gives it one ("The Fortress of Almeida is treated as a
+   *  town"): the hex's place name, when a rule says that place "is treated as" or "is played as" another terrain; else null
+   *  (core TerrainByRule, "named by the rule"; B006, BH05, M513, S108). */
+  public String ruleNamed(Hex h, String label) {
+    if (h == null || label == null || label.trim().isEmpty()) return null;
+    java.util.regex.Pattern p = java.util.regex.Pattern.compile("(?i)\\b(the\\s+)?" + java.util.regex.Pattern.quote(label.trim()) + "\\s+is\\s+(treated|played)\\s+as\\b");
+    for (String r : specialRules) if (p.matcher(r).find()) return label.trim();
+    return null;
+  }
+  /** Does a special rule change what the terrain on h does in this battle, beyond the tile it is laid as (core
+   *  TerrainByRule, "effect changed": the hover marks it "In this battle")? */
+  public boolean ruleChanged(Hex h, Board.Terrain tile) {
+    if (h == null) return false;
+    WaterRule w = waterRules.get(h);
+    if (w != null && !(w.stop.size() == 3 && w.battle.size() == 3 && w.impassable.isEmpty() && w.out.isEmpty() && !w.meleeOnly && !w.breakCharge && !w.breakBayonet && !w.chargeOut && !w.intoAll && !w.adjOnly && !w.noLos)) return true;
+    if (w == null && tile == Board.Terrain.FORDABLE_RIVER && (streamsFree || streamsNoStop || streamsNoReduction)) return true;
+    if (tile == Board.Terrain.FORD && "free".equals(fords)) return true;
+    return steepHills.contains(h) || breaches.containsKey(h) || h.equals(barricadeHex);
+  }
   /** Is th breached on the side toward ah (the hexside an attack from ah comes through)? */
   public boolean breached(Hex th, Hex ah) {
     List<String> d = th == null || ah == null ? null : breaches.get(th);
@@ -265,6 +284,8 @@ public final class Scenario {
   public boolean streamsFree;
   /** streams: noreduction — fords stop movement but cause no battle reduction (e.g. MM11 Jemappes). */
   public boolean streamsNoReduction;
+  /** streams: nostop (SCEN_1231): streams do not stop movement; their battle reductions stay. */
+  public boolean streamsNoStop;
   public String fords = "stop";
   /** side: ... deal=N: the Commander in Chief is dealt N cards and discards down to his hand size (GX01 French: deal 7, discard 1). */
   public final EnumMap<Side, Integer> deal = new EnumMap<>(Side.class);
@@ -1097,7 +1118,7 @@ public final class Scenario {
         case "barricade": s.barricadeHex = Board.parse(w[0]); s.barricadeSide = Side.valueOf(w[1]); break;   // barricade: HEX SIDE (EPIC22 Wavre)
         case "squaremax": s.squareMax.put(Side.valueOf(w[0]), Integer.parseInt(w[1])); break;
         case "steephill": for (String x : w) s.steepHills.add(Board.parse(x)); break;
-        case "streams": s.streamsFree = w[0].equals("free"); s.streamsNoReduction = w[0].equals("noreduction"); break;
+        case "streams": s.streamsFree = w[0].equals("free"); s.streamsNoReduction = w[0].equals("noreduction"); s.streamsNoStop = w[0].equals("nostop"); break;
         case "rivertile": {   // rivertile: hex tile-name rotation (a v5 name with a space, "tile_RiverY (right).png", is the Right Y)
           String nm = String.join(" ", Arrays.copyOfRange(w, 1, w.length - 1)).replace("tile_RiverY (right).png", "tile_RiverYRight.png");
           s.riverTiles.put(Board.parse(w[0]), new String[] { nm, w[w.length - 1] }); break;

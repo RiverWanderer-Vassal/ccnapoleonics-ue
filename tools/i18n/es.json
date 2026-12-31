@@ -5150,5 +5150,8 @@
  "ui.manifest.SET_ASIDE": "Apartada",
  "ui.manifest.DISCARDED": "Descartada",
  "ui.manifest.HIDDEN": "Oculta",
- "ui.manifest.OTHER": "En otro lugar"
+ "ui.manifest.OTHER": "En otro lugar",
+ "ui.terrainRule.playsAs": "Se juega como {0}",
+ "ui.terrainRule.playsAsChanged": "Se juega como {0}, modificado en esta batalla",
+ "ui.terrainRule.thisBattle": "En esta batalla"
 }
