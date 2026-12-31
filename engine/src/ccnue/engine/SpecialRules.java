@@ -693,6 +693,7 @@ final class SpecialRules {
       Side s = next(g);
       if (s != null) {
         List<Card> ch = firstChoices(g, s);
+        if (ch.isEmpty() && canRedraw(g, s)) { redraw(g, s); return run(g); }
         if (ch.isEmpty()) { declined.add(s); g.log("log.firstCardNone", s); return run(g); }
         Decision d = g.dec(Kind.CHOOSE_CARD, s, "prompt.firstCard", s);
         d.cards.addAll(ch);
@@ -700,6 +701,23 @@ final class SpecialRules {
       }
       reveal(g);
       return null;
+    }
+    /** The cards shown because none was allowed: out of the deck (face up with the discards) until the card is chosen. */
+    final List<Card> aside = new ArrayList<>();
+    static boolean canRedraw(Game g, Side s) { return g.option(Game.FIRST_REDRAW) && !g.hands.get(s).isEmpty() && g.deck.size() >= g.hands.get(s).size(); }
+    /** No card of the hand is allowed (FIRST_REDRAW): it is shown to both players and as many cards drawn. */
+    void redraw(Game g, Side s) {
+      List<Card> hand = g.hands.get(s), old = new ArrayList<>(hand);
+      g.log("log.firstCardRedraw", s, Msg.join(old)); g.shown();   // no undo past cards shown
+      hand.clear(); aside.addAll(old); g.discard.addAll(old);
+      for (int i = 0; i < old.size(); i++) hand.add(g.drawCard(s, old.size() - i));
+    }
+    /** The card is chosen: the cards shown are shuffled back into the deck. */
+    void putBack(Game g) {
+      if (aside.isEmpty()) return;
+      List<Card> keep = new ArrayList<>(g.discard); for (Card c : aside) keep.remove(c);   // (a card discarded at the deal stays discarded)
+      g.discard.clear(); g.discard.addAll(aside); aside.clear();
+      g.reshuffleDiscards("log.firstCardBack"); g.discard.addAll(keep);
     }
     void reveal(Game g) {
       revealed = true; g.shown();   // both first cards shown: no undo past here
@@ -718,14 +736,20 @@ final class SpecialRules {
     }
     @Override public boolean accept(Game g, Action a) {
       Side s = next(g);
+      if (!revealed && s != null && a.type == Action.Type.DECLINE && g.hh != null && canRedraw(g, s)) {   // hidden hands: only the player knows it; the cards are shown, and checked
+        g.hh.showHand(g.hands.get(s), "no card allowed for the first turn");
+        if (!firstChoices(g, s).isEmpty()) return false;
+        redraw(g, s); return true;
+      }
       if (revealed || s == null || a.type != Action.Type.CHOOSE_CARD) return false;
       Card c; try { c = Card.valueOf(a.arg(0)); } catch (RuntimeException e) { return false; }
       if (!firstChoices(g, s).contains(c)) return false;
       g.firstCard.put(s, c);
       g.log("log.firstCardChosen", s);   // not named: the other side has still to choose
+      putBack(g);
       return true;
     }
-    @Override public Game.Proc rebind(Game g) { FirstCardProc c = new FirstCardProc(); c.revealed = revealed; c.declined.addAll(declined); return c; }
+    @Override public Game.Proc rebind(Game g) { FirstCardProc c = new FirstCardProc(); c.revealed = revealed; c.declined.addAll(declined); c.aside.addAll(aside); return c; }
   }
 
   // ------------------------------------------------------------------ R204 Mohrungen: the Flanking Force (SCEN_1113)

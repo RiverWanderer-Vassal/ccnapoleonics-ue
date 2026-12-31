@@ -2728,7 +2728,7 @@ public final class GamePanel extends JPanel {
           });
           promptButtons.add(b);
         }
-        if (d.canDecline) button(I18n.t(d.msg != null && "prompt.slowStart".equals(d.msg.key) ? "ui.panel.done" : "ui.panel.gbNoOwn"), () -> act(new Action(Action.Type.DECLINE)), false);   // Grand Battles: no card of his own; BH04 slow start: Done
+        if (d.canDecline) button(I18n.t(d.msg != null && "prompt.slowStart".equals(d.msg.key) ? "ui.panel.done" : d.msg != null && "prompt.firstCardRedraw".equals(d.msg.key) ? "ui.panel.firstRedraw" : "ui.panel.gbNoOwn"), () -> act(new Action(Action.Type.DECLINE)), false);   // Grand Battles: no card of his own; BH04 slow start: Done
         break;
       default:
     }
