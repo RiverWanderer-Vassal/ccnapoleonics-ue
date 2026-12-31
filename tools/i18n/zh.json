@@ -5112,5 +5112,10 @@
  "army.Austrian.people": "奥地利军",
  "army.Prussian.people": "普鲁士军",
  "army.Allied.people": "联军",
- "army.Allies.people": "联军"
+ "army.Allies.people": "联军",
+ "ui.cardZoom.label": "悬停时放大卡牌",
+ "ui.cardZoom.AUTO": "自动",
+ "ui.cardZoom.ALWAYS": "始终",
+ "ui.cardZoom.NEVER": "从不",
+ "ui.cardZoom.tip": "自动：仅在卡牌在屏幕上太小而无法阅读时才放大。"
 }
