@@ -44,6 +44,12 @@ final class HiddenPlay {
     void waiting(String kind);
     /** Something the player must see (a window of its own). */
     void warn(String s);
+    /** The same, with a line for both players in the chat and the log. */
+    default void warn(String s, String line) { warn(s); }
+    /** This player's name, for such a line. */
+    default String me() { return ""; }
+    /** The service gives this seat only to a signed-in player: offers to sign in, then runs once this player has. */
+    default void signIn(Runnable then) { }
     void refresh();
     /** Applies an action here and sends it to everyone. */
     void act(Action a);
@@ -64,9 +70,11 @@ final class HiddenPlay {
       @Override public void waiting(String kind) { m.waitKey = kind; m.panelFlash(m.waitWords()); }
       @Override public void warn(String s) {
         m.panelFlash(s);
-        javax.swing.JOptionPane p = new javax.swing.JOptionPane("<html><body style='width:320px'>" + s.replace("&", "&amp;").replace("<", "&lt;") + "</body></html>", javax.swing.JOptionPane.WARNING_MESSAGE);
-        javax.swing.JDialog d = p.createDialog(m.holder, ccnue.ui.I18n.t("ui.browser.hiddenHands")); d.setModal(false); d.setVisible(true);
+        ccue.vassal.HandWarning.window(m.holder, ccnue.ui.I18n.t("ui.browser.hiddenHands"), s);
       }
+      @Override public void warn(String s, String line) { ccue.vassal.HandWarning.line(line); warn(s); }
+      @Override public String me() { return CCNUEModule.localName(); }
+      @Override public void signIn(Runnable then) { ccue.vassal.FairPlaySignIn.offer(m.holder, ccnue.ui.I18n::t, then, null); }
       @Override public void refresh() { if (m.panel != null) m.panel.refresh(); }
       @Override public void act(Action a) { m.actLocal(a); }
     };
@@ -84,8 +92,9 @@ final class HiddenPlay {
   private static final Map<String, String> STARTERS = new ConcurrentHashMap<>();
   /** Another game on this computer: nothing of the last one is kept. */
   private void switchTo(String game, String tac, Side me) {
-    gid = game; tgid = tac; side = me; keys.clear(); open.clear(); lastWatch = 0; watcher = new ccue.vassal.HandWatch(); published = false; claimRefused = null;
+    gid = game; tgid = tac; side = me; keys.clear(); open.clear(); unusedSeen = -1; deckTold = false; lastWatch = 0; watcher = new ccue.vassal.HandWatch(); published = false; claimRefused = null;
   }
+  private boolean seatless() { return seats.isEmpty(); }
   private boolean keyed(char pile) { for (String x : seats) if (keys.containsKey(ks(pile, x))) return true; return false; }
   private boolean allKeyed(char pile) { for (String x : asks) if (!keys.containsKey(ks(pile, x))) return false; return true; }
   /** This player's cards opened so far (and every card once published): pile+k to {card, salt}. Memory only. */
@@ -93,6 +102,23 @@ final class HiddenPlay {
   private volatile boolean published, claiming, fetching, finishing;
   /** Why the seat could not be claimed (another computer has it), or null. */
   volatile String claimRefused;
+  /** The seat is refused until this player signs in with Discord (docs/fair-play.md rule 14). */
+  private static final String SIGN_IN = "sign in";
+  /** Whether this computer was signed in when the seat was refused: a sign-in since then claims it again. */
+  private volatile boolean refusedSignedIn;
+  /** Refused for want of a sign-in: offered (once), and the seat claimed again when it is done. */
+  private void signInFirst(String game) {
+    m.flash(ccnue.ui.I18n.t("ui.hidden.signIn"));
+    m.signIn(() -> { if (game.equals(gid)) { claimRefused = null; refresh(); } });
+  }
+  /** The deals this game never used, as last seen (-1: the game has just come up), and whether the deck was found wrong. */
+  private int unusedSeen = -1; private boolean deckTold;
+  /** A card was asked for and never dealt since this was last looked at: both players see it (Mark, 31 Dec 2026; the
+   *  battle log has the line). */
+  private void unusedLook(Game g) {
+    int n = g.hiddenUnused(); boolean more = unusedSeen >= 0 && n > unusedSeen; unusedSeen = n;
+    if (more && !seatless()) SwingUtilities.invokeLater(() -> m.warn(ccnue.ui.I18n.t("ui.hidden.early")));
+  }
   private static String at(char pile, int k) { return pile + ":" + k; }
   private String gameOf(char pile) { return pile == 'T' ? tgid : gid; }
 
@@ -162,8 +188,9 @@ final class HiddenPlay {
     if (!id.equals(gid) || me != side || !Objects.equals(tid, tgid)) switchTo(id, tid, me);
     seats = Collections.unmodifiableSet(new LinkedHashSet<>(mine)); asks = Collections.unmodifiableSet(new LinkedHashSet<>(askAs));
     g.hiddenView(this::opener, me, published);
+    if (SIGN_IN.equals(claimRefused) && !refusedSignedIn && ccue.vassal.AccountIdentity.get().signedIn()) claimRefused = null;
     if (!asks.isEmpty() && !claiming && claimRefused == null && (!allKeyed('H') || (tid != null && !allKeyed('T')))) claim(g.hiddenModule(), asks);
-    watch(g);
+    unusedLook(g); watch(g);
     if (!published && g.phase() == Game.Phase.OVER && !finishing) finish();
   }
   /** This computer's card k of a pile, opened with the seat's key (or published), or null. */
@@ -203,7 +230,7 @@ final class HiddenPlay {
               HandService.Claim c = HandService.claim(game, seat, sk);
               if (!Hands.claimSigned(module, game, c.seat, c.pub, c.sig)) { refused = "the service's answer does not check out"; continue; }
               got.put(ks(pile, seat), sk); held.put(ks(pile, seat), c.held); refused = null; break;
-            } catch (ccue.vassal.DiceService.Refused e) { refused = e.status == 409 || e.status == 403 ? "taken" : e.getMessage(); }
+            } catch (ccue.vassal.DiceService.Refused e) { refused = e.signIn() ? SIGN_IN : e.status == 409 || e.status == 403 ? "taken" : e.getMessage(); }
             catch (Exception e) { refused = null; LOG.info("CCNue: hidden hands: claim not made now (" + e + ")"); break outer; }
           }
           if (refused != null) break outer;
@@ -215,7 +242,7 @@ final class HiddenPlay {
         if (!hg.equals(gid) || me != side) return;
         keys.putAll(got);
         for (Map.Entry<String, List<Hands.Slot>> e : held.entrySet()) openHeld(e.getKey().charAt(0), e.getKey().substring(2), e.getValue());
-        if (why != null) { claimRefused = why; m.flash(ccnue.ui.I18n.t("ui.hidden.claimRefused")); }
+        if (why != null) { claimRefused = why; if (SIGN_IN.equals(why)) { refusedSignedIn = ccue.vassal.AccountIdentity.get().signedIn(); signInFirst(hg); } else m.flash(ccnue.ui.I18n.t("ui.hidden.claimRefused")); }
         if (!got.isEmpty()) refresh();
       });
     }, "ccnue-hands-claim").start();
@@ -341,6 +368,20 @@ final class HiddenPlay {
   private ccue.vassal.HandWatch watcher = new ccue.vassal.HandWatch(); private long lastWatch; private int watchedAt = -1; private volatile boolean watching;
   /** At most this often, and only when the game has gone on since. */
   static long WATCH_MS = 60_000;
+  /** The deck the service deals from against the one this battle should have, worked out here from the scenario and the
+   *  start options (Mark, 31 Dec 2026): a computer that starts a game with another deck is found out by the other one. */
+  private void deckLook(char pile, String record) {
+    if (deckTold) return;
+    Game g = m.game(); Set<String> o = new TreeSet<>(startOptions(g));
+    if (ccue.vassal.HandWatch.deckMatches(record, (pile == 'T' ? HiddenHands.tacDeckOf(g.scenario, o) : HiddenHands.deckOf(g.scenario, o)))) return;
+    deckTold = true; LOG.warn("hidden hands: the registered deck is not this battle's");
+    m.warn(ccnue.ui.I18n.t("ui.hidden.deck"), ccnue.ui.I18n.t("ui.hidden.deckLine"));
+  }
+  /** The options the game was started with, as recorded. */
+  private static List<String> startOptions(Game g) {
+    for (String h : g.encodedHistory()) { Action a = Action.decode(h); if (a.args.contains("START")) { List<String> l = new ArrayList<>(a.args); l.remove("START"); return l; } }
+    return new ArrayList<>(g.options());
+  }
   /** Reads the service's record now and then, in the background, and warns this player of a card of theirs shown at another
    *  computer's asking that the game does not show, or of their hand held by another computer. */
   private void watch(Game g) {
@@ -355,12 +396,12 @@ final class HiddenPlay {
         watching = false;
         if (!hg.equals(gid) || m.game() == null || !m.game().hiddenHands()) return;
         for (Map.Entry<Character, String> e : rec.entrySet()) {
-          char pile = e.getKey(); Map<String, String> pubs = new HashMap<>();
+          char pile = e.getKey(); deckLook(pile, e.getValue()); Map<String, String> pubs = new HashMap<>();
           for (String x : mine) { Hands.SeatKey sk = have.get(ks(pile, x)); if (sk != null) pubs.put(x, sk.pub); }
           for (ccue.vassal.HandWatch.Finding f : (pile == 'T' ? tacWatcher(w) : w).check(e.getValue(), pubs, k -> m.game().hiddenWasShown(pile, k), at)) {
             LOG.warn("CCNue: hidden hands: " + f + " in game " + gameOf(pile));
-            if (f.kind == ccue.vassal.HandWatch.Kind.SEAT_TAKEN) m.warn(ccnue.ui.I18n.t("ui.hidden.seatTaken"));
-            else { String[] c = open.get(at(pile, f.k)); m.warn(ccnue.ui.I18n.t("ui.hidden.shownEarly", c == null ? "?" : pile == 'T' ? ccnue.ui.I18n.tactician(ccnue.engine.Tactician.valueOf(c[0])) : ccnue.ui.I18n.card(ccnue.engine.Card.valueOf(c[0])))); }
+            if (f.kind == ccue.vassal.HandWatch.Kind.SEAT_TAKEN) m.warn(ccnue.ui.I18n.t("ui.hidden.seatTaken"), ccnue.ui.I18n.t("ui.hidden.seatLine", m.me()));
+            else { String[] c = open.get(at(pile, f.k)); String card = c == null ? "?" : pile == 'T' ? ccnue.ui.I18n.tactician(ccnue.engine.Tactician.valueOf(c[0])) : ccnue.ui.I18n.card(ccnue.engine.Card.valueOf(c[0])); m.warn(ccnue.ui.I18n.t("ui.hidden.shownEarly", card), ccnue.ui.I18n.t("ui.hidden.shownLine", m.me(), card)); }
           }
         }
       });

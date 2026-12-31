@@ -494,6 +494,8 @@ public final class Game {
   public ccue.engine.Hands.Slot hiddenSlot(int k) { return hiddenSlot('H', k); }
   public String hiddenOwner(int k) { return hiddenOwner('H', k); }
   public int hiddenLastDeal() { return hiddenLastDeal('H'); }
+  /** Hidden hands: the deals asked for so far that this game never used (a turn taken back, or a card asked for early). */
+  public int hiddenUnused() { return hh == null ? 0 : hh.unused(); }
   /** Hidden hands: the card number of a stand-in held now, or -1. */
   public int hiddenK(Card standIn) { return hh == null ? -1 : hh.kOf(standIn); }
   /** Hidden hands: the Command cards shown so far (k to {card, salt}). */

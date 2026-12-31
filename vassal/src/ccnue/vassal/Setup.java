@@ -40,6 +40,12 @@ final class Setup implements CCNUEModule.SetupHook {
    */
   @Override public void beginGame(Game g, Set<String> options, boolean tryService) {
     boolean sides = m.mySide() != null;
+    // two players: both sign in with Discord (Mark, 31 Dec 2026: "make it mandatory", solo aside), in the 12 Days as everywhere
+    if (sides && !options.contains(ccue.vassal.FairPlaySignIn.OPTION) && options.stream().noneMatch(z -> z.startsWith("AI:"))) {
+      final boolean service = tryService; final Set<String> asked = options, o = new TreeSet<>(options); o.add(ccue.vassal.FairPlaySignIn.OPTION);
+      ccue.vassal.FairPlaySignIn.gate(m.holder, I18n::t, () -> beginGame(g, o, service), () -> { if (m.game == g && g.historySize() == 0) m.pendingOptions = new TreeSet<>(asked); if (m.panel != null) m.panel.refresh(); });
+      return;
+    }
     // against the computer (chooser: Opponent): recorded at the start as "AI:<its side>:<level>:<module version>"; its
     // dice are rolled here (Mark, 6 Nov 2026: no Fair Play service for a game against the computer)
     String lvl = null; for (String o : options) if (o.equals("AI:STANDARD") || o.equals("AI:STRONGER") || o.equals("AI:BERNABOT")) lvl = o.substring(3);
@@ -59,13 +65,14 @@ final class Setup implements CCNUEModule.SetupHook {
       // the scenario only, never the player's name (privacy notice, cc-ue-core docs/privacy.md, #488)
       String label = CCNUEModule.serviceLabel(g, m.scenarioName);
       CCNUEModule.fairPlayStarted();
+      final boolean solo = !sides || lvl != null;
       final boolean hide = HiddenPlay.wanted(g.scenario, o, sides && lvl == null);   // hidden hands (Mark, 22 Nov 2026): on with the service's dice, never against the computer
       final Set<String> cardSeats = new java.util.LinkedHashSet<>(), askSeats = new java.util.LinkedHashSet<>();   // this computer's seats in the new game: claimed before it is dealt
       if (hide) { Game probe = ccnue.engine.HiddenHands.probeOf(g.scenario, o); cardSeats.addAll(m.handSeats(probe)); askSeats.addAll(m.askSeats(probe)); }
       final java.util.Map<String, ccue.engine.Hands.SeatKey> handKeys = new java.util.HashMap<>();
       new Thread(() -> {
         String gid = null, tac = null; Exception err = null; boolean hidden = false;
-        try { gid = DiceService.newGame(label); } catch (Exception e) { err = e; }
+        try { gid = DiceService.newGame(label, solo); } catch (Exception e) { err = e; }
         if (gid != null && hide) {   // the service deals the cards: registered with the decks and both seats
           Set<String> ho = new TreeSet<>(o); ho.add("DICE:" + gid); ho.add(ccnue.engine.HiddenHands.OPTION);
           try { tac = HiddenPlay.register(gid, g.scenario, ho, label); handKeys.putAll(m.hidden.claimNew(gid, tac == null ? null : tac.substring(ccnue.engine.HiddenHands.TAC_OPTION.length() + 1), askSeats)); hidden = true; } catch (Exception e) { LOG.info("CCNue: hidden hands not used (" + e + ")"); }

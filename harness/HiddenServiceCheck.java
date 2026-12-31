@@ -13,7 +13,7 @@ import javax.swing.SwingUtilities;
 
 /**
  * Hidden hands with the module's own part ({@link HiddenPlay}) on two computers and the real service (fairplay-service
- * on its local dev server, with a high ROLL_LIMITER): seats claimed before the start, the opening, draws, reveals and
+ * on its local dev server, with a high ROLL_LIMITER and --var REQUIRE_SIGNIN:Waterloo200, as nobody signs in here): seats claimed before the start, the opening, draws, reveals and
  * reshuffles through the service, a finished game published, and the watch's warning when the opponent has a card shown
  * that no rule called for. No Vassal and no art needed.
  *   java -Dccue.diceUrl=http://127.0.0.1:8787 -Dccue.diceKey=KEY -cp "build/mod:out:$V/*" ccnue.vassal.HiddenServiceCheck [steps] [scenario codes, comma] [options, comma]
@@ -139,6 +139,16 @@ public final class HiddenServiceCheck {
       for (int i = 0; i < 4; i++) { Thread.sleep(25); edt(A::refresh); }
     }
     check(A.warned.size() == 1 && B.warned.isEmpty(), sc.code + ": the player is warned of the card shown " + A.warned);
+    // a player asks for their next card early (a changed module could): the real draw then leaves a gap, and both are told
+    int had = A.warned.size(); String line = A.game.hiddenLastDeal() == 1 ? "1" : "1-" + A.game.hiddenLastDeal();
+    Decision d0 = A.game.decision(); boolean top = d0.side == Side.TOP; Client asker = top ? A : B;
+    HandService.deal(gid, Fair.actionHash("another place"), Fair.actionHash("EARLY"), top ? "TOP" : "BOTTOM", 1, line, "", HandService.Caller.seat(top ? "TOP" : "BOTTOM", Hands.seatKey(asker.id.secret(Hands.VERSION), Fair.SERVICE_MODULE, gid)));
+    for (int j = 0; j < 400 && (A.warned.size() == had || B.warned.isEmpty()); j++) {
+      Decision d = A.game.decision(); Client me = d.side == Side.TOP ? A : B; if (A.game.phase() == Game.Phase.OVER) break;
+      edt(() -> { Action x = me.game.hiddenOnlyChoice(); if (x == null) x = RandomPlayer.choose(me.game, r); if (x.type != Action.Type.CONCEDE && x.type != Action.Type.OVERRIDE) me.act(x); }); settle(me);
+      edt(A::refresh); edt(B::refresh); edt(() -> { });
+    }
+    check(A.warned.size() == had + 1 && B.warned.size() == 1, sc.code + ": both players are told of a card asked for early " + A.warned + B.warned);
   }
   static boolean known(Game g, Side s, Card c) { return g.hand(s).contains(c) && !c.isHidden() && g.hiddenShown().values().stream().anyMatch(x -> x[0].equals(c.name())); }
 }

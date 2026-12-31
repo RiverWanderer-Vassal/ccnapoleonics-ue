@@ -43,6 +43,13 @@ public final class HiddenOnlineCheck {
     try { run(vmod, port, code, opts, stop, resume, host); } catch (Throwable t) { t.printStackTrace(log); fails++; }
     log.println(fails == 0 ? "ALL OK" : "FAILURES " + fails); Thread.sleep(500); Runtime.getRuntime().halt(fails == 0 ? 0 : 1);
   }
+  /** Signed in with Discord, the service's stand-in for it (-Ddiscord=its code), as if in the browser. */
+  static void signIn() throws Exception {
+    String url = ccue.vassal.DiceService.url, state = ccue.vassal.RoomLink.Notes.linkUrl(url, ServerPlay.playerSecret()).replaceAll(".*[?&]state=([0-9a-f]+).*", "$1");
+    int sc = java.net.http.HttpClient.newHttpClient().send(java.net.http.HttpRequest.newBuilder(java.net.URI.create(url + "/discord/callback?code=" + System.getProperty("discord") + "&state=" + state)).build(), java.net.http.HttpResponse.BodyHandlers.ofString()).statusCode();
+    ccue.vassal.AccountIdentity.get().refresh(url);
+    check(sc == 200 && ccue.vassal.RoomLink.Notes.me(url, ServerPlay.playerSecret()).linked && ccue.vassal.AccountIdentity.get().signedIn(), "signed in with Discord");
+  }
   static void run(String vmod, int port, String code, Set<String> opts, int stop, boolean resume, boolean host) throws Exception {
     OnlineCheck.log = log; OnlineCheck.who = role; OnlineCheck.dialogs();
     new Thread(() -> { try { VASSAL.launch.Player.main(new String[] { "--load", vmod }); } catch (Throwable t) { t.printStackTrace(log); } }).start();
@@ -53,6 +60,7 @@ public final class HiddenOnlineCheck {
       Properties p = new Properties(); p.setProperty("type", "private"); p.setProperty("nodeHost", "localhost"); p.setProperty("nodePort", String.valueOf(port));
       VASSAL.chat.ServerAddressBook.getInstance().setCurrentServer(p); });
     File save = new File(out, role + ".vsav");
+    boolean late = Boolean.getBoolean("late"); if (System.getProperty("discord") != null && !late && !Boolean.getBoolean("mail")) signIn();   // -Dlate=true: only once refused
     if (Boolean.getBoolean("mail")) { mail(gm, m, code, opts, host); return; }
     if (host) {
       if (resume) { SwingUtilities.invokeAndWait(() -> gm.getGameState().loadGameInBackground(save)); for (int i = 0; i < 240 && (m.game == null || m.game.historySize() == 0); i++) Thread.sleep(250); }
@@ -66,7 +74,11 @@ public final class HiddenOnlineCheck {
       SwingUtilities.invokeAndWait(() -> OnlineTable.host(m.holder, m.game.scenario.name, () -> { }));
       for (int i = 0; i < 360 && !on((resume ? "again-" : "") + "seated"); i++) { Thread.sleep(500); if (i % 20 == 19) log.println("waiting: connected " + OnlineTable.server().isConnected() + ", room " + OnlineTable.hostedRoom()); }
       Thread.sleep(2500);
-      if (!resume) SwingUtilities.invokeAndWait(() -> { if (m.canStartGame()) m.startGame(); });
+      if (!resume) SwingUtilities.invokeLater(() -> { if (m.canStartGame()) m.startGame(); });
+      if (!resume && late) {   // not signed in: the game does not start (the harness closes the offer), then it does
+        Thread.sleep(6000); check(m.game.historySize() == 0 && !ccue.vassal.AccountIdentity.get().signedIn(), "nothing starts before this player signs in"); signIn();
+        SwingUtilities.invokeLater(() -> { if (m.canStartGame()) m.startGame(); });
+      }
     } else {
       Room[] found = new Room[1];
       for (int i = 0; i < 90 && found[0] == null; i++) {
@@ -83,6 +95,9 @@ public final class HiddenOnlineCheck {
       mark((resume ? "again-" : "") + "seated");
     }
     for (int i = 0; i < 240 && (m.game == null || m.game.historySize() == 0); i++) Thread.sleep(250);
+    if (!host && !resume && late && m.game != null) {   // the joiner's hand stays shut until this player signs in too
+      for (int i = 0; i < 240 && m.game.historySize() == 0; i++) Thread.sleep(250); Thread.sleep(6000); Side w = m.mySide(); check(w != null && m.game.historySize() > 0 && m.game.hand(w).stream().allMatch(Card::isHidden), "no card is dealt to a player not signed in"); signIn(); SwingUtilities.invokeAndWait(() -> m.panel.refresh());
+    }
     check(m.game != null && m.game.hiddenHands(), "the game uses hidden hands (" + (m.game == null ? null : m.game.historySize() + " actions, my side " + m.mySide()) + ")");
     if (m.game == null || !m.game.hiddenHands()) return;
     // the bot plays this side on this computer
@@ -141,11 +156,7 @@ public final class HiddenOnlineCheck {
    */
   static void mail(GameModule gm, CCNUEModule m, String code, Set<String> opts, boolean host) throws Exception {
     boolean first = !on("room"), take = Boolean.getBoolean("take");
-    if (System.getProperty("discord") != null) {   // signed in (the service's stand-in Discord): with -Dtake=true, the same player on another computer
-      String url = ccue.vassal.DiceService.url, state = ccue.vassal.RoomLink.Notes.linkUrl(url, ServerPlay.playerSecret()).replaceAll(".*[?&]state=([0-9a-f]+).*", "$1");
-      int sc = java.net.http.HttpClient.newHttpClient().send(java.net.http.HttpRequest.newBuilder(java.net.URI.create(url + "/discord/callback?code=" + System.getProperty("discord") + "&state=" + state)).build(), java.net.http.HttpResponse.BodyHandlers.ofString()).statusCode();
-      check(sc == 200 && ccue.vassal.RoomLink.Notes.me(url, ServerPlay.playerSecret()).linked, "signed in with Discord");
-    }
+    if (System.getProperty("discord") != null) signIn();   // with -Dtake=true, the same player on another computer
     if (first) {
       SwingUtilities.invokeAndWait(() -> gm.getGameState().setup(true)); OnlineCheck.idle();
       SwingUtilities.invokeAndWait(() -> { try { java.lang.reflect.Method sm = CCNUEModule.class.getDeclaredMethod("scenarios"); sm.setAccessible(true); String key = null;
