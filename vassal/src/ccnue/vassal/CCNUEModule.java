@@ -816,7 +816,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     readStyle(GameModule.getGameModule());
     if (v5Look()) { ViewOptions.legacyNames = true; ccnue.ui.GamePanel.extras = false; ccnue.ui.ScenarioBrowser.fiveTwo = true; }
     if (PUBLIC) ViewOptions.lock(OFF_PUBLIC);
-    if (alpha()) { ViewOptions.lock(java.util.EnumSet.of(ViewOptions.Opt.REACT_ONLY_HELD)); Game.alphaRules = true; }   // the 12 Days alpha keeps its skip menu and pauses
+    if (alpha()) { ViewOptions.lock(java.util.EnumSet.of(ViewOptions.Opt.REACT_ONLY_HELD)); Game.alphaRules = true; ccue.ui.ReadableButton.setMasked(false); }   // (and its greyed buttons unmasked: core v0.210.0)   // the 12 Days alpha keeps its skip menu and pauses
     ccnue.ui.GamePanel.v4Profile = STYLE == 0; ScenarioBrowser.defaultConfirmLight = STYLE == 0;
     PREFS_TAB = I18n.t("ui.prefs.tabGame"); UI_TAB = I18n.t("ui.prefs.tabUi"); SYSTEM_TAB = I18n.t("ui.prefs.tabSystem");
     GameModule gm = GameModule.getGameModule();

@@ -1376,6 +1376,7 @@ public final class ScenarioBrowser extends JPanel {
       g.dispose();
       setForeground(isEnabled() ? fg : new Color(0x6b6048));   // greyed but readable (core "Unavailable buttons readable"; Mark, 1 Dec 2026)
       super.paintComponent(g0);
+      if (!isEnabled() || ccue.ui.FrontDoor.suppressed(this)) ccue.ui.ReadableButton.mask(this, g0, 10);   // the greyed mask (core v0.210.0)
     }
   }
   static Color blend(Color a, Color b, double k) { return new Color((int) (a.getRed() * (1 - k) + b.getRed() * k), (int) (a.getGreen() * (1 - k) + b.getGreen() * k), (int) (a.getBlue() * (1 - k) + b.getBlue() * k)); }
@@ -2052,6 +2053,7 @@ public final class ScenarioBrowser extends JPanel {
         g.drawImage(im, (getWidth() - w) / 2, (getHeight() - h) / 2, w, h, null);
       } else { g.setColor(CREAM); g.setFont(getFont().deriveFont(Font.BOLD)); FontMetrics fm = g.getFontMetrics(); g.drawString("C&C.net", (getWidth() - fm.stringWidth("C&C.net")) / 2f, (getHeight() + fm.getAscent() - fm.getDescent()) / 2f); }
       g.dispose();
+      if (!isEnabled()) ccue.ui.ReadableButton.mask(this, g0, 10);   // the greyed mask (core v0.210.0)
     }
   }
   /** Blocks or figures in the preview: the player's display setting to begin with; double-click the map to switch. */
