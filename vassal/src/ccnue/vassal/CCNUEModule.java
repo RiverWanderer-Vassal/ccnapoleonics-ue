@@ -4625,6 +4625,10 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
 
   @Override public void act(Action a) {
+    // by email: nothing is played while the moves made since the last visit are still being shown, or it would land on a
+    // partly replayed game and be lost when the room's record rebuilds it (Neptune's two-copy test, 31 Dec 2026: a
+    // Concede shown as "Game over" and then gone). The replay itself goes through the room, not here. Full build only.
+    if (!alpha() && server.playingBack()) { panelFlash(I18n.t("ui.server.playBackWait")); return; }
     showAll();   // never on a position missing a step already received
     if (bridgeOut != null && bridgeWaiting && !(bridgePre && preFor(game, mySide()))) { panelFlash(I18n.t("ui.v4host.notYet")); return; }   // the v4 player still to come
     if (bridgeOut != null && bridgeHits) { panelFlash(I18n.t("ui.v4host.waitHits")); return; }   // "boardgame pace": in step with the v4 player

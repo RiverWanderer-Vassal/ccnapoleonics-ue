@@ -4500,6 +4500,7 @@
  "ui.server.playBack1": "1 zet afspelen die gedaan is sinds je deze partij voor het laatst had.",
  "ui.server.playBack": "{0} zetten afspelen die gedaan zijn sinds je deze partij voor het laatst had.",
  "ui.server.flagged": "Zet {0} van de zijde {1} haalt de regelcontrole op deze computer niet: {2}. Hij staat vastgelegd op de controlepagina van het spel.",
+ "ui.server.playBackWait": "Een moment: de zetten die gedaan zijn sinds je deze partij voor het laatst had, worden nog afgespeeld.",
  "ui.handOver.title": "Geef door aan de speler van {0}",
  "ui.handOver.line": "De speler van {0} neemt de computer over en drukt op de knop zodra de andere speler wegkijkt. Tot dan worden geen kaarten getoond.",
  "ui.handOver.show": "Toon de kaarten van {0}",

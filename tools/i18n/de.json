@@ -4500,6 +4500,7 @@
  "ui.server.playBack1": "Spiele 1 Zug ab, der seit deinem letzten Besuch in dieser Partie gemacht wurde.",
  "ui.server.playBack": "Spiele {0} Züge ab, die seit deinem letzten Besuch in dieser Partie gemacht wurden.",
  "ui.server.flagged": "Zug {0} der Seite {1} besteht die Regelprüfung auf diesem Computer nicht: {2}. Er ist auf der Prüfseite der Partie festgehalten.",
+ "ui.server.playBackWait": "Einen Moment: Die Züge seit deinem letzten Besuch in dieser Partie werden noch gezeigt.",
  "ui.handOver.title": "Weitergeben an den Spieler der Seite {0}",
  "ui.handOver.line": "Der Spieler der Seite {0} übernimmt den Computer und drückt den Knopf, sobald der andere Spieler wegschaut. Bis dahin werden keine Karten gezeigt.",
  "ui.handOver.show": "Karten der Seite {0} zeigen",

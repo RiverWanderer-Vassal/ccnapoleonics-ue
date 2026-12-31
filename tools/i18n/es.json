@@ -4500,6 +4500,7 @@
  "ui.server.playBack1": "Reproduciendo 1 jugada hecha desde la última vez que tuviste esta partida.",
  "ui.server.playBack": "Reproduciendo {0} jugadas hechas desde la última vez que tuviste esta partida.",
  "ui.server.flagged": "La jugada {0}, del bando {1}, no supera la comprobación de reglas en este ordenador: {2}. Queda registrada en la página de auditoría de la partida.",
+ "ui.server.playBackWait": "Un momento: todavía se están mostrando las jugadas hechas desde la última vez que tuviste esta partida.",
  "ui.handOver.title": "Pasa al jugador de {0}",
  "ui.handOver.line": "El jugador de {0} toma el ordenador y pulsa el botón cuando el otro jugador haya apartado la vista. Hasta entonces no se muestra ninguna carta.",
  "ui.handOver.show": "Mostrar las cartas de {0}",
