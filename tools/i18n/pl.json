@@ -5117,5 +5117,10 @@
  "ui.cardZoom.AUTO": "Automatycznie",
  "ui.cardZoom.ALWAYS": "Zawsze",
  "ui.cardZoom.NEVER": "Nigdy",
- "ui.cardZoom.tip": "Automatycznie powiększa kartę tylko wtedy, gdy jest za mała, by ją przeczytać na ekranie."
+ "ui.cardZoom.tip": "Automatycznie powiększa kartę tylko wtedy, gdy jest za mała, by ją przeczytać na ekranie.",
+ "ui.cardHint.label": "Zagrana karta: jak ją odłożyć",
+ "ui.cardHint.HOVER": "Po najechaniu",
+ "ui.cardHint.ALWAYS": "Zawsze",
+ "ui.cardHint.OFF": "Wyłączone",
+ "ui.cardHint.tip": "Notka pod zagraną kartą mówiąca, jak ją odłożyć. Po najechaniu pokazuje ją, gdy wskażesz kartę, oraz przy twoich pierwszych kartach."
 }

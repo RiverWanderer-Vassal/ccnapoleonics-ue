@@ -880,6 +880,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       if (o == ViewOptions.Opt.TOOLTIPS || o == ViewOptions.Opt.HOVER_MINIMAL || o == ViewOptions.Opt.AUTO_LOG || GAME_OPTS.contains(o) || o == ViewOptions.Opt.HISTORICAL_PORTRAITS || ViewOptions.MANUAL.contains(o)) continue;
       if (o == ViewOptions.Opt.LABELS || o == ViewOptions.Opt.V5) continue;   // with FIGURES: the Pieces choice
       if (o == ViewOptions.Opt.CARD_ZOOM) { cardZoomPref(gm); continue; }   // Enlarge cards on hover: a choice of three (core CardZoom)
+      if (o == ViewOptions.Opt.CARD_HINTS) { cardHintPref(gm); continue; }   // the put-away hint: On hover / Always / Off (core CardLanding.Hint)
       if (ViewOptions.locked(o) && o != ViewOptions.Opt.FIGURES) continue;   // not in this build (CCN 5.2)
       // 5.2: drag and drop is always on, not a preference (a saved or default "off" re-applied at each game start turned
       // it off again: Mark, 20 Nov 2026, "pressing on a unit just moves the map")
@@ -2538,7 +2539,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     show.accept("ccnue.DEFAULT_GMT_RULES", "ui.v5prefs.gmtRules");
     show.accept("ccnue." + ViewOptions.Opt.SOLO_SHOW_HANDS.name(), "ui.v5prefs.thirdPlayer");
     show.accept("ccnue." + ccue.ui.CardZoom.PREF, null);   // Enlarge cards on hover (core CardZoom), its own name
-    show.accept("ccnue." + ViewOptions.Opt.CARD_HINTS.name(), "ui.v5prefs.cardHints");
+    show.accept("ccnue." + ccue.ui.CardLanding.HINT_PREF, null);   // Played card: how to put it away (core CardLanding.Hint), its own name
     // Mouse-Click Battlefield Actions: off is v4's drag and drop (within the rules; Ctrl or Cmd to override)
     // clicks and drag and drop both, always (Mark, 20 Nov 2026: "DnD not working - is there an option I have to turn on?
     // ... pressing on a unit just moves the map"): a press on a piece that may move now drags it, elsewhere the map pans;
@@ -5349,6 +5350,27 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     Runnable ap = () -> { ccue.ui.CardZoom.set(ccue.ui.CardZoom.parse(mode.apply(cz.getValueString()))); ViewOptions.setQuiet(ViewOptions.Opt.CARD_ZOOM, ccue.ui.CardZoom.mode() != ccue.ui.CardZoom.Mode.NEVER); };
     ap.run(); prefsApply.add(ap); cz.addPropertyChangeListener(e -> ap.run());
     ccnue.ui.GamePanel.cardZoomSaver = m -> { cz.setValue(labels[Arrays.asList(modes).indexOf(m.name())]); savePrefs(); };
+  }
+  /** Played card: how to put it away: On hover (default) / Always / Off (core v0.207.0; Mark, 31 Dec 2026: "build this
+   *  way, not forgetting card zoom"). The old tick's "off" is carried over once; the count of cards seen is kept. */
+  void cardHintPref(GameModule gm) {
+    String[] modes = ccue.ui.CardLanding.HINT_MODES, labels = new String[modes.length];
+    for (int i = 0; i < modes.length; i++) labels[i] = I18n.t("ui.cardHint." + modes[i]);
+    VASSAL.configure.StringConfigurer seen = new VASSAL.configure.StringConfigurer("ccnue." + ccue.ui.CardLanding.HINT_SEEN_PREF, null, "");
+    gm.getPrefs().addOption(null, seen);
+    String old = gm.getPrefs().getStoredValue("ccnue." + ViewOptions.Opt.CARD_HINTS.name());   // the old tick, if it was ever saved
+    VASSAL.configure.StringEnumConfigurer ch = new VASSAL.configure.StringEnumConfigurer("ccnue." + ccue.ui.CardLanding.HINT_PREF, I18n.t("ui.cardHint.label"), labels);
+    boolean fresh = gm.getPrefs().getStoredValue("ccnue." + ccue.ui.CardLanding.HINT_PREF) == null;
+    String first = labels[ccue.ui.CardLanding.fromOldTick(old == null ? null : Boolean.valueOf(old)).ordinal()];
+    ch.setValue(first);
+    opt(gm, UI_TAB, ch, first);
+    if (fresh) ch.setValue(first);
+    java.util.function.Function<String, ccue.ui.CardLanding.Hint> mode = v -> { for (int i = 0; i < modes.length; i++) if (labels[i].equals(v) || modes[i].equals(v)) return ccue.ui.CardLanding.Hint.valueOf(modes[i]); return ccue.ui.CardLanding.Hint.HOVER; };
+    Runnable ap = () -> { ccue.ui.CardLanding.hint = mode.apply(ch.getValueString()); ViewOptions.setQuiet(ViewOptions.Opt.CARD_HINTS, ccue.ui.CardLanding.hint != ccue.ui.CardLanding.Hint.OFF); };
+    ap.run(); prefsApply.add(ap); ch.addPropertyChangeListener(e -> ap.run());
+    ccue.ui.CardLanding.hintSeen = () -> { try { return Integer.parseInt(seen.getValueString()); } catch (RuntimeException e) { return 0; } };
+    ccue.ui.CardLanding.hintSeenSet = n -> { seen.setValue(Integer.toString(n)); savePrefs(); };
+    ccnue.ui.GamePanel.cardHintSaver = m -> { ch.setValue(labels[m.ordinal()]); savePrefs(); };
   }
   void aiStep() {
     try { watchFirstBattle(); } catch (RuntimeException ignored) { }   // the first battles' hints (never in the bot's way)

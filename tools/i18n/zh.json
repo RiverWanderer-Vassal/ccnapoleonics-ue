@@ -5117,5 +5117,10 @@
  "ui.cardZoom.AUTO": "自动",
  "ui.cardZoom.ALWAYS": "始终",
  "ui.cardZoom.NEVER": "从不",
- "ui.cardZoom.tip": "自动：仅在卡牌在屏幕上太小而无法阅读时才放大。"
+ "ui.cardZoom.tip": "自动：仅在卡牌在屏幕上太小而无法阅读时才放大。",
+ "ui.cardHint.label": "已打出的卡牌：如何收起",
+ "ui.cardHint.HOVER": "悬停时",
+ "ui.cardHint.ALWAYS": "始终",
+ "ui.cardHint.OFF": "关闭",
+ "ui.cardHint.tip": "已打出卡牌下方说明如何收起的提示。“悬停时”在你指向卡牌时以及你最初几张卡牌时显示。"
 }

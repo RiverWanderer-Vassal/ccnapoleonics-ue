@@ -4,6 +4,12 @@ Next build - Offer a battle to v4 players
   enlarges a card you point at only when it is too small to read on your screen: in the hand, on the card table or on a
   prompt's buttons. Everyone starts on Automatic once; pick Never to turn it off. Not in the 12 Days build.
 
+* The "Click or drag…" note shows when you point at the card (Mark, 31 Dec 2026)
+- The tick for the note under a played card becomes a choice, "Played card: how to put it away": On hover (the new
+  default) shows it while the pointer rests on the card, and for your first three cards; Always; Off. If you had turned
+  the tick off, it stays Off. A played card that is too small to read is shown enlarged when you point at it (Enlarge
+  cards on hover), with the note below it. Not in the 12 Days build.
+
 * The "Click or drag…" note never covers the card (Mark, 31 Dec 2026)
 - In the tilted view the note under a played card rode up over the card's title. It now always sits clear of the card.
 

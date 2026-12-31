@@ -5117,5 +5117,10 @@
  "ui.cardZoom.AUTO": "Automatisk",
  "ui.cardZoom.ALWAYS": "Altid",
  "ui.cardZoom.NEVER": "Aldrig",
- "ui.cardZoom.tip": "Automatisk forstørrer kun et kort, når det er for lille til at læse på din skærm."
+ "ui.cardZoom.tip": "Automatisk forstørrer kun et kort, når det er for lille til at læse på din skærm.",
+ "ui.cardHint.label": "Spillet kort: sådan lægger du det væk",
+ "ui.cardHint.HOVER": "Ved peg",
+ "ui.cardHint.ALWAYS": "Altid",
+ "ui.cardHint.OFF": "Fra",
+ "ui.cardHint.tip": "Noten under et spillet kort, der fortæller, hvordan du lægger det væk. Ved peg viser den, når du peger på kortet, og ved dine første kort."
 }
