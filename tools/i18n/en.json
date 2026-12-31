@@ -4595,7 +4595,7 @@
  "ui.browser.hiddenHandsTip": "Each player sees only their own cards: the other player's computer never holds them, and no save or log shows them, until the game is over. On for games against another person online; untick it for a casual game.",
  "ui.browser.startOffer": "Find an opponent…",
  "ui.browser.mode": "How do you want to play?",
- "ui.browser.mode.COMPUTER": "Against the computer",
+ "ui.browser.mode.COMPUTER": "Against computer",
  "ui.browser.mode.COMPUTER.tip": "Bernabotte plays the other army",
  "ui.browser.mode.TWO": "Other players",
  "ui.browser.mode.TWO.tip": "here, real-time or turn-based",
