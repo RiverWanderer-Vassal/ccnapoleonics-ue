@@ -1,4 +1,8 @@
 Next build - Offer a battle to v4 players
+* Hands sort as in every UE game (Mark, 31 Dec 2026)
+- With "Sort the hand" on, cards that order more than one section, and cards for no one section, now follow the single
+  sections in alphabetical order, as the other UE modules do, no longer by the number of units they order.
+
 * A unit beside the dice takes its own click (found in Neptune, 31 Dec 2026)
 - With dice on the battlefield, a click or drag on a unit near them, between the dice and their caption, moved or cleared
   the dice instead. Now only the dice and their caption take it.
