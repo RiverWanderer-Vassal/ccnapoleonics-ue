@@ -73,6 +73,11 @@ public final class HiddenServiceCheck {
   static final boolean BOT = "bot".equals(System.getProperty("player"));
   static Action pick(Client me, Random r) { return BOT ? SeatBots.withSeat(me.game.decision(), me.bot.choose(me.game, r)) : RandomPlayer.choose(me.game, r); }
   static final int REOPEN = Integer.getInteger("reopen", 0);   // both players save, quit and open the game again every so many steps
+  /** The Command-card deals the game used, or the cards it gave back, as the module tells the service. */
+  @SuppressWarnings("unchecked") static String numbers(Game g, String field) throws Exception {
+    java.lang.reflect.Field h = Game.class.getDeclaredField("hh"); h.setAccessible(true); java.lang.reflect.Method m = HiddenHands.class.getDeclaredMethod("pile", char.class); m.setAccessible(true);
+    Object p = m.invoke(h.get(g), (char) 72); java.lang.reflect.Field f = p.getClass().getSuperclass().getDeclaredField(field); f.setAccessible(true); return Hands.numberText((Collection<Integer>) f.get(p));
+  }
   static void edt(Runnable r) throws Exception { SwingUtilities.invokeAndWait(r); }
   static void settle(Client c) throws Exception { for (int i = 0; i < 6000 && (c.waiting || c.busy); i++) Thread.sleep(5); if (c.trouble != null) throw new IllegalStateException(c.trouble); if (c.waiting) throw new IllegalStateException("still waiting"); }
 
@@ -140,9 +145,9 @@ public final class HiddenServiceCheck {
     }
     check(A.warned.size() == 1 && B.warned.isEmpty(), sc.code + ": the player is warned of the card shown " + A.warned);
     // a player asks for their next card early (a changed module could): the real draw then leaves a gap, and both are told
-    int had = A.warned.size(); String line = A.game.hiddenLastDeal() == 1 ? "1" : "1-" + A.game.hiddenLastDeal();
+    int had = A.warned.size();
     Decision d0 = A.game.decision(); boolean top = d0.side == Side.TOP; Client asker = top ? A : B;
-    HandService.deal(gid, Fair.actionHash("another place"), Fair.actionHash("EARLY"), top ? "TOP" : "BOTTOM", 1, line, "", HandService.Caller.seat(top ? "TOP" : "BOTTOM", Hands.seatKey(asker.id.secret(Hands.VERSION), Fair.SERVICE_MODULE, gid)));
+    HandService.deal(gid, Fair.actionHash("another place"), Fair.actionHash("EARLY"), top ? "TOP" : "BOTTOM", 1, numbers(A.game, "used"), numbers(A.game, "back"), HandService.Caller.seat(top ? "TOP" : "BOTTOM", Hands.seatKey(asker.id.secret(Hands.VERSION), Fair.SERVICE_MODULE, gid)));
     for (int j = 0; j < 400 && (A.warned.size() == had || B.warned.isEmpty()); j++) {
       Decision d = A.game.decision(); Client me = d.side == Side.TOP ? A : B; if (A.game.phase() == Game.Phase.OVER) break;
       edt(() -> { Action x = me.game.hiddenOnlyChoice(); if (x == null) x = RandomPlayer.choose(me.game, r); if (x.type != Action.Type.CONCEDE && x.type != Action.Type.OVERRIDE) me.act(x); }); settle(me);
