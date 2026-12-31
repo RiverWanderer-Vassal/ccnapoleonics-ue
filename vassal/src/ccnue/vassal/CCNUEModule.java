@@ -817,6 +817,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (v5Look()) { ViewOptions.legacyNames = true; ccnue.ui.GamePanel.extras = false; ccnue.ui.ScenarioBrowser.fiveTwo = true; }
     if (PUBLIC) ViewOptions.lock(OFF_PUBLIC);
     if (alpha()) { ViewOptions.lock(java.util.EnumSet.of(ViewOptions.Opt.REACT_ONLY_HELD)); Game.alphaRules = true; ccue.ui.ReadableButton.setMasked(false); }   // (and its greyed buttons unmasked: core v0.210.0)   // the 12 Days alpha keeps its skip menu and pauses
+    ViewOptions.fiveChoices = !alpha() && !v5Look();   // core "Pieces choices" (Mark, 31 Dec 2026): the new look of the full build
     ccnue.ui.GamePanel.v4Profile = STYLE == 0; ScenarioBrowser.defaultConfirmLight = STYLE == 0;
     PREFS_TAB = I18n.t("ui.prefs.tabGame"); UI_TAB = I18n.t("ui.prefs.tabUi"); SYSTEM_TAB = I18n.t("ui.prefs.tabSystem");
     GameModule gm = GameModule.getGameModule();
@@ -902,6 +903,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         VASSAL.configure.StringEnumConfigurer pc = new VASSAL.configure.StringEnumConfigurer("ccnue.PIECES", I18n.t("ui.pieces"), pn);
         String first = v5Look() ? pn[Arrays.asList(modes).indexOf(STYLE == 0 ? "LABELS" : "V5")] : pn[0];   // the v4 and v5 styles: their counters (Mark, 18 Nov 2026)
         opt(gm, UI_TAB, pc, first);
+        String carried = ViewOptions.carriedPiece(pc.getValueString());   // the earlier list's choice, carried over (core "Pieces choices")
+        if (carried != null && Arrays.asList(modes).contains(carried)) pc.setValue(pn[Arrays.asList(modes).indexOf(carried)]);
         if (pc.getValueString() == null || !Arrays.asList(pn).contains(pc.getValueString())) pc.setValue(Boolean.TRUE.equals(gm.getPrefs().getValue("ccnue.FIGURES")) && Arrays.asList(modes).contains("FIGURES") ? pn[Arrays.asList(modes).indexOf("FIGURES")] : first);
         Runnable ap = () -> ViewOptions.setPieces(modes[Math.max(0, Arrays.asList(pn).indexOf(pc.getValueString()))]);
         ap.run(); prefsApply.add(ap); pc.addPropertyChangeListener(e -> ap.run());

@@ -672,6 +672,7 @@ public final class GamePanel extends JPanel {
           JMenu pm = new JMenu(I18n.t("ui.pieces")); ButtonGroup pg = new ButtonGroup();
           for (String mode : ViewOptions.pieceModes()) {
             JRadioButtonMenuItem pi = new JRadioButtonMenuItem(ViewOptions.pieceName(mode), mode.equals(ViewOptions.pieces()));
+            if (ViewOptions.pieceTip(mode) != null) pi.setToolTipText(Tip.wrap(ViewOptions.pieceTip(mode)));   // the choice's detail (core "Pieces choices")
             if ("FIGURES".equals(mode) && ViewOptions.heavyOff(ViewOptions.Opt.FIGURES)) { pi.setEnabled(false); pi.setToolTipText(Tip.wrap(ViewOptions.lightTip())); }   // light graphics
             pi.addActionListener(ev -> { ViewOptions.setPieces(mode); board.repaint(); });
             pg.add(pi); pm.add(pi);
