@@ -1,4 +1,8 @@
 Next build - Offer a battle to v4 players
+* A unit beside the dice takes its own click (found in Neptune, 31 Dec 2026)
+- With dice on the battlefield, a click or drag on a unit near them, between the dice and their caption, moved or cleared
+  the dice instead. Now only the dice and their caption take it.
+
 * The game-over window says what fell (Mark, 31 Dec 2026: "what fell?")
 - When the last banner came from a plain attack, or from a turn of several banners, the line under the heading now names
   the unit lost first ("The last to fall was a French Foot Artillery unit. It fell to a British Light Infantry unit in

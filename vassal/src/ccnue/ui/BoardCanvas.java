@@ -5421,6 +5421,8 @@ public final class BoardCanvas extends JComponent {
   }
 
   /** The combat window can be moved by its title bar and closed with its ×, until the next roll (playtest 3 Nov 2026). */
+  /** The dice on the battlefield as their parts (each roll's dice, each caption); null: the tray, which is all one. */
+  List<Rectangle2D> cwParts;
   Rectangle2D cwRect; double cwDX, cwDY; int cwFrom = -1, cwClosedAt = -1;
   /** Film: the rolls on the board at the last frame, and those shown and gone (never shown again). */
   int filmShownFrom = -1, filmShownTo = -1; final Set<Integer> filmUsed = new HashSet<>();
@@ -5435,7 +5437,9 @@ public final class BoardCanvas extends JComponent {
   int overlayAt(Point pt) {
     List<Integer> ids = new ArrayList<>(aidRects.keySet());
     for (int i = ids.size() - 1; i >= 0; i--) if (aidRects.get(ids.get(i)).contains(pt)) return 1 + i;
-    if (cwRect != null && hitsUpright(cwRect, pt.x, pt.y)) return -1;
+    // dice on the battlefield: only a roll's dice or its caption, so a unit beside or between them keeps its click
+    // (core DiceLanding.pressed; Neptune found it, 31 Dec 2026)
+    if (cwRect != null && (cwParts == null ? hitsUpright(cwRect, pt.x, pt.y) : ccue.ui.DiceLanding.pressed(cwParts, r -> hitsUpright(r, pt.x, pt.y)))) return -1;
     return 0;
   }
   boolean overlayPress(MouseEvent e) {
@@ -5456,7 +5460,7 @@ public final class BoardCanvas extends JComponent {
   boolean overlayRelease(MouseEvent e) {
     if (ovKind == 0) return false;
     if (!ovMoved) {   // a click: close it (the tray until the next roll)
-      if (ovKind < 0) { cwClosedAt = g().rolls.size(); cwRect = null; }
+      if (ovKind < 0) { cwClosedAt = g().rolls.size(); cwRect = null; cwParts = null; }
       else { aids.remove(ovAid); aidOff.remove(ovAid); aidRects.remove(ovAid); }
     }
     ovKind = 0; ovAid = null; ovMoved = false; setCursor(Cursor.getDefaultCursor()); repaint();
@@ -5603,7 +5607,7 @@ public final class BoardCanvas extends JComponent {
   boolean filmShowing;
   void paintCombatWindow0(Graphics2D g, float alpha) {
     Game gm = g();
-    cwRect = null;
+    cwRect = null; cwParts = null;
     if (!ViewOptions.on(Opt.COMBAT_WINDOW)) return;
     if (panelUp()) return;   // a film's combat panel holds the dice
     if (cwClosedAt >= 0 && gm.rolls.size() == cwClosedAt) return;   // closed until the next roll
@@ -5709,7 +5713,7 @@ public final class BoardCanvas extends JComponent {
       double dy = Math.max(0, view.getMinY() - sr.getMinY()) - Math.max(0, sr.getMaxY() - view.getMaxY());
       x += dx / sk; y += dy / sk;
     }
-    cwRect = new Rectangle2D.Double(x, y, w, total);
+    cwRect = new Rectangle2D.Double(x, y, w, total); cwParts = null;   // the tray: all of it
     double y0 = y;
     trayK = k; trayAt = new Point2D.Double(x, y);
     Graphics2D gt = anchored(g, cwRect.getCenterX(), cwRect.getCenterY()); gt.translate(x, y); gt.scale(k, k); gt.translate(-x, -y);   // drawn at its own size, scaled; tilted, the tray stands as one (core v0.53.0)
@@ -5755,7 +5759,7 @@ public final class BoardCanvas extends JComponent {
     ccue.ui.DiceLanding.Size ds = ccue.ui.DiceLanding.size(18 * UNITS_PER_MM, scale, rings);
     double dieU = ds.dieU, gap = ds.gap;
     double t = t0 == 0 ? 99 : (Clock.now() - t0) / 1000.0;
-    Rectangle2D all = null;
+    Rectangle2D all = null; List<Rectangle2D> parts = new ArrayList<>();
     for (int b = 0; b < show.size(); b++) {
       Combat.Roll r = show.get(b);
       boolean lancers = r.reroll != null && r.kept != null && !r.reroll.isEmpty();
@@ -5853,13 +5857,16 @@ public final class BoardCanvas extends JComponent {
         // unit here"): under the dice, else above them, else beside (core DiceLanding)
         List<Shape> fightHexes = new ArrayList<>(); for (Hex q : keep) fightHexes.add(hexPath(centre(q), R));
         Rectangle2D cr = ccue.ui.DiceLanding.caption(gd, cap, land.getX(), box, fightHexes, boardH(), sideColor(r.side), R, scale);
+        parts.add(box.getBounds2D()); parts.add(cr.getBounds2D());
         box.add(cr);
         if (film) keepClear(g, cr);
       }
+      if (cap == null || cap.isEmpty()) parts.add(box.getBounds2D());   // no caption: the dice alone
       gd.dispose();
       if (all == null) all = box; else all.add(box);
     }
     cwRect = all;   // a click clears them (until the next roll), a drag moves them, as the tray
+    cwParts = parts;   // but only a roll's dice or its caption takes the press, never the board between them
   }
   /** The ring round a die at rest, on the table at its base (the die's footprint, seen at the board's slant, as its shadow):
    *  centred a little below the die's middle, wider than deep; it shows round the die's sides and in front of it, and
