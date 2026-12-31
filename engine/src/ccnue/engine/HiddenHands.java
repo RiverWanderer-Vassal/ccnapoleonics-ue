@@ -57,6 +57,8 @@ public final class HiddenHands {
   void moved(Action a) { if (a.type != Action.Type.SETTING) place = Hands.nextPlace(place, a.core() + "|" + (a.seed == null ? "" : a.seed)); }
   /** Deals asked of the service and used by no action, found by the action being applied (both players are told). */
   int unusedNow;
+  /** The deals the service has numbered so far that this game never used (both piles). */
+  int unused() { int n = 0; for (Pile<?> p : new Pile<?>[] { cmd, tac }) if (p != null) n += p.lastDeal - p.used.size(); return n; }
 
   /** Not state: this computer's opener, its side (null: a spectator), and whether every card is published. */
   transient Opener opener; transient Side viewer; transient boolean omniscient;

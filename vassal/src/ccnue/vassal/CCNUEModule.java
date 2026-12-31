@@ -4769,9 +4769,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   void registerThenRoll(Action x) {
     List<String> h0 = game.encodedHistory(); registerTriedFor = h0.isEmpty() ? "" : h0.get(0); serviceBusy = true; waitsFor(x); panelFlash(waitWords());
     final boolean wasAssuming = assuming;
-    String label = serviceLabel(game, scenarioName);
+    String label = serviceLabel(game, scenarioName); final boolean solo = mySide() == null || aiSide() != null;
     new Thread(() -> {
-      String gid = null; Exception err = null; try { gid = DiceService.newGame(label); } catch (Exception e) { err = e; }
+      String gid = null; Exception err = null; try { gid = DiceService.newGame(label, solo); } catch (Exception e) { err = e; }
       final String g = gid; final Exception fail = err;
       SwingUtilities.invokeLater(() -> {
         serviceBusy = false;
@@ -4830,11 +4830,20 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       });
     }, "ccnue-dice").start();
   }
+  /** A game between two players begun with sign-in required (FairPlaySignIn.OPTION; Mark, 31 Dec 2026: "make it
+   *  mandatory", solo aside): nobody acts in it without signing in with Discord; the action is made once they have. */
+  private boolean signInFirst(Action a) {
+    if (game == null || !game.option(ccue.vassal.FairPlaySignIn.OPTION) || mySide() == null || a.type == Action.Type.CONCEDE || a.type == Action.Type.SETTING
+        || ccue.vassal.AccountIdentity.get().signedIn()) return false;
+    SwingUtilities.invokeLater(() -> ccue.vassal.FairPlaySignIn.gate(holder, I18n::t, () -> { try { actLocal(a); } catch (IllegalArgumentException ex) { panelFlash(I18n.err(game, ex)); } }, null));
+    return true;
+  }
 
   /** Apply here and send to everyone (randomness, if any, made by this client: unsecured). */
   /** The live bridge: the history size at which no reaction to the v4 player's attack was last passed on. */
   int bridgeNoneAt = -1;
   void actLocal(Action a) {
+    if (signInFirst(a)) return;
     Decision d = game.decision();
     if (bridgeOut != null && a.type == Action.Type.RESPOND && "NONE".equals(a.arg(0)) && d != null && d.side != null && game.active() != d.side) {
       // no reaction to the v4 player's attack: the dice are theirs, rolled in v4, and come back with the step as read
