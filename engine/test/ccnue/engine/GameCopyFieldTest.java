@@ -15,7 +15,7 @@ import java.util.*;
  */
 public final class GameCopyFieldTest {
   /** Not game state: the record (history, log, rolls), the procedures (none when copyable), the Random and listeners. */
-  static final Set<String> SKIP = new HashSet<>(Arrays.asList("history", "log", "logMsgs", "logMark", "logStep", "stepActor", "stepPos", "chainHeads", "rolls", "procs", "rng", "logListener",
+  static final Set<String> SKIP = new HashSet<>(Arrays.asList("history", "log", "logMsgs", "logMark", "logStep", "stepActor", "stepPos", "chainHeads", "snap", "snapAt", "snapLast", "serviceBase", "rolls", "procs", "rng", "logListener",
       "turnRollStart", "battleRollStart",   // places in the dice record (rolls), which the copy does not carry
       "board.features",                     // a cache the board fills on first use from the scenario
       "routes"));                           // the way each unit went this turn, for the board to draw (trails, arrows): a record of the moves, which a look-ahead copy does not carry

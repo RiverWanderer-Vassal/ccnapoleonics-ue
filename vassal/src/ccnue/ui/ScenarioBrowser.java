@@ -494,10 +494,10 @@ public final class ScenarioBrowser extends JPanel {
   final JCheckBox confirmRolls = new JCheckBox(I18n.t("ui.browser.confirmRolls"), false);
   /** Hidden hands (Mark, 22 Nov 2026; cc-ue-core docs/fair-play.md rule 13): the Fair Play service deals the Command cards,
    *  so neither computer holds the other's hand. On by default; untick for a casual game. Never against the computer. */
-  /** Hidden hands for new games: off until the service checks who is calling (the independent review, 27 Dec 2026:
-   *  its hand calls need only the game id). The code stays dormant; a game begun with them still plays them. */
-  public static final boolean HIDDEN_HANDS_OFFERED = false;
-  final JCheckBox hiddenHands = new JCheckBox(I18n.t("ui.browser.hiddenHands"), HIDDEN_HANDS_OFFERED);
+  /** Hidden hands offered for new games (Mark, 31 Dec 2026: "implement it please"): not in the 12 Days build, which is on
+   *  hold with the rules it shipped with. A game begun with them plays them everywhere. */
+  public static boolean hiddenHandsOffered() { return !Game.alphaRules; }
+  final JCheckBox hiddenHands = new JCheckBox(I18n.t("ui.browser.hiddenHands"), hiddenHandsOffered());
   boolean confirmRollsSet;
   /** Start the game in Manual (#282 stage 3): the engine still sets up the scenario; this player's sides then play in
    *  Manual. Not with a competitive game (a tournament never has Manual as a base setting). */
@@ -1012,7 +1012,7 @@ public final class ScenarioBrowser extends JPanel {
     hiddenHands.setOpaque(false); hiddenHands.setToolTipText(Tip.wrap(I18n.t("ui.browser.hiddenHandsTip")));
     compRow = row(competitive); touchRow = row(new JLabel("  "), sub(), touchMove); confirmRow = row(confirmRolls); hiddenRow = row(hiddenHands); manualRow = row(manualStart);
     for (JPanel r0 : new JPanel[] { compRow, touchRow, confirmRow, hiddenRow, manualRow }) {
-      if (!HIDDEN_HANDS_OFFERED && r0.isAncestorOf(hiddenHands)) continue;   // hidden hands not offered yet
+      if (!hiddenHandsOffered() && r0.isAncestorOf(hiddenHands)) continue;   // hidden hands not offered (the 12 Days build)
       r0.setAlignmentX(0f); comp.add(r0); }
     playersChoice.setToolTipText(Tip.wrap(I18n.t("ui.browser.playersTip")));
     playersChoice.addActionListener(e -> { playersChanged(); Coach.signal("browser.players"); });

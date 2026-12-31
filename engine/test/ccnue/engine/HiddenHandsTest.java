@@ -22,7 +22,9 @@ import java.util.*;
  * and a game started without the option plays as before.
  */
 public class HiddenHandsTest {
-  static int pass, fail;
+  static int pass, fail, noCopy;
+  /** The game as it stands (without the deck count: a copy has no history, so it counts the deck as before the start). */
+  static String state(Game g) { return g.stateText().replaceFirst("\\|\\d+\n", "\n"); }
   static void check(boolean ok, String what) { if (ok) pass++; else { fail++; if (fail < 40) System.out.println("FAIL: " + what); } }
 
   /** The dealer signs as the service does, with a key of its own. */
@@ -94,7 +96,7 @@ public class HiddenHandsTest {
     for (int tries = 0; ; tries++) {
       if (tries > 60) throw new IllegalStateException("too many tries: " + a);
       try {
-        Game c = actor.quickCopy();   // what the action needs, found on a quick copy where there is one (as the module does)
+        Game c = actor.stepCopy();   // what the action needs, found on a quick copy where there is one (as the module does)
         if (c != null) { try { c.applyRecorded(Action.decode(a.encode())); } catch (HiddenHands.Need n) { throw n; } catch (RuntimeException e) { /* the real game decides */ } }
         actor.applyRecorded(a); break;
       }
@@ -166,6 +168,11 @@ public class HiddenHandsTest {
             Decision d = A.decision(); if (d != null && d.msg != null && "prompt.slowStart".equals(d.msg.key)) check(d.cards.stream().noneMatch(Card::isHidden) && B.decision().cards.equals(d.cards), w + ": the opening hand is shown (BH04)");
             if (d == null || d.side == null) break;
             Game me = d.side == Side.TOP ? A : B, them = me == A ? B : A;
+            { // what a player is offered names only Tactician cards they hold, and a step is tried on a copy like the game (31 Dec 2026)
+              Decision od = me.decision(); List<Tactician> held = me.tacticianHand(d.side);
+              if (me.hh != null && me.hh.tac != null) for (String o : od.options) { Tactician tn = HiddenHands.tacNamed(o); if (tn != null) check(held.contains(tn), w + " step " + n + ": offered " + o + ", held " + held); }
+              Game sc1 = me.stepCopy(); if (n > 60 && sc1 == null) noCopy++; if (sc1 != null) check(state(sc1).equals(state(me)), w + " step " + n + ": the copy to try a step on is the game as it stands");
+            }
             Action a = choose(me, d, r);
             if (a == null) break;
             Action sent;

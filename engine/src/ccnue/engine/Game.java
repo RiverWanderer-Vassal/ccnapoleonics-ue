@@ -459,7 +459,7 @@ public final class Game {
   public int nextServiceSeq() { return lastServiceN() + 1; }
   /** The highest dice-service number used so far in this game's history (numbers taken by undone actions are not
    *  seen here; the service then says which number comes next). */
-  public int lastServiceN() { int n = 0; for (Action a : history) n = Math.max(n, a.serviceN()); return n; }
+  public int lastServiceN() { int n = serviceBase; for (Action a : history) n = Math.max(n, a.serviceN()); return n; }
   /** Optional rules in force. */
   final Set<String> options = new TreeSet<>();
   /** Hidden hands (option HiddenHands.OPTION with service dice), or null. */
@@ -617,12 +617,12 @@ public final class Game {
    * questions before an action is sent (is it legal? does it roll or draw?): the real game is not touched.
    */
   public Game trial(Action a) {
-    Game c = quickCopy();
+    Game c = stepCopy();
     if (c != null) {
       try { c.applyRecorded(a); return c; }
       catch (RuntimeException ex) { /* confirmed on a full replay below */ }
     }
-    Game r = replay(scenario, encodedHistory()); r.applyRecorded(a); return r;
+    Game r = again(); r.applyRecorded(a); return r;
   }
   /**
    * This game with the actions applied, for a question the screen asks before anything is sent (would it be legal?
@@ -632,12 +632,22 @@ public final class Game {
    * the current state, never by replaying the game (the Issus slowness, 22 Nov 2026).
    */
   public Game tryOn(List<Action> as) {
-    Game c = quickCopy();
+    Game c = stepCopy();
     if (c != null) {
-      try { for (Action a : as) c.apply(a.fresh()); return c; }
+      try { for (Action a : as) c.tryStep(a.fresh()); return c; }
       catch (RuntimeException ex) { /* confirmed on a full replay below */ }
     }
-    Game r = replay(scenario, encodedHistory()); for (Action a : as) r.apply(a.fresh()); return r;
+    Game r = again(); for (Action a : as) r.tryStep(a.fresh()); return r;
+  }
+  /** One action tried on a copy: with hidden hands this player's own cards it names or lets go are turned up first, as
+   *  when it is made for real. */
+  private void tryStep(Action a) {
+    if (hh == null) { apply(a); return; }
+    HiddenHands.prepare(this, a);
+    for (int i = 0; ; i++) try { applyRecorded(a); return; } catch (HiddenHands.NeedReveal n) { if (i > 3 || !HiddenHands.revealOwn(this, a, n)) throw n; }
+  }
+  /** This game replayed in full; with hidden hands as this computer sees it (its own cards known). */
+  public Game again() { return hh == null ? replay(scenario, encodedHistory()) : replay(scenario, encodedHistory(), new java.security.SecureRandom(), hh);
   }
   /** A quick copy to try actions on (GameCopy), or null where the game cannot be copied now (a procedure in progress).
    *  It keeps no history: a caller whose copy refuses an action confirms on a full replay before telling the player no. */
@@ -645,12 +655,47 @@ public final class Game {
     if (!GameCopy.copyable(this)) return null;
     Game c = GameCopy.copy(this, new java.security.SecureRandom()); c.noRestore = true; return c;
   }
+  /**
+   * As quickCopy, also with a procedure in progress in a hidden-hands game: the copy kept at the last step where one could
+   * be made, with the few steps since made on it again (else null). At the end of a Grand Battle turn each seat's new card
+   * is asked for in turn, and every ask found by undoing the real game cost a replay of the whole history, tens of seconds
+   * in all (the bot test of 31 Dec 2026).
+   */
+  public Game stepCopy() {
+    Game c = quickCopy(); int n = history.size();
+    if (c != null || hh == null || snap == null || snapAt > n || n - snapAt > 80 || history.get(snapAt - 1) != snapLast) return c;
+    try {
+      c = GameCopy.copy(snap, new java.security.SecureRandom()); c.noRestore = true; c.serviceBase = snap.serviceBase; c.chainHeads.putAll(snap.chainHeads); c.hh.keep(hh);
+      for (Action x : history.subList(snapAt, n)) c.applyRecorded(Action.decode(x.encode()));
+      return c;
+    } catch (RuntimeException ex) { return null; }
+  }
+  /** Hidden hands: the copy kept at the last step where the game could be copied, the steps made by then and the last of them. */
+  private Game snap; private int snapAt; private Action snapLast;
+  /** A copy's: the last dice service number used before it was made (it has no history of its own). */
+  private int serviceBase;
+  private void keepSnap() {
+    if (hh == null || noRestore || hh.published || !GameCopy.copyable(this)) return;
+    snap = GameCopy.copy(this, new Random(0)); snapAt = history.size(); snapLast = history.get(snapAt - 1); snap.serviceBase = lastServiceN(); snap.chainHeads.putAll(chainHeads);
+  }
   public List<String> encodedHistory() { List<String> l = new ArrayList<>(); for (Action a : history) l.add(a.encode()); return l; }
 
   public void setLogListener(Consumer<String> l) { logListener = l; }
 
   // ------------------------------------------------------------------ public queries
 
+  /** Hidden hands: whether this computer's player holds the Tactician card an option names (or it names none). The rules
+   *  offer every card a hidden one could be; the player is shown only what they can play. */
+  private boolean holdsFor(String o) {
+    Tactician t = HiddenHands.tacNamed(o); if (t == null) return true;
+    int at = o.indexOf('@');
+    return hh.seenTac(at >= 0 && privateTac() ? tacticianHand(hh.viewer, o.substring(at + 1)) : tacHands.get(hh.viewer)).contains(t);
+  }
+  /** The options side s's own computer shows its player: with hidden hands those of the cards held. */
+  List<String> mineOnly(Side s, List<String> options) {
+    if (hh == null || hh.tac == null || hh.viewer != s || hh.omniscient) return options;
+    List<String> l = new ArrayList<>(options); l.removeIf(o -> !holdsFor(o)); return l;
+  }
   public Decision decision() {
     if (hh == null || decision == null) return decision;
     boolean filter = hh.tac != null && hh.viewer != null && decision.side == hh.viewer && !hh.omniscient;
@@ -668,8 +713,7 @@ public final class Game {
     else {   // the Tactician options of the cards this player holds (the rules offer every card a hidden one could be)
       List<Tactician> mine = hh.seenTac(tacHands.get(hh.viewer));
       for (String o : decision.options) {
-        Tactician t = HiddenHands.tacNamed(o); int at = o.indexOf('@');
-        if (t == null || (at >= 0 && privateTac() ? hh.seenTac(tacticianHand(hh.viewer, o.substring(at + 1))).contains(t) : mine.contains(t))) d.options.add(o);
+        if (holdsFor(o)) d.options.add(o);
       }
       if (decision.kind == Kind.IGNORE_FLAGS && !mine.contains(Tactician.HOLD_THE_LINE_LEADER)) {   // beyond the usual flags only with Hold the Line Leader
         int normal = -1, iw = 0;
@@ -1186,10 +1230,10 @@ public final class Game {
   /** The newer rule handling this game does not have yet (empty for games started on the current version). */
   public List<String> missingUpgrades() { List<String> l = new ArrayList<>(); if (turn > 0) for (String o : UPGRADABLE) if (!options.contains(o)) l.add(o); return l; }
   /** Tactician cards played in place (the UI's hand): see Tactics.inPlace / inPlaceWindow. */
-  public List<String> tacInPlace(Side s, Piece p) { return Tactics.inPlace(this, s, p); }
+  public List<String> tacInPlace(Side s, Piece p) { return mineOnly(s, Tactics.inPlace(this, s, p)); }
   public static boolean tacInPlaceWindow(Decision d) { return Tactics.inPlaceWindow(d); }
   /** Tactician cards side s may play at once, outside the windows (Light Infantry Skirmish while moving: Tactics.duringMove). */
-  public List<String> tacDuringMove(Side s) { return Tactics.duringMove(this, s); }
+  public List<String> tacDuringMove(Side s) { return mineOnly(s, Tactics.duringMove(this, s)); }
   /** Why Tactician card t cannot go on piece p now (a "ui.tacWhy.*" key), or null (Tactics.whyNot). */
   public String[] tacWhyNot(Tactician t, Piece p) { return Tactics.whyNot(this, t, p); }
   public String tacPhase(Tactician t) { return Tactics.phase(this, t); }
@@ -1285,6 +1329,7 @@ public final class Game {
       checkVictory();
       if (hh != null) { hh.end(this); if (hh.unusedNow > 0) log("log.handsUnused", hh.unusedNow); hh.moved(a); }   // hidden hands: every deal used, every card that left its owner's hand shown
       history.add(a); stepActor.add(actor); stepPos.add(pos); if (shownNow) stepShown.add(history.size() - 1);
+      keepSnap();
     } catch (RuntimeException ex) {
       if (!noRestore) { List<String> enc = new ArrayList<>(); for (Action x : before) enc.add(x.encode()); restore(enc); }
       throw ex instanceof IllegalArgumentException ? ex : new IllegalArgumentException(ex.toString(), ex);
@@ -1315,7 +1360,7 @@ public final class Game {
     fsSkip.clear(); fsSkip.putAll(g.fsSkip); fsSkipLeft.clear(); fsSkipLeft.putAll(g.fsSkipLeft); fsSkipTurn.clear(); fsSkipTurn.putAll(g.fsSkipTurn); bbTurn.clear(); bbTurn.putAll(g.bbTurn); fsSkippedTurn.clear(); fsSkippedTurn.putAll(g.fsSkippedTurn);
     standing.clear(); for (Map.Entry<Side, TreeMap<String, String>> e : g.standing.entrySet()) standing.put(e.getKey(), new TreeMap<>(e.getValue()));
     procs.clear(); for (Proc p : g.procs) procs.addLast(p.rebind(this));
-    history.clear(); history.addAll(g.history);
+    history.clear(); history.addAll(g.history); snap = g.snap; snapAt = g.snapAt; snapLast = g.snapLast;
     log.clear(); log.addAll(g.log); logMsgs.clear(); logMsgs.addAll(g.logMsgs); rolls.clear(); rolls.addAll(g.rolls);
     turnRollStart = g.turnRollStart; battleRollStart = g.battleRollStart;
     options.clear(); options.addAll(g.options);
@@ -3138,7 +3183,7 @@ public final class Game {
     if (!option(IFL_ENGINE) || iflMover < 0) return null;
     Piece p = piece(iflMover);
     if (p == null || p.side != s || p.moved <= 0) return null;
-    return Tactics.duringMove(this, s).stream().anyMatch(o -> Tactics.seatOf(o)[0].equals("TAC:INFANTRY_FORWARD_LEADER:" + p.id)) ? p : null;
+    return tacDuringMove(s).stream().anyMatch(o -> Tactics.seatOf(o)[0].equals("TAC:INFANTRY_FORWARD_LEADER:" + p.id)) ? p : null;
   }
   public int iflDistance(Piece p) {
     if (p.moved <= 0 || p.turnFrom == null) return 0;
