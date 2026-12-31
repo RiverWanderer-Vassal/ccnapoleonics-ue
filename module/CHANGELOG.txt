@@ -11,6 +11,14 @@ Next build - Offer a battle to v4 players
   again (up to half a minute's wait); the slowest step in a 2,289-step game is now 0.6 seconds.
 - The messages about hidden hands are in plain words, in every language.
 
+* Enlarge cards on hover: Automatic, Always or Never (Mark, 31 Dec 2026: "add an auto-zoom setting, so that zoom is always available when the card is at an unreadable size on screen. this becomes the new default")
+- The tick "Hover: enlarged cards" becomes a choice in Settings and the Display menu. Automatic, the new default,
+  enlarges a card you point at only when it is too small to read on your screen: in the hand, on the card table or on a
+  prompt's buttons. Everyone starts on Automatic once; pick Never to turn it off. Not in the 12 Days build.
+
+* The "Click or drag…" note never covers the card (Mark, 31 Dec 2026)
+- In the tilted view the note under a played card rode up over the card's title. It now always sits clear of the card.
+
 * Played cards you can read on a laptop (Mark, 31 Dec 2026: "they are so hard to read on a laptop. Maybe they need to be much larger?")
 - A Command card played on the battlefield is about twice its old size, grows and shrinks with the board, and is never
   drawn under 284 pixels tall, so every line reads on a 13" laptop. In 3D it still faces you squarely. Not in the 12 Days

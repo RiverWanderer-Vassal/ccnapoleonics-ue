@@ -5112,5 +5112,10 @@
  "army.Austrian.people": "austriacos",
  "army.Prussian.people": "prusianos",
  "army.Allied.people": "aliados",
- "army.Allies.people": "aliados"
+ "army.Allies.people": "aliados",
+ "ui.cardZoom.label": "Ampliar las cartas al pasar el ratón",
+ "ui.cardZoom.AUTO": "Automático",
+ "ui.cardZoom.ALWAYS": "Siempre",
+ "ui.cardZoom.NEVER": "Nunca",
+ "ui.cardZoom.tip": "Automático amplía una carta solo cuando es demasiado pequeña para leerla en tu pantalla."
 }

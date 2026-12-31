@@ -5112,5 +5112,10 @@
  "ui.flow.row.luckShare": "Luck better than this share of games",
  "ui.flow.row.luckShareTip": "Worked out from the dice each side threw: in 100 games with those same dice, how many would have scored fewer hits (a tie counts half). 50%: average luck.",
  "ui.flow.top": "↑ Top Army",
- "ui.flow.topTip": "The {0} are orientated from the top edge on commandsandcolors.net."
+ "ui.flow.topTip": "The {0} are orientated from the top edge on commandsandcolors.net.",
+ "ui.cardZoom.label": "Enlarge cards on hover",
+ "ui.cardZoom.AUTO": "Automatic",
+ "ui.cardZoom.ALWAYS": "Always",
+ "ui.cardZoom.NEVER": "Never",
+ "ui.cardZoom.tip": "Automatic enlarges a card only when it is too small to read on your screen."
 }

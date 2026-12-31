@@ -879,6 +879,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     for (ViewOptions.Opt o : ViewOptions.Opt.values()) {   // the display ticks (the game's own are placed below)
       if (o == ViewOptions.Opt.TOOLTIPS || o == ViewOptions.Opt.HOVER_MINIMAL || o == ViewOptions.Opt.AUTO_LOG || GAME_OPTS.contains(o) || o == ViewOptions.Opt.HISTORICAL_PORTRAITS || ViewOptions.MANUAL.contains(o)) continue;
       if (o == ViewOptions.Opt.LABELS || o == ViewOptions.Opt.V5) continue;   // with FIGURES: the Pieces choice
+      if (o == ViewOptions.Opt.CARD_ZOOM) { cardZoomPref(gm); continue; }   // Enlarge cards on hover: a choice of three (core CardZoom)
       if (ViewOptions.locked(o) && o != ViewOptions.Opt.FIGURES) continue;   // not in this build (CCN 5.2)
       // 5.2: drag and drop is always on, not a preference (a saved or default "off" re-applied at each game start turned
       // it off again: Mark, 20 Nov 2026, "pressing on a unit just moves the map")
@@ -2483,7 +2484,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // settings gives just the v4 game options"): the UE settings that stand for them, plus the style and the opt-in; every
     // other setting keeps its value and works as before, unseen
     java.util.Set<String> v4Keys = new java.util.HashSet<>(Arrays.asList("ccnue.STYLE", "ccnue.UE_FEATURES", "ccnue.ACTIVE_DICE_V4",
-        "ccnue." + ViewOptions.Opt.SOLO_SHOW_HANDS.name(), "ccnue." + ViewOptions.Opt.CARD_ZOOM.name(), "ccnue." + ViewOptions.Opt.MOVE_SIGNS.name()));
+        "ccnue." + ViewOptions.Opt.SOLO_SHOW_HANDS.name(), "ccnue." + ccue.ui.CardZoom.PREF, "ccnue." + ViewOptions.Opt.MOVE_SIGNS.name()));
     boolean[] v4Only = { false }, v5Only = { false };
     // v5.1's Game Options are this tab; in the classic v5 style the UE's own extras are left out
     java.util.Set<String> notV5 = new java.util.HashSet<>(Arrays.asList("ccnue.ACTIVE_DICE_V4", "ccnue.HAND_WINDOWS_LABEL", "ccnue.NO_BATTLE_SIGN_LABEL"));
@@ -2536,7 +2537,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     show.accept("ccnue.DEFAULT_DECK", "ui.v5prefs.deck");
     show.accept("ccnue.DEFAULT_GMT_RULES", "ui.v5prefs.gmtRules");
     show.accept("ccnue." + ViewOptions.Opt.SOLO_SHOW_HANDS.name(), "ui.v5prefs.thirdPlayer");
-    show.accept("ccnue." + ViewOptions.Opt.CARD_ZOOM.name(), "ui.v5prefs.cardZoom");
+    show.accept("ccnue." + ccue.ui.CardZoom.PREF, null);   // Enlarge cards on hover (core CardZoom), its own name
     show.accept("ccnue." + ViewOptions.Opt.CARD_HINTS.name(), "ui.v5prefs.cardHints");
     // Mouse-Click Battlefield Actions: off is v4's drag and drop (within the rules; Ctrl or Cmd to override)
     // clicks and drag and drop both, always (Mark, 20 Nov 2026: "DnD not working - is there an option I have to turn on?
@@ -5328,6 +5329,27 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       p.apply(a); for (Action x : more) p.apply(x);
       return p.turn() != t || p.active() != act || p.phase() == Game.Phase.OVER;
     } catch (RuntimeException ex) { return false; }
+  }
+  /**
+   * Enlarge cards on hover (Mark, 31 Dec 2026, "zoom - yes happy"; core v0.205.0 CardZoom): Automatic (the default:
+   * only a card too small to read on this screen), Always, Never, in place of the tick "Hover: enlarged cards". Every
+   * player is moved to Automatic once, whatever the old tick said. The old tick follows it (on unless Never), so the
+   * Classic look's settings and any test that reads it still agree.
+   */
+  void cardZoomPref(GameModule gm) {
+    String[] modes = ccue.ui.CardZoom.MODES, labels = new String[modes.length];
+    for (int i = 0; i < modes.length; i++) labels[i] = I18n.t("ui.cardZoom." + modes[i]);
+    VASSAL.configure.StringConfigurer moved = new VASSAL.configure.StringConfigurer("ccnue." + ccue.ui.CardZoom.MOVED, null, "");
+    gm.getPrefs().addOption(null, moved);
+    VASSAL.configure.StringEnumConfigurer cz = new VASSAL.configure.StringEnumConfigurer("ccnue." + ccue.ui.CardZoom.PREF, I18n.t("ui.cardZoom.label"), labels);
+    cz.setValue(labels[0]);
+    opt(gm, UI_TAB, cz, labels[0]);
+    java.util.function.Function<String, String> mode = v -> { for (int i = 0; i < modes.length; i++) if (labels[i].equals(v) || modes[i].equals(v)) return modes[i]; return modes[0]; };
+    ccue.ui.CardZoom.migrateOnce(k -> k.equals(ccue.ui.CardZoom.MOVED) ? moved.getValueString() : mode.apply(cz.getValueString()),
+        (k, v) -> { if (k.equals(ccue.ui.CardZoom.MOVED)) moved.setValue(v); else cz.setValue(labels[Arrays.asList(modes).indexOf(v)]); });
+    Runnable ap = () -> { ccue.ui.CardZoom.set(ccue.ui.CardZoom.parse(mode.apply(cz.getValueString()))); ViewOptions.setQuiet(ViewOptions.Opt.CARD_ZOOM, ccue.ui.CardZoom.mode() != ccue.ui.CardZoom.Mode.NEVER); };
+    ap.run(); prefsApply.add(ap); cz.addPropertyChangeListener(e -> ap.run());
+    ccnue.ui.GamePanel.cardZoomSaver = m -> { cz.setValue(labels[Arrays.asList(modes).indexOf(m.name())]); savePrefs(); };
   }
   void aiStep() {
     try { watchFirstBattle(); } catch (RuntimeException ignored) { }   // the first battles' hints (never in the bot's way)

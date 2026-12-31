@@ -5112,5 +5112,10 @@
  "army.Austrian.people": "オーストリア軍",
  "army.Prussian.people": "プロイセン軍",
  "army.Allied.people": "連合軍",
- "army.Allies.people": "連合軍"
+ "army.Allies.people": "連合軍",
+ "ui.cardZoom.label": "ホバー時にカードを拡大",
+ "ui.cardZoom.AUTO": "自動",
+ "ui.cardZoom.ALWAYS": "常に",
+ "ui.cardZoom.NEVER": "しない",
+ "ui.cardZoom.tip": "自動では、画面上で小さすぎて読めないカードだけを拡大します。"
 }

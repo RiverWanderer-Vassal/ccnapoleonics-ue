@@ -5112,5 +5112,10 @@
  "army.Austrian.people": "Oostenrijkers",
  "army.Prussian.people": "Pruisen",
  "army.Allied.people": "Geallieerden",
- "army.Allies.people": "Geallieerden"
+ "army.Allies.people": "Geallieerden",
+ "ui.cardZoom.label": "Kaarten vergroten bij aanwijzen",
+ "ui.cardZoom.AUTO": "Automatisch",
+ "ui.cardZoom.ALWAYS": "Altijd",
+ "ui.cardZoom.NEVER": "Nooit",
+ "ui.cardZoom.tip": "Automatisch vergroot een kaart alleen als die op je scherm te klein is om te lezen."
 }

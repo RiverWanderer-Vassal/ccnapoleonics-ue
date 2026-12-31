@@ -5112,5 +5112,10 @@
  "army.Austrian.people": "Austriacy",
  "army.Prussian.people": "Prusacy",
  "army.Allied.people": "Sprzymierzeni",
- "army.Allies.people": "Sprzymierzeni"
+ "army.Allies.people": "Sprzymierzeni",
+ "ui.cardZoom.label": "Powiększaj karty po najechaniu",
+ "ui.cardZoom.AUTO": "Automatycznie",
+ "ui.cardZoom.ALWAYS": "Zawsze",
+ "ui.cardZoom.NEVER": "Nigdy",
+ "ui.cardZoom.tip": "Automatycznie powiększa kartę tylko wtedy, gdy jest za mała, by ją przeczytać na ekranie."
 }

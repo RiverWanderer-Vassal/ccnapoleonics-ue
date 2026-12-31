@@ -5112,5 +5112,10 @@
  "army.Austrian.people": "østrigerne",
  "army.Prussian.people": "prøjserne",
  "army.Allied.people": "de allierede",
- "army.Allies.people": "de allierede"
+ "army.Allies.people": "de allierede",
+ "ui.cardZoom.label": "Forstør kort, når musen holdes over",
+ "ui.cardZoom.AUTO": "Automatisk",
+ "ui.cardZoom.ALWAYS": "Altid",
+ "ui.cardZoom.NEVER": "Aldrig",
+ "ui.cardZoom.tip": "Automatisk forstørrer kun et kort, når det er for lille til at læse på din skærm."
 }
