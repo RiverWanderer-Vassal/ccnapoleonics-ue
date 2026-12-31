@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "Slå tilbage",
  "ui.panel.respond.BB_TURN": "Slå tilbage, og spørg ikke igen denne tur",
  "ui.panel.respond.BB_NO": "Slå ikke tilbage",
+ "ui.panel.respond.BB_DECLINE": "Afslå",
  "log.fsSkip1": "{0} bliver ikke spurgt om Første slag i næste kamp.",
  "log.fsSkip2": "{0} bliver ikke spurgt om Første slag resten af denne tur.",
  "log.fsSkip3": "{0} bliver ikke spurgt om Første slag, før den beder om det igen.",

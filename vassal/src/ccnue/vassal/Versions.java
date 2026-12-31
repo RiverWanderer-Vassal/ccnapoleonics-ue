@@ -77,6 +77,7 @@ final class Versions {
     OPTION.put("MANUAL_ALL", "0.1.160");     // Manual for both sides together   // not room to retreat in full: the free flags ignored first     // the combat Tactician cards count for one battle // Leader Orders a Fall Back: dice and hits first, then the fall back   // Leader Bonus Orders while ordering, until movement starts      // no Take Ground out of terrain that stopped the unit's move  // Capable Tactician may take the other Capable Tactician card
     OPTION.put("BLOCKED_IGNORE", "0.1.157"); // no room to retreat: every flag it may ignore, without asking
     OPTION.put("HIDDEN_HANDS", "0.1.538"); // cards dealt to their holder only, on for new two-computer games (Mark, 31 Dec 2026)
+    OPTION.put("BB_ASK", "0.1.538"); // asked at every battle back, with Decline (core v0.209.3)
     OPTION.put("REACT_SEEN", "0.1.524"); // reaction pause judged on the discard piles only, not the attacker's own hand (core v0.202.3)
     OPTION.put("FEWEST_IGNORE", "0.1.523"); // short retreat: the fewest free flags that save blocks, then as far as is free (Mark, 29 Dec 2026)
     OPTION.put("HTL_NEEDED", "0.1.156"); // Hold the Line Leader offered only when it would save a flag

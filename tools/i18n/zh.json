@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "反击",
  "ui.panel.respond.BB_TURN": "反击，本回合不再询问",
  "ui.panel.respond.BB_NO": "不反击",
+ "ui.panel.respond.BB_DECLINE": "拒绝",
  "log.fsSkip1": "下一场战斗中不会询问 {0} 是否使用先发制人。",
  "log.fsSkip2": "本回合余下时间不会询问 {0} 是否使用先发制人。",
  "log.fsSkip3": "在其再次要求前不会询问 {0} 是否使用先发制人。",

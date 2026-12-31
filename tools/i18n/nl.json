@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "Terugvechten",
  "ui.panel.respond.BB_TURN": "Terugvechten, en deze beurt niet meer vragen",
  "ui.panel.respond.BB_NO": "Niet terugvechten",
+ "ui.panel.respond.BB_DECLINE": "Afwijzen",
  "log.fsSkip1": "{0} wordt bij het volgende gevecht niet naar Eerste slag gevraagd.",
  "log.fsSkip2": "{0} wordt de rest van deze beurt niet naar Eerste slag gevraagd.",
  "log.fsSkip3": "{0} wordt niet naar Eerste slag gevraagd tot het er weer om vraagt.",

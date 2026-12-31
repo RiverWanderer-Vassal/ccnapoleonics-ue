@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "Riposter",
  "ui.panel.respond.BB_TURN": "Riposter, et ne plus demander ce tour-ci",
  "ui.panel.respond.BB_NO": "Ne pas riposter",
+ "ui.panel.respond.BB_DECLINE": "Refuser",
  "log.fsSkip1": "On ne demandera pas à {0} de jouer « Frapper le premier » au prochain combat.",
  "log.fsSkip2": "On ne demandera pas à {0} de jouer « Frapper le premier » pour le reste du tour.",
  "log.fsSkip3": "On ne demandera pas à {0} de jouer « Frapper le premier » jusqu'à nouvel ordre.",

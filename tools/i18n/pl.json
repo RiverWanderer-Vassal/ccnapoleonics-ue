@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "Kontruderzenie",
  "ui.panel.respond.BB_TURN": "Kontruderzenie i nie pytać więcej w tej turze",
  "ui.panel.respond.BB_NO": "Bez kontruderzenia",
+ "ui.panel.respond.BB_DECLINE": "Odrzuć",
  "log.fsSkip1": "{0} nie zostanie zapytany o Pierwsze uderzenie w następnej walce.",
  "log.fsSkip2": "{0} nie zostanie zapytany o Pierwsze uderzenie do końca tej tury.",
  "log.fsSkip3": "{0} nie zostanie zapytany o Pierwsze uderzenie, dopóki nie poprosi ponownie.",

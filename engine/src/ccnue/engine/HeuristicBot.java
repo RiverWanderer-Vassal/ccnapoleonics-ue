@@ -397,6 +397,16 @@ public final class HeuristicBot {
       case COMBAT: return combat(g, d);
       case BATTLE_BACK: {
         for (String o : d.options) if (o.startsWith("BB:TAC:BATTLE_BACK_BONUS")) { reason = "battles back with Battle Back Bonus"; return new Action(Action.Type.RESPOND, o); }
+        if (g.option(Game.BB_ASK) && d.options.contains("BB:NO") && !d.pieces.isEmpty() && !d.hexes.isEmpty()) {
+          // core "Battle back or decline": a weakened attacker that the battle back is unlikely to eliminate, but could flag away,
+          // is kept in reach of the units around it (declining leaves it standing next to them for the next turn)
+          Piece du = g.piece(d.pieces.get(0)), a = g.unitAt(d.hexes.get(0));
+          if (du != null && a != null && a.side != du.side && !a.isLeader()) {
+            int n = Combat.dice(g, du, du.hex, a.hex, true, false, null);
+            int around = 0; for (Hex x : g.board.neighbours(a.hex)) { Piece u = g.unitAt(x); if (u != null && u.side == du.side && u != du && !u.isLeader()) around++; }
+            if (a.blocks <= 2 && around >= 1 && n * hitP(du, a, true) < 0.5 * a.blocks) { reason = "declines to battle back, keeping the weakened attacker in reach"; return new Action(Action.Type.RESPOND, "BB:NO"); }
+          }
+        }
         reason = "battles back"; return new Action(Action.Type.RESPOND, d.options.contains("BB:YES") ? "BB:YES" : d.options.get(0));
       }
       case LEADER_CHECK: reason = "checks for leader casualties"; return new Action(Action.Type.RESPOND, "LEADER_CHECK");

@@ -2648,11 +2648,13 @@ public final class GamePanel extends JPanel {
         for (String o : myOpts(d)) if (o.startsWith("BB:TAC:") || o.startsWith("BB:LOH:")) {
           String name = o.startsWith("BB:TAC:") ? I18n.text().tactician(Tactician.valueOf(bare(o).substring(7).split(":")[0])) : respondLabel(g, d, o.substring(3));
           boolean on = o.equals(armedBb);
-          JButton bb = button((on ? "\u2713 " : "") + name, () -> { bbArmed = on ? null : o; bbArmedAt = c.game().historySize(); refresh(); board.repaint(); }, false);
+          Runnable arm = () -> { bbArmed = on ? null : o; bbArmedAt = c.game().historySize(); refresh(); board.repaint(); };
+          JButton bb = g.option(Game.BB_ASK) ? button((on ? "\u2713 " : "") + name, arm, ccue.ui.PromptKit.Role.OPTIONAL) : button((on ? "\u2713 " : "") + name, arm, false);
           bb.setIcon(labelDieIcon(22, "+1")); bb.setIconTextGap(6); bb.setToolTipText(Tip.wrap(I18n.t(on ? "ui.panel.respond.BB_cardOnTip" : "ui.panel.respond.BB_cardTip")));
         }
         if (d.options.contains("BB:TURN")) button(I18n.t("ui.panel.respond.BB_TURN"), () -> act(new Action(Action.Type.RESPOND, "BB:TURN")), false);
-        button(I18n.t("ui.panel.respond.BB_NO"), () -> act(new Action(Action.Type.RESPOND, "BB:NO")), false);
+        if (g.option(Game.BB_ASK)) button(I18n.t("ui.panel.respond.BB_DECLINE"), () -> act(new Action(Action.Type.RESPOND, "BB:NO")), ccue.ui.PromptKit.Role.COSTLY);   // core "Battle back or decline": red Decline
+        else button(I18n.t("ui.panel.respond.BB_NO"), () -> act(new Action(Action.Type.RESPOND, "BB:NO")), false);
         break;
       }
       case LEADER_CHECK:   // a pause so both players see it: the rolling side clicks the Leader or this button

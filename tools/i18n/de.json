@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "Zurückschlagen",
  "ui.panel.respond.BB_TURN": "Zurückschlagen und in diesem Zug nicht mehr fragen",
  "ui.panel.respond.BB_NO": "Nicht zurückschlagen",
+ "ui.panel.respond.BB_DECLINE": "Ablehnen",
  "log.fsSkip1": "{0} wird im nächsten Kampf nicht nach Erstschlag gefragt.",
  "log.fsSkip2": "{0} wird für den Rest dieses Zuges nicht nach Erstschlag gefragt.",
  "log.fsSkip3": "{0} wird nicht nach Erstschlag gefragt, bis es wieder darum bittet.",
