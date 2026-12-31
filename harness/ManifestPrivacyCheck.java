@@ -11,7 +11,8 @@ import ccue.ui.ManifestPrivacy;
  * games, for each player of a two-player game (also by email: the same seat between moves), an observer, and one person
  * playing both sides with hands hidden, (1) no card is shown in more places than the viewer knows of (own hand and Square
  * Track, cards in play, the Courier Rack, the discard pile since the last reshuffle), and (2) dealing the cards the viewer
- * can't know differently (deck, the other hand, the other Square Track) changes not one character of the list.
+ * can't know differently (deck, the other hand, the other Square Track) changes not one character of the list. Pass and
+ * play too, on a shown screen: only the side whose player pressed.
  * Run with -cp "build/mod:<out>:$V/*"; prints ALL OK.
  */
 public final class ManifestPrivacyCheck {
@@ -67,7 +68,7 @@ public final class ManifestPrivacyCheck {
     F_DECK = Game.class.getDeclaredField("deck"); F_HANDS = Game.class.getDeclaredField("hands"); F_SQ = Game.class.getDeclaredField("squareTrack");
     for (Field f : new Field[] { F_DECK, F_HANDS, F_SQ }) f.setAccessible(true);
     ViewOptions.set(ViewOptions.Opt.SOLO_SHOW_HANDS, false);
-    int views = 0, reshuffles = 0, squares = 0, soloViews = 0; List<String> problems = new ArrayList<>();
+    int views = 0, reshuffles = 0, squares = 0, soloViews = 0, passViews = 0; List<String> problems = new ArrayList<>();
     for (String t : Scenario.builtIn()) { Scenario sc = Scenario.parse(t); if (!sc.code.matches("B0(0[1-9]|1[0-5])")) continue;
       for (int run = 0; run < 3; run++) {
         Game g = new Game(sc, new Random(run * 31 + 5)); g.start(Collections.emptySet()); Random r = new Random(run * 17 + 3);
@@ -77,6 +78,12 @@ public final class ManifestPrivacyCheck {
               public Game game() { return s.game(); } public boolean canAct(Side x) { return false; } public Side viewSide() { return Side.BOTTOM; }
               public void act(Action x) { } public void requestUndo() { } public void requestOverride(Action x) { } }),
             solo = new GamePanel(seat(s, null, true));
+        // pass and play: two people, both sides, this screen; only the side whose player pressed is seen
+        ViewOptions.setQuiet(ViewOptions.Opt.PASS_AND_PLAY, true);
+        GamePanel pass = new GamePanel(seat(s, null, true));
+        javax.swing.JFrame frame = new javax.swing.JFrame(); javax.swing.SwingUtilities.invokeAndWait(() -> { frame.setContentPane(pass); frame.setBounds(0, 0, 1440, 875); frame.setVisible(true); });
+        Field gate = ccue.ui.HandOver.class.getDeclaredField("gate"); gate.setAccessible(true);
+        Object gt = gate.get(pass.handOver()); java.lang.reflect.Method reveal = gt.getClass().getDeclaredMethod("reveal", String.class); reveal.setAccessible(true);
         int lastDiscard = 0;
         for (int i = 0; i < 2000 && g.phase() != Game.Phase.OVER && g.decision() != null; i++) {
           RandomPlayer.step(g, r); s.game = g;
@@ -91,6 +98,14 @@ public final class ManifestPrivacyCheck {
             problems.addAll(ManifestPrivacy.check(sc.code + " step " + i + " " + v[0], () -> CardWindows.manifest(gp), known(g, sees), rd[0], rd[1]));
             views++;
           }
+          if (pass.passPlay()) {
+            Side pressed = (i / 7) % 2 == 0 ? Side.TOP : Side.BOTTOM;
+            reveal.invoke(gt, pressed.name());
+            Set<Side> sees = EnumSet.of(pressed);
+            Runnable[] rd = redeal(g, sees, i * 29L + run);
+            problems.addAll(ManifestPrivacy.check(sc.code + " step " + i + " pass and play, " + pressed + " pressed", () -> CardWindows.manifest(pass), known(g, sees), rd[0], rd[1]));
+            passViews++;
+          }
           // one person, both sides, hands hidden: the side not deciding may not be seen
           Decision d = g.decision(); Side deciding = d == null ? null : d.side != null ? d.side : g.active();
           if (deciding != null) {
@@ -100,11 +115,12 @@ public final class ManifestPrivacyCheck {
             soloViews++;
           }
         }
+        javax.swing.SwingUtilities.invokeAndWait(frame::dispose); ViewOptions.setQuiet(ViewOptions.Opt.PASS_AND_PLAY, false);
       }
     }
     for (String p : problems.subList(0, Math.min(20, problems.size()))) System.out.println("BAD " + p);
-    System.out.println("views " + views + ", solo views " + soloViews + ", reshuffles " + reshuffles + ", square cards seen " + squares);
-    System.out.println(problems.isEmpty() && views > 0 && reshuffles > 0 ? "ALL OK (" + (views + soloViews) + " views)" : "FAILED " + problems.size());
+    System.out.println("views " + views + ", solo views " + soloViews + ", pass and play views " + passViews + ", reshuffles " + reshuffles + ", square cards seen " + squares);
+    System.out.println(problems.isEmpty() && views > 0 && reshuffles > 0 && passViews > 0 ? "ALL OK (" + (views + soloViews + passViews) + " views)" : "FAILED " + problems.size());
     System.exit(problems.isEmpty() ? 0 : 1);
   }
 }

@@ -26,9 +26,12 @@ public final class CardWindows extends JComponent {
   final List<Object[]> spots = new ArrayList<>();   // {Rectangle, hover text}
   CardWindows(GamePanel gp, Kind kind) { this.gp = gp; this.kind = kind; setOpaque(true); ToolTipManager.sharedInstance().registerComponent(this); }
 
-  public static boolean isOpen(Kind k) { JDialog d = open.get(k); return d != null && d.isDisplayable(); }
+  public static boolean isOpen(Kind k) { if (k == Kind.MANIFEST && !Game.alphaRules) return ccue.ui.CardManifest.isOpen("ccnue/cardManifest"); JDialog d = open.get(k); return d != null && d.isDisplayable(); }
   /** The toolbar's button: open the window, or close it when it is open. */
   public static void toggle(GamePanel gp, Kind k) {
+    // the full build's manifest: core's window, which minimises like the chat and keeps its place; the Classic toolbar's
+    // button and the card table's button open the same one (Mark, 31 Dec 2026)
+    if (k == Kind.MANIFEST && !Game.alphaRules) { ccue.ui.CardManifest.toggle(gp, I18n.t("ui.v4tb.manifestTitle"), manifestHost(gp), "ccnue/cardManifest"); return; }
     if (isOpen(k)) { open.remove(k).dispose(); return; }
     String key = k.name().toLowerCase(Locale.ROOT);
     JDialog win = new JDialog(SwingUtilities.getWindowAncestor(gp), I18n.t(k == Kind.MANIFEST ? "ui.v4tb.manifestTitle" : k == Kind.PILES ? "ui.v4tb.cardPilesTitle" : "ui.v4tb.courierTitle"));
@@ -79,6 +82,14 @@ public final class CardWindows extends JComponent {
     return new ccue.ui.CardManifest.Host() {
       @Override public List<ccue.ui.CardManifest.Deck> decks() { return manifest(gp); }
       @Override public String text(String key, Object... args) { return I18n.t(key, args); }
+      /** Who is looking: the game, the seat, the sides this screen holds and which hands it shows face up now (pass and
+       *  play's hand-over, a solo change of side, Choose side, another game all change it; core rebuilds the list then). */
+      @Override public String viewer() {
+        Game g = gp.c.game(); if (g == null) return "";
+        StringBuilder b = new StringBuilder().append(System.identityHashCode(g)).append('|').append(gp.c.playerSide()).append('|').append(gp.c.mySeatName());
+        for (Side s : Side.values()) b.append('|').append(s).append(gp.c.canAct(s)).append(gp.passPlayShows(s)).append(gp.faceUp(s, null)).append(gp.tacFaceUp(s));
+        return b.toString();
+      }
     };
   }
   static void add(Map<String, Map<String, Object[]>> places, String card, ccue.ui.CardManifest.Role role, String label, int n) {
