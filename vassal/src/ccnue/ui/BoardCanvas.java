@@ -208,6 +208,8 @@ public final class BoardCanvas extends JComponent {
   Point lastMouse = new Point();
   /** Cards played, on the battlefield (#157, #177). */
   final CardPlays plays = new CardPlays(this);
+  /** A Command card of this side still landed on this battlefield (core v0.204.0 CardLanding.showing): the computer waits for it before it ends its turn. */
+  public boolean cardShown(Side s) { return plays.showing(x -> x == s); }
   /** Running combat animations and the frame timer that drives them. */
   final List<CombatAnim> anims = new ArrayList<>();
   /** Smoke and dust left on the field (CombatAnim.Cloud); figures view. Not part of "busy": nothing waits for them. */

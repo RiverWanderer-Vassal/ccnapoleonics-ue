@@ -5306,8 +5306,34 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     t.setDaemon(true); t.start();
   }
   static boolean seatBotsHere(Game g) { return g.players() >= 6 && !g.board.isGrand(); }
+  /** The computer's turn-ending step, waiting while its card is still shown (core v0.204.0, {@code ComputerSeat.CARD_WAIT_MS}), or null. */
+  Runnable aiCardWait; long aiCardBy; Side aiCardSide;
+  /**
+   * Mark, 31 Dec 2026: "the bot should pause for 5 seconds before ending a turn if a card is still displayed on any other
+   * player screen". A game against the computer is played on this screen (bot games are here games), so the card shown
+   * is this battlefield's: the step that ends the computer's turn waits while its card is still landed here, up to 5 s,
+   * and not at all once the player has put it away. The turn's end then clears it (core {@code CardLanding.sendOffAll}).
+   */
+  void cardWait(boolean ending, Side s, Game live, List<String> hist, int gen, Runnable apply) {
+    if (!ending || !cardShown(s)) { apply.run(); return; }
+    aiCardSide = s; aiCardBy = System.currentTimeMillis() + ccue.seat.ComputerSeat.CARD_WAIT_MS;
+    aiCardWait = () -> { if (gen != aiGen || game != live || !game.encodedHistory().equals(hist)) { if (panel != null) panel.refresh(); return; } apply.run(); };
+  }
+  boolean cardShown(Side s) { return panel != null && s != null && panel.board().cardShown(s); }
+  /** Does this step (and the ones chosen with it) end the turn? Tried on a copy of the game: the turn or the side to play changes. */
+  static boolean endsTurn(Scenario sc, List<String> hist, Action a, List<Action> more) {
+    try {
+      Game p = Game.replay(sc, hist); int t = p.turn(); Side act = p.active();
+      p.apply(a); for (Action x : more) p.apply(x);
+      return p.turn() != t || p.active() != act || p.phase() == Game.Phase.OVER;
+    } catch (RuntimeException ex) { return false; }
+  }
   void aiStep() {
     try { watchFirstBattle(); } catch (RuntimeException ignored) { }   // the first battles' hints (never in the bot's way)
+    if (aiCardWait != null) {   // its turn's last step waits until its card has been put away, or 5 s
+      if (System.currentTimeMillis() < aiCardBy && cardShown(aiCardSide)) return;
+      Runnable r = aiCardWait; aiCardWait = null; r.run(); return;
+    }
     Side s = aiSide();
     if (aiHeld != null) {   // paused: its step waits for Next move (at once) or Auto (after its pace), and the board's showing
       ccue.seat.BotSteps st = ccue.seat.BotSteps.SHARED;
@@ -5350,7 +5376,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     aiThinking = true; final int gen = ++aiGen; final Game live = game; final List<String> hist = live.encodedHistory(); final Object bot = aiBot; final SeatBots seats = seatBotsHere(game) ? aiSeats : null;
     if (panel != null) panel.refresh();
     Thread t = new Thread(() -> {
-      Action a = null; String why = ""; Throwable err = null; List<Action> more = new ArrayList<>();
+      Action a = null; String why = ""; Throwable err = null; List<Action> more = new ArrayList<>(); boolean ends = false;
       try {
         Game copy = Game.replay(live.scenario, hist);
         if (seats != null) {   // each commander's own bot; the step may hold a Dispatch before the decision
@@ -5367,14 +5393,16 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
         else { a = ((HeuristicBot) bot).choose(copy, rnd); why = ((HeuristicBot) bot).reason(); }
         a = SeatBots.withSeat(copy.decision(), a);   // each seat plays its own Tactician cards (6 or 8 players): the seat holding it
         }
+        if (a != null) ends = endsTurn(live.scenario, hist, a, more);
       } catch (Throwable x) { err = x; }
-      final Action act = a; final String w = why; final Throwable fail = err; final List<Action> rest = more;
+      final Action act = a; final String w = why; final Throwable fail = err; final List<Action> rest = more; final boolean ending = ends;
       SwingUtilities.invokeLater(() -> {
         aiThinking = false;
         if (gen != aiGen || game != live || game.historySize() != hist.size()) { if (panel != null) panel.refresh(); return; }   // undone or reloaded meanwhile
         aiNext = System.currentTimeMillis() + aiPaceMs;
         if (act == null) { aiNext += 3000; if (fail != null) panelFlash(I18n.t("ui.module.aiFailed", String.valueOf(fail))); if (panel != null) panel.refresh(); return; }
-        Runnable apply = () -> { aiApply(act, w); for (Action x : rest) if (game == live) aiApply(x, ""); };
+        Runnable apply0 = () -> { aiApply(act, w); for (Action x : rest) if (game == live) aiApply(x, ""); };
+        Runnable apply = () -> cardWait(ending, s, live, hist, gen, apply0);
         if (!ccue.seat.BotSteps.SHARED.mayStep()) {   // paused: held until Next move or Auto; dropped if the game moved meanwhile
           aiHeld = () -> { if (gen != aiGen || game != live || !game.encodedHistory().equals(hist)) { if (panel != null) panel.refresh(); return; } apply.run(); };
           if (panel != null) panel.refresh();
