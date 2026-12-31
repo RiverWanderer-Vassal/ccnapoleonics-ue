@@ -51,6 +51,8 @@ final class HiddenPlay {
     /** The service gives this seat only to a signed-in player: offers to sign in, then runs once this player has. */
     default void signIn(Runnable then) { }
     void refresh();
+    /** Whether this computer now holds that seat's cards (the roster). */
+    default boolean holds(String seat) { return false; }
     /** Applies an action here and sends it to everyone. */
     void act(Action a);
   }
@@ -76,6 +78,7 @@ final class HiddenPlay {
       @Override public String me() { return CCNUEModule.localName(); }
       @Override public void signIn(Runnable then) { ccue.vassal.FairPlaySignIn.offer(m.holder, ccnue.ui.I18n::t, then, null); }
       @Override public void refresh() { if (m.panel != null) m.panel.refresh(); }
+      @Override public boolean holds(String seat) { return m.handSeats().contains(seat); }
       @Override public void act(Action a) { m.actLocal(a); }
     };
   }
@@ -99,7 +102,7 @@ final class HiddenPlay {
   private boolean allKeyed(char pile) { for (String x : asks) if (!keys.containsKey(ks(pile, x))) return false; return true; }
   /** This player's cards opened so far (and every card once published): pile+k to {card, salt}. Memory only. */
   private final Map<String, String[]> open = new ConcurrentHashMap<>();
-  private volatile boolean published, claiming, fetching, finishing;
+  private volatile boolean published, claiming, fetching, finishing, reseating; private volatile long seatLook;
   /** Why the seat could not be claimed (another computer has it), or null. */
   volatile String claimRefused;
   /** The seat is refused until this player signs in with Discord (docs/fair-play.md rule 14). */
@@ -200,7 +203,12 @@ final class HiddenPlay {
     Game g = m.game(); String game = gameOf(pile);
     if (g == null || game == null || !g.hiddenHands()) return null;
     String owner = g.hiddenOwner(pile, k);
-    if (owner == null || !seats.contains(owner)) return null;
+    if (owner == null) return null;
+    if (!seats.contains(owner)) {   // the seat was taken since the last refresh (Vassal's own Choose side when joining a room, or a seat changed): take it up, claim and refresh (Medieval's two-copy test, 31 Dec 2026)
+      long t = System.currentTimeMillis();
+      if (!reseating && t - seatLook > 250) { seatLook = t; if (m.holds(owner)) { reseating = true; SwingUtilities.invokeLater(() -> { reseating = false; m.refresh(); }); } }
+      return null;
+    }
     Hands.SeatKey sk = keys.get(ks(pile, owner));
     if (sk == null) return null;
     Hands.Slot s = g.hiddenSlot(pile, k);
