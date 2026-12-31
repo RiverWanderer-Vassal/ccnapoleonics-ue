@@ -583,6 +583,15 @@ public final class GamePanel extends JPanel {
       }
       for (ViewOptions.Opt o : ViewOptions.Opt.values()) {
         JMenu m = in.apply(ViewOptions.group(o));
+        if (o == ViewOptions.Opt.CARD_ZOOM) {   // Enlarge cards on hover: Automatic, Always, Never (core CardZoom; Mark, 31 Dec 2026)
+          JMenu z = new JMenu(I18n.t("ui.cardZoom.label")); z.setToolTipText(Tip.wrap(I18n.t("ui.cardZoom.tip"))); ButtonGroup zg = new ButtonGroup();
+          for (ccue.ui.CardZoom.Mode mode : ccue.ui.CardZoom.Mode.values()) {
+            JRadioButtonMenuItem it = new JRadioButtonMenuItem(I18n.t("ui.cardZoom." + mode.name()), mode == ccue.ui.CardZoom.mode());
+            it.addActionListener(ev -> { ccue.ui.CardZoom.set(mode); if (cardZoomSaver != null) cardZoomSaver.accept(mode); }); zg.add(it); z.add(it);
+          }
+          m.add(z);
+          continue;
+        }
         if (ViewOptions.GAME.contains(o) || o == ViewOptions.Opt.AUTO_LOG || ViewOptions.MANUAL.contains(o)) continue;   // game options are under More...; every game is logged; Manual's under More… › Manual
         if (ViewOptions.locked(o) && o != ViewOptions.Opt.FIGURES) continue;   // not in this build (CCN 5.2)
         if (o == ViewOptions.Opt.TABLE_PACE && !extras) {   // the v4 and v5 styles: their Dice preference is the board game's pace,
@@ -2693,7 +2702,7 @@ public final class GamePanel extends JPanel {
           b.addActionListener(e -> { Magnifier.hide(); act(new Action(Action.Type.CHOOSE_CARD, cd.name())); });
           if (im != null) b.addMouseListener(new MouseAdapter() {
             @Override public void mouseEntered(MouseEvent e) {
-              if (!ViewOptions.on(ViewOptions.Opt.CARD_ZOOM)) return;
+              if (!ccue.ui.CardZoom.enlarge(b.getIcon() != null ? b.getIcon().getIconWidth() : 0)) return;   // Enlarge cards on hover: the face as drawn here
               Point p = new Point(0, b.getHeight() + 4); SwingUtilities.convertPointToScreen(p, b);
               Magnifier.show(b, "choose" + cd, Magnifier.card(im, 300), p);
             }
@@ -2979,6 +2988,8 @@ public final class GamePanel extends JPanel {
   public static volatile boolean activeDice;
   /** Saves Active dice hints as the player's preference (set by the module; its listener sets {@link #activeDice}). */
   public static java.util.function.Consumer<Boolean> activeDiceSaver;
+  /** Saves the Enlarge cards on hover choice made in the Display menu (the module's preference). */
+  public static java.util.function.Consumer<ccue.ui.CardZoom.Mode> cardZoomSaver;
   public static boolean noCounts() { return extras ? tablePace() : !moderated && !activeDice; }
   /** The new look at the board game's pace (Quick setup play style, core v0.45.0): the ribbon's rules in the prompt. */
   /** A sub-option's indent in the Display menu (Mark, 14 Dec 2026: "sub options aren't clearly marked as such"): the
@@ -4772,7 +4783,7 @@ public final class GamePanel extends JPanel {
             Magnifier.show(HandBar.this, "help" + hi + tacs.get(hi), tacHelp(tacs.get(hi)), zoomAt(p, r));
             return;
           }
-          if (!ViewOptions.on(ViewOptions.Opt.CARD_ZOOM) || cw() >= ZOOM_W) { Magnifier.hide(); return; }   // already as large as the zoom
+          if (!ccue.ui.CardZoom.enlarge(cw())) { Magnifier.hide(); return; }   // Enlarge cards on hover (core CardZoom): Automatic only when too small to read; never once as large as the zoom
           int i = hit(e.getPoint());
           if (i < 0 || v4Masked) { Magnifier.hide(); return; }   // v4's Flip Cards: face down, not shown on hover either
           if (tacs.get(i) != null) {
@@ -6412,7 +6423,7 @@ public final class GamePanel extends JPanel {
       setToolTipText("");
       MouseAdapter zoom = new MouseAdapter() {
         @Override public void mouseMoved(MouseEvent e) {
-          Game g = c.game(); if (g == null || !ViewOptions.on(ViewOptions.Opt.CARD_ZOOM)) return;
+          Game g = c.game(); if (g == null || !ccue.ui.CardZoom.enlarge(ccue.ui.CardSizes.IN_PLAY_W)) return;   // the card table's cards are In Play size or smaller
           Card cd = null;
           Card[] two = twoCards(g) ? corner(g) : null;
           if (two != null && epicB.contains(e.getPoint())) cd = two[1];

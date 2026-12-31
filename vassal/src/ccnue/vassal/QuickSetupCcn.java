@@ -127,7 +127,7 @@ final class QuickSetupCcn implements QuickSetupGame {
       // a card pointed at is still shown large on a clean board (Allan, #ccnue 23 Dec 2026: after choosing it, the cards in
       // the hand and the Scout's choice could not be read without detaching the hand); the clean board's "no pop-ups" are
       // the battlefield's
-      set(Opt.CARD_ZOOM, true);
+      ccue.ui.CardZoom.set(ccue.ui.CardZoom.Mode.AUTO); if (ccnue.ui.GamePanel.cardZoomSaver != null) ccnue.ui.GamePanel.cardZoomSaver.accept(ccue.ui.CardZoom.Mode.AUTO);   // Enlarge cards on hover: Automatic (core CardZoom)
     }
     // the play style (core v0.45.0; Mark, 24 Nov 2026: "Not pure manual no. but drag and drop and commands etc, as long as
     // rules are not broken"): the board game's pace drags the pieces, makes each roll by its count (no counts shown before

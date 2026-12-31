@@ -5112,5 +5112,10 @@
  "army.Austrian.people": "오스트리아군",
  "army.Prussian.people": "프로이센군",
  "army.Allied.people": "연합군",
- "army.Allies.people": "연합군"
+ "army.Allies.people": "연합군",
+ "ui.cardZoom.label": "마우스 오버 시 카드 확대",
+ "ui.cardZoom.AUTO": "자동",
+ "ui.cardZoom.ALWAYS": "항상",
+ "ui.cardZoom.NEVER": "사용 안 함",
+ "ui.cardZoom.tip": "자동은 화면에서 너무 작아 읽기 어려운 카드만 확대합니다."
 }
