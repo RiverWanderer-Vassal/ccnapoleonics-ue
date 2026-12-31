@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "Na stojaku kurierów: {0}",
  "ui.v4tb.mfDiscard": "Odrzucona: {0}",
  "ui.v4tb.mfHidden": "Ukryta (talia, ręka lub tor czworoboku przeciwnika): {0}",
+ "ui.v4tb.mfDeckCommand": "Karty rozkazu",
+ "ui.v4tb.mfDeckTactician": "Karty taktyków",
+ "ui.v4tb.mfPlaceHand": "Na ręce ({0})",
+ "ui.v4tb.mfPlaceSquare": "Na torze czworoboku ({0})",
+ "ui.v4tb.mfPlaceRack": "Na stojaku kurierów",
  "ui.v4lead.cards": "Karty rozkazu: {0}",
  "ui.v4lead.tacs": "Karty taktyków: {0}",
  "ui.v4col.onlyCmd": "Karty rozkazu",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "Z klawiszem Shift",
  "ui.unitDetails.HOVER": "Po najechaniu",
  "ui.unitDetails.OFF": "Wyłączone",
- "ui.unitDetails.tip": "Zatrzymaj wskaźnik na jednostce, by zobaczyć nazwę i siłę; przytrzymaj Shift, by zobaczyć wszystkie szczegóły. Po najechaniu pokazuje od razu wszystkie szczegóły."
+ "ui.unitDetails.tip": "Zatrzymaj wskaźnik na jednostce, by zobaczyć nazwę i siłę; przytrzymaj Shift, by zobaczyć wszystkie szczegóły. Po najechaniu pokazuje od razu wszystkie szczegóły.",
+ "ui.manifest.title": "Spis kart",
+ "ui.manifest.count": "{0} ({1})",
+ "ui.manifest.line": "{0}: {1}",
+ "ui.manifest.IN_HAND": "Na ręce",
+ "ui.manifest.IN_PLAY": "Zagrana",
+ "ui.manifest.SET_ASIDE": "Odłożona",
+ "ui.manifest.DISCARDED": "Odrzucona",
+ "ui.manifest.HIDDEN": "Ukryta",
+ "ui.manifest.OTHER": "Gdzie indziej"
 }

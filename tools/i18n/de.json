@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "In der Kurierablage: {0}",
  "ui.v4tb.mfDiscard": "Abgelegt: {0}",
  "ui.v4tb.mfHidden": "Verdeckt (Stapel, Hand oder Karreeleiste des Gegners): {0}",
+ "ui.v4tb.mfDeckCommand": "Befehlskarten",
+ "ui.v4tb.mfDeckTactician": "Taktikerkarten",
+ "ui.v4tb.mfPlaceHand": "Auf der Hand ({0})",
+ "ui.v4tb.mfPlaceSquare": "Auf der Karreeleiste ({0})",
+ "ui.v4tb.mfPlaceRack": "In der Kurierablage",
  "ui.v4lead.cards": "Befehlskarten: {0}",
  "ui.v4lead.tacs": "Taktikerkarten: {0}",
  "ui.v4col.onlyCmd": "Befehlskarten",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "Mit Umschalttaste",
  "ui.unitDetails.HOVER": "Beim Darüberfahren",
  "ui.unitDetails.OFF": "Aus",
- "ui.unitDetails.tip": "Lass den Zeiger auf einer Einheit ruhen, um Name und Stärke zu sehen; halte die Umschalttaste für alle Details. Beim Darüberfahren zeigt alle Details sofort."
+ "ui.unitDetails.tip": "Lass den Zeiger auf einer Einheit ruhen, um Name und Stärke zu sehen; halte die Umschalttaste für alle Details. Beim Darüberfahren zeigt alle Details sofort.",
+ "ui.manifest.title": "Kartenübersicht",
+ "ui.manifest.count": "{0} ({1})",
+ "ui.manifest.line": "{0}: {1}",
+ "ui.manifest.IN_HAND": "Auf der Hand",
+ "ui.manifest.IN_PLAY": "Gespielt",
+ "ui.manifest.SET_ASIDE": "Beiseitegelegt",
+ "ui.manifest.DISCARDED": "Abgelegt",
+ "ui.manifest.HIDDEN": "Verdeckt",
+ "ui.manifest.OTHER": "Anderswo"
 }

@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "伝令ラック：{0}",
  "ui.v4tb.mfDiscard": "捨て札：{0}",
  "ui.v4tb.mfHidden": "非公開（山札、相手の手札または方陣トラック）：{0}",
+ "ui.v4tb.mfDeckCommand": "命令カード",
+ "ui.v4tb.mfDeckTactician": "戦術家カード",
+ "ui.v4tb.mfPlaceHand": "手札（{0}）",
+ "ui.v4tb.mfPlaceSquare": "方陣トラック（{0}）",
+ "ui.v4tb.mfPlaceRack": "伝令ラック",
  "ui.v4lead.cards": "命令カード：{0}",
  "ui.v4lead.tacs": "戦術家カード：{0}",
  "ui.v4col.onlyCmd": "命令カード",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "Shiftキーで",
  "ui.unitDetails.HOVER": "ポイント時",
  "ui.unitDetails.OFF": "オフ",
- "ui.unitDetails.tip": "ユニットにポインターを置くと名前と戦力が出ます。Shiftを押している間はすべての詳細を表示します。「ポイント時」はすぐにすべての詳細を表示します。"
+ "ui.unitDetails.tip": "ユニットにポインターを置くと名前と戦力が出ます。Shiftを押している間はすべての詳細を表示します。「ポイント時」はすぐにすべての詳細を表示します。",
+ "ui.manifest.title": "カード一覧",
+ "ui.manifest.count": "{0}（{1}）",
+ "ui.manifest.line": "{0}：{1}",
+ "ui.manifest.IN_HAND": "手札",
+ "ui.manifest.IN_PLAY": "使用中",
+ "ui.manifest.SET_ASIDE": "脇に置いた",
+ "ui.manifest.DISCARDED": "捨て札",
+ "ui.manifest.HIDDEN": "非公開",
+ "ui.manifest.OTHER": "その他"
 }

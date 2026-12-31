@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "En la bandeja de correos: {0}",
  "ui.v4tb.mfDiscard": "Descartada: {0}",
  "ui.v4tb.mfHidden": "Oculta (el mazo, la mano o el registro de cuadro del rival): {0}",
+ "ui.v4tb.mfDeckCommand": "Cartas de mando",
+ "ui.v4tb.mfDeckTactician": "Cartas de táctico",
+ "ui.v4tb.mfPlaceHand": "En la mano ({0})",
+ "ui.v4tb.mfPlaceSquare": "En el registro de cuadro ({0})",
+ "ui.v4tb.mfPlaceRack": "En la bandeja de correos",
  "ui.v4lead.cards": "Cartas de mando: {0}",
  "ui.v4lead.tacs": "Cartas de táctico: {0}",
  "ui.v4col.onlyCmd": "Cartas de mando",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "Con la tecla Mayús",
  "ui.unitDetails.HOVER": "Al pasar el ratón",
  "ui.unitDetails.OFF": "Desactivado",
- "ui.unitDetails.tip": "Deja el puntero sobre una unidad para ver su nombre y fuerza; mantén Mayús para ver todos sus detalles. Al pasar el ratón muestra todos los detalles enseguida."
+ "ui.unitDetails.tip": "Deja el puntero sobre una unidad para ver su nombre y fuerza; mantén Mayús para ver todos sus detalles. Al pasar el ratón muestra todos los detalles enseguida.",
+ "ui.manifest.title": "Inventario de cartas",
+ "ui.manifest.count": "{0} ({1})",
+ "ui.manifest.line": "{0}: {1}",
+ "ui.manifest.IN_HAND": "En la mano",
+ "ui.manifest.IN_PLAY": "Jugada",
+ "ui.manifest.SET_ASIDE": "Apartada",
+ "ui.manifest.DISCARDED": "Descartada",
+ "ui.manifest.HIDDEN": "Oculta",
+ "ui.manifest.OTHER": "En otro lugar"
 }

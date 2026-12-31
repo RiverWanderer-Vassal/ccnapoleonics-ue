@@ -36,9 +36,15 @@ public final class CardWindows extends JComponent {
     Component body;
     javax.swing.Timer t;
     if (k == Kind.MANIFEST) {
-      Manifest mf = new Manifest(gp);
-      body = new JScrollPane(mf.tree);
-      t = new javax.swing.Timer(1000, e -> mf.refresh());
+      if (Game.alphaRules) {   // the 12 Days build keeps its manifest as it shipped
+        Manifest mf = new Manifest(gp);
+        body = new JScrollPane(mf.tree);
+        t = new javax.swing.Timer(1000, e -> mf.refresh());
+      } else {
+        ccue.ui.CardManifest.View mf = new ccue.ui.CardManifest.View(manifestHost(gp));
+        body = new JScrollPane(mf.tree);
+        t = new javax.swing.Timer(1000, e -> mf.refresh());
+      }
     } else {
       CardWindows pane = new CardWindows(gp, k);
       JScrollPane sp = new JScrollPane(pane); sp.setBorder(null); sp.getViewport().setBackground(V4_GREY);
@@ -63,6 +69,64 @@ public final class CardWindows extends JComponent {
   }
 
   // ---------------------------------------------------------------- the Card Manifest
+  /** v4's Card Manifest (Mark, 28 Nov 2026) on core CardManifest (v0.209.0; Mark, 31 Dec 2026: "a twisty list in the
+   *  hierachy; Deck type (number of cards); card name (number of) - the individual status"): every card of the game by
+   *  deck and by name, and where its copies are as this player sees them, each place in its colour: in a hand he may see,
+   *  played, on a Square Track he may see, on the Courier Rack, discarded; core counts the rest as Hidden (the deck, the
+   *  opponent's hand or Square Track). */
+  static ccue.ui.CardManifest.Host manifestHost(GamePanel gp) {
+    return new ccue.ui.CardManifest.Host() {
+      @Override public List<ccue.ui.CardManifest.Deck> decks() { return manifest(gp); }
+      @Override public String text(String key, Object... args) { return I18n.t(key, args); }
+    };
+  }
+  static void add(Map<String, Map<String, Object[]>> places, String card, ccue.ui.CardManifest.Role role, String label, int n) {
+    Map<String, Object[]> m = places.computeIfAbsent(card, x -> new LinkedHashMap<>());
+    Object[] o = m.computeIfAbsent(role.name() + "|" + label, x -> new Object[] { role, label, 0 });
+    o[2] = (Integer) o[2] + n;
+  }
+  static List<ccue.ui.CardManifest.Row> rows(Map<String, Integer> totals, Map<String, Map<String, Object[]>> places) {
+    List<ccue.ui.CardManifest.Row> out = new ArrayList<>();
+    Set<String> names = new LinkedHashSet<>(totals.keySet()); names.addAll(places.keySet());
+    for (String n : names) {
+      List<ccue.ui.CardManifest.Place> pl = new ArrayList<>();
+      for (Object[] o : places.getOrDefault(n, Collections.emptyMap()).values()) pl.add(new ccue.ui.CardManifest.Place((ccue.ui.CardManifest.Role) o[0], (String) o[1], (Integer) o[2]));
+      out.add(new ccue.ui.CardManifest.Row(n, totals.getOrDefault(n, 0), pl));
+    }
+    return out;
+  }
+  /** The manifest as core's decks: only what this player may see is reported; core works out Hidden. */
+  static List<ccue.ui.CardManifest.Deck> manifest(GamePanel gp) {
+    List<ccue.ui.CardManifest.Deck> out = new ArrayList<>();
+    Game g = gp.c.game();
+    if (g == null) return out;
+    Side[] sides = { Side.TOP, Side.BOTTOM };
+    ccue.ui.CardManifest.Role HAND = ccue.ui.CardManifest.Role.IN_HAND, PLAY = ccue.ui.CardManifest.Role.IN_PLAY,
+        ASIDE = ccue.ui.CardManifest.Role.SET_ASIDE, DISC = ccue.ui.CardManifest.Role.DISCARDED;
+    // Command cards
+    Map<String, Integer> tot = new LinkedHashMap<>(); Map<String, Map<String, Object[]>> pl = new LinkedHashMap<>();
+    for (Card c : Card.values()) { int n = c.countIn(g.deckName()); if (n > 0) tot.merge(I18n.card(c), n, Integer::sum); }
+    for (Side s : sides) if (gp.mayShowHand(s)) {
+      String hand = I18n.t("ui.v4tb.mfPlaceHand", I18n.side(g, s)), sq = I18n.t("ui.v4tb.mfPlaceSquare", I18n.side(g, s));
+      for (Card c : g.hand(s)) add(pl, I18n.card(c), HAND, hand, 1);
+      for (Card c : g.squareTrack(s)) if (c != null) add(pl, I18n.card(c), ASIDE, sq, 1);
+    }
+    for (Card c : g.inPlay()) add(pl, I18n.card(c), PLAY, null, 1);
+    for (Card c : g.rack()) add(pl, I18n.card(c), ASIDE, I18n.t("ui.v4tb.mfPlaceRack"), 1);
+    for (Card c : g.discardPile()) add(pl, I18n.card(c), DISC, null, 1);
+    out.add(new ccue.ui.CardManifest.Deck(I18n.t("ui.v4tb.mfDeckCommand"), rows(tot, pl)));
+    // Tactician cards (GMT decks)
+    if (g.gmtDeck()) {
+      Map<String, Integer> tt = new LinkedHashMap<>(); Map<String, Map<String, Object[]>> tp = new LinkedHashMap<>();
+      for (Tactician t : Tactician.values()) if (t.count > 0) tt.merge(I18n.t("tac." + t.name()), t.count, Integer::sum);
+      for (Side s : sides) if (gp.mayShowHand(s)) { String hand = I18n.t("ui.v4tb.mfPlaceHand", I18n.side(g, s)); for (Tactician t : g.tacticianHand(s)) add(tp, I18n.t("tac." + t.name()), HAND, hand, 1); }
+      for (Tactician t : g.tacticianDiscard()) add(tp, I18n.t("tac." + t.name()), DISC, null, 1);
+      out.add(new ccue.ui.CardManifest.Deck(I18n.t("ui.v4tb.mfDeckTactician"), rows(tt, tp)));
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- the 12 Days build's Card Manifest (unchanged)
   /** v4's Card Manifest (Mark, 28 Nov 2026): every card of the game by deck and by name, with how many copies; a card's
    *  twisty opens where its copies are as this player sees them: in a hand he may see, played, on a Square Track he may
    *  see, on the Courier Rack, discarded, or hidden (the deck, the opponent's hand or Square Track). */

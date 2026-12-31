@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "On the Courier Rack: {0}",
  "ui.v4tb.mfDiscard": "Discarded: {0}",
  "ui.v4tb.mfHidden": "Hidden (the deck, the opponent's hand or Square Track): {0}",
+ "ui.v4tb.mfDeckCommand": "Command cards",
+ "ui.v4tb.mfDeckTactician": "Tactician cards",
+ "ui.v4tb.mfPlaceHand": "In hand ({0})",
+ "ui.v4tb.mfPlaceSquare": "On the Square Track ({0})",
+ "ui.v4tb.mfPlaceRack": "On the Courier Rack",
  "ui.v4lead.cards": "Command cards: {0}",
  "ui.v4lead.tacs": "Tactician cards: {0}",
  "ui.v4col.onlyCmd": "Command cards",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "With Shift key",
  "ui.unitDetails.HOVER": "On hover",
  "ui.unitDetails.OFF": "Off",
- "ui.unitDetails.tip": "Rest the pointer on a unit for its name and strength; hold Shift for its full details. On hover shows the full details at once."
+ "ui.unitDetails.tip": "Rest the pointer on a unit for its name and strength; hold Shift for its full details. On hover shows the full details at once.",
+ "ui.manifest.title": "Card Manifest",
+ "ui.manifest.count": "{0} ({1})",
+ "ui.manifest.line": "{0}: {1}",
+ "ui.manifest.IN_HAND": "In hand",
+ "ui.manifest.IN_PLAY": "Played",
+ "ui.manifest.SET_ASIDE": "Set aside",
+ "ui.manifest.DISCARDED": "Discarded",
+ "ui.manifest.HIDDEN": "Hidden",
+ "ui.manifest.OTHER": "Elsewhere"
 }

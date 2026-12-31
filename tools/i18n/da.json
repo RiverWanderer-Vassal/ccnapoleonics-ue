@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "På kurerstativet: {0}",
  "ui.v4tb.mfDiscard": "Kasseret: {0}",
  "ui.v4tb.mfHidden": "Skjult (bunken, modstanderens hånd eller karrébane): {0}",
+ "ui.v4tb.mfDeckCommand": "Kommandokort",
+ "ui.v4tb.mfDeckTactician": "Taktikerkort",
+ "ui.v4tb.mfPlaceHand": "På hånden ({0})",
+ "ui.v4tb.mfPlaceSquare": "På karrébanen ({0})",
+ "ui.v4tb.mfPlaceRack": "På kurerstativet",
  "ui.v4lead.cards": "Kommandokort: {0}",
  "ui.v4lead.tacs": "Taktikerkort: {0}",
  "ui.v4col.onlyCmd": "Kommandokort",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "Med Shift-tasten",
  "ui.unitDetails.HOVER": "Ved peg",
  "ui.unitDetails.OFF": "Fra",
- "ui.unitDetails.tip": "Hvil markøren på en enhed for navn og styrke; hold Shift nede for alle detaljer. Ved peg viser alle detaljer med det samme."
+ "ui.unitDetails.tip": "Hvil markøren på en enhed for navn og styrke; hold Shift nede for alle detaljer. Ved peg viser alle detaljer med det samme.",
+ "ui.manifest.title": "Kortoversigt",
+ "ui.manifest.count": "{0} ({1})",
+ "ui.manifest.line": "{0}: {1}",
+ "ui.manifest.IN_HAND": "På hånden",
+ "ui.manifest.IN_PLAY": "Spillet",
+ "ui.manifest.SET_ASIDE": "Lagt til side",
+ "ui.manifest.DISCARDED": "Kasseret",
+ "ui.manifest.HIDDEN": "Skjult",
+ "ui.manifest.OTHER": "Andetsteds"
 }

@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "信使架：{0}",
  "ui.v4tb.mfDiscard": "已弃：{0}",
  "ui.v4tb.mfHidden": "未公开（牌库、对手手牌或方阵轨道）：{0}",
+ "ui.v4tb.mfDeckCommand": "命令卡",
+ "ui.v4tb.mfDeckTactician": "战术家卡",
+ "ui.v4tb.mfPlaceHand": "手牌（{0}）",
+ "ui.v4tb.mfPlaceSquare": "方阵轨道（{0}）",
+ "ui.v4tb.mfPlaceRack": "信使架",
  "ui.v4lead.cards": "命令卡：{0}",
  "ui.v4lead.tacs": "战术家卡：{0}",
  "ui.v4col.onlyCmd": "命令卡",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "按住 Shift 键",
  "ui.unitDetails.HOVER": "悬停时",
  "ui.unitDetails.OFF": "关闭",
- "ui.unitDetails.tip": "将指针停在单位上可查看名称和兵力；按住 Shift 查看全部详情。“悬停时”立即显示全部详情。"
+ "ui.unitDetails.tip": "将指针停在单位上可查看名称和兵力；按住 Shift 查看全部详情。“悬停时”立即显示全部详情。",
+ "ui.manifest.title": "卡牌清单",
+ "ui.manifest.count": "{0}（{1}）",
+ "ui.manifest.line": "{0}：{1}",
+ "ui.manifest.IN_HAND": "手牌",
+ "ui.manifest.IN_PLAY": "已打出",
+ "ui.manifest.SET_ASIDE": "已搁置",
+ "ui.manifest.DISCARDED": "已弃",
+ "ui.manifest.HIDDEN": "未公开",
+ "ui.manifest.OTHER": "其他位置"
 }
