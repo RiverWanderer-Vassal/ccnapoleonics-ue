@@ -1,4 +1,14 @@
 Next build - Offer a battle to v4 players
+* Played cards you can read on a laptop (Mark, 31 Dec 2026: "they are so hard to read on a laptop. Maybe they need to be much larger?")
+- A Command card played on the battlefield is about twice its old size, grows and shrinks with the board, and is never
+  drawn under 284 pixels tall, so every line reads on a 13" laptop. In 3D it still faces you squarely. Not in the 12 Days
+  build.
+
+* Played cards clear at the end of the turn (Mark, 31 Dec 2026)
+- When a turn ends, every card played in it goes from every player's screen, the opponent's card included. Before
+  Bernabotte ends its turn it waits up to 5 seconds while its card is still on your battlefield, and not at all once you
+  have put it away. Not in the 12 Days build.
+
 * Tour buttons stay where they are (Mark, 31 Dec 2026: "fix ccn buttons to (core) standard now used by the rest")
 - On every tour page Back, Next and End tour (or Start game) keep their places: Back is greyed on the first page and
   Next on the last, instead of the others sliding along. The Classic Vassal look too, its buttons now at the end of the
