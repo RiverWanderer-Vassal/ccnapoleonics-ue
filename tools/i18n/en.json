@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "Battle back",
  "ui.panel.respond.BB_TURN": "Battle back, and don't ask again this turn",
  "ui.panel.respond.BB_NO": "Don't battle back",
+ "ui.panel.respond.BB_DECLINE": "Decline",
  "log.fsSkip1": "{0} will not be asked about First Strike in the next combat.",
  "log.fsSkip2": "{0} will not be asked about First Strike for the rest of this turn.",
  "log.fsSkip3": "{0} will not be asked about First Strike again until they choose to be (More menu).",

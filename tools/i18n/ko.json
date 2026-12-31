@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "응전",
  "ui.panel.respond.BB_TURN": "응전하고 이번 턴에는 다시 묻지 않기",
  "ui.panel.respond.BB_NO": "응전하지 않음",
+ "ui.panel.respond.BB_DECLINE": "거절",
  "log.fsSkip1": "{0}에게 다음 전투에서 선제공격을 묻지 않습니다.",
  "log.fsSkip2": "{0}에게 이번 턴 동안 선제공격을 묻지 않습니다.",
  "log.fsSkip3": "{0}에게 다시 요청할 때까지 선제공격을 묻지 않습니다.",

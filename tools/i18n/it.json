@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "Rispondere al combattimento",
  "ui.panel.respond.BB_TURN": "Rispondere, e non chiedere più in questo turno",
  "ui.panel.respond.BB_NO": "Non rispondere al combattimento",
+ "ui.panel.respond.BB_DECLINE": "Rifiuta",
  "log.fsSkip1": "A {0} non sarà chiesto di Colpire per primi nel prossimo combattimento.",
  "log.fsSkip2": "A {0} non sarà chiesto di Colpire per primi per il resto del turno.",
  "log.fsSkip3": "A {0} non sarà chiesto di Colpire per primi finché non lo chiederà di nuovo.",

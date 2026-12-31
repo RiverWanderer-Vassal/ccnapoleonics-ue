@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "Replicar",
  "ui.panel.respond.BB_TURN": "Replicar, y no preguntar más este turno",
  "ui.panel.respond.BB_NO": "No replicar",
+ "ui.panel.respond.BB_DECLINE": "Rechazar",
  "log.fsSkip1": "A {0} no se le preguntará por Primer golpe en el próximo combate.",
  "log.fsSkip2": "A {0} no se le preguntará por Primer golpe el resto de este turno.",
  "log.fsSkip3": "A {0} no se le preguntará por Primer golpe hasta que lo pida de nuevo.",

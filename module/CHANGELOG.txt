@@ -1,4 +1,6 @@
 Next build - Offer a battle to v4 players
+* Battle back or decline (Mark, 31 Dec 2026: "Ability to decline battle back is an important tactical decision"; "Every battle back")
+- New games ask at every battle back: Battle Back, any Battle Back Bonus card as an extra-die button, and a red Decline. Bernabotte declines only to keep a weakened attacker in reach of its other units. Saved games replay as played; not in the 12 Days build.
 * Hidden hands (Mark, 31 Dec 2026: "hidden hands - implement it please")
 - Each player's cards now stay on that player's own computer: the other computer, the saved games and the logs never
   hold them until the game is over, when every card is shown so films, reports and replays work as before. On by

@@ -785,6 +785,7 @@
  "ui.panel.respond.BB_YES": "反撃する",
  "ui.panel.respond.BB_TURN": "反撃し、このターンはもう尋ねない",
  "ui.panel.respond.BB_NO": "反撃しない",
+ "ui.panel.respond.BB_DECLINE": "断る",
  "log.fsSkip1": "{0} は次の戦闘で先制攻撃について尋ねられない。",
  "log.fsSkip2": "{0} はこのターンの残りで先制攻撃について尋ねられない。",
  "log.fsSkip3": "{0} は再び求めるまで先制攻撃について尋ねられない。",
