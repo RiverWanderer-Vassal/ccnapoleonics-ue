@@ -74,6 +74,7 @@ public final class CardWindows extends JComponent {
    *  deck and by name, and where its copies are as this player sees them, each place in its colour: in a hand he may see,
    *  played, on a Square Track he may see, on the Courier Rack, discarded; core counts the rest as Hidden (the deck, the
    *  opponent's hand or Square Track). */
+  /* Tested by harness/ManifestPrivacyCheck on core ccue.ui.ManifestPrivacy for every viewer (standard manifest.private). */
   static ccue.ui.CardManifest.Host manifestHost(GamePanel gp) {
     return new ccue.ui.CardManifest.Host() {
       @Override public List<ccue.ui.CardManifest.Deck> decks() { return manifest(gp); }
