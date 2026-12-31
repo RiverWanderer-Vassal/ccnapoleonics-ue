@@ -101,7 +101,7 @@ final class HiddenPlay {
   /** Whether a new game with these options would use hidden hands: two sides, the service, not against the computer,
    *  not switched off for a casual game, and a format the engine supports. */
   static boolean wanted(Scenario sc, Set<String> options, boolean sides) {
-    if (!ccnue.ui.ScenarioBrowser.HIDDEN_HANDS_OFFERED) return false;
+    if (!ccnue.ui.ScenarioBrowser.hiddenHandsOffered()) return false;
     if (!sides || options.contains(NO_OPTION)) return false;
     for (String o : options) if (o.startsWith("AI:") || o.equals("SOLO")) return false;
     try {

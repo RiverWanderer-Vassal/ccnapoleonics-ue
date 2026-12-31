@@ -4644,7 +4644,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   /** Does the action roll or draw, from a quick copy of the game: null when the copy cannot say (no copy now, or the
    *  copy refuses it, which only a full replay confirms). */
   Boolean quickRandom(Action a) {
-    Game c = game.quickCopy();
+    Game c = game.stepCopy();
     if (c == null) return null;
     try { return kept(a, game.historySize(), tryStep(c, game.deckSize(), a)); }
     catch (RuntimeException ex) { return null; }
@@ -4833,7 +4833,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       hidden.attach(game, handSeats(), askSeats(game));
       HiddenHands.prepare(game, a);
       try {
-        Game c = game.quickCopy();   // what the action needs, found on a quick copy where there is one (no replay of the real game)
+        Game c = game.stepCopy();   // what the action needs, found on a quick copy where there is one (no replay of the real game)
         if (c != null) { Action t = Action.decode(a.encode()); try { c.applyRecorded(t); } catch (HiddenHands.Need n) { if (a.seed() == null && t.seed() != null) a.withSeed('L', t.seed(), null); throw n; /* the dice this need was found with stay */ } catch (RuntimeException e) { /* the real game decides */ } }
         game.apply(a);
       }
@@ -4912,9 +4912,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (d == null || m == null || d.side == m || aiSide() != null) return;   // never against the computer
     if (!rollPending.isEmpty() || !awaitingCommit.isEmpty() || serviceBusy) { panelFlash(waitWords()); return; }
     try {
-      Game copy = game.trial(Action.decode(a.core()));   // legal? (a quick copy, Game.trial)
-      boolean random = copy.lastStepRevealed(), quick = copy.historySize() <= 1;   // (a quick copy keeps no record)
-      kept(a, game.historySize(), seenIn(copy, quick ? 0 : game.rolls.size(), quick ? 0 : game.logMsgs().size(), game.deckSize()));
+      Game copy = null; try { copy = game.trial(Action.decode(a.core())); } catch (HiddenHands.Need n) { /* hidden hands: legal, and a card is dealt */ }   // legal? (a quick copy, Game.trial)
+      boolean random = copy == null || copy.lastStepRevealed(), quick = copy != null && copy.historySize() <= 1;   // (a quick copy keeps no record)
+      if (copy == null) kept(a, game.historySize(), "Cards!"); else kept(a, game.historySize(), seenIn(copy, quick ? 0 : game.rolls.size(), quick ? 0 : game.logMsgs().size(), game.deckSize()));
       assuming = true;
       if (bridgeOut != null) { assuming = false; return; }   // the live bridge: the v4 player answers on v4's board
       if (random && game.diceGame() == null && !registerTried()) { registerThenRoll(Action.decode(a.core())); return; }
@@ -5123,7 +5123,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     if (!opponentPresent()) { act(a); return; }
     // validate locally first by applying to a copy
-    game.tryOn(Collections.singletonList(Action.decode(a.encode())));   // a quick copy; a full replay only if it refuses
+    try { game.tryOn(Collections.singletonList(Action.decode(a.encode()))); }   // a quick copy; a full replay only if it refuses
+    catch (HiddenHands.Need n) { /* hidden hands: legal, and its card is dealt when the action is made */ }
     String id = REQ + "-" + (++requestSeq);
     pendingOverrides.put(id, a);
     GameModule.getGameModule().getServer().sendToOthers(new RequestCmd(id, "OVERRIDE", mySide().name(), a.encode()));

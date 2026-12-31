@@ -1,4 +1,16 @@
 Next build - Offer a battle to v4 players
+* Hidden hands (Mark, 31 Dec 2026: "hidden hands - implement it please")
+- Each player's cards now stay on that player's own computer: the other computer, the saved games and the logs never
+  hold them until the game is over, when every card is shown so films, reports and replays work as before. On by
+  default for new online and by-email games against another person, two players, Epic and Grand Battles; untick "Hidden
+  hands" when setting up for a casual game. Both players need this build. Not in the 12 Days build. Against Bernabotte,
+  and for two players at one computer, nothing changes.
+- The Tactician cards offered are only those you hold: with hidden hands some lists offered every card a hidden one
+  could be (found by the bot test).
+- Late in a big Grand Battle each new card at the end of a turn no longer makes the module go through the whole game
+  again (up to half a minute's wait); the slowest step in a 2,289-step game is now 0.6 seconds.
+- The messages about hidden hands are in plain words, in every language.
+
 * Played cards you can read on a laptop (Mark, 31 Dec 2026: "they are so hard to read on a laptop. Maybe they need to be much larger?")
 - A Command card played on the battlefield is about twice its old size, grows and shrinks with the board, and is never
   drawn under 284 pixels tall, so every line reads on a 13" laptop. In 3D it still faces you squarely. Not in the 12 Days

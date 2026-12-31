@@ -7066,7 +7066,7 @@ public final class BoardCanvas extends JComponent {
       return nd != null && nd.side == side && !nd.pieces.isEmpty() && (nd.kind == Kind.ORDER || nd.kind == Kind.MOVE || nd.kind == Kind.COMBAT);   // the side can act (Mark, 30 Dec 2026: "End movement anyway"), not only this piece
     };
     ccue.ui.DoubleClick.Verdict v = ccue.ui.DoubleClick.judge(mode, skip, eo, () -> { Game q = g().quickCopy(); return q == null ? null : new SkipTrial(q); }, acts);
-    if (v == ccue.ui.DoubleClick.Verdict.PASS) v = ccue.ui.DoubleClick.judge(mode, skip, eo, () -> new SkipTrial(Game.replay(base.scenario, g().encodedHistory())), acts);
+    if (v == ccue.ui.DoubleClick.Verdict.PASS) v = ccue.ui.DoubleClick.judge(mode, skip, eo, () -> new SkipTrial(g().again()), acts);
     if (v == ccue.ui.DoubleClick.Verdict.PASS) return false;
     if (v == ccue.ui.DoubleClick.Verdict.NOTHING) return true;   // not eligible, or not undoable: no action
     if (v == ccue.ui.DoubleClick.Verdict.ASK && !confirmIrrevocable()) return true;
