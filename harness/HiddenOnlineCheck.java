@@ -159,6 +159,7 @@ public final class HiddenOnlineCheck {
     Side me = m.mySide();
     if (take || Boolean.getBoolean("look")) { for (int i = 0; i < 40 && m.game.hand(me).stream().anyMatch(Card::isHidden); i++) Thread.sleep(250);
       log.println("HAND " + m.game.hand(me) + ", refused " + m.hidden.claimRefused + ""); }
+    if (Boolean.getBoolean("concede")) SwingUtilities.invokeAndWait(() -> m.act(new Action(Action.Type.CONCEDE, me.name())));   // to see the end by email
     HeuristicBot bot = new HeuristicBot(); Random r = new Random(m.game.historySize()); int[] n = new int[3]; int from = m.game.historySize(); long quiet = System.currentTimeMillis();
     while (System.currentTimeMillis() - quiet < 6000 && m.game.phase() != Game.Phase.OVER) {
       boolean[] did = { false };
