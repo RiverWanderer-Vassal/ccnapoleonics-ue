@@ -5538,9 +5538,19 @@ public final class GamePanel extends JPanel {
     Integer[] o = new Integer[h.size()]; for (int i = 0; i < o.length; i++) o[i] = i;
     boolean up = ViewOptions.on(ViewOptions.Opt.SORT_HAND) && !h.isEmpty();
     for (Card cd : h) if (!faceUp(s, cd)) up = false;
-    if (up) Arrays.sort(o, Comparator.<Integer>comparingInt(i -> sectionRank(h.get(i))).thenComparingInt(i -> strength(h.get(i)))
-        .thenComparing(i -> I18n.card(h.get(i))).thenComparingInt(i -> i));
+    // core HandOrder, as every UE game (Mark, 31 Dec 2026: cards for more than one section "By name", no longer by strength)
+    if (up) {
+      List<Integer> l = ccue.engine.HandOrder.sort(Arrays.asList(o), i -> handCard(h.get(i)));
+      for (int i = 0; i < o.length; i++) o[i] = l.get(i);
+    }
     int[] r = new int[o.length]; for (int i = 0; i < o.length; i++) r[i] = o[i]; return r;
+  }
+  /** A Command card as core HandOrder sees it: one section (left, centre, right) with its orders, more than one section,
+   *  or a card for no one section. */
+  static ccue.engine.HandOrder.Card handCard(Card c) {
+    int rank = sectionRank(c); String n = I18n.card(c);
+    if (rank < 3) return ccue.engine.HandOrder.Card.section(ccue.engine.HandOrder.Section.values()[rank], strength(c), n);
+    return rank == 3 ? ccue.engine.HandOrder.Card.multi(n) : ccue.engine.HandOrder.Card.tactic(n);
   }
   static int sectionRank(Card c) {
     if (!c.section) return 9;
