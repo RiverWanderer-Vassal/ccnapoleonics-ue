@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "Sulla rastrelliera dei corrieri: {0}",
  "ui.v4tb.mfDiscard": "Scartata: {0}",
  "ui.v4tb.mfHidden": "Nascosta (il mazzo, la mano o il tracciato del quadrato dell'avversario): {0}",
+ "ui.v4tb.mfDeckCommand": "Carte comando",
+ "ui.v4tb.mfDeckTactician": "Carte tattico",
+ "ui.v4tb.mfPlaceHand": "In mano ({0})",
+ "ui.v4tb.mfPlaceSquare": "Sul tracciato del quadrato ({0})",
+ "ui.v4tb.mfPlaceRack": "Sulla rastrelliera dei corrieri",
  "ui.v4lead.cards": "Carte comando: {0}",
  "ui.v4lead.tacs": "Carte tattico: {0}",
  "ui.v4col.onlyCmd": "Carte comando",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "Con il tasto Maiusc",
  "ui.unitDetails.HOVER": "Al passaggio del mouse",
  "ui.unitDetails.OFF": "Disattivato",
- "ui.unitDetails.tip": "Tieni il puntatore su un'unità per vederne nome e forza; tieni premuto Maiusc per tutti i dettagli. Al passaggio del mouse mostra subito tutti i dettagli."
+ "ui.unitDetails.tip": "Tieni il puntatore su un'unità per vederne nome e forza; tieni premuto Maiusc per tutti i dettagli. Al passaggio del mouse mostra subito tutti i dettagli.",
+ "ui.manifest.title": "Inventario delle carte",
+ "ui.manifest.count": "{0} ({1})",
+ "ui.manifest.line": "{0}: {1}",
+ "ui.manifest.IN_HAND": "In mano",
+ "ui.manifest.IN_PLAY": "Giocata",
+ "ui.manifest.SET_ASIDE": "Messa da parte",
+ "ui.manifest.DISCARDED": "Scartata",
+ "ui.manifest.HIDDEN": "Nascosta",
+ "ui.manifest.OTHER": "Altrove"
 }

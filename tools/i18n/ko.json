@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "전령 랙: {0}",
  "ui.v4tb.mfDiscard": "버림: {0}",
  "ui.v4tb.mfHidden": "비공개 (덱, 상대의 손패 또는 방진 트랙): {0}",
+ "ui.v4tb.mfDeckCommand": "명령 카드",
+ "ui.v4tb.mfDeckTactician": "전술가 카드",
+ "ui.v4tb.mfPlaceHand": "손패 ({0})",
+ "ui.v4tb.mfPlaceSquare": "방진 트랙 ({0})",
+ "ui.v4tb.mfPlaceRack": "전령 랙",
  "ui.v4lead.cards": "명령 카드: {0}",
  "ui.v4lead.tacs": "전술가 카드: {0}",
  "ui.v4col.onlyCmd": "명령 카드",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "Shift 키로",
  "ui.unitDetails.HOVER": "가리킬 때",
  "ui.unitDetails.OFF": "끄기",
- "ui.unitDetails.tip": "유닛에 포인터를 올려 두면 이름과 전력이 보입니다. Shift를 누르고 있으면 모든 세부 정보가 보입니다. '가리킬 때'는 바로 모든 세부 정보를 보여 줍니다."
+ "ui.unitDetails.tip": "유닛에 포인터를 올려 두면 이름과 전력이 보입니다. Shift를 누르고 있으면 모든 세부 정보가 보입니다. '가리킬 때'는 바로 모든 세부 정보를 보여 줍니다.",
+ "ui.manifest.title": "카드 목록",
+ "ui.manifest.count": "{0} ({1})",
+ "ui.manifest.line": "{0}: {1}",
+ "ui.manifest.IN_HAND": "손패",
+ "ui.manifest.IN_PLAY": "사용 중",
+ "ui.manifest.SET_ASIDE": "따로 둔 카드",
+ "ui.manifest.DISCARDED": "버림",
+ "ui.manifest.HIDDEN": "비공개",
+ "ui.manifest.OTHER": "기타"
 }

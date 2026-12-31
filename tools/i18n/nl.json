@@ -4136,6 +4136,11 @@
  "ui.v4tb.mfRack": "In het koeriersrek: {0}",
  "ui.v4tb.mfDiscard": "Afgelegd: {0}",
  "ui.v4tb.mfHidden": "Verborgen (de stapel, de hand of carrébalk van de tegenstander): {0}",
+ "ui.v4tb.mfDeckCommand": "Bevelkaarten",
+ "ui.v4tb.mfDeckTactician": "Tacticuskaarten",
+ "ui.v4tb.mfPlaceHand": "In de hand ({0})",
+ "ui.v4tb.mfPlaceSquare": "Op de carrébalk ({0})",
+ "ui.v4tb.mfPlaceRack": "In het koeriersrek",
  "ui.v4lead.cards": "Bevelkaarten: {0}",
  "ui.v4lead.tacs": "Tacticuskaarten: {0}",
  "ui.v4col.onlyCmd": "Bevelkaarten",
@@ -5128,5 +5133,14 @@
  "ui.unitDetails.SHIFT": "Met Shift-toets",
  "ui.unitDetails.HOVER": "Bij aanwijzen",
  "ui.unitDetails.OFF": "Uit",
- "ui.unitDetails.tip": "Laat de aanwijzer op een eenheid rusten voor naam en sterkte; houd Shift ingedrukt voor alle details. Bij aanwijzen toont meteen alle details."
+ "ui.unitDetails.tip": "Laat de aanwijzer op een eenheid rusten voor naam en sterkte; houd Shift ingedrukt voor alle details. Bij aanwijzen toont meteen alle details.",
+ "ui.manifest.title": "Kaartoverzicht",
+ "ui.manifest.count": "{0} ({1})",
+ "ui.manifest.line": "{0}: {1}",
+ "ui.manifest.IN_HAND": "In de hand",
+ "ui.manifest.IN_PLAY": "Gespeeld",
+ "ui.manifest.SET_ASIDE": "Apart gelegd",
+ "ui.manifest.DISCARDED": "Afgelegd",
+ "ui.manifest.HIDDEN": "Verborgen",
+ "ui.manifest.OTHER": "Elders"
 }
