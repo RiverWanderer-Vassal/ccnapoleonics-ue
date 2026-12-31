@@ -111,8 +111,10 @@ public final class Piece implements ccue.engine.Msg.Ref {
   /** The hex it stood on when it first moved (or was placed by override) this turn, or null: a unit placed back there
    *  by override in the movement phase has not moved (#164, Mark, 10 Nov 2026). */
   public Hex turnFrom;
-  /** Its strength just before its last block loss (the Victory Banner track shows a unit at the strength it was eliminated from). */
-  public int lostFrom;
+  /** Its strength at the start of the combat in which it last lost blocks (core "The Victory Banner track": a unit is
+   *  shown at its strength at the start of the combat that eliminated it, Mark 31 Dec 2026), before that combat's hits
+   *  and any retreat losses; for a loss outside a combat, just before it. lostCombat: that combat's number. */
+  public int lostFrom, lostCombat;
 
   Piece(int id, Side side, Nation nation, UnitType type, String name, Hex hex) {
     this.id = id; this.side = side; this.nation = nation; this.type = type; this.name = name; this.hex = hex;
@@ -147,7 +149,7 @@ public final class Piece implements ccue.engine.Msg.Ref {
     p.reserve = reserve; p.blocks = blocks; p.gone = gone; p.exited = exited; p.exitEnemy = exitEnemy; p.noBanner = noBanner; p.conscript = conscript; p.noInfBonus = noInfBonus; p.conscriptMarker = conscriptMarker; p.retreat2 = retreat2; p.squareSlot = squareSlot; p.ordered = ordered; p.orderCard = orderCard; p.orderIdx = orderIdx; p.viaLeadership = viaLeadership;
     p.detachOrdered = detachOrdered; p.elanBonus = elanBonus; p.march = march; p.otm = otm; p.meleeOnly = meleeOnly; p.moved = moved; p.moveDone = moveDone; p.battled = battled;
     p.noBattle = noBattle; p.stopped = stopped; p.fwCrossed = fwCrossed; p.chargeBroken = chargeBroken; p.joinedUnorderedLeader = joinedUnorderedLeader; p.shortSupplied = shortSupplied; p.form = form;
-    p.tac = tac; p.tacSpent = tacSpent; p.extraOrder = extraOrder; p.skirmishFrom = skirmishFrom; p.turnFrom = turnFrom; p.exitGroup = exitGroup; p.hungarian = hungarian; p.ignore1 = ignore1; p.paperMarker = paperMarker; p.lostFrom = lostFrom; p.startBlocks = startBlocks; p.tag = tag; p.sr.addAll(sr);
+    p.tac = tac; p.tacSpent = tacSpent; p.extraOrder = extraOrder; p.skirmishFrom = skirmishFrom; p.turnFrom = turnFrom; p.exitGroup = exitGroup; p.hungarian = hungarian; p.ignore1 = ignore1; p.paperMarker = paperMarker; p.lostFrom = lostFrom; p.lostCombat = lostCombat; p.startBlocks = startBlocks; p.tag = tag; p.sr.addAll(sr);
     return p;
   }
   @Override public String toString() { return "#" + id + " " + label() + (hex == null ? "" : " @" + hex); }

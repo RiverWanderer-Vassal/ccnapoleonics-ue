@@ -556,6 +556,9 @@ public final class Game {
   public boolean gmtDeck() { return !"BASE".equals(deckName()); }
   /** Tests: start as games before 0.1.69 did (without the Tactician cards' own timing), as their saves replay. */
   static boolean legacyStart;
+  /** The combats begun so far (Combat.applyHits: a unit's strength for its Victory Banner is taken at the start of the
+   *  combat that eliminates it). Display only: no rule reads it. */
+  int combatNo;
   /** The 12 Days alpha build: new games keep the reaction rules it shipped with (REACT_SEEN not added; set by the module). */
   public static boolean alphaRules;
   public Set<String> options() { return Collections.unmodifiableSet(options); }
@@ -1362,7 +1365,7 @@ public final class Game {
     turnRollStart = g.turnRollStart; battleRollStart = g.battleRollStart;
     options.clear(); options.addAll(g.options);
     { HiddenHands old = hh; hh = g.hh; if (hh != null) hh.keep(old); }
-    active = g.active; turn = g.turn; phase = g.phase; winner = g.winner; played = g.played; effective = g.effective; playedDiscarded = g.playedDiscarded; tcAutoDetach = g.tcAutoDetach;
+    combatNo = g.combatNo; active = g.active; turn = g.turn; phase = g.phase; winner = g.winner; played = g.played; effective = g.effective; playedDiscarded = g.playedDiscarded; tcAutoDetach = g.tcAutoDetach;
     command = g.command; forceMarchFlank = g.forceMarchFlank; decision = g.decision; overrides = g.overrides; agreedDice = g.agreedDice;
     elanInf = g.elanInf; elanCav = g.elanCav; elanArt = g.elanArt; elanLdr = g.elanLdr; rallyLeft = g.rallyLeft;
     scoutDraw = g.scoutDraw; shortSupplyPiece = g.shortSupplyPiece; tcLeader = g.tcLeader;
