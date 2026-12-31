@@ -40,6 +40,12 @@ public final class HiddenHands {
   public static final String OPTION = "HIDDEN_HANDS";
   /** The start option naming the Tactician pile's service game ("HIDDEN_TAC:gameId"), with the GMT deck. */
   public static final String TAC_OPTION = "HIDDEN_TAC";
+  /** The start option of a game whose cards are tied to the dice as well (Mark, 31 Dec 2026; core v0.213.0): each deal
+   *  depends on the number of the last service roll the game has used, so a card asked for before a turn's dice is not the
+   *  card the game draws. Games without it go on as they were. */
+  public static final String ROLLS = "HANDS_ROLLS";
+  /** The number of the last service roll used (0: none yet), or -1 in a game not tied to the dice. */
+  int rolls = -1;
   /** Tests: deals made by a stand-in dealer carry no service signature. */
   static boolean verify = true;
 
@@ -54,7 +60,11 @@ public final class HiddenHands {
    *  at any moment. Zeros until the opening deal is made. */
   String place = Hands.OPENING;
   /** An action recorded: the game is at its next place. */
-  void moved(Action a) { if (a.type != Action.Type.SETTING) place = Hands.nextPlace(place, a.core() + "|" + (a.seed == null ? "" : a.seed)); }
+  void moved(Action a) {
+    if (a.type == Action.Type.SETTING) return;
+    place = Hands.nextPlace(place, a.core() + "|" + (a.seed == null ? "" : a.seed));
+    if (rolls >= 0) rolls = Math.max(rolls, a.serviceN());
+  }
   /** Deals asked of the service and used by no action, found by the action being applied (both players are told). */
   int unusedNow;
   /** The deals the service has numbered so far that this game never used (both piles). */
@@ -70,7 +80,7 @@ public final class HiddenHands {
 
   HiddenHands copy() {
     HiddenHands h = new HiddenHands(module, gameId, tac == null ? null : tac.gameId);
-    cmd.copyTo(h.cmd); if (tac != null) tac.copyTo(h.tac); h.published = published; h.place = place;
+    cmd.copyTo(h.cmd); if (tac != null) tac.copyTo(h.tac); h.published = published; h.place = place; h.rolls = rolls;
     h.opener = opener; h.viewer = viewer; h.omniscient = omniscient;
     return h;
   }
@@ -158,8 +168,8 @@ public final class HiddenHands {
   /** count cards dealt to a seat (seat: the service's, "TOP" or "TOP_L"; side: its side). */
   public static final class NeedDeal extends Need { public final Side side; public final String seat; public final int count;
     /** Where the deal is made, the deals used before it and the cards given back: the service signs them. */
-    public final String place, used, back;
-    NeedDeal(char p, String seat, int n, String place, String used, String back) { super(p, "hidden hands: a deal of " + n + " " + p + " to " + seat + " is needed"); this.seat = seat; side = sideOf(seat); count = n; this.place = place; this.used = used; this.back = back; } }
+    public final String place, used, back; /** The last roll used, or -1 ({@link #ROLLS}). */ public final int rolls;
+    NeedDeal(char p, String seat, int n, String place, String used, String back, int rolls) { super(p, "hidden hands: a deal of " + n + " " + p + " to " + seat + " is needed"); this.seat = seat; side = sideOf(seat); count = n; this.place = place; this.used = used; this.back = back; this.rolls = rolls; } }
   /** Card k handed from its seat to another (a Grand Battle Scout's card given to a Corps Commander): its holder's
    *  computer locks it to the new seat's key ({@link HandOver}). */
   public static final class NeedHandOver extends Need { public final int k; public final String from, to;
@@ -278,10 +288,10 @@ public final class HiddenHands {
     E draw(String s, int want) {
       if (s == null) throw new IllegalStateException("hidden hands: a draw without its seat");
       Object[] d = pending.peek();
-      if (d == null || !s.equals(d[1])) throw new NeedDeal(tag, s, Math.max(1, want), place, Hands.numberText(used), Hands.numberText(back));
+      if (d == null || !s.equals(d[1])) throw new NeedDeal(tag, s, Math.max(1, want), place, Hands.numberText(used), Hands.numberText(back), rolls);
       @SuppressWarnings("unchecked") List<Hands.Slot> sl = (List<Hands.Slot>) d[2]; int[] next = (int[]) d[3];
       if (next[0] == 0) {   // the deal was made here in the game, from this deck, for this action
-        if (verify && !Hands.dealSigned(module, gameId, (Integer) d[0], place, (String) d[4], s, sl, Hands.numberText(used), Hands.numberText(back), (String) d[5]))
+        if (verify && !Hands.dealSigned(module, gameId, (Integer) d[0], place, (String) d[4], s, sl, Hands.numberText(used), Hands.numberText(back), rolls, (String) d[5]))
           throw new IllegalArgumentException("hidden hands: deal " + d[0] + " does not check out");
         unusedNow += (Integer) d[0] - lastDeal - 1;
       }
@@ -298,6 +308,10 @@ public final class HiddenHands {
     }
 
     void reshuffle(Game g) {
+      // a card discarded by this same step is still face down here: shown first, or the cards given back would change once it is (31 Dec 2026)
+      List<Integer> down = new ArrayList<>(); List<String> whose = new ArrayList<>();
+      for (E c : discards(g)) if (hidden(c) && live.containsKey(c)) { down.add(live.get(c)); whose.add(holderOf(live.get(c))); }
+      if (!down.isEmpty()) throw new NeedReveal(tag, down, whose, "a card leaves the hand");
       List<String[]> give = new ArrayList<>(); Set<Integer> used = new HashSet<>();
       for (E c : discards(g)) for (Map.Entry<Integer, String[]> e : shown.entrySet())
         if (!back.contains(e.getKey()) && !used.contains(e.getKey()) && e.getValue()[0].equals(c.name())) { used.add(e.getKey()); give.add(new String[] { String.valueOf(e.getKey()), e.getValue()[0], e.getValue()[1] }); break; }

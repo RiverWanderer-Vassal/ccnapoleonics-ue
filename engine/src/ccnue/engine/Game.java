@@ -1675,7 +1675,7 @@ public final class Game {
     if (option(HiddenHands.OPTION) && hh == null) {   // hidden hands: the service deals from here on
       String tg = null; for (String o : options) if (o.startsWith(HiddenHands.TAC_OPTION + ":")) tg = o.substring(HiddenHands.TAC_OPTION.length() + 1);
       need(diceGame() != null && HiddenHands.supported(this) && (tg != null) == HiddenHands.tactician(this), "err.notLegalNow");
-      hh = new HiddenHands(Fair.SERVICE_MODULE, diceGame(), tg); hh.keep(hhBefore); hh.begin(this, current);
+      hh = new HiddenHands(Fair.SERVICE_MODULE, diceGame(), tg); if (option(HiddenHands.ROLLS)) hh.rolls = 0; hh.keep(hhBefore); hh.begin(this, current);
     }
     // MR_FIRST (Mark, 17 Nov 2026, Czarnowo [t1.1.1]: "should not deal Russian cards until Mother Russia is completed.
     // Nor allow any cards to be played"): in a plain two-player game with a Mother Russia roll, the hands are dealt once it is done

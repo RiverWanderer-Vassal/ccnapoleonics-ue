@@ -430,7 +430,8 @@ final class GameFlow {
     String scen = m.scenarioName;
     Set<String> o = new TreeSet<>();
     String ai = null; String[] f = m.aiOption(); if (f != null) ai = f[2];
-    for (String x : g.options()) if (!x.startsWith("DICE:") && !x.startsWith("AI:") && !x.startsWith(MatchScore.OPTION)) o.add(x);
+    for (String x : g.options()) if (!x.startsWith("DICE:") && !x.startsWith("AI:") && !x.startsWith(MatchScore.OPTION)
+        && !x.equals(ccnue.engine.HiddenHands.OPTION) && !x.equals(ccnue.engine.HiddenHands.ROLLS) && !x.startsWith(ccnue.engine.HiddenHands.TAC_OPTION + ":")) o.add(x);   // (hidden hands: the new game asks again, for decks of its own)
     if (ai != null) o.add("AI:" + ai);   // the computer takes the side the player leaves
     if (asMatch)   // after game 1: the return game, carrying game 1's figures; after a Match: game 1 of a new one
       o.add(over.nextMatchOption(Integer.toHexString(g.firstAction().hashCode() & 0x7fffffff), GameFigures.of(g)));

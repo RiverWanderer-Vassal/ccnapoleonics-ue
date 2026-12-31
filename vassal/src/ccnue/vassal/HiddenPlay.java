@@ -53,6 +53,8 @@ final class HiddenPlay {
     void refresh();
     /** Whether this computer now holds that seat's cards (the roster). */
     default boolean holds(String seat) { return false; }
+    /** Whether it asks the service as that seat (its card seats, and a four-player commander's own). */
+    default boolean asksAs(String seat) { return holds(seat); }
     /** Applies an action here and sends it to everyone. */
     void act(Action a);
   }
@@ -79,6 +81,7 @@ final class HiddenPlay {
       @Override public void signIn(Runnable then) { ccue.vassal.FairPlaySignIn.offer(m.holder, ccnue.ui.I18n::t, then, null); }
       @Override public void refresh() { if (m.panel != null) m.panel.refresh(); }
       @Override public boolean holds(String seat) { return m.handSeats().contains(seat); }
+      @Override public boolean asksAs(String seat) { return m.askSeats(m.game).contains(seat); }
       @Override public void act(Action a) { m.actLocal(a); }
     };
   }
@@ -91,18 +94,21 @@ final class HiddenPlay {
   private static String ks(char pile, String seat) { return pile + ":" + seat; }
   /** The seats this computer asks the service as: its card seats, and with four players a commander's own (no cards). */
   private Set<String> asks = Collections.emptySet();
+  private static final Set<String> TIED = ConcurrentHashMap.newKeySet();
+  /** Whether the service ties the cards of a game just registered here to the dice: the start option to add then. */
+  static boolean tied(String gid) { return TIED.contains(gid); }
   /** The token of the computer that starts a game, per service game, until it is dealt (memory only). */
   private static final Map<String, String> STARTERS = new ConcurrentHashMap<>();
   /** Another game on this computer: nothing of the last one is kept. */
   private void switchTo(String game, String tac, Side me) {
-    gid = game; tgid = tac; side = me; keys.clear(); open.clear(); unusedSeen = -1; deckTold = false; lastWatch = 0; watcher = new ccue.vassal.HandWatch(); published = false; claimRefused = null;
+    gid = game; tgid = tac; side = me; keys.clear(); open.clear(); unusedSeen = -1; deckTold = false; lastWatch = 0; watchedAt = -1; seenTold = false; watcher = new ccue.vassal.HandWatch(); tacWatcher = new ccue.vassal.HandWatch(); published = false; claimRefused = null;
   }
   private boolean seatless() { return seats.isEmpty(); }
   private boolean keyed(char pile) { for (String x : seats) if (keys.containsKey(ks(pile, x))) return true; return false; }
   private boolean allKeyed(char pile) { for (String x : asks) if (!keys.containsKey(ks(pile, x))) return false; return true; }
   /** This player's cards opened so far (and every card once published): pile+k to {card, salt}. Memory only. */
   private final Map<String, String[]> open = new ConcurrentHashMap<>();
-  private volatile boolean published, claiming, fetching, finishing, reseating; private volatile long seatLook;
+  private volatile boolean published, claiming, leaving, fetching, finishing, reseating; private volatile long seatLook;
   /** Why the seat could not be claimed (another computer has it), or null. */
   volatile String claimRefused;
   /** The seat is refused until this player signs in with Discord (docs/fair-play.md rule 14). */
@@ -151,11 +157,11 @@ final class HiddenPlay {
     Game probe = HiddenHands.probeOf(sc, o); List<String> names = new ArrayList<>(HiddenHands.seats(probe)); names.addAll(HiddenHands.askSeats(probe));
     for (String x : names) seats.add(new HandService.Seat(x, HiddenHands.sideOf(x).name(), false));
     String starter = HandService.newStarter();
-    HandService.register(gid, HiddenHands.deckOf(sc, options), seats, starter, null); STARTERS.put(gid, starter);
+    if (HandService.registerByRoll(gid, HiddenHands.deckOf(sc, options), seats, starter, null)) TIED.add(gid); STARTERS.put(gid, starter);
     List<String> tac = HiddenHands.tacDeckOf(sc, options);
     if (tac.isEmpty()) return null;
     String t = ccue.vassal.DiceService.newGame(label);
-    starter = HandService.newStarter(); HandService.register(t, tac, seats, starter, gid); STARTERS.put(t, starter);
+    starter = HandService.newStarter(); if (HandService.registerByRoll(t, tac, seats, starter, gid) != tied(gid)) throw new IllegalStateException("the two decks are not dealt alike"); STARTERS.put(t, starter);
     return HiddenHands.TAC_OPTION + ":" + t;
   }
 
@@ -192,9 +198,28 @@ final class HiddenPlay {
     seats = Collections.unmodifiableSet(new LinkedHashSet<>(mine)); asks = Collections.unmodifiableSet(new LinkedHashSet<>(askAs));
     g.hiddenView(this::opener, me, published);
     if (SIGN_IN.equals(claimRefused) && !refusedSignedIn && ccue.vassal.AccountIdentity.get().signedIn()) claimRefused = null;
-    if (!asks.isEmpty() && !claiming && claimRefused == null && (!allKeyed('H') || (tid != null && !allKeyed('T')))) claim(g.hiddenModule(), asks);
+    if (!asks.isEmpty() && !claiming && !leaving && claimRefused == null && (!allKeyed('H') || (tid != null && !allKeyed('T')))) claim(g.hiddenModule(), asks);
     unusedLook(g); watch(g);
     if (!published && g.phase() == Game.Phase.OVER && !finishing) finish();
+  }
+  /** Before this player changes seat by their own choice (another side or seat, or to watch): run what it returns
+   *  afterwards, and the seats they left are given up, for the next signed-in player who takes them (Mark, 31 Dec 2026:
+   *  "that's ok"). */
+  Runnable leaving() {
+    final String hg = gid, tg = tgid; final Map<String, Hands.SeatKey> had = new TreeMap<>(keys);
+    if (hg == null || had.isEmpty() || published) return () -> { };
+    return () -> {
+      Game g = m.game(); if (g == null || !g.hiddenHands() || !hg.equals(g.hiddenGame()) || g.phase() == Game.Phase.OVER) return;
+      final Map<String, Hands.SeatKey> go = new TreeMap<>();
+      for (Map.Entry<String, Hands.SeatKey> e : had.entrySet()) if (!m.asksAs(e.getKey().substring(2))) go.put(e.getKey(), e.getValue());
+      if (go.isEmpty()) return;
+      leaving = true; for (String x : go.keySet()) keys.remove(x);
+      new Thread(() -> {
+        for (Map.Entry<String, Hands.SeatKey> e : go.entrySet())
+          try { HandService.release(e.getKey().charAt(0) == 'T' ? tg : hg, e.getKey().substring(2), e.getValue()); } catch (Exception x) { LOG.info("CCNue: hidden hands: seat not given up (" + x + ")"); }
+        SwingUtilities.invokeLater(() -> { leaving = false; refresh(); });
+      }, "ccnue-hands-leave").start();
+    };
   }
   /** This computer's card k of a pile, opened with the seat's key (or published), or null. */
   String[] opener(char pile, int k) {
@@ -328,9 +353,10 @@ final class HiddenPlay {
       Exception err = null;
       try {
         if (n instanceof HiddenHands.NeedDeal) {
-          HiddenHands.NeedDeal nd = (HiddenHands.NeedDeal) n;
+          HiddenHands.NeedDeal nd = (HiddenHands.NeedDeal) n; final ccue.vassal.HandWatch w = watcher(pile);
           String st = nd.place.equals(Hands.OPENING) ? STARTERS.get(gameId) : null;
-          HandService.Deal d = HandService.deal(gameId, nd.place, hash, nd.seat, nd.count, nd.used, nd.back, st != null ? HandService.Caller.starter(st) : me(pile));
+          HandService.Deal d = HandService.deal(gameId, nd.place, hash, nd.seat, nd.count, nd.used, nd.back, nd.rolls, w.since(), st != null ? HandService.Caller.starter(st) : me(pile));
+          if (d.news != null) SwingUtilities.invokeLater(() -> heard(pile, w, d.news));
           a.withDeal(pile, HiddenHands.dealText(d.d, d.seat, d.cards, d.sig));
           if (seats.contains(nd.seat)) openHeld(pile, nd.seat, d.cards);
         } else if (n instanceof HiddenHands.NeedReveal) {
@@ -374,7 +400,7 @@ final class HiddenPlay {
   // ---------------------------------------------------------------- the service's record, watched for this player
 
   private ccue.vassal.HandWatch watcher = new ccue.vassal.HandWatch(); private long lastWatch; private int watchedAt = -1; private volatile boolean watching;
-  /** At most this often, and only when the game has gone on since. */
+  /** Asked again no sooner than this (after a failure; HandWatch.due says when it is needed at all). */
   static long WATCH_MS = 60_000;
   /** The deck the service deals from against the one this battle should have, worked out here from the scenario and the
    *  start options (Mark, 31 Dec 2026): a computer that starts a game with another deck is found out by the other one. */
@@ -390,31 +416,52 @@ final class HiddenPlay {
     for (String h : g.encodedHistory()) { Action a = Action.decode(h); if (a.args.contains("START")) { List<String> l = new ArrayList<>(a.args); l.remove("START"); return l; } }
     return new ArrayList<>(g.options());
   }
-  /** Reads the service's record now and then, in the background, and warns this player of a card of theirs shown at another
-   *  computer's asking that the game does not show, or of their hand held by another computer. */
+  /** Follows the service's record for this player and warns of a card of theirs shown at another computer's asking that the
+   *  game does not show, of their hand held by another computer, and of an opponent who held this seat before. What is new
+   *  comes with each deal's reply; it is asked for only when the game comes up, or has gone on long without a deal (Mark,
+   *  31 Dec 2026: "I do want it"; before, the whole record was read every minute). */
   private void watch(Game g) {
-    if (watching || published || keys.isEmpty() || seats.isEmpty() || g.historySize() == watchedAt || System.currentTimeMillis() - lastWatch < WATCH_MS) return;
-    watching = true; lastWatch = System.currentTimeMillis(); watchedAt = g.historySize();
-    final String hg = gid, tg = tgid; final int at = watchedAt; final ccue.vassal.HandWatch w = watcher; final Map<String, Hands.SeatKey> have = new HashMap<>(keys); final Set<String> mine = seats;
+    if (published || keys.isEmpty() || seats.isEmpty()) return;
+    final int at = g.historySize(); long now = System.currentTimeMillis();
+    if (at != watchedAt) {
+      watchedAt = at;
+      for (char pile : new char[] { 'H', 'T' }) {
+        List<ccue.vassal.HandWatch.Finding> f = watcher(pile).look(pubs(pile), k -> g.hiddenWasShown(pile, k), at);
+        if (!f.isEmpty()) SwingUtilities.invokeLater(() -> tell(pile, f));
+      }
+    }
+    if (watching || now - lastWatch < WATCH_MS && lastWatch > 0) return;
+    final Map<Character, ccue.vassal.HandWatch> ask = new TreeMap<>(); final Map<Character, String> games = new TreeMap<>();
+    for (char pile : new char[] { 'H', 'T' }) if (gameOf(pile) != null && watcher(pile).due(now, at)) { ask.put(pile, watcher(pile)); games.put(pile, gameOf(pile)); }
+    if (ask.isEmpty()) return;
+    watching = true; lastWatch = now;
     new Thread(() -> {
-      Map<Character, String> rec = new TreeMap<>();
-      try { for (char pile : new char[] { 'H', 'T' }) { String game = pile == 'T' ? tg : hg; if (game != null) rec.put(pile, HandService.record(game)); } }
+      final Map<Character, String> got = new TreeMap<>();
+      try { for (char pile : ask.keySet()) got.put(pile, HandService.news(games.get(pile), ask.get(pile).since())); }
       catch (Exception e) { LOG.info("CCNue: hidden hands: record not read (" + e + ")"); }
-      SwingUtilities.invokeLater(() -> {
-        watching = false;
-        if (!hg.equals(gid) || m.game() == null || !m.game().hiddenHands()) return;
-        for (Map.Entry<Character, String> e : rec.entrySet()) {
-          char pile = e.getKey(); deckLook(pile, e.getValue()); Map<String, String> pubs = new HashMap<>();
-          for (String x : mine) { Hands.SeatKey sk = have.get(ks(pile, x)); if (sk != null) pubs.put(x, sk.pub); }
-          for (ccue.vassal.HandWatch.Finding f : (pile == 'T' ? tacWatcher(w) : w).check(e.getValue(), pubs, k -> m.game().hiddenWasShown(pile, k), at)) {
-            LOG.warn("CCNue: hidden hands: " + f + " in game " + gameOf(pile));
-            if (f.kind == ccue.vassal.HandWatch.Kind.SEAT_TAKEN) m.warn(ccnue.ui.I18n.t("ui.hidden.seatTaken"), ccnue.ui.I18n.t("ui.hidden.seatLine", m.me()));
-            else { String[] c = open.get(at(pile, f.k)); String card = c == null ? "?" : pile == 'T' ? ccnue.ui.I18n.tactician(ccnue.engine.Tactician.valueOf(c[0])) : ccnue.ui.I18n.card(ccnue.engine.Card.valueOf(c[0])); m.warn(ccnue.ui.I18n.t("ui.hidden.shownEarly", card), ccnue.ui.I18n.t("ui.hidden.shownLine", m.me(), card)); }
-          }
-        }
-      });
+      SwingUtilities.invokeLater(() -> { watching = false; for (Map.Entry<Character, String> e : got.entrySet()) heard(e.getKey(), ask.get(e.getKey()), e.getValue()); });
     }, "ccnue-hands-watch").start();
   }
-  private ccue.vassal.HandWatch tacWatch, tacOf;
-  private ccue.vassal.HandWatch tacWatcher(ccue.vassal.HandWatch of) { if (tacOf != of) { tacOf = of; tacWatch = new ccue.vassal.HandWatch(); } return tacWatch; }
+  private ccue.vassal.HandWatch tacWatcher = new ccue.vassal.HandWatch();
+  private ccue.vassal.HandWatch watcher(char pile) { return pile == 'T' ? tacWatcher : watcher; }
+  private Map<String, String> pubs(char pile) {
+    Map<String, String> p = new HashMap<>(); for (String x : seats) { Hands.SeatKey sk = keys.get(ks(pile, x)); if (sk != null) p.put(x, sk.pub); } return p;
+  }
+  /** News of a pile's record, asked for or with a deal's reply (event thread; w: the watcher it was asked for). */
+  private void heard(char pile, ccue.vassal.HandWatch w, String news) {
+    Game g = m.game();
+    if (news == null || w != watcher(pile) || g == null || !g.hiddenHands() || seats.isEmpty()) return;
+    deckLook(pile, news); tell(pile, w.hear(news, pubs(pile), k -> g.hiddenWasShown(pile, k), g.historySize(), System.currentTimeMillis()));
+  }
+  /** The other side's player held this seat before: said once, though each pile's record has it. */
+  private boolean seenTold;
+  private void tell(char pile, List<ccue.vassal.HandWatch.Finding> found) {
+    for (ccue.vassal.HandWatch.Finding f : found) {
+      if (f.kind == ccue.vassal.HandWatch.Kind.SEEN && (HiddenHands.sideOf(f.by) == HiddenHands.sideOf(f.seat) || seenTold)) continue;   // (a partner's seat: their own side)
+      LOG.warn("CCNue: hidden hands: " + f + " in game " + gameOf(pile));
+      if (f.kind == ccue.vassal.HandWatch.Kind.SEAT_TAKEN) m.warn(ccnue.ui.I18n.t("ui.hidden.seatTaken"), ccnue.ui.I18n.t("ui.hidden.seatLine", m.me()));
+      else if (f.kind == ccue.vassal.HandWatch.Kind.SEEN) { seenTold = true; m.warn(ccnue.ui.I18n.t("ui.hidden.seen"), ccnue.ui.I18n.t("ui.hidden.seenLine", m.me())); }
+      else { String[] c = open.get(at(pile, f.k)); String card = c == null ? "?" : pile == 'T' ? ccnue.ui.I18n.tactician(ccnue.engine.Tactician.valueOf(c[0])) : ccnue.ui.I18n.card(ccnue.engine.Card.valueOf(c[0])); m.warn(ccnue.ui.I18n.t("ui.hidden.shownEarly", card), ccnue.ui.I18n.t("ui.hidden.shownLine", m.me(), card)); }
+    }
+  }
 }
