@@ -99,6 +99,8 @@ public final class GamePanel extends JPanel {
   final boolean fixedSpot = !classicLook;
   /** The way on's slot: the last button is at least this wide, so its middle stays put from step to step. */
   static final int SLOT_W = 200;
+  /** A tour's Back, Next and Start game / End tour in fixed places (core FixedButtons). */
+  final ccue.ui.FixedButtons tourFixed = new ccue.ui.FixedButtons();
   /** A red (Costly) button that has just come into the slot ignores presses this long, so a double click on the step before
    *  can't give something up by accident; a green one may still be pressed at once. */
   static final int COSTLY_GUARD_MS = 500;
@@ -2139,28 +2141,49 @@ public final class GamePanel extends JPanel {
       tourPhases.show(tourMode + ":" + tourStep + ":" + st[0], p2 != null);
       String p2div = p2 == null ? "" : "<div>" + p2 + "</div>";
       promptText.setText(I18n.t("ui.panel.tourStep", tourStep + 1, n, st[1] + p2div));
-      if (tourStep > 0) button(I18n.t("ui.panel.tourBack"), () -> { tourStep--; refresh(); }, false);
-      if (tourStep < n - 1) button(I18n.t("ui.panel.tourNext"), this::tourNext, true);
-      if ("OFFER".equals(steps.get(tourStep)[0])) {   // the tutorial's end: the unit types and the terrain, each a tour of its own
-        button(I18n.t("ui.tour.unitsBtn"), () -> { tourMode = Tour.UNITS; tourStep = 0; refresh(); }, false);
-        button(I18n.t("ui.tour.terrainBtn"), () -> { tourMode = Tour.TERRAIN; tourStep = 0; refresh(); }, false);
-      }
+      // Back, Next and the way out in fixed places (core FixedButtons, as the other UE games; Mark, 31 Dec 2026: "fix ccn
+      // buttons to (core) standard now used by the rest"): Back greyed on the first page, Next greyed on the last, never
+      // a neighbour sliding into its place; the Classic look too
+      // (the Classic look greys its own Vassal-style button in the place, so the greyed one looks like the live one)
+      JButton back = tourStep > 0 || !fixedSpot ? button(I18n.t("ui.panel.tourBack"), () -> { if (tourStep > 0) { tourStep--; refresh(); } }, false) : null;
+      JButton next = tourStep < n - 1 || !fixedSpot ? button(I18n.t("ui.panel.tourNext"), () -> { if (tourStep < n - 1) tourNext(); }, true) : null;
+      if (back != null && tourStep == 0) back.setEnabled(false);
+      if (next != null && tourStep == n - 1) next.setEnabled(false);
       // before the game: "Start game" on every page (nothing is dealt or set up until then); during a game: back to it
       boolean notStarted = g.historySize() == 0;
       boolean startHere = notStarted && c.canStartGame();   // a copy from the host: the host starts it
-      button(I18n.t(startHere ? "ui.panel.startGame" : "ui.panel.tourEnd"), () -> { tourStep = -1; if (startHere) c.startGame(); refresh(); }, tourStep == n - 1);
+      JButton end = button(I18n.t(startHere ? "ui.panel.startGame" : "ui.panel.tourEnd"), () -> { tourStep = -1; if (startHere) c.startGame(); refresh(); }, tourStep == n - 1);
+      promptButtons.removeAll();
+      boolean leftEnd = fixedSpot && answersLeft;
+      if (!fixedSpot) ((FlowLayout) promptButtons.getLayout()).setAlignment(FlowLayout.RIGHT);   // Classic: the places at the strip's end, not after the sentence
+      tourFixed.begin("tour", leftEnd).place("back", I18n.t("ui.panel.tourBack")).place("next", I18n.t("ui.panel.tourNext"))
+          .place("end", I18n.t("ui.panel.startGame"), I18n.t("ui.panel.tourEnd"));
+      if (back != null) tourFixed.put("back", back);
+      if (next != null) tourFixed.put("next", next);
+      tourFixed.put("end", end);
+      tourFixed.done();
+      List<java.awt.Component> extra = new ArrayList<>();   // beside the places, on the side away from the strip's end
+      if ("OFFER".equals(steps.get(tourStep)[0])) {   // the tutorial's end: the unit types and the terrain, each a tour of its own
+        extra.add(button(I18n.t("ui.tour.unitsBtn"), () -> { tourMode = Tour.UNITS; tourStep = 0; refresh(); }, false));
+        extra.add(button(I18n.t("ui.tour.terrainBtn"), () -> { tourMode = Tour.TERRAIN; tourStep = 0; refresh(); }, false));
+      }
       Boolean off = c.toursOff();
       if (off != null) {   // every tour card (Mark, 24 Nov 2026: "leave them on for all with an easy way to turn them off for future games")
         JCheckBox no = new JCheckBox(I18n.t("ui.tour.offFuture"), off); no.setName("ui.tour.offFuture"); no.setOpaque(false);
         no.setToolTipText(Tip.wrap(I18n.t("ui.tour.offFutureTip"))); no.addActionListener(e -> c.setToursOff(no.isSelected()));
-        promptButtons.add(no);
+        extra.add(no);
       }
+      promptButtons.removeAll();
+      if (leftEnd) promptButtons.add(tourFixed);
+      for (java.awt.Component x : extra) promptButtons.add(x);
+      if (!leftEnd) promptButtons.add(tourFixed);
       wrapPrompt();
       promptText.split(p2div);   // where the second phase's text begins
       prompt.revalidate(); prompt.repaint();
       return;
     }
     tourStopPhases();
+    if (!fixedSpot) ((FlowLayout) promptButtons.getLayout()).setAlignment(FlowLayout.LEFT);   // Classic: answers follow the sentence again
     if (g.historySize() == 0 && tourStep < 0) {   // set out, not started: every scenario waits for "Start game"
       int nr = g.scenario.specialRules.size();
       // a copy that came from the host (Mark, 14 Nov 2026: "Start" did nothing there): the host starts the battle
