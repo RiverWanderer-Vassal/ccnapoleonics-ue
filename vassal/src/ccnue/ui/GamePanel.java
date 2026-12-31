@@ -349,7 +349,7 @@ public final class GamePanel extends JPanel {
   Runnable flashAction;
   /** The flash is a refusal or warning (⚠), not a confirmation ({@link #note}). */
   boolean flashWarn = true;
-  int fsRolledAt = -1; boolean fsPlay;
+  int fsRolledAt = -1; boolean fsPlay; int heldAskedAt = -1;
   /** The last click on the hand played First Strike: its double click's second click does nothing. */
   boolean fsClicked;
 
@@ -2491,6 +2491,16 @@ public final class GamePanel extends JPanel {
         boolean viaCards = tacOpts > 0;   // Tactician choices: pick the card first (its face below, or in the hand), then its target
         if (highlightTac != null && !playableNow(d).contains(highlightTac.name())) highlightTac = null;
         List<String> skips = new ArrayList<>();
+        // Reactions asked only when there is a real choice (core v0.202.2, Memoir '44's pattern): no skip menu; with
+        // "Only ask when I hold a reaction card" on, a pause this player holds nothing for is answered at once
+        boolean memoir = !ViewOptions.locked(ViewOptions.Opt.REACT_ONLY_HELD);
+        boolean nothingHeld = plainPause(d) && opts.contains("NONE") && opts.stream().allMatch(x -> x.equals("NONE") || x.startsWith("NONE:"));
+        if (memoir && nothingHeld && ViewOptions.on(ViewOptions.Opt.REACT_ONLY_HELD) && c.canAct(d.side) && !c.replayingLog()) {
+          int key = g.historySize();
+          if (heldAskedAt != key) { heldAskedAt = key; SwingUtilities.invokeLater(() -> { Decision n = c.game().decision(); if (n == d) act(new Action(Action.Type.RESPOND, "NONE")); }); }
+          promptText.setText(I18n.t("ui.panel.respond.NONE") + "\u2026");
+          break;
+        }
         for (String o : opts) if (!(hideFs && o.equals("FIRST_STRIKE"))) {
           if (o.startsWith("DEFAULT:")) continue;   // shown as one button per card, below
           if (privateWin && o.equals("PASS") && !c.isCic()) continue;   // the Commander in Chief closes the window
@@ -2501,7 +2511,7 @@ public final class GamePanel extends JPanel {
           if (honor && highlightTac != null) continue;
           if (viaCards && highlightTac == null && o.contains(":") && !skipChoice && !honor) continue;
           if (highlightTac != null && o.contains(":") && !skipChoice && !honor && !bare(o).split(":")[1].equals(highlightTac.name())) continue;   // a card clicked: its targets only
-          if (skipChoice) { skips.add(o); continue; }   // the "skip pauses" choices: one small menu after the others
+          if (skipChoice) { if (!memoir) skips.add(o); continue; }   // the "skip pauses" choices: one small menu after the others
           if (tablePace() && rollAnswer(o)) { countButtons(); continue; }   // the board game's pace: the roll is its count
           // Continue is the step's way on (Go, green) when nothing else can be chosen (Mark, 22 Dec 2026: the eye needs
           // somewhere to land; it was a hollow Decline button, so a defender's pause had no green button at all)
@@ -2513,6 +2523,11 @@ public final class GamePanel extends JPanel {
         if (d.msg != null && "prompt.confirmAttack".equals(d.msg.key) && c.canUndo()) {
           JButton cb = button(I18n.t("ui.panel.cancelAttack"), this::cancelAttack, false);
           cb.setToolTipText(Tip.wrap(I18n.t("ui.panel.cancelAttackTip")));
+        }
+        if (memoir && plainPause(d) && c.canAct(d.side)) {   // the setting, where it is needed (core: "a tick on the reaction prompt")
+          JCheckBox oh = new JCheckBox(ViewOptions.Opt.REACT_ONLY_HELD.text(), ViewOptions.on(ViewOptions.Opt.REACT_ONLY_HELD)); oh.setName("ui.opt.REACT_ONLY_HELD"); oh.setOpaque(false);
+          oh.setToolTipText(Tip.wrap(I18n.t("ui.panel.respond.onlyHeldTip"))); oh.addActionListener(e -> ViewOptions.set(ViewOptions.Opt.REACT_ONLY_HELD, oh.isSelected()));
+          promptButtons.add(oh);
         }
         // Stand and fight with a skip (Mark, 0.1.75: Retire and Reform was pushed off the bar by three long buttons): a menu
         if (!skips.isEmpty()) {

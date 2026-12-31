@@ -1,4 +1,12 @@
 Next build - Offer a battle to v4 players
+* Reactions are asked only when there is a real choice (Mark, 31 Dec 2026: "just follow the memoir 44 pattern")
+- New setting "Only ask when I hold a reaction card" (Settings › Game set-up, and a tick on the reaction prompt), off
+  by default. When it's on and you hold no card that could answer an attack, the module stands and fights for you at
+  once. When you hold one, you're always asked. The "Skip pauses…" menu is gone. Not in the 12 Days build.
+- New games: whether play pauses for a hidden reaction now counts only the cards both players can see (the discard
+  pile, the card in play, Epic's Courier Rack), never the attacker's own hand, whose cards could otherwise tell the
+  defender where the last copies are (core "Known and unknown cards"). Saved games replay as played.
+
 * Tour buttons stay where they are (Mark, 31 Dec 2026: "fix ccn buttons to (core) standard now used by the rest")
 - On every tour page Back, Next and End tour (or Start game) keep their places: Back is greyed on the first page and
   Next on the last, instead of the others sliding along. The Classic Vassal look too, its buttons now at the end of the
