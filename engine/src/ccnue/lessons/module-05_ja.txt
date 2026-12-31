@@ -27,11 +27,11 @@ a265b911: <b>+</b>で拡大し、戦場はドラッグして動かせます。3�
 # say: back.
 c797ba1f: チェックしたままならすべてのゲームで表示され、外すと元に戻ります。
 
-# say: Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: <b>Full</b>, a
-1bc8390e: ユニットにマウスを重ねると、ポップアップに移動と戦闘の仕方が表示されます。表示量は下で選びます：<b>詳細</b>、
+# say: Rest the pointer on any unit: a small label gives its name and strength. Hold <b>Shift</b> for its full details, how
+3668ebb8: ユニットにポインターを置くと、小さなラベルに名前と戦力が出ます。<b>Shift</b>を押している間は、
 
-# say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
-0d11a0e1: 短い<b>要約</b>（国籍、ユニットの種類、戦力）、または<b>なし</b>。選択はすべてのゲームで保持されます。
+# say: it moves and battles. Choose below: <b>With Shift key</b>, <b>On hover</b> (the full details at once) or <b>Off</b>. Your choice is kept for all your games.
+a250f83a: 移動と戦闘のしかたを含むすべての詳細を表示します。下から選んでください：<b>Shiftキーで</b>、<b>ポイント時</b>（すぐにすべての詳細）、<b>オフ</b>。選択はすべてのゲームで保たれます。
 
 # say: Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards
 2c44d632: カードは左の列にあります。小さくて読めませんか？

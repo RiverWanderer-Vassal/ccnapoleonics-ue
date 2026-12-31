@@ -5122,5 +5122,10 @@
  "ui.cardHint.HOVER": "Al passaggio del mouse",
  "ui.cardHint.ALWAYS": "Sempre",
  "ui.cardHint.OFF": "Disattivato",
- "ui.cardHint.tip": "La nota sotto una carta giocata che spiega come metterla via. Al passaggio del mouse la mostra quando punti la carta, e per le tue prime carte."
+ "ui.cardHint.tip": "La nota sotto una carta giocata che spiega come metterla via. Al passaggio del mouse la mostra quando punti la carta, e per le tue prime carte.",
+ "ui.unitDetails.label": "Dettagli delle unità",
+ "ui.unitDetails.SHIFT": "Con il tasto Maiusc",
+ "ui.unitDetails.HOVER": "Al passaggio del mouse",
+ "ui.unitDetails.OFF": "Disattivato",
+ "ui.unitDetails.tip": "Tieni il puntatore su un'unità per vederne nome e forza; tieni premuto Maiusc per tutti i dettagli. Al passaggio del mouse mostra subito tutti i dettagli."
 }

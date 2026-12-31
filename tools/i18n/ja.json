@@ -5122,5 +5122,10 @@
  "ui.cardHint.HOVER": "ポイント時",
  "ui.cardHint.ALWAYS": "常に",
  "ui.cardHint.OFF": "オフ",
- "ui.cardHint.tip": "プレイしたカードの下に出る片付け方の説明です。「ポイント時」はカードを指したときと、最初の数枚のカードで表示します。"
+ "ui.cardHint.tip": "プレイしたカードの下に出る片付け方の説明です。「ポイント時」はカードを指したときと、最初の数枚のカードで表示します。",
+ "ui.unitDetails.label": "ユニットの詳細",
+ "ui.unitDetails.SHIFT": "Shiftキーで",
+ "ui.unitDetails.HOVER": "ポイント時",
+ "ui.unitDetails.OFF": "オフ",
+ "ui.unitDetails.tip": "ユニットにポインターを置くと名前と戦力が出ます。Shiftを押している間はすべての詳細を表示します。「ポイント時」はすぐにすべての詳細を表示します。"
 }

@@ -5122,5 +5122,10 @@
  "ui.cardHint.HOVER": "Beim Darüberfahren",
  "ui.cardHint.ALWAYS": "Immer",
  "ui.cardHint.OFF": "Aus",
- "ui.cardHint.tip": "Der Hinweis unter einer gespielten Karte, wie man sie ablegt. Beim Darüberfahren zeigt ihn, wenn du auf die Karte zeigst, und bei deinen ersten Karten."
+ "ui.cardHint.tip": "Der Hinweis unter einer gespielten Karte, wie man sie ablegt. Beim Darüberfahren zeigt ihn, wenn du auf die Karte zeigst, und bei deinen ersten Karten.",
+ "ui.unitDetails.label": "Einheitendetails",
+ "ui.unitDetails.SHIFT": "Mit Umschalttaste",
+ "ui.unitDetails.HOVER": "Beim Darüberfahren",
+ "ui.unitDetails.OFF": "Aus",
+ "ui.unitDetails.tip": "Lass den Zeiger auf einer Einheit ruhen, um Name und Stärke zu sehen; halte die Umschalttaste für alle Details. Beim Darüberfahren zeigt alle Details sofort."
 }

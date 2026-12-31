@@ -37,7 +37,7 @@ final class QuickSetupCcn implements QuickSetupGame {
   }
 
   // the indices of each enum preference (CCNUEModule and Tours register them in these orders)
-  static final int HOVER_FULL = 0, HOVER_SUMMARY = 1, HOVER_NONE = 2;
+  static final int HOVER_SHIFT = 0, HOVER_FULL = 1, HOVER_NONE = 2;   // Unit details (core UnitDetails): With Shift key, On hover, Off
   static final int DICE_TRAY = 0, DICE_TABLE = 1;
   static final int DBL_NONE = 0, DBL_ALWAYS = 1, DBL_UNDOABLE = 2;
   static final int SOLO_STANDARD = 0, SOLO_PO3 = 1, SOLO_CDG = 2;
@@ -64,9 +64,8 @@ final class QuickSetupCcn implements QuickSetupGame {
     // three levels (core v0.101.0; Mark, 19 Dec 2026, Assisted dropped): "double-click always" reads as Full auto
     p.automation = !on(Opt.SOLO_AUTO_DISCARD) || !on(Opt.TAC_IN_PLACE) || dbl == DBL_NONE ? Profile.Automation.HANDS_ON
         : dbl == DBL_ALWAYS || on(Opt.AUTO_END_ORDERS) ? Profile.Automation.FULL : Profile.Automation.STANDARD;
-    int hover = index("ccnue.HOVER_PIECES");
     p.help = !on(Opt.ORDER_HINTS) && !on(Opt.DICE_PREVIEW) ? Profile.BoardHelp.CLEAN
-        : hover == HOVER_SUMMARY || !on(Opt.MOVE_SIGNS) || !on(Opt.ARROWS) ? Profile.BoardHelp.LIGHT : Profile.BoardHelp.FULL;
+        : !on(Opt.MOVE_SIGNS) || !on(Opt.ARROWS) ? Profile.BoardHelp.LIGHT : Profile.BoardHelp.FULL;
     boolean table = index("ccnue.DICE_ANIMATION_2") != DICE_TRAY;
     // the battle close-up and its figures play no part (Mark, 16 Dec 2026: switched on by hand only, never by a level)
     p.show = !on(Opt.MOVE_ANIM) || !on(Opt.ANIMATION) || !table ? Profile.Show.BRISK   // (None dropped, core v0.101.0)
@@ -125,7 +124,7 @@ final class QuickSetupCcn implements QuickSetupGame {
       set(Opt.MOVE_SIGNS, full); set(Opt.ARROWS, full);
       { ccue.ui.CardLanding.Hint hm = clean ? ccue.ui.CardLanding.Hint.OFF : ccue.ui.CardLanding.Hint.HOVER;   // the put-away hint: on hover, none on a clean board
         ccue.ui.CardLanding.hint = hm; if (ccnue.ui.GamePanel.cardHintSaver != null) ccnue.ui.GamePanel.cardHintSaver.accept(hm); }
-      choose("ccnue.HOVER_PIECES", full ? HOVER_FULL : clean ? HOVER_NONE : HOVER_SUMMARY);
+      choose("ccnue.HOVER_PIECES", clean ? HOVER_NONE : HOVER_SHIFT);   // Unit details: With Shift key, the default (Mark, 31 Dec 2026); none on a clean board
       // a card pointed at is still shown large on a clean board (Allan, #ccnue 23 Dec 2026: after choosing it, the cards in
       // the hand and the Scout's choice could not be read without detaching the hand); the clean board's "no pop-ups" are
       // the battlefield's

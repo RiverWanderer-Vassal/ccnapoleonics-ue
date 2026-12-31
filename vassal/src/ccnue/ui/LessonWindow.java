@@ -107,17 +107,18 @@ public final class LessonWindow implements Controller {
     keepBox.setAlignmentX(Component.LEFT_ALIGNMENT); buttons.add(keepBox); buttons.add(Box.createVerticalStrut(6));
     hoverBox.setLayout(new BoxLayout(hoverBox, BoxLayout.Y_AXIS)); hoverBox.setOpaque(false); hoverBox.setVisible(false);
     hoverBox.setAlignmentX(Component.LEFT_ALIGNMENT);
-    JLabel hoverHead = new JLabel(I18n.t("ui.prefs.hoverPieces")); hoverHead.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13)); hoverBox.add(hoverHead);
+    JLabel hoverHead = new JLabel(I18n.t("ui.unitDetails.label")); hoverHead.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13)); hoverBox.add(hoverHead);
     ButtonGroup hg = new ButtonGroup();
     for (int i = 0; i < 3; i++) {
-      final int k = i; JRadioButton rb = new JRadioButton(I18n.t("ui.prefs.hover." + HOVER[i])); rb.setOpaque(false); rb.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-      hg.add(rb); hoverChoice[i] = rb; hoverBox.add(rb);
+      final int k = i; JRadioButton rb = new JRadioButton(I18n.t("ui.unitDetails." + (i == 0 ? "HOVER" : i == 1 ? "SHIFT" : "OFF")));   // Unit details (core UnitDetails) rb.setOpaque(false); rb.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
+      hg.add(rb); hoverChoice[i] = rb;
       rb.addActionListener(e -> {
         ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, k != 2); ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, k == 1);
         if (hoverKeeper != null) hoverKeeper.accept(HOVER[k]);
         if (panel != null) panel.refresh();
       });
     }
+    hoverBox.add(hoverChoice[1]); hoverBox.add(hoverChoice[0]); hoverBox.add(hoverChoice[2]);   // With Shift key first
     hoverBox.setMaximumSize(new Dimension(Integer.MAX_VALUE, hoverBox.getPreferredSize().height));
     buttons.add(hoverBox); buttons.add(Box.createVerticalStrut(6));
     keepBox.addActionListener(e -> {

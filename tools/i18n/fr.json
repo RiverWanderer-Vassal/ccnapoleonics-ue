@@ -5122,5 +5122,10 @@
  "ui.cardHint.HOVER": "Au survol",
  "ui.cardHint.ALWAYS": "Toujours",
  "ui.cardHint.OFF": "Désactivé",
- "ui.cardHint.tip": "La note sous une carte jouée qui indique comment la ranger. Au survol l'affiche quand vous pointez la carte, et pour vos premières cartes."
+ "ui.cardHint.tip": "La note sous une carte jouée qui indique comment la ranger. Au survol l'affiche quand vous pointez la carte, et pour vos premières cartes.",
+ "ui.unitDetails.label": "Détails des unités",
+ "ui.unitDetails.SHIFT": "Avec la touche Maj",
+ "ui.unitDetails.HOVER": "Au survol",
+ "ui.unitDetails.OFF": "Désactivé",
+ "ui.unitDetails.tip": "Laissez le pointeur sur une unité pour voir son nom et sa force ; maintenez Maj pour tous ses détails. Au survol affiche tous les détails tout de suite."
 }

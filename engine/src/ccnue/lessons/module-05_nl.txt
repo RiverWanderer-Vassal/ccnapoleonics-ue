@@ -27,11 +27,11 @@ a265b911: <b>+</b> zoomt in, en je kunt het slagveld verslepen om het te verschu
 # say: back.
 c797ba1f: terug te gaan.
 
-# say: Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: <b>Full</b>, a
-1bc8390e: Beweeg over een eenheid: de pop-up toont hoe ze beweegt en vecht. Kies hieronder hoeveel die toont: <b>Volledig</b>, een
+# say: Rest the pointer on any unit: a small label gives its name and strength. Hold <b>Shift</b> for its full details, how
+3668ebb8: Laat de aanwijzer op een eenheid rusten: een klein label toont naam en sterkte. Houd <b>Shift</b> ingedrukt voor alle details, hoe
 
-# say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
-0d11a0e1: korte <b>Samenvatting</b> (nationaliteit, eenheidstype en sterkte) of <b>Geen</b>. Je keuze geldt voor al je spellen.
+# say: it moves and battles. Choose below: <b>With Shift key</b>, <b>On hover</b> (the full details at once) or <b>Off</b>. Your choice is kept for all your games.
+a250f83a: hij beweegt en vecht. Kies hieronder: <b>Met Shift-toets</b>, <b>Bij aanwijzen</b> (meteen alle details) of <b>Uit</b>. Je keuze geldt voor al je spellen.
 
 # say: Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards
 2c44d632: Je kaarten staan in de kolom links. Te klein om te lezen? Sleep de rechterrand van de kolom om hem breder te maken: de kaarten

@@ -27,11 +27,11 @@ a265b911: <b>+</b>는 확대하며, 전장을 끌어서 옮길 수 있습니다.
 # say: back.
 c797ba1f: 돌아갑니다.
 
-# say: Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: <b>Full</b>, a
-1bc8390e: 아무 부대에나 마우스를 올려 보십시오. 팝업에 이동과 전투 방식이 나옵니다. 얼마나 보일지 아래에서 고르십시오. <b>전체</b>,
+# say: Rest the pointer on any unit: a small label gives its name and strength. Hold <b>Shift</b> for its full details, how
+3668ebb8: 유닛에 포인터를 올려 두면 작은 라벨에 이름과 전력이 나옵니다. <b>Shift</b>를 누르고 있으면
 
-# say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
-0d11a0e1: 짧은 <b>요약</b>(국적, 부대 종류, 전력), 또는 <b>없음</b>. 선택은 모든 게임에서 유지됩니다.
+# say: it moves and battles. Choose below: <b>With Shift key</b>, <b>On hover</b> (the full details at once) or <b>Off</b>. Your choice is kept for all your games.
+a250f83a: 이동과 전투 방식까지 모든 세부 정보가 나옵니다. 아래에서 고르세요: <b>Shift 키로</b>, <b>가리킬 때</b>(바로 모든 세부 정보), <b>끄기</b>. 선택은 모든 게임에 유지됩니다.
 
 # say: Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards
 2c44d632: 카드는 왼쪽 열에 있습니다. 너무 작아서 읽기 어렵습니까? 열의 오른쪽 가장자리를 끌어 넓히십시오. 카드도
