@@ -308,6 +308,10 @@ public final class HiddenHands {
     }
 
     void reshuffle(Game g) {
+      // a card discarded by this same step is still face down here: shown first, or the cards given back would change once it is (31 Dec 2026)
+      List<Integer> down = new ArrayList<>(); List<String> whose = new ArrayList<>();
+      for (E c : discards(g)) if (hidden(c) && live.containsKey(c)) { down.add(live.get(c)); whose.add(holderOf(live.get(c))); }
+      if (!down.isEmpty()) throw new NeedReveal(tag, down, whose, "a card leaves the hand");
       List<String[]> give = new ArrayList<>(); Set<Integer> used = new HashSet<>();
       for (E c : discards(g)) for (Map.Entry<Integer, String[]> e : shown.entrySet())
         if (!back.contains(e.getKey()) && !used.contains(e.getKey()) && e.getValue()[0].equals(c.name())) { used.add(e.getKey()); give.add(new String[] { String.valueOf(e.getKey()), e.getValue()[0], e.getValue()[1] }); break; }
