@@ -173,6 +173,7 @@ public class HiddenHandsTest {
               if (me.hh != null && me.hh.tac != null) for (String o : od.options) { Tactician tn = HiddenHands.tacNamed(o); if (tn != null) check(held.contains(tn), w + " step " + n + ": offered " + o + ", held " + held); }
               Game sc1 = me.stepCopy(); if (n > 60 && sc1 == null) noCopy++; if (sc1 != null) check(state(sc1).equals(state(me)), w + " step " + n + ": the copy to try a step on is the game as it stands");
             }
+            if (d.msg != null && "prompt.firstCard".equals(d.msg.key)) { List<Card> fo = me.decision().cards; check(!fo.isEmpty() && fo.stream().noneMatch(c -> c.isHidden() || me.scenario.firstCardExclude.contains(c)), w + ": the first card's choices are the ones the scenario allows, " + fo); }
             Action a = choose(me, d, r);
             if (a == null) break;
             Action sent;
