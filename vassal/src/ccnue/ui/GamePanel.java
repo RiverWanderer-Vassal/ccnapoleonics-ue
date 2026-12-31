@@ -592,6 +592,15 @@ public final class GamePanel extends JPanel {
           m.add(z);
           continue;
         }
+        if (o == ViewOptions.Opt.CARD_HINTS) {   // Played card: how to put it away: On hover, Always, Off (core CardLanding.Hint; Mark, 31 Dec 2026)
+          JMenu z = new JMenu(I18n.t("ui.cardHint.label")); z.setToolTipText(Tip.wrap(I18n.t("ui.cardHint.tip"))); ButtonGroup zg = new ButtonGroup();
+          for (ccue.ui.CardLanding.Hint mode : ccue.ui.CardLanding.Hint.values()) {
+            JRadioButtonMenuItem it = new JRadioButtonMenuItem(I18n.t("ui.cardHint." + mode.name()), mode == ccue.ui.CardLanding.hint);
+            it.addActionListener(ev -> { ccue.ui.CardLanding.hint = mode; if (cardHintSaver != null) cardHintSaver.accept(mode); board.repaint(); }); zg.add(it); z.add(it);
+          }
+          m.add(z);
+          continue;
+        }
         if (ViewOptions.GAME.contains(o) || o == ViewOptions.Opt.AUTO_LOG || ViewOptions.MANUAL.contains(o)) continue;   // game options are under More...; every game is logged; Manual's under More… › Manual
         if (ViewOptions.locked(o) && o != ViewOptions.Opt.FIGURES) continue;   // not in this build (CCN 5.2)
         if (o == ViewOptions.Opt.TABLE_PACE && !extras) {   // the v4 and v5 styles: their Dice preference is the board game's pace,
@@ -2990,6 +2999,7 @@ public final class GamePanel extends JPanel {
   public static java.util.function.Consumer<Boolean> activeDiceSaver;
   /** Saves the Enlarge cards on hover choice made in the Display menu (the module's preference). */
   public static java.util.function.Consumer<ccue.ui.CardZoom.Mode> cardZoomSaver;
+  public static java.util.function.Consumer<ccue.ui.CardLanding.Hint> cardHintSaver;
   public static boolean noCounts() { return extras ? tablePace() : !moderated && !activeDice; }
   /** The new look at the board game's pace (Quick setup play style, core v0.45.0): the ribbon's rules in the prompt. */
   /** A sub-option's indent in the Display menu (Mark, 14 Dec 2026: "sub options aren't clearly marked as such"): the

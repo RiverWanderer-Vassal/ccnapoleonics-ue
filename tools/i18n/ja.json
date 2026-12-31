@@ -5117,5 +5117,10 @@
  "ui.cardZoom.AUTO": "自動",
  "ui.cardZoom.ALWAYS": "常に",
  "ui.cardZoom.NEVER": "しない",
- "ui.cardZoom.tip": "自動では、画面上で小さすぎて読めないカードだけを拡大します。"
+ "ui.cardZoom.tip": "自動では、画面上で小さすぎて読めないカードだけを拡大します。",
+ "ui.cardHint.label": "プレイしたカード：片付け方",
+ "ui.cardHint.HOVER": "ポイント時",
+ "ui.cardHint.ALWAYS": "常に",
+ "ui.cardHint.OFF": "オフ",
+ "ui.cardHint.tip": "プレイしたカードの下に出る片付け方の説明です。「ポイント時」はカードを指したときと、最初の数枚のカードで表示します。"
 }

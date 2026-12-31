@@ -5117,5 +5117,10 @@
  "ui.cardZoom.AUTO": "Automatisch",
  "ui.cardZoom.ALWAYS": "Altijd",
  "ui.cardZoom.NEVER": "Nooit",
- "ui.cardZoom.tip": "Automatisch vergroot een kaart alleen als die op je scherm te klein is om te lezen."
+ "ui.cardZoom.tip": "Automatisch vergroot een kaart alleen als die op je scherm te klein is om te lezen.",
+ "ui.cardHint.label": "Gespeelde kaart: hoe je hem weglegt",
+ "ui.cardHint.HOVER": "Bij aanwijzen",
+ "ui.cardHint.ALWAYS": "Altijd",
+ "ui.cardHint.OFF": "Uit",
+ "ui.cardHint.tip": "De notitie onder een gespeelde kaart die zegt hoe je hem weglegt. Bij aanwijzen toont hem als je de kaart aanwijst, en bij je eerste kaarten."
 }
