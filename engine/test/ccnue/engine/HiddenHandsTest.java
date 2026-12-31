@@ -96,7 +96,7 @@ public class HiddenHandsTest {
     for (int tries = 0; ; tries++) {
       if (tries > 60) throw new IllegalStateException("too many tries: " + a);
       try {
-        Game c = actor.quickCopy();   // what the action needs, found on a quick copy where there is one (as the module does)
+        Game c = actor.stepCopy();   // what the action needs, found on a quick copy where there is one (as the module does)
         if (c != null) { try { c.applyRecorded(Action.decode(a.encode())); } catch (HiddenHands.Need n) { throw n; } catch (RuntimeException e) { /* the real game decides */ } }
         actor.applyRecorded(a); break;
       }
