@@ -101,8 +101,9 @@ public final class HiddenOnlineCheck {
     check(m.game != null && m.game.hiddenHands(), "the game uses hidden hands (" + (m.game == null ? null : m.game.historySize() + " actions, my side " + m.mySide()) + ")");
     if (m.game == null || !m.game.hiddenHands()) return;
     // the bot plays this side on this computer
-    HeuristicBot bot = new HeuristicBot(); Random r = new Random(host ? 1 : 2); int[] n = new int[4]; long quiet = System.currentTimeMillis(); int seen = -1; Side me = m.mySide();
+    HeuristicBot bot = new HeuristicBot(); Random r = new Random(host ? 1 : 2); int[] n = new int[4]; long quiet = System.currentTimeMillis(); int seen = -1; Side me = m.mySide(); boolean swap = Boolean.getBoolean("swap") && stop > 0 && !resume;
     long end = System.currentTimeMillis() + Integer.getInteger("secs", 500) * 1000L;
+    if (swap) { swapped(m, bot, r, stop, host); return; }
     while (System.currentTimeMillis() < end) {
       int[] st = { 0 };
       SwingUtilities.invokeAndWait(() -> {
@@ -148,6 +149,48 @@ public final class HiddenOnlineCheck {
     check(leaks == 0, "none of the " + unseen.size() + " cards unseen at the stop was in this computer's memory"); check(own == mine.size(), "its own " + own + " of " + mine.size() + " were (the search works)");
     String saved = read("game-" + role); int inSave = 0; for (String k : unseen) if (saved.contains(salt.get(k))) inSave++; for (String k : mine) if (saved.contains(salt.get(k))) inSave++;
     check(inSave == 0, "no card still in a hand was in the saved game");
+  }
+  /** -Dswap=true: the players play to stop, change seats with Choose side (each seat is left, then taken by the other), and
+   *  play as many actions again: each opens the hand of the seat taken, and is told the other has held it before. */
+  static void swapped(CCNUEModule m, HeuristicBot bot, Random r, int stop, boolean host) throws Exception {
+    int[] n = new int[2]; Side was = m.mySide();
+    playTo(m, bot, r, stop, n); both("swap", 60); Thread.sleep(3000);
+    String to = m.rosterName(was.other());
+    if (!host) { SwingUtilities.invokeAndWait(() -> { Runnable left = m.hidden.leaving(); m.claimSide("Observer"); left.run(); }); Thread.sleep(3000); mark("left"); }
+    for (int i = 0; i < 120 && !on(host ? "left" : "moved"); i++) Thread.sleep(500);
+    SwingUtilities.invokeAndWait(() -> { Runnable left = m.hidden.leaving(); m.claimSide(to); left.run(); }); Thread.sleep(3000); if (host) mark("moved");
+    Side me = m.mySide(); check(me == was.other(), "changed seat to " + me);
+    for (int i = 0; i < 80 && m.game.hand(me).stream().anyMatch(Card::isHidden); i++) { Thread.sleep(250); SwingUtilities.invokeAndWait(() -> m.panel.refresh()); }
+    check(!m.game.hand(me).isEmpty() && m.game.hand(me).stream().noneMatch(Card::isHidden), "the hand of the seat taken opens here (" + m.game.hand(me).size() + " cards, refused: " + m.hidden.claimRefused + ")");
+    both("swapped", 60); playTo(m, bot, r, stop * 2, n); Thread.sleep(3000);
+    check(n[1] == 0 && (m.game.historySize() >= stop * 2 || m.game.phase() == Game.Phase.OVER), "played on after the change: " + n[0] + " actions here, " + n[1] + " refused, " + m.game.historySize() + " in the game");
+    boolean[] told = { false };   // the warning's window is modeless; its button closes it
+    SwingUtilities.invokeAndWait(() -> { for (java.awt.Window w : java.awt.Window.getWindows()) if (w instanceof javax.swing.JDialog && w.isVisible() && !((javax.swing.JDialog) w).isModal() && says(w, ccnue.ui.I18n.t("ui.hidden.seen"))) told[0] = true; });
+    check(told[0], "the player is told the other side held this seat before");
+    write("swap-" + (host ? "host" : "join"), new StringBuilder(m.game.stateDigest())); both("swapend", 60);
+    check(read("swap-host").equals(read("swap-join")), "both computers hold the same game");
+  }
+  static boolean says(java.awt.Container c, String t) {
+    for (java.awt.Component x : c.getComponents()) { if (x instanceof javax.swing.JLabel && String.valueOf(((javax.swing.JLabel) x).getText()).contains(t) || x instanceof javax.swing.JOptionPane && String.valueOf(((javax.swing.JOptionPane) x).getMessage()).contains(t)) return true; if (x instanceof java.awt.Container && says((java.awt.Container) x, t)) return true; }
+    return false;
+  }
+  static void playTo(CCNUEModule m, HeuristicBot bot, Random r, int stop, int[] n) throws Exception {
+    Side me = m.mySide(); int seen = -1; long quiet = System.currentTimeMillis();
+    while (true) {
+      boolean[] st = { false };
+      SwingUtilities.invokeAndWait(() -> {
+        Game g = m.game; if (g.phase() == Game.Phase.OVER || g.historySize() >= stop) { st[0] = true; return; }
+        Decision d = g.decision(); if (d == null || !m.canAct(d.side) || m.serviceBusy || !m.rollPending.isEmpty() || !m.awaitingCommit.isEmpty() || g.hiddenOnlyChoice() != null) return;
+        for (Card c : g.hand(me)) if (c.isHidden()) return;
+        Action x = null; for (int i = 0; i < 20 && x == null; i++) { Action y = i < 3 ? SeatBots.withSeat(d, bot.choose(g, r)) : RandomPlayer.choose(g, r); if (y.type != Action.Type.CONCEDE && y.type != Action.Type.OVERRIDE) x = y; }
+        if (x == null) return;
+        try { m.act(x); n[0]++; } catch (IllegalArgumentException e) { n[1]++; log.println("REFUSED " + x.core() + " at " + d + ": " + e.getMessage()); }
+      });
+      if (st[0]) return;
+      int h = m.game.historySize(); if (h != seen) { seen = h; quiet = System.currentTimeMillis(); }
+      if (System.currentTimeMillis() - quiet > 60000) { check(false, "stuck at " + h + " actions: " + m.game.decision() + ", busy " + m.serviceBusy + ", claim " + m.hidden.claimRefused); return; }
+      Thread.sleep(50);
+    }
   }
   /**
    * By email (-Dmail=true): one visit of one player, on their own, the other's copy shut. The host's first visit sets the
