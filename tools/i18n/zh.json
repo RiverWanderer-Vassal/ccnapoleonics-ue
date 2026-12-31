@@ -4500,6 +4500,7 @@
  "ui.server.playBack1": "正在回放你上次打开此对局以来的 1 步。",
  "ui.server.playBack": "正在回放你上次打开此对局以来的 {0} 步。",
  "ui.server.flagged": "{1}方的第 {0} 步未通过本机的规则检查：{2}。已记录在本局的审计页面上。",
+ "ui.server.playBackWait": "请稍候：你上次打开此对局以来的步骤仍在回放。",
  "ui.handOver.title": "请交给{0}玩家",
  "ui.handOver.line": "{0}玩家接过电脑，在对方移开视线后按下按钮。在此之前不显示任何卡牌。",
  "ui.handOver.show": "显示{0}的卡牌",

@@ -4500,6 +4500,7 @@
  "ui.server.playBack1": "Playing back 1 move made since you last had this game.",
  "ui.server.playBack": "Playing back {0} moves made since you last had this game.",
  "ui.server.flagged": "Move {0}, by the {1} side, fails the rules check on this computer: {2}. It is recorded on the game's audit page.",
+ "ui.server.playBackWait": "One moment: the moves made since you last had this game are still being shown.",
  "ui.handOver.title": "Pass to the {0} player",
  "ui.handOver.line": "The {0} player takes the computer and presses the button once the other player has looked away. Until then no cards are shown.",
  "ui.handOver.show": "Show the {0} cards",
