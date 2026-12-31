@@ -1,4 +1,9 @@
 Next build - Offer a battle to v4 players
+* The game-over window says what fell (Mark, 31 Dec 2026: "what fell?")
+- When the last banner came from a plain attack, or from a turn of several banners, the line under the heading now names
+  the unit lost first ("The last to fall was a French Foot Artillery unit. It fell to a British Light Infantry unit in
+  melee."), in every language.
+
 * A card that names a kind of unit needs a section with some (Mark, 30 Dec 2026)
 - Force March, Bayonet Charge, Bombard, Cavalry Charge, Fire and Hold and Leadership can never be played to a section
   with none of the units (or Leaders) they name while you have some elsewhere on the battlefield, by the bots included.
