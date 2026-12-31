@@ -89,7 +89,7 @@ final class Setup implements CCNUEModule.SetupHook {
             return;
           }
           o.add("DICE:" + id); m.serviceHigh = 0;
-          o.remove(HiddenPlay.NO_OPTION); if (hid) { o.add(ccnue.engine.HiddenHands.OPTION); if (tacOpt != null) o.add(tacOpt); m.hidden.starting(id, tacOpt == null ? null : tacOpt.substring(ccnue.engine.HiddenHands.TAC_OPTION.length() + 1), cardSeats, askSeats, handKeys); } else if (hide) m.panelFlash(I18n.t("ui.hidden.notUsed"));
+          o.remove(HiddenPlay.NO_OPTION); if (hid) { o.add(ccnue.engine.HiddenHands.OPTION); if (HiddenPlay.tied(id)) o.add(ccnue.engine.HiddenHands.ROLLS); if (tacOpt != null) o.add(tacOpt); m.hidden.starting(id, tacOpt == null ? null : tacOpt.substring(ccnue.engine.HiddenHands.TAC_OPTION.length() + 1), cardSeats, askSeats, handKeys); } else if (hide) m.panelFlash(I18n.t("ui.hidden.notUsed"));
           m.serviceRoll(Game.startAction(o), o);
         });
       }, "ccnue-dice").start();

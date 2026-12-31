@@ -4204,7 +4204,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     String initial = choiceLabel(cur != null && opts.contains(cur) ? cur : opts.get(0));
     Object pick = JOptionPane.showInputDialog(holder, I18n.t("ui.module.playAs"), I18n.t("ui.module.changeSide"), JOptionPane.QUESTION_MESSAGE, null, labels.toArray(), initial);
     if (pick == null) return;
-    claimSide(opts.get(labels.indexOf(pick.toString())));
+    Runnable left = hidden.leaving(); claimSide(opts.get(labels.indexOf(pick.toString()))); left.run();   // hidden hands: the seat left is free for another player
     if (game != null) AutoLog.seatsNow(game.historySize());   // the results timeline: seats from the next action on
     if (panel != null) { Side m = mySide(); panel.board().setFlipped(m == Side.TOP); panel.refresh(); }
   }
