@@ -5,3 +5,6 @@ starters.rule    # Start here's starters by core's rule (core v0.167.0): same
 startHere.start  # Start here starts the battle (core v0.167.0): same
 blocks.mountedFile  # core StandingBlocks.mountedFile (v0.181.0): Napoleonics' cavalry places, the switch is the leader-spacing thread's, no change in look
 unitMenu.core  # core UnitMenu (v0.183.0): Napoleonics' unit actions (Tactician on a unit, order taken back) in its right-click menu: next
+manifest.core  # core CardManifest (v0.209.0): Napoleonics' own CardWindows.Manifest until it switches (next, this thread)
+classicLook.core  # core ClassicLook (v0.209.0): Napoleonics' own look setting until it switches (next, this thread)
+terrain.byRuleCore  # core TerrainByRule (v0.210.1): after the rule-by-rule check of the 71 battles that go further
