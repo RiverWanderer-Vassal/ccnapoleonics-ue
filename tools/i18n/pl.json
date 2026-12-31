@@ -5122,5 +5122,10 @@
  "ui.cardHint.HOVER": "Po najechaniu",
  "ui.cardHint.ALWAYS": "Zawsze",
  "ui.cardHint.OFF": "Wyłączone",
- "ui.cardHint.tip": "Notka pod zagraną kartą mówiąca, jak ją odłożyć. Po najechaniu pokazuje ją, gdy wskażesz kartę, oraz przy twoich pierwszych kartach."
+ "ui.cardHint.tip": "Notka pod zagraną kartą mówiąca, jak ją odłożyć. Po najechaniu pokazuje ją, gdy wskażesz kartę, oraz przy twoich pierwszych kartach.",
+ "ui.unitDetails.label": "Szczegóły jednostek",
+ "ui.unitDetails.SHIFT": "Z klawiszem Shift",
+ "ui.unitDetails.HOVER": "Po najechaniu",
+ "ui.unitDetails.OFF": "Wyłączone",
+ "ui.unitDetails.tip": "Zatrzymaj wskaźnik na jednostce, by zobaczyć nazwę i siłę; przytrzymaj Shift, by zobaczyć wszystkie szczegóły. Po najechaniu pokazuje od razu wszystkie szczegóły."
 }

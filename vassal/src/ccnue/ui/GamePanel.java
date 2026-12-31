@@ -647,14 +647,20 @@ public final class GamePanel extends JPanel {
           boolean snd = o == ViewOptions.Opt.SOUND;
           ViewOptions.Opt second = snd ? ViewOptions.Opt.SOUND_KEY_ONLY : ViewOptions.Opt.HOVER_MINIMAL;
           int now = !ViewOptions.on(o) && !(!snd && ViewOptions.on(second)) ? 2 : ViewOptions.on(second) ? 1 : 0;
-          String[] keys = snd ? new String[] { "ui.sound.ON", "ui.sound.KEY", "ui.sound.OFF" } : new String[] { "ui.prefs.hover.FULL", "ui.prefs.hover.SUMMARY", "ui.prefs.hover.NONE" };
-          JMenuItem head = new JMenuItem(I18n.t(snd ? "ui.sound.head" : "ui.prefs.hoverPieces")); head.setEnabled(false); m.add(head);
+          // Unit details (core UnitDetails): With Shift key (Summary + Shift), On hover (Full), Off; k 1 is "second" on
+          String[] keys = snd ? new String[] { "ui.sound.ON", "ui.sound.KEY", "ui.sound.OFF" } : new String[] { "ui.unitDetails.HOVER", "ui.unitDetails.SHIFT", "ui.unitDetails.OFF" };
+          JMenuItem head = new JMenuItem(I18n.t(snd ? "ui.sound.head" : "ui.unitDetails.label")); head.setEnabled(false); m.add(head);
+          if (!snd) head.setToolTipText(Tip.wrap(I18n.t("ui.unitDetails.tip")));
           ButtonGroup bg = new ButtonGroup();
           for (int k = 0; k < 3; k++) {
             final int kk = k;
             JRadioButtonMenuItem it = new JRadioButtonMenuItem(SUB + I18n.t(keys[k]), k == now);
-            it.addActionListener(ev -> { ViewOptions.setQuiet(o, kk != 2); ViewOptions.setQuiet(second, kk == 1); repaint(); });
+            it.addActionListener(ev -> { ViewOptions.setQuiet(o, kk != 2); ViewOptions.setQuiet(second, kk == 1);
+              if (!snd) ccue.ui.UnitDetails.set(kk == 1 ? ccue.ui.UnitDetails.Mode.SHIFT : kk == 0 ? ccue.ui.UnitDetails.Mode.HOVER : ccue.ui.UnitDetails.Mode.OFF);
+              repaint(); });
+            if (!snd && k == 0) { bg.add(it); continue; }   // On hover goes after With Shift key
             bg.add(it); m.add(it);
+            if (!snd && k == 1) m.add(bg.getElements().nextElement());
           }
           m.addSeparator();
           continue;

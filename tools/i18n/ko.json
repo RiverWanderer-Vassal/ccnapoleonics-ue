@@ -5122,5 +5122,10 @@
  "ui.cardHint.HOVER": "가리킬 때",
  "ui.cardHint.ALWAYS": "항상",
  "ui.cardHint.OFF": "끄기",
- "ui.cardHint.tip": "낸 카드 아래에 치우는 방법을 알려 주는 안내입니다. '가리킬 때'는 카드를 가리킬 때와 처음 몇 장의 카드에서 보여 줍니다."
+ "ui.cardHint.tip": "낸 카드 아래에 치우는 방법을 알려 주는 안내입니다. '가리킬 때'는 카드를 가리킬 때와 처음 몇 장의 카드에서 보여 줍니다.",
+ "ui.unitDetails.label": "유닛 세부 정보",
+ "ui.unitDetails.SHIFT": "Shift 키로",
+ "ui.unitDetails.HOVER": "가리킬 때",
+ "ui.unitDetails.OFF": "끄기",
+ "ui.unitDetails.tip": "유닛에 포인터를 올려 두면 이름과 전력이 보입니다. Shift를 누르고 있으면 모든 세부 정보가 보입니다. '가리킬 때'는 바로 모든 세부 정보를 보여 줍니다."
 }

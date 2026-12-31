@@ -1341,6 +1341,8 @@ public final class BoardCanvas extends JComponent {
     this.panel = panel; this.c = c;
     if (panel != null) { synchronized (SHOWN) { SHOWN.put(this, Boolean.TRUE); } }
     setOpaque(true);
+    ccue.ui.UnitDetails.install();   // Unit details: Shift on its own shows the full details (core v0.208.0)
+    if (panel != null) ccue.ui.UnitDetails.listen(() -> { if (hover != null && isShowing() && !onObjIcon) { Magnifier.hide(); hoverTimer.stop(); showHover(); } });
     MouseAdapter m = new MouseAdapter() {
       @Override public void mouseMoved(MouseEvent e) {
         lastMouse = e.getPoint();
@@ -1366,6 +1368,7 @@ public final class BoardCanvas extends JComponent {
       }
       @Override public void mouseExited(MouseEvent e) { plays.pointer(null); if (Magnifier.dodge()) return; hover = null; hoverTimer.stop(); Magnifier.hide(); repaint(); }
       @Override public void mousePressed(MouseEvent e) {
+        if (e.isShiftDown()) ccue.ui.UnitDetails.used();   // Shift-click picks the Leader: not the details
         hoverTimer.stop(); Magnifier.hide();
         if (overlayPress(e)) { pressAt = null; return; }   // a pinned aid or the dice tray: any button, nothing under it reacts
         if (SwingUtilities.isLeftMouseButton(e) && rulesStrip != null && g() != null && g().anyManual() && rulesStrip.contains(e.getPoint())) { pressAt = null; if (panel != null) panel.offerRulesBack(); return; }   // the Rules OFF strip: the rules back on?
@@ -1483,6 +1486,7 @@ public final class BoardCanvas extends JComponent {
       Point drag;
       boolean panButton(MouseEvent e) { return SwingUtilities.isMiddleMouseButton(e) || (e.isAltDown() && SwingUtilities.isLeftMouseButton(e)); }
       @Override public void mouseWheelMoved(MouseWheelEvent e) {
+        if (e.isShiftDown()) ccue.ui.UnitDetails.used();   // Shift + wheel slides the map: not the details
         if (!ViewOptions.on(Opt.WHEEL_ZOOM) || g() == null) return;
         closeUpCancel();
         // tilted: Alt (Option on the Mac) + wheel raises or lowers the camera, the board's centre staying in view
@@ -6351,7 +6355,8 @@ public final class BoardCanvas extends JComponent {
     }
     Piece u = shown(gm.unitAt(hover)), l = gm.leaderAt(hover);
     hoverShown = hoverSig(gm, hover);
-    if (ViewOptions.on(Opt.HOVER_MINIMAL) || !ViewOptions.on(Opt.TOOLTIPS)) {   // playtest 3 Nov 2026: just nationality, unit type and strength
+    boolean shiftFull = ViewOptions.on(Opt.HOVER_MINIMAL) && ccue.ui.UnitDetails.shiftHeld();   // Unit details: Shift held, the full details
+    if (!shiftFull && (ViewOptions.on(Opt.HOVER_MINIMAL) || !ViewOptions.on(Opt.TOOLTIPS))) {   // playtest 3 Nov 2026: just nationality, unit type and strength
       if (u == null && l == null) return;
       StringBuilder sb = new StringBuilder("<html>");
       if (u != null) sb.append("<b>").append(summaryName(gm, u)).append("</b> &nbsp;").append(I18n.t("ui.board.hover.minBlocks", u.blocks));   // name and blocks on one line
@@ -6368,7 +6373,16 @@ public final class BoardCanvas extends JComponent {
     Point sp = new Point(lastMouse); SwingUtilities.convertPointToScreen(sp, this);
     String html = hoverHtml(hover, ui == null);
     if (ui == null && li == null && html.equals("<html></html>")) return;   // open ground with nothing on it
-    Magnifier.show(this, hover, Magnifier.piece(ui, li, html, u, hoverTile(hover), hoverPlace(hover)), new Point(sp.x + 22, sp.y + 22), buttonsLeft());
+    JComponent card = Magnifier.piece(ui, li, html, u, hoverTile(hover), hoverPlace(hover));
+    Window win = SwingUtilities.getWindowAncestor(this);
+    if ((u != null || l != null) && win != null) {   // a unit's details: beside its hex and its neighbours, never over them (core UnitDetails)
+      Point2D c = centre(hover), at = toScreen(c.getX(), c.getY()); Point us = new Point((int) Math.round(at.getX()), (int) Math.round(at.getY()));
+      SwingUtilities.convertPointToScreen(us, this);
+      Point place = ccue.ui.UnitDetails.place(card.getPreferredSize(), us, R * scaleAt(c), win.getBounds());
+      Magnifier.show(this, (shiftFull ? "shift" : "") + hover, card, place);
+      return;
+    }
+    Magnifier.show(this, hover, card, new Point(sp.x + 22, sp.y + 22), buttonsLeft());
   }
 
   // ---------------------------------------------------------------- input

@@ -55,8 +55,8 @@ say: back.
 
 step:
 keep: HOVER_PIECES
-say: Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: <b>Full</b>, a
-say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
+say: Rest the pointer on any unit: a small label gives its name and strength. Hold <b>Shift</b> for its full details, how
+say: it moves and battles. Choose below: <b>With Shift key</b>, <b>On hover</b> (the full details at once) or <b>Off</b>. Your choice is kept for all your games.
 
 step:
 say: Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards

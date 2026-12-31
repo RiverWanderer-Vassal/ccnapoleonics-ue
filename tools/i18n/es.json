@@ -5122,5 +5122,10 @@
  "ui.cardHint.HOVER": "Al pasar el ratón",
  "ui.cardHint.ALWAYS": "Siempre",
  "ui.cardHint.OFF": "Desactivado",
- "ui.cardHint.tip": "La nota bajo una carta jugada que indica cómo retirarla. Al pasar el ratón la muestra cuando señalas la carta, y en tus primeras cartas."
+ "ui.cardHint.tip": "La nota bajo una carta jugada que indica cómo retirarla. Al pasar el ratón la muestra cuando señalas la carta, y en tus primeras cartas.",
+ "ui.unitDetails.label": "Detalles de las unidades",
+ "ui.unitDetails.SHIFT": "Con la tecla Mayús",
+ "ui.unitDetails.HOVER": "Al pasar el ratón",
+ "ui.unitDetails.OFF": "Desactivado",
+ "ui.unitDetails.tip": "Deja el puntero sobre una unidad para ver su nombre y fuerza; mantén Mayús para ver todos sus detalles. Al pasar el ratón muestra todos los detalles enseguida."
 }

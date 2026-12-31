@@ -27,11 +27,11 @@ a265b911: <b>+</b> zoomer ind, og du kan trække i slagmarken for at flytte den.
 # say: back.
 c797ba1f: tilbage.
 
-# say: Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: <b>Full</b>, a
-1bc8390e: Hold musen over en enhed: dens pop-up viser, hvordan den rykker og kæmper. Vælg nedenfor, hvor meget den viser: <b>Fuld</b>, en
+# say: Rest the pointer on any unit: a small label gives its name and strength. Hold <b>Shift</b> for its full details, how
+3668ebb8: Hvil markøren på en enhed: en lille etiket viser dens navn og styrke. Hold <b>Shift</b> nede for alle detaljer, hvordan
 
-# say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
-0d11a0e1: kort udgave (<b>Kort</b>: nationalitet, enhedstype og styrke) eller <b>Ingen</b>. Dit valg gælder i alle dine spil.
+# say: it moves and battles. Choose below: <b>With Shift key</b>, <b>On hover</b> (the full details at once) or <b>Off</b>. Your choice is kept for all your games.
+a250f83a: den bevæger sig og kæmper. Vælg nedenfor: <b>Med Shift-tasten</b>, <b>Ved peg</b> (alle detaljer med det samme) eller <b>Fra</b>. Dit valg gælder i alle dine spil.
 
 # say: Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards
 2c44d632: Dine kort er i kolonnen til venstre. For små at læse? Træk kolonnens højre kant for at gøre den bredere: kortene

@@ -27,11 +27,11 @@ a265b911: <b>+</b> zoomt hinein, und du kannst das Schlachtfeld durch Ziehen ver
 # say: back.
 c797ba1f: zurückzuschalten.
 
-# say: Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: <b>Full</b>, a
-1bc8390e: Fahre mit der Maus über eine Einheit: Ihr Pop-up zeigt, wie sie zieht und kämpft. Wähle unten, wie viel es zeigt: <b>Vollständig</b>,
+# say: Rest the pointer on any unit: a small label gives its name and strength. Hold <b>Shift</b> for its full details, how
+3668ebb8: Lass den Zeiger auf einer Einheit ruhen: Ein kleines Schild zeigt Name und Stärke. Halte die <b>Umschalttaste</b> für alle Details, wie
 
-# say: short <b>Summary</b> (nationality, unit type and strength), or <b>None</b>. Your choice is kept for all your games.
-0d11a0e1: <b>Kurz</b> (Nationalität, Einheitentyp und Stärke) oder <b>Aus</b>. Deine Wahl gilt für all deine Partien.
+# say: it moves and battles. Choose below: <b>With Shift key</b>, <b>On hover</b> (the full details at once) or <b>Off</b>. Your choice is kept for all your games.
+a250f83a: sie zieht und kämpft. Wähle unten: <b>Mit Umschalttaste</b>, <b>Beim Darüberfahren</b> (alle Details sofort) oder <b>Aus</b>. Deine Wahl gilt für all deine Partien.
 
 # say: Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards
 2c44d632: Deine Karten liegen in der Spalte links. Zu klein zum Lesen? Ziehe den rechten Rand der Spalte, um sie zu verbreitern: Die Karten

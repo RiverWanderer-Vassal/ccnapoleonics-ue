@@ -859,20 +859,30 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // hang under their parent, indented with a branch mark and greyed out while the parent does not call for them.
     if (!v5Look()) uiTab = new ArrayList<>();   // the display tab in groups, laid out once all are made (flushUiTab)
     final String[] names = new String[3]; final VASSAL.configure.StringEnumConfigurer hc;
-    { // Hover pieces (Mark, 4 Nov 2026): one choice, Full (default), Summary or None, in place of two ticks
-      String[] modes = { "FULL", "SUMMARY", "NONE" };
-      for (int i = 0; i < 3; i++) names[i] = I18n.t("ui.prefs.hover." + modes[i]);
-      hc = new VASSAL.configure.StringEnumConfigurer("ccnue.HOVER_PIECES", I18n.t("ui.prefs.hoverPieces"), names);
+    { // Unit details (core UnitDetails; Mark, 31 Dec 2026, "Build as shown"): With Shift key (default), On hover, Off.
+      // The same stored choice as the old Hover pieces (Mark, 4 Nov 2026: Full, Summary, None in place of two ticks):
+      // With Shift key is the old Summary label plus the full details while Shift is held; On hover the old Full; Off None.
+      String[] modes = ccue.ui.UnitDetails.MODES;   // SHIFT, HOVER, OFF: names[0] Summary + Shift, [1] Full, [2] None
+      for (int i = 0; i < 3; i++) names[i] = I18n.t("ui.unitDetails." + modes[i]);
+      String before = gm.getPrefs().getStoredValue("ccnue.HOVER_PIECES");   // the old choice, in the old words
+      VASSAL.configure.StringConfigurer moved = new VASSAL.configure.StringConfigurer("ccnue." + ccue.ui.UnitDetails.MOVED, null, "");
+      gm.getPrefs().addOption(null, moved);
+      hc = new VASSAL.configure.StringEnumConfigurer("ccnue.HOVER_PIECES", I18n.t("ui.unitDetails.label"), names);
       opt(gm, UI_TAB, hc, names[0]);
-      if (hc.getValueString() == null || !Arrays.asList(names).contains(hc.getValueString())) {   // first time: from the two old ticks
-        Object full = gm.getPrefs().getValue("ccnue.TOOLTIPS"), min = gm.getPrefs().getValue("ccnue.HOVER_MINIMAL");
-        hc.setValue(Boolean.FALSE.equals(full) && !Boolean.TRUE.equals(min) ? names[2] : Boolean.TRUE.equals(min) ? names[1] : names[0]);
-      }
+      if (moved.getValueString() == null || moved.getValueString().isEmpty()) {   // once: from the old choice (None stays Off)
+        String old = before == null ? null : before.equals(I18n.t("ui.prefs.hover.NONE")) || before.equals(names[2]) ? "NONE" : "FULL";
+        if (before == null) {   // older still: the two ticks
+          Object full = gm.getPrefs().getValue("ccnue.TOOLTIPS"), min = gm.getPrefs().getValue("ccnue.HOVER_MINIMAL");
+          old = Boolean.FALSE.equals(full) && !Boolean.TRUE.equals(min) ? "NONE" : null;
+        }
+        hc.setValue(names[Arrays.asList(modes).indexOf(ccue.ui.UnitDetails.fromOld(old).name())]); moved.setValue("1"); savePrefs();
+      } else if (hc.getValueString() == null || !Arrays.asList(names).contains(hc.getValueString())) hc.setValue(names[0]);   // another language's words
       Runnable apply = () -> { int i = Math.max(0, Arrays.asList(names).indexOf(hc.getValueString()));
-        ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, i != 2); ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, i == 1); };
-      apply.run(); prefsApply.add(apply);   // applied at the start of each session, not live (Mark, 5 Nov 2026)
+        ccue.ui.UnitDetails.set(ccue.ui.UnitDetails.Mode.valueOf(modes[i]));
+        ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, i != 2); ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, i == 0); };
+      apply.run(); prefsApply.add(apply); hc.addPropertyChangeListener(e -> apply.run());
       // a lesson's hover choice (LessonWindow, "keep: HOVER_PIECES"; Mark, 22 Dec 2026): kept for every game
-      LessonWindow.hoverKeeper = m -> { int i = Arrays.asList("FULL", "SUMMARY", "NONE").indexOf(m); if (i >= 0) { hc.setValue(names[i]); savePrefs(); } };
+      LessonWindow.hoverKeeper = m -> { int i = Arrays.asList("SUMMARY", "FULL", "NONE").indexOf(m); if (i >= 0) { hc.setValue(names[i]); savePrefs(); } };
     }
     VASSAL.configure.StringEnumConfigurer piecesCfg = null; String[] piecesNames = null;
     final java.util.EnumMap<ViewOptions.Opt, VASSAL.configure.BooleanConfigurer> subCfgs = new java.util.EnumMap<>(ViewOptions.Opt.class);

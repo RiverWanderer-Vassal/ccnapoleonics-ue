@@ -5122,5 +5122,10 @@
  "ui.cardHint.HOVER": "Ved peg",
  "ui.cardHint.ALWAYS": "Altid",
  "ui.cardHint.OFF": "Fra",
- "ui.cardHint.tip": "Noten under et spillet kort, der fortæller, hvordan du lægger det væk. Ved peg viser den, når du peger på kortet, og ved dine første kort."
+ "ui.cardHint.tip": "Noten under et spillet kort, der fortæller, hvordan du lægger det væk. Ved peg viser den, når du peger på kortet, og ved dine første kort.",
+ "ui.unitDetails.label": "Enhedsdetaljer",
+ "ui.unitDetails.SHIFT": "Med Shift-tasten",
+ "ui.unitDetails.HOVER": "Ved peg",
+ "ui.unitDetails.OFF": "Fra",
+ "ui.unitDetails.tip": "Hvil markøren på en enhed for navn og styrke; hold Shift nede for alle detaljer. Ved peg viser alle detaljer med det samme."
 }

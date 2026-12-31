@@ -5122,5 +5122,10 @@
  "ui.cardHint.HOVER": "Bij aanwijzen",
  "ui.cardHint.ALWAYS": "Altijd",
  "ui.cardHint.OFF": "Uit",
- "ui.cardHint.tip": "De notitie onder een gespeelde kaart die zegt hoe je hem weglegt. Bij aanwijzen toont hem als je de kaart aanwijst, en bij je eerste kaarten."
+ "ui.cardHint.tip": "De notitie onder een gespeelde kaart die zegt hoe je hem weglegt. Bij aanwijzen toont hem als je de kaart aanwijst, en bij je eerste kaarten.",
+ "ui.unitDetails.label": "Eenheiddetails",
+ "ui.unitDetails.SHIFT": "Met Shift-toets",
+ "ui.unitDetails.HOVER": "Bij aanwijzen",
+ "ui.unitDetails.OFF": "Uit",
+ "ui.unitDetails.tip": "Laat de aanwijzer op een eenheid rusten voor naam en sterkte; houd Shift ingedrukt voor alle details. Bij aanwijzen toont meteen alle details."
 }
