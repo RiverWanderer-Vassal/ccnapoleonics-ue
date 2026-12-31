@@ -135,6 +135,7 @@ public class HiddenHandsTest {
     String deckOpt = System.getProperty("deck", "both");   // base, gmt or both
     for (String t : Scenario.builtIn()) for (String deck : new String[] { "BASE", "DECK:GMT90" }) {
       if (deckOpt.equals("base") && !deck.equals("BASE") || deckOpt.equals("gmt") && deck.equals("BASE")) continue;
+      if (System.getProperty("exclude") != null) t = t.replaceAll("(?m)^firstcard:.*$", "firstcard: exclude=" + System.getProperty("exclude"));   // Vitoria: more cards left out, so hands are drawn again
       Scenario sc0 = Scenario.parse(t);
       if (only != null && !sc0.code.matches(only)) continue;
       for (int gi = 0; gi < games; gi++) {
@@ -173,7 +174,7 @@ public class HiddenHandsTest {
               if (me.hh != null && me.hh.tac != null) for (String o : od.options) { Tactician tn = HiddenHands.tacNamed(o); if (tn != null) check(held.contains(tn), w + " step " + n + ": offered " + o + ", held " + held); }
               Game sc1 = me.stepCopy(); if (n > 60 && sc1 == null) noCopy++; if (sc1 != null) check(state(sc1).equals(state(me)), w + " step " + n + ": the copy to try a step on is the game as it stands");
             }
-            if (d.msg != null && "prompt.firstCard".equals(d.msg.key)) { List<Card> fo = me.decision().cards; check(!fo.isEmpty() && fo.stream().noneMatch(c -> c.isHidden() || me.scenario.firstCardExclude.contains(c)), w + ": the first card's choices are the ones the scenario allows, " + fo); }
+            if (d.msg != null && "prompt.firstCard".equals(d.msg.key)) { List<Card> fo = me.decision().cards; if (fo.isEmpty()) { redraws++; check(me.decision().canDecline && !them.decision().canDecline && me.hand(d.side).stream().allMatch(me.scenario.firstCardExclude::contains), w + ": a new hand is drawn when no card is allowed"); } else check(!me.decision().canDecline && fo.stream().noneMatch(c -> c.isHidden() || me.scenario.firstCardExclude.contains(c)), w + ": the first card's choices are the ones the scenario allows, " + fo); }
             Action a = choose(me, d, r);
             if (a == null) break;
             Action sent;
@@ -253,11 +254,12 @@ public class HiddenHandsTest {
       }
     }
     extra.clear(); wire(); tamper(); attacks(); plain();
-    System.out.println(played + " games (" + skipped + " scenario and deck pairs not supported), " + actions + " actions, " + deals + " deals, " + reveals + " reveals, " + backs + " reshuffles, " + tacActs + " actions dealing or showing Tactician cards, " + publishes + " finished games with every card published, " + handOvers + " cards handed from one seat to another");
+    if (System.getProperty("exclude") != null) check(redraws > 0, "a hand was drawn again (" + redraws + ")");
+    System.out.println((redraws > 0 ? redraws + " hands drawn again; " : "") + played + " games (" + skipped + " scenario and deck pairs not supported), " + actions + " actions, " + deals + " deals, " + reveals + " reveals, " + backs + " reshuffles, " + tacActs + " actions dealing or showing Tactician cards, " + publishes + " finished games with every card published, " + handOvers + " cards handed from one seat to another");
     System.out.println(fail == 0 ? "HiddenHandsTest ALL OK (" + pass + ")" : "HiddenHandsTest FAILURES: " + fail);
     if (fail > 0) System.exit(1);
   }
-  static int refused, needs, publishes, handOvers;
+  static int redraws, refused, needs, publishes, handOvers;
 
   /** A random choice from what this computer sees: its own cards as they are; a reaction card only if it holds one. */
   static Action choose(Game me, Decision d, Random r) {

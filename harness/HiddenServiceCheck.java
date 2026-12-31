@@ -90,7 +90,7 @@ public final class HiddenServiceCheck {
   public static void main(String[] args) throws Exception {
     Fair.SERVICE_MODULE = "CCNue"; HiddenPlay.WATCH_MS = 0; if (!Boolean.getBoolean("dealsOnly")) ccue.vassal.HandWatch.QUIET_MS = 0;
     int steps = args.length > 0 ? Integer.parseInt(args[0]) : 200; Set<String> codes = new HashSet<>(Arrays.asList((args.length > 1 ? args[1] : "BH01").split(",")));
-    for (String t : Scenario.builtIn()) if (codes.contains(Scenario.parse(t).code)) game(t, steps, args.length > 2 ? args[2].split(",") : new String[0]);
+    for (String t0 : Scenario.builtIn()) { String t = System.getProperty("exclude") == null ? t0 : t0.replaceAll("(?m)^firstcard:.*$", "firstcard: exclude=" + System.getProperty("exclude")); if (codes.contains(Scenario.parse(t).code)) game(t, steps, args.length > 2 ? args[2].split(",") : new String[0]); }
     System.out.println("tried on a copy " + Client.STEP[0] + " times, no copy " + Client.STEP[1] + ", copies that differ " + Client.STEP[2] + ", slowest step " + Client.slowest + " ms"); if (Client.STEP[2] > 0) fails++;
     System.out.println(fails == 0 ? "HiddenServiceCheck ALL OK (" + oks + ")" : "HiddenServiceCheck FAILURES: " + fails); System.exit(fails == 0 ? 0 : 1);
   }
