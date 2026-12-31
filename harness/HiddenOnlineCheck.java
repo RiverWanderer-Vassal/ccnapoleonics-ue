@@ -53,6 +53,7 @@ public final class HiddenOnlineCheck {
       Properties p = new Properties(); p.setProperty("type", "private"); p.setProperty("nodeHost", "localhost"); p.setProperty("nodePort", String.valueOf(port));
       VASSAL.chat.ServerAddressBook.getInstance().setCurrentServer(p); });
     File save = new File(out, role + ".vsav");
+    if (Boolean.getBoolean("mail")) { mail(gm, m, code, opts, host); return; }
     if (host) {
       if (resume) { SwingUtilities.invokeAndWait(() -> gm.getGameState().loadGameInBackground(save)); for (int i = 0; i < 240 && (m.game == null || m.game.historySize() == 0); i++) Thread.sleep(250); }
       else {
@@ -132,6 +133,51 @@ public final class HiddenOnlineCheck {
     check(leaks == 0, "none of the " + unseen.size() + " cards unseen at the stop was in this computer's memory"); check(own == mine.size(), "its own " + own + " of " + mine.size() + " were (the search works)");
     String saved = read("game-" + role); int inSave = 0; for (String k : unseen) if (saved.contains(salt.get(k))) inSave++; for (String k : mine) if (saved.contains(salt.get(k))) inSave++;
     check(inSave == 0, "no card still in a hand was in the saved game");
+  }
+  /**
+   * By email (-Dmail=true): one visit of one player, on their own, the other's copy shut. The host's first visit sets the
+   * game out; each visit opens it, plays while it is this side's move, and quits. Run host and join in turn (a shell loop,
+   * same <out>); "over" is written once a visit finds the game over.
+   */
+  static void mail(GameModule gm, CCNUEModule m, String code, Set<String> opts, boolean host) throws Exception {
+    boolean first = !on("room"), take = Boolean.getBoolean("take");
+    if (System.getProperty("discord") != null) {   // signed in (the service's stand-in Discord): with -Dtake=true, the same player on another computer
+      String url = ccue.vassal.DiceService.url, state = ccue.vassal.RoomLink.Notes.linkUrl(url, ServerPlay.playerSecret()).replaceAll(".*[?&]state=([0-9a-f]+).*", "$1");
+      int sc = java.net.http.HttpClient.newHttpClient().send(java.net.http.HttpRequest.newBuilder(java.net.URI.create(url + "/discord/callback?code=" + System.getProperty("discord") + "&state=" + state)).build(), java.net.http.HttpResponse.BodyHandlers.ofString()).statusCode();
+      check(sc == 200 && ccue.vassal.RoomLink.Notes.me(url, ServerPlay.playerSecret()).linked, "signed in with Discord");
+    }
+    if (first) {
+      SwingUtilities.invokeAndWait(() -> gm.getGameState().setup(true)); OnlineCheck.idle();
+      SwingUtilities.invokeAndWait(() -> { try { java.lang.reflect.Method sm = CCNUEModule.class.getDeclaredMethod("scenarios"); sm.setAccessible(true); String key = null;
+        for (Map.Entry<?, ?> e : ((Map<?, ?>) sm.invoke(null)).entrySet()) if (Scenario.parse(String.valueOf(e.getValue())).code.equals(code)) key = String.valueOf(e.getKey());
+        m.startNew(key, opts); m.claimSide(m.rosterName(Side.BOTTOM)); m.server.wanted = true; } catch (Exception e) { e.printStackTrace(log); } });
+      OnlineCheck.idle(); SwingUtilities.invokeLater(() -> m.startGame());
+    } else { String id = read("room"); SwingUtilities.invokeLater(() -> m.server.open(id, gm.getPlayerWindow(), host ? "BOTTOM" : "TOP", take)); }
+    for (int i = 0; i < 200 && (m.game == null || m.game.historySize() == 0 || m.server.link == null); i++) Thread.sleep(200);
+    check(m.game != null && m.server.link != null && m.game.hiddenHands(), "the by-email game is open, with hidden hands"); if (m.game == null || m.server.link == null) return;
+    if (first) write("room", new StringBuilder(m.server.link.game)); Thread.sleep(2500);
+    Side me = m.mySide();
+    if (take || Boolean.getBoolean("look")) { for (int i = 0; i < 40 && m.game.hand(me).stream().anyMatch(Card::isHidden); i++) Thread.sleep(250);
+      log.println("HAND " + m.game.hand(me) + ", refused " + m.hidden.claimRefused + ""); }
+    HeuristicBot bot = new HeuristicBot(); Random r = new Random(m.game.historySize()); int[] n = new int[3]; int from = m.game.historySize(); long quiet = System.currentTimeMillis();
+    while (System.currentTimeMillis() - quiet < 6000 && m.game.phase() != Game.Phase.OVER) {
+      boolean[] did = { false };
+      SwingUtilities.invokeAndWait(() -> {
+        Game g = m.game; for (Card c : g.hand(me.other())) if (!c.isHidden() && g.hiddenShown().values().stream().noneMatch(x -> x[0].equals(c.name()))) n[2]++;
+        Decision d = g.decision(); if (d == null || !m.canAct(d.side) || m.serviceBusy || g.hiddenOnlyChoice() != null) return;
+        for (Card c : g.hand(me)) if (c.isHidden()) return;
+        Action x = null; for (int i = 0; i < 20 && x == null; i++) { Action y = i < 3 ? SeatBots.withSeat(d, bot.choose(g, r)) : RandomPlayer.choose(g, r); if (y.type != Action.Type.CONCEDE && y.type != Action.Type.OVERRIDE) x = y; }
+        if (x != null) try { m.act(x); n[0]++; did[0] = true; } catch (IllegalArgumentException e) { n[1]++; log.println("REFUSED " + x.core() + " at " + d + ": " + e.getMessage()); }
+      });
+      if (did[0]) quiet = System.currentTimeMillis(); Thread.sleep(60);
+    }
+    Thread.sleep(2000); String mine = m.game.stateDigest(); int size = m.game.historySize();
+    log.println("VISIT me " + me + ", from " + from + " to " + size + ", " + n[0] + " played here, now " + m.game.decision() + " published " + m.game.hiddenPublished());
+    check(n[1] == 0 && n[2] == 0, "nothing refused, the other hand never seen");
+    boolean stuck = m.game.decision() != null && m.game.decision().side == me && m.game.phase() != Game.Phase.OVER; check(!stuck, "waiting for the other player, not stuck");
+    if (m.game.phase() == Game.Phase.OVER) { for (int i = 0; i < 80 && !m.game.hiddenPublished(); i++) { SwingUtilities.invokeAndWait(() -> m.panel.refresh()); Thread.sleep(250); } if (on("over")) check(m.game.hiddenPublished(), "both have seen the end: every card is shown"); mark("over"); }
+    else write("at-" + size, new StringBuilder(mine));
+    if (!first && on("at-" + from)) log.println("(opened where the other left it)");
   }
   static void write(String f, StringBuilder s) throws IOException { Files.write(Paths.get(out, f), s.toString().getBytes(StandardCharsets.UTF_8)); }
   static String read(String f) throws IOException { return new String(Files.readAllBytes(Paths.get(out, f)), StandardCharsets.UTF_8); }
