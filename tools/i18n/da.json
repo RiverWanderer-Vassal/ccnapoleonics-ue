@@ -4500,6 +4500,7 @@
  "ui.server.playBack1": "Afspiller 1 træk lavet, siden du sidst havde dette spil.",
  "ui.server.playBack": "Afspiller {0} træk lavet, siden du sidst havde dette spil.",
  "ui.server.flagged": "Træk {0} fra siden {1} består ikke regelkontrollen på denne computer: {2}. Det er registreret på spillets kontrolside.",
+ "ui.server.playBackWait": "Et øjeblik: trækkene, siden du sidst havde dette spil, bliver stadig vist.",
  "ui.handOver.title": "Giv videre til spilleren for {0}",
  "ui.handOver.line": "Spilleren for {0} tager computeren og trykker på knappen, når den anden spiller har vendt blikket væk. Indtil da vises ingen kort.",
  "ui.handOver.show": "Vis kortene for {0}",

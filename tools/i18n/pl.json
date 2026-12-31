@@ -4500,6 +4500,7 @@
  "ui.server.playBack1": "Odtwarzam 1 ruch wykonany od twojej ostatniej wizyty w tej partii.",
  "ui.server.playBack": "Odtwarzam ruchy ({0}) wykonane od twojej ostatniej wizyty w tej partii.",
  "ui.server.flagged": "Ruch {0} strony {1} nie przechodzi kontroli zasad na tym komputerze: {2}. Zapisano go na stronie audytu gry.",
+ "ui.server.playBackWait": "Chwila: ruchy wykonane od twojej ostatniej wizyty w tej partii są jeszcze odtwarzane.",
  "ui.handOver.title": "Przekaż graczowi strony {0}",
  "ui.handOver.line": "Gracz strony {0} przejmuje komputer i naciska przycisk, gdy drugi gracz odwróci wzrok. Do tego czasu żadne karty nie są pokazywane.",
  "ui.handOver.show": "Pokaż karty strony {0}",

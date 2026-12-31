@@ -4500,6 +4500,7 @@
  "ui.server.playBack1": "Rejeu d'1 coup joué depuis votre dernier passage dans cette partie.",
  "ui.server.playBack": "Rejeu des {0} coups joués depuis votre dernier passage dans cette partie.",
  "ui.server.flagged": "Le coup {0}, joué par le camp {1}, échoue au contrôle des règles sur cet ordinateur : {2}. Il est consigné sur la page d'audit de la partie.",
+ "ui.server.playBackWait": "Un instant : les coups joués depuis votre dernier passage dans cette partie sont encore en cours de rejeu.",
  "ui.handOver.title": "Passez au joueur des {0}",
  "ui.handOver.line": "Le joueur des {0} prend l'ordinateur et appuie sur le bouton une fois que l'autre joueur a détourné le regard. D'ici là, aucune carte n'est montrée.",
  "ui.handOver.show": "Montrer les cartes des {0}",

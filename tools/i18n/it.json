@@ -4500,6 +4500,7 @@
  "ui.server.playBack1": "Riproduco 1 mossa fatta dall'ultima volta che hai avuto questa partita.",
  "ui.server.playBack": "Riproduco {0} mosse fatte dall'ultima volta che hai avuto questa partita.",
  "ui.server.flagged": "La mossa {0}, della parte {1}, non supera il controllo delle regole su questo computer: {2}. È registrata nella pagina di verifica della partita.",
+ "ui.server.playBackWait": "Un momento: le mosse fatte dall'ultima volta che hai avuto questa partita sono ancora in riproduzione.",
  "ui.handOver.title": "Passa al giocatore di {0}",
  "ui.handOver.line": "Il giocatore di {0} prende il computer e preme il pulsante quando l'altro giocatore ha distolto lo sguardo. Fino ad allora nessuna carta è mostrata.",
  "ui.handOver.show": "Mostra le carte di {0}",
