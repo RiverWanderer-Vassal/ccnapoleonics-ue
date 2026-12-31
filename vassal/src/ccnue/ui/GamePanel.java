@@ -5256,21 +5256,9 @@ public final class GamePanel extends JPanel {
      * a card whole). extraW: what a row needs besides its cards; rowExtra: what each row needs besides its cards' height.
      * Returns {card height, rows, cards per row, step from one card to the next along a row}.
      */
+    /** The cards fitted to the hand's own window both ways (core CardSizes.winFit, from here; Mark, 31 Dec 2026). */
     int[] winFit(int n, int w, int h, int extraW, int rowExtra, int gapX, int gapY) {
-      n = Math.max(1, n);
-      int best = -1, bestR = 1;
-      for (int r = 1; r <= n; r++) {
-        int cols = (n + r - 1) / r;
-        int chW = (w - extraW - (cols - 1) * gapX) / cols * CH0 / CW0, chH = (h - r * rowExtra - (r - 1) * gapY) / r;
-        int ch = Math.min(chW, chH);
-        if (ch >= WIN_MAX_CH) { best = WIN_MAX_CH; bestR = r; break; }   // as large as they go: the fewest rows that allow it
-        if (ch > best) { best = ch; bestR = r; }
-      }
-      if (best >= WIN_MIN_CH) return new int[] { best, bestR, (n + bestR - 1) / bestR, best * CW0 / CH0 + gapX };
-      int ch = Math.max(24, Math.min(WIN_MIN_CH, h - rowExtra));
-      int rows = Math.max(1, Math.min(n, (h + gapY) / (ch + rowExtra + gapY))), cols = (n + rows - 1) / rows, cw = ch * CW0 / CH0;
-      int step = cols <= 1 ? cw + gapX : Math.max(16, Math.min(cw + gapX, (w - extraW - cw) / (cols - 1)));
-      return new int[] { ch, rows, cols, step };
+      return ccue.ui.CardSizes.winFit(n, w, h, extraW, rowExtra, gapX, gapY, CW0, CH0, WIN_MAX_CH, WIN_MIN_CH);
     }
     void paintRow(Graphics2D gr, Game g) {
       final int W = getWidth(), y0 = 7;
