@@ -704,6 +704,10 @@ public final class Game {
     if (!filter && hh.seen(decision.cards) == decision.cards) return decision;
     Decision d = new Decision(decision.kind, decision.side, decision.msg, decision.prompt);   // hidden hands: this computer's own cards as they are
     d.hexes.addAll(decision.hexes); d.pieces.addAll(decision.pieces); d.cards.addAll(hh.seen(decision.cards)); d.max = decision.max; d.canDecline = decision.canDecline;
+    if (scenario.firstCardExclude != null && decision.msg != null && "prompt.firstCard".equals(decision.msg.key) && hh.viewer != null && decision.side == hh.viewer) {   // S116: the first turn's card, without the ones the scenario leaves out
+      List<Card> l = new ArrayList<>(d.cards); l.removeAll(scenario.firstCardExclude);
+      if (!l.isEmpty()) { d.cards.clear(); d.cards.addAll(l); }
+    }
     if (Epic.on(this) && decision.kind == Kind.PLAY_CARD && hh.viewer != null && decision.side == hh.viewer && active == hh.viewer && phase == Phase.CARD && firstCard.get(active) == null && solo == null) {   // EPIC: the hand cards with a legal partner, on the real cards
       d.cards.clear(); d.cards.addAll(hh.seen(Epic.privately(this, () -> epicRackFirst != null ? Epic.handPartners(this, epicRackFirst) : Epic.playableHand(this, hands.get(active)))));
     }
