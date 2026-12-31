@@ -916,7 +916,7 @@ public final class Combat {
       int held = 0; if (g.privateTac()) { for (String seat : g.tacSeatsFor(du.side, du)) held += g.tacticianHand(du.side, seat).size(); } else held = g.tacHands.get(du.side).size();
       if (held == 0) return false;
       int out = 0; for (Tactician t : g.tacDiscard) if (t == Tactician.BATTLEFIELD_SMOKE) out++;
-      if (g.option(Game.REACT_FIT) && !g.privateTac()) for (Tactician t : g.tacHands.get(a.side)) if (t == Tactician.BATTLEFIELD_SMOKE) out++;   // (the firer's own copies)
+      if (g.option(Game.REACT_FIT) && !g.option(Game.REACT_SEEN) && !g.privateTac()) for (Tactician t : g.tacHands.get(a.side)) if (t == Tactician.BATTLEFIELD_SMOKE) out++;   // (the firer's own copies)
       return out < Tactician.BATTLEFIELD_SMOKE.count;
     }
     @Override public Decision run(Game g) {
@@ -1803,8 +1803,9 @@ public final class Combat {
       Side ds = du.side;
       boolean squareFirst = du.inSquare() && a.arm() == Arm.CAVALRY, folly = g.noSquareTurn(ds);
       if (!folly && !squareFirst && !g.hands.get(ds).isEmpty() && g.solo == null) {
-        int seen = 0; for (Card c : g.discard) if (c == Card.FIRST_STRIKE) seen++;
-        for (Card c : g.hands.get(a.side)) if (c == Card.FIRST_STRIKE) seen++;
+        int seen = 0;
+        if (g.option(Game.REACT_SEEN)) seen = g.publicCopies(Card.FIRST_STRIKE);   // what both players know (core "Known and unknown cards")
+        else { for (Card c : g.discard) if (c == Card.FIRST_STRIKE) seen++; for (Card c : g.hands.get(a.side)) if (c == Card.FIRST_STRIKE) seen++; }
         if (seen < Card.FIRST_STRIKE.countIn(g.deckName())) return true;
       }
       if (!Tactics.on(g) || !Tactics.free(g, du)) return false;
@@ -1824,7 +1825,7 @@ public final class Combat {
       if (Tactics.freeFor(g, du.side, a) && attackDice(g, a, du.hex) > 2) fit.add(Tactician.BATTLEFIELD_SMOKE);
       for (Tactician t : fit) {
         int seen = 0; for (Tactician x : g.tacDiscard) if (x == t) seen++;
-        if (!g.privateTac()) for (Tactician x : g.tacHands.get(a.side)) if (x == t) seen++;
+        if (!g.privateTac() && !g.option(Game.REACT_SEEN)) for (Tactician x : g.tacHands.get(a.side)) if (x == t) seen++;
         if (seen < t.count) return true;
       }
       return false;
