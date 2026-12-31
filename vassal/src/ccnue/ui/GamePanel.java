@@ -6437,8 +6437,17 @@ public final class GamePanel extends JPanel {
     final int px = 140, mw = 34, mh = 48;
     Rectangle deckR(int row) { return new Rectangle(px, 26 + row * 90, mw, mh); }
     Rectangle discR(int row) { return new Rectangle(px + mw + 8, 26 + row * 90, mw, mh); }
+    /** The Card manifest's small button, in the corner below the piles (Mark, 31 Dec 2026: "a small button within the played
+     *  cards/decks area"; core CardManifest.button): placed by hand over the table, so nothing moves or resizes. Not in
+     *  the 12 Days build. */
+    final JButton manifestBtn;
+    static final int MF_BTN = 24;
     CardTable() {
       setPreferredSize(new Dimension(EAST_W, H));
+      setLayout(null);
+      manifestBtn = ccue.ui.CardManifest.button(CardWindows.manifestHost(GamePanel.this), MF_BTN, () -> CardWindows.toggle(GamePanel.this, CardWindows.Kind.MANIFEST));
+      manifestBtn.setVisible(!Game.alphaRules);
+      add(manifestBtn);
       setToolTipText("");
       MouseAdapter zoom = new MouseAdapter() {
         @Override public void mouseMoved(MouseEvent e) {
@@ -6481,7 +6490,10 @@ public final class GamePanel extends JPanel {
       }
       return null;
     }
+    @Override public void doLayout() { manifestBtn.setBounds(getWidth() - 12 - MF_BTN, getHeight() - 12 - MF_BTN, MF_BTN, MF_BTN); }
     @Override protected void paintComponent(Graphics g0) {
+      boolean mfOn = !Game.alphaRules && c.game() != null;
+      if (manifestBtn.isVisible() != mfOn) manifestBtn.setVisible(mfOn);
       Graphics2D gr = (Graphics2D) g0.create();
       gr.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
       gr.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
