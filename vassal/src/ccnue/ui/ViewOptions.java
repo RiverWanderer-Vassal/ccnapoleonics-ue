@@ -202,7 +202,14 @@ public final class ViewOptions {
   public static void lock(Set<Opt> s) { locked.addAll(s); for (Runnable r : listeners) r.run(); }
   public static boolean locked(Opt o) { return locked.contains(o); }
   /** The Pieces choices this build offers (FIGURES not when locked). */
-  public static String[] pieceModes() { return Arrays.stream(PIECES).filter(m -> !("FIGURES".equals(m) && locked.contains(Opt.FIGURES))).toArray(String[]::new); }
+  public static String[] pieceModes() { return Arrays.stream(fiveChoices ? PIECES_CORE : PIECES).filter(m -> !("FIGURES".equals(m) && locked.contains(Opt.FIGURES))).toArray(String[]::new); }
+  /** Core "Pieces choices" (Mark, 31 Dec 2026): Blocks, Figures, One block with a number, One block with strength icons
+   *  (both Napoleonics' v5 counters), Labels; the full build's new look only (not the 12 Days build, nor the classic looks,
+   *  which keep their own lists). Set by the module at start-up. */
+  public static boolean fiveChoices;
+  public static final String[] PIECES_CORE = { "BLOCKS", "FIGURES", "ONE_NUMBER", "ONE_ICONS", "LABELS" };
+  /** A Pieces choice's detail, for its hover (core "Pieces choices"), or null. */
+  public static String pieceTip(String mode) { return fiveChoices ? I18n.t("ui.pieces.tip." + mode) : null; }
   /** Has the player set this option (this session or from Preferences), rather than leaving it at its default? */
   public static boolean chosen(Opt o) { return vals.containsKey(o); }
   /** How units are drawn (#323): BLOCKS, FIGURES or LABELS (blocks with v4's mnemonic above). One at a time. */
@@ -210,9 +217,23 @@ public final class ViewOptions {
   /** CCN 5.2 names the piece styles by where they come from (Mark, 20 Nov 2026): GMT (the blocks), Legacy v4 (the
    *  labels), Legacy v5 (the v5 counters). */
   public static boolean legacyNames;
-  public static String pieceName(String mode) { return I18n.t((legacyNames && !"FIGURES".equals(mode) ? "ui.pieces52." : "ui.pieces.") + mode); }
-  public static String pieces() { return on(Opt.FIGURES) ? "FIGURES" : on(Opt.LABELS) ? "LABELS" : on(Opt.V5) ? "V5" : "BLOCKS"; }
-  public static void setPieces(String mode) { setQuiet(Opt.LABELS, "LABELS".equals(mode)); setQuiet(Opt.V5, "V5".equals(mode)); setQuiet(Opt.FIGURES, "FIGURES".equals(mode)); }
+  public static String pieceName(String mode) {
+    if (fiveChoices && "LABELS".equals(mode)) return I18n.t("ui.pieces.LABELS_UE");   // "Labels" (the 12 Days build: "Counters (as in v4)")
+    return I18n.t((legacyNames && !"FIGURES".equals(mode) ? "ui.pieces52." : "ui.pieces.") + mode);
+  }
+  public static String pieces() { return on(Opt.FIGURES) ? "FIGURES" : on(Opt.LABELS) ? "LABELS" : on(Opt.V5) ? (fiveChoices ? (v5Number ? "ONE_NUMBER" : "ONE_ICONS") : "V5") : "BLOCKS"; }
+  public static void setPieces(String mode) {
+    boolean one = "V5".equals(mode) || "ONE_NUMBER".equals(mode) || "ONE_ICONS".equals(mode);
+    if ("ONE_NUMBER".equals(mode) || "ONE_ICONS".equals(mode)) setV5Counters("ONE_NUMBER".equals(mode), v5Code);
+    setQuiet(Opt.LABELS, "LABELS".equals(mode)); setQuiet(Opt.V5, one); setQuiet(Opt.FIGURES, "FIGURES".equals(mode));
+  }
+  /** The Pieces choice a stored name from the earlier list stands for (each player's choice carried over), or null. */
+  public static String carriedPiece(String stored) {
+    if (stored == null || !fiveChoices) return null;
+    if (stored.equals(I18n.t("ui.pieces.V5")) || stored.equals(I18n.t("ui.pieces52.V5"))) return v5Number ? "ONE_NUMBER" : "ONE_ICONS";
+    if (stored.equals(I18n.t("ui.pieces.LABELS")) || stored.equals(I18n.t("ui.pieces52.LABELS"))) return "LABELS";
+    return null;
+  }
   static { listeners.add(() -> { ccnue.engine.Text.showCoords = on(Opt.HEX_COORDS); }); }
   public static void set(Opt o, boolean v) { setQuiet(o, v); if (saver != null) saver.accept(o, v); Coach.signal("option:" + o.name() + (v ? ":on" : ":off")); }   // the module tutorial
   /** Set without saving (used when the host's own preference changes). */
