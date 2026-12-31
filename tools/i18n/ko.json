@@ -5117,5 +5117,10 @@
  "ui.cardZoom.AUTO": "자동",
  "ui.cardZoom.ALWAYS": "항상",
  "ui.cardZoom.NEVER": "사용 안 함",
- "ui.cardZoom.tip": "자동은 화면에서 너무 작아 읽기 어려운 카드만 확대합니다."
+ "ui.cardZoom.tip": "자동은 화면에서 너무 작아 읽기 어려운 카드만 확대합니다.",
+ "ui.cardHint.label": "낸 카드: 치우는 방법",
+ "ui.cardHint.HOVER": "가리킬 때",
+ "ui.cardHint.ALWAYS": "항상",
+ "ui.cardHint.OFF": "끄기",
+ "ui.cardHint.tip": "낸 카드 아래에 치우는 방법을 알려 주는 안내입니다. '가리킬 때'는 카드를 가리킬 때와 처음 몇 장의 카드에서 보여 줍니다."
 }

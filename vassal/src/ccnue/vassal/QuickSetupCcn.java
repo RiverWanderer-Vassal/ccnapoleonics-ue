@@ -122,7 +122,9 @@ final class QuickSetupCcn implements QuickSetupGame {
     if (p.help != was.help) {
       boolean full = p.help == Profile.BoardHelp.FULL, clean = p.help == Profile.BoardHelp.CLEAN;
       set(Opt.ORDER_HINTS, !clean); set(Opt.DICE_PREVIEW, !clean && p.style != Profile.Style.TABLE);   // (the board game's pace: no counts)
-      set(Opt.MOVE_SIGNS, full); set(Opt.ARROWS, full); set(Opt.CARD_HINTS, full);
+      set(Opt.MOVE_SIGNS, full); set(Opt.ARROWS, full);
+      { ccue.ui.CardLanding.Hint hm = clean ? ccue.ui.CardLanding.Hint.OFF : ccue.ui.CardLanding.Hint.HOVER;   // the put-away hint: on hover, none on a clean board
+        ccue.ui.CardLanding.hint = hm; if (ccnue.ui.GamePanel.cardHintSaver != null) ccnue.ui.GamePanel.cardHintSaver.accept(hm); }
       choose("ccnue.HOVER_PIECES", full ? HOVER_FULL : clean ? HOVER_NONE : HOVER_SUMMARY);
       // a card pointed at is still shown large on a clean board (Allan, #ccnue 23 Dec 2026: after choosing it, the cards in
       // the hand and the Scout's choice could not be read without detaching the hand); the clean board's "no pop-ups" are

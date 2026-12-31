@@ -5117,5 +5117,10 @@
  "ui.cardZoom.AUTO": "Automatico",
  "ui.cardZoom.ALWAYS": "Sempre",
  "ui.cardZoom.NEVER": "Mai",
- "ui.cardZoom.tip": "Automatico ingrandisce una carta solo quando è troppo piccola per essere letta sul tuo schermo."
+ "ui.cardZoom.tip": "Automatico ingrandisce una carta solo quando è troppo piccola per essere letta sul tuo schermo.",
+ "ui.cardHint.label": "Carta giocata: come metterla via",
+ "ui.cardHint.HOVER": "Al passaggio del mouse",
+ "ui.cardHint.ALWAYS": "Sempre",
+ "ui.cardHint.OFF": "Disattivato",
+ "ui.cardHint.tip": "La nota sotto una carta giocata che spiega come metterla via. Al passaggio del mouse la mostra quando punti la carta, e per le tue prime carte."
 }

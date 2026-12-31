@@ -1344,6 +1344,7 @@ public final class BoardCanvas extends JComponent {
     MouseAdapter m = new MouseAdapter() {
       @Override public void mouseMoved(MouseEvent e) {
         lastMouse = e.getPoint();
+        plays.pointer(e.getPoint());   // a played card pointed at: its put-away hint, enlarged when too small to read (core v0.207.0)
         if (readyFrom != null && readyFrom.distance(e.getPoint()) >= 3) readyFrom = null;   // moved since the click that set the target
         boolean onStrip = rulesStrip != null && g() != null && g().anyManual() && rulesStrip.contains(e.getPoint());
         setToolTipText(onStrip ? I18n.t("ui.rulesOff.stripTip") : null);
@@ -1363,7 +1364,7 @@ public final class BoardCanvas extends JComponent {
         if (go != null) { oi = true; h = go.hexes.get(0); }
         if (!Objects.equals(h, hover) || oi != onObjIcon || go != hoverGroup) { hover = h; onObjIcon = oi; hoverGroup = go; Magnifier.hide(); hoverTimer.setInitialDelay(ViewOptions.hoverDelay()); hoverTimer.restart(); repaint(); }
       }
-      @Override public void mouseExited(MouseEvent e) { if (Magnifier.dodge()) return; hover = null; hoverTimer.stop(); Magnifier.hide(); repaint(); }
+      @Override public void mouseExited(MouseEvent e) { plays.pointer(null); if (Magnifier.dodge()) return; hover = null; hoverTimer.stop(); Magnifier.hide(); repaint(); }
       @Override public void mousePressed(MouseEvent e) {
         hoverTimer.stop(); Magnifier.hide();
         if (overlayPress(e)) { pressAt = null; return; }   // a pinned aid or the dice tray: any button, nothing under it reacts

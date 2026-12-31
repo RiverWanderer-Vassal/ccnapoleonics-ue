@@ -5117,5 +5117,10 @@
  "ui.cardZoom.AUTO": "Automatisch",
  "ui.cardZoom.ALWAYS": "Immer",
  "ui.cardZoom.NEVER": "Nie",
- "ui.cardZoom.tip": "Automatisch vergrößert eine Karte nur, wenn sie auf deinem Bildschirm zu klein zum Lesen ist."
+ "ui.cardZoom.tip": "Automatisch vergrößert eine Karte nur, wenn sie auf deinem Bildschirm zu klein zum Lesen ist.",
+ "ui.cardHint.label": "Gespielte Karte: wie man sie ablegt",
+ "ui.cardHint.HOVER": "Beim Darüberfahren",
+ "ui.cardHint.ALWAYS": "Immer",
+ "ui.cardHint.OFF": "Aus",
+ "ui.cardHint.tip": "Der Hinweis unter einer gespielten Karte, wie man sie ablegt. Beim Darüberfahren zeigt ihn, wenn du auf die Karte zeigst, und bei deinen ersten Karten."
 }

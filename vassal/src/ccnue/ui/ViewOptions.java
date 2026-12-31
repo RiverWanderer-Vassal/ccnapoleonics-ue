@@ -166,6 +166,7 @@ public final class ViewOptions {
       case "DICE_ANIMATION_2": case "BATTLE_CLOSEUP_2": case "DICE_MODE_52": return Group.COMBAT;
       case "HAND_WINDOWS_LABEL": case "HAND_LAYOUT": case "CA_OVERPRINT": case "CA_OVERPRINT_2": return Group.CARDS;
       case "HOVER_PIECES": case "CARD_ZOOM_MODE": return Group.HOVER;
+      case "CARD_HINT_MODE": return Group.CARDS;
       case "SCENARIO_VIEW": case "SCENARIO_TERRAIN_ONLY": case "CHAT_PLACE": return Group.WINDOWS;
       default:
         try { return group(Opt.valueOf(k)); } catch (IllegalArgumentException e) { return Group.OTHER; }
