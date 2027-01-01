@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.vassal;
+import ccue.vassal.ServerPlay;
 import java.awt.*; import javax.swing.*; import VASSAL.build.GameModule; import java.util.*;
 /** The Dock count survives a check that cannot reach the service (8 Dec 2026). */
 /** Run: after dev_build, compile with -cp "build/mod:$V/*", then HOME=<empty> xvfb-run java -Duser.home=<same> -cp "out:build/mod:$V/*" ccnue.vassal.WaitCheck <vmod>; expect "OK". */
@@ -12,7 +13,7 @@ public class WaitCheck {
       SwingUtilities.invokeLater(() -> { for (Window w : Window.getWindows()) if (w.isVisible() && w instanceof JDialog) { JButton c = button(((JDialog) w).getContentPane(), "Cancel"); if (c != null && ((JDialog) w).getTitle() != null && ((JDialog) w).getTitle().contains("username")) c.doClick(); JButton nl = button(((JDialog) w).getContentPane(), "New look"); if (nl != null) nl.doClick(); } }); }
     String id = "0123456789abcdef0123456789abcdef";
     ccue.vassal.DiceService.url = "http://127.0.0.1:9";   // unreachable
-    SwingUtilities.invokeAndWait(() -> { ServerPlay.games(); GameModule.getGameModule().getPrefs().setValue(ServerPlay.PREF_GAMES, id + "\tMD15\tFRENCH\tFrench"); });
+    SwingUtilities.invokeAndWait(() -> { ServerPlay.games(); GameModule.getGameModule().getPrefs().setValue(ServerPlay.prefGames(), id + "\tMD15\tFRENCH\tFrench"); });
     ServerPlay.waiting = new ArrayList<>(java.util.List.of(id));
     final boolean[] done = { false };
     ServerPlay.checkWaiting(() -> done[0] = true);

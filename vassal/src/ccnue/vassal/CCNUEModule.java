@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Commands & Colors: Napoleonics game code, not LGPL.
 package ccnue.vassal;
 
+import ccue.vassal.ServerPlay;
 import ccue.results.GameTimes;
 
 import ccue.ui.Coach;
@@ -675,7 +676,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   String scenarioName;
   /** Play by email held on the server (ServerPlay; Mark, 7 Dec 2026). */
-  final ServerPlay server = new ServerPlay(this);
+  final ServerPlay server = new ServerPlay(new ServerHost(this));   // core v0.240.0 (shared services, step 2)
   Game game;
   GamePanel panel;
   JPanel holder;
