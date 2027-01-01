@@ -543,7 +543,7 @@
  "ui.bug.copy": "Details kopieren",
  "ui.bug.close": "Schließen",
  "ui.bug.attachLog": "Bitte hänge das Spielprotokoll an: {0}",
- "ui.bug.moduleReplaced": "Die Moduldatei wurde ersetzt, während Vassal sie geöffnet hatte (eine neue Version wurde installiert). Teile des Spiels lassen sich nicht mehr laden, und Regeln könnten übersprungen werden. Bitte speichern, Vassal beenden und neu starten; dein Spielprotokoll öffnet das Spiel wieder.",
+ "ui.bug.moduleReplaced": "Die Moduldatei wurde ersetzt, während Vassal sie geöffnet hatte (eine neue Version wurde installiert). Teile des Spiels lassen sich nicht mehr laden, und Regeln könnten übersprungen werden. Bitte speichern, das Modul beenden und wieder öffnen; dein Spielprotokoll öffnet das Spiel wieder.",
  "ui.bug.autoWhat": "Im Modul ist ein Fehler aufgetreten; es hat ihn selbst gemeldet.",
  "ui.bug.autoReported": "Im Modul ist ein Fehler aufgetreten; es hat ihn selbst gemeldet: Issue {0}, {1}. Spiele weiter, oder nimm den letzten Schritt zurück, falls etwas nicht stimmt.",
  "ui.browser.edition": "Edition:",
