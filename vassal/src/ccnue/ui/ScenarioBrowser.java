@@ -431,7 +431,7 @@ public final class ScenarioBrowser extends JPanel {
 
   final ButtonGroup sideGroup = new ButtonGroup();
   final Map<String, JRadioButton> sideButtons = new LinkedHashMap<>();
-  final JButton start = new Flat(I18n.t("ui.browser.start"), INK, CREAM);
+  final JButton start = new Flat(I18n.t(startKey()), INK, CREAM);
   /** Connected and in the server's Main Room (#355, Mark 14 Nov 2026): a game started there is sent to no one, so Start
    *  Game is greyed for every kind of game until a room is created or joined, or the server left. Set by the module. */
   public static java.util.function.BooleanSupplier inMainRoom = () -> false;
@@ -497,6 +497,9 @@ public final class ScenarioBrowser extends JPanel {
   /** Hidden hands offered for new games (Mark, 31 Dec 2026: "implement it please"): not in the 12 Days build, which is on
    *  hold with the rules it shipped with. A game begun with them plays them everywhere. */
   public static boolean hiddenHandsOffered() { return !Game.alphaRules; }
+  /** The main button's words: "Start the battle", as in the other UE games (overnight review, 1 Jan 2027); the 12 Days
+   *  build keeps "Start Game". */
+  static String startKey() { return Game.alphaRules ? "ui.browser.start" : "ui.browser.startBattle"; }
   final JCheckBox hiddenHands = new JCheckBox(I18n.t("ui.browser.hiddenHands"), hiddenHandsOffered());
   boolean confirmRollsSet;
   /** Start the game in Manual (#282 stage 3): the engine still sets up the scenario; this player's sides then play in
@@ -666,7 +669,7 @@ public final class ScenarioBrowser extends JPanel {
     Window owner = SwingUtilities.getWindowAncestor(this);
     JDialog d = new JDialog(owner, I18n.t("ui.crules.confirmTitle"), Dialog.ModalityType.APPLICATION_MODAL);
     int[] r = { -1 };
-    JButton go = new Flat(I18n.t("ui.browser.start"), INK, CREAM), cancel = new Flat(I18n.t("ui.browser.tours.cancel"));
+    JButton go = new Flat(I18n.t(startKey()), INK, CREAM), cancel = new Flat(I18n.t("ui.browser.tours.cancel"));
     go.setName("ui.crules.confirmStart"); cancel.setName("ui.crules.confirmCancel");
     go.addActionListener(e -> { r[0] = none.isSelected() ? 1 : 0; d.dispose(); });
     cancel.addActionListener(e -> d.dispose());
@@ -982,7 +985,7 @@ public final class ScenarioBrowser extends JPanel {
     for (String sd : new String[] { FRENCH, ALLIES, RANDOM, SOLO, OBSERVER }) {
       JRadioButton rb = new Segment(sideText(sd), true, true, INK);
       if (takenSides.contains(sd)) { rb.setEnabled(false); rb.setToolTipText(Tip.wrap(I18n.t("ui.browser.taken"))); }
-      if (RANDOM.equals(sd)) { boolean free = !takenSides.contains(FRENCH) || !takenSides.contains(ALLIES); rb.setEnabled(free); rb.setToolTipText(Tip.wrap(I18n.t(free ? "ui.browser.side.randomTip" : "ui.browser.taken"))); }
+      if (RANDOM.equals(sd)) { boolean free = !takenSides.contains(FRENCH) || !takenSides.contains(ALLIES); rb.setEnabled(free); rb.setToolTipText(Tip.wrap(I18n.t(free ? (Game.alphaRules ? "ui.browser.side.randomTip" : "ui.browser.side.randomTipBattle") : "ui.browser.taken"))); }
       sideGroup.add(rb); sideButtons.put(sd, rb); if (!SOLO.equals(sd) && !OBSERVER.equals(sd)) armies.add(rb);
       rb.addActionListener(e -> { opponentView(); confirmRollsDefault(); if (selected != null && selected.scenOptions.contains("FM_PRUSSIAN_PLAYER")) playersChanged(); else seatView(); modeSync(); });
     }
@@ -1653,7 +1656,7 @@ public final class ScenarioBrowser extends JPanel {
   /** The main button says what it does: Find an opponent… while that is chosen, else Start Game. */
   void startLabel() {
     boolean o = whereOffer.isSelected() && whereOffer.isEnabled() && whereOffer.isVisible();
-    String want = I18n.t(o ? "ui.browser.startOffer" : "ui.browser.start");
+    String want = I18n.t(o ? "ui.browser.startOffer" : startKey());
     if (!want.equals(start.getText())) start.setText(want);
     if (offerNote.isVisible() != o) { offerNote.setVisible(o); revalidate(); }
   }

@@ -166,8 +166,10 @@ public class Fix1111cTest {
     g.hands.get(Side.TOP).set(0, Card.FORWARD);
     g.apply(new Action(Action.Type.PLAY_CARD, "FORWARD"));
     until(g, Kind.ORDER);
-    g.apply(new Action(Action.Type.ORDER, String.valueOf(sq.id)));   // stays in square
-    g.apply(new Action(Action.Type.ORDERS_DONE));
+    if (g.decision().kind == Kind.ORDER) {   // games before SQ_AUTO (0.1.491): the square is ordered by hand
+      g.apply(new Action(Action.Type.ORDER, String.valueOf(sq.id)));   // stays in square
+      g.apply(new Action(Action.Type.ORDERS_DONE));
+    }   // (new games, SQ_AUTO: the only unit, in square, is ordered for the player)
     until(g, Kind.COMBAT);
     return g;
   }
@@ -220,8 +222,11 @@ public class Fix1111cTest {
     c.hands.get(Side.TOP).set(0, Card.FORWARD);
     c.apply(new Action(Action.Type.PLAY_CARD, "FORWARD"));
     until(c, Kind.ORDER);
-    c.apply(new Action(Action.Type.ORDER, String.valueOf(csq.id))); c.apply(new Action(Action.Type.ORDER, String.valueOf(cart.id)));
-    c.apply(new Action(Action.Type.ORDERS_DONE));
+    if (c.decision().kind == Kind.ORDER) {   // games before SQ_AUTO (0.1.491); new games order both for the player
+      if (!csq.ordered) c.apply(new Action(Action.Type.ORDER, String.valueOf(csq.id)));
+      if (!cart.ordered) c.apply(new Action(Action.Type.ORDER, String.valueOf(cart.id)));
+      c.apply(new Action(Action.Type.ORDERS_DONE));
+    }
     until(c, Kind.COMBAT);
     Hex t = Board.hex(6, 6);
     List<Integer> ca = Combat.combinedArmsCandidates(c, csq, t);

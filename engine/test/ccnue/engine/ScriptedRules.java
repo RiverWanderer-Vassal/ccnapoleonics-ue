@@ -17,7 +17,7 @@ public final class ScriptedRules {
     String sc = "name: T\nboard: 13 9\nside: TOP British BRITISH cards=6\nside: BOTTOM French FRENCH cards=5 first\nbanners: 9\n" + units;
     Game g = new Game(Scenario.parse(sc), new Random(1)); g.start();
     // these scripts check the dice rules with each roll recorded in the attack itself: no reaction or Leader check pauses
-    if (!pauses) { g.options.remove(Combat.REACT_PAUSE); g.options.remove(Combat.LEADER_PAUSE); }
+    if (!pauses) { g.options.remove(Combat.REACT_PAUSE); g.options.remove(Combat.LEADER_PAUSE); g.options.remove(Game.BB_ASK); }   // (BB_ASK, the battle back question of new games since 0.1.538: harness/BbAskCheck)
     // deterministic hands without First Strike
     for (Side s : Side.values()) { List<Card> h = g.hands.get(s); for (int i = 0; i < h.size(); i++) if (h.get(i) == Card.FIRST_STRIKE) h.set(i, Card.PROBE_CENTER); }
     return g;

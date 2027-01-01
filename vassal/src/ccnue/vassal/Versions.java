@@ -78,6 +78,7 @@ final class Versions {
     OPTION.put("MANUAL_ALL", "0.1.160");     // Manual for both sides together   // not room to retreat in full: the free flags ignored first     // the combat Tactician cards count for one battle // Leader Orders a Fall Back: dice and hits first, then the fall back   // Leader Bonus Orders while ordering, until movement starts      // no Take Ground out of terrain that stopped the unit's move  // Capable Tactician may take the other Capable Tactician card
     OPTION.put("BLOCKED_IGNORE", "0.1.157"); // no room to retreat: every flag it may ignore, without asking
     OPTION.put("HIDDEN_HANDS", "0.1.538"); // cards dealt to their holder only, on for new two-computer games (Mark, 31 Dec 2026)
+    OPTION.put("CONVERT_TOTAL", "0.1.542"); // a converted v4 position: its banner count already holds the temporary objective banners
     OPTION.put("FIRST_REDRAW", "0.1.541"); // Vitoria: a hand with no card allowed for the first turn is shown and drawn again
     OPTION.put("HANDS_ROLLS", "0.1.540"); // hidden hands: each card tied to the dice rolled so far
     OPTION.put("BB_ASK", "0.1.538"); // asked at every battle back, with Decline (core v0.209.3)

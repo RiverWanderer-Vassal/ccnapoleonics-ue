@@ -44,10 +44,13 @@ fi
 [ -f "$ROOT/art/film_end.wav" ] || { echo "art/film_*.wav missing: run tools/make_film_music.py <VSCO-2-CE samples> art (the CC0 library: github.com/sgossner/VSCO-2-CE)"; exit 1; }
 rm -rf $ROOT/build/mod $ROOT/build/vmod && mkdir -p $ROOT/build/mod $ROOT/build/vmod/images
 sed -i "s/public static final String VERSION = \"[^\"]*\"/public static final String VERSION = \"$VER\"/" $ROOT/vassal/src/ccnue/vassal/CCNUEModule.java
-javac -Xlint:-options --release 11 -cp "$V/*" -d $ROOT/build/mod $(find $ROOT/engine/src $ROOT/core $ROOT/vassal/src -name '*.java') 2>&1 | grep -v Picked || true
+# javac with the JVM notices left out; a failed compile stops the build (overnight review, 1 Jan 2027: "grep ... || true"
+# hid the failure and the build went on)
+jc() { local out; out=$(mktemp); if javac "$@" >"$out" 2>&1; then grep -v "Picked up\|^Note" "$out" || true; rm -f "$out"; else grep -v "Picked up\|^Note" "$out"; rm -f "$out"; echo "javac failed: build stopped" >&2; exit 4; fi; }
+jc -Xlint:-options --release 11 -cp "$V/*" -d $ROOT/build/mod $(find $ROOT/engine/src $ROOT/core $ROOT/vassal/src -name '*.java')
 # the hidden v4 replay's silent sound classes (V4Launch puts them ahead of Vassal's own in that process only): shipped
 # as ccnue/vassal/hush/*.bin so the player's own Vassal never loads them
-rm -rf $ROOT/build/hush && mkdir -p $ROOT/build/hush $ROOT/build/mod/ccnue/vassal/hush && javac -Xlint:-options --release 11 -cp "$V/*" -d $ROOT/build/hush $(find $ROOT/vassal/hush -name '*.java') 2>&1 | grep -v "Picked up" || true
+rm -rf $ROOT/build/hush && mkdir -p $ROOT/build/hush $ROOT/build/mod/ccnue/vassal/hush && jc -Xlint:-options --release 11 -cp "$V/*" -d $ROOT/build/hush $(find $ROOT/vassal/hush -name '*.java')
 for c in $ROOT/build/hush/VASSAL/tools/*.class; do cp "$c" $ROOT/build/mod/ccnue/vassal/hush/$(basename "$c" .class).bin; done
 compgen -G "$ROOT/engine/src/ccnue/scenarios/*.txt" >/dev/null && compgen -G "$ROOT/docs/rules/*-src.txt" >/dev/null && [ -f "$ROOT/art_extra/ccnnet_logo.png" ] || bash $ROOT/tools/get-scenarios.sh
 bash $ROOT/tools/i18n/build_all.sh
