@@ -4,54 +4,55 @@
 # Every *Test / *Check class with a main under engine/test and harness is listed: run, or "# not run: <class> <why>".
 # (harness/V4Dump.java is left out of the build: a tool whose public class is Dump, compiled on its own)
 build: bash tools/dev_build.sh >/dev/null && javac -nowarn -Xlint:-options --release 11 -cp "build/mod:$V/*" -d "$OUT" $(find engine/test harness -name "*.java" ! -name V4Dump.java)
+quick-build: if [ -f tools/i18n/gmt/en.gmt.json ] || GIT_TERMINAL_PROMPT=0 git ls-remote -q https://github.com/RiverWanderer-Vassal/art-gmt.git HEAD >/dev/null 2>&1; then bash tools/i18n/build_all.sh >/dev/null; else echo "no GMT wording here (no art-gmt access): compile only"; fi && javac -nowarn -Xlint:-options --release 11 -cp "$V/*" -d "$OUT" $(find engine/src core engine/test -name "*.java") && (cd engine/src && find . -type f ! -name "*.java" -exec cp --parents {} "$OUT/" \;)
 classpath: build/mod:$V/*
 
 # engine tests
 ccnue.engine.AiCasesTest
-ccnue.engine.AiTextTest
-ccnue.engine.Answers1112Test
+ccnue.engine.AiTextTest | quick
+ccnue.engine.Answers1112Test | quick
 ccnue.engine.Answers2Test
-ccnue.engine.AnswersTest
-ccnue.engine.BalanceTest
+ccnue.engine.AnswersTest | quick
+ccnue.engine.BalanceTest | quick
 ccnue.engine.BorodinoNotesTest
-ccnue.engine.BounceAlwaysTest
-ccnue.engine.BoxTest
-ccnue.engine.CapableTacticianTest
-ccnue.engine.CardCountTest
-ccnue.engine.CardFixTest
-ccnue.engine.CardTakeBackTest
+ccnue.engine.BounceAlwaysTest | quick
+ccnue.engine.BoxTest | quick
+ccnue.engine.CapableTacticianTest | quick
+ccnue.engine.CardCountTest | quick
+ccnue.engine.CardFixTest | quick
+ccnue.engine.CardTakeBackTest | quick
 ccnue.engine.CardTakeBackHiddenTest
 ccnue.engine.CardTiming2Test
 ccnue.engine.CatchUpTest | timeout: 1800
 ccnue.engine.CdgGrandTest
 ccnue.engine.CdgTest
-ccnue.engine.CfrTest
+ccnue.engine.CfrTest | quick
 ccnue.engine.ConfirmRollsTest
-ccnue.engine.ConvertTest
-ccnue.engine.DealLastTest
+ccnue.engine.ConvertTest | quick
+ccnue.engine.DealLastTest | quick
 ccnue.engine.DiceRibbonTest
-ccnue.engine.DispatchesTest
+ccnue.engine.DispatchesTest | quick
 ccnue.engine.EngineTest | timeout: 1800
 ccnue.engine.Epic21Test
 ccnue.engine.EpicOnePassTest
-ccnue.engine.EpicRulesTest
-ccnue.engine.FallBackTest
-ccnue.engine.FewestFlagsTest
-ccnue.engine.FieldWorksTest
-ccnue.engine.FirstRedrawTest
-ccnue.engine.FirstStrikeStandTest
+ccnue.engine.EpicRulesTest | quick
+ccnue.engine.FallBackTest | quick
+ccnue.engine.FewestFlagsTest | quick
+ccnue.engine.FieldWorksTest | quick
+ccnue.engine.FirstRedrawTest | quick
+ccnue.engine.FirstStrikeStandTest | quick
 ccnue.engine.Fix1111Test
 ccnue.engine.Fix1111bTest
-ccnue.engine.Fix1111cTest
+ccnue.engine.Fix1111cTest | quick
 ccnue.engine.Fix1118Test
-ccnue.engine.FlossgrabenTest
+ccnue.engine.FlossgrabenTest | quick
 ccnue.engine.FoyChoiceTest
-ccnue.engine.FriedlandFixesTest
-ccnue.engine.FwFrontTest
-ccnue.engine.FwTerrainTest
+ccnue.engine.FriedlandFixesTest | quick
+ccnue.engine.FwFrontTest | quick
+ccnue.engine.FwTerrainTest | quick
 ccnue.engine.GameCopyFieldTest
-ccnue.engine.GameCopyTest
-ccnue.engine.Gb02Test
+ccnue.engine.GameCopyTest | quick
+ccnue.engine.Gb02Test | quick
 ccnue.engine.GbBotTest | timeout: 1500
 ccnue.engine.GrandBattleTest | timeout: 1800
 ccnue.engine.GrumblersTest
@@ -62,38 +63,38 @@ ccnue.engine.Gx02Test
 ccnue.engine.HiddenHandsTest 1 600 B00[1-3] | timeout: 900
 ccnue.engine.HiddenHandsTest 1 600 EPIC0[1-2] | timeout: 900
 ccnue.engine.HiddenHandsTest 1 600 GB01 | timeout: 900
-ccnue.engine.HougoumontFixesTest
-ccnue.engine.IflEngineTest
-ccnue.engine.IilLightTest
+ccnue.engine.HougoumontFixesTest | quick
+ccnue.engine.IflEngineTest | quick
+ccnue.engine.IilLightTest | quick
 ccnue.engine.InspiredTest
-ccnue.engine.LabelPlaceTest
-ccnue.engine.LateOrdersTest
-ccnue.engine.LeaderWinTest
-ccnue.engine.LeadersOfHonorTest
-ccnue.engine.LessonTest
-ccnue.engine.LohRulesTest
-ccnue.engine.ManualTest
-ccnue.engine.Md15EntryTest
+ccnue.engine.LabelPlaceTest | quick
+ccnue.engine.LateOrdersTest | quick
+ccnue.engine.LeaderWinTest | quick
+ccnue.engine.LeadersOfHonorTest | quick
+ccnue.engine.LessonTest | quick
+ccnue.engine.LohRulesTest | quick
+ccnue.engine.ManualTest | quick
+ccnue.engine.Md15EntryTest | quick
 ccnue.engine.MultiplayerTest | timeout: 1800
-ccnue.engine.NcScenariosTest
+ccnue.engine.NcScenariosTest | quick
 ccnue.engine.NoPeekTest
 ccnue.engine.ObjectiveTerms1214Test
-ccnue.engine.ObjectiveTerms1229Test
-ccnue.engine.OfficialScenariosTest
+ccnue.engine.ObjectiveTerms1229Test | quick
+ccnue.engine.OfficialScenariosTest | quick
 ccnue.engine.OnTheMoveTest | timeout: 1200
-ccnue.engine.OneLeaderCheckTest
-ccnue.engine.OrderCountTest
-ccnue.engine.Pf02LondonTest
-ccnue.engine.PlaceMovesTest
+ccnue.engine.OneLeaderCheckTest | quick
+ccnue.engine.OrderCountTest | quick
+ccnue.engine.Pf02LondonTest | quick
+ccnue.engine.PlaceMovesTest | quick
 ccnue.engine.Po3Test
-ccnue.engine.RetreatThroughTest
-ccnue.engine.RiverEndTest
+ccnue.engine.RetreatThroughTest | quick
+ccnue.engine.RiverEndTest | quick
 ccnue.engine.RocketTest
-ccnue.engine.RollFirstTest
-ccnue.engine.RouteTest
-ccnue.engine.RulesBatchTest
-ccnue.engine.RulesOffTest
-ccnue.engine.ScenarioAnswersTest
+ccnue.engine.RollFirstTest | quick
+ccnue.engine.RouteTest | quick
+ccnue.engine.RulesBatchTest | quick
+ccnue.engine.RulesOffTest | quick
+ccnue.engine.ScenarioAnswersTest | quick
 ccnue.engine.ScenarioRules1113Test
 ccnue.engine.ScenarioRules1114Test
 ccnue.engine.ScenarioRules1115Test
@@ -101,26 +102,26 @@ ccnue.engine.ScenarioRules1116Test
 ccnue.engine.ScenarioRules1117Test
 ccnue.engine.ScenarioRules1118Test
 ccnue.engine.ScenarioRules1123BTest
-ccnue.engine.ScenarioRulesTest
-ccnue.engine.ScenarioSource1123CTest
-ccnue.engine.ScenarioSource1123Test
+ccnue.engine.ScenarioRulesTest | quick
+ccnue.engine.ScenarioSource1123CTest | quick
+ccnue.engine.ScenarioSource1123Test | quick
 ccnue.engine.SeatBotsTest
 ccnue.engine.SecureRollTest | timeout: 1200
-ccnue.engine.ShakedownTest
+ccnue.engine.ShakedownTest | quick
 ccnue.engine.ShortLogTest | timeout: 900
 ccnue.engine.SoloRoleTest 4 | timeout: 1500   # (4 games; the default 12 by hand)
-ccnue.engine.SpareRealTest
-ccnue.engine.SquareAutoOrderTest
-ccnue.engine.SteerTest
-ccnue.engine.TakeCommandTest
-ccnue.engine.TerrainRules1231Test
+ccnue.engine.SpareRealTest | quick
+ccnue.engine.SquareAutoOrderTest | quick
+ccnue.engine.SteerTest | quick
+ccnue.engine.TakeCommandTest | quick
+ccnue.engine.TerrainRules1231Test | quick
 ccnue.engine.TrainingDataTest | timeout: 900
 ccnue.engine.TrialTest | timeout: 1200
 ccnue.engine.TwoBoardsTest | timeout: 1800
 ccnue.engine.TypeSectionsTest
 ccnue.engine.UndoLimitTest | timeout: 1800
 ccnue.engine.V4ProfileTest
-ccnue.engine.V51RulesTest
+ccnue.engine.V51RulesTest | quick
 ccnue.engine.WaterlooNotesTest
 ccnue.legacy.ExportSeatsTest
 
