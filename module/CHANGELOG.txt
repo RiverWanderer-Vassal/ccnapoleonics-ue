@@ -1,4 +1,5 @@
 Next build - Offer a battle to v4 players
+* Turn-based games: player names, invitations and the game list now come from the shared core (no change to what you see).
 * Back takes back a Command card play (the card returns to your hand) when Touch move is off, as long as the play drew no card and, with hidden hands, nobody has seen it yet; checked in every Base, Epic, Grand Battle and Tactician opening. Core v0.234.0.
 * One block view: each block is now the size of a label (infantry 24 mm, cavalry 29.3 mm, the rest in proportion), keeps its block thickness and stands on the board, with its Leader tucked in behind as in Labels (shared with every UE game; the 12 Days and 5.2 builds keep their look).
 * The tilted board is for the Blocks and Figures views only: with One block or Labels the board stays flat and the Tilt choice is greyed, with the reason on hover.
