@@ -29,6 +29,12 @@ import javax.swing.*;
  * where both must show every card. Then every card a player could not see at the stop is looked for, by its salt (16
  * random bytes known only with the card), in that player's memory and save of that moment: none may be there, while the
  * player's own cards must be (so the search is known to work).
+ * Sign-in: the dev server wants a signed-in player, so pass -Ddiscord=<code> against its stand-in Discord
+ * (fairplay-service scripts/discord-smoke.mjs --stand-in, wrangler dev with DISCORD_API pointing at it); give each copy
+ * its own code. By email: -Dmail=true, one run per visit, host then join; -Dconcede=true concedes at that side's turn.
+ * A build from main says VERSION 0.1.523, older than the start options a new game records (0.1.542 and later), so the
+ * joining copy refuses the game: put classes with a stamped VERSION first on the class path. The service limits reads
+ * per address: run one game at a time, or the finished game's cards can be refused ("429") and not shown.
  */
 public final class HiddenOnlineCheck {
   static PrintStream log; static String out, role; static int fails;
@@ -208,26 +214,27 @@ public final class HiddenOnlineCheck {
         m.startNew(key, opts); m.claimSide(m.rosterName(Side.BOTTOM)); m.server.wanted = true; } catch (Exception e) { e.printStackTrace(log); } });
       OnlineCheck.idle(); SwingUtilities.invokeLater(() -> m.startGame());
     } else { String id = read("room"); SwingUtilities.invokeLater(() -> m.server.open(id, gm.getPlayerWindow(), host ? "BOTTOM" : "TOP", take)); }
-    for (int i = 0; i < 200 && (m.game == null || m.game.historySize() == 0 || m.server.link == null); i++) Thread.sleep(200);
-    check(m.game != null && m.server.link != null && m.game.hiddenHands(), "the by-email game is open, with hidden hands"); if (m.game == null || m.server.link == null) return;
-    if (first) write("room", new StringBuilder(m.server.link.game)); Thread.sleep(2500);
+    for (int i = 0; i < 200 && (m.game == null || m.game.historySize() == 0 || link(m) == null); i++) Thread.sleep(200);
+    check(m.game != null && link(m) != null && m.game.hiddenHands(), "the by-email game is open, with hidden hands"); if (m.game == null || link(m) == null) return;
+    if (first) write("room", new StringBuilder(link(m).game)); Thread.sleep(2500);
     Side me = m.mySide();
     if (take || Boolean.getBoolean("look")) { for (int i = 0; i < 40 && m.game.hand(me).stream().anyMatch(Card::isHidden); i++) Thread.sleep(250);
       log.println("HAND " + m.game.hand(me) + ", refused " + m.hidden.claimRefused + ""); }
-    if (Boolean.getBoolean("concede")) SwingUtilities.invokeAndWait(() -> m.act(new Action(Action.Type.CONCEDE, me.name())));   // to see the end by email
     HeuristicBot bot = new HeuristicBot(); Random r = new Random(m.game.historySize()); int[] n = new int[3]; int from = m.game.historySize(); long quiet = System.currentTimeMillis();
-    while (System.currentTimeMillis() - quiet < 6000 && m.game.phase() != Game.Phase.OVER) {
+    while ((System.currentTimeMillis() - quiet < 6000 || m.server.playingBack()) && m.game.phase() != Game.Phase.OVER) {   // never leave while the other's moves are still being played back
       boolean[] did = { false };
       SwingUtilities.invokeAndWait(() -> {
         Game g = m.game; for (Card c : g.hand(me.other())) if (!c.isHidden() && g.hiddenShown().values().stream().noneMatch(x -> x[0].equals(c.name()))) n[2]++;
         Decision d = g.decision(); if (d == null || !m.canAct(d.side) || m.serviceBusy || g.hiddenOnlyChoice() != null) return;
         for (Card c : g.hand(me)) if (c.isHidden()) return;
+        if (Boolean.getBoolean("concede") && d.side == me) { m.act(new Action(Action.Type.CONCEDE, me.name())); did[0] = true; return; }   // to see the end by email: once it is this side's turn
         Action x = null; for (int i = 0; i < 20 && x == null; i++) { Action y = i < 3 ? SeatBots.withSeat(d, bot.choose(g, r)) : RandomPlayer.choose(g, r); if (y.type != Action.Type.CONCEDE && y.type != Action.Type.OVERRIDE) x = y; }
         if (x != null) try { m.act(x); n[0]++; did[0] = true; } catch (IllegalArgumentException e) { n[1]++; log.println("REFUSED " + x.core() + " at " + d + ": " + e.getMessage()); }
       });
       if (did[0]) quiet = System.currentTimeMillis(); Thread.sleep(60);
     }
     Thread.sleep(2000); String mine = m.game.stateDigest(); int size = m.game.historySize();
+    { java.util.List<String> eh = m.game.encodedHistory(); for (int i = Math.max(0, eh.size() - 4); i < eh.size(); i++) log.println("STEP " + (i + 1) + " " + eh.get(i).replaceAll("(.{160}).*", "$1…")); }
     log.println("VISIT me " + me + ", from " + from + " to " + size + ", " + n[0] + " played here, now " + m.game.decision() + " published " + m.game.hiddenPublished());
     check(n[1] == 0 && n[2] == 0, "nothing refused, the other hand never seen");
     boolean stuck = m.game.decision() != null && m.game.decision().side == me && m.game.phase() != Game.Phase.OVER; check(!stuck, "waiting for the other player, not stuck");
@@ -235,6 +242,8 @@ public final class HiddenOnlineCheck {
     else write("at-" + size, new StringBuilder(mine));
     if (!first && on("at-" + from)) log.println("(opened where the other left it)");
   }
+  /** The game's room on the server (core's ServerPlay keeps it to itself). */
+  static ccue.vassal.RoomLink link(CCNUEModule m) { try { java.lang.reflect.Field f = ccue.vassal.ServerPlay.class.getDeclaredField("link"); f.setAccessible(true); return (ccue.vassal.RoomLink) f.get(m.server); } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); } }
   static void write(String f, StringBuilder s) throws IOException { Files.write(Paths.get(out, f), s.toString().getBytes(StandardCharsets.UTF_8)); }
   static String read(String f) throws IOException { return new String(Files.readAllBytes(Paths.get(out, f)), StandardCharsets.UTF_8); }
   /** Which of the words (all of one length, plain ASCII) the file holds, as one-byte or two-byte text. */
