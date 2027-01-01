@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "Bonus de corps à corps seulement près d'un chef",
  "ruletype.MOTHERRUSSIA": "Mère Russie",
  "ruletype.MOTHERRUSSIABONUS": "Dés en plus pour Mère Russie",
+ "ruletype.MOTHERRUSSIACIC": "Mère Russie : dés du commandant en chef",
+ "ruletype.MOTHERRUSSIAREROLL": "Mère Russie : dés relancés",
  "ruletype.GUERRILLA": "Guérillas",
  "ruletype.IRONWILL": "Volonté de fer",
  "ruletype.BATTALIONMASS": "Masse de bataillon",

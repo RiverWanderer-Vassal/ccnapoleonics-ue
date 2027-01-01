@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "指揮官の近くでのみ白兵ボーナス",
  "ruletype.MOTHERRUSSIA": "母なるロシア",
  "ruletype.MOTHERRUSSIABONUS": "母なるロシアの追加ダイス",
+ "ruletype.MOTHERRUSSIACIC": "母なるロシア：総司令官のダイス",
+ "ruletype.MOTHERRUSSIAREROLL": "母なるロシア：ダイスの振り直し",
  "ruletype.GUERRILLA": "ゲリラ",
  "ruletype.IRONWILL": "鉄の意志",
  "ruletype.BATTALIONMASS": "大隊密集隊形",

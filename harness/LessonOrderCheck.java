@@ -34,6 +34,11 @@ public final class LessonOrderCheck {
     SwingUtilities.invokeAndWait(() -> { w = new LessonWindow(null, lesson, null); w.win.setSize(1440, 875); w.win.setVisible(true); });
     Thread.sleep(1500);
     LessonGame lg = w.lg;
+    // "Make yourself at home" (Mark, 22 Dec 2026): the lesson now opens with five steps on the map buttons, section lines,
+    // hover, the card column and Feedback before the card is played; walk them (the map step waits for the fit button)
+    ui(() -> { lg.signal("map.fit"); w.refresh(); });
+    for (int i = 0; i < 10 && lg.canNext() && lg.current() != null && (lg.current().todo.isEmpty() || !lg.current().waits.isEmpty()); i++)
+      ui(() -> { lg.next(); w.refresh(); });
     ui(() -> w.act(new ccnue.engine.Action(ccnue.engine.Action.Type.PLAY_CARD, "ATTACK_CENTER")));
     check(lg.canNext(), "step 1: Attack Center played");
     ui(() -> { lg.next(); w.refresh(); });

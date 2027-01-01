@@ -1,4 +1,7 @@
 Next build - Offer a battle to v4 players
+* Fixed: the Short Supply mark a Command card puts on a unit no longer vanishes at once (the step that places the unit also ends the turn); it now stays through the other side's turn.
+* The scenario browser's Special rules filter names the two Mother Russia rules ("Mother Russia: Commander in Chief's dice", "Mother Russia: dice rolled again") in every language.
+* Tests: one command runs them all (tools/test-all.sh with the new tools/tests.txt); out-of-date checks brought up to the current rules.
 * Bernabotte no longer plays Hasty Square on a unit it has just decided not to put in square (an Austrian Line Infantry unit, whose Battalion Mass costs no card, took Hasty Square anyway). The "report too big" message no longer says "report service" (core v0.226.1).
 * Fixed: a position brought over from a v4 game no longer counts a temporary objective banner twice (the v4 track's count already held it). New games; games already converted replay as they were.
 * Words: no more "server" in the sign-in, turn-based game, dice and Discord messages ("Checking…", "kept online", "online dice"), in every language, as in the other UE games; the scenario browser's button reads "Start the battle". Help › Battle notes of this game and Tools › Claim the game (out of time) are now where the other UE games have them (the claim is still in the Online menu too). Not in the 12 Days build.

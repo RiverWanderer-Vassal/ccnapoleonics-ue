@@ -328,5 +328,6 @@ public class FieldWorksTest {
     System.out.println("new games: " + n.decision().kind);
     System.out.println("Field works: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

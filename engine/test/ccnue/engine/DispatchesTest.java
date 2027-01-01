@@ -77,5 +77,6 @@ public class DispatchesTest {
     check(Game.replay(g.scenario, g.encodedHistory()).log().equals(g.log()), "the game replays identically");
     System.out.println("Dispatches: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

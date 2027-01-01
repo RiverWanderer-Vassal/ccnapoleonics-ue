@@ -101,5 +101,6 @@ public class Epic21Test {
     check(over == 12 && asked > 0 && taken > 0, "games end and the time pressure is used");
     System.out.println("EPIC21 Quatre Bras: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

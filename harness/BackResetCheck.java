@@ -36,7 +36,7 @@ public final class BackResetCheck {
 
   static void run() throws Exception {
     Random r = new Random(7);
-    Game g = new Game(Scenario.parse(Scenario.ROLICA)); g.start();
+    Game g = new Game(Scenario.parse(Scenario.ROLICA), new Random(7)); g.start();   // (seeded: the same game every run)
     Standalone s = new Standalone(g); s.panel = new GamePanel(s); s.panel.tourStep = -1; s.panel.tourShown = true;
     s.panel.setSize(1440, 875); Standalone.layout(s.panel); s.panel.refresh();
     String BACK = I18n.t("ui.panel.backPhase"), RESET = I18n.t("ui.panel.resetPhase");
@@ -55,7 +55,9 @@ public final class BackResetCheck {
     back.doClick(); x = s.game();
     check(x.phase() == Game.Phase.ORDER && x.historySize() == n - 1, "Back: the ordering phase again, its orders kept (" + x.phase() + ", step " + x.historySize() + " of " + n + ")");
     // forward again, move one unit, then Reset
-    for (int i = 0; i < 200 && x.phase() != Game.Phase.MOVE; i++) { RandomPlayer.step(x, r); x = s.game(); }
+    // (a movement phase with at least three units to move: moving the last unit ends the phase by itself, so two moves in
+    // a phase of two units left nothing to take back in movement; overnight review, 1 Jan 2027)
+    for (int i = 0; i < 3000 && !(x.phase() == Game.Phase.MOVE && x.decision() != null && x.decision().kind == Kind.MOVE && x.decision().pieces.size() >= 3); i++) { RandomPlayer.step(x, r); x = s.game(); }
     int start = x.historySize();
     for (int i = 0; i < 50 && x.historySize() < start + 2 && x.phase() == Game.Phase.MOVE; i++) {
       Decision d = x.decision(); if (d == null || d.kind != Kind.MOVE) break;

@@ -34,5 +34,6 @@ public class GrandBattleTest {
     }
     System.out.println("GB games " + games + (first ? " (1st ed)" : "") + ": finished " + over + ", steps " + steps + ", own-hand plays " + own + ", half choices " + halves + ", squares " + squares + ", problems " + bad);
     if (bad > 0) System.exit(1); }
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

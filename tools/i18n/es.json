@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "Bonificación de cuerpo a cuerpo solo junto a un Líder",
  "ruletype.MOTHERRUSSIA": "Madre Rusia",
  "ruletype.MOTHERRUSSIABONUS": "Dados extra de Madre Rusia",
+ "ruletype.MOTHERRUSSIACIC": "Madre Rusia: dados del comandante en jefe",
+ "ruletype.MOTHERRUSSIAREROLL": "Madre Rusia: dados que se vuelven a tirar",
  "ruletype.GUERRILLA": "Guerrillas",
  "ruletype.IRONWILL": "Voluntad de hierro",
  "ruletype.BATTALIONMASS": "Masa de batallón",

@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "Bonus in corpo a corpo solo vicino a un Generale",
  "ruletype.MOTHERRUSSIA": "Madre Russia",
  "ruletype.MOTHERRUSSIABONUS": "Dadi extra di Madre Russia",
+ "ruletype.MOTHERRUSSIACIC": "Madre Russia: dadi del comandante in capo",
+ "ruletype.MOTHERRUSSIAREROLL": "Madre Russia: dadi ritirati",
  "ruletype.GUERRILLA": "Guerriglieri",
  "ruletype.IRONWILL": "Volontà di ferro",
  "ruletype.BATTALIONMASS": "Massa di battaglione",

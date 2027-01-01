@@ -157,7 +157,7 @@ public final class CfrClickCheck {
         String txt = ((JLabel) p.s.panel.tacHelp(Tactician.CALL_FORWARD_RESERVES)).getText();
         check(txt.contains("How:") && txt.contains("When:") && txt.contains("Play " + I18n.text().tactician(Tactician.CALL_FORWARD_RESERVES)), "its help says when and how, with the bar's button name");
       }
-      for (Tactician t : Tactician.values()) { String k = I18n.t("ui.tacHow." + t.name()); if (k == null || k.startsWith("ui.tacHow")) { check(false, "help text for " + t); } }
+      for (Tactician t : Tactician.cards()) { String k = I18n.t("ui.tacHow." + t.name()); if (k == null || k.startsWith("ui.tacHow")) { check(false, "help text for " + t); } }   // (cards(): not the hidden hands' stand-ins T01...)
       check(true, "every Tactician card has its how-to text");
     }
     // during combat, the card says when it is played

@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "Premia w walce wręcz tylko przy dowódcy",
  "ruletype.MOTHERRUSSIA": "Matka Rosja",
  "ruletype.MOTHERRUSSIABONUS": "Dodatkowe kości Matki Rosji",
+ "ruletype.MOTHERRUSSIACIC": "Matka Rosja: kości naczelnego wodza",
+ "ruletype.MOTHERRUSSIAREROLL": "Matka Rosja: ponowny rzut kośćmi",
  "ruletype.GUERRILLA": "Partyzanci",
  "ruletype.IRONWILL": "Żelazna wola",
  "ruletype.BATTALIONMASS": "Masa batalionowa",

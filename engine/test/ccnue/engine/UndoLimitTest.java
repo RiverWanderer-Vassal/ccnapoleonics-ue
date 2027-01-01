@@ -59,5 +59,6 @@ public final class UndoLimitTest {
     check(undoable > 0 && blockedReveal > 0 && blockedOther > 0 && deep > 0 && redone > 0, "all cases seen");
     System.out.println("passed " + pass + ", failed " + fail);
     if (fail > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

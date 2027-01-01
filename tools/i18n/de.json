@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "Nahkampfbonus nur nahe einem Anführer",
  "ruletype.MOTHERRUSSIA": "Mütterchen Russland",
  "ruletype.MOTHERRUSSIABONUS": "Zusatzwürfel für Mütterchen Russland",
+ "ruletype.MOTHERRUSSIACIC": "Mütterchen Russland: Würfel des Oberbefehlshabers",
+ "ruletype.MOTHERRUSSIAREROLL": "Mütterchen Russland: Würfel erneut geworfen",
  "ruletype.GUERRILLA": "Guerillas",
  "ruletype.IRONWILL": "Eiserner Wille",
  "ruletype.BATTALIONMASS": "Bataillonsmasse",

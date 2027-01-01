@@ -27,5 +27,6 @@ public class FlossgrabenTest {
     }
     System.out.println("BH14: Russian Flossgraben banner lost in " + russianLost + ", French banner held in " + frenchHeld + " of 40, problems " + bad);
     if (bad > 0 || russianLost == 0 || frenchHeld == 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

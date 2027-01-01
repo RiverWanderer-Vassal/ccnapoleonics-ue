@@ -25,5 +25,6 @@ public class ConvertTest {
     if (!Game.replay(sc, g.encodedHistory()).log().equals(g.log())) { bad++; System.out.println("FAIL: replay differs"); }
     System.out.println("Converted position: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

@@ -81,6 +81,7 @@ public class MultiplayerTest {
     bad += visits(text);
     System.out.println("multiplayer: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 
   /** Commander's Guide: the CIC's one visit a turn (SETTING|side|VISIT|seat), to a commander of his, on his own turn. */

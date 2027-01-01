@@ -88,6 +88,7 @@ public class SoloRoleTest {
     if (peekChecks == 0) { bad++; System.out.println("no firewall checks made"); }
     System.out.println("solo role: other side refused " + foeRefused + ", person acted " + personActs + ", fellow commanders " + mateActs + ", firewall checks " + peekChecks + ", problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
   static SeatBots fresh(Side me, Set<String> mine, int n) { SeatBots b = new SeatBots(11 + n, 1); b.only = me; b.leave.addAll(mine); return b; }
   static List<Tactician> hidden(Game g, Side s, Set<String> seats) {

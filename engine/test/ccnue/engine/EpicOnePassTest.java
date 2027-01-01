@@ -63,5 +63,7 @@ public class EpicOnePassTest {
     if (rackFirst == 0 || plays == 0 || givenAsked > 0 || oldPlays > 0 || halfGivenAsked > 0 || halvesGiven == 0) bad++;
     System.out.println("hand-outs asked by format: " + perFormat);
     System.out.println("EPIC one pass: problems " + bad);
+    if (bad > 0) System.exit(1);   // (it used to end with 0 whatever it found)
+    System.out.println("ALL OK");
   }
 }

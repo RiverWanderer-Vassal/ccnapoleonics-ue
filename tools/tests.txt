@@ -1,0 +1,297 @@
+# Napoleonics tests for tools/test-all.sh (cc-ue-core docs/workflow.md, "Tests"): bash tools/test-all.sh [pattern]
+# Needs art/ (the GMT art, git-ignored; a link is enough) and the current scenarios (bash tools/get-scenarios.sh).
+# Don't run dev_build.sh or get-scenarios.sh while it runs: the tests read build/mod.
+# Every *Test / *Check class with a main under engine/test and harness is listed: run, or "# not run: <class> <why>".
+# (harness/V4Dump.java is left out of the build: a tool whose public class is Dump, compiled on its own)
+build: bash tools/dev_build.sh >/dev/null && javac -nowarn -Xlint:-options --release 11 -cp "build/mod:$V/*" -d "$OUT" $(find engine/test harness -name "*.java" ! -name V4Dump.java)
+classpath: build/mod:$V/*
+
+# engine tests
+ccnue.engine.AiCasesTest
+ccnue.engine.AiTextTest
+ccnue.engine.Answers1112Test
+ccnue.engine.Answers2Test
+ccnue.engine.AnswersTest
+ccnue.engine.BalanceTest
+ccnue.engine.BorodinoNotesTest
+ccnue.engine.BounceAlwaysTest
+ccnue.engine.BoxTest
+ccnue.engine.CapableTacticianTest
+ccnue.engine.CardCountTest
+ccnue.engine.CardFixTest
+ccnue.engine.CardTiming2Test
+ccnue.engine.CatchUpTest | timeout: 1800
+ccnue.engine.CdgGrandTest
+ccnue.engine.CdgTest
+ccnue.engine.CfrTest
+ccnue.engine.ConfirmRollsTest
+ccnue.engine.ConvertTest
+ccnue.engine.DealLastTest
+ccnue.engine.DiceRibbonTest
+ccnue.engine.DispatchesTest
+ccnue.engine.EngineTest | timeout: 1800
+ccnue.engine.Epic21Test
+ccnue.engine.EpicOnePassTest
+ccnue.engine.EpicRulesTest
+ccnue.engine.FallBackTest
+ccnue.engine.FewestFlagsTest
+ccnue.engine.FieldWorksTest
+ccnue.engine.FirstRedrawTest
+ccnue.engine.FirstStrikeStandTest
+ccnue.engine.Fix1111Test
+ccnue.engine.Fix1111bTest
+ccnue.engine.Fix1111cTest
+ccnue.engine.Fix1118Test
+ccnue.engine.FlossgrabenTest
+ccnue.engine.FoyChoiceTest
+ccnue.engine.FriedlandFixesTest
+ccnue.engine.FwFrontTest
+ccnue.engine.FwTerrainTest
+ccnue.engine.GameCopyFieldTest
+ccnue.engine.GameCopyTest
+ccnue.engine.Gb02Test
+ccnue.engine.GbBotTest | timeout: 1500
+ccnue.engine.GrandBattleTest | timeout: 1800
+ccnue.engine.GrumblersTest
+ccnue.engine.GuerrillaEpicTest | timeout: 1500
+ccnue.engine.Gx02Test
+# HiddenHandsTest here plays one game of 600 steps in a few scenarios of each kind; the full soak (every scenario, both
+# decks, 3 games: hours) is run by hand with no arguments
+ccnue.engine.HiddenHandsTest 1 600 B00[1-3] | timeout: 900
+ccnue.engine.HiddenHandsTest 1 600 EPIC0[1-2] | timeout: 900
+ccnue.engine.HiddenHandsTest 1 600 GB01 | timeout: 900
+ccnue.engine.HougoumontFixesTest
+ccnue.engine.IflEngineTest
+ccnue.engine.IilLightTest
+ccnue.engine.InspiredTest
+ccnue.engine.LabelPlaceTest
+ccnue.engine.LateOrdersTest
+ccnue.engine.LeaderWinTest
+ccnue.engine.LeadersOfHonorTest
+ccnue.engine.LessonTest
+ccnue.engine.LohRulesTest
+ccnue.engine.ManualTest
+ccnue.engine.Md15EntryTest
+ccnue.engine.MultiplayerTest | timeout: 1800
+ccnue.engine.NcScenariosTest
+ccnue.engine.NoPeekTest
+ccnue.engine.ObjectiveTerms1214Test
+ccnue.engine.ObjectiveTerms1229Test
+ccnue.engine.OfficialScenariosTest
+ccnue.engine.OnTheMoveTest | timeout: 1200
+ccnue.engine.OneLeaderCheckTest
+ccnue.engine.OrderCountTest
+ccnue.engine.Pf02LondonTest
+ccnue.engine.PlaceMovesTest
+ccnue.engine.Po3Test
+ccnue.engine.RetreatThroughTest
+ccnue.engine.RiverEndTest
+ccnue.engine.RocketTest
+ccnue.engine.RollFirstTest
+ccnue.engine.RouteTest
+ccnue.engine.RulesBatchTest
+ccnue.engine.RulesOffTest
+ccnue.engine.ScenarioAnswersTest
+ccnue.engine.ScenarioRules1113Test
+ccnue.engine.ScenarioRules1114Test
+ccnue.engine.ScenarioRules1115Test
+ccnue.engine.ScenarioRules1116Test
+ccnue.engine.ScenarioRules1117Test
+ccnue.engine.ScenarioRules1118Test
+ccnue.engine.ScenarioRules1123BTest
+ccnue.engine.ScenarioRulesTest
+ccnue.engine.ScenarioSource1123CTest
+ccnue.engine.ScenarioSource1123Test
+ccnue.engine.SeatBotsTest
+ccnue.engine.SecureRollTest | timeout: 1200
+ccnue.engine.ShakedownTest
+ccnue.engine.ShortLogTest | timeout: 900
+ccnue.engine.SoloRoleTest 4 | timeout: 1500   # (4 games; the default 12 by hand)
+ccnue.engine.SpareRealTest
+ccnue.engine.SquareAutoOrderTest
+ccnue.engine.SteerTest
+ccnue.engine.TakeCommandTest
+ccnue.engine.TerrainRules1231Test
+ccnue.engine.TrainingDataTest | timeout: 900
+ccnue.engine.TrialTest | timeout: 1200
+ccnue.engine.TwoBoardsTest | timeout: 1800
+ccnue.engine.TypeSectionsTest
+ccnue.engine.UndoLimitTest | timeout: 1800
+ccnue.engine.V4ProfileTest
+ccnue.engine.V51RulesTest
+ccnue.engine.WaterlooNotesTest
+ccnue.legacy.ExportSeatsTest
+
+# harness checks (need build/mod; the window checks run under xvfb-run when it is there)
+ccnue.vassal.AiNotebooksTest
+ccnue.vassal.AlphaTextCheck
+ccnue.ui.BackResetCheck
+ccnue.ui.BalanceFilterCheck
+ccnue.ui.BannerHoldCheck
+ccnue.engine.BannerStrengthCheck
+ccnue.engine.BbAskCheck
+ccnue.ui.BoxesCheck
+ccnue.vassal.BoxesTesterCheck
+ccnue.ui.BrowserGapCheck /tmp/ccn-tests/browser-gap art B001
+ccnue.ui.CfrClickCheck
+ccnue.ui.ClassicSteadyCheck harness/fixtures/B001-Rolica-26121101.hist B001
+ccnue.ui.ClickThroughCheck
+ccnue.engine.CombatEndsCheck
+ccnue.vassal.CommentReportCheck
+ccnue.ui.DaysPlayCheck
+ccnue.ui.DiceCountMenuCheck
+ccnue.ui.DicePressCheck
+ccnue.ui.DiceTrayWindowCheck
+ccnue.ui.DisplaySubOptionsCheck
+ccnue.ui.EylauCheck
+ccnue.ui.FirstBattleCheck
+ccnue.ui.FixedBotCheck /tmp/ccn-tests/fixed-bot art
+ccnue.ui.FixedSpotCheck
+ccnue.ui.FlagsAttackerCheck
+ccnue.ui.ForceMarchOnCardCheck
+ccnue.ui.FsDoubleClickCheck
+ccnue.ui.FsNotOfferedCheck | may-skip: the feature is "skip those pauses", so its own lines say skip; it checks every part
+ccnue.ui.GameCommentsCheck
+ccnue.vassal.GameFlowCheck
+ccnue.ui.HandDockCheck
+ccnue.ui.HandStripCheck
+ccnue.ui.HandWindowFitCheck
+ccnue.ui.IflScreenCheck
+ccnue.ui.LastTurnDiceCheck
+ccnue.ui.LboClickCheck
+ccnue.ui.LeaderDetachClickCheck
+ccnue.ui.LessonBubbleCheck
+ccnue.ui.LessonCloseCheck
+ccnue.ui.LessonFeedbackKeyCheck
+ccnue.ui.LessonFitCheck
+ccnue.ui.LessonGbMovesCheck
+ccnue.ui.LessonMoveCheck
+ccnue.ui.LessonOrderCheck
+ccnue.ui.LessonPlaceCheck
+ccnue.vassal.LogResultCheck
+ccnue.ui.ManifestCheck
+ccnue.ui.ManifestPrivacyCheck
+ccnue.engine.MotherRussiaNotesCheck engine/src/ccnue/scenarios
+ccnue.ui.NoDiceClickCheck
+ccnue.vassal.OfferCheck
+ccnue.ui.OnlineButtonCheck
+ccnue.ui.OptionRulesShownCheck
+ccnue.ui.PassPlayCheck
+ccnue.ui.PiecesChoicesCheck
+ccnue.ui.PreviewPointerCheck
+ccnue.ui.PromptSteadyCheck
+ccnue.ui.ReactionAskCheck
+ccnue.engine.ReactionSeenCheck
+ccnue.ui.RetreatClickCheck
+ccnue.ui.RichardGameCheck
+RosterScrubCheck
+ccnue.ui.RuleFilterCheck
+ccnue.ui.ScenarioPreviewMouseCheck
+# not run: ScreenSwitchCheck needs a packaged module (.vmod) and an output folder: a by-hand check in real Vassal
+ccnue.ui.SecondClickCheck
+ccnue.ui.SectionOnCardCheck
+ccnue.ui.SharpCardCheck
+ccnue.ui.SitClickCheck
+ccnue.ui.SoloCardsCheck
+ccnue.ui.SquareColumnCheck
+ccnue.ui.StepWaitingCheck
+ccnue.ui.TacOnUnitCheck
+ccnue.ui.TerrainRuleHoverCheck
+ccnue.ui.TimelineAutoCheck
+ccnue.ui.TourButtonsCheck
+TourCheck engine/src/ccnue/scenarios
+ccnue.ui.TournamentCheck
+ccnue.ui.TrackSettleCheck
+ccnue.vassal.UndoAttackCheck
+ccnue.ui.UnitSummaryCheck
+ccnue.ui.VariantConfirmCheck
+ccnue.vassal.WaitWordsCheck
+
+# not run: ccnue.engine.EndConfirmCheck prints no ALL OK: a tool or a by-hand check
+# not run: ccnue.engine.LohSoakTest prints no ALL OK: a tool or a by-hand check
+# not run: ccnue.engine.NewScenarioTest prints no ALL OK: a tool or a by-hand check
+# not run: ccnue.engine.PlanCheck prints no ALL OK: a tool or a by-hand check
+# not run: ccnue.engine.ServiceRollTest prints no ALL OK: a tool or a by-hand check
+# not run: ccnue.vassal.AidsButtonsCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: AlphaRefetchCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.engine.ArmedDiceCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.AskAiCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.AutoEndOrdersCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.BattleWindowCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.BbbArmCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.BoardLayerCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.CloseUpCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.CommunityRulesCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.DetachMapCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.DiceOverrideCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.DiceRecordCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.DiceUndoCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.DoubleClickConfirmCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.DoubleClickOrdersCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.DragMoveCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.DrawEndCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.DriftCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.EndTurnCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: FaceCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.FilmDiceCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: FilmStoryCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.FrontDoorCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.HoverFlickerCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.KeysCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.engine.LboStateCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.legacy.LegacyConvertCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.LessonDoubleClickCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.LessonDragCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.LessonTryCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.LightGraphicsCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: LoadCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.MagnifierPlaceCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.MainRoomCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.ManualStage2Check prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.ManualStage3Check prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.MenuLabelsCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.MoveSignsCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.OfflineSeatCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.OnlineCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.OnlinePlayCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: PbemTimesCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.QuickSetupCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.ReportRelayCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.ResultsCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.RetreatCloseUpCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.SeatExportCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.engine.SquareMoveCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.SyncCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.TablePaceCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.TacCardClearCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.TcAutoUiCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.engine.TcFromUnitCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.engine.TcGroupCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.TestReportCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.TiltPreviewCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.TourMapCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.TourOffCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.V4KeysCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.V4LaunchCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: V4LiveCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.VersionsCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.VisualSyncCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.WaitCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.WhereCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.ui.WrapCheck prints no ALL OK: a by-hand check (see its own comment)
+# not run: ccnue.vassal.AlphaPendingCheck needs the Fair Play dev server on 127.0.0.1:8787 and an alpha key file
+# not run: ccnue.vassal.AlphaCheck checks a packaged alpha .vmod (package.sh --alpha), with its keys
+# not run: ccnue.vassal.AlphaDaysCheck checks a packaged alpha .vmod against the service
+# not run: ccnue.vassal.AlphaOfflineCheck checks a packaged alpha .vmod
+# not run: ccnue.vassal.AutoRetreatCheck loads a packaged .vmod in Vassal
+# not run: ccnue.vassal.ChatInGameCheck loads a packaged .vmod in Vassal
+# not run: ccnue.vassal.ExpertOnlyCheck loads a packaged .vmod in Vassal
+# not run: ccnue.vassal.HiddenOnlineCheck two Vassal processes on a packaged .vmod, with the service
+# not run: ccnue.vassal.HiddenServiceCheck needs the online dice service
+# not run: ccnue.vassal.PreGameBarCheck loads a packaged .vmod in Vassal
+# not run: ccnue.ui.PickAttackerCheck reads a game log given on the command line
+# not run: ccnue.ui.TrailRouteCheck replays a scenario code and actions file given on the command line
+# not run: ccnue.ui.HoverWinCheck runs on GitHub's Windows machines (harness/win, .github/workflows/hover-windows.yml)
+# not run: ccnue.ui.VassalHoverCheck runs on GitHub's Windows machines (harness/win)
+# not run: ccnue.ui.RealHoverCheck runs on GitHub's Windows machines (harness/win)
+# not run: ccnue.ui.GraphicsCardsCheck runs on GitHub's Windows machines (harness/win)

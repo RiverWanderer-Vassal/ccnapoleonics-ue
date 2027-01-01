@@ -162,5 +162,6 @@ public class FallBackTest {
     if (!Game.replay(sc, n.encodedHistory()).log().equals(n.log())) { bad++; System.out.println("FAIL: replay differs"); }
     System.out.println("Leader Orders a Fall Back: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

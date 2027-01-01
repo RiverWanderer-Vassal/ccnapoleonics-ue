@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "지휘관 근처에서만 근접전 보너스",
  "ruletype.MOTHERRUSSIA": "어머니 러시아",
  "ruletype.MOTHERRUSSIABONUS": "어머니 러시아 추가 주사위",
+ "ruletype.MOTHERRUSSIACIC": "어머니 러시아: 총사령관의 주사위",
+ "ruletype.MOTHERRUSSIAREROLL": "어머니 러시아: 주사위 다시 굴림",
  "ruletype.GUERRILLA": "게릴라",
  "ruletype.IRONWILL": "강철 의지",
  "ruletype.BATTALIONMASS": "대대 밀집 대형",

@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "Handgemeen-bonus alleen bij een aanvoerder",
  "ruletype.MOTHERRUSSIA": "Moedertje Rusland",
  "ruletype.MOTHERRUSSIABONUS": "Extra dobbelstenen voor Moedertje Rusland",
+ "ruletype.MOTHERRUSSIACIC": "Moedertje Rusland: dobbelstenen van de opperbevelhebber",
+ "ruletype.MOTHERRUSSIAREROLL": "Moedertje Rusland: dobbelstenen opnieuw gegooid",
  "ruletype.GUERRILLA": "Guerrilla's",
  "ruletype.IRONWILL": "IJzeren wil",
  "ruletype.BATTALIONMASS": "Bataljonsmassa",

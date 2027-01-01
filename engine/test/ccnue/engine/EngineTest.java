@@ -22,6 +22,7 @@ public final class EngineTest {
     randomGames(games);
     System.out.println("passed " + pass + ", failed " + fail);
     if (fail > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 
   static void board() {

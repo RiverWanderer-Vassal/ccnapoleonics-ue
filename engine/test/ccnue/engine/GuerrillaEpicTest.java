@@ -63,5 +63,6 @@ public class GuerrillaEpicTest {
     }
     System.out.println("EPIC guerrilla: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }
