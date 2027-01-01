@@ -6,6 +6,18 @@ Next build - Offer a battle to v4 players
   arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
   remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
 
+0.1.523.1 (1 Jan 2027) - 12 Days update: square flags against cavalry; cards that name a kind of unit; Bernabotte's Hasty Square
+- Built on 0.1.523 with three fixes only (the 12 Days alpha).
+- Infantry in square against cavalry (new games): every flag the square rolls against adjacent cavalry is a bounce flag,
+  which may not be ignored for any reason, also when the square attacks or battles back, not only when it battles first.
+- Cards that name a kind of unit (new games): Force March, and every Tactic card that names a kind of unit, can be played
+  only in a section with some of that kind; a section with none is shown greyed. With none on the battlefield at all, the
+  card orders 1 unit of your choice. Before, an empty section could be chosen and ordered nothing.
+- Bernabotte no longer plays Hasty Square for a unit it has just decided not to form square with (it wasted the card,
+  mostly with Austrian Line Infantry).
+- Games started in 0.1.523.1 need 0.1.523.1 to play: an opponent on 0.1.523 is told to update. Games saved in 0.1.523
+  play on as before, and your 12 Days progress carries over.
+
 0.1.523 (30 Dec 2026) - Spanish Guerrilla lesson; Oporto banners; corrected battles fetched again; hex-by-hex trails; retreat flags
 - Special rules tour: a river impassable but for its crossings:
   - A rule that calls a river by its name only and says it is impassable except at its fords or bridges now lights the
