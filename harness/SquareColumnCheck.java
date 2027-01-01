@@ -64,7 +64,7 @@ public final class SquareColumnCheck {
     Thread.sleep(1500);
     final BufferedImage[] tbShot = new BufferedImage[1]; final Icon[] got = new Icon[1];
     SwingUtilities.invokeAndWait(() -> {
-      JToolBar tb = null; for (Component k : ((Container) w.win.getContentPane()).getComponents()) if (k instanceof JToolBar) tb = (JToolBar) k;
+      JToolBar tb = null; for (Component k : ((Container) ((RootPaneContainer) w.win).getContentPane()).getComponents()) if (k instanceof JToolBar) tb = (JToolBar) k;
       if (tb != null) { for (Component k : tb.getComponents()) if (k instanceof JButton) { got[0] = ((JButton) k).getIcon(); break; }
         tbShot[0] = new BufferedImage(tb.getWidth(), tb.getHeight(), BufferedImage.TYPE_INT_RGB); Graphics2D g2 = tbShot[0].createGraphics(); tb.printAll(g2); g2.dispose(); }
     });

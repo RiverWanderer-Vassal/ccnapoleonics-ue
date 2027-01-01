@@ -228,12 +228,13 @@ public final class GamePanel extends JPanel {
   @Override protected void paintChildren(Graphics g0) {
     super.paintChildren(g0);
     if (leaders.dragAt != null) { Graphics2D g2 = (Graphics2D) g0.create(); g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR); leaders.paintDrag(g2); g2.dispose(); }
+    if (handWin.core != null) handWin.core.paintHint(g0);   // the core window's lit zone
     if (dockHint == null || dockMode == null) return;
     Graphics2D g = (Graphics2D) g0.create();
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     g.setColor(new Color(90, 150, 230, 70)); g.fillRoundRect(dockHint.x + 3, dockHint.y + 3, dockHint.width - 6, dockHint.height - 6, 14, 14);
     g.setColor(new Color(90, 150, 230, 220)); g.setStroke(new BasicStroke(3f)); g.drawRoundRect(dockHint.x + 3, dockHint.y + 3, dockHint.width - 6, dockHint.height - 6, 14, 14);
-    String t = Game.alphaRules ? I18n.t("ui.band.dockHere", I18n.t("ui.handLayout." + dockMode)) : ccue.ui.HandDock.dockText(I18n::t, I18n.t("ui.handLayout." + dockMode));
+    String t = I18n.t("ui.band.dockHere", I18n.t("ui.handLayout." + dockMode));   // 12 Days and the classic looks (hold to dock)
     g.setFont(getFont().deriveFont(Font.BOLD, 14f)); FontMetrics fm = g.getFontMetrics();
     int tw = fm.stringWidth(t), tx = Math.max(dockHint.x + 8, dockHint.x + (dockHint.width - tw) / 2), ty = "COLUMN".equals(dockMode) ? dockHint.y + 60 : dockHint.y + dockHint.height / 2;   // the column: near the top, clear of the window
     g.setColor(new Color(20, 30, 60, 200)); g.fillRoundRect(tx - 10, ty - fm.getAscent(), tw + 20, fm.getHeight() + 6, 10, 10);
@@ -1700,7 +1701,7 @@ public final class GamePanel extends JPanel {
   static boolean gameWindow(Window active, Window main) {
     if (active == main || BattlefieldWindow.isActive()) return true;
     if (active instanceof Dialog && ((Dialog) active).isModal()) return false;
-    for (Window o = active.getOwner(); o != null; o = o.getOwner()) if (o == main) return true;
+    for (Window o = ccue.ui.OwnWindow.ownerOf(active); o != null; o = ccue.ui.OwnWindow.ownerOf(o)) if (o == main) return true;   // a frame of its own too (the hand window elsewhere than the Mac)
     return false;
   }
   private boolean undoKey(KeyEvent e) {
@@ -3551,17 +3552,61 @@ public final class GamePanel extends JPanel {
   }
 
   final class CardWindow {
-    final int role; final String key; JDialog win; HandBar bar;
+    final int role; final String key; Window win; HandBar bar;
     CardWindow(int role, String key) { this.role = role; this.key = key; }
+    /**
+     * The hand's own window is core's (ccue.ui.HandWin; Mark, 1 Jan 2027: "do make the hand window / panel handling
+     * absolutely core for CCUE"): place and size kept as before (same keys), fitted as it opens, docked with Shift,
+     * minimisable, brought back by the button. Not in 12 Days (its own, unchanged), v4's per-side windows or the Courier Rack.
+     */
+    boolean coreWin() { return role == 5 && !Game.alphaRules && !v4HandsOn(); }
+    ccue.ui.HandWin core;
+    ccue.ui.HandWin core() {
+      if (core == null) core = new ccue.ui.HandWin(prefs(), key, new ccue.ui.HandWin.Host() {
+        @Override public Window owner() { return SwingUtilities.getWindowAncestor(GamePanel.this); }
+        @Override public JComponent game() { return GamePanel.this; }
+        @Override public JComponent content() {
+          JPanel content = new JPanel(new BorderLayout());
+          if (!extras) content.add(v5HandBar(), BorderLayout.NORTH);   // CCN 5.2: v5.1's hand toolbar
+          content.add(bar, BorderLayout.CENTER);
+          return content;
+        }
+        @Override public ccue.ui.Strings words() { return I18n::t; }
+        @Override public String army() { Game g = c.game(); return g == null || bar == null ? null : I18n.side(g, bar.handSide()); }
+        @Override public Color colour() { return bar == null ? null : BoardCanvas.forText(board.sideColor(bar.handSide())); }
+        @Override public String title() { return CardWindow.this.title(); }
+        @Override public boolean band() { Game g = c.game(); return extras && g != null && bar != null && bar.fixed == null; }
+        @Override public String rowName() { return "ROWS"; }
+        @Override public void docked(String layout) { ViewOptions.setHandLayout(layout); }
+        @Override public void placed() {
+          if (core == null || !core.isOpen()) { win = null; bar = null; Magnifier.hide(); } else win = core.window();
+          placeHands(); band.revalidate(); band.repaint(); GamePanel.this.revalidate(); GamePanel.this.repaint();
+        }
+        @Override public Object[] need() {
+          if (bar == null) return null;
+          bar.paintImmediately(0, 0, bar.getWidth(), bar.getHeight());
+          return bar.winNeed == null ? null : new Object[] { bar, bar.winNeed };
+        }
+        @Override public int minWidth() {
+          int minW = 320; if (win == null || bar == null) return minW;
+          int dw = win.getWidth() - bar.getWidth();
+          for (Component k : ((RootPaneContainer) win).getContentPane().getComponents()) if (k != bar && k instanceof JToolBar) minW = Math.max(minW, k.getPreferredSize().width + dw);
+          return minW;
+        }
+        @Override public Point firstPlace() { Point at = band.isShowing() ? band.getLocationOnScreen() : new Point(80, 80); return new Point(at.x + 20, at.y + BAND_H + 40); }
+        @Override public Dimension firstSize() { return new Dimension(720, 170); }
+      });
+      return core;
+    }
     java.util.prefs.Preferences prefs() { return java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows"); }
-    boolean isOpen() { return win != null && win.isDisplayable(); }
-    void repaint() { if (bar != null) { bar.repaint(); if (win != null) { win.setTitle(title()); band(); } } }
+    boolean isOpen() { return coreWin() && core != null ? core.isOpen() : win != null && win.isDisplayable(); }
+    void repaint() { if (bar != null) { bar.repaint(); if (win != null) { if (coreWin() && core != null) core.refresh(); else { ((Dialog) win).setTitle(title()); band(); } } } }
     /** The hand's window: a band of the shown army's colour inside its edge (core HandWindow; Mark, 30 Dec 2026, "on
      *  hands, a border inside the window to show the main side colour ?"); not in the v4 and 5.2 looks' own windows. */
     void band() {
       Game g = c.game();
-      if (role != 5 || g == null || win == null || bar == null || bar.fixed != null || !extras || !(win.getContentPane() instanceof JComponent)) return;
-      ccue.ui.HandWindow.show(win, (JComponent) win.getContentPane(), I18n::t, I18n.side(g, bar.handSide()), BoardCanvas.forText(board.sideColor(bar.handSide())));
+      if (role != 5 || g == null || !(win instanceof JDialog) || bar == null || bar.fixed != null || !extras || !(((JDialog) win).getContentPane() instanceof JComponent)) return;
+      ccue.ui.HandWindow.show((JDialog) win, (JComponent) ((JDialog) win).getContentPane(), I18n::t, I18n.side(g, bar.handSide()), BoardCanvas.forText(board.sideColor(bar.handSide())));
     }
     String title() {
       Game g = c.game();
@@ -3572,8 +3617,9 @@ public final class GamePanel extends JPanel {
     }
     void open() {
       if (isOpen()) { front(); return; }
+      if (coreWin()) { bar = new HandBar(role); core().open(); win = core.window(); return; }
       Window owner = SwingUtilities.getWindowAncestor(GamePanel.this);
-      win = new JDialog(owner); win.setModalityType(Dialog.ModalityType.MODELESS);
+      JDialog win = new JDialog(owner); this.win = win; win.setModalityType(Dialog.ModalityType.MODELESS);
       bar = new HandBar(role);
       if (role == 5 && v4HandsOn()) { bar.fixed = this == handWin2 ? Side.BOTTOM : Side.TOP; bar.v4Zoom = prefs().getDouble(key + ".v4zoom", 1.0); }   // v4: this window's side, always
       win.setTitle(title());
@@ -3614,14 +3660,12 @@ public final class GamePanel extends JPanel {
       });
       win.addWindowListener(new java.awt.event.WindowAdapter() {
         @Override public void windowClosing(java.awt.event.WindowEvent e) { prefs().putBoolean(key + ".detached", false); }
-        @Override public void windowClosed(java.awt.event.WindowEvent e) { win = null; bar = null; dockTimer.stop(); dockHint = null; dockMode = null; Magnifier.hide(); placeHands(); band.revalidate(); band.repaint(); }
+        @Override public void windowClosed(java.awt.event.WindowEvent e) { CardWindow.this.win = null; bar = null; dockTimer.stop(); dockHint = null; dockMode = null; Magnifier.hide(); placeHands(); band.revalidate(); band.repaint(); }
       });
       prefs().putBoolean(key + ".detached", true);
       openedAt = Clock.now();
       band();
-      if (shiftDock() && System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("mac")) { win.getRootPane().putClientProperty("Window.minimizable", Boolean.TRUE); ccue.ui.OwnWindow.watch(win); }   // the yellow button (core HandDock)
       win.setVisible(true);
-      if (shiftDock()) follow();
       if (role == 5 && !v4 && !p.getBoolean(key + ".sized", false)) fitSoon();   // a size the player chose stays as he left it
       placeHands(); band.revalidate(); band.repaint();
     }
@@ -3641,7 +3685,7 @@ public final class GamePanel extends JPanel {
         bar.paintImmediately(0, 0, bar.getWidth(), bar.getHeight());
         Dimension need = bar.winNeed; if (need == null) return;
         int dw = win.getWidth() - bar.getWidth(), dh = win.getHeight() - bar.getHeight();
-        int minW = 320; Container cp = win.getContentPane();
+        int minW = 320; Container cp = ((RootPaneContainer) win).getContentPane();
         for (Component k : cp.getComponents()) if (k != bar && k instanceof JToolBar) minW = Math.max(minW, k.getPreferredSize().width + dw);
         int w = Math.max(minW, Math.min(win.getWidth(), need.width + dw)), h = Math.max(140, Math.min(win.getHeight(), need.height + dh));
         if (w != win.getWidth() || h != win.getHeight()) { setSize = new Dimension(w, h); win.setSize(w, h); } else t.stop();
@@ -3844,32 +3888,17 @@ public final class GamePanel extends JPanel {
       l.addMouseListener(m);
       return l;
     }
-    /**
-     * Docking with Shift (core HandDock, Mark, 31 Dec 2026: "re-docking should occur by shift-drag of the hand window to
-     * the docking zone"): the hand's own window (not the v4 look's, and not in 12 Days, which keeps hold-to-dock).
-     */
-    boolean shiftDock() { return !Game.alphaRules && role == 5 && bar != null && bar.fixed == null; }
-    ccue.ui.HandDock.Docker docker;
-    void follow() {
-      if (docker != null) docker.stop();
-      docker = new ccue.ui.HandDock.Docker(win, new ccue.ui.HandDock.Host() {
-        @Override public Rectangle gameOnScreen() { return GamePanel.this.isShowing() ? new Rectangle(GamePanel.this.getLocationOnScreen(), GamePanel.this.getSize()) : null; }
-        @Override public String modeAt(Rectangle w, Rectangle g) { String m = ccue.ui.HandDock.edge(w, g); return "ROW".equals(m) ? "ROWS" : m; }
-        @Override public void hint(String mode, Rectangle zone) {
-          if ("ROWS".equals(mode) && zone == null) zone = ccue.ui.HandDock.zone("ROW", GamePanel.this.getSize());
-          dockMode = mode; dockHint = mode == null ? null : zone != null ? zone : ccue.ui.HandDock.zone("ROW", GamePanel.this.getSize()); GamePanel.this.repaint(); }
-        @Override public void dock(String mode) { if (isOpen()) CardWindow.this.dock(mode); }
-      }).dragByContent();
-    }
-    /** Brings the open window to the front, also when minimised. */
+    /** Brings the open window to the front, also when minimised (core). */
     void front() {
-      if (Game.alphaRules) { win.toFront(); return; }
-      Window w = ccue.ui.OwnWindow.front(win);
-      if (w instanceof JDialog && w != win) { win = (JDialog) w; if (shiftDock()) follow(); }
+      if (coreWin() && core != null) { core.front(); win = core.window(); return; }
+      if (win != null) win.toFront();
     }
+    /** The hand window docks with Shift (core HandWin); 12 Days and the classic looks keep hold-to-dock. */
+    boolean shiftDock() { return coreWin(); }
     /** Docks the hand where asked: closes the window and sets the hand layout. */
     void dock(String mode) {
-      dockTimer.stop(); dockHint = null; dockMode = null; if (docker != null) { docker.stop(); docker = null; }
+      dockTimer.stop(); dockHint = null; dockMode = null;
+      if (coreWin() && core != null) { core.dock(mode); return; }
       prefs().putBoolean(key + ".detached", false);
       close(); ViewOptions.setHandLayout(mode);
       placeHands(); revalidate(); GamePanel.this.repaint();
@@ -3888,11 +3917,15 @@ public final class GamePanel extends JPanel {
       if (mode != null) dockTimer.restart(); else dockTimer.stop();
     }
     /** Closes it without changing the preference (the game closed, or the layout no longer uses the band). */
-    void close() { if (win != null) { JDialog w = win; win = null; bar = null; w.dispose(); } }
+    void close() {
+      if (coreWin() && core != null) { if (core.isOpen()) { core.close(); win = null; bar = null; } return; }
+      if (win != null) { Window w = win; win = null; bar = null; w.dispose(); }
+    }
     /** On each refresh: open it if it was left detached, close it if this game or layout has no use for it. */
     void sync(boolean wanted) {
       if (!wanted) { close(); return; }
       // CCN 5.2: the hand in its own window to begin with, as v5's hands (Mark, 20 Nov 2026)
+      if (coreWin()) { if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", !extras)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing()) open(); }); return; }
       if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", !extras && role == 5)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing()) open(); });
     }
   }
