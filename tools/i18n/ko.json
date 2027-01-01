@@ -5180,5 +5180,6 @@
  "ui.manifest.OTHER": "기타",
  "ui.terrainRule.playsAs": "{0}(으)로 취급",
  "ui.terrainRule.playsAsChanged": "{0}(으)로 취급, 이 전투에서 변경",
- "ui.terrainRule.thisBattle": "이 전투에서"
+ "ui.terrainRule.thisBattle": "이 전투에서",
+ "ui.tilt.notThisView": "기울인 보드는 '블록'과 '피규어' 보기에서만 쓸 수 있습니다. '블록 하나'와 '라벨'은 항상 평평하게 표시됩니다."
 }

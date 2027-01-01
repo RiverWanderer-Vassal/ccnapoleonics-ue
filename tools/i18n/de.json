@@ -5180,5 +5180,6 @@
  "ui.manifest.OTHER": "Anderswo",
  "ui.terrainRule.playsAs": "Gilt als {0}",
  "ui.terrainRule.playsAsChanged": "Gilt als {0}, in dieser Schlacht geändert",
- "ui.terrainRule.thisBattle": "In dieser Schlacht"
+ "ui.terrainRule.thisBattle": "In dieser Schlacht",
+ "ui.tilt.notThisView": "Das geneigte Spielbrett gibt es nur in den Ansichten Blöcke und Figuren. Ein Block und Beschriftungen werden immer flach gezeigt."
 }

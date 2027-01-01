@@ -1,7 +1,8 @@
 Next build - Offer a battle to v4 players
-* One block view: each block is now the size of a label (infantry 24 mm, cavalry 29.3 mm, the rest in proportion) and stands flat on the board, tilted too, with its Leader tucked in behind as in Labels (shared with every UE game; the 12 Days and 5.2 builds keep their look).
+* One block view: each block is now the size of a label (infantry 24 mm, cavalry 29.3 mm, the rest in proportion), keeps its block thickness and stands on the board, with its Leader tucked in behind as in Labels (shared with every UE game; the 12 Days and 5.2 builds keep their look).
+* The tilted board is for the Blocks and Figures views only: with One block or Labels the board stays flat and the Tilt choice is greyed, with the reason on hover.
 * The hand's own window: closing it only closes it, and the hand is no longer docked back. Click the hand icon with the card count on your army bar, or press Escape, to bring it back. Escape opens and closes it. Shift-drag still docks it. When you have a card to play and had closed it, it opens once by itself.
-* Core v0.230.0.
+* Core v0.232.0.
 * Commands panel: Reset and Battle notes buttons, as in Ancients, so every UE game has the same panel (Reset takes this phase back, as the one in the prompt; Battle notes opens this battle's notes, a second press closes them). Long translations get smaller type or two lines, never cut. 12 Days keeps its panel.
 * Fixed: the Short Supply mark a Command card puts on a unit no longer vanishes at once (the step that places the unit also ends the turn); it now stays through the other side's turn.
 * The scenario browser's Special rules filter names the two Mother Russia rules ("Mother Russia: Commander in Chief's dice", "Mother Russia: dice rolled again") in every language.

@@ -2014,7 +2014,7 @@ public final class BoardCanvas extends JComponent {
    *  (Mark, 26 Nov 2026: "Labels are both. Dropped from the edge of the board and from units on the board, as the default
    *  setting for perspective mode, a player may change this"). */
   boolean labelsShown() { return !tilting() || ViewOptions.on(Opt.TILT_LABELS); }
-  boolean tilting() { return g() != null && (tiltPreview || panel != null && ViewOptions.on(Opt.TILT)); }
+  boolean tilting() { return g() != null && (tiltPreview || panel != null && ViewOptions.on(Opt.TILT)) && ViewOptions.tiltView(); }   // One block and Labels: flat (core v0.232.0)
   /** A scenario browser preview drawn tilted (its own choice, whatever the battlefield's setting; Mark, 25 Nov 2026). */
   boolean tiltPreview;
   /** A shape in board units as it lies on this canvas (projected onto the tilted board when tilted). */
@@ -4518,7 +4518,7 @@ public final class BoardCanvas extends JComponent {
   double[] v5Face(double[] v) {
     ccue.ui.PieceSizes.Kind k = v == V5_ART ? ccue.ui.PieceSizes.Kind.WIDE : v == V5_CAV ? ccue.ui.PieceSizes.Kind.MOUNTED : v == V5_LDR ? ccue.ui.PieceSizes.Kind.LEADER : ccue.ui.PieceSizes.Kind.FOOT;
     double f = UNITS_PER_MM;
-    if (oneSizes()) return new double[] { k.oneW() * f, k.oneH() * f, 0 };   // One block: the Labels sizes, no depth (core v0.230.0)
+    if (oneSizes()) return new double[] { k.oneW() * f, k.oneH() * f, 16 * f * 11 / 79.0 };   // One block: the Labels sizes, keeping its thickness (core v0.232.0)
     double[] m = { k.blockMm(), k.hMm };   // the blocks at GMT's sizes (core PieceSizes)
     return new double[] { m[0] * f, m[1] * f, 16 * f * 11 / 79.0 };
   }
@@ -4809,10 +4809,11 @@ public final class BoardCanvas extends JComponent {
     if (oneSizes()) return new double[] { k.oneW(), k.oneH() };   // One block at the same sizes (core v0.230.0)
     return new double[] { k.wMm, k.hMm };
   }
-  /** The One block view at the Labels view's sizes and places, with no block depth, flat or tilted: each block stands on
-   *  the board (core v0.230.0; Mark, 1 Jan 2027, 11:09: "block bottom edges should always appear grounded to the board!!
-   *  the blocks should be bigger in this single block and label view. Adopt the absolute scaling from CCN for single block
-   *  and label views"; 31 Dec 2026, 21:54: no 3D in either). Not in a 12 Days or a 5.2 build, which keep their look. */
+  /** The One block view at the Labels view's sizes, keeping its block thickness, on the flat board (core v0.232.0; Mark,
+   *  1 Jan 2027, 11:09: "block bottom edges should always appear grounded to the board!! the blocks should be bigger in
+   *  this single block and label view. Adopt the absolute scaling from CCN for single block and label views"; 11:34:
+   *  blocks are "drawn 3d isomorphic", the tilted board only for multi-block and figures). Not in a 12 Days or a 5.2
+   *  build, which keep their look. */
   boolean oneSizes() { return v5Pieces() && ViewOptions.fiveChoices; }
   /** The Labels view at its own sizes, the Leader closer in and the code in the numeral's form (core v0.215.0; Mark, 31
    *  Dec 2026, 22:29: "fix that label formatting approach. make it core and roll out to all modules"). Not in a 12 Days

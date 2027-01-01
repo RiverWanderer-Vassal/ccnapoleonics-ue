@@ -5180,5 +5180,6 @@
  "ui.manifest.OTHER": "Ailleurs",
  "ui.terrainRule.playsAs": "Joue comme {0}",
  "ui.terrainRule.playsAsChanged": "Joue comme {0}, modifié dans cette bataille",
- "ui.terrainRule.thisBattle": "Dans cette bataille"
+ "ui.terrainRule.thisBattle": "Dans cette bataille",
+ "ui.tilt.notThisView": "Le plateau incliné n'existe que dans les vues Blocs et Figurines. Un bloc et Étiquettes s'affichent toujours à plat."
 }
