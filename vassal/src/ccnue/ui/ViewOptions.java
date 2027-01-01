@@ -214,6 +214,9 @@ public final class ViewOptions {
   public static boolean unitSummary;
   /** The full build (core v0.225.0 shared controls: the battle log's own window); false in 12 Days. */
   public static boolean logWindow;
+  /** The full build: Reset and Battle notes in the commands panel, as in Ancients (coordinator, 1 Jan 2027: all five games
+   *  match); false in 12 Days, whose panel stays as it was. */
+  public static boolean panelResetNotes;
   public static java.util.function.Consumer<Boolean> summarySaver;
   /** Sets Unit summary on hover from the Display menu, a key or a lesson, and saves it. */
   public static void setUnitSummary(boolean on) { ccue.ui.UnitDetails.setSummary(on); setQuiet(Opt.TOOLTIPS, on); setQuiet(Opt.HOVER_MINIMAL, true); if (summarySaver != null) summarySaver.accept(on); }

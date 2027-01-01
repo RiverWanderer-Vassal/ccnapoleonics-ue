@@ -340,6 +340,8 @@ public final class GamePanel extends JPanel {
   /** Undo and Redo (#332): a pair of the same size, each a drawn arrow (Mark, 15 Nov 2026: "not symmetrical ... show good
    *  recognisable icons - let tooltips explain what is possible and what's going on"); the hover says what each would do now. */
   final JButton undo = new ccue.ui.ReadableButton(new TurnArrow(false));
+  /** The full build's commands panel: Reset (core BackReset) and Battle notes (ViewOptions.panelResetNotes; not in 12 Days). */
+  final JButton panelReset = new ccue.ui.ReadableButton(I18n.t("ui.panel.resetPhase")), panelNotes = new ccue.ui.ReadableButton(I18n.t("ui.panel.battleNotes"));
   final JButton redo = new ccue.ui.ReadableButton(new TurnArrow(true));
   /** Turn the battlefield by hand: observers only; players always see their own side at the bottom (solo: the side to play). */
   final JButton flip = new ccue.ui.ReadableButton(I18n.t("ui.panel.flip"));
@@ -941,13 +943,43 @@ public final class GamePanel extends JPanel {
       popAbove(show, more);
     });
     displayBtn = roll; moreBtn = more;
-    p.setLayout(new GridLayout(2, 2, 4, 4));   // Undo and Player Aids; Display and More...
     JPanel undoRedo = new JPanel(new GridLayout(1, 2, 3, 0)); undoRedo.setOpaque(false);   // the same size side by side
     undoRedo.add(undo); undoRedo.add(redo);
-    p.add(undoRedo); p.add(rulesBtn); p.add(roll); p.add(more);
+    if (ViewOptions.panelResetNotes) {   // the full build: Reset and Battle notes as well, as in Ancients (all five games
+      // match; coordinator, 1 Jan 2027). Reset is the prompt's own (core BackReset), greyed with the same reasons.
+      p.setLayout(new GridLayout(3, 2, 4, 4));
+      panelReset.addActionListener(e -> { if (c.game() == null || c.replayingLog() || tourStep >= 0) return; clearChoices(); ccue.ui.BackReset.reset(backResetHost); refresh(); board.repaint(); });
+      panelNotes.addActionListener(e -> { if (c.game() != null) BattleNotes.toggle(this, c.game()); });
+      panelNotes.setToolTipText(Tip.wrap(I18n.t("ui.module.menuBattleNotes")));
+      for (JButton b : new JButton[] { panelReset, panelNotes }) { b.setMargin(new Insets(2, 4, 2, 4)); b.setFocusable(false); }
+      panelReset.setName("coach.reset"); panelNotes.setName("coach.battleNotes");
+      fitLabel(panelReset, I18n.t("ui.panel.resetPhase")); fitLabel(panelNotes, I18n.t("ui.panel.battleNotes"));
+      p.add(undoRedo); p.add(panelReset); p.add(roll); p.add(more); p.add(rulesBtn); p.add(panelNotes);
+    } else {
+      p.setLayout(new GridLayout(2, 2, 4, 4));   // Undo and Player Aids; Display and More...
+      p.add(undoRedo); p.add(rulesBtn); p.add(roll); p.add(more);
+    }
     return p;
   }
 
+  /** A panel button's words kept whole at any width (as core RulesOffButton): smaller type down to 9 pt, then two lines
+   *  ("Note sulla battaglia" is wider than a cell at 1440 x 875). */
+  static void fitLabel(JButton b, String words) {
+    Runnable fit = () -> {
+      Font base = UIManager.getFont("Button.font"); if (base == null) base = b.getFont();
+      Insets bi = b.getInsets(); int room = b.getWidth() - bi.left - bi.right - 6;
+      Font f = base; b.setText(words);
+      if (room > 20) while (f.getSize2D() > 9f && b.getFontMetrics(f).stringWidth(words) > room) f = f.deriveFont(f.getSize2D() - 0.5f);
+      b.setFont(f);
+      if (room > 20 && b.getFontMetrics(f).stringWidth(words) > room) {
+        StringBuilder t = new StringBuilder("<html><center>"); boolean first = true;
+        for (String l : ccue.ui.TextFit.lines(b.getFontMetrics(f), words, room)) { t.append(first ? "" : "<br>").append(l.replace("&", "&amp;").replace("<", "&lt;")); first = false; }
+        b.setText(t.append("</center></html>").toString());
+      }
+    };
+    b.addComponentListener(new java.awt.event.ComponentAdapter() { @Override public void componentResized(java.awt.event.ComponentEvent e) { fit.run(); } });
+    if (b.getToolTipText() == null) b.setToolTipText(Tip.wrap(words));
+  }
   /** The menu shortcut key (Cmd on the Mac, else Ctrl); Ctrl where there is no screen (a film made headless). */
   static int menuMask() { try { return Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx(); } catch (HeadlessException e) { return InputEvent.CTRL_DOWN_MASK; } }
   /** The hover on Undo and Redo: what each would do now, or why it can't (Mark, 15 Nov 2026). */
@@ -1127,6 +1159,12 @@ public final class GamePanel extends JPanel {
     undo.setEnabled(canUndo || board.hasTentative());
     redo.setEnabled(c.canRedo());
     undoRedoTips(g, canUndo);
+    if (ViewOptions.panelResetNotes) {   // the panel's Reset: as the prompt's, greyed with the reason when it can do nothing
+      boolean on = !c.replayingLog() && tourStep < 0 && ccue.ui.BackReset.canReset(backResetHost);
+      String why = c.undoWhyNot();
+      panelReset.setEnabled(on);
+      panelReset.setToolTipText(Tip.wrap(on ? I18n.t("ui.panel.resetPhaseTip") : backResetHost.nothingYet() ? I18n.t("ui.panel.resetPhaseNone") : why != null && !why.isEmpty() ? why : I18n.t("ui.panel.backLimit")));
+    }
     afterRefresh.run();
     refreshPrompt();
     placeHands(); repaintHands(); table.repaint(); board.repaint(); board.updateTip();
