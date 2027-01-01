@@ -4288,6 +4288,7 @@
  "ui.log.v4.failed": "Le journal _v4 n'a pas pu être écrit : {0}",
  "ui.log.v4.written": "Journal pour le module CCN v4 écrit : {0}",
  "ui.log.v4.writtenEpic": "Journal pour le module CCN Epic v4 écrit : {0}",
+ "ui.log.detach": "Sortir le journal de bataille dans sa propre fenêtre (déplacez-la et redimensionnez-la à votre guise) ; le même bouton, ou fermer la fenêtre, le remet à droite.",
  "ui.tacWhy.cfrBaseline": "{0} : seule une unité sur votre ligne de base peut être appelée en avant. {1} n'est pas sur votre ligne de base.",
  "ui.tacWhy.cfrLeader": "{0} : un chef n'est pas une unité. Seule une unité peut être appelée en avant.",
  "ui.tacWhy.cfrNoHex": "{0} : {1} n'a nulle part où avancer. Il faut un hex vide sans terrain à côté d'un chef ami dans sa section, ou l'hex d'un chef ami seul.",

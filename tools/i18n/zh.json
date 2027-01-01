@@ -4288,6 +4288,7 @@
  "ui.log.v4.failed": "无法写出 _v4 日志：{0}",
  "ui.log.v4.written": "已写出 CCN v4 模块用日志：{0}",
  "ui.log.v4.writtenEpic": "已写出 CCN Epic v4 模块用日志：{0}",
+ "ui.log.detach": "将战斗日志移到单独窗口（可随意移动和调整大小）；再按同一按钮或关闭窗口即放回右侧。",
  "ui.tacWhy.cfrBaseline": "{0}：只有在己方底线上的部队才能被召上前线。{1}不在底线上。",
  "ui.tacWhy.cfrLeader": "{0}：将领不是部队。只有部队才能被召上前线。",
  "ui.tacWhy.cfrNoHex": "{0}：{1}没有可前进的位置。需要本区域内与己方将领相邻的无地形空格，或单独己方将领所在的格。",
