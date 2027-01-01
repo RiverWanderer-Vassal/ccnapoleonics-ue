@@ -39,7 +39,7 @@ done < "$LIST"
 [ -n "$BUILD" ] || { echo "test-all: $LIST has no build: line"; exit 2; }
 echo "test-all: building"
 if ! bash -c "$BUILD" > "$LOGS/build.txt" 2>&1 || grep -q ': error:' "$LOGS/build.txt"; then
-  grep -E 'error' "$LOGS/build.txt" | head -20; echo "test-all: BUILD FAILED"; exit 3
+  { grep -E 'error' "$LOGS/build.txt" | head -20; } || true; grep -qE 'error' "$LOGS/build.txt" || tail -15 "$LOGS/build.txt"; echo "test-all: BUILD FAILED"; exit 3
 fi
 [ $ONLYBUILD = 1 ] && { echo "test-all: built (--build-only)"; echo "ALL OK"; exit 0; }
 CP_EXTRA="${CP_EXTRA#"${CP_EXTRA%%[![:space:]]*}"}"; CP="$OUT:${CP_EXTRA//\$V/$V}"   # $V/* stays a Java wildcard
