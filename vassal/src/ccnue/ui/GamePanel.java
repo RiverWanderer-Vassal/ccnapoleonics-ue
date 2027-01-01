@@ -233,7 +233,7 @@ public final class GamePanel extends JPanel {
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     g.setColor(new Color(90, 150, 230, 70)); g.fillRoundRect(dockHint.x + 3, dockHint.y + 3, dockHint.width - 6, dockHint.height - 6, 14, 14);
     g.setColor(new Color(90, 150, 230, 220)); g.setStroke(new BasicStroke(3f)); g.drawRoundRect(dockHint.x + 3, dockHint.y + 3, dockHint.width - 6, dockHint.height - 6, 14, 14);
-    String t = I18n.t("ui.band.dockHere", I18n.t("ui.handLayout." + dockMode));
+    String t = Game.alphaRules ? I18n.t("ui.band.dockHere", I18n.t("ui.handLayout." + dockMode)) : ccue.ui.HandDock.dockText(I18n::t, I18n.t("ui.handLayout." + dockMode));
     g.setFont(getFont().deriveFont(Font.BOLD, 14f)); FontMetrics fm = g.getFontMetrics();
     int tw = fm.stringWidth(t), tx = Math.max(dockHint.x + 8, dockHint.x + (dockHint.width - tw) / 2), ty = "COLUMN".equals(dockMode) ? dockHint.y + 60 : dockHint.y + dockHint.height / 2;   // the column: near the top, clear of the window
     g.setColor(new Color(20, 30, 60, 200)); g.fillRoundRect(tx - 10, ty - fm.getAscent(), tw + 20, fm.getHeight() + 6, 10, 10);
@@ -2938,7 +2938,7 @@ public final class GamePanel extends JPanel {
     Side shown = handWin.bar != null ? handWin.bar.handSide() : null;
     if (handWin.isOpen() && shown == s) { pinnedHand = null; handWindowKey(); return; }
     pinnedHand = s; pinnedTurn = g.turnNumber();
-    if (!handWin.isOpen()) handWindowKey(); else { handWin.win.toFront(); handWin.repaint(); }
+    if (!handWin.isOpen()) handWindowKey(); else { handWin.front(); handWin.repaint(); }
     band.repaint(); repaint();
   }
   /** Whether this player may see that side's hand (v5: "When access is disallowed the button will not do anything"). */
@@ -2955,7 +2955,7 @@ public final class GamePanel extends JPanel {
     if (shown && Objects.equals(w.bar.only, only)) { w.prefs().putBoolean(w.key + ".detached", false); w.close(); if (!v4HandsOn()) pinnedHand = null; }
     else {
       if (!v4HandsOn()) { pinnedHand = s; pinnedTurn = g.turnNumber(); }
-      if (!w.isOpen()) w.open(); else w.win.toFront();
+      if (!w.isOpen()) w.open(); else w.front();
       if (w.bar != null) { w.bar.only = only; w.repaint(); }
     }
     placeHands(); band.revalidate(); band.repaint(); repaint();
@@ -3571,7 +3571,7 @@ public final class GamePanel extends JPanel {
       return bar != null && bar.only != null ? t + " — " + I18n.t("TAC".equals(bar.only) ? "ui.v4col.onlyTac" : "ui.v4col.onlyCmd") : t;
     }
     void open() {
-      if (isOpen()) { win.toFront(); return; }
+      if (isOpen()) { front(); return; }
       Window owner = SwingUtilities.getWindowAncestor(GamePanel.this);
       win = new JDialog(owner); win.setModalityType(Dialog.ModalityType.MODELESS);
       bar = new HandBar(role);
@@ -3609,7 +3609,7 @@ public final class GamePanel extends JPanel {
         // a move the player made (Corunna, 16 Nov 2026: Nick's detached hand docked itself when the opponent moved; the
         // window reports "moved" when its title or contents change, at the same place, and it sat near the band's edge)
         Point last;
-        @Override public void componentMoved(java.awt.event.ComponentEvent e) { save(); Point now = win == null ? null : win.getLocation(); if (role == 5 && (bar == null || bar.fixed == null) && now != null && last != null && !now.equals(last)) dragDock(); last = now; }
+        @Override public void componentMoved(java.awt.event.ComponentEvent e) { save(); Point now = win == null ? null : win.getLocation(); if (role == 5 && (bar == null || bar.fixed == null) && now != null && last != null && !now.equals(last) && !shiftDock()) dragDock(); last = now; }
         @Override public void componentResized(java.awt.event.ComponentEvent e) { save(); }
       });
       win.addWindowListener(new java.awt.event.WindowAdapter() {
@@ -3619,7 +3619,9 @@ public final class GamePanel extends JPanel {
       prefs().putBoolean(key + ".detached", true);
       openedAt = Clock.now();
       band();
+      if (shiftDock() && System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("mac")) { win.getRootPane().putClientProperty("Window.minimizable", Boolean.TRUE); ccue.ui.OwnWindow.watch(win); }   // the yellow button (core HandDock)
       win.setVisible(true);
+      if (shiftDock()) follow();
       if (role == 5 && !v4 && !p.getBoolean(key + ".sized", false)) fitSoon();   // a size the player chose stays as he left it
       placeHands(); band.revalidate(); band.repaint();
     }
@@ -3842,9 +3844,32 @@ public final class GamePanel extends JPanel {
       l.addMouseListener(m);
       return l;
     }
+    /**
+     * Docking with Shift (core HandDock, Mark, 31 Dec 2026: "re-docking should occur by shift-drag of the hand window to
+     * the docking zone"): the hand's own window (not the v4 look's, and not in 12 Days, which keeps hold-to-dock).
+     */
+    boolean shiftDock() { return !Game.alphaRules && role == 5 && bar != null && bar.fixed == null; }
+    ccue.ui.HandDock.Docker docker;
+    void follow() {
+      if (docker != null) docker.stop();
+      docker = new ccue.ui.HandDock.Docker(win, new ccue.ui.HandDock.Host() {
+        @Override public Rectangle gameOnScreen() { return GamePanel.this.isShowing() ? new Rectangle(GamePanel.this.getLocationOnScreen(), GamePanel.this.getSize()) : null; }
+        @Override public String modeAt(Rectangle w, Rectangle g) { String m = ccue.ui.HandDock.edge(w, g); return "ROW".equals(m) ? "ROWS" : m; }
+        @Override public void hint(String mode, Rectangle zone) {
+          if ("ROWS".equals(mode) && zone == null) zone = ccue.ui.HandDock.zone("ROW", GamePanel.this.getSize());
+          dockMode = mode; dockHint = mode == null ? null : zone != null ? zone : ccue.ui.HandDock.zone("ROW", GamePanel.this.getSize()); GamePanel.this.repaint(); }
+        @Override public void dock(String mode) { if (isOpen()) CardWindow.this.dock(mode); }
+      }).dragByContent();
+    }
+    /** Brings the open window to the front, also when minimised. */
+    void front() {
+      if (Game.alphaRules) { win.toFront(); return; }
+      Window w = ccue.ui.OwnWindow.front(win);
+      if (w instanceof JDialog && w != win) { win = (JDialog) w; if (shiftDock()) follow(); }
+    }
     /** Docks the hand where asked: closes the window and sets the hand layout. */
     void dock(String mode) {
-      dockTimer.stop(); dockHint = null; dockMode = null;
+      dockTimer.stop(); dockHint = null; dockMode = null; if (docker != null) { docker.stop(); docker = null; }
       prefs().putBoolean(key + ".detached", false);
       close(); ViewOptions.setHandLayout(mode);
       placeHands(); revalidate(); GamePanel.this.repaint();
@@ -4978,7 +5003,7 @@ public final class GamePanel extends JPanel {
       return (role == 1) == fromBottom;
     }
     boolean hasContent() { Game g = c.game(); if (g == null) return false; return role == 0 || rowShowsHand() || g.rackSlots() > 0 || !g.rack().isEmpty(); }
-    @Override public String getToolTipText(MouseEvent e) { return detachRect != null && detachRect.contains(e.getPoint()) ? I18n.t("ui.band.detach") : null; }
+    @Override public String getToolTipText(MouseEvent e) { return detachRect != null && detachRect.contains(e.getPoint()) ? (Game.alphaRules ? I18n.t("ui.band.detach") : ccue.ui.HandDock.tip(I18n::t)) : null; }
     int hit(Point pt) { for (int i = rects.size() - 1; i >= 0; i--) if (rects.get(i).contains(pt)) return i; return -1; }
     /** The "?" on a Tactician card (Mark, 1 Dec 2026: "A tooltip that helps the player understand how to use each
      *  tactician card in the module ... a help symbol '?'"): at the bottom right of the part of the card that shows (Mark,
@@ -5308,15 +5333,7 @@ public final class GamePanel extends JPanel {
      * Command cards and then its Tactician cards, left to right, or the Courier Rack. Cards sit side by side while there
      * is room, and overlap (each title still showing) when there is not.
      */
-    void paintDetach(Graphics2D gr) {
-      int bs = detachRect.width;
-      gr.setColor(new Color(0, 0, 0, 110)); gr.fillRoundRect(detachRect.x, detachRect.y, bs, bs, 5, 5);
-      // easier to find (Mark, 16 Nov 2026, Friedland: the other player could not find the Courier Rack's): a gold edge
-      gr.setColor(new Color(240, 200, 60, 200)); gr.setStroke(new BasicStroke(1.2f)); gr.drawRoundRect(detachRect.x, detachRect.y, bs - 1, bs - 1, 5, 5);
-      gr.setColor(new Color(255, 255, 255, 190)); gr.setStroke(new BasicStroke(1.3f));
-      int o = (bs - 10) / 2;   // two overlapping windows, centred whatever the button's size
-      gr.drawRect(detachRect.x + o + 2, detachRect.y + o, bs - 2 * o - 4, bs - 2 * o - 3); gr.drawRect(detachRect.x + o, detachRect.y + o + 3, bs - 2 * o - 4, bs - 2 * o - 3);
-    }
+    void paintDetach(Graphics2D gr) { ccue.ui.HandDock.paintButton(gr, detachRect); }   // core's, Napoleonics' drawing since 16 Nov 2026
     /**
      * A window's cards (Mark, 10 Nov 2026: in a hand window the cards were sized by its height only, and grew too big and
      * overlapped): the size that fits all n in the w x h room, side by side in as many rows as suit the window's shape,
