@@ -3093,7 +3093,7 @@
  "ui.report.openIssue": "Ouvrir le ticket",
  "ui.report.sendKept": "Le rapport n'a pas pu être envoyé ({0}). Ses fichiers sont conservés dans {1}. Appuyez sur Réessayer quand vous serez de nouveau en ligne.",
  "ui.report.retry": "Réessayer",
- "ui.report.tooBigRelay": "{0} dépasse la taille acceptée par le service de rapports ({1} Mo) et n'a donc pas été joint.",
+ "ui.report.tooBigRelay": "{0} dépasse ce qu'un rapport peut transporter ({1} Mo) ; il a donc été laissé de côté.",
  "ui.report.noRelay": "Ce module ne peut pas encore envoyer de rapports.",
  "ui.box.base": "Jeu de base",
  "ui.box.head": "Commands & Colors: Napoleonics, chez GMT Games. Cliquez sur une boîte pour ouvrir sa page chez GMT.",

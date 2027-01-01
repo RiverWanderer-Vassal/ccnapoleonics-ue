@@ -3093,7 +3093,7 @@
  "ui.report.openIssue": "Apri la issue",
  "ui.report.sendKept": "Non è stato possibile inviare la segnalazione ({0}). I suoi file sono conservati in {1}. Premi Riprova quando sei di nuovo in linea.",
  "ui.report.retry": "Riprova",
- "ui.report.tooBigRelay": "{0} supera la dimensione accettata dal servizio di segnalazione ({1} MB), quindi è stato escluso.",
+ "ui.report.tooBigRelay": "{0} è più grande di quanto un rapporto possa portare ({1} MB), quindi è stato escluso.",
  "ui.report.noRelay": "Questo modulo non può ancora inviare segnalazioni.",
  "ui.box.base": "Gioco base",
  "ui.box.head": "Commands & Colors: Napoleonics di GMT Games. Fai clic su una scatola per aprire la sua pagina su GMT.",

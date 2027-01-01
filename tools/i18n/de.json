@@ -3093,7 +3093,7 @@
  "ui.report.openIssue": "Issue öffnen",
  "ui.report.sendKept": "Der Bericht konnte nicht gesendet werden ({0}). Seine Dateien liegen in {1}. Drücke Noch einmal, sobald du wieder online bist.",
  "ui.report.retry": "Noch einmal",
- "ui.report.tooBigRelay": "{0} ist größer, als der Berichtsdienst annimmt ({1} MB), und wurde deshalb weggelassen.",
+ "ui.report.tooBigRelay": "{0} ist größer, als ein Bericht mitnehmen kann ({1} MB), und wurde daher weggelassen.",
  "ui.report.noRelay": "Dieses Modul kann noch keine Berichte senden.",
  "ui.box.base": "Grundspiel",
  "ui.box.head": "Commands & Colors: Napoleonics von GMT Games. Klicke auf eine Schachtel, um ihre Seite bei GMT zu öffnen.",

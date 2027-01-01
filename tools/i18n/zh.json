@@ -3093,7 +3093,7 @@
  "ui.report.openIssue": "打开该问题",
  "ui.report.sendKept": "报告未能发送（{0}）。相关文件保存在 {1}。恢复联网后请按“再试一次”。",
  "ui.report.retry": "再试一次",
- "ui.report.tooBigRelay": "{0} 超过了报告服务可接收的大小（{1} MB），因此未附带。",
+ "ui.report.tooBigRelay": "{0} 超过了报告能携带的大小({1} MB),因此已略去。",
  "ui.report.noRelay": "此模块暂时无法发送报告。",
  "ui.box.base": "基础游戏",
  "ui.box.head": "GMT Games 出品的 Commands & Colors: Napoleonics。点击盒子即可打开它在 GMT 的页面。",
