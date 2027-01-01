@@ -4288,6 +4288,7 @@
  "ui.log.v4.failed": "Impossibile scrivere il registro _v4: {0}",
  "ui.log.v4.written": "Registro per il modulo CCN v4 scritto: {0}",
  "ui.log.v4.writtenEpic": "Registro per il modulo CCN Epic v4 scritto: {0}",
+ "ui.log.detach": "Porta il diario di battaglia in una finestra propria (spostala e ridimensionala a piacere); lo stesso pulsante, o chiudere la finestra, lo rimette a destra.",
  "ui.tacWhy.cfrBaseline": "{0}: si può chiamare avanti solo un'unità sulla tua linea di fondo. {1} non è sulla tua linea di fondo.",
  "ui.tacWhy.cfrLeader": "{0}: un Generale non è un'unità. Si può chiamare avanti solo un'unità.",
  "ui.tacWhy.cfrNoHex": "{0}: {1} non ha dove avanzare. Serve un esagono vuoto senza terreno accanto a un Generale amico nel suo settore, o l'esagono di un Generale amico da solo.",

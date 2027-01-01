@@ -457,11 +457,28 @@ public final class GamePanel extends JPanel {
         @Override public void mouseExited(java.awt.event.MouseEvent e) { hoverLog(null); }
       };
       log.addMouseMotionListener(lh); log.addMouseListener(lh); }
-    JScrollPane ls = new JScrollPane(log); ls.setName("ccn.battleLog"); ls.setBorder(new TitledBorder(new LineBorder(new Color(0x8c7a52)), I18n.t("ui.panel.battleLog")));
+    JScrollPane ls = new JScrollPane(log); ls.setName("ccn.battleLog");
     ls.setPreferredSize(new Dimension(EAST_W - 10, 160));
+    // the battle log in a window of its own (core LogWindow, v0.225.0, as the other games: ⧉ on its heading); 12 Days keeps
+    // its titled frame (Mark, 31 Dec 2026: leave 12 Days alone)
+    JComponent logPlace = ls;
+    if (ViewOptions.logWindow) {
+      ls.setBorder(new LineBorder(new Color(0x8c7a52)));
+      JPanel logBox = new JPanel(new BorderLayout()); logBox.setBackground(DARK);
+      JPanel logDock = new JPanel(new BorderLayout()); logDock.setBackground(DARK);
+      logWindow = new ccue.ui.LogWindow(new ccue.ui.LogWindow.Host() {
+        public String t(String key, Object... args) { return I18n.t(key, args); }
+        public Component owner() { return GamePanel.this; }
+        public void moved() { revalidate(); repaint(); }
+      }, logBox, logDock, BorderLayout.CENTER, "ccnue/logWindow");
+      logBox.add(logWindow.header(PARCH, new Color(0x5a4a2a)), BorderLayout.NORTH); logBox.add(ls, BorderLayout.CENTER);
+      logDock.add(logBox, BorderLayout.CENTER);
+      logPlace = logDock;
+      if (logWindow.wasOut()) SwingUtilities.invokeLater(() -> { if (isShowing()) logWindow.detach(); });
+    } else ls.setBorder(new TitledBorder(new LineBorder(new Color(0x8c7a52)), I18n.t("ui.panel.battleLog")));
     JPanel eastTop = new JPanel(new BorderLayout()); eastTop.setBackground(DARK); eastTop.add(table, BorderLayout.NORTH);
     eastTop.add(honors, BorderLayout.SOUTH); honors.setVisible(false);   // Leaders of Honor (Inspired Tacticians), when in play
-    JPanel east = new JPanel(new BorderLayout()); east.setBackground(DARK); east.add(eastTop, BorderLayout.NORTH); east.add(ls, BorderLayout.CENTER);
+    JPanel east = new JPanel(new BorderLayout()); east.setBackground(DARK); east.add(eastTop, BorderLayout.NORTH); east.add(logPlace, BorderLayout.CENTER);
     east.add(toolStrip(), BorderLayout.SOUTH);
     east.setPreferredSize(new Dimension(EAST_W, 600));
 
@@ -504,55 +521,33 @@ public final class GamePanel extends JPanel {
 
   /** Rules OFF / Rules ON (Mark, 17 Nov 2026): in place of Player Aids at the top of the tools. Rules OFF (a normal
    *  button) asks for Manual; greyed while the other player is asked; then red, "Rules ON", which brings the rules back. */
-  final JButton rulesBtn = new ccue.ui.ReadableButton();
-  JMenu lastManMenu; JMenuItem lastManPlay;
-  /** While the rules are off, "Turn rules on…" pulses its text slowly between red and the usual colour (Mark, 17 Nov 2026:
-   *  "how about flashing the turn on version of this button text"): about one pulse every 1.6 s, well under the
-   *  accessibility limit of three flashes a second, and a fade rather than a hard blink. */
-  boolean rulesPulse;
-  final javax.swing.Timer rulesPulseTimer = new javax.swing.Timer(50, e -> {
-    if (!rulesPulse) { ((javax.swing.Timer) e.getSource()).stop(); return; }
-    double k = 0.5 - 0.5 * Math.cos(2 * Math.PI * (Clock.now() % 1600) / 1600.0);
-    Color base = UIManager.getColor("Button.foreground"); if (base == null) base = Color.BLACK;
-    Color red = new Color(0xc0, 0x1e, 0x16);
-    rulesBtn.setForeground(new Color((int) (base.getRed() + (red.getRed() - base.getRed()) * k), (int) (base.getGreen() + (red.getGreen() - base.getGreen()) * k), (int) (base.getBlue() + (red.getBlue() - base.getBlue()) * k)));
-  });
-  List<Side> mySides(Game gm) { List<Side> mine = new ArrayList<>(); for (Side sd : Side.values()) if (c.canAct(sd) && (c.playerSide() == null || c.playerSide() == sd)) mine.add(sd); return mine; }
-  void refreshRulesButton() {
-    Game gm = c.game();
-    List<Side> mine = gm == null ? Collections.<Side>emptyList() : mySides(gm);
-    boolean on = !mine.isEmpty() && gm.manual(mine.get(0)), asked = !on && c.manualRequested();
-    boolean usable = gm != null && gm.historySize() > 0 && !mine.isEmpty() && gm.phase() != Game.Phase.OVER;
-    // the button names what it does; the mode itself is shown on the battlefield (BoardCanvas.paintRulesOff). Waiting, it
-    // names who is asked, and a click takes the request back
-    String other = null;
-    if (asked && gm != null) { Side o = mine.get(0).other(); other = c.playerName(o); if (other == null || other.isEmpty()) other = I18n.side(gm, o); }
-    rulesBtn.setText(on ? I18n.t("ui.rulesOff.on") : asked ? I18n.t("ui.rulesOff.waiting", other) : I18n.t("ui.rulesOff.off"));
-    rulesBtn.setToolTipText(Tip.wrap(I18n.t(on ? "ui.rulesOff.onTip" : asked ? "ui.rulesOff.waitingTip" : "ui.rulesOff.offTip")));
-    rulesBtn.setEnabled(usable);
-    rulesPulse = on && usable;
-    if (rulesPulse && !rulesPulseTimer.isRunning()) rulesPulseTimer.start();
-    if (!rulesPulse) { rulesPulseTimer.stop(); rulesBtn.setForeground(UIManager.getColor("Button.foreground")); }
-    // fitted to the button: smaller type down to 9 pt rather than cut off (long translations, a long player name)
-    Font base = UIManager.getFont("Button.font"); if (base == null) base = rulesBtn.getFont();
-    Font f = base.deriveFont(asked ? Font.ITALIC : on ? Font.BOLD : Font.PLAIN);
-    Insets bi = rulesBtn.getInsets(); int room = rulesBtn.getWidth() - bi.left - bi.right - 8;
-    if (room > 20) while (f.getSize2D() > 9f && rulesBtn.getFontMetrics(f).stringWidth(rulesBtn.getText()) > room) f = f.deriveFont(f.getSize2D() - 0.5f);
-    rulesBtn.setFont(f);
-    // still too wide at 9 pt: on more lines, and the tool buttons' row grows to hold them; never cut (core "Wrap, never truncate")
-    if (room > 20 && rulesBtn.getFontMetrics(f).stringWidth(rulesBtn.getText()) > room) {
-      StringBuilder b = new StringBuilder("<html><center>");
-      for (String l : TextFit.lines(rulesBtn.getFontMetrics(f), rulesBtn.getText(), room)) b.append(b.length() > 14 ? "<br>" : "").append(l.replace("&", "&amp;").replace("<", "&lt;"));
-      rulesBtn.setText(b.append("</center></html>").toString());
-      rulesBtn.revalidate();
+  /** The button is core's RulesOffButton (v0.225.0, from this panel; Mark, 17 Nov 2026): its states, pulse and fitting. */
+  final ccue.ui.RulesOffButton rulesOff = new ccue.ui.RulesOffButton(new ccue.ui.RulesOffButton.Host() {
+    public String t(String key, Object... args) { return I18n.t(key, args); }
+    public ccue.ui.RulesOffButton.State state() {
+      Game gm = c == null ? null : c.game();
+      List<Side> mine = gm == null ? Collections.<Side>emptyList() : mySides(gm);
+      if (!mine.isEmpty() && gm.manual(mine.get(0))) return ccue.ui.RulesOffButton.State.OFF;
+      return c != null && c.manualRequested() ? ccue.ui.RulesOffButton.State.ASKED : ccue.ui.RulesOffButton.State.ON;
     }
-  }
+    public boolean usable() { Game gm = c == null ? null : c.game(); return gm != null && gm.historySize() > 0 && !mySides(gm).isEmpty() && gm.phase() != Game.Phase.OVER; }
+    public String other() {
+      Game gm = c.game(); List<Side> mine = gm == null ? Collections.<Side>emptyList() : mySides(gm); if (mine.isEmpty()) return "";
+      Side o = mine.get(0).other(); String n = c.playerName(o); return n == null || n.isEmpty() ? I18n.side(gm, o) : n;
+    }
+    public void press(ccue.ui.RulesOffButton.State from) {
+      Game gm = c.game(); if (gm == null) return; List<Side> mine = mySides(gm); if (mine.isEmpty()) return;
+      if (from == ccue.ui.RulesOffButton.State.ASKED) { c.cancelManualRequest(); return; }
+      setManual(mine, from == ccue.ui.RulesOffButton.State.ON);
+    }
+  });
+  final JButton rulesBtn = rulesOff.button;
+  JMenu lastManMenu; JMenuItem lastManPlay;
+  /** The battle log's window (full build; null in 12 Days). */
+  public ccue.ui.LogWindow logWindow;
+  List<Side> mySides(Game gm) { List<Side> mine = new ArrayList<>(); for (Side sd : Side.values()) if (c.canAct(sd) && (c.playerSide() == null || c.playerSide() == sd)) mine.add(sd); return mine; }
+  void refreshRulesButton() { rulesOff.refresh(); }
   JPanel toolStrip() {
-    rulesBtn.setMargin(new Insets(2, 3, 2, 3)); rulesBtn.setFocusable(false);
-    rulesBtn.addComponentListener(new java.awt.event.ComponentAdapter() { @Override public void componentResized(java.awt.event.ComponentEvent e) { refreshRulesButton(); } });
-    rulesBtn.addActionListener(e -> { Game gm = c.game(); if (gm == null) return; List<Side> mine = mySides(gm); if (mine.isEmpty()) return;
-      if (!gm.manual(mine.get(0)) && c.manualRequested()) { c.cancelManualRequest(); refreshRulesButton(); return; }
-      setManual(mine, !gm.manual(mine.get(0))); refreshRulesButton(); });
     refreshRulesButton();
     JPanel p = new JPanel(new GridLayout(2, 2, 4, 4)); p.setBackground(DARK); p.setBorder(new EmptyBorder(6, 6, 6, 6));
     JButton tour = new ccue.ui.ReadableButton(I18n.t("ui.panel.tour")); tour.addActionListener(e -> tourMenu(tour));
@@ -865,28 +860,25 @@ public final class GamePanel extends JPanel {
         }
         m.add(man);
       }
-      // optional rules, changed during the game as a logged override (scenario and deck stay as chosen)
+      // optional rules, changed during the game as a logged override (scenario and deck stay as chosen), and catch-up: the
+      // side whose turn has just ended completes it, until the other side plays its Command card (core InGameRules, v0.225.0)
       if (gm != null) {
-        JMenu rules = new JMenu(I18n.t("ui.panel.optionalRules"));
-        rules.setToolTipText(Tip.wrap(I18n.t("ui.panel.optionalRulesTip")));
-        for (String o : Overrides.changeableOptions(gm)) {
-          JCheckBoxMenuItem it = new JCheckBoxMenuItem(I18n.t(Overrides.optKey(o)), gm.option(o));
-          it.addActionListener(ev -> overrideWithReason("OPTION", o, gm.option(o) ? "0" : "1"));
-          rules.add(it);
-        }
-        m.add(rules);
-        // catch-up: the side whose turn has just ended completes it, until the other side plays its Command card
-        Side cu = gm.catchUpSide(), named = cu != null ? cu : gm.active().other();
-        JMenuItem cui = new JMenuItem(I18n.t("ui.panel.catchUp", I18n.side(gm, named)));
-        boolean anything = false;   // greyed out when there is nothing left to complete (Rolica playtest)
-        if (cu != null && c.canAct(cu)) {
-          try { Game t = gm.tryOn(java.util.Collections.singletonList(new Action(Action.Type.OVERRIDE, cu.name(), "CATCHUP", "?"))); anything = t.catchingUp(); }   // a quick copy, not a replay of the game each time the menu opens
-          catch (RuntimeException ex) { anything = false; }
-        }
-        cui.setEnabled(anything);
-        cui.setToolTipText(Tip.wrap("<html><body style='width:360px'>" + I18n.t("ui.panel.catchUpTip", I18n.side(gm, named)) + "</body></html>"));
-        cui.addActionListener(ev -> overrideWithReason("CATCHUP"));
-        m.add(cui);
+        // 12 Days showed the submenu even with nothing in it: kept so (Mark, 31 Dec 2026: leave 12 Days alone)
+        if (!ViewOptions.logWindow && Overrides.changeableOptions(gm).isEmpty()) { JMenu none = new JMenu(I18n.t("ui.panel.optionalRules")); none.setToolTipText(Tip.wrap(I18n.t("ui.panel.optionalRulesTip"))); m.add(none); }
+        ccue.ui.InGameRules.addTo(m, new ccue.ui.InGameRules.Host() {
+          public String t(String key, Object... args) { return I18n.t(key, args); }
+          public List<String> changeable() { return new ArrayList<>(Overrides.changeableOptions(gm)); }
+          public String label(String o) { return I18n.t(Overrides.optKey(o)); }
+          public boolean on(String o) { return gm.option(o); }
+          public void change(String o, boolean to) { overrideWithReason("OPTION", o, to ? "1" : "0"); }
+          public String catchUpSide() { Side cu = gm.catchUpSide(); return I18n.side(gm, cu != null ? cu : gm.active().other()); }
+          public boolean catchUpPossible() {   // greyed out when there is nothing left to complete (Rolica playtest)
+            Side cu = gm.catchUpSide(); if (cu == null || !c.canAct(cu)) return false;
+            // a quick copy, not a replay of the game each time the menu opens
+            return gm.tryOn(java.util.Collections.singletonList(new Action(Action.Type.OVERRIDE, cu.name(), "CATCHUP", "?"))).catchingUp();
+          }
+          public void catchUp() { overrideWithReason("CATCHUP"); }
+        });
         // a game with secure dice: the dice service's record of it (every roll and draw, re-rolls highlighted)
         // a standing "skip First Strike" choice of a side this player plays: take it back
         for (Side s : Side.values()) if (c.canAct(s) && gm.firstStrikeSkipMode(s) > 0) {

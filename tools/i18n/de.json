@@ -4288,6 +4288,7 @@
  "ui.log.v4.failed": "Das _v4-Protokoll konnte nicht geschrieben werden: {0}",
  "ui.log.v4.written": "Protokoll für das CCN-v4-Modul geschrieben: {0}",
  "ui.log.v4.writtenEpic": "Protokoll für das CCN-Epic-v4-Modul geschrieben: {0}",
+ "ui.log.detach": "Das Schlachtprotokoll in ein eigenes Fenster holen (nach Belieben verschieben und vergrößern); dieselbe Schaltfläche oder das Schließen des Fensters bringt es zurück nach rechts.",
  "ui.tacWhy.cfrBaseline": "{0}: Nur eine Einheit auf deiner Grundlinie kann vorgerufen werden. {1} steht nicht auf deiner Grundlinie.",
  "ui.tacWhy.cfrLeader": "{0}: Ein Anführer ist keine Einheit. Nur eine Einheit kann vorgerufen werden.",
  "ui.tacWhy.cfrNoHex": "{0}: {1} kann nirgendwohin vorrücken. Es braucht ein leeres Feld ohne Gelände neben einem eigenen Anführer in seinem Abschnitt oder das Feld eines allein stehenden eigenen Anführers.",

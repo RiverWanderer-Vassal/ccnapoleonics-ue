@@ -4288,6 +4288,7 @@
  "ui.log.v4.failed": "Het _v4-log kon niet worden geschreven: {0}",
  "ui.log.v4.written": "Log voor de CCN v4-module geschreven: {0}",
  "ui.log.v4.writtenEpic": "Log voor de CCN Epic v4-module geschreven: {0}",
+ "ui.log.detach": "Haal het slaglogboek naar een eigen venster (verplaats en vergroot naar wens); dezelfde knop, of het venster sluiten, zet het terug rechts.",
  "ui.tacWhy.cfrBaseline": "{0}: alleen een eenheid op je basislijn kan naar voren worden geroepen. {1} staat niet op je basislijn.",
  "ui.tacWhy.cfrLeader": "{0}: een aanvoerder is geen eenheid. Alleen een eenheid kan naar voren worden geroepen.",
  "ui.tacWhy.cfrNoHex": "{0}: {1} kan nergens heen naar voren. Er is een lege hex zonder terrein naast een eigen aanvoerder in zijn sectie nodig, of de hex van een eigen aanvoerder alleen.",

@@ -4288,6 +4288,7 @@
  "ui.log.v4.failed": "No se pudo escribir el registro _v4: {0}",
  "ui.log.v4.written": "Registro para el módulo CCN v4 escrito: {0}",
  "ui.log.v4.writtenEpic": "Registro para el módulo CCN Epic v4 escrito: {0}",
+ "ui.log.detach": "Saca el registro de batalla a una ventana propia (muévela y cambia su tamaño como quieras); el mismo botón, o cerrar la ventana, lo devuelve a la derecha.",
  "ui.tacWhy.cfrBaseline": "{0}: solo se puede llamar al frente a una unidad de su línea de base. {1} no está en su línea de base.",
  "ui.tacWhy.cfrLeader": "{0}: un Líder no es una unidad. Solo se puede llamar al frente a una unidad.",
  "ui.tacWhy.cfrNoHex": "{0}: {1} no tiene adónde avanzar. Necesita un hexágono vacío sin terreno junto a un Líder propio en su sección, o el hexágono de un Líder propio solo.",

@@ -4288,6 +4288,7 @@
  "ui.log.v4.failed": "Nie udało się zapisać dziennika _v4: {0}",
  "ui.log.v4.written": "Zapisano dziennik dla modułu CCN v4: {0}",
  "ui.log.v4.writtenEpic": "Zapisano dziennik dla modułu CCN Epic v4: {0}",
+ "ui.log.detach": "Przenieś dziennik bitwy do osobnego okna (przesuń i zmień rozmiar wedle uznania); ten sam przycisk lub zamknięcie okna przywraca go na prawo.",
  "ui.tacWhy.cfrBaseline": "{0}: wezwać naprzód można tylko jednostkę z twojej linii bazowej. {1} nie stoi na twojej linii bazowej.",
  "ui.tacWhy.cfrLeader": "{0}: Dowódca nie jest jednostką. Wezwać naprzód można tylko jednostkę.",
  "ui.tacWhy.cfrNoHex": "{0}: {1} nie ma dokąd ruszyć naprzód. Potrzebny jest pusty heks bez terenu obok własnego dowódcy w jej sekcji albo heks samotnego własnego dowódcy.",

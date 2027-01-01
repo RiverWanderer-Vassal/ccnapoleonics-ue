@@ -211,6 +211,8 @@ public final class ViewOptions {
    *  the full details. The full build only (the 12 Days build keeps its three-way choice). TOOLTIPS then holds the
    *  setting and HOVER_MINIMAL is always on. Set by the module at start-up, with the saver that keeps the preference. */
   public static boolean unitSummary;
+  /** The full build (core v0.225.0 shared controls: the battle log's own window); false in 12 Days. */
+  public static boolean logWindow;
   public static java.util.function.Consumer<Boolean> summarySaver;
   /** Sets Unit summary on hover from the Display menu, a key or a lesson, and saves it. */
   public static void setUnitSummary(boolean on) { ccue.ui.UnitDetails.setSummary(on); setQuiet(Opt.TOOLTIPS, on); setQuiet(Opt.HOVER_MINIMAL, true); if (summarySaver != null) summarySaver.accept(on); }

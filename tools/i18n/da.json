@@ -4288,6 +4288,7 @@
  "ui.log.v4.failed": "_v4-loggen kunne ikke skrives: {0}",
  "ui.log.v4.written": "Log til CCN v4-modulet skrevet: {0}",
  "ui.log.v4.writtenEpic": "Log til CCN Epic v4-modulet skrevet: {0}",
+ "ui.log.detach": "Tag slagloggen ud i sit eget vindue (flyt og tilpas det, som du vil); den samme knap, eller at lukke vinduet, sætter den tilbage til højre.",
  "ui.tacWhy.cfrBaseline": "{0}: kun en enhed på din baglinje kan kaldes frem. {1} står ikke på din baglinje.",
  "ui.tacWhy.cfrLeader": "{0}: en leder er ikke en enhed. Kun en enhed kan kaldes frem.",
  "ui.tacWhy.cfrNoHex": "{0}: {1} har intet sted at rykke frem til. Den skal bruge et tomt felt uden terræn ved siden af en venlig leder i sin sektion, eller en enlig venlig leders felt.",

@@ -4288,6 +4288,7 @@
  "ui.log.v4.failed": "The _v4 log could not be written: {0}",
  "ui.log.v4.written": "Log for the CCN v4 module written: {0}",
  "ui.log.v4.writtenEpic": "Log for the CCN Epic v4 module written: {0}",
+ "ui.log.detach": "Take the battle log out into a window of its own (move and size it as you like); the same button, or closing the window, puts it back on the right.",
  "ui.tacWhy.cfrBaseline": "{0}: only a unit on your baseline can be called forward. {1} is not on your baseline.",
  "ui.tacWhy.cfrLeader": "{0}: a Leader is not a unit. Only a unit can be called forward.",
  "ui.tacWhy.cfrNoHex": "{0}: {1} has nowhere to come forward to. It needs an empty hex with no terrain next to a friendly Leader in its section, or a lone friendly Leader's hex.",
