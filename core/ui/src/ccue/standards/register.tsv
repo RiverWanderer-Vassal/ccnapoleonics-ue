@@ -136,3 +136,4 @@ vassal.oneDoor	S12. One door to Vassal's internals: no reflection into Vassal ou
 words.quitModule	Player text says "Quit the module", never "quit Vassal" (Mark, 22 Dec 2026; core ModuleReplaced.WORDS)	no-text	(?i)\bquit Vassal\b	v0.226.0
 settings.order	Settings tabs in the standard order: Game Display, Game Manual, Game Setup, Game System (core SettingsOrder.open before any setting)	code	SettingsOrder\.open\(	v0.226.0
 settings.sharedTabs	A setting several games share sits on the same tab in every game (core SettingsTabs.SHARED)	screen	Open Settings: Only ask when I hold a reaction card on Game Setup; Start at the scenario browser on Game System; Click-o-Matic on Game Manual	v0.226.0
+cards.takeBack	With Touch move off, Back takes back a Command card play (card back in hand) unless it drew, rolled or showed hidden cards	screen	Open hands, Touch move off: play a Command card, press Back: the card is back in the hand, the turn at its card play	v0.234.0
