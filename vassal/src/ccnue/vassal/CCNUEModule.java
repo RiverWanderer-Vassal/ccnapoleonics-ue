@@ -859,7 +859,17 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // chooser asks; Game Display; Game System, set once (the logs folder, portraits, restore the defaults). Sub-options
     // hang under their parent, indented with a branch mark and greyed out while the parent does not call for them.
     if (!v5Look()) uiTab = new ArrayList<>();   // the display tab in groups, laid out once all are made (flushUiTab)
-    final String[] names = new String[3]; final VASSAL.configure.StringEnumConfigurer hc;
+    ViewOptions.unitSummary = !alpha();   // core v0.224.0 Unit summary on hover (Mark, 1 Jan 2027); 12 Days keeps its choice
+    if (ViewOptions.unitSummary) {   // one setting, on by default, a new name so no older choice is read; Shift always works
+      final VASSAL.configure.BooleanConfigurer us = new VASSAL.configure.BooleanConfigurer("ccnue." + ccue.ui.UnitDetails.SUMMARY_PREF, I18n.t("ui.unitDetails.summary"), true);
+      opt(gm, UI_TAB, us, Boolean.TRUE);
+      if (us.getControls() instanceof javax.swing.JComponent) ((javax.swing.JComponent) us.getControls()).setToolTipText(I18n.t("ui.unitDetails.summaryTip"));
+      Runnable apply = () -> { boolean on = !Boolean.FALSE.equals(us.getValue()); ccue.ui.UnitDetails.setSummary(on);
+        ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, on); ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, true); };
+      apply.run(); prefsApply.add(apply); us.addPropertyChangeListener(e -> apply.run());
+      ViewOptions.summarySaver = on -> { us.setValue(on); savePrefs(); };
+      LessonWindow.hoverKeeper = m -> { us.setValue(!"NONE".equals(m)); savePrefs(); };
+    } else { final String[] names = new String[3]; final VASSAL.configure.StringEnumConfigurer hc;
     { // Unit details (core UnitDetails; Mark, 31 Dec 2026, "Build as shown"): With Shift key (default), On hover, Off.
       // The same stored choice as the old Hover pieces (Mark, 4 Nov 2026: Full, Summary, None in place of two ticks):
       // With Shift key is the old Summary label plus the full details while Shift is held; On hover the old Full; Off None.
@@ -884,7 +894,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       apply.run(); prefsApply.add(apply); hc.addPropertyChangeListener(e -> apply.run());
       // a lesson's hover choice (LessonWindow, "keep: HOVER_PIECES"; Mark, 22 Dec 2026): kept for every game
       LessonWindow.hoverKeeper = m -> { int i = Arrays.asList("SUMMARY", "FULL", "NONE").indexOf(m); if (i >= 0) { hc.setValue(names[i]); savePrefs(); } };
-    }
+    } }
     VASSAL.configure.StringEnumConfigurer piecesCfg = null; String[] piecesNames = null;
     final java.util.EnumMap<ViewOptions.Opt, VASSAL.configure.BooleanConfigurer> subCfgs = new java.util.EnumMap<>(ViewOptions.Opt.class);
     for (ViewOptions.Opt o : ViewOptions.Opt.values()) {   // the display ticks (the game's own are placed below)

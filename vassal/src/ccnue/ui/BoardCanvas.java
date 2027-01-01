@@ -2727,7 +2727,7 @@ public final class BoardCanvas extends JComponent {
 
   /** The terrain tile shown beside the hover card's terrain table (Mark, 4 Nov 2026), or null for open ground. */
   BufferedImage hoverTile(Hex h) {
-    Game gm = g(); if (gm == null || h == null || !ViewOptions.on(Opt.TOOLTIPS)) return null;
+    Game gm = g(); if (gm == null || h == null || !(ViewOptions.on(Opt.TOOLTIPS) || ViewOptions.unitSummary)) return null;
     Terrain t = gm.board.tile(h);
     String f = tileFor(t);
     if (f == null && watery(t)) f = t == Terrain.FORD ? "tile_RiverFord.png" : t == Terrain.BRIDGE ? "tile_RiverBridge.png" : "tile_River.png";
@@ -6366,9 +6366,11 @@ public final class BoardCanvas extends JComponent {
     boolean shiftFull = ViewOptions.on(Opt.HOVER_MINIMAL) && ccue.ui.UnitDetails.shiftHeld();   // Unit details: Shift held, the full details
     if (!shiftFull && (ViewOptions.on(Opt.HOVER_MINIMAL) || !ViewOptions.on(Opt.TOOLTIPS))) {   // playtest 3 Nov 2026: just nationality, unit type and strength
       if (u == null && l == null) return;
+      if (ViewOptions.unitSummary && !ccue.ui.UnitDetails.summary()) return;   // Unit summary on hover off: only Shift shows anything
       StringBuilder sb = new StringBuilder("<html>");
       if (u != null) sb.append("<b>").append(summaryName(gm, u)).append("</b> &nbsp;").append(I18n.t("ui.board.hover.minBlocks", u.blocks));   // name and blocks on one line
       if (l != null) sb.append(u != null ? "<br>" : "<b>").append(I18n.piece(gm, l)).append(u != null ? "" : "</b>");
+      if (ViewOptions.unitSummary && ccue.ui.UnitDetails.hint()) sb.append("<br><span style='color:#8a7f66'><small>").append(I18n.t("ui.unitDetails.hint")).append("</small></span>");   // until Shift is found (core)
       JLabel lab = new JLabel(sb.append("</html>").toString());
       lab.setOpaque(true); lab.setBackground(new Color(0xf6f0dc));
       lab.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(sideColor((u != null ? u : l).side), 2), BorderFactory.createEmptyBorder(3, 6, 3, 6)));
@@ -6387,6 +6389,7 @@ public final class BoardCanvas extends JComponent {
       Point2D c = centre(hover), at = toScreen(c.getX(), c.getY()); Point us = new Point((int) Math.round(at.getX()), (int) Math.round(at.getY()));
       SwingUtilities.convertPointToScreen(us, this);
       Point place = ccue.ui.UnitDetails.place(card.getPreferredSize(), us, R * scaleAt(c), win.getBounds());
+      if (shiftFull) ccue.ui.UnitDetails.shownFull();   // counts toward the label's Shift hint going (core v0.224.0)
       Magnifier.show(this, (shiftFull ? "shift" : "") + hover, card, place);
       return;
     }

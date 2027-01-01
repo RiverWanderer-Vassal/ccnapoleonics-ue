@@ -207,6 +207,13 @@ public final class ViewOptions {
    *  (both Napoleonics' v5 counters), Labels; the full build's new look only (not the 12 Days build, nor the classic looks,
    *  which keep their own lists). Set by the module at start-up. */
   public static boolean fiveChoices;
+  /** Core Unit summary on hover (v0.224.0; Mark, 1 Jan 2027): one on/off setting for the small label, Shift always gives
+   *  the full details. The full build only (the 12 Days build keeps its three-way choice). TOOLTIPS then holds the
+   *  setting and HOVER_MINIMAL is always on. Set by the module at start-up, with the saver that keeps the preference. */
+  public static boolean unitSummary;
+  public static java.util.function.Consumer<Boolean> summarySaver;
+  /** Sets Unit summary on hover from the Display menu, a key or a lesson, and saves it. */
+  public static void setUnitSummary(boolean on) { ccue.ui.UnitDetails.setSummary(on); setQuiet(Opt.TOOLTIPS, on); setQuiet(Opt.HOVER_MINIMAL, true); if (summarySaver != null) summarySaver.accept(on); }
   public static final String[] PIECES_CORE = { "BLOCKS", "FIGURES", "ONE_NUMBER", "ONE_ICONS", "LABELS" };
   /** A Pieces choice's detail, for its hover (core "Pieces choices"), or null. */
   public static String pieceTip(String mode) { return fiveChoices ? I18n.t("ui.pieces.tip." + mode) : null; }

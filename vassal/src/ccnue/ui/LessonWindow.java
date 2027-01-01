@@ -38,6 +38,7 @@ public final class LessonWindow implements Controller {
   static final String[] HOVER = { "FULL", "SUMMARY", "NONE" };
   final JRadioButton[] hoverChoice = new JRadioButton[3];
   final JPanel hoverBox = new JPanel();
+  final JCheckBox summaryTick = new JCheckBox();   // core v0.224.0 (the full build)
   boolean hoverStep;
   /** Keeps the hover choice (FULL, SUMMARY or NONE) for every game: set by the module. */
   public static Consumer<String> hoverKeeper;
@@ -118,7 +119,12 @@ public final class LessonWindow implements Controller {
         if (panel != null) panel.refresh();
       });
     }
-    hoverBox.add(hoverChoice[1]); hoverBox.add(hoverChoice[0]); hoverBox.add(hoverChoice[2]);   // With Shift key first
+    if (ViewOptions.unitSummary) {   // core v0.224.0: one tick, Unit summary on hover (the full build)
+      hoverHead.setText(I18n.t("ui.unitDetails.summary")); hoverHead.setToolTipText(ccue.ui.Tip.wrap(I18n.t("ui.unitDetails.summaryTip")));
+      summaryTick.setOpaque(false); summaryTick.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13)); summaryTick.setText(I18n.t("ui.unitDetails.summary"));
+      summaryTick.addActionListener(e -> { if (hoverKeeper != null) hoverKeeper.accept(summaryTick.isSelected() ? "SUMMARY" : "NONE"); else ViewOptions.setUnitSummary(summaryTick.isSelected()); if (panel != null) panel.refresh(); });
+      hoverHead.setVisible(false); hoverBox.add(summaryTick);
+    } else { hoverBox.add(hoverChoice[1]); hoverBox.add(hoverChoice[0]); hoverBox.add(hoverChoice[2]); }   // With Shift key first
     hoverBox.setMaximumSize(new Dimension(Integer.MAX_VALUE, hoverBox.getPreferredSize().height));
     buttons.add(hoverBox); buttons.add(Box.createVerticalStrut(6));
     keepBox.addActionListener(e -> {
@@ -386,7 +392,7 @@ public final class LessonWindow implements Controller {
       }
       if (panel != null) panel.lessonSpec = st.light;
       keepOpt = null; hoverStep = "HOVER_PIECES".equals(st.keep.trim());
-      if (hoverStep) hoverChoice[hoverNow()].setSelected(true);
+      if (hoverStep) { if (ViewOptions.unitSummary) summaryTick.setSelected(ccue.ui.UnitDetails.summary()); else hoverChoice[hoverNow()].setSelected(true); }
       hoverBox.setVisible(hoverStep);
       if (!st.keep.isEmpty() && !hoverStep) try { keepOpt = ViewOptions.Opt.valueOf(st.keep.trim()); } catch (IllegalArgumentException ignored) { }
       if (keepOpt != null) { keepBox.setText("<html><body style='width:215px'>" + I18n.t("ui.opt." + keepOpt.name()) + "</body></html>"); keepBox.setMaximumSize(new Dimension(Integer.MAX_VALUE, keepBox.getPreferredSize().height)); keepBox.setSelected(ViewOptions.on(keepOpt)); }

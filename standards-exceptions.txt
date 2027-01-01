@@ -1,0 +1,1 @@
+unitDetails.noSetting | The 12 Days build (alpha) keeps its three-way Unit details choice; the full build has only Unit summary on hover (ViewOptions.unitSummary = !alpha()) | Mark, 31 Dec 2026 18:54: leave 12 days alone

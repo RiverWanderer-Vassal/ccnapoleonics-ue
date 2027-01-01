@@ -643,6 +643,13 @@ public final class GamePanel extends JPanel {
           continue;
         }
         if (o == ViewOptions.Opt.TABLE_PACE) continue;   // (in Dice counts above)
+        if (o == ViewOptions.Opt.TOOLTIPS && ViewOptions.unitSummary) {   // core v0.224.0: Unit summary on hover, on/off
+          JCheckBoxMenuItem it = new JCheckBoxMenuItem(I18n.t("ui.unitDetails.summary"), ccue.ui.UnitDetails.summary());
+          it.setToolTipText(Tip.wrap(I18n.t("ui.unitDetails.summaryTip")));
+          it.addActionListener(ev -> { ViewOptions.setUnitSummary(it.isSelected()); repaint(); });
+          m.add(it); m.addSeparator();
+          continue;
+        }
         if (o == ViewOptions.Opt.SOUND || o == ViewOptions.Opt.TOOLTIPS) {   // one choice of three each, in place of two ticks
           // that could contradict each other (Mark, 14 Dec 2026), as in Preferences
           boolean snd = o == ViewOptions.Opt.SOUND;
@@ -3093,6 +3100,10 @@ public final class GamePanel extends JPanel {
   void battlefieldKey() { if (!BattlefieldWindow.allowed()) return; Window w = SwingUtilities.getWindowAncestor(this); if (BattlefieldWindow.isOpen()) BattlefieldWindow.swap(w); else battleWin.toggle(); }
   /** F9 in the v4 profile (v4's in-game player aid scope): the hover aid full, then name and strength only, then off. */
   void hoverAidKey() {
+    if (ViewOptions.unitSummary) {   // core v0.224.0: the summary on or off (Shift always gives the full details)
+      boolean on = !ccue.ui.UnitDetails.summary(); ViewOptions.setUnitSummary(on);
+      note(I18n.t(on ? "ui.v4keys.hoverMin" : "ui.v4keys.hoverOff")); board.repaint(); return;
+    }
     ccue.ui.HoverLevel h = ccue.ui.HoverLevel.of(ViewOptions.on(ViewOptions.Opt.TOOLTIPS), ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL)).next();   // core HoverLevel: Full, Summary, None
     ViewOptions.setQuiet(ViewOptions.Opt.HOVER_MINIMAL, h.summary()); ViewOptions.setQuiet(ViewOptions.Opt.TOOLTIPS, h.full());
     note(I18n.t(h == ccue.ui.HoverLevel.SUMMARY ? "ui.v4keys.hoverMin" : h == ccue.ui.HoverLevel.NONE ? "ui.v4keys.hoverOff" : "ui.v4keys.hoverFull"));
