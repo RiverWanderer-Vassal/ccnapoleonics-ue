@@ -6,6 +6,16 @@ Next build - Offer a battle to v4 players
   arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
   remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
 
+0.1.523.2 (2 Jan 2027) - 12 Days update: converted v4 and v5.1 games keep the right Victory Banner count
+- Built on 0.1.523.1 with one more fix only (the 12 Days alpha).
+- Tools > Convert a v4 or v5.1 game: in an Epic battle the banners the old game's track showed already held the temporary
+  objective banners a side had, and they were counted a second time (EPIC15 showed 2 banners for 1). Now they are counted
+  once. Games already converted play on as they were.
+- Engine tests brought up to date with how new games play (sections given with the card in Epic, a lone square ordered
+  for the player): no change to the game.
+- Games started in 0.1.523.2 need 0.1.523.2 to play. Games saved in 0.1.523 or 0.1.523.1 play on as before, and your
+  12 Days progress carries over.
+
 0.1.523.1 (1 Jan 2027) - 12 Days update: square flags against cavalry; cards that name a kind of unit; Bernabotte's Hasty Square
 - Built on 0.1.523 with three fixes only (the 12 Days alpha).
 - Infantry in square against cavalry (new games): every flag the square rolls against adjacent cavalry is a bounce flag,

@@ -244,15 +244,25 @@ public class Fix1111Test {
       List<Card> hand = g.hands.get(Side.BOTTOM);
       hand.remove(Card.FIRE_AND_HOLD); hand.set(0, Card.FIRE_AND_HOLD);
       g.rack.remove(Card.COUNTER_ATTACK); g.rack.set(0, Card.COUNTER_ATTACK);
-      g.apply(new Action(Action.Type.PLAY_CARD, "FIRE_AND_HOLD"));
-      check(g.decision().kind == Decision.Kind.CHOOSE_CARD, "EPIC01: the Courier Rack card is chosen next (" + g.decision() + ")");
-      g.apply(new Action(Action.Type.CHOOSE_CARD, "COUNTER_ATTACK"));
-      Decision d = g.decision();
-      check(d.kind == Decision.Kind.ORDER_SECTION, "EPIC01: Fire and Hold's section is asked (" + d + ")");
-      g.apply(new Action(Action.Type.ORDER_SECTION, "CENTER"));
-      d = g.decision();
-      check(d.kind == Decision.Kind.ORDER_SECTION && d.options.contains("LEFT"), "EPIC01: the Counter-attack's section is asked, Left offered (" + d + ")");
-      g.apply(new Action(Action.Type.ORDER_SECTION, "LEFT"));
+      Decision d;
+      if (Epic.onePass(g)) {   // new games (EPIC_ONEPASS, Mark 17 Dec 2026): each card's section is given as it is played
+        check(Epic.sectionChoices(g, Card.FIRE_AND_HOLD).contains(Flank.CENTER), "EPIC01: Fire and Hold may be played in the Center");
+        g.apply(new Action(Action.Type.PLAY_CARD, "FIRE_AND_HOLD", "SEC:CENTER"));
+        check(g.decision().kind == Decision.Kind.CHOOSE_CARD, "EPIC01: the Courier Rack card is chosen next (" + g.decision() + ")");
+        g.apply(new Action(Action.Type.CHOOSE_CARD, "COUNTER_ATTACK", "SEC:LEFT"));
+        check(g.decision().kind != Decision.Kind.ORDER_SECTION, "EPIC01: no section asked afterwards (" + g.decision() + ")");
+        check(g.epicSec != null && g.epicSec[0] == Flank.CENTER && g.epicSec[1] == Flank.LEFT, "EPIC01: Fire and Hold in the Center, the Counter-attack in the Left (" + Arrays.toString(g.epicSec) + ")");
+      } else {
+        g.apply(new Action(Action.Type.PLAY_CARD, "FIRE_AND_HOLD"));
+        check(g.decision().kind == Decision.Kind.CHOOSE_CARD, "EPIC01: the Courier Rack card is chosen next (" + g.decision() + ")");
+        g.apply(new Action(Action.Type.CHOOSE_CARD, "COUNTER_ATTACK"));
+        d = g.decision();
+        check(d.kind == Decision.Kind.ORDER_SECTION, "EPIC01: Fire and Hold's section is asked (" + d + ")");
+        g.apply(new Action(Action.Type.ORDER_SECTION, "CENTER"));
+        d = g.decision();
+        check(d.kind == Decision.Kind.ORDER_SECTION && d.options.contains("LEFT"), "EPIC01: the Counter-attack's section is asked, Left offered (" + d + ")");
+        g.apply(new Action(Action.Type.ORDER_SECTION, "LEFT"));
+      }
       // Fire and Hold is ordered first: finish its orders to reach the Counter-attack
       for (int i = 0; i < 40 && g.epicIdx == 0; i++) {
         d = g.decision();

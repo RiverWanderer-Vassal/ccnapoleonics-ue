@@ -79,6 +79,7 @@ final class Versions {
     OPTION.put("FEWEST_IGNORE", "0.1.523"); // short retreat: the fewest free flags that save blocks, then as far as is free (Mark, 29 Dec 2026)
     OPTION.put("BOUNCE_ALWAYS", "0.1.523.1"); // a square's flags against cavalry are bounce flags also when it attacks or battles back (#390)
     OPTION.put("TYPE_SECTIONS", "0.1.523.1"); // a card naming a kind of unit needs a section with some; none at all orders 1 unit (#391)
+    OPTION.put("CONVERT_TOTAL", "0.1.523.2"); // a converted v4 position: its banner count already holds the temporary objective banners (#436)
     OPTION.put("HTL_NEEDED", "0.1.156"); // Hold the Line Leader offered only when it would save a flag
     OPTION.put("SQ_1115", "0.1.153");    // leaving square in the movement phase    // Take Command: an order taken back goes to the Leader
     OVERRIDE.put("MANUAL", "0.1.146");   // Manual mode (#282)
