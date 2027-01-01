@@ -1233,6 +1233,9 @@ public final class HeuristicBot {
       }
       if (o.contains("FIRST_STRIKE")) { reason = "plays First Strike"; return new Action(Action.Type.RESPOND, "FIRST_STRIKE"); }
       for (String x : o) if (x.startsWith("TAC:") || x.startsWith("LOH:")) {
+        // Hasty Square only squares the unit: not when squaring was just judged not worth it (overnight review, 1 Jan 2027:
+        // an Austrian Line Infantry unit, whose square is a free Battalion Mass, stayed in line and then took Hasty Square)
+        if (x.startsWith("TAC:HASTY_SQUARE") && o.contains("SQUARE")) continue;
         // Leader Orders a Fall Back gives up the hex and the battle back for fewer hits: only for a unit that would likely
         // not survive standing (Rolica playtest, 16 Nov 2026, cc-ue-issues #16: a 4-block line in a forest fell back)
         if (reactions && x.startsWith("TAC:LEADER_ORDERS_FALL_BACK")) {

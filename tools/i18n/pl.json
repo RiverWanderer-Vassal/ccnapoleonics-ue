@@ -3093,7 +3093,7 @@
  "ui.report.openIssue": "Otwórz zgłoszenie",
  "ui.report.sendKept": "Nie udało się wysłać zgłoszenia ({0}). Jego pliki zachowano w: {1}. Naciśnij Spróbuj ponownie, gdy znów będziesz online.",
  "ui.report.retry": "Spróbuj ponownie",
- "ui.report.tooBigRelay": "{0} przekracza rozmiar przyjmowany przez usługę zgłoszeń ({1} MB), więc pominięto ten plik.",
+ "ui.report.tooBigRelay": "{0} jest większy, niż może zmieścić raport ({1} MB), więc został pominięty.",
  "ui.report.noRelay": "Ten moduł nie może jeszcze wysyłać zgłoszeń.",
  "ui.box.base": "Gra podstawowa",
  "ui.box.head": "Commands & Colors: Napoleonics od GMT Games. Kliknij pudełko, aby otworzyć jego stronę w GMT.",

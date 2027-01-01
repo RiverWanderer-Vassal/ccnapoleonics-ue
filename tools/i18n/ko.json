@@ -3093,7 +3093,7 @@
  "ui.report.openIssue": "이슈 열기",
  "ui.report.sendKept": "보고서를 보낼 수 없었습니다({0}). 파일은 {1}에 보관되어 있습니다. 다시 온라인이 되면 ‘다시 시도’를 누르십시오.",
  "ui.report.retry": "다시 시도",
- "ui.report.tooBigRelay": "{0}은(는) 보고 서비스가 받는 크기({1} MB)보다 커서 제외되었습니다.",
+ "ui.report.tooBigRelay": "{0}은(는) 보고서가 담을 수 있는 크기({1} MB)보다 커서 제외되었습니다.",
  "ui.report.noRelay": "이 모듈은 아직 보고서를 보낼 수 없습니다.",
  "ui.box.base": "기본 게임",
  "ui.box.head": "GMT Games의 Commands & Colors: Napoleonics. 상자를 클릭하면 GMT의 해당 페이지가 열립니다.",

@@ -133,7 +133,7 @@ public class BotRulesSoak {
       (p.isLeader() ? leaders : units).merge(p.hex, 1, Integer::sum);
       if (!p.isLeader() && g.impassable(p.hex, p) && !Game.isGarrison(p)) find("impassable", id + ": " + p + " on impassable ground after " + x.core());
       if (!p.isLeader() && p.battled && !p.ordered && p.side == g.active()) find("battledUnordered", id + ": " + p + " battled without an order after " + x.core());
-      if (g.option(Game.FIX_1111) && p.inSquare() && NationalRules.battalionMass(g, p) && !(p.squareSlot >= 100 && p.squareSlot < 200)) find("battalionMass", id + ": " + p + " squared with a card");
+      if (g.option(Game.FIX_1111) && p.inSquare() && NationalRules.battalionMass(g, p) && !(p.squareSlot >= 100)) find("battalionMass", id + ": " + p + " squared with a card");   // (slot 100-199: a Battalion Mass counter; 200+: a spare marker, Hasty Square: no card either way)
     }
     for (Map.Entry<Hex, Integer> e : units.entrySet()) if (e.getValue() > 1) find("stacked", id + ": " + e.getValue() + " units on " + e.getKey() + " after " + x.core());
     for (Map.Entry<Hex, Integer> e : leaders.entrySet()) if (e.getValue() > 1) find("leadersStacked", id + ": " + e.getValue() + " Leaders on " + e.getKey() + " after " + x.core());

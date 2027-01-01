@@ -3093,7 +3093,7 @@
  "ui.report.openIssue": "イシューを開く",
  "ui.report.sendKept": "報告を送信できませんでした（{0}）。ファイルは {1} に保存されています。オンラインに戻ったら「もう一度」を押してください。",
  "ui.report.retry": "もう一度",
- "ui.report.tooBigRelay": "{0} は報告サービスの上限（{1} MB）を超えているため、除外されました。",
+ "ui.report.tooBigRelay": "{0} はレポートで送れる大きさ({1} MB)を超えているため、除外しました。",
  "ui.report.noRelay": "このモジュールはまだ報告を送信できません。",
  "ui.box.base": "基本ゲーム",
  "ui.box.head": "GMT Games の Commands & Colors: Napoleonics。箱をクリックすると GMT のページが開きます。",

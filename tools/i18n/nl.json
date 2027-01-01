@@ -3093,7 +3093,7 @@
  "ui.report.openIssue": "Issue openen",
  "ui.report.sendKept": "De melding kon niet worden verstuurd ({0}). De bestanden zijn bewaard in {1}. Druk op Opnieuw proberen zodra je weer online bent.",
  "ui.report.retry": "Opnieuw proberen",
- "ui.report.tooBigRelay": "{0} is groter dan de meldingsdienst aanneemt ({1} MB) en is daarom weggelaten.",
+ "ui.report.tooBigRelay": "{0} is groter dan een rapport kan meenemen ({1} MB), dus het is weggelaten.",
  "ui.report.noRelay": "Deze module kan nog geen meldingen versturen.",
  "ui.box.base": "Basisspel",
  "ui.box.head": "Commands & Colors: Napoleonics van GMT Games. Klik op een doos om de pagina bij GMT te openen.",

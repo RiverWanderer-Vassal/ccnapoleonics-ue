@@ -3093,7 +3093,7 @@
  "ui.report.openIssue": "Åbn issuet",
  "ui.report.sendKept": "Rapporten kunne ikke sendes ({0}). Dens filer er gemt i {1}. Tryk på Prøv igen, når du er online igen.",
  "ui.report.retry": "Prøv igen",
- "ui.report.tooBigRelay": "{0} er større, end rapporttjenesten tager imod ({1} MB), så den er udeladt.",
+ "ui.report.tooBigRelay": "{0} er større, end en rapport kan bære ({1} MB), så den blev udeladt.",
  "ui.report.noRelay": "Dette modul kan endnu ikke sende rapporter.",
  "ui.box.base": "Grundspil",
  "ui.box.head": "Commands & Colors: Napoleonics fra GMT Games. Klik på en æske for at åbne dens side hos GMT.",
