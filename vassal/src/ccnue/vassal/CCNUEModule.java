@@ -821,6 +821,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ccnue.ui.GamePanel.v4Profile = STYLE == 0; ScenarioBrowser.defaultConfirmLight = STYLE == 0;
     PREFS_TAB = I18n.t("ui.prefs.tabGame"); UI_TAB = I18n.t("ui.prefs.tabUi"); SYSTEM_TAB = I18n.t("ui.prefs.tabSystem");
     GameModule gm = GameModule.getGameModule();
+    ccue.vassal.SettingsOrder.open(gm.getPrefs(), I18n::t);   // the four Settings tabs in core's order before any setting (v0.226.0)
     gm.addCommandEncoder(this);
     gm.getGameState().addGameComponent(this);
     // the art in art/ and the sounds in sounds/, never images/: Vassal slices every picture in images/ into tiles on a

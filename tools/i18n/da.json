@@ -543,7 +543,7 @@
  "ui.bug.copy": "Kopiér detaljer",
  "ui.bug.close": "Luk",
  "ui.bug.attachLog": "Vedhæft venligst spilloggen: {0}",
- "ui.bug.moduleReplaced": "Modulfilen blev erstattet, mens Vassal havde den åben (en ny version blev installeret), så dele af spillet kan ikke længere indlæses, og regler kan blive sprunget over. Gem, afslut Vassal og start det igen; din spillog genåbner spillet.",
+ "ui.bug.moduleReplaced": "Modulfilen blev erstattet, mens Vassal havde den åben (en ny version blev installeret), så dele af spillet kan ikke længere indlæses, og regler kan blive sprunget over. Gem, afslut modulet og åbn det igen; din spillog genåbner spillet.",
  "ui.bug.autoWhat": "Modulet stødte på en fejl og har selv rapporteret den.",
  "ui.bug.autoReported": "Modulet stødte på en fejl og har selv rapporteret den: issue {0}, {1}. Spil videre, eller fortryd det sidste trin, hvis noget ser forkert ud.",
  "ui.browser.edition": "Udgave:",
