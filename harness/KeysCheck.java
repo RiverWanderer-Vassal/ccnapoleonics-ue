@@ -46,7 +46,7 @@ public final class KeysCheck {
     SwingUtilities.invokeAndWait(() -> { if (BattlefieldWindow.isOpen()) p[0].battleWin.toggle(); }); Thread.sleep(500); focusChat(chat[0]);
     press(KeyEvent.VK_ESCAPE); Thread.sleep(500); check("Esc the hand in its own window", p[0].handWin.isOpen());
     // from the hand's window
-    { Point[] at = new Point[1]; SwingUtilities.invokeAndWait(() -> { JDialog d = p[0].handWin.win; Point q = d.getLocationOnScreen(); at[0] = new Point(q.x + d.getWidth() / 2, q.y + d.getHeight() - 12); });
+    { Point[] at = new Point[1]; SwingUtilities.invokeAndWait(() -> { Window d = p[0].handWin.win; Point q = d.getLocationOnScreen(); at[0] = new Point(q.x + d.getWidth() / 2, q.y + d.getHeight() - 12); });
       robot.mouseMove(at[0].x, at[0].y); robot.mousePress(java.awt.event.InputEvent.BUTTON1_DOWN_MASK); robot.mouseRelease(java.awt.event.InputEvent.BUTTON1_DOWN_MASK); robot.waitForIdle(); Thread.sleep(400); }
     System.out.println("active: " + KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow());
     t0 = p[0].board.terrainOnly; press(KeyEvent.VK_F7); check("F7 from the hand's window", p[0].board.terrainOnly != t0); press(KeyEvent.VK_F7);

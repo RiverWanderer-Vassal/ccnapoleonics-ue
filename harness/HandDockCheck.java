@@ -35,20 +35,33 @@ public final class HandDockCheck {
     SwingUtilities.invokeAndWait(() -> p.handWin.open());
     Thread.sleep(1000);
     check("the hand window is open", p.handWin.isOpen());
-    check("it follows Shift docking", p.handWin.docker != null);
+    check("the core hand window", p.handWin.core != null && p.handWin.core.isOpen() && p.handWin.win == p.handWin.core.window());
     Point[] gp = new Point[1]; SwingUtilities.invokeAndWait(() -> gp[0] = p.getLocationOnScreen());
     // a plain drag to the top edge: held there longer than the old 1.3 s, it stays a window
     shift(p, false);
     SwingUtilities.invokeAndWait(() -> p.handWin.win.setLocation(gp[0].x + 300, gp[0].y + 3));
     Thread.sleep(1800);
-    check("a plain drag to the edge never docks", p.handWin.isOpen() && p.dockHint == null);
+    check("a plain drag to the edge never docks", p.handWin.isOpen() && p.handWin.core.hint() == null);
     // with Shift: lit, then docked at rest
+    // Shift held (the test screen's pointer says it is up, so keep saying it is down)
+    Thread holder = new Thread(() -> { try { while (!Thread.interrupted()) { shift(p, true); Thread.sleep(20); } } catch (InterruptedException e) { } });
+    holder.setDaemon(true); holder.start();
     SwingUtilities.invokeAndWait(() -> { shift(p, true); p.handWin.win.setLocation(gp[0].x + 301, gp[0].y + 4); });
     Thread.sleep(150);
-    check("Shift: the band's zone lit", "BAND".equals(p.dockMode) && p.dockHint != null);
+    check("Shift: the band's zone lit", "BAND".equals(p.handWin.core.hintMode()) && p.handWin.core.hint() != null);
     Thread.sleep(800);
     check("Shift held at rest: docked above the battlefield", !p.handWin.isOpen() && "BAND".equals(ViewOptions.handLayout()));
-    shift(p, false);
+    holder.interrupt(); shift(p, false);
+    // out again, minimised (the Mac's yellow button, as the module sees it), and back from the button
+    SwingUtilities.invokeAndWait(() -> p.handWin.open());
+    Thread.sleep(600);
+    SwingUtilities.invokeAndWait(() -> { Window w = p.handWin.win; if (w instanceof JDialog) { w.dispatchEvent(new java.awt.event.WindowEvent(w, java.awt.event.WindowEvent.WINDOW_ICONIFIED)); }
+      else ((Frame) w).setExtendedState(Frame.ICONIFIED); });
+    Thread.sleep(300);
+    SwingUtilities.invokeAndWait(() -> p.handWin.open());
+    Thread.sleep(300);
+    check("the button brings a minimised window back", p.handWin.isOpen() && p.handWin.win.isShowing() && !ccue.ui.OwnWindow.minimised(p.handWin.win));
+    SwingUtilities.invokeAndWait(() -> p.handWin.close());
     // the button's tooltip says Shift
     check("tooltip names Shift", ccue.ui.HandDock.tip(I18n::t).contains("Shift"));
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");

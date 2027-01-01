@@ -25,15 +25,15 @@ public final class HandWindowFitCheck {
     Thread.sleep(1200);
     int[] fails = { 0 };
     SwingUtilities.invokeAndWait(() -> {
-      JDialog w = s[0].panel.handWin.win; GamePanel.HandBar b = s[0].panel.handWin.bar;
+      java.awt.Window w = s[0].panel.handWin.win; GamePanel.HandBar b = s[0].panel.handWin.bar;
       System.out.println("window " + before[0] + "x" + before[1] + " -> " + w.getWidth() + "x" + w.getHeight() + ", cards need " + b.winNeed + ", bar " + b.getWidth() + "x" + b.getHeight());
       int spareW = b.getWidth() - b.winNeed.width;
       if (spareW > 40 && w.getWidth() > 330) { fails[0]++; System.out.println("FAIL spare width " + spareW); }
       // every card still whole inside the window
       for (java.awt.Rectangle r : b.rects) if (r.x < 0 || r.getMaxX() > b.getWidth() || r.y < 0 || r.getMaxY() > b.getHeight()) { fails[0]++; System.out.println("FAIL card outside " + r); }
       System.out.println("cards " + b.rects.size());
-      if (a.length > 0) try { java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(w.getContentPane().getWidth(), w.getContentPane().getHeight(), java.awt.image.BufferedImage.TYPE_INT_RGB);
-        java.awt.Graphics2D gr = im.createGraphics(); w.getContentPane().printAll(gr); gr.dispose(); javax.imageio.ImageIO.write(im, "png", new java.io.File(a[0])); } catch (Exception e) { e.printStackTrace(); }
+      if (a.length > 0) try { java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(((RootPaneContainer) w).getContentPane().getWidth(), ((RootPaneContainer) w).getContentPane().getHeight(), java.awt.image.BufferedImage.TYPE_INT_RGB);
+        java.awt.Graphics2D gr = im.createGraphics(); ((RootPaneContainer) w).getContentPane().printAll(gr); gr.dispose(); javax.imageio.ImageIO.write(im, "png", new java.io.File(a[0])); } catch (Exception e) { e.printStackTrace(); }
     });
     // the size the player chose stays: closed and opened again, the window keeps it (#ccnue, Marc, 28 Dec 2026: his
     // detached hand window came back at its smallest size, as the fit had shrunk it and saved that over his own)
@@ -47,7 +47,7 @@ public final class HandWindowFitCheck {
       Thread.sleep(1200);
       int rd = round;
       SwingUtilities.invokeAndWait(() -> {
-        JDialog w = s[0].panel.handWin.win;
+        java.awt.Window w = s[0].panel.handWin.win;
         System.out.println("reopened (" + rd + "): " + w.getWidth() + "x" + w.getHeight() + ", chosen " + chosen[0] + "x" + chosen[1]);
         if (w.getWidth() != chosen[0] || w.getHeight() != chosen[1]) { fails[0]++; System.out.println("FAIL the player's size was not kept"); }
         s[0].panel.handWin.close();
