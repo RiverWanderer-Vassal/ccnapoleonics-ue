@@ -1985,7 +1985,7 @@ public final class ScenarioBrowser extends JPanel {
       @Override public boolean enabled(ccue.ui.MapButtons.Kind k) {   // greyed where a press would do nothing (Mark, 12 Nov 2026)
         boolean l = listShown();
         if (l) return k != MB.TERRAIN_ONLY && k != MB.SWAP && k != MB.TILT;
-        return k != MB.SAVE_LIST && !((k == MB.SWAP || k == MB.TILT) && view == 1) && !(k == MB.TILT && ViewOptions.heavyOff(ViewOptions.Opt.TILT));   // light graphics: no 3D view
+        return k != MB.SAVE_LIST && !((k == MB.SWAP || k == MB.TILT) && view == 1) && !(k == MB.TILT && ViewOptions.heavyOff(ViewOptions.Opt.TILT)) && !(k == MB.TILT && !ViewOptions.tiltView());   // light graphics: no 3D view
       }
       @Override public boolean on(ccue.ui.MapButtons.Kind k) {
         boolean l = listShown();

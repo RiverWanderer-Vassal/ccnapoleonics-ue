@@ -5180,5 +5180,6 @@
  "ui.manifest.OTHER": "Elders",
  "ui.terrainRule.playsAs": "Telt als {0}",
  "ui.terrainRule.playsAsChanged": "Telt als {0}, gewijzigd in deze slag",
- "ui.terrainRule.thisBattle": "In deze slag"
+ "ui.terrainRule.thisBattle": "In deze slag",
+ "ui.tilt.notThisView": "Het gekantelde bord is er alleen in de weergaven Blokken en Figuren. Eén blok en Labels worden altijd plat getoond."
 }

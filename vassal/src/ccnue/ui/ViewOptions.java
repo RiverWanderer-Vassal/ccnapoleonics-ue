@@ -208,6 +208,10 @@ public final class ViewOptions {
    *  (both Napoleonics' v5 counters), Labels; the full build's new look only (not the 12 Days build, nor the classic looks,
    *  which keep their own lists). Set by the module at start-up. */
   public static boolean fiveChoices;
+  /** Whether the chosen Pieces view has the tilted board (core PieceSizes.tiltFor; Mark, 1 Jan 2027, 11:34: the tilted
+   *  board "only applies to multiblock and figures"): One block and Labels are always flat. The 12 Days and 5.2 builds
+   *  (no five choices) keep theirs. */
+  public static boolean tiltView() { return !fiveChoices || ccue.ui.PieceSizes.tiltFor(pieces()); }
   /** Core Unit summary on hover (v0.224.0; Mark, 1 Jan 2027): one on/off setting for the small label, Shift always gives
    *  the full details. The full build only (the 12 Days build keeps its three-way choice). TOOLTIPS then holds the
    *  setting and HOVER_MINIMAL is always on. Set by the module at start-up, with the saver that keeps the preference. */

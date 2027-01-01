@@ -688,6 +688,7 @@ public final class GamePanel extends JPanel {
         JCheckBoxMenuItem it = new JCheckBoxMenuItem((parent != null || o == ViewOptions.Opt.FIGURE_BASES ? SUB : "") + o.text(), o == ViewOptions.Opt.LOG_POINTERS && !ViewOptions.chosen(o) ? !c.otherPlayerConnected() : ViewOptions.on(o)); /* log pointers until chosen: on for a game by email (Mark, 22 Nov 2026) */
         if (parent != null) it.setEnabled(ViewOptions.on(parent));   // a sub-option: only with its parent on (Mark, 14 Dec 2026)
         if (o == ViewOptions.Opt.FIGURE_BASES) it.setEnabled(ViewOptions.on(ViewOptions.Opt.FIGURES));   // figures only: greyed otherwise
+        if ((o == ViewOptions.Opt.TILT || parent == ViewOptions.Opt.TILT) && !ViewOptions.tiltView()) { it.setEnabled(false); it.setToolTipText(Tip.wrap(I18n.t("ui.tilt.notThisView"))); }   // Blocks and Figures only (core v0.232.0)
         if (ViewOptions.heavyOff(o) || parent != null && ViewOptions.heavyOff(parent)) {   // light graphics (Mark, 17 Dec 2026: "turn off and
           // grey out the option to switch it on"): off, greyed, the hover says why
           it.setEnabled(false); it.setToolTipText(Tip.wrap(ViewOptions.lightTip()));

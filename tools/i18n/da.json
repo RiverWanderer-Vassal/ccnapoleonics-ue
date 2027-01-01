@@ -5180,5 +5180,6 @@
  "ui.manifest.OTHER": "Andetsteds",
  "ui.terrainRule.playsAs": "Spilles som {0}",
  "ui.terrainRule.playsAsChanged": "Spilles som {0}, ændret i dette slag",
- "ui.terrainRule.thisBattle": "I dette slag"
+ "ui.terrainRule.thisBattle": "I dette slag",
+ "ui.tilt.notThisView": "Det skrå spillebræt findes kun i visningerne Klodser og Figurer. Én blok og Etiketter vises altid fladt."
 }

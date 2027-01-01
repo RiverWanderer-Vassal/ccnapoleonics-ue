@@ -5180,5 +5180,6 @@
  "ui.manifest.OTHER": "Gdzie indziej",
  "ui.terrainRule.playsAs": "Traktowany jako {0}",
  "ui.terrainRule.playsAsChanged": "Traktowany jako {0}, zmieniony w tej bitwie",
- "ui.terrainRule.thisBattle": "W tej bitwie"
+ "ui.terrainRule.thisBattle": "W tej bitwie",
+ "ui.tilt.notThisView": "Pochylona plansza jest tylko w widokach Klocki i Figurki. Jeden blok i Etykiety są zawsze pokazywane płasko."
 }
