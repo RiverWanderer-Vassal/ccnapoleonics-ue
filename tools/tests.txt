@@ -4,7 +4,7 @@
 # Every *Test / *Check class with a main under engine/test and harness is listed: run, or "# not run: <class> <why>".
 # (harness/V4Dump.java is left out of the build: a tool whose public class is Dump, compiled on its own)
 build: bash tools/dev_build.sh >/dev/null && javac -nowarn -Xlint:-options --release 11 -cp "build/mod:$V/*" -d "$OUT" $(find engine/test harness -name "*.java" ! -name V4Dump.java)
-quick-build: bash tools/i18n/build_all.sh >/dev/null && javac -nowarn -Xlint:-options --release 11 -cp "$V/*" -d "$OUT" $(find engine/src core engine/test -name "*.java") && (cd engine/src && find . -type f ! -name "*.java" -exec cp --parents {} "$OUT/" \;)
+quick-build: if [ -f tools/i18n/gmt/en.gmt.json ] || GIT_TERMINAL_PROMPT=0 git ls-remote -q https://github.com/RiverWanderer-Vassal/art-gmt.git HEAD >/dev/null 2>&1; then bash tools/i18n/build_all.sh >/dev/null; else echo "no GMT wording here (no art-gmt access): compile only"; fi && javac -nowarn -Xlint:-options --release 11 -cp "$V/*" -d "$OUT" $(find engine/src core engine/test -name "*.java") && (cd engine/src && find . -type f ! -name "*.java" -exec cp --parents {} "$OUT/" \;)
 classpath: build/mod:$V/*
 
 # engine tests
