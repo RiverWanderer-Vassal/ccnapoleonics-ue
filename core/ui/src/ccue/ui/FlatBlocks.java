@@ -180,11 +180,11 @@ public final class FlatBlocks {
       o = Math.max(o, Math.max(Math.abs(x) - half, (Math.abs(x) / Math.sqrt(3) + Math.abs(y) - rr) * Math.cos(Math.PI / 6)));
     return o;
   }
-  private double over(Ask a, Layout l, double sx, double sy) {
-    double o = -1e9;
-    for (double[] b : l.blocks) o = Math.max(o, over(b[0] + sx, b[1] + sy, a.picW / 2, a.picH / 2));
-    if (l.leader != null) o = Math.max(o, over(l.leader[0] + sx, l.leader[1] + sy, a.leaderW / 2, a.leaderH / 2));
-    return o;
+  /** True when, moved by (sx, sy), no block and not the Leader reaches further past the hex's edge than it stood (each
+   *  piece measured on its own: a Leader already over the edge gives the blocks no leave to follow him). */
+  private boolean noFurtherOut(Ask a, Layout l, double sx, double sy) {
+    for (double[] b : l.blocks) if (over(b[0] + sx, b[1] + sy, a.picW / 2, a.picH / 2) > Math.max(0, over(b[0], b[1], a.picW / 2, a.picH / 2)) + 1e-9) return false;
+    return l.leader == null || over(l.leader[0] + sx, l.leader[1] + sy, a.leaderW / 2, a.leaderH / 2) <= Math.max(0, over(l.leader[0], l.leader[1], a.leaderW / 2, a.leaderH / 2)) + 1e-9;
   }
 
   /** The share of a marker at m that shows past the blocks' and the Leader's pictures (drawn over it). */
@@ -204,14 +204,14 @@ public final class FlatBlocks {
    *  of the hex than it stood, that shows it where it is; else the marker's nearest spot in the hex where it shows,
    *  with the group as small a move as that needs. Nothing changes when neither shows it. */
   private void reveal(Ask a, Layout l) {
-    double sz = spec.markerMm, half = sz / 2, share = spec.markerShowShare, limit = Math.max(0, over(a, l, 0, 0)) + 1e-9;
+    double sz = spec.markerMm, half = sz / 2, share = spec.markerShowShare;
     double[] m0 = l.marker, best = null; double bestCost = 1e18;
     List<double[]> spots = new ArrayList<>(); spots.add(m0);
     for (double x = -spec.hexMm / 2; x <= spec.hexMm / 2; x += 1) for (double y = -spec.hexMm / 2; y <= spec.hexMm / 2; y += 1)
       if (inside(x, y, half, half, spec.markerMarginMm)) spots.add(new double[] { x, y });
     for (double sy = 0; sy <= spec.markerShiftMaxMm + 1e-9; sy += 0.5) for (double sx = 0; sx >= -spec.markerShiftMaxMm - 1e-9; sx -= 0.5) {
       double move = Math.hypot(sx, sy); if (move >= bestCost) continue;
-      if (over(a, l, sx, sy) > limit) continue;
+      if (!noFurtherOut(a, l, sx, sy)) continue;
       for (double[] m : spots) {
         double cost = move + (m == m0 ? 0 : 3 + 0.7 * Math.hypot(m[0] - m0[0], m[1] - m0[1]));   // the usual spot first
         if (cost >= bestCost || shows(a, l, m, sz, sx, sy) < share) continue;
