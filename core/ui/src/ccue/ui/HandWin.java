@@ -92,6 +92,7 @@ public class HandWin {
     Window owner = host.owner();
     win = HandDock.window(owner, titleNow());
     ((RootPaneContainer) win).setContentPane(host.content());
+    win.setMinimumSize(new Dimension(HandStrip.WIN_MIN_W, HandStrip.WIN_MIN_H));   // the cards always fit on it (HandStrip)
     int w = prefs.getInt(key + ".w", host.firstSize().width), h = prefs.getInt(key + ".h", host.firstSize().height);
     Point first = host.firstPlace();
     win.setBounds(prefs.getInt(key + ".x", first.x), prefs.getInt(key + ".y", first.y), w, h);

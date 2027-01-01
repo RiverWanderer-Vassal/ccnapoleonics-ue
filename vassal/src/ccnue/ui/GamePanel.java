@@ -4794,6 +4794,8 @@ public final class GamePanel extends JPanel {
     static final int ROW_H = 112;
     /** The band's detach button (roles 3 and 4), or null. */
     Rectangle detachRect;
+    /** The last strip's places (core HandStrip): for the rendered check and clicks. */
+    ccue.ui.HandStrip.Layout strip;
     /** Each Tactician card's "?" as drawn (by the card's index in rects). */
     final Map<Integer, Rectangle> helps = new HashMap<>();
     final List<Rectangle> rects = new ArrayList<>(); final List<Card> cards = new ArrayList<>(); final List<Boolean> onRack = new ArrayList<>();
@@ -5258,15 +5260,11 @@ public final class GamePanel extends JPanel {
     }
     void paintBar(Graphics2D gr, Game g) {
       if (role != 0) {
+        strip = null;
         paintRow(gr, g);
-        if (role == 3 && !handDetach()) detachRect = null;
-        else if (role == 3 || role == 4) {   // the detach button, at the band's outer corner of this part
-          int bs = 22; detachRect = new Rectangle(role == 3 ? 6 : getWidth() - bs - 4, 7, bs, bs);   // the hand's at its left, before the cards
-          if (role == 4) detachRect.x = getWidth() - bs - 4;
-          paintDetach(gr);
-        } else if ((role == 1 || role == 2) && rowShowsHand() && c.canAct(handSide()) && handDetach()) {   // a row's hand: the button on its heading
-          detachRect = new Rectangle(8 + 74 - 22, 7 + 4, 18, 18); paintDetach(gr);
-        } else detachRect = null;
+        if (role == 4) { int bs = 22; detachRect = new Rectangle(getWidth() - bs - 4, 7, bs, bs); paintDetach(gr); }   // the Courier Rack's, at the band's outer corner
+        else if ((role == 1 || role == 2 || role == 3) && rowShowsHand() && strip != null && strip.button != null) { detachRect = strip.button; paintDetach(gr); }   // core HandStrip's place
+        else detachRect = null;
         gr.dispose(); return;
       }
       final int W = getWidth(), CW = cw(), CH = ch(); final double k1 = CW / (double) CW0;   // the column's width sets the card size
@@ -5289,7 +5287,6 @@ public final class GamePanel extends JPanel {
       drawFit(gr, I18n.side(g, s), headY + 15);
       gr.setFont(new Font("SansSerif", Font.PLAIN, 10));
       drawFit(gr, cdgHeading(g, s, count), headY + 29);
-      if (!away && c.canAct(s) && handDetach()) { detachRect = new Rectangle(W - 21, headY + 3, 14, 14); paintDetach(gr); } else detachRect = null;   // the heading's corner
       y += 42;
       int rackStep = (int) (34 * k1);
       int slots = Math.max(g.rackSlots(), rack.size());
@@ -5301,16 +5298,22 @@ public final class GamePanel extends JPanel {
       int avail = H - y - rackH - tacH - 6;
       int n = h.size();
       boolean anyUp = false; for (Card cd : h) if (faceUp(s, cd)) anyUp = true;
-      int step = n <= 1 ? CH : Math.max(18, Math.min((anyUp ? CH + 6 : (int) (30 * k1)), (avail - CH) / (n - 1)));
-      // positions first (k = 0 nearest the heading), then drawn so each card's title stays visible when they overlap:
-      // downwards in hand order; upwards from the far end back, so a nearer card covers only the bottom of the next
+      // places from core HandStrip (Mark, 1 Jan 2027: the hand panel all core): heading, button, each card (k = 0 nearest
+      // the heading), drawn so each card's title stays visible when they overlap: downwards in hand order; upwards from
+      // the far end back, so a nearer card covers only the bottom of the next
+      ccue.ui.HandStrip.Spec sp = new ccue.ui.HandStrip.Spec(ccue.ui.HandStrip.Kind.COLUMN, W, H).groups(n);
+      sp.cw0 = CW; sp.ch0 = CH; sp.colCW = CW; sp.reserved = rackH + tacH; sp.fromBottom = fromBottom; sp.faceUp = anyUp; sp.colStep = (int) (30 * k1);
+      sp.button = !away && c.canAct(s) && handDetach();
+      strip = ccue.ui.HandStrip.layout(sp);
+      if (strip.button != null) { detachRect = strip.button; paintDetach(gr); } else detachRect = null;   // the heading's corner
+      int step = strip.step;
       List<Rectangle> pos = new ArrayList<>();
       Set<Card> cmdOff = cmdOffered(d, s, h);   // offered: to the right (Mark, 10 Nov 2026)
       int[] ord = handOrder(h, s);   // shown in this order; k below stays the card's place in the hand
       for (int q = 0; q < n; q++) {
         int k = ord[q]; Card cd = h.get(k);
-        int cy = fromBottom ? H - 42 - CH - q * step : y + q * step;
-        pos.add(new Rectangle(x + (cmdOff.contains(cd) ? 8 : isSelected(cd, k) ? 6 : 0), cy, CW, CH));
+        Rectangle at = strip.cards.get(fromBottom ? n - 1 - q : q);
+        pos.add(new Rectangle(at.x + (cmdOff.contains(cd) ? 8 : isSelected(cd, k) ? 6 : 0), at.y, CW, CH));
       }
       for (int j = 0; j < n; j++) {
         int q = fromBottom ? n - 1 - j : j, k = ord[q];
@@ -5390,9 +5393,29 @@ public final class GamePanel extends JPanel {
         if (role == 5 && "TAC".equals(only)) h = Collections.emptyList();   // the commander column's filter (showHandOnly)
         if (role == 5 && "CMD".equals(only)) th = Collections.emptyList();
         boolean playable = d != null && (d.kind == Kind.PLAY_CARD || handChoice(g, d, s)) && d.side == s && c.canAct(s);
+        // the Tactician cards by the commander who holds them (Mark, 9 Nov 2026: in the 6- and 8-player formats they are
+        // the Corps Commanders', not the CIC's): each seat's cards together, its name on a tab under the first
+        Map<String, List<Tactician>> groups = new LinkedHashMap<>();
+        if (!th.isEmpty()) for (Map.Entry<String, List<Tactician>> ge : tacGroups(g, s).entrySet()) { List<Tactician> l = withoutArmed(g, s, ge.getValue(), ge.getKey()); if (!l.isEmpty()) groups.put(ge.getKey(), l); }
+        boolean label = groups.size() > 1 || (g.privateTac() && !groups.containsKey("CIC"));
+        int n = h.size(), nt = th.size(), gap = nt > 0 && n > 0 ? 18 : 0, all = n + nt;
+        List<Point> at = new ArrayList<>(); List<Boolean> groupStart = new ArrayList<>(); List<String> seatOf = new ArrayList<>();
+        for (int k = 0; k < n; k++) { groupStart.add(false); seatOf.add(null); }
+        for (Map.Entry<String, List<Tactician>> e : groups.entrySet()) for (int i = 0; i < e.getValue().size(); i++) { groupStart.add(i == 0); seatOf.add(e.getKey()); }
+        int step, lift; List<Point> sepAt = new ArrayList<>();
+        // where each card goes and the detach button: core HandStrip (Mark, 1 Jan 2027: "do make the hand window / panel
+        // handling absolutely core"), Napoleonics' own numbers; v4's hand window keeps its own rows
+        strip = null;
+        if (!(role == 5 && fixed != null)) {
+          ccue.ui.HandStrip.Spec sp = new ccue.ui.HandStrip.Spec(role == 5 ? ccue.ui.HandStrip.Kind.WINDOW : role == 3 ? ccue.ui.HandStrip.Kind.BAND : ccue.ui.HandStrip.Kind.ROW, W, getHeight());
+          sp.cw0 = CW0; sp.ch0 = CH0;
+          List<Integer> gs = new ArrayList<>(); gs.add(n); for (List<Tactician> l : groups.values()) gs.add(l.size()); sp.groups = gs;
+          sp.button = role == 3 ? handDetach() : (role == 1 || role == 2) && c.canAct(handSide()) && handDetach();
+          strip = ccue.ui.HandStrip.layout(sp);
+        }
         // heading: the side and its counts; not in the band under the side bars or its window (Mark, 9 Nov 2026: whose
         // hand it is and its counts are on the side bar already), where the cards start after the detach button
-        if (role == 3 || role == 5) { x = role == 3 ? 30 : 8; if (Solo.cdg(g)) { gr.setColor(matColour(g, s, shownSolo(g, s).isCorps)); gr.fillRect(0, y0, 4, CH); } }   // the CDG mat's band
+        if (role == 3 || role == 5 || (strip != null && strip.heading == null)) { if (Solo.cdg(g)) { gr.setColor(matColour(g, s, shownSolo(g, s).isCorps)); gr.fillRect(0, y0, 4, CH); } }   // the CDG mat's band
         else {
           int hw = 74;
           gr.setColor(BoardCanvas.forText(board.sideColor(s))); gr.fillRoundRect(x, y0, hw, CH, 8, 8);
@@ -5402,21 +5425,7 @@ public final class GamePanel extends JPanel {
           gr.setFont(new Font("SansSerif", Font.PLAIN, 10));
           drawIn(gr, cdgHeading(g, s, h.size()), x, hw, y0 + CH / 2 + 8);
           if (!th.isEmpty()) drawIn(gr, I18n.t("ui.panel.tacticianHand", th.size()), x, hw, y0 + CH / 2 + 22);
-          x += hw + 10;
         }
-        // the Tactician cards by the commander who holds them (Mark, 9 Nov 2026: in the 6- and 8-player formats they are
-        // the Corps Commanders', not the CIC's): each seat's cards together, its name on a tab under the first
-        Map<String, List<Tactician>> groups = new LinkedHashMap<>();
-        if (!th.isEmpty()) for (Map.Entry<String, List<Tactician>> ge : tacGroups(g, s).entrySet()) { List<Tactician> l = withoutArmed(g, s, ge.getValue(), ge.getKey()); if (!l.isEmpty()) groups.put(ge.getKey(), l); }
-        boolean label = groups.size() > 1 || (g.privateTac() && !groups.containsKey("CIC"));
-        int n = h.size(), nt = th.size(), gap = nt > 0 && n > 0 ? 18 : 0, all = n + nt;
-        int extra = gap + (nt > 0 ? 8 * groups.size() : 0);
-        // where each card goes (its resting place, before any offset): in a row along the battlefield or in the band, one
-        // row, overlapping when short of room; in the hand's own window, fitted to the window both ways
-        List<Point> at = new ArrayList<>(); List<Boolean> groupStart = new ArrayList<>(); List<String> seatOf = new ArrayList<>();
-        for (int k = 0; k < n; k++) { groupStart.add(false); seatOf.add(null); }
-        for (Map.Entry<String, List<Tactician>> e : groups.entrySet()) for (int i = 0; i < e.getValue().size(); i++) { groupStart.add(i == 0); seatOf.add(e.getKey()); }
-        int step, lift; List<Point> sepAt = new ArrayList<>();
         if (role == 5 && fixed != null) {
           // v4's hand window: the Command cards along the top row, the Tactician cards in the rows under them, at the
           // window's zoom (its toolbar), from the top left; a row wraps where the window ends
@@ -5426,30 +5435,11 @@ public final class GamePanel extends JPanel {
           int ty = n > 0 ? cy + CH + 14 : cy; cx = gx;
           for (int i = n; i < all; i++) { if (cx + CW > W - 4 && cx > gx) { cx = gx; ty += CH + 12; } at.add(new Point(cx, ty)); cx += step; }
           winCW = CW;
-        } else if (role == 5) {
-          final int rowExtra = 12, gapY = 8;
-          int[] f = winFit(all, W - 16, getHeight() - 14, extra, rowExtra, 6, gapY);
-          CH = f[0]; CW = CH * CW0 / CH0; step = f[3]; lift = Math.min(rowExtra, Math.max(6, CH / 12));
-          int rows = f[1], cols = f[2];
-          int blockW = (Math.min(cols, all) - 1) * step + CW + extra, blockH = rows * (CH + rowExtra) + (rows - 1) * gapY;
-          int bx = 8 + Math.max(0, (W - 16 - blockW) / 2), by = 7 + Math.max(0, (getHeight() - 14 - blockH) / 2) + rowExtra;
-          winNeed = new Dimension(blockW + 16, blockH + 14 + rowExtra);
-          int row = -1, cx = bx;
-          for (int i = 0; i < all; i++) {
-            int col = i % cols; if (col == 0) { row++; cx = bx; }
-            else { cx += step; if (i == n && n > 0) { cx += gap; sepAt.add(new Point(cx - (gap + step - CW) / 2, by + row * (CH + rowExtra + gapY))); } else if (i > n && groupStart.get(i)) cx += 8; }
-            at.add(new Point(cx, by + row * (CH + rowExtra + gapY)));
-          }
-          winCW = CW;
         } else {
-          int avail = W - x - 8 - extra;
-          step = all <= 1 ? CW + 6 : Math.max(16, Math.min(CW + 6, (avail - CW) / (all - 1)));
-          lift = 6;
-          for (int k = 0; k < n; k++) at.add(new Point(x + k * step, y0));
-          int tx = x + (n == 0 ? 0 : (n - 1) * step + CW + gap);
-          if (n > 0 && nt > 0) sepAt.add(new Point(tx - gap / 2, y0));
-          int k = 0;
-          for (List<Tactician> l : groups.values()) { for (int i = 0; i < l.size(); i++) { at.add(new Point(tx + k * step, y0)); k++; } tx += 8; }   // a little space between commanders
+          CH = strip.ch; CW = strip.cw; step = strip.step; lift = strip.lift;
+          for (Rectangle r : strip.cards) at.add(r.getLocation());
+          sepAt.addAll(strip.separators);
+          if (role == 5) { winNeed = strip.need; winCW = CW; }
         }
         for (Point sp : sepAt) { gr.setColor(new Color(255, 255, 255, 90)); gr.drawLine(sp.x, sp.y + 4, sp.x, sp.y + CH - 4); }
         // offered (Mark, 10 Nov 2026): a card playable on the selected unit, or now, is lifted with a gold bar under it; in

@@ -52,7 +52,7 @@ public final class HandDock {
   public static String windowTip(Strings game) { return t(game, KEY_WIN_TIP, EN_WIN_TIP); }
 
   /** Where the button goes on a strip: its top left corner, before the cards. */
-  public static Rectangle place() { return new Rectangle(INSET, INSET, SIZE, SIZE); }
+  public static Rectangle place() { return new Rectangle(INSET, HandStrip.Y0, SIZE, SIZE); }   // as HandStrip puts it on a band
 
   /** The button: two overlapping windows on a dark square with a gold edge, centred whatever its size. */
   public static void paintButton(Graphics2D g0, Rectangle r) {
