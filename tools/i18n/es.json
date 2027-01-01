@@ -5181,5 +5181,5 @@
  "ui.terrainRule.playsAs": "Se juega como {0}",
  "ui.terrainRule.playsAsChanged": "Se juega como {0}, modificado en esta batalla",
  "ui.terrainRule.thisBattle": "En esta batalla",
- "ui.tilt.notThisView": "El tablero inclinado solo existe en las vistas Bloques y Figuras. Un bloque y Etiquetas se muestran siempre en plano."
+ "ui.tilt.notThisView": "Las Etiquetas se muestran siempre en el tablero plano. El tablero inclinado es para las vistas Bloques, Figuras y Un bloque."
 }

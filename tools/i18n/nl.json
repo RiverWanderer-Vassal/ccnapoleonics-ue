@@ -5181,5 +5181,5 @@
  "ui.terrainRule.playsAs": "Telt als {0}",
  "ui.terrainRule.playsAsChanged": "Telt als {0}, gewijzigd in deze slag",
  "ui.terrainRule.thisBattle": "In deze slag",
- "ui.tilt.notThisView": "Het gekantelde bord is er alleen in de weergaven Blokken en Figuren. Eén blok en Labels worden altijd plat getoond."
+ "ui.tilt.notThisView": "Labels worden altijd op het platte bord getoond. Het gekantelde bord is voor de weergaven Blokken, Figuren en Eén blok."
 }

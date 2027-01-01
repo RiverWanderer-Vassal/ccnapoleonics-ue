@@ -3988,7 +3988,7 @@ public final class BoardCanvas extends JComponent {
       return inL && !middle && !(x >= ux0 && x <= ux1 && y >= uy0 && y <= uy1);
     }
     if (u != null && v5Pieces()) {   // Counters: his block's front face, in front of the unit's (its right side face is the unit's, so the hex's middle stays the unit's)
-      double[] fl = v5Face(V5_LDR);
+      double[] fl = v5Face(V5_LDR, u);
       double lx = c.getX() - (fl[0] + fl[2]) / 2, ltop = c.getY() - (fl[1] - fl[2]) / 2 - fl[2];
       return x >= lx && x <= lx + fl[0] && y >= ltop && y <= ltop + fl[1] + fl[2];
     }
@@ -4454,7 +4454,7 @@ public final class BoardCanvas extends JComponent {
     if (im == null) return false;
     // v5.1 keeps CCN's relative block sizes (Mark, 18 Nov 2026): infantry the smallest square, cavalry a larger square,
     // artillery the larger block on its side (fre_LN 90 x 90, fre_LC 100 x 100, fre_FA 120 x 100, with the depth included)
-    double[] f = v5Face(u.type.arm == Arm.ARTILLERY ? V5_ART : u.type.arm == Arm.CAVALRY ? V5_CAV : V5_INF);
+    double[] f = v5Face(u.type.arm == Arm.ARTILLERY ? V5_ART : u.type.arm == Arm.CAVALRY ? V5_CAV : V5_INF, u);
     double fw = f[0], fh = f[1], dep = f[2], frame = ccue.ui.PieceSizes.BLOCK_MARGIN_MM * UNITS_PER_MM;   // the sticker fills the face less 1 mm all round, no outline (Mark, 30 Dec 2026, 18:30)
     p = sharedUnitAt(u, p, true);
     double x = p.getX() - (fw + dep) / 2, y = p.getY() - (fh - dep) / 2;
@@ -4515,10 +4515,17 @@ public final class BoardCanvas extends JComponent {
   boolean v5Pieces() { return ViewOptions.on(Opt.V5) && !figures() && Art.get("label_brit_LDR.png") != null; }
   /** A Counters block's face (w, h) and depth at the shared size of its piece type (core PieceSizes: the label's size,
    *  the block a seventh larger round it; Mark, 30 Dec 2026, "go with medium"). */
+  /** One block: the scale of the unit and Leader being drawn (core PieceSizes.onePairScale: a cavalry, artillery or large
+   *  unit with a Leader, and he, at 85%, so he can be recognised); 1 otherwise. Set round each drawing by {@link #pair}. */
+  double pairScale = 1;
+  /** The One block scale for unit u's hex (u null: none). */
+  double pairFor(Piece u) { return u == null || !oneSizes() || u.hex == null || g() == null || g().leaderAt(u.hex) == null ? 1 : ccue.ui.PieceSizes.onePairScale(sharedKind(u)); }
+  /** v5Face for unit u's hex (its Leader's too), at the One block pair scale. */
+  double[] v5Face(double[] v, Piece u) { double was = pairScale; pairScale = pairFor(u); try { return v5Face(v); } finally { pairScale = was; } }
   double[] v5Face(double[] v) {
     ccue.ui.PieceSizes.Kind k = v == V5_ART ? ccue.ui.PieceSizes.Kind.WIDE : v == V5_CAV ? ccue.ui.PieceSizes.Kind.MOUNTED : v == V5_LDR ? ccue.ui.PieceSizes.Kind.LEADER : ccue.ui.PieceSizes.Kind.FOOT;
     double f = UNITS_PER_MM;
-    if (oneSizes()) return new double[] { k.oneW() * f, k.oneH() * f, 16 * f * 11 / 79.0 };   // One block: the Labels sizes, keeping its thickness (core v0.232.0)
+    if (oneSizes()) { double q = pairScale; return new double[] { k.oneW() * f * q, k.oneH() * f * q, 16 * f * 11 / 79.0 }; }   // One block: the Labels sizes, keeping its thickness (core v0.232.0); a big unit with a Leader, and he, a little smaller (v0.237.0)
     double[] m = { k.blockMm(), k.hMm };   // the blocks at GMT's sizes (core PieceSizes)
     return new double[] { m[0] * f, m[1] * f, 16 * f * 11 / 79.0 };
   }
@@ -4814,7 +4821,7 @@ public final class BoardCanvas extends JComponent {
    *  this single block and label view. Adopt the absolute scaling from CCN for single block and label views"; 11:34:
    *  blocks are "drawn 3d isomorphic", the tilted board only for multi-block and figures). Not in a 12 Days or a 5.2
    *  build, which keep their look. */
-  boolean oneSizes() { return v5Pieces() && ViewOptions.fiveChoices; }
+  boolean oneSizes() { return v5Pieces() && ViewOptions.fiveChoices; }   // (tilted too since core v0.237.0: Mark, 12:06)
   /** The Labels view at its own sizes, the Leader closer in and the code in the numeral's form (core v0.215.0; Mark, 31
    *  Dec 2026, 22:29: "fix that label formatting approach. make it core and roll out to all modules"). Not in a 12 Days
    *  build, which keeps its look. */
@@ -5167,7 +5174,7 @@ public final class BoardCanvas extends JComponent {
       if (lp != null) { Color ec = new Color(lp.getRGB(0, lp.getHeight() / 2)); int fw0 = Math.max(ec.getRed(), Math.max(ec.getGreen(), ec.getBlue())) - Math.min(ec.getRed(), Math.min(ec.getGreen(), ec.getBlue())) > 80 ? Math.min(4, ccue.ui.PieceSizes.frameWidth(lp)) : 0;   // a strong-coloured line only, not the portrait's pale ground   // a line drawn into the portrait (Wellington's red) is taken off: every label gets the same edge (Mark, 30 Dec 2026)
         if (fw0 > 0 && lp.getWidth() > 2 * fw0 + 4 && lp.getHeight() > 2 * fw0 + 4) lp = lp.getSubimage(fw0, fw0, lp.getWidth() - 2 * fw0, lp.getHeight() - 2 * fw0); }
       if (lp != null && ViewOptions.on(Opt.V5)) {   // v5 (fre_block_ldr.png): the tall Leader block, his picture on its face
-        double[] f = v5Face(V5_LDR); double fw = f[0], fh = f[1], dep = f[2], e = ccue.ui.PieceSizes.BLOCK_MARGIN_MM * UNITS_PER_MM;   // 1 mm all round (Mark, 30 Dec 2026, 18:30)
+        double[] f = v5Face(V5_LDR, attached && l.hex != null ? g().unitAt(l.hex) : null); double fw = f[0], fh = f[1], dep = f[2], e = ccue.ui.PieceSizes.BLOCK_MARGIN_MM * UNITS_PER_MM;   // 1 mm all round (Mark, 30 Dec 2026, 18:30)
         double fx = p.getX() - (fw + dep) / 2, fy = p.getY() - (fh - dep) / 2;   // full size behind his unit too (v5.1)
         if (!attached) v5Bottom = fy + fh;
         paintV5Block(g, nationColour(l.nation), fx, fy, fw, fh, dep);

@@ -1278,7 +1278,7 @@ public final class Game {
   public boolean reactionSkippedThisTurn(Side s) { return skippingFirstStrike(s) && fsSkippedTurn.getOrDefault(s, -1) == turn; }
   public int firstStrikeSkipMode(Side s) { return skippingFirstStrike(s) ? fsSkip.getOrDefault(s, 0) : 0; }
   /** Did step i roll dice, draw cards or show hidden information (a face-down card turned up)? */
-  public boolean stepRevealed(int i) { if (i < 0 || i >= history.size()) return false; Action a = history.get(i); return !a.rolls.isEmpty() || a.seed != null || a.hiddenParts() || stepShown.contains(i); }
+  public boolean stepRevealed(int i) { if (i < 0 || i >= history.size()) return false; Action a = history.get(i); return !a.rolls.isEmpty() || a.seed != null || (a.hiddenParts() && !(a.onlyPlayedCardShown() && !alphaRules)) || stepShown.contains(i); }   // (a card play that only shows the played card: taken back, the card is hidden again; not in 12 Days)
   /** Undo and Redo (core's Undo, docs/standards.md, Mark 13 Nov 2026, #332): the shortest history the player on side me
    *  may undo back to: only his own steps, never past a roll, a draw or the opponent's decision. me null: solo and
    *  hot-seat, no limit (back to just after the start). */

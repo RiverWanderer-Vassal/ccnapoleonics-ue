@@ -5181,5 +5181,5 @@
  "ui.terrainRule.playsAs": "{0}として扱う",
  "ui.terrainRule.playsAsChanged": "{0}として扱う（この戦闘で変更）",
  "ui.terrainRule.thisBattle": "この戦闘のみ",
- "ui.tilt.notThisView": "傾けた盤面は「ブロック」と「フィギュア」の表示だけで使えます。「1ブロック」と「ラベル」は常に平らに表示されます。"
+ "ui.tilt.notThisView": "「ラベル」は常に平らな盤面に表示されます。傾けた盤面は「ブロック」「フィギュア」「1ブロック」の表示で使えます。"
 }
