@@ -20,6 +20,7 @@ ccnue.engine.CapableTacticianTest
 ccnue.engine.CardCountTest
 ccnue.engine.CardFixTest
 ccnue.engine.CardTakeBackTest
+ccnue.engine.CardTakeBackHiddenTest
 ccnue.engine.CardTiming2Test
 ccnue.engine.CatchUpTest | timeout: 1800
 ccnue.engine.CdgGrandTest

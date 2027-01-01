@@ -112,20 +112,28 @@ public final class PieceSizes {
         Kind.MARKER.wMm, false, LABEL_LEADER_SHOWS, unit + " and " + l + " (Labels)"));
   }
   /** Whether a Pieces view offers the tilted board (Mark, 1 Jan 2027, 11:34: "3d, I have been using to refer to the tilted
-   *  board - which only applies to multiblock and figures"): only the Blocks view (strength as a number of blocks) and
-   *  Figures; One block and Labels are always drawn on the flat board. {@code view} is the game's Pieces choice id
-   *  ("BLOCKS", "FIGURES", "ONE_NUMBER", "ONE_ICONS", "LABELS"...): the names that begin BLOCKS or FIGURES tilt. */
-  public static boolean tiltFor(String view) { return view != null && (view.startsWith("BLOCKS") || view.startsWith("FIGURES")); }
+   *  board - which only applies to multiblock and figures"; 12:06: "in ancients a single block display can also use tilted.
+   *  That is probably correct, we should allow that, just not for labels though"): Blocks, Figures and One block, whose
+   *  blocks stand on the tilted board with their bottom edges on it; Labels, flat counters, always on the flat board.
+   *  {@code view} is the game's Pieces choice id ("BLOCKS", "FIGURES", "ONE_NUMBER", "ONE_ICONS", "LABELS"...). */
+  public static boolean tiltFor(String view) { return view != null && !view.startsWith("LABELS"); }
+  /** In the One block view, a cavalry, artillery or large unit with a Leader and that Leader are drawn at this much of
+   *  their size, so about 60-75% of the Leader shows beside it (at full size a large block hides nearly all of him);
+   *  a foot unit and any unit on its own keep full size (core v0.237.0). */
+  public static final double ONE_PAIR_FIT = 0.85;
+  /** The scale of a unit of kind {@code unit} and its Leader in the One block view when he is with it. */
+  public static double onePairScale(Kind unit) { return unit == Kind.MOUNTED || unit == Kind.WIDE || unit == Kind.LARGE ? ONE_PAIR_FIT : 1; }
   /** A large block in the One block view: this much of its label's size (35.2 mm), so that with its thickness and a
    *  Leader behind it all stays inside the hex (at the full 36.3 mm it cannot). */
   public static final double ONE_LARGE_FIT = 0.97;
   /** The places in the <b>One block</b> view: the blocks at {@link Kind#oneW} with their drawn thickness counted, the Leader
-   *  tucked in behind his unit as in Labels (at most 75% of him showing), his bottom edge never lower than the unit's,
-   *  all inside the hex (core v0.232.0, v0.233.0; Mark, 1 Jan 2027, 11:09 and 11:34). */
+   *  tucked in behind his unit as in Labels (at most 75% of him showing), his bottom edge never lower than the unit's, a
+   *  big unit and its Leader at {@link #onePairScale} (draw them so), all inside the hex (core v0.232.0, v0.233.0; Mark, 1 Jan 2027, 11:09 and 11:34). */
   public static Places onePlaces(Kind unit, Kind leader) {
     Kind l = leader == null ? Kind.LEADER : leader;
     if (unit == null) return new Places(new Point2D.Double(), new Point2D.Double(), onePlaces(Kind.MOUNTED, Kind.LEADER).marker);
-    return PLACES.computeIfAbsent(unit + "/" + l + "/one", k -> solve(unit.oneW(), unit.oneH(), l.oneW(), l.oneH(),
+    double f = onePairScale(unit);   // a big unit and its Leader a little smaller, so he shows
+    return PLACES.computeIfAbsent(unit + "/" + l + "/one", k -> solve(unit.oneW() * f, unit.oneH() * f, l.oneW() * f, l.oneH() * f,
         Kind.MARKER.wMm, true, LABEL_LEADER_SHOWS, unit + " and " + l + " (One block)", true));
   }
   /** Works out every combination's places on a background thread (about 3 s in all), so the board never waits. */

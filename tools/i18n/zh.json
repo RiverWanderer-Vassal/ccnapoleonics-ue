@@ -5181,5 +5181,5 @@
  "ui.terrainRule.playsAs": "视为{0}",
  "ui.terrainRule.playsAsChanged": "视为{0}，本场战斗中有改动",
  "ui.terrainRule.thisBattle": "本场战斗中",
- "ui.tilt.notThisView": "倾斜棋盘只用于“木块”和“人物”视图。“单个方块”和“标签”始终平放显示。"
+ "ui.tilt.notThisView": "“标签”始终显示在平放的棋盘上。倾斜棋盘用于“木块”、“人物”和“单个方块”视图。"
 }

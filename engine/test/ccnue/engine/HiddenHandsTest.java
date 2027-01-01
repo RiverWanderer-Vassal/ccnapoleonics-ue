@@ -79,6 +79,8 @@ public class HiddenHandsTest {
 
   /** The two piles' dealers (T null without the GMT deck). */
   static final Random SEEDS = new Random(5);
+  /** Card plays made without a seed, as the module makes a play that rolls and draws nothing (CardTakeBackHiddenTest). */
+  static boolean seedlessCards;
   static final class Dealers {
     final Dealer h, t;
     Dealers(Dealer h, Dealer t) { this.h = h; this.t = t; }
@@ -92,7 +94,7 @@ public class HiddenHandsTest {
   static Action play(Game actor, Game other, Dealers ds, Action a) {
     HiddenHands.prepare(actor, a);
     // the seed first, as the dice service gives it before the action is made (the quick copy then rolls the same dice)
-    if (a.seed == null) { byte[] b = new byte[32]; SEEDS.nextBytes(b); a.withSeed('L', ccue.engine.Fair.hex(b), null); }
+    if (a.seed == null && !(seedlessCards && a.type == Action.Type.PLAY_CARD)) { byte[] b = new byte[32]; SEEDS.nextBytes(b); a.withSeed('L', ccue.engine.Fair.hex(b), null); }
     for (int tries = 0; ; tries++) {
       if (tries > 60) throw new IllegalStateException("too many tries: " + a);
       try {
