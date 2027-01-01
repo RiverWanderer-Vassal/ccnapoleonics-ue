@@ -3844,7 +3844,7 @@ public final class BoardCanvas extends JComponent {
       boolean leaderUnder = u != null && l != null && figures();
       if (leaderUnder) paintLeader(g, l, leaderSpot(p, u), true, d);
       boolean leaderBack = u != null && l != null && !figures() && !leaderDisc(l) && (v4Labels() || v5Pieces());   // Labels and Counters: the Leader behind his unit (Mark, 30 Dec 2026, 15:56; core PieceSizes)
-      if (u != null && onePlaces(u) != null) { paintOneMarker(g, u, p); paintOneFlat(g, u, p); }   // One block: the counters behind the Leader and the unit, as the approved sheet (core OneBlockLayout)
+      if (u != null && counterPlaces(u) != null) { paintOneMarker(g, u, p); paintOneFlat(g, u, p); }   // One block and Labels: the counters behind the Leader and the unit, as the approved sheets (core OneBlockLayout, LabelLayout)
       if (leaderBack) paintLeader(g, l, leaderSpot(p, u), true, d);
       if (u != null) {
         Point2D pu = p;
@@ -4504,11 +4504,14 @@ public final class BoardCanvas extends JComponent {
     double x = p.getX() - w / 2, y = p.getY() - h / 2;
     base(g, u, new Point2D.Double(p.getX(), p.getY() + R * 0.02), R * 1.55, R * 1.2, d);
     // the frame, the band and the picture filling its window, cropped evenly (core PieceLook.labelCounter)
-    ccue.ui.PieceLook.labelCounter(g, im, nationColour(blockNation(u)), x, y, w, h, side, band, BoardCanvas::drawArt);
+    ccue.ui.OneBlockLayout.Places lp = labelLayout(u);
+    if (lp != null) ccue.ui.PieceLook.labelCounterBevelled(g, im, nationColour(blockNation(u)), x, y, w, h, side, band, BoardCanvas::drawArt);   // face-on, bevelled (the approved labels sheet)
+    else ccue.ui.PieceLook.labelCounter(g, im, nationColour(blockNation(u)), x, y, w, h, side, band, BoardCanvas::drawArt);
     unitTop = Double.isNaN(unitTop) || y < unitTop ? y : unitTop;
     noteBox(u.id, x, y, w, h);
-    paintConscript(g, u, p, null, 1, null, 1, 1);
-    paintUnitMarkers(g, u, p);
+    if (!(lp != null && lp.flat != null && markerArt(u) != null)) paintConscript(g, u, p, null, 1, null, 1, 1);   // Labels: drawn already, behind (paintOneFlat)
+    boolean sq0 = squareDrawn; if (lp != null && lp.marker != null) squareDrawn = true;   // Labels: drawn already, behind the Leader (paintOneMarker)
+    try { paintUnitMarkers(g, u, p); } finally { squareDrawn = sq0; }
     Object aa = g.getRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING);
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     if (labelSizes()) ccue.ui.PieceSizes.codeMm(g, v4Mnemonic(u), p.getX(), y + band / 2, UNITS_PER_MM);   // the code in the numeral's form, one size on every label (core v0.215.0)
@@ -4890,7 +4893,7 @@ public final class BoardCanvas extends JComponent {
   }
   /** The unit's centre in the Labels and Counters views: to the right and low when its Leader is with it. */
   Point2D sharedUnitAt(Piece u, Point2D p, boolean block) {
-    if (!unitLed && onePlaces(u) == null) return p;
+    if (!unitLed && onePlaces(u) == null && labelLayout(u) == null) return p;
     double[] o = behindPlaces(u)[0];
     return new Point2D.Double(p.getX() + o[0] * UNITS_PER_MM, p.getY() + o[1] * UNITS_PER_MM);
   }
@@ -4920,6 +4923,19 @@ public final class BoardCanvas extends JComponent {
     boolean flat = conscriptShown(g(), u) && markerArt(u) != null;
     return ccue.ui.OneBlockLayout.get(new ccue.ui.OneBlockLayout.Mix(sharedKind(u), l != null && !leaderDisc(l), mk, flat, false, tilting()));
   }
+  /** The Labels view's places for unit u's hex from core LabelLayout (Mark, 1 Jan 2027, 21:48: "Yes to the labels sheet";
+   *  core v0.244.0): its label, the attached Leader's, the square or Battalion Mass counter and the round counter laid flat,
+   *  each whole, the Paper Strength tucked partly under the labels. Not in a 12 Days build, which keeps its look; null
+   *  when not in use. */
+  ccue.ui.OneBlockLayout.Places labelLayout(Piece u) {
+    if (!labelSizes() || panelPaint || u == null || u.type == null || u.isLeader() || u.hex == null || g() == null) return null;
+    Piece l = g().leaderAt(u.hex);
+    ccue.ui.OneBlockLayout.Marker mk = !u.inSquare() ? ccue.ui.OneBlockLayout.Marker.NONE : squareSize(u) != SQUARE_SZ ? ccue.ui.OneBlockLayout.Marker.ROUND : ccue.ui.OneBlockLayout.Marker.SQUARE;
+    boolean flat = conscriptShown(g(), u) && markerArt(u) != null;
+    return ccue.ui.LabelLayout.get(new ccue.ui.OneBlockLayout.Mix(sharedKind(u), l != null && !leaderDisc(l), mk, flat, false, false));
+  }
+  /** The places the counters of unit u's hex take: One block's or the Labels view's (core); null when neither is in use. */
+  ccue.ui.OneBlockLayout.Places counterPlaces(Piece u) { ccue.ui.OneBlockLayout.Places op = onePlaces(u); return op != null ? op : labelLayout(u); }
   /** The tilted One block view: a Leader alone in his hex, at core OneBlockLayout's place; null otherwise (12 Days unchanged). */
   ccue.ui.OneBlockLayout.Places oneLeaderAlone(Piece l) {
     if (!oneSizes() || Game.alphaRules || panelPaint || !tilting() || l == null || l.hex == null || g() == null || g().unitAt(l.hex) != null) return null;
@@ -4938,7 +4954,7 @@ public final class BoardCanvas extends JComponent {
   /** One block: unit u's square or Battalion Mass counter at its core place (hex: the hex's centre), face-on and
    *  bevelled, behind the Leader and the unit. */
   void paintOneMarker(Graphics2D g, Piece u, Point2D hex) {
-    ccue.ui.OneBlockLayout.Places op = onePlaces(u);
+    ccue.ui.OneBlockLayout.Places op = counterPlaces(u);
     BufferedImage sq = op == null || op.marker == null ? null : squareCounter(g(), u);
     if (sq == null) return;
     double sz = squareSize(u);
@@ -4949,7 +4965,7 @@ public final class BoardCanvas extends JComponent {
   /** One block: unit u's round counter laid flat at its core place, face-on and bevelled, behind the Leader and the unit. False when
    *  there is none to draw there. */
   boolean paintOneFlat(Graphics2D g, Piece u, Point2D hex) {
-    ccue.ui.OneBlockLayout.Places op = onePlaces(u);
+    ccue.ui.OneBlockLayout.Places op = counterPlaces(u);
     BufferedImage art = op == null || op.flat == null ? null : markerArt(u);
     if (art == null) return false;
     double d = counterMm(u) * UNITS_PER_MM;
@@ -4964,6 +4980,9 @@ public final class BoardCanvas extends JComponent {
   /** The unit's and its Leader's centres (mm from the hex centre), core PieceSizes.places: the Leader behind the unit at
    *  its upper right (Mark, 30 Dec 2026, 16:54: "right for the single block / label"), all inside the hex. */
   double[][] behindPlaces(Piece u) {
+    ccue.ui.OneBlockLayout.Places lp = labelLayout(u);
+    if (lp != null)   // Labels: core LabelLayout's places (the labels' centres)
+      return new double[][] { lp.unit != null ? lp.unit.clone() : new double[2], lp.leader != null ? lp.leader.clone() : new double[] { 8, -8 } };
     ccue.ui.OneBlockLayout.Places op = onePlaces(u);
     if (op != null) {   // One block: core OneBlockLayout's places (face centres) as picture centres, the depth up and right
       double du = sharedKind(u).oneD() / 2, dl = ccue.ui.PieceSizes.Kind.LEADER.oneD() / 2;
@@ -5308,13 +5327,16 @@ public final class BoardCanvas extends JComponent {
           drawArt(g, lp, fx + e + (pw - iw2) / 2, fy + e + (ph - ih2) / 2, iw2, ih2); g.setClip(clip0); }
         if (lst != null) { g.dispose(); g = gl; }
       } else if (lp != null) {   // Labels (v4, fre_LDR.png): his picture in a thin frame of the nation's colour, in the block's place
-        double[] b = v4LeaderBox(attached ? p : new Point2D.Double(p.getX(), p.getY() - R * 0.06));
+        double[] b = v4LeaderBox(attached || labelSizes() ? p : new Point2D.Double(p.getX(), p.getY() - R * 0.06));   // Labels: a Leader alone in the hex's middle (core LabelLayout)
         double fx = b[0], fy = b[1], fw = b[2], fh = b[3], e = ccue.ui.PieceSizes.BORDER_MM * UNITS_PER_MM, pw = fw - 2 * e;   // the same edge as his army's labels
+        if (labelSizes()) { ccue.ui.PieceLook.labelCounterBevelled(g, lp, nationColour(l.nation), fx, fy, fw, fh, e, e, BoardCanvas::drawArt); noteBox(l.id, fx, fy, fw, fh); }   // face-on, bevelled (the approved labels sheet, core v0.244.0)
+        else {
         g.setColor(new Color(0, 0, 0, 90)); g.fill(new Rectangle2D.Double(fx + 2, fy + 2, fw, fh));
         g.setColor(nationColour(l.nation)); g.fill(new Rectangle2D.Double(fx, fy, fw, fh)); noteBox(l.id, fx, fy, fw, fh);
         { double ph = fh - 2 * e, k = Math.max(pw / lp.getWidth(), ph / lp.getHeight()), iw2 = lp.getWidth() * k, ih2 = lp.getHeight() * k;
           Shape clip0 = g.getClip(); g.clip(new Rectangle2D.Double(fx + e, fy + e, pw, ph));
           drawArt(g, lp, fx + e + (pw - iw2) / 2, fy + e + (ph - ih2) / 2, iw2, ih2); g.setClip(clip0); }
+        }
         if (leaderNamesShown() && !genericLeader(l)) {   // v4: the name under his counter, grey italics on a pale strip
           String nm = I18n.piece(g(), l);
           g.setFont(new Font("SansSerif", Font.BOLD | Font.ITALIC, (int) Math.max(9, Math.round(R * 0.21)))); FontMetrics fm = g.getFontMetrics();
