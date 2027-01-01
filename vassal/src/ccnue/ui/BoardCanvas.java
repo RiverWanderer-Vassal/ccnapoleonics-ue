@@ -4234,6 +4234,63 @@ public final class BoardCanvas extends JComponent {
   /** Where paintSquareUnder put the square counter (its centre, board units from the hex centre), or null. */
   double[] squareSpot;
   /**
+   * Tilted Blocks view, full build: the square (or Battalion Mass) counter [0] and the round counter [1] (Paper Strength,
+   * Hungarian +1) lie on the board beside or behind the blocks where the whole counter shows, 1.5 mm clear of every block,
+   * of the ground a block hides and of each other; in front of the blocks only when nothing else fits; up to 3 mm over
+   * the hex's edge, ranked by the share outside (Mark, 1 Jan 2027: the tilted One block rule "beside/behind where fully
+   * visible, front only if no room"; 21:37 "CCN is good to go"). Null for a counter the unit does not show. Units from
+   * the hex centre, x right, y towards the player. 12 Days (alphaRules) never calls it.
+   */
+  double[][] tiltedSpots(Piece u, int nBlocks, double[][] ground, BufferedImage im) {
+    if (ground == null || im == null) return null;
+    boolean sq = u.inSquare(), rd = g() != null && conscriptShown(g(), u);
+    if (!sq && !rd) return null;
+    double mm = UNITS_PER_MM, gap = 1.5 * mm, side = ART_DEPTH_X / ART_PX_PER_MM, w = faceWidth(im) / ART_PX_PER_MM;
+    List<double[]> hide = new ArrayList<>();
+    double minX = 1e9, maxX = -1e9, frontY = -1e9, backY = 1e9;
+    for (int i = 0; i < ground.length; i++) {
+      double[] o = ground[i]; double ww = i >= nBlocks ? 22 : w, hh = ww;   // the block's face is about as tall as wide
+      // its footprint and the ground it hides behind it (a 45 degree board: as far back as it stands tall)
+      hide.add(new double[] { (o[0] - ww / 2) * mm, (o[1] - BLOCK_DEPTH_MM - hh) * mm, (o[0] + ww / 2 + side) * mm, o[1] * mm });
+      minX = Math.min(minX, (o[0] - ww / 2) * mm); maxX = Math.max(maxX, (o[0] + ww / 2 + side) * mm);
+      frontY = Math.max(frontY, o[1] * mm); backY = Math.min(backY, (o[1] - BLOCK_DEPTH_MM - hh) * mm);
+    }
+    double c30 = Math.cos(Math.PI / 6), rr = R - 1 / c30, hx = rr * c30, over = 3 * mm;
+    double[][] out = new double[2][];
+    double[] sizes = { sq ? squareSize(u) : 0, rd ? counterMm(u) * mm : 0 };
+    for (int k = 0; k < 2; k++) {
+      if (sizes[k] <= 0) continue;
+      double half = sizes[k] / 2, best = 1e18; double[] spot = null;
+      for (double cy = -R; cy <= R; cy += 1)
+        for (double cx = -R; cx <= R; cx += 1) {
+          boolean ok = true;
+          for (double x : new double[] { cx - half, cx + half }) for (double y : new double[] { cy - half, cy + half })
+            if (Math.abs(x) > hx + over || Math.abs(x) / SQ3 + Math.abs(y) > rr + over / c30) ok = false;
+          if (!ok) continue;
+          int all = 0, shown = 0, near = 0, outN = 0;
+          for (int a = 0; a < 9; a++) for (int b = 0; b < 9; b++) {
+            double x = cx - half + sizes[k] * (a + 0.5) / 9, y = cy - half + sizes[k] * (b + 0.5) / 9;
+            all++;
+            boolean hid = false, close = false;
+            for (double[] h : hide) {
+              if (x > h[0] && x < h[2] && y > h[1] && y < h[3]) hid = true;
+              if (x > h[0] - gap && x < h[2] + gap && y > h[1] - gap && y < h[3] + gap) close = true;
+            }
+            if (!hid) shown++;
+            if (close) near++;
+            if (Math.abs(x) > hx || Math.abs(x) / SQ3 + Math.abs(y) > rr) outN++;
+          }
+          // nearest the blocks: beside them, or behind the ground they hide; in front only if nothing else fits
+          double dx = Math.max(0, Math.max(minX - (cx + half), (cx - half) - maxX)), dy = Math.max(0, Math.max(backY - (cy + half), (cy - half) - frontY));
+          boolean front = cy > frontY;   // its middle in front of the front blocks' feet
+          double cost = (near == 0 ? 0 : 5000 + (all - shown) * 100000.0 / all) + outN * 3000.0 / all + (front ? 2000 : 0) + Math.hypot(dx, dy) + (cx < (minX + maxX) / 2 ? 0.5 : 0);
+          if (cost < best) { best = cost; spot = new double[] { cx, cy }; }
+        }
+      if (spot != null) { out[k] = spot; hide.add(new double[] { spot[0] - half, spot[1] - half, spot[0] + half, spot[1] + half }); }
+    }
+    return out;
+  }
+  /**
    * The unit's round counter (tilted: Conscript, trained, Paper Strength; flat: Paper Strength; see {@link #conscriptShown}) lies flat on
    * the board's plane, in perspective, in a clear spot of its hex (Mark, 22 Dec 2026: "keep the markers out of the way
    * and respect the 'lie flat' 3d perspective"), as the square counter does (paintSquareUnder): as near the front-left
@@ -4291,6 +4348,7 @@ public final class BoardCanvas extends JComponent {
         double score = (all - shown == 0 ? 100000 : shown * 1000) - Math.hypot(cx - tx, cy - ty);
         if (score > best) { best = score; spot = new double[] { cx, cy }; }
       }
+    if (plane && !Game.alphaRules) { double[][] ts = tiltedSpots(u, f.length, ground, im); if (ts != null && ts[1] != null) spot = ts[1]; }   // tilted: beside or behind, whole (tiltedSpots)
     if (spot == null) return false;
     Graphics2D gq = plane ? new ProjectingGraphics((Graphics2D) planeBase.create(), tilt, ProjectingGraphics.Mode.PLANE) : (Graphics2D) g.create();
     try {
@@ -4364,6 +4422,7 @@ public final class BoardCanvas extends JComponent {
         double score = shown * 1000 - Math.hypot(cx - tx, cy - ty);
         if (score > best) { best = score; spot = new double[] { cx, cy }; }
       }
+    if (ground != null && !Game.alphaRules) { double[][] ts = tiltedSpots(u, f.length, ground, im); if (ts != null && ts[0] != null) spot = ts[0]; }   // tilted: beside or behind, whole (tiltedSpots)
     if (ground == null && unitWithLeader && !Game.alphaRules && !tilting()) {   // flat with a Leader: right of his block, raised as far as the hex allows (core FlatBlocks; Mark, 1 Jan 2027 17:27-17:33)
       BufferedImage bi = slim(Art.get("mini_" + artName(u) + ".png"));
       if (bi != null) {
