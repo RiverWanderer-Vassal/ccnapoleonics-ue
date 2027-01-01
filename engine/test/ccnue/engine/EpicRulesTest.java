@@ -245,5 +245,6 @@ public class EpicRulesTest {
     iconic();
     System.out.println("EPIC rules: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

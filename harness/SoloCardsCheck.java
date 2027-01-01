@@ -48,7 +48,7 @@ public final class SoloCardsCheck {
   }
 
   static void run() throws Exception {
-    String art = System.getProperty("ccnue.art"); if (art != null) Standalone.setArt(art);
+    Standalone.setArt(System.getProperty("ccnue.art", "art"));   // (the art folder by default, as Standalone)
     ViewOptions.setQuiet(ViewOptions.Opt.ANIMATION, true); ViewOptions.setQuiet(ViewOptions.Opt.SOLO_AUTO_DISCARD, true);
 
     // ---- the rule
@@ -70,6 +70,7 @@ public final class SoloCardsCheck {
       check(r.minHeld >= CardPlays.FLY_MS + CardPlays.HOLD_MS, code + " vs computer: each held to be read (least " + r.minHeld + " ms from its play)");
       check(r.goneWhilePlaying == 0, code + " vs computer: none goes while the turn's cards are being played (" + r.goneWhilePlaying + ")");
       check(r.bothSides, code + " vs computer: the computer's cards and the player's");
+      check(r.pastTurn == 0, code + " vs computer: no card stays past its turn's end (Mark, 31 Dec 2026) (" + r.pastTurn + ")");
       if (code.startsWith("EPIC")) check(r.together >= 3, code + " vs computer: the Courier Rack card lands beside the first, both on the table together (" + r.together + " turns)");
     }
 
@@ -77,7 +78,8 @@ public final class SoloCardsCheck {
     for (String code : new String[] { "MB02", "EPIC01" }) {
       Run r = play(code, false, 30);
       check(r.cards >= 4, code + " two players: cards landed " + r.cards);
-      check(r.noneAuto, code + " two players: no card goes by itself");
+      check(r.noneAuto, code + " two players: the other player's card never goes by itself (this player's own does: Mark, 16 Nov 2026)");
+      check(r.pastTurn == 0, code + " two players: no card stays past its turn's end (Mark, 31 Dec 2026) (" + r.pastTurn + ")");
       check(r.waited, code + " two players: a landed card waits for its click (still there " + (WAIT_MS / 1000) + " s on)");
       check(r.caption, code + " two players: it shows how to put it away");
     }
@@ -86,7 +88,7 @@ public final class SoloCardsCheck {
   static final long STEP_MS = 1200, TICK = 25, WAIT_MS = 15000;
 
   static final class Run {
-    int cards, notGone, goneWhilePlaying, together; boolean allAuto = true, noneAuto = true, inOrder = true, oneAfterAnother = true, bothSides, waited, caption;
+    int cards, notGone, goneWhilePlaying, together, pastTurn; boolean allAuto = true, noneAuto = true, inOrder = true, oneAfterAnother = true, bothSides, waited, caption;
     long minHeld = Long.MAX_VALUE; String order = "";
   }
 
@@ -104,18 +106,24 @@ public final class SoloCardsCheck {
     Map<CardPlays.Play, Long> gone = new IdentityHashMap<>();
     Set<Side> sides = EnumSet.noneOf(Side.class);
     Map<CardPlays.Play, Integer> turnOf = new IdentityHashMap<>();
+    Set<CardPlays.Play> byTurnEnd = Collections.newSetFromMap(new IdentityHashMap<>());
     int startTurn = g.turn();
     boolean waitTested = false;
     for (int i = 0; i < 20000 && g.winner() == null && g.turn() - startTurn < turns; i++) {
       RandomPlayer.step(g, rnd);
       cp.update(g, false);
-      for (CardPlays.Play p : cp.plays) if (p.command && !arrived.contains(p)) { arrived.add(p); turnOf.put(p, g.turn()); sides.add(p.side); if (p.auto) r.noneAuto = false; else r.allAuto = false; }
-      int landed = 0; for (CardPlays.Play p : cp.plays) if (p.command && p.offAt == 0) landed++;
-      if (landed >= 2 && g.cardsBeingPlayed()) r.together++;
+      for (CardPlays.Play p : cp.plays) if (p.command && !arrived.contains(p)) { arrived.add(p); turnOf.put(p, g.turn()); sides.add(p.side); if (p.auto) { if (p.side == Side.TOP) r.noneAuto = false; } else r.allAuto = false; }
+      // a turn's end sends every card off, on every screen (Mark, 31 Dec 2026); the computer waits for its card first in
+      // the module (ComputerSeat.CARD_WAIT_MS), which this loop does not: those cards are not held to be read here
+      for (CardPlays.Play p : cp.plays) if (p.command && p.offAt > 0 && !gone.containsKey(p)) { gone.put(p, p.offAt); byTurnEnd.add(p); }   // (sent off by the game, not by its clock: a step that played it may end the turn too)
+      for (CardPlays.Play p : cp.plays) if (p.command && p.offAt == 0 && turnOf.get(p) != null && turnOf.get(p) != g.turn()) r.pastTurn++;
+      int landed = 0, thisTurn = 0; for (CardPlays.Play p : cp.plays) if (p.command && p.offAt == 0) { landed++; if (turnOf.get(p) != null && turnOf.get(p) == g.turn()) thisTurn++; }
+      if (thisTurn >= 2) r.together++;   // (EPIC: both cards are given their sections as they are played, so "while the cards are being played" is over at once)
       // two people: a card on the table is still there long after, with nothing played
-      if (!solo && !waitTested && landed > 0 && !g.cardsBeingPlayed()) {
+      int theirs = 0; for (CardPlays.Play p : cp.plays) if (p.command && p.offAt == 0 && p.side == Side.TOP) theirs++;
+      if (!solo && !waitTested && theirs > 0 && !g.cardsBeingPlayed()) {
         waitTested = true;
-        List<CardPlays.Play> was = new ArrayList<>(); for (CardPlays.Play p : cp.plays) if (p.command && p.offAt == 0) was.add(p);
+        List<CardPlays.Play> was = new ArrayList<>(); for (CardPlays.Play p : cp.plays) if (p.command && p.offAt == 0 && p.side == Side.TOP) was.add(p);
         for (long w = 0; w < WAIT_MS; w += TICK) { t += TICK; CardPlays.clock = t; cp.tick(); }
         boolean all = true; for (CardPlays.Play p : was) if (!cp.plays.contains(p) || p.offAt != 0) all = false;
         r.waited = all;
@@ -142,7 +150,7 @@ public final class SoloCardsCheck {
       if (ord.length() < 120) ord.append(p.card).append(' ');
       if (prev >= 0 && at < prev) r.inOrder = false;
       if (prev >= 0 && at - prev < CardPlays.OFF_MS - TICK) r.oneAfterAnother = false;
-      r.minHeld = Math.min(r.minHeld, at - p.t0);
+      if (!byTurnEnd.contains(p)) r.minHeld = Math.min(r.minHeld, at - p.t0);
       prev = at;
     }
     r.order = ord.toString().trim();

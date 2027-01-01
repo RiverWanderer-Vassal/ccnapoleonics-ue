@@ -49,6 +49,7 @@ public final class ScriptedRules {
     nationalRules();
     System.out.println("scripted: passed " + pass + ", failed " + fail);
     if (fail > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 
   /** Force March: Light Infantry may move 2 hexes and still battle (ranged at half dice + its bonus). */

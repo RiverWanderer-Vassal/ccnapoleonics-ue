@@ -10,7 +10,7 @@ import javax.swing.*;
 /**
  * Display menu sub-options (Mark, 14 Dec 2026: "sub options aren't clearly marked as such"). Each sub-option sits
  * under its parent, indented with the branch mark, and is greyed while the parent is off; Dice counts, Sound effects
- * and Hover over pieces are one choice of three each (no contradictory pair of ticks); no menu ends in a divider.
+ * a choice of three; the hover is one tick, Unit summary on hover (core v0.224.0) (no contradictory pair of ticks); no menu ends in a divider.
  * Writes the Combat and dice menu as build/display-combat.png.
  *   bash tools/dev_build.sh; javac -cp "build/mod:$V/*" -d build/mod harness/DisplaySubOptionsCheck.java
  *   xvfb-run -a java -cp "build/mod:$V/*" ccnue.ui.DisplaySubOptionsCheck
@@ -31,6 +31,9 @@ public final class DisplaySubOptionsCheck {
     Standalone s = new Standalone(g); GamePanel.changedSettings = () -> { };
     s.panel = new GamePanel(s); s.panel.tourStep = -1; GamePanel p = s.panel; p.refresh(); p.setSize(1440, 875); Standalone.layout(p);
     GamePanel.extras = true;
+    ccue.ui.GraphicsPower.setMode(ccue.ui.GraphicsPower.Mode.FULL);   // a display without a graphics card reads as light,
+    // which greys "onto the battlefield" (tools/tests.txt runs this under xvfb)
+    ViewOptions.unitSummary = true;   // the full build (CCNUEModule: !alpha()); 12 Days keeps its three choices
     for (ViewOptions.Opt o : ViewOptions.Opt.values()) ViewOptions.setQuiet(o, o.def);
 
     JMenu cm = group(p, ViewOptions.Group.COMBAT);
@@ -42,7 +45,8 @@ public final class DisplaySubOptionsCheck {
     check(show != null && table != null && tray != null && ring != null && cu != null && cuf != null && anim != null, "every combat item found, sub-options marked");
     check(index(cm, table) == index(cm, show) + 1 && index(cm, tray) == index(cm, show) + 2 && index(cm, ring) == index(cm, show) + 3, "where the dice go and the rings directly under Show the dice");
     check(index(cm, cuf) == index(cm, cu) + 1, "In figures directly under Battle close-up");
-    check(table.isSelected() && !tray.isSelected() && table.isEnabled() && ring.isEnabled() && cuf.isEnabled(), "defaults: dice thrown onto the battlefield, sub-options live");
+    check(table.isSelected() && !tray.isSelected() && table.isEnabled() && ring.isEnabled() && cuf.isEnabled() == ViewOptions.on(ViewOptions.Opt.BATTLE_CLOSEUP),
+        "defaults: dice thrown onto the battlefield, sub-options live (In figures with Battle close-up, off by default)");
     ViewOptions.setQuiet(ViewOptions.Opt.COMBAT_WINDOW, false); ViewOptions.setQuiet(ViewOptions.Opt.BATTLE_CLOSEUP, false);
     cm = group(p, ViewOptions.Group.COMBAT);
     check(!item(cm, GamePanel.SUB + I18n.t("ui.diceWhere.TABLE")).isEnabled() && !item(cm, sub(ViewOptions.Opt.RING_DICE)).isEnabled(), "dice hidden: where and rings greyed");
@@ -73,13 +77,13 @@ public final class DisplaySubOptionsCheck {
     group(p, ViewOptions.Group.SOUND); off = item(group(p, ViewOptions.Group.SOUND), GamePanel.SUB + I18n.t("ui.sound.OFF")); off.doClick();
     check(!ViewOptions.on(ViewOptions.Opt.SOUND) && !ViewOptions.on(ViewOptions.Opt.SOUND_KEY_ONLY), "sound off");
     item(group(p, ViewOptions.Group.SOUND), GamePanel.SUB + I18n.t("ui.sound.ON")).doClick();
+    // Unit summary on hover: one tick, on by default; Shift always gives the full details (core v0.224.0, Mark 1 Jan 2027)
     JMenu hm = group(p, ViewOptions.Group.HOVER);
-    JMenuItem full = item(hm, GamePanel.SUB + I18n.t("ui.prefs.hover.FULL")), min = item(hm, GamePanel.SUB + I18n.t("ui.prefs.hover.SUMMARY")), none = item(hm, GamePanel.SUB + I18n.t("ui.prefs.hover.NONE"));
-    check(full != null && min != null && none != null && full.isSelected() && item(hm, ViewOptions.Opt.TOOLTIPS.text()) == null && item(hm, ViewOptions.Opt.HOVER_MINIMAL.text()) == null, "Hover over pieces: Full / Summary / None, Full chosen");
-    min.doClick(); check(ViewOptions.on(ViewOptions.Opt.TOOLTIPS) && ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL), "summary (as Preferences sets it)");
-    item(group(p, ViewOptions.Group.HOVER), GamePanel.SUB + I18n.t("ui.prefs.hover.NONE")).doClick();
-    check(!ViewOptions.on(ViewOptions.Opt.TOOLTIPS) && !ViewOptions.on(ViewOptions.Opt.HOVER_MINIMAL), "none");
-    item(group(p, ViewOptions.Group.HOVER), GamePanel.SUB + I18n.t("ui.prefs.hover.FULL")).doClick();
+    JMenuItem sum = item(hm, I18n.t("ui.unitDetails.summary"));
+    check(sum instanceof JCheckBoxMenuItem && sum.isSelected() && item(hm, GamePanel.SUB + I18n.t("ui.unitDetails.SHIFT")) == null
+        && item(hm, ViewOptions.Opt.HOVER_MINIMAL.text()) == null, "Hover: one tick, Unit summary on hover, on by default");
+    sum.doClick(); check(!ccue.ui.UnitDetails.summary(), "summary off");
+    item(group(p, ViewOptions.Group.HOVER), I18n.t("ui.unitDetails.summary")).doClick(); check(ccue.ui.UnitDetails.summary(), "summary on again");
 
     // 3D labels and banner strengths under their parents
     ViewOptions.setQuiet(ViewOptions.Opt.TILT, false); ViewOptions.setQuiet(ViewOptions.Opt.EDGE_BANNERS, false);

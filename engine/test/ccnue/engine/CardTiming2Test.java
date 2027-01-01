@@ -108,5 +108,6 @@ public class CardTiming2Test {
     check(n[4] > 0 && n[11] > 0, "Cavalry Forward at the breakthrough");
     System.out.println("card timing 2: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

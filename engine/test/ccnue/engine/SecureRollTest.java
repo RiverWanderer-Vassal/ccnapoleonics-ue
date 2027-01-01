@@ -65,5 +65,6 @@ public final class SecureRollTest {
     System.out.println("secure rolls: actions secured " + secured);
     System.out.println("secure rolls: passed " + pass + ", failed " + fail);
     if (fail > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

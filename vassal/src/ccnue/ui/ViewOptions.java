@@ -199,7 +199,8 @@ public final class ViewOptions {
   /** Options this build does not offer: off, and left out of the menus and preferences (CCN 5.2, Mark 20 Nov 2026: "no
    *  special effects beyond the sounds found in v5"). */
   private static final Set<Opt> locked = EnumSet.noneOf(Opt.class);
-  public static void lock(Set<Opt> s) { locked.addAll(s); for (Runnable r : listeners) r.run(); }
+  public static void lock(Set<Opt> s) { locked.addAll(s); for (Runnable r : new ArrayList<>(listeners)) r.run(); }   // (a copy: a
+  // listener may rebuild a menu, which listens again; ReactionAskCheck stopped here)
   public static boolean locked(Opt o) { return locked.contains(o); }
   /** The Pieces choices this build offers (FIGURES not when locked). */
   public static String[] pieceModes() { return Arrays.stream(fiveChoices ? PIECES_CORE : PIECES).filter(m -> !("FIGURES".equals(m) && locked.contains(Opt.FIGURES))).toArray(String[]::new); }

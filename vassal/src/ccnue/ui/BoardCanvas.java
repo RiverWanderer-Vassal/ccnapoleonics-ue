@@ -404,8 +404,12 @@ public final class BoardCanvas extends JComponent {
    *  show; the Command card's own unit may not battle that turn (Combat: Piece.shortSupplied), shown on its hover card. */
   static boolean supplyGone(Game gm, int[] v) {
     if (gm.phase() == Game.Phase.OVER) return false;
+    // the Command card: its unit is placed by the step that ends the turn it was played in, so "until that turn is over"
+    // had it gone before anyone saw it; it stays through the turn that follows, the other side's (GameCommentsCheck,
+    // overnight review 1 Jan 2027; Mark, 21 Dec 2026: "should disappear once the turn finishes (base game)")
+    if (v[1] == 0) return gm.turnNumber() > v[0] + 1;
     if (gm.turnNumber() > v[0]) return true;
-    if (v[1] == 0 || v[2] != 0) return false;
+    if (v[2] != 0) return false;
     Decision d = gm.decision();
     return gm.phase() == Game.Phase.MOVE || gm.phase() == Game.Phase.COMBAT || gm.phase() == Game.Phase.END || (d != null && d.kind == Kind.ORDER);
   }

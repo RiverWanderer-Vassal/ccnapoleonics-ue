@@ -194,5 +194,6 @@ public class CapableTacticianTest {
     System.out.println("after Capable Tactician (new games): " + d.kind + " " + d.side);
     System.out.println("Capable Tactician: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

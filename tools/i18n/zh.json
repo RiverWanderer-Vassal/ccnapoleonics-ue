@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "仅在将领附近获得近战加成",
  "ruletype.MOTHERRUSSIA": "俄罗斯母亲",
  "ruletype.MOTHERRUSSIABONUS": "俄罗斯母亲额外骰子",
+ "ruletype.MOTHERRUSSIACIC": "俄罗斯母亲：总司令的骰子",
+ "ruletype.MOTHERRUSSIAREROLL": "俄罗斯母亲：重掷骰子",
  "ruletype.GUERRILLA": "游击队",
  "ruletype.IRONWILL": "钢铁意志",
  "ruletype.BATTALIONMASS": "营密集阵",

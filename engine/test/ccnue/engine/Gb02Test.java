@@ -58,5 +58,6 @@ public class Gb02Test {
     check(g.exitFrom(Board.parse("5,1"), cav) == null || cav.hex.r == 1, "no exit over the Russians' own baseline");
     System.out.println("GX01: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

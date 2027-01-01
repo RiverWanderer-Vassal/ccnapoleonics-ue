@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "Nærkampsbonus kun nær en leder",
  "ruletype.MOTHERRUSSIA": "Moder Rusland",
  "ruletype.MOTHERRUSSIABONUS": "Moder Rusland ekstra terninger",
+ "ruletype.MOTHERRUSSIACIC": "Moder Rusland: øverstbefalendes terninger",
+ "ruletype.MOTHERRUSSIAREROLL": "Moder Rusland: terninger slås igen",
  "ruletype.GUERRILLA": "Guerillaer",
  "ruletype.IRONWILL": "Jernvilje",
  "ruletype.BATTALIONMASS": "Bataljonsmasse",

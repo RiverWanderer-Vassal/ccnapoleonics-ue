@@ -37,5 +37,6 @@ public class OnTheMoveTest {
     }
     System.out.println("on the move: offers " + offers + ", units ordered " + ordered + ", move steps " + moved + ", problems " + bad);
     if (bad > 0 || offers == 0 || ordered == 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

@@ -86,5 +86,6 @@ public class Gx02Test {
     check(pruDecisions > 0 && pruCards > 0 && leftDecisions > 0, "the Prussian seat is used");
     System.out.println("GX02 Waterloo: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

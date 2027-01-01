@@ -74,5 +74,6 @@ public class InspiredTest {
       check(total[k] > 0, "used in random play: " + Inspired.STATS[k]);
     System.out.println("Inspired Tacticians: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

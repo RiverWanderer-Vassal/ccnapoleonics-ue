@@ -147,5 +147,6 @@ public final class ObjectiveTerms1214Test {
     System.out.println("scenario/option games played and replayed: " + n);
     System.out.println("ObjectiveTerms1214Test: problems " + bad);
     if (bad > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

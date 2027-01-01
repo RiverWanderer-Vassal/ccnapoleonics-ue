@@ -26,5 +26,6 @@ public class LeaderWinTest {
     }
     System.out.println("PF06: French by Moore " + moore + ", British " + british + ", unfinished " + other + ", problems " + bad);
     if (bad > 0 || moore == 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 }

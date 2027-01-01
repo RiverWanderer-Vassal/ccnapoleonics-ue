@@ -3849,6 +3849,8 @@
  "ruletype.MELEEBONUSNEAR": "Melee bonus only near a Leader",
  "ruletype.MOTHERRUSSIA": "Mother Russia",
  "ruletype.MOTHERRUSSIABONUS": "Mother Russia bonus dice",
+ "ruletype.MOTHERRUSSIACIC": "Mother Russia: Commander in Chief's dice",
+ "ruletype.MOTHERRUSSIAREROLL": "Mother Russia: dice rolled again",
  "ruletype.GUERRILLA": "Guerrillas",
  "ruletype.IRONWILL": "Iron Will",
  "ruletype.BATTALIONMASS": "Battalion Mass",

@@ -83,6 +83,7 @@ public final class CatchUpTest {
     tacticianRecord();
     System.out.println("catch-up: passed " + pass + ", failed " + fail);
     if (fail > 0) System.exit(1);
+    System.out.println("ALL OK");   // (tools/tests.txt: test-all.sh needs it)
   }
 
   /**
