@@ -222,7 +222,7 @@ public final class GamePanel extends JPanel {
   }
   static boolean frenchSide(Game g, Side s) { for (Piece p : g.pieces()) if (p.side == s && !p.isLeader()) return p.nation == Nation.FRENCH; return false; }
   /** A hand is in a window of its own. */
-  boolean handAway() { return handWin.isOpen() || (v4HandsOn() && handWin2.isOpen()); }
+  boolean handAway() { return (handWin.coreWin() && handWin.core != null ? handWin.core.away() : handWin.isOpen()) || (v4HandsOn() && handWin2.isOpen()); }   // core: also while the player has closed it (Mark, 1 Jan 2027, 11:12: "do not re-dock the hand when closing it")
   /** Where a dragged hand window would dock (GamePanel coordinates) and the layout it would take, or null. */
   Rectangle dockHint; String dockMode;
   @Override protected void paintChildren(Graphics g0) {
@@ -1874,6 +1874,13 @@ public final class GamePanel extends JPanel {
       for (Side s : Side.values()) { CardWindow w = handWinFor(s);
         if (any) { if (w.isOpen()) { w.prefs().putBoolean(w.key + ".detached", false); w.close(); } }
         else if (mayShowHand(s)) w.open(); }
+      placeHands(); band.revalidate(); band.repaint(); return;
+    }
+    if (handWin.coreWin()) {   // core's Escape (Mark, 1 Jan 2027, 11:17): the active hand's window opens or closes, never docked
+      pinnedHand = null;   // (the one window shows the hand of the side to act)
+      if (handWin.bar == null) handWin.bar = new HandBar(5);
+      ccue.ui.HandWin.escape(handWin.core());
+      if (handWin.core.isOpen()) handWin.win = handWin.core.window(); else handWin.bar = null;
       placeHands(); band.revalidate(); band.repaint(); return;
     }
     if (handWin.isOpen()) { handWin.prefs().putBoolean(handWin.key + ".detached", false); handWin.close(); }
@@ -3964,9 +3971,11 @@ public final class GamePanel extends JPanel {
     }
     /** On each refresh: open it if it was left detached, close it if this game or layout has no use for it. */
     void sync(boolean wanted) {
-      if (!wanted) { close(); return; }
+      if (!wanted) { if (coreWin() && core != null) { core.sync(false, false); win = null; bar = null; return; } close(); return; }
       // CCN 5.2: the hand in its own window to begin with, as v5's hands (Mark, 20 Nov 2026)
-      if (coreWin()) { if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", !extras)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing()) open(); }); return; }
+      if (coreWin()) {
+        if (core != null) { Game g = c.game(); core.cardNeeded(g != null && g.phase() == Game.Phase.CARD && c.canAct(g.active()) && !c.replayingLog()); if (core.isOpen() && win == null) win = core.window(); if (core.closedByPlayer()) return; }   // closed by the player: stays closed (the hand icon, Escape or a card to play bring it)
+        if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", !extras)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing() && (core == null || !core.closedByPlayer())) open(); }); return; }
       if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", !extras && role == 5)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing()) open(); });
     }
   }
@@ -4488,6 +4497,9 @@ public final class GamePanel extends JPanel {
           if (g != null && clockArea != null && clockArea.contains(e.getPoint()) && c.clockText(s) != null) { c.toggleClocks(); repaintBars(); return; }   // Pause / Resume (standards "Player clocks")
           if (g == null || (mirror ? e.getX() < commanderX : e.getX() >= squareX - 12)) return;   // the commander: show (or stop showing) this side's hand
           if (!c.canAct(s)) return;   // another player's hand is not shown (Mark, 9 Nov 2026): only its count, on the bar
+          if (handWin.coreWin() && handWin.core != null && handWin.core.away()) {   // the hand's window closed or minimised: the icon brings it back (Mark, 1 Jan 2027, 11:12)
+            pinnedHand = s; pinnedTurn = g.turnNumber(); handWin.open(); repaintHands(); placeHands(); return;
+          }
           if (pinnedHand == s) pinnedHand = null; else { pinnedHand = s; pinnedTurn = g.turnNumber(); }
           repaintHands(); placeHands();
         }

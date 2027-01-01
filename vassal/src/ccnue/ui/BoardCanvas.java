@@ -4517,8 +4517,9 @@ public final class BoardCanvas extends JComponent {
    *  the block a seventh larger round it; Mark, 30 Dec 2026, "go with medium"). */
   double[] v5Face(double[] v) {
     ccue.ui.PieceSizes.Kind k = v == V5_ART ? ccue.ui.PieceSizes.Kind.WIDE : v == V5_CAV ? ccue.ui.PieceSizes.Kind.MOUNTED : v == V5_LDR ? ccue.ui.PieceSizes.Kind.LEADER : ccue.ui.PieceSizes.Kind.FOOT;
-    double[] m = { k.blockMm(), k.hMm };   // the blocks at GMT's sizes (core PieceSizes)
     double f = UNITS_PER_MM;
+    if (oneSizes()) return new double[] { k.oneW() * f, k.oneH() * f, 0 };   // One block: the Labels sizes, no depth (core v0.230.0)
+    double[] m = { k.blockMm(), k.hMm };   // the blocks at GMT's sizes (core PieceSizes)
     return new double[] { m[0] * f, m[1] * f, 16 * f * 11 / 79.0 };
   }
   /** v5's block: the front face at (x, y), w wide and h high, with its top and right side dep deep (core PieceLook). */
@@ -4805,8 +4806,14 @@ public final class BoardCanvas extends JComponent {
   double[] protoMm(Piece u) {
     ccue.ui.PieceSizes.Kind k = u == null ? ccue.ui.PieceSizes.Kind.LEADER : sharedKind(u);
     if (labelSizes()) return new double[] { k.labelW(), k.labelH() };   // the Labels view's own sizes (core v0.215.0)
+    if (oneSizes()) return new double[] { k.oneW(), k.oneH() };   // One block at the same sizes (core v0.230.0)
     return new double[] { k.wMm, k.hMm };
   }
+  /** The One block view at the Labels view's sizes and places, with no block depth, flat or tilted: each block stands on
+   *  the board (core v0.230.0; Mark, 1 Jan 2027, 11:09: "block bottom edges should always appear grounded to the board!!
+   *  the blocks should be bigger in this single block and label view. Adopt the absolute scaling from CCN for single block
+   *  and label views"; 31 Dec 2026, 21:54: no 3D in either). Not in a 12 Days or a 5.2 build, which keep their look. */
+  boolean oneSizes() { return v5Pieces() && ViewOptions.fiveChoices; }
   /** The Labels view at its own sizes, the Leader closer in and the code in the numeral's form (core v0.215.0; Mark, 31
    *  Dec 2026, 22:29: "fix that label formatting approach. make it core and roll out to all modules"). Not in a 12 Days
    *  build, which keeps its look. */
@@ -4815,6 +4822,7 @@ public final class BoardCanvas extends JComponent {
    *  its upper right (Mark, 30 Dec 2026, 16:54: "right for the single block / label"), all inside the hex. */
   double[][] behindPlaces(Piece u) {
     ccue.ui.PieceSizes.Places pl = labelSizes() ? ccue.ui.PieceSizes.labelPlaces(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER)
+        : oneSizes() ? ccue.ui.PieceSizes.onePlaces(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER)
         : ccue.ui.PieceSizes.places(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER, v5Pieces());
     return new double[][] { { pl.unit.getX(), pl.unit.getY() }, { pl.leader.getX(), pl.leader.getY() } };
   }
