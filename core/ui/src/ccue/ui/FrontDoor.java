@@ -389,7 +389,7 @@ public final class FrontDoor {
     if (changelog == null) return null;
     StringBuilder b = null;
     for (String line : changelog.split("\\r?\\n")) {
-      boolean head = line.matches("^v?\\d+\\.\\d+\\.\\d+[ (].*");
+      boolean head = line.matches("^v?\\d+\\.\\d+\\.\\d+(\\.\\d+)?[ (].*");
       if (b != null && head) break;
       if (b == null && head && line.replaceFirst("^v", "").startsWith(version + " ")) b = new StringBuilder();
       if (b != null) b.append(line).append('\n');
@@ -406,7 +406,7 @@ public final class FrontDoor {
     java.util.List<String[]> entries = new java.util.ArrayList<>();
     StringBuilder b = null; String v = null;
     for (String line : changelog.split("\\r?\\n")) {
-      boolean head = line.matches("^v?\\d+\\.\\d+\\.\\d+[ (].*");
+      boolean head = line.matches("^v?\\d+\\.\\d+\\.\\d+(\\.\\d+)?[ (].*");
       if (head) { if (b != null) entries.add(new String[] { v, b.toString().trim() }); b = new StringBuilder(); v = line.replaceFirst("^v", "").replaceFirst("[ (].*", ""); }
       if (b != null) b.append(line).append('\n');
     }
