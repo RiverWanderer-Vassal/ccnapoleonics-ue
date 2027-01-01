@@ -3824,7 +3824,7 @@ public final class BoardCanvas extends JComponent {
         p = new Point2D.Double(p.getX(), p.getY() - 12 * lift);
       }
       boolean leaderBehind = u != null && l != null && !figures() && !v4Labels() && !v5Pieces() && !leaderDisc(l);   // blocks: the Leader stands tucked in behind the unit (Labels and Counters: in front, core PieceSizes)
-      if (leaderBehind) { Composite cu = g.getComposite(); if (pf >= 0 && !leaderToo) g.setComposite(comp0); leaderScale = leaderBlockScale(l, u); leaderOf = u; leaderGround = pf >= 0 && !leaderToo ? stay : p; try { paintLeader(g, l, leaderSpot(pf >= 0 && !leaderToo ? stay : p, u), true, d); } finally { leaderOf = null; } g.setComposite(cu); }
+      if (leaderBehind) { Composite cu = g.getComposite(); if (pf >= 0 && !leaderToo) g.setComposite(comp0); leaderScale = leaderBlockScale(l, u); leaderOf = u; leaderGround = pf >= 0 && !leaderToo ? stay : p; try { if (!Game.alphaRules && !tilting() && !figures() && u.inSquare()) { /* the square or Battalion Mass counter behind the Leader's block too (Mark, 1 Jan 2027 17:32: "counters & markers behind blocks! including leader blocks") */ unitWithLeader = true; squareSpot = null; preSquared = paintSquareUnder(g, u, pf >= 0 && !leaderToo ? stay : p, new double[0][], null, null, 1, 1, 1, null, Double.NaN); unitWithLeader = false; } paintLeader(g, l, leaderSpot(pf >= 0 && !leaderToo ? stay : p, u), true, d); } finally { leaderOf = null; } g.setComposite(cu); }
       if (moveDust && u != null && mv != null && figures() && (u.arm() == Arm.CAVALRY || u.type.code.equals("HA") || u.type.is(Trait.ROCKET))) {
         // figures (Mark, 3 Nov 2026): a little dust under cavalry, horse artillery and rocket batteries on the move
         long t = Clock.now();
@@ -4138,7 +4138,8 @@ public final class BoardCanvas extends JComponent {
     double sc0 = sc;
     if (ground != null && u.inSquare()) ground = backForSquare(ground, faceWidth(im) / ART_PX_PER_MM, f.length);
     squareSpot = null;
-    squareDrawn = u.inSquare() && im != null && f.length > 0 && paintSquareUnder(g, u, p, f, ground, im, sc0, spreadX, spreadY, blockIm, boxH);
+    if (preSquared) { preSquared = false; squareDrawn = true; }   // drawn already, behind the Leader's block
+    else squareDrawn = u.inSquare() && im != null && f.length > 0 && paintSquareUnder(g, u, p, f, ground, im, sc0, spreadX, spreadY, blockIm, boxH);
     // a round counter (Conscript, trained, Paper Strength) on the ground, before the blocks: tilted, flat on the board's
     // plane in a clear spot of the hex, clear of the square counter (Mark, 22 Dec 2026: "keep the markers out of the way
     // and respect the 'lie flat' 3d perspective"); else tucked under the front-left block's foot
@@ -4227,6 +4228,8 @@ public final class BoardCanvas extends JComponent {
   static double[][] backForSquare(double[][] ground, double w, int n) { return GROUND_BLOCKS.standBack(ground, w, n); }
   /** The square counter was drawn under this unit, on the ground (paintSquareUnder), so paintUnitMarkers leaves it out. */
   boolean squareDrawn;
+  /** The square counter was drawn before the unit's Leader (flat, with a Leader). */
+  boolean preSquared;
   /** Where paintSquareUnder put the square counter (its centre, board units from the hex centre), or null. */
   double[] squareSpot;
   /**
@@ -4294,12 +4297,15 @@ public final class BoardCanvas extends JComponent {
       gq.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
       gq.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
       double x = p.getX() + spot[0] - r, y = p.getY() + spot[1] - r;
-      gq.setColor(new Color(20, 22, 10, 80)); gq.fill(new Ellipse2D.Double(x + 1.5, y + 2, d, d));   // its contact shadow
+      if (flatBevel() && !plane) art = ccue.ui.Bevel.of(art);   // flat: bevelled (core Bevel)
+      else { gq.setColor(new Color(20, 22, 10, 80)); gq.fill(new Ellipse2D.Double(x + 1.5, y + 2, d, d)); }   // its contact shadow
       if (art != null) gq.drawImage(art, (int) Math.round(x), (int) Math.round(y), (int) Math.round(d), (int) Math.round(d), null);
       else { gq.setColor(new Color(0x2f6b2f)); gq.fill(new Ellipse2D.Double(x, y, d, d)); }
     } finally { gq.dispose(); }
     return true;
   }
+  /** Counters and markers bevelled, face-on, with no drop shadow: the flat views of the full build (core Bevel). */
+  boolean flatBevel() { return !Game.alphaRules && !tilting(); }
   /** paintPieces' own Graphics while tilted, for drawing on the board's plane from inside a hex's upright drawing. */
   Graphics2D planeBase;
   /** The square counter's size on the board (units: 44, about 18 mm). */
@@ -4357,6 +4363,14 @@ public final class BoardCanvas extends JComponent {
         double score = shown * 1000 - Math.hypot(cx - tx, cy - ty);
         if (score > best) { best = score; spot = new double[] { cx, cy }; }
       }
+    if (ground == null && unitWithLeader && !Game.alphaRules && !tilting()) {   // flat with a Leader: right of his block, raised as far as the hex allows (core FlatBlocks; Mark, 1 Jan 2027 17:27-17:33)
+      BufferedImage bi = slim(Art.get("mini_" + artName(u) + ".png"));
+      if (bi != null) {
+        ccue.ui.FlatBlocks.Ask a = flatAsk(shownBlocks(u), twoUp(u), blockScale(u, bi), bi, true); a.marker = true;
+        double[] m = flat().markerNear(a, flat().solve(a), size / UNITS_PER_MM);
+        spot = new double[] { m[0] * UNITS_PER_MM, m[1] * UNITS_PER_MM };
+      }
+    }
     if (spot == null) return false;
     squareSpot = spot;
     boolean plane = tilting() && planeBase != null && !panelPaint;
@@ -4365,7 +4379,8 @@ public final class BoardCanvas extends JComponent {
       gq.setComposite(g.getComposite());
       gq.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
       int sz = (int) Math.round(size), x = (int) Math.round(p.getX() + spot[0] - half), y = (int) Math.round(p.getY() + spot[1] - half);
-      counterShadow(gq, sq, x + 3, y + 3, sz, 90);   // the counter's own shape (round for Battalion Mass)
+      if (flatBevel() && !plane) sq = ccue.ui.Bevel.of(sq);   // flat: bevelled, no drop shadow (core Bevel; Mark, 1 Jan 2027)
+      else counterShadow(gq, sq, x + 3, y + 3, sz, 90);   // the counter's own shape (round for Battalion Mass)
       gq.drawImage(sq, x, y, sz, sz, null);
     } finally { gq.dispose(); }
     return true;
@@ -4377,7 +4392,8 @@ public final class BoardCanvas extends JComponent {
       BufferedImage sq = squareCounter(g(), u);
       if (sq != null) {
         int sz = (int) Math.round(squareSize(u)), sx = (int) (p.getX() - R * 1.0), sy = (int) (p.getY() - R * 0.72);
-        counterShadow(g, sq, sx + 3, sy + 3, sz, 90);   // the counter's own shape: round for Battalion Mass (Mark, 13 Dec 2026)
+        if (flatBevel()) sq = ccue.ui.Bevel.of(sq);
+        else counterShadow(g, sq, sx + 3, sy + 3, sz, 90);   // the counter's own shape: round for Battalion Mass (Mark, 13 Dec 2026)
         g.drawImage(sq, sx, sy, sz, sz, null);
       }
     }
@@ -4640,12 +4656,14 @@ public final class BoardCanvas extends JComponent {
     } else { cx = p.getX() + R * 0.08; cy = p.getY() + R * 0.62; }
     double t = CONSCRIPT_THICK_MM * UNITS_PER_MM;
     // board coordinates of the counter's top face: (ix, iy) on a d x d square, the top (iy = 0) the far side
-    AffineTransform top = new AffineTransform(1, 0, -FLAT_KX, FLAT_KY, cx - r + r * FLAT_KX, cy - r * FLAT_KY);
+    boolean faceOn = flatBevel();   // the flat view: face-on and bevelled (Mark, 1 Jan 2027 14:23); tilted and 12 Days: lying on the board
+    AffineTransform top = faceOn ? new AffineTransform(1, 0, 0, 1, cx - r, cy - r) : new AffineTransform(1, 0, -FLAT_KX, FLAT_KY, cx - r + r * FLAT_KX, cy - r * FLAT_KY);
+    if (faceOn) im = ccue.ui.Bevel.of(im);
     Shape disc = top.createTransformedShape(new Ellipse2D.Double(0, 0, d, d));
     Graphics2D g = (Graphics2D) g0.create();
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     // contact shadow: soft, a little to the right and down, under the counter's edge
-    for (int k = 4; k >= 1; k--) {
+    if (!faceOn) for (int k = 4; k >= 1; k--) {
       double grow = k * 1.1;
       Shape s = AffineTransform.getTranslateInstance(1.5, t + 0.8).createTransformedShape(
           top.createTransformedShape(new Ellipse2D.Double(-grow, -grow, d + 2 * grow, d + 2 * grow)));
@@ -4655,7 +4673,7 @@ public final class BoardCanvas extends JComponent {
     Shape low = AffineTransform.getTranslateInstance(0, t).createTransformedShape(disc);
     Area edge = new Area(low);
     edge.add(new Area(new Rectangle2D.Double(cx - r * FLAT_X, cy, 2 * r * FLAT_X, t)));
-    g.setColor(new Color(38, 44, 58)); g.fill(edge);
+    if (!faceOn) { g.setColor(new Color(38, 44, 58)); g.fill(edge); }
     if (im != null) {
       g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
       g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
@@ -4711,6 +4729,7 @@ public final class BoardCanvas extends JComponent {
   /** Archduke (Iconic): the Hungarian +1 counter, a round 3/4" counter like the others (Mark, 22 Dec 2026), drawn as before:
    *  red, a white ring, a green rim, "+1". */
   static BufferedImage hungarianCounter() {
+    if (!Game.alphaRules) { BufferedImage c = Art.get("marker_hungarian.png"); if (c != null) return c; }   // GMT's counter (Grand Battles rule book p. 18), where the art has it
     BufferedImage c = TRAINED.get("hungarian"); if (c != null) return c;
     int d = 128; c = new BufferedImage(d, d, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g = c.createGraphics();
@@ -4874,7 +4893,7 @@ public final class BoardCanvas extends JComponent {
   }
   /** Width of a block picture's face (art pixels). */
   static int faceWidth(BufferedImage im) { return im.getWidth() - ART_PAD_W; }
-  static boolean twoUp(Piece u) { return u.type.arm == Arm.INFANTRY && u.blocks >= 2; }
+  static boolean twoUp(Piece u) { return u.type.arm == Arm.INFANTRY && u.blocks >= 2 || !Game.alphaRules && u.type.arm == Arm.CAVALRY && u.blocks >= 5; }   // 5 or 6 cavalry two up too (Mark, 1 Jan 2027; not 12 Days)
   /** Standing on the tilted ground in two columns: infantry, and cavalry of 5 or 6 blocks (Mark, 18 Dec 2026: "for 5-6
    *  blocks present the blocks in 2 columns, likely meaning a lesser offset between the rows"). */
   static boolean groundTwoUp(Piece u, int n) { return twoUp(u) || u.type.arm == Arm.CAVALRY && n >= 5; }
@@ -4914,12 +4933,30 @@ public final class BoardCanvas extends JComponent {
     if (im == null) return new Point2D.Double(-R * 0.50, -R * 0.42);
     double sc = blockScale(u, im), iw = im.getWidth() * sc, ih = im.getHeight() * sc;
     int n = Math.max(1, Math.min(u.blocks, 6));
-    double k = stagger(n, twoUp(u), sc, im), dx = STEP_X * k * sc, dy = STEP_Y * k * sc;   // as far apart as the blocks stand
-    if (twoUp(u)) {
-      int deep = (n + 1) / 2; double gap = (faceWidth(im) + FILE_GAP) * sc, cx = (gap + (deep - 1) * dx) / 2, cy = -(deep - 1) * dy / 2;
-      return new Point2D.Double(deep * dx - cx - iw * 0.45, -deep * dy - cy - ih * 0.18);   // a little lower (Mark, 4 Nov 2026)
-    }
-    return new Point2D.Double(-(n - 1) / 2.0 * dx - iw * 0.15, -(n - 1) / 2.0 * dy - ih * 0.38);
+    double[] o = flat().solve(flatAsk(n, twoUp(u), sc, im, true)).leader;   // as far apart as the blocks stand (core FlatBlocks)
+    return new Point2D.Double(o[0] * UNITS_PER_MM, o[1] * UNITS_PER_MM);
+  }
+  /** The flat multi-block layout (core FlatBlocks, Mark 1 Jan 2027: "the layout model here is core"): 12 Days keeps the
+   *  spacing it had; the full build spreads cavalry like the infantry (6 mm more at full spread), infantry rows 3 mm
+   *  further right each and the whole two-up formation 4 mm right (Mark, 1 Jan 2027 17:17-17:33). */
+  static final ccue.ui.FlatBlocks FLAT = new ccue.ui.FlatBlocks(flatSpec(true)), FLAT_12DAYS = new ccue.ui.FlatBlocks(flatSpec(false));
+  static ccue.ui.FlatBlocks flat() { return Game.alphaRules ? FLAT_12DAYS : FLAT; }
+  static ccue.ui.FlatBlocks.Spec flatSpec(boolean full) {
+    ccue.ui.FlatBlocks.Spec s = new ccue.ui.FlatBlocks.Spec();
+    s.hexMm = 2 * R * Math.cos(Math.PI / 6) / UNITS_PER_MM; s.fitMarginMm = STAGGER_MARGIN_MM;
+    s.stepXmm = STEP_X / ART_PX_PER_MM; s.stepYmm = STEP_Y / ART_PX_PER_MM; s.kMax = s.kMaxMounted = STAGGER_MAX;
+    s.twoUpGapMm = FILE_GAP / ART_PX_PER_MM; s.markerRefMm = 11; s.markerMarginMm = 2 / UNITS_PER_MM; s.markerPullIn = false;
+    if (full) { s.mountedMoreMm = 6; s.rowMoreMm = 3; s.footShiftMm = 4; }
+    return s;
+  }
+  /** This unit's pieces for core FlatBlocks, from its block picture at scale sc (board units per art px). */
+  static ccue.ui.FlatBlocks.Ask flatAsk(int n, boolean twoUp, double sc, BufferedImage slim, boolean leader) {
+    ccue.ui.FlatBlocks.Ask a = new ccue.ui.FlatBlocks.Ask(); double mm = sc / UNITS_PER_MM;
+    a.n = Math.max(1, Math.min(n, 6)); a.twoUp = twoUp; a.picW = slim.getWidth() * mm; a.picH = slim.getHeight() * mm;
+    a.faceW = faceWidth(slim) * mm; a.clear = ART_CLEAR * mm; a.sideX = ART_DEPTH_X * mm;
+    a.mounted = faceWidth(slim) / ART_PX_PER_MM > 20 && slim.getWidth() <= slim.getHeight() * 1.2;   // cavalry (artillery's art is wide)
+    if (leader) { a.leaderW = 22; a.leaderH = 28; }
+    return a;
   }
   /** An attached Leader block: 22 × 28 mm, the same whatever unit it is with (#189). */
   double leaderBlockScale(Piece l, Piece u) { return leaderTrueScale(slim(Art.get("mini_" + prefix(l.nation) + "_LDR.png"))); }
@@ -4927,62 +4964,22 @@ public final class BoardCanvas extends JComponent {
   double unitTop = Double.NaN;
   /** Set while an attached Leader is drawn behind its unit: the scale for its block. */
   double leaderScale = 0;
-  /** Infantry two up (Mark, 3 Nov 2026, from the GMT box): two files side by side, each block behind the one in front. */
-  static double[][] twoUpForm(int n, double sc, BufferedImage slim) { return twoUpForm(n, sc, slim, stagger(n, true, sc, slim)); }
-  static double[][] twoUpForm(int n, double sc, BufferedImage slim, double k) {
-    n = Math.max(1, Math.min(n, 6));
-    int deep = (n + 1) / 2;
-    double dx = STEP_X * k * sc / R, dy = STEP_Y * k * sc / R, gap = (faceWidth(slim) + FILE_GAP) * sc / R;
-    List<double[]> l = new ArrayList<>();
-    double cx = (gap + (deep - 1) * dx) / 2, cy = -(deep - 1) * dy / 2;
-    for (int r = deep - 1; r >= 0; r--)   // back rows first; in each row, left then right
-      for (int c = 0; c < 2; c++) {
-        int idx = r * 2 + c; if (idx >= n) continue;
-        l.add(new double[] { c * gap + r * dx - cx, -r * dy - cy });
-      }
-    return l.toArray(new double[0][]);
-  }
+  /** Infantry two up (Mark, 3 Nov 2026, from the GMT box): two files side by side, each block behind the one in front;
+   *  block positions in hex radii, back row first (core FlatBlocks). */
+  static double[][] twoUpForm(int n, double sc, BufferedImage slim) { return coreForm(n, true, sc, slim); }
   /** Block positions (in hex radii) in a file receding up and to the right, back block first, centred on the hex. */
-  static double[][] fileForm(int n, double sc, BufferedImage slim) { return fileForm(n, sc, stagger(n, false, sc, slim)); }
-  static double[][] fileForm(int n, double sc, double k) {
-    n = Math.max(1, Math.min(n, 6));
-    double dx = STEP_X * k * sc / R, dy = STEP_Y * k * sc / R;
-    double[][] f = new double[n][];
-    for (int i = 0; i < n; i++) { int j = n - 1 - i; f[i] = new double[] { (j - (n - 1) / 2.0) * dx, -(j - (n - 1) / 2.0) * dy }; }
+  static double[][] fileForm(int n, double sc, BufferedImage slim) { return coreForm(n, false, sc, slim); }
+  static double[][] coreForm(int n, boolean twoUp, double sc, BufferedImage slim) {
+    double[][] b = flat().solve(flatAsk(n, twoUp, sc, slim, false)).blocks, f = new double[b.length][];
+    for (int i = 0; i < b.length; i++) f[i] = new double[] { b[i][0] * UNITS_PER_MM / R, b[i][1] * UNITS_PER_MM / R };
     return f;
   }
   /** The most a unit's blocks stand apart: each block this many times its thickness-and-a-bit behind and to the right of
    *  the one in front, so part of its face shows, as in the photographs on the back of the GMT box (Mark, 2 Dec 2026:
-   *  "offset the blocks so that part of the block behind can be seen"). */
+   *  "offset the blocks so that part of the block behind can be seen"); less while any block would leave its hex. */
   static final double STAGGER_MAX = 2.2;
   /** Clear ground kept inside the hex's edge (mm). */
   static final double STAGGER_MARGIN_MM = 1.0;
-  private static final Map<String, Double> STAGGER = new java.util.concurrent.ConcurrentHashMap<>();
-  /** How far apart this unit's blocks (or figures) stand: as far as STAGGER_MAX while every block stays inside its hex,
-   *  never closer than one block's thickness and 2 mm (Mark, 2 Dec 2026: "spaced more liberally within the hex, whilst
-   *  respecting hex boundaries and not overlapping into other hexes"). Blocks are never shrunk to fit. */
-  static double stagger(int n, boolean twoUp, double sc, BufferedImage slim) {
-    if (slim == null) return 1;
-    final int m = Math.max(1, Math.min(n, 6));
-    String key = m + (twoUp ? "t" : "f") + slim.getWidth() + "x" + slim.getHeight() + "@" + Math.round(sc * 1e4);
-    return STAGGER.computeIfAbsent(key, key0 -> {
-      double iw = slim.getWidth() * sc / R, ih = slim.getHeight() * sc / R, c = ART_CLEAR * sc / R;
-      double rr = 1 - STAGGER_MARGIN_MM * UNITS_PER_MM / R / Math.cos(Math.PI / 6), half = rr * Math.cos(Math.PI / 6);
-      for (double k = STAGGER_MAX; k > 1; k -= 0.05) {
-        double[][] f = twoUp ? twoUpForm(m, sc, slim, k) : fileForm(m, sc, k);
-        boolean in = true;
-        for (double[] o : f) {
-          for (int cx = 0; cx < 2 && in; cx++) for (int cy = 0; cy < 2 && in; cy++) {
-            double x = o[0] + (cx == 0 ? -iw / 2 + c : iw / 2 - c), y = o[1] + (cy == 0 ? -ih / 2 + c : ih / 2 - c);
-            in = Math.abs(x) <= half && Math.abs(x) / SQ3 + Math.abs(y) <= rr;
-          }
-          if (!in) break;
-        }
-        if (in) return k;
-      }
-      return 1.0;
-    });
-  }
   static double[][] squareForm(int n) {
     double[][] f = new double[n][];
     for (int i = 0; i < n; i++) { double a = Math.PI / 2 + i * 2 * Math.PI / Math.max(n, 1) + Math.PI / 4; f[i] = new double[] { Math.cos(a) * .33, Math.sin(a) * .25 - .02 }; }
