@@ -120,13 +120,13 @@ public final class PieceSizes {
    *  Leader behind it all stays inside the hex (at the full 36.3 mm it cannot). */
   public static final double ONE_LARGE_FIT = 0.97;
   /** The places in the <b>One block</b> view: the blocks at {@link Kind#oneW} with their drawn thickness counted, the Leader
-   *  tucked in behind his unit as in Labels (at most 75% of him showing), all inside the hex (core v0.232.0; Mark, 1 Jan
-   *  2027, 11:09 and 11:34). */
+   *  tucked in behind his unit as in Labels (at most 75% of him showing), his bottom edge never lower than the unit's,
+   *  all inside the hex (core v0.232.0, v0.233.0; Mark, 1 Jan 2027, 11:09 and 11:34). */
   public static Places onePlaces(Kind unit, Kind leader) {
     Kind l = leader == null ? Kind.LEADER : leader;
     if (unit == null) return new Places(new Point2D.Double(), new Point2D.Double(), onePlaces(Kind.MOUNTED, Kind.LEADER).marker);
     return PLACES.computeIfAbsent(unit + "/" + l + "/one", k -> solve(unit.oneW(), unit.oneH(), l.oneW(), l.oneH(),
-        Kind.MARKER.wMm, true, LABEL_LEADER_SHOWS, unit + " and " + l + " (One block)"));
+        Kind.MARKER.wMm, true, LABEL_LEADER_SHOWS, unit + " and " + l + " (One block)", true));
   }
   /** Works out every combination's places on a background thread (about 3 s in all), so the board never waits. */
   public static void warm() {
@@ -164,7 +164,10 @@ public final class PieceSizes {
   static Places solve(Kind unit, Kind leader, boolean block) {
     return solve(unit.wMm, unit.hMm, leader.wMm, leader.hMm, Kind.MARKER.wMm, block, LEADER_SHOWS, unit + " and " + leader);
   }
-  static Places solve(double uw, double uh, double lw, double lh, double mk, boolean block, double maxShows, String what) {
+  static Places solve(double uw, double uh, double lw, double lh, double mk, boolean block, double maxShows, String what) { return solve(uw, uh, lw, lh, mk, block, maxShows, what, false); }
+  /** feetLevel: the Leader's bottom edge never lower than his unit's, so the unit in front never looks hung on him (One
+   *  block; Mark, 1 Jan 2027, 11:09, "block bottom edges should always appear grounded to the board"). */
+  static Places solve(double uw, double uh, double lw, double lh, double mk, boolean block, double maxShows, String what, boolean feetLevel) {
     double rc = HEX_MM / Math.sqrt(3);
     java.util.List<double[]> cands = new java.util.ArrayList<>();   // {shows, margin, ux, uy, lx, ly}
     boolean wide = maxShows < LEADER_SHOWS;   // the Labels view's bigger pieces need a wider search
@@ -175,6 +178,7 @@ public final class PieceSizes {
       for (double lx = ux - uw / 2 - lw / 2; lx <= ux; lx += st) for (double ly = uy - uh / 2 - lh / 2 - 4; ly <= (maxShows < LEADER_SHOWS ? uy : uy - uh / 2); ly += st) {
         double ov = overlap(lx, ly, lw, lh, ux, uy, uw, uh);
         if (ov == 0) continue;                       // he stands behind his unit, touching it
+        if (feetLevel && ly + lh / 2 > uy + uh / 2 + 1e-9) continue;   // his foot no lower than the unit's
         double shows = 1 - ov / (lw * lh);
         if (shows > maxShows + 1e-9) continue;
         double ml = boxMargin(lx, ly, lw, lh, block);
