@@ -1,4 +1,5 @@
 Next build - Offer a battle to v4 players
+* Commands panel: Reset and Battle notes buttons, as in Ancients, so every UE game has the same panel (Reset takes this phase back, as the one in the prompt; Battle notes opens this battle's notes, a second press closes them). Long translations get smaller type or two lines, never cut. 12 Days keeps its panel.
 * Fixed: the Short Supply mark a Command card puts on a unit no longer vanishes at once (the step that places the unit also ends the turn); it now stays through the other side's turn.
 * The scenario browser's Special rules filter names the two Mother Russia rules ("Mother Russia: Commander in Chief's dice", "Mother Russia: dice rolled again") in every language.
 * Tests: one command runs them all (tools/test-all.sh with the new tools/tests.txt); out-of-date checks brought up to the current rules.

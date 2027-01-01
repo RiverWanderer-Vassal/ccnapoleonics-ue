@@ -861,6 +861,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // hang under their parent, indented with a branch mark and greyed out while the parent does not call for them.
     if (!v5Look()) uiTab = new ArrayList<>();   // the display tab in groups, laid out once all are made (flushUiTab)
     ViewOptions.logWindow = !alpha();   // core v0.225.0 battle log in a window of its own; 12 Days unchanged
+    ViewOptions.panelResetNotes = !alpha();   // Reset and Battle notes in the commands panel (as Ancients); 12 Days unchanged
     ViewOptions.unitSummary = !alpha();   // core v0.224.0 Unit summary on hover (Mark, 1 Jan 2027); 12 Days keeps its choice
     if (ViewOptions.unitSummary) {   // one setting, on by default, a new name so no older choice is read; Shift always works
       final VASSAL.configure.BooleanConfigurer us = new VASSAL.configure.BooleanConfigurer("ccnue." + ccue.ui.UnitDetails.SUMMARY_PREF, I18n.t("ui.unitDetails.summary"), true);
