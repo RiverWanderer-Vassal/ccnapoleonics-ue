@@ -39,6 +39,13 @@ public final class PieceSizes {
     /** The label's height in the Labels view (mm). */
     public double labelH() { return hMm * labelScale(); }
     double labelScale() { return this == FOOT || this == FOOT_LEADER ? LABEL_FOOT_MM / FOOT.wMm : LABEL_MOUNTED_MM / MOUNTED.wMm; }
+    /** The block's face in the <b>One block</b> view (mm): the Labels view's absolute sizes, foot 24, mounted 29.3, the rest
+     *  in proportion (Mark, 1 Jan 2027, 11:09, on Ancients' smaller blocks: "the blocks should be bigger in this single
+     *  block and label view. Adopt the absolute scaling from CCN for single block and label views (which should be
+     *  core!!!)"). The Blocks view keeps GMT's printed sizes ({@link #wMm}). */
+    public double oneW() { return labelW(); }
+    /** The block's face height in the One block view (mm). */
+    public double oneH() { return labelH(); }
   }
   /** The Labels view's sizes (Mark, 31 Dec 2026, 22:29, from the proofs at 22:09-22:24: "Cav is standard for cav (medium
    *  blocks), inf for foot (small blocks). others are in proportion to the relative block sizes"): a foot label is
@@ -102,6 +109,11 @@ public final class PieceSizes {
     return PLACES.computeIfAbsent(unit + "/" + l + "/labels", k -> solve(unit.labelW(), unit.labelH(), l.labelW(), l.labelH(),
         Kind.MARKER.wMm, false, LABEL_LEADER_SHOWS, unit + " and " + l + " (Labels)"));
   }
+  /** The places in the <b>One block</b> view: the same as the Labels view's ({@link #labelPlaces}), since a single block
+   *  now takes the label's sizes ({@link Kind#oneW}) and, like a label, is drawn with no depth, standing flat on the board
+   *  in every view, tilted too (Mark, 31 Dec 2026, 21:54: "Labels & single block don't get 3d"; 1 Jan 2027, 11:09: "block
+   *  bottom edges should always appear grounded to the board"). Core v0.230.0. */
+  public static Places onePlaces(Kind unit, Kind leader) { return labelPlaces(unit, leader); }
   /** Works out every combination's places on a background thread (about 3 s in all), so the board never waits. */
   public static void warm() {
     Thread t = new Thread(() -> {
