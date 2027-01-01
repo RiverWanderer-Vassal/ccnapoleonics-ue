@@ -189,6 +189,12 @@ public final class RichardGameCheck {
     check(ok > 100 && bad == 0, "the pointer on the French screen shows on the same hex of the turned Allied screen (" + ok + " hexes, " + bad + " wrong)");
   }
 
+  /** Runs the events waiting on the event thread (called from it). */
+  static void pump() {
+    java.awt.SecondaryLoop loop = java.awt.Toolkit.getDefaultToolkit().getSystemEventQueue().createSecondaryLoop();
+    SwingUtilities.invokeLater(loop::exit); loop.enter();
+  }
+
   /** Pointer between screens with different view settings (Mark, 5 Dec 2026, Halle: "reciprocal miscalculation"). */
   static void mixed() throws Exception {
     Seat[] t = table(hist().subList(0, 2)); BoardCanvas fb = t[0].panel.board, ab = t[1].panel.board;
@@ -203,6 +209,8 @@ public final class RichardGameCheck {
         ViewOptions.setQuiet(ViewOptions.Opt.EDGE_BANNERS, abn); ab.tiltPreview = at;
         ab.paint(new java.awt.image.BufferedImage(ab.getWidth(), ab.getHeight(), 2).createGraphics());
         if (h.equals(ab.hexAt(ab.fromBoardFraction(f[0], f[1])))) ok++; else bad++;
+        pump();   // this runs on the event thread: let the tilted board's finished pictures land, or every paint orders
+        // another and they pile up unread (over 4 GB by the end; tools/tests.txt runs with the default memory)
       }
       check(bad == 0, "pointer flipped=" + ff + " senderTilt=" + ft + " receiverTilt=" + at + " senderBand=" + fbn + " receiverBand=" + abn + ": " + ok + " ok, " + bad + " wrong");
     }

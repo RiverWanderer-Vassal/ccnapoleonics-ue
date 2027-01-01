@@ -125,6 +125,10 @@ public final class CfrClickCheck {
         check(p.s.panel.selectedCard == null && p.s.panel.promptText.getIcon() == null, "Cancel puts it back in the hand");
         p.s.act(new ccnue.engine.Action(ccnue.engine.Action.Type.PLAY_CARD, pc.cards.get(0).name())); p.s.panel.refresh();
         Decision od = p.s.game().decision();
+        if (od != null && od.kind == Kind.ORDER_SECTION && !od.options.isEmpty()) {   // a card that asks for its section first
+          // (Force March, random hand): answer it, then the ordering follows
+          p.s.act(new ccnue.engine.Action(ccnue.engine.Action.Type.ORDER_SECTION, od.options.get(0))); p.s.panel.refresh(); od = p.s.game().decision();
+        }
         if (od != null && (od.kind == Kind.ORDER || od.kind == Kind.MOVE || od.kind == Kind.COMBAT)) {
           p.s.panel.pickTac = Tactician.CAVALRY_FORWARD; p.s.panel.refresh();
           check(p.s.panel.promptText.getIcon() != null && buttons(p.s.panel.promptButtons).contains("Cancel") && p.s.panel.promptText.getText().contains("glow gold"), "a Tactician card picked while ordering: its face ahead, the guidance and Cancel");
