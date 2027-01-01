@@ -4525,7 +4525,7 @@ public final class BoardCanvas extends JComponent {
   double[] v5Face(double[] v) {
     ccue.ui.PieceSizes.Kind k = v == V5_ART ? ccue.ui.PieceSizes.Kind.WIDE : v == V5_CAV ? ccue.ui.PieceSizes.Kind.MOUNTED : v == V5_LDR ? ccue.ui.PieceSizes.Kind.LEADER : ccue.ui.PieceSizes.Kind.FOOT;
     double f = UNITS_PER_MM;
-    if (oneSizes()) { double q = pairScale; return new double[] { k.oneW() * f * q, k.oneH() * f * q, 16 * f * 11 / 79.0 }; }   // One block: the Labels sizes, keeping its thickness (core v0.232.0); a big unit with a Leader, and he, a little smaller (v0.237.0)
+    if (oneSizes()) { double q = pairScale; return new double[] { k.oneW() * f * q, k.oneH() * f * q, k.oneD() * f * q }; }   // One block: 85% of the Labels sizes, its thickness in proportion (core v0.238.0; Mark, 1 Jan 2027, 12:16)
     double[] m = { k.blockMm(), k.hMm };   // the blocks at GMT's sizes (core PieceSizes)
     return new double[] { m[0] * f, m[1] * f, 16 * f * 11 / 79.0 };
   }
