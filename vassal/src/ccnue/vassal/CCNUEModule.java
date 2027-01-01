@@ -1600,7 +1600,16 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       // Make a Game Report… in core's words, in the full build only (Mark, 31 Dec 2026: "Implement the game report item
       // in main ccn but not 12 days")
       if (!alpha() && !guest()) tl.gameReport(k -> st(k), () -> showReportDialog(null));
+      // Tools › Claim the game (out of time), as in the other UE games (overnight review, 1 Jan 2027); greyed unless the
+      // opponent's time for a turn-based move has run out. Full build only (it is in the online menu too)
+      JMenuItem claimTools = null;
+      if (!alpha() && !guest() && server != null) { final ServerPlay sp = server; claimTools = tl.item(I18n.t("ui.server.claim"), null, () -> sp.claim(GameModule.getGameModule().getPlayerWindow())); }
       tl.install(tools);
+      if (claimTools != null) { final JMenuItem ct = claimTools; final ServerPlay sp = server; ct.setEnabled(sp.mayClaim());
+        tools.addMenuListener(new javax.swing.event.MenuListener() {
+          public void menuSelected(javax.swing.event.MenuEvent e) { ct.setEnabled(sp.mayClaim()); }
+          public void menuDeselected(javax.swing.event.MenuEvent e) { }
+          public void menuCanceled(javax.swing.event.MenuEvent e) { } }); }
       // Window: every open window by name, to bring one back from behind the board (Mark, Epic Medellín, 17 Dec 2026)
       { String help = null; try { help = VASSAL.i18n.Resources.getString("General.help"); } catch (RuntimeException e) { }
         ccue.vassal.WindowMenu.install(mb, I18n.t("ui.window.menu"), I18n.t("ui.window.none"), help); }
@@ -1616,6 +1625,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
    *  commandsandcolors.net (Mark, 1 Dec 2026: "just Scenario Page (top menu, below rules)"; not in the Guest), Ask AI ›,
    *  Player Aids, the Guest's own (the welcome, the tutorial) or Community ›, Submit › and Game results, then Report an
    *  issue, Privacy, Update this module and About (which holds the credits, Find a copy and the licence). */
+  /** Help › Battle notes of this game (full build), or null. */
+  javax.swing.Action battleNotesAction;
   void addHelpMenu() {
     ccue.vassal.ModuleMenus.Help h = new ccue.vassal.ModuleMenus.Help().scenarioPageInCommunity(!alpha());   // in Community with the game-finish Log result button (Mark, 30 Dec 2026); the 12 Days alpha unchanged
     rulesMenu.setText(I18n.t("ui.rules.menu"));   // the field is made before the strings are loaded (it showed "ui.rules.menu")
@@ -1625,6 +1636,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // there is one) and for using the module, with a line saying what is being played copied to paste (AiNotebooks)
     h.menu(ccue.vassal.ModuleMenus.Place.ASK_AI, AI_NOTEBOOKS.menu(k -> I18n.t("ui." + k), this::aiFormat, this::aiContext));
     h.item(ccue.vassal.ModuleMenus.Place.PLAYER_AIDS, I18n.t("ui.module.menuPlayerAids"), () -> PlayerAids.show(GameModule.getGameModule().getPlayerWindow()));
+    // Help › Battle notes of this game, as in the other UE games (overnight review, 1 Jan 2027); greyed while no game is
+    // open. Full build only: the 12 Days and the Guest keep their menus
+    if (!alpha() && !guest()) { battleNotesAction = h.item(ccue.vassal.ModuleMenus.Place.OWN_AIDS, I18n.t("ui.module.menuBattleNotes"), () -> { if (game != null) ccnue.ui.BattleNotes.show(GameModule.getGameModule().getPlayerWindow(), game); }); battleNotesAction.setEnabled(game != null); }
     // the Guest (Mark, 22 Nov 2026, as CCA's: "the basic Help and About"): Rules, Player Aids, Tutorial, Report an issue,
     // Privacy and About
     if (guest()) {
@@ -2900,6 +2914,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   @Override public void setup(boolean gameStarting) {
     resetSecure();
+    if (battleNotesAction != null) SwingUtilities.invokeLater(() -> battleNotesAction.setEnabled(game != null));
     if (gameStarting) SwingUtilities.invokeLater(() -> { for (Runnable r : prefsApply) r.run(); });   // the session starts with the preferences
     if (!gameStarting) {
       server.close();   // a game held on the server: stop listening
@@ -4198,6 +4213,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
 
   boolean reviewKeys;
   void showGame() {
+    if (battleNotesAction != null) battleNotesAction.setEnabled(game != null);
     if (game == null) return;
     // stepping through a log: a full state in it (e.g. after an undo) only updates the game on show; the view stays as it is
     if (panel != null && replayingLog() && holder.isShowing()) { panel.refresh(); return; }

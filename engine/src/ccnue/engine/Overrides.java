@@ -85,6 +85,17 @@ public final class Overrides {
    * The decks are what is left of the game's full decks; cards are drawn at random when they are drawn, so their order
    * does not matter.
    */
+  /** CONVERT_TOTAL: B= was the old track's whole count; the temporary banners held now are part of it, so the plain
+   *  banners are what is left (and the track's plain marks with them). */
+  static void convertTotal(Game g) {
+    for (Side s : Side.values()) {
+      int plain = g.banners.get(s), held = g.banners(s) - plain, left = Math.max(0, plain - held);
+      if (left == plain) continue;
+      g.banners.put(s, left);
+      List<Game.BannerMark> t = g.bannerTrack.get(s);
+      if (t != null) for (int i = t.size() - 1; i >= 0 && t.size() > left; i--) if (t.get(i).nation == null) t.remove(i);
+    }
+  }
   static void convert(Game g, String payload) {
     Map<String, String> m = new LinkedHashMap<>();
     for (String e : payload.split(";")) { if (e.isEmpty()) continue; int i = e.indexOf('='); m.put(i < 0 ? e : e.substring(0, i), i < 0 ? "" : e.substring(i + 1)); }
@@ -471,6 +482,7 @@ public final class Overrides {
         g.overrides++;
         g.log("log.override", g.overrides, by, Msg.of("ov.converted", a.arg(2)), reason.trim());
         g.refreshObjectives();
+        if (g.option(Game.CONVERT_TOTAL) && a.arg(3).matches("(^|.*;)B=.*")) convertTotal(g);
         return;   // the converted turn starts with its own decision
       }
       case "OPTION": { // name on(1)/off(0): an optional rule changed during the game (Mark, 3 Nov 2026: logged as an override)

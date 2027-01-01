@@ -44,6 +44,17 @@ public class Fix1111bTest {
       hand.remove(Card.PROBE_CENTER); hand.set(0, Card.PROBE_CENTER);
       g.rack.remove(Card.COUNTER_ATTACK); g.rack.set(0, Card.COUNTER_ATTACK);
       g.apply(new Action(Action.Type.PLAY_CARD, "PROBE_CENTER"));
+      if (Epic.onePass(g)) {   // new games (EPIC_ONEPASS, Mark 17 Dec 2026): the section goes with the card; one open section is not asked
+        if (old) { check(Epic.sectionChoices(g, Card.COUNTER_ATTACK).equals(Arrays.asList(Flank.LEFT, Flank.RIGHT)), "EPIC01 (FIX_1111 game): any open section, as before (" + Epic.sectionChoices(g, Card.COUNTER_ATTACK) + ")"); continue; }
+        check(Epic.sectionChoices(g, Card.COUNTER_ATTACK).equals(Collections.singletonList(Flank.RIGHT)), "EPIC01: only the Right, facing the French Left (" + Epic.sectionChoices(g, Card.COUNTER_ATTACK) + ")");
+        Action bot = new HeuristicBot().choose(g, new Random(1));
+        check(!"COUNTER_ATTACK".equals(bot.arg(0)) || bot.arg(1) == null || bot.arg(1).endsWith("RIGHT"), "EPIC01: the bot would play it on its Right (" + bot.core() + ")");
+        g.apply(new Action(Action.Type.CHOOSE_CARD, "COUNTER_ATTACK"));
+        check(g.decision().kind != Decision.Kind.ORDER_SECTION, "EPIC01: no section asked (" + g.decision() + ")");
+        int i = g.epicCards()[0] == Card.COUNTER_ATTACK ? 0 : 1;
+        check(Epic.counterCopy(g, i) == Card.TAKE_COMMAND_ANY && g.epicSec[i] == Flank.RIGHT, "EPIC01: it copies Take Command Any Section on its Right");
+        continue;
+      }
       g.apply(new Action(Action.Type.CHOOSE_CARD, "COUNTER_ATTACK"));
       Decision d = g.decision();
       check(d.kind == Decision.Kind.ORDER_SECTION, "EPIC01: the Counter-attack's section is asked (" + d + ")");
