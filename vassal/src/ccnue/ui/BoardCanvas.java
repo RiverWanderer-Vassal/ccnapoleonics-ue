@@ -4861,6 +4861,11 @@ public final class BoardCanvas extends JComponent {
     boolean flat = conscriptShown(g(), u) && markerArt(u) != null;
     return ccue.ui.OneBlockLayout.get(new ccue.ui.OneBlockLayout.Mix(sharedKind(u), l != null && !leaderDisc(l), mk, flat, false, tilting()));
   }
+  /** The tilted One block view: a Leader alone in his hex, at core OneBlockLayout's place; null otherwise (12 Days unchanged). */
+  ccue.ui.OneBlockLayout.Places oneLeaderAlone(Piece l) {
+    if (!oneSizes() || Game.alphaRules || panelPaint || !tilting() || l == null || l.hex == null || g() == null || g().unitAt(l.hex) != null) return null;
+    return ccue.ui.OneBlockLayout.get(new ccue.ui.OneBlockLayout.Mix(null, true, ccue.ui.OneBlockLayout.Marker.NONE, false, false, true));
+  }
   /** The tilted One block view: where a block whose front face's foot stands at ground (mm from the hex's centre)
    *  has that foot in the hex's upright graphics, and its scale there: {x, y, scale} (further back stands smaller). */
   double[] standOne(Point2D hex, double[] ground) {
@@ -5233,9 +5238,10 @@ public final class BoardCanvas extends JComponent {
         double[] f = v5Face(V5_LDR, attached && l.hex != null ? g().unitAt(l.hex) : null); double fw = f[0], fh = f[1], dep = f[2], e = ccue.ui.PieceSizes.BLOCK_MARGIN_MM * UNITS_PER_MM;   // 1 mm all round (Mark, 30 Dec 2026, 18:30)
         Graphics2D gl = g; ccue.ui.OneBlockLayout.Places lop = attached && l.hex != null ? onePlaces(g().unitAt(l.hex)) : null;
         double[] lst = lop != null ? standOne(centre(l.hex), lop.leader) : null;
+        if (!attached && lst == null) { ccue.ui.OneBlockLayout.Places alone = oneLeaderAlone(l); if (alone != null && alone.leader != null) lst = standOne(p, alone.leader); }   // tilted One block: a Leader alone at core's place (Mark, 1 Jan 2027, 21:15: "bottom edge slightly back"; core v0.243.4)
         if (lst != null) { g = (Graphics2D) g.create(); g.translate(lst[0], lst[1]); g.scale(lst[2], lst[2]); p = new Point2D.Double(dep / 2, -(fh + dep) / 2); }   // tilted One block: at his own foot
         double fx = p.getX() - (fw + dep) / 2, fy = p.getY() - (fh - dep) / 2;   // full size behind his unit too (v5.1)
-        if (!attached) v5Bottom = fy + fh;
+        if (!attached) v5Bottom = lst != null ? lst[1] + (fy + fh) * lst[2] : fy + fh;
         paintV5Block(g, nationColour(l.nation), fx, fy, fw, fh, dep);
         noteBox(l.id, fx, fy - dep, fw + dep, fh + dep);
         { double pw = fw - 2 * e, ph = fh - 2 * e, k = Math.max(pw / lp.getWidth(), ph / lp.getHeight()), iw2 = lp.getWidth() * k, ih2 = lp.getHeight() * k;   // his portrait fills the tall face (core PieceSizes)
