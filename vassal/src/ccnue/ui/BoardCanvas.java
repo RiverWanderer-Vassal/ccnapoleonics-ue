@@ -3844,6 +3844,7 @@ public final class BoardCanvas extends JComponent {
       boolean leaderUnder = u != null && l != null && figures();
       if (leaderUnder) paintLeader(g, l, leaderSpot(p, u), true, d);
       boolean leaderBack = u != null && l != null && !figures() && !leaderDisc(l) && (v4Labels() || v5Pieces());   // Labels and Counters: the Leader behind his unit (Mark, 30 Dec 2026, 15:56; core PieceSizes)
+      if (u != null && onePlaces(u) != null) { paintOneMarker(g, u, p); paintOneFlat(g, u, p); }   // One block: the counters behind the Leader and the unit, as the approved sheet (core OneBlockLayout)
       if (leaderBack) paintLeader(g, l, leaderSpot(p, u), true, d);
       if (u != null) {
         Point2D pu = p;
@@ -4472,6 +4473,7 @@ public final class BoardCanvas extends JComponent {
     // artillery the larger block on its side (fre_LN 90 x 90, fre_LC 100 x 100, fre_FA 120 x 100, with the depth included)
     double[] f = v5Face(u.type.arm == Arm.ARTILLERY ? V5_ART : u.type.arm == Arm.CAVALRY ? V5_CAV : V5_INF, u);
     double fw = f[0], fh = f[1], dep = f[2], frame = ccue.ui.PieceSizes.BLOCK_MARGIN_MM * UNITS_PER_MM;   // the sticker fills the face less 1 mm all round, no outline (Mark, 30 Dec 2026, 18:30)
+    boolean one = onePlaces(u) != null;
     p = sharedUnitAt(u, p, true);
     double x = p.getX() - (fw + dep) / 2, y = p.getY() - (fh - dep) / 2;
     base(g, u, new Point2D.Double(p.getX(), p.getY() + R * 0.02), R * 1.55, R * 1.2, d);
@@ -4480,8 +4482,9 @@ public final class BoardCanvas extends JComponent {
     double pw = fw - 2 * frame, ph = fh - 2 * frame;   // never stretched: core PieceSizes.onBlock fits it to the face's shape
     drawArt(g, onBlockArt(artName(u), im, pw, ph), x + frame, y + frame, pw, ph);
     unitTop = Double.isNaN(unitTop) || y - dep < unitTop ? y - dep : unitTop;
-    paintConscript(g, u, p, null, 1, null, 1, 1);
-    paintUnitMarkers(g, u, p);
+    if (!(one && onePlaces(u).flat != null && markerArt(u) != null)) paintConscript(g, u, p, null, 1, null, 1, 1);   // One block: drawn already, behind (paintOneFlat)
+    boolean sq0 = squareDrawn; if (one) squareDrawn = true;   // One block: drawn already, behind the Leader (paintOneMarker)
+    try { paintUnitMarkers(g, u, p); } finally { squareDrawn = sq0; }
     {   // v5.1's Game Options, "Show unit blocks as": icons (default) or a number (the chooser's preview too, as v5 shows it)
       // the number half v4's size, on the block's right side at the bottom, clear of the sticker's text (Mark, 20 Nov 2026)
       // one size on every block, the cavalry block's (Mark, 20 Nov 2026: "same for the strength labels ... standardise on the Cavalry ones")
@@ -4823,7 +4826,7 @@ public final class BoardCanvas extends JComponent {
   }
   /** The unit's centre in the Labels and Counters views: to the right and low when its Leader is with it. */
   Point2D sharedUnitAt(Piece u, Point2D p, boolean block) {
-    if (!unitLed) return p;
+    if (!unitLed && onePlaces(u) == null) return p;
     double[] o = behindPlaces(u)[0];
     return new Point2D.Double(p.getX() + o[0] * UNITS_PER_MM, p.getY() + o[1] * UNITS_PER_MM);
   }
@@ -4840,7 +4843,38 @@ public final class BoardCanvas extends JComponent {
    *  this single block and label view. Adopt the absolute scaling from CCN for single block and label views"; 11:34:
    *  blocks are "drawn 3d isomorphic", the tilted board only for multi-block and figures). Not in a 12 Days or a 5.2
    *  build, which keep their look. */
-  boolean oneSizes() { return v5Pieces() && ViewOptions.fiveChoices; }   // (tilted too since core v0.237.0: Mark, 12:06)
+  boolean oneSizes() { return v5Pieces() && ViewOptions.fiveChoices; }
+  /** The One block view's places for unit u's hex from core OneBlockLayout (Mark, 1 Jan 2027, 17:15: the single block
+   *  views approved; core v0.243.0): its unit, attached Leader, square or Battalion Mass counter and round counter laid
+   *  flat (Paper Strength, Hungarian +1, Conscript). Flat board only for now (tilted keeps the upright group). Not in
+   *  a 12 Days build, which keeps its look; null when not in use. */
+  ccue.ui.OneBlockLayout.Places onePlaces(Piece u) {
+    if (!oneSizes() || Game.alphaRules || tilting() || panelPaint || u == null || u.type == null || u.isLeader() || u.hex == null || g() == null) return null;
+    Piece l = g().leaderAt(u.hex);
+    ccue.ui.OneBlockLayout.Marker mk = !u.inSquare() ? ccue.ui.OneBlockLayout.Marker.NONE : squareSize(u) != SQUARE_SZ ? ccue.ui.OneBlockLayout.Marker.ROUND : ccue.ui.OneBlockLayout.Marker.SQUARE;
+    boolean flat = conscriptShown(g(), u) && markerArt(u) != null;
+    return ccue.ui.OneBlockLayout.get(new ccue.ui.OneBlockLayout.Mix(sharedKind(u), l != null && !leaderDisc(l), mk, flat, false, false));
+  }
+  /** One block: unit u's square or Battalion Mass counter at its core place (hex: the hex's centre), face-on and
+   *  bevelled, behind the Leader and the unit. */
+  void paintOneMarker(Graphics2D g, Piece u, Point2D hex) {
+    ccue.ui.OneBlockLayout.Places op = onePlaces(u);
+    BufferedImage sq = op == null || op.marker == null ? null : squareCounter(g(), u);
+    if (sq == null) return;
+    double sz = squareSize(u);
+    double x = hex.getX() + op.marker[0] * UNITS_PER_MM - sz / 2, y = hex.getY() + op.marker[1] * UNITS_PER_MM - sz / 2;
+    drawArt(g, ccue.ui.Bevel.of(sq), x, y, sz, sz);
+  }
+  /** One block: unit u's round counter laid flat at its core place, face-on and bevelled, behind the Leader and the unit. False when
+   *  there is none to draw there. */
+  boolean paintOneFlat(Graphics2D g, Piece u, Point2D hex) {
+    ccue.ui.OneBlockLayout.Places op = onePlaces(u);
+    BufferedImage art = op == null || op.flat == null ? null : markerArt(u);
+    if (art == null) return false;
+    double d = counterMm(u) * UNITS_PER_MM;
+    drawArt(g, ccue.ui.Bevel.of(art), hex.getX() + op.flat[0] * UNITS_PER_MM - d / 2, hex.getY() + op.flat[1] * UNITS_PER_MM - d / 2, d, d);
+    return true;
+  }   // (tilted too since core v0.237.0: Mark, 12:06)
   /** The Labels view at its own sizes, the Leader closer in and the code in the numeral's form (core v0.215.0; Mark, 31
    *  Dec 2026, 22:29: "fix that label formatting approach. make it core and roll out to all modules"). Not in a 12 Days
    *  build, which keeps its look. */
@@ -4848,6 +4882,12 @@ public final class BoardCanvas extends JComponent {
   /** The unit's and its Leader's centres (mm from the hex centre), core PieceSizes.places: the Leader behind the unit at
    *  its upper right (Mark, 30 Dec 2026, 16:54: "right for the single block / label"), all inside the hex. */
   double[][] behindPlaces(Piece u) {
+    ccue.ui.OneBlockLayout.Places op = onePlaces(u);
+    if (op != null) {   // One block: core OneBlockLayout's places (face centres) as picture centres, the depth up and right
+      double du = sharedKind(u).oneD() / 2, dl = ccue.ui.PieceSizes.Kind.LEADER.oneD() / 2;
+      double[] lu = op.unit != null ? op.unit : new double[2], ll = op.leader != null ? op.leader : new double[] { 8, -8 };
+      return new double[][] { { lu[0] + du, lu[1] - du }, { ll[0] + dl, ll[1] - dl } };
+    }
     ccue.ui.PieceSizes.Places pl = labelSizes() ? ccue.ui.PieceSizes.labelPlaces(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER)
         : oneSizes() ? ccue.ui.PieceSizes.onePlaces(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER)
         : ccue.ui.PieceSizes.places(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER, v5Pieces());
