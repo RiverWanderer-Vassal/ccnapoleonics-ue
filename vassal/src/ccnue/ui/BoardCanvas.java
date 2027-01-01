@@ -4473,8 +4473,12 @@ public final class BoardCanvas extends JComponent {
     // artillery the larger block on its side (fre_LN 90 x 90, fre_LC 100 x 100, fre_FA 120 x 100, with the depth included)
     double[] f = v5Face(u.type.arm == Arm.ARTILLERY ? V5_ART : u.type.arm == Arm.CAVALRY ? V5_CAV : V5_INF, u);
     double fw = f[0], fh = f[1], dep = f[2], frame = ccue.ui.PieceSizes.BLOCK_MARGIN_MM * UNITS_PER_MM;   // the sticker fills the face less 1 mm all round, no outline (Mark, 30 Dec 2026, 18:30)
-    boolean one = onePlaces(u) != null;
-    p = sharedUnitAt(u, p, true);
+    Point2D hexAt = p; ccue.ui.OneBlockLayout.Places op = onePlaces(u); boolean one = op != null;
+    Graphics2D g0 = g; double[] st = one ? standOne(hexAt, op.unit) : null;
+    if (st != null) {   // tilted One block: standing at its own foot, sized as the board is there
+      g = (Graphics2D) g.create(); g.translate(st[0], st[1]); g.scale(st[2], st[2]);
+      p = new Point2D.Double(dep / 2, -(fh + dep) / 2);
+    } else p = sharedUnitAt(u, p, true);
     double x = p.getX() - (fw + dep) / 2, y = p.getY() - (fh - dep) / 2;
     base(g, u, new Point2D.Double(p.getX(), p.getY() + R * 0.02), R * 1.55, R * 1.2, d);
     paintV5Block(g, nationColour(blockNation(u)), x, y, fw, fh, dep);
@@ -4505,6 +4509,7 @@ public final class BoardCanvas extends JComponent {
       if (aa != null) g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, aa);
     }
     v5Bottom = y + fh;
+    if (st != null) { g.dispose(); v5Bottom = st[1] + v5Bottom * st[2]; unitTop = st[1] + unitTop * st[2]; }   // back in the hex's upright graphics
     return true;
   }
   /** A sticker made ready for a block's face of w x h board units (core PieceSizes.onBlock: no frame, never stretched), cached. */
@@ -4846,15 +4851,26 @@ public final class BoardCanvas extends JComponent {
   boolean oneSizes() { return v5Pieces() && ViewOptions.fiveChoices; }
   /** The One block view's places for unit u's hex from core OneBlockLayout (Mark, 1 Jan 2027, 17:15: the single block
    *  views approved; core v0.243.0): its unit, attached Leader, square or Battalion Mass counter and round counter laid
-   *  flat (Paper Strength, Hungarian +1, Conscript). Flat board only for now (tilted keeps the upright group). Not in
+   *  flat (Paper Strength, Hungarian +1, Conscript); on the tilted board each block stands at its own foot and the
+   *  counters lie on the board (standOne, the approved tilted sheet). Not in
    *  a 12 Days build, which keeps its look; null when not in use. */
   ccue.ui.OneBlockLayout.Places onePlaces(Piece u) {
-    if (!oneSizes() || Game.alphaRules || tilting() || panelPaint || u == null || u.type == null || u.isLeader() || u.hex == null || g() == null) return null;
+    if (!oneSizes() || Game.alphaRules || panelPaint || u == null || u.type == null || u.isLeader() || u.hex == null || g() == null) return null;
     Piece l = g().leaderAt(u.hex);
     ccue.ui.OneBlockLayout.Marker mk = !u.inSquare() ? ccue.ui.OneBlockLayout.Marker.NONE : squareSize(u) != SQUARE_SZ ? ccue.ui.OneBlockLayout.Marker.ROUND : ccue.ui.OneBlockLayout.Marker.SQUARE;
     boolean flat = conscriptShown(g(), u) && markerArt(u) != null;
-    return ccue.ui.OneBlockLayout.get(new ccue.ui.OneBlockLayout.Mix(sharedKind(u), l != null && !leaderDisc(l), mk, flat, false, false));
+    return ccue.ui.OneBlockLayout.get(new ccue.ui.OneBlockLayout.Mix(sharedKind(u), l != null && !leaderDisc(l), mk, flat, false, tilting()));
   }
+  /** The tilted One block view: where a block whose front face's foot stands at ground (mm from the hex's centre)
+   *  has that foot in the hex's upright graphics, and its scale there: {x, y, scale} (further back stands smaller). */
+  double[] standOne(Point2D hex, double[] ground) {
+    if (!tilting() || uprightAt == null || ground == null) return null;
+    double fx = hex.getX() + ground[0] * UNITS_PER_MM, fy = hex.getY() + ground[1] * UNITS_PER_MM;
+    Point2D tf = tilt.toTilt(fx, fy), l = tilt.toBoardUpright(tf.getX(), tf.getY(), uprightAt);
+    return new double[] { l.getX(), l.getY(), tilt.scaleAt(fx, fy) / tilt.scaleAt(uprightAt.getX(), uprightAt.getY()) };
+  }
+  /** A counter's Graphics: the board's plane when tilted (it lies on the board), else g itself. */
+  Graphics2D oneCounterG(Graphics2D g) { return tilting() && planeBase != null ? new ProjectingGraphics((Graphics2D) planeBase.create(), tilt, ProjectingGraphics.Mode.PLANE) : g; }
   /** One block: unit u's square or Battalion Mass counter at its core place (hex: the hex's centre), face-on and
    *  bevelled, behind the Leader and the unit. */
   void paintOneMarker(Graphics2D g, Piece u, Point2D hex) {
@@ -4863,7 +4879,8 @@ public final class BoardCanvas extends JComponent {
     if (sq == null) return;
     double sz = squareSize(u);
     double x = hex.getX() + op.marker[0] * UNITS_PER_MM - sz / 2, y = hex.getY() + op.marker[1] * UNITS_PER_MM - sz / 2;
-    drawArt(g, ccue.ui.Bevel.of(sq), x, y, sz, sz);
+    Graphics2D gq = oneCounterG(g);
+    try { drawArt(gq, ccue.ui.Bevel.of(sq), x, y, sz, sz); } finally { if (gq != g) gq.dispose(); }
   }
   /** One block: unit u's round counter laid flat at its core place, face-on and bevelled, behind the Leader and the unit. False when
    *  there is none to draw there. */
@@ -4872,7 +4889,8 @@ public final class BoardCanvas extends JComponent {
     BufferedImage art = op == null || op.flat == null ? null : markerArt(u);
     if (art == null) return false;
     double d = counterMm(u) * UNITS_PER_MM;
-    drawArt(g, ccue.ui.Bevel.of(art), hex.getX() + op.flat[0] * UNITS_PER_MM - d / 2, hex.getY() + op.flat[1] * UNITS_PER_MM - d / 2, d, d);
+    Graphics2D gq = oneCounterG(g);
+    try { drawArt(gq, ccue.ui.Bevel.of(art), hex.getX() + op.flat[0] * UNITS_PER_MM - d / 2, hex.getY() + op.flat[1] * UNITS_PER_MM - d / 2, d, d); } finally { if (gq != g) gq.dispose(); }
     return true;
   }   // (tilted too since core v0.237.0: Mark, 12:06)
   /** The Labels view at its own sizes, the Leader closer in and the code in the numeral's form (core v0.215.0; Mark, 31
@@ -4885,7 +4903,8 @@ public final class BoardCanvas extends JComponent {
     ccue.ui.OneBlockLayout.Places op = onePlaces(u);
     if (op != null) {   // One block: core OneBlockLayout's places (face centres) as picture centres, the depth up and right
       double du = sharedKind(u).oneD() / 2, dl = ccue.ui.PieceSizes.Kind.LEADER.oneD() / 2;
-      double[] lu = op.unit != null ? op.unit : new double[2], ll = op.leader != null ? op.leader : new double[] { 8, -8 };
+      double[] lu = op.unit != null ? op.unit.clone() : new double[2], ll = op.leader != null ? op.leader.clone() : new double[] { 8, -8 };
+      if (tilting()) { lu[1] -= sharedKind(u).oneH() / 2; ll[1] -= ccue.ui.PieceSizes.Kind.LEADER.oneH() / 2; }   // tilted: the places are the feet
       return new double[][] { { lu[0] + du, lu[1] - du }, { ll[0] + dl, ll[1] - dl } };
     }
     ccue.ui.PieceSizes.Places pl = labelSizes() ? ccue.ui.PieceSizes.labelPlaces(sharedKind(u), ccue.ui.PieceSizes.Kind.LEADER)
@@ -5212,6 +5231,9 @@ public final class BoardCanvas extends JComponent {
         if (fw0 > 0 && lp.getWidth() > 2 * fw0 + 4 && lp.getHeight() > 2 * fw0 + 4) lp = lp.getSubimage(fw0, fw0, lp.getWidth() - 2 * fw0, lp.getHeight() - 2 * fw0); }
       if (lp != null && ViewOptions.on(Opt.V5)) {   // v5 (fre_block_ldr.png): the tall Leader block, his picture on its face
         double[] f = v5Face(V5_LDR, attached && l.hex != null ? g().unitAt(l.hex) : null); double fw = f[0], fh = f[1], dep = f[2], e = ccue.ui.PieceSizes.BLOCK_MARGIN_MM * UNITS_PER_MM;   // 1 mm all round (Mark, 30 Dec 2026, 18:30)
+        Graphics2D gl = g; ccue.ui.OneBlockLayout.Places lop = attached && l.hex != null ? onePlaces(g().unitAt(l.hex)) : null;
+        double[] lst = lop != null ? standOne(centre(l.hex), lop.leader) : null;
+        if (lst != null) { g = (Graphics2D) g.create(); g.translate(lst[0], lst[1]); g.scale(lst[2], lst[2]); p = new Point2D.Double(dep / 2, -(fh + dep) / 2); }   // tilted One block: at his own foot
         double fx = p.getX() - (fw + dep) / 2, fy = p.getY() - (fh - dep) / 2;   // full size behind his unit too (v5.1)
         if (!attached) v5Bottom = fy + fh;
         paintV5Block(g, nationColour(l.nation), fx, fy, fw, fh, dep);
@@ -5219,6 +5241,7 @@ public final class BoardCanvas extends JComponent {
         { double pw = fw - 2 * e, ph = fh - 2 * e, k = Math.max(pw / lp.getWidth(), ph / lp.getHeight()), iw2 = lp.getWidth() * k, ih2 = lp.getHeight() * k;   // his portrait fills the tall face (core PieceSizes)
           Shape clip0 = g.getClip(); g.clip(new Rectangle2D.Double(fx + e, fy + e, pw, ph));
           drawArt(g, lp, fx + e + (pw - iw2) / 2, fy + e + (ph - ih2) / 2, iw2, ih2); g.setClip(clip0); }
+        if (lst != null) { g.dispose(); g = gl; }
       } else if (lp != null) {   // Labels (v4, fre_LDR.png): his picture in a thin frame of the nation's colour, in the block's place
         double[] b = v4LeaderBox(attached ? p : new Point2D.Double(p.getX(), p.getY() - R * 0.06));
         double fx = b[0], fy = b[1], fw = b[2], fh = b[3], e = ccue.ui.PieceSizes.BORDER_MM * UNITS_PER_MM, pw = fw - 2 * e;   // the same edge as his army's labels
