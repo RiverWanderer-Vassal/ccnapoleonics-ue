@@ -83,11 +83,11 @@ public final class LightGraphicsCheck {
     GraphicsPower.reset(); GraphicsPower.setMode(GraphicsPower.Mode.LIGHT);
     check(!ViewOptions.on(ViewOptions.Opt.TILT) && ViewOptions.lightTip().equals(I18n.t("ui.light.tipSet")), "Light chosen: off, hover names the setting");
 
-    // real frames: slow frames while something moves make it light
+    // real frames never change the graphics in play (core v0.246.0; Mark, 1 Jan 2027, 23:25-23:26: decided at setup only)
     GraphicsPower.reset();
     boolean[] saved = { false }; GraphicsPower.setSaver(v -> saved[0] = v);
-    for (int i = 0; i < GraphicsPower.FRAMES; i++) GraphicsPower.frame(90_000_000L);
-    check(GraphicsPower.light() && saved[0] && !ViewOptions.on(ViewOptions.Opt.MOVE_ANIM), "slow frames: light, saved for the next opening");
+    for (int i = 0; i < 10 * GraphicsPower.FRAMES; i++) GraphicsPower.frame(90_000_000L);
+    check(!GraphicsPower.light() && !saved[0], "slow frames in play: graphics unchanged, nothing saved");
 
     // a real paint while animating is timed (board paint calls frame)
     GraphicsPower.reset();
