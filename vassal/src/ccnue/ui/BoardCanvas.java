@@ -1564,7 +1564,14 @@ public final class BoardCanvas extends JComponent {
     panX = clampPan(panX, cx, w, getWidth()); panY = clampPan(panY, cy, h, getHeight());
     if (film) { panX = fillPan(panX, cx, w, getWidth()); panY = fillPan(panY, cy, h, getHeight()); }   // a film's close-up never shows past the battlefield's edge
     ox = cx + panX; oy = cy + panY;
+    // the board's corner on a whole screen pixel (125%, 150%, 175% display scaling): a drag then moves the kept board
+    // picture (BoardLayer) instead of redrawing the whole board at nearly every step; board, pieces and clicks all go by
+    // ox/oy, so they move together. The pan itself stays unrounded, so a slow drag loses no movement. Not in films or the
+    // close-up camera (their own smooth moves).
+    if (!film && !camera.active() && paintScale > 0) { ox = Math.round(ox * paintScale) / paintScale; oy = Math.round(oy * paintScale) / paintScale; }
   }
+  /** The screen's scale at the last paint (1.25 at 125% display scaling), for {@link #layoutView}. */
+  double paintScale = 1;
   /** A zoomed map kept filling the view (a film): no edge of it comes inside the view. */
   static double fillPan(double pan, double centred, double size, double view) { return size < view ? pan : Math.max(view - size - centred, Math.min(-centred, pan)); }
   /** The map may be moved freely, at any zoom, as long as at least a third of it (or of the view) stays in sight. */
@@ -1906,6 +1913,7 @@ public final class BoardCanvas extends JComponent {
   /** Run after each paint (the choices bubble follows the view, #130). */
   Runnable afterPaint;
   @Override protected void paintComponent(Graphics g0) {
+    { double ps = ((Graphics2D) g0).getTransform().getScaleX(); if (ps > 0 && Math.abs(ps - paintScale) > 1e-9) { paintScale = ps; layoutView(); } }
     refreshHoverCard();
     // light graphics (core GraphicsPower): real frames while something moves, never in the 3D view, and only frames that
     // reused the board picture: a frame that drew the whole board again (a zoom step of the close-up, a board too big for
