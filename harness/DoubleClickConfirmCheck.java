@@ -12,7 +12,9 @@ import java.util.*;
  *  - "Next phase" (Full auto): a phase end that rolls dice or draws a card asks first; Cancel leaves the game as it was,
  *    OK goes on; an undoable phase end never asks.
  *  - "Next phase (if undoable)" (Standard): never asks, and never takes an irrevocable step (ending the orders aside).
- *    java -cp "build/mod:$V/*:out" ccnue.ui.DoubleClickConfirmCheck [games] */
+ *    java -cp "build/mod:$V/*:out" ccnue.ui.DoubleClickConfirmCheck [games] [from]
+ *  Each double-click builds a board of its own whose timers keep it alive: run one game per process (games 1, from 0..11;
+ *  2 Jan 2027: 12 games in one process ran out of memory). */
 public final class DoubleClickConfirmCheck {
   static int asked;
   public static void main(String[] a) throws Exception {
