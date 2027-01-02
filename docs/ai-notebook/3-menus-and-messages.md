@@ -124,7 +124,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - A solo game: one player plays both sides. Sides cannot be taken later. [log.optSolo]
 - {0}: the Commander in Chief plays {1}; the sub-commander plays {2}. [log.assign]
 - {0}: both cards are multi-section cards, played by the Commander in Chief. [log.assignBoth]
-- From here on, rolls and draws are secured by the dice service. [log.diceFromHere]
+- From here on, rolls and draws are made online. [log.diceFromHere]
 - Optional rule in force: Competitive game (settings fixed; secured rolls only; catch-up by agreement). [log.optCompetitive]
 - Optional rule in force: Garrison (Generals, Marshals & Tacticians). [log.optGarrison]
 - {0} will not be asked about First Strike in the next combat. [log.fsSkip1]
@@ -243,6 +243,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0} has no Command card it may choose for the first turn. [log.firstCardNone]
 - {0} reveals {1} (orders {2}). [log.firstCardReveal]
 - {0} moves first. [log.firstCardMover]
+- {0} has no Command card it may choose for the first turn. It shows {1} and draws a new hand. [log.firstCardRedraw]
+- The cards shown are shuffled back into the Command deck. [log.firstCardBack]
 - {0} loses a Command card at random: {1} ({2} left in hand). [log.exitCardLoss]
 - {0} has no Command card left to lose. [log.exitCardNone]
 - {0} is eliminated ({1} of its command so far; a Victory Banner for every {2}). [log.tagEliminated]
@@ -339,6 +341,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0} takes the lances of {1}: it now re-rolls flags as Lancers do. [log.takesLances]
 - The flotilla fires at {0} on the shore: {1}. [log.flotilla]
 - {0}: pre-battle Mother Russia roll for {1}: {2}. [log.motherRussiaZone]
+- {0}: the Commander in Chief adds {1|one:# die|other:# dice} to the Mother Russia roll. [log.motherRussiaCic]
+- {0}: the Mother Russia roll was {1}; the sabre results are rolled again: {2}. [log.motherRussiaReroll]
 - {0} withdraws below full strength: no Victory Banner. [log.exitNoBanner]
 - {0}: the withdrawal begins; the exit hexes are open. [log.withdrawalOpen]
 - {0}: the retreat is activated; units reaching the exit zone are evacuated. [log.evacOpen]
@@ -394,6 +398,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Explosive ammunition from {0}: each unit next to the target loses 1 block. [log.explosive]
 - Breaking the line: {0} may battle again. [log.breakLine]
 - {0} joins {1}, which now has {2} blocks and may not battle this turn. [log.merge]
+- The game is over: every card of both hands is shown. [log.handsPublished]
+- {0} card draw(s) had been asked for online and not used: taken back, or asked for early. [log.handsUnused]
 
 ## prompt
 
@@ -473,6 +479,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0}, {1}: over the hand limit of {2} (cards on the Square Track count): discard {3|one:a card|other:# cards} [prompt.gbCorpsDiscard]
 - {0}: make the reinforcement roll ({1} dice) before the Command card; the unit it gives is placed on {2} if no unit is there. [prompt.reinfRoll]
 - {0}: choose a Command card face down for your first turn (the side whose card orders the lowest printed number of units moves first). [prompt.firstCard]
+- {0}: none of your cards may be chosen for your first turn. Show them to both players and draw a new hand. They are shuffled back into the deck once you have chosen a card. [prompt.firstCardRedraw]
 - {0}: play {1}, the card chosen for the first turn. [prompt.playFirstCard]
 - {0}: choose a Line Infantry unit to be Conscripts ({1} left). [prompt.conscriptChoice]
 - {0}: roll {1} dice for the reinforcement timeline (now {2}) before the Command card. [prompt.timelineRoll]
@@ -530,6 +537,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Choose the unit {0} joins. [prompt.mergeInto]
 - {0}: your fights are over. When the v4 player has finished their retreats and hits, end your turn to draw your card. [prompt.endTurnHold]
 - {0}: your turn is done. End it to draw; until then ◀ Back can still take back your last step. [prompt.endTurnConfirm]
+- {0}: your turn is done. End it to draw. [prompt.endTurnConfirmNoBack]
+- {0} cannot battle {1}: it would roll no dice ({2}). [prompt.noBattleDice]
 
 ## err
 
@@ -573,6 +582,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - That card cannot be taken from the Courier Rack now. [err.notOnRack]
 - The first turn's card is {0}. [err.firstCard]
 - That card would put both cards in one section when another play would use two sections. [err.noRackPartner]
+- {0} must be played in a section with a unit or Leader it can order [err.typeSection]
 - {0}'s order cannot be taken back: it, or a piece in its chain, has moved. [err.lateUnorder]
 - The Fate Die does not allow that card [err.cdgNotAllowed]
 
@@ -837,6 +847,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0} section [ui.panel.guSection]
 - {0} on the {1} [ui.panel.mcgOn]
 - None of my own [ui.panel.gbNoOwn]
+- Show the cards and draw a new hand [ui.panel.firstRedraw]
 - Corps cards: {0} [ui.panel.corpsHand]
 - Roll for initiative [ui.panel.respond.INIT_ROLL]
 - No initiative roll [ui.panel.respond.INIT_NO]
@@ -859,6 +870,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Battle back [ui.panel.respond.BB_YES]
 - Battle back, and don't ask again this turn [ui.panel.respond.BB_TURN]
 - Don't battle back [ui.panel.respond.BB_NO]
+- Decline [ui.panel.respond.BB_DECLINE]
 - Ask {0} about First Strike again [ui.panel.fsAskAgain]
 - Leader Casualty Check [ui.panel.rollLeaderCheck]
 - Dice service record of this game [ui.panel.diceAudit]
@@ -1000,7 +1012,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0} attacks {1} with {2|one:# die|other:# dice}: {3} [ui.panel.attackComing]
 - no reaction is possible [ui.panel.attackNoReaction]
 - you chose not to be asked [ui.panel.attackSkipped]
-- Block [ui.panel.blockBtn]
+- Ask me about First Strike again [ui.panel.blockBtn]
 - Ask me again about reactions, from the next combat (the attack under way goes on) [ui.panel.blockTip]
 - Hand corrections [ui.panel.handFix]
 - For test and unlocked games, when a hand is short or long by mistake: draw a card, or discard one at random. Each is logged as an umpire override. Not in a competitive game. [ui.panel.handFixTip]
@@ -1087,6 +1099,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Join units [ui.panel.respond.MERGE_YES]
 - No [ui.panel.respond.MERGE_NO]
 - End turn (draw) [ui.panel.respond.END_TURN]
+- On: when you hold no card that could answer an attack, the module stands and fights for you at once. When you hold one, you are always asked. Your opponent may notice the pause either way. [ui.panel.respond.onlyHeldTip]
 - Infantry Forward Leader: pick up the Infantry unit with its Leader to move, then play the card on it. [ui.panel.iflPickUnit]
 - {0} can still be played on {1}, which has just moved: click the card (or drag it onto the unit), then move on and battle. [ui.panel.iflStill]
 - {0} was ordered by Leader Bonus Orders (or a special rule) and stays ordered: it can't be unordered. It is picked up to move when the ordering ends. [ui.panel.lboStays]
@@ -1139,6 +1152,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0}: click the unit it is played on (they glow gold). [ui.panel.tacPickUnit]
 - Cancel this attack? Any Tactician card played on it goes back to your hand. [ui.panel.cancelAttackAsk]
 - {0}: choose its section on the card, or click the card again to put it back. [ui.panel.sectionOnCard]
+- {0} ({1}) [ui.panel.sectionCount]
 - {0} ({1} can still move) [ui.panel.finishLeftMove]
 - {0} ({1} can still battle) [ui.panel.finishLeftCombat]
 - Take back the Default Action: {0} goes back to your hand and the Leader stays where it is. [ui.panel.defaultCancelTip]
@@ -1161,6 +1175,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Sub [ui.panel.seatCnt.tag.SUB]
 - Pru [ui.panel.seatCnt.tag.PRU]
 - Play {0}, give {1} [ui.panel.assignPlay]
+- {0} holds First Strike but was not asked about it: you chose to skip those pauses. [ui.panel.fsNotOffered]
 
 ## ui.dsp
 
@@ -1343,7 +1358,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Computer: OrangeBot (Standard) [ui.browser.opponent.STANDARD]
 - Computer: Bernabotte (Stronger) [ui.browser.opponent.STRONGER]
 - Computer: Bernabotte [ui.browser.opponent.BERNABOT]
-- Play against the computer: choose French or Allies for yourself above. Standard answers at once; Stronger looks ahead and takes a few seconds over its card, orders, moves and battles. Dice are rolled on this computer (no secure dice server). Two-player games only (Grand Battles too, with 2 players). [ui.browser.opponentTip]
+- Play against the computer: choose French or Allies for yourself above. Standard answers at once; Stronger looks ahead and takes a few seconds over its card, orders, moves and battles. Dice are rolled on this computer (no online dice). Two-player games only (Grand Battles too, with 2 players). [ui.browser.opponentTip]
 - Historical command [ui.browser.historical]
 - Optional rule (from C&C: Ancients): the Commander in Chief briefs his commanders once before play; after that he gives out his cards without comment. [ui.browser.historicalTip]
 - Edition: [ui.browser.edition]
@@ -1417,7 +1432,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Close tour [ui.browser.tourClose]
 - The UE dice service is not set up in this version of the module yet. [ui.browser.secureDiceOff]
 - For email and other games not played live: every roll and card draw, the opening deal included, comes signed from the UE dice service, which records each one. Both players' modules check every roll; a re-roll after an undo shows in the log and on the game's record. Needs an internet connection whenever dice are rolled or cards drawn. [ui.browser.secureDiceTip]
-- Secure dice (online service) [ui.browser.secureDice]
+- Online dice [ui.browser.secureDice]
 - French [ui.browser.side.french]
 - Allies [ui.browser.side.allies]
 - Both sides (hot-seat) [ui.browser.side.solo]
@@ -1460,6 +1475,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Variants (Community): [ui.browser.variants]
 - Game box / designer [ui.browser.by.boxDesigner]
 - Historical winner: {0} [ui.browser.historicalWinner]
+- Historical result: drawn [ui.browser.historicalDrawn]
 - commandsandcolors.net: {0|one:# game|other:# games} played; {1} won {2}%, {3} {4}%. [ui.browser.ccnStats]
 - Average Victory Banners per game: {0} {1}, {2} {3}. [ui.browser.avgVp]
 - Command deck: [ui.browser.deck]
@@ -1491,11 +1507,11 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Solo play: [ui.browser.solo]
 - How one player plays both sides.Standard: the side not on turn keeps its cards face down.Power of Three (Richard Borg's solo rules): each side holds three cards; it plays one, keeps one, and its new cards stay unseen until its next turn. First Strike and Short Supply are played first. With the base game's Command deck, on the standard battlefield. Help › Rules › Power of Three has the rules.CDG Solo System (GMT): each side's cards lie on a Card Display of five slots, A to E; each turn the Fate Die names the slots it may play from. Help › Rules › CDG Solo System has the rules. In Grand Battles (eight seats) each side also has a display for its Corps Commanders. [ui.browser.soloTip]
 - You're in the server's Main Room: a game started here isn't sent to anyone. Create or join a game room first, or disconnect to play on this computer. [ui.browser.mainRoom]
-- Join a game… [ui.browser.joinGame]
+- Join an open game… [ui.browser.joinGame]
 - Open a file… [ui.browser.openFile]
 - Play in Manual (no rules checking) [ui.browser.manualStart]
 - The battle is set out by the rules, then your side(s) play in Manual from the first move: pieces by drag and drop and the right-click menus, dice by hand. Not with a competitive game. [ui.browser.manualStartTip]
-- You're in the server's Main Room: choose Online above to host this battle, or disconnect to play on this computer. [ui.browser.mainRoomShort]
+- You're in the server's Main Room: choose Real-time above to host this battle, or disconnect to play on this computer. [ui.browser.mainRoomShort]
 - Disconnect [ui.browser.disconnect]
 - Confirmed rolls [ui.browser.confirmRolls]
 - The pace of a Vassal game: the attacker sets up and presses Ready, the defender always confirms, each change is acknowledged, and the last button rolls. On by default for a game online against a person. [ui.browser.confirmRollsTip]
@@ -1553,9 +1569,26 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Low (one side over 80%) [ui.browser.bal.low]
 - Indeterminate (under {0} games) [ui.browser.bal.unknown]
 - Day of Christmas [ui.browser.by.day]
+- Tournament [ui.browser.by.tournament]
 - Christmas Eve ({0}) [ui.browser.day0]
 - Day {0}: {1} [ui.browser.dayN]
 - Day 12, Twelfth Night ({0}) [ui.browser.day12]
+- In this 12 Days battle Bernabotte always commands the side the battle favours, and you take the other. [ui.browser.fixedBot]
+- Hidden hands [ui.browser.hiddenHands]
+- Each player sees only their own cards: the other player's computer never holds them, and no save or log shows them, until the game is over. On for games against another person online; untick it for a casual game. [ui.browser.hiddenHandsTip]
+- Find an opponent… [ui.browser.startOffer]
+- How do you want to play? [ui.browser.mode]
+- Against computer [ui.browser.mode.COMPUTER]
+- Bernabotte plays the other army [ui.browser.mode.COMPUTER.tip]
+- Other players [ui.browser.mode.TWO]
+- here, real-time or turn-based [ui.browser.mode.TWO.tip]
+- Solo [ui.browser.mode.SOLO]
+- you play both armies [ui.browser.mode.SOLO.tip]
+- Watch [ui.browser.mode.WATCH]
+- an observer at a table [ui.browser.mode.WATCH.tip]
+- Your army: [ui.browser.yourArmy]
+- Start the battle [ui.browser.startBattle]
+- The side is drawn when you press Start the battle. [ui.browser.side.randomTipBattle]
 
 ## opt.NAP_UNWELL
 
@@ -1633,26 +1666,28 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Back to my seat ({0}) [ui.module.hotSeatBack]
 - No empty seat to take [ui.module.hotSeatNone]
 - Another player took a side before the start: you are now {0}. [ui.module.soloMoved]
-- Competitive game: every roll must be secured (dice service or the connected opponent's client). Try again when one can be reached. [ui.module.competitiveSecureOnly]
+- Competitive game: the dice can't be rolled on one player's computer alone. Try again when your opponent is connected or the online dice can be reached. [ui.module.competitiveSecureOnly]
 - Competitive game: a catch-up needs your opponent's agreement; play it with them connected. [ui.module.competitiveCatchUp]
 - Licence [ui.module.menuLicence]
 - Assumed for you by your opponent: {0} [ui.module.assumedForYou]
 - You answered differently: {0|one:# later step|other:# later steps} of the received log dropped; play on from here. [ui.module.forked]
 - Touch move: nothing can be taken back. [ui.module.undoTouchMove]
-- The dice service is not in use for this game ({0}). Rolls are secured between the two clients when both players are online. [ui.module.serviceNotUsed]
-- Your opponent has been asked to allow this roll unsecured (⚠). [ui.module.unsecuredAsked]
-- This roll cannot be secured: your opponent is not connected and the dice service is not available. Roll here, marked as unsecured (⚠)? Your opponent will be asked to accept it when the log reaches them. [ui.module.unsecuredOffline]
-- Your opponent did not allow the unsecured roll. [ui.module.unsecuredDeclined]
-- {0}'s client could not secure a roll. Allow it to be rolled on their client, marked as unsecured (⚠) in the log? [ui.module.askUnsecured]
-- No answer from your opponent's client for the secure roll. Use the dice service instead? (No: keep waiting.) [ui.module.secureNoAnswerService]
-- The dice service refused this roll ({0}). This should not happen and is recorded on the game's audit page. Roll here instead? It will be marked as unsecured (⚠) in the log. [ui.module.serviceRefused]
+- The online dice are not in use for this game ({0}). When both players are online, their two computers make each roll together. [ui.module.serviceNotUsed]
+- Your opponent has been asked to accept a roll made on your computer (⚠). [ui.module.unsecuredAsked]
+- Your opponent is not connected and the online dice can't be reached. Roll on your computer? The log will mark the roll with ⚠, and your opponent will be asked to accept it when the log reaches them. [ui.module.unsecuredOffline]
+- Your opponent did not accept a roll made on your computer. [ui.module.unsecuredDeclined]
+- {0}'s roll can't be shared between your two computers. Accept a roll made on their computer? The log will mark it with ⚠. [ui.module.askUnsecured]
+- No answer from your opponent's computer. Roll online instead? (No: keep waiting.) [ui.module.secureNoAnswerService]
+- The online dice refused this roll ({0}). This should not happen and is recorded on the game's dice page. Roll here instead? The log will mark the roll with ⚠. [ui.module.serviceRefused]
 - Dice service address (leave as it is) [ui.module.diceUrl]
-- The dice service could not be reached ({0}). Roll here instead? It will be marked as unsecured (⚠) in the log. [ui.module.serviceDown]
-- Getting the roll from the dice service… [ui.module.serviceWaiting]
-- ⚠ The secure roll from your opponent's client did not check out. The roll stands, but please check with your opponent. [ui.module.secureFailed]
-- No answer from your opponent's client for the secure roll. Roll here instead? It will be marked as unsecured (⚠) in the log. (No: keep waiting.) [ui.module.secureNoAnswer]
-- Secure dice [ui.module.secureTitle]
-- Waiting for the secure roll from your opponent's client… [ui.module.secureWaiting]
+- The online dice could not be reached ({0}). Roll here instead? The log will mark the roll with ⚠. [ui.module.serviceDown]
+- Rolling the dice… [ui.module.waitDice]
+- Drawing cards… [ui.module.waitCards]
+- Shuffling the deck… [ui.module.waitShuffle]
+- One moment… [ui.module.waitMoment]
+- ⚠ The last roll could not be confirmed with your opponent's computer. The roll stands, but please check with your opponent. [ui.module.secureFailed]
+- No answer from your opponent's computer. Roll here instead? The log will mark the roll with ⚠. (No: keep waiting.) [ui.module.secureNoAnswer]
+- Dice [ui.module.secureTitle]
 - Player Aids [ui.module.playerAids]
 - The 2026 revision player aids: tables, Army Reference Cards [ui.module.playerAidsTip]
 - Player Aids (2026 revision) [ui.module.menuPlayerAids]
@@ -1712,6 +1747,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - {0} is using version {1} of the module; you have {2}, an older one. The rules can differ between versions, so your two screens may not agree about the game. Update to {1} before you play on. [ui.module.versionOlderMe]
 - Cannot undo: your attack is declared and your opponent is deciding how to answer it. [ui.module.undoAttackDeclared]
 - Your fellow commanders are still finishing. The phase ends as soon as they are done. [ui.module.matesFinishing]
+- Battle notes of this game [ui.module.menuBattleNotes]
 
 ## ui.opt
 
@@ -1747,10 +1783,6 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Dice thrown onto the battlefield (instead of the dice tray) [ui.opt.DICE_ON_BOARD]
 - Choices beside the unit (reactions, battle back, flags, take ground) [ui.opt.CHOICE_BUBBLE]
 - Battle log: the action index ([t3.2.57]: turn, phase, action) at the end of each action's first line [ui.opt.LOG_INDEX]
-- 1. Dice luck: used only when the two players' luck differs by more than 10%; then the unluckier player wins [ui.opt.MATCH_TB_LUCK]
-- 2. More objective banners (not Time Pressure) [ui.opt.MATCH_TB_OBJECTIVES]
-- 3. Fewer Leaders lost [ui.opt.MATCH_TB_LEADERS]
-- 4. Fewer blocks lost [ui.opt.MATCH_TB_BLOCKS]
 - Solo and against the computer: auto discard (each Command card played is held a moment, then goes to the In Play area by itself, in the order played; no click) [ui.opt.SOLO_AUTO_DISCARD]
 - Ring the dice that take effect [ui.opt.RING_DICE]
 - Labels above the blocks (as in the v4 module) [ui.opt.LABELS]
@@ -1777,7 +1809,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Hover: objective markers [ui.opt.HOVER_OBJ]
 - In figures (off: your pieces as shown) [ui.opt.CLOSEUP_FIGURES]
 - Pass and play: hide each side's cards until its player takes the computer (two people, both sides, one computer) [ui.opt.PASS_AND_PLAY]
-- Count Guard infantry and cavalry lost too (the Old Guard twice) [ui.opt.MATCH_TB_GUARD]
+- Count Guard infantry and cavalry lost too (the Old Guard twice) [ui.opt.MATCH_BY_GUARD]
+- Only ask when I hold a reaction card [ui.opt.REACT_ONLY_HELD]
 
 ## log.iconic
 
@@ -1905,7 +1938,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 
 ## ui.prefs
 
-- Secure dice server address (leave as it is) [ui.prefs.fairPlayUrl]
+- Online dice address (leave as it is) [ui.prefs.fairPlayUrl]
 - Choose… [ui.prefs.choose]
 - Game System [ui.prefs.tabSystem]
 - GMT rules with the base deck [ui.prefs.gmtRulesBase]
@@ -1960,6 +1993,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - The _v4 log could not be written: {0} [ui.log.v4.failed]
 - Log for the CCN v4 module written: {0} [ui.log.v4.written]
 - Log for the CCN Epic v4 module written: {0} [ui.log.v4.writtenEpic]
+- Take the battle log out into a window of its own (move and size it as you like); the same button, or closing the window, puts it back on the right. [ui.log.detach]
 
 ## prompt.tactician
 
@@ -2181,6 +2215,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - That artillery can't join now: the attack could not be taken back to add it. Use Cancel the attack and declare it again. [ui.board.caAddLater]
 - Short Supply [ui.board.shortSupplied]
 - More than one of your units can battle {0} (outlined): click the one to battle with, then {0}. [ui.board.pickWhich]
+- Click it again to move it instead. [ui.board.noDiceMove]
 
 ## ui.bug
 
@@ -2191,7 +2226,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Copy details [ui.bug.copy]
 - Close [ui.bug.close]
 - Please attach the game log: {0} [ui.bug.attachLog]
-- The module file was replaced while Vassal had it open (a new version was installed), so parts of the game can no longer load and rules may be skipped. Please save, quit Vassal and start it again; your game log reopens the game. [ui.bug.moduleReplaced]
+- The module file was replaced while Vassal had it open (a new version was installed), so parts of the game can no longer load and rules may be skipped. Please save, quit the module and open it again; your game log reopens the game. [ui.bug.moduleReplaced]
 - The module hit an error and reported it itself. [ui.bug.autoWhat]
 - The module hit an error and reported it itself: issue {0}, {1}. Play on, or undo the last step if something looks wrong. [ui.bug.autoReported]
 
@@ -2203,8 +2238,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Double-click [ui.dblclick]
 - Double-click a piece: end this phase and act with it in the next. [ui.dblclickTip]
 - Dice animation [ui.diceAnim]
-- Counter-Attack: show the card it copies [ui.caOver]
-- Names the card a Counter-Attack would copy now on the Counter-Attack in your hand, and the card it became on the one in play. Off: only the mouseover shows it. [ui.caOverTip]
+- Counter-attack: show the card it copies [ui.caOver]
+- Names the card a Counter-attack would copy now on the Counter-attack in your hand, and the card it became on the one in play. Off: only the mouseover shows it. [ui.caOverTip]
 - Place names during the game [ui.placeNames]
 - Every place name is shown before the game starts. Hide: none once it has started; hovering over a hex and the Battle notes still name the places. [ui.placeNamesTip]
 - Flanking Force [ui.flankForce]
@@ -2219,6 +2254,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Above the battlefield [ui.handLayout.BAND]
 - Column [ui.handLayout.COLUMN]
 - Rows along the battlefield [ui.handLayout.ROWS]
+- In its own window [ui.handLayout.WINDOW]
 
 ## ui.aids
 
@@ -2545,6 +2581,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Take Command Left Flank [card.TAKE_COMMAND_LEFT]
 - Take Command Center [card.TAKE_COMMAND_CENTER]
 - Take Command Right Flank [card.TAKE_COMMAND_RIGHT]
+- Hidden card [card.hidden]
 
 ## cardface
 
@@ -3010,7 +3047,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 
 ## opt.GB1_CORPS_HAND
 
-- Community (Mark Benson): in 1st-edition Grand Battles a Corps Commander's hand never holds more Command cards than his Commander in Chief's starting hand (the scenario's hand size, not counting Napoleon's extra card). A card that would take it over is not drawn, and the second Command card the Commander in Chief draws with a Scout card goes to a commander with room. Takes effect with 8 players. [opt.GB1_CORPS_HAND.tip]
+- Community (Mark Benson): in 1st-edition Grand Battles a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand (the scenario's hand size, not counting Napoleon's extra card; at most 6), his cards on the Square Track included. At the limit he still draws, then discards down to it before the turn ends. A Corps Commander who holds that many cards and is given no card must play one of his own. Takes effect with 8 players. [opt.GB1_CORPS_HAND.tip]
 
 ## ui.dblclick
 
@@ -3229,6 +3266,14 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - List field works and bridges apart [ui.pieces.fwBridgesApart]
 - Ticked: bridges are listed on their own row and the river tiles under them are counted with the other river tiles. [ui.pieces.bridgesApartTip]
 - Trained units [ui.pieces.trained]
+- One block, with a number [ui.pieces.ONE_NUMBER]
+- One block, with strength icons [ui.pieces.ONE_ICONS]
+- Labels [ui.pieces.LABELS_UE]
+- One block for each point of strength [ui.pieces.tip.BLOCKS]
+- The figures from the unit's label, repeated for each block [ui.pieces.tip.FIGURES]
+- One block; the number on it is its strength [ui.pieces.tip.ONE_NUMBER]
+- One block; a small block up its side for each point of strength [ui.pieces.tip.ONE_ICONS]
+- As in the classic module, always with the strength number [ui.pieces.tip.LABELS]
 
 ## ui.colours
 
@@ -3315,11 +3360,17 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Game {0} banners [ui.flow.match.game]
 - Victory Banners in all [ui.flow.match.total]
 - When the banners are level, the tie-breaks decide in this order. Untick one to leave it out (also in Preferences › Game Setup). [ui.flow.match.note]
-- 1. Dice luck (only when it differs by more than 10%): the unluckier player wins [ui.flow.tie.LUCK]
-- 2. Objective banners (not Time Pressure): more wins [ui.flow.tie.OBJECTIVES]
-- 3. Leaders and Guard infantry or cavalry lost (Old Guard twice): fewer wins [ui.flow.tie.LEADERS]
-- 4. Blocks lost: fewer wins [ui.flow.tie.BLOCKS]
-- 3. Leaders lost: fewer wins [ui.flow.tie.LEADERS_ONLY]
+- When the banners are level, these tie-breaks decide, in this order. They were fixed when the Match started and are the same for both players. [ui.flow.match.noteFixed]
+- This Match does not use the standard tie-break (blocks lost only). For both players, if the banners are level: {0}. [ui.flow.match.varies]
+- A Match started now uses your own tie-breaks for both players, not the standard one (blocks lost only). If the banners are level: {0}. [ui.flow.match.variesNext]
+- the Match is drawn [ui.flow.match.noTie]
+- Match tie-breaks [ui.flow.match.startTitle]
+- Match tie-break {0} [ui.flow.tieName]
+- Dice luck (only when it differs by more than 10%): the unluckier player wins [ui.flow.tie.LUCK]
+- Objective banners (not Time Pressure): more wins [ui.flow.tie.OBJECTIVES]
+- Leaders and Guard infantry or cavalry lost (Old Guard twice): fewer wins [ui.flow.tie.LEADERS]
+- Blocks lost: fewer wins [ui.flow.tie.BLOCKS]
+- Leaders lost: fewer wins [ui.flow.tie.LEADERS_ONLY]
 - Each player's hits rolled divided by the hits expected, over both games. This tie-break is used only when the two differ by more than 10% (e.g. 92% against 105%); then the player with the worse luck wins. [ui.flow.tieTip.LUCK]
 - Banners gained for objectives over both games; Time Pressure banners (Scout card) do not count. [ui.flow.tieTip.OBJECTIVES]
 - Leaders and Guard infantry or cavalry units eliminated over both games; the Old Guard counts twice. Units that left the battlefield are not lost. [ui.flow.tieTip.LEADERS]
@@ -3348,6 +3399,79 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Save and close the game [ui.flow.exit.saveExit]
 - Save only [ui.flow.exit.saveOnly]
 - Cancel [ui.flow.exit.cancel]
+- Extra battle dice from Command and Tactician cards (each card's +1, +2...), in every battle this side fought. [ui.flow.row.bonusTip]
+- a {0} unit [ui.flow.lead.unit]
+- an {0} unit [ui.flow.lead.unitAn]
+- {0} in melee [ui.flow.lead.byMelee]
+- fire from {0} [ui.flow.lead.byFire]
+- Bonus combat dice used [ui.flow.row.bonus]
+- ↓ Bottom Army [ui.flow.bottom]
+- The {0} are orientated from the bottom edge on commandsandcolors.net. [ui.flow.bottomTip]
+- Log result… [ui.flow.btn.log]
+- about one chance in {0} [ui.flow.lead.aboutOneIn]
+- It fell to {0}. [ui.flow.lead.attack]
+- The last to fall was {1}. [ui.flow.lead.last.1]
+- The last loss was {1}. [ui.flow.lead.last.2]
+- The last blow came from {0}. [ui.flow.lead.attackOnly]
+- A clear win. [ui.flow.lead.clear.1]
+- A decisive victory. [ui.flow.lead.clear.2]
+- It went to the last banner. [ui.flow.lead.close.1]
+- It could not have been closer. [ui.flow.lead.close.2]
+- The {0} came back from {1}–{2} down. [ui.flow.lead.comeback.1]
+- The {0} recovered from {3} banners behind. [ui.flow.lead.comeback.2]
+- As expected: the {0} have won {1}% of the {2} games logged on commandsandcolors.net. [ui.flow.lead.expected.1]
+- The favourites came through: the {0} have won {1}% of the {2} games logged on commandsandcolors.net. [ui.flow.lead.expected.2]
+- {1} fell with the last hit, and with him the battle. [ui.flow.lead.leader.1]
+- The winning banner was {1}. [ui.flow.lead.leader.2]
+- The loss of {1} decided it. [ui.flow.lead.leader.3]
+- The {0} won despite the dice: the {3} rolled better ({2}% against {1}%). [ui.flow.lead.luckAgainst.1]
+- The {3} had the better dice ({2}% against {1}%), but not the win. [ui.flow.lead.luckAgainst.2]
+- The rolls ran in favour of the {3} ({2}% against {1}%), yet the {0} prevailed. [ui.flow.lead.luckAgainst.3]
+- The {0} won against the dice: the {3} rolled far better ({2}% against {1}%). [ui.flow.lead.luckAgainstBig.1]
+- A win in the teeth of the dice: the {3} rolled far better ({2}% against {1}%). [ui.flow.lead.luckAgainstBig.2]
+- The {0} overcame some cruel dice ({2}% against {1}%). [ui.flow.lead.luckAgainstBig.3]
+- Luck was a big factor: the dice favoured the {0} ({1}% against {2}%). [ui.flow.lead.luckBig.1]
+- The dice won it for the {0} ({1}% against {2}%). [ui.flow.lead.luckBig.2]
+- Fortune smiled on the {0} ({1}% against {2}%). [ui.flow.lead.luckBig.3]
+- Luck was even. [ui.flow.lead.luckEven.1]
+- Neither side could blame the dice. [ui.flow.lead.luckEven.2]
+- The dice were fair to both sides. [ui.flow.lead.luckEven.3]
+- The dice leaned towards the {0} ({1}% against {2}%). [ui.flow.lead.luckLean.1]
+- The {0} had the better of the dice ({1}% against {2}%). [ui.flow.lead.luckLean.2]
+- The rolls ran a little in favour of the {0} ({1}% against {2}%). [ui.flow.lead.luckLean.3]
+- The dice did nothing out of the ordinary. [ui.flow.lead.luckUsual.1]
+- Just the usual ups and downs of the dice. [ui.flow.lead.luckUsual.2]
+- The dice played no special part. [ui.flow.lead.luckUsual.3]
+- The last banner came from {1} that could not retreat. [ui.flow.lead.noRetreat.1]
+- Hemmed in with nowhere to retreat, {1} gave up the winning banner. [ui.flow.lead.noRetreat.2]
+- With no way back, {1} was lost, and the battle with it. [ui.flow.lead.noRetreat.3]
+- The {0} won at the start of their turn, holding {1} for the last banners. [ui.flow.lead.objective.1]
+- Holding {1} at the start of their turn gave the {0} the win. [ui.flow.lead.objective.2]
+- {1} held: the objective banners at the start of their turn won it for the {0}. [ui.flow.lead.objective.3]
+- one chance in {0} [ui.flow.lead.oneIn]
+- An overwhelming attack: {0}. [ui.flow.lead.overwhelm.1]
+- There was no escaping it: {0}. [ui.flow.lead.overwhelm.2]
+- The {0} picked off {1}, already down to its last block, for the winning banner. [ui.flow.lead.pickedOff.1]
+- The winning banner came from {1}, weakened and finished off. [ui.flow.lead.pickedOff.2]
+- Down to its last block, {1} gave the {0} the winning banner. [ui.flow.lead.pickedOff.3]
+- A lucky potshot: {0}, {1}. [ui.flow.lead.potshot.1]
+- Against the odds, it fell to {0}: {1}. [ui.flow.lead.potshot.2]
+- A barnstorming last turn: the {0} took {2} banners to finish it. [ui.flow.lead.storm.1]
+- The {0} finished with a flourish: {2} banners in the final turn. [ui.flow.lead.storm.2]
+- {2} banners in the last turn settled it for the {0}. [ui.flow.lead.storm.3]
+- An upset: the {0} have won {1}% of the {2} games logged on commandsandcolors.net. [ui.flow.lead.upset.1]
+- Against the run of history: the {0} have won {1}% of the {2} games logged on commandsandcolors.net. [ui.flow.lead.upset.2]
+- Looking for this game on commandsandcolors.net… [ui.flow.log.checking]
+- Already logged on commandsandcolors.net: {0} ({1}) vs {2} ({3}), {4}. [ui.flow.log.logged]
+- This scenario has no page on commandsandcolors.net, so there is nowhere to log the result. [ui.flow.log.noPage]
+- commandsandcolors.net can't be reached just now (offline, or the site is down). [ui.flow.log.offline]
+- Open this scenario's page on commandsandcolors.net to log the result: sign in there, press + beside Total Plays, and enter the players and each army's Victory Banners (VP). [ui.flow.log.tip]
+- Open this scenario's page on commandsandcolors.net to log the result. Your opponent was {0}: tick Solo. [ui.flow.log.tipBot]
+- Open this scenario's page on commandsandcolors.net to log the result. You played both sides: tick Solo and choose Both sides (Solo). [ui.flow.log.tipSolo]
+- Luck better than this share of games [ui.flow.row.luckShare]
+- Worked out from the dice each side threw: in 100 games with those same dice, how many would have scored fewer hits (a tie counts half). 50%: average luck. [ui.flow.row.luckShareTip]
+- ↑ Top Army [ui.flow.top]
+- The {0} are orientated from the top edge on commandsandcolors.net. [ui.flow.topTip]
 
 ## opt.TC01_HUNGARIAN
 
@@ -3362,7 +3486,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Coming: an interactive tutorial on how to play and how to use the module. [ui.intro.tutorialSoon]
 - Start game [ui.intro.start]
 - Browse scenarios [ui.intro.newGame]
-- Join a game [ui.intro.join]
+- Join an open game [ui.intro.join]
 - Open a game file [ui.intro.openFile]
 - A game is in progress: finish it or close it first. [ui.intro.startBusy]
 - Don't display again [ui.intro.dontShow]
@@ -3406,6 +3530,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 ## army.Allies
 
 - Allies' [army.Allies.sideOf]
+- Allies [army.Allies.people]
 
 ## ui.submit
 
@@ -3480,6 +3605,10 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Pass and play [ui.where.PASS]
 - Both players at this computer, taking turns at one screen [ui.where.PASSTip]
 - Solo and computer-opponent games are played on this computer: choose a side and a human opponent to play real-time or turn-based [ui.where.soloTip]
+- Find an opponent [ui.where.OFFER]
+- Look for an opponent for this battle: players in the places you tick (UE players, v4 players and others) can take it. The first to arrive plays you. [ui.where.OFFERTip]
+- Nowhere to look for an opponent for this battle [ui.where.offerNoneTip]
+- Opens this battle to players in the places you tick. The first to arrive plays you. [ui.where.OFFERNote]
 
 ## ui.online
 
@@ -3497,11 +3626,11 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 
 ## ui.join
 
-- Join a game [ui.join.title]
-- The battles open on the server now (your own first, to rejoin): [ui.join.intro]
-- No battles are open on the server just now. To host one: Browse scenarios, choose Online on the Where row, then Start Game. [ui.join.none]
+- Join an open game [ui.join.title]
+- Games waiting for an opponent now (your own first, to rejoin). Pick one and take the free side, or watch. [ui.join.intro]
+- No games are waiting for an opponent just now. To open one: Browse scenarios, choose Real-time or Find an opponent on the Where row, then press the main button. [ui.join.none]
 - {0} — {1} ({2} in the room) [ui.join.row]
-- Join [ui.join.join]
+- Take a seat [ui.join.join]
 - Enter the room: the game comes to you, then you take a seat [ui.join.joinTip]
 - Watch [ui.join.watch]
 - Enter the room as an observer: you see the battle, but play no side [ui.join.watchTip]
@@ -3511,9 +3640,9 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Joining a game closes the one open here (it is kept in your logs). Go on? [ui.join.closesGame]
 - Your Vassal password is the same as {0}'s, who holds the {1} seat at this table, so Vassal cannot tell you apart. You are watching for now. To play, choose a password of your own in the module's settings (where your name is set), then Join again. [ui.join.samePassword]
 - Same password [ui.join.samePasswordTitle]
-- Ultimate Edition [ui.join.tabUE]
-- Legacy (v4) [ui.join.tabV4]
-- Legacy (Epic v4) [ui.join.tabEpic]
+- UE players [ui.join.tabUE]
+- v4 players [ui.join.tabV4]
+- Epic v4 players [ui.join.tabEpic]
 
 ## ui.email
 
@@ -3758,25 +3887,45 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Privacy [ui.privacy.title]
 - Privacy [ui.privacy.link]
 - These modules are made and run by Mark Benson. They send information only for the features below, and anything you choose to send to improve the software. Where something is kept on our server, the section says what and for how long. [ui.privacy.intro]
-- Secure dice [ui.privacy.fairHead]
-- When a game uses secure dice, the dice are rolled on our server so neither player can change them. The server keeps each game's rolls, without your name, for 12 months, so the players can check them. [ui.privacy.fair]
+- Online dice [ui.privacy.fairHead]
+- When a game uses online dice, the dice are rolled on our server so neither player can change them. The game data we keep, such as the rolls and any hidden cards, is deleted 12 months after the game ends. A game nobody finishes counts as ended at its last move. Players can check the rolls from the Dice record in their game. No names are shown. [ui.privacy.fair]
 - Reporting a problem or sending feedback [ui.privacy.reportHead]
 - This opens a public issue on GitHub with what you write, your computer's details and the game files and picture the module adds. An email you give stays private and is used only to reply to you. [ui.privacy.report]
 - Game files sent for support (test reports and help) [ui.privacy.testHead]
-- The module can send a game's files privately for support: a test report when you choose to send one (the game's logs and your comments), and a game's files when you agree to send them to help with a problem. They are used only to find and fix faults in the modules. Any issue opened is public, but these files (which hold the players' Vassal names and chat) are kept privately and seen only by those fixing the modules. You can turn test reports off in Preferences. [ui.privacy.test]
+- The module can send a game's files privately for support: a test report when you choose to send one (the game's logs and your comments), and a game's files when you agree to send them to help with a problem. They are used only to improve the modules: to find and fix faults and, as the next section says, to teach the computer opponent. Any issue opened is public, but these files (which hold the players' Vassal names and chat) are kept privately and seen only by those fixing the modules. You can turn test reports off in Preferences. [ui.privacy.test]
 - Server records [ui.privacy.serverHead]
 - Our server, on Cloudflare, sees your internet address when the module contacts it. It uses it only to stop floods of requests and forgets it within 3 days. [ui.privacy.server]
 - Turn-based games and Discord [ui.privacy.whyHead]
-- Turn-based games are kept on our server, with the players' names and moves, until 60 days after the last move. You sign in with Discord to play them, and the server keeps your Discord name and account number so it knows your seats and can send your game notes, and forgets them once you have not used turn-based games for a year. Notes come by Discord message, or in a game channel on our Discord server where its members can see the players' names, the battle and whose turn it is. The channel closes 48 hours after the game ends. Your Discord status can also show the game and battle you are playing. The module tells the Discord app on your own computer, not our server, and Discord shows it to others unless you hide it in Discord's settings. [ui.privacy.why]
+- Turn-based games are kept on our server, with the players' names and moves, until 90 days after the last move. You sign in with Discord to play them, and the server keeps your Discord name and account number so it knows your seats and can send your game notes, and forgets them once you have not used turn-based games for a year. Notes come by Discord message, or in a game channel on our Discord server where its members can see the players' names, the battle and whose turn it is. The channel closes 48 hours after the game ends. Your Discord status can also show the game and battle you are playing. The module tells the Discord app on your own computer, not our server, and Discord shows it to others unless you hide it in Discord's settings. [ui.privacy.why]
 - The 12 days alpha [ui.privacy.alphaHead]
-- To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (which battle, and who won). It is used only to open your days and to see how the test is going, never shared, and deleted by 6 April 2027. [ui.privacy.alpha]
+- To take part in the alpha you sign in with Discord, so that your progress follows you from computer to computer and each day's battles open once you have finished the step before. Our server keeps your Discord account number and name with the lessons you finished and the alpha games you played (which battle, and who won), and the GMT boxes you say you own. It is used only to open your days and to see how the test is going, never shared, and deleted, with your account, after a year in which you have not used it. [ui.privacy.alpha]
 - Your data [ui.privacy.rightsHead]
-- Questions about information held about you? Ask through Help › Report an issue (choose "Request"). [ui.privacy.rights]
-- Last updated: 20 December 2026. [ui.privacy.updated]
-- Dice are rolled on a secure server and may be tracked against the game. [ui.privacy.fairNote]
+- Questions about information held about you? Ask through Help › Report an issue (choose "Request"). If you are unhappy with how we handle your information, you can complain the same way: we acknowledge a complaint within 30 days and look into it. You can also complain to the Information Commissioner's Office (ico.org.uk). [ui.privacy.rights]
+- Last updated: 30 December 2026. [ui.privacy.updated]
+- This game uses online dice. [ui.privacy.fairNote]
 - What you send is shown on the public issue tracker, except your email and game files sent privately for support. [ui.privacy.reportNote]
 - How it is used [ui.privacy.useHead]
 - Nothing is ever sold. What the modules send or keep is used only to run the features on this page, to improve the modules and to help you. What we learn may be shared with players, with no names. [ui.privacy.use]
+- Privacy in short [ui.privacy.sumHead]
+- Nothing about you is ever sold. What the modules keep is used only to run their features and to improve them. [ui.privacy.sum.sold]
+- Game data: what our server keeps of a game, such as its rolls, is deleted 12 months after the game ends. Players can check the rolls from the Dice record in their game. No names are shown. [ui.privacy.sum.dice]
+- Tournaments: once a day the module downloads the tournament schedules from GitHub. Nothing about you is sent with it. [ui.privacy.sum.tourn]
+- Tournament schedules [ui.privacy.tournHead]
+- Turn-based games: you sign in with Discord. Your Discord name and number are kept while you play, and forgotten after a year without use. A game is deleted 90 days after its last move. [ui.privacy.sum.discord]
+- Reports and feedback go on a public issue. An email you give stays private. [ui.privacy.sum.report]
+- Game files you send for support are kept privately, seen only by those fixing the modules. [ui.privacy.sum.files]
+- Our server forgets your internet address within 3 days. [ui.privacy.sum.address]
+- Questions about your data? Ask through Help › Report an issue (choose "Request"). [ui.privacy.sum.ask]
+- Full details [ui.privacy.full]
+- Back to the summary [ui.privacy.back]
+- Your progress and the GMT boxes you say you own are kept with your Discord sign-in, and deleted once a year passes without use. [ui.privacy.sum.kept]
+- Kept with your Discord sign-in [ui.privacy.keptHead]
+- When you sign in with Discord, our server keeps your progress (for example, the lessons you finished and the games of a test you played) and the GMT boxes you say you own with your account, so they follow you from computer to computer. They are used only to run these features, never shared, and deleted with your account once a year passes without your using the modules signed in. [ui.privacy.kept]
+- Teaching the computer opponent [ui.privacy.learnHead]
+- Game files sent for support may also be used to teach the module's computer opponent how people play. Only the moves are used (which units were ordered and where they went), turned into counts with no names, and the counts that go into the module cannot be traced back to any player or game. To give more weight to stronger play, a player's Vassal name may be matched with published league and tournament results while this is done. The files are not used to train any outside AI model, and they are kept no longer than they would be for support. To leave your games out, turn test reports off, or ask through Help › Report an issue (choose "Request"); games already counted cannot be taken out, because the counts hold no names. [ui.privacy.learn]
+- Game files sent for support may also teach the computer opponent how people play: only the moves are used, as counts with no names. [ui.privacy.sum.learn]
+- When a game ends, the module reads that battle's public page on commandsandcolors.net (a site we don't run) to show its results and see whether your game is already logged, and for a tournament you've signed up for it reads the sign-up page to find your code; nothing about you or your game is sent, but like any website the site sees your internet address. [ui.privacy.site]
+- commandsandcolors.net [ui.privacy.siteHead]
 
 ## ui.report
 
@@ -3805,7 +3954,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Open the issue [ui.report.openIssue]
 - The report could not be sent ({0}). Its files are kept in {1}. Press Try again when you are back online. [ui.report.sendKept]
 - Try again [ui.report.retry]
-- {0} is larger than the report service takes ({1} MB), so it was left out. [ui.report.tooBigRelay]
+- {0} is larger than a report can carry ({1} MB), so it was left out. [ui.report.tooBigRelay]
 - This module cannot send reports yet. [ui.report.noRelay]
 
 ## ui.box
@@ -3822,22 +3971,22 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 
 - Dice record… [ui.dice.menu]
 - Dice record [ui.dice.title]
-- Secure roll {0}, signed by the server [ui.dice.lineTip]
+- Roll {0}, made and signed online [ui.dice.lineTip]
 - Roll [ui.dice.colRoll]
 - Action [ui.dice.colAction]
 - Side [ui.dice.colSide]
 - What it was for [ui.dice.colWhat]
-- Secured [ui.dice.colStatus]
-- ✓ Secure dice server [ui.dice.stService]
-- ✓ Secure dice server (after an undo) [ui.dice.stServiceAgain]
+- Rolled by [ui.dice.colStatus]
+- ✓ online dice [ui.dice.stService]
+- ✓ online dice (after an undo) [ui.dice.stServiceAgain]
 - ✓ both players' computers [ui.dice.stBoth]
-- ⚠ not secured [ui.dice.stLocal]
+- ⚠ A player's computer [ui.dice.stLocal]
 - undone [ui.dice.stUndone]
 - Used by an action that was undone; the redo was rolled again [ui.dice.undone]
 - Used by actions that were undone; the redo was rolled again [ui.dice.undoneMany]
 - The roll number is shown after the padlock on the battle log line, and the action number matches the [t4.2.57] at its end. Click a row to show its line in the battle log. [ui.dice.help]
-- Service's page… [ui.dice.service]
-- The secure dice server's own record of this game, for tournament directors: each roll by its number [ui.dice.serviceTip]
+- Dice page… [ui.dice.service]
+- The online dice's own record of this game, for tournament directors: each roll by its number [ui.dice.serviceTip]
 - Close [ui.dice.close]
 - A card drawn face down (only its owner sees it), so it has no battle log line of its own [ui.dice.hiddenDraw]
 
@@ -3957,6 +4106,9 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Let's set the module up the way you like to play [setup.welcome.head]
 - {0} short questions, about two minutes. Every answer can be changed later in Preferences, or by running Quick setup again from the Start Screen. [setup.welcome.text]
 - Skip setup keeps the usual settings and goes to the Start Screen. [setup.welcome.skipNote]
+- Your answers from {0} are filled in where they fit this game. Check them as you go, or change any of them. [setup.welcome.shared]
+- Use my answers from {0} [setup.welcome.useShared]
+- Fills in the answers that mean the same in this game: how you like to play, what you see and hear, your names and your usual opponent. [setup.welcome.useShared.text]
 
 ## setup.me
 
@@ -3981,6 +4133,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - I've played on Vassal and prefer {0} [setup.experience.RULES_FREE]
 - I've played on Vassal and prefer {0} [setup.experience.ASSISTED]
 - The Start Screen offers Learn first: a short lesson before your first battle. [setup.experience.NEW.text]
+- The Start Screen offers Start here: a first battle against the computer, with a hint for each step. [setup.experience.NEW.textNoLessons]
 - Straight to the scenarios. [setup.experience.BOARD_GAME.text]
 - Straight to the scenarios; the Start Screen can be skipped at start-up. [setup.experience.VASSAL.text]
 - Played both? Choose the one you like playing. The module takes the v4 look, with unit labels and Hands on. [setup.experience.RULES_FREE.text]
@@ -4051,7 +4204,6 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Test reports [setup.share.test]
 - Game results [setup.share.results]
 - Put my commandsandcolors.net name on my results [setup.share.resultsName]
-- Dice are rolled on a secure server and may be tracked against the game. Voice recording for feedback is asked in each test game. [setup.share.note]
 - At the end of a test game, its logs and your comments are sent as a test report to the module's issue tracker. [setup.share.test.text]
 - The scenario, sides and score of each finished game, for the ladder and statistics. [setup.share.results.text]
 
@@ -4085,6 +4237,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Play style [setup.field.style]
 - Where you play [setup.field.screen]
 - How to play [setup.field.look]
+- Boxes you own [setup.field.owned]
+- Boxes asked [setup.field.ownedAsked]
 
 ## setup.pref
 
@@ -4525,6 +4679,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Melee bonus only near a Leader [ruletype.MELEEBONUSNEAR]
 - Mother Russia [ruletype.MOTHERRUSSIA]
 - Mother Russia bonus dice [ruletype.MOTHERRUSSIABONUS]
+- Mother Russia: Commander in Chief's dice [ruletype.MOTHERRUSSIACIC]
+- Mother Russia: dice rolled again [ruletype.MOTHERRUSSIAREROLL]
 - Guerrillas [ruletype.GUERRILLA]
 - Iron Will [ruletype.IRONWILL]
 - Battalion Mass [ruletype.BATTALIONMASS]
@@ -4649,11 +4805,14 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - The chat in a window you can put anywhere, on another screen too. Close it to put the chat back. [ui.chat.detachTip]
 - Back into the main window [ui.chat.dock]
 - Show the chat [ui.chat.unfoldTip]
+- Minimise the chat. Window › Chat, or F4, brings it back. [ui.chat.minimiseTip]
 - Below the battlefield [ui.chat.place.BELOW]
 - On the right [ui.chat.place.RIGHT]
 - On the left [ui.chat.place.LEFT]
 - In its own window [ui.chat.place.WINDOW]
 - Typing line only [ui.chat.place.LINE]
+- Chat [ui.chat.menu]
+- Show the chat, ready to type in, wherever it sits (F4) [ui.chat.menuTip]
 
 ## about
 
@@ -4670,11 +4829,18 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Close the Start Screen and carry on with the game [start.backToGameTip]
 - Report a game [start.report]
 - A report of a finished game, from the open game, one file, several logs of one game joined in play order, or a match [start.reportTip]
+- Browse scenarios [start.browse]
+- Read about the battles, and start one: choose your side and where to play (here, real-time or turn-based) [start.browseTip]
 - About… [start.about]
 - Credits, Find a copy, Licence and Privacy [start.aboutTip]
 - Start at the scenario browser next time [start.startAtBrowser]
 - v{0} is available. [start.updateLine]
 - Update this module… [start.updateLink]
+
+## tools
+
+- Make a Game Report… [tools.gameReport]
+- A report of the open game, one file, several logs of one game joined in play order, or a match [tools.gameReportTip]
 
 ## report
 
@@ -4799,7 +4965,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Sign in with Discord… [ui.discord.menu]
 - Sign in with Discord: you are the same player on every computer, and when it is your move in a turn-based game you are pinged on the Vassal Integration Services Discord server. [ui.discord.menuTip]
 - Discord notes [ui.discord.title]
-- Asking the server… [ui.discord.checking]
+- Checking… [ui.discord.checking]
 - Discord is not linked. [ui.discord.notLinked]
 - Linked to Discord as {0}. [ui.discord.linkedAs]
 - Sign in with Discord [ui.discord.link]
@@ -4814,9 +4980,9 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - To use the game's channel, type this in that channel on the Vassal PBEM server (either player can): [ui.discord.channelHow]
 - Copy [ui.discord.copy]
 - Your sign-in and your notes go through the Vassal Integration Services Discord server: join it with the button on the page that opens when you sign in. Each turn-based game opens a channel there that names itself (for example "CCN · Talavera · Mark v Geoff · Game 1"). When it is your move, only you are pinged in it, with a button back into the game; others hear nothing unless they choose to follow the channel. A game with no channel sends you a direct message instead. The channel closes 48 hours after the game ends. Chatting there is optional. Anticipated moves are never shown. [ui.discord.shareServer]
-- Discord notes are not switched on on the server yet. [ui.discord.notSetUp]
+- Discord notes are not available yet. [ui.discord.notSetUp]
 - Approve in your browser, then press Refresh. [ui.discord.linkOpened]
-- The server could not be asked ({0}). [ui.discord.failed]
+- Discord could not be reached ({0}). [ui.discord.failed]
 
 ## ui.clock
 
@@ -4873,6 +5039,11 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - On the Courier Rack: {0} [ui.v4tb.mfRack]
 - Discarded: {0} [ui.v4tb.mfDiscard]
 - Hidden (the deck, the opponent's hand or Square Track): {0} [ui.v4tb.mfHidden]
+- Command cards [ui.v4tb.mfDeckCommand]
+- Tactician cards [ui.v4tb.mfDeckTactician]
+- In hand ({0}) [ui.v4tb.mfPlaceHand]
+- On the Square Track ({0}) [ui.v4tb.mfPlaceSquare]
+- On the Courier Rack [ui.v4tb.mfPlaceRack]
 
 ## ui.v4lead
 
@@ -5152,6 +5323,12 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 ## ui.hand
 
 - {1}: play {0} here [ui.hand.playIn]
+- {1}: play {0} here ({2} infantry march) [ui.hand.marchIn]
+- {1}: no infantry to march with {0} [ui.hand.marchNone]
+- {0} hand [ui.hand.title]
+- Put your hand in a window of its own. To put it back, close the window, or hold Shift and drag the window to an edge of the battlefield. [ui.hand.detachTip]
+- Let go with Shift held to dock: {0} [ui.hand.dockShift]
+- Hold Shift and drag this window to an edge of the battlefield to put the hand back there, or close it. [ui.hand.windowTip]
 
 ## ui.tag
 
@@ -5210,29 +5387,29 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Test report sent: it joins the game's issue on the tracker. [ui.testPrompt.joined]
 - The test report could not be sent ({0}). It is kept as {1}: you can send it with Help › Report an issue. [ui.testPrompt.failed]
 - Close [ui.testPrompt.close]
-- No connection to the report service just now ({0}): your test report is kept on this computer and goes by itself the next time the module is online. [ui.testPrompt.queued]
+- No connection just now ({0}): your test report is kept on this computer and goes by itself the next time the module is online. [ui.testPrompt.queued]
 - Your test report of {0}, kept while the module was offline, has been sent: issue {1} on the tracker ({2}). [ui.testPrompt.sentLater]
 
 ## ui.server
 
 - Turn-based games… [ui.server.menu]
-- Your turn-based games, held on the server, or a code from your opponent: open one and play your part. No files to swap. [ui.server.menuTip]
+- Your turn-based games, kept online, or a code from your opponent: open one and play your part. No files to swap. [ui.server.menuTip]
 - Answer differently (turn-based game) [ui.server.answerDifferently]
-- This turn-based game is held on the server: no files to swap.Give your opponent this code. They open it with Turn-based games… (Tools menu, or the online menu). [ui.server.opened]
-- The game could not be held on the server ({0}): it goes on with log files sent by email, as before. [ui.server.notOpened]
-- Your move did not reach the server ({0}); the module keeps trying. [ui.server.sendFailed]
-- The server refused a move ({0}). This game is brought into line with the server. [ui.server.refused]
+- This turn-based game is kept online: no files to swap.Give your opponent this code. They open it with Turn-based games… (Tools menu, or the online menu). [ui.server.opened]
+- The turn-based game could not be opened online ({0}): it goes on with log files sent by email. [ui.server.notOpened]
+- Your move did not get through ({0}); the module keeps trying. [ui.server.sendFailed]
+- A move was not accepted ({0}). This game is brought back in line with the game kept online. [ui.server.refused]
 - Your opponent answered a choice for you while you were away. Play on to accept it, or use Answer differently in the online menu. [ui.server.assumedForYou]
 - {0}, {1} (game {2}) [ui.server.listLine]
 - A code from my opponent… [ui.server.enterCode]
 - Open which game? [ui.server.pick]
 - The game's code (32 letters and digits): [ui.server.codePrompt]
 - That is not a game code: it has 32 letters and digits (0-9, a-f). [ui.server.badCode]
-- No game on the server has that code. [ui.server.noRoom]
+- No turn-based game has that code. [ui.server.noRoom]
 - This game is played with module {0}; you have {1}. Both players need the same version: update the module first. [ui.server.otherVersion]
 - Both sides of this game are taken. [ui.server.full]
 - Nothing was answered for you in this game. [ui.server.nothingAssumed]
-- the server can't be reached [ui.server.unreachable]
+- the turn-based games can't be reached [ui.server.unreachable]
 - Your move: 1 turn-based game [ui.server.waiting1]
 - Your move: {0} turn-based games [ui.server.waiting]
 - Turn-based games where the next decision is yours: [ui.server.waitingTip]
@@ -5252,11 +5429,12 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Claim the game (out of time) [ui.server.claim]
 - {0} ran out of time. Claim the game? It ends as your win. [ui.server.claimAsk]
 - The game is over: {0} ran out of time and {1} claimed the game. [ui.server.ended]
-- This game was removed from the server after a long time with no move, so it has left your list. [ui.server.removed]
-- Removed from the server after a long time with no move, and from your list: {0}. [ui.server.removedChat]
+- This game was removed after a long time with no move, so it has left your list. [ui.server.removed]
+- Removed after a long time with no move, and from your list: {0}. [ui.server.removedChat]
 - Playing back 1 move made since you last had this game. [ui.server.playBack1]
 - Playing back {0} moves made since you last had this game. [ui.server.playBack]
 - Move {0}, by the {1} side, fails the rules check on this computer: {2}. It is recorded on the game's audit page. [ui.server.flagged]
+- One moment: the moves made since you last had this game are still being shown. [ui.server.playBackWait]
 
 ## ui.handOver
 
@@ -5331,24 +5509,25 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 
 ## ui.joinLegacy
 
-- Games open in rooms of the classic CCN v4 module on the Vassal server. Watch one: UE joins it out of sight as a v4 player and reads each turn as it is played, with a Rules note for any slip. [ui.joinLegacy.intro]
+- Games in rooms of the classic CCN v4 module on the Vassal server. Play in one at the free side (Take a seat, or double-click it), or watch it: UE reads each turn as it is played, with a Rules note for any slip. [ui.joinLegacy.intro]
 - {0} ({1}) [ui.joinLegacy.row]
 - Reading the server's room list… [ui.joinLegacy.loading]
 - The server's room list could not be read: type the room's name below. [ui.joinLegacy.unreachable]
 - No open v4 games on the server right now. [ui.joinLegacy.none]
 - Or a room by name: [ui.joinLegacy.other]
-- Games open in rooms of the classic CCN Epic v4 module on the Vassal server. Watch one: UE joins it out of sight as a Epic v4 player and reads each turn as it is played, with a Rules note for any slip. [ui.joinLegacy.introEpic]
+- Games in rooms of the classic CCN Epic v4 module on the Vassal server. Play in one at the free side (Take a seat, or double-click it), or watch it: UE reads each turn as it is played, with a Rules note for any slip. [ui.joinLegacy.introEpic]
 
 ## ui.fairplay
 
-- Fair Play dice in this module need you to sign in with Discord (Tools › Sign in with Discord…). For now this game's rolls are made on this computer and marked as not secured (⚠). Sign in now, and your next rolls are secured again. [ui.fairplay.signInAsk]
+- Online dice in this module need you to sign in with Discord (Tools › Sign in with Discord…). For now this game's rolls are made on this computer and marked ⚠ in the log. Sign in now, and your next games use online dice again. [ui.fairplay.signInAsk]
 - Sign in with Discord… [ui.fairplay.signInYes]
-- Not now (roll here, not secured) [ui.fairplay.signInNo]
-- sign in with Discord to use Fair Play dice [ui.fairplay.signInWhy]
-- Signed in with Discord: your next rolls use Fair Play dice again. [ui.fairplay.signedIn]
-- Fair Play: your Discord account is banned from the Vassal Integration Services server, so it can't use Fair Play dice. Your rolls are made on this computer and marked as not secured (⚠). Ask the module's maintainer if you think this is a mistake. [ui.fairplay.banned]
-- this Discord account is banned from Fair Play [ui.fairplay.bannedWhy]
-- Fair Play dice [ui.fairplay.secureTitle]
+- Not now (roll on this computer, marked ⚠) [ui.fairplay.signInNo]
+- sign in with Discord to use online dice [ui.fairplay.signInWhy]
+- Signed in with Discord: your next games use online dice again. [ui.fairplay.signedIn]
+- Online dice: your Discord account is banned from the Vassal Integration Services Discord, so it can't use online dice. Your rolls are made on this computer and marked ⚠ in the log. Ask the module's maintainer if you think this is a mistake. [ui.fairplay.banned]
+- this Discord account is banned from online dice [ui.fairplay.bannedWhy]
+- Online dice [ui.fairplay.secureTitle]
+- Each roll is made online, so neither player can change it. [ui.fairplay.onlineTip]
 
 ## ui.first
 
@@ -5502,6 +5681,16 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Customise… [setup.look.CUSTOM]
 - Choose each part yourself on the next pages: play style, automation, board help, show and sound, and how the units are drawn. [setup.look.CUSTOM.text]
 
+## setup.boxes
+
+- Which of these boxes do you own? [setup.boxes.head]
+- GMT Games asks that at least one player in each game owns the boxes the battle uses. Battles against the computer, and battles you play on your own, are open when you own their boxes. Playing others, the players' boxes together are enough. [setup.boxes.text]
+- Kept on this computer only. Change it any time with Quick setup… on the Start Screen. Lessons are open to everyone. [setup.boxes.note]
+- Kept on this computer only. Change it any time with Quick setup… on the Start Screen. [setup.boxes.noteNoLessons]
+- GMT's requirement for Vassal play [setup.boxes.step]
+- Your GMT boxes [setup.boxes.title]
+- Save [setup.boxes.save]
+
 ## ui.alpha
 
 - 12 Days of Christmas Napoleonics [ui.alpha.ccnTitle]
@@ -5551,7 +5740,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Opens {0} [ui.alpha.d.stateOpens]
 - Opens when the day before is done [ui.alpha.d.stateAfter]
 - The "Using the module" course ({0} lessons) [ui.alpha.d.course]
-- Join a game [ui.alpha.d.join]
+- Join an open game [ui.alpha.d.join]
 - Lessons: [ui.alpha.d.lessons]
 - any moment now [ui.alpha.d.soon]
 - in {0} d {1} h [ui.alpha.d.inDays]
@@ -5615,7 +5804,7 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Rejoin with your game [ui.v4host.rejoin]
 - Joins this room again with the v4 game on your board: the room's game comes in from the v4 player's Vassal, is checked against yours (any difference is a Rules note), and play goes on. [ui.v4host.rejoinTip]
 - Rejoining the room "{0}": taking the game from it… [ui.v4host.rejoining]
-- Play in this room [ui.v4host.play]
+- Take a seat [ui.v4host.play]
 - Joins the v4 game a v4 player has set up in this room, at the side chosen beside "Your side in v4" (it must be free). The battle comes to your board from the room's game; draw your cards when you are ready, as v4 players do. [ui.v4host.playTip]
 - Joining the game in the room "{0}"… [ui.v4host.joining]
 - In the room "{0}" as {1}. Press Draw your cards when you are ready. [ui.v4host.inRoom]
@@ -5629,11 +5818,11 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 
 ## ui.lfg
 
-- Anyone up for a game? [ui.lfg.button]
-- Ask on the Commands & Colors Discord server for an opponent [ui.lfg.tip]
-- Anyone up for a game? [ui.lfg.title]
+- Find an opponent [ui.lfg.button]
+- Asks for an opponent in #12-days-of-napoleonics on the Vassal Integration Services Discord server [ui.lfg.tip]
+- Find an opponent [ui.lfg.title]
 - Sign in with Discord in the 12 Days window first. [ui.lfg.signIn]
-- Your ask goes to the #anyone-up-for-a-game channel of the Commands & Colors Discord server, with your Discord name. It comes down after two hours, or once someone joins your game. [ui.lfg.intro]
+- Your ask goes to the #12-days-of-napoleonics channel of the Vassal Integration Services Discord server, with your Discord name. It comes down after two hours, or once someone joins your game. [ui.lfg.intro]
 - Battle: [ui.lfg.battle]
 - Any open battle [ui.lfg.any]
 - Day {0}: {1} [ui.lfg.dayBattle]
@@ -5642,8 +5831,8 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - Note (optional): [ui.lfg.note]
 - Post on Discord [ui.lfg.post]
 - Take my ask down [ui.lfg.takeDown]
-- Your ask is on Discord. Now host the game so whoever answers can join it: Browse scenarios, choose Online on the Where row, then Start Game. [ui.lfg.posted]
-- Your ask is on Discord, with your room's name. Whoever answers presses Join a game and finds it there. [ui.lfg.postedRoom]
+- Your ask is on Discord. Now host the game so whoever answers can join it: Browse scenarios, choose Real-time on the Where row, then Start Game. [ui.lfg.posted]
+- Your ask is on Discord, with your room's name. Whoever answers presses Join an open game and finds it there. [ui.lfg.postedRoom]
 - Your ask is down. [ui.lfg.down]
 - You asked less than five minutes ago. Wait a little, then ask again (a new ask replaces the old one). [ui.lfg.tooSoon]
 - Asking for a game is switched off just now. [ui.lfg.off]
@@ -5666,6 +5855,11 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 - The original rules follow, as their author published them (in English), on the tabs above. [ui.crules.pagesFollow]
 - There is no separate rules document: this player aid is the rule. [ui.crules.aidOnly]
 - The battle's own notes are on the Battle notes tab beside this one. [ui.crules.battleNotes]
+- Start with Community rules? [ui.crules.confirmTitle]
+- You chose these Community rules for {0}. They are players' rules, not GMT's: [ui.crules.confirmText]
+- Start without any Community rules (the official rules only) [ui.crules.confirmNone]
+- Community rule in play: {0}. {1} [ui.crules.tourStep]
+- Community rules in play: {0}. [ui.crules.ready]
 - The Grumblers (Old Guard) [ui.crules.set.grumblers]
 - Borodino Battle Notes [ui.crules.set.borodino]
 - Waterloo Battle Notes [ui.crules.set.waterloo]
@@ -5716,21 +5910,249 @@ Each line is the text the module shows, with its internal key in brackets; keys 
 ## ui.signin
 
 - Sign in with Discord… [ui.signin.menu]
-- Sign in with Discord: Fair Play dice know who started a game, as the Vassal Integration Services server's rules need. [ui.signin.menuTip]
+- Sign in with Discord: online dice know who started a game, as the Vassal Integration Services rules need. [ui.signin.menuTip]
 - Sign in with Discord [ui.signin.title]
-- Asking the server… [ui.signin.checking]
+- Checking… [ui.signin.checking]
 - Signed in with Discord as {0}. [ui.signin.signedInAs]
 - Not signed in with Discord. [ui.signin.notSignedIn]
-- Discord sign-in is not switched on on the server yet. [ui.signin.notSetUp]
+- Discord sign-in is not available yet. [ui.signin.notSetUp]
 - Sign in with Discord [ui.signin.link]
 - Unlink [ui.signin.unlink]
 - Refresh [ui.signin.refresh]
 - Approve in your browser. This window sees it by itself and closes. [ui.signin.opened]
 - Discord's own sign-in page opens in your web browser, not in the Discord app. If it asks for your Discord password and you don't have it to hand, choose Log in with QR Code there and scan the code with the Discord app on your phone. [ui.signin.browser]
 - Close [ui.signin.close]
-- The server could not be asked ({0}). [ui.signin.failed]
-- Fair Play dice use your Discord account to know who started a game. Only your Discord name and id are kept, never your Vassal name or password. Unlink signs this account out on every computer. [ui.signin.why]
+- Discord could not be reached ({0}). [ui.signin.failed]
+- Online dice use your Discord account to know who started a game. Only your Discord name and id are kept, never your Vassal name or password. Unlink signs this account out on every computer. [ui.signin.why]
+- To play other people, sign in with Discord first. Solo games and games against the computer don't need it. [ui.signin.twoPlayers]
+- Not now [ui.signin.notNow]
 
 ## cardmark
 
 - a hex adjacent to a friendly Leader [cardmark.CALL_FORWARD_RESERVES]
+
+## ui.boxes
+
+- Your GMT boxes [ui.boxes.lockTitle]
+- Playing this battle on your own or against Bernabotte needs these boxes, which you haven't said you own: [ui.boxes.lockIntro]
+- Against another player it's open: the players' boxes together are enough. The lessons are open to everyone. [ui.boxes.lockPerson]
+- Find a copy… [ui.boxes.find]
+- With the Base Game's Command deck it is open: the Command deck you chose needs Expansion #5. [ui.boxes.baseDeck]
+- Change my boxes… [ui.boxes.change]
+- Close [ui.boxes.close]
+- Saved on our server, so it follows you to any computer. During the 12 Days you can change it until the end of Christmas Day (25 December, 23:59); after that it stays as it is until Twelfth Night. Lessons are open to everyone. [ui.boxes.noteAlpha]
+- GMT Games asks that at least one player in each game owns the boxes the battle uses. Please answer accurately, to keep this project within GMT's requirements. • Playing with others: any battle is open if, between you, the players own its boxes. • On your own or against Bernabotte: a battle is open if you own its boxes. [ui.boxes.textAlpha]
+- Saved on our server. For the 12 Days your answer stays as you gave it by the end of Christmas Day; you can change it again from {0}. Lessons are open to everyone. [ui.boxes.noteFixed]
+- Test copy: treat this computer as a new player's for the GMT boxes [ui.boxes.asNew]
+- Saved on our server, so it follows you to any computer. Change it any time with Quick setup… on the Start Screen. Lessons are open to everyone. [ui.boxes.noteAny]
+- You can change your boxes again from {0}. [ui.boxes.nextChange]
+
+## ui.hidden
+
+- Your hand in this game is on another computer, so your cards cannot be shown here. Open the game on that computer. If you were signed in with Discord there, sign in here too, then open the game again. [ui.hidden.claimRefused]
+- The cards could not be dealt ({0}). Nothing was played: check your internet connection and try again. [ui.hidden.serviceDown]
+- Hidden hands are off for this game: the cards could not be dealt online. Both hands are on both computers, as before. [ui.hidden.notUsed]
+- Your opponent's computer looked at one of your cards ({0}), and nothing in the game called for it. Ask your opponent about it. [ui.hidden.shownEarly]
+- Another computer now holds your hand in this game, so new cards are sent there and not here. If that was not you, stop the game and ask your opponent. [ui.hidden.seatTaken]
+- A card of {0}'s ({1}) was shown to the opponent's computer, and nothing in the game called for it. [ui.hidden.shownLine]
+- Another computer now holds {0}'s hand in this game. [ui.hidden.seatLine]
+- The player on the other side held your seat earlier in this game, so they have seen some of your cards. [ui.hidden.seen]
+- The player on the other side held {0}'s seat earlier in this game and has seen some of those cards. [ui.hidden.seenLine]
+- A card was asked for before it was due, and then never dealt. This can happen when a turn is taken back, when an older save is opened, or when both players act at the same moment. It also happens when someone looks at their next card early. If none of the first three fits, ask your opponent about it. [ui.hidden.early]
+- The card deck in this game is not the deck this battle should have. Stop this game, ask your opponent about it, and start a new one. [ui.hidden.deck]
+- The card deck in this game is not the deck this battle should have. [ui.hidden.deckLine]
+- Sign in with Discord to see your hand in this game. [ui.hidden.signIn]
+
+## ui.offer
+
+- Find an opponent [ui.offer.title]
+- {0}: players in each place ticked below can take it. The first to arrive plays you, and the other places stop looking. Untick a place to stop looking there. [ui.offer.intro]
+- v4 players [ui.offer.chanV4]
+- Epic v4 players [ui.offer.chanEpic]
+- Opening… [ui.offer.opening]
+- Open: {0} [ui.offer.open]
+- Could not look here: {0} [ui.offer.failed]
+- Not looking [ui.offer.withdrawn]
+- An opponent has arrived [ui.offer.taken]
+- {0} has arrived [ui.offer.takenBy]
+- {0}: an opponent has arrived, and the other places stop looking. [ui.offer.takenNote]
+- Not looking anywhere: tick a place to look there. [ui.offer.nothing]
+- Looking for an opponent… [ui.offer.waiting]
+- Nowhere to look for an opponent for this battle [ui.offer.none]
+- Stop looking [ui.offer.withdraw]
+- Close [ui.offer.close]
+- UE players [ui.offer.chanUE]
+- you left the room [ui.offer.leftRoom]
+- UE players' games are in Join an open game [ui.offer.joinHere]
+
+## ui.diceTray
+
+- Dice tray [ui.diceTray.title]
+- No dice rolled yet. The next roll shows here, and stays until the one after. [ui.diceTray.none]
+
+## ui.aidview
+
+- Zoom out [ui.aidview.out]
+- Zoom in [ui.aidview.in]
+- Whole sheet [ui.aidview.whole]
+- Full width [ui.aidview.width]
+- Wheel to zoom at the pointer, drag to move, double-click for the whole sheet. [ui.aidview.hint]
+
+## ui.tourn
+
+- {0} has no game in this round. [ui.tourn.bye]
+- Your user name on commandsandcolors.net, as it shows on your forum posts. On another computer the module finds it again by itself from your sign-up post, since that holds your code. [ui.tourn.ccnetAsk]
+- Your commandsandcolors.net name [ui.tourn.ccnetTitle]
+- Change… [ui.tourn.changeCcnet]
+- Check again [ui.tourn.checkAgain]
+- Looks again for your sign-up post, or for your name on the tournament's Discord list. [ui.tourn.checkTip]
+- Checking… [ui.tourn.checking]
+- Code copied ✓ [ui.tourn.codeCopied]
+- Your code comes from your Discord sign-in: it is the same on every computer, and only you have it. [ui.tourn.codeTip]
+- Result copied: paste it into your post on the tournament's forum, with the game's log. [ui.tourn.copied]
+- Result copied ✓ [ui.tourn.copiedShort]
+- Copy your code [ui.tourn.copyCode]
+- Copy the result for the forum [ui.tourn.copyPost]
+- The result as the tournament's forum asks for it: round, battle, each player with side, banners and blocks lost. [ui.tourn.copyPostTip]
+- Due {0}. [ui.tourn.due]
+- Enter your commandsandcolors.net name… [ui.tourn.enterCcnet]
+- Game: [ui.tourn.game]
+- Game {0} [ui.tourn.gameN]
+- Line copied ✓ paste it on Discord [ui.tourn.lineCopied]
+- {0} {1}: tournament settings [ui.tourn.locked]
+- {0} {1}: all settings set by the tournament [ui.tourn.lockedAll]
+- Set by the tournament [ui.tourn.lockedSetting]
+- The tournament sets your side [ui.tourn.lockedSide]
+- Tournament page… [ui.tourn.mainPage]
+- Opens the tournament's main page: its rules, players and rounds. [ui.tourn.mainPageTip]
+- This tournament plays with dice rolled online: connect to the internet first [ui.tourn.needsDice]
+- You are not in this tournament's players: you can play its battles for practice. [ui.tourn.notIn]
+- You are not in this tournament's players yet: sign up on its page, or play its battles for practice. [ui.tourn.notInSignup]
+- The pairings for this round are not out yet. [ui.tourn.notPaired]
+- Organiser: {0} [ui.tourn.organiser]
+- Pairings: [ui.tourn.pairings]
+- Your sign-up is in. Your games are offered here once the organiser publishes the players and pairings; meanwhile you can play the battles for practice. [ui.tourn.pendingPanel]
+- Placeholder pairings: [ui.tourn.placeholder]
+- (placeholder) [ui.tourn.placeholderTag]
+- Register… [ui.tourn.register]
+- Register again… [ui.tourn.registerAgain]
+- The name you will play under in this tournament. The module copies a line with it and your code: paste it into the tournament's Discord channel. The first person to register a name keeps it. [ui.tourn.registerAsk]
+- Register for the tournament [ui.tourn.registerTitle]
+- This game's result is in. [ui.tourn.reported]
+- Final [ui.tourn.round.final]
+- Round {0} [ui.tourn.round.n]
+- Semi-finals [ui.tourn.round.sf]
+- Training [ui.tourn.round.training]
+- the side you draw [ui.tourn.sideDrawn]
+- Sign in with Discord… [ui.tourn.signIn]
+- Sign up… [ui.tourn.signup]
+- (sign-ups open) [ui.tourn.signupTag]
+- Opens the tournament's page, where you sign up with the organiser. [ui.tourn.signupTip]
+- (tournament) [ui.tourn.tag]
+- (tournament) [ui.tourn.tournamentTag]
+- A training battle: play it with anyone, it does not count. [ui.tourn.training]
+- This tournament knows its players by their commandsandcolors.net name. [ui.tourn.whoNeedCcnet]
+- You are {0} on commandsandcolors.net. To play, add your code {1} to your sign-up post there, so the module can see the post is yours. A Tournament Director can also confirm you on Discord. [ui.tourn.whoNeedProof]
+- Your commandsandcolors.net name {0} is not in this tournament's players. [ui.tourn.whoNotListedCcnet]
+- Your commandsandcolors.net name {0} is not in this tournament's players yet. Sign up on its page and put your code {1} in your post. [ui.tourn.whoNotListedCcnetCode]
+- Your Discord name {0} is not in this tournament's players. [ui.tourn.whoNotListedDiscord]
+- Sign-up found: your post as {0} has your code ✓ Pending until the organiser publishes the players and pairings; your games then appear here. [ui.tourn.whoPending]
+- You registered as {0} ✓ Pending until the organiser publishes the players and pairings; your games then appear here. [ui.tourn.whoPendingDiscord]
+- You play as {0} (your commandsandcolors.net name). [ui.tourn.whoPlayerCcnet]
+- You play as {0} (your Discord sign-in). [ui.tourn.whoPlayerDiscord]
+- You play as {0} (not yet confirmed by the Tournament Director). [ui.tourn.whoPlayerUnconfirmed]
+- This tournament is run on Discord. Register the name you play under: the module copies a line for you to post in the tournament's channel. [ui.tourn.whoRegister]
+- You registered as {0}: you are not in the tournament's players yet. [ui.tourn.whoRegistered]
+- Sign in with Discord to play your tournament games. [ui.tourn.whoSignIn]
+- You play {0} against {1}. [ui.tourn.youPlay]
+
+## army.French
+
+- French [army.French.people]
+
+## army.British
+
+- British [army.British.people]
+
+## army.Portuguese
+
+- Portuguese [army.Portuguese.people]
+
+## army.Spanish
+
+- Spanish [army.Spanish.people]
+
+## army.Russian
+
+- Russians [army.Russian.people]
+
+## army.Austrian
+
+- Austrians [army.Austrian.people]
+
+## army.Prussian
+
+- Prussians [army.Prussian.people]
+
+## army.Allied
+
+- Allies [army.Allied.people]
+
+## ui.cardZoom
+
+- Enlarge cards on hover [ui.cardZoom.label]
+- Automatic [ui.cardZoom.AUTO]
+- Always [ui.cardZoom.ALWAYS]
+- Never [ui.cardZoom.NEVER]
+- Automatic enlarges a card only when it is too small to read on your screen. [ui.cardZoom.tip]
+
+## ui.cardHint
+
+- Played card: how to put it away [ui.cardHint.label]
+- On hover [ui.cardHint.HOVER]
+- Always [ui.cardHint.ALWAYS]
+- Off [ui.cardHint.OFF]
+- The note under a played card saying how to put it away. On hover shows it when you point at the card, and for your first few cards. [ui.cardHint.tip]
+
+## ui.unitDetails
+
+- Unit details [ui.unitDetails.label]
+- With Shift key [ui.unitDetails.SHIFT]
+- On hover [ui.unitDetails.HOVER]
+- Off [ui.unitDetails.OFF]
+- Rest the pointer on a unit for its name and strength; hold Shift for its full details. On hover shows the full details at once. [ui.unitDetails.tip]
+- Unit summary on hover [ui.unitDetails.summary]
+- Rest the pointer on a unit for its name and strength. Hold Shift at any time for its full details. [ui.unitDetails.summaryTip]
+- Hold Shift for details [ui.unitDetails.hint]
+
+## ui.manifest
+
+- Card Manifest [ui.manifest.title]
+- {0} ({1}) [ui.manifest.count]
+- {0}: {1} [ui.manifest.line]
+- In hand [ui.manifest.IN_HAND]
+- Played [ui.manifest.IN_PLAY]
+- Set aside [ui.manifest.SET_ASIDE]
+- Discarded [ui.manifest.DISCARDED]
+- Hidden [ui.manifest.HIDDEN]
+- Elsewhere [ui.manifest.OTHER]
+
+## ui.terrainRule
+
+- Plays as {0} [ui.terrainRule.playsAs]
+- Plays as {0}, changed in this battle [ui.terrainRule.playsAsChanged]
+- In this battle [ui.terrainRule.thisBattle]
+
+## ui.tilt
+
+- Labels are always shown on the flat board. The tilted board is for the Blocks, Figures and One block views. [ui.tilt.notThisView]
+
+## ui.order
+
+- Click: take back this order [ui.order.takeBackHint]
+- Keeps its order: {0} [ui.order.hintKeeps]
+- Order taken back from {0}. [ui.order.takenBack]
+- {0} keeps its order: {1} [ui.order.keeps]
+- The rules keep this order. [ui.order.rulesKeep]
+- {0} can't be ordered now: {1} [ui.order.cannot]
+- this card does not order it. [ui.order.notThisCard]
