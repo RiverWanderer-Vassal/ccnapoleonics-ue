@@ -5182,5 +5182,12 @@
  "ui.terrainRule.playsAs": "视为{0}",
  "ui.terrainRule.playsAsChanged": "视为{0}，本场战斗中有改动",
  "ui.terrainRule.thisBattle": "本场战斗中",
- "ui.tilt.notThisView": "“标签”始终显示在平放的棋盘上。倾斜棋盘用于“木块”、“人物”和“单个方块”视图。"
+ "ui.tilt.notThisView": "“标签”始终显示在平放的棋盘上。倾斜棋盘用于“木块”、“人物”和“单个方块”视图。",
+  "ui.order.takeBackHint": "点击：收回此命令",
+  "ui.order.hintKeeps": "保留命令：{0}",
+  "ui.order.takenBack": "已收回 {0} 的命令。",
+  "ui.order.keeps": "{0} 保留命令：{1}",
+  "ui.order.rulesKeep": "规则保留此命令。",
+  "ui.order.cannot": "现在无法命令 {0}：{1}",
+  "ui.order.notThisCard": "此卡不能命令它。"
 }

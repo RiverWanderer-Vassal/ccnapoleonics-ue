@@ -5182,5 +5182,12 @@
  "ui.terrainRule.playsAs": "Telt als {0}",
  "ui.terrainRule.playsAsChanged": "Telt als {0}, gewijzigd in deze slag",
  "ui.terrainRule.thisBattle": "In deze slag",
- "ui.tilt.notThisView": "Labels worden altijd op het platte bord getoond. Het gekantelde bord is voor de weergaven Blokken, Figuren en Eén blok."
+ "ui.tilt.notThisView": "Labels worden altijd op het platte bord getoond. Het gekantelde bord is voor de weergaven Blokken, Figuren en Eén blok.",
+  "ui.order.takeBackHint": "Klik: dit bevel terugnemen",
+  "ui.order.hintKeeps": "Houdt zijn bevel: {0}",
+  "ui.order.takenBack": "Bevel teruggenomen van {0}.",
+  "ui.order.keeps": "{0} houdt zijn bevel: {1}",
+  "ui.order.rulesKeep": "De regels houden dit bevel vast.",
+  "ui.order.cannot": "{0} kan nu geen bevel krijgen: {1}",
+  "ui.order.notThisCard": "deze kaart geeft het geen bevel."
 }
