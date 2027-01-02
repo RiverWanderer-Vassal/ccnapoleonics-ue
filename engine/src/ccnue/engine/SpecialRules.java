@@ -2392,14 +2392,26 @@ final class SpecialRules {
     }
     if (!g.procs.isEmpty()) return;
     int row = s == Side.TOP ? 1 : g.board.rows;
+    boolean any = false;
     for (Piece p : new ArrayList<>(g.pieces)) {
       if (p.gone || p.hex == null || p.isLeader() || p.side != s || p.hex.r != row) continue;
       g.log("log.evacuated", Msg.p(p));
       g.exitTo = Board.hex(p.hex.c, row == 1 ? 0 : g.board.rows + 1);
       g.exit(p, g.riderOf(p));
       g.exitTo = null;
+      any = true;
       if (g.phase == Game.Phase.OVER) return;
     }
+    if (any && g.option(Game.EVAC_LIST)) evacuatedOff(g);
+  }
+  /** EVAC_LIST (2 Jan 2027, PF04 Bubierca): the evacuation comes after the step that put the unit on the row, so the step's
+   *  decision was made with the unit still there. It no longer offers a unit that has left, and a battle decision is made
+   *  again: with no unit left that can battle, the turn ends as it does when nothing can battle. */
+  static void evacuatedOff(Game g) {
+    Decision d = g.decision;
+    if (d == null) return;
+    d.pieces.removeIf(id -> g.piece(id) == null || g.piece(id).gone);
+    if (d.kind == Decision.Kind.COMBAT && g.phase == Game.Phase.COMBAT && g.procs.isEmpty()) g.combatDecision();
   }
   static boolean noClimb(Game g, Piece p, Hex n) {
     if (closedExit(g, n) != null) return true;   // AC01: the withdrawal hexes, closed until the withdrawal (SCEN_1123B)
