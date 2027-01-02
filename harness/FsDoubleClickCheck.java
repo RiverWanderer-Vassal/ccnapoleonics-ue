@@ -18,7 +18,7 @@ public final class FsDoubleClickCheck {
   static void check(boolean ok, String what) { checks++; if (!ok) fails++; System.out.println((ok ? "ok   " : "FAIL ") + what); }
 
   public static void main(String[] a) throws Exception {
-    java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows").putBoolean("hand.detached", false);   // the docked hand (the window is the default since core v0.248.0)
+    java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows").putBoolean("hand.detached", false); java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows").putBoolean("hand.outDefault", true);   // the docked hand (the window is the default since core v0.248.0)
     Scenario sc = null; for (String t : Scenario.builtIn()) if (Scenario.parse(t).code.equals("B001")) sc = Scenario.parse(t);
     Game found = null;
     for (int seed = 1; seed < 400 && found == null; seed++) {

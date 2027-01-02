@@ -391,6 +391,7 @@
  "ui.handLayout.BAND": "Nad polem bitwy",
  "ui.handLayout.COLUMN": "Kolumna",
  "ui.handLayout.ROWS": "Rzędy wzdłuż pola bitwy",
+ "ui.handLayout.WINDOW": "W osobnym oknie",
  "ui.panel.optsSession": "Tylko dla tej gry (ustawienia domyślne są w Preferencjach)",
  "ui.panel.gbPick": "{0}: kliknij baterię w obwódce, aby dodać ją do Wielkiej Baterii, albo podświetlony cel, aby strzelać.",
  "ui.panel.gbChosen": "{0} i {1|one:# bateria więcej|few:# baterie więcej|many:# baterii więcej|other:# baterii więcej}: kliknij podświetlony cel, aby strzelać razem jako Wielka Bateria; kliknij baterię w obwódce, aby ją dodać lub usunąć.",

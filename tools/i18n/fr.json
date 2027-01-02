@@ -391,6 +391,7 @@
  "ui.handLayout.BAND": "Au-dessus du champ de bataille",
  "ui.handLayout.COLUMN": "Colonne",
  "ui.handLayout.ROWS": "Rangées le long du champ de bataille",
+ "ui.handLayout.WINDOW": "Dans sa propre fenêtre",
  "ui.panel.optsSession": "Pour cette partie seulement (les valeurs par défaut sont dans les Préférences)",
  "ui.panel.gbPick": "{0} : cliquez sur une batterie entourée pour l'ajouter à une Grande batterie, ou sur une cible en surbrillance pour tirer.",
  "ui.panel.gbChosen": "{0} avec {1|one:# batterie de plus|other:# batteries de plus} : cliquez sur une cible en surbrillance pour tirer ensemble en Grande batterie ; cliquez sur une batterie entourée pour l'ajouter ou la retirer.",

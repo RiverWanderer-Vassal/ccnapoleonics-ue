@@ -391,6 +391,7 @@
  "ui.handLayout.BAND": "Über dem Schlachtfeld",
  "ui.handLayout.COLUMN": "Spalte",
  "ui.handLayout.ROWS": "Reihen am Schlachtfeld",
+ "ui.handLayout.WINDOW": "In einem eigenen Fenster",
  "ui.panel.optsSession": "Nur für dieses Spiel (die Voreinstellungen stehen in den Einstellungen)",
  "ui.panel.gbPick": "{0}: Klicke eine umrandete Batterie an, um sie einer Großen Batterie hinzuzufügen, oder ein markiertes Ziel, um zu feuern.",
  "ui.panel.gbChosen": "{0} mit {1|one:# weiteren Batterie|other:# weiteren Batterien}: Klicke ein markiertes Ziel an, um gemeinsam als Große Batterie zu feuern; klicke eine umrandete Batterie an, um sie hinzuzufügen oder zu entfernen.",

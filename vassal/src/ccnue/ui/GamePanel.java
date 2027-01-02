@@ -748,9 +748,10 @@ public final class GamePanel extends JPanel {
       m.insert(co, 0);
       JMenu hl = new JMenu(I18n.t("ui.handLayout")); hl.setToolTipText(Tip.wrap(I18n.t("ui.handLayoutTip")));
       ButtonGroup hg = new ButtonGroup();
-      for (String mode : ViewOptions.HAND_LAYOUTS) {
-        JRadioButtonMenuItem it = new JRadioButtonMenuItem(I18n.t("ui.handLayout." + mode), mode.equals(ViewOptions.handLayout()));
-        it.addActionListener(ev -> { if (handWin.coreWin() && handWin.core().out(ccue.ui.HandWin.DEFAULT_OUT)) handWin.dock(mode); else ViewOptions.setHandLayout(mode); }); hg.add(it); hl.add(it);   // a docked layout picked: the hand docks there (the window is the default now)
+      boolean coreHand = handWin.coreWin();   // In its own window first, ticked while the hand is out (core v0.261.2; Mark, 2 Jan 2027: "can't find hand window as a card option")
+      for (String mode : coreHand ? ccue.ui.HandWin.choices(ViewOptions.HAND_LAYOUTS) : ViewOptions.HAND_LAYOUTS) {
+        JRadioButtonMenuItem it = new JRadioButtonMenuItem(I18n.t("ui.handLayout." + mode), coreHand ? handWin.core().ticked(mode, ViewOptions.handLayout(), ccue.ui.HandWin.DEFAULT_OUT) : mode.equals(ViewOptions.handLayout()));
+        it.addActionListener(ev -> chooseHandLayout(mode)); hg.add(it); hl.add(it);
       }
       m.add(hl);
       for (JMenu gm : groups.values()) {   // (no divider left at a menu's end)
@@ -1918,9 +1919,22 @@ public final class GamePanel extends JPanel {
    * the hand, second hand and rack windows and the battlefield's window as their kept places now say: closed where they
    * were docked, moved where they were open, and opened by the next refresh where they were detached.
    */
+  /**
+   * A hand layout chosen, in the Cards menu or the settings: In its own window puts the hand out (its window opens now in
+   * a game); a docked layout docks it there, or only sets the layout when it is docked already (core v0.261.2).
+   */
+  public void chooseHandLayout(String mode) {
+    boolean window = ccue.ui.HandWin.WINDOW.equals(mode);
+    if (handWin.coreWin()) {
+      if (window) { handWin.core().choose(mode, false); if (c.game() != null && isShowing()) handWin.open(); else { placeHands(); revalidate(); repaint(); } return; }
+      if (handWin.core().out(ccue.ui.HandWin.DEFAULT_OUT)) { handWin.dock(mode); return; }
+    }
+    if (!window) ViewOptions.setHandLayout(mode);
+  }
   public void windowLayoutRestored() {
     for (CardWindow w : new CardWindow[] { handWin, handWin2, rackWin }) {
       java.util.prefs.Preferences p = w.prefs();
+      if (w.coreWin()) ccue.ui.HandWin.adoptDefault(p, w.key);   // an old "docked" from before the window default set aside once
       boolean d = p.getBoolean(w.key + ".detached", w.role == 5 && (!extras || w.coreWin()));
       if (w.isOpen() && !d) w.close();
       else if (w.isOpen()) {
@@ -4008,6 +4022,7 @@ public final class GamePanel extends JPanel {
       // CCN 5.2: the hand in its own window to begin with, as v5's hands (Mark, 20 Nov 2026)
       if (coreWin()) {
         if (core != null) { Game g = c.game(); core.cardNeeded(g != null && g.phase() == Game.Phase.CARD && c.canAct(g.active()) && !c.replayingLog()); if (core.isOpen() && win == null) win = core.window(); if (core.closedByPlayer()) return; }   // closed by the player: stays closed (the hand icon, Escape or a card to play bring it)
+        ccue.ui.HandWin.adoptDefault(prefs(), key);   // an old "docked" from before the window default set aside once (core v0.261.2)
         if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", ccue.ui.HandWin.DEFAULT_OUT)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing() && (core == null || !core.closedByPlayer())) open(); }); return; }
       if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", !extras && role == 5)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing()) open(); });
     }

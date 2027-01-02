@@ -391,6 +391,7 @@
  "ui.handLayout.BAND": "전장 위",
  "ui.handLayout.COLUMN": "세로 열",
  "ui.handLayout.ROWS": "전장을 따라 가로 줄",
+ "ui.handLayout.WINDOW": "별도 창",
  "ui.panel.optsSession": "이 게임에만 적용 (기본값은 환경설정에 있습니다)",
  "ui.panel.gbPick": "{0}: 고리가 표시된 포대를 클릭하여 대포대에 추가하거나, 강조된 목표를 클릭하여 사격합니다.",
  "ui.panel.gbChosen": "{0}와 포대 {1|other:#개 더}: 강조된 목표를 클릭하면 대포대로 함께 사격합니다. 고리가 표시된 포대를 클릭하면 추가하거나 뺄 수 있습니다.",

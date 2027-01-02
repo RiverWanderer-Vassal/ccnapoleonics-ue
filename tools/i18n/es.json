@@ -391,6 +391,7 @@
  "ui.handLayout.BAND": "Sobre el campo de batalla",
  "ui.handLayout.COLUMN": "Columna",
  "ui.handLayout.ROWS": "Filas junto al campo de batalla",
+ "ui.handLayout.WINDOW": "En su propia ventana",
  "ui.panel.optsSession": "Solo para esta partida (los valores por defecto están en Preferencias)",
  "ui.panel.gbPick": "{0}: haz clic en una batería con anillo para añadirla a una Gran Batería, o en un objetivo iluminado para disparar.",
  "ui.panel.gbChosen": "{0} con {1|one:# batería más|other:# baterías más}: haz clic en un objetivo iluminado para disparar juntas como Gran Batería; haz clic en una batería con anillo para añadirla o quitarla.",

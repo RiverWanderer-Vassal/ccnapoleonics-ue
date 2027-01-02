@@ -9,7 +9,8 @@ import java.util.*;
 import java.util.List;
 import javax.swing.*;
 
-/** The hand in its own window by default, sized just right (core v0.248.0; Mark, 2 Jan 2027): a game whose side to play
+/** The hand in its own window by default, sized just right (core v0.248.0; Mark, 2 Jan 2027), also for a player who
+ *  docked before that default (core v0.261.2; the five-card game starts from an old saved docked choice): a game whose side to play
  *  holds five Command cards and one with six; the window opens by itself once the cards are dealt, the cards' room is
  *  core's size for that hand, the six-card room one card and a gap wider, the battlefield keeps no strip for the hand.
  *  Screenshots (the whole screen, window and all) to the folder given. Run under a window manager:
@@ -21,6 +22,9 @@ public final class HandWindowDefaultCheck {
     String out = a.length > 0 ? a[0] : null; if (out != null) new File(out).mkdirs();
     SwingUtilities.invokeAndWait(() -> Standalone.setArt(System.getProperty("ccnue.art", "art")));
     java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows").clear();
+    // the first game starts from a "docked" saved before the window became the default (Mark, 2 Jan 2027, 0.1.548: the
+    // window never opened for him): core v0.261.2 sets it aside once; the second starts from nothing saved
+    java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows").putBoolean("hand.detached", false);
     Map<Integer, Scenario> bySize = new TreeMap<>();
     for (String t : Scenario.builtIn()) {
       Scenario sc = Scenario.parse(t);
@@ -41,7 +45,7 @@ public final class HandWindowDefaultCheck {
       Thread.sleep(1500);
       int[] room = { 0 };
       SwingUtilities.invokeAndWait(() -> {
-        check(n + " cards: the window opened by itself", p.handWin.isOpen());
+        check(n + " cards: the window opened by itself" + (n == 5 ? " (from an old saved docked choice)" : ""), p.handWin.isOpen());
         check(n + " cards: no hand strip kept on the battlefield", !p.bandHand.isShowing() || p.bandHand.getHeight() == 0);
         GamePanel.HandBar b = p.handWin.bar;
         if (b == null) return;
