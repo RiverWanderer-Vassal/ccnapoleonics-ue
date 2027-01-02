@@ -12,7 +12,7 @@ Rules: Using the module
 - The browser lists every battle of the 12 days, by day. A battle shows in full once its day opens. Roliça
 - shows in full now, for the lessons, and starts on Christmas Day.
 - The 12 Days of Christmas window opens when the module starts, with your calendar. Tools › Alpha
-- access… opens it again. Sign in with Discord so your progress is kept (until 6 April 2027).
+- access… opens it again. Sign in with Discord so your progress is kept.
 - Before a battle that uses something new, the module offers its short lesson first.
 - Please tell us what you find. The lessons show you how, and Help › Report an issue… works at any time.
 - Playing in another language? If a translation is wrong, choose Translation in Feedback… or Report an
@@ -23,8 +23,8 @@ Rules: Using the module
 ## Lesson army-01 (armies course): The Spanish: Guerrilla counters
 Rules: Using the module: Army expansions
 - Each Army expansion adds rules of its own, and the module plays them for you: this course shows where they come
-- into a game. The Spanish first: they hold Guerrilla counters, shown beside the battlefield with the
-- other counters (hover over one to see it large).
+- into a game. The Spanish first: they hold Guerrilla counters, shown in the bar above the battlefield beside
+- your card count (hover over one to see it large).
 - The French move first, and have played Probe Center. Before any unit is ordered, the module asks whether you
 - answer it with a Guerrilla counter. Press Guerrilla Action. (Let it pass keeps the counter.)
 - The die stopped the French card: their turn is over, and yours begins. Play Scout Left Flank, order the
@@ -38,7 +38,7 @@ Rules: Using the module: Army expansions
 ## Lesson army-02 (armies course): The Russians: Mother Russia
 Rules: Using the module: Army expansions
 - The Russians begin a battle with Mother Russia: before the first turn they roll one die for each
-- Command card they hold, and each die strengthens the army. The module has rolled them: they lie in the dice tray.
+- Command card they hold, and each die strengthens the army. The module has rolled them: each die is one of the action buttons.
 - You choose the order. An Infantry die gives a Line Infantry unit its missing fourth block: press
 - Infantry die.
 - The Line Infantry units that may take the block are lit: click one. It is an ordinary block. The unit's
@@ -48,7 +48,7 @@ Rules: Using the module: Army expansions
 - Russian unit, and a Sabre fortifies a hex with field works. Press Flag die, choose Cossack unit,
 - then click one of the lit hexes.
 - One die is left, another Infantry die, so the module asks for its unit at once: click a Line Infantry unit.
-- Roll Mother Russia again (fresh dice) and use every die.
+- The module has rolled Mother Russia again, with fresh dice: use every die, in any order.
 
 ## Lesson army-03 (armies course): The Austrians: Battalion Mass
 Rules: Using the module: Army expansions
@@ -63,13 +63,13 @@ Rules: Using the module: Army expansions
 - An ordered unit leaves square when you click it in the movement phase, and its counter goes back. But not while
 - enemy cavalry is next to it: click it, and the module says so. Press Finish movement, then let the square
 - battle the cavalry.
-- Form the Battalion Mass again, and on your turn battle the cavalry with both your Center units.
+- Form the Battalion Mass again. On your turn, battle the cavalry with your two Center Line Infantry units, the one in square and the other (not the artillery).
 
 ## Lesson army-04 (armies course): The Prussians: Iron Will
 Rules: Using the module: Army expansions
-- The Prussians hold Iron Will counters (beside the battlefield, with the other counters). When flags
+- The Prussians hold Iron Will counters (in the bar above the battlefield, beside your card count). When flags
 - are rolled against a Prussian unit, each counter spent ignores one more flag. The French move first: their Line
-- Infantry attacks yours. Press Stand and fight to let them roll.
+- Infantry attacks yours. Press Continue to let them roll.
 - A flag: the module asks whether your unit ignores it. Press the button that spends an Iron Will counter.
 - A unit that holds its ground after a melee battles back: click the die on the French unit (or its button).
 - The same attack again, with fresh dice: if flags come up, decide whether your unit holds with Iron Will or falls
@@ -209,6 +209,9 @@ Rules: Rule book, pages 16–19
 - Now the British Line Infantry attacks your Light Cavalry. Cavalry attacked by infantry may Retire and Reform: the infantry still rolls, but only the cavalry symbols score hits, and then your cavalry retires. Press Retire and Reform.
 - Now your Light Cavalry retires 2 hexes toward your own baseline: click one of the lit hexes.
 - Your turn now. Look at your square and your cavalry: hover over them to see what they may do. Press Finish when you are ready.
+- On your own turn an ordered unit in square comes out of square in the movement phase, even if it does not
+- move: click the unit. Its card goes back to
+- your hand. Left in square it may not move, but may still battle; while enemy cavalry is next to it, it cannot come out.
 
 ## Lesson base-14 (base course): Victory and the end of the turn
 Rules: Rule book, page 16
@@ -249,11 +252,13 @@ Rules: Using the module: EPIC with 2 players
 - standard game. Hover over a card to read it.
 - In the middle, the Courier Rack: Command cards face up, shared by both players. Each turn you play
 - two cards, one from your hand and one from the Courier Rack.
+- Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
+- window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
 - Start with your hand: click Probe Left Flank to lift it, then click it again to play it. (Dragging it onto
 - the battlefield does the same.)
 - The Courier Rack cards you may take now are lit: not one for the Left Flank, which already has a card. Click
 - Probe Right Flank: one click takes it.
-- The two cards are ordered one after the other, in the order you played them: the units Probe Left Flank may
+- The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
 - order are lit. Click
 - 2 units in your Left Flank to order them. A second click on a unit takes its order back.
 - Press Done ordering, or click one of the units you ordered. The second card's units light up next.
@@ -262,7 +267,8 @@ Rules: Using the module: EPIC with 2 players
 - All four ordered units move in the same movement phase, as in a standard game: pick up a unit, click a lit hex,
 - and its move is made when you pick up the next unit or finish movement. ◀ Back, among the action buttons, or
 - the left curly arrow at the bottom right takes back your last action.
-- Your turn again. Play one card from your hand and one from the Courier Rack, in two different sections, then
+- Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
+- different sections; Recon in Force and the other multi-section cards may go with any card), then
 - order their units and move at least two of them.
 
 ## Lesson epic-02 (epic course): Tactic cards and their section
@@ -308,7 +314,7 @@ Rules: Using the module: EPIC with 2 players
 - them. You hold one now, Hasty Square: watch how many you hold by the end of the turn.
 - Play Scout Center from your hand and take Attack Right Flank from the Courier Rack. Scout Center orders
 - 1 unit: click the Light Infantry in your Center, then press Done ordering.
-- This time march none: press Done without clicking a unit. Stars left unused draw a Tactician card at
+- This time march none: press Done without clicking a unit. A card whose stars march no one draws a Tactician card at
 - the end of the turn.
 - Move as you like, then finish movement and combat.
 - The end of turn window, as in any game with Tactician cards: keep Hasty Square and press Draw and end turn.
@@ -484,7 +490,7 @@ Rules: Using the module: variants and options
 - the end of the turn instead. Pay with First Strike.
 - Order the chain as usual: the Line Infantry to Ney's left, the Light Infantry next to it and the
 - Heavy Cavalry beside him.
-- Press Done ordering.
+- The chain may go on: the Artillery beside the Heavy Cavalry can join it too, if you like. Then press Done ordering.
 - Now the Inspired Action: choose the units that take Ney's Bayonet Charge, as if that card had ordered them.
 - Only infantry may: click each of the three lit units.
 - The free Signature Action: Ney's is Infantry Forward Leader, on the Line Infantry he is with. Choose it.
@@ -499,7 +505,7 @@ Rules: Using the module
 - Welcome to Commands &amp; Colors: Napoleonics, Ultimate Edition. This short course shows you around the module itself: how to start a battle, find your way on the battlefield, and keep, report and share your games.
 - This coach stays at the right of the screen. A step that asks you to do something goes on by itself as soon as you have done it; otherwise press Next. The part of the module a step is about is outlined in blue.
 - Browse scenarios opens the scenario browser: every battle in the module, with a preview of its battlefield, its special rules and the options to play it. The next lesson walks through it.
-- Join a game takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
+- Join an open game takes you to Vassal's server to play someone online: find a game room, take a seat, and the battle is set up for you both.
 - Open a file opens a saved game or a log: a game you saved earlier, a move sent to you by email, or a finished game to replay step by step.
 - Report a game makes a battle report of a finished game: the result, a picture of the battlefield and the story of the battle, ready to share.
 - Learn is where you found this tutorial. It also holds the How to play video. The tutorial has three courses: this one, The base game (the rules, one short lesson at a time) and Practice exercises.
@@ -515,7 +521,7 @@ Rules: Using the module
 - The format bar and the Length and Balance filters narrow the list. Choose a length.
 - Like a search, a filter stays until you set it back. Set Length back to Any.
 - The tour buttons under the preview show the battle one thing at a time. Press Objectives.
-- Under Players, choose your side, or both to play solo. Opponent picks who plays the other side.
+- First choose how you want to play: against the computer, with other players, solo or as an observer. Players under it then shows only what that needs, such as your army.
 - Below are the battle's optional rules and ways to play. Play in Manual turns the rules checking off from the first move: you move the pieces and roll the dice yourself, as at the table.
 - Start Game sets out the battle and deals the cards. You don't need to press it now: the next lessons use small practice battlefields of their own.
 - Type Rol in the Search box: Roliça is the match. Then take its Objectives tour and press Finish.
@@ -551,8 +557,8 @@ Rules: Using the module
 - The battlefield is in three sections, Left, Center and Right, and your Command cards order units by section. Tick
 - the box below to draw the section lines in red. Leave it ticked to keep them in all your games, or untick it to go
 - back.
-- Hover over any unit: its pop-up shows how it moves and battles. Choose below how much it shows: Full, a
-- short Summary (nationality, unit type and strength), or None. Your choice is kept for all your games.
+- Rest the pointer on any unit: a small label gives its name and strength. Hold Shift for its full details, how
+- it moves and battles. Choose below: With Shift key, On hover (the full details at once) or Off. Your choice is kept for all your games.
 - Your cards are in the column on the left. Too small to read? Drag the column's right edge to widen it: the cards
 - grow with it, and the module keeps that width for this screen.
 - Something wrong or unclear? Press Feedback… [Ctrl/Cmd+J] here. In a game, the speech bubble among the map
@@ -610,7 +616,7 @@ Rules: Using the module
 Rules: Using the module
 - In a game, the chat sits beside the battlefield (you can choose where, or give it its own window). Type a line and press Enter to send it to everyone at the table. F4 goes straight to the line to type in.
 - A line that begins with # is a comment on the game: it is kept with the game's log, so you, your opponent and the module's developers can find it later.
-- Join a game connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
+- Join an open game connects to Vassal's server. In the Main Room, join or create a game room; take a seat in it, and the module sets the battle up for both players.
 - With Confirmed rolls (the usual choice online) each attack is shown to your opponent before the dice are rolled, as at the table.
 - You can also play by email: open the file your opponent sent (Open a file), play your turn, and send the saved file back. The module may answer some of the absent player's choices for them, such as a retreat with only one way to go.
 - Press Finish. The last lesson of this course shows where to get help, and how to tell us what you find.
@@ -703,7 +709,7 @@ Rules: Using the module: EPIC with 4 to 8 players
 - Seat is the seat you take yourself: Commander in Chief, or one of the commanders. A seat that nobody takes is
 - played by the Commander in Chief, so a team of two can play a six-player battle.
 - For a team, choose Real-time on the Where row before you start: the battle opens on the server in a
-- room named for it. The other players choose More… › Join a game…, then take a free seat: Vassal lists the
+- room named for it. The other players choose More… › Join an open game…, then take a free seat: Vassal lists the
 - seats by name, such as French Left Corps Commander.
 - When a team game starts, the Commander's Guide opens: who sits where, what the Commander in Chief may say to
 - his commanders, and how to talk in Vassal without the enemy reading it. It is always under More… above the
@@ -719,9 +725,9 @@ Rules: Using the module: EPIC with 4 to 8 players
 - You play two cards, exactly as with 2 players. Play Probe Left Flank from your hand.
 - Take Probe Right Flank from the Courier Rack.
 - Before you hand out the cards you may talk with one commander this turn, out of the enemy's hearing (the
-- Commander's Guide says how). Visit..., among the action buttons, logs whom you talk with, so the others know
+- Commander's Guide says how). Visit..., at the top of the screen with the card buttons, logs whom you talk with, so the others know
 - their cards came without a word. Press it and choose your sub-commander.
-- Now hand out the cards: the buttons say which card you play and which goes to your sub-commander. A card ordering
+- Now hand out the cards: the buttons at the top of the screen say which card you play and which goes to your sub-commander. A card ordering
 - several sections at once (Recon in Force, for example) is never given away: the Commander in Chief plays it.
 - Each card is ordered by its holder, yours first. A seat nobody holds is played by the Commander in Chief, as here:
 - you also give your sub-commander's orders. A second click on a unit takes its order back.

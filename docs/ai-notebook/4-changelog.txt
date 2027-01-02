@@ -1,9 +1,676 @@
 Commands & Colors: Napoleonics - Ultimate Edition for Vassal (CCN UE), the rules-enforced Vassal module. This file is a source for the "using the module" notebook: questions about the module itself (menus, buttons, options, online play, the computer player, films and reports). Questions about the game's rules belong to the rules notebook.
 
-0.1.498 (23 Dec 2026) - Changed words marked on the words themselves
-- Scenario browser, Card faces: hovering the updated Call Forward Reserves card in another language marks the changed
-  words on that language's own wording; the yellow marks had been placed where the English words sit (Mark: "the
-  differences highlighting doesn't fully align to the actual new words"). English keeps its marks on the card's scan.
+0.1.549 - The hand in its own window for everyone; Marengo's brook
+* The hand now opens in its own window once the cards are dealt, also if you docked it before that became the default: a "docked" saved by an earlier version is set aside once. If you dock it again after that, it stays docked. The window keeps its place and size (Mark's report on 0.1.548; core v0.261.2).
+* Hand layout, in the Cards menu and in Settings, now starts with "In its own window", ticked while the hand is in its window. Choose it to open the window; choose a docked layout to dock the hand there.
+* Marengo (Community, Guillaume Gleize), new games: battling into the Fontanone brook no longer costs a die. As the scenario says, only a unit in the brook battles with 1 die less. The hover card and the combat dice both show this. Games begun earlier play as they did.
+* The terrain hover card now shows a stream's own battle rules where it still showed the standard ones: no dice lost at a stream without battle restrictions (Jemappes, for example), 2 dice fewer for cavalry battling out of the Pancza (Raab), and ranged fire into a stream where that costs a die too. The dice rolled there were already right.
+* Core v0.262.1 (from v0.255.0). Still to come in 0.1.550: window names ending with the game id, Recently played in the scenario browser, the scenario browser's shared frame and its cut-off check, the prompt's question never under its buttons, block pictures from the stickers (Leaders shaded as their units), Settings in core's four tabs, and no reaction question without a card against the bot or in solo.
+
+0.1.548 - Offer a battle to v4 players
+* Ordering: a click means the topmost thing drawn where you click, so the visible part of an attached Leader orders the Leader and his unit's block orders the unit, in every view, flat or tilted. A click on a unit already ordered takes its order back, with a note saying so; where the rules keep the order, the note says why (core v0.251.1).
+* Tilted battlefield: a press, a hover and a tooltip now mean the hex of the piece drawn there, else the hex of the ground under the pointer; the old box round each occupied hex sent some presses on a piece to the hex behind (core v0.252.0). Measured on every press: every flat view and tilted Blocks and Labels on the standard board now go to the right hex (at most 1% off; 0.1.547 was 3 to 13% off). Not there yet, though all better than 0.1.547: tilted Figures (2 to 4% off), tilted One icon at 28 degrees (2%), and the Epic and Grand Battle boards tilted (1 to 6.5%). Those come next.
+* Victory Banner track: a block on the track lies face up and shows its bottom edge, as a block lying on the table does (core v0.255.0).
+* Tilted One block: a unit and its Leader stand a little further left beside a special marker, and pictures lying on the tilted board have soft edges (core v0.253.0).
+* Scenario browser: "Read the rules…" in the Variant (Community) list now opens in every battle. In battles whose only Community rule is Squares hold (Roliça, for example) it did nothing.
+* Tilted battlefield: a battle now opens with the nearest row of hexes across the whole width of the window, on standard, Epic and Grand Battle boards; only the board's frame is cut at the sides. The fit button and Ctrl/Cmd + 0 come back to this view, and zooming out still shows the whole board. The flat board is unchanged.
+* Before a battle starts, the side bars already show each side's opening Command and Tactician cards and its counters (Battalion Mass, Iron Will, Guerrilla), as they will be when it begins.
+* Marengo: Victor commands the French until Napoleon arrives at the end of the French turn 3, when the Command size goes to 6; the name and portrait change with him, and "(late)" is gone.
+* Tilted battlefield, Blocks view: a unit with no Leader and its counter (square, Battalion Mass, Paper Strength, Iconic +1) now stand centred in the hex together; the blocks stood to the back of it. Units with a Leader are unchanged.
+* Fixed: with the hand's window closed, a prompt that needed a card gave an error report instead of opening the window again.
+* Tilted battlefield: the gold outline round the unit a Tactician card is played on, and the line to it, now lie on the board and fit the hex (core v0.249.2).
+* Force March: the gold hexes shown while you point at a section's button go out once you press it (they stayed lit).
+* Marengo (Community, Guillaume Gleize), new games: at the end of turn 3 the French draw to 6 Command cards, as the scenario says; the three cards now include the turn's normal draw (the French ended with 7).
+* Marengo, new games: the brook's two hexes at the western edge are now the Fontanone, which units can cross, and not the impassable Bormida; the battle log calls the whole brook the Fontanone. Games begun earlier play as they did.
+* Fixed: the dice in games against Bernabotte. Every roll set off by one of its steps (its battles and battles back, its Leader checks, and your melees rolled as it answered) came out in the same order each time. Each roll is now made afresh as the step is played. Games between two people were never affected.
+* Scenario browser: Alentejo (War of the Oranges), Portuguese v Spanish, now names the Spanish as the historical winner, not the French.
+* Scenario browser: historical winners reviewed in every battle: 26 corrected and 94 that showed none filled in. A battle nobody clearly won now says "Historical result: drawn".
+* Fixed (Bubierca, new games): when a Spanish unit ends its move on its own baseline row and is evacuated, the battle step no longer offers it; with nothing left to battle, the turn ends by itself instead of waiting for Finish.
+* Turn-based games: player names, invitations and the game list now come from the shared core (no change to what you see).
+* Back takes back a Command card play (the card returns to your hand) when Touch move is off, as long as the play drew no card and, with hidden hands, nobody has seen it yet; checked in every Base, Epic, Grand Battle and Tactician opening. Core v0.234.0.
+* One block view: each block is now the size of a label (infantry 24 mm, cavalry 29.3 mm, the rest in proportion), keeps its block thickness and stands on the board, with its Leader tucked in behind as in Labels (shared with every UE game; the 12 Days and 5.2 builds keep their look).
+* The tilted board is for the Blocks and Figures views only: with One block or Labels the board stays flat and the Tilt choice is greyed, with the reason on hover.
+* The hand's own window: closing it only closes it, and the hand is no longer docked back. Click the hand icon with the card count on your army bar, or press Escape, to bring it back. Escape opens and closes it. Shift-drag still docks it. When you have a card to play and had closed it, it opens once by itself.
+* Core v0.233.0 (in One block a unit in front of its Leader now stands level with or below him, never hung on his block).
+* Commands panel: Reset and Battle notes buttons, as in Ancients, so every UE game has the same panel (Reset takes this phase back, as the one in the prompt; Battle notes opens this battle's notes, a second press closes them). Long translations get smaller type or two lines, never cut. 12 Days keeps its panel.
+* Fixed: the Short Supply mark a Command card puts on a unit no longer vanishes at once (the step that places the unit also ends the turn); it now stays through the other side's turn.
+* The scenario browser's Special rules filter names the two Mother Russia rules ("Mother Russia: Commander in Chief's dice", "Mother Russia: dice rolled again") in every language.
+* Tests: one command runs them all (tools/test-all.sh with the new tools/tests.txt); out-of-date checks brought up to the current rules.
+* Bernabotte no longer plays Hasty Square on a unit it has just decided not to put in square (an Austrian Line Infantry unit, whose Battalion Mass costs no card, took Hasty Square anyway). The "report too big" message no longer says "report service" (core v0.226.1).
+* Fixed: a position brought over from a v4 game no longer counts a temporary objective banner twice (the v4 track's count already held it). New games; games already converted replay as they were.
+* Words: no more "server" in the sign-in, turn-based game, dice and Discord messages ("Checking…", "kept online", "online dice"), in every language, as in the other UE games; the scenario browser's button reads "Start the battle". Help › Battle notes of this game and Tools › Claim the game (out of time) are now where the other UE games have them (the claim is still in the Online menu too). Not in the 12 Days build.
+* Tests brought up to date with new-game rules (battle back question, Epic sections given with the card, squares ordered for the player); a failed compile now stops the build.
+* Fixed: "How do you want to play?" no longer cuts off a tile's line when its title takes two lines (Mark, 31 Dec 2026, on the MacBook: "Bernabotte plays the..." lost its end). Each row of tiles now grows to fit its words, in every language and text size (core v0.216.0), and the English title is now "Against computer" (Mark: "just say against computer"). Not in the 12 Days build.
+* Labels view: bigger labels (infantry 24 mm, cavalry 29.3 mm on the 54 mm hex, the rest in proportion), everything still inside the hex with the Leader tucked in behind his unit; the unit code (LN, HC, FA...) now drawn like the strength number, bold black with a white edge and no box, the same size on every label (Mark, 31 Dec 2026: "fix that label formatting approach. make it core and roll out to all modules"). Not in the 12 Days build.
+* Card manifest: a small list button in the corner of the played cards and decks opens it (Mark, 31 Dec 2026: "a small button within the played cards/decks area"); the Classic toolbar button opens the same window. The window can be minimised like the chat window and remembers its size and place, and it starts afresh whenever the player looking changes (pass and play, a change of side, another game), so it never shows an earlier view. Not in the 12 Days build.
+* Hidden hands, each card tied to the dice (Mark, 31 Dec 2026: "full fix next"): in new games the card you draw also depends on the dice rolled so far, so it cannot be looked up before your last roll of the turn. Games under way go on as they were.
+* Hidden hands, seats (Mark, 31 Dec 2026): a seat stays with the player who took it. When you leave it yourself, with Choose side, another player can take it up with its cards, and the other side is told if that player held a seat against them before. Nobody can take the seat of a player who is only away.
+* Hidden hands, fewer messages over the internet: what the other computer has been shown is learnt with your own card draws instead of by reading the game's whole record every minute, so a warning about it can come a little later (with your next card, or after about ten minutes of play).
+* Fixed (hidden hands): choosing which of two drawn cards to keep could get stuck, with no way on, when the Command deck ran out in that same step (seen in an Epic battle, after a Scout). The card not kept is now shown before the discards are shuffled.
+* Fixed (hidden hands): Vitoria (S116), choosing the first turn's card face down: only the cards the scenario allows are offered. First Strike and the others it leaves out could be pressed, and were then refused.
+* Vitoria (S116), new games (Mark, 31 Dec 2026): a player with no card allowed as the first turn's card shows the hand to both players and draws a new one, again if need be, until there is one. Once the card is chosen, the cards shown are shuffled back into the deck. Before, that side chose no first card, or with hidden hands could go no further.
+* Fixed: a return game started from a hidden-hands game no longer carries over the first game's hidden cards setting; it is set up afresh like any new game.
+* Card manifest: shows only the cards you can see (Mark, 31 Dec 2026: "it is absolutely essential that manifest feature does not reveal any information to a player or observer that is not known to them"). When one person plays both sides with the hands hidden, the manifest now hides the hand and Square Track that the screen hides, where before it listed both hands. It follows the screen in team games, Grand Battle, the solo card systems and pass and play too. Two-player games and observers already showed nothing more than they should (checked at 26,556 points of 45 games). The 12 Days build is unchanged.
+* Sign in with Discord to play other people (Mark, 31 Dec 2026: "make it mandatory"): a two-player game starts, and is joined, only by players signed in with Discord. The module offers the sign-in when it is needed. Solo games and games against the computer need none, and games already under way go on as they were. In every language.
+* Hidden hands, warnings (Mark, 31 Dec 2026: "a popup as well as to the log"): both players see a window, and the log a line, when a card was asked for before it was due or the cards are not dealt from this battle's deck; you see one, and the log a line, when the other computer looks at a card of yours that no rule shows, or takes your seat. New card draws are held to a tighter limit.
+* Privacy notice (Mark, 31 Dec 2026): a game's data is deleted 12 months after the game ends, and a by-email game nobody plays after 90 days instead of 60, with Discord warnings a week and 24 hours before. In every language.
+* Games by email: while the moves made since your last visit are still being shown, nothing you press is played (a short note says so). Until now a move made then, a Concede for example, could land on a half-shown game and be lost. Not in the 12 Days build.
+* Terrain special rules played exactly as written (new games, not in the 12 Days build; Mark, 31 Dec 2026). Every battle whose special rule changes terrain was checked against how it plays; nine are corrected. Salamanca (British Attack on French Right), Quatre Bras, Epic Salamanca, Las Eras and Quatre Bras (Alternate): the streams still don't stop movement, as the rule says, and now keep their usual battle dice (until now they lost those too). Austerlitz (Community, Guillaume Gleize): the Littawa is impassable except at its two fords, and the Goldbach keeps its battle dice. Austerlitz (Community, Kirill Penteshin): the Goldbach is a plain fordable stream. Bautzen (Day 1) and Friedland (Russian expansion): the shallow fords cost no battle dice. Bautzen (Day 2): artillery battling into the stream lose a die too. Games begun earlier play as they did.
+* Terrain a special rule changes is named by that rule in the hover, the same in every Ultimate Edition module: a place the rule names ("The Fortress of Almeida is treated as a town") heads the terrain band with "Plays as Town"; terrain whose effect the rule changes is marked "In this battle". Not in the 12 Days build.
+* Pieces: five choices, the same in every Ultimate Edition module (Mark, 31 Dec 2026): Blocks, Figures, One block, with a number, One block, with strength icons, and Labels; point at a choice in Display › Pieces for what it shows. The v5 counters are the two One block choices; your current choice is kept. Labels always show the strength number. Not in the 12 Days build or the classic looks.
+* Card Manifest in colour (Mark, 31 Dec 2026: "a twisty list in the hierachy; Deck type (number of cards); card name (number of) - the individual status as per module, so eg. Hidden (grey); In Play (green); Discarded (black)")
+- Each place a card's copies are in has its colour: in hand blue, played green, Square Track and Courier Rack brown, discarded black, hidden grey. Cards you can't see (the deck, the other player's hand or Square Track) read Hidden. Same list as before, now on the shared core version. Not in the 12 Days build.
+* Greyed buttons are faded under a light grey veil, so they read plainly as not available now; their hover says why (Mark, 31 Dec 2026: "mask at 60% make this a core standard approach for disabled buttons in the modules"). Not in the 12 Days build.
+* Battle back or decline (Mark, 31 Dec 2026: "Ability to decline battle back is an important tactical decision"; "Every battle back")
+- New games ask at every battle back: Battle Back, any Battle Back Bonus card as an extra-die button, and a red Decline. Bernabotte declines only to keep a weakened attacker in reach of its other units. Saved games replay as played; not in the 12 Days build.
+* Hidden hands (Mark, 31 Dec 2026: "hidden hands - implement it please")
+- Each player's cards now stay on that player's own computer: the other computer, the saved games and the logs never
+  hold them until the game is over, when every card is shown so films, reports and replays work as before. On by
+  default for new online and by-email games against another person, two players, Epic and Grand Battles; untick "Hidden
+  hands" when setting up for a casual game. Both players need this build. Not in the 12 Days build. Against Bernabotte,
+  and for two players at one computer, nothing changes.
+- The Tactician cards offered are only those you hold: with hidden hands some lists offered every card a hidden one
+  could be (found by the bot test).
+- Late in a big Grand Battle each new card at the end of a turn no longer makes the module go through the whole game
+  again (up to half a minute's wait); the slowest step in a 2,289-step game is now 0.6 seconds.
+- The messages about hidden hands are in plain words, in every language.
+
+* Victory Banners show the strength at the start of the fatal combat (Mark, 31 Dec 2026: "strength at start of it's final combat (the one that eliminated it)")
+- A unit that lost more blocks retreating in the combat that eliminated it was shown below that strength. Core standard.
+* Enlarge cards on hover: Automatic, Always or Never (Mark, 31 Dec 2026: "add an auto-zoom setting, so that zoom is always available when the card is at an unreadable size on screen. this becomes the new default")
+- The tick "Hover: enlarged cards" becomes a choice in Settings and the Display menu. Automatic, the new default,
+  enlarges a card you point at only when it is too small to read on your screen: in the hand, on the card table or on a
+  prompt's buttons. Everyone starts on Automatic once; pick Never to turn it off. Not in the 12 Days build.
+
+* Unit details with the Shift key (Mark, 31 Dec 2026)
+- Resting the pointer on a unit shows a small label with its name and strength; hold Shift for its full details, set
+  beside the unit so that it and its neighbours stay in view. The setting "Unit details" (Settings, Display menu)
+  replaces the hover choice: With Shift key (the new default), On hover (the full details at once) or Off. If you had
+  chosen None it stays Off. Shift-click still picks a Leader and Shift + wheel still slides the map. Not in the 12 Days
+  build.
+
+* The "Click or drag…" note shows when you point at the card (Mark, 31 Dec 2026)
+- The tick for the note under a played card becomes a choice, "Played card: how to put it away": On hover (the new
+  default) shows it while the pointer rests on the card, and for your first three cards; Always; Off. If you had turned
+  the tick off, it stays Off. A played card that is too small to read is shown enlarged when you point at it (Enlarge
+  cards on hover), with the note below it. Not in the 12 Days build.
+
+* The "Click or drag…" note never covers the card (Mark, 31 Dec 2026)
+- In the tilted view the note under a played card rode up over the card's title. It now always sits clear of the card.
+
+* Played cards you can read on a laptop (Mark, 31 Dec 2026: "they are so hard to read on a laptop. Maybe they need to be much larger?")
+- A Command card played on the battlefield is about twice its old size, grows and shrinks with the board, and is never
+  drawn under 284 pixels tall, so every line reads on a 13" laptop. In 3D it still faces you squarely. Not in the 12 Days
+  build.
+
+* Played cards clear at the end of the turn (Mark, 31 Dec 2026)
+- When a turn ends, every card played in it goes from every player's screen, the opponent's card included. Before
+  Bernabotte ends its turn it waits up to 5 seconds while its card is still on your battlefield, and not at all once you
+  have put it away. Not in the 12 Days build.
+
+* Reactions are asked only when there is a real choice (Mark, 31 Dec 2026: "just follow the memoir 44 pattern")
+- New setting "Only ask when I hold a reaction card" (Settings › Game set-up, and a tick on the reaction prompt), off
+  by default. When it's on and you hold no card that could answer an attack, the module stands and fights for you at
+  once. When you hold one, you're always asked. The "Skip pauses…" menu is gone. Not in the 12 Days build.
+- New games: whether play pauses for a hidden reaction now counts only the cards both players can see (the discard
+  pile, the card in play, Epic's Courier Rack), never the attacker's own hand, whose cards could otherwise tell the
+  defender where the last copies are (core "Known and unknown cards"). Saved games replay as played.
+
+* Tour buttons stay where they are (Mark, 31 Dec 2026: "fix ccn buttons to (core) standard now used by the rest")
+- On every tour page Back, Next and End tour (or Start game) keep their places: Back is greyed on the first page and
+  Next on the last, instead of the others sliding along. The Classic Vassal look too, its buttons now at the end of the
+  strip.
+
+* Tools › Make a Game Report… (Mark, 31 Dec 2026: "in main ccn but not 12 days")
+- The full module's Tools menu has Make a Game Report…, as the other UE modules do. Not in the 12 Days build.
+
+* Hands sort as in every UE game (Mark, 31 Dec 2026)
+- With "Sort the hand" on, cards that order more than one section, and cards for no one section, now follow the single
+  sections in alphabetical order, as the other UE modules do, no longer by the number of units they order.
+
+* A unit beside the dice takes its own click (found in Neptune, 31 Dec 2026)
+- With dice on the battlefield, a click or drag on a unit near them, between the dice and their caption, moved or cleared
+  the dice instead. Now only the dice and their caption take it.
+
+* The game-over window says what fell (Mark, 31 Dec 2026: "what fell?")
+- When the last banner came from a plain attack, or from a turn of several banners, the line under the heading now names
+  the unit lost first ("The last to fall was a French Foot Artillery unit. It fell to a British Light Infantry unit in
+  melee."), in every language.
+
+* A card that names a kind of unit needs a section with some (Mark, 30 Dec 2026)
+- Force March, Bayonet Charge, Bombard, Cavalry Charge, Fire and Hold and Leadership can never be played to a section
+  with none of the units (or Leaders) they name while you have some elsewhere on the battlefield, by the bots included.
+  In Epic and Grand Battles such a card cannot be paired with one that takes its only section, nor played by a
+  commander, or on one of two boards, without them; the game says why.
+- With none of them on the battlefield at all the card orders 1 unit of your choice, Force March now in Epic and Grand
+  Battles too. New games only; games already begun play on as they were.
+
+* A square's flags against cavalry can never be ignored (Mark, 30 Dec 2026)
+- Every flag an infantry unit in square rolls against cavalry is now a bounce flag, also when the square attacks or
+  battles back; until now only when it battled first. A Leader with the cavalry cannot ignore it (4th edition rules).
+  New games only; games already begun play on as they were.
+
+* The game-over window keeps a sensible width (Mark, 30 Dec 2026: "how on earth did we end up with such a wide
+  (default??) window")
+- The lines under its heading wrap, so the window opens about 770 pixels wide instead of the longest sentence's width.
+  Core v0.199.7.
+
+* The chosen "How do you want to play?" tile reads clearly on a Mac (Mark, 30 Dec 2026)
+- The chosen tile is now drawn whole, with dark text on its own face, instead of the Mac's pale selected-button look.
+* Leaders of Honor in the Figures view (Mark, 30 Dec 2026)
+- A Leader of Honor keeps the standard Leader figure and carries a small gilt oval portrait, head and shoulders, at his
+  upper left, flat and tilted, whenever Leaders of Honor matter in the game; with his unit it sits lower, beside his
+  horse.
+* One size of strength number; Leader names off by default, on readable plates (Mark, 30 Dec 2026)
+- The strength number is one size on every piece, in Labels, Counters and the Blocks view: the bold numeral, 6.3 mm on
+  the printed hex, just inside the picture's lower right corner. In Blocks it stands on the front-right block in place
+  of the small black disc; Figures keep the disc.
+- Leader names are off by default in a game (Display: Leader names turns them on). When on, each name sits on a small
+  cream plate just above the Leader's own piece, at the printed scale and inside his own hex, never over another piece.
+  The classic v4 and v5 looks keep their own name labels.
+* Army names beyond the board's edges (Mark, 30 Dec 2026)
+- The army colour and name plate no longer print over GMT's border art: each army's name now sits on a band in its
+  colour just outside the board picture, on its baseline's edge, as in the other UE modules.
+* Labels and Counters at GMT's block sizes, the Leader behind his unit (Mark, 30 Dec 2026)
+- Labels and Counters draw each piece at GMT's block size, the same in every UE module: infantry 16 mm, cavalry 21 mm,
+  artillery 26 x 21 mm, a Leader on a tall 21 x 26 mm counter or block (on the printed 54 mm hex). A Counters block's
+  label fills its face with an even 1 mm margin of the block's colour all round and no outline; Labels keep one thin
+  nation-colour edge, the same on every label.
+- A unit with its Leader: the Leader stands behind the unit at its upper right, most of him showing, both well inside
+  the hex; his name is above him, never on a piece. Clicking the middle of the hex still picks the unit.
+- Strength as a number: the bold black numeral with a white edge (from Medieval) at the lower right of the picture, on
+  Labels and on Counters ("Show unit blocks as: number").
+- A marker in the same hex stands at its upper left, the same distance from the unit and from the Leader, block sides
+  included.
+* Unit type names centred in their strip (Mark, 30 Dec 2026)
+- The unit type's name in the coloured strip at the foot of each sticker (LINE, HEAVY, HORSE ...) now sits in the middle
+  of the strip, across and down, by one rule for every type and nation, on Counters, Blocks, hover cards and set-up
+  sheets. Where the picture reaches down to the name the sticker is left as GMT printed it.
+* Strength numbers on the edge follow the view (Mark, 30 Dec 2026)
+- The eliminated units along the board's edge and on the Victory Banner track show their strength as the battlefield
+  does: the small black disc in Blocks and Figures, the numeral in Labels and Counters, in place of the larger cream
+  badge.
+* "How do you want to play?" in the battle browser (Mark, 30 Dec 2026: "Tiles plus box picture")
+- The right-hand column now opens with four tiles, as in Ancients: Against the computer, Other players, Solo and Watch.
+  Players under them shows only what that answer needs: your army (French, Allies or Random side) against Bernabotte or
+  other players; Where, Competitive game and Touch move with other players; the solo play choice when solo; nothing
+  when watching. The number of players and the seat stay for EPIC and Grand Battles. Cards and Rules are unchanged.
+- An official battle shows its GMT box cover beside the battle's details; click it for GMT's page for that box.
+- The 12 Days battles that Bernabotte must play keep Against the computer chosen (Other players and Solo greyed, with
+  the reason on hover). The "Choosing a scenario" lesson points at the new tiles. In all 11 languages.
+- From core (PlayModes, core v0.188.0).
+* Match tie-breaks (Mark, 30 Dec 2026)
+- Match tie-breaks: every option now says that it is one ("Match tie-break 1. Blocks lost: fewer wins"), in the module's
+  settings and in the Match window, in all 11 languages.
+- A Match (two games, changing sides) is won on total Victory Banners over both games; if level, by fewer blocks lost.
+  These two are the accepted way and the default. Dice luck, objective banners, Leaders lost and the Guard are still offered, but start
+  unticked while they are under review (Mark, 30 Dec 2026). Your earlier ticks are not carried over: tick them again if
+  you both want them.
+- A Match you had already started is decided by the old tie-breaks, as it was going to be.
+* One set of Match tie-breaks for both players (Mark, 30 Dec 2026)
+- A Match has one set of tie-breaks for both players: those ticked by whoever starts it. They are fixed when it
+  begins, and the Match window shows the same ones to both.
+- If they differ from the standard tie-break (blocks lost only), both players are told before the start: the starter
+  above the Match button, the opponent in the question they agree to, or in a window when they open a turn-based
+  Match.
+- A Match already under way is decided as it was going to be.
+* The chat only during a game, and a button to minimise it (Mark, 30 Dec 2026)
+- The chat shows on the battlefield only, never on the Start Screen or in the battle browser, wherever you keep it.
+- New – button on the chat's heading: the chat goes and the battlefield takes its room. Window › Chat (or F4) brings it
+  back where it was, and shows how many new lines came in meanwhile. Remembered for your next game; going online brings
+  the chat back by itself.
+
+* Complaints in the privacy notice (Mark, 30 Dec 2026)
+- Help › Privacy, full details: Your data now says you can complain through Help › Report an issue (choose "Request"),
+  that a complaint is acknowledged within 30 days and looked into, and that you can also complain to the UK Information
+  Commissioner's Office. In all 11 languages (Mark, 30 Dec 2026).
+
+* Offer and Join (Mark, 28 Dec 2026: "Build Offer and Join ... for v4 generally")
+- The battle browser's Where row has Offer beside Here, Real-time and Turn-based, when you have the classic v4 module
+  (or Epic v4, for two-player Epic battles) and the battle has a set-up in it. Start Game opens the Offer screen: the
+  battle goes up on every place ticked there (now: a room for v4 players on the Vassal server), the first opponent to
+  arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
+  remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
+
+* Tournaments in the battle browser (Mark, 30 Dec 2026: "you can add tournies into CCN there are two in progress. Keep them out of the alpha")
+- Group by has a new choice, 🏆 Tournament: the OT2026 Open Tournament and MT22 New Epic scenarios, each with its
+  rounds' battles in order. A battle can come up in more than one tournament; the other groupings are unchanged.
+- The bar over the round says who you play as. Sign in with Discord, give your commandsandcolors.net name and post the
+  code it shows in the tournament's sign-up thread; once the post is found you see your game, opponent and side, the
+  settings the tournament requires are set and locked, and the game is logged as that tournament game. On another
+  computer the name is found again from your post. Otherwise the round's battle can be played for practice.
+- It opens at the round you are playing now, or your latest round once all are played.
+- At the end of a tournament game, "Copy the result for the forum" puts a ready-made result post on the clipboard.
+- Full builds only: the 12 Days alpha has no tournaments.
+
+0.1.523 (30 Dec 2026) - Spanish Guerrilla lesson; Oporto banners; corrected battles fetched again; hex-by-hex trails; retreat flags
+- Special rules tour: a river impassable but for its crossings:
+  - A rule that calls a river by its name only and says it is impassable except at its fords or bridges now lights the
+    river, then those crossings. Orthez (Grand Battle) lit the fords of the Gave de Pau but not its bridge; Epic Medellín
+    and the two Epic Dresden battles lit nothing for theirs (the Guadiana and Hortiga, the Elbe).
+- Crossing the Douro's Oporto; only the rules in play are listed before a battle:
+  - Crossing the Douro (Community): the Town of Oporto is both its town hexes, and it is scored as the base game scores
+    Vimeiro, the standard when the scenario was written in 2012: two Victory Banners while the British hold both hexes at
+    the start of their turn, lost at once if either is not occupied. Until now only one of the two hexes counted, for
+    both banners. The scenario's note says so in plain words (Mark, 29 Dec 2026). New games; a game already begun keeps
+    the rule it started with.
+  - The Community battles no longer offer "GMT's formal Victory Banner definitions": a Community battle plays its
+    designer's own words, and a formal definition only where those words name one (14 battles: Albuera AC04, Raab AK01,
+    Landshut BH03, Bautzen BH07, Sacile DM01, Alentejo FG01, Leipzig GG05, Puebla HR01, Borodino MD09 and MD10, Eggmühl
+    MD12, Valutino Gora MM16, Crossing the Douro WO02, Wagram YK02). The official battles written before Expansion 5 keep
+    the option. A game begun with it keeps it.
+  - Choosing a battle: its special rules, its Special rules tour, the battle notes and the map now show the battle as
+    the boxes ticked would play it. Until now a battle's optional rules (the formal Victory Banner definitions, the Sand
+    Quarry as originally defined, Waterloo's Towns) were listed with its own rules, and toured, as if in force while
+    their boxes were not ticked. Ticking or unticking such a box now updates the list, the tour and the map at once.
+- Game logs keep every seat change:
+  - A side taken or swapped during a game that was already being logged is now saved whole in the game's log. Until now
+    only its first part reached the file from the next save on (the player leaving the seat, not the player taking it, nor
+    the module's record of who sat where), because Vassal's log strips a step's parts each time the log is written and the
+    module writes it after every action. Moves, Back and Reset were not affected: the steps taken back leave the log.
+- Movement trails hex by hex:
+  - The trail shown when you point at a unit that has moved (a dotted line from the hex it started the turn on) and the
+    movement arrows now follow the way the unit actually went, hex by hex, the same legal route its move was walked along,
+    then on along any retreat. Until now both were one straight line from start to end, so a cavalry unit that rode
+    three hexes round its own artillery looked as if it had gone two straight through it (vassal-module-issues #206). The arrow
+    to a move not yet sent (with move animation off) follows the route too.
+- Corrected 12 Days battles reach everyone:
+  - A 12 Days battle already downloaded is checked again once each time the module starts, and replaced when it has been
+    corrected since (until now a downloaded battle was never fetched again, so players who had Lützen before 28 Dec kept
+    it without its 2 Iron Will and the French Line melee rule). Games already begun keep the battle they started with.
+  - Lessons: "The Spanish: Guerrilla counters" can be finished again. Its try asks you to let one French card pass and stop
+    the next, which comes after your own turn, but the try ended with your turn (vassal-module-issues #205). It now lasts
+    two of your turns, and a try with turns still to come no longer ends when your units have nothing to battle.
+- Community battles corrected to their battle notes (new games only):
+  - Iron Will as the battle notes give it: Bautzen Day 2 (BH07) and Dresden Day 2 (BH12) now have 2, Kolín Morning and
+    Afternoon (PS02, PS03) 6. Waterloo La Grande Battle (MD14) has only the 2 that arrive with Blücher. In Möckern (GB08)
+    the Allied left Corps Commander has 2 Mother Russia dice, not 2 Iron Will.
+  - Lützen French Left (BH14) has its fifth Conscript and its two hills where the map shows them; Lützen Final Center
+    Assault (BH15) has three Allied units on the right nation and two more forests.
+  - Lützen (BH04, 12 Days Day 5): French Line Infantry get their melee bonus only when stacked with or next to a French
+    Leader, the rule Brad Hurst added in 2015 (in the battle file from 28 Dec 2026, so 0.1.522 plays it too).
+  - Mother Russia as the battle notes give it: Dresden Day 2 (BH12) rolls 4 dice (it had no roll). In Bautzen Day 2
+    (BH07) the sabre results of the roll are rolled again once. In the three Borodino Grand Battles (MD09, MD10, MD11)
+    the Commander in Chief adds 2 dice to any section: with eight players (or four) he gives each one to a commander,
+    with two players they join his roll.
+  - Games already begun keep the set-up they started with.
+- Bernabotte: when to charge guns (in the module since 0.1.521):
+  - Bernabotte now judges a melee on artillery before it makes it: it charges guns that are unsupported or weakened, or
+    when two or more full-strength attacks are ready, and otherwise holds back. Before each such charge it plays the
+    assault out on a copy of the battle, counting the flags the guns may ignore (neighbours, the Guard, terrain, a
+    Leader, Field Works) and the chance of a card in reply. Against the old Bernabotte over 5,303 games it charged
+    supported guns 422 times against 1,009, attacked as often (0.96 attacks a turn) and won 2,692 to 2,603.
+- Find an opponent, and Join an open game:
+  * Clearer names (Mark, 28 Dec 2026: "how do you propose to clarify what is meant by the 'offer' button?")
+  - Where › Offer is now Find an opponent: a line under the row says what it does, and the main button reads
+    Find an opponent…. Its window lists UE players (new: a real-time room of this module), v4 players and Epic v4 players,
+    each with a tick box; the first to arrive plays you and the other places stop looking. Stop looking ends it.
+  - Join a game is now Join an open game: its list says these are games waiting for an opponent, Join is Take a seat,
+    the tabs are UE players, v4 players and Epic v4 players, and a Turn-based games… button opens your turn-based games.
+    The v4 tabs say you can play there, not only watch.
+  - Texts and lessons that still said "choose Online on the Where row" or "Join a game" now use the current names.
+  - Find an opponent sits on a line of its own under Here, Real-time and Turn-based, so it is never cut off on a 13" screen;
+    the Join window's lines wrap. While you look for a UE player, the room's own waiting window stays closed (the Find an
+    opponent window shows who came); when a player from another place takes the battle, you leave Vassal's server, so
+    nothing of the game reaches its Main Room. Stopping while it is still connecting no longer opens a room afterwards.
+  - Playing a v4 opponent (Mark, 28 Dec 2026, on a Roliça game showing 11 "discarded from … hand — v4" lines before the
+    draw): until both players have drawn their cards in the v4 room, the battle shows with no cards dealt, the full deck
+    and no discards, and no correction lines in the log. The cards are read from the v4 room once it deals.
+- Retreat flags (new games):
+  - Where retreating in full would cost blocks, a unit now ignores the fewest flags it may that lose no more blocks than
+    ignoring them all, then retreats as far as is free, instead of ignoring every flag it may and holding (Mark's rule).
+    When the player could ignore more flags by choice, the game asks. Hold the Line Leaders and classic-log games
+    still ask as before; saved games play as they did.
+- "Online dice":
+  - Texts that said "Secure dice", "Fair Play" or "secure server" now say "Online dice", in all 11 languages.
+- Shared parts from the core (v0.121.0 to v0.160.0):
+  - Many parts are now shared with the other Ultimate Edition modules: the game over window, the Victory Banner track,
+    the dice on the battlefield and the dice tray window, edge banners, side-bar counts and objective icons, unit
+    outlines, Labels and v5 counters, player aids, the battle browser's map switches, setup sheets, Offer and Join,
+    the lesson coach and Window menu (Chat first; F4 shows the chat). They look and work as before, with small fixes.
+- Lessons name no printing of the rule book:
+  - A lesson's heading gives the rule book's pages without naming a printing.
+
+0.1.522 (28 Dec 2026) - First Strike: one click on the card plays it
+- While the First Strike button shows, one click on the First Strike card in your hand plays it, as the button does and
+  as a Tactician card plays (Mark, 28 Dec 2026: "perhaps FS should be a single click"). In 0.1.521 it took a double
+  click; a double click still plays it once, and its second click does nothing more.
+
+0.1.521 (28 Dec 2026) - GMT boxes free to change after Twelfth Night; Force March on the card; fixes since 0.1.520
+- One Leader check per combat roll:
+  - A Leader who has passed his casualty check for a combat roll no longer makes a second one when his unit then loses its
+    last block because it can't complete its retreat (Mark, 28 Dec 2026: "Drop the second roll"). He retreats 1 to 3 hexes,
+    or leaves from his own baseline, as before. A Leader not yet checked for that roll still checks with 1 die. New games
+    only; games already started and saved logs play as they did.
+- Dice tray window; v4 look: commanders' hand buttons, clocks on the toolbar:
+  - Dice tray: a new button under the battlefield's eye button (and "Dice tray" in Classic Vassal's More tools menu)
+    opens a small window that shows the latest roll, settled, and keeps it until the next one, after the dice on the
+    battlefield have faded (Mark, Rolica 53d6de [t12.4.207], issue #93). Move it anywhere; it opens there next time.
+  - Classic Vassal look (Mark, Vimeiro c5d88b [t5.5.124], issue #104): the hand buttons on the toolbar show each side's
+    commander portrait (the historical portrait with that option on), not the fixed Napoleon and Wellington pictures.
+  - Classic Vassal look, online games: both players' clocks show on the toolbar beside the hand buttons, in the armies'
+    colours, as in v4. Click a clock to pause or restart the clocks.
+  - With the v4 hand windows the hand no longer also shows in the column beside the battlefield ("Maybe it should not
+    use the side panel at all?"). The hand windows' buttons (Square Action, Draw & End Turn, Special Actions, Flip
+    Cards...) are only as wide as their picture and words; before, a wide window stretched them ("It's the width of the
+    button - and the other wide buttons").
+- Plain words while the dice roll:
+  - The messages about dice in online and email games no longer speak of "secure rolls", "clients" or a "dice service"
+    (Mark, 28 Dec 2026). While a step is on its way the prompt says what is happening: "Rolling the dice…", "Drawing
+    cards…", "Shuffling the deck…", or "One moment…" for anything else. In all 11 languages.
+- The buttons go while your step is on its way:
+  - In online and email games, the prompt's buttons go at once when you make a step that rolls dice or draws cards, so
+    nothing can be pressed twice (Mark, 28 Dec 2026). They come back if the step can't be made.
+- Force March: choose the section on the card, with each section's infantry count:
+  - Clicking Force March in your hand now lifts it with three section buttons along its foot, the same buttons Epic cards
+    use to choose their section (Mark, 28 Dec 2026: "I want force march to offer the section from the card itself").
+    Each button shows how many infantry Force March would order in that section (issues #160 and #161, Marc, 23 Dec 2026).
+    Pointing at a button lights those infantry on the battlefield; a click plays the card there. A section with no
+    infantry is greyed and can't be chosen. Dragging the card onto a section works too. A Counter-Attack that copies
+    Force March gets the same buttons, and in Epic, Force March's section buttons show the counts too (not on Grand
+    Battle boards, where the Corps halves decide).
+  - When the section is asked in the prompt bar instead (after Back), its buttons say the count: "Left Flank (2)",
+    "Center (4)", "Right Flank (1)".
+- First Strike: a double click on the card plays it:
+  - While the First Strike button shows, a double click on the First Strike card in your hand plays it, as the button
+    does (Mark, 28 Dec 2026). A single click still does nothing, so the card can't be played by accident.
+- A click on a unit in square never repeats without end:
+  - Clicking an ordered unit in square, in the movement phase, takes it out of square and picks it up. Where leaving was
+    refused, or its answer came later, the click repeated itself until Java gave up (StackOverflowError; Mark, 28 Dec
+    2026). The unit is now picked up only once it is out of square.
+- v4 and v5 logs: no game clocks; Iron Will in v4 logs:
+  - The v4, Epic v4 and v5 logs of a game show no game clocks (Mark, 28 Dec 2026: "There is no point in displaying time
+    in v4/v5 vlog"). Before, v4's Game Clocks ran while the log was being made and showed a few seconds a turn. The
+    export now turns them off as a player who doesn't want clocks does; live games keep their clocks.
+  - The v4 log now plays each Iron Will counter spent (and Blücher's No Quarter) from the side's Iron Will Store, with
+    v4's own "plays Iron Will counter" line, as Epic v4 logs already did. Before, a v4 log showed only the flag ignored.
+- v4 logs: no override comments:
+  - The v4 log of a game (Tools > Make a v4 log of a game, and the automatic _v4 log) is now clean: an override both
+    players agreed no longer writes an "Override agreed: <reason>" chat line into it; its changes show only as the
+    pieces' own moves (Mark, 28 Dec 2026). v4 logs made before still read as they did.
+- GMT boxes: free to change again after Twelfth Night (Mark, 25 Dec 2026):
+  - The 12 Days answer stays as given by the end of Christmas Day until Twelfth Night is over; from 6 January it can be
+    changed any time, as in every other build (Mark: "Dont bother and dont impose a restriction"). Before, it never
+    unlocked. The boxes note and the locked-battle window say from when it can be changed (fairplay 0.6.64).
+- The hand window keeps the size you give it:
+  - A detached hand window you had resized came back at its smallest size the next time it opened (#ccnue, Marc): the
+    fit that trims a new window to its cards had shrunk it and saved that size over yours. Now a window you have resized
+    opens at your size and is not trimmed; one you have never resized still fits its cards as it pops up (Mark, 1 Dec).
+    If yours already came back small, resize it once and it stays.
+- Grand Battles first edition: Corps Commander hand limit (Community rule):
+  - The Community rule "Corps Commander hand limit" now plays as in Mark Benson's Grand Battles (1st Edition) Quick
+    Reference: a Corps Commander may hold no more Command cards than his Commander in Chief's starting hand, at most 6.
+    At the limit he still draws, then discards down before the turn ends; he may discard any card, a Scout card his
+    Commander in Chief passed him included.
+  - New with it: a Corps Commander who holds that many cards and is given no card must play one of his own. Cards keep
+    coming back to the deck, so a Commander in Chief is not left with no card to play.
+  - Games begun with an earlier build carry on as before.
+- Grand Battles first edition: the card a Corps Commander replaces:
+  - Grand Battles with the first-edition rules: when a Corps Commander played his own card instead of the card the
+    Commander in Chief's turn counted as played, that card went to the discards twice (at once, and again at the end of
+    the turn), so every such turn added a copy of it to the deck. New games discard it once, at the end of the turn.
+- Epic: Force March from the Courier Rack:
+  - Epic battles: when the Courier Rack card was Force March (ordered first), the end of the turn put the hand card in
+    the discards twice and never discarded the Force March, so the deck gained a copy of one card and lost the other.
+    New games discard each card once; games already under way take the fix at the start of a turn.
+- Hidden hands:
+  - Hidden hands are not in use yet: the scenario browser does not offer them, and games deal cards as before, until
+    they are safe from prying (an independent review found a way to see the other side’s cards).
+- The _v4 log for 12 Days battles:
+  - 12 Days battles get their classic v4 log at the game's end again: the hidden v4 replay now reads the battle from the
+    game's own copy, as 12 Days battles are in the module only locked. Before, it stopped with "no built-in scenario"
+    (Mark's The Lost Battle). Tools › Make a v4 log of a game… reads them the same way.
+  - The Lost Battle: v4's set-up for it comes with its deck already made up, and the replay now uses that deck rather than
+    stopping for a deck choice that isn't there.
+  - Lessons: once a practice step is done (the orders given, say), the next step's first action (moving a unit) moves the
+    lesson on and is taken. It was refused with a beep and the unit went back until Next was pressed (vassal-module-issues
+    #199, Marc, The Commander in Chief step 6). Sixteen lessons had such a step; the lesson test now checks every one.
+  - Lessons: the battlefield's speech-bubble button opens the lesson's Feedback… (it did nothing in a lesson, #199).
+  - "Your turn is done" names ◀ Back only when Back can take a step back. After dice, a card draw or anything else
+    revealed with nothing left to decide, it now reads just "Your turn is done. End it to draw." (Mark, 26 Dec 2026).
+
+0.1.520 (25 Dec 2026) - Hover cards drawn by the window itself
+- Hover cards that fit in their window are now drawn by the window itself, as part of it, rather than in a separate
+  panel of their own laid over it. Some Windows players saw blank white boxes in battles (vassal-module-issues #179,
+  #193); the separate panel is the part of a hover card that was not drawn with the rest of the window. A card too big
+  for its window still opens in a window of its own.
+- Reports: the hover-card line now tells boxes that closed before the screen first drew them (the pointer moved on) from
+  boxes painted, so a count of unpainted boxes no longer reads as blanks.
+
+0.1.519 (25 Dec 2026) - A unit with no battle dice says why it can't battle
+- Clicking an ordered unit that would roll no battle dice now says why it can't battle (its blocks and the terrain), and
+  that a second click moves it instead. The first click had opened movement again with no word of why
+  (vassal-module-issues #195, Marc's Crossing the Douro). After the first combat such a click says why too. No rules
+  change.
+
+0.1.518 (25 Dec 2026) - Reports: graphics card and Direct3D
+- Reports: the hover-card line also says how the screen is drawn (Direct3D, Vassal's default on Windows, or not), for
+  blank hover boxes (vassal-module-issues #179, #193).
+- Reports: the computer details name the graphics card(s) and driver, read in the background when the module starts (a
+  report never waits for it; "not read" if the computer doesn't say), and how the screen is drawn.
+
+0.1.517 (25 Dec 2026) - Lessons: Next after Back; hover card details in reports
+- Lessons: after the lesson's ◀ Back, Next goes forward again, over the steps already done, to the step you were on, the
+  battlefield as you left it. Back had taken you a step back with Next greyed until that step was done again, which
+  looked frozen (vassal-module-issues #192, "Cards and orders").
+- Reports: the debug details say how many hover cards were shown and painted, at what screen scale, and any error
+  painting one, so blank hover boxes can be traced (vassal-module-issues #193: "Just big white boxes", Windows 11, Java
+  27). An error painting a hover card no longer stops the rest of the screen being painted.
+
+0.1.516 (24 Dec 2026) - Module trial opens the 12 Days channel
+* Links the server can change (Mark, 24 Dec 2026)
+- The 12 Days banner's "Module trial" link opens the 12 Days Discord channel (Mark: "maybe discord channel would be
+  better ... 12 days channel ?"), like Find a game: Mark's invite to #12-days-of-napoleonics until it ends on 23 January
+  2027, then the Vassal Integration Services server. It was the module's Vassal library page.
+- Both links can be changed from the games server with no new build (its 12 Days status names "trial" and "findGame";
+  fairplay-service 0.6.56); looked up at the click, so a change on the server is followed at once.
+
+0.1.515 (24 Dec 2026) - Find a game opens the 12 Days channel
+- Alpha builds: Find a game on a player's Discord profile opens #12-days-of-napoleonics itself (Mark's invite), until
+  that invite ends on 23 January 2027; after that, the Vassal Integration Services server as before.
+
+0.1.514 (24 Dec 2026) - Find an opponent
+* Find an opponent (Mark, 24 Dec 2026)
+- The 12 Days window's "Anyone up for a game?" is now "Find an opponent" (Mark: "Anyone up for a game/ Find a game... ???"),
+  and its hover says it asks in #12-days-of-napoleonics on the Vassal Integration Services Discord, 11 languages.
+- Alpha builds: the buttons on a player's Discord profile while the module runs lead to the alpha: Get the module opens
+  the public alpha download (was the Guest releases page) and Find a game opens the Vassal Integration Services server,
+  where the 12 Days asks are posted (was the Commands & Colors Discord).
+
+0.1.513 (24 Dec 2026) - Marc's Crossing the Douro reports, boxes wording
+* Marc's Crossing the Douro reports (24 Dec 2026)
+- First Strike held but not offered (#188): a player who answered "Stand and fight, and skip pauses until I ask again"
+  is no longer left wondering why First Strike never comes up. When an enemy attack rolls at once while that player holds
+  First Strike, their next prompt says so and offers "Ask me about First Strike again" (the button that was called
+  "Block"; More › Ask … about First Strike again still does the same). Only that player is told, 11 languages.
+- Crossing the Douro's raft bridge shows its explosive marker (#186), with a sabre die beside it for each sabre the French
+  artillery has rolled on it so far (the scenario's pennies); marker and dice go with the bridge.
+- Hovering the Counter-Attack in play shows the card it copied on its own, full size and in colour (#187: laid over the
+  Counter-Attack it was too small to read).
+
+* Boxes deadline wording (Mark, 24 Dec 2026)
+- The 12 Days boxes note gives the deadline in local time without "by this computer's clock" (Mark: "do not mention
+  that, local can be assumed"), all 11 languages. The deadline is checked by the games server against its own time.
+- The scenario browser's commandsandcolors.net button works on a 12 Days battle that has not opened yet (Mark: "clicking
+  on ccn .net does nothing"): it stayed lit from the battle shown before but opened nothing; now it opens that battle's
+  own page, and is greyed only when the site has no page for it. A page that cannot be opened shows its address to copy.
+
+0.1.512 (24 Dec 2026) - The GMT boxes you own, a base-game battle every day, menus beside the 12 Days window
+* The GMT boxes you own; a base-game battle every day (12 Days alpha)
+- Boxes before lessons (Mark: "if I take the lessons, my guess is that I still won't be able to play"): a battle your
+  boxes don't cover shows the boxes window first, and the lessons are offered only for a battle you could then play.
+- The GMT boxes you own (Mark: GMT asks that at least one player in each game owns the game; "This will need to be part
+  of the setup"): Quick setup asks which of the Base Game and Expansions #1-7 you own (core v0.114.0). Battles you play
+  alone or against Bernabotte need your boxes, worked out from the blocks each battle uses (Mark's sheets' inventory),
+  units that arrive later, terrain tiles (not the Walled Farm), the GMT deck, EPIC and Grand Battles; against another
+  player the players' boxes together are enough, and the lessons are open to everyone. A locked battle lists the boxes it needs, with
+  Find a copy… and Change my boxes…. In the 12 Days the answer is kept by the games server with your Discord sign-in
+  (no IP address) and may be changed until the end of Christmas Day on your computer's clock. Testers who set the
+  module up before the question are asked only if they open Quick setup… again, and nothing is locked for them.
+- A base-game battle on every day of the 12 Days, for everyone (Mark: "an alternative game for non owners each day";
+  "Offer the base game option to all too"): Crossing the Douro (Day 2), Venta del Pozo (3), Castricum (4), Roncesvalles
+  (5), Waterloo 11AM to 3PM (7), Foz do Arouce (9), Fuentes de Oñoro (10), Orthez (11), The Bridge at Almaraz (12); any
+  one of a day's battles opens the next day, as before.
+- A player who hasn't said they own Expansion #5 starts with the Base Game's Command deck; a battle locked only by the GMT
+  deck says the base deck opens it.
+- A battle whose army arrives later asks for that army's lesson too (Waterloo Epic: Iron Will for the Prussians).
+- 12 Days progress is kept until your account goes a year without use (Mark: "The deletion - after a year of no use,
+  fine. And that will apply to existing users"), no longer to 6 April 2027: Help › Privacy says so, and the Christmas Eve
+  welcome lesson no longer gives a date. Ships with the server change (Mark: no separate notice; one line in the build's note).
+
+* Menus while the 12 Days window shows (Mark, 24 Dec 2026)
+- The 12 Days window no longer holds the module up: every menu works while it is open, and what a menu opens (About,
+  Settings, Help, a report) comes up in front of it with its buttons usable; before, the menus were greyed until the
+  window was closed, and About opened under it. Tools > Alpha access... brings the open window forward. A battle
+  started, opened or joined from a menu closes the window, so it is not left over the battlefield (core v0.114.1).
+- Credits: Allan Blackwell and Marc Gliddon join the Ultimate Edition play-testers.
+- Credits: the Vassal development team are thanked "for Vassal, the platform this module runs on" (was "for the engine",
+  which could be read as the module's own rules engine).
+
+* Leaving square in the lessons (Marc, 24 Dec 2026)
+- The Squares, Retire and Reform lesson ends with a point on your own turn: an ordered unit comes out of square in the
+  movement phase, even without moving, by a click on it; left in square it may still battle. All 11 languages (Marc:
+  fine if it is "highlighted in the course somewhere"). The "Take ... out of square" button (PR 227) is not in this
+  build (Mark: "no button, lesson.").
+
+* Tidy start-up (Mark, 24 Dec 2026)
+- At start-up the scenario browser (and the Start Screen) no longer shows for a moment with its text printed over
+  itself: it was laid out in the window's old size until the window was fitted to it. The page now waits behind a
+  plain white background until the window has its size, then shows at once, laid out (at most 8 seconds).
+
+* 12 Days asks for a game in their own channel (Mark, 24 Dec 2026)
+- "Anyone up for a game?" names where the ask goes: the #12-days-of-napoleonics channel of the Vassal Integration Services
+  Discord server (Mark: "a 12 Days Test channel on the VIS would be better", then "call it #12-days-of-napoleonics"), in all 11 languages. The server picks the
+  channel (fairplay ALPHA.CCNue.lfg.channel); before, the window said the Commands & Colors server, though the asks
+  were already on VIS, in #anyone-up-for-a-game, shared with the other modules' asks.
+
+* 12 Days Play button (#ccnue, Marc, 24 Dec 2026)
+- The 12 Days window's Play button (Play Alcañiz...) opens the scenario browser on that battle when the browser was
+  already open earlier in the session; before, it came back as it was left (still on The Lost Battle). A Community
+  battle ticks "Include community scenarios" when it was unticked. Checked for every battle of the 12 days
+  (harness/DaysPlayCheck).
+
+0.1.507 (24 Dec 2026) - Marc's lesson reports (vassal-module-issues #166-#180)
+- A Try it yourself whose goal is met part-way through a turn lets the turn be played out: a unit moved after the goal
+  no longer jumps back when the next is picked up (epic-01, #175, #177), and the Default Action's Leader move finishes
+  once its hex is clicked (gmt-05, #171). The goal still counts the moment it is met.
+- EPIC Tactician lesson (epic-04): the March Move units clicked while the step is done are answered with the next
+  step's words ("march none: press Done"), not "press Next", and Done moves on (#178).
+- A Tactician card played as units are ordered or move (Infantry Forward Leader, Cavalry Forward...) stays on its unit
+  or Leader, as a small card, until the turn ends; before, it flew off and only the hover named it (#168).
+- The Courier Rack's own window resizes from its sides and bottom corners, as the hand's window does; the grip in its
+  banner still works (#172).
+- Lesson wording, all 11 languages: "Two cards a turn" says the hand card is ordered first even when the Courier Rack
+  card is taken first (#173, #174), that Recon in Force and the other multi-section cards may go with any card (#174,
+  Grand Battles rules p. 8), and has a new step on opening the hand and the Courier Rack in windows of their own for a
+  second screen (#ccnue, Marc). "Tactician cards in EPIC" says a card draws its Tactician card only when its stars
+  march no one at all (#180, rules: "Stars Not Used").
+
+0.1.505 (24 Dec 2026) - The Lost Battle on Christmas Eve, against Bernabotte
+- The Lost Battle (GG00, Guillaume Gleize's teaching battle, base game only) is on Christmas Eve with the first lessons,
+  for everyone (Mark: "lost battle goes in with [the] initial tutorial for christmas eve"). Bernabotte always commands
+  the favoured French (6 Command cards to 4; French 78% on commandsandcolors.net) and the player the British and
+  Portuguese, here (Mark: "Fixed with bern[a]botte on the favoured side"). It is optional: the lessons alone still
+  finish Christmas Eve, and nobody's progress changes. tools/alpha/days.txt: "CODE:bot=SIDE"; harness/FixedBotCheck.
+
+0.1.504 (23 Dec 2026) - Sharp pictures on scaled screens; enlarged cards on hover with a clean board; Start Screen lesson tries
+- Personality cards (Inspired Tacticians v6) are sharp on a scaled screen (Windows at 125-200 %, Retina): the card is
+  drawn from its full picture, not scaled down and then up again (#ccnue, Allan: "the Ney card looks a bit blurry").
+- Sharp on scaled screens everywhere else too (Mark: "Anything else blurry on scaled screens??"): the player aid and
+  rules pages, the card pictures on prompt buttons (Scout-type choices, the Tactician cards offered), the hover cards
+  (enlarged cards, unit labels, Leaders, square and Conscript counters, terrain tiles), the dice in a manual roll's
+  result, the off-board units window, the v5 toolbar icons, the card dragged from the hand, the Attacker/Target counters
+  and the scenario editor's palette are drawn from their full art at the screen's own size; a 12 Days battle that has
+  not opened yet shows its lettering sharp in the browser. Nothing changes at 100 %.
+- Core v0.113.0: the Start Screen and About pictures, the box covers, the card chooser and core's hover card are sharp
+  on scaled screens too (Mark: "Fix the rest of the blurriness in core").
+- Quick setup's "Clean board" no longer turns off the enlarged card on hover: the cards in the hand, the Scout's choice
+  and the Tactician cards show large again when pointed at (#ccnue, Allan: "mouse over cards doesnt bring the card up",
+  "i needed to detach to do it"). Running the Quick setup again, or Display… › Hover: enlarged cards, turns it back on.
+- "How much the module does for you": its Try it yourself shows the Start Screen again, so its Quick setup… button can
+  be clicked and Finish lights; in the 12 Days build the Quick setup had ended in the battle browser and Finish stayed
+  grey (#ccnue, Allan). The Start Screen lessons' tries ("The Start Screen", "Reports and logs") open it too.
+- Licence note (LICENSE.txt): the module may also be shared as a release of its GitHub repository and by Mark's own
+  Dropbox links, as well as on its Vassal Game Library page (Mark: "these are all part of an extended vassal ecosystem").
+
+0.1.503 (23 Dec 2026) - Lessons on any computer; lesson fixes for the side bars, Commander in Chief and Ney's chain
+- Inspired Tacticians v6 lesson: the Artillery beside the Heavy Cavalry, lit as the chain's next unit, may now join
+  Ney's chain before Done ordering; the lesson refused it (#ccnue, Allan). All 10 translations updated.
+- 12 Days: every lesson you finish is kept with your Discord sign-in, not only the Christmas Eve ones, so the lessons
+  list, the 12 Days window and the battles see them on any computer (#ccnue, Allan: "Am now on a different PC. The
+  stuff I did this afternoon hasn't transfered"). Lessons already done on a computer are sent the next time it starts.
+  Needs the games server's update; until then nothing changes.
+- EPIC team lessons: The Commander in Chief says that Visit… and the buttons that hand out the cards are at the top of
+  the screen (it said "among the action buttons"; #ccnue, Allan). All 10 translations updated.
+- Side bars: on a narrow window (a Windows laptop with large text), the "Victory Banners" heading shrinks to the room
+  left, or is left out, instead of being cut to "VICTORY BANN" at the bar's edge, and the banner count's panel stays
+  inside its own side's bar (#ccnue, Allan).
+- The Prussians: Iron Will and the Spanish lesson say where their counters are: in the bar above the battlefield, beside
+  the card count (they said "beside the battlefield"; #ccnue, Allan). All 10 translations updated.
+
+0.1.502 (23 Dec 2026) - Lesson tries that begin with the other side's attack
+- The Prussians: Iron Will lesson: its Try it yourself no longer says "Not this time" while Ignore 1 flag and Retreat
+  in full are still asked: a try that begins with the other side's attack goes on until you have answered it, so Try
+  again works too (#ccnue, Allan). The Spanish and Austrian lessons' tries, which also begin with the other side's
+  attack, had the same fault. The last practice battle no longer ends when the other side's Short Supply asks you for a
+  baseline hex.
+- The Iron Will lesson's first step says to press Continue (it named a Stand and fight button the step does not show;
+  #ccnue, Allan). All 10 translations updated.
+
+0.1.501 (23 Dec 2026) - The lesson a battle asks for; tutorial windows that fit and maximise; Suvorov at Austerlitz
+- Tutorial: a lesson with its own battlefield now has Maximise on every system (on Windows it had only Close; Mark:
+  "ok with that first type having maximise. As long as the window estate is utilised"). Made bigger, the coach's column,
+  its text and its buttons grow with the board, up to a little over twice their size on a 4K screen. Left maximised, the
+  next battlefield lesson opens maximised. It still closes with the module. "Using the module" lessons keep their narrow
+  coach without Maximise.
+- 12 Days: a battle that asks for one lesson (Day 1 asks for the robust squares lesson) now opens that lesson; "Take
+  the lessons" started the first lesson of all, one already done (#ccnue, Maida). With two or more it was right.
+- A battle no longer asks for a lesson the lessons list already ticks as done (the service's record counts too).
+- Community rules: the Russian Suvorov army is offered wherever the Russians field infantry it changes, Guard Light
+  Infantry and Guard Grenadiers too: Austerlitz (Russian Guardsmen) did not offer it (#ccnue, Allan).
+- The Austrians: Battalion Mass lesson says where the counter goes: on the unit, in place of a Square marker, with no
+  card on the Square Track (it said the counter stood on the Square Track, so the track's markers seemed stuck; #ccnue,
+  Allan). Its Try it yourself names the two units to battle with: the unit in square and the other Center Line
+  Infantry, not the artillery (#ccnue, Allan). All 10 translations updated.
+- Lessons in the module's own windows: what you do a step early now counts when the next step asks for it (opening
+  Community rules before choosing the battle, say), so a lesson no longer waits for something you have already done
+  (#ccnue, Allan: "if I don't follow the exact order it can stop progress"). Restart this step and Back forget it.
+- Tutorial: a lesson with a battlefield now opens filling the screen's room (never bigger), so the board, and the words
+  on its cards and units, are as big as the screen allows (Marc Gliddon, alpha, issue 165: "I always need to resize them
+  to comfortably see all the text"). A "Using the module" lesson's coach opens as a column at the screen's right edge,
+  tall enough for its longest step in your language, so no step needs scrolling.
+- Both stay resizable, never change size from step to step, and the size and place you leave them at comes back for
+  the next lesson of the same kind, kept for each set of screens with the module's other layouts. Restore default
+  settings forgets it.
+- A coach dragged wider gives its text the room, rather than an empty area beside a narrow column.
+
+0.1.500 (23 Dec 2026) - Community rules confirmed at the start; a lesson's window close button
+- Scenario browser: 0.1.499's two Community search changes are taken back (Mark: "it is confusing. just have community
+  ticked by default"): a search for a code follows Include community scenarios like any other search, and the 12 Days
+  window's Play leaves the tick as it is. Include community scenarios starts ticked, as before, for new players, for
+  players updating and at each start of the 12 Days alpha.
+- Tutorial: closing a lesson with its window's own close button now ends it as the lesson's Close button does, so the
+  list of lessons comes back; before, the window was only hidden and the list stayed away.
+
+0.1.499 (23 Dec 2026) - Community battles easy to find; Community rules confirmed at the start
+- Scenario browser: Start Game with Community rules ticked (Squares hold against cavalry, Spanish Late War, The
+  Grumblers...) now asks first (Mark: "when a variant is selected, the opening of the battle should ask for
+  confirmation"). It names each rule with what it does, has a tick to start without any Community rules (the official
+  rules only), and Cancel goes back to the browser with the ticks as they were.
+- Special rules tour (and the Tutorial tour): a step for each Community rule in play, after the battle's own special
+  rules (Mark: "the special rules walkthrough should cover the variant(s) as well"). The line shown before Start game
+  names them too ("Community rules in play: ..."). All 10 translations.
+- Scenario browser: a search for a battle's code (LC01) finds it even while Include community scenarios is unticked
+  (Mark: "i don't find it by searching LC01"); other searches still follow the tick.
+- 12 Days window: Play on a Community battle ticks Include community scenarios, so the browser opens on that battle.
+
+0.1.498 (23 Dec 2026) - Mother Russia lesson: fresh dice in the try
+- Lessons, The Russians: Mother Russia: Try it yourself now rolls Mother Russia again with fresh dice, as it says; it
+  showed the lesson's own dice once more (Infantry, Flag and Artillery), so the try looked stuck (vassal-module-issues
+  #163). Any lesson whose try starts from the beginning now rolls its own dice from the first roll.
+- The lesson no longer says the dice lie in the dice tray (not shown in lessons, #164): each die is one of the action
+  buttons. Its try text says the module has rolled again, with no roll of the player's own to look for. All 10
+  translations updated.
 
 0.1.497 (23 Dec 2026) - The designer's Short Supply faces withdrawn for now
 - The designer's updated Short Supply faces, the base game Command card and the Tactician card, are withdrawn for now
@@ -13,8 +680,13 @@ Commands & Colors: Napoleonics - Ultimate Edition for Vassal (CCN UE), the rules
   before plays on as it was.
 - Lessons: Day 1's lesson on the updated Short Supply card is withdrawn with it; Day 6's lesson now teaches the
   updated Call Forward Reserves card on its own (choose the Generals, Marshals & Tacticians deck, then the face).
+- 12 Days: the robust squares lesson (Squares hold against cavalry, from Mark Benson's battle notes) comes on Day 1
+  (Mark: "bump my alternative square rule into Dec 25th").
 - The button that plays a Tactician card shows the card's face in play (Call Forward Reserves showed its updated face
   in a Classic game).
+- Scenario browser, Card faces: hovering the updated Call Forward Reserves card in another language marks the changed
+  words on that language's own wording; the yellow marks had been placed where the English words sit (Mark: "the
+  differences highlighting doesn't fully align to the actual new words"). English keeps its marks on the card's scan.
 
 0.1.496 (23 Dec 2026) - The Christmas banner in your language; the whole translation review
 - 12 Days banner: the credits, the Module trial link and the picture notes in the player's language, the dates written
