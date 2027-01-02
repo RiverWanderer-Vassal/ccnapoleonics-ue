@@ -42,7 +42,8 @@ jobs:
           javac -encoding UTF-8 -nowarn -Xlint:-options --release 11 -cp "C:/VASSAL/lib/*" -d build/hw @src.txt 2>&1 | grep -v "^Note" || true
       - name: Speed check, quiet and busy
         shell: bash
-        run: for n in 0 0 0 8 8 8 16 16 16; do echo "busy $n: $("$JV" -cp build/hw Cpu $n 2>&1)"; sleep $((n > 0 ? 14 : 0)); done
+        run: |
+          for n in 0 0 0 8 8 8 16 16 16; do echo "busy $n: $("$JV" -cp build/hw Cpu $n 2>&1)"; sleep $((n > 0 ? 14 : 0)); done
       - name: Timings
         shell: pwsh
         run: |
@@ -54,10 +55,10 @@ jobs:
           }
           $st = "harness/win/power-steps.txt"
           Run "drawing, fast" 0 "" "paint $st light,full 74"
-          Run "drawing, slowed to 0.6 of a core" 1500 "" "paint $st light,full 74"
+          Run "drawing, slowed to 1.5 cores" 3750 "" "paint $st light,full 74"
           foreach ($m in "light", "full") {
             Run "$m fast 100%" 0 "-Dsun.java2d.uiScale=1" "live $st $m 74,82"
-            foreach ($u in "1", "1.25", "1.5", "2") { Run "$m slowed $u" 1500 "-Dsun.java2d.uiScale=$u" "live $st $m 74,82" }
+            foreach ($u in "1", "1.25", "1.5", "2") { Run "$m slowed $u" 3750 "-Dsun.java2d.uiScale=$u" "live $st $m 74,82" }
           }
   mac:
     runs-on: macos-15-intel
@@ -77,7 +78,8 @@ jobs:
           find engine/src core vassal/src -name '*.java' > src.txt; ls harness/win/Power.java harness/win/Cpu.java >> src.txt
           javac -encoding UTF-8 -nowarn -Xlint:-options --release 11 -cp "$VL/*" -d build/hw @src.txt 2>&1 | grep -v "^Note" || true
       - name: Speed check, quiet and busy
-        run: for n in 0 0 0 8 8 8 16 16 16; do echo "busy $n $(java -cp build/hw Cpu $n 2>&1)"; if [ $n -gt 0 ]; then sleep 14; fi; done
+        run: |
+          for n in 0 0 0 8 8 8 16 16 16; do echo "busy $n $(java -cp build/hw Cpu $n 2>&1)"; if [ $n -gt 0 ]; then sleep 14; fi; done
       - name: Timings
         run: |
           r() { echo "=== $1"; java -Dn=5 $2 -Dart=m/art -cp "build/hw:m.vmod:$VL/*" ccnue.ui.Power $3 2>&1 & p=$!; (sleep 170; kill $p 2>/dev/null) & wait $p || true; }
