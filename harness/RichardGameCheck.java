@@ -208,7 +208,10 @@ public final class RichardGameCheck {
         double[] f = fb.toBoardFraction(new java.awt.Point((int) sc.getX(), (int) sc.getY())); if (f == null) continue;
         ViewOptions.setQuiet(ViewOptions.Opt.EDGE_BANNERS, abn); ab.tiltPreview = at;
         ab.paint(new java.awt.image.BufferedImage(ab.getWidth(), ab.getHeight(), 2).createGraphics());
-        if (h.equals(ab.hexAt(ab.fromBoardFraction(f[0], f[1])))) ok++; else bad++;
+        // the pointer marks the ground: the hex under it on the board, not a piece standing over it from the hex in front
+        // (since 0.1.548 hexAt means the piece drawn there on the tilted board, core PressCheck)
+        java.awt.Point ap = ab.fromBoardFraction(f[0], f[1]);
+        if (h.equals(ab.groundHex(ap.getX() + 0.5, ap.getY() + 0.5))) ok++; else bad++;
         pump();   // this runs on the event thread: let the tilted board's finished pictures land, or every paint orders
         // another and they pile up unread (over 4 GB by the end; tools/tests.txt runs with the default memory)
       }
