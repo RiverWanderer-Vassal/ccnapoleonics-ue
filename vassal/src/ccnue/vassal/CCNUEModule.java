@@ -5419,7 +5419,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** The computer's step, applied here as the player's own would be. */
   void aiApply(Action act, String w) { aiApply(act, w, aiSide()); }
-  void aiApply(Action act, String w, Side by) {
+  void aiApply(Action chosen, String w, Side by) {
+        Action act = chosen.fresh();   // its dice are made now, in the real game: a team's seat bots work their steps out on a copy, whose dice are always the same (#465)
         ccue.seat.BotSteps.SHARED.stepped();
         try {
           int at = game.historySize();

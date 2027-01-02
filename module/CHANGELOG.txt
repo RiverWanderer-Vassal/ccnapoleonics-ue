@@ -6,6 +6,12 @@ Next build - Offer a battle to v4 players
   arrive takes it and the offer is withdrawn everywhere else. Untick a place to withdraw it there; your ticks are
   remembered. Withdraw offer takes it down everywhere. Joining a v4 player's game stays in Join › Legacy (v4).
 
+0.1.523.3 (2 Jan 2027) - 12 Days update: fair dice for Bernabotte's commanders in battles of 6 or 8 players
+- Built on 0.1.523.2 with one more fix only (the 12 Days alpha).
+- Battles of 6 or 8 players with Bernabotte: each computer commander's rolls came out the same every time. Its dice are now
+  rolled as its step is played. Two-player battles and 4-player Epic were not affected.
+- Games saved in 0.1.523, 0.1.523.1 or 0.1.523.2 play on as before, and your 12 Days progress carries over.
+
 0.1.523.2 (2 Jan 2027) - 12 Days update: converted v4 and v5.1 games keep the right Victory Banner count
 - Built on 0.1.523.1 with one more fix only (the 12 Days alpha).
 - Tools > Convert a v4 or v5.1 game: in an Epic battle the banners the old game's track showed already held the temporary
