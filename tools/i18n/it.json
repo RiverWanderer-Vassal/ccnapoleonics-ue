@@ -5182,5 +5182,12 @@
  "ui.terrainRule.playsAs": "Si gioca come {0}",
  "ui.terrainRule.playsAsChanged": "Si gioca come {0}, modificato in questa battaglia",
  "ui.terrainRule.thisBattle": "In questa battaglia",
- "ui.tilt.notThisView": "Le Etichette sono sempre mostrate sul tabellone in piano. Il tabellone inclinato è per le viste Blocchi, Figure e Un blocco."
+ "ui.tilt.notThisView": "Le Etichette sono sempre mostrate sul tabellone in piano. Il tabellone inclinato è per le viste Blocchi, Figure e Un blocco.",
+  "ui.order.takeBackHint": "Clic: ritira questo ordine",
+  "ui.order.hintKeeps": "Mantiene il suo ordine: {0}",
+  "ui.order.takenBack": "Ordine ritirato da {0}.",
+  "ui.order.keeps": "{0} mantiene il suo ordine: {1}",
+  "ui.order.rulesKeep": "Le regole mantengono questo ordine.",
+  "ui.order.cannot": "{0} non può ricevere ordini ora: {1}",
+  "ui.order.notThisCard": "questa carta non gli dà ordini."
 }

@@ -5182,5 +5182,12 @@
  "ui.terrainRule.playsAs": "Gilt als {0}",
  "ui.terrainRule.playsAsChanged": "Gilt als {0}, in dieser Schlacht geändert",
  "ui.terrainRule.thisBattle": "In dieser Schlacht",
- "ui.tilt.notThisView": "Beschriftungen werden immer auf dem flachen Spielbrett gezeigt. Das geneigte Spielbrett gibt es in den Ansichten Blöcke, Figuren und Ein Block."
+ "ui.tilt.notThisView": "Beschriftungen werden immer auf dem flachen Spielbrett gezeigt. Das geneigte Spielbrett gibt es in den Ansichten Blöcke, Figuren und Ein Block.",
+  "ui.order.takeBackHint": "Klick: diesen Befehl zurücknehmen",
+  "ui.order.hintKeeps": "Behält seinen Befehl: {0}",
+  "ui.order.takenBack": "Befehl zurückgenommen von {0}.",
+  "ui.order.keeps": "{0} behält seinen Befehl: {1}",
+  "ui.order.rulesKeep": "Die Regeln halten diesen Befehl fest.",
+  "ui.order.cannot": "{0} kann jetzt keinen Befehl erhalten: {1}",
+  "ui.order.notThisCard": "diese Karte befiehlt sie nicht."
 }

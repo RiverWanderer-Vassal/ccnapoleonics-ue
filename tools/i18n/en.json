@@ -5182,5 +5182,12 @@
  "ui.terrainRule.playsAs": "Plays as {0}",
  "ui.terrainRule.playsAsChanged": "Plays as {0}, changed in this battle",
  "ui.terrainRule.thisBattle": "In this battle",
- "ui.tilt.notThisView": "Labels are always shown on the flat board. The tilted board is for the Blocks, Figures and One block views."
+ "ui.tilt.notThisView": "Labels are always shown on the flat board. The tilted board is for the Blocks, Figures and One block views.",
+  "ui.order.takeBackHint": "Click: take back this order",
+  "ui.order.hintKeeps": "Keeps its order: {0}",
+  "ui.order.takenBack": "Order taken back from {0}.",
+  "ui.order.keeps": "{0} keeps its order: {1}",
+  "ui.order.rulesKeep": "The rules keep this order.",
+  "ui.order.cannot": "{0} can't be ordered now: {1}",
+  "ui.order.notThisCard": "this card does not order it."
 }
