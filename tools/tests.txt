@@ -39,6 +39,7 @@ ccnue.engine.EpicRulesTest | quick
 ccnue.engine.FallBackTest | quick
 ccnue.engine.FewestFlagsTest | quick
 ccnue.engine.FieldWorksTest | quick
+ccnue.engine.EvacListTest | quick
 ccnue.engine.FirstRedrawTest | quick
 ccnue.engine.FirstStrikeStandTest | quick
 ccnue.engine.Fix1111Test

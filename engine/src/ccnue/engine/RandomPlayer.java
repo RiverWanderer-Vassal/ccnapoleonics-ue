@@ -57,8 +57,9 @@ public final class RandomPlayer {
         break;
       }
       case COMBAT: {
-        if (d.pieces.isEmpty() || r.nextInt(8) == 0) { a = new Action(Action.Type.COMBAT_DONE); break; }
-        Piece p = g.piece(d.pieces.get(r.nextInt(d.pieces.size())));
+        List<Integer> can = new ArrayList<>(); for (int id : d.pieces) { Piece x = g.piece(id); if (x != null && !x.gone && !Combat.targets(g, x).isEmpty()) can.add(id); }   // (only a unit with a target: an older game's list can hold one that has left)
+        if (can.isEmpty() || r.nextInt(8) == 0) { a = new Action(Action.Type.COMBAT_DONE); break; }
+        Piece p = g.piece(can.get(r.nextInt(can.size())));
         List<Hex> t = Combat.targets(g, p);
         Hex h = t.get(r.nextInt(t.size()));
         List<String> args = new ArrayList<>(Arrays.asList(String.valueOf(p.id), h.toString()));
