@@ -1,4 +1,5 @@
 Next build - Offer a battle to v4 players
+* Scenario browser: "Read the rules…" in the Variant (Community) list now opens in every battle. In battles whose only Community rule is Squares hold (Roliça, for example) it did nothing.
 * Tilted battlefield: a battle now opens with the nearest row of hexes across the whole width of the window, on standard, Epic and Grand Battle boards; only the board's frame is cut at the sides. The fit button and Ctrl/Cmd + 0 come back to this view, and zooming out still shows the whole board. The flat board is unchanged.
 * Before a battle starts, the side bars already show each side's opening Command and Tactician cards and its counters (Battalion Mass, Iron Will, Guerrilla), as they will be when it begins.
 * Marengo: Victor commands the French until Napoleon arrives at the end of the French turn 3, when the Command size goes to 6; the name and portrait change with him, and "(late)" is gone.

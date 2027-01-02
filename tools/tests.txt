@@ -165,6 +165,7 @@ ccnue.ui.CardRingTiltCheck
 ccnue.ui.CentredPairCheck
 ccnue.ui.PieceHitCheck
 ccnue.ui.OpeningViewCheck
+ccnue.ui.ReadRulesCheck
 ccnue.ui.HandDockCheck
 ccnue.ui.HandStripCheck
 ccnue.ui.HandWindowDefaultCheck | wm
