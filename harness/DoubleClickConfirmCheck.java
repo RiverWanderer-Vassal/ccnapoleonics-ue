@@ -16,6 +16,14 @@ import java.util.*;
 public final class DoubleClickConfirmCheck {
   static int asked;
   public static void main(String[] a) throws Exception {
+    // on Swing's thread, as every click of a player's is: run from the main thread, each board's prompt was laid out there
+    // while its own timers laid it out on Swing's thread too, and the two together ran a button's size round in a loop
+    // (StackOverflowError; the check itself, not the module)
+    Throwable[] err = new Throwable[1];
+    javax.swing.SwingUtilities.invokeAndWait(() -> { try { run(a); } catch (Throwable t) { err[0] = t; } });
+    if (err[0] != null) { err[0].printStackTrace(); System.exit(2); }
+  }
+  static void run(String[] a) throws Exception {
     java.lang.reflect.Method sa = Standalone.class.getDeclaredMethod("setArt", String.class); sa.setAccessible(true); sa.invoke(null, "art");
     int games = a.length > 0 ? Integer.parseInt(a[0]) : 12;
     int tried = 0, askedCancel = 0, askedOk = 0, silent = 0, fails = 0, played = 0;

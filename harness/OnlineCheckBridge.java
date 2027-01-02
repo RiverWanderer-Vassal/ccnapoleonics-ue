@@ -14,7 +14,7 @@ public final class OnlineCheckBridge {
     CCNUEModule m = CCNUEModule.getInstance();
     SwingUtilities.invokeAndWait(() -> gm.getGameState().setup(true)); Thread.sleep(1200);
     SwingUtilities.invokeAndWait(() -> { try { java.lang.reflect.Method s = CCNUEModule.class.getDeclaredMethod("startNew", String.class); s.setAccessible(true);
-      String key = null; for (Object k : CCNUEModule.scenarios().keySet()) if (String.valueOf(k).startsWith("Rolica (French First")) key = String.valueOf(k);
+      String key = null; for (Object k : CCNUEModule.scenarios().keySet()) if ((String.valueOf(k).startsWith("Rolica (French First") || String.valueOf(k).startsWith("Roli\u00e7a (French First"))) key = String.valueOf(k);
       s.invoke(m, key); m.claimSide("Both sides (hot-seat)"); } catch (Exception e) { throw new RuntimeException(e); } });
     Thread.sleep(1200);
     return m;

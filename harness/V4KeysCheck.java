@@ -42,7 +42,7 @@ public final class V4KeysCheck {
     SwingUtilities.invokeAndWait(() -> { try { m.getClass().getMethod("startGame").invoke(m); } catch (Exception e) { e.printStackTrace(log); } });
     for (int i = 0; i < 40 && ManualStage2Check.game(m).historySize() == 0; i++) Thread.sleep(500);
     Thread.sleep(800);
-    GamePanel.v4Profile = true;
+    GamePanel.v4Profile = true; GamePanel.extras = false;   // the v4 keys go with the v4/v5 look ("Came from v4" at the welcome; CCNUEModule.v5Look), which this check does not pick
     log.println("v4Keys " + GamePanel.v4Keys() + ", options " + ManualStage2Check.game(m).options());
     BoardCanvas b = panel.board;
     // the quick override with both sides here: no question

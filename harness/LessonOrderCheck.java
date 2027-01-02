@@ -34,6 +34,9 @@ public final class LessonOrderCheck {
     SwingUtilities.invokeAndWait(() -> { w = new LessonWindow(null, lesson, null); w.win.setSize(1440, 875); w.win.setVisible(true); });
     Thread.sleep(1500);
     LessonGame lg = w.lg;
+    // the steps before the card (map buttons, section lines, hover, the card column, Feedback: added 22 Dec 2026, after this
+    // check was written) are passed with Next
+    for (int i = 0; i < 10 && lg.current() != null && !cardStep(lg.current()); i++) ui(() -> { lg.next(); w.refresh(); });
     ui(() -> w.act(new ccnue.engine.Action(ccnue.engine.Action.Type.PLAY_CARD, "ATTACK_CENTER")));
     check(lg.canNext(), "step 1: Attack Center played");
     ui(() -> { lg.next(); w.refresh(); });
@@ -59,6 +62,7 @@ public final class LessonOrderCheck {
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     Runtime.getRuntime().halt(fails == 0 ? 0 : 1);
   }
+  static boolean cardStep(Lesson.Step st) { for (Lesson.Line x : st.lines) for (String p : x.alternatives) if (p.startsWith("PLAY_CARD")) return true; return false; }
   static String ordered(LessonGame lg) { StringBuilder b = new StringBuilder(); for (Piece p : lg.game.pieces()) if (p.ordered) b.append(p.hex).append(' '); return b.toString(); }
   static List<java.awt.Component> all(java.awt.Container c) { List<java.awt.Component> l = new ArrayList<>(); for (java.awt.Component x : c.getComponents()) { l.add(x); if (x instanceof java.awt.Container) l.addAll(all((java.awt.Container) x)); } return l; }
 }
