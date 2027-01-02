@@ -1725,6 +1725,7 @@
  "ui.browser.variants": "变体（Community）：",
  "ui.browser.by.boxDesigner": "游戏盒 / 设计者",
  "ui.browser.historicalWinner": "历史胜者：{0}",
+ "ui.browser.historicalDrawn": "历史结果：平局",
  "ui.browser.ccnStats": "commandsandcolors.net：已进行{0|other:#局}；{1}胜率{2}%，{3}胜率{4}%。",
  "ui.browser.avgVp": "每局平均胜利旗：{0} {1}，{2} {3}。",
  "ui.aid.ifMoved": "移动后",

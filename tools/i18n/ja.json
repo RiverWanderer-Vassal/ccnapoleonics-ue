@@ -1725,6 +1725,7 @@
  "ui.browser.variants": "バリアント（Community）：",
  "ui.browser.by.boxDesigner": "ゲームボックス／デザイナー",
  "ui.browser.historicalWinner": "史実の勝者：{0}",
+ "ui.browser.historicalDrawn": "史実の結果：引き分け",
  "ui.browser.ccnStats": "commandsandcolors.net：{0|other:#回}プレイ。{1}の勝率{2}%、{3}の勝率{4}%。",
  "ui.browser.avgVp": "1ゲームあたりの平均勝利バナー：{0} {1}、{2} {3}。",
  "ui.aid.ifMoved": "移動時",

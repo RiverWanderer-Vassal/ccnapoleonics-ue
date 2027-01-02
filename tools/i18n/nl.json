@@ -1725,6 +1725,7 @@
  "ui.browser.variants": "Varianten (Community):",
  "ui.browser.by.boxDesigner": "Speldoos / ontwerper",
  "ui.browser.historicalWinner": "Historische winnaar: {0}",
+ "ui.browser.historicalDrawn": "Historische uitslag: onbeslist",
  "ui.browser.ccnStats": "commandsandcolors.net: {0|one:# keer|other:# keer} gespeeld; {1} won {2}%, {3} {4}%.",
  "ui.browser.avgVp": "Gemiddeld aantal overwinningsbanieren per spel: {0} {1}, {2} {3}.",
  "ui.aid.ifMoved": "na beweging",
