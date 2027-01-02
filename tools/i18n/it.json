@@ -4688,6 +4688,8 @@
  "log.handsUnused": "{0} pescate richieste online e non usate: annullate o richieste in anticipo.",
  "ui.window.menu": "Finestra",
  "ui.window.none": "Nessuna finestra aperta",
+ "ui.window.notLogging": "non registrata",
+ "ui.window.replaying": "riproduzione",
  "ui.askNb.menu": "Chiedi all'IA",
  "ui.askNb.rules": "Domande sulle regole…",
  "ui.askNb.module": "Domande sull'uso di questo modulo…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} mantiene il suo ordine: {1}",
   "ui.order.rulesKeep": "Le regole mantengono questo ordine.",
   "ui.order.cannot": "{0} non può ricevere ordini ora: {1}",
-  "ui.order.notThisCard": "questa carta non gli dà ordini."
+  "ui.order.notThisCard": "questa carta non gli dà ordini.",
+  "ui.recent.group": "Giocati di recente",
+  "ui.recent.none": "Nessuno scenario ancora giocato",
+  "ui.recent.today": "oggi",
+  "ui.recent.yesterday": "ieri",
+  "ui.recent.daysAgo": "{0} giorni fa"
 }

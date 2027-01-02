@@ -4688,6 +4688,8 @@
  "log.handsUnused": "{0} Kartenziehung(en) wurden online angefordert und nicht genutzt: zurückgenommen oder zu früh angefordert.",
  "ui.window.menu": "Fenster",
  "ui.window.none": "Keine Fenster offen",
+ "ui.window.notLogging": "wird nicht protokolliert",
+ "ui.window.replaying": "Wiedergabe",
  "ui.askNb.menu": "KI fragen",
  "ui.askNb.rules": "Fragen zu den Regeln…",
  "ui.askNb.module": "Fragen zur Bedienung dieses Moduls…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} behält seinen Befehl: {1}",
   "ui.order.rulesKeep": "Die Regeln halten diesen Befehl fest.",
   "ui.order.cannot": "{0} kann jetzt keinen Befehl erhalten: {1}",
-  "ui.order.notThisCard": "diese Karte befiehlt sie nicht."
+  "ui.order.notThisCard": "diese Karte befiehlt sie nicht.",
+  "ui.recent.group": "Kürzlich gespielt",
+  "ui.recent.none": "Noch keine Szenarien gespielt",
+  "ui.recent.today": "heute",
+  "ui.recent.yesterday": "gestern",
+  "ui.recent.daysAgo": "vor {0} Tagen"
 }

@@ -42,18 +42,53 @@ public final class BlockArt {
   public static final double SIDE_DARK = 0.40;
   /** A Leader's top and side may differ from his army's units' by at most this sum of RGB differences. */
   public static final int LEADER_MATCH = 24;
+  /**
+   * The least contrast (WCAG ratio) the strength icons up a block's side ({@link PieceLook#strengthIcons}: a near-black
+   * block with a white edge) must keep against that side, by their fill or by their edge (Mark, 2 Jan 2027: "I trust
+   * there still enough contrast from the strength-icons view"). 3:1 is WCAG's floor for shapes; measured on every army
+   * of Ancients, Medieval and Samurai Battles the least was 5.8:1 (white armies' light grey side, by the fill).
+   */
+  public static final double ICON_CONTRAST = 3.0;
+  /** WCAG contrast ratio of two colours (1 to 21). */
+  public static double contrast(Color a, Color b) {
+    double x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  static double luminance(Color c) {
+    double[] v = { c.getRed() / 255.0, c.getGreen() / 255.0, c.getBlue() / 255.0 };
+    for (int i = 0; i < 3; i++) v[i] = v[i] <= 0.03928 ? v[i] / 12.92 : Math.pow((v[i] + 0.055) / 1.055, 2.4);
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  /** How well the strength icons stand out on a block of this frame colour: the better of their fill's and edge's
+   *  contrast with its side. */
+  public static double iconContrast(Color frame) {
+    Color s = side(frame);
+    return Math.max(contrast(PieceLook.ICON_FILL, s), contrast(PieceLook.ICON_EDGE, s));
+  }
 
   public static Color mix(Color a, Color b, double t) {
     return new Color((int) Math.round(a.getRed() + (b.getRed() - a.getRed()) * t), (int) Math.round(a.getGreen() + (b.getGreen() - a.getGreen()) * t),
         (int) Math.round(a.getBlue() + (b.getBlue() - a.getBlue()) * t));
   }
-  public static Color top(Color frame) { return mix(frame, Color.WHITE, TOP_LIGHT); }
-  public static Color side(Color frame) { return mix(frame, Color.BLACK, SIDE_DARK); }
+  public static Color top(Color frame) { return black(frame) ? mix(frame, Color.WHITE, BLACK_TOP) : mix(frame, Color.WHITE, TOP_LIGHT); }
+  public static Color side(Color frame) { return black(frame) ? mix(frame, Color.WHITE, BLACK_SIDE) : mix(frame, Color.BLACK, SIDE_DARK); }
+  /** A black frame (Samurai Battles' Bodyguards and Army Leader, black on purpose): nothing darker to shade its side to, so
+   *  its top is mixed this far with white, and its side less far, a dark grey still apart from the face. */
+  public static final double BLACK_TOP = 0.55, BLACK_SIDE = 0.25;
+  /** Whether a frame colour is black (or nearly: each channel under 40). */
+  public static boolean black(Color c) { return c.getRed() < 40 && c.getGreen() < 40 && c.getBlue() < 40; }
+  /** Whether the art's face frame is black: 70% of its left edge, half way down and below, under 40 in each channel. */
+  static boolean blackFrame(BufferedImage art) {
+    int h = art.getHeight(), n = 0, all = 0;
+    for (int y = h / 5; y <= h - 2; y++) { int p = art.getRGB(1, y); if ((p >>> 24) < 200) continue; all++; if (black(new Color(p))) n++; }
+    return all > 0 && n * 10 >= all * 7;
+  }
   /** The sticker's frame colour: its left edge, half way down. */
   public static Color frame(BufferedImage art) {
     // the commonest colour down the left edge of the face; where that edge is patterned (the Spartans' and some Greeks'
     // dotted frames), the commonest colour of the block's top band, which the art draws plain
     int w = art.getWidth(), h = art.getHeight();
+    if (blackFrame(art)) return new Color(0, 0, 0);   // commonest() leaves dark pixels out (outlines): a black frame is read here
     int[] edge = commonest(art, 1, h / 5, 1, h - 2);
     if (edge != null && edge[1] * 10 >= edge[2] * 7) return new Color(edge[0]);
     int[] edge2 = commonest(art, 2, h / 5, 3, h - 2);   // the art's outermost column antialiased
@@ -81,6 +116,7 @@ public final class BlockArt {
    */
   public static boolean patterned(BufferedImage art) {
     int h = art.getHeight();
+    if (blackFrame(art)) return false;
     int[] e1 = commonest(art, 1, h / 5, 1, h - 2), e2 = commonest(art, 2, h / 5, 3, h - 2);
     return !(e1 != null && e1[1] * 10 >= e1[2] * 7) && !(e2 != null && e2[1] * 10 >= e2[2] * 7);
   }
@@ -272,6 +308,7 @@ public final class BlockArt {
         else if (dist(tp, t.getRGB()) >= 12) out.add(army.getKey() + " " + e.getKey() + ": top " + hex(tp) + ", should be " + hex(t.getRGB()));
         else if (dist(sp, s.getRGB()) >= 12) out.add(army.getKey() + " " + e.getKey() + ": side " + hex(sp) + ", should be " + hex(s.getRGB()));
         if (dist(s, c) <= 40) out.add(army.getKey() + " " + e.getKey() + ": side too close to the face");
+        if (iconContrast(c) < ICON_CONTRAST) out.add(army.getKey() + " " + e.getKey() + String.format(": strength icons stand out only %.1f:1 on its side %s (at least %.1f:1)", iconContrast(c), hex(s.getRGB()), ICON_CONTRAST));
         if (dist(t, c) <= 40 && c.getRed() + c.getGreen() + c.getBlue() <= 600) out.add(army.getKey() + " " + e.getKey() + ": top too close to the face");
       }
     }
@@ -289,6 +326,20 @@ public final class BlockArt {
       }
     }
     return out;
+  }
+  /**
+   * The check for a block the game draws itself (a Leader's tall block in the Blocks views, a unit block drawn off the art):
+   * a point on its top and one on its side, in a picture of what was drawn, must show {@link #top} and {@link #side} of
+   * the frame colour (within 12). Ancients' tall Leader block took its top and side from the sticker's own pixels, so
+   * it missed the rule while One block (through {@link #leaderBlock}) kept it (Ancients PR 257, 2 Jan 2027). Call it from
+   * the game's art check on every Leader's tall block, flat and tilted.
+   * @return the fault, or null when both points pass
+   */
+  public static String checkDrawn(String name, BufferedImage shot, Point onTop, Point onSide, Color frame) {
+    int tp = shot.getRGB(onTop.x, onTop.y), sp = shot.getRGB(onSide.x, onSide.y);
+    if (dist(tp, top(frame).getRGB()) >= 12) return name + ": drawn top " + hex(tp) + ", should be " + hex(top(frame).getRGB());
+    if (dist(sp, side(frame).getRGB()) >= 12) return name + ": drawn side " + hex(sp) + ", should be " + hex(side(frame).getRGB());
+    return null;
   }
   private static String hex(int p) { return String.format("#%06x", p & 0xffffff); }
 }

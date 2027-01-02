@@ -4688,6 +4688,8 @@
  "log.handsUnused": "{0} card draw(s) had been asked for online and not used: taken back, or asked for early.",
  "ui.window.menu": "Window",
  "ui.window.none": "No windows open",
+ "ui.window.notLogging": "not logging",
+ "ui.window.replaying": "replaying",
  "ui.askNb.menu": "Ask AI",
  "ui.askNb.rules": "Ask about the rules…",
  "ui.askNb.module": "Ask about using this module…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} keeps its order: {1}",
   "ui.order.rulesKeep": "The rules keep this order.",
   "ui.order.cannot": "{0} can't be ordered now: {1}",
-  "ui.order.notThisCard": "this card does not order it."
+  "ui.order.notThisCard": "this card does not order it.",
+  "ui.recent.group": "Recently played",
+  "ui.recent.none": "No scenarios played yet",
+  "ui.recent.today": "today",
+  "ui.recent.yesterday": "yesterday",
+  "ui.recent.daysAgo": "{0} days ago"
 }

@@ -594,6 +594,16 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     }
     return SCENARIOS;
   }
+  private static Set<String> codes;
+  /** Is this a scenario code of the module's (or the player's own) scenarios? (Recently played's seeding from old logs.) */
+  static synchronized boolean knownCode(String code) {
+    if (codes == null || codes.isEmpty()) {
+      Set<String> c = new HashSet<>();
+      for (String t : scenarios().values()) try { c.add(Scenario.parse(t).code); } catch (RuntimeException e) { }
+      codes = c;
+    }
+    return codes.contains(code);
+  }
   /** The module's scenarios, then (Full module only) the player's own from Documents/CCNUE Scenarios (UserScenarios). */
   static List<String> allTexts() {
     if (guest()) return new ArrayList<>();   // the Guest Module has no library: every game carries its own scenario text (CCN6V)
@@ -822,7 +832,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     if (alpha()) { ViewOptions.lock(java.util.EnumSet.of(ViewOptions.Opt.REACT_ONLY_HELD)); Game.alphaRules = true; ccue.ui.ReadableButton.setMasked(false); }   // (and its greyed buttons unmasked: core v0.210.0)   // the 12 Days alpha keeps its skip menu and pauses
     ViewOptions.fiveChoices = !alpha() && !v5Look();   // core "Pieces choices" (Mark, 31 Dec 2026): the new look of the full build
     ccnue.ui.GamePanel.v4Profile = STYLE == 0; ScenarioBrowser.defaultConfirmLight = STYLE == 0;
-    PREFS_TAB = I18n.t("ui.prefs.tabGame"); UI_TAB = I18n.t("ui.prefs.tabUi"); SYSTEM_TAB = I18n.t("ui.prefs.tabSystem");
+    // the tabs named and ordered by core (SettingsTabs, register settings.coreTabs; Napoleonics' keys were already core's)
+    PREFS_TAB = ccue.ui.SettingsTabs.name(ccue.ui.SettingsTabs.Tab.SETUP, I18n::t); UI_TAB = ccue.ui.SettingsTabs.name(ccue.ui.SettingsTabs.Tab.DISPLAY, I18n::t);
+    SYSTEM_TAB = ccue.ui.SettingsTabs.name(ccue.ui.SettingsTabs.Tab.SYSTEM, I18n::t);
     GameModule gm = GameModule.getGameModule();
     ccue.vassal.SettingsOrder.open(gm.getPrefs(), I18n::t);   // the four Settings tabs in core's order before any setting (v0.226.0)
     gm.addCommandEncoder(this);
@@ -854,6 +866,16 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     ChatLog.position = () -> game == null ? null : game.positionIndex();
     ChatLog.install(chat);
     AutoLog.names = () -> game == null ? null : new String[] { game.scenario.code, logPlayer(Side.TOP), logPlayer(Side.BOTTOM), gameKey(game) };
+    // every window ends with the game's short id ("Chat · CCN B003 b0fa9e"), the main window names the battle (core
+    // WindowNames/MainTitle v0.257.0; Mark approved the picture, 2 Jan 2027 14:44)
+    SwingUtilities.invokeLater(() -> ccue.vassal.MainTitle.install(GameModule.getGameModule(), "CCN", GameModule.getGameModule() == null ? null : GameModule.getGameModule().getGameName(),
+        () -> game == null ? null : (game.scenario.code + " " + gameKey(game)).trim(), () -> game == null ? null : game.scenario.name, I18n::t));
+    { // Recently played (core RecentlyPlayed, v0.262.0): kept in the module's own preferences folder; a new list starts from
+      // the games already in the player's game folder (off the event thread: a big folder takes a moment)
+      ccue.ui.RecentlyPlayed rp = new ccue.ui.RecentlyPlayed(new File(VASSAL.Info.getConfDir(), "ccnue/recently-played.txt"));
+      ScenarioBrowser.recent = rp;
+      if (rp.isNew()) { Thread t = new Thread(() -> rp.seedFrom(AutoLog.base(), "CCN", CCNUEModule::knownCode), "CCN recently played"); t.setDaemon(true); t.start(); }
+    }
     if (!GUEST && !alpha()) {   // tournament schedules (core ccue.tournament; Mark, 30 Dec 2026: "Keep them out of the alpha"): full builds only
       ccnue.ui.Tournaments.init(VERSION, new File(VASSAL.Info.getConfDir(), "ccnue/tournaments").toPath());
       Thread tf = new Thread(ccnue.ui.Tournaments::refresh, "CCN tournaments"); tf.setDaemon(true); tf.start();
@@ -1025,7 +1047,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
     // no saver: nothing in a game writes back to the preferences (Mark, 5 Nov 2026)
     // ---- Manual (#282 stage 3, Mark 13 Nov 2026: "manual options should be on a separate Settings tab"); correction mode
     // is chosen in the game only
-    { String manualTab = I18n.t("ui.prefs.tabManual");
+    { String manualTab = ccue.ui.SettingsTabs.name(ccue.ui.SettingsTabs.Tab.MANUAL, I18n::t);
       for (ViewOptions.Opt o : new ViewOptions.Opt[] { ViewOptions.Opt.CLICK_O_MATIC, ViewOptions.Opt.MANUAL_HINTS, ViewOptions.Opt.MANUAL_HOVER }) boolOpt(gm, manualTab, o, null); }
     // ---- Game Setup
     boolOpt(gm, PREFS_TAB, ViewOptions.Opt.QUICK_START, null);
@@ -2942,6 +2964,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       // Vassal waits for the answer and the send
       try { if (game != null) TestReports.closed(this, logWas); } catch (RuntimeException | LinkageError e) { e.printStackTrace(); }
       game = null; scenarioName = null;   // (Help › Rules: greyed pages enabled again a moment later, below; nothing taken out)
+      ccue.ui.WindowNames.refresh();   // the battle closed: the windows lose its id
       // a game closed (Mark, 8 Nov 2026): its other windows close and the scenario chooser comes back, unless VASSAL is
       // opening another game or log in its place (then a restore or a new game follows at once)
       ccnue.ui.GameWindows.closeAll(panel);
@@ -4230,10 +4253,15 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public void openDiceAudit(String g) { VASSAL.tools.BrowserSupport.openURL(DiceService.auditUrl(g)); }
   @Override public String sideLabel() { String c = currentChoice(); return c == null ? ScenarioBrowser.SOLO : c; }
 
+  /** The game last put on Recently played. */
+  String recentKey;
   boolean reviewKeys;
   void showGame() {
     if (battleNotesAction != null) battleNotesAction.setEnabled(game != null);
     if (game == null) return;
+    ccue.ui.WindowNames.refresh();   // a battle open: the windows carry its id
+    { String k = game.scenario.code + "|" + gameKey(game);   // a game started or opened to play on: Recently played (once per game)
+      if (!replayingLog() && !k.equals(recentKey) && ScenarioBrowser.recent != null) { recentKey = k; ScenarioBrowser.recent.played(game.scenario.code); } }
     // stepping through a log: a full state in it (e.g. after an undo) only updates the game on show; the view stays as it is
     if (panel != null && replayingLog() && holder.isShowing()) { panel.refresh(); return; }
     if (panel == null) { panel = new GamePanel(this); holder.add(panel, "game"); installPointer(); }

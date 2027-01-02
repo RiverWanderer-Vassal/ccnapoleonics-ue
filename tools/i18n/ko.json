@@ -4688,6 +4688,8 @@
  "log.handsUnused": "온라인으로 요청했지만 쓰이지 않은 카드 뽑기 {0}회: 되돌렸거나 너무 일찍 요청했다.",
  "ui.window.menu": "창",
  "ui.window.none": "열린 창 없음",
+ "ui.window.notLogging": "기록하지 않음",
+ "ui.window.replaying": "재생 중",
  "ui.askNb.menu": "AI에게 질문",
  "ui.askNb.rules": "규칙에 대해 질문…",
  "ui.askNb.module": "이 모듈 사용법에 대해 질문…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0}은(는) 명령을 유지합니다: {1}",
   "ui.order.rulesKeep": "규칙상 이 명령은 유지됩니다.",
   "ui.order.cannot": "{0}에게 지금 명령할 수 없습니다: {1}",
-  "ui.order.notThisCard": "이 카드로는 명령할 수 없습니다."
+  "ui.order.notThisCard": "이 카드로는 명령할 수 없습니다.",
+  "ui.recent.group": "최근 플레이",
+  "ui.recent.none": "아직 플레이한 시나리오가 없습니다",
+  "ui.recent.today": "오늘",
+  "ui.recent.yesterday": "어제",
+  "ui.recent.daysAgo": "{0}일 전"
 }

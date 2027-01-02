@@ -4688,6 +4688,8 @@
  "log.handsUnused": "{0} korttræk var bedt om online og ikke brugt: fortrudt eller bedt om for tidligt.",
  "ui.window.menu": "Vindue",
  "ui.window.none": "Ingen åbne vinduer",
+ "ui.window.notLogging": "logger ikke",
+ "ui.window.replaying": "genafspiller",
  "ui.askNb.menu": "Spørg AI",
  "ui.askNb.rules": "Spørg om reglerne…",
  "ui.askNb.module": "Spørg om brugen af dette modul…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} beholder sin ordre: {1}",
   "ui.order.rulesKeep": "Reglerne fastholder denne ordre.",
   "ui.order.cannot": "{0} kan ikke få ordre nu: {1}",
-  "ui.order.notThisCard": "dette kort giver den ikke ordre."
+  "ui.order.notThisCard": "dette kort giver den ikke ordre.",
+  "ui.recent.group": "Spillet for nylig",
+  "ui.recent.none": "Ingen scenarier spillet endnu",
+  "ui.recent.today": "i dag",
+  "ui.recent.yesterday": "i går",
+  "ui.recent.daysAgo": "for {0} dage siden"
 }
