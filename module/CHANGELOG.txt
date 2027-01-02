@@ -1,4 +1,5 @@
 Next build - Offer a battle to v4 players
+* Scenario browser: Alentejo (War of the Oranges), Portuguese v Spanish, now names the Spanish as the historical winner, not the French.
 * Fixed (Bubierca, new games): when a Spanish unit ends its move on its own baseline row and is evacuated, the battle step no longer offers it; with nothing left to battle, the turn ends by itself instead of waiting for Finish.
 * Turn-based games: player names, invitations and the game list now come from the shared core (no change to what you see).
 * Back takes back a Command card play (the card returns to your hand) when Touch move is off, as long as the play drew no card and, with hidden hands, nobody has seen it yet; checked in every Base, Epic, Grand Battle and Tactician opening. Core v0.234.0.
