@@ -138,6 +138,7 @@ ccnue.engine.BbAskCheck
 ccnue.ui.BoxesCheck
 ccnue.vassal.BotFreshDiceTest
 ccnue.vassal.BoxesTesterCheck
+ccnue.ui.BrowserFrameCheck
 ccnue.ui.BrowserGapCheck /tmp/ccn-tests/browser-gap art B001
 ccnue.ui.CfrClickCheck
 ccnue.vassal.ClaimRetryCheck
