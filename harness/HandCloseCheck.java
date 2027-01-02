@@ -47,6 +47,11 @@ public final class HandCloseCheck {
     ui(() -> { p.handWin.win.dispatchEvent(new WindowEvent(p.handWin.win, WindowEvent.WINDOW_CLOSING)); }); Thread.sleep(500);
     ui(() -> p.refresh()); Thread.sleep(800);
     check("a card to play: " + (needs ? "it opens once" : "no card needed, stays closed"), p.handWin.isOpen() == needs);
+    // closed by the player, then a prompt needs a card: core opens it again by itself, with its cards (#225: an error, no window)
+    if (p.handWin.isOpen()) { ui(() -> p.handWin.win.dispatchEvent(new WindowEvent(p.handWin.win, WindowEvent.WINDOW_CLOSING))); Thread.sleep(500); }
+    Throwable[] err = { null }; ui(() -> Thread.currentThread().setUncaughtExceptionHandler((t, e) -> err[0] = e));
+    ui(() -> { p.handWin.core().cardNeeded(false); p.handWin.core().cardNeeded(true); }); Thread.sleep(800);
+    check("a prompt that needs a card opens it again" + (err[0] == null ? "" : ": " + err[0]), err[0] == null && p.handWin.isOpen() && p.handWin.bar != null && p.handWin.bar.isShowing());
     ui(() -> f[0].dispose());
     System.out.println(fails == 0 ? "ALL OK" : fails + " FAILED");
     System.exit(fails == 0 ? 0 : 1);

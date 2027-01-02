@@ -161,6 +161,7 @@ ccnue.ui.FsNotOfferedCheck | may-skip: the feature is "skip those pauses", so it
 ccnue.ui.GameCommentsCheck
 ccnue.vassal.GameFlowCheck
 ccnue.ui.HandCloseCheck
+ccnue.ui.CardRingTiltCheck
 ccnue.ui.HandDockCheck
 ccnue.ui.HandStripCheck
 ccnue.ui.HandWindowDefaultCheck | wm

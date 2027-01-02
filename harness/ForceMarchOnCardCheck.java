@@ -23,6 +23,7 @@ public final class ForceMarchOnCardCheck {
   static void check(boolean ok, String what) { checks++; if (!ok) fails++; System.out.println((ok ? "ok   " : "FAIL ") + what); }
 
   public static void main(String[] a) throws Exception {
+    java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows").putBoolean("hand.detached", false);   // the docked hand (the window is the default since core v0.248.0)
     SwingUtilities.invokeAndWait(() -> { try { Standalone.setArt(System.getProperty("ccnue.art", "art")); run(); } catch (Exception e) { e.printStackTrace(); fails++; } });
     System.out.println(fails == 0 ? "ALL OK (" + checks + " checks)" : fails + " FAILED of " + checks);
     System.exit(fails == 0 ? 0 : 1);
@@ -93,6 +94,22 @@ public final class ForceMarchOnCardCheck {
       all &= labels.contains(lb);
     }
     check(all, at + ": the prompt's buttons read " + labels);
+    // pointed at, the infantry's hexes are lit; the button pressed, they are not (#229: they stayed lit)
+    JButton go = button(q.s.panel, ccnue.ui.I18n.t("ui.panel.sectionCount", ccnue.ui.I18n.t("ui.panel.section." + pick.name()), want[pick.ordinal()]));
+    if (go == null) { check(false, at + ": the prompt's button for " + pick); return; }
+    go.dispatchEvent(new java.awt.event.MouseEvent(go, java.awt.event.MouseEvent.MOUSE_ENTERED, 0, 0, 5, 5, 0, false));
+    BoardCanvas bd = q.s.panel.board;
+    check(bd.marchShown() && bd.marchLit.size() > 0, at + ": " + bd.marchLit.size() + " hexes lit while pointed at");
+    go.doClick(0); SectionOnCardCheck.flush(); q.s.panel.refresh(); SectionOnCardCheck.flush();
+    check(y.decision() == null || y.decision().kind != Kind.ORDER_SECTION, at + ": the button answered the section");
+    check(!bd.marchShown(), at + ": no hexes lit once it is pressed");
+  }
+  static JButton button(java.awt.Container c, String label) {
+    for (java.awt.Component k : c.getComponents()) {
+      if (k instanceof JButton && ((JButton) k).getText() != null && ((JButton) k).getText().replaceAll("<[^>]+>", "").trim().equals(label)) return (JButton) k;
+      if (k instanceof java.awt.Container) { JButton b = button((java.awt.Container) k, label); if (b != null) return b; }
+    }
+    return null;
   }
   static void collect(java.awt.Container c, List<String> out) {
     for (java.awt.Component k : c.getComponents()) {

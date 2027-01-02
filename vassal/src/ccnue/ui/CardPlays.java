@@ -13,6 +13,7 @@ import ccnue.engine.Piece;
 import ccnue.engine.Tactician;
 import ccnue.ui.ViewOptions.Opt;
 import ccue.ui.CardLanding;
+import ccue.ui.ProjectingGraphics;
 import java.awt.*;
 import java.awt.geom.*;
 import java.awt.image.BufferedImage;
@@ -69,6 +70,10 @@ final class CardPlays extends CardLanding<Side, CardPlays.Play> {
     return pc != null && !pc.gone && pc.hex != null ? bc.centre(pc.hex) : null;
   }
   @Override protected Shape pieceRing(Point2D c) { return bc.hexPath(c, BoardCanvas.R * 0.92); }
+  /** Tilted, the outline and the line to it lie on the board, as the rings of a card being chosen do (#226). */
+  @Override protected Graphics2D onBoardPlane(Graphics2D g) {
+    return bc.tiltRaw != null ? new ProjectingGraphics((Graphics2D) bc.tiltRaw.create(), bc.tilt, ProjectingGraphics.Mode.PLANE) : super.onBoardPlane(g);
+  }
   @Override protected int rolls() { Game g = bc.g(); return g == null ? -1 : g.rolls.size(); }
   @Override protected boolean animate() { return ViewOptions.on(Opt.ANIMATION); }
   @Override protected boolean hints() { return ViewOptions.on(Opt.CARD_HINTS); }
