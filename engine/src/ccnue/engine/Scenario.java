@@ -45,6 +45,11 @@ public final class Scenario {
   public final EnumMap<Side, Nation> sideNation = new EnumMap<>(Side.class);
   public final EnumMap<Side, Integer> cards = new EnumMap<>(Side.class);
   public final EnumMap<Side, String> commander = new EnumMap<>(Side.class);
+  /** side: … relieved=N:Name: at the end of the side's Nth turn another commander in chief takes over, in name and
+   *  portrait only (GG07: Victor holds the line until Napoleon arrives; Mark, 2 Jan 2027). {N, name}; see {@link Game#commander}. */
+  public final EnumMap<Side, String[]> relieved = new EnumMap<>(Side.class);
+  /** A side's commanders in chief in order, for the notes and the search ("Victor, Napoleon Bonaparte"), or null. */
+  public String commanders(Side sd) { String c = commander.get(sd); String[] r = relieved.get(sd); return r == null ? c : c + ", " + r[1]; }
   /** Commander-in-chief portrait image per side (from Source Files/Leaders, e.g. ldr_FRA_Delaborde.png). */
   public final EnumMap<Side, String> portrait = new EnumMap<>(Side.class);
   /** Optional historical (Wikimedia, public domain) portrait per side. */
@@ -927,6 +932,7 @@ public final class Scenario {
             if (w[i].startsWith("cards=")) s.cards.put(sd, Integer.parseInt(w[i].substring(6)));
             else if (w[i].equals("first")) s.first = sd;
             else if (w[i].startsWith("commander=")) s.commander.put(sd, w[i].substring(10).replace('_', ' '));
+            else if (w[i].startsWith("relieved=")) { String[] r = w[i].substring(9).split(":", 2); s.relieved.put(sd, new String[] { r[0], r[1].replace('_', ' ') }); }
             else if (w[i].startsWith("portrait=")) s.portrait.put(sd, w[i].substring(9));
             else if (w[i].startsWith("historical=")) s.historical.put(sd, w[i].substring(11));
             else if (w[i].startsWith("deal=")) s.deal.put(sd, Integer.parseInt(w[i].substring(5)));

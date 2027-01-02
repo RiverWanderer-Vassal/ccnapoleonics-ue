@@ -870,6 +870,12 @@ public final class Game {
   public Map<String, Object> inspiredStats() { return Inspired.stats(this); }
   /** EPIC: the Courier Rack (face up) and this turn's cards (hand card first), or null. */
   public int turnNumber() { return turn; }
+  /** The side's commander in chief now (one may take over part-way: {@link Scenario#relieved}), or null. */
+  public String commander(Side s) {
+    String[] r = scenario.relieved.get(s);
+    int done = active == s ? (turn - 1) / 2 : turn / 2;   // the turns this side has ended
+    return r != null && !history.isEmpty() && done >= Integer.parseInt(r[0]) ? r[1] : scenario.commander.get(s);
+  }
   public List<Card> rack() { return Collections.unmodifiableList(rack); }
   /** The Courier Rack's slots (EPIC: five), 0 when the format has no rack: the panel shows empty slots too (Mark, 9 Nov 2026). */
   public int rackSlots() { return Epic.on(this) ? Epic.RACK : 0; }

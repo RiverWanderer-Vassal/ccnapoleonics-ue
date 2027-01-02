@@ -23,7 +23,7 @@ public final class BattleNotes {
     sb.append("<h3>").append(I18n.t("ui.notes.battleNotes")).append("</h3><table cellpadding=4><tr>");
     for (Side s : new Side[] { Side.TOP, Side.BOTTOM }) {
       sb.append("<td valign=top width=50%><b>").append(I18n.t("ui.notes.army", I18n.side(g, s))).append("</b><br>");
-      String cmd = sc.commander.get(s); if (cmd != null) sb.append("• ").append(I18n.t("ui.notes.commander", esc(cmd))).append("<br>");
+      String cmd = sc.commanders(s); if (cmd != null) sb.append("• ").append(I18n.t("ui.notes.commander", esc(cmd))).append("<br>");
       sb.append("• ").append(I18n.t("ui.notes.cards", sc.cards.get(s))).append("<br>");
       int tc = sc.tactician.getOrDefault(s, 0);   // Tactician cards dealt (GMT deck)
       if (tc > 0) sb.append("• ").append(I18n.t(g.gmtDeck() ? "ui.notes.tactician" : "ui.notes.tacticianGmt", tc)).append("<br>");
