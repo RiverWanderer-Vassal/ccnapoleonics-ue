@@ -1725,6 +1725,7 @@
  "ui.browser.variants": "Variants (Community):",
  "ui.browser.by.boxDesigner": "Game box / designer",
  "ui.browser.historicalWinner": "Historical winner: {0}",
+ "ui.browser.historicalDrawn": "Historical result: drawn",
  "ui.browser.ccnStats": "commandsandcolors.net: {0|one:# game|other:# games} played; {1} won {2}%, {3} {4}%.",
  "ui.browser.avgVp": "Average Victory Banners per game: {0} {1}, {2} {3}.",
  "ui.aid.ifMoved": "if moved",

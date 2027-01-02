@@ -2672,7 +2672,7 @@ public final class ScenarioBrowser extends JPanel {
     String[] c = s.catalogue();
     factLines = 1 + (c == null ? 0 : (c[16].isEmpty() ? 0 : 1) + (parse(c[3]) > 0 ? (c[6].isEmpty() ? 2 : 3) : 0));
     if (c != null) {
-      if (!c[16].isEmpty()) sb.append(I18n.t("ui.browser.historicalWinner", c[16])).append("<br>");
+      if (!c[16].isEmpty()) sb.append("Drawn".equals(c[16]) ? I18n.t("ui.browser.historicalDrawn") : I18n.t("ui.browser.historicalWinner", c[16])).append("<br>");
       int games = parse(c[3]);
       if (games > 0) sb.append("<font color='#5a4a2a'>").append(I18n.t("ui.browser.ccnStats", games, army(s, Side.TOP), c[4], army(s, Side.BOTTOM), c[5]))
           .append(c[6].isEmpty() ? "" : "<br>" + I18n.t("ui.browser.avgVp", army(s, Side.TOP), c[6], army(s, Side.BOTTOM), c[7]))

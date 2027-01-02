@@ -1725,6 +1725,7 @@
  "ui.browser.variants": "Warianty (Community):",
  "ui.browser.by.boxDesigner": "Pudełko gry / autor",
  "ui.browser.historicalWinner": "Zwycięzca historyczny: {0}",
+ "ui.browser.historicalDrawn": "Wynik historyczny: remis",
  "ui.browser.ccnStats": "commandsandcolors.net: rozegrano {0|one:# partię|few:# partie|many:# partii|other:# partii}; {1} wygrywa {2}%, {3} {4}%.",
  "ui.browser.avgVp": "Średnio Sztandarów Zwycięstwa na partię: {0} {1}, {2} {3}.",
  "ui.aid.ifMoved": "po ruchu",

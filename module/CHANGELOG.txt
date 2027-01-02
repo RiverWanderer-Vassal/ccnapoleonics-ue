@@ -7,6 +7,7 @@ Next build - Offer a battle to v4 players
 * Marengo, new games: the brook's two hexes at the western edge are now the Fontanone, which units can cross, and not the impassable Bormida; the battle log calls the whole brook the Fontanone. Games begun earlier play as they did.
 * Fixed: the dice in games against Bernabotte. Every roll set off by one of its steps (its battles and battles back, its Leader checks, and your melees rolled as it answered) came out in the same order each time. Each roll is now made afresh as the step is played. Games between two people were never affected.
 * Scenario browser: Alentejo (War of the Oranges), Portuguese v Spanish, now names the Spanish as the historical winner, not the French.
+* Scenario browser: historical winners reviewed in every battle: 26 corrected and 94 that showed none filled in. A battle nobody clearly won now says "Historical result: drawn".
 * Fixed (Bubierca, new games): when a Spanish unit ends its move on its own baseline row and is evacuated, the battle step no longer offers it; with nothing left to battle, the turn ends by itself instead of waiting for Finish.
 * Turn-based games: player names, invitations and the game list now come from the shared core (no change to what you see).
 * Back takes back a Command card play (the card returns to your hand) when Touch move is off, as long as the play drew no card and, with hidden hands, nobody has seen it yet; checked in every Base, Epic, Grand Battle and Tactician opening. Core v0.234.0.
