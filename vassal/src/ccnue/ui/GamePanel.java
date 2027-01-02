@@ -3640,6 +3640,7 @@ public final class GamePanel extends JPanel {
         @Override public Window owner() { return SwingUtilities.getWindowAncestor(GamePanel.this); }
         @Override public JComponent game() { return GamePanel.this; }
         @Override public JComponent content() {
+          if (bar == null) bar = new HandBar(role);   // core opens the window itself when a prompt needs a card (HandWin.cardNeeded): closing it dropped the bar (#225)
           JPanel content = new JPanel(new BorderLayout());
           if (!extras) content.add(v5HandBar(), BorderLayout.NORTH);   // CCN 5.2: v5.1's hand toolbar
           content.add(bar, BorderLayout.CENTER);
