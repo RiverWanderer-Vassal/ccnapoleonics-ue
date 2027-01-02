@@ -4938,5 +4938,12 @@
  "ui.aidview.in": "Zoom in",
  "ui.aidview.whole": "Whole sheet",
  "ui.aidview.width": "Full width",
- "ui.aidview.hint": "Wheel to zoom at the pointer, drag to move, double-click for the whole sheet."
+ "ui.aidview.hint": "Wheel to zoom at the pointer, drag to move, double-click for the whole sheet.",
+ "ui.order.takeBackHint": "Click: take back this order",
+ "ui.order.hintKeeps": "Keeps its order: {0}",
+ "ui.order.takenBack": "Order taken back from {0}.",
+ "ui.order.keeps": "{0} keeps its order: {1}",
+ "ui.order.rulesKeep": "The rules keep this order.",
+ "ui.order.cannot": "{0} can't be ordered now: {1}",
+ "ui.order.notThisCard": "this card does not order it."
 }

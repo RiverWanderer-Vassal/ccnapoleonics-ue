@@ -4938,5 +4938,12 @@
  "ui.aidview.in": "Inzoomen",
  "ui.aidview.whole": "Heel blad",
  "ui.aidview.width": "Volle breedte",
- "ui.aidview.hint": "Scrollwiel zoomt bij de aanwijzer, slepen verschuift, dubbelklik toont het hele blad."
+ "ui.aidview.hint": "Scrollwiel zoomt bij de aanwijzer, slepen verschuift, dubbelklik toont het hele blad.",
+ "ui.order.takeBackHint": "Klik: dit bevel terugnemen",
+ "ui.order.hintKeeps": "Houdt zijn bevel: {0}",
+ "ui.order.takenBack": "Bevel teruggenomen van {0}.",
+ "ui.order.keeps": "{0} houdt zijn bevel: {1}",
+ "ui.order.rulesKeep": "De regels houden dit bevel vast.",
+ "ui.order.cannot": "{0} kan nu geen bevel krijgen: {1}",
+ "ui.order.notThisCard": "deze kaart geeft het geen bevel."
 }

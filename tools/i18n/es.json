@@ -4938,5 +4938,12 @@
  "ui.aidview.in": "Acercar",
  "ui.aidview.whole": "Hoja completa",
  "ui.aidview.width": "Ancho completo",
- "ui.aidview.hint": "Rueda para ampliar bajo el puntero, arrastrar para mover, doble clic para ver la hoja completa."
+ "ui.aidview.hint": "Rueda para ampliar bajo el puntero, arrastrar para mover, doble clic para ver la hoja completa.",
+ "ui.order.takeBackHint": "Clic: retirar esta orden",
+ "ui.order.hintKeeps": "Mantiene su orden: {0}",
+ "ui.order.takenBack": "Orden retirada de {0}.",
+ "ui.order.keeps": "{0} mantiene su orden: {1}",
+ "ui.order.rulesKeep": "Las reglas mantienen esta orden.",
+ "ui.order.cannot": "{0} no puede recibir orden ahora: {1}",
+ "ui.order.notThisCard": "esta carta no le da orden."
 }

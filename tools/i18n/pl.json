@@ -4938,5 +4938,12 @@
  "ui.aidview.in": "Powiększ",
  "ui.aidview.whole": "Cały arkusz",
  "ui.aidview.width": "Pełna szerokość",
- "ui.aidview.hint": "Kółko powiększa pod wskaźnikiem, przeciągnij, aby przesunąć, dwuklik pokazuje cały arkusz."
+ "ui.aidview.hint": "Kółko powiększa pod wskaźnikiem, przeciągnij, aby przesunąć, dwuklik pokazuje cały arkusz.",
+ "ui.order.takeBackHint": "Kliknij: cofnij ten rozkaz",
+ "ui.order.hintKeeps": "Zachowuje rozkaz: {0}",
+ "ui.order.takenBack": "Cofnięto rozkaz dla {0}.",
+ "ui.order.keeps": "{0} zachowuje rozkaz: {1}",
+ "ui.order.rulesKeep": "Zasady utrzymują ten rozkaz.",
+ "ui.order.cannot": "{0} nie może teraz otrzymać rozkazu: {1}",
+ "ui.order.notThisCard": "ta karta nie daje mu rozkazu."
 }

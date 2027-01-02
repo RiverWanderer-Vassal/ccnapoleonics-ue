@@ -4938,5 +4938,12 @@
  "ui.aidview.in": "확대",
  "ui.aidview.whole": "시트 전체",
  "ui.aidview.width": "너비에 맞춤",
- "ui.aidview.hint": "휠로 포인터 위치에서 확대/축소, 드래그로 이동, 더블클릭으로 시트 전체 보기."
+ "ui.aidview.hint": "휠로 포인터 위치에서 확대/축소, 드래그로 이동, 더블클릭으로 시트 전체 보기.",
+ "ui.order.takeBackHint": "클릭: 이 명령 취소",
+ "ui.order.hintKeeps": "명령 유지: {0}",
+ "ui.order.takenBack": "{0}의 명령을 취소했습니다.",
+ "ui.order.keeps": "{0}은(는) 명령을 유지합니다: {1}",
+ "ui.order.rulesKeep": "규칙상 이 명령은 유지됩니다.",
+ "ui.order.cannot": "{0}에게 지금 명령할 수 없습니다: {1}",
+ "ui.order.notThisCard": "이 카드로는 명령할 수 없습니다."
 }

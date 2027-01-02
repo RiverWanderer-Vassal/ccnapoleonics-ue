@@ -4938,5 +4938,12 @@
  "ui.aidview.in": "Zoom avant",
  "ui.aidview.whole": "Feuille entière",
  "ui.aidview.width": "Pleine largeur",
- "ui.aidview.hint": "Molette pour zoomer sous le pointeur, glisser pour déplacer, double-clic pour la feuille entière."
+ "ui.aidview.hint": "Molette pour zoomer sous le pointeur, glisser pour déplacer, double-clic pour la feuille entière.",
+ "ui.order.takeBackHint": "Clic : reprendre cet ordre",
+ "ui.order.hintKeeps": "Garde son ordre : {0}",
+ "ui.order.takenBack": "Ordre repris à {0}.",
+ "ui.order.keeps": "{0} garde son ordre : {1}",
+ "ui.order.rulesKeep": "Les règles maintiennent cet ordre.",
+ "ui.order.cannot": "{0} ne peut pas recevoir d'ordre maintenant : {1}",
+ "ui.order.notThisCard": "cette carte ne lui donne pas d'ordre."
 }

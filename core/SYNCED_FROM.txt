@@ -1,1 +1,2 @@
 cc-ue-core v0.160.0 (5c809d9): engine/src, ui/src, vassal/src. Do not edit: change core, release it, then run tools/sync-core.sh.
+12 Days alpha line (0.1.523.4): ui/src/ccue/ui/PieceHit.java, OrderedClick.java and DoubleClick.java as at cc-ue-core v0.251.1 (57e18a6), unchanged, for the click fix only.

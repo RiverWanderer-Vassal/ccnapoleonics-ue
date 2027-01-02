@@ -1671,7 +1671,13 @@ public final class BoardCanvas extends JComponent {
   /** The hex a click is for: a die standing on a hex (the Leader check, a target's dice) counts for its own hex before
    *  whatever lies under or behind it (Austerlitz playtest, 26 Nov 2026, [t2.5.71]: "LCC roll not working from 3d mode by
    *  click on the LCC dice icon": tilted, the die stands up above its hex and half of it was read as the hex behind). */
-  Hex clickHex(Point pt) { Hex dh = dieHexAt(pt); return dh != null ? dh : hexAt(pt); }
+  Hex clickHex(Point pt) {
+    Hex dh = dieHexAt(pt); if (dh != null) return dh;
+    // the piece drawn on top there, even where it stands over its hex's edge (core PieceHit; Mark, 2 Jan 2027): the hex it
+    // is drawn on (a tentative move's piece: where it is shown)
+    if (!pieceHit.isEmpty() && !terrainOnly) { int id = pieceHit.at(pt.x, pt.y); Hex ph = id < 0 ? null : pieceHitHex.get(id); if (ph != null) return ph; }
+    return hexAt(pt);
+  }
   /** The hex whose die (as hexDie draws it for the decision now) is under the point, or null. */
   Hex dieHexAt(Point pt) {
     Game gm = g(); Decision d = gm == null ? null : gm.decision();
@@ -1900,7 +1906,13 @@ public final class BoardCanvas extends JComponent {
       if (afterPaint != null) SwingUtilities.invokeLater(afterPaint);
     }
   }
+  /** Which piece a click means: the topmost drawn at that point, recorded at each paint of the pieces (core v0.251.1,
+   *  PieceHit; Mark, 2 Jan 2027). Only the battlefield on screen records: never a film, the browser's preview or a card. */
+  final ccue.ui.PieceHit pieceHit = new ccue.ui.PieceHit(3);
+  /** The transform at the start of paintComponent (click coordinates to painting): null while not painting on screen. */
+  AffineTransform hitBase;
   void paintComponent0(Graphics g0) {
+    hitBase = panel != null && !film && g0 instanceof Graphics2D ? ((Graphics2D) g0).getTransform() : null;
     Graphics2D g = (Graphics2D) g0.create();
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
@@ -3770,6 +3782,10 @@ public final class BoardCanvas extends JComponent {
     noteBox(id, x + ART_CLEAR * sc, y + ART_CLEAR * sc, iw - (ART_CLEAR + ART_RIGHT) * sc, ih - 2 * ART_CLEAR * sc);
   }
   void paintPieces(Graphics2D g0) {
+    HitGraphics.Rec hit = null;
+    if (hitBase != null && !panelPaint && !terrainOnly) {   // each piece recorded as it is painted (core PieceHit)
+      pieceHit.clear(); pieceHitHex.clear(); hit = new HitGraphics.Rec(pieceHit, hitBase); g0 = new HitGraphics(g0, hit);
+    }
     Graphics2D g = g0;
     pieceBoxes.clear();
     if (terrainOnly) return;
@@ -3803,6 +3819,7 @@ public final class BoardCanvas extends JComponent {
         if (h.equals(pendingHex)) { if (pend.isLeader()) l = pend; else { u = pend; if (pendRider != null) l = pendRider; } }
       }
       if (u == null && l == null) continue;
+      if (hit != null) { if (u != null) pieceHitHex.put(u.id, h); if (l != null) pieceHitHex.put(l.id, h); }   // where each is drawn
       Point2D p = centre(h);
       planeBase = tilting() ? g0 : null;
       if (tilting()) {   // tilted: this hex's pieces stand up, placed and sized as the board is where they stand
@@ -3829,7 +3846,7 @@ public final class BoardCanvas extends JComponent {
         p = new Point2D.Double(p.getX(), p.getY() - 12 * lift);
       }
       boolean leaderBehind = u != null && l != null && !figures() && !v4Labels() && !leaderDisc(l);   // blocks: the Leader stands tucked in behind the unit
-      if (leaderBehind) { Composite cu = g.getComposite(); if (pf >= 0 && !leaderToo) g.setComposite(comp0); leaderScale = leaderBlockScale(l, u); leaderOf = u; leaderGround = pf >= 0 && !leaderToo ? stay : p; try { paintLeader(g, l, leaderSpot(pf >= 0 && !leaderToo ? stay : p, u), true, d); } finally { leaderOf = null; } g.setComposite(cu); }
+      if (leaderBehind) { Composite cu = g.getComposite(); if (pf >= 0 && !leaderToo) g.setComposite(comp0); leaderScale = leaderBlockScale(l, u); leaderOf = u; leaderGround = pf >= 0 && !leaderToo ? stay : p; hitAs(hit, gm, l, ccue.ui.PieceHit.Role.LEADER); try { paintLeader(g, l, leaderSpot(pf >= 0 && !leaderToo ? stay : p, u), true, d); } finally { leaderOf = null; hitAs(hit, null, null, null); } g.setComposite(cu); }
       if (moveDust && u != null && mv != null && figures() && (u.arm() == Arm.CAVALRY || u.type.code.equals("HA") || u.type.is(Trait.ROCKET))) {
         // figures (Mark, 3 Nov 2026): a little dust under cavalry, horse artillery and rocket batteries on the move
         long t = Clock.now();
@@ -3847,17 +3864,18 @@ public final class BoardCanvas extends JComponent {
       }
       // figures (Mark, 17 Nov 2026): "leader should always be a layer directly beneath a unit"
       boolean leaderUnder = u != null && l != null && figures();
-      if (leaderUnder) paintLeader(g, l, leaderSpot(p, u), true, d);
+      if (leaderUnder) { hitAs(hit, gm, l, ccue.ui.PieceHit.Role.LEADER); try { paintLeader(g, l, leaderSpot(p, u), true, d); } finally { hitAs(hit, null, null, null); } }
       if (u != null) {
         Point2D pu = p;
         for (CombatAnim a : anims) if (a.shooterId == u.id) { Point2D o = a.lunge(); pu = new Point2D.Double(p.getX() + o.getX(), p.getY() + o.getY()); }
         unitTop = Double.NaN; v5Bottom = Double.NaN;
         unitWithLeader = leaderBehind;
-        try { paintUnit(g, u, pu, d); } finally { unitWithLeader = false; }
+        hitAs(hit, gm, u, ccue.ui.PieceHit.Role.UNIT);
+        try { paintUnit(g, u, pu, d); } finally { unitWithLeader = false; hitAs(hit, null, null, null); }
       }
       if (pf >= 0 && !leaderToo) { g.setComposite(comp0); p = stay; }
       if (leaderBehind) { paintBehindName(g, l, leaderStoodAt != null ? leaderStoodAt : leaderSpot(p, u)); leaderScale = 0; leaderStoodAt = null; leaderBeside = false; }
-      if (l != null && !leaderBehind && !leaderUnder) paintLeader(g, l, u == null || leaderDisc(l) ? p : leaderSpot(p, u), u != null, d);
+      if (l != null && !leaderBehind && !leaderUnder) { hitAs(hit, gm, l, ccue.ui.PieceHit.Role.LEADER); try { paintLeader(g, l, u == null || leaderDisc(l) ? p : leaderSpot(p, u), u != null, d); } finally { hitAs(hit, null, null, null); } }
       g.setComposite(comp0);
       if (g != g0) { g.dispose(); g = g0; }
     }
@@ -3874,6 +3892,18 @@ public final class BoardCanvas extends JComponent {
       try { paintAttackerFlash(gq); } finally { if (gq != g) gq.dispose(); }
     }
   }
+
+  /** The piece now painted, for the click record: only a piece on the board (never the faint stand-in of one just gone). */
+  static void hitAs(HitGraphics.Rec hit, Game gm, Piece p, ccue.ui.PieceHit.Role role) {
+    if (hit == null) return;
+    if (p == null || gm == null || p.gone || p.hex == null || gm.piece(p.id) != p) { hit.id = -1; return; }
+    hit.id = p.id; hit.role = role;
+  }
+  /** The piece a click at (x, y) (component coordinates) means, by what was drawn there at the last paint: its id, or -1
+   *  (nothing drawn there: the hex decides, the unit first). */
+  int pieceAt(MouseEvent e) { return e == null || e.getComponent() != this || pieceHit.isEmpty() ? -1 : pieceHit.at(e.getX(), e.getY()); }
+  /** The hex each recorded piece was drawn on at the last paint (a tentative move's piece: where it is shown). */
+  final Map<Integer, Hex> pieceHitHex = new HashMap<>();
 
   /** The tentative move: piece and destination, not yet sent. */
   Integer pendingId; Hex pendingHex;
@@ -3984,6 +4014,17 @@ public final class BoardCanvas extends JComponent {
   }
   /** True when a click (board coordinates) lands on the attached Leader's figure rather than the unit. */
   boolean onLeader(Hex h, MouseEvent e) {
+    // the Leader when he is what is drawn on top at the click point (core v0.251.1 PieceHit: every block, figure, label
+    // and Leader recorded as painted, in paint order, flat and tilted; Mark, 2 Jan 2027, "do this by which drawn layer
+    // occurs first (highest) at the click point"); nothing drawn there: the hex, the unit first
+    if (e != null && e.getComponent() == this && !pieceHit.isEmpty()) {
+      Piece ld = g().leaderAt(h);
+      return ld != null && pieceAt(e) == ld.id;
+    }
+    return onLeaderDrawnBox(h, e);
+  }
+  /** Before the first paint: the Leader's place as worked out by view (until 0.1.523.3 the only test). */
+  boolean onLeaderDrawnBox(Hex h, MouseEvent e) {
     Piece u = g().unitAt(h);
     Point2D c = leaderSpot(centre(h), u);
     Point2D bq = toBoardUpright(e.getX(), e.getY(), centre(h)); double x = bq.getX(), y = bq.getY();
@@ -4076,7 +4117,8 @@ public final class BoardCanvas extends JComponent {
     for (String o : d.options) if (GamePanel.bare(o).equals(want)) return true;
     return false;
   }
-  void base(Graphics2D g, Piece p, Point2D c0, double w, double hgt, Decision d) {
+  void base(Graphics2D g, Piece p, Point2D c0, double w, double hgt, Decision d) { HitGraphics.off(g, () -> base0(g, p, c0, w, hgt, d)); }   // not the piece: no click on it (core PieceHit)
+  void base0(Graphics2D g, Piece p, Point2D c0, double w, double hgt, Decision d) {
     boolean figures = figures();
     Arc2D front = new Arc2D.Double(c0.getX() - w / 2, c0.getY() - hgt / 2 + 6, w, hgt, 180, 180, Arc2D.OPEN);
     boolean dflt = panel != null && panel.defaultLeaderCandidates().contains(p.id);   // a Leader that a card's default action could move
@@ -4092,7 +4134,7 @@ public final class BoardCanvas extends JComponent {
     Object[] bat0 = g().battleInProgress();
     if (cand && bat0 != null && p.hex != null && p.hex.equals(bat0[1])) cand = false;   // the target: no white ring (Mark, 9 Nov 2026)
     if (cand && pendingTarget != null && p.hex != null && p.hex.equals(pendingTarget)) cand = false;
-    if (cand && !p.ordered) { g.setColor(new Color(255, 255, 255, 230)); g.setStroke(new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1, new float[] { 8, 5 }, 0)); g.draw(front); }
+    if (cand && (!p.ordered || orderTakeBack.piece() == p.id)) { g.setColor(new Color(255, 255, 255, 230)); g.setStroke(new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1, new float[] { 8, 5 }, 0)); g.draw(front); }
     // the selected unit: marked by its hex outline (paintUnitStates), not here
   }
 
@@ -4156,7 +4198,7 @@ public final class BoardCanvas extends JComponent {
         if (!Double.isNaN(boxH)) fy += (boxH - ih) / 2;
         feet.add(ccue.ui.GroupShadow.foot(fx, fy + ih * 0.48, iw * 0.913));
       }
-      ccue.ui.GroupShadow.paint(g, feet);
+      HitGraphics.off(g, () -> ccue.ui.GroupShadow.paint(g, feet));
     }
     for (double[] o : f) {
       double bx = p.getX() + o[0] * R * spreadX, by = p.getY() + o[1] * R * spreadY;
@@ -4167,7 +4209,7 @@ public final class BoardCanvas extends JComponent {
         double iw = im.getWidth() * sc, ih = im.getHeight() * sc;
         if (!Double.isNaN(boxH)) by += (boxH - ih) / 2;   // a figure's feet where its block's base would be
         if (figures) {   // a very faint edge on the figures already drawn behind (core GroupShadow.Edges, Mark "ok+")
-          if (edges != null) edges.before(g, im, bx - iw / 2, by - ih / 2, iw, ih);
+          if (edges != null) { final double ex = bx - iw / 2, ey = by - ih / 2, ew = iw, eh = ih; HitGraphics.off(g, () -> edges.before(g, im, ex, ey, ew, eh)); }
           drawFigure(g, u, im, bx - iw / 2, by - ih / 2, iw, ih, fk++);   // striding while it moves
           if (edges != null) edges.after(im, bx - iw / 2, by - ih / 2, iw, ih);
         }
@@ -4182,6 +4224,8 @@ public final class BoardCanvas extends JComponent {
     try { paintUnitMarkers(g, u, p); } finally { squareDrawn = false; }
     if (ViewOptions.on(Opt.LABELS) && !figures && labelsShown()) paintV4Label(g, u, p);
     // strength pip (not on the chooser's preview: Mark, 4 Nov 2026); always with Labels (#323)
+    HitGraphics.Rec hr = HitGraphics.of(g); if (hr != null) hr.off++;   // the strength disc is not the piece (core PieceHit)
+    try {
     if ((ViewOptions.on(Opt.STRENGTH) || ViewOptions.on(Opt.LABELS)) && panel != null && labelsShown()) {
     String s = String.valueOf(n);
     if (spaced && !Double.isNaN(frontX)) {   // blocks: at the bottom right of the front block, on its side, clear of the label
@@ -4196,6 +4240,7 @@ public final class BoardCanvas extends JComponent {
     g.setColor(Color.WHITE); drawCentred(g, s, px, py + 5, 0);
     }
     }
+    } finally { if (hr != null) hr.off--; }
   }
   /** The counter a unit in square shows (on the board, and under its label on the hover card): the lead army's square
    *  marker for the whole side (Mark, 5 Nov 2026: the Portuguese have none of their own; British here), numbered by its
@@ -4758,7 +4803,8 @@ public final class BoardCanvas extends JComponent {
     return s;
   }
   /** The block picture's shadow drawn under it: im's top left at (x, y), scale sc (core StandingBlocks). */
-  static void blockShadow(Graphics2D g, BufferedImage im, double x, double y, double sc) {
+  static void blockShadow(Graphics2D g, BufferedImage im, double x, double y, double sc) { HitGraphics.off(g, () -> blockShadow0(g, im, x, y, sc)); }
+  static void blockShadow0(Graphics2D g, BufferedImage im, double x, double y, double sc) {
     GROUND_BLOCKS.spec.shadows = BLOCK_SHADOWS_ON; GROUND_BLOCKS.shadow(g, im, x, y, sc);
   }
   /** While paintPieces draws a hex tilted: the board point its upright graphics stands at; else null. */
@@ -5164,7 +5210,8 @@ public final class BoardCanvas extends JComponent {
    * The name of a Leader tucked in behind its unit (Mark, 3 Nov 2026): from the Leader block's right edge, running on in
    * the open space above the unit's blocks.
    */
-  void paintBehindName(Graphics2D g, Piece l, Point2D p) {
+  void paintBehindName(Graphics2D g, Piece l, Point2D p) { HitGraphics.off(g, () -> paintBehindName0(g, l, p)); }
+  void paintBehindName0(Graphics2D g, Piece l, Point2D p) {
     if (!leaderNamesShown() || genericLeader(l)) return;
     if (v5Pieces() && !Double.isNaN(v5Bottom)) {   // v5.1: under the stack, on its blue label
       Piece u = g().unitAt(l.hex); double dep = v5Face(V5_INF)[2];
@@ -6051,7 +6098,9 @@ public final class BoardCanvas extends JComponent {
     if (u != null) {
       sb.append(MiniAid.unit(gm, shown(u), squares));   // its strength as the board shows it
       if (u.ordered) sb.append("<br><font size=2>").append(I18n.t(staysOrdered(gm, u) ? "ui.board.hover.orderedStays" : "ui.board.hover.ordered")).append(orderedBy(gm, u)).append(u.march ? I18n.t("ui.board.stateMarch") : "").append(u.moved > 0 ? I18n.t("ui.board.stateMoved", u.moved) : "").append(u.battled ? I18n.t("ui.board.stateBattled") : "").append(u.noBattle || u.shortSupplied ? I18n.t("ui.board.stateMayNotBattle") : "").append("</font>");
+      sb.append(orderHint(gm, u));
     } else if (l != null) sb.append("<br>").append(I18n.t("ui.board.hover.leaderAlone", I18n.piece(gm, l))).append(l.ordered ? I18n.t("ui.board.hover.leaderOrdered") + orderedBy(gm, l) : "");
+    if (l != null) sb.append(orderHint(gm, l));
     // the Tactician card(s) the unit or Leader has had this turn: no other card of that side may go on it (#177); a
     // unit's own card in effect is already in its notes (MiniAid)
     for (Piece x : new Piece[] { u, l }) {
@@ -6484,6 +6533,8 @@ public final class BoardCanvas extends JComponent {
     }
   }
   void click(Hex h, MouseEvent e) {
+    // a double-click's second click: no take-back (it ends the ordering; core OrderedClick)
+    if (e != null && e.getClickCount() >= 2 && orderTakeBack.cancel()) repaint();
     Game gm = g(); Decision d = gm.decision();
     if (d == null) return;
     // A double-click's second click never acts on a choice its own first click brought up (Mark, 9 Nov 2026, Ordal Cross:
@@ -6654,7 +6705,7 @@ public final class BoardCanvas extends JComponent {
           // (a click on the unit is the unit's: it does not pass through to the Leader, who is ordered only by a click on
           // his own piece; Mark, 5 Nov 2026)
           if (orderSwap != null || (cands.size() <= 1 && ordersFull(gm, d))) { if (fullOrdersClick(gm, d, cands.isEmpty() ? (leaderClick ? l : u != null ? u : l) : cands.get(0))) return; }
-          if (cands.isEmpty()) return;
+          if (cands.isEmpty()) { whyNotOrdered(gm, d, leaderClick ? l : u != null ? u : l); return; }   // no silent clicks while ordering
           // a click on an ordered unit takes its order back, even with every order given (Rolica playtest, Mark, 13 Nov 2026,
           // [t10.1.217]: "click a second time (not a double click) should UNORDER"; from the first Rolica playtest until then
           // it ended the ordering and picked the unit up: a double-click on it does that)
@@ -6677,6 +6728,7 @@ public final class BoardCanvas extends JComponent {
           }
           // a unit in square is ordered as any other: it leaves its square, if it may, by a click in the movement phase
           // (Mark, 15 Nov 2026: no question while ordering)
+          if (cands.size() == 1 && cands.get(0).ordered) { takeBackClick(gm, cands.get(0)); return; }
           if (cands.size() == 1) { toggleOrder(cands.get(0)); return; }
           JPopupMenu m = new JPopupMenu();
           for (Piece p : cands) {
@@ -7297,6 +7349,65 @@ public final class BoardCanvas extends JComponent {
     for (int id : d.pieces) if (!g.piece(id).ordered) return false;
     return true;
   }
+  /** A take-back waiting for the double-click time (core v0.251.0 OrderedClick.Pending). */
+  final ccue.ui.OrderedClick.Pending orderTakeBack = new ccue.ui.OrderedClick.Pending();
+  /**
+   * A single click on an ordered unit or Leader while orders remain (core v0.251.0, "A click on an ordered piece takes its
+   * order back, visibly"; Mark, 2 Jan 2027, choosing "Take the order back, visibly"; keeps his 13 Nov 2026 rule that a
+   * second click takes the order back). Where the rules keep the order, nothing changes and the prompt line says why;
+   * otherwise its order mark dims at once, and once the double-click time has passed with no second click the order is
+   * taken back, if the game is still at that step with the piece there and ordered, and the prompt line says "Order taken
+   * back from ...". A second click within that time is the double-click (the ordering ends, the order kept).
+   */
+  void takeBackClick(Game gm, Piece p) {
+    String why = staysOrdered(gm, p) ? null : takeBackRefused(gm, p);
+    if (staysOrdered(gm, p) || ccue.ui.OrderedClick.judge(false, why == null) == ccue.ui.OrderedClick.Verdict.REFUSE) {
+      if (panel != null) { panel.focusUnit = p.id; panel.flash(why == null ? I18n.t("ui.panel.lboStays", I18n.piece(gm, p)) : I18n.t("ui.order.keeps", I18n.piece(gm, p), why)); }
+      repaint(); return;
+    }
+    final int pid = p.id, hist = gm.historySize(); final Hex at = p.hex;
+    Runnable go = () -> {
+      repaint();
+      Game ng = g(); Decision nd = ng == null ? null : ng.decision(); Piece q = ng == null ? null : ng.piece(pid);
+      if (ng == null || ng.historySize() != hist || nd == null || nd.kind != Kind.ORDER || q == null || !q.ordered || !Objects.equals(q.hex, at)) return;
+      if (c.stepWaiting() != null || !c.canAct(nd.side)) return;
+      toggleOrder(q);
+      Game after = g(); Piece qa = after == null ? null : after.piece(pid);
+      if (qa != null && !qa.ordered && panel != null) panel.note(I18n.t("ui.order.takenBack", I18n.piece(after, qa)));
+      repaint();
+    };
+    if (isShowing()) { orderTakeBack.start(pid, go); repaint(); } else go.run();   // off the screen (checks): at once
+  }
+  /** Why the rules keep this piece's order now (the engine's own words, tried on a copy), or null when it may be taken back. */
+  String takeBackRefused(Game gm, Piece p) {
+    try {
+      Game t = gm.quickCopy(); if (t == null) return null;   // no copy: the engine itself refuses, if it must, when the wait ends
+      t.apply(new Action(Action.Type.UNORDER, String.valueOf(p.id)));
+      return t.piece(p.id).ordered ? I18n.t("ui.order.rulesKeep") : null;
+    } catch (IllegalArgumentException ex) { return I18n.err(gm, ex); }
+    catch (RuntimeException ex) { return null; }
+  }
+  /** The hover card's line over an ordered piece while orders are still to give: "Click: take back this order", or why
+   *  the rules keep it; nothing once every order is given (core v0.251.1, step 5; the same words as Napoleonics' own). */
+  String orderHint(Game gm, Piece p) {
+    Decision d = gm == null ? null : gm.decision();
+    if (p == null || !p.ordered || d == null || d.kind != Kind.ORDER || c == null || !c.canAct(d.side) || p.side != d.side || ordersFull(gm, d) || staysOrdered(gm, p)) return "";
+    String why = takeBackRefused(gm, p);
+    return "<br><font size=2><i>" + (why == null ? I18n.t("ui.order.takeBackHint") : I18n.t("ui.order.hintKeeps", why)) + "</i></font>";
+  }
+  /** A click on one of the player's own pieces that the ordering cannot take: say why, never a silent click (core v0.251.0,
+   *  step 4). */
+  void whyNotOrdered(Game gm, Decision d, Piece p) {
+    if (p == null || panel == null || d == null || p.side != d.side || c == null || !c.canAct(d.side) || !c.canActPiece(p)) return;
+    String why;
+    try {
+      Game t = gm.quickCopy(); if (t == null) return;
+      t.apply(new Action(Action.Type.ORDER, String.valueOf(p.id)));
+      why = I18n.t("ui.order.notThisCard");
+    } catch (IllegalArgumentException ex) { why = I18n.err(gm, ex); }
+    catch (RuntimeException ex) { return; }
+    panel.flash(I18n.t("ui.order.cannot", I18n.piece(gm, p), why));
+  }
   void toggleOrder(Piece p) {
     if (staysOrdered(g(), p)) return;   // never an UNORDER for a piece the engine keeps ordered (FIX_1111C)
     if (p.ordered) unorderClick = new long[] { p.id, g().historySize(), Clock.now() };
@@ -7572,6 +7683,7 @@ public final class BoardCanvas extends JComponent {
     g.drawLine(x, y + s / 8, x + s, y + s * 7 / 8); g.drawLine(x + s, y + s / 8, x, y + s * 7 / 8);
   }
   void act(Action a) {
+    orderTakeBack.cancel();   // any other action first ends a take-back still waiting (core OrderedClick.Pending)
     if (a.type != Action.Type.SETTING && c.stepWaiting() != null) return;   // the last step is still being answered
     // the attacker passing the last choice before the roll: that is the click that rolls, so the die goes now
     Decision d0 = g() == null ? null : g().decision(); Object[] ip = g() == null ? null : g().battleInProgress();

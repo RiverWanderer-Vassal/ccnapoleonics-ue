@@ -4938,5 +4938,12 @@
  "ui.aidview.in": "放大",
  "ui.aidview.whole": "整张",
  "ui.aidview.width": "全宽",
- "ui.aidview.hint": "滚轮在指针处缩放，拖动移动，双击显示整张。"
+ "ui.aidview.hint": "滚轮在指针处缩放，拖动移动，双击显示整张。",
+ "ui.order.takeBackHint": "点击：收回此命令",
+ "ui.order.hintKeeps": "保留命令：{0}",
+ "ui.order.takenBack": "已收回 {0} 的命令。",
+ "ui.order.keeps": "{0} 保留命令：{1}",
+ "ui.order.rulesKeep": "规则保留此命令。",
+ "ui.order.cannot": "现在无法命令 {0}：{1}",
+ "ui.order.notThisCard": "此卡不能命令它。"
 }

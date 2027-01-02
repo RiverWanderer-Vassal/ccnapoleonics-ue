@@ -4938,5 +4938,12 @@
  "ui.aidview.in": "Vergrößern",
  "ui.aidview.whole": "Ganzes Blatt",
  "ui.aidview.width": "Volle Breite",
- "ui.aidview.hint": "Mausrad zoomt am Zeiger, Ziehen verschiebt, Doppelklick zeigt das ganze Blatt."
+ "ui.aidview.hint": "Mausrad zoomt am Zeiger, Ziehen verschiebt, Doppelklick zeigt das ganze Blatt.",
+ "ui.order.takeBackHint": "Klick: diesen Befehl zurücknehmen",
+ "ui.order.hintKeeps": "Behält seinen Befehl: {0}",
+ "ui.order.takenBack": "Befehl zurückgenommen von {0}.",
+ "ui.order.keeps": "{0} behält seinen Befehl: {1}",
+ "ui.order.rulesKeep": "Die Regeln halten diesen Befehl fest.",
+ "ui.order.cannot": "{0} kann jetzt keinen Befehl erhalten: {1}",
+ "ui.order.notThisCard": "diese Karte befiehlt sie nicht."
 }

@@ -4938,5 +4938,12 @@
  "ui.aidview.in": "拡大",
  "ui.aidview.whole": "シート全体",
  "ui.aidview.width": "幅に合わせる",
- "ui.aidview.hint": "ホイールでポインター位置を拡大縮小、ドラッグで移動、ダブルクリックでシート全体を表示。"
+ "ui.aidview.hint": "ホイールでポインター位置を拡大縮小、ドラッグで移動、ダブルクリックでシート全体を表示。",
+ "ui.order.takeBackHint": "クリック: この命令を取り消す",
+ "ui.order.hintKeeps": "命令を保持: {0}",
+ "ui.order.takenBack": "{0} の命令を取り消しました。",
+ "ui.order.keeps": "{0} は命令を保持します: {1}",
+ "ui.order.rulesKeep": "ルールによりこの命令は保持されます。",
+ "ui.order.cannot": "{0} には今は命令できません: {1}",
+ "ui.order.notThisCard": "このカードでは命令できません。"
 }
