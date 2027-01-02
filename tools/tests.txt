@@ -160,6 +160,7 @@ ccnue.vassal.GameFlowCheck
 ccnue.ui.HandCloseCheck
 ccnue.ui.HandDockCheck
 ccnue.ui.HandStripCheck
+ccnue.ui.HandWindowDefaultCheck | wm
 ccnue.ui.HandWindowFitCheck
 ccnue.ui.IflScreenCheck
 ccnue.ui.LastTurnDiceCheck

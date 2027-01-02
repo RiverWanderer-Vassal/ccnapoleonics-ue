@@ -222,7 +222,32 @@ public final class GamePanel extends JPanel {
   }
   static boolean frenchSide(Game g, Side s) { for (Piece p : g.pieces()) if (p.side == s && !p.isLeader()) return p.nation == Nation.FRENCH; return false; }
   /** A hand is in a window of its own. */
-  boolean handAway() { return (handWin.coreWin() && handWin.core != null ? handWin.core.away() : handWin.isOpen()) || (v4HandsOn() && handWin2.isOpen()); }   // core: also while the player has closed it (Mark, 1 Jan 2027, 11:12: "do not re-dock the hand when closing it")
+  /** The hand's window is wanted: a game on and this player's hand dealt (Mark, 2 Jan 2027: "the hand window should only be
+   *  activated and appear once the game starts and cards are dealt, or when some special rule requires it"). Closed through
+   *  the browser, set-up and choosing sides. */
+  boolean handDealt(Game g) {
+    if (g == null) return false;
+    for (Side s : Side.values()) if (c.canAct(s) && (!g.hand(s).isEmpty() || (g.gmtDeck() && !g.tacticianHand(s).isEmpty()))) return true;
+    return false;
+  }
+  /** The Command hand size the hand window is sized for: the cards in hand plus one played this turn (Game.handShown). */
+  static int winHandSize(Game g, Side s) { return g == null || s == null ? 0 : g.handShown(s); }
+  /** The player's own pieces on the screen (their hexes), for where the hand window first opens (core HandWin.bestPlace),
+   *  with the board turned the way it is shown for that side (their own edge at the bottom). */
+  java.util.List<Rectangle> ownPieceRects(Game g, Side s) {
+    java.util.List<Rectangle> out = new ArrayList<>();
+    Point o = board.getLocationOnScreen();
+    for (Piece p : g.pieces()) {
+      if (p.gone || p.hex == null || p.side != s) continue;
+      java.awt.geom.Point2D b = board.centre(p.hex);
+      if (board.flipped != (s == Side.TOP)) b = board.mirror(b);   // where it will be once the board turns for that side (hot seat turns it just after the deal; Medieval, 2 Jan 2027)
+      java.awt.geom.Point2D sc = board.toScreen(b.getX(), b.getY());
+      double r = BoardCanvas.R * board.scaleAt(b);
+      out.add(new Rectangle((int) (o.x + sc.getX() - r), (int) (o.y + sc.getY() - r), (int) (2 * r), (int) (2 * r)));
+    }
+    return out;
+  }
+  boolean handAway() { return (handWin.coreWin() ? handWin.core().out(ccue.ui.HandWin.DEFAULT_OUT) : handWin.isOpen()) || (v4HandsOn() && handWin2.isOpen()); }   // core: also while the player has closed it (Mark, 1 Jan 2027, 11:12: "do not re-dock the hand when closing it")
   /** Where a dragged hand window would dock (GamePanel coordinates) and the layout it would take, or null. */
   Rectangle dockHint; String dockMode;
   @Override protected void paintChildren(Graphics g0) {
@@ -304,7 +329,7 @@ public final class GamePanel extends JPanel {
     if (band.isVisible() != bandOn) { band.setVisible(bandOn); revalidate(); }
     if (bandOn) band.doLayout();
     if (v4HandsOn()) { handWin.sync(c.game() != null && mayShowHand(Side.TOP)); handWin2.sync(c.game() != null && mayShowHand(Side.BOTTOM)); }   // v4: each side's own window, for a hand this player holds
-    else { handWin.sync(c.game() != null); handWin2.close(); }
+    else { handWin.sync(handDealt(c.game())); handWin2.close(); }   // the window only once the cards are dealt (Mark, 2 Jan 2027)
     rackWin.sync(handBand() && c.game() != null && c.game().rackSlots() > 0);   // the hand's window in every layout (Mark, 10 Nov 2026)
     // the column stays for the Courier Rack when the hand is in its window
     // v4's hand windows: the hand never in the column, as in v4 (Mark, Vimeiro c5d88b [t5.5.124]: "v4 mode uses the
@@ -725,7 +750,7 @@ public final class GamePanel extends JPanel {
       ButtonGroup hg = new ButtonGroup();
       for (String mode : ViewOptions.HAND_LAYOUTS) {
         JRadioButtonMenuItem it = new JRadioButtonMenuItem(I18n.t("ui.handLayout." + mode), mode.equals(ViewOptions.handLayout()));
-        it.addActionListener(ev -> ViewOptions.setHandLayout(mode)); hg.add(it); hl.add(it);
+        it.addActionListener(ev -> { if (handWin.coreWin() && handWin.core().out(ccue.ui.HandWin.DEFAULT_OUT)) handWin.dock(mode); else ViewOptions.setHandLayout(mode); }); hg.add(it); hl.add(it);   // a docked layout picked: the hand docks there (the window is the default now)
       }
       m.add(hl);
       for (JMenu gm : groups.values()) {   // (no divider left at a menu's end)
@@ -1896,7 +1921,7 @@ public final class GamePanel extends JPanel {
   public void windowLayoutRestored() {
     for (CardWindow w : new CardWindow[] { handWin, handWin2, rackWin }) {
       java.util.prefs.Preferences p = w.prefs();
-      boolean d = p.getBoolean(w.key + ".detached", !extras && w.role == 5);
+      boolean d = p.getBoolean(w.key + ".detached", w.role == 5 && (!extras || w.coreWin()));
       if (w.isOpen() && !d) w.close();
       else if (w.isOpen()) {
         boolean v4 = w.bar != null && w.bar.fixed != null;
@@ -3644,6 +3669,12 @@ public final class GamePanel extends JPanel {
         }
         @Override public Point firstPlace() { Point at = band.isShowing() ? band.getLocationOnScreen() : new Point(80, 80); return new Point(at.x + 20, at.y + BAND_H + 40); }
         @Override public Dimension firstSize() { return new Dimension(720, 170); }
+        // sized just right for the hand (core v0.248.0; Mark, 2 Jan 2027): the Command size, not the count of the moment
+        @Override public int handSize() { Game g = c.game(); return g == null || bar == null || !extras ? 0 : Math.max(1, winHandSize(g, bar.handSide())); }
+        @Override public int otherRows() { Game g = c.game(); return g == null || bar == null || !extras ? 0 : bar.winOtherRows; }
+        @Override public JComponent board() { return board; }
+        @Override public Dimension cardShape() { return new Dimension(HandBar.CW0, HandBar.CH0); }
+        @Override public java.util.List<Rectangle> ownPieces() { Game g = c.game(); return g == null || bar == null || !board.isShowing() ? java.util.Collections.<Rectangle>emptyList() : ownPieceRects(g, bar.handSide()); }
       });
       return core;
     }
@@ -3976,7 +4007,7 @@ public final class GamePanel extends JPanel {
       // CCN 5.2: the hand in its own window to begin with, as v5's hands (Mark, 20 Nov 2026)
       if (coreWin()) {
         if (core != null) { Game g = c.game(); core.cardNeeded(g != null && g.phase() == Game.Phase.CARD && c.canAct(g.active()) && !c.replayingLog()); if (core.isOpen() && win == null) win = core.window(); if (core.closedByPlayer()) return; }   // closed by the player: stays closed (the hand icon, Escape or a card to play bring it)
-        if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", !extras)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing() && (core == null || !core.closedByPlayer())) open(); }); return; }
+        if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", ccue.ui.HandWin.DEFAULT_OUT)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing() && (core == null || !core.closedByPlayer())) open(); }); return; }
       if (!isOpen() && GamePanel.this.isShowing() && prefs().getBoolean(key + ".detached", !extras && role == 5)) SwingUtilities.invokeLater(() -> { if (!isOpen() && GamePanel.this.isShowing()) open(); });
     }
   }
@@ -5105,6 +5136,8 @@ public final class GamePanel extends JPanel {
     /** The hand shown: a commander clicked this turn, else the side deciding now (if it plays here), else the player's own side, else the side to play. */
     /** v4's hand window: the side whose hand it always holds (null elsewhere), its card size and Flip Cards. */
     Side fixed; double v4Zoom = 1.0; boolean v4Masked;
+    /** The window: rows of Tactician cards under the Command cards at the last paint (core HandWin.Host.otherRows). */
+    int winOtherRows;
     /** v4's card height at 100% (its hand window's cards). */
     static final int V4_CH = 150;
     Side handSide() {
@@ -5465,6 +5498,7 @@ public final class GamePanel extends JPanel {
           sp.cw0 = CW0; sp.ch0 = CH0;
           List<Integer> gs = new ArrayList<>(); gs.add(n); for (List<Tactician> l : groups.values()) gs.add(l.size()); sp.groups = gs;
           sp.button = role == 3 ? handDetach() : (role == 1 || role == 2) && c.canAct(handSide()) && handDetach();
+          if (role == 5 && extras) { sp.handSize = Math.max(1, Math.max(n, winHandSize(g, s))); winOtherRows = ccue.ui.HandStrip.otherRows(gs, sp.handSize); }   // Command cards across the window's full width (core v0.248.0)
           strip = ccue.ui.HandStrip.layout(sp);
         }
         // heading: the side and its counts; not in the band under the side bars or its window (Mark, 9 Nov 2026: whose

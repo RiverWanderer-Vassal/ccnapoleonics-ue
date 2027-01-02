@@ -19,6 +19,7 @@ public final class HandCloseCheck {
   public static void main(String[] a) throws Exception {
     ui(() -> Standalone.setArt(System.getProperty("ccnue.art", "art")));
     java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows").clear();
+    java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows").putBoolean("hand.detached", false);   // begins docked (the window is the default since core v0.248.0)
     List<String> h = new ArrayList<>();
     for (String l : Files.readAllLines(Paths.get("harness/fixtures/MD15-Paul-26113001.hist"), StandardCharsets.UTF_8)) if (!l.startsWith("#") && !l.isEmpty()) h.add(l);
     Scenario sc = null; for (String t : Scenario.builtIn()) if (Scenario.parse(t).code.equals("MD15")) sc = Scenario.parse(t);
