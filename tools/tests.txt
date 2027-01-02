@@ -212,6 +212,7 @@ ccnue.ui.TrackSettleCheck
 ccnue.vassal.UndoAttackCheck
 ccnue.ui.UnitSummaryCheck
 ccnue.ui.VariantConfirmCheck
+ccnue.vassal.VersionsTest
 ccnue.vassal.WaitWordsCheck
 
 # not run: ccnue.engine.EndConfirmCheck prints no ALL OK: a tool or a by-hand check
