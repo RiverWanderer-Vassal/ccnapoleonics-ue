@@ -134,7 +134,7 @@ elif [ -n "$ALPHA" ]; then
   GN=""; for L in en da de es fr it ja ko nl pl zh; do GN="$GN  <name lang=\"$L\">Commands \&amp; Colors: Napoleonics - Ultimate Edition for Vassal (alpha)</name>\n"; done
   sed -i "s|^\(  <name>[^<]*</name>\)\$|\1\n${GN%\\n}|" $ROOT/build/vmod/moduledata
 else
-  mkdir -p $ROOT/build/vmod/src && (cd $ROOT && tar cf - engine/src core vassal/src engine/test module harness $(ls tools/*.py tools/*.sh tools/i18n/*.py tools/scen/*.py tools/rules/*.py 2>/dev/null)) | (cd $ROOT/build/vmod/src && tar xf -)   # the code only (the tools' data stays in the repository)
+  mkdir -p $ROOT/build/vmod/src && (cd $ROOT && tar cf - --exclude=engine/src/ccnue/rules engine/src core vassal/src engine/test module harness $(ls tools/*.py tools/*.sh tools/i18n/*.py tools/scen/*.py tools/rules/*.py 2>/dev/null)) | (cd $ROOT/build/vmod/src && tar xf -)   # the code only (never the GMT rules pages get-scenarios.sh puts in engine/src/ccnue/rules: GMT Fan Creation Policy) (the tools' data stays in the repository)
   SRC=src
 fi
 rm -f $ROOT/build/$OUT
