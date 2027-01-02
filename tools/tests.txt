@@ -213,6 +213,7 @@ ccnue.ui.SquareColumnCheck
 ccnue.ui.StepWaitingCheck
 ccnue.ui.TacOnUnitCheck
 ccnue.ui.TerrainRuleHoverCheck
+ccnue.engine.StreamHoverCheck
 ccnue.ui.TimelineAutoCheck
 ccnue.ui.TourButtonsCheck
 TourCheck engine/src/ccnue/scenarios
