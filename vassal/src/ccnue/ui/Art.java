@@ -48,8 +48,16 @@ public final class Art {
     try (InputStream in = loader.apply(name)) {
       b = in == null ? null : ImageIO.read(in);
       if (b != null && TypeStrip.applies(name)) b = TypeStrip.centre(b);   // the type name centred in its strip (Mark, 30 Dec 2026)
+      if (b != null && name.startsWith("mini_") && ccue.ui.BlockArt.hasBlock(b)) b = block(b);   // a block: core BlockArt's face, top and side
     } catch (Exception e) { b = null; }
     cache.put(name, b == null ? MISSING : b);
     return b;
   }
+  /**
+   * A block's picture by core BlockArt (register blockArt.core; Mark, 2 Jan 2027: a block's picture from its sticker, the
+   * same in every game): the top lit and the side shaded by core's rule from the frame colour. Napoleonics' pictures
+   * already fit their faces, type strip and all, so the face is kept as drawn (core BlockArt.shaded, v0.262.5). No
+   * Napoleonics frame is patterned (harness BlockArtCheck), so no army colour is passed.
+   */
+  static BufferedImage block(BufferedImage b) { return ccue.ui.BlockArt.shaded(b, null); }
 }

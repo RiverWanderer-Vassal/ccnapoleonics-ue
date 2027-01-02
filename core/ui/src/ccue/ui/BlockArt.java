@@ -176,6 +176,28 @@ public final class BlockArt {
     return RELABELLED.computeIfAbsent(System.identityHashCode(im) + "/" + k + "/" + (army == null ? "-" : Integer.toHexString(army.getRGB())), key -> relabel(im, k, army));
   }
 
+  private static final Map<String, BufferedImage> SHADED = new ConcurrentHashMap<>();
+  /**
+   * The art with its face kept as drawn and only its top and side shaded by the rule ({@link #top}, {@link #side} of the
+   * frame colour, or of {@code army} where given): for art whose pictures the game already fitted to their faces, with
+   * the unit-type strip inside the frame (Napoleonics' block art, whose faces {@link #relabel}'s refit crops: the strip
+   * ran off the foot). The art itself when it draws no block. Kept per picture and army colour. Check with
+   * {@link #check(Map, Map, PieceSizes.Kind, boolean)}, {@code keepFace} true.
+   */
+  public static BufferedImage shaded(BufferedImage im, Color army) {
+    if (im == null || !hasBlock(im)) return im;
+    return SHADED.computeIfAbsent(System.identityHashCode(im) + "/" + (army == null ? "-" : Integer.toHexString(army.getRGB())), key -> {
+      int[] g = geometry(im);
+      if (g == null) return im;
+      int w = im.getWidth(), h = im.getHeight(), ft = g[0], fr = w - 1 - g[1], fb = g[3];
+      if (fr < w / 2 || fb - ft < h / 2) return im;
+      BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+      Graphics2D q = out.createGraphics(); q.drawImage(im, 0, 0, null); q.dispose();
+      shadeDepth(out, army != null ? army : frame(im), 0, ft, fr, fb);
+      return out;
+    });
+  }
+
   /**
    * The art with its picture refitted to the face less 1 mm of the frame colour on every side, no outline of its own
    * (core v0.198.1), and the block's top and side in {@link #top} and {@link #side}. The art itself when no face is found.
@@ -287,21 +309,28 @@ public final class BlockArt {
    * @return faults, empty when all pass
    */
   public static List<String> check(Map<String, Map<String, BufferedImage>> units, Map<String, Map<String, BufferedImage>> leaders, PieceSizes.Kind k) {
+    return check(units, leaders, k, false);
+  }
+  /**
+   * {@link #check(Map, Map, PieceSizes.Kind)} for a game that draws its blocks with {@link #shaded} ({@code keepFace} true):
+   * the same top, side, icon and Leader checks on the shaded art, and every face kept as drawn (99% of its pixels).
+   */
+  public static List<String> check(Map<String, Map<String, BufferedImage>> units, Map<String, Map<String, BufferedImage>> leaders, PieceSizes.Kind k, boolean keepFace) {
     List<String> out = new ArrayList<>();
     for (Map.Entry<String, Map<String, BufferedImage>> army : units.entrySet()) {
       Color af = armyFrame(army.getValue().values());
       for (Map.Entry<String, BufferedImage> e : army.getValue().entrySet()) {
         BufferedImage im = e.getValue();
         if (!hasBlock(im)) continue;
-        BufferedImage o = relabel(im, k, af);
+        BufferedImage o = keepFace ? shaded(im, patterned(im) ? af : null) : relabel(im, k, af);
         int w = im.getWidth(), h = im.getHeight();
         boolean pat = patterned(im);
         Color c = pat && af != null ? af : frame(im), t = top(c), s = side(c);
         if (pat && af == null) out.add(army.getKey() + " " + e.getKey() + ": patterned frame, and no plain-framed unit of its army to take the colour from");
-        if (pat) {   // the patterned frame survives: the face as the art draws it
+        if (pat || keepFace) {   // the face as the art draws it (a patterned frame survives)
           int[] g = geometry(im); int same = 0, all = 0;
           if (g != null) for (int y = g[0]; y <= g[3]; y++) for (int x = 0; x <= w - 1 - g[1]; x++) { all++; if (o.getRGB(x, y) == im.getRGB(x, y)) same++; }
-          if (all > 0 && same * 100 < all * 99) out.add(army.getKey() + " " + e.getKey() + ": patterned frame not kept (" + same + " of " + all + " face pixels as drawn)");
+          if (all > 0 && same * 100 < all * 99) out.add(army.getKey() + " " + e.getKey() + (pat ? ": patterned frame" : ": face") + " not kept (" + same + " of " + all + " face pixels as drawn)");
         }
         int tp = o.getRGB(w / 2, (int) (h * 0.05)), sp = o.getRGB((int) (w * 0.95), h / 2);
         if (o == im) out.add(army.getKey() + " " + e.getKey() + ": not a classic block sticker (no clear corners)");

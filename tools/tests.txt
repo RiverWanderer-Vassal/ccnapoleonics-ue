@@ -133,6 +133,7 @@ ccnue.vassal.AlphaTextCheck
 ccnue.ui.BackResetCheck
 ccnue.ui.BalanceFilterCheck
 ccnue.ui.BannerHoldCheck
+ccnue.ui.BlockArtCheck
 ccnue.engine.BannerStrengthCheck
 ccnue.engine.BbAskCheck
 ccnue.ui.BoxesCheck

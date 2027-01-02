@@ -2612,7 +2612,10 @@ public final class GamePanel extends JPanel {
         // "Only ask when I hold a reaction card" on, a pause this player holds nothing for is answered at once
         boolean memoir = !ViewOptions.locked(ViewOptions.Opt.REACT_ONLY_HELD);
         boolean nothingHeld = plainPause(d) && opts.contains("NONE") && opts.stream().allMatch(x -> x.equals("NONE") || x.startsWith("NONE:"));
-        if (memoir && nothingHeld && ViewOptions.on(ViewOptions.Opt.REACT_ONLY_HELD) && c.canAct(d.side) && !c.replayingLog()) {
+        // against the bot or in solo, a player holding nothing that can answer is never asked, whatever the setting says:
+        // there is nobody to hide a held card from (core standards row "Reactions", point 4, v0.260.0)
+        boolean noHumanOpponent = c.soloScreen() || BoardCanvas.computerSide(g, d.side.other());
+        if (memoir && nothingHeld && (noHumanOpponent || ViewOptions.on(ViewOptions.Opt.REACT_ONLY_HELD)) && c.canAct(d.side) && !c.replayingLog()) {
           int key = g.historySize();
           if (heldAskedAt != key) { heldAskedAt = key; SwingUtilities.invokeLater(() -> { Decision n = c.game().decision(); if (n == d) act(new Action(Action.Type.RESPOND, "NONE")); }); }
           promptText.setText(I18n.t("ui.panel.respond.NONE") + "\u2026");
@@ -2641,7 +2644,7 @@ public final class GamePanel extends JPanel {
           JButton cb = button(I18n.t("ui.panel.cancelAttack"), this::cancelAttack, false);
           cb.setToolTipText(Tip.wrap(I18n.t("ui.panel.cancelAttackTip")));
         }
-        if (memoir && plainPause(d) && c.canAct(d.side)) {   // the setting, where it is needed (core: "a tick on the reaction prompt")
+        if (memoir && plainPause(d) && c.canAct(d.side) && !noHumanOpponent) {   // the setting, where it is needed (core: "a tick on the reaction prompt"; human opponents only)
           JCheckBox oh = new JCheckBox(ViewOptions.Opt.REACT_ONLY_HELD.text(), ViewOptions.on(ViewOptions.Opt.REACT_ONLY_HELD)); oh.setName("ui.opt.REACT_ONLY_HELD"); oh.setOpaque(false);
           oh.setToolTipText(Tip.wrap(I18n.t("ui.panel.respond.onlyHeldTip"))); oh.addActionListener(e -> ViewOptions.set(ViewOptions.Opt.REACT_ONLY_HELD, oh.isSelected()));
           promptButtons.add(oh);
