@@ -9,13 +9,3 @@ classicLook.core  # core ClassicLook (v0.209.0) has one classic look; Napoleonic
 lessons.core  # core lessons (v0.211.0): Napoleonics' tutorial moves when the 12 Days build can keep its lessons exactly as they are
 hands.allCards  # core v0.216.2: Napoleonics' Command and Tactician decks are already locked; its HiddenCardsCheck harness (and the formats still left out, core v0.216.3) are still to come
 vassal.oneDoor  # core v0.226.0: 23 setAccessible uses in Napoleonics (V4Play, EpicPlay, AutoLog, OnlineTable...) still to move onto VassalHooks.get/set/call
-browserFrame.core  # core v0.256.0 BrowserFrame.lay: in Napoleonics 0.1.550 (0.1.549 carries only the hand window fix Mark reported on 0.1.548)
-windowNames.core  # core v0.257.0 MainTitle/WindowNames: 0.1.550, as above
-browserFrame.check  # core v0.258.0 BrowserFrame.walkModes in the browser check: 0.1.550
-settings.coreTabs  # core v0.258.0 SettingsTabs: 0.1.550
-promptWrap.core  # core v0.259.0 PromptWrap.fit (Napoleonics' stackPrompt): 0.1.550
-promptWrap.check  # core v0.259.0 PromptWrap.overlaps in the prompt check: 0.1.550
-blockArt.core  # core v0.260.0/v0.261.1 BlockArt: 0.1.550
-blockArt.check  # core v0.260.0 BlockArt.check in the art check: 0.1.550
-recent.core  # core v0.262.0 Recently played: 0.1.550
-recent.check  # core v0.262.0 RecentlyPlayed.check in the browser check: 0.1.550

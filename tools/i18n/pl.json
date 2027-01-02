@@ -4688,6 +4688,8 @@
  "log.handsUnused": "Dobrania kart zamówione online i niewykorzystane ({0}): cofnięte lub zamówione za wcześnie.",
  "ui.window.menu": "Okno",
  "ui.window.none": "Brak otwartych okien",
+ "ui.window.notLogging": "bez zapisu",
+ "ui.window.replaying": "odtwarzanie",
  "ui.askNb.menu": "Zapytaj AI",
  "ui.askNb.rules": "Pytanie o zasady…",
  "ui.askNb.module": "Pytanie o korzystanie z tego modułu…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} zachowuje rozkaz: {1}",
   "ui.order.rulesKeep": "Zasady utrzymują ten rozkaz.",
   "ui.order.cannot": "{0} nie może teraz otrzymać rozkazu: {1}",
-  "ui.order.notThisCard": "ta karta nie daje mu rozkazu."
+  "ui.order.notThisCard": "ta karta nie daje mu rozkazu.",
+  "ui.recent.group": "Ostatnio grane",
+  "ui.recent.none": "Nie rozegrano jeszcze żadnego scenariusza",
+  "ui.recent.today": "dzisiaj",
+  "ui.recent.yesterday": "wczoraj",
+  "ui.recent.daysAgo": "{0} dni temu"
 }

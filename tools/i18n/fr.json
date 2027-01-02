@@ -4688,6 +4688,8 @@
  "log.handsUnused": "{0} pioche(s) demandée(s) en ligne et non utilisée(s) : annulée(s) ou demandée(s) trop tôt.",
  "ui.window.menu": "Fenêtre",
  "ui.window.none": "Aucune fenêtre ouverte",
+ "ui.window.notLogging": "non enregistrée",
+ "ui.window.replaying": "relecture",
  "ui.askNb.menu": "Demander à l'IA",
  "ui.askNb.rules": "Question sur les règles…",
  "ui.askNb.module": "Question sur l'utilisation de ce module…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} garde son ordre : {1}",
   "ui.order.rulesKeep": "Les règles maintiennent cet ordre.",
   "ui.order.cannot": "{0} ne peut pas recevoir d'ordre maintenant : {1}",
-  "ui.order.notThisCard": "cette carte ne lui donne pas d'ordre."
+  "ui.order.notThisCard": "cette carte ne lui donne pas d'ordre.",
+  "ui.recent.group": "Joués récemment",
+  "ui.recent.none": "Aucun scénario joué pour l'instant",
+  "ui.recent.today": "aujourd'hui",
+  "ui.recent.yesterday": "hier",
+  "ui.recent.daysAgo": "il y a {0} jours"
 }

@@ -133,11 +133,13 @@ ccnue.vassal.AlphaTextCheck
 ccnue.ui.BackResetCheck
 ccnue.ui.BalanceFilterCheck
 ccnue.ui.BannerHoldCheck
+ccnue.ui.BlockArtCheck
 ccnue.engine.BannerStrengthCheck
 ccnue.engine.BbAskCheck
 ccnue.ui.BoxesCheck
 ccnue.vassal.BotFreshDiceTest
 ccnue.vassal.BoxesTesterCheck
+ccnue.ui.BrowserFrameCheck
 ccnue.ui.BrowserGapCheck /tmp/ccn-tests/browser-gap art B001
 ccnue.ui.CfrClickCheck
 ccnue.vassal.ClaimRetryCheck
@@ -196,6 +198,7 @@ ccnue.ui.PassPlayCheck
 ccnue.ui.PiecesChoicesCheck
 ccnue.ui.PreviewPointerCheck
 ccnue.ui.PromptSteadyCheck
+ccnue.ui.PromptWrapCheck
 ccnue.ui.ReactionAskCheck | may-skip: it checks that the old "Skip pauses?" menu is gone, so its lines say skip
 ccnue.engine.ReactionSeenCheck
 ccnue.ui.RetreatClickCheck

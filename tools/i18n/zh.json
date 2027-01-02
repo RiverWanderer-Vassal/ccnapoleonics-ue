@@ -4688,6 +4688,8 @@
  "log.handsUnused": "{0}次在线请求的抽牌未被使用：已撤销或请求过早。",
  "ui.window.menu": "窗口",
  "ui.window.none": "没有打开的窗口",
+ "ui.window.notLogging": "未记录",
+ "ui.window.replaying": "回放中",
  "ui.askNb.menu": "询问 AI",
  "ui.askNb.rules": "询问规则…",
  "ui.askNb.module": "询问本模块的用法…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} 保留命令：{1}",
   "ui.order.rulesKeep": "规则保留此命令。",
   "ui.order.cannot": "现在无法命令 {0}：{1}",
-  "ui.order.notThisCard": "此卡不能命令它。"
+  "ui.order.notThisCard": "此卡不能命令它。",
+  "ui.recent.group": "最近玩过",
+  "ui.recent.none": "尚未玩过任何剧本",
+  "ui.recent.today": "今天",
+  "ui.recent.yesterday": "昨天",
+  "ui.recent.daysAgo": "{0}天前"
 }

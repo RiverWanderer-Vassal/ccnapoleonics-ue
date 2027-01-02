@@ -120,6 +120,8 @@ public final class PieceLook {
   }
   /** The classic (v5) strength icons (CCN v5 Reference Manual 4.9, "Show unit blocks as: icons", its default): one small black block for each,
    *  in a column down the block's right edge, from the top. */
+  /** The strength icons' fill and edge ({@link #strengthIcons}); {@code BlockArt.check} measures them against each block's side. */
+  public static final Color ICON_FILL = new Color(15, 15, 15), ICON_EDGE = Color.WHITE;
   public static void strengthIcons(Graphics2D g, int n, double rightX, double topY, double faceH, double stdH, double dep) {
     // centred on the block's right-hand side face, across it and along it (Mark, 20 Nov 2026: "centre on the right hand edge
     // (vertically and horizontally). 4 blocks is a standard size that you can use for 3 and 2 blocks. 5 and 6 block
@@ -134,8 +136,8 @@ public final class PieceLook {
       double yy = y0 + i * slot;
       java.awt.geom.Path2D q = new java.awt.geom.Path2D.Double();
       q.moveTo(rightX + a, yy - a); q.lineTo(rightX + b, yy - b); q.lineTo(rightX + b, yy - b + bh); q.lineTo(rightX + a, yy - a + bh); q.closePath();
-      g.setColor(new Color(15, 15, 15)); g.fill(q);
-      g.setColor(Color.WHITE); g.setStroke(new BasicStroke((float) Math.max(0.8, dep * 0.1))); g.draw(q);
+      g.setColor(ICON_FILL); g.fill(q);
+      g.setColor(ICON_EDGE); g.setStroke(new BasicStroke((float) Math.max(0.8, dep * 0.1))); g.draw(q);
     }
   }
   /** v5's Leader name: white italics on a blue label, centred under the block (Rolica, v5.1). */

@@ -4688,6 +4688,8 @@
  "log.handsUnused": "{0} robo(s) de cartas pedidos en línea y no usados: deshechos o pedidos antes de tiempo.",
  "ui.window.menu": "Ventana",
  "ui.window.none": "No hay ventanas abiertas",
+ "ui.window.notLogging": "sin registro",
+ "ui.window.replaying": "reproduciendo",
  "ui.askNb.menu": "Preguntar a la IA",
  "ui.askNb.rules": "Preguntar sobre las reglas…",
  "ui.askNb.module": "Preguntar sobre el uso de este módulo…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} mantiene su orden: {1}",
   "ui.order.rulesKeep": "Las reglas mantienen esta orden.",
   "ui.order.cannot": "{0} no puede recibir orden ahora: {1}",
-  "ui.order.notThisCard": "esta carta no le da orden."
+  "ui.order.notThisCard": "esta carta no le da orden.",
+  "ui.recent.group": "Jugados recientemente",
+  "ui.recent.none": "Aún no has jugado ningún escenario",
+  "ui.recent.today": "hoy",
+  "ui.recent.yesterday": "ayer",
+  "ui.recent.daysAgo": "hace {0} días"
 }

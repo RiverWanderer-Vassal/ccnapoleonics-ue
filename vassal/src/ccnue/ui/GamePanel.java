@@ -1567,36 +1567,22 @@ public final class GamePanel extends JPanel {
     String inner = t.startsWith("<html>") ? t.replaceFirst("^<html>(<div[^>]*>)?", "").replaceFirst("(</div>)?</html>$", "") : t;
     int iw = promptText.getIcon() == null ? 0 : promptText.getIcon().getIconWidth() + promptText.getIconTextGap();   // a card ahead of the text
     if (fixedSpot) { fitPrompt(inner, iw); return; }
-    int avail = (prompt.getWidth() > 0 ? prompt.getWidth() : Math.max(600, getWidth() - 360)) - promptButtons.getPreferredSize().width - 40
-        - (promptTag.isVisible() ? promptTag.getPreferredSize().width + 8 : 0) - iw;
-    promptText.setText("<html>" + inner + "</html>");   // short enough for one line: as long as it is, so the buttons follow it
-    boolean fits = promptText.getPreferredSize().width <= Math.max(220, avail);
-    // text and buttons too long for one line together: the text takes the whole width (two lines at most) and the buttons
-    // go on a row of their own under it (core standard: buttons move to a second row; nothing shrinks)
-    int full = (prompt.getWidth() > 0 ? prompt.getWidth() : Math.max(600, getWidth() - 360)) - 40 - (promptTag.isVisible() ? promptTag.getPreferredSize().width + 8 : 0) - iw;
-    int lineH = promptText.getFontMetrics(promptText.getFont()).getHeight();
-    boolean stack = false;
-    if (!fits && promptButtons.getComponentCount() > 0 && !classicLook && tourStep < 0) {
-      JLabel m = new JLabel("<html><div width='" + Math.max(220, avail) + "'>" + inner + "</div></html>");   // a fresh label: an HTML view measures at its last size
-      m.setFont(promptText.getFont());
-      stack = m.getPreferredSize().height > lineH * 2 + 4;
-    }
-    stackPrompt(stack);
-    if (fits) { promptText.setText("<html>" + inner + "</html>"); return; }
-    if (stack) avail = full;
-    int w = Math.max(220, avail);
-    for (int i = 0; i < 4; i++) {   // CSS px and font metrics differ between platforms: measure and shrink until it fits
-      promptText.setText("<html><div style='width:" + w + "px'>" + inner + "</div></html>");
-      int over = promptText.getPreferredSize().width - iw - Math.max(220, avail);
-      if (over <= 0 || w <= 220) break;
-      w = Math.max(220, w - over - 4);
-    }
+    int strip = (prompt.getWidth() > 0 ? prompt.getWidth() : Math.max(600, getWidth() - 360)) - 40 - (promptTag.isVisible() ? promptTag.getPreferredSize().width + 8 : 0) - iw;
+    // the question wrapped to the room beside the answers; when it would take more than two lines there, or the answers
+    // leave it less than 220 px, the answers go on a row of their own under it and it takes the whole width (core
+    // PromptWrap.fit, v0.259.0, from this method; core standard: buttons move to a second row, nothing shrinks)
+    // (the Classic Vassal look and the tour keep their answers beside the question: it wraps to the room they leave)
+    boolean answers = promptButtons.getComponentCount() > 0, canStack = !classicLook && tourStep < 0;
+    int beside = strip - promptButtons.getPreferredSize().width;
+    ccue.ui.PromptWrap.Fit f = answers && !canStack ? ccue.ui.PromptWrap.fit(promptText, inner, beside, beside, false, 2) : ccue.ui.PromptWrap.fit(promptText, inner, beside, strip, answers, 2);
+    stackPrompt(f.stack);
   }
 
   /** The question in two lines left of the answers: in its own size if it fits, else a point smaller at a time down to
    *  12 pt; never cut short (a question that still doesn't fit takes a third line, and the strip keeps that height for the
    *  game). Mark, 22 Dec 2026: "did you consider small text to accomodate within 2 lines?" */
   void fitPrompt(String inner, int iw) {
+    stackAnswers(false);
     if (fitPrompt(inner, iw, false)) return;
     // still too long: answers with long words wrap them onto two lines inside the button (the strip has room for that),
     // giving the question the width
@@ -1617,15 +1603,36 @@ public final class GamePanel extends JPanel {
       narrowed = true;
     }
     if (narrowed) { fixSlotWidth(); promptButtons.revalidate(); }
+    // the answers still leave the question less than 220 px, or too little for two lines at 12 pt (German and French Iron
+    // Will answers at 1280): they go on a row of their own under it and it takes the whole width; the strip keeps that height this game (core PromptWrap,
+    // v0.259.0: the question never lies under its answers)
+    if (fitPrompt(inner, iw, false)) return;
+    if (promptButtons.getComponentCount() > 0) stackAnswers(true);   // nor in two lines at 12 pt beside them
     fitPrompt(inner, iw, true);
+  }
+  /** The answers on a row of their own under the question (true), or at their end of the strip. */
+  boolean answersBelow;
+  void stackAnswers(boolean below) {
+    if (!fixedSpot || answersBelow == below) return;
+    answersBelow = below;
+    Container par = answerBox.getParent(); if (par != null) par.remove(answerBox);
+    if (below) promptRow.add(answerBox, BorderLayout.SOUTH);
+    else if (answersLeft) prompt.add(answerBox, BorderLayout.WEST); else promptRow.add(answerBox, BorderLayout.EAST);
+    prompt.revalidate(); prompt.repaint();
+  }
+  /** The question's room beside the answers, in pixels, with no floor. */
+  int roomBeside(int iw) {
+    Insets in = prompt.getInsets();
+    int width = prompt.getWidth() > 0 ? prompt.getWidth() : Math.max(800, getWidth());
+    int bw = promptButtons.getComponentCount() > 0 && !answersBelow ? promptButtons.getPreferredSize().width + ccue.ui.PromptKit.GAP + 4 : 0;
+    return width - in.left - in.right - (promptTag.isVisible() ? promptTag.getPreferredSize().width + 8 : 0) - bw - iw - 6;
   }
   /** A long answer's words wrap at this width when the question needs the room. */
   static final int NARROW_W = 150;
   boolean fitPrompt(String inner, int iw, boolean last) {
-    Insets in = prompt.getInsets();
-    int width = prompt.getWidth() > 0 ? prompt.getWidth() : Math.max(800, getWidth());
-    int bw = promptButtons.getComponentCount() > 0 ? promptButtons.getPreferredSize().width + ccue.ui.PromptKit.GAP + 4 : 0;
-    int avail = Math.max(220, width - in.left - in.right - (promptTag.isVisible() ? promptTag.getPreferredSize().width + 8 : 0) - bw - iw - 6);
+    int room = roomBeside(iw);
+    if (!last && room < ccue.ui.PromptWrap.MIN_TEXT && promptButtons.getComponentCount() > 0 && !answersBelow) return false;   // no room beside the answers
+    int avail = Math.max(40, room);
     // its own lines first; if they can't keep to two even at 12 pt, the same words run on (a line break becomes a space)
     String flowed = inner.replaceAll("<br\\s*/?>", " ");
     String lastHtml = null; Font lastF = null;
@@ -1635,14 +1642,14 @@ public final class GamePanel extends JPanel {
         JLabel m = new JLabel("<html>" + text + "</html>"); m.setFont(f);   // a fresh label: an HTML view measures at its last size
         if (m.getPreferredSize().width <= avail) { promptText.setFont(f); promptText.setText("<html>" + text + "</html>"); return true; }   // one line
         int w = avail; String html = null;
-        for (int i = 0; i < 4; i++) {   // CSS px and font metrics differ between platforms: measure and shrink until it fits
+        for (int i = 0; i < 6; i++) {   // CSS px and font metrics differ between platforms: measure and shrink until it fits
           html = "<html><div style='width:" + w + "px'>" + text + "</div></html>";
           m = new JLabel(html); m.setFont(f);
           int over = m.getPreferredSize().width - avail;
-          if (over <= 0 || w <= 220) break;
-          w = Math.max(220, w - over - 4);
+          if (over <= 0 || w <= 40) break;
+          w = Math.max(40, w - over - 4);
         }
-        if (m.getPreferredSize().height <= twoLines(f) + 2) { promptText.setFont(f); promptText.setText(html); return true; }
+        if (m.getPreferredSize().height <= twoLines(f) + 2 && m.getPreferredSize().width <= avail) { promptText.setFont(f); promptText.setText(html); return true; }
         lastHtml = html; lastF = f;
       }
     if (last) { promptText.setFont(lastF); promptText.setText(lastHtml); }   // never cut short: a third line, and the strip keeps that height this game
@@ -2605,7 +2612,10 @@ public final class GamePanel extends JPanel {
         // "Only ask when I hold a reaction card" on, a pause this player holds nothing for is answered at once
         boolean memoir = !ViewOptions.locked(ViewOptions.Opt.REACT_ONLY_HELD);
         boolean nothingHeld = plainPause(d) && opts.contains("NONE") && opts.stream().allMatch(x -> x.equals("NONE") || x.startsWith("NONE:"));
-        if (memoir && nothingHeld && ViewOptions.on(ViewOptions.Opt.REACT_ONLY_HELD) && c.canAct(d.side) && !c.replayingLog()) {
+        // against the bot or in solo, a player holding nothing that can answer is never asked, whatever the setting says:
+        // there is nobody to hide a held card from (core standards row "Reactions", point 4, v0.260.0)
+        boolean noHumanOpponent = c.soloScreen() || BoardCanvas.computerSide(g, d.side.other());
+        if (memoir && nothingHeld && (noHumanOpponent || ViewOptions.on(ViewOptions.Opt.REACT_ONLY_HELD)) && c.canAct(d.side) && !c.replayingLog()) {
           int key = g.historySize();
           if (heldAskedAt != key) { heldAskedAt = key; SwingUtilities.invokeLater(() -> { Decision n = c.game().decision(); if (n == d) act(new Action(Action.Type.RESPOND, "NONE")); }); }
           promptText.setText(I18n.t("ui.panel.respond.NONE") + "\u2026");
@@ -2634,7 +2644,7 @@ public final class GamePanel extends JPanel {
           JButton cb = button(I18n.t("ui.panel.cancelAttack"), this::cancelAttack, false);
           cb.setToolTipText(Tip.wrap(I18n.t("ui.panel.cancelAttackTip")));
         }
-        if (memoir && plainPause(d) && c.canAct(d.side)) {   // the setting, where it is needed (core: "a tick on the reaction prompt")
+        if (memoir && plainPause(d) && c.canAct(d.side) && !noHumanOpponent) {   // the setting, where it is needed (core: "a tick on the reaction prompt"; human opponents only)
           JCheckBox oh = new JCheckBox(ViewOptions.Opt.REACT_ONLY_HELD.text(), ViewOptions.on(ViewOptions.Opt.REACT_ONLY_HELD)); oh.setName("ui.opt.REACT_ONLY_HELD"); oh.setOpaque(false);
           oh.setToolTipText(Tip.wrap(I18n.t("ui.panel.respond.onlyHeldTip"))); oh.addActionListener(e -> ViewOptions.set(ViewOptions.Opt.REACT_ONLY_HELD, oh.isSelected()));
           promptButtons.add(oh);

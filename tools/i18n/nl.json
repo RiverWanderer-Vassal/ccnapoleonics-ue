@@ -4688,6 +4688,8 @@
  "log.handsUnused": "{0} kaarttrekking(en) online aangevraagd en niet gebruikt: teruggenomen of te vroeg aangevraagd.",
  "ui.window.menu": "Venster",
  "ui.window.none": "Geen vensters open",
+ "ui.window.notLogging": "wordt niet gelogd",
+ "ui.window.replaying": "afspelen",
  "ui.askNb.menu": "AI vragen",
  "ui.askNb.rules": "Vragen over de regels…",
  "ui.askNb.module": "Vragen over het gebruik van deze module…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} houdt zijn bevel: {1}",
   "ui.order.rulesKeep": "De regels houden dit bevel vast.",
   "ui.order.cannot": "{0} kan nu geen bevel krijgen: {1}",
-  "ui.order.notThisCard": "deze kaart geeft het geen bevel."
+  "ui.order.notThisCard": "deze kaart geeft het geen bevel.",
+  "ui.recent.group": "Onlangs gespeeld",
+  "ui.recent.none": "Nog geen scenario's gespeeld",
+  "ui.recent.today": "vandaag",
+  "ui.recent.yesterday": "gisteren",
+  "ui.recent.daysAgo": "{0} dagen geleden"
 }

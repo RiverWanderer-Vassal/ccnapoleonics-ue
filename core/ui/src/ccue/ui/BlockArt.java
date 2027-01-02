@@ -42,18 +42,53 @@ public final class BlockArt {
   public static final double SIDE_DARK = 0.40;
   /** A Leader's top and side may differ from his army's units' by at most this sum of RGB differences. */
   public static final int LEADER_MATCH = 24;
+  /**
+   * The least contrast (WCAG ratio) the strength icons up a block's side ({@link PieceLook#strengthIcons}: a near-black
+   * block with a white edge) must keep against that side, by their fill or by their edge (Mark, 2 Jan 2027: "I trust
+   * there still enough contrast from the strength-icons view"). 3:1 is WCAG's floor for shapes; measured on every army
+   * of Ancients, Medieval and Samurai Battles the least was 5.8:1 (white armies' light grey side, by the fill).
+   */
+  public static final double ICON_CONTRAST = 3.0;
+  /** WCAG contrast ratio of two colours (1 to 21). */
+  public static double contrast(Color a, Color b) {
+    double x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  static double luminance(Color c) {
+    double[] v = { c.getRed() / 255.0, c.getGreen() / 255.0, c.getBlue() / 255.0 };
+    for (int i = 0; i < 3; i++) v[i] = v[i] <= 0.03928 ? v[i] / 12.92 : Math.pow((v[i] + 0.055) / 1.055, 2.4);
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  /** How well the strength icons stand out on a block of this frame colour: the better of their fill's and edge's
+   *  contrast with its side. */
+  public static double iconContrast(Color frame) {
+    Color s = side(frame);
+    return Math.max(contrast(PieceLook.ICON_FILL, s), contrast(PieceLook.ICON_EDGE, s));
+  }
 
   public static Color mix(Color a, Color b, double t) {
     return new Color((int) Math.round(a.getRed() + (b.getRed() - a.getRed()) * t), (int) Math.round(a.getGreen() + (b.getGreen() - a.getGreen()) * t),
         (int) Math.round(a.getBlue() + (b.getBlue() - a.getBlue()) * t));
   }
-  public static Color top(Color frame) { return mix(frame, Color.WHITE, TOP_LIGHT); }
-  public static Color side(Color frame) { return mix(frame, Color.BLACK, SIDE_DARK); }
+  public static Color top(Color frame) { return black(frame) ? mix(frame, Color.WHITE, BLACK_TOP) : mix(frame, Color.WHITE, TOP_LIGHT); }
+  public static Color side(Color frame) { return black(frame) ? mix(frame, Color.WHITE, BLACK_SIDE) : mix(frame, Color.BLACK, SIDE_DARK); }
+  /** A black frame (Samurai Battles' Bodyguards and Army Leader, black on purpose): nothing darker to shade its side to, so
+   *  its top is mixed this far with white, and its side less far, a dark grey still apart from the face. */
+  public static final double BLACK_TOP = 0.55, BLACK_SIDE = 0.25;
+  /** Whether a frame colour is black (or nearly: each channel under 40). */
+  public static boolean black(Color c) { return c.getRed() < 40 && c.getGreen() < 40 && c.getBlue() < 40; }
+  /** Whether the art's face frame is black: 70% of its left edge, half way down and below, under 40 in each channel. */
+  static boolean blackFrame(BufferedImage art) {
+    int h = art.getHeight(), n = 0, all = 0;
+    for (int y = h / 5; y <= h - 2; y++) { int p = art.getRGB(1, y); if ((p >>> 24) < 200) continue; all++; if (black(new Color(p))) n++; }
+    return all > 0 && n * 10 >= all * 7;
+  }
   /** The sticker's frame colour: its left edge, half way down. */
   public static Color frame(BufferedImage art) {
     // the commonest colour down the left edge of the face; where that edge is patterned (the Spartans' and some Greeks'
     // dotted frames), the commonest colour of the block's top band, which the art draws plain
     int w = art.getWidth(), h = art.getHeight();
+    if (blackFrame(art)) return new Color(0, 0, 0);   // commonest() leaves dark pixels out (outlines): a black frame is read here
     int[] edge = commonest(art, 1, h / 5, 1, h - 2);
     if (edge != null && edge[1] * 10 >= edge[2] * 7) return new Color(edge[0]);
     int[] edge2 = commonest(art, 2, h / 5, 3, h - 2);   // the art's outermost column antialiased
@@ -81,6 +116,7 @@ public final class BlockArt {
    */
   public static boolean patterned(BufferedImage art) {
     int h = art.getHeight();
+    if (blackFrame(art)) return false;
     int[] e1 = commonest(art, 1, h / 5, 1, h - 2), e2 = commonest(art, 2, h / 5, 3, h - 2);
     return !(e1 != null && e1[1] * 10 >= e1[2] * 7) && !(e2 != null && e2[1] * 10 >= e2[2] * 7);
   }
@@ -138,6 +174,28 @@ public final class BlockArt {
   public static BufferedImage relabelled(BufferedImage im, PieceSizes.Kind k, Color army) {
     if (im == null || im.getWidth() < 40) return im;
     return RELABELLED.computeIfAbsent(System.identityHashCode(im) + "/" + k + "/" + (army == null ? "-" : Integer.toHexString(army.getRGB())), key -> relabel(im, k, army));
+  }
+
+  private static final Map<String, BufferedImage> SHADED = new ConcurrentHashMap<>();
+  /**
+   * The art with its face kept as drawn and only its top and side shaded by the rule ({@link #top}, {@link #side} of the
+   * frame colour, or of {@code army} where given): for art whose pictures the game already fitted to their faces, with
+   * the unit-type strip inside the frame (Napoleonics' block art, whose faces {@link #relabel}'s refit crops: the strip
+   * ran off the foot). The art itself when it draws no block. Kept per picture and army colour. Check with
+   * {@link #check(Map, Map, PieceSizes.Kind, boolean)}, {@code keepFace} true.
+   */
+  public static BufferedImage shaded(BufferedImage im, Color army) {
+    if (im == null || !hasBlock(im)) return im;
+    return SHADED.computeIfAbsent(System.identityHashCode(im) + "/" + (army == null ? "-" : Integer.toHexString(army.getRGB())), key -> {
+      int[] g = geometry(im);
+      if (g == null) return im;
+      int w = im.getWidth(), h = im.getHeight(), ft = g[0], fr = w - 1 - g[1], fb = g[3];
+      if (fr < w / 2 || fb - ft < h / 2) return im;
+      BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+      Graphics2D q = out.createGraphics(); q.drawImage(im, 0, 0, null); q.dispose();
+      shadeDepth(out, army != null ? army : frame(im), 0, ft, fr, fb);
+      return out;
+    });
   }
 
   /**
@@ -251,27 +309,35 @@ public final class BlockArt {
    * @return faults, empty when all pass
    */
   public static List<String> check(Map<String, Map<String, BufferedImage>> units, Map<String, Map<String, BufferedImage>> leaders, PieceSizes.Kind k) {
+    return check(units, leaders, k, false);
+  }
+  /**
+   * {@link #check(Map, Map, PieceSizes.Kind)} for a game that draws its blocks with {@link #shaded} ({@code keepFace} true):
+   * the same top, side, icon and Leader checks on the shaded art, and every face kept as drawn (99% of its pixels).
+   */
+  public static List<String> check(Map<String, Map<String, BufferedImage>> units, Map<String, Map<String, BufferedImage>> leaders, PieceSizes.Kind k, boolean keepFace) {
     List<String> out = new ArrayList<>();
     for (Map.Entry<String, Map<String, BufferedImage>> army : units.entrySet()) {
       Color af = armyFrame(army.getValue().values());
       for (Map.Entry<String, BufferedImage> e : army.getValue().entrySet()) {
         BufferedImage im = e.getValue();
         if (!hasBlock(im)) continue;
-        BufferedImage o = relabel(im, k, af);
+        BufferedImage o = keepFace ? shaded(im, patterned(im) ? af : null) : relabel(im, k, af);
         int w = im.getWidth(), h = im.getHeight();
         boolean pat = patterned(im);
         Color c = pat && af != null ? af : frame(im), t = top(c), s = side(c);
         if (pat && af == null) out.add(army.getKey() + " " + e.getKey() + ": patterned frame, and no plain-framed unit of its army to take the colour from");
-        if (pat) {   // the patterned frame survives: the face as the art draws it
+        if (pat || keepFace) {   // the face as the art draws it (a patterned frame survives)
           int[] g = geometry(im); int same = 0, all = 0;
           if (g != null) for (int y = g[0]; y <= g[3]; y++) for (int x = 0; x <= w - 1 - g[1]; x++) { all++; if (o.getRGB(x, y) == im.getRGB(x, y)) same++; }
-          if (all > 0 && same * 100 < all * 99) out.add(army.getKey() + " " + e.getKey() + ": patterned frame not kept (" + same + " of " + all + " face pixels as drawn)");
+          if (all > 0 && same * 100 < all * 99) out.add(army.getKey() + " " + e.getKey() + (pat ? ": patterned frame" : ": face") + " not kept (" + same + " of " + all + " face pixels as drawn)");
         }
         int tp = o.getRGB(w / 2, (int) (h * 0.05)), sp = o.getRGB((int) (w * 0.95), h / 2);
         if (o == im) out.add(army.getKey() + " " + e.getKey() + ": not a classic block sticker (no clear corners)");
         else if (dist(tp, t.getRGB()) >= 12) out.add(army.getKey() + " " + e.getKey() + ": top " + hex(tp) + ", should be " + hex(t.getRGB()));
         else if (dist(sp, s.getRGB()) >= 12) out.add(army.getKey() + " " + e.getKey() + ": side " + hex(sp) + ", should be " + hex(s.getRGB()));
         if (dist(s, c) <= 40) out.add(army.getKey() + " " + e.getKey() + ": side too close to the face");
+        if (iconContrast(c) < ICON_CONTRAST) out.add(army.getKey() + " " + e.getKey() + String.format(": strength icons stand out only %.1f:1 on its side %s (at least %.1f:1)", iconContrast(c), hex(s.getRGB()), ICON_CONTRAST));
         if (dist(t, c) <= 40 && c.getRed() + c.getGreen() + c.getBlue() <= 600) out.add(army.getKey() + " " + e.getKey() + ": top too close to the face");
       }
     }
@@ -289,6 +355,20 @@ public final class BlockArt {
       }
     }
     return out;
+  }
+  /**
+   * The check for a block the game draws itself (a Leader's tall block in the Blocks views, a unit block drawn off the art):
+   * a point on its top and one on its side, in a picture of what was drawn, must show {@link #top} and {@link #side} of
+   * the frame colour (within 12). Ancients' tall Leader block took its top and side from the sticker's own pixels, so
+   * it missed the rule while One block (through {@link #leaderBlock}) kept it (Ancients PR 257, 2 Jan 2027). Call it from
+   * the game's art check on every Leader's tall block, flat and tilted.
+   * @return the fault, or null when both points pass
+   */
+  public static String checkDrawn(String name, BufferedImage shot, Point onTop, Point onSide, Color frame) {
+    int tp = shot.getRGB(onTop.x, onTop.y), sp = shot.getRGB(onSide.x, onSide.y);
+    if (dist(tp, top(frame).getRGB()) >= 12) return name + ": drawn top " + hex(tp) + ", should be " + hex(top(frame).getRGB());
+    if (dist(sp, side(frame).getRGB()) >= 12) return name + ": drawn side " + hex(sp) + ", should be " + hex(side(frame).getRGB());
+    return null;
   }
   private static String hex(int p) { return String.format("#%06x", p & 0xffffff); }
 }

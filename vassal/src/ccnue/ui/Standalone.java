@@ -19,7 +19,7 @@ import javax.swing.*;
  *   java -Dccnue.art=<art dir> -cp ccnue.jar ccnue.ui.Standalone
  * With "--shots <dir> <seed>" it plays a scripted random game headlessly and writes screenshots.
  */
-public final class Standalone implements Controller {
+public class Standalone implements Controller {   // (not final: harnesses play one side against a person elsewhere)
   Game game; GamePanel panel; final Deque<List<String>> undo = new ArrayDeque<>();
 
   Standalone(Game g) { game = g; }

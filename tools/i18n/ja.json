@@ -4688,6 +4688,8 @@
  "log.handsUnused": "オンラインで要求されて使われなかったカードの引きが{0}回：取り消しか、早すぎた要求です。",
  "ui.window.menu": "ウインドウ",
  "ui.window.none": "開いているウインドウはありません",
+ "ui.window.notLogging": "記録していません",
+ "ui.window.replaying": "再生中",
  "ui.askNb.menu": "AIに質問",
  "ui.askNb.rules": "ルールについて質問…",
  "ui.askNb.module": "このモジュールの使い方について質問…",
@@ -5190,5 +5192,10 @@
   "ui.order.keeps": "{0} は命令を保持します: {1}",
   "ui.order.rulesKeep": "ルールによりこの命令は保持されます。",
   "ui.order.cannot": "{0} には今は命令できません: {1}",
-  "ui.order.notThisCard": "このカードでは命令できません。"
+  "ui.order.notThisCard": "このカードでは命令できません。",
+  "ui.recent.group": "最近プレイした",
+  "ui.recent.none": "まだシナリオをプレイしていません",
+  "ui.recent.today": "今日",
+  "ui.recent.yesterday": "昨日",
+  "ui.recent.daysAgo": "{0}日前"
 }
