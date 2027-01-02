@@ -1725,6 +1725,7 @@
  "ui.browser.variants": "변형 (Community):",
  "ui.browser.by.boxDesigner": "게임 박스 / 디자이너",
  "ui.browser.historicalWinner": "역사적 승자: {0}",
+ "ui.browser.historicalDrawn": "역사적 결과: 무승부",
  "ui.browser.ccnStats": "commandsandcolors.net: {0|other:#회} 플레이, {1} 승률 {2}%, {3} 승률 {4}%.",
  "ui.browser.avgVp": "게임당 평균 승리 깃발: {0} {1}, {2} {3}.",
  "ui.aid.ifMoved": "이동 시",

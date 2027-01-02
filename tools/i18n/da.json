@@ -1725,6 +1725,7 @@
  "ui.browser.variants": "Varianter (Community):",
  "ui.browser.by.boxDesigner": "Spilæske / designer",
  "ui.browser.historicalWinner": "Historisk vinder: {0}",
+ "ui.browser.historicalDrawn": "Historisk udfald: uafgjort",
  "ui.browser.ccnStats": "commandsandcolors.net: {0|one:# spil|other:# spil} spillet; {1} vandt {2}%, {3} {4}%.",
  "ui.browser.avgVp": "Gennemsnitlige sejrsbannere pr. spil: {0} {1}, {2} {3}.",
  "ui.aid.ifMoved": "hvis flyttet",

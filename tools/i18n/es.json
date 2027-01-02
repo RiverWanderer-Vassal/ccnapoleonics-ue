@@ -1725,6 +1725,7 @@
  "ui.browser.variants": "Variantes (Community):",
  "ui.browser.by.boxDesigner": "Caja del juego / autor",
  "ui.browser.historicalWinner": "Vencedor histórico: {0}",
+ "ui.browser.historicalDrawn": "Resultado histórico: empate",
  "ui.browser.ccnStats": "commandsandcolors.net: {0|one:# partida jugada|other:# partidas jugadas}; {1} ganó el {2} %, {3} el {4} %.",
  "ui.browser.avgVp": "Estandartes de victoria de media por partida: {0} {1}, {2} {3}.",
  "ui.aid.ifMoved": "si movió",
