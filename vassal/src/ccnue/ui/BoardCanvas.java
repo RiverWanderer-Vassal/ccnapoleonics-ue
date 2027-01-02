@@ -1728,14 +1728,7 @@ public final class BoardCanvas extends JComponent {
   /** The hex a click is for: a die standing on a hex (the Leader check, a target's dice) counts for its own hex before
    *  whatever lies under or behind it (Austerlitz playtest, 26 Nov 2026, [t2.5.71]: "LCC roll not working from 3d mode by
    *  click on the LCC dice icon": tilted, the die stands up above its hex and half of it was read as the hex behind). */
-  Hex clickHex(Point pt) {
-    Hex dh = dieHexAt(pt); if (dh != null) return dh;
-    // the piece drawn on top there, even where it stands over its hex's edge (core PieceHit; Mark, 2 Jan 2027)
-    int id = hits.isEmpty() ? -1 : hits.at(pt.getX(), pt.getY());
-    Piece q = id < 0 || g() == null ? null : g().piece(id);
-    if (q != null && q.hex != null && !q.gone) return q.hex;
-    return hexAt(pt);
-  }
+  Hex clickHex(Point pt) { Hex dh = dieHexAt(pt); return dh != null ? dh : hexAt(pt); }   // (hexAt: the piece drawn on top there, core PressCheck)
   /** The hex whose die (as hexDie draws it for the decision now) is under the point, or null. */
   Hex dieHexAt(Point pt) {
     Game gm = g(); Decision d = gm == null ? null : gm.decision();
@@ -1756,7 +1749,10 @@ public final class BoardCanvas extends JComponent {
   }
   Hex hexAt(Point pt) {
     if (g() == null) return null;
-    if (tilting()) {   // a standing piece first, nearest the player first: its picture covers the hexes behind it
+    // the topmost piece drawn at the point, else the ground's hex there (core PressCheck.hexAt, v0.252.0; Mark, 2 Jan 2027,
+    // tilted-board review: the fixed box round an occupied hex sent 8% of presses on a drawn piece to another hex)
+    if (!hits.isEmpty() && !film) return ccue.ui.PressCheck.hexAt(hits, id -> { Piece q = g().piece(id); return q == null || q.gone ? null : q.hex; }, (x, y) -> groundHex(x, y), pt.getX() + 0.5, pt.getY() + 0.5);   // the pressed pixel's middle
+    if (tilting()) {   // (before the first paint: the old box)   // a standing piece first, nearest the player first: its picture covers the hexes behind it
       List<Hex> hs = new ArrayList<>(g().board.allHexes());
       hs.sort(Comparator.comparingDouble(h -> -centre(h).getY()));
       for (Hex h : hs) {
@@ -1766,7 +1762,12 @@ public final class BoardCanvas extends JComponent {
         if (Math.abs(dx) < R * 0.62 && dy > -R * 0.85 && dy < R * 0.45) return h;
       }
     }
-    Point2D bp0 = toBoard(pt.x, pt.y);
+    return groundHex(pt.getX(), pt.getY());
+  }
+  /** The hex of the ground at this point of the component (the board's own mapping, flat or tilted; pieces ignored). */
+  Hex groundHex(double sx, double sy) {
+    if (g() == null) return null;
+    Point2D bp0 = toBoard(sx, sy);
     double x = bp0.getX(), y = bp0.getY();
     Hex best = null; double bd = R * R * 0.85;
     for (Hex h : g().board.allHexes()) { Point2D p = centre(h); double d = p.distanceSq(x, y); if (d < bd) { bd = d; best = h; } }
@@ -2377,6 +2378,16 @@ public final class BoardCanvas extends JComponent {
               BannerTrack.badge(ge, String.valueOf(bm.strength), new Rectangle2D.Double(fx0, foot - thick - top, fw, thick + top).getBounds(), f, strengthNumeral());
             ge.dispose();
             drawn = null;
+          }
+          else if (tru > 0 && bm.unit != null) {
+            // flat, a banner's block lies on the track too: its face up, its thickness below and to the right, so the
+            // track shows its bottom edge, not its top (core BannerTrack.drawLaidFlat v0.255.0; Mark, 2 Jan 2027)
+            int fx = ART_CLEAR, fy = ART_PAD_H - ART_CLEAR, fwPx = im.getWidth() - ART_PAD_W, fhPx = im.getHeight() - ART_PAD_H;
+            BufferedImage face = fwPx > 4 && fhPx > 4 ? im.getSubimage(fx, fy, fwPx, fhPx) : im;
+            Color side = new Color(im.getRGB(Math.max(0, im.getWidth() - 3), im.getHeight() * 2 / 3), true);
+            if (side.getAlpha() < 200) side = new Color(110, 100, 80);
+            Rectangle2D box = new Rectangle2D.Double(ix, iy, w, h);
+            ccue.ui.BannerTrack.drawLaidFlat(gi, face, side, box, BLOCK_DEPTH_MM / Math.max(1e-6, fhPx * sc / UNITS_PER_MM) * 0.5);
           }
           else gi.drawImage(im, (int) ix, (int) iy, (int) w, (int) h, null);
           if (tru > 0 && drawn != null) drawn = new Rectangle2D.Double(ix, iy, w, h);
@@ -3835,6 +3846,12 @@ public final class BoardCanvas extends JComponent {
     java.awt.geom.AffineTransform t = new java.awt.geom.AffineTransform(hitBase); t.concatenate(g.getTransform());
     hits.add(id, hitRole(id), t.createTransformedShape(b));
   }
+  /** Any shape drawn as part of a piece (g's transform now). */
+  void hitShape(Graphics2D g, int id, java.awt.Shape sh) {
+    if (!hitLive || hitBase == null) return;
+    java.awt.geom.AffineTransform t = new java.awt.geom.AffineTransform(hitBase); t.concatenate(g.getTransform());
+    hits.add(id, hitRole(id), t.createTransformedShape(sh));
+  }
   /** A piece drawn as a plain shape (a label, a counter face, a block with no picture). */
   void hitBox(Graphics2D g, int id, double x, double y, double w, double h) {
     if (!hitLive || hitBase == null) return;
@@ -4177,6 +4194,7 @@ public final class BoardCanvas extends JComponent {
       g.setColor(new Color(236, 238, 205, 13)); g.fill(new Ellipse2D.Double(c0.getX() - w / 2, c0.getY() - hgt / 2 + 6, w, hgt));   // 95% transparent
       Color sc = sideColor(p.side);
       g.setColor(sc); g.setStroke(new BasicStroke(3.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); g.draw(front);   // orders are the blue hex border now
+      hitShape(g, p.id, g.getStroke().createStrokedShape(front));   // a press on the unit's half-ring base means the unit (it crosses into the hex in front when tilted)
     }
     Object[] bat0 = g().battleInProgress();
     if (cand && bat0 != null && p.hex != null && p.hex.equals(bat0[1])) cand = false;   // the target: no white ring (Mark, 9 Nov 2026)
@@ -4395,22 +4413,17 @@ public final class BoardCanvas extends JComponent {
   double[][] centredPair(Piece u, int nBlocks, double[][] ground, BufferedImage im) {
     double[][] ts = tiltedSpots(u, nBlocks, ground, im);
     if (ts == null || ts[0] == null && ts[1] == null) return null;
-    double mm = UNITS_PER_MM, side = ART_DEPTH_X / ART_PX_PER_MM, w = faceWidth(im) / ART_PX_PER_MM, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    List<double[]> foot = new ArrayList<>();   // what touches the board: the blocks' feet and the counters
+    double mm = UNITS_PER_MM, side = ART_DEPTH_X / ART_PX_PER_MM, w = faceWidth(im) / ART_PX_PER_MM;
+    List<double[]> foot = new ArrayList<>(), seen = new ArrayList<>();   // what touches the board; what is seen (core CentredPair)
     for (double[] o : ground) {
       foot.add(new double[] { (o[0] - w / 2) * mm, (o[1] - BLOCK_DEPTH_MM) * mm, (o[0] + w / 2) * mm, o[1] * mm });
-      x0 = Math.min(x0, (o[0] - w / 2) * mm); x1 = Math.max(x1, (o[0] + w / 2 + side) * mm);
-      y0 = Math.min(y0, (o[1] - BLOCK_DEPTH_MM - w) * mm); y1 = Math.max(y1, o[1] * mm);   // a block is seen as far back as it stands tall
+      seen.add(new double[] { (o[0] - w / 2) * mm, (o[1] - BLOCK_DEPTH_MM - w) * mm, (o[0] + w / 2 + side) * mm, o[1] * mm });   // seen as far back as it stands tall
     }
     for (int k = 0; k < 2; k++) if (ts[k] != null) {
       double half = (k == 0 ? squareSize(u) : counterMm(u) * mm) / 2; double[] b = { ts[k][0] - half, ts[k][1] - half, ts[k][0] + half, ts[k][1] + half };
-      foot.add(b); x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]);
+      foot.add(b); seen.add(b);
     }
-    double mx = -(x0 + x1) / 2, my = -(y0 + y1) / 2, was = overEdge(foot, 0, 0), dx = 0, dy = 0, best = Math.hypot(mx, my);
-    for (int i = 0; i <= 20; i++) for (int j = 0; j <= 20; j++) {   // as near the middle as leaves no more of it over the edge
-      double tx = mx * i / 20, ty = my * j / 20, off = Math.hypot(mx - tx, my - ty);
-      if (off < best - 1e-9 && overEdge(foot, tx, ty) <= was + 1e-6) { best = off; dx = tx; dy = ty; }
-    }
+    double[] d = ccue.ui.CentredPair.shift(seen, foot, R); double dx = d[0], dy = d[1];
     double[][] out = new double[ground.length][];
     for (int i = 0; i < ground.length; i++) { out[i] = ground[i].clone(); out[i][0] += dx / mm; out[i][1] += dy / mm; }
     for (double[] t : ts) if (t != null) { t[0] += dx; t[1] += dy; }
@@ -4418,14 +4431,7 @@ public final class BoardCanvas extends JComponent {
     return out;
   }
   /** How far the worst corner of these boxes, moved by (dx, dy), lies over the hex's edge (board units; 0: all inside). */
-  static double overEdge(List<double[]> boxes, double dx, double dy) {
-    double c30 = Math.cos(Math.PI / 6), over = 0;
-    for (double[] b : boxes) for (int i = 0; i < 4; i++) {
-      double x = Math.abs(b[i % 2 == 0 ? 0 : 2] + dx), y = Math.abs(b[i < 2 ? 1 : 3] + dy);
-      over = Math.max(over, Math.max(x - R * c30, (x / SQ3 + y - R) * c30));
-    }
-    return over;
-  }
+  static double overEdge(List<double[]> boxes, double dx, double dy) { return ccue.ui.CentredPair.overEdge(boxes, dx, dy, R); }
   /**
    * The unit's round counter (tilted: Conscript, trained, Paper Strength; flat: Paper Strength; see {@link #conscriptShown}) lies flat on
    * the board's plane, in perspective, in a clear spot of its hex (Mark, 22 Dec 2026: "keep the markers out of the way

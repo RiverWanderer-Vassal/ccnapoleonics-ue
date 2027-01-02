@@ -4044,14 +4044,12 @@ public final class GamePanel extends JPanel {
     if (g.historySize() > 0 || Game.alphaRules) return g;
     Set<String> o = new TreeSet<>(c.setOutOptions() != null ? c.setOutOptions() : g.options());
     o.removeIf(x -> x.startsWith("AI:") || x.startsWith("DICE:") || x.equals("SECURE_DICE") || x.equals(HiddenHands.OPTION));
-    List<Object> key = Arrays.asList(g, o);
-    if (!key.equals(openingKey)) {
-      openingKey = key; openingGame = g;
-      try { Game t = new Game(g.scenario, new Random()); t.start(o); openingGame = t; } catch (RuntimeException e) { org.slf4j.LoggerFactory.getLogger(GamePanel.class).warn("CCNue: no opening counts for " + g.scenario.code, e); }
-    }
-    return openingGame;
+    return openingCounts.of(g, false, o, () -> {
+      try { Game t = new Game(g.scenario, new Random()); t.start(o); return t; }
+      catch (RuntimeException e) { org.slf4j.LoggerFactory.getLogger(GamePanel.class).warn("CCNue: no opening counts for " + g.scenario.code, e); return null; }
+    });
   }
-  private List<Object> openingKey; private Game openingGame;
+  private final ccue.ui.OpeningCounts<Game> openingCounts = new ccue.ui.OpeningCounts<>();   // core v0.254.0
   static List<Count> counts(Game g, Side s) {
     List<Count> l = new ArrayList<>();
     // the hover says what the number is (Rolica playtest, 22 Nov 2026, [t4.1.154]: "convey clearly that the number is the
