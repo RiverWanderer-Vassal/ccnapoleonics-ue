@@ -5316,7 +5316,9 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   static boolean endsTurn(Scenario sc, List<String> hist, Action a, List<Action> more) {
     try {
       Game p = Game.replay(sc, hist); int t = p.turn(); Side act = p.active();
-      p.apply(a); for (Action x : more) p.apply(x);
+      // on fresh copies: applying an action writes its dice on it, and the copy's are always the same, so the real step
+      // must never be the object tried here (Mark's Marengo games, 2 Jan 2027: every roll Bernabotte set off was the same)
+      p.apply(a.fresh()); for (Action x : more) p.apply(x.fresh());
       return p.turn() != t || p.active() != act || p.phase() == Game.Phase.OVER;
     } catch (RuntimeException ex) { return false; }
   }
@@ -5449,7 +5451,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   }
   /** The computer's step, applied here as the player's own would be. */
   void aiApply(Action act, String w) { aiApply(act, w, aiSide()); }
-  void aiApply(Action act, String w, Side by) {
+  void aiApply(Action chosen, String w, Side by) {
+        Action act = chosen.fresh();   // its dice are made now, in the real game: none left on it from thinking or trying it out
         ccue.seat.BotSteps.SHARED.stepped();
         try {
           int at = game.historySize();
