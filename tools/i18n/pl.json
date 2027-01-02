@@ -5181,5 +5181,8 @@
  "ui.terrainRule.playsAs": "Traktowany jako {0}",
  "ui.terrainRule.playsAsChanged": "Traktowany jako {0}, zmieniony w tej bitwie",
  "ui.terrainRule.thisBattle": "W tej bitwie",
- "ui.tilt.notThisView": "Etykiety są zawsze pokazywane na płaskiej planszy. Pochylona plansza jest dla widoków Klocki, Figurki i Jeden blok."
+ "ui.tilt.notThisView": "Etykiety są zawsze pokazywane na płaskiej planszy. Pochylona plansza jest dla widoków Klocki, Figurki i Jeden blok.",
+ "ui.order.takeBack": "Cofnij ten rozkaz: {0}",
+ "ui.order.hasOrder": "{0} ma rozkaz. Aby go cofnąć, kliknij prawym przyciskiem lub naciśnij Wstecz. Koniec rozkazów przechodzi do ruchu.",
+ "ui.order.pickedUpUnused": "Rozkazy zakończone, {1} niewykorzystane; {0} wybrana do ruchu. Wstecz przywraca rozkazy."
 }

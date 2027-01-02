@@ -77,7 +77,7 @@ done: Two cards, each ordering in its own section.
 step:
 say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
 say: order are lit. Click
-say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
+say: <b>2</b> units in your Left Flank to order them. To take an order back, right-click the unit.
 free: ORDER or UNORDER
 until: orders 2
 solve: ORDER|@2,10

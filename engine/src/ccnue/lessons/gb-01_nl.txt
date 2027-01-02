@@ -51,11 +51,11 @@ f002b5dc: Kies de helft van het centrum waar Aftasten Centrum bevelen geeft.
 # done: The log says which card each commander plays and where.
 0adbf696: Het log zegt welke kaart elke commandant speelt en waar.
 
-# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: De drie kaarten worden na elkaar uitgevoerd, elk door zijn commandant: hier zijn alle plaatsen van jou. Een tweede klik
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+2099eee3: De drie kaarten worden na elkaar bevolen, elk door zijn commandant: hier zijn alle plaatsen van jou. Om een bevel terug te nemen:
 
-# say: on a unit takes its order back.
-3f40f948: op een eenheid neemt haar bevel terug.
+# say: back, right-click the unit.
+a3a9645d: rechtsklik op de eenheid.
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 8e95673d: Geef de bevelen van elke kaart en druk na elke kaart op <b>Klaar met bevelen</b>.

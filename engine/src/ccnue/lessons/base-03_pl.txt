@@ -4,7 +4,7 @@
 8e39c17d: Wydawanie rozkazów jednostkom
 
 # rules: Rule book, page 6
-b59297e3: Podręcznik zasad (6. druk), s. 6
+2f052f99:
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 6690cda1: Zagrano <b>Atak w centrum</b>: możesz wydać rozkaz maksymalnie 3 swoim jednostkom w centrum. Tylko jednostki z rozkazem mogą w tej turze poruszać się i walczyć.
@@ -15,8 +15,8 @@ d22cec44: Kliknij skrajną lewą jednostkę piechoty liniowej w centrum, by <b>w
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 c9730a2d: Niebieski obrys oznacza jednostkę z rozkazem. Jednostka może dostać w turze tylko jeden rozkaz.
 
-# say: To cancel an order, click the ordered unit again.
-54d9d826: Aby anulować rozkaz, kliknij ponownie jednostkę z rozkazem.
+# say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
+eb12a2cd: Aby anulować rozkaz, kliknij jednostkę prawym przyciskiem i wybierz <b>Cofnij ten rozkaz</b>.
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: Rozkaz jest anulowany: karta znów ma 3 rozkazy do wydania.

@@ -63,11 +63,11 @@ f9dbce98: 点击一个高亮的部队，向它<b>下令</b>。
 # done: Ordered: the unit is marked.
 2651414d: 已受命：该部队已做标记。
 
-# say: A second click on an ordered unit takes its order back.
-57b262b8: 再次点击已受命的部队可收回命令。
+# say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+670a50a9: 要撤回命令，请右键单击该单位并选择<b>撤回此命令</b>。（普通单击已有命令的单位会改为选中它以便移动：下文详述。）
 
-# todo: Click the unit you ordered once more.
-5d1a0217: 再点击一次你命令的部队。
+# todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
+cbc40b59: 右键单击你下过命令的单位，并选择<b>撤回此命令</b>。
 
 # done: The order is free again.
 52056482: 这个命令又可以用了。
@@ -90,8 +90,8 @@ d29be9f6: 所有命令都已下达。
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: 命令已转移。行动按钮中的<b>◀ 返回</b>，或右下角的左弯箭头，可撤销这一步。
 
-# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: 现在来看<b>点击续行</b>。所有命令下达后，点击一个已受命的部队会同时做两件事：结束下令，此后不能再下达或转移命令；并拿起该部队，准备移动。
+# say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
+3bb4a8b5: 现在是<b>点击推进</b>。单击已有命令的单位会做两件事：结束命令阶段，不能再下达或转移命令；并选中该单位，准备移动。如果还有命令未用，<b>◀ 返回</b>可以把它们恢复。
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 583eb902: 点击你的一个已受命部队。（<b>完成命令</b>，或双击已受命的部队，效果相同。）

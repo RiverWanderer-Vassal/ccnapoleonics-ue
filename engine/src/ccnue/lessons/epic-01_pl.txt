@@ -29,8 +29,10 @@ fa8c683b: Pośrodku jest <b>stojak kurierski</b>: odkryte karty rozkazu, wspóln
 
 # say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
 8a42a583: Grasz na dwóch ekranach? Mały przycisk w zewnętrznym rogu twojej ręki i stojaka kurierskiego otwiera je we
+
 # say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
 fa1e1302: własnym oknie, które możesz przesunąć gdziekolwiek i zmienić jego rozmiar, ciągnąc za krawędzie. Zamknij to okno, aby je przywrócić.
+
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Zacznij od ręki: kliknij <b>Sondowanie na lewym skrzydle</b>, by ją podnieść, a potem kliknij ją znowu, by ją zagrać. (Przeciągnięcie jej na
 
@@ -51,11 +53,12 @@ f78fc1d0: Sondowanie na lewym skrzydle trafia na twoje lewe skrzydło. Teraz dru
 
 # say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
 52c9d7c3: Rozkazy z obu kart wydaje się po kolei, najpierw z karty z ręki (nawet gdy najpierw weźmiesz kartę ze stojaka kurierskiego): jednostki, którym Sondowanie na lewym skrzydle może
+
 # say: order are lit. Click
 caa68b2a: wydać rozkaz, są podświetlone. Kliknij
 
-# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
-e76262fb: <b>2</b> jednostki na lewym skrzydle, by wydać im rozkaz. Drugie kliknięcie jednostki cofa jej rozkaz.
+# say: <b>2</b> units in your Left Flank to order them. To take an order back, right-click the unit.
+0e8534ba: <b>2</b> jednostki na lewej flance, aby wydać im rozkazy. Aby cofnąć rozkaz, kliknij jednostkę prawym przyciskiem.
 
 # say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
 88bbe182: Naciśnij <b>Zakończ rozkazy</b> albo kliknij jedną z jednostek z rozkazem. Następnie podświetlają się jednostki drugiej karty.
@@ -89,8 +92,10 @@ fadf9d8f: tak samo: karta z ich ręki i jedna z tego samego stojaka kurierskiego
 
 # say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
 d43aed60: Znów twoja tura. Zagraj jedną kartę z ręki i jedną ze stojaka kurierskiego (dwie karty sekcji idą do dwóch
+
 # say: different sections; Recon in Force and the other multi-section cards may go with any card), then
 02404095: różnych sekcji; Rozpoznanie walką i inne karty kilku sekcji pasują do każdej karty), potem
+
 # say: order their units and move at least two of them.
 178eb50e: wydaj rozkazy ich jednostkom i przesuń co najmniej dwie z nich.
 

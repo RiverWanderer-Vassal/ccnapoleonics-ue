@@ -51,11 +51,11 @@ f002b5dc: Wybierz połowę centrum, w której Sondowanie w centrum wydaje rozkaz
 # done: The log says which card each commander plays and where.
 0adbf696: Dziennik podaje, którą kartę zagrywa każdy dowódca i gdzie.
 
-# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: Rozkazy z trzech kart wydaje się po kolei, każdą wydaje jej dowódca: tu wszystkie miejsca są twoje. Drugie kliknięcie
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+2099eee3: Trzy karty wydaje się po kolei, każdą przez jej dowódcę: tutaj wszystkie miejsca są twoje. Aby cofnąć rozkaz,
 
-# say: on a unit takes its order back.
-3f40f948: jednostki cofa jej rozkaz.
+# say: back, right-click the unit.
+a3a9645d: kliknij jednostkę prawym przyciskiem.
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 8e95673d: Wydaj rozkazy z każdej karty, naciskając <b>Zakończ rozkazy</b> po każdej z nich.

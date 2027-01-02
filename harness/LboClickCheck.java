@@ -44,21 +44,23 @@ public final class LboClickCheck {
     int before = g.historySize();
     b.click(hc.hex, click(b));   // the click that, in Mark's game, sent UNORDER
     if (old) {
-      check(g.historySize() == before + 1 && g.encodedHistory().get(before).startsWith("UNORDER") && !hc.ordered, tag + "the click takes the order back, as before");
+      Game g0 = s.game(); boolean un = false; for (int i = before; i < g0.historySize(); i++) if (g0.encodedHistory().get(i).startsWith("UNORDER")) un = true;
+      check(!un && g0.piece(hc.id).ordered, tag + "the click picks it up too, never an UNORDER (Mark, 2 Jan 2027; the right-click menu takes orders back)");
       return;
     }
-    boolean unordered = false; for (int i = before; i < g.historySize(); i++) if (g.encodedHistory().get(i).startsWith("UNORDER")) unordered = true;
-    check(!unordered && g.historySize() == before && hc.ordered, tag + "the click sends no UNORDER: still ordered");
-    check(s.panel.focusUnit == hc.id, tag + "the click picks it up for the moves");
+    // (Mark, 2 Jan 2027, core OrderedClick: a click on any ordered unit picks it up, ending the ordering; Back gives the
+    // card's orders back. Before, this click only named the unit to pick up when the ordering ended.)
+    Game g1 = s.game(); boolean unordered = false; for (int i = before; i < g1.historySize(); i++) if (g1.encodedHistory().get(i).startsWith("UNORDER")) unordered = true;
+    check(!unordered && g1.piece(hc.id).ordered, tag + "the click sends no UNORDER: still ordered");
+    check(g1.decision() != null && g1.decision().kind == Kind.MOVE && b.selected != null && b.selected == hc.id, tag + "the click picks it up for the moves (ordering ended)");
+    // (Back after a pick-up: OrderedClickCheck; this game is set up by hand and cannot be replayed)
+    before = g.historySize();
     String hover = b.hoverHtml(hc.hex, true);
     check(hover.contains(I18n.t("ui.board.hover.orderedStays")), tag + "the hover says it stays ordered");
     check(!I18n.t("ui.panel.lboStays", "x").startsWith("ui.") && !I18n.t("ui.panel.lboTip").startsWith("ui."), tag + "the prompt's words");
     b.toggleOrder(hc);   // any other way to its order, too
     check(hc.ordered && g.historySize() == before, tag + "never an UNORDER for it");
-    // the card's own order, then the moves: the Heavy Cavalry is picked up and moves
-    b.click(ln.hex, click(b));
-    check(ln.ordered, tag + "the Line Infantry ordered by the card");
-    g.apply(new Action(Action.Type.ORDERS_DONE));
+    // the moves (the ordering ended with the click): the Heavy Cavalry is picked up and moves
     for (int i = 0; i < 20 && g.decision() != null && g.decision().kind != Kind.MOVE; i++) {
       Decision d = g.decision();
       if (d.options.contains("PASS")) g.apply(new Action(Action.Type.RESPOND, "PASS")); else if (d.options.contains("NONE")) g.apply(new Action(Action.Type.RESPOND, "NONE")); else break;

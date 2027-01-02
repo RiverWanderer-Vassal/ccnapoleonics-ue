@@ -84,8 +84,8 @@ solve: ORDER|@5,8
 done: Ordered: the unit is marked.
 
 step:
-say: A second click on an ordered unit takes its order back.
-todo: Click the unit you ordered once more.
+say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
 free: UNORDER
 until: not orders 1
 solve: UNORDER|@5,8
@@ -110,7 +110,7 @@ done: The order has moved. <b>◀ Back</b>, among the action buttons, or the lef
 
 step:
 point: key:ui.panel.doneOrdering
-say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
+say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
 todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 do: ORDERS_DONE
 done: Movement has begun. The next lesson is about moving your units.

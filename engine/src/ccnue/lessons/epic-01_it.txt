@@ -29,8 +29,10 @@ fa8c683b: Al centro, il <b>Portacarte dei Corrieri</b>: carte Comando scoperte, 
 
 # say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
 8a42a583: Giochi con due schermi? Il piccolo pulsante nell'angolo esterno della tua mano, e del Portacarte dei Corrieri, lo apre in una
+
 # say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
 fa1e1302: finestra propria, che puoi spostare dove vuoi e ridimensionare dai bordi. Chiudi quella finestra per rimetterlo a posto.
+
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Inizia dalla tua mano: fai clic su <b>Scaramuccia a sinistra</b> per sollevarla, poi fai di nuovo clic per giocarla. (Trascinarla sul
 
@@ -51,11 +53,12 @@ f78fc1d0: Scaramuccia a sinistra va sul tuo fianco sinistro. Ora la seconda cart
 
 # say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
 52c9d7c3: Le due carte danno i loro ordini una dopo l'altra, prima la carta della tua mano (anche se prendi prima quella del Portacarte dei Corrieri): le unità che Scaramuccia a sinistra può
+
 # say: order are lit. Click
 caa68b2a: attivare sono evidenziate. Fai clic su
 
-# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
-e76262fb: <b>2</b> unità del tuo fianco sinistro per attivarle. Un secondo clic su un'unità ritira il suo ordine.
+# say: <b>2</b> units in your Left Flank to order them. To take an order back, right-click the unit.
+0e8534ba: <b>2</b> unità del tuo fianco sinistro per dare loro un ordine. Per ritirare un ordine, fai clic destro sull'unità.
 
 # say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
 88bbe182: Premi <b>Attivazioni terminate</b> o fai clic su una delle unità attivate. Poi si illuminano le unità della seconda carta.
@@ -89,8 +92,10 @@ fadf9d8f: allo stesso modo: una carta dalla loro mano e una dallo stesso Portaca
 
 # say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
 d43aed60: Di nuovo il tuo turno. Gioca una carta dalla tua mano e una dal Portacarte dei Corrieri (due carte di settore vanno in due
+
 # say: different sections; Recon in Force and the other multi-section cards may go with any card), then
 02404095: settori diversi; Ricognizione in forze e le altre carte di più settori vanno bene con qualsiasi carta), poi
+
 # say: order their units and move at least two of them.
 178eb50e: attiva le loro unità e muovine almeno due.
 

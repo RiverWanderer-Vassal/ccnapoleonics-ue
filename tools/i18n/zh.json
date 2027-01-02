@@ -5181,5 +5181,8 @@
  "ui.terrainRule.playsAs": "视为{0}",
  "ui.terrainRule.playsAsChanged": "视为{0}，本场战斗中有改动",
  "ui.terrainRule.thisBattle": "本场战斗中",
- "ui.tilt.notThisView": "“标签”始终显示在平放的棋盘上。倾斜棋盘用于“木块”、“人物”和“单个方块”视图。"
+ "ui.tilt.notThisView": "“标签”始终显示在平放的棋盘上。倾斜棋盘用于“木块”、“人物”和“单个方块”视图。",
+ "ui.order.takeBack": "撤回此命令：{0}",
+ "ui.order.hasOrder": "{0} 已有命令。要撤回，请右键单击或按“返回”。“完成命令”进入移动阶段。",
+ "ui.order.pickedUpUnused": "命令阶段已结束，{1} 个命令未用；已选中 {0} 进行移动。“返回”可恢复这些命令。"
 }

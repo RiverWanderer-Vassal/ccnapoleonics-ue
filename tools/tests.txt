@@ -185,6 +185,7 @@ ccnue.ui.NoDiceClickCheck
 ccnue.vassal.OfferCheck
 ccnue.ui.OnlineButtonCheck
 ccnue.ui.OptionRulesShownCheck
+ccnue.ui.OrderedClickCheck
 ccnue.ui.PanelResetNotesCheck
 ccnue.ui.PassPlayCheck
 ccnue.ui.PiecesChoicesCheck

@@ -30,8 +30,8 @@ ce8888de: Kliknij jedną z własnych kart, by ją zagrać, a potem wybierz jej p
 # done: cards were played first; then yours.
 e0d5a45b: karty zostały zagrane pierwsze; potem ty.
 
-# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
-e0dd529b: Wydaj rozkazy jednostkom w tej połowie; drugie kliknięcie cofa rozkaz. Potem naciśnij <b>Zakończ rozkazy</b>.
+# say: Order your units in that half; right-click a unit to take its order back. Then press <b>Done ordering</b>.
+257850fe: Wydaj rozkazy jednostkom w tej połowie; kliknij jednostkę prawym przyciskiem, aby cofnąć jej rozkaz. Potem naciśnij <b>Koniec rozkazów</b>.
 
 # todo: Order the units you want in your half, then press <b>Done ordering</b>.
 bf7c8df0: Wydaj rozkazy wybranym jednostkom w swojej połowie, a potem naciśnij <b>Zakończ rozkazy</b>.

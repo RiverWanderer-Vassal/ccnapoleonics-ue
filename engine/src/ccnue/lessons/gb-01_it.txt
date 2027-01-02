@@ -51,11 +51,11 @@ f002b5dc: Scegli la metà del centro in cui attiva Scaramuccia al centro.
 # done: The log says which card each commander plays and where.
 0adbf696: Il diario dice quale carta gioca ogni comandante e dove.
 
-# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: Le tre carte danno i loro ordini una dopo l'altra, ognuna dal suo comandante: qui tutti i posti sono tuoi. Un secondo clic
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+2099eee3: Le tre carte sono ordinate una dopo l'altra, ciascuna dal suo comandante: qui tutti i posti sono tuoi. Per ritirare un ordine,
 
-# say: on a unit takes its order back.
-3f40f948: su un'unità ritira il suo ordine.
+# say: back, right-click the unit.
+a3a9645d: fai clic destro sull'unità.
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 8e95673d: Dai gli ordini di ogni carta, premendo <b>Attivazioni terminate</b> dopo ciascuna.

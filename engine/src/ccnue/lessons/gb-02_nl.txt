@@ -30,8 +30,8 @@ ce8888de: Klik op een van je eigen kaarten om hem te spelen en kies dan de helft
 # done: cards were played first; then yours.
 e0d5a45b: kaarten eerst gespeeld zijn; dan de jouwe.
 
-# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
-e0dd529b: Geef je eenheden in die helft een bevel; een tweede klik neemt een bevel terug. Druk dan op <b>Klaar met bevelen</b>.
+# say: Order your units in that half; right-click a unit to take its order back. Then press <b>Done ordering</b>.
+257850fe: Geef je eenheden in die helft bevelen; rechtsklik op een eenheid om haar bevel terug te nemen. Druk dan op <b>Klaar met bevelen</b>.
 
 # todo: Order the units you want in your half, then press <b>Done ordering</b>.
 bf7c8df0: Geef de eenheden die je wilt in je helft een bevel en druk dan op <b>Klaar met bevelen</b>.

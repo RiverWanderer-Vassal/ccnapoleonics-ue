@@ -87,8 +87,8 @@ do: ORDER_SECTION|HALF:0 or ORDER_SECTION|HALF:1
 done: The log says which card each commander plays and where.
 
 step:
-say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-say: on a unit takes its order back.
+say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+say: back, right-click the unit.
 todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 free: ORDER or UNORDER or ORDERS_DONE
 until: not deciding ORDER

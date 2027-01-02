@@ -51,11 +51,11 @@ f002b5dc: 중앙 탐색이 명령할 중앙의 절반을 고르십시오.
 # done: The log says which card each commander plays and where.
 0adbf696: 기록에 각 지휘관이 어떤 카드를 어디에 냈는지 나옵니다.
 
-# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: 세 카드는 각자의 지휘관이 차례로 명령합니다. 여기서는 모든 자리가 당신입니다. 부대를 한 번 더
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+2099eee3: 세 장의 카드는 차례로, 각각 그 지휘관이 명령합니다. 여기서는 모든 자리가 당신 것입니다. 명령을 취소하려면
 
-# say: on a unit takes its order back.
-3f40f948: 클릭하면 명령이 취소됩니다.
+# say: back, right-click the unit.
+a3a9645d: 유닛을 오른쪽 클릭하세요.
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 8e95673d: 카드마다 명령을 내리고, 하나가 끝날 때마다 <b>명령 완료</b>를 누르십시오.

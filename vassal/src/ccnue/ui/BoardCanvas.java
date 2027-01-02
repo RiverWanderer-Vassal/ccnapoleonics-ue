@@ -6819,6 +6819,9 @@ public final class BoardCanvas extends JComponent {
     if (panel != null && panel.pickTac != null && (d.kind == Kind.ORDER || d.kind == Kind.COMBAT || d.kind == Kind.MOVE)) {   // a card picked in the hand: its unit
       if (panel.inPlaceBoardClick(gm, gm.unitAt(h) != null ? gm.unitAt(h) : gm.leaderAt(h))) { repaint(); return; }   // a lone Leader too (Leader Bonus Orders)
     }
+    // a double-click whose first click picked an ordered unit up (core OrderedClick): that click already ended the ordering
+    // and selected it, which is what the double-click asks; its second click must not also end the movement
+    if (e.getClickCount() >= 2 && pickUpClick != null && Clock.now() - pickUpClick[1] < 2000 && (u0(gm, h) == pickUpClick[0])) { pickUpClick = null; return; }
     if (e.getClickCount() >= 2 && skipToNextPhase(gm, d, h, e)) return;   // the module's double-click paradigm
     Piece u = gm.unitAt(h), l = gm.leaderAt(h);
     // single clicks do the work (Mark, 8 Nov 2026: marking, ordering, setting up a combat); a double-click only ends a
@@ -6924,6 +6927,11 @@ public final class BoardCanvas extends JComponent {
           // his own piece; Mark, 5 Nov 2026)
           if (orderSwap != null || (cands.size() <= 1 && ordersFull(gm, d))) { if (fullOrdersClick(gm, d, cands.isEmpty() ? (leaderClick ? l : u != null ? u : l) : cands.get(0))) return; }
           if (cands.isEmpty()) return;
+          // a click on an ordered unit picks it up for movement, whether or not orders are left, and never takes its order
+          // back (Mark, 2 Jan 2027, all games, core OrderedClick v0.250.0; right-click "Take back this order" or Back does
+          // that). This replaces the Rolica ruling below for new builds; 12 Days keeps it. A Take Command chain still in hand
+          // (the Leader's own unit, just ordered with him) is left to the note below.
+          if (!Game.alphaRules && cands.size() == 1 && cands.get(0).ordered && !tcChainUnit(gm, cands.get(0), leaderClick)) { orderedClick(gm, d, cands.get(0)); return; }
           // a click on an ordered unit takes its order back, even with every order given (Rolica playtest, Mark, 13 Nov 2026,
           // [t10.1.217]: "click a second time (not a double click) should UNORDER"; from the first Rolica playtest until then
           // it ended the ordering and picked the unit up: a double-click on it does that)
@@ -7565,6 +7573,47 @@ public final class BoardCanvas extends JComponent {
     if (p.ordered) unorderClick = new long[] { p.id, g().historySize(), Clock.now() };
     act(new Action(p.ordered ? Action.Type.UNORDER : Action.Type.ORDER, String.valueOf(p.id)));
   }
+  /** A Take Command chain in hand: the Leader's own unit, ordered with him through his leadership (a second click on the
+   *  hex meant "order it too"; Corunna, Mark, 16 Nov 2026). */
+  boolean tcChainUnit(Game gm, Piece p, boolean leaderClick) {
+    Integer tcl = gm.takeCommandLeader();
+    return !leaderClick && tcl != null && p.ordered && p.viaLeadership && !p.isLeader() && gm.piece(tcl).hex != null && gm.piece(tcl).hex.equals(p.hex);
+  }
+  /** The piece the last click picked up (core OrderedClick) and when, so a double-click's second click does nothing more. */
+  long[] pickUpClick;
+  /** The id of the unit (else the Leader) in a hex, or -1. */
+  static long u0(Game gm, Hex h) { Piece x = gm.unitAt(h); if (x == null) x = gm.leaderAt(h); return x == null ? -1 : x.id; }
+  /** A single click on an ordered unit or Leader while ordering (core OrderedClick, Mark 2 Jan 2027): ordering ends and it
+   *  is picked up to move, when Back can give the orders back and it can move; otherwise the orders stay as they are. */
+  void orderedClick(Game gm, Decision d, Piece p) {
+    List<Action> end = Collections.singletonList(new Action(Action.Type.ORDERS_DONE));
+    final int id = p.id; final Side side = p.side;
+    ccue.ui.OrderedClick.Verdict v = ccue.ui.OrderedClick.judge(end, () -> { Game q = g().quickCopy(); return q == null ? null : new SkipTrial(q); },
+        t -> { Decision nd = t.g.decision(); return nd != null && nd.kind == Kind.MOVE && nd.side == side && nd.pieces.contains(id); });
+    if (v != ccue.ui.OrderedClick.Verdict.PICK_UP) {
+      if (panel != null) { panel.focusUnit = id; panel.flash(I18n.t("ui.order.hasOrder", I18n.piece(gm, p))); }
+      repaint(); return;
+    }
+    boolean more = false; if (d.max > 0) for (int x : d.pieces) { Piece q = gm.piece(x); if (!q.ordered && !q.isLeader()) more = true; }
+    int unused = more ? ccue.ui.OrderedClick.unused(d.max, gm.cardOrders()) : 0;
+    act(end.get(0));
+    Game ng = g(); Decision nd = ng == null ? null : ng.decision();
+    if (nd != null && nd.kind == Kind.MOVE && nd.pieces.contains(id)) { selected = id; pendingHex = null; pendingId = null; pickUpClick = new long[] { id, Clock.now() }; }
+    if (panel != null) { if (unused > 0) panel.flash(I18n.t("ui.order.pickedUpUnused", I18n.piece(ng, ng.piece(id)), unused)); panel.refresh(); }
+    repaint();
+  }
+  /** While ordering, the pieces in a hex whose order the right-click menu offers to take back ("Take back this order"):
+   *  ordered, this player's, and taken back by the rules (tried on a copy). 12 Days keeps its click. */
+  List<Piece> orderTakeBacks(Game gm, Hex h) {
+    List<Piece> out = new ArrayList<>(); Decision dm = gm.decision();
+    if (Game.alphaRules || dm == null || dm.kind != Kind.ORDER || !c.canAct(dm.side) || myManual()) return out;
+    for (Piece p : new Piece[] { gm.unitAt(h), gm.leaderAt(h) })
+      if (p != null && p.ordered && p.side == dm.side && c.canActPiece(p) && !staysOrdered(gm, p)) {
+        boolean ok; try { Game t = gm.quickCopy(); t.apply(new Action(Action.Type.UNORDER, String.valueOf(p.id))); ok = !t.piece(p.id).ordered; } catch (RuntimeException ex) { ok = false; }
+        if (ok) out.add(p);
+      }
+    return out;
+  }
   /** The last click that took an order back: {piece, history size before it, when}. A double-click's first click on an
    *  ordered unit takes its order back (and, in a Take Command chain, the orders of the units it brought); the second click
    *  then puts it all back as it was before ending the ordering (Mark, 19 Nov 2026, Schleiz [t4.4.142]). */
@@ -7863,6 +7912,9 @@ public final class BoardCanvas extends JComponent {
         back.add(item(I18n.piece(gm, p), () -> recall(p, h)));
       if (back.getItemCount() > 0) m.add(back);
     }
+    // while ordering: "Take back this order" (Mark, 2 Jan 2027: a plain click picks the unit up; right-click or Back takes an
+    // order back), offered only when the rules would take it back (tried on a copy)
+    for (Piece p : orderTakeBacks(gm, h)) m.add(item(I18n.t("ui.order.takeBack", I18n.piece(gm, p)), () -> { act(new Action(Action.Type.UNORDER, String.valueOf(p.id))); repaint(); }));
     // the movement phase: an order not yet used taken back (spare orders), now that a second click no longer does it
     { Decision dm = gm.decision();
       if (dm != null && dm.kind == Kind.MOVE && c.canAct(dm.side) && !myManual())

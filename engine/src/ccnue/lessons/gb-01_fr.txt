@@ -51,11 +51,11 @@ f002b5dc: Choisissez la moitié du centre où Sondage au centre donne ses ordres
 # done: The log says which card each commander plays and where.
 0adbf696: Le journal indique quelle carte joue chaque commandant, et où.
 
-# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: Les trois cartes donnent leurs ordres l'une après l'autre, chacune par son commandant : ici, toutes les places sont à vous. Un second clic
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+2099eee3: Les trois cartes sont ordonnées l'une après l'autre, chacune par son commandant : ici, toutes les places sont à vous. Pour reprendre un ordre,
 
-# say: on a unit takes its order back.
-3f40f948: sur une unité reprend son ordre.
+# say: back, right-click the unit.
+a3a9645d: faites un clic droit sur l'unité.
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 8e95673d: Donnez les ordres de chaque carte, en appuyant sur <b>Ordres terminés</b> après chacune.

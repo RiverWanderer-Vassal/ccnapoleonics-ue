@@ -51,11 +51,11 @@ f002b5dc: Wähle die Hälfte des Zentrums, in der Sondierung Zentrum Befehle ert
 # done: The log says which card each commander plays and where.
 0adbf696: Das Protokoll sagt, welche Karte jeder Kommandeur spielt und wo.
 
-# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: Die drei Karten erteilen ihre Befehle nacheinander, jede durch ihren Kommandeur: Hier gehören dir alle Plätze. Ein zweiter Klick
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+2099eee3: Die drei Karten werden nacheinander befohlen, jede von ihrem Kommandeur: Hier gehören dir alle Plätze. Um einen Befehl
 
-# say: on a unit takes its order back.
-3f40f948: auf eine Einheit nimmt ihren Befehl zurück.
+# say: back, right-click the unit.
+a3a9645d: zurückzunehmen, klicke die Einheit mit der rechten Maustaste an.
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 8e95673d: Erteile die Befehle jeder Karte und drücke nach jeder <b>Befehlsvergabe beenden</b>.

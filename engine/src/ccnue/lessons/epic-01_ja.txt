@@ -29,8 +29,10 @@ fa8c683b: 中央にあるのが<b>伝令ラック</b>です：表向きの命令
 
 # say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
 8a42a583: 2画面でプレイしますか？手札と伝令ラックの外側の角にある小さなボタンで、それぞれを
+
 # say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
 fa1e1302: 専用のウィンドウで開けます。ウィンドウはどこへでも動かせ、端をドラッグして大きさを変えられます。そのウィンドウを閉じると元に戻ります。
+
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: まず手札から：<b>左翼偵察攻撃</b>をクリックして持ち上げ、もう一度クリックしてプレイしてください。（戦場へ
 
@@ -51,11 +53,12 @@ f78fc1d0: 左翼偵察攻撃が左翼に置かれました。次は2枚目のカ
 
 # say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
 52c9d7c3: 2枚のカードは1枚ずつ命令を出し、手札のカードが先です（伝令ラックのカードを先に取っても同じです）：左翼偵察攻撃が命令を出せるユニットが
+
 # say: order are lit. Click
 caa68b2a: 光っています。左翼のユニットを
 
-# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
-e76262fb: <b>2</b>つクリックして命令を出してください。ユニットをもう一度クリックすると命令が取り消されます。
+# say: <b>2</b> units in your Left Flank to order them. To take an order back, right-click the unit.
+0e8534ba: 左翼のユニットを<b>2</b>つクリックして命令します。命令を取り消すには、そのユニットを右クリックします。
 
 # say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
 88bbe182: <b>命令終了</b>を押すか、命令したユニットの1つをクリックしてください。次に2枚目のカードのユニットが光ります。
@@ -89,8 +92,10 @@ fadf9d8f: 同じように行われます：手札から1枚と、同じ伝令ラ
 
 # say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
 d43aed60: 再び自分のターンです。手札から1枚、伝令ラックから1枚をプレイし（セクションカード2枚は
+
 # say: different sections; Recon in Force and the other multi-section cards may go with any card), then
 02404095: 別々のセクションへ。威力偵察などの複数セクションのカードはどのカードとも組めます）、
+
 # say: order their units and move at least two of them.
 178eb50e: そのユニットに命令を出して、少なくとも2つを移動してください。
 

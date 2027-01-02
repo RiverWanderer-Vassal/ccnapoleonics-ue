@@ -5,10 +5,11 @@ import ccnue.engine.*;
 import ccnue.lessons.Lesson;
 import java.util.*;
 import javax.swing.*;
+import ccnue.engine.Action;
 
 /**
  * "Cards and orders" (module-05; Mark, 19 Dec 2026: the script read as free-form but the step took one action only),
- * played on screen with clicks: any lit unit is ordered, a second click takes the order back, an order is moved onto
+ * played on screen with clicks: any lit unit is ordered, the right-click menu takes the order back, an order is moved onto
  * another unit and taken back with Undo, and the click-through ends the ordering.
  *   xvfb-run -a java -Dccnue.art=art -cp "build/mod:$V/*:out" ccnue.ui.LessonOrderCheck
  */
@@ -45,8 +46,8 @@ public final class LessonOrderCheck {
     click(8, 8);
     check(lg.holds("orders 1") && lg.canNext(), "step 2: a click orders any lit unit (the Light Infantry, not in the old script)");
     ui(() -> { lg.next(); w.refresh(); });
-    click(8, 8);
-    check(!lg.holds("orders 1") && lg.canNext(), "step 3: a second click takes the order back");
+    ui(() -> { java.util.List<Piece> tb = w.panel.board.orderTakeBacks(lg.game, Board.hex(8, 8)); if (!tb.isEmpty()) w.panel.board.act(new Action(Action.Type.UNORDER, String.valueOf(tb.get(0).id))); });
+    check(!lg.holds("orders 1") && lg.canNext(), "step 3: right-click Take back this order takes the order back (Mark, 2 Jan 2027: a plain click picks it up)");
     ui(() -> { lg.next(); w.refresh(); });
     click(5, 8); click(8, 8); click(7, 9);
     check(lg.holds("orders 3") && lg.canNext() && lg.game.decision().kind == Decision.Kind.ORDER, "step 4: any 3 units ordered");

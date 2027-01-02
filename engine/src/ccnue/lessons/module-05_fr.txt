@@ -63,11 +63,11 @@ f9dbce98: Cliquez sur une unité éclairée pour lui <b>donner un ordre</b>.
 # done: Ordered: the unit is marked.
 2651414d: Ordre reçu : l'unité est marquée.
 
-# say: A second click on an ordered unit takes its order back.
-57b262b8: Un second clic sur une unité ayant reçu un ordre reprend cet ordre.
+# say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+670a50a9: Pour reprendre un ordre, faites un clic droit sur l'unité et choisissez <b>Reprendre cet ordre</b>. (Un simple clic sur une unité qui a son ordre la prend pour la déplacer : voir plus bas.)
 
-# todo: Click the unit you ordered once more.
-5d1a0217: Cliquez encore une fois sur l'unité qui a reçu l'ordre.
+# todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
+cbc40b59: Faites un clic droit sur l'unité que vous avez ordonnée et choisissez <b>Reprendre cet ordre</b>.
 
 # done: The order is free again.
 52056482: L'ordre est de nouveau libre.
@@ -90,8 +90,8 @@ d29be9f6: Tous les ordres sont donnés.
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: L'ordre a changé d'unité. <b>◀ Retour</b>, parmi les boutons d'action, ou la flèche courbe gauche en bas à droite l'annulerait.
 
-# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: Voici maintenant le <b>clic enchaîné</b>. Une fois tous les ordres donnés, un clic sur une unité ayant reçu un ordre fait deux choses : il termine les ordres, qui ne peuvent plus être donnés ni déplacés, et il prend cette unité, prête à se déplacer.
+# say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
+3bb4a8b5: Voici le <b>clic direct</b>. Un clic sur une unité qui a son ordre fait deux choses : il termine les ordres, on ne peut plus en donner ni en déplacer, et il prend cette unité, prête à se déplacer. S'il restait des ordres, <b>◀ Retour</b> les rend.
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 583eb902: Cliquez sur l'une de vos unités ayant reçu un ordre. (<b>Ordres terminés</b>, ou un double-clic sur une unité ayant reçu un ordre, fait de même.)

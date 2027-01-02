@@ -63,11 +63,11 @@ f9dbce98: Fai clic su un'unità evidenziata per <b>attivarla</b>.
 # done: Ordered: the unit is marked.
 2651414d: Attivata: l'unità è segnata.
 
-# say: A second click on an ordered unit takes its order back.
-57b262b8: Un secondo clic su un'unità attivata ritira il suo ordine.
+# say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+670a50a9: Per ritirare un ordine, fai clic destro sull'unità e scegli <b>Ritira questo ordine</b>. (Un semplice clic su un'unità con ordine la prende per muoverla: ne parliamo più sotto.)
 
-# todo: Click the unit you ordered once more.
-5d1a0217: Fai clic ancora una volta sull'unità che hai attivato.
+# todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
+cbc40b59: Fai clic destro sull'unità a cui hai dato l'ordine e scegli <b>Ritira questo ordine</b>.
 
 # done: The order is free again.
 52056482: L'ordine è di nuovo libero.
@@ -90,8 +90,8 @@ d29be9f6: Tutti gli ordini sono dati.
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: L'ordine è passato. <b>◀ Indietro</b>, tra i pulsanti delle azioni, o la freccia curva a sinistra in basso a destra lo annullerebbe.
 
-# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: Ora il <b>clic di conferma</b>. Con tutti gli ordini dati, un clic su un'unità attivata fa due cose: chiude le attivazioni, così non si possono più dare né spostare ordini, e prende quell'unità, pronta a muovere.
+# say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
+3bb4a8b5: Ora il <b>clic diretto</b>. Un clic su un'unità con ordine fa due cose: chiude gli ordini, così non se ne possono più dare né spostare, e prende quell'unità, pronta a muovere. Se restavano ordini, <b>◀ Indietro</b> li restituisce.
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 583eb902: Fai clic su una delle tue unità attivate. (<b>Attivazioni terminate</b>, o un doppio clic su un'unità attivata, fa lo stesso.)

@@ -5181,5 +5181,8 @@
  "ui.terrainRule.playsAs": "Joue comme {0}",
  "ui.terrainRule.playsAsChanged": "Joue comme {0}, modifié dans cette bataille",
  "ui.terrainRule.thisBattle": "Dans cette bataille",
- "ui.tilt.notThisView": "Les Étiquettes s'affichent toujours sur le plateau à plat. Le plateau incliné sert aux vues Blocs, Figurines et Un bloc."
+ "ui.tilt.notThisView": "Les Étiquettes s'affichent toujours sur le plateau à plat. Le plateau incliné sert aux vues Blocs, Figurines et Un bloc.",
+ "ui.order.takeBack": "Reprendre cet ordre : {0}",
+ "ui.order.hasOrder": "{0} a son ordre. Pour le reprendre, clic droit ou Retour. Fin des ordres passe au mouvement.",
+ "ui.order.pickedUpUnused": "Ordres terminés avec {1} ordre(s) inutilisé(s) ; {0} est prise pour se déplacer. Retour rend les ordres."
 }

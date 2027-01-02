@@ -5181,5 +5181,8 @@
  "ui.terrainRule.playsAs": "Spilles som {0}",
  "ui.terrainRule.playsAsChanged": "Spilles som {0}, ændret i dette slag",
  "ui.terrainRule.thisBattle": "I dette slag",
- "ui.tilt.notThisView": "Etiketter vises altid på det flade spillebræt. Det skrå spillebræt er til visningerne Klodser, Figurer og Én blok."
+ "ui.tilt.notThisView": "Etiketter vises altid på det flade spillebræt. Det skrå spillebræt er til visningerne Klodser, Figurer og Én blok.",
+ "ui.order.takeBack": "Tag denne ordre tilbage: {0}",
+ "ui.order.hasOrder": "{0} har sin ordre. Højreklik på den eller tryk Tilbage for at tage den tilbage. Færdig med ordrer går videre til bevægelse.",
+ "ui.order.pickedUpUnused": "Ordrerne sluttede med {1} ordre(r) ubrugt, og {0} er taget op til at bevæge sig. Tilbage giver ordrerne tilbage."
 }

@@ -51,11 +51,11 @@ f002b5dc: 中央偵察攻撃が命令を出す中央の半分を選んでくだ�
 # done: The log says which card each commander plays and where.
 0adbf696: 各指揮官がどのカードをどこでプレイするかはログに出ます。
 
-# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: 3枚のカードは、それぞれの指揮官によって1枚ずつ命令を出します：ここではすべての席が自分です。ユニットを
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+2099eee3: 3枚のカードは順番に、それぞれの指揮官が命令します。ここではすべての席があなたのものです。命令を取り消すには、
 
-# say: on a unit takes its order back.
-3f40f948: もう一度クリックすると命令が取り消されます。
+# say: back, right-click the unit.
+a3a9645d: そのユニットを右クリックします。
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 8e95673d: 各カードの命令を出し、それぞれのあとに<b>命令終了</b>を押してください。

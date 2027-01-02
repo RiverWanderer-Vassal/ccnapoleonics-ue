@@ -29,8 +29,10 @@ fa8c683b: I midten <b>kurerholderen</b>: kommandokort med forsiden op, fælles f
 
 # say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
 8a42a583: Spiller du på to skærme? Den lille knap i det yderste hjørne af din hånd og af kurerholderen åbner den i et
+
 # say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
 fa1e1302: eget vindue, som du kan flytte hvorhen du vil og ændre størrelse på ved kanterne. Luk vinduet for at sætte den tilbage.
+
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Begynd med din hånd: klik på <b>Sondering venstre fløj</b> for at løfte det, og klik så igen for at spille det. (At trække det ind på
 
@@ -51,11 +53,12 @@ f78fc1d0: Sondering venstre fløj går til din venstre fløj. Nu det andet kort.
 
 # say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
 52c9d7c3: De to korts ordrer gives efter hinanden, kortet fra din hånd først (også når du tager kortet fra kurerholderen først): de enheder, Sondering venstre fløj kan
+
 # say: order are lit. Click
 caa68b2a: give ordre til, er oplyst. Klik på
 
-# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
-e76262fb: <b>2</b> enheder på din venstre fløj for at give dem ordre. Et klik mere på en enhed tager dens ordre tilbage.
+# say: <b>2</b> units in your Left Flank to order them. To take an order back, right-click the unit.
+0e8534ba: <b>2</b> enheder på din venstre flanke for at give dem ordre. Højreklik på enheden for at tage en ordre tilbage.
 
 # say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
 88bbe182: Tryk på <b>Færdig med ordrer</b>, eller klik på en af de enheder, du gav ordre. Det andet korts enheder lyser op bagefter.
@@ -89,8 +92,10 @@ fadf9d8f: på samme måde: et kort fra hånden og ét fra den samme kurerholder.
 
 # say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
 d43aed60: Din tur igen. Spil ét kort fra din hånd og ét fra kurerholderen (to sektionskort skal i to
+
 # say: different sections; Recon in Force and the other multi-section cards may go with any card), then
 02404095: forskellige sektioner; Voldsom rekognoscering og de andre kort til flere sektioner kan gå med ethvert kort), og
+
 # say: order their units and move at least two of them.
 178eb50e: giv så ordre til deres enheder, og ryk mindst to af dem.
 

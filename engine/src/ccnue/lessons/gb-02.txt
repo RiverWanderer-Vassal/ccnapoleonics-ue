@@ -71,7 +71,7 @@ done: The log says what you play, and where. The Left and Right Corps Commanders
 done: cards were played first; then yours.
 
 step:
-say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
+say: Order your units in that half; right-click a unit to take its order back. Then press <b>Done ordering</b>.
 todo: Order the units you want in your half, then press <b>Done ordering</b>.
 free: ORDER or UNORDER or ORDERS_DONE
 until: not deciding ORDER

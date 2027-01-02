@@ -4,7 +4,7 @@
 8e39c17d: Giv enheder ordre
 
 # rules: Rule book, page 6
-b59297e3: Regelbog (6. oplag), side 6
+2f052f99:
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 6690cda1: Du spillede <b>Angreb centrum</b>: du kan give ordre til op til 3 af dine enheder i centrum. Kun beordrede enheder kan rykke og kæmpe denne tur.
@@ -15,8 +15,8 @@ d22cec44: Klik på enheden med linjeinfanteri længst til venstre i centrum for 
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 c9730a2d: Den blå kant markerer en beordret enhed. En enhed kan kun få én ordre pr. tur.
 
-# say: To cancel an order, click the ordered unit again.
-54d9d826: Klik på den beordrede enhed igen for at annullere en ordre.
+# say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
+eb12a2cd: For at annullere en ordre: højreklik på enheden og vælg <b>Tag denne ordre tilbage</b>.
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: Ordren er annulleret: kortet har igen 3 ordrer at give.

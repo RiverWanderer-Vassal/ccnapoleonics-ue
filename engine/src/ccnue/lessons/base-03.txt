@@ -40,7 +40,7 @@ do: ORDER|@5,8
 done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 
 step:
-say: To cancel an order, click the ordered unit again.
+say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
 do: UNORDER|@5,8
 done: The order is cancelled: the card again has 3 orders to give.
 

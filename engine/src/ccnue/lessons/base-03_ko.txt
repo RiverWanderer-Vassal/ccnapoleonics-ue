@@ -4,7 +4,7 @@
 8e39c17d: 부대에 명령 내리기
 
 # rules: Rule book, page 6
-b59297e3: 규칙서(6쇄), 6쪽
+2f052f99:
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 6690cda1: <b>중앙 공격</b>을 냈습니다. 중앙 구역의 부대 3개까지 명령할 수 있습니다. 명령받은 부대만 이번 턴에 이동하고 전투할 수 있습니다.
@@ -15,8 +15,8 @@ d22cec44: 중앙 구역에서 가장 왼쪽의 전열보병 부대를 클릭해 
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 c9730a2d: 파란 테두리는 명령받은 부대를 표시합니다. 한 부대는 한 턴에 명령을 하나만 받을 수 있습니다.
 
-# say: To cancel an order, click the ordered unit again.
-54d9d826: 명령을 취소하려면 명령받은 부대를 다시 클릭하십시오.
+# say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
+eb12a2cd: 명령을 취소하려면 명령받은 유닛을 오른쪽 클릭하고 <b>이 명령 취소</b>를 고르세요.
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: 명령이 취소되었습니다. 카드에 다시 명령 3개가 남았습니다.

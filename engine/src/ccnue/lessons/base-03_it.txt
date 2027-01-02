@@ -4,7 +4,7 @@
 8e39c17d: Attivare le unità
 
 # rules: Rule book, page 6
-b59297e3: Regolamento (6ª stampa), pagina 6
+2f052f99:
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 6690cda1: Hai giocato <b>Attacco al centro</b>: puoi attivare fino a 3 tue unità nel settore centrale. Solo le unità attivate possono muovere e combattere in questo turno.
@@ -15,8 +15,8 @@ d22cec44: Fai clic sull'unità di fanteria di linea più a sinistra nel settore 
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 c9730a2d: Il contorno blu indica un'unità attivata. Un'unità può essere attivata una sola volta per turno.
 
-# say: To cancel an order, click the ordered unit again.
-54d9d826: Per annullare un'attivazione, fai di nuovo clic sull'unità attivata.
+# say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
+eb12a2cd: Per annullare un ordine, fai clic destro sull'unità e scegli <b>Ritira questo ordine</b>.
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: L'attivazione è annullata: la carta ha di nuovo 3 attivazioni da dare.

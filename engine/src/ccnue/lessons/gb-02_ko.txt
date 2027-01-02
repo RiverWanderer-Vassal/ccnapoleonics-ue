@@ -30,8 +30,8 @@ ce8888de: 자신의 카드 하나를 클릭해 내고 절반을 고르십시오.
 # done: cards were played first; then yours.
 e0d5a45b: 명령하고, 그다음이 당신입니다.
 
-# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
-e0dd529b: 그 절반의 부대에 명령하십시오. 한 번 더 클릭하면 명령이 취소됩니다. 그다음 <b>명령 완료</b>를 누르십시오.
+# say: Order your units in that half; right-click a unit to take its order back. Then press <b>Done ordering</b>.
+257850fe: 그 절반의 유닛에 명령하세요. 유닛을 오른쪽 클릭하면 명령이 취소됩니다. 그런 다음 <b>명령 완료</b>를 누르세요.
 
 # todo: Order the units you want in your half, then press <b>Done ordering</b>.
 bf7c8df0: 당신의 절반에서 원하는 부대에 명령한 다음 <b>명령 완료</b>를 누르십시오.

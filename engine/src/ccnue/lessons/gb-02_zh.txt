@@ -30,8 +30,8 @@ ce8888de: 点击你自己的一张卡将其打出，然后选择它的那一半�
 # done: cards were played first; then yours.
 e0d5a45b: 卡先打出；然后轮到你。
 
-# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
-e0dd529b: 命令你在那一半中的部队；再次点击可收回命令。然后按<b>完成命令</b>。
+# say: Order your units in that half; right-click a unit to take its order back. Then press <b>Done ordering</b>.
+257850fe: 向那一半的单位下达命令；右键单击单位可撤回其命令。然后按<b>完成命令</b>。
 
 # todo: Order the units you want in your half, then press <b>Done ordering</b>.
 bf7c8df0: 命令你那一半中你想命令的部队，然后按<b>完成命令</b>。

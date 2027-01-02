@@ -29,8 +29,10 @@ fa8c683b: In het midden het <b>koeriersrek</b>: open bevelkaarten, gedeeld door 
 
 # say: Playing on two screens? The small button at the outer corner of your hand, and of the Courier Rack, opens it in a
 8a42a583: Speel je op twee schermen? Het knopje in de buitenste hoek van je hand, en van het koeriersrek, opent het in een
+
 # say: window of its own that you can move anywhere and resize by its edges. Close that window to put it back.
 fa1e1302: eigen venster dat je overal heen kunt schuiven en aan de randen groter of kleiner kunt maken. Sluit dat venster om het terug te zetten.
+
 # say: Start with your hand: click <b>Probe Left Flank</b> to lift it, then click it again to play it. (Dragging it onto
 73d8e11b: Begin met je hand: klik op <b>Aftasten Linkerflank</b> om hem op te tillen en klik er nog eens op om hem te spelen. (Hem naar
 
@@ -51,11 +53,12 @@ f78fc1d0: Aftasten Linkerflank gaat naar je linkerflank. Nu de tweede kaart.
 
 # say: The two cards are ordered one after the other, your hand card first (even when you take the Courier Rack card first): the units Probe Left Flank may
 52c9d7c3: De twee kaarten worden na elkaar uitgevoerd, eerst de kaart uit je hand (ook als je de kaart uit het koeriersrek eerst neemt): de eenheden waaraan Aftasten Linkerflank een bevel
+
 # say: order are lit. Click
 caa68b2a: mag geven, lichten op. Klik op
 
-# say: <b>2</b> units in your Left Flank to order them. A second click on a unit takes its order back.
-e76262fb: <b>2</b> eenheden op je linkerflank om ze een bevel te geven. Een tweede klik op een eenheid neemt haar bevel terug.
+# say: <b>2</b> units in your Left Flank to order them. To take an order back, right-click the unit.
+0e8534ba: <b>2</b> eenheden op je linkerflank aan om ze een bevel te geven. Om een bevel terug te nemen: rechtsklik op de eenheid.
 
 # say: Press <b>Done ordering</b>, or click one of the units you ordered. The second card's units light up next.
 88bbe182: Druk op <b>Klaar met bevelen</b>, of klik op een van de eenheden die je een bevel gaf. Daarna lichten de eenheden van de tweede kaart op.
@@ -89,8 +92,10 @@ fadf9d8f: manier gespeeld: een kaart uit hun hand en een uit hetzelfde koeriersr
 
 # say: Your turn again. Play one card from your hand and one from the Courier Rack (two Section cards go to two
 d43aed60: Weer jouw beurt. Speel één kaart uit je hand en één uit het koeriersrek (twee sectiekaarten gaan naar twee
+
 # say: different sections; Recon in Force and the other multi-section cards may go with any card), then
 02404095: verschillende secties; Gewelddadige verkenning en de andere kaarten voor meerdere secties passen bij elke kaart), geef dan
+
 # say: order their units and move at least two of them.
 178eb50e: hun eenheden een bevel en verplaats er minstens twee.
 

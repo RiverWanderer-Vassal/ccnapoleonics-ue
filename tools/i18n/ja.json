@@ -5181,5 +5181,8 @@
  "ui.terrainRule.playsAs": "{0}として扱う",
  "ui.terrainRule.playsAsChanged": "{0}として扱う（この戦闘で変更）",
  "ui.terrainRule.thisBattle": "この戦闘のみ",
- "ui.tilt.notThisView": "「ラベル」は常に平らな盤面に表示されます。傾けた盤面は「ブロック」「フィギュア」「1ブロック」の表示で使えます。"
+ "ui.tilt.notThisView": "「ラベル」は常に平らな盤面に表示されます。傾けた盤面は「ブロック」「フィギュア」「1ブロック」の表示で使えます。",
+ "ui.order.takeBack": "この命令を取り消す: {0}",
+ "ui.order.hasOrder": "{0} は命令済みです。取り消すには右クリックするか「戻る」を押します。「命令終了」で移動に進みます。",
+ "ui.order.pickedUpUnused": "未使用の命令 {1} 件を残して命令を終え、{0} を移動のために選びました。「戻る」で命令を戻せます。"
 }

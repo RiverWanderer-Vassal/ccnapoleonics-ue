@@ -4,7 +4,7 @@
 8e39c17d: ユニットに命令を出す
 
 # rules: Rule book, page 6
-b59297e3: ルールブック（第6刷）、6ページ
+2f052f99:
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 6690cda1: <b>中央攻撃</b>をプレイしました：中央セクションの自分のユニット3つまでに命令を出せます。このターンに移動と戦闘ができるのは、命令を受けたユニットだけです。
@@ -15,8 +15,8 @@ d22cec44: 中央セクションのいちばん左の戦列歩兵ユニットを�
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 c9730a2d: 青い枠は命令を受けたユニットを示します。1つのユニットに出せる命令は1ターンに1つだけです。
 
-# say: To cancel an order, click the ordered unit again.
-54d9d826: 命令を取り消すには、命令を受けたユニットをもう一度クリックします。
+# say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
+eb12a2cd: 命令を取り消すには、命令済みユニットを右クリックして<b>この命令を取り消す</b>を選びます。
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: 命令が取り消されました：カードは再び3つの命令を出せます。

@@ -63,11 +63,11 @@ f9dbce98: Klik på en oplyst enhed for at <b>give den ordre</b>.
 # done: Ordered: the unit is marked.
 2651414d: Beordret: enheden er markeret.
 
-# say: A second click on an ordered unit takes its order back.
-57b262b8: Et klik mere på en beordret enhed tager dens ordre tilbage.
+# say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+670a50a9: For at tage en ordre tilbage: højreklik på enheden og vælg <b>Tag denne ordre tilbage</b>. (Et almindeligt klik på en enhed med ordre tager den i stedet op til at bevæge sig: mere om det nedenfor.)
 
-# todo: Click the unit you ordered once more.
-5d1a0217: Klik igen på den enhed, du gav ordre.
+# todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
+cbc40b59: Højreklik på den enhed, du gav ordre, og vælg <b>Tag denne ordre tilbage</b>.
 
 # done: The order is free again.
 52056482: Ordren er fri igen.
@@ -90,8 +90,8 @@ d29be9f6: Alle ordrer er givet.
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: Ordren er flyttet. <b>◀ Tilbage</b> blandt handlingsknapperne eller den venstre buede pil nederst til højre ville tage det tilbage.
 
-# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: Nu <b>gennemklikket</b>. Når alle ordrer er givet, gør ét klik på en beordret enhed to ting: det afslutter ordregivningen, så ingen flere ordrer kan gives eller flyttes, og det samler enheden op, klar til at rykke.
+# say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
+3bb4a8b5: Nu <b>klik-videre</b>. Ét klik på en enhed med ordre gør to ting: det afslutter ordrerne, så der ikke kan gives eller flyttes flere, og det tager enheden op, klar til at bevæge sig. Var der ordrer tilbage, giver <b>◀ Tilbage</b> dem igen.
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 583eb902: Klik på en af dine beordrede enheder. (<b>Færdig med ordrer</b> eller et dobbeltklik på en beordret enhed gør det samme.)

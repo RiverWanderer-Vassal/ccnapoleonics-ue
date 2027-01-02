@@ -4,7 +4,7 @@
 8e39c17d: Eenheden een bevel geven
 
 # rules: Rule book, page 6
-b59297e3: Regelboek (6e druk), pagina 6
+2f052f99:
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 6690cda1: Je speelde <b>Aanval Centrum</b>: je mag maximaal 3 van je eenheden in het centrum een bevel geven. Alleen bevolen eenheden mogen deze beurt bewegen en vechten.
@@ -15,8 +15,8 @@ d22cec44: Klik op de meest linkse linie-infanterie in het centrum om haar een <b
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 c9730a2d: De blauwe omlijning markeert een bevolen eenheid. Een eenheid kan maar één bevel per beurt krijgen.
 
-# say: To cancel an order, click the ordered unit again.
-54d9d826: Klik nog eens op de bevolen eenheid om het bevel te annuleren.
+# say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
+eb12a2cd: Om een bevel te annuleren: rechtsklik op de eenheid en kies <b>Dit bevel terugnemen</b>.
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: Het bevel is geannuleerd: de kaart heeft weer 3 bevelen te geven.

@@ -63,11 +63,11 @@ f9dbce98: Kliknij podświetloną jednostkę, by <b>wydać jej rozkaz</b>.
 # done: Ordered: the unit is marked.
 2651414d: Rozkaz wydany: jednostka jest oznaczona.
 
-# say: A second click on an ordered unit takes its order back.
-57b262b8: Drugie kliknięcie jednostki z rozkazem cofa jej rozkaz.
+# say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+670a50a9: Aby cofnąć rozkaz, kliknij jednostkę prawym przyciskiem i wybierz <b>Cofnij ten rozkaz</b>. (Zwykłe kliknięcie jednostki z rozkazem wybiera ją do ruchu: więcej niżej.)
 
-# todo: Click the unit you ordered once more.
-5d1a0217: Kliknij jeszcze raz tę jednostkę z rozkazem.
+# todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
+cbc40b59: Kliknij prawym przyciskiem jednostkę z rozkazem i wybierz <b>Cofnij ten rozkaz</b>.
 
 # done: The order is free again.
 52056482: Rozkaz jest znów wolny.
@@ -90,8 +90,8 @@ d29be9f6: Wszystkie rozkazy są wydane.
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: Rozkaz został przeniesiony. <b>◀ Wstecz</b> wśród przycisków akcji albo lewa zakręcona strzałka w prawym dolnym rogu cofnęłyby to.
 
-# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: Teraz <b>kliknięcie przejścia</b>. Gdy wszystkie rozkazy są wydane, jedno kliknięcie jednostki z rozkazem robi dwie rzeczy: kończy wydawanie rozkazów, więc nie można już ich wydawać ani przenosić, i podnosi tę jednostkę, gotową do ruchu.
+# say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
+3bb4a8b5: Teraz <b>klik dalej</b>. Jedno kliknięcie jednostki z rozkazem robi dwie rzeczy: kończy rozkazy, więc nie można już ich wydawać ani przenosić, i wybiera tę jednostkę do ruchu. Jeśli zostały niewykorzystane rozkazy, <b>◀ Wstecz</b> je przywraca.
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 583eb902: Kliknij jedną ze swoich jednostek z rozkazem. (<b>Zakończ rozkazy</b> albo dwuklik na jednostce z rozkazem działa tak samo.)

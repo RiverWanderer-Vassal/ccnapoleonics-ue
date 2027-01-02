@@ -51,11 +51,11 @@ f002b5dc: 选择中央试探下令的那一半中央区域。
 # done: The log says which card each commander plays and where.
 0adbf696: 日志写明每名指挥官打出哪张卡以及在哪里。
 
-# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: 三张卡由各自的指挥官依次下令：这里每个席位都由你操控。再次点击
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+2099eee3: 三张卡依次下达命令，各由其指挥官负责：这里每个席位都是你的。要撤回命令，
 
-# say: on a unit takes its order back.
-3f40f948: 部队可收回命令。
+# say: back, right-click the unit.
+a3a9645d: 请右键单击该单位。
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 8e95673d: 下达每张卡的命令，每张卡之后按<b>完成命令</b>。

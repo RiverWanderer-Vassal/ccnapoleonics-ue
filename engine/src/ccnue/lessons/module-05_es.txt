@@ -63,11 +63,11 @@ f9dbce98: Haz clic en una unidad resaltada para <b>darle una orden</b>.
 # done: Ordered: the unit is marked.
 2651414d: Con orden: la unidad queda marcada.
 
-# say: A second click on an ordered unit takes its order back.
-57b262b8: Un segundo clic en una unidad con orden le retira la orden.
+# say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+670a50a9: Para retirar una orden, haz clic derecho en la unidad y elige <b>Retirar esta orden</b>. (Un clic normal en una unidad con orden la selecciona para mover: lo verás más abajo.)
 
-# todo: Click the unit you ordered once more.
-5d1a0217: Vuelve a hacer clic en la unidad a la que diste una orden.
+# todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
+cbc40b59: Haz clic derecho en la unidad a la que diste la orden y elige <b>Retirar esta orden</b>.
 
 # done: The order is free again.
 52056482: La orden vuelve a estar libre.
@@ -90,8 +90,8 @@ d29be9f6: Todas las órdenes están dadas.
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: La orden ha cambiado de unidad. <b>◀ Atrás</b>, entre los botones de acción, o la flecha curva izquierda abajo a la derecha lo desharía.
 
-# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: Ahora el <b>clic directo</b>. Con todas las órdenes dadas, un clic en una unidad con orden hace dos cosas: termina las órdenes, así que ya no se pueden dar ni mover más, y selecciona esa unidad, lista para moverse.
+# say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
+3bb4a8b5: Ahora el <b>clic directo</b>. Un clic en una unidad con orden hace dos cosas: termina las órdenes, así que ya no se pueden dar ni mover, y selecciona esa unidad, lista para mover. Si quedaban órdenes sin usar, <b>◀ Atrás</b> las devuelve.
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 583eb902: Haz clic en una de tus unidades con orden. (<b>Terminar órdenes</b>, o un doble clic en una unidad con orden, hace lo mismo.)

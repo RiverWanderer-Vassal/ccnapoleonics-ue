@@ -5181,5 +5181,8 @@
  "ui.terrainRule.playsAs": "{0}(으)로 취급",
  "ui.terrainRule.playsAsChanged": "{0}(으)로 취급, 이 전투에서 변경",
  "ui.terrainRule.thisBattle": "이 전투에서",
- "ui.tilt.notThisView": "'라벨'은 항상 평평한 보드에 표시됩니다. 기울인 보드는 '블록', '피규어', '블록 하나' 보기에서 쓸 수 있습니다."
+ "ui.tilt.notThisView": "'라벨'은 항상 평평한 보드에 표시됩니다. 기울인 보드는 '블록', '피규어', '블록 하나' 보기에서 쓸 수 있습니다.",
+ "ui.order.takeBack": "이 명령 취소: {0}",
+ "ui.order.hasOrder": "{0}은(는) 명령을 받았습니다. 취소하려면 오른쪽 클릭하거나 뒤로를 누르세요. 명령 완료를 누르면 이동으로 넘어갑니다.",
+ "ui.order.pickedUpUnused": "사용하지 않은 명령 {1}개를 남기고 명령을 마쳤고, {0}을(를) 이동하도록 선택했습니다. 뒤로를 누르면 명령이 돌아옵니다."
 }

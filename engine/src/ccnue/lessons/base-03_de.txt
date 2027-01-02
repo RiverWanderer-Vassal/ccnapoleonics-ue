@@ -4,7 +4,7 @@
 8e39c17d: Einheiten Befehle erteilen
 
 # rules: Rule book, page 6
-b59297e3: Regelheft (6. Druck), Seite 6
+2f052f99:
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 6690cda1: Du hast <b>Angriff Zentrum</b> ausgespielt: Du darfst bis zu 3 deiner Einheiten im Abschnitt Zentrum einen Befehl erteilen. Nur Einheiten mit Befehl dürfen in diesem Zug ziehen und kämpfen.
@@ -15,8 +15,8 @@ d22cec44: Klicke die linke Linieninfanterie im Abschnitt Zentrum an, um ihr eine
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 c9730a2d: Der blaue Rahmen markiert eine Einheit mit Befehl. Eine Einheit kann in einem Zug nur einen Befehl erhalten.
 
-# say: To cancel an order, click the ordered unit again.
-54d9d826: Um einen Befehl aufzuheben, klicke die Einheit mit Befehl noch einmal an.
+# say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
+eb12a2cd: Um einen Befehl aufzuheben, klicke die Einheit mit der rechten Maustaste an und wähle <b>Diesen Befehl zurücknehmen</b>.
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: Der Befehl ist aufgehoben: Die Karte hat wieder 3 Befehle zu vergeben.

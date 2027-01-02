@@ -4,7 +4,7 @@
 8e39c17d: 命令部队
 
 # rules: Rule book, page 6
-b59297e3: 规则书（第 6 次印刷），第 6 页
+2f052f99:
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 6690cda1: 你打出了<b>中央进攻</b>：你最多可以命令中央区域的 3 个部队。只有受命部队本回合可以移动和战斗。
@@ -15,8 +15,8 @@ d22cec44: 点击中央区域最左边的战列步兵部队，向它<b>下令</b>
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 c9730a2d: 蓝色轮廓标出受命部队。一个部队每回合只能受命一次。
 
-# say: To cancel an order, click the ordered unit again.
-54d9d826: 要取消命令，再次点击该受命部队。
+# say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
+eb12a2cd: 要取消命令，请右键单击已有命令的单位并选择<b>撤回此命令</b>。
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: 命令已取消：这张卡又有 3 个命令可下达。

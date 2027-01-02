@@ -63,11 +63,11 @@ f9dbce98: Klicke eine hervorgehobene Einheit an, um ihr einen <b>Befehl</b> zu e
 # done: Ordered: the unit is marked.
 2651414d: Befehl erteilt: Die Einheit ist markiert.
 
-# say: A second click on an ordered unit takes its order back.
-57b262b8: Ein zweiter Klick auf eine Einheit mit Befehl nimmt den Befehl zurück.
+# say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+670a50a9: Um einen Befehl zurückzunehmen, klicke die Einheit mit der rechten Maustaste an und wähle <b>Diesen Befehl zurücknehmen</b>. (Ein einfacher Klick auf eine Einheit mit Befehl nimmt sie stattdessen zum Ziehen auf: mehr dazu unten.)
 
-# todo: Click the unit you ordered once more.
-5d1a0217: Klicke die Einheit mit Befehl noch einmal an.
+# todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
+cbc40b59: Klicke die Einheit mit Befehl mit der rechten Maustaste an und wähle <b>Diesen Befehl zurücknehmen</b>.
 
 # done: The order is free again.
 52056482: Der Befehl ist wieder frei.
@@ -90,8 +90,8 @@ d29be9f6: Alle Befehle sind erteilt.
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: Der Befehl ist verschoben. <b>◀ Zurück</b> bei den Aktionsschaltflächen oder der linke gebogene Pfeil unten rechts würde das zurücknehmen.
 
-# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: Jetzt das <b>Durchklicken</b>. Sind alle Befehle erteilt, bewirkt ein Klick auf eine Einheit mit Befehl zweierlei: Er beendet die Befehlsvergabe, sodass keine Befehle mehr erteilt oder verschoben werden können, und nimmt die Einheit auf, bereit zum Ziehen.
+# say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
+3bb4a8b5: Jetzt das <b>Durchklicken</b>. Ein Klick auf eine Einheit mit Befehl bewirkt zweierlei: Er beendet die Befehlsphase, sodass keine Befehle mehr erteilt oder verschoben werden können, und er nimmt die Einheit zum Ziehen auf. Waren noch Befehle übrig, gibt <b>◀ Zurück</b> sie zurück.
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 583eb902: Klicke eine deiner Einheiten mit Befehl an. (<b>Befehlsvergabe beenden</b> oder ein Doppelklick auf eine Einheit mit Befehl bewirkt dasselbe.)

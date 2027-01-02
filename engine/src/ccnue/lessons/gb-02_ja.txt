@@ -30,8 +30,8 @@ ce8888de: 自分のカードを1枚クリックしてプレイし、その半分
 # done: cards were played first; then yours.
 e0d5a45b: プレイされたため）。その後が自分です。
 
-# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
-e0dd529b: その半分のユニットに命令を出してください。もう一度クリックすると命令が取り消されます。その後<b>命令終了</b>を押してください。
+# say: Order your units in that half; right-click a unit to take its order back. Then press <b>Done ordering</b>.
+257850fe: その半分のユニットに命令します。ユニットを右クリックすると命令を取り消せます。それから<b>命令終了</b>を押します。
 
 # todo: Order the units you want in your half, then press <b>Done ordering</b>.
 bf7c8df0: 自分の半分で好きなユニットに命令を出し、<b>命令終了</b>を押してください。

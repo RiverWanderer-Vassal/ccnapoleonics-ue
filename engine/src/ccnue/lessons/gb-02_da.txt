@@ -30,8 +30,8 @@ ce8888de: Klik på et af dine egne kort for at spille det, og vælg så dets hal
 # done: cards were played first; then yours.
 e0d5a45b: kort blev spillet først; derefter dine.
 
-# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
-e0dd529b: Giv ordre til dine enheder i den halvdel; et klik mere tager en ordre tilbage. Tryk så på <b>Færdig med ordrer</b>.
+# say: Order your units in that half; right-click a unit to take its order back. Then press <b>Done ordering</b>.
+257850fe: Giv dine enheder i den halvdel ordre; højreklik på en enhed for at tage dens ordre tilbage. Tryk så på <b>Færdig med ordrer</b>.
 
 # todo: Order the units you want in your half, then press <b>Done ordering</b>.
 bf7c8df0: Giv ordre til de enheder, du vil, i din halvdel, og tryk så på <b>Færdig med ordrer</b>.

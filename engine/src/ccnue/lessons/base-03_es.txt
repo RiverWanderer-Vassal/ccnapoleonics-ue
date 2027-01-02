@@ -4,7 +4,7 @@
 8e39c17d: Dar órdenes a las unidades
 
 # rules: Rule book, page 6
-b59297e3: Reglamento (6.ª impresión), página 6
+2f052f99:
 
 # say: You played <b>Attack Center</b>: you may order up to 3 of your units in the Center section. Only ordered units may move and battle this turn.
 6690cda1: Has jugado <b>Ataque centro</b>: puedes dar una orden a hasta 3 de tus unidades de la sección centro. Solo las unidades con orden pueden mover y combatir este turno.
@@ -15,8 +15,8 @@ d22cec44: Haz clic en la unidad de infantería de línea más a la izquierda de 
 # done: The blue outline marks an ordered unit. A unit may be given only one order in a turn.
 c9730a2d: El contorno azul marca una unidad con orden. Una unidad solo puede recibir una orden por turno.
 
-# say: To cancel an order, click the ordered unit again.
-54d9d826: Para anular una orden, vuelve a hacer clic en la unidad con orden.
+# say: To cancel an order, right-click the ordered unit and choose <b>Take back this order</b>.
+eb12a2cd: Para cancelar una orden, haz clic derecho en la unidad y elige <b>Retirar esta orden</b>.
 
 # done: The order is cancelled: the card again has 3 orders to give.
 39979399: La orden está anulada: la carta vuelve a tener 3 órdenes que dar.

@@ -63,11 +63,11 @@ f9dbce98: Klik op een oplichtende eenheid om haar een <b>bevel</b> te geven.
 # done: Ordered: the unit is marked.
 2651414d: Bevolen: de eenheid is gemarkeerd.
 
-# say: A second click on an ordered unit takes its order back.
-57b262b8: Een tweede klik op een bevolen eenheid neemt haar bevel terug.
+# say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+670a50a9: Om een bevel terug te nemen: rechtsklik op de eenheid en kies <b>Dit bevel terugnemen</b>. (Een gewone klik op een eenheid met bevel pakt haar juist op om te bewegen: zie verderop.)
 
-# todo: Click the unit you ordered once more.
-5d1a0217: Klik nog eens op de eenheid die je een bevel gaf.
+# todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
+cbc40b59: Rechtsklik op de eenheid die je een bevel gaf en kies <b>Dit bevel terugnemen</b>.
 
 # done: The order is free again.
 52056482: Het bevel is weer vrij.
@@ -90,8 +90,8 @@ d29be9f6: Alle bevelen zijn gegeven.
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: Het bevel is verplaatst. <b>◀ Terug</b>, bij de actieknoppen, of de linker gebogen pijl rechtsonder zou dat terugnemen.
 
-# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: Nu het <b>doorklikken</b>. Met alle bevelen gegeven doet één klik op een bevolen eenheid twee dingen: hij beëindigt het bevelen, zodat er geen bevelen meer gegeven of verplaatst kunnen worden, en hij pakt die eenheid op, klaar om te bewegen.
+# say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
+3bb4a8b5: Nu het <b>doorklikken</b>. Eén klik op een eenheid met bevel doet twee dingen: de bevelen zijn klaar, er kunnen er geen meer gegeven of verschoven worden, en die eenheid wordt opgepakt om te bewegen. Waren er bevelen over, dan geeft <b>◀ Terug</b> ze terug.
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 583eb902: Klik op een van je bevolen eenheden. (<b>Klaar met bevelen</b>, of dubbelklikken op een bevolen eenheid, doet hetzelfde.)

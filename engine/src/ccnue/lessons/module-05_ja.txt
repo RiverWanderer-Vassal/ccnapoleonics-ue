@@ -63,11 +63,11 @@ f9dbce98: 光っているユニットをクリックして<b>命令を出して<
 # done: Ordered: the unit is marked.
 2651414d: 命令済み：ユニットに印が付きました。
 
-# say: A second click on an ordered unit takes its order back.
-57b262b8: 命令を受けたユニットをもう一度クリックすると、命令が取り消されます。
+# say: To take an order back, right-click the unit and choose <b>Take back this order</b>. (A plain click on an ordered unit picks it up to move instead: more on that below.)
+670a50a9: 命令を取り消すには、ユニットを右クリックして<b>この命令を取り消す</b>を選びます。（命令済みユニットを普通にクリックすると、代わりに移動のために選びます。詳しくは下で。）
 
-# todo: Click the unit you ordered once more.
-5d1a0217: 命令したユニットをもう一度クリックしてください。
+# todo: Right-click the unit you ordered and choose <b>Take back this order</b>.
+cbc40b59: 命令したユニットを右クリックして<b>この命令を取り消す</b>を選んでください。
 
 # done: The order is free again.
 52056482: 命令が再び使えるようになりました。
@@ -90,8 +90,8 @@ d29be9f6: すべての命令を出しました。
 # done: The order has moved. <b>◀ Back</b>, among the action buttons, or the left curly arrow at the bottom right would take that back.
 874eec78: 命令が移りました。アクションボタンの中の<b>◀ 戻る</b>か、右下の左向きの曲がった矢印で取り消せます。
 
-# say: Now the <b>click-through</b>. With every order given, one click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move.
-d0efa9ee: 次は<b>クリックスルー</b>です。命令をすべて出したあと、命令を受けたユニットを1回クリックすると2つのことが起きます：命令の段階が終わり、それ以上命令を出したり移したりできなくなります。そしてそのユニットが持ち上がり、移動できる状態になります。
+# say: Now the <b>click-through</b>. One click on an ordered unit does two things: it ends the ordering, so no more orders can be given or moved, and it picks that unit up, ready to move. If orders were left unused, <b>◀ Back</b> gives them back.
+3bb4a8b5: 次は<b>クリックスルー</b>です。命令済みユニットを1回クリックすると2つのことが起こります。命令が終わり、それ以上命令を出したり移したりできなくなり、そのユニットが移動のために選ばれます。命令が残っていた場合は<b>◀ 戻る</b>で戻せます。
 
 # todo: Click one of your ordered units. (<b>Done ordering</b>, or a double-click on an ordered unit, does the same.)
 583eb902: 命令を受けたユニットを1つクリックしてください。（<b>命令終了</b>を押すか、命令を受けたユニットをダブルクリックしても同じです。）

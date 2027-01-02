@@ -30,8 +30,8 @@ ce8888de: Klicke eine deiner eigenen Karten an, um sie auszuspielen, dann wähle
 # done: cards were played first; then yours.
 e0d5a45b: Karten zuerst gespielt wurden; dann du.
 
-# say: Order your units in that half; a second click takes an order back. Then press <b>Done ordering</b>.
-e0dd529b: Erteile deinen Einheiten in dieser Hälfte Befehle; ein zweiter Klick nimmt einen Befehl zurück. Dann drücke <b>Befehlsvergabe beenden</b>.
+# say: Order your units in that half; right-click a unit to take its order back. Then press <b>Done ordering</b>.
+257850fe: Erteile deinen Einheiten in dieser Hälfte Befehle; mit einem Rechtsklick auf eine Einheit nimmst du ihren Befehl zurück. Dann drücke <b>Befehle fertig</b>.
 
 # todo: Order the units you want in your half, then press <b>Done ordering</b>.
 bf7c8df0: Erteile den gewünschten Einheiten in deiner Hälfte Befehle, dann drücke <b>Befehlsvergabe beenden</b>.

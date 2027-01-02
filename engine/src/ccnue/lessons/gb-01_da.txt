@@ -51,11 +51,11 @@ f002b5dc: Vælg den halvdel af centrum, hvor Sondering centrum giver ordre.
 # done: The log says which card each commander plays and where.
 0adbf696: Loggen siger, hvilket kort hver chef spiller og hvor.
 
-# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. A second click
-1fa38f64: De tre korts ordrer gives efter hinanden, hver af sin chef: her er alle pladser dine. Et klik mere
+# say: The three cards are ordered one after the other, each by its commander: here every seat is yours. To take an order
+2099eee3: De tre kort gives ordre ét ad gangen, hvert af sin kommandør: her er alle pladser dine. For at tage en ordre
 
-# say: on a unit takes its order back.
-3f40f948: på en enhed tager dens ordre tilbage.
+# say: back, right-click the unit.
+a3a9645d: tilbage: højreklik på enheden.
 
 # todo: Give the orders of each card, pressing <b>Done ordering</b> after each one.
 8e95673d: Giv hvert korts ordrer, og tryk på <b>Færdig med ordrer</b> efter hvert.
