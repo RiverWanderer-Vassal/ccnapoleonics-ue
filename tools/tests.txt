@@ -135,6 +135,7 @@ ccnue.ui.BannerHoldCheck
 ccnue.engine.BannerStrengthCheck
 ccnue.engine.BbAskCheck
 ccnue.ui.BoxesCheck
+ccnue.vassal.BotFreshDiceTest
 ccnue.vassal.BoxesTesterCheck
 ccnue.ui.BrowserGapCheck /tmp/ccn-tests/browser-gap art B001
 ccnue.ui.CfrClickCheck
