@@ -71,6 +71,9 @@ public final class CommunityRules {
     if (l.size() == 1 && l.get(0).id.equals("squares")) l.clear();
     return l;
   }
+  /** The sets behind the browser's Variant (Community) list, Squares hold alone included: the list offers it for every
+   *  battle, so its "Read the rules…" always has rules to open (#221: on Roliça it opened nothing). */
+  static List<RuleSet> listed(Scenario s) { return having(options(s)); }
   /** The sets with an option on in this game. */
   static List<RuleSet> inPlay(Game g) {
     Set<String> on = new LinkedHashSet<>(); if (g == null) return new ArrayList<>();
