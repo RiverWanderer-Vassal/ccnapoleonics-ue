@@ -1,4 +1,6 @@
 Next build - Offer a battle to v4 players
+* Marengo (Community, Guillaume Gleize), new games: at the end of turn 3 the French draw to 6 Command cards, as the scenario says; the three cards now include the turn's normal draw (the French ended with 7).
+* Marengo, new games: the brook's two hexes at the western edge are now the Fontanone, which units can cross, and not the impassable Bormida; the battle log calls the whole brook the Fontanone. Games begun earlier play as they did.
 * Scenario browser: Alentejo (War of the Oranges), Portuguese v Spanish, now names the Spanish as the historical winner, not the French.
 * Fixed (Bubierca, new games): when a Spanish unit ends its move on its own baseline row and is evacuated, the battle step no longer offers it; with nothing left to battle, the turn ends by itself instead of waiting for Finish.
 * Turn-based games: player names, invitations and the game list now come from the shared core (no change to what you see).
