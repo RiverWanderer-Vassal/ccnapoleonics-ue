@@ -137,6 +137,7 @@ ccnue.ui.BoxesCheck
 ccnue.vassal.BoxesTesterCheck
 ccnue.ui.BrowserGapCheck /tmp/ccn-tests/browser-gap art B001
 ccnue.ui.CfrClickCheck
+ccnue.vassal.ClaimRetryCheck
 ccnue.ui.ClassicSteadyCheck harness/fixtures/B001-Rolica-26121101.hist B001
 ccnue.ui.ClickThroughCheck
 ccnue.engine.CombatEndsCheck
