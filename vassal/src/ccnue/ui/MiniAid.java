@@ -178,31 +178,46 @@ public final class MiniAid {
     return modTd(base, String.join("<br>", extra));
   }
 
-  /** One-line terrain summary: movement, dice when battling into the hex, line of sight and squares. */
-  /** The terrain's line of the Terrain Effects Chart, adapted to this scenario (fords, field works, objectives). */
-  public static String terrain(Game gm, Hex h) {
+  /** The Terrain Effects Chart's line for this hex as this battle plays it (watercourses with rules of their own, fords,
+   *  the Sand Quarry option): what the hover card shows. Null: terrain the chart does not list. */
+  static String[] chart(Game gm, Hex h) {
     Terrain tr = gm.board.tile(h);
     String[] r = null;
     for (String[] x : ReferencePages.TERRAIN) if (x[0].equals(tr.name())) r = x;
-    if (r != null && tr == Terrain.SAND_QUARRY && gm.option("SQ_ORIGINAL")) { r = r.clone(); r[2] = "–1ᴹ"; r[5] = "–1"; }   // the scenario option: the 2012-2016 rule book's Sand Quarry
-    if (r == null) return "";
+    if (r == null) return null;
     r = r.clone();
+    if (tr == Terrain.SAND_QUARRY && gm.option("SQ_ORIGINAL")) { r[2] = "–1ᴹ"; r[5] = "–1"; }   // the scenario option: the 2012-2016 rule book's Sand Quarry
     if (tr == Terrain.FORD && gm.scenario.fords.equals("free")) r[1] = "free";
     if (tr == Terrain.FORDABLE_RIVER && gm.scenario.streamsFree) { r[1] = "free"; r[2] = r[3] = r[4] = "0"; }
     if (tr == Terrain.FORDABLE_RIVER && gm.scenario.streamsNoStop) r[1] = "free";   // SCEN_1231: movement only
-    String waterNote = "";
+    if (tr == Terrain.FORDABLE_RIVER && gm.scenario.streamsNoReduction) for (int i = 2; i < 8; i++) r[i] = "0";   // MM11: it stops movement, no dice lost
     Scenario.WaterRule wr = gm.scenario.waterRules.get(h);
     if (wr != null) {   // a watercourse with its own rules (GX01): the fordable river's line, for the arms it applies to
       String[] fr = null; for (String[] x : ReferencePages.TERRAIN) if (x[0].equals("FORDABLE_RIVER")) fr = x;
       if (fr != null) {
-        Types.Arm[] arms = { Types.Arm.INFANTRY, Types.Arm.CAVALRY, Types.Arm.ARTILLERY };
         r = new String[Math.max(r.length, fr.length)]; System.arraycopy(fr, 0, r, 0, fr.length); r[0] = tr.name();
-        for (int i = 0; i < 3; i++) if (!wr.battle.contains(arms[i])) { r[2 + i] = "0"; if (!r[5].isEmpty()) r[5 + i] = "0"; }
+        for (int i = 0; i < 3; i++) {
+          if (!wr.battle.contains(ARMS[i])) { r[2 + i] = "0"; if (!r[5].isEmpty()) r[5 + i] = "0"; }
+          else if (wr.intoAll && gm.option("SCEN_1116")) r[2 + i] = "–1";   // BH02, BH07: ranged fire into it too
+          Integer out = wr.out.get(ARMS[i]); if (out != null) r[5 + i] = out == 0 ? "0" : "–" + out;   // EPIC05: cavalry out of the Pancza -2
+        }
         if (wr.meleeOnly && !r[5].isEmpty()) for (int i = 0; i < 3; i++) if (!r[5 + i].equals("0")) r[5 + i] = "–1ᴹ";   // EPIC21: out of it in melee only
         if (wr.stop.isEmpty()) r[1] = "free";
-        else if (wr.stop.size() < 3) { StringBuilder ar = new StringBuilder(); for (Types.Arm a : arms) if (wr.stop.contains(a)) { if (ar.length() > 0) ar.append(", "); ar.append(I18n.t("face." + a.name())); } waterNote = " (" + I18n.t("ui.aid.waterStopOnly", ar) + ")"; }
       }
     }
+    return r;
+  }
+  static final Types.Arm[] ARMS = { Types.Arm.INFANTRY, Types.Arm.CAVALRY, Types.Arm.ARTILLERY };
+
+  /** One-line terrain summary: movement, dice when battling into the hex, line of sight and squares. */
+  /** The terrain's line of the Terrain Effects Chart, adapted to this scenario (fords, field works, objectives). */
+  public static String terrain(Game gm, Hex h) {
+    Terrain tr = gm.board.tile(h);
+    String[] r = chart(gm, h);
+    if (r == null) return "";
+    String waterNote = "";
+    Scenario.WaterRule wr = gm.scenario.waterRules.get(h);
+    if (wr != null && !wr.stop.isEmpty() && wr.stop.size() < 3) { StringBuilder ar = new StringBuilder(); for (Types.Arm a : ARMS) if (wr.stop.contains(a)) { if (ar.length() > 0) ar.append(", "); ar.append(I18n.t("face." + a.name())); } waterNote = " (" + I18n.t("ui.aid.waterStopOnly", ar) + ")"; }
     boolean fw = gm.board.hasFieldWorks(h);
     // field works (Mark, 18 Dec 2026, after the 2026 Terrain Tile Effects Chart): named as the tile is, with its number of
     // sides; across a field works hexside their own dice replace the terrain's (footnote 5), except in a town or forest,

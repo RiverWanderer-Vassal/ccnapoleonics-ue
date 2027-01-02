@@ -21,17 +21,16 @@ public class MarengoTest {
       int seen = 0;
       for (int s = 1; s <= 12; s++) {
         Game g = new Game(Scenario.parse(t), new Random(s));
-        Action st = Game.startAction(new HashSet<>(Collections.singleton("DECK:GMT75"))); List<String> l = new ArrayList<>(st.args); if (!now) l.remove(Game.SCEN_0102);
+        Action st = Game.startAction(new HashSet<>(Collections.singleton("DECK:GMT75"))); List<String> l = new ArrayList<>(st.args); if (!now) { l.remove(Game.SCEN_0102); l.remove(Game.SCEN_0102B); }
         g.apply(new Action(st.type, l.toArray(new String[0])));
         check(g.option(Game.SCEN_0102) == now, "seed " + s + ": SCEN_0102 " + now);
         for (String h : new String[] { "2,3", "1,4" }) {
           Terrain want = now ? Terrain.FORDABLE_RIVER : Terrain.RIVER;
           check(g.board.tile(Board.parse(h)) == want, h + " is " + want + " (" + g.board.tile(Board.parse(h)) + ")");
-          check((g.scenario.waterRules.get(Board.parse(h)) != null) == now, h + ": under the Fontanone rule " + now);
           if (now) check(g.place(Board.parse(h)).contains("Fontanone"), h + " named " + g.place(Board.parse(h)));
         }
         for (String h : new String[] { "2,1", "1,2" }) check(g.board.tile(Board.parse(h)) == Terrain.RIVER && g.place(Board.parse(h)).contains("Bormida"), h + " is the Bormida: " + g.place(Board.parse(h)));
-        if (now) for (Hex h : g.scenario.waterRules.keySet()) check(!g.place(h).contains("Bormida"), h + " is not the Bormida: " + g.place(h));
+        if (now) for (Hex h : g.board.allHexes()) if (g.board.tile(h) == Terrain.FORDABLE_RIVER) check(!g.place(h).contains("Bormida"), h + " is not the Bormida: " + g.place(h));
         Random r = new Random(s * 7L);
         while (g.phase() != Game.Phase.OVER && g.turn() < 7) {   // to the start of the Allied turn 4
           String cic = g.commander(Side.BOTTOM); if (!"Victor".equals(cic)) check(false, "seed " + s + ", turn " + g.turn() + ": Victor commands the French, not " + cic);
@@ -44,6 +43,26 @@ public class MarengoTest {
         check(Game.replay(g.scenario, g.encodedHistory()).stateDigest().equals(g.stateDigest()), "seed " + s + ": replays identically");
       }
       check(seen > 5, "games that reached turn 4: " + seen);
+    }
+    // SCEN_0102B: in the Fontanone a unit battles with 1 die less; battling into it costs none, and it stops nobody
+    for (int mode = 0; mode < 3; mode++) {   // new; 0.1.547 and 0.1.548; before
+      Action st = Game.startAction(new HashSet<>(Collections.singleton("DECK:GMT75"))); List<String> l = new ArrayList<>(st.args);
+      check(l.contains(Game.SCEN_0102B), "new games have SCEN_0102B"); if (mode > 0) l.remove(Game.SCEN_0102B); if (mode > 1) l.remove(Game.SCEN_0102);
+      Game g = new Game(Scenario.parse(t), new Random(1)); g.apply(new Action(st.type, l.toArray(new String[0]))); int brook = 0;
+      for (Hex h : g.board.allHexes()) if (g.board.tile(h) == Terrain.FORDABLE_RIVER) {
+        brook++;
+        for (Types.Arm arm : Types.Arm.values()) {
+          Piece p = null; for (Piece x : g.pieces) if (!x.isLeader() && x.arm() == arm) p = x;
+          if (p == null) continue;
+          check(!g.stopsAt(h, p), mode + " " + h + ": the brook does not stop " + arm);
+          for (Hex c : g.board.neighbours(h)) if (g.board.onBoard(c) && g.board.terrain(c) == Terrain.CLEAR) for (boolean melee : new boolean[] { true, false }) {
+            int in = mode > 0 && (melee || arm == Types.Arm.CAVALRY) ? 1 : 0;
+            check(Combat.terrainReduction(g, p, c, h, melee) == in, mode + " " + arm + " from " + c + " into the brook " + h + ", melee " + melee + ": -" + in);
+            check(Combat.terrainReduction(g, p, h, c, melee) == 1, mode + " " + arm + " out of the brook " + h + " to " + c + ", melee " + melee + ": -1");
+          }
+        }
+      }
+      check(brook == (mode == 2 ? 13 : 15), mode + ": brook hexes " + brook);
     }
     System.out.println(fail == 0 ? "MarengoTest ALL OK (" + pass + ")" : "MarengoTest FAILURES: " + fail);
     if (fail > 0) System.exit(1);
