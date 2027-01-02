@@ -196,6 +196,7 @@ ccnue.ui.PassPlayCheck
 ccnue.ui.PiecesChoicesCheck
 ccnue.ui.PreviewPointerCheck
 ccnue.ui.PromptSteadyCheck
+ccnue.ui.PromptWrapCheck
 ccnue.ui.ReactionAskCheck | may-skip: it checks that the old "Skip pauses?" menu is gone, so its lines say skip
 ccnue.engine.ReactionSeenCheck
 ccnue.ui.RetreatClickCheck
