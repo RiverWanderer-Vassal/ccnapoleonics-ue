@@ -391,6 +391,7 @@
  "ui.handLayout.BAND": "Above the battlefield",
  "ui.handLayout.COLUMN": "Column",
  "ui.handLayout.ROWS": "Rows along the battlefield",
+ "ui.handLayout.WINDOW": "In its own window",
  "ui.panel.optsSession": "For this game only (the defaults are in Preferences)",
  "ui.panel.gbPick": "{0}: click a ringed battery to add it to a Grand Battery, or a lit target to fire.",
  "ui.panel.gbChosen": "{0} with {1|one:# more battery|other:# more batteries}: click a lit target to fire together as a Grand Battery; click a ringed battery to add or remove it.",

@@ -98,11 +98,13 @@ final class ScreenLayoutsCcn {
   static void set(CCNUEModule m, GameModule gm, String key, String v) {
     Configurer c = gm.getPrefs().getOption(key); if (c == null || v == null) return;
     if (c instanceof VASSAL.configure.StringEnumConfigurer && "ccnue.HAND_LAYOUT".equals(key)) {
-      String[] vals = ((VASSAL.configure.StringEnumConfigurer) c).getValidValues(), modes = ccnue.ui.ViewOptions.HAND_LAYOUTS;
+      String[] vals = ((VASSAL.configure.StringEnumConfigurer) c).getValidValues(), modes = ccue.ui.HandWin.choices(ccnue.ui.ViewOptions.HAND_LAYOUTS);
       for (int i = 0; i < modes.length && i < vals.length; i++) if (modes[i].equals(v)) v = vals[i];
     }
     if (v.equals(c.getValueString())) return;
-    c.setValue(v);
+    boolean hand = "ccnue.HAND_LAYOUT".equals(key);
+    if (hand) CCNUEModule.handQuiet = true;
+    try { c.setValue(v); } finally { if (hand) CCNUEModule.handQuiet = false; }
     for (Runnable r : m.prefsApply) try { r.run(); } catch (RuntimeException e) { }
   }
 

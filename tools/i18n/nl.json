@@ -391,6 +391,7 @@
  "ui.handLayout.BAND": "Boven het slagveld",
  "ui.handLayout.COLUMN": "Kolom",
  "ui.handLayout.ROWS": "Rijen langs het slagveld",
+ "ui.handLayout.WINDOW": "In een eigen venster",
  "ui.panel.optsSession": "Alleen voor dit spel (de standaardwaarden staan in Voorkeuren)",
  "ui.panel.gbPick": "{0}: klik op een omcirkelde batterij om haar aan een Grote Batterij toe te voegen, of op een gemarkeerd doel om te vuren.",
  "ui.panel.gbChosen": "{0} met {1|one:# batterij meer|other:# batterijen meer}: klik op een gemarkeerd doel om samen als Grote Batterij te vuren; klik op een omcirkelde batterij om haar toe te voegen of te verwijderen.",

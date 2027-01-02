@@ -391,6 +391,7 @@
  "ui.handLayout.BAND": "Over slagmarken",
  "ui.handLayout.COLUMN": "Kolonne",
  "ui.handLayout.ROWS": "Rækker langs slagmarken",
+ "ui.handLayout.WINDOW": "I sit eget vindue",
  "ui.panel.optsSession": "Kun for dette spil (standardvalgene findes under Indstillinger)",
  "ui.panel.gbPick": "{0}: klik på et batteri med ring for at føje det til et Stort batteri, eller på et markeret mål for at skyde.",
  "ui.panel.gbChosen": "{0} med {1|one:# batteri mere|other:# batterier mere}: klik på et markeret mål for at skyde samlet som Stort batteri; klik på et batteri med ring for at tilføje eller fjerne det.",

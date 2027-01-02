@@ -391,6 +391,7 @@
  "ui.handLayout.BAND": "战场上方",
  "ui.handLayout.COLUMN": "左侧一列",
  "ui.handLayout.ROWS": "沿战场成行",
+ "ui.handLayout.WINDOW": "独立窗口",
  "ui.panel.optsSession": "仅限本局（默认值在首选项中）",
  "ui.panel.gbPick": "{0}：点击带圈的炮兵，将其加入大炮群；或点击高亮目标射击。",
  "ui.panel.gbChosen": "{0}与另外{1|other:#个炮兵}：点击高亮目标，作为大炮群一起射击；点击带圈的炮兵可加入或移出。",

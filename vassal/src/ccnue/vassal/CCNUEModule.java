@@ -579,7 +579,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CCNUEModule.class);
   /** Where to get the module, for the "needs a newer version" message; empty: no link. */
   static final String DOWNLOAD_URL = "";
-  public static final String VERSION = "0.1.548";
+  public static final String VERSION = "0.1.549";
 
   static final Map<String, String> SCENARIOS = new LinkedHashMap<>();
   /** The built-in scenarios (read from the module archive once it is known). */
@@ -679,6 +679,8 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   final ServerPlay server = new ServerPlay(new ServerHost(this));   // core v0.240.0 (shared services, step 2)
   Game game;
   GamePanel panel;
+  /** While a kept screen layout sets the hand layout: the setting changes, the hand is not docked or put out. */
+  static volatile boolean handQuiet;
   JPanel holder;
   JPanel startCard;
   int requestSeq;
@@ -1344,13 +1346,27 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
       prefsApply.add(() -> apply.accept(dc.getValueString()));
     }
     { // Hand layout (Mark, 5 Nov 2026): Auto, a column down the left, or rows along the battlefield
-      String[] modes = ViewOptions.HAND_LAYOUTS, labels = new String[modes.length];
+      // In its own window first (core v0.261.2; Mark, 2 Jan 2027: "can't find hand window as a card option"): chosen here it
+      // puts the hand out; a docked layout chosen here docks it. Shown as In its own window while the hand is out.
+      String[] modes = ccue.ui.HandWin.choices(ViewOptions.HAND_LAYOUTS), labels = new String[modes.length];
       for (int i = 0; i < modes.length; i++) labels[i] = I18n.t("ui.handLayout." + modes[i]);
       VASSAL.configure.StringEnumConfigurer hl = new VASSAL.configure.StringEnumConfigurer("ccnue.HAND_LAYOUT", I18n.t("ui.handLayout"), labels);
-      hl.setValue(labels[0]);
-      opt(gm, UI_TAB, hl, labels[0]);
-      Runnable ap = () -> { String v = hl.getValueString(); for (int i = 0; i < modes.length; i++) if (labels[i].equals(v) || modes[i].equals(v)) ViewOptions.setHandLayout(modes[i]); };
+      hl.setValue(labels[1]);
+      opt(gm, UI_TAB, hl, labels[1]);
+      java.util.function.Function<String, String> modeOf = v -> { for (int i = 0; i < modes.length; i++) if (labels[i].equals(v) || modes[i].equals(v)) return modes[i]; return null; };
+      Runnable ap = () -> { String md = modeOf.apply(hl.getValueString()); if (md != null && !ccue.ui.HandWin.WINDOW.equals(md)) ViewOptions.setHandLayout(md); };
       ap.run(); prefsApply.add(ap);
+      java.util.prefs.Preferences cw = java.util.prefs.Preferences.userRoot().node("ccnue/cardWindows");
+      ccue.ui.HandWin.adoptDefault(cw, "hand");
+      boolean[] quiet = { false };
+      if (cw.getBoolean("hand.detached", ccue.ui.HandWin.DEFAULT_OUT) && !ccue.ui.HandWin.WINDOW.equals(modeOf.apply(hl.getValueString()))) { quiet[0] = true; hl.setValue(labels[0]); quiet[0] = false; }
+      hl.addPropertyChangeListener(e -> {
+        if (quiet[0] || handQuiet) return;   // a kept screen layout restored: only the docked layout, never a dock
+        String md = modeOf.apply(hl.getValueString()); if (md == null) return;
+        if (panel != null) SwingUtilities.invokeLater(() -> panel.chooseHandLayout(md));
+        else if (ccue.ui.HandWin.WINDOW.equals(md)) cw.putBoolean("hand.detached", true);
+        else { cw.putBoolean("hand.detached", false); cw.putBoolean("hand.outDefault", true); ViewOptions.setHandLayout(md); }
+      });
     }
     { // Counter-Attack's overprint (Mark, 10 Nov 2026): over the picture, across the middle, or none
       String[] modes = ViewOptions.CA_OVERPRINTS, labels = new String[modes.length];
