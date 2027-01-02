@@ -89,7 +89,7 @@ final class Versions {
     LIST.option("BLOCKED_IGNORE", "0.1.157");   // no room to retreat: every flag it may ignore, without asking
     LIST.option("HIDDEN_HANDS", "0.1.538");   // cards dealt to their holder only, on for new two-computer games (Mark, 31 Dec 2026)
     LIST.option("CONVERT_TOTAL", "0.1.542");   // a converted v4 position: its banner count already holds the temporary objective banners
-    LIST.option("EVAC_LIST", "0.1.545");   // a unit evacuated off the board (PF04) is no longer offered by the step before; no unit left to battle ends the turn
+    LIST.option("EVAC_LIST", "0.1.546");   // a unit evacuated off the board (PF04) is no longer offered by the step before; no unit left to battle ends the turn
     LIST.option("FIRST_REDRAW", "0.1.541");   // Vitoria: a hand with no card allowed for the first turn is shown and drawn again
     LIST.option("HANDS_ROLLS", "0.1.540");   // hidden hands: each card tied to the dice rolled so far
     LIST.option("BB_ASK", "0.1.538");   // asked at every battle back, with Decline (core v0.209.3)
