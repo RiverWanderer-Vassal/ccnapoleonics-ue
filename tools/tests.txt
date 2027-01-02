@@ -163,6 +163,7 @@ ccnue.vassal.GameFlowCheck
 ccnue.ui.HandCloseCheck
 ccnue.ui.CardRingTiltCheck
 ccnue.ui.CentredPairCheck
+ccnue.ui.OpeningViewCheck
 ccnue.ui.HandDockCheck
 ccnue.ui.HandStripCheck
 ccnue.ui.HandWindowDefaultCheck | wm

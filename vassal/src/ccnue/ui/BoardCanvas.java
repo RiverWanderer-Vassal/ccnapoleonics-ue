@@ -1520,7 +1520,7 @@ public final class BoardCanvas extends JComponent {
         if (overlayAt(e.getPoint()) != 0) { drag = null; return; }
         if (losMode && SwingUtilities.isLeftMouseButton(e) && !e.isAltDown()) { drag = null; return; }   // the line of sight thread, not a pan   // a pinned aid or the dice tray is moved, not the map
         if (panButton(e) || SwingUtilities.isLeftMouseButton(e)) drag = e.getPoint();
-        if (SwingUtilities.isMiddleMouseButton(e) && e.getClickCount() == 2) { userZoom = 1; panX = panY = 0; repaint(); }
+        if (SwingUtilities.isMiddleMouseButton(e) && e.getClickCount() == 2) { fitView(); repaint(); }
       }
       @Override public void mouseDragged(MouseEvent e) {
         if (drag == null || manualDrag != null) return;
@@ -1543,32 +1543,65 @@ public final class BoardCanvas extends JComponent {
       getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_0, mask), "ccnuefit");
     }
     getActionMap().put("ccnuefit", new AbstractAction() {
-      @Override public void actionPerformed(java.awt.event.ActionEvent e) { closeUpCancel(); userZoom = 1; panX = panY = 0; layoutView(); repaint(); }
+      @Override public void actionPerformed(java.awt.event.ActionEvent e) { closeUpCancel(); fitView(); layoutView(); repaint(); }
     });
     hoverTimer.setRepeats(false);
   }
 
   Game g() { return c.game(); }
 
-  /** Wheel zoom (1 = fit the window) and pan offsets in screen pixels. */
+  /** Wheel zoom (1 = the whole board fitted to the window; a battle opens at {@link #openingView}) and pan offsets in screen pixels. */
   double userZoom = 1, panX, panY;
   /** Where the left button went down, and whether the map has been dragged since (then the release is not a click). */
   Point pressAt; boolean dragged;
   /** Fit the board to the window, apply the wheel zoom and keep the board covering the view when zoomed. */
   void layoutView() {
-    if (!ViewOptions.on(Opt.WHEEL_ZOOM) && !camera.active()) { userZoom = 1; panX = panY = 0; }
+    if (!ViewOptions.on(Opt.WHEEL_ZOOM) && !camera.active()) fitView();
     double fit = Math.min(getWidth() / viewW(), getHeight() / viewH());
+    boolean open = false;
+    if (!camera.active()) {
+      if (openView && (Math.abs(userZoom - opened[0]) > 1e-6 || Math.abs(panX - opened[1]) > 0.01 || Math.abs(panY - opened[2]) > 0.01)) openView = false;   // zoomed or moved since: the player's own view
+      if (open = openView) { double[] o = openingView(fit); userZoom = o[0]; panX = o[1]; panY = o[2]; }
+    }
     scale = fit * userZoom;
     double w = viewW() * scale, h = viewH() * scale;
     double cx = (getWidth() - w) / 2, cy = (getHeight() - h) / 2;
     panX = clampPan(panX, cx, w, getWidth()); panY = clampPan(panY, cy, h, getHeight());
     if (film) { panX = fillPan(panX, cx, w, getWidth()); panY = fillPan(panY, cy, h, getHeight()); }   // a film's close-up never shows past the battlefield's edge
+    if (open) opened = new double[] { userZoom, panX, panY };
     ox = cx + panX; oy = cy + panY;
     // the board's corner on a whole screen pixel (125%, 150%, 175% display scaling): a drag then moves the kept board
     // picture (BoardLayer) instead of redrawing the whole board at nearly every step; board, pieces and clicks all go by
     // ox/oy, so they move together. The pan itself stays unrounded, so a slow drag loses no movement. Not in films or the
     // close-up camera (their own smooth moves).
     if (!film && !camera.active() && paintScale > 0) { ox = Math.round(ox * paintScale) / paintScale; oy = Math.round(oy * paintScale) / paintScale; }
+  }
+  /** The view is the one a battle opens with (until the player zooms or moves the map), and that view as last worked out. */
+  boolean openView = true; double[] opened = { 1, 0, 0 };
+  /** Back to the view a battle opens with (the fit button, Ctrl/Cmd + 0, a double click of the middle button). */
+  void fitView() { openView = true; userZoom = opened[0]; panX = opened[1]; panY = opened[2]; }
+  /**
+   * The view a battle opens with, {zoom, panX, panY} (#224, Mark, 2 Jan 2027: "This is the set default zoom size ... This
+   * what using the full window means. Do the equivalent for Epic and Grand Battles as well"): on the tilted board the
+   * nearest row of hexes fills the window's width and only the picture's frame is cut at the sides, as long as the far
+   * row's standing pieces and the near side's name fit its height. Zooming out still shows the whole board (zoom 1).
+   * The flat board, films and the browser's pictures keep the whole board fitted.
+   */
+  double[] openingView(double fit) {
+    double[] whole = { 1, 0, 0 }; Game gm = g();
+    if (film || Game.alphaRules || panel == null || gm == null || fit <= 0 || !tilting()) return whole;
+    double back = Double.MAX_VALUE, front = -Double.MAX_VALUE, x0 = Double.MAX_VALUE, x1 = -Double.MAX_VALUE;
+    for (Hex h : gm.board.allHexes()) { double y = centre(h).getY(); back = Math.min(back, y); front = Math.max(front, y); }
+    for (Hex h : gm.board.allHexes()) { Point2D c = centre(h); if (c.getY() > front - 1) { x0 = Math.min(x0, c.getX()); x1 = Math.max(x1, c.getX()); } }
+    if (x0 > x1) return whole;
+    double half = R * SQ3 / 2, mid = boardW() / 2;
+    tiltSetup();
+    double left = tilt.toTilt(x0 - half, front).getX(), right = tilt.toTilt(x1 + half, front).getX();
+    double top = tilt.toTilt(mid, back - R * 1.5).getY(), foot = tilt.toTilt(mid, Math.max(front + R * 1.45, boardH())).getY();
+    double z = Math.min(4, Math.min(getWidth() / ((right - left) * fit), getHeight() / ((foot - top) * fit)));
+    if (!(z > 1)) return whole;
+    double sc = fit * z;
+    return new double[] { z, (viewW() - left - right) * sc / 2, (viewH() - top - foot) * sc / 2 };
   }
   /** The screen's scale at the last paint (1.25 at 125% display scaling), for {@link #layoutView}. */
   double paintScale = 1;
@@ -1792,7 +1825,7 @@ public final class BoardCanvas extends JComponent {
   Integer followId;
   /** Keeps the followed unit in sight: when it nears the edge of the view the map moves with it, at the player's zoom. */
   void follow() {
-    if (followId == null) return;
+    if (followId == null || openView) return;   // (the opening view shows every hex)
     Point2D b = movingAt(followId); if (b == null) return;
     camera.follow(toScreen(b.getX(), b.getY()), R * scaleAt(b));
   }
@@ -1897,7 +1930,7 @@ public final class BoardCanvas extends JComponent {
     }
     for (int i = 0; i < 3; i++) if (zoomButton(i).contains(pt)) {
       Coach.signal(i == 0 ? "map.zoomIn" : i == 1 ? "map.zoomOut" : "map.fit");   // the module tutorial
-      if (i == 2) { userZoom = 1; panX = panY = 0; }
+      if (i == 2) { fitView(); }
       else {
         double old = scale, z = Math.max(1, Math.min(4, userZoom * (i == 0 ? 1.25 : 0.8)));
         double cx = getWidth() / 2.0, cy = getHeight() / 2.0, bx = (cx - ox) / old, by = (cy - oy) / old;
@@ -6777,7 +6810,7 @@ public final class BoardCanvas extends JComponent {
   /** The toolbar's zoom (v5.1's magnifier): in (0), out (1) or fit (2), about the middle of the view. */
   public void zoomStep(int i) {
     Coach.signal(i == 0 ? "map.zoomIn" : i == 1 ? "map.zoomOut" : "map.fit");   // the module tutorial
-    if (i == 2) { userZoom = 1; panX = panY = 0; }
+    if (i == 2) { fitView(); }
     else {
       double old = scale, z = Math.max(1, Math.min(4, userZoom * (i == 0 ? 1.25 : 0.8)));
       double cx = getWidth() / 2.0, cy = getHeight() / 2.0, bx = (cx - ox) / old, by = (cy - oy) / old;

@@ -1020,7 +1020,7 @@ public final class GamePanel extends JPanel {
     if (g == null || g.scenario == null || s == null) return null;
     String pn = ViewOptions.on(ViewOptions.Opt.HISTORICAL_PORTRAITS) && g.scenario.historical.containsKey(s) ? g.scenario.historical.get(s) : g.scenario.portrait.get(s);
     BufferedImage por = pn != null ? Art.get(pn) : null;
-    return por != null ? por : commanderPortrait(g.scenario.commander.get(s), g.scenario.sideNation.get(s));
+    return por != null ? por : commanderPortrait(g.commander(s), g.scenario.sideNation.get(s));
   }
   static BufferedImage commanderPortrait(String name, Nation n) {
     if (name == null || name.trim().isEmpty()) return null;
@@ -4034,6 +4034,24 @@ public final class GamePanel extends JPanel {
   }
   /** The short tag before a seat's counts on a side bar ("CiC", "L", "C", "R"). */
   static String seatTag(String seat) { return I18n.t("ui.panel.seatCnt.tag." + seat); }
+  /**
+   * Before the start: the same battle with its opening deal made on a copy, so the side bars show each side's Command
+   * cards, Tactician cards and counters as it will begin (#223, Mark, 2 Jan 2027: "show the counts by card icons for the
+   * initial draws before a game starts. Also, show Battalion Mass icon for the Austrian side"). The numbers only; the
+   * copy's cards are its own and never the game's. A game under way: itself.
+   */
+  Game opening(Game g) {
+    if (g.historySize() > 0 || Game.alphaRules) return g;
+    Set<String> o = new TreeSet<>(c.setOutOptions() != null ? c.setOutOptions() : g.options());
+    o.removeIf(x -> x.startsWith("AI:") || x.startsWith("DICE:") || x.equals("SECURE_DICE") || x.equals(HiddenHands.OPTION));
+    List<Object> key = Arrays.asList(g, o);
+    if (!key.equals(openingKey)) {
+      openingKey = key; openingGame = g;
+      try { Game t = new Game(g.scenario, new Random()); t.start(o); openingGame = t; } catch (RuntimeException e) { org.slf4j.LoggerFactory.getLogger(GamePanel.class).warn("CCNue: no opening counts for " + g.scenario.code, e); }
+    }
+    return openingGame;
+  }
+  private List<Object> openingKey; private Game openingGame;
   static List<Count> counts(Game g, Side s) {
     List<Count> l = new ArrayList<>();
     // the hover says what the number is (Rolica playtest, 22 Nov 2026, [t4.1.154]: "convey clearly that the number is the
@@ -4316,7 +4334,7 @@ public final class GamePanel extends JPanel {
             return Tip.wrap(I18n.t("ui.v4col.squareFree", i + 1));
           } }
         if (contains(spots, s, e.getPoint())) {   // the commander's name, from the scenario notes
-          String cmd = g.scenario.commander.get(s);
+          String cmd = g.commander(s);
           return "<html><b>" + esc.apply(cmd != null && !cmd.trim().isEmpty() ? cmd.trim() : I18n.side(g, s)) + "</b></html>";
         }
       }
@@ -4340,7 +4358,7 @@ public final class GamePanel extends JPanel {
         if (por == null) por = topBar.sideFlags(g, s);
         int clockH = c.clockText(s) != null ? 18 : 0;
         // Grand Battles / EPIC with private Tactician hands: a row for each other commander under the CIC's counters
-        List<Count> seatRows = new ArrayList<>(); for (Count k : counts(g, s)) if (k.seat != null && !"CIC".equals(k.seat)) seatRows.add(k);
+        List<Count> seatRows = new ArrayList<>(); for (Count k : counts(opening(g), s)) if (k.seat != null && !"CIC".equals(k.seat)) seatRows.add(k);
         List<String> rowSeats = new ArrayList<>(); for (Count k : seatRows) if (!rowSeats.contains(k.seat)) rowSeats.add(k.seat);
         int rowsH = rowSeats.size() * (ROW_H + 2);
         int x = 6 + (W - 6 - PW) / 2, y = up ? 14 : getHeight() - 14 - PH - 26 - clockH - rowsH;
@@ -4546,7 +4564,7 @@ public final class GamePanel extends JPanel {
     /** The bar's name, longest first: "Side — Commander", the commander, the first of several commanders, the side. */
     List<String> shortNames(Game g) {
       List<String> l = new ArrayList<>(); l.add(nameOf(g));
-      String cmd = g.scenario.commander.get(s);
+      String cmd = g.commander(s);
       if (cmd != null && !cmd.trim().isEmpty()) {
         cmd = cmd.trim(); l.add(cmd);
         String first = cmd.split("\\s+and\\s+|\\s*,\\s*|\\s*/\\s*|\\s+\\(")[0].trim();
@@ -4556,7 +4574,7 @@ public final class GamePanel extends JPanel {
       l.add(I18n.side(g, s));
       return l;
     }
-    String nameOf(Game g) { String cmd = g.scenario.commander.get(s); return I18n.side(g, s) + (cmd != null && !cmd.trim().isEmpty() ? " — " + cmd : ""); }
+    String nameOf(Game g) { String cmd = g.commander(s); return I18n.side(g, s) + (cmd != null && !cmd.trim().isEmpty() ? " — " + cmd : ""); }
     /** The one short status: "to play — Command card" or "waiting" (#354: the counts are icons beside it). */
     String statusOf(Game g) {
       boolean active = g.active() == s && g.phase() != Game.Phase.OVER;
@@ -4580,7 +4598,7 @@ public final class GamePanel extends JPanel {
     /** Everything in words, for the bar's hover. */
     String wordsOf(Game g) {
       StringBuilder b = new StringBuilder(esc(subOf(g)));
-      for (Count k : counts(g, s)) b.append("<br>").append(esc(k.words));
+      for (Count k : counts(opening(g), s)) b.append("<br>").append(esc(k.words));
       String ct = clockTip(); if (ct != null) b.append("<br>").append(esc(ct));
       return b.toString();
     }
@@ -4609,7 +4627,7 @@ public final class GamePanel extends JPanel {
       // no portrait of this commander: the side's Leader block picture, close on the officer's upper body (Mark, 11 Nov
       // 2026); a side of several armies shows the army of its commander in chief (the scenario's lead nation); the side's
       // flag(s) only if there is no Leader picture
-      if (por == null) por = commanderPortrait(g.scenario.commander.get(s), g.scenario.sideNation.get(s));
+      if (por == null) por = commanderPortrait(g.commander(s), g.scenario.sideNation.get(s));
       if (por == null) por = leaderPortrait(g.scenario.sideNation.get(s));
       if (por == null) por = sideFlags(g, s);
       int pw = compact ? 28 : 34, ph = compact ? 36 : 43;
@@ -4624,7 +4642,7 @@ public final class GamePanel extends JPanel {
       int textEdge = por == null ? (mirror ? getWidth() - 8 : 8) : mirror ? x - 9 : x + pw + 9;   // where the name starts (or, mirrored, ends)
       Font nameF = new Font("Serif", Font.BOLD, compact ? 14 : 18), subF = new Font("SansSerif", Font.PLAIN, compact ? 10 : 12);
       String name = nameOf(g), sub = subOf(g);
-      List<Count> counts = counts(g, s);
+      List<Count> counts = counts(opening(g), s);
       // the markers need their room; the name gives way (shrinks, then is cut with "…", full text on hover)
       Card[] tr = g.squareTrack(s);
       int sqStep = sqStep(), need = g.bannersNeeded(s), have = Math.max(0, g.banners(s) - heldBanners(s));   // TC01: per side (SCEN_1118); a change counts once its cause has been shown

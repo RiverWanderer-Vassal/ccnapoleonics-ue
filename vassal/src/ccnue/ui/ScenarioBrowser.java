@@ -1476,7 +1476,7 @@ public final class ScenarioBrowser extends JPanel {
       JPanel card = new Rounded(new BorderLayout(), PAPER, LINE, 10);
       card.setBorder(new CompoundBorder(new MatteBorder(4, 0, 0, 0, c0), new EmptyBorder(6, 10, 7, 10)));
       StringBuilder b = new StringBuilder("<html><b>").append(I18n.t("ui.notes.army", army(s, sd))).append("</b><span style='color:#3a3124'>");
-      String cmd = s.commander.get(sd); if (cmd != null) b.append("<br>• ").append(I18n.t("ui.notes.commander", cmd.replace('_', ' ')));
+      String cmd = s.commanders(sd); if (cmd != null) b.append("<br>• ").append(I18n.t("ui.notes.commander", cmd.replace('_', ' ')));
       b.append("<br>• ").append(I18n.t("ui.notes.cards", s.cards.getOrDefault(sd, 0)));
       int tc = s.tactician.getOrDefault(sd, 0); if (tc > 0 && gmtChosen()) b.append("<br>• ").append(I18n.t("ui.notes.tactician", tc));
       if (s.first == sd) b.append("<br>• <b>").append(I18n.t("ui.notes.moveFirst")).append("</b>");
@@ -2379,7 +2379,7 @@ public final class ScenarioBrowser extends JPanel {
     for (Item it : items) {
       Scenario s = it.scen();
       String[] c = s.catalogue();   // commandsandcolors.net: author, box, category, armies, special-rule tags, title
-      String hay = (s.code + " " + s.name + " " + name(s) + " " + s.date + " " + date(s) + " " + s.commander.values() + " " + s.collection + " " + s.campaign + " " + s.designer + " " + s.sideName.values()
+      String hay = (s.code + " " + s.name + " " + name(s) + " " + s.date + " " + date(s) + " " + s.commander.values() + " " + (s.relieved.isEmpty() ? "" : s.commanders(Side.TOP) + " " + s.commanders(Side.BOTTOM) + " ") + s.collection + " " + s.campaign + " " + s.designer + " " + s.sideName.values()
           + (c == null ? "" : " " + c[1] + " " + c[8] + " " + c[9] + " " + c[10] + " " + c[11] + " " + c[12] + " " + c[14] + " " + c[16]) + " " + String.join(" ", s.specialRules)
           + (it.l == null ? "" : " " + it.l.name + " " + it.l.date)).toLowerCase(Locale.ROOT);
       if (!q.isEmpty() && !fold(hay).contains(q)) continue;

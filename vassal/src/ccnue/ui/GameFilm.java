@@ -463,7 +463,7 @@ public final class GameFilm {
   int armyPanel(Graphics2D gr, Side s, int x, int y, int cw, boolean measure) {
     boolean mirror = s == Side.BOTTOM;
     int pad = (int) Math.round(13 * u), gap = (int) Math.round(7 * u);
-    String name = I18n.side(g, s), cmd = g.scenario.commander.getOrDefault(s, "").replace('_', ' '), pl = PLAYERS.getOrDefault(s, "");
+    String name = I18n.side(g, s), cmd = (g.commander(s) == null ? "" : g.commander(s)).replace('_', ' '), pl = PLAYERS.getOrDefault(s, "");
     // the player's name alone, no "Played by" (Mark, 2 Dec 2026: "just name in italics ? or normal but in ~ Mark B ~"):
     // italics, or -Dplayerstyle=tilde for "~ Mark B ~"
     boolean tilde = "tilde".equals(System.getProperty("playerstyle"));
@@ -575,7 +575,7 @@ public final class GameFilm {
   BufferedImage painting(Side s) {
     String h = g.scenario.historical.get(s); BufferedImage im = h == null ? null : Art.get(h);
     if (isPainting(im)) return im;
-    String c = g.scenario.commander.getOrDefault(s, "").replace('_', ' ').trim(); Types.Nation n = g.scenario.sideNation.get(s);
+    String c = (g.commander(s) == null ? "" : g.commander(s)).replace('_', ' ').trim(); Types.Nation n = g.scenario.sideNation.get(s);
     if (!c.isEmpty()) {
       String k = HonorPanel.key(BoardCanvas.LOH_ALIAS.getOrDefault(c, FILM_LOH.getOrDefault(c, c)));
       im = GamePanel.namesake(c, n) != null ? null : Art.get("loh_" + k + ".png"); if (isPainting(im)) return im;   // not his namesake's (P406 Eugen)
@@ -587,7 +587,7 @@ public final class GameFilm {
     return isPainting(im) ? im : null;
   }
   BufferedImage gameArt(Side s) {
-    String c = g.scenario.commander.getOrDefault(s, ""); Types.Nation n = g.scenario.sideNation.get(s);
+    String c = (g.commander(s) == null ? "" : g.commander(s)); Types.Nation n = g.scenario.sideNation.get(s);
     BufferedImage im = GamePanel.commanderPortrait(c, n);
     if (im != null && !isPainting(im)) return im;
     String pn = g.scenario.portrait.get(s); BufferedImage sp = pn == null ? null : Art.get(pn);
@@ -675,7 +675,7 @@ public final class GameFilm {
       // leaders instead of the players"); a name too long for the room before the Command card icon, which stands where it
       // always does, ends in "…" (Mark: "should a name exceed the available space, use an ellipse to truncate the name")
       // the player after the commander (Mark, 17 Dec 2026: "add player name with centre dot separator")
-      String pl = PLAYERS.getOrDefault(s, ""), army = I18n.side(g, s), cmd = g.scenario.commander.getOrDefault(s, "").replace('_', ' ').trim();
+      String pl = PLAYERS.getOrDefault(s, ""), army = I18n.side(g, s), cmd = (g.commander(s) == null ? "" : g.commander(s)).replace('_', ' ').trim();
       int itemsW = barItems(gr, s, 0, 0, bar, ih, ink, bg, cf, hf, true, 0, mir);
       int nameW = Math.max((int) Math.round(40 * u), mir ? nameRight - (xl + itemsW + sep) : right - itemsW - sep - xl);
       // names too long for their room, in this order (Mark, 17 Dec 2026): the cards and counts move right into the square

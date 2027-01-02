@@ -1,4 +1,7 @@
 Next build - Offer a battle to v4 players
+* Tilted battlefield: a battle now opens with the nearest row of hexes across the whole width of the window, on standard, Epic and Grand Battle boards; only the board's frame is cut at the sides. The fit button and Ctrl/Cmd + 0 come back to this view, and zooming out still shows the whole board. The flat board is unchanged.
+* Before a battle starts, the side bars already show each side's opening Command and Tactician cards and its counters (Battalion Mass, Iron Will, Guerrilla), as they will be when it begins.
+* Marengo: Victor commands the French until Napoleon arrives at the end of the French turn 3, when the Command size goes to 6; the name and portrait change with him, and "(late)" is gone.
 * Tilted battlefield, Blocks view: a unit with no Leader and its counter (square, Battalion Mass, Paper Strength, Iconic +1) now stand centred in the hex together; the blocks stood to the back of it. Units with a Leader are unchanged.
 * Fixed: with the hand's window closed, a prompt that needed a card gave an error report instead of opening the window again.
 * Tilted battlefield: the gold outline round the unit a Tactician card is played on, and the line to it, now lie on the board and fit the hex (core v0.249.2).

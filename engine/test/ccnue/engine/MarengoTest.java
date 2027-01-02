@@ -33,10 +33,14 @@ public class MarengoTest {
         for (String h : new String[] { "2,1", "1,2" }) check(g.board.tile(Board.parse(h)) == Terrain.RIVER && g.place(Board.parse(h)).contains("Bormida"), h + " is the Bormida: " + g.place(Board.parse(h)));
         if (now) for (Hex h : g.scenario.waterRules.keySet()) check(!g.place(h).contains("Bormida"), h + " is not the Bormida: " + g.place(h));
         Random r = new Random(s * 7L);
-        while (g.phase() != Game.Phase.OVER && g.turn() < 7) RandomPlayer.step(g, r);   // to the start of the Allied turn 4
+        while (g.phase() != Game.Phase.OVER && g.turn() < 7) {   // to the start of the Allied turn 4
+          String cic = g.commander(Side.BOTTOM); if (!"Victor".equals(cic)) check(false, "seed " + s + ", turn " + g.turn() + ": Victor commands the French, not " + cic);
+          RandomPlayer.step(g, r);
+        }
         if (g.phase() == Game.Phase.OVER) continue;
         int n = cards(g, Side.BOTTOM); seen++;
         check(n == (now ? 6 : 7), "seed " + s + (now ? " (new)" : " (old)") + ": the French have " + n + " cards after turn 3");
+        check("Napoleon".equals(g.commander(Side.BOTTOM)) && "Michael Von Melas".equals(g.commander(Side.TOP)), "seed " + s + ": Napoleon commands from the end of the French turn 3: " + g.commander(Side.BOTTOM));
         check(Game.replay(g.scenario, g.encodedHistory()).stateDigest().equals(g.stateDigest()), "seed " + s + ": replays identically");
       }
       check(seen > 5, "games that reached turn 4: " + seen);

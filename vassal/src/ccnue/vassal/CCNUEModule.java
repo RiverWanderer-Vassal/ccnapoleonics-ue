@@ -3557,6 +3557,7 @@ public final class CCNUEModule extends AbstractConfigurable implements GameCompo
   @Override public Boolean toursOff() { return Tours.mode() == null ? null : Tours.off(); }
   @Override public void setToursOff(boolean off) { Tours.setOff(off); }
   /** "Start game" at the end of (or during) the scenario tour. */
+  @Override public Set<String> setOutOptions() { return pendingOptions; }
   @Override public boolean canStartGame() { return pendingOptions != null && !observer() && !guest(); }
   /** A set-out game arrived with its options: a player seated here may start it (the copy it came from may have left). */
   void onSetOut(SetOutCmd c) {

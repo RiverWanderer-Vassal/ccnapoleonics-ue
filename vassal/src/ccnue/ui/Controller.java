@@ -80,6 +80,8 @@ public interface Controller {
   default void startGame() { }
   /** Whether "Start game" is this screen's to press: the game was set out here (a copy that came from the host waits for it). */
   default boolean canStartGame() { return true; }
+  /** The options a game set out here will start with, or null (then the game's own are what was chosen). */
+  default java.util.Set<String> setOutOptions() { return null; }
   /** Whether the scenario tour should be shown before this game starts (the tour setting). */
   default boolean tourWanted() { return true; }
   /** The tour card's "Don't show these in future games" (core standards, "Tours on for everyone, off in one click"; Mark,
