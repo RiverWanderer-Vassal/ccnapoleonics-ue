@@ -4150,6 +4150,9 @@ public final class BoardCanvas extends JComponent {
     double[][] ground = spaced && im != null && groundStanding() ? groundForm(n, groundTwoUp(u, n), faceWidth(im) / ART_PX_PER_MM, unitWithLeader, fileMore(u), fileSpread(u)) : null;
     double sc0 = sc;
     if (ground != null && u.inSquare()) ground = backForSquare(ground, faceWidth(im) / ART_PX_PER_MM, f.length);
+    pairSpots = null;
+    double[][] pair = ground == null || Game.alphaRules || unitWithLeader ? null : centredPair(u, f.length, ground, im);
+    if (pair != null) ground = pair;   // with its counters, centred in the hex together (pairSpots)
     squareSpot = null;
     if (preSquared) { preSquared = false; squareDrawn = true; }   // drawn already, behind the Leader's block
     else squareDrawn = u.inSquare() && im != null && f.length > 0 && paintSquareUnder(g, u, p, f, ground, im, sc0, spreadX, spreadY, blockIm, boxH);
@@ -4191,7 +4194,7 @@ public final class BoardCanvas extends JComponent {
       } else { g.setColor(sideColor(u.side)); g.fill(new Rectangle2D.Double(bx - 14, by - 14, 28, 28)); noteBox(u.id, bx - 14, by - 14, 28, 28); }
     }
     g.setComposite(old);
-    try { paintUnitMarkers(g, u, p); } finally { squareDrawn = false; }
+    try { paintUnitMarkers(g, u, p); } finally { squareDrawn = false; pairSpots = null; }
     if (ViewOptions.on(Opt.LABELS) && !figures && labelsShown()) paintV4Label(g, u, p);
     // strength pip (not on the chooser's preview: Mark, 4 Nov 2026); always with Labels (#323)
     if ((ViewOptions.on(Opt.STRENGTH) || ViewOptions.on(Opt.LABELS)) && panel != null && labelsShown()) {
@@ -4302,6 +4305,49 @@ public final class BoardCanvas extends JComponent {
     }
     return out;
   }
+  /** Where centredPair put the counters of the unit being painted ({square, round}), or null. */
+  double[][] pairSpots;
+  /**
+   * A unit with no Leader and its counters stand centred in the hex together (#227, Mark, 2 Jan 2027: "the single block
+   * & counter combination should be positioned centred within its hex"): the blocks where they stand, the counters by
+   * them (tiltedSpots), then all of it moved so that the middle of the whole, as seen, is the middle of the hex; less far
+   * when that would put more of it over the hex's edge. Gives the blocks' places and sets {@link #pairSpots}; null (and
+   * nothing set) for a unit that shows no counter. With a Leader the places Mark approved on 1 Jan 2027 stay.
+   */
+  double[][] centredPair(Piece u, int nBlocks, double[][] ground, BufferedImage im) {
+    double[][] ts = tiltedSpots(u, nBlocks, ground, im);
+    if (ts == null || ts[0] == null && ts[1] == null) return null;
+    double mm = UNITS_PER_MM, side = ART_DEPTH_X / ART_PX_PER_MM, w = faceWidth(im) / ART_PX_PER_MM, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    List<double[]> foot = new ArrayList<>();   // what touches the board: the blocks' feet and the counters
+    for (double[] o : ground) {
+      foot.add(new double[] { (o[0] - w / 2) * mm, (o[1] - BLOCK_DEPTH_MM) * mm, (o[0] + w / 2) * mm, o[1] * mm });
+      x0 = Math.min(x0, (o[0] - w / 2) * mm); x1 = Math.max(x1, (o[0] + w / 2 + side) * mm);
+      y0 = Math.min(y0, (o[1] - BLOCK_DEPTH_MM - w) * mm); y1 = Math.max(y1, o[1] * mm);   // a block is seen as far back as it stands tall
+    }
+    for (int k = 0; k < 2; k++) if (ts[k] != null) {
+      double half = (k == 0 ? squareSize(u) : counterMm(u) * mm) / 2; double[] b = { ts[k][0] - half, ts[k][1] - half, ts[k][0] + half, ts[k][1] + half };
+      foot.add(b); x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]);
+    }
+    double mx = -(x0 + x1) / 2, my = -(y0 + y1) / 2, was = overEdge(foot, 0, 0), dx = 0, dy = 0, best = Math.hypot(mx, my);
+    for (int i = 0; i <= 20; i++) for (int j = 0; j <= 20; j++) {   // as near the middle as leaves no more of it over the edge
+      double tx = mx * i / 20, ty = my * j / 20, off = Math.hypot(mx - tx, my - ty);
+      if (off < best - 1e-9 && overEdge(foot, tx, ty) <= was + 1e-6) { best = off; dx = tx; dy = ty; }
+    }
+    double[][] out = new double[ground.length][];
+    for (int i = 0; i < ground.length; i++) { out[i] = ground[i].clone(); out[i][0] += dx / mm; out[i][1] += dy / mm; }
+    for (double[] t : ts) if (t != null) { t[0] += dx; t[1] += dy; }
+    pairSpots = ts;
+    return out;
+  }
+  /** How far the worst corner of these boxes, moved by (dx, dy), lies over the hex's edge (board units; 0: all inside). */
+  static double overEdge(List<double[]> boxes, double dx, double dy) {
+    double c30 = Math.cos(Math.PI / 6), over = 0;
+    for (double[] b : boxes) for (int i = 0; i < 4; i++) {
+      double x = Math.abs(b[i % 2 == 0 ? 0 : 2] + dx), y = Math.abs(b[i < 2 ? 1 : 3] + dy);
+      over = Math.max(over, Math.max(x - R * c30, (x / SQ3 + y - R) * c30));
+    }
+    return over;
+  }
   /**
    * The unit's round counter (tilted: Conscript, trained, Paper Strength; flat: Paper Strength; see {@link #conscriptShown}) lies flat on
    * the board's plane, in perspective, in a clear spot of its hex (Mark, 22 Dec 2026: "keep the markers out of the way
@@ -4360,7 +4406,7 @@ public final class BoardCanvas extends JComponent {
         double score = (all - shown == 0 ? 100000 : shown * 1000) - Math.hypot(cx - tx, cy - ty);
         if (score > best) { best = score; spot = new double[] { cx, cy }; }
       }
-    if (plane && !Game.alphaRules) { double[][] ts = tiltedSpots(u, f.length, ground, im); if (ts != null && ts[1] != null) spot = ts[1]; }   // tilted: beside or behind, whole (tiltedSpots)
+    if (plane && !Game.alphaRules) { double[][] ts = pairSpots != null ? pairSpots : tiltedSpots(u, f.length, ground, im); if (ts != null && ts[1] != null) spot = ts[1]; }   // tilted: beside or behind, whole (tiltedSpots)
     if (spot == null) return false;
     Graphics2D gq = plane ? new ProjectingGraphics((Graphics2D) planeBase.create(), tilt, ProjectingGraphics.Mode.PLANE) : (Graphics2D) g.create();
     try {
@@ -4434,7 +4480,7 @@ public final class BoardCanvas extends JComponent {
         double score = shown * 1000 - Math.hypot(cx - tx, cy - ty);
         if (score > best) { best = score; spot = new double[] { cx, cy }; }
       }
-    if (ground != null && !Game.alphaRules) { double[][] ts = tiltedSpots(u, f.length, ground, im); if (ts != null && ts[0] != null) spot = ts[0]; }   // tilted: beside or behind, whole (tiltedSpots)
+    if (ground != null && !Game.alphaRules) { double[][] ts = pairSpots != null ? pairSpots : tiltedSpots(u, f.length, ground, im); if (ts != null && ts[0] != null) spot = ts[0]; }   // tilted: beside or behind, whole (tiltedSpots)
     if (ground == null && unitWithLeader && !Game.alphaRules && !tilting()) {   // flat with a Leader: right of his block, raised as far as the hex allows (core FlatBlocks; Mark, 1 Jan 2027 17:27-17:33)
       BufferedImage bi = slim(Art.get("mini_" + artName(u) + ".png"));
       if (bi != null) {
