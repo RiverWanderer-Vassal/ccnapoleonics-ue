@@ -1,0 +1,86 @@
+# Full against Light graphics, and the one-off speed check, on Windows and an Intel Mac (measurement only, no build).
+# Runs on a push to the measuring branch or by hand. The machines have no graphics chip. Only timings are kept.
+name: power-windows
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-86lwdo"]
+permissions:
+  contents: read
+env:
+  VASSAL_VERSION: "3.8.4"
+  GH_TOKEN: ${{ github.token }}
+  ALPHA: https://github.com/RiverWanderer-Vassal/ccnapoleonics-ue/releases/download/alpha/CCNapoleonicsUltimate-Alpha.vmod
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Vassal for Windows
+        shell: bash
+        run: |
+          name=$(gh api repos/vassalengine/vassal/releases/tags/$VASSAL_VERSION --jq '.assets[].name' | grep -i windows | grep -i -E 'x86_64|amd64|64' | grep -v -i aarch | head -1)
+          gh release download $VASSAL_VERSION -R vassalengine/vassal -p "$name" -D /c/vdl; echo "ASSET=$name" >> $GITHUB_ENV
+      - name: Install it
+        shell: pwsh
+        run: |
+          $f = "C:\vdl\$env:ASSET"
+          if ($f -like "*.zip") { Expand-Archive $f C:\VASSALx; $d = (Get-ChildItem C:\VASSALx -Directory | Select-Object -First 1).FullName; if (-not $d) { $d = "C:\VASSALx" }; Move-Item $d C:\VASSAL }
+          elseif ($f -like "*.msi") { Start-Process msiexec -ArgumentList "/a `"$f`" /qn TARGETDIR=C:\VASSALmsi" -Wait; $j = Get-ChildItem C:\VASSALmsi -Recurse -Filter Vengine.jar | Select-Object -First 1; Move-Item $j.Directory.Parent.FullName C:\VASSAL }
+          else { Start-Process $f -ArgumentList "/S /D=C:\VASSAL" -Wait }
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Output "resolution: $_" }
+          Get-CimInstance Win32_Processor | Select-Object Name, NumberOfLogicalProcessors | Format-List
+      - name: Build
+        shell: bash
+        run: |
+          J=$(ls -d /c/VASSAL/jre/bin/java.exe /c/VASSAL/*/bin/java.exe 2>/dev/null | head -1); echo "JV=$J" >> $GITHUB_ENV; "$J" -version 2>&1
+          curl -sSfL -o /c/vdl/m.vmod "$ALPHA"; mkdir -p /c/vdl/m && (cd /c/vdl/m && jar xf ../m.vmod art)
+          find engine/src core vassal/src -name '*.java' > src.txt; ls harness/win/Power.java harness/win/Cpu.java >> src.txt
+          javac -encoding UTF-8 -nowarn -Xlint:-options --release 11 -cp "C:/VASSAL/lib/*" -d build/hw @src.txt 2>&1 | grep -v "^Note" || true
+      - name: Speed check, quiet and busy
+        shell: bash
+        run: for n in 0 0 0 8 8 8 16 16 16; do echo "busy $n: $("$JV" -cp build/hw Cpu $n 2>&1)"; sleep $((n > 0 ? 14 : 0)); done
+      - name: Timings
+        shell: pwsh
+        run: |
+          $jv = (cygpath -w $env:JV)
+          function Run($name, $slow, $opts, $rest) {
+            Write-Output "=== $name"; $flag = "$PWD\flag-$([guid]::NewGuid().ToString('N'))"
+            $s = if ($slow) { "-Dslow=x" } else { "" }
+            & harness/win/capped.ps1 -Rate $slow -Flag $flag -Exe $jv -Arguments "$s -Dn=5 -Dcg=`"$flag`" $opts -Dart=C:/vdl/m/art -cp build/hw;C:/vdl/m.vmod;C:/VASSAL/lib/* ccnue.ui.Power $rest"
+          }
+          $st = "harness/win/power-steps.txt"
+          Run "drawing, fast" 0 "" "paint $st light,full 74"
+          Run "drawing, slowed to 0.6 of a core" 1500 "" "paint $st light,full 74"
+          foreach ($m in "light", "full") {
+            Run "$m fast 100%" 0 "-Dsun.java2d.uiScale=1" "live $st $m 74,82"
+            foreach ($u in "1", "1.25", "1.5", "2") { Run "$m slowed $u" 1500 "-Dsun.java2d.uiScale=$u" "live $st $m 74,82" }
+          }
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - name: Build
+        run: |
+          sysctl -n machdep.cpu.brand_string hw.ncpu; system_profiler SPDisplaysDataType | head -20
+          name=$(gh api repos/vassalengine/vassal/releases/tags/$VASSAL_VERSION --jq '.assets[].name' | grep -i linux | head -1)
+          gh release download $VASSAL_VERSION -R vassalengine/vassal -p "$name" -D vdl; mkdir v; tar xf "vdl/$name" -C v; echo "VL=$(dirname "$(find "$PWD/v" -name Vengine.jar)")" >> $GITHUB_ENV
+      - name: Compile
+        run: |
+          curl -sSfL -o m.vmod "$ALPHA"; mkdir m; (cd m && jar xf ../m.vmod art)
+          find engine/src core vassal/src -name '*.java' > src.txt; ls harness/win/Power.java harness/win/Cpu.java >> src.txt
+          javac -encoding UTF-8 -nowarn -Xlint:-options --release 11 -cp "$VL/*" -d build/hw @src.txt 2>&1 | grep -v "^Note" || true
+      - name: Speed check, quiet and busy
+        run: for n in 0 0 0 8 8 8 16 16 16; do echo "busy $n $(java -cp build/hw Cpu $n 2>&1)"; if [ $n -gt 0 ]; then sleep 14; fi; done
+      - name: Timings
+        run: |
+          r() { echo "=== $1"; java -Dn=5 $2 -Dart=m/art -cp "build/hw:m.vmod:$VL/*" ccnue.ui.Power $3 2>&1 & p=$!; (sleep 170; kill $p 2>/dev/null) & wait $p || true; }
+          st=harness/win/power-steps.txt
+          r "drawing" "" "paint $st light,full 74"
+          for m in light full; do r "$m Metal" "-Dsun.java2d.metal=true" "live $st $m 74,82"; r "$m OpenGL" "-Dsun.java2d.metal=false" "live $st $m 74,82"; done
