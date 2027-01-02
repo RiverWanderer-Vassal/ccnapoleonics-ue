@@ -23,7 +23,7 @@ public final class MctsMatch {
     for (String text : Scenario.builtIn()) {
       Scenario sc0 = Scenario.parse(text);
       boolean ep = Boolean.getBoolean("match.epic");   // -Dmatch.epic=true: the two-player Epic scenarios instead
-      if (ep ? !sc0.code.startsWith("EPIC") : (sc0.code.startsWith("EPIC") || sc0.code.startsWith("GB") || sc0.code.startsWith("GG") || sc0.code.startsWith("GX"))) continue;
+      if (ep ? !sc0.code.startsWith("EPIC") : (sc0.code.startsWith("EPIC") || sc0.code.startsWith("GB") || (!Boolean.getBoolean("match.gg") && (sc0.code.startsWith("GG") || sc0.code.startsWith("GX"))))) continue;
       if (only != null && !sc0.code.matches(only)) continue;
       for (int i = 0; i < n; i++) { long seed = 7000L * (i + 1 + base) + sc0.code.hashCode(); for (Side s : Side.values()) jobs.add(new Object[] { text, s, seed }); }
     }
@@ -45,6 +45,7 @@ public final class MctsMatch {
         Ismcts mc = new Ismcts(); LookaheadBot ls = LookaheadBot.stronger();
         mc.trees = Integer.getInteger("match.trees", 1);   // -Dmatch.trees=N: N root-parallel trees
         Ismcts om = null; if ("mc".equals(System.getProperty("match.vs"))) { om = new Ismcts(); om.learned = null; om.stances = false; }   // the same search without the learned score
+        if ("noswamp".equals(System.getProperty("match.vs"))) { om = new Ismcts(); om.swampAt = 0; }   // -Dmatch.vs=noswamp: the same search without the swamp check (issue 230)
         if (Integer.getInteger("match.vstrees") != null) { om = new Ismcts(); om.trees = Integer.getInteger("match.vstrees"); }   // -Dmatch.vstrees=M: against M trees
         if (Boolean.getBoolean("match.pertree")) {   // -Dmatch.pertree=true: iterations per tree as BernaBot has them (AiRecord), not shared
           mc.iters = AiRecord.ITERS_PER_TREE * mc.trees; mc.epicIters = AiRecord.EPIC_ITERS_PER_TREE * mc.trees;
@@ -64,6 +65,7 @@ public final class MctsMatch {
         if (g.phase() != Game.Phase.OVER || g.winner() == null) { other.incrementAndGet(); r = "none"; } else if (g.winner() == me) { wins.incrementAndGet(); r = "win"; } else { losses.incrementAndGet(); r = "loss"; }
         synchronized (st) { for (int i = 0; i < 6; i++) st[i] += cnt[i]; st[6] += turns; if (mc.stances) for (int i = 0; i < 3; i++) st[7 + i] += mc.styleCount[i]; time[0] += mc.nanos / 1e9; time[1] += mc.searched; }
         double sc = (wins.get() + 0.5 * other.get()) / k, se = Math.sqrt(sc * (1 - sc) / k);
+        System.out.printf(Locale.ROOT, "SAT with %d/%d without %d/%d; recentred %d of %d searches%n", Ismcts.SAT[1][1], Ismcts.SAT[1][0], Ismcts.SAT[0][1], Ismcts.SAT[0][0], Ismcts.SWAMPED[1], Ismcts.SWAMPED[0]);   // DIAG
         System.out.printf(Locale.ROOT, "%d %s %s %s %d-%d | %d-%d-%d score %.1f%% ±%.1f (%.0f min) | %.2f s/choice (%.0f iters, %d abandoned) | per turn: mc ord %.2f att %.2f dmg %.2f ; stronger ord %.2f att %.2f dmg %.2f%n",
           k, Scenario.parse(text).code, me, r, g.banners(me), g.banners(me.other()), wins.get(), losses.get(), other.get(), 100 * sc, 196 * se, (System.currentTimeMillis() - t0) / 60000.0,
           time[0] / Math.max(1, time[1]), (double) mc.iterations / Math.max(1, mc.searched), mc.abandoned,

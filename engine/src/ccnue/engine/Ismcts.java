@@ -107,12 +107,15 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
       Side me = d.side; double v0 = value(base, g, me);
       Node tree;
       int n = Epic.on(g) ? epicIters : iters;
+      v0 += swamp(g, me, v0, seed, n);
       if (trees <= 1) { tree = new Node(); for (int i = 0; i < n; i++) iterate(base, tree, g, me, v0, seed + 7919L * i); }
       else tree = parallel(g, me, v0, seed, n);
       Edge style = null;
       if (stances) { for (Edge e : tree.edges.values()) if (e.n >= MIN_N && (style == null || q(e, true) > q(style, true))) style = e;
         if (style == null || style.next == null) { Action a = base.choose(g, r); reason = base.reason(); return a; }
         styleCount[Arrays.asList(STYLE).indexOf(style.why)]++; tree = style.next; }
+      { boolean hi = true, lo = true; int k = 0; for (Edge e : tree.edges.values()) if (e.n >= MIN_N) { k++; double q = q(e, true); hi &= q > 0.95; lo &= q < 0.05; }
+        if (k >= 2) { int w = swampAt > 0 ? 1 : 0; synchronized (SAT) { SAT[w][0]++; if (hi || lo) SAT[w][1]++; } } }   // DIAG issue 230
       Edge best = null;
       if (maxBackup) { int most = 0; for (Edge e : tree.edges.values()) most = Math.max(most, e.n);
         for (Edge e : tree.edges.values()) if (e.n >= Math.max(MIN_N, most / 4) && (best == null || q(e, true) > q(best, true))) best = e; }
@@ -227,6 +230,29 @@ public final class Ismcts implements ccue.ai.Bot<Game, Action> {
     }
     double v = value(lb, c, me), q = 1 / (1 + Math.exp(-(v - v0) / scale));
     for (Edge e : path) { e.n++; e.w += q; }
+    if (gains != null) { gains[0] += v - v0; gains[1]++; }
+  }
+  public static final long[][] SAT = new long[2][2]; public static final long[] SWAMPED = new long[2];   // DIAG issue 230
+  private double seedMean; private double[] gains;   // the warm-up's running total of v - v0 (null outside a warm-up)
+
+  /**
+   * A gain every line shares (issue 230, Marengo GG07 French turn 4: the four reinforcements that arrive at the end of the
+   * turn put 24 blocks, four times the scale, on every play-out, so every choice scored 98% and moving no unit won as often
+   * as any move): a short warm-up of {@code ai.mc.warm} iterations (32) on a tree thrown away measures the mean gain, and
+   * when it is more than {@code ai.mc.swamp} scales (3, 18 blocks) the score is centred on it instead. Below that nothing changes: a smaller shared gain is mostly the mover's own attacks, which every line gets because the score is read at the end of its turn.
+   */
+  public int warm = Integer.parseInt(sp("warm", "32"));
+  public double swampAt = Double.parseDouble(sp("swamp", "3"));
+  private double swamp(Game g, Side me, double v0, long seed, int n) {
+    int w = Math.min(warm, n / 8); if (w <= 0 || swampAt <= 0) return 0;
+    gains = new double[2]; Node scratch = new Node();
+    try { for (int i = 0; i < w; i++) iterate(base, scratch, g, me, v0, ~seed + 104729L * i); }
+    finally { double[] t = gains; gains = null; if (t[1] > 0) seedMean = t[0] / t[1]; else seedMean = 0; }
+    double mean = seedMean;
+    boolean on = Math.abs(mean) > swampAt * scale;
+    if (Boolean.getBoolean("ai.mc.swamplog")) { Decision dd = g.decision(); System.out.printf(java.util.Locale.ROOT, "SWAMP %s %s kind %s gain %.1f v0 %.1f turn %d banners %d-%d%n", g.scenario.code, on ? "ON" : "off", dd == null ? "-" : dd.kind, mean, v0, g.turn(), g.banners(me), g.banners(me.other())); }
+    synchronized (SAT) { SWAMPED[0]++; if (on) SWAMPED[1]++; }   // DIAG
+    return on ? mean : 0;
   }
 
   /**
